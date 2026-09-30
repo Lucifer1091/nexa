@@ -1,6 +1,6 @@
 import 'package:flutter/gestures.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter/widgets.dart';
 
 import '../../../constants/my_radius.dart';
 import '../../../extensions/context/theme.dart';
@@ -169,13 +169,17 @@ class MyInputFormField extends MyFormBuilderField<String> {
 
     /// {@macro ShadKeyboardToolbar.toolbarBuilder}
     WidgetBuilder? keyboardToolbarBuilder,
+
+    EdgeInsetsGeometry? contentPadding,
+
+    VisualDensity? visualDensity,
   }) : super(
          initialValue: controller != null ? controller.text : initialValue,
          validator: validator == null ? null : (v) => validator(v ?? ''),
          onChanged: onChanged == null ? null : (v) => onChanged(v ?? ''),
          decorationBuilder: (context) => MyDecoration(
            border: MyBorder.all(
-             width: 1.5,
+             width: 1,
              radius: MyBorderRadius.medium,
              color: context.colorScheme.border,
            ),
@@ -235,6 +239,8 @@ class MyInputFormField extends MyFormBuilderField<String> {
              placeholderStyle: placeholderStyle,
              groupId: groupId ?? EditableText,
              keyboardToolbarBuilder: keyboardToolbarBuilder,
+             contentPadding: contentPadding,
+             visualDensity: visualDensity,
            );
          },
        );

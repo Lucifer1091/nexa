@@ -96,6 +96,8 @@ class MyInput extends StatefulWidget {
     this.leading,
     this.trailing,
     this.keyboardToolbarBuilder,
+    this.contentPadding,
+    this.visualDensity,
   }) : assert(obscuringCharacter.length == 1, ''),
        assert(maxLines == null || maxLines > 0, ''),
        assert(minLines == null || minLines > 0, ''),
@@ -528,6 +530,10 @@ class MyInput extends StatefulWidget {
   /// {@macro ShadKeyboardToolbar.toolbarBuilder}
   final WidgetBuilder? keyboardToolbarBuilder;
 
+  final EdgeInsetsGeometry? contentPadding;
+
+  final VisualDensity? visualDensity;
+
   static Widget _defaultContextMenuBuilder(
     BuildContext context,
     EditableTextState editableTextState,
@@ -701,11 +707,14 @@ class MyInputState extends State<MyInput>
       border: InputBorder.none,
       hintText: widget.placeholder,
       hintStyle: effectivePlaceholderStyle,
-      contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 14),
+      contentPadding:
+          widget.contentPadding ??
+          const EdgeInsets.symmetric(horizontal: 12, vertical: 13),
       prefixIconConstraints: BoxConstraints(),
       prefixIcon: widget.leading?.padding(left: 12, right: 4),
       suffixIcon: widget.trailing,
-      visualDensity: VisualDensity(horizontal: -2, vertical: -2.5),
+      visualDensity:
+          widget.visualDensity ?? VisualDensity(horizontal: -2, vertical: -2.5),
     );
 
     // No need to build anything if counter or counterText were given directly.
@@ -1078,7 +1087,7 @@ class MyInputState extends State<MyInput>
 
     final effectiveDecoration = MyDecoration(
       border: MyBorder.all(
-        width: 1.5,
+        width: 1,
         radius: MyBorderRadius.medium,
         color: context.colorScheme.border,
       ),
