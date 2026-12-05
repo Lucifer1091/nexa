@@ -5,6 +5,7 @@ import 'package:flutter/widgets.dart';
 /// Animates a child replacement by fading the old child out, swapping content,
 /// then fading and sliding the new child in.
 class AnimatedFadeSlide extends StatefulWidget {
+  /// Creates an [AnimatedFadeSlide].
   const AnimatedFadeSlide({
     required this.child,
     super.key,
@@ -17,17 +18,33 @@ class AnimatedFadeSlide extends StatefulWidget {
     this.onTransitionComplete,
   });
 
+  /// The widget to display.
   final Widget child;
+
+  /// The duration of the fade and slide of the incoming child.
   final Duration duration;
+
+  /// The curve of the fade, applied over the first 60% of [duration].
   final Curve fadeCurve;
+
+  /// The curve of the slide animation.
   final Curve slideCurve;
+
+  /// The starting offset of the incoming child, as a fraction of its size.
   final Offset initialSlideOffset;
 
   /// Identity that forces a transition when it changes.
   final Object? transitionKey;
+
+  /// Whether the first child also fades and slides in when first built.
+  ///
+  /// When false, the first child is shown immediately.
   final bool animateOnInitialBuild;
+
+  /// Called after the incoming child has finished animating in.
   final VoidCallback? onTransitionComplete;
 
+  /// Creates an [AnimatedFadeSlide] with a short (200 ms) [duration].
   static AnimatedFadeSlide fast({
     required Widget child,
     Key? key,
@@ -41,6 +58,7 @@ class AnimatedFadeSlide extends StatefulWidget {
     );
   }
 
+  /// Creates an [AnimatedFadeSlide] with a long (500 ms) [duration].
   static AnimatedFadeSlide slow({
     required Widget child,
     Key? key,

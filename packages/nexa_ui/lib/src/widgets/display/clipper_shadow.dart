@@ -37,7 +37,12 @@ class _ClipShadowPainter extends CustomPainter {
   }
 }
 
+/// Paints box shadows that follow the shape of a [CustomClipper] path.
+///
+/// [child] is clipped with [clipper] and the [boxShadow] are drawn behind it
+/// using the same clip path.
 class MyClipShadow extends StatelessWidget {
+  /// Creates a [MyClipShadow].
   const MyClipShadow({
     required this.boxShadow,
     required this.clipper,

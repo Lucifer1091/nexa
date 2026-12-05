@@ -4,13 +4,57 @@ import 'package:material_ui/material_ui.dart';
 
 import './my_skeleton_rowcol.dart';
 
-enum MySkeletonAnimation { gradient, none }
+/// The animation played by a [MySkeleton].
+enum MySkeletonAnimation {
+  /// A highlight sweeps across the placeholders.
+  gradient,
 
-enum MySkeletonTheme { avatar, image, text, paragraph }
+  /// The placeholders are static.
+  none,
+}
 
-enum MySkeletonDirection { ltr, rtl, ttb, btt }
+/// The preset layouts of a [MySkeleton].
+enum MySkeletonTheme {
+  /// A single circle.
+  avatar,
 
+  /// A single 72 by 72 rectangle.
+  image,
+
+  /// A row with a short and a long line, then a full-width line.
+  text,
+
+  /// Three full-width lines and a shorter last line.
+  paragraph,
+}
+
+/// The direction in which the highlight of a [MySkeleton] moves.
+enum MySkeletonDirection {
+  /// From left to right.
+  ltr,
+
+  /// From right to left.
+  rtl,
+
+  /// From top to bottom.
+  ttb,
+
+  /// From bottom to top.
+  btt,
+}
+
+/// A placeholder shown while content is loading, drawn as grey shapes with an
+/// optional moving highlight.
+///
+/// The default constructor builds one of the presets of [MySkeletonTheme];
+/// [MySkeleton.lines] and [MySkeleton.card] build common layouts and
+/// [MySkeleton.fromRowCol] draws a custom layout.
+///
+/// ```dart
+/// MySkeleton.card(mediaHeight: 120)
+/// ```
 class MySkeleton extends StatefulWidget {
+  /// Creates a [MySkeleton] with the preset layout of [theme].
   factory MySkeleton({
     Key? key,
     MySkeletonAnimation animation = MySkeletonAnimation.gradient,
@@ -74,6 +118,10 @@ class MySkeleton extends StatefulWidget {
     }
   }
 
+  /// Creates a [MySkeleton] with [count] text lines, the last one shorter.
+  ///
+  /// [rowSpacing] is the vertical gap between lines. [count] must be positive
+  /// and [rowSpacing] must not be negative.
   factory MySkeleton.lines({
     Key? key,
     int count = 3,
@@ -108,6 +156,11 @@ class MySkeleton extends StatefulWidget {
     );
   }
 
+  /// Creates a [MySkeleton] shaped like a card: a media block of [mediaHeight]
+  /// followed by a full-width line and a shorter line.
+  ///
+  /// [rowSpacing] is the vertical gap between the rows. [mediaHeight] must be
+  /// positive and [rowSpacing] must not be negative.
   factory MySkeleton.card({
     Key? key,
     double mediaHeight = 140,
@@ -136,6 +189,7 @@ class MySkeleton extends StatefulWidget {
     );
   }
 
+  /// Creates a [MySkeleton] that draws the layout described by [rowCol].
   const MySkeleton.fromRowCol({
     required this.rowCol,
     super.key,
@@ -143,8 +197,16 @@ class MySkeleton extends StatefulWidget {
     this.style = const MySkeletonStyle(),
   });
 
+  /// Whether a highlight sweeps across the placeholders.
+  ///
+  /// No animation runs when this is [MySkeletonAnimation.none] or when
+  /// [MySkeletonStyle.enabled] is false.
   final MySkeletonAnimation animation;
+
+  /// The timing, direction and colors of the highlight.
   final MySkeletonStyle style;
+
+  /// The rows of placeholder items to draw.
   final MySkeletonRowCol rowCol;
 
   @override

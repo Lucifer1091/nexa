@@ -7,32 +7,65 @@ import 'transformer_page_view/transformer_page_view.dart';
 
 part 'custom_layout.dart';
 
+/// Signature of a callback that is called with the [index] of a tapped slide.
 typedef SwiperOnTap = void Function(int index);
 
+/// Signature of a function that builds the slide for [data] at [index].
 typedef SwiperDataBuilder<T> = Widget Function(
   BuildContext context,
   T data,
   int index,
 );
 
-/// default auto play delay
+/// The default delay between automatic slide changes, in milliseconds.
 const int kDefaultAutoplayDelayMs = 3000;
 
-///  Default auto play transition duration (in millisecond)
+/// The default duration of a slide transition, in milliseconds.
 const int kDefaultAutoplayTransactionDuration = 300;
 
+/// The number of extra slides a looping swiper adds to the item count.
 const int kMaxValue = 2000000000;
+
+/// The index a looping swiper starts counting from, so it can scroll in both
+/// directions.
 const int kMiddleValue = 1000000000;
 
-enum SwiperLayout { DEFAULT, STACK, TINDER, CUSTOM }
+/// The built-in layouts of a [MySwiper].
+enum SwiperLayout {
+  /// Slides are laid out side by side in a page view.
+  DEFAULT,
 
+  /// Slides are stacked on top of each other.
+  STACK,
+
+  /// Slides are stacked like cards that can be swiped away.
+  TINDER,
+
+  /// Slides are laid out by a [CustomLayoutOption].
+  CUSTOM,
+}
+
+/// A swiper that shows slides one after another with optional autoplay,
+/// pagination and controls.
+///
+/// The slides are built by [itemBuilder]. Use the [MySwiper.children] and
+/// [MySwiper.list] factories for static widgets or data lists.
+///
+/// ```dart
+/// MySwiper(
+///   itemCount: 3,
+///   itemBuilder: (context, index) => Center(child: Text('Slide \$index')),
+///   pagination: const SwiperPagination(),
+///   autoplay: true,
+/// )
+/// ```
 class MySwiper extends StatefulWidget {
+  /// Creates a swiper of [itemCount] slides built by [itemBuilder].
   const MySwiper({
     required this.itemBuilder,
     required this.itemCount,
     this.indicatorLayout = PageIndicatorLayout.NONE,
 
-    ///
     this.transformer,
     this.autoplay = false,
     this.layout = SwiperLayout.DEFAULT,
@@ -53,7 +86,6 @@ class MySwiper extends StatefulWidget {
     this.controller,
     this.customLayoutOption,
 
-    /// since v1.0.0
     this.containerHeight,
     this.containerWidth,
     this.viewportFraction = 1.0,
@@ -73,6 +105,7 @@ class MySwiper extends StatefulWidget {
          'Only support `PageIndicatorLayout.SCALE` and `PageIndicatorLayout.COLOR`when layout==SwiperLayout.DEFAULT in loop mode',
        );
 
+  /// Creates a swiper that shows the given [children].
   factory MySwiper.children({
     required List<Widget> children,
     bool autoplay = false,
@@ -134,6 +167,8 @@ class MySwiper extends StatefulWidget {
     );
   }
 
+  /// Creates a swiper that shows one slide for each item of [list], built by
+  /// [builder].
   factory MySwiper.list({
     required List<dynamic> list,
     required SwiperDataBuilder<dynamic> builder,
@@ -196,91 +231,118 @@ class MySwiper extends StatefulWidget {
     );
   }
 
-  /// If set true , the pagination will display 'outer' of the 'content' container.
+  /// Whether the pagination is placed outside of the swiper, not over it.
   final bool outer;
 
-  /// Inner item height, this property is valid if layout=STACK or layout=TINDER or LAYOUT=CUSTOM,
+  /// The height of each slide.
+  ///
+  /// Only used when [layout] is [SwiperLayout.STACK], [SwiperLayout.TINDER] or
+  /// [SwiperLayout.CUSTOM].
   final double itemHeight;
 
-  /// Inner item width, this property is valid if layout=STACK or layout=TINDER or LAYOUT=CUSTOM,
+  /// The width of each slide.
+  ///
+  /// Only used when [layout] is [SwiperLayout.STACK], [SwiperLayout.TINDER] or
+  /// [SwiperLayout.CUSTOM].
   final double itemWidth;
 
-  // Height of the inside container,this property is valid when outer=true,otherwise the inside container size is controlled by parent widget
+  /// The height of the container around the swiper and outer pagination.
+  ///
+  /// When [containerHeight] or [containerWidth] is set, the swiper is not
+  /// expanded to fill the space left by an [outer] pagination.
   final double? containerHeight;
 
-  // Width of the inside container,this property is valid when outer=true,otherwise the inside container size is controlled by parent widget
+  /// The width of the container around the swiper and outer pagination.
+  ///
+  /// See [containerHeight].
   final double? containerWidth;
 
-  /// Build item on index
+  /// Builds the slide at an index.
   final IndexedWidgetBuilder itemBuilder;
 
-  /// Support transform like Android PageView did
-  /// `itemBuilder` and `transformItemBuilder` must have one not null
+  /// Transforms the slides while they scroll, like a page transformer.
+  ///
+  /// Overridden when [scale] or [fade] is not null.
   final PageTransformer? transformer;
 
-  /// Count of the display items
+  /// The number of slides.
   final int itemCount;
 
+  /// Called with the new index when the active slide changes.
   final ValueChanged<int>? onIndexChanged;
 
-  /// auto play config
+  /// Whether the swiper changes slides automatically.
   final bool autoplay;
 
-  /// Duration of the animation between transactions (in millisecond).
+  /// The delay between automatic slide changes, in milliseconds.
   final int autoplayDelay;
 
-  /// Disable auto play when interaction
+  /// Whether autoplay is turned off when the user interacts with the swiper.
   final bool autoplayDisableOnInteraction;
 
-  /// Auto play transition duration (in millisecond)
+  /// The duration of a slide transition, in milliseconds.
   final int duration;
 
-  /// Horizontal/vertical
+  /// The axis along which the slides scroll.
   final Axis scrollDirection;
 
-  /// Ttransition curve
+  /// The curve of slide transitions.
   final Curve curve;
 
-  /// Set to false to disable continuous loop mode.
+  /// Whether the swiper scrolls endlessly, wrapping from the last slide to
+  /// the first.
   final bool loop;
 
-  /// Index number of initial slide.
-  /// If not set , the `Swiper` is 'uncontrolled', which means manage index by itself
-  /// If set , the `Swiper` is 'controlled', which means the index is fully managed by parent widget.
+  /// The index of the active slide.
+  ///
+  /// When null the swiper manages the index itself. When set, the swiper shows
+  /// this index whenever it differs from the current one.
   final int? index;
 
-  /// Called when tap
+  /// Called with the index of a slide when it is tapped.
   final SwiperOnTap? onTap;
 
-  /// The swiper pagination plugin
+  /// The plugin that builds the pagination, for example [SwiperPagination].
   final SwiperPlugin? pagination;
 
-  /// the swiper control button plugin
+  /// The plugin that builds the previous and next controls, for example
+  /// [MySwiperControl].
   final SwiperPlugin? control;
 
-  /// Other plugins, you can custom your own plugin
+  /// Additional plugins that are drawn over the swiper.
   final List<SwiperPlugin>? plugins;
 
+  /// The controller used to move the swiper and to start or stop autoplay.
   ///
+  /// When null the swiper creates its own.
   final MySwiperController? controller;
 
+  /// The scroll physics of the underlying page view.
   final ScrollPhysics? physics;
 
-  ///
+  /// The fraction of the viewport that each slide occupies.
   final double viewportFraction;
 
-  /// Build in layouts
+  /// The layout of the slides.
   final SwiperLayout? layout;
 
-  /// this value is valid when layout == SwiperLayout.CUSTOM
+  /// The layout description used when [layout] is [SwiperLayout.CUSTOM].
   final CustomLayoutOption? customLayoutOption;
 
-  /// This value is valid when viewportFraction is set and < 1.0
+  /// The scale of slides that are not centered.
+  ///
+  /// When not null, a [ScaleAndFadeTransformer] replaces [transformer].
   final double? scale;
 
-  /// This value is valid when viewportFraction is set and < 1.0
+  /// The opacity of slides that are not centered.
+  ///
+  /// When not null, a [ScaleAndFadeTransformer] replaces [transformer].
   final double? fade;
 
+  /// The animation of the dot indicator in the default layout.
+  ///
+  /// Only [PageIndicatorLayout.SCALE], [PageIndicatorLayout.COLOR] and
+  /// [PageIndicatorLayout.NONE] are supported when [loop] is true.
   final PageIndicatorLayout indicatorLayout;
 
   @override
@@ -889,7 +951,12 @@ class _StackViewState extends _CustomLayoutStateBase<_StackSwiper> {
   }
 }
 
+/// A page transformer that scales and fades the pages that are off-center.
 class ScaleAndFadeTransformer extends PageTransformer {
+  /// Creates a [ScaleAndFadeTransformer].
+  ///
+  /// Pages that are fully off-center get the given scale (default 0.8) and
+  /// fade, an opacity (default 0.3).
   ScaleAndFadeTransformer({this._fade = 0.3, this._scale = 0.8});
 
   final double? _scale;

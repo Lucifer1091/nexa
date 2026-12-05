@@ -33,9 +33,16 @@ class MyPlatform {
   static bool get isFuchsia =>
       !kIsWeb && defaultTargetPlatform == TargetPlatform.fuchsia;
 
+  /// Whether the platform is iOS or macOS.
   static bool get isApple => isIOS || isMacOS;
+
+  /// Whether the platform is iOS or Android.
   static bool get isMobile => isIOS || isAndroid;
+
+  /// Whether the platform is Linux, macOS or Windows.
   static bool get isDesktop => isLinux || isMacOS || isWindows;
+
+  /// Whether the platform is a desktop platform or the web.
   static bool get isDesktopOrWeb => isDesktop || isWeb;
 
   /// Returns a string representing the current platform.
@@ -50,6 +57,10 @@ class MyPlatform {
     return 'Unknown';
   }
 
+  /// The [TargetPlatform] of the current platform.
+  ///
+  /// Falls back to [TargetPlatform.android] on the web and for unknown
+  /// platforms.
   static TargetPlatform get targetPlatform {
     if (isAndroid) return TargetPlatform.android;
     if (isIOS) return TargetPlatform.iOS;

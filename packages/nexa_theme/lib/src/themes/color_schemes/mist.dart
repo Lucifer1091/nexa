@@ -3,8 +3,11 @@ import 'package:material_ui/material_ui.dart';
 import '../my_color_scheme.dart';
 import 'status_colors.dart';
 
+/// Color scheme with a mist accent as primary color, available in a light and a
+/// dark variant.
 @immutable
 class MyMistColorScheme extends MyColorScheme {
+  /// Creates a mist color scheme from explicit colors.
   const MyMistColorScheme({
     required super.brightness,
     required super.background,
@@ -38,6 +41,9 @@ class MyMistColorScheme extends MyColorScheme {
     required super.chart5,
   });
 
+  /// Creates the light variant of the mist color scheme.
+  ///
+  /// Every color can be overridden.
   const MyMistColorScheme.light({
     super.brightness = Brightness.light,
     super.background = const Color(0xffffffff),
@@ -71,6 +77,9 @@ class MyMistColorScheme extends MyColorScheme {
     super.chart5 = const Color(0xff22292b),
   });
 
+  /// Creates the dark variant of the mist color scheme.
+  ///
+  /// Every color can be overridden.
   const MyMistColorScheme.dark({
     super.brightness = Brightness.dark,
     super.background = const Color(0xff090b0c),

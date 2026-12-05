@@ -8,10 +8,40 @@ import './my_collapse_panel.dart';
 import './my_inset_divider.dart';
 import './my_nonanimated_expand_icon.dart';
 
-enum MyCollapseStyle { block, card }
+/// The look of a [MyCollapse].
+enum MyCollapseStyle {
+  /// Full-width panels.
+  block,
 
-/// Collapse panel list component, needs to be used with [MyCollapsePanel]
+  /// Panels inset horizontally and clipped to rounded corners.
+  card,
+}
+
+/// A list of [MyCollapsePanel]s that can be expanded and collapsed.
+///
+/// With the default constructor each panel is expanded according to its own
+/// [MyCollapsePanel.isExpanded]. With [MyCollapse.accordion] at most one panel
+/// is open at a time, tracked by [MyCollapsePanel.value].
+///
+/// ```dart
+/// MyCollapse.accordion(
+///   initialOpenPanelValue: 'a',
+///   children: [
+///     MyCollapsePanel(
+///       value: 'a',
+///       headerBuilder: (context, isExpanded) => const Text('Section A'),
+///       body: const Text('Content A'),
+///     ),
+///     MyCollapsePanel(
+///       value: 'b',
+///       headerBuilder: (context, isExpanded) => const Text('Section B'),
+///       body: const Text('Content B'),
+///     ),
+///   ],
+/// )
+/// ```
 class MyCollapse extends StatefulWidget {
+  /// Creates a list of panels that are expanded independently.
   const MyCollapse({
     required this.children,
     this.style = MyCollapseStyle.block,
@@ -23,6 +53,9 @@ class MyCollapse extends StatefulWidget {
   }) : _allowOnlyOnePanelOpen = false,
        initialOpenPanelValue = null;
 
+  /// Creates a list in which at most one panel is open at a time.
+  ///
+  /// Every panel must have a distinct [MyCollapsePanel.value].
   const MyCollapse.accordion({
     required this.children,
     this.style = MyCollapseStyle.block,
@@ -34,26 +67,33 @@ class MyCollapse extends StatefulWidget {
     super.key,
   }) : _allowOnlyOnePanelOpen = true;
 
-  /// Style of the folding panel list
-  /// - [MyCollapseStyle.block] Full-bar style
-  /// - [MyCollapseStyle.card] Card style
+  /// The look of the list: full-width ([MyCollapseStyle.block]) or inset
+  /// rounded card ([MyCollapseStyle.card]).
   final MyCollapseStyle style;
 
+  /// The panels of the list.
   final List<MyCollapsePanel> children;
 
-  /// Callback function for the folding panel list;
-  /// When calling back, the input parameters are the index of the currently
-  /// clicked folding panel and the expanded status isExpanded
+  /// Called when a panel header is tapped.
+  ///
+  /// Receives the index of the tapped panel and whether it was expanded before
+  /// the
+  /// tap. In an accordion it is also called with `false` for the panel that is
+  /// closed by opening another one.
   final ExpansionPanelCallback? expansionCallback;
 
+  /// The duration of the expand and collapse animation.
   final Duration animationDuration;
 
+  /// The elevation of the panels' material.
   final double elevation;
 
-  /// The default expanded panel value of the folded panel list;
-  /// This value takes effect when [MyCollapse.accordion] is used
+  /// The [MyCollapsePanel.value] of the panel that is initially open.
+  ///
+  /// Only used by [MyCollapse.accordion].
   final Object? initialOpenPanelValue;
 
+  /// The background color of the panels; defaults to the theme's background.
   final Color? backgroundColor;
 
   final bool _allowOnlyOnePanelOpen;

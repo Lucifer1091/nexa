@@ -6,24 +6,36 @@ import 'package:nexa_core/nexa_core.dart';
 
 import '../extensions/misc/color.dart';
 
+/// Static color constants and color palettes (swatches) of the design system,
+/// with helpers to look them up.
 class MyColors {
   MyColors._();
+
+  /// Opaque black.
   static const black = Color(0xff000000);
 
+  /// Opaque white.
   static const white = Color(0xffffffff);
 
+  /// Fully transparent black.
   static const transparent = Color(0x00000000);
 
+  /// Color for success states.
   static const success = Color(0xff16a34a);
 
+  /// Color for warning states, an alias of [orange].
   static const warning = orange;
 
+  /// Color for error states, an alias of [red].
   static const error = red;
 
+  /// Scrim color drawn behind modal surfaces in light themes.
   static const lightScrim = Color(0x4C000000);
 
+  /// Scrim color drawn behind modal surfaces in dark themes.
   static const darkScrim = Color(0xCC000000);
 
+  /// All swatches of this class, from [slate] to [rose].
   static const List<MaterialColor> values = [
     slate,
     gray,
@@ -53,6 +65,7 @@ class MyColors {
     rose,
   ];
 
+  /// Maps the display name of each swatch in [values] to the swatch.
   Map<String, MaterialColor> names = {
     'Slate': MyColors.slate,
     'Gray': MyColors.gray,
@@ -82,36 +95,57 @@ class MyColors {
     'Rose': MyColors.rose,
   };
 
+  /// Returns a random swatch from [values].
+  ///
+  /// [random] is the source of randomness. If it is null, a generator seeded
+  /// with [seed] is used.
   static MaterialColor random([math.Random? random, int? seed]) {
     return values.random(random, seed);
   }
 
+  /// Returns the swatch of [values] counted from the end, so `0` is the last
+  /// one ([rose]).
+  ///
+  /// Throws a [RangeError] if [selected] is out of range.
   static MaterialColor pick(int selected) {
     return values.elementAt(values.length - selected - 1);
   }
 
+  /// Like [pick], but returns `null` when [selected] is out of range.
   static MaterialColor? pickOrNull(int selected) {
     return values.elementAtOrNull(values.length - selected - 1);
   }
 
+  /// Returns the swatch of [values] at [index].
+  ///
+  /// Throws a [RangeError] if [index] is out of range.
   static MaterialColor get(int index) {
     return values.elementAt(index);
   }
 
+  /// Like [get], but returns `null` when [index] is out of range.
   static MaterialColor? getOrNull(int index) {
     return values.elementAtOrNull(index);
   }
 
+  /// Returns the swatch in [values] whose shade 500 equals [color].
+  ///
+  /// Throws a [StateError] if there is none.
   static MaterialColor fromColor(Color color) {
     return values.firstWhere(
       (element) => element.shade500.toARGB32() == color.toARGB32(),
     );
   }
 
+  /// Returns the swatch in [values] whose shade 500 matches the hex string
+  /// [hex].
+  ///
+  /// Throws a [StateError] if there is none.
   static MaterialColor fromHex(String hex) {
     return fromColor(hex.fromHex());
   }
 
+  /// The slate swatch, with shade 500 `0xff64748b`.
   static const slate = MaterialColor(0xff64748b, {
     50: Color(0xfff8fafc),
     100: Color(0xfff1f5f9),
@@ -126,6 +160,7 @@ class MyColors {
     950: Color(0xff020617),
   });
 
+  /// The gray swatch, with shade 500 `0xff6b7280`.
   static const gray = MaterialColor(0xff6b7280, {
     50: Color(0xfff9fafb),
     100: Color(0xfff3f4f6),
@@ -140,6 +175,7 @@ class MyColors {
     950: Color(0xff030712),
   });
 
+  /// The zinc swatch, with shade 500 `0xff71717a`.
   static const zinc = MaterialColor(0xff71717a, {
     50: Color(0xfffafafa),
     100: Color(0xfff4f4f5),
@@ -154,6 +190,7 @@ class MyColors {
     950: Color(0xff09090b),
   });
 
+  /// The neutral swatch, with shade 500 `0xff737373`.
   static const neutral = MaterialColor(0xff737373, {
     50: Color(0xfffafafa),
     100: Color(0xfff5f5f5),
@@ -168,6 +205,7 @@ class MyColors {
     950: Color(0xff0a0a0a),
   });
 
+  /// The stone swatch, with shade 500 `0xff78716c`.
   static const stone = MaterialColor(0xff78716c, {
     50: Color(0xfffafaf9),
     100: Color(0xfff5f5f4),
@@ -182,6 +220,7 @@ class MyColors {
     950: Color(0xff0c0a09),
   });
 
+  /// The mauve swatch, with shade 500 `0xff81758b`.
   static const mauve = MaterialColor(0xff81758b, {
     50: Color(0xfffafafb),
     100: Color(0xfff4f2f6),
@@ -196,6 +235,7 @@ class MyColors {
     950: Color(0xff161218),
   });
 
+  /// The olive swatch, with shade 500 `0xff6c8072`.
   static const olive = MaterialColor(0xff6c8072, {
     50: Color(0xfff9faf9),
     100: Color(0xfff1f4f2),
@@ -210,6 +250,7 @@ class MyColors {
     950: Color(0xff101512),
   });
 
+  /// The mist swatch, with shade 500 `0xff648085`.
   static const mist = MaterialColor(0xff648085, {
     50: Color(0xfff9fafb),
     100: Color(0xfff0f4f5),
@@ -224,6 +265,7 @@ class MyColors {
     950: Color(0xff0e1517),
   });
 
+  /// The taupe swatch, with shade 500 `0xff867865`.
   static const taupe = MaterialColor(0xff867865, {
     50: Color(0xfffbfaf9),
     100: Color(0xfff5f3f0),
@@ -238,6 +280,7 @@ class MyColors {
     950: Color(0xff17130e),
   });
 
+  /// The red swatch, with shade 500 `0xffef4444`.
   static const red = MaterialColor(0xffef4444, {
     50: Color(0xfffef2f2),
     100: Color(0xfffee2e2),
@@ -252,6 +295,7 @@ class MyColors {
     950: Color(0xff450a0a),
   });
 
+  /// The orange swatch, with shade 500 `0xfff97316`.
   static const orange = MaterialColor(0xfff97316, {
     50: Color(0xfffff7ed),
     100: Color(0xffffedd5),
@@ -266,6 +310,7 @@ class MyColors {
     950: Color(0xff431407),
   });
 
+  /// The amber swatch, with shade 500 `0xfff59e0b`.
   static const amber = MaterialColor(0xfff59e0b, {
     50: Color(0xfffffbeb),
     100: Color(0xfffef3c7),
@@ -280,6 +325,7 @@ class MyColors {
     950: Color(0xff451a03),
   });
 
+  /// The yellow swatch, with shade 500 `0xffeab308`.
   static const yellow = MaterialColor(0xffeab308, {
     50: Color(0xfffefce8),
     100: Color(0xfffef9c3),
@@ -294,6 +340,7 @@ class MyColors {
     950: Color(0xff422006),
   });
 
+  /// The lime swatch, with shade 500 `0xff84cc16`.
   static const lime = MaterialColor(0xff84cc16, {
     50: Color(0xfff7fee7),
     100: Color(0xffecfccb),
@@ -308,6 +355,7 @@ class MyColors {
     950: Color(0xff1a2e05),
   });
 
+  /// The green swatch, with shade 500 `0xff22c55e`.
   static const green = MaterialColor(0xff22c55e, {
     50: Color(0xfff0fdf4),
     100: Color(0xffdcfce7),
@@ -322,6 +370,7 @@ class MyColors {
     950: Color(0xff052e16),
   });
 
+  /// The emerald swatch, with shade 500 `0xff10b981`.
   static const emerald = MaterialColor(0xff10b981, {
     50: Color(0xffecfdf5),
     100: Color(0xffd1fae5),
@@ -336,6 +385,7 @@ class MyColors {
     950: Color(0xff022c22),
   });
 
+  /// The teal swatch, with shade 500 `0xff14b8a6`.
   static const teal = MaterialColor(0xff14b8a6, {
     50: Color(0xfff0fdfa),
     100: Color(0xffccfbf1),
@@ -350,6 +400,7 @@ class MyColors {
     950: Color(0xff042f2e),
   });
 
+  /// The cyan swatch, with shade 500 `0xff06b6d4`.
   static const cyan = MaterialColor(0xff06b6d4, {
     50: Color(0xffecfeff),
     100: Color(0xffcffafe),
@@ -364,6 +415,7 @@ class MyColors {
     950: Color(0xff083344),
   });
 
+  /// The sky swatch, with shade 500 `0xff0ea5e9`.
   static const sky = MaterialColor(0xff0ea5e9, {
     50: Color(0xfff0f9ff),
     100: Color(0xffe0f2fe),
@@ -378,6 +430,7 @@ class MyColors {
     950: Color(0xff082f49),
   });
 
+  /// The blue swatch, with shade 500 `0xff3b82f6`.
   static const blue = MaterialColor(0xff3b82f6, {
     50: Color(0xffeff6ff),
     100: Color(0xffdbeafe),
@@ -392,6 +445,7 @@ class MyColors {
     950: Color(0xff172554),
   });
 
+  /// The indigo swatch, with shade 500 `0xff6366f1`.
   static const indigo = MaterialColor(0xff6366f1, {
     50: Color(0xffeef2ff),
     100: Color(0xffe0e7ff),
@@ -406,6 +460,7 @@ class MyColors {
     950: Color(0xff1e1b4b),
   });
 
+  /// The violet swatch, with shade 500 `0xff8b5cf6`.
   static const violet = MaterialColor(0xff8b5cf6, {
     50: Color(0xfff5f3ff),
     100: Color(0xffede9fe),
@@ -420,6 +475,7 @@ class MyColors {
     950: Color(0xff1e1b4b),
   });
 
+  /// The purple swatch, with shade 500 `0xffa855f7`.
   static const purple = MaterialColor(0xffa855f7, {
     50: Color(0xfffaf5ff),
     100: Color(0xfff3e8ff),
@@ -434,6 +490,7 @@ class MyColors {
     950: Color(0xff3b0764),
   });
 
+  /// The fuchsia swatch, with shade 500 `0xffd946ef`.
   static const fuchsia = MaterialColor(0xffd946ef, {
     50: Color(0xfffdf4ff),
     100: Color(0xfffae8ff),
@@ -448,6 +505,7 @@ class MyColors {
     950: Color(0xff4a044e),
   });
 
+  /// The pink swatch, with shade 500 `0xffec4899`.
   static const pink = MaterialColor(0xffec4899, {
     50: Color(0xfffdf2f8),
     100: Color(0xfffce7f3),
@@ -462,6 +520,7 @@ class MyColors {
     950: Color(0xff500724),
   });
 
+  /// The rose swatch, with shade 500 `0xfff43f5e`.
   static const rose = MaterialColor(0xfff43f5e, {
     50: Color(0xfffff1f2),
     100: Color(0xffffe4e6),

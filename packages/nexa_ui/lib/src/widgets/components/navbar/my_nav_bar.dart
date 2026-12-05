@@ -4,7 +4,23 @@ import 'package:nexa_theme/nexa_theme.dart';
 
 import '../../../extensions/widget.dart';
 
+/// A bottom navigation bar with animated, pill-shaped items.
+///
+/// The item at [currentIndex] is highlighted with a colored background. Tapping
+/// an item reports its index through [onTap].
+///
+/// ```dart
+/// MyNavBar(
+///   currentIndex: index,
+///   onTap: (i) => setState(() => index = i),
+///   items: [
+///     MyNavBarItem(icon: const Icon(Icons.home), title: const Text('Home')),
+///     MyNavBarItem(icon: const Icon(Icons.star), title: const Text('Stars')),
+///   ],
+/// )
+/// ```
 class MyNavBar extends StatelessWidget {
+  /// Creates a [MyNavBar] that shows [items].
   const MyNavBar({
     required this.items,
     super.key,
@@ -174,6 +190,7 @@ class MyNavBar extends StatelessWidget {
 
 /// A tab to display in a [MyNavBar]
 class MyNavBarItem {
+  /// Creates a [MyNavBarItem].
   MyNavBarItem({
     required this.icon,
     required this.title,

@@ -5,7 +5,15 @@ import 'package:nexa_theme/nexa_theme.dart';
 import './my_border.dart';
 import './my_decoration.dart';
 
+/// Paints a [MyDecoration] around [child], with a focus-aware border.
+///
+/// The primary border is picked from the decoration depending on [focused] and
+/// [MyDecoration.hasError]. When [enabled], an outward secondary border (a
+/// focus
+/// ring by default) is painted too, unless disabled by the decoration or by the
+/// theme's focus outline setting.
 class MyDecorator extends StatelessWidget {
+  /// Creates a [MyDecorator].
   const MyDecorator({
     super.key,
     this.enabled = true,
@@ -23,16 +31,19 @@ class MyDecorator extends StatelessWidget {
   /// Whether the child has focus, defaults to false.
   final bool focused;
 
-  /// Whether to show border around the child, defaults to true.
+  /// Whether the secondary (outward) border is painted, defaults to true.
   final bool enabled;
 
-  /// The width of the border around the child, defaults to 1.0.
+  /// The width of the border around the child.
+  ///
+  /// Currently not used when painting.
   final double? borderWidth;
 
-  /// The offset of the border around the child, defaults to 0.0.
+  /// The gap between the child and the default focus border, defaults to 3.5.
   final double? offset;
 
-  /// The radius of the border around the child, defaults to 0.0.
+  /// The corner radius of the child, used to derive the default focus border
+  /// radius (1.5 times this value).
   final BorderRadius? radius;
 
   /// The decoration to apply to the child.

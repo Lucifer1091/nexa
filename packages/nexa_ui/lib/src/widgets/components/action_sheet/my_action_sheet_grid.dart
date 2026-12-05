@@ -8,7 +8,13 @@ import '../text/my_text.dart';
 import './my_action_sheet.dart';
 import './my_action_sheet_item_widget.dart';
 
+/// The grid layout of a [MyActionSheet].
+///
+/// Items can be laid out in a plain grid, split into pages when
+/// [showPagination] is true, or scrolled horizontally when [scrollable] is
+/// true.
 class MyActionSheetGrid extends StatefulWidget {
+  /// Creates the grid layout for [items].
   const MyActionSheetGrid({
     required this.items,
     super.key,
@@ -27,19 +33,50 @@ class MyActionSheetGrid extends StatefulWidget {
     this.useSafeArea = true,
   });
 
+  /// The actions to show.
   final List<ActionSheetItem> items;
+
+  /// Optional text shown above the grid.
   final String? description;
+
+  /// How the description is aligned.
   final MyActionSheetAlign align;
+
+  /// The number of items per page.
+  ///
+  /// Only used when [showPagination] is true.
   final int count;
+
+  /// The number of rows of items.
   final int rows;
+
+  /// The label of the cancel button.
   final String cancelText;
+
+  /// Whether a cancel button is shown below the grid.
   final bool showCancel;
+
+  /// Whether the items are split into pages with a dot indicator.
   final bool showPagination;
+
+  /// Whether the grid scrolls horizontally.
+  ///
+  /// Only used when [showPagination] is false.
   final bool scrollable;
+
+  /// Called when the cancel button is tapped.
   final VoidCallback? onCancel;
+
+  /// Called with the item and its index when an enabled item is tapped.
   final MyActionSheetItemCallback? onSelected;
+
+  /// The height of each row of items.
   final double itemHeight;
+
+  /// The minimum width of each item when [scrollable] is true.
   final double itemMinWidth;
+
+  /// Whether the sheet is padded by the bottom safe-area inset.
   final bool useSafeArea;
 
   @override

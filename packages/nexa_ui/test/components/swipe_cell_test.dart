@@ -6,19 +6,19 @@ import 'package:nexa_ui/nexa_ui.dart';
 
 import '../support/pump.dart';
 
-TDSwipeCellPanel _panel(
+MySwipeCellPanel _panel(
   List<String> labels,
   List<String> pressed, {
   SwipeMotion? motion,
-  List<TDSwipeCellAction>? confirms,
+  List<MySwipeCellAction>? confirms,
 }) {
-  return TDSwipeCellPanel(
+  return MySwipeCellPanel(
     extentRatio: 0.5,
     motionType: motion,
     confirms: confirms,
     children: [
       for (final label in labels)
-        TDSwipeCellAction(
+        MySwipeCellAction(
           label: label,
           icon: Icons.edit,
           backgroundColor: Colors.blue,
@@ -33,12 +33,12 @@ void main() {
     tester,
   ) async {
     final pressed = <String>[];
-    final changes = <(TDSwipeDirection, bool)>[];
+    final changes = <(MySwipeDirection, bool)>[];
     await pumpApp(
       tester,
       Column(
         children: [
-          TDSwipeCell(
+          MySwipeCell(
             onChange: (direction, open) => changes.add((direction, open)),
             right: _panel(['Delete'], pressed),
             left: _panel(['Select'], pressed, motion: SwipeMotion.behind),
@@ -52,18 +52,18 @@ void main() {
     await tester.drag(find.text('Row'), const Offset(-500, 0));
     await tester.pumpAndSettle();
     expect(find.text('Delete'), findsOneWidget);
-    expect(changes.last, (TDSwipeDirection.right, true));
+    expect(changes.last, (MySwipeDirection.right, true));
 
     await tester.tap(find.text('Delete'));
     await tester.pumpAndSettle();
     expect(pressed, ['Delete']);
     expect(find.text('Delete'), findsNothing);
-    expect(changes.last, (TDSwipeDirection.right, false));
+    expect(changes.last, (MySwipeDirection.right, false));
 
     await tester.drag(find.text('Row'), const Offset(500, 0));
     await tester.pumpAndSettle();
     expect(find.text('Select'), findsOneWidget);
-    expect(changes.last, (TDSwipeDirection.left, true));
+    expect(changes.last, (MySwipeDirection.left, true));
     await disposeApp(tester);
   });
 
@@ -72,7 +72,7 @@ void main() {
       tester,
       Column(
         children: [
-          TDSwipeCell(
+          MySwipeCell(
             disabled: true,
             right: _panel(['Delete'], []),
             cell: const MyCell(title: 'Row'),
@@ -93,7 +93,7 @@ void main() {
       tester,
       Column(
         children: [
-          TDSwipeCell(
+          MySwipeCell(
             controller: controller,
             opened: const [false, true],
             right: _panel(['End'], [], motion: SwipeMotion.drawer),
@@ -130,13 +130,13 @@ void main() {
       tester,
       Column(
         children: [
-          TDSwipeCell(
+          MySwipeCell(
             groupTag: 'group',
             controller: first,
             right: _panel(['A'], []),
             cell: MyCell(title: 'First', onTap: (_) => cellTaps++),
           ),
-          TDSwipeCell(
+          MySwipeCell(
             groupTag: 'group',
             controller: second,
             right: _panel(['B'], []),
@@ -162,7 +162,7 @@ void main() {
 
     unawaited(second.openEnd());
     await tester.pumpAndSettle();
-    TDSwipeCell.close('group');
+    MySwipeCell.close('group');
     await tester.pumpAndSettle();
     expect(find.text('B'), findsNothing);
     await disposeApp(tester);
@@ -174,12 +174,12 @@ void main() {
       tester,
       Column(
         children: [
-          TDSwipeCell(
+          MySwipeCell(
             right: _panel(
               ['Delete'],
               pressed,
               confirms: [
-                TDSwipeCellAction(
+                MySwipeCellAction(
                   label: 'Confirm delete',
                   confirmIndex: const [0],
                   backgroundColor: Colors.red,
@@ -207,7 +207,7 @@ void main() {
   testWidgets('rebuilding the parent keeps an open cell open', (tester) async {
     Widget build(String title) => Column(
       children: [
-        TDSwipeCell(
+        MySwipeCell(
           right: _panel(['Delete'], []),
           cell: MyCell(title: title),
         ),
@@ -228,7 +228,7 @@ void main() {
     final second = MySwipeCellController();
     Widget build(MySwipeCellController c, String tag) => Column(
       children: [
-        TDSwipeCell(
+        MySwipeCell(
           controller: c,
           groupTag: tag,
           right: _panel(['End'], []),
@@ -244,7 +244,7 @@ void main() {
     unawaited(second.openEnd());
     await tester.pumpAndSettle();
     expect(find.text('End'), findsOneWidget);
-    TDSwipeCell.close('b');
+    MySwipeCell.close('b');
     await tester.pumpAndSettle();
     expect(find.text('End'), findsNothing);
     await disposeApp(tester);

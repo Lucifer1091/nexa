@@ -14,8 +14,13 @@ import '../button/my_button.dart';
 import 'my_auto_complete.dart';
 import 'my_input.dart';
 
+/// Builds the widget shown inside a chip for [chip].
 typedef MyChipWidgetBuilder<T> = Widget Function(BuildContext context, T chip);
 
+/// Wraps the content of a chip, for example to draw its background.
+///
+/// [child] is the built chip content and [onDeleted] removes the chip from the
+/// input.
 typedef MyChipInputWrapperBuilder<T> = Widget Function(
   BuildContext context,
   T chip,
@@ -23,9 +28,14 @@ typedef MyChipInputWrapperBuilder<T> = Widget Function(
   VoidCallback onDeleted,
 );
 
+/// Converts the text [chipText] typed by the user into a chip.
+///
+/// Returning null rejects the text and no chip is created.
 typedef MyChipSubmissionCallback<T> = T? Function(String chipText);
 
+/// An inline span that renders a chip of type [T] inside a text field.
 class MyChipSpan<T> extends WidgetSpan {
+  /// Creates a span for the chip [value] that is displayed as [child].
   const MyChipSpan({
     required this.value,
     required super.child,
@@ -34,24 +44,42 @@ class MyChipSpan<T> extends WidgetSpan {
     super.style,
   });
 
+  /// The value that the chip represents.
   final T value;
 }
 
+/// Converts chips to and from text for the clipboard.
+///
+/// Used by [MyChipInput] when copying and pasting text that contains chips.
 abstract class MyChipClipboardHandler<T> {
+  /// Creates a [MyChipClipboardHandler].
   const MyChipClipboardHandler();
 
+  /// Parses clipboard [content] into spans, which may contain [MyChipSpan]s.
   List<InlineSpan> deserializeClipboard(String content);
 
+  /// Converts [content], which may contain [MyChipSpan]s, to clipboard text.
   String serializeClipboard(List<InlineSpan> content);
 }
 
+/// A [MyChipClipboardHandler] that copies chips as plain text and pastes
+/// everything as plain text.
+///
+/// Chips are written with [chipSerializer], falling back to `toString`.
 class MyDefaultChipClipboardHandler<T> extends MyChipClipboardHandler<T> {
+  /// Creates a handler that separates consecutive chips with [chipSeparator].
   const MyDefaultChipClipboardHandler({
     this.chipSerializer,
     this.chipSeparator = '',
   });
 
+  /// Converts a chip value to its clipboard text.
+  ///
+  /// If null, the value's `toString` is used.
   final String Function(T value)? chipSerializer;
+
+  /// The text written between two consecutive chips. Defaults to an empty
+  /// string.
   final String chipSeparator;
 
   @override
@@ -89,7 +117,15 @@ class MyDefaultChipClipboardHandler<T> extends MyChipClipboardHandler<T> {
   }
 }
 
+/// A [MyChipClipboardHandler] that wraps each chip in a [prefix] and [suffix]
+/// so chips survive a copy and paste round trip.
+///
+/// On paste, text enclosed by [prefix] and [suffix] is turned back into chips
+/// with [chipDeserializer]. Without a [chipDeserializer] or a [prefix], pasted
+/// text is not converted.
 class MyDecoratedChipClipboardHandler<T> extends MyChipClipboardHandler<T> {
+  /// Creates a handler that decorates chips with [prefix] and [suffix] and
+  /// separates them with [delimiter].
   const MyDecoratedChipClipboardHandler({
     this.prefix,
     this.suffix,
@@ -101,13 +137,36 @@ class MyDecoratedChipClipboardHandler<T> extends MyChipClipboardHandler<T> {
     this.escapeNonChip = false,
   });
 
+  /// The text written before each chip's text.
   final String? prefix;
+
+  /// The text written after each chip's text.
   final String? suffix;
+
+  /// Converts a chip value to the text placed between [prefix] and [suffix].
+  ///
+  /// If null, the value's `toString` is used.
   final String Function(T value)? chipSerializer;
+
+  /// Converts the text found between [prefix] and [suffix] back to a chip
+  /// value.
+  ///
+  /// Pasted text is only converted to chips when this is set.
   final T Function(String inner)? chipDeserializer;
+
+  /// Whether occurrences of [prefix], [suffix] and [delimiter] inside a chip's
+  /// text are escaped with [escapeCharacter]. Defaults to true.
   final bool escapeDecoration;
+
+  /// The character used to escape decoration text. Defaults to a backslash.
   final String escapeCharacter;
+
+  /// The text written between two consecutive chips, or null for none.
   final String? delimiter;
+
+  /// Whether the non-chip text is escaped as well when copying.
+  ///
+  /// Defaults to false.
   final bool escapeNonChip;
 
   bool get _usesEscaping =>
@@ -284,7 +343,14 @@ class _MyChipRenderData<T> {
   final Widget Function(BuildContext context, int id, T chip) builder;
 }
 
+/// A [TextEditingController] that holds chips of type [T] and plain text in a
+/// single editable value.
+///
+/// Each chip is stored in the text as one private-use Unicode character, so
+/// chips can be moved, selected and deleted like characters. At most 6400 chips
+/// can exist at the same time; adding more throws a [StateError].
 class MyChipEditingController<T> extends TextEditingController {
+  /// Creates a controller with [initialChips] followed by the plain [text].
   MyChipEditingController({String? text, List<T> initialChips = const []}) {
     _replaceAllChips(initialChips, plainText: text ?? '');
   }
@@ -296,6 +362,8 @@ class MyChipEditingController<T> extends TextEditingController {
   final Map<int, T> _chipMap = {};
   var _nextChipId = 0;
 
+  /// Returns whether [codeUnit] is one of the private-use code units that stand
+  /// for chips.
   static bool isChipUnicode(int codeUnit) {
     return codeUnit >= _chipStart && codeUnit <= _chipEnd;
   }
@@ -335,6 +403,9 @@ class MyChipEditingController<T> extends TextEditingController {
     super.value = newValue;
   }
 
+  /// The chips currently in the text, in order.
+  ///
+  /// The returned list is unmodifiable.
   List<T> get chips {
     final result = <T>[];
     for (final codeUnit in value.text.codeUnits) {
@@ -344,10 +415,14 @@ class MyChipEditingController<T> extends TextEditingController {
     return List.unmodifiable(result);
   }
 
+  /// Replaces all chips with [newChips], keeping the plain text.
+  ///
+  /// The chips are placed before the plain text.
   set chips(List<T> newChips) {
     _replaceAllChips(newChips, plainText: plainText);
   }
 
+  /// The text without the characters that stand for chips.
   String get plainText {
     final buffer = StringBuffer();
     for (final codeUnit in value.text.codeUnits) {
@@ -385,8 +460,15 @@ class MyChipEditingController<T> extends TextEditingController {
     return buffer.toString();
   }
 
+  /// The plain text of the selection, or of the run of non-chip text around the
+  /// caret when nothing is selected.
   String get textAtCursor => _plainTextInRange(_activeTextRange());
 
+  /// Replaces the text at the cursor with a chip made by [chipConverter].
+  ///
+  /// The text is the selection, or the run of plain text around the caret.
+  /// Returns true if a chip was inserted, and false if there was no text or
+  /// [chipConverter] returned null.
   bool insertChipAtCursor(MyChipSubmissionCallback<T> chipConverter) {
     final range = _activeTextRange();
     final chipText = _plainTextInRange(range);
@@ -397,15 +479,19 @@ class MyChipEditingController<T> extends TextEditingController {
     return true;
   }
 
+  /// Removes the text at the cursor, as described for [textAtCursor].
   void clearTextAtCursor() {
     final range = _activeTextRange();
     _replaceRange(range, '');
   }
 
+  /// Adds [chip] at the end of the text.
   void appendChip(T chip) {
     _insertChipAt(value.text.length, chip);
   }
 
+  /// Adds [chip] after the selection, or at the end if there is no valid
+  /// selection.
   void appendChipAtCursor(T chip) {
     final selection = value.selection;
     final offset = selection.isValid
@@ -414,10 +500,14 @@ class MyChipEditingController<T> extends TextEditingController {
     _insertChipAt(offset, chip);
   }
 
+  /// Adds [chip] at the start of the text.
   void insertChip(T chip) {
     _insertChipAt(0, chip);
   }
 
+  /// Removes the first chip equal to [chip].
+  ///
+  /// Returns whether a chip was removed.
   bool removeChip(T chip) {
     var chipIndex = 0;
     for (var textIndex = 0; textIndex < value.text.length; textIndex++) {
@@ -429,6 +519,9 @@ class MyChipEditingController<T> extends TextEditingController {
     return false;
   }
 
+  /// Removes the chip at the zero-based position [chipIndex] among the chips.
+  ///
+  /// Returns whether a chip was removed.
   bool removeChipAt(int chipIndex) {
     var current = 0;
     for (var textIndex = 0; textIndex < value.text.length; textIndex++) {
@@ -443,6 +536,7 @@ class MyChipEditingController<T> extends TextEditingController {
     return false;
   }
 
+  /// Removes all chips and keeps the plain text.
   void removeAllChips() {
     _chipMap.clear();
     final text = plainText;
@@ -521,6 +615,7 @@ class MyChipEditingController<T> extends TextEditingController {
     );
   }
 
+  /// Returns the contents of [selection] as spans, with chips as [MyChipSpan]s.
   List<InlineSpan> getSelectionSpans(TextSelection selection) {
     if (!selection.isValid) return const [];
     final start = selection.start.clamp(0, value.text.length);
@@ -549,6 +644,10 @@ class MyChipEditingController<T> extends TextEditingController {
     return spans;
   }
 
+  /// Replaces the selection with [spans].
+  ///
+  /// If there is no valid selection the spans are appended. Chips in [spans]
+  /// are added to the controller.
   void replaceSelectionWithSpans(List<InlineSpan> spans) {
     final selection = value.selection;
     final start = selection.isValid ? selection.start : value.text.length;
@@ -657,11 +756,33 @@ class MyChipEditingController<T> extends TextEditingController {
   }
 }
 
+/// An [Intent] that submits the text at the cursor as a chip.
+///
+/// Bound to the enter key by [MyChipInput].
 class MyChipSubmitIntent extends Intent {
+  /// Creates a [MyChipSubmitIntent].
   const MyChipSubmitIntent();
 }
 
+/// A text input that turns typed text into chips of type [T].
+///
+/// When the user submits (enter key, [onSubmitted] or an accepted autocomplete
+/// suggestion), the text at the cursor is passed to [onChipSubmitted]. A non-
+/// null result is inserted as a chip, which is built by [chipBuilder]. Most of
+/// the remaining parameters are passed on to the underlying [MyInput].
+///
+/// ```dart
+/// MyChipInput<String>(
+///   chipBuilder: (context, chip) => Text(chip),
+///   onChipSubmitted: (text) => text.trim().isEmpty ? null : text.trim(),
+///   onChipsChanged: (chips) => debugPrint('$chips'),
+/// )
+/// ```
 class MyChipInput<T> extends StatefulWidget {
+  /// Creates a [MyChipInput].
+  ///
+  /// The [initialValue] and [initialChips] parameters cannot be used together
+  /// with a [controller].
   MyChipInput({
     required this.chipBuilder,
     required this.onChipSubmitted,
@@ -722,65 +843,194 @@ class MyChipInput<T> extends StatefulWidget {
          'initialValue and initialChips cannot be used with a controller.',
        );
 
+  /// The controller holding the chips and text.
+  ///
+  /// If null, the input creates and owns one.
   final MyChipEditingController<T>? controller;
+
+  /// The initial plain text. Cannot be used with [controller].
   final String initialValue;
+
+  /// The initial chips. Cannot be used with [controller].
   final List<T> initialChips;
+
+  /// Builds the content of each chip.
   final MyChipWidgetBuilder<T> chipBuilder;
+
+  /// Wraps the content of each chip.
+  ///
+  /// If null, the chip is shown in a rounded accent background with a remove
+  /// button when [removable] is true. Ignored when [useChips] is false.
   final MyChipInputWrapperBuilder<T>? chipWrapperBuilder;
+
+  /// Converts submitted text into a chip, or returns null to reject it.
   final MyChipSubmissionCallback<T> onChipSubmitted;
+
+  /// Called with the current chips whenever they change.
   final ValueChanged<List<T>>? onChipsChanged;
+
+  /// Whether chips are wrapped by [chipWrapperBuilder] or the default wrapper.
+  ///
+  /// When false the built chip content is shown as is. Defaults to true.
   final bool useChips;
+
+  /// Whether the default chip wrapper shows a button that removes the chip.
+  /// Defaults to true.
   final bool removable;
+
+  /// The horizontal space around each chip, in logical pixels. Defaults to 4.
   final double spacing;
+
+  /// Whether accepting an [MyAutoComplete] suggestion adds it as a chip.
+  ///
+  /// The suggestion is converted with [onChipSubmitted]. Defaults to true.
   final bool autoInsertSuggestion;
+
+  /// Converts chips to and from text when copying and pasting.
+  ///
+  /// If null, a [MyDefaultChipClipboardHandler] is used.
   final MyChipClipboardHandler<T>? clipboardHandler;
 
+  /// The group id of the underlying text field, see [MyInput.groupId].
   final Object groupId;
+
+  /// The focus node of the underlying input, see [MyInput.focusNode].
   final FocusNode? focusNode;
+
+  /// The decoration of the underlying input, see [MyInput.decoration].
   final MyDecoration? decoration;
+
+  /// The hint shown when the input is empty, see [MyInput.placeholder].
   final String? placeholder;
+
+  /// The style of the [placeholder], see [MyInput.placeholderStyle].
   final TextStyle? placeholderStyle;
+
+  /// The widget shown before the input, see [MyInput.leading].
   final Widget? leading;
+
+  /// The widget shown after the input, see [MyInput.trailing].
   final Widget? trailing;
+
+  /// The type of keyboard to show, see [MyInput.keyboardType].
   final TextInputType? keyboardType;
+
+  /// The action button of the keyboard.
+  ///
+  /// Defaults to [TextInputAction.done].
   final TextInputAction? textInputAction;
+
+  /// How text is capitalized, see [MyInput.textCapitalization].
   final TextCapitalization textCapitalization;
+
+  /// The text style of the input, see [MyInput.style].
   final TextStyle? style;
+
+  /// How the text is aligned horizontally, see [MyInput.textAlign].
   final TextAlign textAlign;
+
+  /// How the text is aligned vertically, see [MyInput.textAlignVertical].
   final TextAlignVertical? textAlignVertical;
+
+  /// The direction of the text, see [MyInput.textDirection].
   final TextDirection? textDirection;
+
+  /// Whether the text can be edited, see [MyInput.readOnly].
   final bool readOnly;
+
+  /// Whether the input is focused on build, see [MyInput.autofocus].
   final bool autofocus;
+
+  /// Whether to enable autocorrection, see [MyInput.autocorrect].
   final bool? autocorrect;
+
+  /// Whether to show input suggestions, see [MyInput.enableSuggestions].
   final bool enableSuggestions;
+
+  /// The maximum number of lines, see [MyInput.maxLines]. Defaults to 1.
   final int? maxLines;
+
+  /// The minimum number of lines, see [MyInput.minLines].
   final int? minLines;
+
+  /// Whether the input fills its parent's height, see [MyInput.expands].
   final bool expands;
+
+  /// The maximum number of characters, see [MyInput.maxLength].
   final int? maxLength;
+
+  /// How [maxLength] is enforced, see [MyInput.maxLengthEnforcement].
   final MaxLengthEnforcement? maxLengthEnforcement;
+
+  /// Called with the plain text, without chips, whenever it changes.
   final ValueChanged<String>? onChanged;
+
+  /// Called when editing is complete.
+  ///
+  /// If null, the composing region is cleared.
   final VoidCallback? onEditingComplete;
+
+  /// Called with the plain text after the user submits and the text at the
+  /// cursor has been offered to [onChipSubmitted].
   final ValueChanged<String>? onSubmitted;
+
+  /// Formatters applied to the typed text, see [MyInput.inputFormatters].
   final List<TextInputFormatter>? inputFormatters;
+
+  /// Whether the input is enabled, see [MyInput.enabled].
   final bool? enabled;
+
+  /// Whether the input ignores pointer events, see [MyInput.ignorePointers].
   final bool? ignorePointers;
+
+  /// The padding used when scrolling the input into view, see
+  /// [MyInput.scrollPadding].
   final EdgeInsets scrollPadding;
+
+  /// How drag gestures start, see [MyInput.dragStartBehavior].
   final DragStartBehavior dragStartBehavior;
+
+  /// Whether the text can be selected, see
+  /// [MyInput.enableInteractiveSelection].
   final bool? enableInteractiveSelection;
+
+  /// Called when the input is tapped, see [MyInput.onTap].
   final GestureTapCallback? onTap;
+
+  /// Called when a pointer goes down outside the input, see
+  /// [MyInput.onTapOutside].
   final TapRegionCallback? onTapOutside;
+
+  /// Called when a pointer is released outside the input, see
+  /// [MyInput.onTapUpOutside].
   final TapRegionUpCallback? onTapUpOutside;
+
+  /// The controller of the input's scroll position, see
+  /// [MyInput.scrollController].
   final ScrollController? scrollController;
+
+  /// The physics of the input's scrolling, see [MyInput.scrollPhysics].
   final ScrollPhysics? scrollPhysics;
+
+  /// Hints for the autofill service, see [MyInput.autofillHints].
   final Iterable<String> autofillHints;
+
+  /// How the input's content is clipped, see [MyInput.clipBehavior].
   final Clip clipBehavior;
+
+  /// Whether the input can take focus, see [MyInput.canRequestFocus].
   final bool canRequestFocus;
+
+  /// Builds the keyboard toolbar, see [MyInput.keyboardToolbarBuilder].
   final WidgetBuilder? keyboardToolbarBuilder;
 
+  /// Returns whether [codeUnit] stands for a chip in the text of a
+  /// [MyChipEditingController].
   static bool isChipUnicode(int codeUnit) {
     return MyChipEditingController.isChipUnicode(codeUnit);
   }
 
+  /// Returns whether the first code unit of [character] stands for a chip.
   static bool isChipCharacter(String character) {
     return character.isNotEmpty && isChipUnicode(character.codeUnitAt(0));
   }

@@ -5,6 +5,11 @@ import 'adaptive_widget.dart';
 
 /// Renders the nearest matching widget for the active breakpoint.
 class Responsive extends AdaptiveWidget {
+  /// Creates a [Responsive] widget.
+  ///
+  /// Only [compact] is required. Missing larger layouts fall back to the
+  /// nearest
+  /// smaller one.
   const Responsive({
     required this.compact,
     this.medium,
@@ -14,10 +19,19 @@ class Responsive extends AdaptiveWidget {
     super.key,
   });
 
+  /// The widget shown on compact screens and as the fallback for all others.
   final Widget compact;
+
+  /// The widget shown on medium screens.
   final Widget? medium;
+
+  /// The widget shown on expanded screens.
   final Widget? expanded;
+
+  /// The widget shown on large screens.
   final Widget? large;
+
+  /// The widget shown on extra-large screens.
   final Widget? extraLarge;
 
   /// Lazily builds only the selected breakpoint branch.

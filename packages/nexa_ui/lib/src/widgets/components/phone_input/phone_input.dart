@@ -9,23 +9,38 @@ import '../select/select.dart';
 import 'countries/country_data.dart';
 import 'countries/models/models.dart';
 
+/// A phone number made of a [country] and a [nationalNumber].
+///
+/// See [value] for the number in international format.
 class MyPhoneNumber {
+  /// Creates a phone number for [country] with the digits [nationalNumber].
   const MyPhoneNumber({required this.country, required this.nationalNumber});
 
+  /// The country whose dial code prefixes the number, or null if none is
+  /// selected.
   final Country? country;
+
+  /// The digits of the number without the country's dial code.
   final String nationalNumber;
 
+  /// The number with the dial code of [country] in front, for example
+  /// `+14155550123`.
+  ///
+  /// If [country] is null, this is just [nationalNumber].
   String get internationalNumber {
     final country = this.country;
     if (country == null) return nationalNumber;
     return '${country.dialCode}$nationalNumber';
   }
 
+  /// The international number, or null if [country] is null or [nationalNumber]
+  /// is empty.
   String? get value {
     if (country == null || nationalNumber.isEmpty) return null;
     return internationalNumber;
   }
 
+  /// Returns a copy with the given values replaced.
   MyPhoneNumber copyWith({Country? country, String? nationalNumber}) {
     return MyPhoneNumber(
       country: country ?? this.country,
@@ -47,7 +62,22 @@ class MyPhoneNumber {
   int get hashCode => Object.hash(country, nationalNumber);
 }
 
+/// A phone number field with a country selector.
+///
+/// The user picks a country by flag from a searchable list and types the
+/// national number. Only digits are kept, and pasting an international number
+/// that starts with `+` selects the matching country by its dial code and
+/// strips it from the text. [onChanged] receives a [MyPhoneNumber] when the
+/// text changes.
+///
+/// ```dart
+/// MyPhoneInput(
+///   initialCountry: Country.fromCountryCode('GB'),
+///   onChanged: (number) => debugPrint(number?.value),
+/// )
+/// ```
 class MyPhoneInput extends StatefulWidget {
+  /// Creates a [MyPhoneInput].
   const MyPhoneInput({
     super.key,
     this.initialCountry,
@@ -67,20 +97,61 @@ class MyPhoneInput extends StatefulWidget {
     this.keyboardToolbarBuilder,
   });
 
+  /// The country selected at the start.
+  ///
+  /// Used if [initialValue] has no country. If neither is set, or the country
+  /// is not in [countries], the United States is selected.
   final Country? initialCountry;
+
+  /// The initial country and national number.
+  ///
+  /// Ignored for the text when a [controller] is given.
   final MyPhoneNumber? initialValue;
+
+  /// Controls the national number text.
+  ///
+  /// If null, the input creates its own controller.
   final TextEditingController? controller;
+
+  /// The countries that can be selected.
+  ///
+  /// Defaults to [CountryData.all]. Countries without a dial code are skipped.
   final List<Country>? countries;
+
+  /// Whether the input and the country selector can be used. Defaults to true.
   final bool enabled;
+
+  /// Whether the number is read-only. Defaults to false.
+  ///
+  /// The country selector is disabled as well.
   final bool readOnly;
+
+  /// The hint shown in the number field when it is empty.
   final String? placeholder;
+
+  /// The hint shown in the search field of the country list.
   final String? searchPlaceholder;
+
+  /// Called with the current number when the digits or the country change.
   final ValueChanged<MyPhoneNumber?>? onChanged;
+
+  /// The focus node of the number field, or null to let the field create one.
   final FocusNode? focusNode;
+
+  /// The action button of the keyboard.
   final TextInputAction? textInputAction;
+
+  /// Hints for the autofill service.
   final Iterable<String>? autofillHints;
+
+  /// Formatters applied to the typed text, in addition to the digit-only
+  /// filtering.
   final List<TextInputFormatter>? inputFormatters;
+
+  /// The decoration of the input, or null for the default.
   final MyDecoration? decoration;
+
+  /// Builds the keyboard toolbar, see [MyInput.keyboardToolbarBuilder].
   final WidgetBuilder? keyboardToolbarBuilder;
 
   @override

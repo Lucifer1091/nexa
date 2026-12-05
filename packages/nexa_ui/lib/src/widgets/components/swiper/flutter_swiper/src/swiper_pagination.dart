@@ -2,7 +2,9 @@ import 'package:material_ui/material_ui.dart';
 
 import '../flutter_swiper.dart';
 
+/// Shows the active slide number and the total as a fraction, such as `2 / 5`.
 class FractionPaginationBuilder extends SwiperPlugin {
+  /// Creates a [FractionPaginationBuilder].
   const FractionPaginationBuilder({
     this.color,
     this.fontSize = 20.0,
@@ -11,18 +13,23 @@ class FractionPaginationBuilder extends SwiperPlugin {
     this.activeFontSize = 35.0,
   });
 
-  /// Color ,if set null , will be Theme.of(context).scaffoldBackgroundColor
+  /// The color of the total count.
+  ///
+  /// Defaults to [ThemeData.scaffoldBackgroundColor].
   final Color? color;
 
-  /// Color when active,if set null , will be Theme.of(context).primaryColor
+  /// The color of the active slide number.
+  ///
+  /// Defaults to [ThemeData.primaryColor].
   final Color? activeColor;
 
-  /// Font size
+  /// The font size of the total count.
   final double fontSize;
 
-  /// Font size when active
+  /// The font size of the active slide number.
   final double activeFontSize;
 
+  /// The key given to the root widget of the pagination.
   final Key? key;
 
   @override
@@ -69,7 +76,9 @@ class FractionPaginationBuilder extends SwiperPlugin {
   }
 }
 
+/// Shows one small rectangle per slide, with the active one highlighted.
 class RectSwiperPaginationBuilder extends SwiperPlugin {
+  /// Creates a [RectSwiperPaginationBuilder].
   const RectSwiperPaginationBuilder({
     this.activeColor,
     this.color,
@@ -79,21 +88,26 @@ class RectSwiperPaginationBuilder extends SwiperPlugin {
     this.space = 3.0,
   });
 
-  /// Color when current index,if set null , will be Theme.of(context).primaryColor
+  /// The color of the active rectangle.
+  ///
+  /// Defaults to [ThemeData.primaryColor].
   final Color? activeColor;
 
-  /// If set null , will be Theme.of(context).scaffoldBackgroundColor
+  /// The color of the inactive rectangles.
+  ///
+  /// Defaults to [ThemeData.scaffoldBackgroundColor].
   final Color? color;
 
-  /// Size of the rect when activate
+  /// The size of the active rectangle.
   final Size activeSize;
 
-  /// Size of the rect
+  /// The size of inactive rectangles.
   final Size size;
 
-  /// Space between rects
+  /// The margin around each rectangle.
   final double space;
 
+  /// The key given to the root widget of the pagination.
   final Key? key;
 
   @override
@@ -141,7 +155,13 @@ class RectSwiperPaginationBuilder extends SwiperPlugin {
   }
 }
 
+/// Shows one dot per slide, with the active one highlighted.
+///
+/// When a page indicator layout other than [PageIndicatorLayout.NONE] is set
+/// and the swiper uses [SwiperLayout.DEFAULT], a [PageIndicator] is built
+/// instead.
 class DotSwiperPaginationBuilder extends SwiperPlugin {
+  /// Creates a [DotSwiperPaginationBuilder].
   const DotSwiperPaginationBuilder({
     this.activeColor,
     this.color,
@@ -151,21 +171,26 @@ class DotSwiperPaginationBuilder extends SwiperPlugin {
     this.space = 3.0,
   });
 
-  /// Color when current index,if set null , will be Theme.of(context).primaryColor
+  /// The color of the active dot.
+  ///
+  /// Defaults to [ThemeData.primaryColor].
   final Color? activeColor;
 
-  /// If set null , will be Theme.of(context).scaffoldBackgroundColor
+  /// The color of the inactive dots.
+  ///
+  /// Defaults to [ThemeData.scaffoldBackgroundColor].
   final Color? color;
 
-  /// Size of the dot when activate
+  /// The diameter of the active dot.
   final double activeSize;
 
-  /// Size of the dot
+  /// The diameter of inactive dots.
   final double size;
 
-  /// Space between dots
+  /// The margin around each dot.
   final double space;
 
+  /// The key given to the root widget of the pagination.
   final Key? key;
 
   @override
@@ -231,13 +256,18 @@ class DotSwiperPaginationBuilder extends SwiperPlugin {
   }
 }
 
+/// Signature of a function that builds a custom pagination widget for [config].
 typedef SwiperPaginationBuilder = Widget Function(
   BuildContext context,
   SwiperPluginConfig config,
 );
 
+/// A pagination that delegates building to a [builder] function.
 class SwiperCustomPagination extends SwiperPlugin {
+  /// Creates a [SwiperCustomPagination] that builds with [builder].
   SwiperCustomPagination({required this.builder});
+
+  /// The function that builds the pagination widget.
   final SwiperPaginationBuilder builder;
 
   @override
@@ -246,7 +276,11 @@ class SwiperCustomPagination extends SwiperPlugin {
   }
 }
 
+/// Positions a pagination widget over, or outside of, a swiper.
+///
+/// Use [dots], [fraction] or [rect] for the built-in styles.
 class SwiperPagination extends SwiperPlugin {
+  /// Creates a [SwiperPagination].
   const SwiperPagination({
     this.alignment,
     this.key,
@@ -254,24 +288,28 @@ class SwiperPagination extends SwiperPlugin {
     this.builder = SwiperPagination.dots,
   });
 
-  /// dot style pagination
+  /// A pagination that shows one dot per slide.
   static const SwiperPlugin dots = DotSwiperPaginationBuilder();
 
-  /// fraction style pagination
+  /// A pagination that shows the position as a fraction.
   static const SwiperPlugin fraction = FractionPaginationBuilder();
 
+  /// A pagination that shows one small rectangle per slide.
   static const SwiperPlugin rect = RectSwiperPaginationBuilder();
 
-  /// Alignment.bottomCenter by default when scrollDirection== Axis.horizontal
-  /// Alignment.centerRight by default when scrollDirection== Axis.vertical
+  /// The alignment of the pagination.
+  ///
+  /// Defaults to [Alignment.bottomCenter] when scrolling horizontally and
+  /// [Alignment.centerRight] when scrolling vertically.
   final Alignment? alignment;
 
-  /// Distance between pagination and the container
+  /// The distance between the pagination and the edge of the swiper.
   final EdgeInsetsGeometry margin;
 
-  /// Build the widet
+  /// The plugin that builds the pagination widget.
   final SwiperPlugin builder;
 
+  /// The key given to the alignment widget that positions the pagination.
   final Key? key;
 
   @override

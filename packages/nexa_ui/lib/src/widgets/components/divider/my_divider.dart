@@ -8,11 +8,43 @@ import '../text/my_text.dart';
 part 'dashed_line.dart';
 part 'wavy_divider.dart';
 
-enum MyTextAlignment { left, center, right }
+/// Where the text or widget of a [MyDivider] sits along the line.
+enum MyTextAlignment {
+  /// The content sits at the start of the line (the top when vertical).
+  left,
 
-enum MyDividerType { solid, dotted, dashed, wavy }
+  /// The content sits in the middle of the line.
+  center,
 
+  /// The content sits at the end of the line (the bottom when vertical).
+  right,
+}
+
+/// The line style of a [MyDivider].
+enum MyDividerType {
+  /// A continuous line.
+  solid,
+
+  /// A line of short dots, 2 pixels long with 2 pixels between them.
+  dotted,
+
+  /// A line of dashes, 8 pixels long with 3 pixels between them by default.
+  dashed,
+
+  /// A wavy line.
+  wavy,
+}
+
+/// A horizontal or vertical divider line, optionally with text or a widget.
+///
+/// When [text] or [widget] is given it is shown on the line, positioned by
+/// [alignment]. The line style is chosen with [type].
+///
+/// ```dart
+/// const MyDivider(text: 'OR', type: MyDividerType.dashed)
+/// ```
 class MyDivider extends StatelessWidget {
+  /// Creates a [MyDivider].
   const MyDivider({
     super.key,
     this.thickness,
@@ -34,39 +66,59 @@ class MyDivider extends StatelessWidget {
     this.waveHeight,
   });
 
+  /// The color of the line, defaults to the theme border color.
   final Color? color;
 
+  /// Where the [text] or [widget] sits along the line, defaults to centered.
   final MyTextAlignment alignment;
 
+  /// The style of the line, defaults to [MyDividerType.solid].
   final MyDividerType type;
 
+  /// The space around the divider.
   final EdgeInsetsGeometry? margin;
 
   /// Gap between the divider and the middle surrounding content.
   final EdgeInsetsGeometry? gap;
 
+  /// The thickness of the line, defaults to 0.75.
   final double? thickness;
 
+  /// The length of a horizontal dotted, dashed or wavy line.
+  ///
+  /// Ignored by solid lines.
   final double? width;
 
+  /// The length of a vertical line.
+  ///
+  /// A horizontal dotted or dashed line uses it as its height.
   final double? height;
 
+  /// The text shown on the line, ignored when [widget] is set.
   final String? text;
 
+  /// The style of [text], defaults to the small body style in the muted color.
   final TextStyle? textStyle;
 
+  /// A widget shown on the line instead of [text].
   final Widget? widget;
 
+  /// Whether the line is hidden so only the [text] or [widget] is shown.
   final bool hideLine;
 
+  /// The direction of the line, defaults to [Axis.horizontal].
   final Axis direction;
 
+  /// The length of each dash of a dashed line, defaults to 8.
   final double? dashLength;
 
+  /// The space between dashes of a dashed line, defaults to 3.
   final double? dashSpace;
 
+  /// The length of one wave of a wavy line, defaults to 20.
   final double? waveLength;
 
+  /// The height of a wavy line, defaults to 6.
   final double? waveHeight;
 
   @override

@@ -6,8 +6,10 @@ import 'package:nexa_theme/nexa_theme.dart';
 
 import '../models/toast_style.dart';
 
+/// A container that lays out the leading, title and trailing widgets of a
+/// toast with the background, border and shadow of a [ToastStyle].
 class ToastContainerWidget extends StatelessWidget {
-  /// A container to display a toast message
+  /// Creates a [ToastContainerWidget].
   const ToastContainerWidget({
     required this.leading,
     required this.title,
@@ -41,7 +43,7 @@ class ToastContainerWidget extends StatelessWidget {
     /// Adding transparency in background color for glassy effect
     if (toastStyle.glassBlur != null) {
       backgroundColor = backgroundColor.withAlpha(
-        ((toastStyle.backgroundColorOpacity ?? .8) * .255).toInt(),
+        ((toastStyle.backgroundColorOpacity ?? .8) * 255).round(),
       );
     }
 

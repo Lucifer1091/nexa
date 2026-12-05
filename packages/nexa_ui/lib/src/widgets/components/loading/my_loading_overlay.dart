@@ -14,8 +14,18 @@ class MyLoadingController {
   OverlayEntry? _entry;
   bool _disposed = false;
 
+  /// Whether the overlay is currently shown.
   bool get isShowing => _entry?.mounted ?? false;
 
+  /// Shows a full-screen loading overlay above the root [Overlay].
+  ///
+  /// Does nothing if an overlay is already showing or the controller is
+  /// disposed. If [child] is null, a [MyLoader] is built from [size], [icon],
+  /// [text], [refreshWidget], [textColor] and [axis]; [text] defaults to the
+  /// localized "loading" text. The background is dimmed with [opacityColor] at
+  /// [opacity] and slightly blurred when [blurBackground] is true.
+  ///
+  /// Throws a [FlutterError] if there is no [Overlay] above [context].
   void show(
     BuildContext context, {
     Widget? child,
@@ -77,6 +87,7 @@ class MyLoadingController {
     overlay.insert(_entry!);
   }
 
+  /// Removes the overlay if it is showing.
   void dismiss() {
     final entry = _entry;
     _entry = null;
@@ -88,6 +99,11 @@ class MyLoadingController {
       ..dispose();
   }
 
+  /// Shows the overlay while [future] runs and returns its result.
+  ///
+  /// The overlay is dismissed when [future] completes, also when it throws. If
+  /// [enabled] is false, no overlay is shown. The remaining parameters are the
+  /// same as for [show].
   Future<T?> run<T>(
     BuildContext context, {
     required Future<T> Function() future,
@@ -126,6 +142,9 @@ class MyLoadingController {
     }
   }
 
+  /// Dismisses the overlay and disposes the controller.
+  ///
+  /// After this, [show] does nothing.
   void dispose() {
     if (_disposed) return;
     dismiss();
@@ -139,6 +158,7 @@ abstract final class MyLoadingOverlay {
     return MyOverlayScope.of(context).loading;
   }
 
+  /// Shows the loading overlay of the app, see [MyLoadingController.show].
   static void show(
     BuildContext context, {
     Widget? child,
@@ -167,10 +187,14 @@ abstract final class MyLoadingOverlay {
     );
   }
 
+  /// Dismisses the loading overlay of the app, see
+  /// [MyLoadingController.dismiss].
   static void dismiss(BuildContext context) {
     _controller(context).dismiss();
   }
 
+  /// Shows the loading overlay while [future] runs and returns its result, see
+  /// [MyLoadingController.run].
   static Future<T?> async<T>(
     BuildContext context, {
     required Future<T> Function() future,

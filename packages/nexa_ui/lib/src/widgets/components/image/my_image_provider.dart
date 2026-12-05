@@ -17,7 +17,7 @@ const String _base64UriPrefix = 'data:image/';
 
 /// A widget to display all image types for all platforms.
 ///
-/// It does supports `JPEG`, `PNG`, `GIF`, `Animated GIF`, `WebP`, `Animated WebP`, `BMP`, and `WBMP` from [Image](https://api.flutter.dev/flutter/widgets/Image-class.html)
+/// It supports `JPEG`, `PNG`, `GIF`, `Animated GIF`, `WebP`, `Animated WebP`, `BMP`, and `WBMP` from [Image](https://api.flutter.dev/flutter/widgets/Image-class.html)
 ///
 /// For `SVG`, it uses [flutter_svg](https://pub.dev/packages/flutter_svg)
 ///
@@ -37,11 +37,10 @@ const String _base64UriPrefix = 'data:image/';
 ///
 /// `Icon provider`: `MyImageProvider(Icons.add)`
 ///
-/// `Memory provider`: `MyImageProvider('base64://base64string')`
+/// `Memory provider`: `MyImageProvider('data:image/png;base64,<data>')` or
+/// `MyImageProvider(bytes)` with a `Uint8List`
 class MyImageProvider extends StatelessWidget {
-  ///
-  /// Create image widet base on uri
-  ///
+  /// Creates an image widget that picks the right loader for [source].
   const MyImageProvider(
     this.source, {
     super.key,
@@ -134,8 +133,11 @@ class MyImageProvider extends StatelessWidget {
   /// An optional `ui.ColorFilter` property that sets the color filter of the image.
   final ui.ColorFilter? colorFilter;
 
-  /// Image source, it can be http url, assets file path (assets path must start with `assets`),
-  /// local file or icon data
+  /// The image to show.
+  ///
+  /// It can be an http url, an asset path (starting with [assetPrefix]), a
+  /// local file path, a `File`, a `MyPickedFile`, a `Uint8List`, a base64
+  /// data URI or an [IconData].
   final Object? source;
 
   /// A boolean property that determines whether the image should be anti-aliased.
@@ -166,6 +168,7 @@ class MyImageProvider extends StatelessWidget {
   /// The prefix used for asset images.
   final String assetPrefix;
 
+  /// An animation that controls the opacity of the image.
   final Animation<double>? opacity;
 
   /// HTTP headers for network image authentication
@@ -177,19 +180,19 @@ class MyImageProvider extends StatelessWidget {
   /// Whether zoom functionality is enabled for the image.
   final bool enableZoom;
 
-  /// Scale when not hovered (default 1.0).
+  /// The smallest zoom factor when [enableZoom] is set, default 1.
   final double minZoom;
 
-  /// Scale to use when hovered (default 4).
+  /// The largest zoom factor when [enableZoom] is set, default 4.
   final double maxZoom;
 
   /// Whether scale animation is enabled for the image on hover.
   final bool enableScaleAnimation;
 
-  /// Scale when not hovered (default 1.0).
+  /// The scale of the image when not hovered, default 1.0.
   final double normalScale;
 
-  /// Scale to use when hovered (default 1.05).
+  /// The scale of the image while hovered, default 1.05.
   final double hoverScale;
 
   /// Checks if the image is a network image.
@@ -584,8 +587,12 @@ class MyImageProvider extends StatelessWidget {
   }
 }
 
+/// Helpers to turn image bytes into a base64 data URI.
 extension $Uint8List on Uint8List {
-  /// Convert bytes array into base64 image
+  /// This byte array as a base64 `data:` URI.
+  ///
+  /// The MIME type is detected from the bytes and is `image/unknown` when
+  /// the format is not recognized.
   String get base64Image {
     final base64String = base64Encode(this);
     final format = _detectFormat(this);
@@ -593,8 +600,11 @@ extension $Uint8List on Uint8List {
   }
 }
 
+/// Helpers to read a base64 image string.
 extension $String on String {
-  /// Convert base64 image into bytes array
+  /// The bytes of this base64 string.
+  ///
+  /// A `data:...,` prefix is ignored if present.
   Uint8List get base64Bytes {
     String normalizedString = this;
     if (normalizedString.contains(',')) {

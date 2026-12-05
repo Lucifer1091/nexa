@@ -1,0 +1,4 @@
+interface:
+  display_name: "nexa for Flutter"
+  short_description: "Use the nexa Flutter packages correctly"
+  default_prompt: "Use $nexa-flutter to find and apply the correct nexa API for this Flutter task."

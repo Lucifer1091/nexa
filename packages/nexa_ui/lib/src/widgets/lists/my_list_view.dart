@@ -3,6 +3,7 @@ import 'package:flutter/rendering.dart'
     show ItemExtentBuilder, ScrollCacheExtent;
 import 'package:material_ui/material_ui.dart';
 
+/// Builds the widget for the item at [index].
 typedef MyListViewBuilder<T> = Widget Function(int index, T item);
 
 /// A type-safe ListView that allows for easy customization with headers,
@@ -38,6 +39,10 @@ typedef MyListViewBuilder<T> = Widget Function(int index, T item);
 /// )
 /// ```
 class MyListView<T> extends StatelessWidget {
+  /// Creates a [MyListView] showing [items] built with [itemBuilder].
+  ///
+  /// The remaining parameters mirror [ListView.builder]. Only one of
+  /// `itemExtent`, `prototypeItem` and `itemExtentBuilder` can be given.
   const MyListView({
     required this._items,
     required this._itemBuilder,

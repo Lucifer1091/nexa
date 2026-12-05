@@ -43,7 +43,7 @@ class _LineWobbleIndicatorState extends State<_LineWobbleIndicator>
         widget.width ?? 80,
         widget.height ?? widget.options.size!.value / 6.4,
       ),
-      painter: LineWobblePainter(
+      painter: _LineWobblePainter(
         _animation,
         widget.options.backgroundColor ?? context.colorScheme.secondary,
         widget.options.color ?? context.colorScheme.primary,
@@ -52,8 +52,8 @@ class _LineWobbleIndicatorState extends State<_LineWobbleIndicator>
   }
 }
 
-class LineWobblePainter extends CustomPainter {
-  LineWobblePainter(this.animation, this.background, this.color)
+class _LineWobblePainter extends CustomPainter {
+  _LineWobblePainter(this.animation, this.background, this.color)
     : super(repaint: animation);
 
   final Color background, color;
@@ -90,7 +90,7 @@ class LineWobblePainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(LineWobblePainter oldDelegate) {
+  bool shouldRepaint(_LineWobblePainter oldDelegate) {
     return oldDelegate.animation != animation ||
         oldDelegate.background != background ||
         oldDelegate.color != color;

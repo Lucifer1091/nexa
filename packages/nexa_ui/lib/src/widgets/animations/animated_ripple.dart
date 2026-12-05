@@ -7,6 +7,9 @@ import 'package:nexa_theme/nexa_theme.dart';
 
 /// Paints expanding ripple waves behind a centered child widget.
 class RippleWave extends StatefulWidget {
+  /// Creates a [RippleWave].
+  ///
+  /// [waveCount] must be greater than zero.
   const RippleWave({
     required this.child,
     super.key,
@@ -45,11 +48,11 @@ class RippleWave extends StatefulWidget {
   final int waveCount;
 
   @override
-  RippleWaveState createState() => RippleWaveState();
+  State<RippleWave> createState() => _RippleWaveState();
 }
 
 /// State for [RippleWave].
-class RippleWaveState extends State<RippleWave>
+class _RippleWaveState extends State<RippleWave>
     with SingleTickerProviderStateMixin {
   static final Tween<double> _defaultChildTween = Tween<double>(
     begin: 0.9,

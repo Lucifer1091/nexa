@@ -5,7 +5,14 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:nexa_theme/nexa_theme.dart';
 
+/// Draws a static border with a colored beam that travels around it.
+///
+/// The beam covers a quarter of the border and fades in from [colorTo] to
+/// [colorFrom] at its head. The animation repeats forever.
 class MyBorderBeam extends StatefulWidget {
+  /// Creates a [MyBorderBeam].
+  ///
+  /// [borderWidth] must not be negative.
   const MyBorderBeam({
     required this.child,
     super.key,
@@ -18,13 +25,32 @@ class MyBorderBeam extends StatefulWidget {
     this.padding = EdgeInsets.zero,
   }) : assert(borderWidth >= 0, 'borderWidth must be non-negative');
 
+  /// The widget surrounded by the border.
   final Widget child;
+
+  /// The duration of one full lap of the beam.
   final Duration duration;
+
+  /// The stroke width of the border and the beam.
+  ///
+  /// Nothing is painted when this is zero.
   final double borderWidth;
+
+  /// The color at the head of the beam.
   final Color colorFrom;
+
+  /// The color at the tail of the beam, which fades in from transparent.
   final Color colorTo;
+
+  /// The color of the static border below the beam.
+  ///
+  /// Defaults to the theme border color.
   final Color? staticBorderColor;
+
+  /// The corner radius of the border.
   final BorderRadius borderRadius;
+
+  /// The padding between the border and [child].
   final EdgeInsetsGeometry padding;
 
   @override

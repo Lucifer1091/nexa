@@ -2,6 +2,7 @@
 
 import 'package:logger/logger.dart';
 
+/// Shared console logger used across the nexa packages.
 final logger = _Logger();
 
 class _Logger {

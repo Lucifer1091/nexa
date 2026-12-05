@@ -2,8 +2,14 @@ import 'package:material_ui/material_ui.dart';
 
 import '../enums/toast_position.dart';
 
-/// The setting for the sliding animation
+/// The settings of the sliding animation and the behavior of a toast.
+///
+/// Pass it to `MyToast.show` or configure it for the whole app with
+/// `MyToast.init`.
 class SlidingToastSetting {
+  /// Creates a [SlidingToastSetting].
+  ///
+  /// The [animationDuration] and [displayDuration] must not be zero.
   const SlidingToastSetting({
     this.maxWidth,
     this.maxHeight,
@@ -29,73 +35,90 @@ class SlidingToastSetting {
          'displayDuration must be greater than zero.',
        );
 
-  /// The maximum width of the toast
-  /// Default is [80% of the screen width]
+  /// The maximum width of the toast in logical pixels.
+  ///
+  /// Defaults to 320 when null.
   final double? maxWidth;
 
-  /// The maximum height of the toast
-  /// Default is [40% of the screen height]
+  /// The maximum height of the toast in logical pixels.
+  ///
+  /// Currently the toast height is limited to 40% of the screen height and this
+  /// value is not applied.
   final double? maxHeight;
 
-  /// The sliding behavior of the animation.
-  /// Default is [Curves.easeOutCubic]
+  /// The curve of the sliding animation.
+  ///
+  /// Defaults to [Curves.easeOutCubic].
   final Curve curve;
 
-  /// How long the toast will slide.
-  /// Default is [Duration(milliseconds: 500)]
+  /// How long the sliding animation takes.
+  ///
+  /// Defaults to 500 milliseconds.
   final Duration animationDuration;
 
-  /// How long the toast will be displayed
-  /// after the completion of the animation.
-  /// Default is [Duration(seconds: 1)]
+  /// How long the toast is displayed after the sliding animation has finished.
+  ///
+  /// Defaults to 3 seconds.
   final Duration displayDuration;
 
-  /// Whether to show the reverse animation or not to dismiss the toast.
-  /// Default is true
+  /// Whether the toast slides back out when it is dismissed after its display
+  /// duration.
+  ///
+  /// Defaults to true.
   final bool showReverseAnimation;
 
-  /// The height of the progress bar.
-  /// Default is [3]
-  /// ProgressBar height constraint is (max: 8, min:2)
+  /// The height of the progress bar in logical pixels.
+  ///
+  /// The value is clamped between 2 and 8. Defaults to 3.
   final double progressBarHeight;
 
-  /// Whether to show the progress bar or not.
-  /// Default is true
+  /// Whether a progress bar shows the time that is left until the toast is
+  /// dismissed.
+  ///
+  /// Defaults to true.
   final bool showProgressBar;
 
-  /// Disable Multiple tap on the toast
-  /// Default value is false
+  /// Whether the tap callback is called only for the first tap on the toast.
+  ///
+  /// Defaults to false.
   final bool disableMultiTapping;
 
-  /// Pause the dismissal timer when the pointer hovers over the toast.
-  /// Default is true
+  /// Whether the dismissal timer is paused while the pointer hovers over the
+  /// toast.
+  ///
+  /// Defaults to false.
   final bool pauseOnHover;
 
   /// Whether the toast can be dismissed with a swipe gesture.
-  /// Default is true
+  ///
+  /// Defaults to true.
   final bool dismissible;
 
-  /// Expand the whole toast stack while hovering this toast.
-  /// Default is false
+  /// Whether the whole toast stack expands while the pointer hovers over this
+  /// toast.
+  ///
+  /// Defaults to false.
   final bool expandOnHover;
 
-  /// The position of the toast in the screen where it will slide from.
-  /// Default is [ToastPosition.bottom]
+  /// The edge the toast slides in from.
+  ///
+  /// Defaults to [ToastPosition.bottom].
   final ToastPosition toastStartPosition;
 
-  /// The toast alignment in the screen where it will stop.
-  /// If the [ToastPosition] is top,
-  /// then the [Alignment] should be top center/left/right.
-  /// So that it will slide from top to the top center/left/right.
-  /// Otherwise, the slide will not look good.
-  /// Default is [Alignment.bottomCenter]
+  /// The alignment on the screen where the toast comes to rest.
+  ///
+  /// It should match [toastStartPosition], for example a top center
+  /// alignment for a toast that slides in from the top. Defaults to
+  /// [Alignment.bottomCenter].
   final Alignment toastAlignment;
 
   /// The padding around the toast.
-  /// Provide this according to the toast start position and alignment.
-  /// Default is [EdgeInsets.all(10)]
+  ///
+  /// Choose it to match [toastStartPosition] and [toastAlignment]. Defaults to
+  /// 10 pixels on all sides.
   final EdgeInsets padding;
 
+  /// Returns a copy of this setting with the given fields replaced.
   SlidingToastSetting copyWith({
     double? maxWidth,
     double? maxHeight,

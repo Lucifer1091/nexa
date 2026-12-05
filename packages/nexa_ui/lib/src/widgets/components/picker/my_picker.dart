@@ -7,9 +7,20 @@ import 'package:nexa_theme/nexa_theme.dart';
 import './my_multi_picker.dart';
 import './my_picker_item.dart';
 
+/// Helpers that show picker sheets.
 class MyPicker {
   MyPicker._();
 
+  /// Shows a bottom sheet with one scrolling column per list in [data].
+  ///
+  /// [onConfirm] is called with the selected index of every column when the
+  /// confirm button is pressed; the sheet is not closed automatically, so close
+  /// it from the callback if needed. [onCancel] receives the selected indexes
+  /// as well; if it is null, the cancel button just closes the sheet.
+  /// [initialIndexes] sets the initially selected row of each column and
+  /// defaults to the first. The result is the value the sheet is popped with.
+  ///
+  /// The [duration] parameter is currently unused.
   static Future<T?> showMultiPicker<T>(
     BuildContext context, {
     required MultiPickerCallback? onConfirm,
@@ -56,6 +67,17 @@ class MyPicker {
     );
   }
 
+  /// Shows a bottom sheet with columns whose options depend on the selection to
+  /// their left.
+  ///
+  /// [data] is a tree: the keys of the map are the options of the first column,
+  /// and each value is either a map (whose keys are the options of the next
+  /// column) or a list of options for the last column. [columnNum] is the
+  /// number of columns and [initialData] the initially selected value of each
+  /// column. [onConfirm] and [onCancel] receive the selected values, one per
+  /// column. The sheet is not closed automatically on confirm.
+  ///
+  /// The [duration] parameter is currently unused.
   static Future<void> showMultiLinkedPicker(
     BuildContext context, {
     required MultiPickerCallback? onConfirm,

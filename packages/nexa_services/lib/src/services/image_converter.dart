@@ -10,9 +10,14 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:nexa_core/nexa_core.dart';
 
+/// Conversions between images, bytes and Base64 strings.
 class ImageConverter {
   ImageConverter._();
 
+  /// Returns [object] encoded as a Base64 string.
+  ///
+  /// [object] can be a [MyPickedFile], a [File], a [Uint8List] or a
+  /// `List<int>`. Any other type yields an empty string.
   static Future<String> toBase64String(Object object) async {
     switch (object) {
       case final MyPickedFile file:
@@ -28,10 +33,16 @@ class ImageConverter {
     }
   }
 
+  /// Returns the bytes decoded from [base64String].
   static Uint8List fromBase64String(String base64String) {
     return base64Decode(base64String);
   }
 
+  /// Renders the SVG asset [assetName] to PNG bytes.
+  ///
+  /// The image is [size] logical pixels large, scaled by the device pixel ratio
+  /// of the view of [context] (or the first platform view when it is null).
+  /// [colorMapper] can recolor the SVG. Throws if no Flutter view can be found.
   static Future<Uint8List> getFromSvgAsset(
     String assetName, {
     Size size = const Size(48, 48),
@@ -141,6 +152,7 @@ class ImageConverter {
     return null;
   }
 
+  /// Whether the app runs on iOS or macOS, always `false` on the web.
   static bool get isCupertino {
     if (kIsWeb) return false;
     return Platform.isIOS || Platform.isMacOS;

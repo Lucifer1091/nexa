@@ -25,6 +25,7 @@ import 'package:material_ui/material_ui.dart';
 /// );
 /// ```
 class ListenablesBuilder extends StatefulWidget {
+  /// Creates a [ListenablesBuilder].
   const ListenablesBuilder({
     required this.listenables,
     required this.builder,

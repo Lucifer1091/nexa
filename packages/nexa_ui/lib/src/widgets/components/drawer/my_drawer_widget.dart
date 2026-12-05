@@ -6,11 +6,15 @@ import '../cell/my_cell.dart';
 import '../cell/my_cell_group.dart';
 import '../cell/my_cell_style.dart';
 
+/// Signature of the callback invoked when a [MyDrawerItem] is tapped.
+///
+/// Receives the zero-based index of the tapped item and the item itself.
 typedef OnTapMyDrawerItem = void Function(int index, MyDrawerItem item);
 
 /// Drawer content component
 /// Can be used for drawer properties in Scaffold
 class MyDrawerWidget extends StatelessWidget {
+  /// Creates a [MyDrawerWidget].
   const MyDrawerWidget({
     super.key,
     this.footer,
@@ -27,27 +31,37 @@ class MyDrawerWidget extends StatelessWidget {
     this.showLastBorder = true,
   });
 
+  /// A widget shown below the item list, with 16 pixels of padding.
   final Widget? footer;
 
+  /// The entries shown in the drawer.
   final List<MyDrawerItem>? items;
 
   /// Custom content, with higher priority than [items]/[footer]/[title]
   final Widget? content;
 
+  /// The title shown above the items.
   final String? title;
 
+  /// A widget shown as the title, in addition to [title].
   final Widget? titleWidget;
 
+  /// Called with the index and the item when an item is tapped.
   final OnTapMyDrawerItem? onItemTap;
 
+  /// The width of the drawer, defaults to 280.
   final double? width;
 
+  /// The style of the item list, defaults to the theme cell style.
   final MyCellStyle? style;
 
+  /// Whether items react to pointer hover, defaults to `true`.
   final bool hover;
 
+  /// The background color, defaults to the theme background color.
   final Color? backgroundColor;
 
+  /// Whether items are separated by borders.
   final bool? bordered;
 
   /// Whether to display the last line separator
@@ -109,12 +123,17 @@ class MyDrawerWidget extends StatelessWidget {
   }
 }
 
+/// An entry of a [MyDrawerWidget] or [MyDrawer].
 class MyDrawerItem {
+  /// Creates a [MyDrawerItem].
   MyDrawerItem({this.title, this.icon, this.content});
 
+  /// The text of the item.
   final String? title;
 
+  /// A widget shown at the start of the item, such as an icon.
   final Widget? icon;
 
+  /// A widget shown as the item's title instead of [title].
   final Widget? content;
 }

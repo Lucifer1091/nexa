@@ -1,8 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 
-/// A style for the toast container.
+/// The look of the container of a toast.
 @immutable
 class ToastStyle {
+  /// Creates a [ToastStyle].
   const ToastStyle({
     this.padding,
     this.titleLeadingGap = 5,
@@ -27,61 +28,76 @@ class ToastStyle {
     this.widgetCrossAxisAlignment = CrossAxisAlignment.center,
   });
 
-  /// Padding inside the toast
+  /// The padding inside the toast.
+  ///
+  /// Defaults to 15 pixels on all sides when null.
   final EdgeInsets? padding;
 
-  /// Space between title and leading
-  /// Applicable only if both available
+  /// The space between the leading widget and the title.
+  ///
+  /// Only applied when there is a leading widget. Defaults to 5.
   final double titleLeadingGap;
 
-  /// Space between title and trailing
-  /// Applicable only if both available
+  /// The space between the title and the trailing widget.
+  ///
+  /// Only applied when there is a trailing widget. Defaults to 5.
   final double titleTrailingGap;
 
   /// The background color of the toast.
+  ///
+  /// Defaults to the theme popover color.
   final Color? backgroundColor;
 
-  /// The gradient color of the toast.
+  /// The gradient of the toast, painted over [backgroundColor].
   final Gradient? gradient;
 
-  /// The background image to be paint above [backgroundColor] or [gradient].
+  /// The background image, painted above [backgroundColor] and [gradient].
   final DecorationImage? image;
 
-  /// The amount of blur for glassier effect.
-  /// A [backgroundColorOpacity] of 80% is given
-  /// only if not given explicitly.
+  /// The amount of blur behind the toast for a glass effect.
+  ///
+  /// When set, the background color is made translucent using
+  /// [backgroundColorOpacity].
   final double? glassBlur;
 
-  /// The opacity used for background color.
-  /// Default [backgroundColorOpacity] is 80%.
+  /// The opacity used for the background color when [glassBlur] is set.
+  ///
+  /// Defaults to 0.8.
   final double? backgroundColorOpacity;
 
-  /// The shadow of the toast.
-  /// Default is a shadow with 5 blur radius,
-  /// 3 spread radius, and 2 offset.
+  /// The shadows drawn behind the toast.
+  ///
+  /// Defaults to a soft shadow with 5 blur radius, 3 spread radius and a 2
+  /// pixel offset.
   final List<BoxShadow>? boxShadow;
 
   /// The border radius of the toast.
-  /// Default is [BorderRadius.circular(8)]
+  ///
+  /// Defaults to a radius of 8.
   final BorderRadius borderRadius;
 
   /// The border of the toast.
-  /// Default is null
+  ///
+  /// Defaults to none.
   final Border? border;
 
   /// The color of the progress bar.
-  /// Default is [Theme.of(context).primaryColor]
+  ///
+  /// Defaults to the theme primary color.
   final Color? progressBarColor;
 
-  /// The width of the title widget expanding to the available width.
-  /// Default is true
-  /// * If progress bar is enabled, then title will be always expanded
+  /// Whether the title takes all the available width.
+  ///
+  /// Defaults to true. The title always expands when the progress bar is shown.
   final bool expandedTitle;
 
-  /// The cross axis alignment of the leading, title, and trailing
-  /// which are aligned in a row.
+  /// The cross axis alignment of the leading, title and trailing widgets,
+  /// which are laid out in a row.
+  ///
+  /// Defaults to [CrossAxisAlignment.center].
   final CrossAxisAlignment widgetCrossAxisAlignment;
 
+  /// Returns a copy of this style with the given fields replaced.
   ToastStyle copyWith({
     EdgeInsets? padding,
     double? titleLeadingGap,

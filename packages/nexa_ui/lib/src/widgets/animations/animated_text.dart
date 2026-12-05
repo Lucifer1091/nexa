@@ -8,6 +8,10 @@ import 'package:material_ui/material_ui.dart';
 ///
 /// ![Typewriter example](https://raw.githubusercontent.com/aagarwal1012/Animated-Text-Kit/master/display/typewriter.gif)
 class AnimatedTypewriter extends AnimatedText {
+  /// Creates an [AnimatedTypewriter] that types out [text].
+  ///
+  /// The total duration is [speed] times the number of characters plus a few
+  /// extra steps in which the cursor keeps blinking.
   AnimatedTypewriter(
     String text, {
     super.textAlign,
@@ -21,6 +25,8 @@ class AnimatedTypewriter extends AnimatedText {
        );
 
   // The text length is padded to cause extra cursor blinking after typing.
+  /// The number of extra steps appended to the animation so that the cursor
+  /// blinks after the text has been typed.
   static const extraLengthForBlinks = 8;
 
   /// The [Duration] of the delay between the apparition of each characters
@@ -107,6 +113,9 @@ class AnimatedTypewriter extends AnimatedText {
 /// Animated text that scrambles unrevealed characters and gradually resolves
 /// them into the final message.
 class AnimatedTextReveal extends AnimatedText {
+  /// Creates an [AnimatedTextReveal] that resolves [text] over [duration].
+  ///
+  /// [characters] must not be empty.
   AnimatedTextReveal(
     String text, {
     super.textAlign,
@@ -182,6 +191,7 @@ class AnimatedTextReveal extends AnimatedText {
 
 /// Abstract base class for text animations.
 abstract class AnimatedText {
+  /// Creates an [AnimatedText] showing [text] for the given [duration].
   AnimatedText({
     required this.text,
     required this.duration,
@@ -234,6 +244,10 @@ abstract class AnimatedText {
 
 /// Base class for Animated Text widgets.
 class AnimatedTextKit extends StatefulWidget {
+  /// Creates an [AnimatedTextKit] that plays [texts] one after the other.
+  ///
+  /// [texts] must not be empty. [onFinished] must be null when [repeatForever]
+  /// is true.
   const AnimatedTextKit({
     required this.texts,
     super.key,
@@ -293,7 +307,7 @@ class AnimatedTextKit extends StatefulWidget {
   /// Will be called at the end of n-1 animation, before the pause parameter
   final void Function(int, bool)? onNextBeforePause;
 
-  /// Set if the animation should not repeat by changing the value of it to false.
+  /// Whether the animation repeats after the last text.
   ///
   /// By default it is set to true.
   final bool isRepeatingAnimation;
@@ -301,7 +315,7 @@ class AnimatedTextKit extends StatefulWidget {
   /// Sets if the animation should repeat forever. [isRepeatingAnimation] also
   /// needs to be set to true if you want to repeat forever.
   ///
-  /// By default it is set to false, if set to true, [totalRepeatCount] is ignored.
+  /// By default it is set to false. If true, [totalRepeatCount] is ignored.
   final bool repeatForever;
 
   /// Sets the number of times animation should repeat
@@ -309,7 +323,6 @@ class AnimatedTextKit extends StatefulWidget {
   /// By default it is set to 3
   final int totalRepeatCount;
 
-  /// Creates the mutable state for this widget. See [StatefulWidget.createState].
   @override
   State<AnimatedTextKit> createState() => _AnimatedTextKitState();
 }

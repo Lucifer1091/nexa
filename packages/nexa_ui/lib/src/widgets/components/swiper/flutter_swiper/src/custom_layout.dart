@@ -285,19 +285,35 @@ Offset _getOffsetValue(List<Offset> values, double animationValue, int index) {
   return Offset(dx, dy);
 }
 
+/// Builds a transform around a swiper item from a list of keyframe [values].
+///
+/// The item at position `i` interpolates between neighbouring entries of
+/// [values] as the swipe animation progresses.
 abstract class TransformBuilder<T> {
+  /// Creates a [TransformBuilder] that interpolates through [values].
   TransformBuilder({required this.values});
+
+  /// The keyframe values, one per item position in the layout.
   List<T> values;
 
+  /// Wraps [widget] in a transform for item position [i].
+  ///
+  /// [animationValue] is the swipe progress in the range 0 to 1, where 0.5 is
+  /// the resting state.
   Widget build(int i, double animationValue, Widget widget);
 }
 
+/// A [TransformBuilder] that scales items.
 class ScaleTransformBuilder extends TransformBuilder<double> {
+  /// Creates a [ScaleTransformBuilder] with scale [values].
   ScaleTransformBuilder({
     required super.values,
     this.alignment = Alignment.center,
   });
 
+  /// The alignment of the scale.
+  ///
+  /// Currently not applied by [build].
   final Alignment alignment;
 
   @override
@@ -307,7 +323,9 @@ class ScaleTransformBuilder extends TransformBuilder<double> {
   }
 }
 
+/// A [TransformBuilder] that changes the opacity of items.
 class OpacityTransformBuilder extends TransformBuilder<double> {
+  /// Creates an [OpacityTransformBuilder] with opacity [values].
   OpacityTransformBuilder({required super.values});
 
   @override
@@ -317,7 +335,9 @@ class OpacityTransformBuilder extends TransformBuilder<double> {
   }
 }
 
+/// A [TransformBuilder] that rotates items.
 class RotateTransformBuilder extends TransformBuilder<double> {
+  /// Creates a [RotateTransformBuilder] with rotation angles in radians.
   RotateTransformBuilder({required super.values});
 
   @override
@@ -327,7 +347,9 @@ class RotateTransformBuilder extends TransformBuilder<double> {
   }
 }
 
+/// A [TransformBuilder] that translates items.
 class TranslateTransformBuilder extends TransformBuilder<Offset> {
+  /// Creates a [TranslateTransformBuilder] with offset [values].
   TranslateTransformBuilder({required super.values});
 
   @override
@@ -337,27 +359,47 @@ class TranslateTransformBuilder extends TransformBuilder<Offset> {
   }
 }
 
+/// Describes how a custom swiper layout transforms its visible items.
+///
+/// Transforms are registered with the `add*` methods and applied in the order
+/// they were added.
 class CustomLayoutOption {
+  /// Creates a [CustomLayoutOption].
   CustomLayoutOption({required this.stateCount, required this.startIndex});
+
+  /// The registered transform builders.
   final List<TransformBuilder<void>> builders = [];
+
+  /// The index offset, relative to the current item, of the first laid out
+  /// item.
   final int startIndex;
+
+  /// The number of items laid out at the same time.
   final int stateCount;
 
+  /// Adds an opacity transform with the given [values] and returns this.
   CustomLayoutOption addOpacity(List<double> values) {
     builders.add(OpacityTransformBuilder(values: values));
     return this;
   }
 
+  /// Adds a translate transform with the given offset [values] and returns
+  /// this.
   CustomLayoutOption addTranslate(List<Offset> values) {
     builders.add(TranslateTransformBuilder(values: values));
     return this;
   }
 
+  /// Adds a scale transform with the given [values] and returns this.
+  ///
+  /// The [alignment] is stored but not currently applied.
   CustomLayoutOption addScale(List<double> values, Alignment alignment) {
     builders.add(ScaleTransformBuilder(values: values, alignment: alignment));
     return this;
   }
 
+  /// Adds a rotate transform with the given angles in radians and returns
+  /// this.
   CustomLayoutOption addRotate(List<double> values) {
     builders.add(RotateTransformBuilder(values: values));
     return this;

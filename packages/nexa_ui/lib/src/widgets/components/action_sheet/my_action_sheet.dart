@@ -10,16 +10,61 @@ import 'my_action_sheet_list.dart';
 
 export 'my_action_sheet_item.dart';
 
+/// Signature of the callback invoked when an item is selected.
+///
+/// Receives the selected [item] and its [index] in the list of items.
 typedef MyActionSheetItemCallback = void Function(
   ActionSheetItem item,
   int index,
 );
 
-enum MyActionSheetTheme { list, grid, group }
+/// The layout used by a [MyActionSheet].
+enum MyActionSheetTheme {
+  /// A vertical list with one item per row.
+  list,
 
-enum MyActionSheetAlign { center, left, right }
+  /// A grid of icon items, optionally paginated or horizontally scrollable.
+  grid,
 
+  /// Items split into labelled rows according to [ActionSheetItem.group].
+  group,
+}
+
+/// How the content of a [MyActionSheet] is aligned horizontally.
+enum MyActionSheetAlign {
+  /// Content is centered.
+  center,
+
+  /// Content is aligned to the start edge.
+  left,
+
+  /// Content is aligned to the end edge.
+  right,
+}
+
+/// A bottom sheet that offers a set of actions to pick from.
+///
+/// Choose the layout with [theme] (list, grid or group). The sheet is shown
+/// as a slide-up popup route on the navigator of [context]; only one action
+/// sheet can be open per navigator at a time. Use the static
+/// [showListActionSheet], [showGridActionSheet] and [showGroupActionSheet]
+/// helpers to show a sheet without keeping an instance.
+///
+/// ```dart
+/// MyActionSheet.showListActionSheet(
+///   context,
+///   items: [
+///     ActionSheetItem(label: 'Edit'),
+///     ActionSheetItem(label: 'Delete', disabled: true),
+///   ],
+///   onSelected: (item, index) => debugPrint(item.label),
+/// );
+/// ```
 class MyActionSheet {
+  /// Creates an action sheet for [items].
+  ///
+  /// The sheet is shown immediately when [visible] is true; otherwise call
+  /// [show] or [open].
   MyActionSheet(
     this.context, {
     required this.items,
@@ -45,14 +90,18 @@ class MyActionSheet {
     if (visible) show();
   }
 
+  /// The build context whose navigator hosts the sheet.
   final BuildContext context;
 
+  /// How the item content and description are aligned.
   final MyActionSheetAlign align;
 
+  /// The label of the cancel button, shown when [showCancel] is true.
   final String cancelText;
 
   /// Number of items displayed per page
-  /// Valid when [theme] equals [MyActionSheetTheme.grid] and [showPagination] is true
+  /// Valid when [theme] equals [MyActionSheetTheme.grid] and [showPagination]
+  /// is true
   final int count;
 
   /// Number of rows displayed
@@ -60,28 +109,42 @@ class MyActionSheet {
   final int rows;
 
   /// Row height of items
-  /// Valid when [theme] equals [MyActionSheetTheme.grid] or [theme] equals [MyActionSheetTheme.group]
+  /// Valid when [theme] equals [MyActionSheetTheme.grid] or [theme] equals
+  /// [MyActionSheetTheme.group]
   final double itemHeight;
 
   /// Minimum width of items
-  /// Valid when [theme] equals [MyActionSheetTheme.grid] and [scrollable] is true
+  /// Valid when [theme] equals [MyActionSheetTheme.grid] and [scrollable] is
+  /// true
   /// Or valid when [theme] equals [MyActionSheetTheme.group]
   final double itemMinWidth;
 
   /// Description text
-  /// This is valid when [theme] equals [MyActionSheetTheme.grid] or [theme] equals [MyActionSheetTheme.list].
+  /// This is valid when [theme] equals [MyActionSheetTheme.grid] or [theme]
+  /// equals [MyActionSheetTheme.list].
   final String? description;
 
+  /// The actions offered by the sheet.
   final List<ActionSheetItem> items;
 
+  /// Whether a cancel button is shown below the items.
   final bool showCancel;
 
+  /// Whether a dimmed barrier is shown behind the sheet.
+  ///
+  /// When false the barrier is transparent and the sheet cannot be dismissed by
+  /// tapping outside it.
   final bool showOverlay;
 
+  /// Whether tapping the barrier outside the sheet closes it.
+  ///
+  /// Has no effect when [showOverlay] is false.
   final bool closeOnOverlayClick;
 
+  /// The layout of the sheet.
   final MyActionSheetTheme theme;
 
+  /// Whether the sheet is shown as soon as the instance is constructed.
   final bool visible;
 
   /// Whether to display pagination
@@ -89,15 +152,20 @@ class MyActionSheet {
   final bool showPagination;
 
   /// Whether to allow horizontal scrolling
-  /// Effective when [theme] equals [MyActionSheetTheme.grid] and [showPagination] is false
+  /// Effective when [theme] equals [MyActionSheetTheme.grid] and
+  /// [showPagination] is false
   final bool scrollable;
 
+  /// Called when the cancel button is tapped.
   final VoidCallback? onCancel;
 
+  /// Called after the sheet has been closed, however it was dismissed.
   final VoidCallback? onClose;
 
+  /// Called with the item and its index when an enabled item is tapped.
   final MyActionSheetItemCallback? onSelected;
 
+  /// Whether the sheet is padded by the bottom safe-area inset.
   final bool useSafeArea;
 
   /// The open action sheet of each navigator: one sheet at a time per
@@ -111,6 +179,11 @@ class MyActionSheet {
     return route != null && route.isActive ? route : null;
   }
 
+  /// Shows a sheet with the [MyActionSheetTheme.list] layout.
+  ///
+  /// Does nothing if an action sheet is already open on the navigator of
+  /// [context]. See the fields of [MyActionSheet] for the meaning of each
+  /// argument.
   static void showListActionSheet(
     BuildContext context, {
     required List<ActionSheetItem> items,
@@ -140,6 +213,11 @@ class MyActionSheet {
     );
   }
 
+  /// Shows a sheet with the [MyActionSheetTheme.grid] layout.
+  ///
+  /// Does nothing if an action sheet is already open on the navigator of
+  /// [context]. See the fields of [MyActionSheet] for the meaning of each
+  /// argument.
   static void showGridActionSheet(
     BuildContext context, {
     required List<ActionSheetItem> items,
@@ -183,6 +261,11 @@ class MyActionSheet {
     );
   }
 
+  /// Shows a sheet with the [MyActionSheetTheme.group] layout.
+  ///
+  /// Does nothing if an action sheet is already open on the navigator of
+  /// [context]. See the fields of [MyActionSheet] for the meaning of each
+  /// argument.
   static void showGroupActionSheet(
     BuildContext context, {
     required List<ActionSheetItem> items,
@@ -216,6 +299,9 @@ class MyActionSheet {
     );
   }
 
+  /// Shows the sheet using the configuration of this instance.
+  ///
+  /// Does nothing if an action sheet is already open on the navigator.
   void show() {
     MyActionSheet._createRoute(
       context,
@@ -240,6 +326,7 @@ class MyActionSheet {
     );
   }
 
+  /// Shows the sheet; an alias of [show].
   void open() => show();
 
   /// Closes the action sheet opened on this context's navigator, even when

@@ -3,8 +3,11 @@ import 'package:material_ui/material_ui.dart';
 import '../my_color_scheme.dart';
 import 'status_colors.dart';
 
+/// Color scheme with a brown accent as primary color, available in a light and
+/// a dark variant.
 @immutable
 class MyBrownColorScheme extends MyColorScheme {
+  /// Creates a brown color scheme from explicit colors.
   const MyBrownColorScheme({
     required super.brightness,
     required super.background,
@@ -38,6 +41,9 @@ class MyBrownColorScheme extends MyColorScheme {
     required super.chart5,
   });
 
+  /// Creates the light variant of the brown color scheme.
+  ///
+  /// Every color can be overridden.
   const MyBrownColorScheme.light({
     super.brightness = Brightness.light,
     super.background = const Color(0xffffffff),
@@ -71,6 +77,9 @@ class MyBrownColorScheme extends MyColorScheme {
     super.chart5 = const Color(0xffb0a06c),
   });
 
+  /// Creates the dark variant of the brown color scheme.
+  ///
+  /// Every color can be overridden.
   const MyBrownColorScheme.dark({
     super.brightness = Brightness.dark,
     super.background = const Color(0xff0c0a09),

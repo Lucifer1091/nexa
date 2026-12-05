@@ -4,7 +4,14 @@ import 'package:nexa_theme/nexa_theme.dart';
 
 import '../common/my_gesture_detector.dart';
 
+/// Shows one bar per page with the current page highlighted.
+///
+/// The bars animate their size and color when [currentIndex] changes. When
+/// [onTap] is set, tapping a bar reports its index.
 class MyPageIndicator extends StatelessWidget {
+  /// Creates a [MyPageIndicator] with [length] bars.
+  ///
+  /// Nothing is shown when [length] is zero or less.
   const MyPageIndicator({
     required this.length,
     required this.currentIndex,
@@ -25,20 +32,64 @@ class MyPageIndicator extends StatelessWidget {
     this.shrinkIndicator = false,
   });
 
+  /// The number of pages, and so bars.
   final int length;
+
+  /// The index of the highlighted bar.
+  ///
+  /// Values outside the valid range are clamped.
   final int currentIndex;
+
+  /// Called with the index of the bar that was tapped.
+  ///
+  /// Bars are not tappable when null.
   final ValueChanged<int>? onTap;
+
+  /// The gap between bars, in logical pixels.
   final double spacing;
+
+  /// How the row of bars is aligned within the available space.
   final AlignmentGeometry alignment;
+
+  /// The padding around the row of bars.
   final EdgeInsetsGeometry padding;
+
+  /// The duration of the size and color animation.
   final Duration duration;
+
+  /// The curve of the size and color animation.
   final Curve curve;
+
+  /// The color of the highlighted bar.
+  ///
+  /// Defaults to the theme primary color.
   final Color? selectedColor;
+
+  /// The color of the other bars.
+  ///
+  /// Defaults to the theme secondary color.
   final Color? unselectedColor;
+
+  /// The width of a bar.
+  ///
+  /// Defaults to 20, or 30 for the highlighted bar when [shrinkIndicator] is
+  /// true.
   final double? width;
+
+  /// The height of a bar.
+  ///
+  /// Defaults to 4, or 6 when [shrinkIndicator] is true.
   final double? height;
+
+  /// The height of the highlighted bar. Defaults to [height].
   final double? selectedHeight;
+
+  /// The width of the highlighted bar. Defaults to [width].
   final double? selectedWidth;
+
+  /// The corner radius of the bars.
+  ///
+  /// Defaults to fully rounded ends.
   final BorderRadiusGeometry? borderRadius;
 
   /// When true, inactive bars use the indicator height as their width.

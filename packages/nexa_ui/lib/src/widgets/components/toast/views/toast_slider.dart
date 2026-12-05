@@ -10,7 +10,13 @@ import '../widgets/toast_position_widget.dart';
 import '../widgets/toast_progress_bar_widget.dart';
 import '../widgets/toast_size_listener_widget.dart';
 
+/// A toast that slides in, shows for a while with an optional progress bar and
+/// slides out again.
+///
+/// This is the widget shown in the overlay by `MyToast`.
 class ToastSlider extends StatefulWidget {
+  /// Creates a [ToastSlider] that shows [title] between [leading] and
+  /// [trailing].
   const ToastSlider({
     required this.toastController,
     required this.leading,

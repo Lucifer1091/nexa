@@ -6,7 +6,19 @@ import '../../common/my_gesture_detector.dart';
 import '../image/my_image.dart';
 import '../text/my_text.dart';
 
+/// A grid of image thumbnails that reports taps.
+///
+/// When there are more [images] than [numOfShowImages], the last visible cell
+/// shows a "+N" overlay with the number of hidden images.
+///
+/// ```dart
+/// MyImageGrid(
+///   images: urls,
+///   onTap: (images, index) {},
+/// )
+/// ```
 class MyImageGrid extends StatelessWidget {
+  /// Creates a [MyImageGrid] showing [images].
   const MyImageGrid({
     required this.images,
     this.gridDelegate,
@@ -22,18 +34,46 @@ class MyImageGrid extends StatelessWidget {
     this.onTap,
   });
 
+  /// The images to show, each in any form accepted by `MyImage.source`.
   final List<Object?> images;
+
+  /// The maximum number of cells shown, defaults to 3.
+  ///
+  /// The last of them carries the "+N" overlay when images are hidden.
   final int numOfShowImages;
+
+  /// The layout of the grid.
+  ///
+  /// Defaults to cells of at most 72 logical pixels with 8 pixels of spacing.
   final SliverGridDelegate? gridDelegate;
+
+  /// The padding around the grid, defaults to none.
   final EdgeInsetsGeometry padding;
+
+  /// The color of the "+N" overlay, defaults to translucent black.
   final Color? colorOfNumberWidget;
+
+  /// The text style of the "+N" overlay, defaults to white 36 point text.
   final TextStyle? textStyleOfNumberWidget;
+
+  /// A widget shown in a cell while its image loads.
   final Widget? loader;
+
+  /// A widget shown in a cell when its image cannot be loaded.
   final Widget? error;
+
+  /// The corner radius of the thumbnails, defaults to the medium theme radius.
   final BorderRadius? radius;
+
+  /// Whether the grid scrolls in reverse.
+  ///
+  /// Currently not applied by this widget.
   final bool reverse;
+
+  /// Called with all [images] and the index of the tapped cell.
   final void Function(List<Object?> images, int index)? onTap;
 
+  /// The number of cells the grid shows.
   int get count {
     if (numOfShowImages > images.length || images.length <= 3) {
       return images.length;

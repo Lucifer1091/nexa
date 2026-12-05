@@ -373,6 +373,8 @@ extension JsonGetters<K, V> on Map<K, V> {
     return null;
   }
 
+  /// Returns the value at [key] as a [String], or [value] when it is missing or
+  /// cannot be converted.
   String getString(String key, {required String value}) =>
       getStringOrNull(key) ?? value;
 
@@ -386,6 +388,8 @@ extension JsonGetters<K, V> on Map<K, V> {
     return null;
   }
 
+  /// Returns the value at [key] as a [num], or [value] when it is missing or
+  /// cannot be converted.
   num getNum(String key, {required num value}) => getNumOrNull(key) ?? value;
 
   /// Returns value at [key] as [num], or `null` when conversion is not possible.
@@ -394,6 +398,8 @@ extension JsonGetters<K, V> on Map<K, V> {
     return _asNum(this[key]);
   }
 
+  /// Returns the value at [key] as an [int], or [value] when it is missing or
+  /// cannot be converted.
   int getInt(String key, {required int value}) => getIntOrNull(key) ?? value;
 
   /// Returns value at [key] as [int], or `null` when conversion is not possible.
@@ -402,6 +408,8 @@ extension JsonGetters<K, V> on Map<K, V> {
     return _asInt(this[key]);
   }
 
+  /// Returns the value at [key] as a [double], or [value] when it is missing or
+  /// cannot be converted.
   double getDouble(String key, {required double value}) =>
       getDoubleOrNull(key) ?? value;
 
@@ -411,6 +419,8 @@ extension JsonGetters<K, V> on Map<K, V> {
     return _asDouble(this[key]);
   }
 
+  /// Returns the value at [key] as a [bool], or [value] when it is missing or
+  /// cannot be converted.
   bool getBool(String key, {required bool value}) =>
       getBoolOrNull(key) ?? value;
 
@@ -420,6 +430,8 @@ extension JsonGetters<K, V> on Map<K, V> {
     return _asBool(this[key]);
   }
 
+  /// Returns the value at [key] as a [DateTime], or [value] when it is missing
+  /// or cannot be converted.
   DateTime getDateTime(String key, {required DateTime value}) =>
       getDateTimeOrNull(key) ?? value;
 
@@ -433,6 +445,8 @@ extension JsonGetters<K, V> on Map<K, V> {
     return null;
   }
 
+  /// Returns the value at [key] as a `List<T>`, or [value] when it is missing
+  /// or cannot be converted.
   List<T> getList<T>(String key, {required List<T> value}) =>
       getListOrNull<T>(key) ?? value;
 
@@ -458,6 +472,8 @@ extension JsonGetters<K, V> on Map<K, V> {
     return null;
   }
 
+  /// Returns the value at [key] as a `Map<String, dynamic>`, or [value] when it
+  /// is missing or cannot be converted.
   Map<String, dynamic> getMap(
     String key, {
     required Map<String, dynamic> value,

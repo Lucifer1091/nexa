@@ -5,6 +5,9 @@ import '../../common/portal.dart';
 import '../menu/my_menu.dart';
 import '../popover/popover.dart';
 
+/// Builds the widget that opens a [MyDropDownMenu].
+///
+/// Receives the [controller] that toggles the menu and whether it is [open].
 typedef MyDropDownMenuTriggerBuilder = Widget Function(
   BuildContext context,
   MyPopoverController controller,
@@ -12,7 +15,22 @@ typedef MyDropDownMenuTriggerBuilder = Widget Function(
 );
 
 /// A menu overlay anchored to a caller-built trigger.
+/// A menu overlay anchored to a caller-built trigger.
+///
+/// ```dart
+/// MyDropDownMenu(
+///   triggerBuilder: (context, controller, open) => MyButton(
+///     text: 'Open',
+///     onTap: controller.toggle,
+///   ),
+///   children: [
+///     MyMenuButton(text: 'Profile', onPressed: () {}),
+///   ],
+/// )
+/// ```
 class MyDropDownMenu extends StatefulWidget {
+  /// Creates a [MyDropDownMenu] showing [children] when opened from the
+  /// widget built by [triggerBuilder].
   const MyDropDownMenu({
     required this.triggerBuilder,
     required this.children,
@@ -29,17 +47,44 @@ class MyDropDownMenu extends StatefulWidget {
     this.onOpenChanged,
   });
 
+  /// Builds the trigger widget the menu is anchored to.
   final MyDropDownMenuTriggerBuilder triggerBuilder;
+
+  /// The entries shown in the menu.
   final List<MyMenuItem> children;
+
+  /// Controls whether the menu is open.
+  ///
+  /// When `null`, the menu creates and owns a controller.
   final MyPopoverController? controller;
+
+  /// Where the menu is placed relative to the trigger.
+  ///
+  /// Defaults to just below the trigger, aligned to its start edge.
   final MyAnchorBase? anchor;
+
+  /// The padding around the entries, defaults to 4 logical pixels.
   final EdgeInsetsGeometry? padding;
+
+  /// The decoration of the menu surface.
   final MyDecoration? decoration;
+
+  /// The shadows of the menu surface.
   final List<BoxShadow>? shadows;
+
+  /// The size constraints of the menu, defaults to a width of 192 to 320.
   final BoxConstraints constraints;
+
+  /// Whether the menu closes after an entry is selected, defaults to `true`.
   final bool closeOnSelect;
+
+  /// Whether tapping outside the menu closes it, defaults to `true`.
   final bool closeOnTapOutside;
+
+  /// Whether the menu takes focus when it opens, defaults to `true`.
   final bool requestFocusOnOpen;
+
+  /// Called with the new state whenever the menu opens or closes.
   final ValueChanged<bool>? onOpenChanged;
 
   @override

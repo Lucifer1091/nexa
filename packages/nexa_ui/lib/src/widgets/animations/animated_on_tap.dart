@@ -2,7 +2,14 @@ import 'dart:async';
 
 import 'package:flutter/widgets.dart';
 
+/// Scales [child] down while it is pressed and calls [onTap] on release.
+///
+/// The press animation also runs when the widget is activated with the
+/// keyboard. Nothing happens while [enabled] is false.
 class AnimatedOnTap extends StatefulWidget {
+  /// Creates an [AnimatedOnTap].
+  ///
+  /// [scale] must be greater than zero.
   const AnimatedOnTap({
     required this.onTap,
     required this.child,
@@ -17,15 +24,36 @@ class AnimatedOnTap extends StatefulWidget {
     this.behavior = HitTestBehavior.deferToChild,
   }) : assert(scale > 0, 'scale must be greater than zero');
 
+  /// Called when the widget is tapped or activated.
   final VoidCallback onTap;
+
+  /// The widget that is scaled while pressed.
   final Widget child;
+
+  /// The scale of [child] while it is pressed.
   final double scale;
+
+  /// The duration of the press animation.
   final Duration duration;
+
+  /// The curve of the press animation.
   final Curve curve;
+
+  /// The curve of the release animation.
+  ///
+  /// Defaults to the flipped [curve].
   final Curve? reverseCurve;
+
+  /// The point around which [child] is scaled.
   final Alignment alignment;
+
+  /// The mouse cursor shown over the widget while it is [enabled].
   final MouseCursor cursor;
+
+  /// Whether taps and the press animation are active.
   final bool enabled;
+
+  /// How the gesture detector behaves during hit testing.
   final HitTestBehavior behavior;
 
   @override

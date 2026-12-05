@@ -3,9 +3,16 @@ import 'package:flutter/widgets.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../reorderable_grid_view.dart';
+import 'reorderable_item.dart';
+import 'reorderable_wrapper_widget.dart';
 import 'sliver_grid_with_reorderable_pos_delegate.dart';
 
+/// A sliver grid whose items can be reordered by dragging them.
+///
+/// Use it inside a [CustomScrollView]. Every item needs a key. Dropping an item
+/// calls [onReorder] with its old and new index.
 class ReorderableSliverGridView extends StatelessWidget {
+  /// Creates a [ReorderableSliverGridView] with a fixed number of columns.
   const ReorderableSliverGridView({
     required this.crossAxisCount,
     required this.mainAxisSpacing,
@@ -26,6 +33,8 @@ class ReorderableSliverGridView extends StatelessWidget {
     this.dragEnableConfig,
   });
 
+  /// Creates a [ReorderableSliverGridView] with [crossAxisCount] columns and
+  /// default spacing and aspect ratio.
   const ReorderableSliverGridView.count({
     required int crossAxisCount,
     required ReorderCallback onReorder,
@@ -63,22 +72,58 @@ class ReorderableSliverGridView extends StatelessWidget {
          dragEnabled: dragEnabled,
          dragEnableConfig: dragEnableConfig,
        );
+
+  /// The items of the grid. Every item needs a key.
   final List<Widget> children;
+
+  /// Children shown before [children]. They cannot be dragged.
   final List<Widget>? header;
+
+  /// Children shown after [children]. They cannot be dragged.
   final List<Widget>? footer;
+
+  /// The number of columns.
   final int crossAxisCount;
+
+  /// The space between rows, in logical pixels.
   final double mainAxisSpacing;
+
+  /// The space between columns, in logical pixels.
   final double crossAxisSpacing;
+
+  /// The ratio of the width to the height of each item.
   final double childAspectRatio;
 
+  /// Decides for each item whether it can be dragged.
+  ///
+  /// All items can be dragged when null.
   final DragEnableConfig? dragEnableConfig;
+
+  /// Called when an item is dropped at a new position.
+  ///
+  /// The arguments are the old and the new index of the item.
   final ReorderCallback onReorder;
+
+  /// Builds the widget shown under the finger while dragging.
   final DragWidgetBuilder? dragWidgetBuilder;
+
+  /// Controls how fast the view scrolls while an item is dragged over its
+  /// boundary.
   final ScrollSpeedController? scrollSpeedController;
+
+  /// Builds the placeholder shown where the dragged item would be dropped.
   final PlaceholderBuilder? placeholderBuilder;
+
+  /// Called when an item starts being dragged, with its index.
   final OnDragStart? onDragStart;
+
+  /// Called when the position of the dragged item changes.
   final OnDragUpdate? onDragUpdate;
+
+  /// The time a pointer must be held down on an item before dragging starts.
   final Duration dragStartDelay;
+
+  /// Whether items can be dragged at all.
   final bool dragEnabled;
 
   @override

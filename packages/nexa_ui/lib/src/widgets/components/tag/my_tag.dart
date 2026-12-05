@@ -5,10 +5,21 @@ import '../../common/my_gesture_detector.dart';
 import '../text/my_text.dart';
 import './my_tag_styles.dart';
 
-/// Display label component, only display, internal state cannot be changed
-/// Supported styles: square/rounded/semicircle/with close icon
+/// A label that shows a short text with an optional icon and close button.
 ///
+/// It only displays state; use [MySelectTag] for a tag that can be toggled.
+/// The look comes from [theme], [isOutline], [shape] and [size], or from a
+/// complete [style].
+///
+/// ```dart
+/// MyTag(
+///   'New',
+///   theme: MyTagTheme.primary,
+///   shape: MyTagShape.round,
+/// )
+/// ```
 class MyTag extends StatelessWidget {
+  /// Creates a [MyTag] that shows [text].
   const MyTag(
     this.text, {
     this.theme,
@@ -31,23 +42,88 @@ class MyTag extends StatelessWidget {
     super.key,
   });
 
+  /// The text shown in the tag.
   final String text;
+
+  /// The color theme used when no [style] is given.
+  ///
+  /// Defaults to the neutral theme.
   final MyTagTheme? theme;
+
+  /// The icon shown before the text.
+  ///
+  /// Ignored when [iconWidget] is set.
   final IconData? icon;
+
+  /// A widget shown before the text, instead of [icon].
   final Widget? iconWidget;
+
+  /// The color of the text.
+  ///
+  /// Defaults to the color of the tag style.
   final Color? textColor;
+
+  /// The background color of the tag.
+  ///
+  /// Defaults to the background of the tag style.
   final Color? backgroundColor;
+
+  /// The text style of the label.
+  ///
+  /// Defaults to a style that depends on [size].
   final TextStyle? textStyle;
+
+  /// The font weight of the label.
+  ///
+  /// Defaults to the weight of the tag style.
   final FontWeight? fontWeight;
+
+  /// A complete style that replaces the one generated from [theme],
+  /// [isOutline], [shape] and [enable].
   final MyTagStyle? style;
+
+  /// The size of the tag, which determines its text size and padding.
+  ///
+  /// Defaults to [MyTagSize.medium].
   final MyTagSize size;
+
+  /// The padding inside the tag.
+  ///
+  /// Defaults to a padding that depends on [size].
   final EdgeInsets? padding;
+
+  /// Whether the tag is drawn with a border and background of the page instead
+  /// of being filled.
+  ///
+  /// Defaults to false.
   final bool isOutline;
+
+  /// The corner shape of the tag.
+  ///
+  /// Defaults to [MyTagShape.square].
   final MyTagShape shape;
+
+  /// Whether the tag uses its normal style.
+  ///
+  /// When false, the disabled style is used. Defaults to true.
   final bool enable;
+
+  /// Whether a close icon is shown after the text.
+  ///
+  /// Defaults to false.
   final bool needCloseIcon;
+
+  /// How overflowing text is handled.
+  ///
+  /// Defaults to [TextOverflow.ellipsis].
   final TextOverflow? overflow;
+
+  /// Called when the close icon is tapped.
   final VoidCallback? onCloseTap;
+
+  /// The fixed width of the tag.
+  ///
+  /// When null the tag sizes itself to its content.
   final double? fixedWidth;
 
   @override
@@ -110,6 +186,10 @@ class MyTag extends StatelessWidget {
     );
   }
 
+  /// Returns the icon widget of the tag, or null when it has none.
+  ///
+  /// The [iconWidget] is used if set, otherwise [icon] is drawn using the text
+  /// color of [innerStyle].
   Widget? getIcon(MyTagStyle innerStyle) {
     if (iconWidget != null) return iconWidget;
 

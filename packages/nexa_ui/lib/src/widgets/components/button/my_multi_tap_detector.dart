@@ -3,19 +3,23 @@ import 'dart:async';
 import 'package:flutter/gestures.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// A widget that detects multiple taps on its child within a specified duration.
+/// A widget that detects multiple taps on its child within a specified
+/// duration.
 ///
-/// The [onTap] callback is triggered when the specified number of taps ([tapCount])
+/// The [onTap] callback is triggered when the specified number of taps
+/// ([tapCount])
 /// occurs within the given [duration].
 ///
-/// This widget can detect gestures where the user taps multiple times on the child
+/// This widget can detect gestures where the user taps multiple times on the
+/// child
 /// widget within a configurable time interval. It handles both rapid tapping
 /// and accidental taps where the user pauses or performs other gestures.
 class MyMultiTapDetector extends StatefulWidget {
+  /// Creates a detector that calls [onTap] after [tapCount] taps on [child].
   const MyMultiTapDetector({
     required this.child,
     required this.onTap,
-    this.tapCount = 1,
+    this.tapCount = 2,
     this.duration = const Duration(milliseconds: 500),
     this.onTapProgress,
     super.key,
@@ -24,17 +28,20 @@ class MyMultiTapDetector extends StatefulWidget {
   /// The widget to which the multi-tap detection will be applied.
   final Widget child;
 
-  /// The callback function to be executed when the multi-tap gesture is detected.
+  /// The callback function to be executed when the multi-tap gesture is
+  /// detected.
   final VoidCallback onTap;
 
   /// Optional callback that reports the progress of tapping sequence.
   /// The integer parameter represents the current tap count.
   final void Function(int currentCount)? onTapProgress;
 
-  /// The number of taps required to trigger the [onTap] callback.
+  /// The number of taps required to trigger the [onTap] callback; at least
+  /// 2, and 2 by default.
   final int tapCount;
 
-  /// The maximum duration allowed between consecutive taps within a multi-tap sequence.
+  /// The maximum duration allowed between consecutive taps within a multi-tap
+  /// sequence.
   final Duration duration;
 
   @override

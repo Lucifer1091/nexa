@@ -2,19 +2,25 @@ import 'dart:async';
 
 import 'package:flutter/widgets.dart';
 
+/// Interpolates between [a] and [b] at position [t], where [t] is from 0 to 1.
 typedef ValueLerp<T> = T Function(T a, T b, double t);
 
+/// Builds a widget for the current animated [value] and an optional
+/// pre-built [child].
 typedef AnimatedChildBuilder<T> = Widget Function(
   BuildContext context,
   T value,
   Widget? child,
 );
 
+/// Builds a widget from the [animation] that drives the value.
 typedef MyAnimationBuilder<T> = Widget Function(
   BuildContext context,
   Animation<T> animation,
 );
 
+/// Builds a widget from the previous value, the target value and the eased
+/// progress [t] of the transition.
 typedef AnimatedChildValueBuilder<T> = Widget Function(
   BuildContext context,
   T oldValue,
@@ -23,7 +29,15 @@ typedef AnimatedChildValueBuilder<T> = Widget Function(
   Widget? child,
 );
 
+/// Animates from the current value to [value] whenever [value] changes and
+/// rebuilds with the interpolated value.
+///
+/// Values are interpolated with [lerp], or with a built-in interpolation for
+/// `int`, `double`, `Offset`, `Size`, `Rect`, `Radius`, `Color`, alignments and
+/// edge insets. Other types need a custom [lerp].
 class AnimatedValueBuilder<T> extends StatefulWidget {
+  /// Creates an [AnimatedValueBuilder] that calls [builder] with the
+  /// interpolated value.
   const AnimatedValueBuilder({
     required this.value,
     required this.duration,
@@ -37,6 +51,8 @@ class AnimatedValueBuilder<T> extends StatefulWidget {
   }) : animationBuilder = null,
        rawBuilder = null;
 
+  /// Creates an [AnimatedValueBuilder] whose [builder] receives the old value,
+  /// the new value and the eased progress instead of an interpolated value.
   const AnimatedValueBuilder.raw({
     required this.value,
     required this.duration,
@@ -51,6 +67,10 @@ class AnimatedValueBuilder<T> extends StatefulWidget {
        rawBuilder = builder,
        builder = null;
 
+  /// Creates an [AnimatedValueBuilder] whose [builder] receives the
+  /// [Animation] driving the value.
+  ///
+  /// No [child] is supported by this constructor.
   const AnimatedValueBuilder.animation({
     required this.value,
     required this.duration,
@@ -65,22 +85,48 @@ class AnimatedValueBuilder<T> extends StatefulWidget {
        child = null,
        rawBuilder = null;
 
+  /// The value to animate from when first built.
+  ///
+  /// When null, the widget starts at [value] without animating.
   final T? initialValue;
+
+  /// The value to animate towards.
   final T value;
+
+  /// The duration of the transition to a new [value].
   final Duration duration;
+
+  /// Builds the content from the interpolated value.
   final AnimatedChildBuilder<T>? builder;
+
+  /// Builds the content from the animation, used by the `animation`
+  /// constructor.
   final MyAnimationBuilder<T>? animationBuilder;
+
+  /// Builds the content from the old value, new value and progress, used by the
+  /// `raw` constructor.
   final AnimatedChildValueBuilder<T>? rawBuilder;
+
+  /// Called with the final [value] when a transition completes.
   final void Function(T value)? onEnd;
+
+  /// The curve applied to the transition.
   final Curve curve;
+
+  /// Interpolates between two values.
+  ///
+  /// When null, [lerpValue] picks a built-in interpolation for the type.
   final ValueLerp<T>? lerp;
+
+  /// A subtree that does not depend on the animated value and is passed to the
+  /// builder unchanged.
   final Widget? child;
 
   @override
-  State<StatefulWidget> createState() => AnimatedValueBuilderState<T>();
+  State<StatefulWidget> createState() => _AnimatedValueBuilderState<T>();
 }
 
-class AnimatedValueBuilderState<T> extends State<AnimatedValueBuilder<T>>
+class _AnimatedValueBuilderState<T> extends State<AnimatedValueBuilder<T>>
     with SingleTickerProviderStateMixin {
   late AnimationController _controller;
   late CurvedAnimation _curvedAnimation;
@@ -199,15 +245,22 @@ class AnimatedValueBuilderState<T> extends State<AnimatedValueBuilder<T>>
   }
 }
 
+/// An [Animatable] that interpolates from [start] to [end] with [lerp].
 class LerpedAnimatable<T> extends Animatable<T> {
+  /// Creates a [LerpedAnimatable].
   LerpedAnimatable({
     required this.start,
     required this.end,
     required this.lerp,
   });
 
+  /// The value at the start of the animation.
   final T start;
+
+  /// The value at the end of the animation.
   final T end;
+
+  /// The function used to interpolate between [start] and [end].
   final ValueLerp<T> lerp;
 
   @override
@@ -229,6 +282,12 @@ class LerpedAnimatable<T> extends Animatable<T> {
   int get hashCode => Object.hash(start, end, lerp);
 }
 
+/// Interpolates between [a] and [b] at position [t].
+///
+/// Uses [lerp] when given. Otherwise supports `int` (rounded), `double`,
+/// `Offset`, `Size`, `Rect`, `Radius`, `Color`, `Alignment`,
+/// [AlignmentGeometry], `EdgeInsets` and [EdgeInsetsGeometry], and throws a
+/// [FlutterError] for any other type.
 T lerpValue<T>(T a, T b, double t, {ValueLerp<T>? lerp}) {
   if (lerp != null) {
     return lerp(a, b, t);

@@ -1,4 +1,4 @@
-name: common_tools_catalog_generator
+name: nexa_catalog_generator
 publish_to: none
 
 environment:

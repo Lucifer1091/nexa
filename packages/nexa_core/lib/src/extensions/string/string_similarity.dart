@@ -1062,7 +1062,7 @@ class StringSimilarity {
   }
 
   /// Compares two strings using the specified [algorithm], returning a detailed result.
-  /// For distance-based algorithms, the score is normalized to [0,1].
+  /// For distance-based algorithms, the score is normalized to `[0, 1]`.
   static SimilarityResult compareWithDetails(
     String first,
     String second,
@@ -1105,7 +1105,7 @@ class StringSimilarity {
   }
 
   /// Compares two strings using the specified [algorithm].
-  /// For distance-based algorithms, the score is normalized to [0,1].
+  /// For distance-based algorithms, the score is normalized to `[0, 1]`.
   static double compare(
     String first,
     String second,

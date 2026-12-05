@@ -5,7 +5,9 @@ import 'package:material_ui/material_ui.dart';
 import '../constants/my_radius.dart';
 import '../extensions/context/theme.dart';
 
+/// A themed [Scrollbar] with a thin, rounded thumb in the border color.
 class MyScrollbar extends StatelessWidget {
+  /// Creates a [MyScrollbar] around [child].
   const MyScrollbar({
     required this.child,
     this.controller,
@@ -13,8 +15,13 @@ class MyScrollbar extends StatelessWidget {
     this.theme,
   });
 
+  /// The widget the scrollbar is attached to.
   final Widget child;
+
+  /// The scroll controller the scrollbar listens to.
   final ScrollController? controller;
+
+  /// The scrollbar theme to use, instead of the default thin themed one.
   final ScrollbarThemeData? theme;
 
   @override
@@ -34,7 +41,12 @@ class MyScrollbar extends StatelessWidget {
   }
 }
 
+/// Scroll behavior with bouncing physics everywhere.
+///
+/// A [MyScrollbar] is shown for vertical scrolling on desktop platforms, and
+/// Android uses a stretching overscroll indicator.
 class MyScrollBehavior extends ScrollBehavior {
+  /// Creates a [MyScrollBehavior].
   const MyScrollBehavior();
 
   @override
@@ -99,7 +111,9 @@ class MyScrollBehavior extends ScrollBehavior {
   }
 }
 
+/// Applies [MyScrollBehavior] to the scrollables below it.
 class MyScrollWrapper extends StatelessWidget {
+  /// Creates a [MyScrollWrapper] around [child].
   const MyScrollWrapper({
     required this.child,
     super.key,
@@ -108,8 +122,15 @@ class MyScrollWrapper extends StatelessWidget {
     this.scrollbars = true,
   });
 
+  /// Whether to enable, respectively: dragging scrollables with a mouse,
+  /// trackpad or stylus ([dragWithMouse]), overscroll indicators
+  /// ([overscroll]) and scrollbars ([scrollbars]).
+  ///
+  /// All three default to `true`. When [dragWithMouse] is `false` the default
+  /// drag devices of the platform are used.
   final bool dragWithMouse, overscroll, scrollbars;
 
+  /// The widget whose scrollables use [MyScrollBehavior].
   final Widget child;
 
   @override
@@ -136,9 +157,13 @@ class MyScrollWrapper extends StatelessWidget {
   }
 }
 
+/// Hides scrollbars and allows dragging with every pointer device for the
+/// scrollables below it.
 class DisableScrollbar extends StatelessWidget {
+  /// Creates a [DisableScrollbar] around [child].
   const DisableScrollbar({required this.child, super.key});
 
+  /// The widget whose scrollables have no scrollbar.
   final Widget child;
 
   @override
@@ -150,6 +175,8 @@ class DisableScrollbar extends StatelessWidget {
   }
 }
 
+/// Scroll behavior without scrollbars that can be dragged with touch, mouse,
+/// stylus and trackpad.
 class NoThumbScrollBehavior extends ScrollBehavior {
   @override
   Set<PointerDeviceKind> get dragDevices => {

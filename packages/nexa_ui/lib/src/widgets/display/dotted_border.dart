@@ -5,7 +5,12 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:nexa_theme/nexa_theme.dart';
 
+/// Draws a dashed border around [child].
+///
+/// The border follows a rounded rectangle of the child size, split into dashes
+/// of [dotsWidth] separated by [gap].
 class MyDottedBorder extends StatelessWidget {
+  /// Creates a [MyDottedBorder].
   const MyDottedBorder({
     required this.child,
     this.color,
@@ -20,12 +25,31 @@ class MyDottedBorder extends StatelessWidget {
        assert(radius >= 0, 'radius must be non-negative'),
        assert(strokeWidth >= 0, 'strokeWidth must be non-negative');
 
+  /// The color of the dashes.
+  ///
+  /// Defaults to the theme primary color.
   final Color? color;
+
+  /// The stroke width of the dashes.
+  ///
+  /// No border is painted when this is zero.
   final double strokeWidth;
+
+  /// The length of each dash.
   final double dotsWidth;
+
+  /// The length of the gap between dashes.
   final double gap;
+
+  /// The corner radius of the border.
   final double radius;
+
+  /// The widget surrounded by the border.
   final Widget child;
+
+  /// The padding between the border and [child].
+  ///
+  /// Defaults to 2 logical pixels on all sides.
   final EdgeInsets? padding;
 
   @override

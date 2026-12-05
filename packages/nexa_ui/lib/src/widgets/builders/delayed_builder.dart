@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 /// Delays showing [builder] and fades from [placeholder] to the built content.
 class DelayedBuilder extends StatefulWidget {
+  /// Creates a [DelayedBuilder].
   const DelayedBuilder({
     required this.builder,
     super.key,
@@ -23,11 +24,30 @@ class DelayedBuilder extends StatefulWidget {
   /// App-wide default for [placeholder]. Set it once at startup.
   static Widget? defaultPlaceholder;
 
+  /// Builds the content that is shown once the delay has passed.
   final WidgetBuilder builder;
+
+  /// How long to show [placeholder] before showing the content.
+  ///
+  /// Defaults to [defaultDelay].
   final Duration? delay;
+
+  /// The duration of the cross-fade between placeholder and content.
+  ///
+  /// Defaults to [defaultDuration].
   final Duration? fadeDuration;
+
+  /// The widget shown until the content is ready.
+  ///
+  /// Defaults to [defaultPlaceholder], or an empty box if that is null.
   final Widget? placeholder;
+
+  /// Whether to keep showing [placeholder] regardless of the delay.
   final bool stillLoading;
+
+  /// Whether the placeholder is shown first even when [stillLoading] is false.
+  ///
+  /// When false, the content is shown immediately on first build.
   final bool alwaysTransition;
 
   @override

@@ -5,35 +5,52 @@ import 'package:nexa_theme/nexa_theme.dart';
 
 import './my_check_box.dart';
 
+/// Signature of the callback that reports the ids of the checked checkboxes of
+/// a [MyCheckboxGroup].
 typedef OnGroupChange = void Function(List<String> checkedIds);
 
+/// Controls the checkboxes of a [MyCheckboxGroup] programmatically.
+///
+/// Pass it as [MyCheckboxGroup.controller]. Until it is attached to a group,
+/// its methods do nothing and its queries return empty results.
 class MyCheckboxGroupController {
   MyCheckboxGroupState? _state;
 
+  /// Sets the checkbox with the given [id] to [check] and rebuilds the group.
+  ///
+  /// Does nothing when checking would exceed [MyCheckboxGroup.maxChecked].
   void toggle(String id, bool? check) {
     _state?.toggle(id, check, true);
   }
 
+  /// Checks or unchecks every checkbox known to the group.
+  ///
+  /// Stops at the first checkbox that cannot be checked because of
+  /// [MyCheckboxGroup.maxChecked].
   void toggleAll(bool check) {
     _state?.toggleAll(check);
   }
 
+  /// Checks the checkboxes with the given [ids].
   void selectWhere(List<String> ids) {
     for (final id in ids) {
       toggle(id, true);
     }
   }
 
+  /// Unchecks the checkboxes with the given [ids].
   void deselectWhere(List<String> ids) {
     for (final id in ids) {
       toggle(id, false);
     }
   }
 
+  /// Inverts the check state of every checkbox known to the group.
   void reverseAll() {
     _state?._reverseAll();
   }
 
+  /// Returns the ids of the checked checkboxes.
   List<String> allChecked() {
     return MapScrewdriver(_state?.checkBoxStates ?? <String, bool?>{})
         .where((k, v) => v ?? false)
@@ -41,6 +58,7 @@ class MyCheckboxGroupController {
         .toList();
   }
 
+  /// Returns the ids of the checkboxes that are explicitly unchecked.
   List<String> allUnChecked() {
     return MapScrewdriver(_state?.checkBoxStates ?? <String, bool?>{})
         .where((k, v) => v == false)
@@ -48,39 +66,38 @@ class MyCheckboxGroupController {
         .toList();
   }
 
+  /// Returns whether the number of checked checkboxes differs from [total].
   bool hasUnchecked(int total) {
     final list = allChecked();
     return list.length != total;
   }
 
+  /// Returns whether the checkbox with the given [id] is checked.
   bool checked(String id) {
     return allChecked().contains(id);
   }
 }
 
+/// Manages the check state of the [MyCheckbox]es below it.
 ///
-/// CheckBox group, you can use a controller to control the selection state of multiple CheckBoxes within the group.
+/// Only checkboxes that have an [MyCheckbox.id] take part. Use [controller] to
+/// change the state from code and [onChangeGroup] to observe it. The [child]
+/// can
+/// be any widget tree containing checkboxes. For example:
 ///
-/// The child property can be any container component that contains a TDCheckBox. For example:
 /// ```dart
 /// MyCheckboxGroup(
-///   child: Row(
+///   onChangeGroup: (ids) {},
+///   child: Column(
 ///     children: [
-///       MyCheckBox(),
-///       Column(
-///         children: [
-///           MyCheckBox()
-///           ...
-///         ]
-///       )
-///       ...
-///     ]
-///   )
+///       MyCheckbox(id: 'a', title: 'A'),
+///       MyCheckbox(id: 'b', title: 'B'),
+///     ],
+///   ),
 /// )
 /// ```
-///
-///
 class MyCheckboxGroup extends StatefulWidget {
+  /// Creates a group that manages the checkboxes in [child].
   const MyCheckboxGroup({
     required this.child,
     super.key,
@@ -97,40 +114,48 @@ class MyCheckboxGroup extends StatefulWidget {
     this.onOverloadChecked,
   });
 
-  ///
-  /// It can be any container containing MyCheckbox, for example:
-  /// ```dart
-  /// Row(
-  ///   children: [
-  ///     MyCheckBox(),
-  ///     MyCheckBox(),
-  ///     ...
-  ///   ]
-  /// )
-  /// ```
-  ///
+  /// The widget tree that contains the managed checkboxes.
   final Widget child;
 
+  /// Called with the ids of all checked checkboxes whenever the state changes.
   final OnGroupChange? onChangeGroup;
 
+  /// Controls the group programmatically.
   final MyCheckboxGroupController? controller;
 
+  /// The maximum number of checkboxes that can be checked at the same time.
+  ///
+  /// When reached, further checks are rejected and [onOverloadChecked] is
+  /// called.
   final int? maxChecked;
 
+  /// The ids of the checkboxes that are initially checked.
+  ///
+  /// The group's state is reset when this list changes.
   final List<String>? checkedIds;
 
+  /// Called when the user tries to check more than [maxChecked] checkboxes.
   final VoidCallback? onOverloadChecked;
 
+  /// The default maximum number of title lines for the checkboxes in the group.
   final int? titleMaxLine;
 
+  /// The default content builder for the checkboxes in the group.
   final ContentBuilder? customContentBuilder;
 
+  /// The default space between indicator and content for the checkboxes in the
+  /// group.
   final double? spacing;
 
+  /// The default indicator shape for the checkboxes in the group.
   final MyCheckboxShape? shape;
 
+  /// The content direction for the checkboxes in the group.
+  ///
+  /// Takes precedence over [MyCheckbox.contentDirection].
   final MyContentDirection? contentDirection;
 
+  /// The default indicator builder for the checkboxes in the group.
   final IconBuilder? customIconBuilder;
 
   @override
@@ -139,6 +164,7 @@ class MyCheckboxGroup extends StatefulWidget {
   }
 }
 
+/// The state of a [MyCheckboxGroup].
 class MyCheckboxGroupState extends State<MyCheckboxGroup> {
   ///
   /// Manage the status of all child CheckBoxes
@@ -256,10 +282,13 @@ class MyCheckboxGroupState extends State<MyCheckboxGroup> {
   }
 }
 
+/// Exposes the [MyCheckboxGroupState] to the checkboxes below a group.
 class MyCheckboxGroupInherited extends InheritedWidget {
+  /// Creates an inherited widget that exposes [state] to [child].
   const MyCheckboxGroupInherited(this.state, Widget child, {super.key})
     : super(child: child);
 
+  /// The state of the enclosing group.
   final MyCheckboxGroupState state;
 
   ///
@@ -276,7 +305,18 @@ class MyCheckboxGroupInherited extends InheritedWidget {
   }
 }
 
+/// A [MyCheckboxGroup] that also lays out its checkboxes.
+///
+/// Either pass an arbitrary [child], or a `direction` together with
+/// `directionalMyCheckboxes` to lay the checkboxes out in a column or row.
+/// `selectIds` sets the initially checked ids and `maxSelected` the limit.
+/// In `cardMode` every checkbox must itself be in card mode.
 class MyCheckboxGroupContainer extends MyCheckboxGroup {
+  /// Creates a group that lays out its checkboxes.
+  ///
+  /// Asserts that `direction` and `directionalMyCheckboxes` are given together,
+  /// that a `child` is given otherwise, and that horizontal layouts do not use
+  /// subtitles.
   MyCheckboxGroupContainer({
     super.key,
     Widget? child, // If you use child, do not set direction
@@ -325,11 +365,11 @@ class MyCheckboxGroupContainer extends MyCheckboxGroup {
            assert(direction != null && directionalMyCheckboxes != null, '');
            for (final element in directionalMyCheckboxes!) {
              // if use cardMode at MyRadioGroup, then every MyRadio should
-             // set it's own carMode to true.
+             // set its own cardMode to true.
              if (!element.cardMode) {
                throw FlutterError(
                  'if use cardMode at MyCheckboxGroupContainer, then every '
-                 "TDCheckbox should set it's own carMode to true.",
+                 "MyCheckbox should set its own cardMode to true.",
                );
              }
              if (element.subtitle != null && direction == Axis.horizontal) {
@@ -419,6 +459,9 @@ class MyCheckboxGroupContainer extends MyCheckboxGroup {
   }
 }
 
+/// The state of a [MyCheckboxGroupContainer].
 class MyCheckboxGroupContainerState extends MyCheckboxGroupState {}
 
+/// Signature of the callback that reports the ids of the checked checkboxes of
+/// a [MyCheckboxGroupContainer].
 typedef OnCheckBoxGroupChange = void Function(List<String> ids);

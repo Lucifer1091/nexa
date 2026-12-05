@@ -3,7 +3,10 @@ import 'dart:ui';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 
+/// Adds [toBorderSide] to [MyBorderSide].
 extension MyBorderSideToBorderSide on MyBorderSide {
+  /// Converts this to a [BorderSide], or [BorderSide.none] when [width] is null
+  /// or zero.
   BorderSide toBorderSide() {
     if (width == null || width == 0) return BorderSide.none;
     return BorderSide(
@@ -15,7 +18,9 @@ extension MyBorderSideToBorderSide on MyBorderSide {
   }
 }
 
+/// Adds [toBorder] to [MyBorder].
 extension MyBorderToBorder on MyBorder {
+  /// Converts this to a [Border], using [BorderSide.none] for missing sides.
   Border toBorder() {
     return Border(
       top: top?.toBorderSide() ?? BorderSide.none,
@@ -98,6 +103,7 @@ class MyBorder {
     );
   }
 
+  /// Linearly interpolates between [a] and [b] at position [t].
   static MyBorder? lerp(MyBorder? a, MyBorder? b, double t) {
     if (identical(a, b)) return a;
     return MyBorder(
@@ -112,12 +118,14 @@ class MyBorder {
     );
   }
 
+  /// Whether any side of this border has a non-zero width.
   bool get hasBorder =>
       (top?.width ?? 0) != 0 ||
       (right?.width ?? 0) != 0 ||
       (bottom?.width ?? 0) != 0 ||
       (left?.width ?? 0) != 0;
 
+  /// A border without any visible side that does not merge with others.
   static const MyBorder none = MyBorder(canMerge: false);
 
   /// Creates a [MyBorder] that represents the addition of the two given
@@ -146,6 +154,7 @@ class MyBorder {
     );
   }
 
+  /// Returns a copy with the given fields replaced.
   MyBorder copyWith({
     EdgeInsetsGeometry? padding,
     MyBorderSide? top,
@@ -182,6 +191,7 @@ class MyBorder {
   /// The right side of this border.
   final MyBorderSide? right;
 
+  /// The bottom side of this border.
   final MyBorderSide? bottom;
 
   /// The left side of this border.
@@ -318,6 +328,7 @@ class MyBorderSide with Diagnosticable {
     );
   }
 
+  /// Linearly interpolates between [a] and [b] at position [t].
   static MyBorderSide? lerp(MyBorderSide? a, MyBorderSide? b, double t) {
     if (identical(a, b)) return a;
     return MyBorderSide(
@@ -386,7 +397,12 @@ class MyBorderSide with Diagnosticable {
   }
 }
 
+/// Adds [toBorder] to [MyRoundedSuperellipseBorder].
 extension MyRoundedSuperellipseBorderExt on MyRoundedSuperellipseBorder {
+  /// Converts this to a [RoundedSuperellipseBorder].
+  ///
+  /// The radius is resolved with [textDirection] (left to right when null) and
+  /// falls back to [defaultRadius].
   ShapeBorder toBorder({
     TextDirection? textDirection,
     BorderRadius defaultRadius = BorderRadius.zero,
@@ -403,8 +419,10 @@ extension MyRoundedSuperellipseBorderExt on MyRoundedSuperellipseBorder {
 /// [RSuperellipse].
 @immutable
 class MyRoundedSuperellipseBorder extends MyBorder {
+  /// Creates a [MyRoundedSuperellipseBorder].
   const MyRoundedSuperellipseBorder({super.canMerge, this.side, super.radius});
 
+  /// The outline drawn around the shape.
   final MyBorderSide? side;
 
   @override

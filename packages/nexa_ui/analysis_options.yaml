@@ -18,8 +18,7 @@ analyzer:
     depend_on_referenced_packages: error
     discarded_futures: error
     avoid_print: error
-    # TODO(nexa Phase 7): raise to warning once every public member is documented.
-    public_member_api_docs: info
+    public_member_api_docs: warning
     unawaited_futures: error
   exclude:
     - build/**

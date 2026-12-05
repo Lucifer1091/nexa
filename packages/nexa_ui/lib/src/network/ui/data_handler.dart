@@ -9,7 +9,19 @@ import 'package:material_ui/material_ui.dart';
 /// - [success]: Data has been successfully loaded
 /// - [error]: An error occurred during data loading
 /// - [empty]: No data is available or data is empty
-enum DataState { loading, success, error, empty }
+enum DataState {
+  /// Data is being fetched or processed.
+  loading,
+
+  /// Data was loaded successfully.
+  success,
+
+  /// An error occurred while loading data.
+  error,
+
+  /// The operation finished but there is no data.
+  empty,
+}
 
 /// Global configuration singleton for managing default widgets across the app
 ///

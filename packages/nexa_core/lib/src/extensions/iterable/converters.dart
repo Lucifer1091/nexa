@@ -6,10 +6,11 @@ import '../../constants/types.dart';
 import './sanitizers.dart';
 import './validators.dart';
 
-/// Returns zero value for num, depends on required type.
+/// The zero of type [T]: `0.0` for [double], otherwise `0`.
 ///
-/// It will be `0` for [int] and `0.0` for [double].
-T _zero<T extends num>() => T == int ? 0 as T : 0.0 as T;
+/// Using `0` for `num` keeps sums of ints as ints when [T] is inferred as
+/// `num`.
+T _zero<T extends num>() => T == double ? 0.0 as T : 0 as T;
 
 /// Statistical and aggregation helpers for nullable numeric iterables.
 ///
@@ -186,6 +187,8 @@ extension EnumConverter<T extends Enum> on Iterable<T> {
     return null;
   }
 
+  /// Returns the enum value whose `name` equals [name], or [orElse] if there is
+  /// none.
   T byNameOr(String name, T orElse) => byNameOrNull(name) ?? orElse;
 
   /// Returns the first enum value matching [test], or `null` if none matches.
@@ -211,6 +214,9 @@ extension IterableScrewDriver<T> on Iterable<T>? {
       ) ??
       _zero<R>();
 
+  /// Returns the product of the values produced by [selector] for each element.
+  ///
+  /// Returns zero when the iterable is `null` or empty.
   num prodBy<R extends num>(Transformer<T, R> selector) => isBlank
       ? _zero()
       : this!.skip(1).fold<num>(selector(this!.first), (previous, element) {
@@ -301,6 +307,11 @@ extension IterableScrewDriver<T> on Iterable<T>? {
     return map;
   }
 
+  /// Groups the elements by the key returned by [selector].
+  ///
+  /// Each group keeps the elements in iteration order. If [transform] is given,
+  /// the group stores `transform(element)` instead of the element itself.
+  /// Returns an empty map when the iterable is `null` or empty.
   Map<K, List<V>> groupBy<K, V>(
     Transformer<T, K> selector, {
     Transformer<T, V>? transform,

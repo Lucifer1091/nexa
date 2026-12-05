@@ -5,7 +5,12 @@ import 'package:nexa_theme/nexa_theme.dart';
 import '../common/my_border.dart';
 import '../common/my_decoration.dart';
 
+/// Lays out a label, [child], description and error message in a column.
+///
+/// The label, description and error styles come from [decoration] and fall
+/// back to the theme.
 class MyInputDecorator extends StatelessWidget {
+  /// Creates a [MyInputDecorator].
   const MyInputDecorator({
     super.key,
     this.child,
@@ -15,10 +20,21 @@ class MyInputDecorator extends StatelessWidget {
     this.decoration,
   });
 
+  /// The input widget shown below the label.
   final Widget? child;
+
+  /// The widget shown above [child], usually a label text.
   final Widget? label;
+
+  /// The widget shown below [child] when there is an error.
   final Widget? error;
+
+  /// The widget shown below [child] to describe it.
   final Widget? description;
+
+  /// The decoration that supplies the styles, paddings and error state.
+  ///
+  /// Defaults to a border of the theme border color.
   final MyDecoration? decoration;
 
   @override
@@ -86,6 +102,7 @@ class MyInputDecorator extends StatelessWidget {
   }
 }
 
+/// Adds [fallback] to [TextStyle].
 extension TextStyleExtension on TextStyle {
   /// Returns a new TextStyle where any null property is replaced by the
   /// corresponding property if passed as a parameter. If both are null, the

@@ -4,7 +4,8 @@ import 'package:material_ui/material_ui.dart';
 ///
 /// Best used with a [Hero] animation.
 class HeroDialogRoute<T> extends PageRoute<T> {
-  /// {@macro hero_dialog_route}
+  /// Creates a route that shows the widget built by `builder` over a
+  /// dimmed barrier, so a [Hero] can fly from the page into the dialog.
   HeroDialogRoute({
     required this._builder,
     super.settings,

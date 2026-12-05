@@ -7,13 +7,53 @@ import 'package:nexa_theme/nexa_theme.dart';
 
 import '../text/my_text.dart';
 
-enum MyBadgeType { redPoint, message, bubble, square, subscript }
+/// The shape of a [MyBadge].
+enum MyBadgeType {
+  /// A small dot without any text.
+  redPoint,
 
-enum MyBadgeBorder { large, small }
+  /// A rounded pill (a circle for one character) showing the value.
+  message,
 
-enum MyBadgeSize { large, small }
+  /// A speech-bubble shape showing the value.
+  bubble,
 
+  /// A rectangle with rounded corners showing the value.
+  square,
+
+  /// A triangular corner ribbon showing the value.
+  subscript,
+}
+
+/// The corner rounding of a square [MyBadge].
+enum MyBadgeBorder {
+  /// Corners with a radius of 8.
+  large,
+
+  /// Corners with a radius of 2.
+  small,
+}
+
+/// The size preset of a [MyBadge].
+enum MyBadgeSize {
+  /// A 20 logical pixel badge with medium label text.
+  large,
+
+  /// A 16 logical pixel badge with small label text.
+  small,
+}
+
+/// A small badge for counts, short messages or status dots.
+///
+/// [type] selects the shape. The displayed value is [message] when it is not
+/// blank, otherwise [count], capped as `maxCount+` once it exceeds [maxCount].
+/// Use [MyBadgeWrapper] to attach a badge to another widget.
+///
+/// ```dart
+/// const MyBadge(MyBadgeType.message, count: 120) // shows "99+"
+/// ```
 class MyBadge extends StatelessWidget {
+  /// Creates a badge of the given [type].
   const MyBadge(
     this.type, {
     super.key,
@@ -31,30 +71,51 @@ class MyBadge extends StatelessWidget {
     this.showZero = true,
   });
 
+  /// The number to display.
+  ///
+  /// Ignored when [message] is not blank.
   final num? count;
 
+  /// The largest count shown as is.
+  ///
+  /// A larger [count] is shown as `maxCount+`. A value of 0 or less (or null)
+  /// disables the cap.
   final num? maxCount;
 
+  /// The text to display instead of [count].
   final String? message;
 
+  /// The shape of the badge.
   final MyBadgeType type;
 
+  /// The size preset of the badge.
   final MyBadgeSize size;
 
+  /// The corner rounding used by [MyBadgeType.square].
   final MyBadgeBorder border;
 
+  /// The background color; defaults to the theme's destructive color.
   final Color? color;
 
+  /// The color of the text; defaults to the theme's destructive foreground
+  /// color.
   final Color? textColor;
 
+  /// Currently unused: the text style is derived from [size] and [textColor].
   final TextStyle? style;
 
+  /// The large dimension of the trapezoid clip used by [MyBadgeType.subscript].
   final double widthLarge;
 
+  /// The small dimension of the trapezoid clip used by [MyBadgeType.subscript].
   final double widthSmall;
 
+  /// The padding around the text of [MyBadgeType.subscript].
   final EdgeInsetsGeometry? padding;
 
+  /// Whether a badge whose value is the number 0 is shown.
+  ///
+  /// Applies to the message, bubble and square types.
   final bool showZero;
 
   double _getBadgeSize() {
@@ -216,7 +277,12 @@ class _TrapezoidPath extends CustomClipper<Path> {
   bool shouldReclip(CustomClipper<Path> oldClipper) => true;
 }
 
+/// Overlays an optional [MyBadge] on a [child].
+///
+/// When [badge] is null only [child] is built. The badge is positioned with
+/// [top], [right], [left] and [bottom] relative to the child's stack.
 class MyBadgeWrapper extends StatelessWidget {
+  /// Creates a wrapper that overlays [badge] on [child].
   const MyBadgeWrapper({
     required this.child,
     this.badge,
@@ -229,8 +295,13 @@ class MyBadgeWrapper extends StatelessWidget {
     this.width,
   });
 
+  /// The widget the badge is attached to.
   final Widget child;
+
+  /// The badge to overlay, or null to show only [child].
   final MyBadge? badge;
+
+  /// The offsets of the badge from the edges of the stack.
   final double? top, right, left, bottom, height, width;
 
   @override
@@ -259,7 +330,13 @@ class MyBadgeWrapper extends StatelessWidget {
   }
 }
 
+/// Describes whether and where to show a badge on another widget.
+///
+/// Used by components that can display a badge, such as navigation items.
 class MyBadgeConfig {
+  /// Creates a badge configuration.
+  ///
+  /// [badge] defaults to a red point.
   const MyBadgeConfig({
     this.enabled = true,
     this.top,
@@ -267,8 +344,15 @@ class MyBadgeConfig {
     MyBadge? badge,
   }) : badge = badge ?? const MyBadge(MyBadgeType.redPoint);
 
+  /// Whether the badge is shown.
   final bool enabled;
+
+  /// The distance from the top edge of the host widget.
   final double? top;
+
+  /// The distance from the right edge of the host widget.
   final double? right;
+
+  /// The badge to show.
   final MyBadge badge;
 }

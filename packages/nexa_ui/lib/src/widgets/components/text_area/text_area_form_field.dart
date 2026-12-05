@@ -5,7 +5,11 @@ import '../../common/my_decoration.dart';
 import '../../form/field.dart';
 import './textarea.dart';
 
+/// A [MyTextarea] integrated with [MyForm] validation and decoration.
 class MyTextareaFormField extends MyFormBuilderField<String> {
+  /// Creates a [MyTextareaFormField].
+  ///
+  /// The remaining parameters are forwarded to [MyTextarea].
   MyTextareaFormField({
     super.key,
     super.id,
@@ -190,6 +194,9 @@ class MyTextareaFormField extends MyFormBuilderField<String> {
          },
        );
 
+  /// Controls the text of the field.
+  ///
+  /// When null, the field creates and disposes its own controller.
   final TextEditingController? controller;
 
   @override

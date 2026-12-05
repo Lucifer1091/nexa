@@ -14,6 +14,7 @@ import '../../common/portal.dart';
 
 /// Controls the visibility of a [MyPopover].
 class MyPopoverController extends ChangeNotifier {
+  /// Creates a [MyPopoverController], initially open when `isOpen` is true.
   MyPopoverController({this._isOpen = false});
 
   bool _isOpen = false;
@@ -35,6 +36,7 @@ class MyPopoverController extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Shows the popover when [open] is true and hides it otherwise.
   void setOpen(bool open) {
     if (_isOpen == open) return;
     _isOpen = open;
@@ -45,7 +47,26 @@ class MyPopoverController extends ChangeNotifier {
   void toggle() => _isOpen ? hide() : show();
 }
 
+/// Shows a [popover] next to [child], above the other content.
+///
+/// Visibility is driven either by a [controller] or by the [visible] flag; one
+/// of them must be given. By default the popover closes when the user taps
+/// outside of it.
+///
+/// ```dart
+/// MyPopover(
+///   controller: controller,
+///   popover: (context) => const Text('Hello'),
+///   child: ElevatedButton(
+///     onPressed: controller.toggle,
+///     child: const Text('Toggle'),
+///   ),
+/// )
+/// ```
 class MyPopover extends StatefulWidget {
+  /// Creates a [MyPopover].
+  ///
+  /// Exactly one of [controller] and [visible] must be provided.
   const MyPopover({
     required this.child,
     required this.popover,

@@ -7,7 +7,19 @@ import '../../common/my_decoration.dart';
 import '../../common/portal.dart';
 import '../popover/popover.dart';
 
+/// Shows a card next to [child] while the pointer hovers over it.
+///
+/// The card stays open while the pointer moves from [child] onto the card.
+/// On touch devices a long press on [child] opens it.
+///
+/// ```dart
+/// MyHoverCard(
+///   hoverBuilder: (context) => const Text('Details'),
+///   child: const Text('Hover me'),
+/// )
+/// ```
 class MyHoverCard extends StatefulWidget {
+  /// Creates a [MyHoverCard].
   const MyHoverCard({
     required this.child,
     required this.hoverBuilder,
@@ -24,17 +36,48 @@ class MyHoverCard extends StatefulWidget {
     this.requestFocusOnOpen = false,
   });
 
+  /// The widget that triggers the card.
   final Widget child;
+
+  /// Builds the content of the card.
   final WidgetBuilder hoverBuilder;
+
+  /// Controls whether the card is open.
+  ///
+  /// When `null`, the card creates and owns a controller.
   final MyPopoverController? controller;
+
+  /// How long the pointer must hover before the card opens.
+  ///
+  /// Defaults to 200 milliseconds.
   final Duration? wait;
+
+  /// How long the card stays open after the pointer has left it.
+  ///
+  /// Defaults to 500 milliseconds.
   final Duration? debounce;
+
+  /// Where the card is placed relative to [child].
+  ///
+  /// Defaults to centered below [child], 8 logical pixels away.
   final MyAnchorBase? anchor;
+
+  /// How hover and long press are hit tested on [child].
   final HitTestBehavior? behavior;
+
+  /// Whether tapping outside the card closes it, defaults to `true`.
   final bool closeOnTapOutside;
+
+  /// The padding around the card content.
   final EdgeInsetsGeometry? padding;
+
+  /// The decoration of the card surface.
   final MyDecoration? decoration;
+
+  /// The shadows of the card surface.
   final List<BoxShadow>? shadows;
+
+  /// Whether the card takes focus when it opens, defaults to `false`.
   final bool requestFocusOnOpen;
 
   @override

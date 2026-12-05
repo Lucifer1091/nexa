@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'widgets/gap.dart';
 import 'widgets/sliver_gap.dart';
 
+/// Inserts [Gap]s between the widgets of a list.
 extension GapPackageListExtension<T extends Widget> on List<T> {
   /// Inserts a [Gap] between each widget in the list.
   List<Widget> gap(
@@ -40,6 +41,7 @@ extension GapPackageListExtension<T extends Widget> on List<T> {
   }
 }
 
+/// Inserts [SliverGap]s between the slivers of a list.
 extension SliverGapPackageListExtension<T extends Widget> on List<T> {
   /// Inserts a [SliverGap] between each sliver in the list.
   List<Widget> sliverGap(double mainAxisExtent, {Color? color}) {

@@ -3,9 +3,14 @@ import 'dart:math';
 
 import 'package:flutter/scheduler.dart';
 
+/// Small helpers for timing, post-frame callbacks and random values.
 class CommonUtils {
   CommonUtils._();
 
+  /// Counts down [duration] in one second steps.
+  ///
+  /// [onTick] is called every second with the remaining time, and [onDone] once
+  /// when the countdown reaches zero.
   void timer({
     required Duration duration,
     required void Function(Duration time) onTick,

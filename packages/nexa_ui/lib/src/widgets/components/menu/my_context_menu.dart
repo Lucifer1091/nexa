@@ -12,6 +12,7 @@ import 'my_menu.dart';
 
 /// Opens a reusable [MyMenuGroup] at the pointer location.
 class MyContextMenu extends StatefulWidget {
+  /// Creates a context menu around [child] that shows [items].
   const MyContextMenu({
     required this.child,
     required this.items,
@@ -31,20 +32,61 @@ class MyContextMenu extends StatefulWidget {
     this.onOpenChanged,
   });
 
+  /// The widget that opens the menu on a secondary tap or a long press.
   final Widget child;
+
+  /// The items of the menu.
   final List<MyMenuItem> items;
+
+  /// Controls and observes whether the menu is open.
+  ///
+  /// If null, the menu creates its own controller.
   final MyPopoverController? controller;
+
+  /// Whether the menu can be opened. Defaults to true.
+  ///
+  /// Disabling it closes an open menu.
   final bool enabled;
+
+  /// Whether selecting an item closes the menu. Defaults to true.
   final bool closeOnSelect;
+
+  /// Whether tapping outside the menu closes it. Defaults to true.
   final bool closeOnTapOutside;
+
+  /// Whether focus moves to the menu when it opens. Defaults to true.
   final bool requestFocusOnOpen;
+
+  /// The padding around the menu items.
+  ///
+  /// If null, 4 logical pixels on all sides.
   final EdgeInsetsGeometry? padding;
+
+  /// The decoration of the menu surface, or null for the popover default.
   final MyDecoration? decoration;
+
+  /// The shadows of the menu surface, or null for the popover default.
   final List<BoxShadow>? shadows;
+
+  /// The size constraints of the menu.
+  ///
+  /// Defaults to a width between 192 and 320 logical pixels.
   final BoxConstraints constraints;
+
+  /// How the area around [child] behaves during hit testing.
   final HitTestBehavior? behavior;
+
+  /// How long a press must last to open the menu, or null for the platform's
+  /// long-press timeout.
   final Duration? longPressDuration;
+
+  /// Whether the browser's own context menu is disabled while this widget
+  /// exists.
+  ///
+  /// Only has an effect on the web. Defaults to true.
   final bool suppressBrowserContextMenu;
+
+  /// Called with whether the menu is open whenever that changes.
   final ValueChanged<bool>? onOpenChanged;
 
   @override

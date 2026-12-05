@@ -2,9 +2,28 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:nexa_theme/nexa_theme.dart';
 
-enum MyBannerPosition { topRight, topLeft }
+/// The corner of its child where a [MyBanner] ribbon is placed.
+enum MyBannerPosition {
+  /// The top-right corner.
+  topRight,
 
+  /// The top-left corner.
+  topLeft,
+}
+
+/// A corner ribbon laid over the top corner of a [child].
+///
+/// The ribbon only appears when [label] is not empty.
+///
+/// ```dart
+/// MyBanner(
+///   label: 'NEW',
+///   position: MyBannerPosition.topRight,
+///   child: Card(child: Text('Item')),
+/// )
+/// ```
 class MyBanner extends StatelessWidget {
+  /// Creates a banner over the corner of [child].
   const MyBanner({
     required this.child,
     super.key,
@@ -15,11 +34,24 @@ class MyBanner extends StatelessWidget {
     this.position = MyBannerPosition.topLeft,
   }) : assert(bannerWidth >= 100.0, 'bannerWidth cannot be less than 100');
 
+  /// The text on the ribbon; the ribbon is hidden when null or empty.
   final String? label;
+
+  /// The widget the ribbon is laid over.
   final Widget child;
+
+  /// The color of the ribbon; defaults to the theme's primary color.
   final Color? bannerColor;
+
+  /// The color of the label; defaults to white.
   final Color? labelColor;
+
+  /// The requested width of the ribbon; must be at least 100.
+  ///
+  /// Currently the ribbon is always drawn 100 logical pixels wide.
   final double bannerWidth;
+
+  /// The corner of [child] that carries the ribbon.
   final MyBannerPosition position;
 
   @override
@@ -47,6 +79,7 @@ class MyBanner extends StatelessWidget {
     );
   }
 
+  /// Builds the positioned ribbon for the configured [position].
   Positioned buildBanner(BuildContext context) {
     switch (position) {
       case MyBannerPosition.topRight:

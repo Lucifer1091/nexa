@@ -5,8 +5,10 @@ import 'package:nexa_theme/nexa_theme.dart';
 import '../models/sliding_toast_setting.dart';
 import '../models/toast_style.dart';
 
+/// A bar that shrinks to show how much time is left until a toast is
+/// dismissed.
 class ToastProgressBarWidget extends StatelessWidget {
-  /// A progress bar to show the remaining time left to dismiss the toast
+  /// Creates a [ToastProgressBarWidget] driven by [animation].
   const ToastProgressBarWidget({
     required this.animation,
     required this.toastStyle,
@@ -14,8 +16,15 @@ class ToastProgressBarWidget extends StatelessWidget {
     super.key,
   });
 
+  /// The animation from 1 to 0 that sets the remaining width of the bar.
   final Animation<double> animation;
+
+  /// The style that provides the color of the bar.
+  ///
+  /// The color defaults to the theme primary color.
   final ToastStyle toastStyle;
+
+  /// The setting that provides the height of the bar, clamped between 2 and 8.
   final SlidingToastSetting toastSetting;
 
   @override

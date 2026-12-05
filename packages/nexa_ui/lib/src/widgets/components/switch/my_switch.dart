@@ -7,13 +7,57 @@ import '../loading/my_loader.dart';
 import '../text/my_text.dart';
 import './my_cupertino_switch.dart';
 
+/// Signature of the callback invoked when a [MySwitch] is toggled.
+///
+/// `value` is the requested new state. Return true if the change was handled
+/// externally (for example by rebuilding with a new `isOn`), or false to let
+/// the switch update itself.
 typedef OnSwitchChanged = bool Function(bool value);
 
-enum MySwitchSize { large, medium, small }
+/// The size of a [MySwitch].
+enum MySwitchSize {
+  /// 52 by 32 logical pixels.
+  large,
 
-enum MySwitchType { fill, text, loading, icon }
+  /// 45 by 28 logical pixels; the default.
+  medium,
 
+  /// 39 by 24 logical pixels.
+  small,
+}
+
+/// What a [MySwitch] shows on its thumb.
+enum MySwitchType {
+  /// Nothing; a plain switch.
+  fill,
+
+  /// The open or close text.
+  text,
+
+  /// A loading indicator; the switch is disabled while it shows.
+  loading,
+
+  /// A check mark when on, a cross when off.
+  icon,
+}
+
+/// An on/off switch in the iOS style, with optional text, icon or loading
+/// content on the thumb.
+///
+/// The switch follows [isOn] whenever the widget is rebuilt. Its
+/// [onChanged] callback returns whether the change was handled externally.
+///
+/// ```dart
+/// MySwitch(
+///   isOn: _enabled,
+///   onChanged: (value) {
+///     setState(() => _enabled = value);
+///     return true;
+///   },
+/// )
+/// ```
 class MySwitch extends StatefulWidget {
+  /// Creates a [MySwitch].
   const MySwitch({
     super.key,
     this.enable = true,
@@ -31,18 +75,55 @@ class MySwitch extends StatefulWidget {
     this.closeText,
   });
 
+  /// Whether the switch can be toggled; a disabled switch is drawn faded.
   final bool enable;
+
+  /// Whether the switch is on.
   final bool isOn;
+
+  /// The track color when on; defaults to the theme's primary color.
   final Color? trackOnColor;
+
+  /// The track color when off; defaults to the theme's secondary color.
   final Color? trackOffColor;
+
+  /// The color of the thumb content when on; defaults to the theme's primary
+  /// color.
   final Color? thumbContentOnColor;
+
+  /// The color of the thumb content when off; defaults to the theme's
+  /// destructive color.
   final Color? thumbContentOffColor;
+
+  /// The text style of the thumb text when on; defaults to a font size of 14.
+  ///
+  /// Only used by [MySwitchType.text].
   final TextStyle? thumbContentOnFont;
+
+  /// The text style of the thumb text when off; defaults to a font size of 14.
+  ///
+  /// Only used by [MySwitchType.text].
   final TextStyle? thumbContentOffFont;
+
+  /// The size of the switch; defaults to [MySwitchSize.medium].
   final MySwitchSize? size;
+
+  /// The content shown on the thumb; defaults to [MySwitchType.fill].
   final MySwitchType? type;
+
+  /// Called when the user toggles the switch.
+  ///
+  /// See [OnSwitchChanged] for the meaning of the return value.
   final OnSwitchChanged? onChanged;
+
+  /// The thumb text shown when on; defaults to `Open`.
+  ///
+  /// Only used by [MySwitchType.text].
   final String? openText;
+
+  /// The thumb text shown when off; defaults to `Close`.
+  ///
+  /// Only used by [MySwitchType.text].
   final String? closeText;
 
   @override
@@ -51,7 +132,9 @@ class MySwitch extends StatefulWidget {
   }
 }
 
+/// The state of a [MySwitch].
 class MySwitchState extends State<MySwitch> {
+  /// Whether the switch is currently on.
   bool isOn = false;
 
   @override

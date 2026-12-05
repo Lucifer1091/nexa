@@ -7,24 +7,75 @@ import 'package:nexa_theme/nexa_theme.dart';
 import '../../../utilities/my_platform.dart';
 import '../../common/my_gesture_detector.dart';
 
-enum MyStepperSize { small, medium, large }
+/// The size of a [MyStepper].
+enum MyStepperSize {
+  /// The smallest size.
+  small,
 
-enum MyStepperTheme { normal, filled, outline }
+  /// The default size.
+  medium,
 
-enum MyStepperIconType { remove, add }
+  /// The largest size.
+  large,
+}
 
-enum MyStepperOverlimitType { minus, plus }
+/// The visual style of a [MyStepper].
+enum MyStepperTheme {
+  /// Plain icons and number without background or border.
+  normal,
 
-enum MyStepperEventType { cleanValue }
+  /// The buttons and the number sit on a filled background.
+  filled,
 
+  /// The buttons and the number are surrounded by a border.
+  outline,
+}
+
+/// The kind of button of a [MyStepper].
+enum MyStepperIconType {
+  /// The button that decreases the value.
+  remove,
+
+  /// The button that increases the value.
+  add,
+}
+
+/// The limit that a [MyStepper] value went past.
+enum MyStepperOverlimitType {
+  /// The value went below the minimum.
+  minus,
+
+  /// The value went above the maximum.
+  plus,
+}
+
+/// An event that can be sent to a [MyStepper] through its
+/// `eventController`.
+enum MyStepperEventType {
+  /// Resets the value to 0 and unfocuses the input.
+  cleanValue,
+}
+
+/// Signature of the callback invoked when a [MyStepper] value goes past its
+/// limit; [type] tells which one.
 typedef MyStepperOverlimitFunction = void Function(MyStepperOverlimitType type);
 
+/// Reads and sets the value of a [MyStepper] from outside the widget.
+///
+/// Pass it as [MyStepper.controller]. While it is attached, the stepper shows
+/// and updates [value].
 class MyStepperController {
   _MyStepperState? _state;
 
   int _value = 0;
+
+  /// The current value of the stepper.
   int get value => _value;
 
+  /// Sets the value and updates the attached [MyStepper].
+  ///
+  /// The value is not clamped to the stepper's limits and `onChange` is not
+  /// called.
   set value(int value) {
     _value = value;
     _state?.updateUI();
@@ -36,7 +87,22 @@ class MyStepperController {
   }
 }
 
+/// A numeric stepper: an input field between a button that decreases the
+/// value and a button that increases it.
+///
+/// The value changes by [step] per tap and is kept between [min] and [max]; the
+/// user can also type a number unless [disableInput] is true.
+///
+/// ```dart
+/// MyStepper(
+///   min: 1,
+///   max: 10,
+///   defaultValue: 1,
+///   onChange: (value) => debugPrint('value: $value'),
+/// )
+/// ```
 class MyStepper extends StatefulWidget {
+  /// Creates a [MyStepper].
   const MyStepper({
     super.key,
     this.disableInput = false,
@@ -56,20 +122,57 @@ class MyStepper extends StatefulWidget {
     this.controller,
   });
 
+  /// Whether typing a number is disabled, leaving only the buttons.
   final bool disableInput;
+
+  /// Whether the whole stepper is disabled.
   final bool disabled;
+
+  /// The width of the input field; defaults to 34, 38 or 45 for the small,
+  /// medium and large [size].
   final double? inputWidth;
+
+  /// The maximum value; defaults to 100.
   final int max;
+
+  /// The minimum value; defaults to 0.
   final int min;
+
+  /// The size of the stepper.
   final MyStepperSize size;
+
+  /// The amount by which the buttons change the value; defaults to 1.
   final int step;
+
+  /// The visual style of the stepper.
   final MyStepperTheme theme;
+
+  /// The initial value.
+  ///
+  /// It is only read when the widget's state is created, and ignored when a
+  /// [controller] is given. When null, [defaultValue] is used.
   final int? value;
+
+  /// The initial value when [value] is null.
   final int? defaultValue;
+
+  /// Called when the input field loses focus.
   final VoidCallback? onBlur;
+
+  /// Called with the new value when it changes, whether through the buttons or
+  /// by typing.
   final ValueChanged<int>? onChange;
+
+  /// Called when the value goes below [min] or above [max].
+  ///
+  /// The value is clamped to the limit.
   final MyStepperOverlimitFunction? onOverlimit;
+
+  /// A stream through which events such as [MyStepperEventType.cleanValue] can
+  /// be sent to the stepper.
   final StreamController<MyStepperEventType>? eventController;
+
+  /// A controller to read and set the value from outside.
   final MyStepperController? controller;
 
   @override
@@ -362,7 +465,9 @@ class _MyStepperState extends State<MyStepper> {
   }
 }
 
+/// A button of a [MyStepper] that decreases or increases the value.
 class MyStepperIconButton extends StatelessWidget {
+  /// Creates a [MyStepperIconButton] of the given [type].
   const MyStepperIconButton({
     required this.type,
     super.key,
@@ -372,10 +477,19 @@ class MyStepperIconButton extends StatelessWidget {
     this.theme = MyStepperTheme.normal,
   });
 
+  /// Called when the button is tapped; ignored while [disabled] is true.
   final VoidCallback? onTap;
+
+  /// The size of the button icon.
   final MyStepperSize size;
+
+  /// Whether this is the decrease or the increase button.
   final MyStepperIconType type;
+
+  /// Whether the button is disabled and drawn muted.
   final bool disabled;
+
+  /// The visual style of the button.
   final MyStepperTheme theme;
 
   double _getIconSize() {

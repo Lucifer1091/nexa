@@ -121,10 +121,21 @@ final class Debouncer {
   }
 }
 
+/// Runs an action at most once per [duration].
+///
+/// Calls made while a previous call is still throttled are ignored and the
+/// future they return never completes.
 final class Throttler {
+  /// Creates a [Throttler] that waits [duration] between runs.
+  ///
+  /// [duration] defaults to 300 milliseconds. If [immediateFirstRun] is `true`,
+  /// the first call runs immediately.
   Throttler([Duration? duration, this.immediateFirstRun = false])
     : duration = duration ?? const Duration(milliseconds: 300);
 
+  /// Creates a [Throttler] whose first call runs immediately.
+  ///
+  /// [duration] defaults to 300 milliseconds.
   Throttler.immediate([Duration? duration])
     : duration = duration ?? const Duration(milliseconds: 300),
       immediateFirstRun = true;

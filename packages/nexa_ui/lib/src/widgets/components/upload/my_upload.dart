@@ -15,18 +15,67 @@ import '../loading/indicators/my_loader_options.dart';
 import '../loading/my_loader.dart';
 import '../text/my_text.dart';
 
-enum MyUploadMediaType { image, video }
+/// The kinds of media a [MyUpload] lets the user pick.
+enum MyUploadMediaType {
+  /// Photos.
+  image,
 
-enum MyUploadValidatorError { overSize, overQuantity }
+  /// Videos.
+  video,
+}
 
-enum MyUploadFileStatus { success, loading, error, retry }
+/// Why a [MyUpload] rejected picked files; reported through
+/// [MyUpload.onValidate].
+enum MyUploadValidatorError {
+  /// A file is larger than [MyUpload.sizeLimit].
+  overSize,
 
-enum MyUploadType { add, remove, replace }
+  /// The files would exceed [MyUpload.max].
+  overQuantity,
+}
 
-enum MyUploadBoxType { roundedSquare, circle }
+/// The state shown over a file's thumbnail in a [MyUpload].
+enum MyUploadFileStatus {
+  /// Uploaded; the thumbnail is shown without an overlay.
+  success,
 
+  /// Uploading; shows a spinner and [MyUploadFile.progress] or
+  /// [MyUploadFile.loadingText].
+  loading,
+
+  /// Failed; shows an error icon and [MyUploadFile.errorText].
+  error,
+
+  /// Failed and can be retried; shows a retry icon and
+  /// [MyUploadFile.retryText].
+  retry,
+}
+
+/// The kind of change a [MyUpload] reports through [MyUpload.onChange].
+enum MyUploadType {
+  /// New files were picked.
+  add,
+
+  /// A file's delete button was tapped.
+  remove,
+
+  /// A file was replaced (see [MyUpload.enabledReplaceType]).
+  replace,
+}
+
+/// The shape of the thumbnails and the add button in a [MyUpload].
+enum MyUploadBoxType {
+  /// Squares with rounded corners.
+  roundedSquare,
+
+  /// Circles.
+  circle,
+}
+
+/// A file shown in a [MyUpload], with its upload state.
 @immutable
 class MyUploadFile {
+  /// Creates an upload entry for [source] identified by [id].
   const MyUploadFile({
     required this.id,
     this.source,
@@ -38,15 +87,34 @@ class MyUploadFile {
     this.canDelete = true,
   });
 
+  /// Identifies the file; new picks get ids above the current maximum.
   final int id;
+
+  /// What the thumbnail shows: anything [MyImage] accepts, such as a
+  /// [MyPickedFile], a `File`, a URL or an asset path.
   final Object? source;
+
+  /// Whether the thumbnail shows a delete button.
   final bool canDelete;
+
+  /// Upload progress in percent, shown while [status] is
+  /// [MyUploadFileStatus.loading]; [loadingText] is shown when null.
   final int? progress;
+
+  /// Text shown while loading without a [progress].
   final String loadingText;
+
+  /// Text shown when [status] is [MyUploadFileStatus.retry].
   final String retryText;
+
+  /// Text shown when [status] is [MyUploadFileStatus.error].
   final String errorText;
+
+  /// The upload state shown over the thumbnail.
   final MyUploadFileStatus status;
 
+  /// A key derived from [source], so thumbnails keep their state when the
+  /// list changes.
   Key get key {
     return switch (source) {
       final File file => Key(file.path),
@@ -56,6 +124,7 @@ class MyUploadFile {
     };
   }
 
+  /// Returns a copy with the given fields replaced.
   MyUploadFile copyWith({
     int? id,
     Object? source,
@@ -105,15 +174,50 @@ class MyUploadFile {
   );
 }
 
+/// Called with the error when picking files fails.
 typedef MyUploadErrorEvent = void Function(Object e);
+
+/// Called with the [MyUploadFile.id] of a tapped thumbnail.
 typedef MyUploadClickEvent = void Function(int value);
+
+/// Called with the affected [files] and the kind of change.
 typedef MyUploadValueChangedEvent = void Function(
   List<MyUploadFile> files,
   MyUploadType type,
 );
+
+/// Called when picked files are rejected.
 typedef MyUploadValidatorEvent = void Function(MyUploadValidatorError e);
 
+/// A row of thumbnails with an add button for picking images or videos.
+///
+/// `MyUpload` is controlled: it shows [files] and reports picks, removals and
+/// replacements through [onChange]; update [files] in response. Picking goes
+/// through the [MyPlatformDelegate] installed with `MyUILayer(platform: ...)`
+/// (for example `PlatformServices` from nexa_services).
+///
+/// ```dart
+/// MyUpload(
+///   files: files,
+///   multiple: true,
+///   max: 6,
+///   sizeLimit: 5 * 1024, // KB
+///   onChange: (changed, type) => setState(() {
+///     switch (type) {
+///       case MyUploadType.add:
+///         files = [...files, ...changed];
+///       case MyUploadType.remove:
+///         files = [for (final f in files) if (f.id != changed.single.id) f];
+///       case MyUploadType.replace:
+///         files = [
+///           for (final f in files) f.id == changed.single.id ? changed.single : f,
+///         ];
+///     }
+///   }),
+/// )
+/// ```
 class MyUpload extends StatefulWidget {
+  /// Creates an upload field showing [files].
   const MyUpload({
     required this.files,
     super.key,
@@ -138,28 +242,74 @@ class MyUpload extends StatefulWidget {
     this.addIcon,
   });
 
+  /// The files to show, in order.
   final List<MyUploadFile> files;
 
-  /// Used to control the number of files uploaded, 0 means no limit, only
-  /// valid when multiple is true
+  /// The maximum number of files when [multiple] is true; `0` (the default)
+  /// means no limit.
+  ///
+  /// The add button hides when the limit is reached, and picks that would
+  /// exceed it are rejected through [onMaxLimitReached] or [onValidate].
   final int max;
+
+  /// What can be picked. With [multiple] false, an image is picked if
+  /// [MyUploadMediaType.image] is included, otherwise a video; nothing can be
+  /// picked when it is empty.
   final List<MyUploadMediaType> mediaType;
+
+  /// The maximum size of each file in kilobytes, or null for no limit.
+  /// Larger picks are rejected with [MyUploadValidatorError.overSize].
   final double? sizeLimit;
+
+  /// Whether the add button picks several files at once. Multiple picks are
+  /// always images. Without it, the add button hides after one file.
   final bool multiple;
+
+  /// Currently never called.
   final VoidCallback? onCancel;
+
+  /// Called when picking throws, for example when access is denied.
   final MyUploadErrorEvent? onError;
+
+  /// Called when picked files are rejected for their size or count.
   final MyUploadValidatorEvent? onValidate;
+
+  /// Called with the id of a tapped thumbnail.
   final MyUploadClickEvent? onClick;
+
+  /// Called instead of [onValidate] when [max] would be exceeded.
   final VoidCallback? onMaxLimitReached;
+
+  /// Called when files are added, removed or replaced; update [files] here.
   final MyUploadValueChangedEvent? onChange;
+
+  /// The width of each thumbnail and of the add button. Defaults to 80.
   final double? width;
+
+  /// The height of each thumbnail and of the add button. Defaults to 80.
   final double? height;
+
+  /// The shape of the thumbnails and the add button.
   final MyUploadBoxType type;
+
+  /// Whether tapping a thumbnail picks a file that replaces it (reported as
+  /// [MyUploadType.replace]).
   final bool? enabledReplaceType;
+
+  /// Whether the add button ignores taps.
   final bool? disabled;
+
+  /// The horizontal gap between thumbnails. Defaults to 8.
   final double? wrapSpacing;
+
+  /// The vertical gap between rows of thumbnails. Defaults to 16.
   final double? wrapRunSpacing;
+
+  /// How thumbnails are aligned in each row. Defaults to
+  /// [WrapAlignment.start].
   final WrapAlignment? wrapAlignment;
+
+  /// The icon of the add button. Defaults to Lucide's `imagePlus`.
   final IconData? addIcon;
 
   @override

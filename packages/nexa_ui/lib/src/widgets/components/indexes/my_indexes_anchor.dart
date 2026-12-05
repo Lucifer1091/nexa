@@ -5,7 +5,11 @@ import 'package:nexa_theme/nexa_theme.dart';
 import '../../../extensions/widget.dart';
 import '../text/my_text.dart';
 
+/// The header of one section of a [MyIndexes] list.
+///
+/// It is highlighted while its [text] is the [activeIndex].
 class MyIndexesAnchor extends StatelessWidget {
+  /// Creates a [MyIndexesAnchor] labeled [text].
   const MyIndexesAnchor({
     required this.sticky,
     required this.text,
@@ -15,14 +19,23 @@ class MyIndexesAnchor extends StatelessWidget {
     this.anchorBuilder,
   });
 
+  /// Whether the header sticks to the top of the list.
   final bool sticky;
 
+  /// The index label shown in the header.
   final String text;
 
+  /// Whether the header is drawn as a rounded capsule.
   final bool capsuleTheme;
 
+  /// The currently active index; this header is highlighted when it equals
+  /// [text].
   final ValueNotifier<String> activeIndex;
 
+  /// Builds a custom header.
+  ///
+  /// Receives the index label and whether the header is the active one. When
+  /// it returns `null`, the default header is used.
   final Widget? Function(
     BuildContext context,
     String index,

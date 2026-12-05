@@ -29,38 +29,121 @@ import './color_schemes/violet.dart';
 import './color_schemes/yellow.dart';
 import './color_schemes/zinc.dart';
 
-enum MyBaseColor { neutral, stone, zinc, mauve, olive, mist, taupe }
-
-enum MyAccentColor {
+/// The neutral palettes that can be used as the base of a [MyColorScheme], see
+/// [MyColorScheme.fromParts].
+enum MyBaseColor {
+  /// A pure gray palette.
   neutral,
+
+  /// A warm gray palette.
   stone,
+
+  /// A cool gray palette.
   zinc,
+
+  /// A gray palette with a purple tint.
   mauve,
+
+  /// A gray palette with a green tint.
   olive,
+
+  /// A gray palette with a teal tint.
   mist,
+
+  /// A gray palette with a brown tint.
   taupe,
+}
+
+/// The accent palettes that can be combined with a [MyBaseColor], see
+/// [MyColorScheme.fromParts].
+enum MyAccentColor {
+  /// A pure gray palette.
+  neutral,
+
+  /// A warm gray palette.
+  stone,
+
+  /// A cool gray palette.
+  zinc,
+
+  /// A gray palette with a purple tint.
+  mauve,
+
+  /// A gray palette with a green tint.
+  olive,
+
+  /// A gray palette with a teal tint.
+  mist,
+
+  /// A gray palette with a brown tint.
+  taupe,
+
+  /// A red accent.
   red,
+
+  /// An orange accent.
   orange,
+
+  /// An amber accent.
   amber,
+
+  /// A yellow accent.
   yellow,
+
+  /// A lime accent.
   lime,
+
+  /// A green accent.
   green,
+
+  /// An emerald accent.
   emerald,
+
+  /// A teal accent.
   teal,
+
+  /// A cyan accent.
   cyan,
+
+  /// A sky blue accent.
   sky,
+
+  /// A blue accent.
   blue,
+
+  /// An indigo accent.
   indigo,
+
+  /// A violet accent.
   violet,
+
+  /// A purple accent.
   purple,
+
+  /// A fuchsia accent.
   fuchsia,
+
+  /// A pink accent.
   pink,
+
+  /// A rose accent.
   rose,
+
+  /// A brown accent.
   brown,
+
+  /// A gold accent.
   gold,
 }
 
+/// A set of color tokens that defines the look of a design system theme.
+///
+/// The tokens follow the shadcn/ui naming: surfaces come with a matching
+/// `*Foreground` color used for content drawn on top of them. Built-in schemes
+/// are available through [MyColorScheme.fromName] and
+/// [MyColorScheme.fromParts].
 class MyColorScheme {
+  /// Creates a color scheme from every color token.
   const MyColorScheme({
     required this.brightness,
     required this.background,
@@ -94,6 +177,10 @@ class MyColorScheme {
     required this.chart5,
   });
 
+  /// Creates the built-in scheme called [name] for [brightness].
+  ///
+  /// [name] is case-insensitive and must be one of [schemes], otherwise an
+  /// [Exception] is thrown.
   factory MyColorScheme.fromName(
     String name, {
     Brightness brightness = Brightness.light,
@@ -207,6 +294,11 @@ class MyColorScheme {
     };
   }
 
+  /// Creates a scheme from the neutral [base] palette, optionally tinted by
+  /// [accent].
+  ///
+  /// When [accent] is given, its primary, primaryForeground, selection and
+  /// chart colors replace those of the base scheme.
   factory MyColorScheme.fromParts({
     required MyBaseColor base,
     MyAccentColor? accent,
@@ -235,6 +327,10 @@ class MyColorScheme {
     );
   }
 
+  /// Creates a scheme from the map produced by [toJson].
+  ///
+  /// The `brightness` entry falls back to [Brightness.light] when it is missing
+  /// or unknown.
   MyColorScheme.fromJson(Map<String, dynamic> json)
     : background = json._col('background'),
       foreground = json._col('foreground'),
@@ -271,6 +367,8 @@ class MyColorScheme {
               .firstOrNull ??
           Brightness.light;
 
+  /// Creates a scheme from a map of token names to colors, as produced by
+  /// [toColorMap], for the given [brightness].
   MyColorScheme.fromColors({
     required Map<String, Color> colors,
     required Brightness brightness,
@@ -307,37 +405,103 @@ class MyColorScheme {
          chart5: colors._col('chart5'),
        );
 
+  /// Whether this scheme is meant for a light or a dark theme.
   final Brightness brightness;
+
+  /// Background color of pages and the app as a whole.
   final Color background;
+
+  /// Default color of text and icons drawn on [background].
   final Color foreground;
+
+  /// Background color of cards.
   final Color card;
+
+  /// Color of text and icons drawn on [card].
   final Color cardForeground;
+
+  /// Background color of popovers, dropdowns, menus and dialogs.
   final Color popover;
+
+  /// Color of text and icons drawn on [popover].
   final Color popoverForeground;
+
+  /// Main brand color, used for primary buttons and key interactive elements.
   final Color primary;
+
+  /// Color of text and icons drawn on [primary].
   final Color primaryForeground;
+
+  /// Background color of secondary buttons and less prominent surfaces.
   final Color secondary;
+
+  /// Color of text and icons drawn on [secondary].
   final Color secondaryForeground;
+
+  /// Background color of subdued areas such as tabs, skeletons and
+  /// disabled-looking surfaces.
   final Color muted;
+
+  /// Color of secondary text, hints and placeholders.
   final Color mutedForeground;
+
+  /// Background color of hovered or highlighted items such as menu entries and
+  /// ghost buttons.
   final Color accent;
+
+  /// Color of text and icons drawn on [accent].
   final Color accentForeground;
+
+  /// Color for dangerous or erroneous actions and states, such as delete
+  /// buttons and error messages.
   final Color destructive;
+
+  /// Color of text and icons drawn on [destructive].
   final Color destructiveForeground;
+
+  /// Color for warning states.
   final Color warning;
+
+  /// Color of text and icons drawn on [warning].
   final Color warningForeground;
+
+  /// Color for success states.
   final Color success;
+
+  /// Color of text and icons drawn on [success].
   final Color successForeground;
+
+  /// Color of borders and dividers.
   final Color border;
+
+  /// Border color of input fields.
   final Color input;
+
+  /// Color of the focus ring drawn around focused elements.
   final Color ring;
+
+  /// Color of the text selection highlight.
   final Color selection;
+
+  /// First color of the chart palette.
   final Color chart1;
+
+  /// Second color of the chart palette.
   final Color chart2;
+
+  /// Third color of the chart palette.
   final Color chart3;
+
+  /// Fourth color of the chart palette.
   final Color chart4;
+
+  /// Fifth color of the chart palette.
   final Color chart5;
 
+  /// Returns the scheme as a map of token names to hex strings (`#AARRGGBB`),
+  /// plus the `brightness` name.
+  ///
+  /// The result can be restored with [MyColorScheme.fromJson].
   Map<String, String> toJson() {
     return {
       'background': _hexFromColor(background),
@@ -373,6 +537,10 @@ class MyColorScheme {
     };
   }
 
+  /// Returns the scheme as a map of token names to [Color]s, without
+  /// brightness.
+  ///
+  /// The result can be restored with [MyColorScheme.fromColors].
   Map<String, Color> toColorMap() {
     return {
       'background': background,
@@ -476,6 +644,10 @@ class MyColorScheme {
     );
   }
 
+  /// Linearly interpolates between [a] and [b] by [t], color by color.
+  ///
+  /// The brightness of [a] is used while [t] is below 0.5, otherwise that of
+  /// [b].
   static MyColorScheme lerp(MyColorScheme a, MyColorScheme b, double t) {
     return MyColorScheme(
       brightness: t < 0.5 ? a.brightness : b.brightness,
@@ -624,6 +796,7 @@ class MyColorScheme {
         'chart2: $chart2, chart3: $chart3, chart4: $chart4, chart5: $chart5}';
   }
 
+  /// Names of the built-in color schemes accepted by [MyColorScheme.fromName].
   static const List<String> schemes = <String>[
     'amber',
     'blue',
@@ -653,8 +826,10 @@ class MyColorScheme {
     'zinc',
   ];
 
+  /// The palettes that can be used as the base in [MyColorScheme.fromParts].
   static const List<MyBaseColor> baseColors = MyBaseColor.values;
 
+  /// The palettes that can be used as the accent in [MyColorScheme.fromParts].
   static const List<MyAccentColor> accentColors = MyAccentColor.values;
 }
 

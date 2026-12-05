@@ -224,7 +224,7 @@ class IoDioDownloadDelegate implements DioDownloadDelegate {
     }
 
     final Directory tempDirectory = await Directory.systemTemp.createTemp(
-      'common_tools_download_',
+      'nexa_download_',
     );
     return path.join(tempDirectory.path, suggestedFileName);
   }

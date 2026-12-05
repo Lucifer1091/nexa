@@ -22,7 +22,13 @@ enum MyDropCapMode {
 }
 
 /// Drop cap position for [MyDropCapText].
-enum MyDropCapPosition { start, end }
+enum MyDropCapPosition {
+  /// The drop cap is at the start of the text direction.
+  start,
+
+  /// The drop cap is at the end of the text direction.
+  end,
+}
 
 /// A widget for rendering a drop cap (large initial letter or widget) in a paragraph of text.
 ///

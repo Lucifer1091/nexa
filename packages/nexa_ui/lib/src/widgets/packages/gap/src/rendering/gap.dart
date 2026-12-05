@@ -1,6 +1,12 @@
 import 'package:flutter/rendering.dart';
 
+/// A render object that takes a fixed extent in the main axis of its parent
+/// [RenderFlex].
+///
+/// It is the render object behind [Gap].
 class RenderGap extends RenderBox {
+  /// Creates a render object with the given extents, optional [color] and the
+  /// [fallbackDirection] used outside of a flex.
   RenderGap({
     required this._mainAxisExtent,
     this._crossAxisExtent,
@@ -8,8 +14,12 @@ class RenderGap extends RenderBox {
     this._color,
   });
 
+  /// The extent in the direction of the parent flex.
   double get mainAxisExtent => _mainAxisExtent;
   double _mainAxisExtent;
+
+  /// Sets the extent in the direction of the parent flex and marks the layout
+  /// dirty.
   set mainAxisExtent(double value) {
     if (_mainAxisExtent != value) {
       _mainAxisExtent = value;
@@ -17,8 +27,11 @@ class RenderGap extends RenderBox {
     }
   }
 
+  /// The extent in the other direction.
   double? get crossAxisExtent => _crossAxisExtent;
   double? _crossAxisExtent;
+
+  /// Sets the cross axis extent and marks the layout dirty.
   set crossAxisExtent(double? value) {
     if (_crossAxisExtent != value) {
       _crossAxisExtent = value;
@@ -26,8 +39,11 @@ class RenderGap extends RenderBox {
     }
   }
 
+  /// The main axis used when the parent is not a [RenderFlex].
   Axis? get fallbackDirection => _fallbackDirection;
   Axis? _fallbackDirection;
+
+  /// Sets the fallback direction and marks the layout dirty.
   set fallbackDirection(Axis? value) {
     if (_fallbackDirection != value) {
       _fallbackDirection = value;
@@ -44,8 +60,11 @@ class RenderGap extends RenderBox {
     }
   }
 
+  /// The color painted over the gap, or `null` to paint nothing.
   Color? get color => _color;
   Color? _color;
+
+  /// Sets the color and marks the paint dirty.
   set color(Color? value) {
     if (_color != value) {
       _color = value;

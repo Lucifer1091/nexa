@@ -9,15 +9,48 @@ import '../../button/my_button.dart';
 import '../../dialog/my_dialog_config.dart';
 import '../../dialog/my_dialog_widget.dart';
 
-enum MyCalendarViewType { date, month, year }
+/// The view a calendar is currently showing.
+enum MyCalendarViewType {
+  /// Shows the days of a month.
+  date,
 
-enum MyCalendarSelectionMode { none, single, multi }
+  /// Shows the months of a year.
+  month,
 
-enum MyDateState { disabled, enabled }
+  /// Shows a range of years.
+  year,
+}
 
+/// How many dates a calendar lets the user select.
+enum MyCalendarSelectionMode {
+  /// Nothing can be selected.
+  none,
+
+  /// At most one date is selected at a time.
+  single,
+
+  /// Several dates can be selected.
+  multi,
+}
+
+/// Whether a date can be selected in a calendar.
+enum MyDateState {
+  /// The date cannot be selected.
+  disabled,
+
+  /// The date can be selected.
+  enabled,
+}
+
+/// Returns whether a given [DateTime] is enabled or disabled in a calendar.
 typedef MyDateStateBuilder = MyDateState Function(DateTime date);
 
+/// A dialog that lets the user pick a year.
+///
+/// Pops with the chosen year as an [int]. Usually shown through
+/// `MyDatePicker.year`.
 class MyYearPickerDialog extends StatefulWidget {
+  /// Creates a [MyYearPickerDialog].
   const MyYearPickerDialog({
     required this.initialYear,
     super.key,
@@ -26,9 +59,16 @@ class MyYearPickerDialog extends StatefulWidget {
     this.stateBuilder,
   });
 
+  /// The year that is selected when the dialog opens.
   final int initialYear;
+
+  /// The earliest selectable date.
   final DateTime? firstDate;
+
+  /// The latest selectable date.
   final DateTime? lastDate;
+
+  /// Decides whether each date is enabled; all are enabled when `null`.
   final MyDateStateBuilder? stateBuilder;
 
   @override
@@ -141,7 +181,12 @@ class _MyYearPickerDialogState extends State<MyYearPickerDialog> {
   }
 }
 
+/// A dialog that lets the user pick a month.
+///
+/// Pops with a [DateTime] in the chosen month. Usually shown through
+/// `MyDatePicker.month`.
 class MyMonthPickerDialog extends StatefulWidget {
+  /// Creates a [MyMonthPickerDialog].
   const MyMonthPickerDialog({
     required this.initialMonth,
     super.key,
@@ -150,9 +195,16 @@ class MyMonthPickerDialog extends StatefulWidget {
     this.stateBuilder,
   });
 
+  /// The month that is selected when the dialog opens.
   final DateTime initialMonth;
+
+  /// The earliest selectable date.
   final DateTime? firstDate;
+
+  /// The latest selectable date.
   final DateTime? lastDate;
+
+  /// Decides whether each date is enabled; all are enabled when `null`.
   final MyDateStateBuilder? stateBuilder;
 
   @override
@@ -262,7 +314,12 @@ class _MyMonthPickerDialogState extends State<MyMonthPickerDialog> {
   }
 }
 
+/// A dialog with a calendar that lets the user pick one or several dates.
+///
+/// Pops with the chosen [CalendarValue]. Usually shown through
+/// `MyDatePicker.date` and `MyDatePicker.dates`.
 class MyCalendarPickerDialog extends StatefulWidget {
+  /// Creates a [MyCalendarPickerDialog].
   const MyCalendarPickerDialog({
     required this.selectionMode,
     super.key,
@@ -276,14 +333,31 @@ class MyCalendarPickerDialog extends StatefulWidget {
     this.showOutsideDays = true,
   });
 
+  /// Whether one, several or no dates can be selected.
   final MyCalendarSelectionMode selectionMode;
+
+  /// The value that is selected when the dialog opens.
   final CalendarValue? initial;
+
+  /// Called whenever the selection changes, before the dialog is confirmed.
   final ValueChanged<CalendarValue?>? onChanged;
+
+  /// Decides whether each date is enabled; all are enabled when `null`.
   final MyDateStateBuilder? stateBuilder;
+
+  /// The minimum number of dates that must be selected in multi mode.
   final int? min;
+
+  /// The maximum number of dates that can be selected in multi mode.
   final int? max;
+
+  /// The earliest selectable date.
   final DateTime? firstDate;
+
+  /// The latest selectable date.
   final DateTime? lastDate;
+
+  /// Whether days of adjacent months are shown around the current month.
   final bool showOutsideDays;
 
   @override
@@ -605,20 +679,31 @@ class _DatePickerDialogState extends State<_DatePickerDialog> {
   }
 }
 
+/// The value selected in a calendar: either one date or a list of dates.
+///
+/// Create instances with [CalendarValue.single] or [CalendarValue.multi].
 abstract class CalendarValue {
+  /// Creates a [CalendarValue].
   const CalendarValue();
 
   _CalendarValueLookup _lookup(int year, [int? month = 1, int? day = 1]);
 
+  /// Creates a value holding exactly one [date].
   static SingleCalendarValue single(DateTime date) {
     return SingleCalendarValue(date);
   }
 
+  /// Creates a value holding the given [dates].
   static MultiCalendarValue multi(List<DateTime> dates) {
     return MultiCalendarValue(dates);
   }
 
+  /// Returns this value as a [SingleCalendarValue].
+  ///
+  /// For a [MultiCalendarValue] this is its first date.
   SingleCalendarValue toSingle();
+
+  /// Returns this value as a [MultiCalendarValue].
   MultiCalendarValue toMulti();
 
   _CalendarView get _view;
@@ -632,8 +717,12 @@ DateTime _convertNecessary(DateTime from, int year, [int? month, int? date]) {
   return DateTime(from.year, from.month, from.day);
 }
 
+/// A [CalendarValue] holding exactly one date.
 class SingleCalendarValue extends CalendarValue {
+  /// Creates a [SingleCalendarValue] for [date].
   SingleCalendarValue(this.date);
+
+  /// The selected date.
   final DateTime date;
 
   @override
@@ -674,9 +763,12 @@ class SingleCalendarValue extends CalendarValue {
   }
 }
 
+/// A [CalendarValue] holding a list of dates.
 class MultiCalendarValue extends CalendarValue {
+  /// Creates a [MultiCalendarValue] for [dates].
   MultiCalendarValue(this.dates);
 
+  /// The selected dates.
   final List<DateTime> dates;
 
   @override

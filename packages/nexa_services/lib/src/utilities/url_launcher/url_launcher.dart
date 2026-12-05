@@ -13,32 +13,49 @@ import '_url_launcher_file_stub.dart'
 ///
 /// This keeps `url_launcher` implementation types out of the public API.
 enum MyLaunchMode {
+  /// Lets the platform decide how to open the URL.
   platformDefault,
+
+  /// Opens the URL in a web view inside the app.
   inAppWebView,
+
+  /// Opens the URL in an in-app browser view such as a Safari or Custom Tab.
   inAppBrowserView,
+
+  /// Opens the URL in an external application, typically the default browser.
   externalApplication,
+
+  /// Opens the URL in an external application that is not a web browser.
   externalNonBrowserApplication,
 }
 
 /// Configuration used when [MyLaunchMode.inAppWebView] is selected.
 @immutable
 class MyWebViewConfiguration {
+  /// Creates a [MyWebViewConfiguration].
   const MyWebViewConfiguration({
     this.enableJavaScript = true,
     this.enableDomStorage = true,
     this.headers = const <String, String>{},
   });
 
+  /// Whether JavaScript is enabled in the web view.
   final bool enableJavaScript;
+
+  /// Whether DOM storage is enabled in the web view.
   final bool enableDomStorage;
+
+  /// Extra HTTP headers sent with the request.
   final Map<String, String> headers;
 }
 
 /// Configuration used when [MyLaunchMode.inAppBrowserView] is selected.
 @immutable
 class MyBrowserConfiguration {
+  /// Creates a [MyBrowserConfiguration].
   const MyBrowserConfiguration({this.showTitle = false});
 
+  /// Whether the in-app browser shows the page title.
   final bool showTitle;
 }
 

@@ -1,12 +1,18 @@
 import 'package:material_ui/material_ui.dart';
 
+/// Builds a widget for the current hover state.
+///
+/// [isHovering] is true while a pointer is over the widget.
 typedef BoolWidgetBuilder = Widget Function(
   BuildContext context,
   bool isHovering,
 );
 
-/// Hover Widget is useful is web platform
+/// Rebuilds its content when a pointer enters or leaves its area.
+///
+/// Mainly useful on platforms with a mouse, such as web and desktop.
 class HoverBuilder extends StatefulWidget {
+  /// Creates a [HoverBuilder].
   const HoverBuilder({
     required this.builder,
     this.opaque,
@@ -14,8 +20,17 @@ class HoverBuilder extends StatefulWidget {
     super.key,
   });
 
+  /// Builds the content for the current hover state.
   final BoolWidgetBuilder builder;
+
+  /// Whether the region absorbs hit tests, passed to [MouseRegion.opaque].
+  ///
+  /// Defaults to true when null.
   final bool? opaque;
+
+  /// The mouse cursor shown while hovering.
+  ///
+  /// When null, the cursor is deferred to widgets behind this one.
   final MouseCursor? cursor;
 
   @override

@@ -1,7 +1,13 @@
 import 'package:flutter/scheduler.dart';
 import 'package:material_ui/material_ui.dart';
 
+/// Makes its [child] draggable around the screen with a pan gesture.
+///
+/// The dialog is first laid out invisibly to measure it, then centered when
+/// [autoCenter] is `true`. [MyDialog.show] wraps its content in this widget
+/// when `draggable` is set.
 class MyDraggableDialog extends StatefulWidget {
+  /// Creates a [MyDraggableDialog].
   const MyDraggableDialog({
     super.key,
     this.onDrag,
@@ -13,23 +19,45 @@ class MyDraggableDialog extends StatefulWidget {
     this.dialogTop,
   });
 
+  /// Called with the new left and top offset while the dialog is dragged.
   final void Function(double x, double y)? onDrag;
+
+  /// The dialog content.
+  ///
+  /// A 100 by 100 empty box is shown when `null`.
   final Widget? child;
+
+  /// Whether the dialog fades slightly while it is being dragged.
   final bool enableDragAnimation;
+
+  /// Whether the dialog is centered on the screen initially.
   final bool autoCenter;
+
+  /// Whether dragging is limited so the dialog stays within the screen.
   final bool keepInBounds;
+
+  /// The initial left offset, used when it is not auto centered.
+  ///
+  /// Only applies together with [dialogTop].
   final double? dialogLeft;
+
+  /// The initial top offset, used when it is not auto centered.
+  ///
+  /// Only applies together with [dialogLeft].
   final double? dialogTop;
 
   @override
   MyDraggableDialogState createState() => MyDraggableDialogState();
 }
 
+/// The state of a [MyDraggableDialog].
 class MyDraggableDialogState extends State<MyDraggableDialog> {
   bool _dragging = false;
   double _xOffset = -1;
   double _yOffset = -1;
   Size _dialogSize = Size.zero;
+
+  /// The key used to measure the size of the dialog content.
   final widgetKey = GlobalKey();
 
   @override
@@ -38,6 +66,7 @@ class MyDraggableDialogState extends State<MyDraggableDialog> {
     SchedulerBinding.instance.addPostFrameCallback(postFrameCallback);
   }
 
+  /// Measures the dialog content after the first frame.
   void postFrameCallback(_) {
     final context = widgetKey.currentContext;
     if (context == null) return;

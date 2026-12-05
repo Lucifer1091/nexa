@@ -2,9 +2,11 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:nexa_core/nexa_core.dart';
 
+/// Static color palettes (swatches) and semantic color aliases.
 class ThemeColors {
   ThemeColors._();
 
+  /// Blue swatch, with shade 500 `0xFF219ED6`.
   static const blue = MaterialColor(0xFF219ED6, <int, Color>{
     50: Color(0xFFF1F9FE),
     100: Color(0xFFE3F1FB),
@@ -20,6 +22,7 @@ class ThemeColors {
     1000: Color(0xff0B273B),
   });
 
+  /// Green swatch, with shade 500 `0xFF22C55E`.
   static const green = MaterialColor(0xFF22C55E, <int, Color>{
     50: Color(0xFFF0FDF4),
     100: Color(0xFFDCFCE7),
@@ -35,6 +38,7 @@ class ThemeColors {
     1000: Color(0xff052613),
   });
 
+  /// Red swatch, with shade 500 `0xFFF04438`.
   static const red = MaterialColor(0xFFF04438, <int, Color>{
     50: Color(0xFFFEF3F2),
     100: Color(0xFFFEE4E2),
@@ -50,6 +54,7 @@ class ThemeColors {
     1000: Color(0xFF260503),
   });
 
+  /// Orange swatch, with shade 500 `0xFFF97316`.
   static const orange = MaterialColor(0xFFF97316, <int, Color>{
     50: Color(0xFFFFF7ED),
     100: Color(0xFFFFEDD5),
@@ -65,6 +70,7 @@ class ThemeColors {
     1000: Color(0xFF281101),
   });
 
+  /// Pink swatch, with shade 500 `0xFFEC4899`.
   static const pink = MaterialColor(0xFFEC4899, <int, Color>{
     50: Color(0xFFFDF2F7),
     100: Color(0xFFFCE7F1),
@@ -80,6 +86,7 @@ class ThemeColors {
     1000: Color(0xFF250414),
   });
 
+  /// Purple swatch, with shade 500 `0xFFD946EF`.
   static const purple = MaterialColor(0xFFD946EF, <int, Color>{
     50: Color(0xFFFEF4FF),
     100: Color(0xFFFCE8FF),
@@ -95,6 +102,7 @@ class ThemeColors {
     1000: Color(0xFF310539),
   });
 
+  /// Indigo swatch, with shade 500 `0xFF8B5CF6`.
   static const indigo = MaterialColor(0xFF8B5CF6, <int, Color>{
     50: Color(0xFFF7F3FF),
     100: Color(0xFFEFE9FE),
@@ -110,6 +118,7 @@ class ThemeColors {
     1000: Color(0xFF1B044E),
   });
 
+  /// Sky blue swatch, with shade 500 `0xFF3B82F6`.
   static const sky = MaterialColor(0xFF3B82F6, <int, Color>{
     50: Color(0xFFEFF5FF),
     100: Color(0xFFDBE8FE),
@@ -125,6 +134,7 @@ class ThemeColors {
     1000: Color(0xFF03183A),
   });
 
+  /// Lime swatch, with shade 500 `0xFF84CC16`.
   static const lime = MaterialColor(0xFF84CC16, <int, Color>{
     50: Color(0xFFF5FEE7),
     100: Color(0xFFE9FCCB),
@@ -140,6 +150,7 @@ class ThemeColors {
     1000: Color(0xFF182504),
   });
 
+  /// Yellow swatch, with shade 500 `0xFFEAB308`.
   static const yellow = MaterialColor(0xFFEAB308, <int, Color>{
     50: Color(0xFFFEF9E8),
     100: Color(0xFFFEF0C3),
@@ -155,6 +166,7 @@ class ThemeColors {
     1000: Color(0xFF271E01),
   });
 
+  /// Brown swatch, with shade 500 `0xFFB5805A`.
   static const brown = MaterialColor(0xFFB5805A, <int, Color>{
     50: Color(0xFFF9F4F1),
     100: Color(0xFFF2E9E3),
@@ -170,6 +182,7 @@ class ThemeColors {
     1000: Color(0xFF1C130D),
   });
 
+  /// Zinc (neutral gray) swatch, with shade 500 `0xFF666670`.
   static const zinc = MaterialColor(0xFF666670, <int, Color>{
     50: Color(0xFFF9F9F9),
     100: Color(0xFFF2F2F3),
@@ -185,6 +198,7 @@ class ThemeColors {
     1000: Color(0xFF090A0B),
   });
 
+  /// Grey swatch, with shade 500 `0xFF6B7280`.
   static const grey = MaterialColor(0xFF6B7280, <int, Color>{
     50: Color(0xFFF9FAFB),
     100: Color(0xFFF3F4F6),
@@ -200,6 +214,7 @@ class ThemeColors {
     1000: Color(0xFF090A0B),
   });
 
+  /// All swatches of this class, in an unmodifiable list.
   static final List<MaterialColor> colors = List<MaterialColor>.unmodifiable([
     blue,
     green,
@@ -216,18 +231,27 @@ class ThemeColors {
     grey,
   ]);
 
+  /// The shade 500 of every swatch in [colors] except [grey], for color
+  /// pickers.
   static final List<Color> picker = List<Color>.unmodifiable(
     colors.where((color) => color != grey).map((color) => color.shade500),
   );
 
+  /// The swatch used for success states, an alias of [green].
   static const success = green;
 
+  /// The swatch used for warning states, an alias of [orange].
   static const warning = orange;
 
+  /// The swatch used for error states, an alias of [red].
   static const error = red;
 
+  /// The swatch used for neutral states, an alias of [grey].
   static const neutral = grey;
 
+  /// Returns the swatch in [colors] whose shade 500 has the ARGB value [color].
+  ///
+  /// Falls back to [sky] when none matches.
   static MaterialColor fromInt(int color) {
     return colors.firstWhereOrNull(
           (element) => element.shade500.toARGB32() == color,
@@ -235,6 +259,9 @@ class ThemeColors {
         sky;
   }
 
+  /// Returns the swatch in [colors] whose shade 500 equals [color].
+  ///
+  /// Falls back to [sky] when none matches.
   static MaterialColor fromColor(Color color) {
     return colors.firstWhereOrNull(
           (element) => element.shade500.toARGB32() == color.toARGB32(),

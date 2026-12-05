@@ -10,21 +10,41 @@ import '../../common/my_gesture_detector.dart';
 import '../../common/my_provider.dart';
 import '../../form/focusable.dart';
 
+/// A node of a [MyTree].
+///
+/// A node knows its [children] and whether it is [expanded] or [selected].
+/// Nodes
+/// are immutable, [updateState] and [updateChildren] return changed copies.
+///
+/// Use [MyTreeItemNode] for the nodes that are shown and [MyTreeRootNode] to
+/// group nodes without showing the group.
 abstract class MyTreeNode<T> {
+  /// The child nodes.
   List<MyTreeNode<T>> get children;
 
+  /// Whether the node is expanded, so that its children are shown.
   bool get expanded;
 
+  /// Whether the node is selected.
   bool get selected;
 
+  /// Whether the node has no children.
   bool get leaf => children.isEmpty;
 
+  /// Returns a copy of this node with the given [expanded] and [selected]
+  /// states.
+  ///
+  /// A null value keeps the current state.
   MyTreeNode<T> updateState({bool? expanded, bool? selected});
 
+  /// Returns a copy of this node with the given [children].
   MyTreeNode<T> updateChildren(List<MyTreeNode<T>> children);
 }
 
+/// A [MyTreeNode] that holds a [data] item and is shown as a row of a
+/// [MyTree].
 class MyTreeItemNode<T> extends MyTreeNode<T> {
+  /// Creates a [MyTreeItemNode] that holds [data].
   MyTreeItemNode({
     required this.data,
     this.children = const [],
@@ -32,6 +52,7 @@ class MyTreeItemNode<T> extends MyTreeNode<T> {
     this.selected = false,
   });
 
+  /// The item that this node represents.
   final T data;
 
   @override
@@ -78,7 +99,11 @@ class MyTreeItemNode<T> extends MyTreeNode<T> {
   }
 }
 
+/// A [MyTreeNode] that groups [children] without being shown itself.
+///
+/// It is always expanded and never selected.
 class MyTreeRootNode<T> extends MyTreeNode<T> {
+  /// Creates a [MyTreeRootNode] with the given [children].
   MyTreeRootNode({required this.children});
 
   @override
@@ -107,7 +132,20 @@ class MyTreeRootNode<T> extends MyTreeNode<T> {
   int get hashCode => Object.hashAll(children);
 }
 
-enum MyTreeSelectionPosition { start, middle, end, single }
+/// The position of a selected tree row within a run of selected rows.
+enum MyTreeSelectionPosition {
+  /// The first row of a run of selected rows.
+  start,
+
+  /// A row between the first and last rows of a run of selected rows.
+  middle,
+
+  /// The last row of a run of selected rows.
+  end,
+
+  /// A selected row without selected neighbors.
+  single,
+}
 
 enum _MyTreeFocusChangeReason { focusScope, userInteraction }
 
@@ -128,10 +166,20 @@ BorderRadius _borderRadiusFromPosition(
   };
 }
 
+/// The position of a node among its siblings.
+///
+/// A list of these, one for each level, describes where a node is in the tree
+/// and
+/// is used to draw branch lines.
 class MyTreeNodeDepth {
+  /// Creates a [MyTreeNodeDepth] for the child at [childIndex] of a parent that
+  /// has [childCount] children.
   const MyTreeNodeDepth(this.childIndex, this.childCount);
 
+  /// The index of the node among its siblings.
   final int childIndex;
+
+  /// The number of siblings, including the node.
   final int childCount;
 
   @override
@@ -188,25 +236,49 @@ class _MyTreeNodeData {
   }
 }
 
+/// Signature of a function that returns a replacement for [node], or null to
+/// keep it.
 typedef MyTreeNodeUnaryOperator<T> = MyTreeNode<T>? Function(
   MyTreeNode<T> node,
 );
+
+/// Signature of a function that returns a replacement for [node], which has
+/// the given [parent], or null to keep it.
 typedef MyTreeNodeUnaryOperatorWithParent<T> = MyTreeNode<T>? Function(
   MyTreeNode<T>? parent,
   MyTreeNode<T> node,
 );
 
+/// Convenience methods that update the nodes of a list of [MyTreeNode]s.
+///
+/// Each method returns a new list and leaves the original untouched. They call
+/// the static methods of [MyTree] with this list.
 extension MyTreeNodeListExtension<T> on List<MyTreeNode<T>> {
+  /// Returns this list with nodes replaced by [operator].
+  ///
+  /// The operator is called for every node in the tree, parents before their
+  /// children. Returning null keeps the node.
+  ///
+  /// See [MyTree.replaceNodes].
   List<MyTreeNode<T>> replaceNodes(MyTreeNodeUnaryOperator<T> operator) {
     return MyTree.replaceNodes(this, operator);
   }
 
+  /// Returns this list with nodes replaced by [operator].
+  ///
+  /// The operator is called for every node with its parent, which is null for
+  /// top level nodes. Returning null keeps the node.
+  ///
+  /// See [MyTree.replaceNodesWithParent].
   List<MyTreeNode<T>> replaceNodesWithParent(
     MyTreeNodeUnaryOperatorWithParent<T> operator,
   ) {
     return MyTree.replaceNodesWithParent(this, operator);
   }
 
+  /// Returns this list with [oldNode] replaced by [newNode].
+  ///
+  /// See [MyTree.replaceNode].
   List<MyTreeNode<T>> replaceNode(
     MyTreeNode<T> oldNode,
     MyTreeNode<T> newNode,
@@ -214,109 +286,210 @@ extension MyTreeNodeListExtension<T> on List<MyTreeNode<T>> {
     return MyTree.replaceNode(this, oldNode, newNode);
   }
 
+  /// Returns this list with the node that holds [oldItem] replaced by
+  /// [newItem].
+  ///
+  /// See [MyTree.replaceItem].
   List<MyTreeNode<T>> replaceItem(T oldItem, MyTreeNode<T> newItem) {
     return MyTree.replaceItem(this, oldItem, newItem);
   }
 
+  /// Returns this list with every node expanded.
+  ///
+  /// See [MyTree.expandAll].
   List<MyTreeNode<T>> expandAll() => MyTree.expandAll(this);
 
+  /// Returns this list with every node collapsed.
+  ///
+  /// See [MyTree.collapseAll].
   List<MyTreeNode<T>> collapseAll() => MyTree.collapseAll(this);
 
+  /// Returns this list with [target] expanded.
+  ///
+  /// See [MyTree.expandNode].
   List<MyTreeNode<T>> expandNode(MyTreeNode<T> target) {
     return MyTree.expandNode(this, target);
   }
 
+  /// Returns this list with the node that holds [target] expanded.
+  ///
+  /// See [MyTree.expandItem].
   List<MyTreeNode<T>> expandItem(T target) => MyTree.expandItem(this, target);
 
+  /// Returns this list with [target] collapsed.
+  ///
+  /// See [MyTree.collapseNode].
   List<MyTreeNode<T>> collapseNode(MyTreeNode<T> target) {
     return MyTree.collapseNode(this, target);
   }
 
+  /// Returns this list with the node that holds [target] collapsed.
+  ///
+  /// See [MyTree.collapseItem].
   List<MyTreeNode<T>> collapseItem(T target) {
     return MyTree.collapseItem(this, target);
   }
 
+  /// The selected item nodes of this tree, in depth first order.
   List<MyTreeNode<T>> get selectedNodes => MyTree.getSelectedNodes(this);
 
+  /// The data of the selected item nodes.
   List<T> get selectedItems => MyTree.getSelectedItems(this);
 
+  /// Returns this list with [target] selected.
+  ///
+  /// See [MyTree.selectNode].
   List<MyTreeNode<T>> selectNode(MyTreeNode<T> target) {
     return MyTree.selectNode(this, target);
   }
 
+  /// Returns this list with the node that holds [target] selected.
+  ///
+  /// See [MyTree.selectItem].
   List<MyTreeNode<T>> selectItem(T target) => MyTree.selectItem(this, target);
 
+  /// Returns this list with [target] deselected.
+  ///
+  /// See [MyTree.deselectNode].
   List<MyTreeNode<T>> deselectNode(MyTreeNode<T> target) {
     return MyTree.deselectNode(this, target);
   }
 
+  /// Returns this list with the node that holds [target] deselected.
+  ///
+  /// See [MyTree.deselectItem].
   List<MyTreeNode<T>> deselectItem(T target) {
     return MyTree.deselectItem(this, target);
   }
 
+  /// Returns this list with the selection of [target] toggled.
+  ///
+  /// See [MyTree.toggleSelectNode].
   List<MyTreeNode<T>> toggleSelectNode(MyTreeNode<T> target) {
     return MyTree.toggleSelectNode(this, target);
   }
 
+  /// Returns this list with the selection of each of [targets] toggled.
+  ///
+  /// See [MyTree.toggleSelectNodes].
   List<MyTreeNode<T>> toggleSelectNodes(Iterable<MyTreeNode<T>> targets) {
     return MyTree.toggleSelectNodes(this, targets);
   }
 
+  /// Returns this list with the selection of the node that holds [target]
+  /// toggled.
+  ///
+  /// See [MyTree.toggleSelectItem].
   List<MyTreeNode<T>> toggleSelectItem(T target) {
     return MyTree.toggleSelectItem(this, target);
   }
 
+  /// Returns this list with the selection of each node that holds one of
+  /// [targets] toggled.
+  ///
+  /// See [MyTree.toggleSelectItems].
   List<MyTreeNode<T>> toggleSelectItems(Iterable<T> targets) {
     return MyTree.toggleSelectItems(this, targets);
   }
 
+  /// Returns this list with every item node selected.
+  ///
+  /// See [MyTree.selectAll].
   List<MyTreeNode<T>> selectAll() => MyTree.selectAll(this);
 
+  /// Returns this list with every item node deselected.
+  ///
+  /// See [MyTree.deselectAll].
   List<MyTreeNode<T>> deselectAll() => MyTree.deselectAll(this);
 
+  /// Returns this list with the selection of every item node toggled.
+  ///
+  /// See [MyTree.toggleSelectAll].
   List<MyTreeNode<T>> toggleSelectAll() => MyTree.toggleSelectAll(this);
 
+  /// Returns this list with each of [selectedNodes] selected.
+  ///
+  /// See [MyTree.selectNodes].
   List<MyTreeNode<T>> selectNodes(Iterable<MyTreeNode<T>> selectedNodes) {
     return MyTree.selectNodes(this, selectedNodes);
   }
 
+  /// Returns this list with each node that holds one of [selectedItems]
+  /// selected.
+  ///
+  /// See [MyTree.selectItems].
   List<MyTreeNode<T>> selectItems(Iterable<T> selectedItems) {
     return MyTree.selectItems(this, selectedItems);
   }
 
+  /// Returns this list with each of [deselectedNodes] deselected.
+  ///
+  /// See [MyTree.deselectNodes].
   List<MyTreeNode<T>> deselectNodes(Iterable<MyTreeNode<T>> deselectedNodes) {
     return MyTree.deselectNodes(this, deselectedNodes);
   }
 
+  /// Returns this list with each node that holds one of [deselectedItems]
+  /// deselected.
+  ///
+  /// See [MyTree.deselectItems].
   List<MyTreeNode<T>> deselectItems(Iterable<T> deselectedItems) {
     return MyTree.deselectItems(this, deselectedItems);
   }
 
+  /// Returns this list where exactly [selectedNodes] are selected and all other
+  /// item nodes are not.
+  ///
+  /// See [MyTree.setSelectedNodes].
   List<MyTreeNode<T>> setSelectedNodes(Iterable<MyTreeNode<T>> selectedNodes) {
     return MyTree.setSelectedNodes(this, selectedNodes);
   }
 
+  /// Returns this list where exactly the nodes that hold [selectedItems] are
+  /// selected and all other item nodes are not.
+  ///
+  /// See [MyTree.setSelectedItems].
   List<MyTreeNode<T>> setSelectedItems(Iterable<T> selectedItems) {
     return MyTree.setSelectedItems(this, selectedItems);
   }
 
+  /// Returns this list where the children of selected nodes are selected as
+  /// well.
+  ///
+  /// See [MyTree.updateRecursiveSelection].
   List<MyTreeNode<T>> updateRecursiveSelection() {
     return MyTree.updateRecursiveSelection(this);
   }
 }
 
+/// Signature of a callback that reports a selection change.
+///
+/// [selectedNodes] are the affected nodes. [multiSelect] is true when the user
+/// is adding to or removing from the selection, for example with the control
+/// key held, and [selected] tells whether they became selected.
 typedef MyTreeNodeSelectionChanged<T> = void Function(
   List<MyTreeNode<T>> selectedNodes,
   bool multiSelect,
   bool selected,
 );
 
+/// Handles a [MyTreeNodeSelectionChanged] callback by updating [nodes] and
+/// passing the result to [onChanged].
+///
+/// With multi-selection the nodes are selected or deselected, otherwise they
+/// become the only selection. Use it through [MyTree.defaultSelectionHandler].
 class MyTreeSelectionDefaultHandler<T> {
+  /// Creates a [MyTreeSelectionDefaultHandler] for [nodes].
   const MyTreeSelectionDefaultHandler(this.nodes, this.onChanged);
 
+  /// The nodes of the tree.
   final List<MyTreeNode<T>> nodes;
+
+  /// Called with the updated nodes.
   final ValueChanged<List<MyTreeNode<T>>> onChanged;
 
+  /// Updates the selection of [nodes] for the given change and calls
+  /// [onChanged].
   void call(
     List<MyTreeNode<T>> selectedNodes,
     bool multiSelect,
@@ -334,19 +507,58 @@ class MyTreeSelectionDefaultHandler<T> {
   }
 }
 
+/// Handles an expansion change of [target] by updating [nodes] and passing the
+/// result to [onChanged].
+///
+/// Use it through [MyTree.defaultItemExpandHandler].
 class MyTreeItemExpandDefaultHandler<T> {
+  /// Creates a [MyTreeItemExpandDefaultHandler] for [target].
   const MyTreeItemExpandDefaultHandler(this.nodes, this.target, this.onChanged);
 
+  /// The nodes of the tree.
   final List<MyTreeNode<T>> nodes;
+
+  /// The node that is expanded or collapsed.
   final MyTreeNode<T> target;
+
+  /// Called with the updated nodes.
   final ValueChanged<List<MyTreeNode<T>>> onChanged;
 
+  /// Expands [target] when [expanded] is true and collapses it otherwise, then
+  /// calls [onChanged].
   void call(bool expanded) {
     onChanged(expanded ? nodes.expandNode(target) : nodes.collapseNode(target));
   }
 }
 
+/// A scrollable tree of selectable and expandable [MyTreeNode]s with keyboard
+/// support.
+///
+/// The tree is controlled: it shows [nodes] and reports changes through
+/// [onSelectionChanged] and the expansion callbacks of its [MyTreeItem]s, you
+/// update the nodes and rebuild. The static methods and the list extension
+/// help with that. Hold shift to select a range of rows and control to add to
+/// the selection.
+///
+/// ```dart
+/// MyTree<String>(
+///   nodes: nodes,
+///   onSelectionChanged: MyTree.defaultSelectionHandler(
+///     nodes,
+///     (value) => setState(() => nodes = value),
+///   ),
+///   builder: (context, node) => MyTreeItem(
+///     onExpand: MyTree.defaultItemExpandHandler(
+///       nodes,
+///       node,
+///       (value) => setState(() => nodes = value),
+///     ),
+///     child: Text(node.data),
+///   ),
+/// )
+/// ```
 class MyTree<T> extends StatefulWidget {
+  /// Creates a [MyTree] that shows [nodes] using [builder].
   const MyTree({
     required this.nodes,
     required this.builder,
@@ -362,6 +574,9 @@ class MyTree<T> extends StatefulWidget {
     this.recursiveSelection,
   });
 
+  /// Returns a selection handler that updates [nodes] and calls [onChanged].
+  ///
+  /// The result can be used as [onSelectionChanged].
   static MyTreeNodeSelectionChanged<K> defaultSelectionHandler<K>(
     List<MyTreeNode<K>> nodes,
     ValueChanged<List<MyTreeNode<K>>> onChanged,
@@ -369,6 +584,10 @@ class MyTree<T> extends StatefulWidget {
     return MyTreeSelectionDefaultHandler(nodes, onChanged).call;
   }
 
+  /// Returns an expansion handler for [target] that updates [nodes] and calls
+  /// [onChanged].
+  ///
+  /// The result can be used as [MyTreeItem.onExpand].
   static ValueChanged<bool> defaultItemExpandHandler<K>(
     List<MyTreeNode<K>> nodes,
     MyTreeNode<K> target,
@@ -434,6 +653,10 @@ class MyTree<T> extends StatefulWidget {
     return changed ? newNodes : null;
   }
 
+  /// Returns [nodes] with nodes replaced by [operator].
+  ///
+  /// The operator is called for every node in the tree, parents before their
+  /// children. Returning null keeps the node.
   static List<MyTreeNode<K>> replaceNodes<K>(
     List<MyTreeNode<K>> nodes,
     MyTreeNodeUnaryOperator<K> operator,
@@ -441,6 +664,10 @@ class MyTree<T> extends StatefulWidget {
     return _replaceNodes(nodes, operator) ?? nodes;
   }
 
+  /// Returns [nodes] with nodes replaced by [operator].
+  ///
+  /// The operator is called for every node with its parent, which is null for
+  /// top level nodes. Returning null keeps the node.
   static List<MyTreeNode<K>> replaceNodesWithParent<K>(
     List<MyTreeNode<K>> nodes,
     MyTreeNodeUnaryOperatorWithParent<K> operator,
@@ -448,6 +675,7 @@ class MyTree<T> extends StatefulWidget {
     return _replaceNodesWithParent(null, nodes, operator) ?? nodes;
   }
 
+  /// Returns [nodes] with [oldNode] replaced by [newNode].
   static List<MyTreeNode<K>> replaceNode<K>(
     List<MyTreeNode<K>> nodes,
     MyTreeNode<K> oldNode,
@@ -456,6 +684,7 @@ class MyTree<T> extends StatefulWidget {
     return replaceNodes(nodes, (node) => node == oldNode ? newNode : null);
   }
 
+  /// Returns [nodes] with the node that holds [oldItem] replaced by [newItem].
   static List<MyTreeNode<K>> replaceItem<K>(
     List<MyTreeNode<K>> nodes,
     K oldItem,
@@ -466,6 +695,7 @@ class MyTree<T> extends StatefulWidget {
     });
   }
 
+  /// Returns [nodes] where the children of selected nodes are selected as well.
   static List<MyTreeNode<K>> updateRecursiveSelection<K>(
     List<MyTreeNode<K>> nodes,
   ) {
@@ -480,6 +710,7 @@ class MyTree<T> extends StatefulWidget {
     });
   }
 
+  /// Returns the selected item nodes of [nodes], in depth first order.
   static List<MyTreeNode<K>> getSelectedNodes<K>(List<MyTreeNode<K>> nodes) {
     final selected = <MyTreeNode<K>>[];
 
@@ -496,6 +727,7 @@ class MyTree<T> extends StatefulWidget {
     return selected;
   }
 
+  /// Returns the data of the selected item nodes of [nodes].
   static List<K> getSelectedItems<K>(List<MyTreeNode<K>> nodes) {
     return getSelectedNodes(nodes)
         .whereType<MyTreeItemNode<K>>()
@@ -503,6 +735,7 @@ class MyTree<T> extends StatefulWidget {
         .toList();
   }
 
+  /// Returns [nodes] with every node expanded.
   static List<MyTreeNode<K>> expandAll<K>(List<MyTreeNode<K>> nodes) {
     return replaceNodes(
       nodes,
@@ -510,6 +743,7 @@ class MyTree<T> extends StatefulWidget {
     );
   }
 
+  /// Returns [nodes] with every node collapsed.
   static List<MyTreeNode<K>> collapseAll<K>(List<MyTreeNode<K>> nodes) {
     return replaceNodes(
       nodes,
@@ -517,6 +751,7 @@ class MyTree<T> extends StatefulWidget {
     );
   }
 
+  /// Returns [nodes] with [target] expanded.
   static List<MyTreeNode<K>> expandNode<K>(
     List<MyTreeNode<K>> nodes,
     MyTreeNode<K> target,
@@ -527,6 +762,7 @@ class MyTree<T> extends StatefulWidget {
     );
   }
 
+  /// Returns [nodes] with the node that holds [target] expanded.
   static List<MyTreeNode<K>> expandItem<K>(
     List<MyTreeNode<K>> nodes,
     K target,
@@ -539,6 +775,7 @@ class MyTree<T> extends StatefulWidget {
     });
   }
 
+  /// Returns [nodes] with [target] collapsed.
   static List<MyTreeNode<K>> collapseNode<K>(
     List<MyTreeNode<K>> nodes,
     MyTreeNode<K> target,
@@ -549,6 +786,7 @@ class MyTree<T> extends StatefulWidget {
     );
   }
 
+  /// Returns [nodes] with the node that holds [target] collapsed.
   static List<MyTreeNode<K>> collapseItem<K>(
     List<MyTreeNode<K>> nodes,
     K target,
@@ -561,6 +799,7 @@ class MyTree<T> extends StatefulWidget {
     });
   }
 
+  /// Returns [nodes] with [target] selected.
   static List<MyTreeNode<K>> selectNode<K>(
     List<MyTreeNode<K>> nodes,
     MyTreeNode<K> target,
@@ -571,6 +810,7 @@ class MyTree<T> extends StatefulWidget {
     );
   }
 
+  /// Returns [nodes] with the node that holds [target] selected.
   static List<MyTreeNode<K>> selectItem<K>(
     List<MyTreeNode<K>> nodes,
     K target,
@@ -583,6 +823,7 @@ class MyTree<T> extends StatefulWidget {
     });
   }
 
+  /// Returns [nodes] with [target] deselected.
   static List<MyTreeNode<K>> deselectNode<K>(
     List<MyTreeNode<K>> nodes,
     MyTreeNode<K> target,
@@ -593,6 +834,7 @@ class MyTree<T> extends StatefulWidget {
     );
   }
 
+  /// Returns [nodes] with the node that holds [target] deselected.
   static List<MyTreeNode<K>> deselectItem<K>(
     List<MyTreeNode<K>> nodes,
     K target,
@@ -605,6 +847,7 @@ class MyTree<T> extends StatefulWidget {
     });
   }
 
+  /// Returns [nodes] with the selection of [target] toggled.
   static List<MyTreeNode<K>> toggleSelectNode<K>(
     List<MyTreeNode<K>> nodes,
     MyTreeNode<K> target,
@@ -616,6 +859,7 @@ class MyTree<T> extends StatefulWidget {
     );
   }
 
+  /// Returns [nodes] with the selection of each of [targets] toggled.
   static List<MyTreeNode<K>> toggleSelectNodes<K>(
     List<MyTreeNode<K>> nodes,
     Iterable<MyTreeNode<K>> targets,
@@ -628,6 +872,8 @@ class MyTree<T> extends StatefulWidget {
     );
   }
 
+  /// Returns [nodes] with the selection of the node that holds [target]
+  /// toggled.
   static List<MyTreeNode<K>> toggleSelectItem<K>(
     List<MyTreeNode<K>> nodes,
     K target,
@@ -640,6 +886,8 @@ class MyTree<T> extends StatefulWidget {
     });
   }
 
+  /// Returns [nodes] with the selection of each node that holds one of
+  /// [targets] toggled.
   static List<MyTreeNode<K>> toggleSelectItems<K>(
     List<MyTreeNode<K>> nodes,
     Iterable<K> targets,
@@ -652,6 +900,7 @@ class MyTree<T> extends StatefulWidget {
     });
   }
 
+  /// Returns [nodes] with every item node selected.
   static List<MyTreeNode<K>> selectAll<K>(List<MyTreeNode<K>> nodes) {
     return replaceNodes(nodes, (node) {
       return node is MyTreeItemNode<K> && !node.selected
@@ -660,6 +909,7 @@ class MyTree<T> extends StatefulWidget {
     });
   }
 
+  /// Returns [nodes] with every item node deselected.
   static List<MyTreeNode<K>> deselectAll<K>(List<MyTreeNode<K>> nodes) {
     return replaceNodes(nodes, (node) {
       return node is MyTreeItemNode<K> && node.selected
@@ -668,6 +918,7 @@ class MyTree<T> extends StatefulWidget {
     });
   }
 
+  /// Returns [nodes] with the selection of every item node toggled.
   static List<MyTreeNode<K>> toggleSelectAll<K>(List<MyTreeNode<K>> nodes) {
     return replaceNodes(nodes, (node) {
       return node is MyTreeItemNode<K>
@@ -676,6 +927,7 @@ class MyTree<T> extends StatefulWidget {
     });
   }
 
+  /// Returns [nodes] with each of [selectedNodes] selected.
   static List<MyTreeNode<K>> selectNodes<K>(
     List<MyTreeNode<K>> nodes,
     Iterable<MyTreeNode<K>> selectedNodes,
@@ -687,6 +939,7 @@ class MyTree<T> extends StatefulWidget {
     });
   }
 
+  /// Returns [nodes] with each node that holds one of [selectedItems] selected.
   static List<MyTreeNode<K>> selectItems<K>(
     List<MyTreeNode<K>> nodes,
     Iterable<K> selectedItems,
@@ -701,6 +954,7 @@ class MyTree<T> extends StatefulWidget {
     });
   }
 
+  /// Returns [nodes] with each of [deselectedNodes] deselected.
   static List<MyTreeNode<K>> deselectNodes<K>(
     List<MyTreeNode<K>> nodes,
     Iterable<MyTreeNode<K>> deselectedNodes,
@@ -712,6 +966,8 @@ class MyTree<T> extends StatefulWidget {
     });
   }
 
+  /// Returns [nodes] with each node that holds one of [deselectedItems]
+  /// deselected.
   static List<MyTreeNode<K>> deselectItems<K>(
     List<MyTreeNode<K>> nodes,
     Iterable<K> deselectedItems,
@@ -726,6 +982,8 @@ class MyTree<T> extends StatefulWidget {
     });
   }
 
+  /// Returns [nodes] where exactly [selectedNodes] are selected and all other
+  /// item nodes are not.
   static List<MyTreeNode<K>> setSelectedNodes<K>(
     List<MyTreeNode<K>> nodes,
     Iterable<MyTreeNode<K>> selectedNodes,
@@ -739,6 +997,8 @@ class MyTree<T> extends StatefulWidget {
     });
   }
 
+  /// Returns [nodes] where exactly the nodes that hold [selectedItems] are
+  /// selected and all other item nodes are not.
   static List<MyTreeNode<K>> setSelectedItems<K>(
     List<MyTreeNode<K>> nodes,
     Iterable<K> selectedItems,
@@ -752,16 +1012,53 @@ class MyTree<T> extends StatefulWidget {
     });
   }
 
+  /// The nodes of the tree.
   final List<MyTreeNode<T>> nodes;
+
+  /// Builds the row of an item node, usually a [MyTreeItem].
   final Widget Function(BuildContext context, MyTreeItemNode<T> node) builder;
+
+  /// Whether the tree only takes the space of its rows instead of filling the
+  /// available space.
+  ///
+  /// Defaults to false.
   final bool shrinkWrap;
+
+  /// The scroll controller of the list of rows.
   final ScrollController? controller;
+
+  /// How branch lines between the rows are drawn.
+  ///
+  /// Defaults to [MyTreeBranchLine.path].
   final MyTreeBranchLine? branchLine;
+
+  /// The padding around the rows.
+  ///
+  /// Defaults to 8 pixels on all sides.
   final EdgeInsetsGeometry? padding;
+
+  /// Whether an expand icon is shown for the rows.
+  ///
+  /// Defaults to true.
   final bool? showExpandIcon;
+
+  /// Whether several rows can be selected with the keyboard.
+  ///
+  /// Defaults to true.
   final bool? allowMultiSelect;
+
+  /// The focus scope of the tree.
   final FocusScopeNode? focusNode;
+
+  /// Called when the user changes the selection.
+  ///
+  /// See [MyTreeNodeSelectionChanged]. Use [MyTree.defaultSelectionHandler] for
+  /// the usual behavior.
   final MyTreeNodeSelectionChanged<T>? onSelectionChanged;
+
+  /// Whether selecting a row also selects all of its descendants.
+  ///
+  /// Defaults to true.
   final bool? recursiveSelection;
 
   @override
@@ -1111,17 +1408,32 @@ class _MyTreeState<T> extends State<MyTree<T>> {
   }
 }
 
+/// Draws the lines that connect the rows of a [MyTree].
+///
+/// Use [none], [line] or [path], or a custom subclass.
 abstract class MyTreeBranchLine {
+  /// No branch lines.
   static const none = MyTreeBranchLineNone();
+
+  /// Vertical lines at the indentation levels.
   static const line = MyTreeBranchLineLine();
+
+  /// Lines that connect the children to their parent like a file tree.
   static const path = MyTreeBranchLinePath();
 
+  /// Creates a [MyTreeBranchLine].
   const MyTreeBranchLine();
 
+  /// Builds the branch line of the cell at level [index] of a row.
+  ///
+  /// [depth] describes the position of the row in the tree. An [index] of -1 is
+  /// used for the cell next to the expand icon of a row without children.
   Widget build(BuildContext context, List<MyTreeNodeDepth> depth, int index);
 }
 
+/// A [MyTreeBranchLine] that draws nothing.
 class MyTreeBranchLineNone extends MyTreeBranchLine {
+  /// Creates a [MyTreeBranchLineNone].
   const MyTreeBranchLineNone();
 
   @override
@@ -1130,9 +1442,15 @@ class MyTreeBranchLineNone extends MyTreeBranchLine {
   }
 }
 
+/// A [MyTreeBranchLine] that draws a vertical line at every level below the
+/// root.
 class MyTreeBranchLineLine extends MyTreeBranchLine {
+  /// Creates a [MyTreeBranchLineLine] with an optional line [color].
   const MyTreeBranchLineLine({this.color});
 
+  /// The color of the line.
+  ///
+  /// Defaults to the theme border color.
   final Color? color;
 
   @override
@@ -1149,9 +1467,15 @@ class MyTreeBranchLineLine extends MyTreeBranchLine {
   }
 }
 
+/// A [MyTreeBranchLine] that draws a path of straight lines from each row to
+/// its parent, like a file tree.
 class MyTreeBranchLinePath extends MyTreeBranchLine {
+  /// Creates a [MyTreeBranchLinePath] with an optional line [color].
   const MyTreeBranchLinePath({this.color});
 
+  /// The color of the path.
+  ///
+  /// Defaults to the theme border color.
   final Color? color;
 
   @override
@@ -1246,7 +1570,20 @@ class _MyTreePathPainter extends CustomPainter {
   }
 }
 
+/// A row of a [MyTree] with an expand icon, leading and trailing widgets and
+/// keyboard and pointer interaction.
+///
+/// It must be built by the `builder` of a [MyTree].
+///
+/// ```dart
+/// MyTreeItem(
+///   leading: const Icon(Icons.folder),
+///   onTap: () {},
+///   child: const Text('Documents'),
+/// )
+/// ```
 class MyTreeItem extends StatefulWidget {
+  /// Creates a [MyTreeItem] that shows [child].
   const MyTreeItem({
     required this.child,
     super.key,
@@ -1259,13 +1596,36 @@ class MyTreeItem extends StatefulWidget {
     this.focusNode,
   });
 
+  /// The main content of the row.
   final Widget child;
+
+  /// A widget shown before [child].
   final Widget? leading;
+
+  /// A widget shown after [child].
   final Widget? trailing;
+
+  /// Called when the row is tapped or activated with the keyboard.
   final VoidCallback? onTap;
+
+  /// Called when the row is double tapped.
+  ///
+  /// A double tap also toggles the expansion of the row.
   final VoidCallback? onDoubleTap;
+
+  /// Called with the new expanded state when the row is expanded or collapsed.
+  ///
+  /// See [MyTree.defaultItemExpandHandler].
   final ValueChanged<bool>? onExpand;
+
+  /// Whether the row can be expanded.
+  ///
+  /// Defaults to whether the node has children.
   final bool? expandable;
+
+  /// The focus node of the row.
+  ///
+  /// When null the row creates its own.
   final FocusNode? focusNode;
 
   @override
@@ -1594,20 +1954,30 @@ class _MyTreeItemState extends State<MyTreeItem> {
   }
 }
 
+/// An [Intent] to expand the focused tree node.
 class MyExpandTreeNodeIntent extends Intent {
+  /// Creates a [MyExpandTreeNodeIntent].
   const MyExpandTreeNodeIntent();
 }
 
+/// An [Intent] to collapse the focused tree node.
 class MyCollapseTreeNodeIntent extends Intent {
+  /// Creates a [MyCollapseTreeNodeIntent].
   const MyCollapseTreeNodeIntent();
 }
 
+/// An [Intent] to toggle the selection of the focused tree node.
 class MySelectTreeNodeIntent extends Intent {
+  /// Creates a [MySelectTreeNodeIntent].
   const MySelectTreeNodeIntent();
 }
 
+/// An [Intent] to extend the selection to the next or previous row.
 class MyDirectionalSelectTreeNodeIntent extends Intent {
+  /// Creates a [MyDirectionalSelectTreeNodeIntent].
   const MyDirectionalSelectTreeNodeIntent(this.forward);
 
+  /// Whether the selection is extended to the next row, or to the previous row
+  /// when false.
   final bool forward;
 }

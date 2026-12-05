@@ -2,13 +2,22 @@ import 'package:flutter/widgets.dart';
 
 import 'transformer_page_view.dart';
 
+/// Signature of a callback that paints on [canvas] of the given size.
 typedef PaintCallback = void Function(Canvas canvas, Size siz);
 
+/// A painter that draws a background color that cross-fades between page
+/// colors as the page view scrolls.
 class ColorPainter extends CustomPainter {
+  /// Creates a [ColorPainter] that paints the [colors] selected by [info]
+  /// using the given paint.
   ColorPainter(this._paint, this.info, this.colors);
 
   final Paint _paint;
+
+  /// The transform state of the page that is being scrolled.
   final TransformInfo info;
+
+  /// The background color of each page.
   final List<Color> colors;
 
   @override
@@ -77,17 +86,24 @@ class _ParallaxColorState extends State<ParallaxColor> {
   }
 }
 
+/// A widget that paints a background color that cross-fades between [colors]
+/// as the pages scroll.
 class ParallaxColor extends StatefulWidget {
+  /// Creates a [ParallaxColor].
   const ParallaxColor({
     required this.colors,
     required this.info,
     required this.child,
     super.key,
   });
+
+  /// The widget shown on top of the background color.
   final Widget child;
 
+  /// The background color of each page, indexed by page.
   final List<Color> colors;
 
+  /// The transform state used to compute the current color.
   final TransformInfo info;
 
   @override
@@ -96,7 +112,9 @@ class ParallaxColor extends StatefulWidget {
   }
 }
 
+/// A widget that fades and slides [child] according to its page [position].
 class ParallaxContainer extends StatelessWidget {
+  /// Creates a [ParallaxContainer].
   const ParallaxContainer({
     required this.child,
     required this.position,
@@ -104,9 +122,17 @@ class ParallaxContainer extends StatelessWidget {
     this.translationFactor = 100.0,
     this.opacityFactor = 1.0,
   });
+
+  /// The widget that is faded and translated.
   final Widget child;
+
+  /// The page position, usually [TransformInfo.position].
   final double position;
+
+  /// How far, in logical pixels, [child] is translated per unit of [position].
   final double translationFactor;
+
+  /// The multiplier applied to the opacity of [child].
   final double opacityFactor;
 
   @override
@@ -121,7 +147,12 @@ class ParallaxContainer extends StatelessWidget {
   }
 }
 
+/// A widget that shows an asset image whose alignment shifts with the page
+/// position, creating a parallax effect.
 class ParallaxImage extends StatelessWidget {
+  /// Creates a [ParallaxImage] from the asset [name].
+  ///
+  /// The image is shifted horizontally by [position] times [imageFactor].
   ParallaxImage.asset(
     String name, {
     super.key,
@@ -133,7 +164,10 @@ class ParallaxImage extends StatelessWidget {
          alignment: FractionalOffset(0.5 + position * imageFactor, 0.5),
        );
 
+  /// The image that is shown.
   final Image image;
+
+  /// How much the image alignment shifts per unit of page position.
   final double imageFactor;
 
   @override

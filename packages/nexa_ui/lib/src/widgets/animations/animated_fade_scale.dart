@@ -8,6 +8,7 @@ import 'package:material_ui/material_ui.dart';
 /// The animation starts with the child being invisible and scaled down,
 /// and then fades in and scales up to its normal size.
 class AnimatedFadeScale extends StatefulWidget {
+  /// Creates an [AnimatedFadeScale].
   const AnimatedFadeScale({
     required this.child,
     super.key,

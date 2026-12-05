@@ -5,24 +5,40 @@ import './color_schemes/blue.dart';
 import './my_color_scheme.dart';
 import './my_typography.dart';
 
+/// The colors, typography and focus behavior of a design system theme.
+///
+/// Provide it to the widget tree with [MyTheme].
 class MyThemeData {
+  /// Creates theme data with the given [colorScheme].
+  ///
+  /// [typography] defaults to [MyTypography.geist] and [enableFocusOutline] to
+  /// `true`.
   MyThemeData({
     required this.colorScheme,
     this.typography = const MyTypography.geist(),
     this.enableFocusOutline = true,
   });
 
+  /// Creates the default theme data: the light blue color scheme, Geist
+  /// typography and focus outlines enabled.
   MyThemeData.defaults()
     : colorScheme = MyBlueColorScheme.light(),
       enableFocusOutline = true,
       typography = MyTypography.geist();
 
+  /// The color tokens of the theme.
   final MyColorScheme colorScheme;
+
+  /// The text styles of the theme.
   final MyTypography typography;
+
+  /// Whether focusable widgets draw a focus outline.
   final bool enableFocusOutline;
 
+  /// Whether the theme is light or dark, taken from [colorScheme].
   Brightness get brightness => colorScheme.brightness;
 
+  /// Returns a copy of this theme data with the given fields replaced.
   MyThemeData copyWith({
     MyColorScheme? colorScheme,
     MyTypography? typography,
@@ -35,6 +51,10 @@ class MyThemeData {
     );
   }
 
+  /// Linearly interpolates between [a] and [b] by [t].
+  ///
+  /// The focus outline setting of [a] is used while [t] is below 0.5, otherwise
+  /// that of [b].
   static MyThemeData lerp(MyThemeData a, MyThemeData b, double t) {
     return MyThemeData(
       colorScheme: MyColorScheme.lerp(a.colorScheme, b.colorScheme, t),
@@ -64,11 +84,19 @@ class MyThemeData {
   }
 }
 
+/// Provides a [MyThemeData] to its descendants.
+///
+/// Use [MyTheme.of] to read it.
 class MyTheme extends InheritedTheme {
+  /// Creates a theme that provides [data] to [child].
   const MyTheme({required this.data, required super.child, super.key});
 
+  /// The theme data provided to the descendants.
   final MyThemeData data;
 
+  /// Returns the [MyThemeData] of the closest [MyTheme] ancestor.
+  ///
+  /// Asserts in debug mode if there is none.
   static MyThemeData of(BuildContext context) {
     final theme = context.dependOnInheritedWidgetOfExactType<MyTheme>();
     assert(theme != null, 'No MyTheme found in context');
@@ -97,7 +125,9 @@ class MyTheme extends InheritedTheme {
   }
 }
 
+/// A [Tween] that interpolates between two [MyThemeData]s.
 class MyThemeDataTween extends Tween<MyThemeData> {
+  /// Creates a tween from [begin] to [end].
   MyThemeDataTween({required MyThemeData super.begin, required super.end});
 
   @override
@@ -108,7 +138,11 @@ class MyThemeDataTween extends Tween<MyThemeData> {
   }
 }
 
+/// Animates changes of [data] by implicitly interpolating the [MyTheme] it
+/// provides.
 class MyThemeAnimation extends ImplicitlyAnimatedWidget {
+  /// Creates a widget that provides [data] to [child], animating changes over
+  /// [duration] with [curve].
   const MyThemeAnimation({
     required this.data,
     required super.duration,
@@ -116,13 +150,18 @@ class MyThemeAnimation extends ImplicitlyAnimatedWidget {
     super.key,
     super.curve,
   });
+
+  /// The target theme data.
   final MyThemeData data;
+
+  /// The widget below this one.
   final Widget child;
 
   @override
   MyThemeAnimationState createState() => MyThemeAnimationState();
 }
 
+/// State of [MyThemeAnimation] that holds the theme tween.
 class MyThemeAnimationState extends AnimatedWidgetBaseState<MyThemeAnimation> {
   MyThemeDataTween? _data;
 

@@ -7,23 +7,83 @@ import 'package:nexa_theme/nexa_theme.dart';
 import '../text/my_text.dart';
 import './my_progress_circular.dart';
 
-enum MyProgressType { linear, circular, micro }
+/// The shape of a [MyProgress].
+enum MyProgressType {
+  /// A horizontal bar.
+  linear,
 
-enum MyProgressLabelPosition { inside, left, right }
+  /// A ring with the label in its center.
+  circular,
 
-enum MyProgressStatus { primary, warning, danger, success }
+  /// A small ring, usually with an icon label; reacts to taps.
+  micro,
+}
 
+/// Where the label of a linear [MyProgress] is placed.
+enum MyProgressLabelPosition {
+  /// Inside the filled part of the bar.
+  inside,
+
+  /// To the left of the bar.
+  left,
+
+  /// To the right of the bar.
+  right,
+}
+
+/// The status of a [MyProgress], which sets its color and default label.
+enum MyProgressStatus {
+  /// The default status; uses the theme's primary color.
+  primary,
+
+  /// A warning; uses the warning color.
+  warning,
+
+  /// An error; uses the destructive color.
+  danger,
+
+  /// A success; uses the success color.
+  success,
+}
+
+/// Marks a widget that can be used as the label of a [MyProgress].
+///
+/// Implemented by [MyTextLabel] and [MyIconLabel].
 mixin MyLabelWidget on Widget {}
 
+/// A text label for a [MyProgress].
 class MyTextLabel extends MyText with MyLabelWidget {
+  /// Creates a [MyTextLabel] showing the given text.
   const MyTextLabel(super.text, {super.key, super.style});
 }
 
+/// An icon label for a [MyProgress].
+///
+/// The icon is drawn in the progress color and scaled to the progress size.
 class MyIconLabel extends Icon with MyLabelWidget {
+  /// Creates a [MyIconLabel] showing the given icon.
   const MyIconLabel(IconData super.icon, {super.key, super.size, super.color});
 }
 
+/// A progress indicator that shows how far a task has advanced.
+///
+/// Use [type] to choose between a linear bar, a ring
+/// ([MyProgressType.circular]) and a small ring ([MyProgressType.micro]).
+/// Changes of [value] are animated.
+///
+/// ```dart
+/// MyProgress(
+///   type: MyProgressType.linear,
+///   value: 0.4,
+///   progressStatus: MyProgressStatus.success,
+/// )
+/// ```
 class MyProgress extends StatelessWidget {
+  /// Creates a [MyProgress] of the given [type].
+  ///
+  /// A null [value] is treated as 0, and values outside 0.0 to 1.0 are clamped.
+  /// Negative or zero [strokeWidth], [circleRadius] and `animationDuration`
+  /// are treated as 0.
   MyProgress({
     required this.type,
     super.key,
@@ -48,26 +108,82 @@ class MyProgress extends StatelessWidget {
        circleRadius = _validatePositiveDouble(circleRadius),
        animationDuration = _validatePositiveInt(animationDuration);
 
+  /// The shape of the progress indicator.
   final MyProgressType type;
 
   /// Progress value (positive number between 0.0 and 1.0)
   final double? value;
+
+  /// The label shown with the progress, such as a [MyTextLabel] or a
+  /// [MyIconLabel].
+  ///
+  /// When null, a label is chosen from [progressStatus]: the percentage for the
+  /// primary status, and status icons otherwise (except for linear bars with an
+  /// inside label, which keep the percentage).
   final MyLabelWidget? label;
+
+  /// The status that selects the default [color] and the default label.
   final MyProgressStatus progressStatus;
+
+  /// Where the label of a linear bar is placed.
+  ///
+  /// Ignored for the circular and micro types.
   final MyProgressLabelPosition progressLabelPosition;
 
   /// Progress bar thickness (positive number)
   final double? strokeWidth;
+
+  /// The color of the filled part.
+  ///
+  /// Defaults to a color derived from [progressStatus].
   final Color? color;
+
+  /// The color of the track behind the filled part.
+  ///
+  /// Defaults to the theme's secondary color.
   final Color? backgroundColor;
+
+  /// The corner radius of a linear bar; defaults to a radius of 20.
   final BorderRadiusGeometry? linearBorderRadius;
+
+  /// The size of a circular or micro indicator.
+  ///
+  /// Defaults to 100 for [MyProgressType.circular] and 25 for
+  /// [MyProgressType.micro]. Not used by linear bars.
   final double? circleRadius;
+
+  /// Whether the label is shown.
   final bool showLabel;
+
+  /// A widget shown in place of the label next to a linear bar.
+  ///
+  /// Only used when [progressLabelPosition] is not
+  /// [MyProgressLabelPosition.inside].
   final Widget? customProgressLabel;
+
+  /// The minimum width reserved for the label beside a linear bar.
+  ///
+  /// Only used when [progressLabelPosition] is [MyProgressLabelPosition.left]
+  /// or [MyProgressLabelPosition.right].
   final double? labelWidgetWidth;
+
+  /// The alignment of the label inside the space reserved beside a linear bar.
+  ///
+  /// Defaults to the side of the bar facing the label.
   final Alignment? labelWidgetAlignment;
+
+  /// Called when the indicator is tapped.
+  ///
+  /// Only used by [MyProgressType.micro].
   final VoidCallback? onTap;
+
+  /// Called when the indicator is long-pressed.
+  ///
+  /// Only used by [MyProgressType.micro].
   final VoidCallback? onLongPress;
+
+  /// The duration in milliseconds of the animation played when [value]
+  /// changes; defaults to 300.
   final int? animationDuration;
 
   static double? _validateProgress(double? value) =>
@@ -150,7 +266,11 @@ class _DefaultValues {
   final double circleRadius;
 }
 
+/// The widget behind [MyProgress] that draws and animates the indicator.
+///
+/// Prefer [MyProgress], which fills in the default sizes and colors.
 class ProgressIndicator extends StatefulWidget {
+  /// Creates a [ProgressIndicator].
   const ProgressIndicator({
     required this.strokeWidth,
     required this.linearBorderRadius,
@@ -173,23 +293,64 @@ class ProgressIndicator extends StatefulWidget {
     this.context,
   });
 
+  /// The progress between 0.0 and 1.0; changes are animated.
   final double? value;
+
+  /// The label to show; when null, a default is chosen from [progressStatus].
   final MyLabelWidget? label;
+
+  /// Where the label of a linear bar is placed.
   final MyProgressLabelPosition progressLabelPosition;
+
+  /// The thickness of the bar or ring.
   final double strokeWidth;
+
+  /// The size of a circular or micro indicator.
   final double circleRadius;
+
+  /// The corner radius of a linear bar.
   final BorderRadiusGeometry linearBorderRadius;
+
+  /// The color of the filled part; defaults to one derived from
+  /// [progressStatus].
   final Color? color;
+
+  /// The color of the track behind the filled part.
   final Color backgroundColor;
+
+  /// The shape of the indicator.
   final MyProgressType type;
+
+  /// The status that selects the default color and label.
   final MyProgressStatus progressStatus;
+
+  /// Whether the label is shown.
   final bool showLabel;
+
+  /// A widget shown in place of the label next to a linear bar.
   final Widget? customProgressLabel;
+
+  /// The minimum width reserved for the label beside a linear bar.
   final double? labelWidgetWidth;
+
+  /// The alignment of the label inside the space reserved beside a linear bar.
   final Alignment? labelWidgetAlignment;
+
+  /// Called when the indicator is tapped.
+  ///
+  /// Only used by [MyProgressType.micro].
   final VoidCallback? onTap;
+
+  /// Called when the indicator is long-pressed.
+  ///
+  /// Only used by [MyProgressType.micro].
   final VoidCallback? onLongPress;
+
+  /// The duration in milliseconds of the animation played when [value]
+  /// changes.
   final int animationDuration;
+
+  /// The context passed in by the creator; not used by the indicator itself.
   final BuildContext? context;
 
   @override

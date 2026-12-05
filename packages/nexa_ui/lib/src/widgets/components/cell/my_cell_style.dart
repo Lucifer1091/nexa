@@ -2,7 +2,12 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:nexa_theme/nexa_theme.dart';
 
+/// The colors, text styles and spacing used by [MyCell] and [MyCellGroup].
 class MyCellStyle {
+  /// Creates a style from the given values.
+  ///
+  /// When [context] is non-null, the style is filled with the theme defaults
+  /// (see [defaultStyle]) after the given values are assigned, replacing them.
   MyCellStyle({
     this.context,
     this.leftIconColor,
@@ -26,29 +31,66 @@ class MyCellStyle {
     if (context != null) defaultStyle(context!);
   }
 
+  /// Creates a style filled with the theme defaults of [context].
   MyCellStyle.style(BuildContext context) {
     defaultStyle(context);
   }
 
+  /// The build context used to resolve the theme defaults.
   BuildContext? context;
+
+  /// The color of the leading icon.
   Color? leftIconColor;
+
+  /// The color of the trailing icon.
   Color? rightIconColor;
+
+  /// The text style of the cell title.
   TextStyle? titleStyle;
+
+  /// The text style of the asterisk shown for required cells.
   TextStyle? requiredStyle;
+
+  /// The text style of the cell description.
   TextStyle? descriptionStyle;
+
+  /// The text style of the cell note.
   TextStyle? noteStyle;
+
+  /// The color of the trailing chevron.
   Color? arrowColor;
+
+  /// The color of the separators and of a cell's bottom border.
   Color? borderedColor;
+
+  /// The color of the outline drawn around a [MyCellGroup].
   Color? groupBorderedColor;
+
+  /// The background color of a cell.
   Color? backgroundColor;
+
+  /// The background color of a cell while hovered or pressed.
   Color? hoverColor;
+
+  /// The text style of the group title.
   TextStyle? groupTitleStyle;
+
+  /// The padding inside a cell.
   EdgeInsetsGeometry? padding;
+
+  /// The corner radius of a group using [MyCellGroupTheme.card].
   BorderRadius? cardBorderRadius;
+
+  /// The horizontal padding of a group using [MyCellGroupTheme.card].
   EdgeInsetsGeometry? cardPadding;
+
+  /// The padding around the group title.
   EdgeInsetsGeometry? titlePadding;
+
+  /// The background color behind the group title.
   Color? titleBackgroundColor;
 
+  /// Assigns the theme-derived defaults of [context] to every property.
   void defaultStyle(BuildContext context) {
     backgroundColor = context.colorScheme.background;
     hoverColor = context.colorScheme.muted.scaleAlpha(0.8);
@@ -85,6 +127,7 @@ class MyCellStyle {
     titleBackgroundColor = const Color.fromARGB(0, 184, 157, 157);
   }
 
+  /// Returns a copy of this style with the given values replaced.
   MyCellStyle copyWith({
     BuildContext? context,
     Color? leftIconColor,

@@ -10,6 +10,7 @@ import 'package:material_ui/material_ui.dart';
 /// jiggle: a very small alternating rotation with optional per-item delay so
 /// a grid can feel slightly staggered instead of perfectly synchronized.
 class AnimatedShake extends StatefulWidget {
+  /// Creates an [AnimatedShake].
   const AnimatedShake({
     required this.child,
     super.key,

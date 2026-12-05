@@ -1,6 +1,8 @@
 import 'package:flutter/widgets.dart';
 
+/// Configuration shared by focusable widgets such as [MyFocusable].
 class MyFocusableParams {
+  /// Creates a [MyFocusableParams].
   const MyFocusableParams({
     this.autofocus = false,
     this.canRequestFocus = true,
@@ -10,35 +12,62 @@ class MyFocusableParams {
     this.onFocusChange,
   });
 
+  /// Whether the widget requests focus when it is first built.
   final bool autofocus;
+
+  /// Whether the widget can take focus.
   final bool canRequestFocus;
+
+  /// Whether a focus outline is drawn while the widget has focus.
   final bool focusOutline;
+
+  /// Whether the widget gives acoustic or haptic feedback on interaction.
   final bool enableFeedback;
+
+  /// The focus node to use.
+  ///
+  /// When null, the widget creates and disposes its own.
   final FocusNode? focusNode;
+
+  /// Called when the focus state changes, with true when focus is gained.
   final ValueChanged<bool>? onFocusChange;
 
+  /// Returns a copy with the given fields replaced.
   MyFocusableParams copyWith({
     bool? autofocus,
     bool? canRequestFocus,
+    bool? focusOutline,
+    bool? enableFeedback,
     FocusNode? focusNode,
     ValueChanged<bool>? onFocusChange,
   }) {
     return MyFocusableParams(
       autofocus: autofocus ?? this.autofocus,
       canRequestFocus: canRequestFocus ?? this.canRequestFocus,
+      focusOutline: focusOutline ?? this.focusOutline,
+      enableFeedback: enableFeedback ?? this.enableFeedback,
       focusNode: focusNode ?? this.focusNode,
       onFocusChange: onFocusChange ?? this.onFocusChange,
     );
   }
 }
 
+/// Builds a widget for the current focus state.
+///
+/// [focused] is true while the widget has focus. [child] is the optional
+/// subtree passed to the builder.
 typedef FocusWidgetBuilder = Widget Function(
   BuildContext context,
   bool focused,
   Widget? child,
 );
 
+/// Tracks the focus state of a [FocusNode] and rebuilds with it.
+///
+/// Wraps [child] in a [Focus] widget configured by [params] and calls [builder]
+/// with whether it is focused.
 class MyFocusable extends StatefulWidget {
+  /// Creates a [MyFocusable].
   const MyFocusable({
     required this.builder,
     super.key,
@@ -52,14 +81,32 @@ class MyFocusable extends StatefulWidget {
     this.debugLabel,
   });
 
+  /// The focus configuration.
   final MyFocusableParams params;
+
+  /// Builds the content for the current focus state.
   final FocusWidgetBuilder builder;
+
+  /// A subtree that does not depend on the focus state and is passed to
+  /// [builder].
   final Widget? child;
+
+  /// Called when a key event is received while the widget has focus.
   final FocusOnKeyEventCallback? onKeyEvent;
+
+  /// Whether the widget is skipped during focus traversal.
   final bool? skipTraversal;
+
+  /// Whether the widget's descendants can take focus.
   final bool? descendantsAreFocusable;
+
+  /// Whether the widget's descendants take part in focus traversal.
   final bool? descendantsAreTraversable;
+
+  /// Whether the [Focus] widget includes its own semantics node.
   final bool includeSemantics;
+
+  /// A label for the focus node, shown in debug output.
   final String? debugLabel;
 
   @override

@@ -1,66 +1,36 @@
 import 'dart:math';
 
-/// A utility class for generating random UUID and ULID strings.
+/// Generates unique identifiers: UUIDs, ULIDs and random IDs.
 ///
-/// The `Uuid` class provides static methods to generate random UUID and ULID strings
-/// of a specified length using alphanumeric characters.
-///
-/// Example usage:
 /// ```dart
-/// // Generate a UUID with the default length of 36 characters
-/// String uuid = Guid.uuid();
-///
-/// // Generate a UUID with a custom length
-/// String customUuid = Guid.uuid(32);
-///
-/// // Generate a ULID
-/// String ulid = Guid.ulid();
+/// Guid.uuid(); // 'f47ac10b-58cc-4372-a567-0e02b2c3d479'
+/// Guid.ulid(); // '01JEB8Z3M5Q7R9T1V3X5Z7B9D1'
+/// Guid.randomId(12); // 'aZ3kP9qL2mX7'
 /// ```
-class Guid {
-  Guid._();
+abstract final class Guid {
+  static final Random _secure = Random.secure();
 
-  // Random number generator used for generating UUIDs and ULIDs.
-  static final _random = Random();
-
-  /// Creates a UUID (Universally Unique Identifier) string of the specified [len].
+  /// Returns a random version 4 UUID as defined by RFC 4122, such as
+  /// `f47ac10b-58cc-4372-a567-0e02b2c3d479`.
   ///
-  /// The UUID string is composed of uppercase and lowercase letters
-  /// and numbers.
-  ///
-  /// - [len]: The length of the UUID string to be generated. Defaults to 36.
-  ///
-  /// Returns a randomly generated UUID string of the specified length.
-  ///
-  /// Example usage:
-  /// ```dart
-  /// // Generate a UUID with the default length of 36 characters
-  /// String uuid = Guid.uuid();
-  ///
-  /// // Generate a UUID with a custom length of 32 characters
-  /// String customUuid = Guid.uuid(32);
-  /// ```
-  static String uuid([int len = 36]) {
-    const chars =
-        'AaBbCcDdEeFfGgHhIiJjKkLlMmNnOoPpQqRrSsTtUuVvWwXxYyZz1234567890';
-    final buffer = StringBuffer();
-    for (var i = 0; i < len; i++) {
-      buffer.write(chars[_random.nextInt(chars.length)]);
-    }
-    return buffer.toString();
+  /// The 122 random bits come from [Random.secure].
+  static String uuid() {
+    final bytes = List<int>.generate(16, (_) => _secure.nextInt(256));
+    bytes[6] = (bytes[6] & 0x0f) | 0x40; // Version 4.
+    bytes[8] = (bytes[8] & 0x3f) | 0x80; // RFC 4122 variant.
+    final hex = [
+      for (final byte in bytes) byte.toRadixString(16).padLeft(2, '0'),
+    ].join();
+    return '${hex.substring(0, 8)}-${hex.substring(8, 12)}-'
+        '${hex.substring(12, 16)}-${hex.substring(16, 20)}-'
+        '${hex.substring(20)}';
   }
 
-  /// Creates a ULID (Universally Unique Lexicographically Sortable Identifier) string.
+  /// Returns a ULID: a 26-character, lexicographically sortable identifier.
   ///
-  /// The ULID string is composed of 26 characters including uppercase letters
-  /// and numbers, ensuring lexicographical order.
-  ///
-  /// Returns a randomly generated ULID string.
-  ///
-  /// Example usage:
-  /// ```dart
-  /// // Generate a ULID
-  /// String ulid = Guid.ulid();
-  /// ```
+  /// The first 10 characters encode the current time in milliseconds and the
+  /// last 16 are random, both in Crockford's base 32. IDs created in a later
+  /// millisecond sort after earlier ones.
   static String ulid() {
     final timestamp = DateTime.now().millisecondsSinceEpoch;
     const encodingChars = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
@@ -76,9 +46,24 @@ class Guid {
     final timePart = encodeTime(timestamp, 10);
     final randomPart = List.generate(
       16,
-      (_) => encodingChars[_random.nextInt(encodingChars.length)],
+      (_) => encodingChars[_secure.nextInt(encodingChars.length)],
     ).join();
 
     return timePart + randomPart;
+  }
+
+  /// Returns a random string of [length] letters and digits (`A–Z`, `a–z`,
+  /// `0–9`), drawn from [Random.secure].
+  ///
+  /// Use it for short tokens and keys; use [uuid] or [ulid] when the value
+  /// must follow a standard format.
+  static String randomId([int length = 36]) {
+    const chars =
+        'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+    final buffer = StringBuffer();
+    for (var i = 0; i < length; i++) {
+      buffer.write(chars[_secure.nextInt(chars.length)]);
+    }
+    return buffer.toString();
   }
 }

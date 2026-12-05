@@ -6,7 +6,11 @@ import 'package:nexa_theme/nexa_theme.dart';
 
 import '../text/my_text.dart';
 
+/// The vertical strip of index letters shown beside a [MyIndexes] list.
+///
+/// The user can tap or drag along the strip to select an index.
 class MyIndexesList extends StatefulWidget {
+  /// Creates a [MyIndexesList] showing [indexList].
   const MyIndexesList({
     required this.indexList,
     required this.activeIndex,
@@ -22,10 +26,15 @@ class MyIndexesList extends StatefulWidget {
   /// Maximum height of the index list (percentage of parent container height, default 0.8)
   final double indexListMaxHeight;
 
+  /// The currently active index, which is highlighted.
   final ValueNotifier<String> activeIndex;
 
+  /// Called with the newly selected index and the previously selected one.
   final void Function(String newIndex, String oldIndex) onSelect;
 
+  /// Builds a custom entry of the strip.
+  ///
+  /// Receives the index label and whether it is the active one.
   final Widget Function(BuildContext context, String index, bool isActive)?
   indexBuilder;
 

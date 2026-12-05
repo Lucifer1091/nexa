@@ -12,6 +12,11 @@ final _rnd = Random();
 /// If you don't need to continue retry - you can cancel retry.
 /// In such case last result will be returned.
 class CancelableRetry<T> {
+  /// Creates a [CancelableRetry] for [request].
+  ///
+  /// [request] is called again while [retryIf] returns `true` for its result,
+  /// at most [maxAttempts] times. Between attempts it waits an exponentially
+  /// growing delay, see [delayFactor], [maxDelay] and [randomizationFactor].
   CancelableRetry(
     this.request, {
     required this.retryIf,
@@ -21,13 +26,27 @@ class CancelableRetry<T> {
     this.randomizationFactor = 0.25,
   });
 
+  /// The asynchronous operation to run and possibly repeat.
   final FutureOr<T> Function() request;
+
+  /// Decides whether [request] must be retried for a given result.
   final FutureOr<bool> Function(T) retryIf;
+
+  /// Base of the exponential back-off delay.
+  ///
+  /// The wait before attempt `n + 1` is `delayFactor * 2^n`, randomized by
+  /// [randomizationFactor] and capped at [maxDelay].
   final Duration delayFactor;
+
+  /// Upper bound of the delay between two attempts.
   final Duration maxDelay;
 
   /// Maximum number of calls to [request], including the first one.
   final int maxAttempts;
+
+  /// Fraction by which each delay is randomly increased or decreased.
+  ///
+  /// For example `0.25` varies the delay by up to 25% in either direction.
   final double randomizationFactor;
 
   CancelableOperation<dynamic>? _delay;
@@ -696,7 +715,10 @@ class _CancelForwarder<T> {
 Future<void>? _forward(_CancelForwarder<Object?> forwarder) =>
     forwarder._forward();
 
+/// Extra helpers for [CancelableCompleter].
 extension CancelableCompleterX<T> on CancelableCompleter<T> {
+  /// Completes this completer with [error] and [stackTrace] unless it is
+  /// already completed.
   void completeErrorIfPending(Object error, StackTrace stackTrace) {
     if (isCompleted) return;
     completeError(error, stackTrace);

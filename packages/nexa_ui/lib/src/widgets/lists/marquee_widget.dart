@@ -2,10 +2,20 @@ import 'dart:async';
 
 import 'package:cupertino_ui/cupertino_ui.dart';
 
-enum MyMarqueeDirection { oneDirection, twoDirection }
+/// How [MyMarqueeWidget] returns to the start after reaching the end.
+enum MyMarqueeDirection {
+  /// Jumps back to the start immediately after reaching the end.
+  oneDirection,
 
-// Marquee widget to make any widget scroll horizontally automatically.
+  /// Scrolls back to the start after reaching the end.
+  twoDirection,
+}
+
+/// Scrolls [child] back and forth automatically when it overflows.
+///
+/// Nothing moves when the child fits in the available space.
 class MyMarqueeWidget extends StatefulWidget {
+  /// Creates a [MyMarqueeWidget].
   const MyMarqueeWidget({
     required this.child,
     super.key,
@@ -17,10 +27,24 @@ class MyMarqueeWidget extends StatefulWidget {
     this.pauseDuration = const Duration(milliseconds: 1200),
   });
 
+  /// The widget that scrolls.
   final Widget child;
+
+  /// The scroll axis.
   final Axis direction;
+
+  /// The text direction of the scroll view.
   final TextDirection textDirection;
+
+  /// Whether the content scrolls back after reaching the end or jumps to the
+  /// start.
   final MyMarqueeDirection marqueedirection;
+
+  /// The durations of the animation.
+  ///
+  /// [animationDuration] is the time to scroll to the end, [backDuration] the
+  /// time to scroll back for [MyMarqueeDirection.twoDirection], and
+  /// [pauseDuration] the pause before and after each scroll.
   final Duration animationDuration, backDuration, pauseDuration;
 
   @override

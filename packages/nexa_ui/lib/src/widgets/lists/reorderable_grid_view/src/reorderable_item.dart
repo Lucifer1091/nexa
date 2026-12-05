@@ -1,3 +1,6 @@
+// Internal: not exported from package:nexa_ui.
+// ignore_for_file: public_member_api_docs
+
 import 'dart:async';
 
 import 'package:flutter/gestures.dart';

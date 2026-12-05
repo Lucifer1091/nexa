@@ -8,13 +8,30 @@ import 'package:nexa_theme/nexa_theme.dart';
 
 import './my_slider.dart';
 
+/// Formats a slider value as the text shown at the thumb and at the scale
+/// marks.
 typedef MyScaleFormatter = String Function(double value);
 
+/// Signature of a function that returns a modified copy of a
+/// [SliderThemeData].
 typedef OnSliderThemeDataUpdate = SliderThemeData Function(
   SliderThemeData sliderThemeData,
 );
 
+/// The appearance of a [MySlider] or [MyRangeSlider]: the Flutter
+/// [SliderThemeData] plus the value range, divisions and the value texts shown
+/// above the track.
+///
+/// The default constructor draws a thin round track; use
+/// [MySliderThemeData.capsule] for a thick capsule-shaped track. The custom
+/// shapes record where they paint in [sliderMeasureData].
 class MySliderThemeData {
+  /// Creates a [MySliderThemeData] with the round track style.
+  ///
+  /// The text styles default to the theme's `bodyMedium` at size 14, in the
+  /// foreground color (enabled) or the muted foreground color (disabled). The
+  /// value range defaults to 0 to 1. When the optional `SliderThemeData`
+  /// argument is given it is used as is instead of the generated style.
   MySliderThemeData({
     required this.context,
     this.showScaleValue = false,
@@ -56,6 +73,9 @@ class MySliderThemeData {
            ),
        _capsule = false;
 
+  /// Creates a [MySliderThemeData] with the capsule track style.
+  ///
+  /// The parameters are the same as in the default constructor.
   MySliderThemeData.capsule({
     required this.context,
     this.showScaleValue = false,
@@ -97,33 +117,74 @@ class MySliderThemeData {
            ),
        _capsule = true;
 
+  /// Whether the current value is shown above the thumb.
   final bool showThumbValue;
+
+  /// The style of the thumb value text while enabled; defaults to the theme's
+  /// `bodyMedium` at size 14.
   final TextStyle? thumbTextStyle;
+
+  /// The style of the thumb value text while disabled.
   final TextStyle disabledThumbTextStyle;
+
+  /// Whether the values of the divisions are shown above the track.
+  ///
+  /// Requires [divisions] to be set.
   final bool showScaleValue;
+
+  /// Formats the values shown at the thumb and at the scale marks.
+  ///
+  /// When null, the value is shown as is.
   final MyScaleFormatter? scaleFormatter;
+
+  /// The style of the scale texts while enabled; defaults to the theme's
+  /// `bodyMedium` at size 14.
   final TextStyle? scaleTextStyle;
+
+  /// The style of the scale texts while disabled.
   final TextStyle disabledScaleTextStyle;
+
+  /// The number of discrete divisions of the range; when null the slider is
+  /// continuous.
   final int? divisions;
+
+  /// The lowest selectable value; defaults to 0.
   final double min;
+
+  /// The highest selectable value; defaults to 1.
   final double max;
 
+  /// The positions recorded by the slider shapes while painting.
+  ///
+  /// Used to detect taps on the thumb value text.
   final SliderMeasureData sliderMeasureData = SliderMeasureData();
   SliderThemeData? _sliderThemeData;
+
+  /// The build context used to resolve the theme colors and text styles.
   final BuildContext context;
   final bool _capsule;
+
+  /// The color of the active part of the track; defaults to the theme's
+  /// primary color.
   final Color? activeTrackColor;
+
+  /// The color of the inactive part of the track; defaults to the theme's
+  /// secondary color.
   final Color? inactiveTrackColor;
 
+  /// The Flutter slider theme used by the slider, created on first access.
   SliderThemeData get sliderThemeData {
     _sliderThemeData ??= _capsule ? capsule() : normal();
     return _sliderThemeData!;
   }
 
+  /// Replaces [sliderThemeData] with the result of
+  /// [onSliderThemeDataUpdate], which receives the current value.
   void updateSliderThemeData(OnSliderThemeDataUpdate onSliderThemeDataUpdate) {
     _sliderThemeData = onSliderThemeDataUpdate(sliderThemeData);
   }
 
+  /// Returns the round track style.
   SliderThemeData normal() {
     return SliderThemeData(
       trackHeight: 4,
@@ -155,6 +216,7 @@ class MySliderThemeData {
     );
   }
 
+  /// Returns the capsule track style.
   SliderThemeData capsule() {
     return SliderThemeData(
       trackShape: MyCapsuleRectSliderTrackShape(
@@ -192,6 +254,10 @@ class MySliderThemeData {
     );
   }
 
+  /// Returns a copy with the given fields replaced.
+  ///
+  /// The copy is always created with the default constructor, so the capsule
+  /// style is not preserved, and [themeData] is ignored.
   MySliderThemeData copyWith({
     SliderThemeData? themeData,
     bool? showScaleValue,
@@ -227,19 +293,37 @@ class MySliderThemeData {
   }
 }
 
+/// Positions recorded by the slider shapes while they paint.
+///
+/// Used to find out whether a tap hit the thumb value text.
 class SliderMeasureData {
+  /// The bounds of the track.
   Rect? trackerRect;
+
+  /// The center of the thumb.
   Offset? thumbCenter;
+
+  /// The bounds of the value text above the thumb of a [MySlider].
   Rect? thumbTextRect;
+
+  /// The bounds of the value text above the start thumb of a [MyRangeSlider].
   Rect? startRangeThumbTextRect;
+
+  /// The bounds of the value text above the end thumb of a [MyRangeSlider].
   Rect? endRangeThumbTextRect;
 }
 
+/// A slider track with rounded outer ends, in two segments for the active and
+/// inactive parts.
+///
+/// Part of the round style of [MySliderThemeData]; records the track bounds in
+/// [MySliderThemeData.sliderMeasureData].
 class MyRoundedRectSliderTrackShape extends SliderTrackShape
     with BaseSliderTrackShape {
   /// Create a slider track that draws two rectangles with rounded outer edges.
   const MyRoundedRectSliderTrackShape({required this.themeData});
 
+  /// The theme data that configures the track and receives its measurements.
   final MySliderThemeData themeData;
 
   @override
@@ -351,6 +435,8 @@ class MyRoundedRectSliderTrackShape extends SliderTrackShape
   }
 }
 
+/// A slider thumb that draws a circle, with the value text above it when
+/// [MySliderThemeData.showThumbValue] is true.
 class MyRoundSliderThumbShape extends SliderComponentShape {
   /// Create a slider thumb that draws a circle.
   const MyRoundSliderThumbShape({
@@ -362,6 +448,7 @@ class MyRoundSliderThumbShape extends SliderComponentShape {
     this.pressedElevation = 4.0,
   });
 
+  /// The build context used to resolve the theme colors and text styles.
   final BuildContext context;
 
   /// The preferred radius of the round thumb shape when the slider is enabled.
@@ -379,7 +466,7 @@ class MyRoundSliderThumbShape extends SliderComponentShape {
 
   /// The resting elevation adds shadow to the unpressed thumb.
   ///
-  /// The default is 1.
+  /// The default is 4.
   ///
   /// Use 0 for no shadow. The higher the value, the larger the shadow. For
   /// example, a value of 12 will create a very large shadow.
@@ -388,12 +475,13 @@ class MyRoundSliderThumbShape extends SliderComponentShape {
 
   /// The pressed elevation adds shadow to the pressed thumb.
   ///
-  /// The default is 6.
+  /// The default is 4.
   ///
   /// Use 0 for no shadow. The higher the value, the larger the shadow. For
   /// example, a value of 12 will create a very large shadow.
   final double pressedElevation;
 
+  /// The theme data that configures the thumb and receives its measurements.
   final MySliderThemeData themeData;
 
   @override
@@ -515,6 +603,7 @@ class MyRoundSliderThumbShape extends SliderComponentShape {
 /// The system is used to draw Overlay. No drawing is done here, only the width
 /// and height calculation of the slider is done
 class MyNoOverlayShape extends SliderComponentShape {
+  /// Creates a [MyNoOverlayShape].
   const MyNoOverlayShape();
 
   @override
@@ -539,6 +628,8 @@ class MyNoOverlayShape extends SliderComponentShape {
   }) {}
 }
 
+/// A slider tick mark that draws a circle, with the scale value text above
+/// it when [MySliderThemeData.showScaleValue] is true.
 class MyRoundSliderTickMarkShape extends SliderTickMarkShape {
   /// Create a slider tick mark that draws a circle.
   const MyRoundSliderTickMarkShape({
@@ -548,9 +639,10 @@ class MyRoundSliderTickMarkShape extends SliderTickMarkShape {
 
   /// The preferred radius of the round tick mark.
   ///
-  /// If it is not provided, then 1/4 of the [SliderThemeData.trackHeight] is used.
+  /// If it is not provided, then a radius of 4 is used.
   final double? tickMarkRadius;
 
+  /// The theme data that configures the tick marks.
   final MySliderThemeData themeData;
 
   @override
@@ -676,7 +768,7 @@ class MyRoundSliderTickMarkShape extends SliderTickMarkShape {
 ///
 ///  * [RectangularRangeSliderTrackShape], which is a track shape with sharp
 ///    rectangular edges
-mixin TDBaseRangeSliderTrackShape {
+mixin _BaseRangeSliderTrackShape {
   /// Returns a rect that represents the track bounds that fits within the
   /// [Slider].
   ///
@@ -749,13 +841,14 @@ mixin TDBaseRangeSliderTrackShape {
 ///    the [RangeSlider]'s track.
 ///  * [RectangularRangeSliderTrackShape], for a similar track with sharp edges.
 class MyRoundedRectRangeSliderTrackShape extends RangeSliderTrackShape
-    with TDBaseRangeSliderTrackShape {
+    with _BaseRangeSliderTrackShape {
   /// Create a slider track with rounded outer edges.
   ///
   /// The middle track segment is the selected range and is active, and the two
   /// outer track segments are inactive.
   const MyRoundedRectRangeSliderTrackShape({required this.themeData});
 
+  /// The theme data that configures the track and receives its measurements.
   final MySliderThemeData themeData;
 
   @override
@@ -882,6 +975,7 @@ class MyRoundRangeSliderThumbShape extends RangeSliderThumbShape {
     this.pressedElevation = 3.0,
   });
 
+  /// The build context used to resolve the theme colors and text styles.
   final BuildContext context;
 
   /// The preferred radius of the round thumb shape when the slider is enabled.
@@ -899,14 +993,15 @@ class MyRoundRangeSliderThumbShape extends RangeSliderThumbShape {
 
   /// The resting elevation adds shadow to the unpressed thumb.
   ///
-  /// The default is 1.
+  /// The default is 3.
   final double elevation;
 
   /// The pressed elevation adds shadow to the pressed thumb.
   ///
-  /// The default is 6.
+  /// The default is 3.
   final double pressedElevation;
 
+  /// The theme data that configures the thumb and receives its measurements.
   final MySliderThemeData themeData;
 
   @override
@@ -1069,9 +1164,10 @@ class MyRoundRangeSliderTickMarkShape extends RangeSliderTickMarkShape {
 
   /// The preferred radius of the round tick mark.
   ///
-  /// If it is not provided, then 1/4 of the [SliderThemeData.trackHeight] is used.
+  /// If it is not provided, then a radius of 4 is used.
   final double? tickMarkRadius;
 
+  /// The theme data that configures the tick marks.
   final MySliderThemeData themeData;
 
   @override
@@ -1176,7 +1272,7 @@ class MyRoundRangeSliderTickMarkShape extends RangeSliderTickMarkShape {
   }
 }
 
-mixin TDCapsuleTrackShape {
+mixin _CapsuleTrackShape {
   Offset adjustThumbCenter(Offset thumbCenter, Rect trackRect) {
     final value = (thumbCenter.dx - trackRect.left) / trackRect.width;
     final x = value * (trackRect.width - 24) + trackRect.left + 12;
@@ -1184,12 +1280,12 @@ mixin TDCapsuleTrackShape {
   }
 }
 
-abstract interface class TDCapsuleRectThemeData {
-  TDCapsuleRectThemeData({required this.themeData});
+abstract interface class _CapsuleRectThemeData {
+  _CapsuleRectThemeData({required this.themeData});
   final MySliderThemeData themeData;
 }
 
-mixin TDCapsuleRectAdjustment implements TDCapsuleRectThemeData {
+mixin _CapsuleRectAdjustment implements _CapsuleRectThemeData {
   bool hasDivisions() {
     return themeData.divisions != null && themeData.divisions! > 0;
   }
@@ -1207,14 +1303,19 @@ mixin TDCapsuleRectAdjustment implements TDCapsuleRectThemeData {
   }
 }
 
+/// A slider track in the capsule style, in two segments for the active and
+/// inactive parts.
+///
+/// Part of the capsule style of [MySliderThemeData].
 class MyCapsuleRectSliderTrackShape extends SliderTrackShape
-    with BaseSliderTrackShape, TDCapsuleTrackShape, TDCapsuleRectAdjustment {
+    with BaseSliderTrackShape, _CapsuleTrackShape, _CapsuleRectAdjustment {
   /// Create a slider track that draws two rectangles with rounded outer edges.
   const MyCapsuleRectSliderTrackShape({
     required this.themeData,
     this.trackColorWhenShowScale = const Color(0xFFE7E7E7),
   });
 
+  /// The color of the track while the scale values are shown.
   final Color trackColorWhenShowScale;
 
   @override
@@ -1354,8 +1455,10 @@ class MyCapsuleRectSliderTrackShape extends SliderTrackShape
   }
 }
 
+/// A slider thumb that draws a circle for the capsule style, with the value
+/// text above it when [MySliderThemeData.showThumbValue] is true.
 class MyCapsuleSliderThumbShape extends SliderComponentShape
-    with TDCapsuleRectAdjustment {
+    with _CapsuleRectAdjustment {
   /// Create a slider thumb that draws a circle.
   const MyCapsuleSliderThumbShape({
     required this.context,
@@ -1366,6 +1469,7 @@ class MyCapsuleSliderThumbShape extends SliderComponentShape
     this.pressedElevation = 4.0,
   });
 
+  /// The build context used to resolve the theme colors and text styles.
   final BuildContext context;
 
   /// The preferred radius of the round thumb shape when the slider is enabled.
@@ -1383,7 +1487,7 @@ class MyCapsuleSliderThumbShape extends SliderComponentShape
 
   /// The resting elevation adds shadow to the unpressed thumb.
   ///
-  /// The default is 1.
+  /// The default is 4.
   ///
   /// Use 0 for no shadow. The higher the value, the larger the shadow. For
   /// example, a value of 12 will create a very large shadow.
@@ -1392,7 +1496,7 @@ class MyCapsuleSliderThumbShape extends SliderComponentShape
 
   /// The pressed elevation adds shadow to the pressed thumb.
   ///
-  /// The default is 6.
+  /// The default is 4.
   ///
   /// Use 0 for no shadow. The higher the value, the larger the shadow. For
   /// example, a value of 12 will create a very large shadow.
@@ -1511,6 +1615,8 @@ class MyCapsuleSliderThumbShape extends SliderComponentShape
   }
 }
 
+/// A slider tick mark for the capsule style that draws a circle, with the
+/// scale value text above it when [MySliderThemeData.showScaleValue] is true.
 class MyCapsuleSliderTickMarkShape extends SliderTickMarkShape {
   /// Create a slider tick mark that draws a circle.
   const MyCapsuleSliderTickMarkShape({
@@ -1520,9 +1626,10 @@ class MyCapsuleSliderTickMarkShape extends SliderTickMarkShape {
 
   /// The preferred radius of the round tick mark.
   ///
-  /// If it is not provided, then 1/4 of the [SliderThemeData.trackHeight] is used.
+  /// If it is not provided, then a radius of 4 is used.
   final double? tickMarkRadius;
 
+  /// The theme data that configures the tick marks.
   final MySliderThemeData themeData;
 
   @override
@@ -1667,7 +1774,7 @@ class MyCapsuleSliderTickMarkShape extends SliderTickMarkShape {
 ///    the [RangeSlider]'s track.
 ///  * [RectangularRangeSliderTrackShape], for a similar track with sharp edges.
 class MyCapsuleRectRangeSliderTrackShape extends RangeSliderTrackShape
-    with TDBaseRangeSliderTrackShape, TDCapsuleRectAdjustment {
+    with _BaseRangeSliderTrackShape, _CapsuleRectAdjustment {
   /// Create a slider track with rounded outer edges.
   ///
   /// The middle track segment is the selected range and is active, and the two
@@ -1676,6 +1783,8 @@ class MyCapsuleRectRangeSliderTrackShape extends RangeSliderTrackShape
     required this.themeData,
     this.trackColorWhenShowScale = const Color(0xFFE7E7E7),
   });
+
+  /// The color of the track while the scale values are shown.
   final Color trackColorWhenShowScale;
 
   @override
@@ -1842,7 +1951,7 @@ class MyCapsuleRectRangeSliderTrackShape extends RangeSliderTrackShape
 ///  * [SliderTheme], which can be used to configure the thumb shapes of all
 ///    range sliders in a widget subtree.
 class MyCapsuleRangeSliderThumbShape extends RangeSliderThumbShape
-    with TDCapsuleRectAdjustment {
+    with _CapsuleRectAdjustment {
   /// Create a slider thumb that draws a circle.
   const MyCapsuleRangeSliderThumbShape({
     required this.context,
@@ -1853,6 +1962,7 @@ class MyCapsuleRangeSliderThumbShape extends RangeSliderThumbShape
     this.pressedElevation = 3.0,
   });
 
+  /// The build context used to resolve the theme colors and text styles.
   final BuildContext context;
 
   /// The preferred radius of the round thumb shape when the slider is enabled.
@@ -1870,12 +1980,12 @@ class MyCapsuleRangeSliderThumbShape extends RangeSliderThumbShape
 
   /// The resting elevation adds shadow to the unpressed thumb.
   ///
-  /// The default is 1.
+  /// The default is 3.
   final double elevation;
 
   /// The pressed elevation adds shadow to the pressed thumb.
   ///
-  /// The default is 6.
+  /// The default is 3.
   final double pressedElevation;
 
   @override
@@ -2024,9 +2134,10 @@ class MyCapsuleRangeSliderTickMarkShape extends RangeSliderTickMarkShape {
 
   /// The preferred radius of the round tick mark.
   ///
-  /// If it is not provided, then 1/4 of the [SliderThemeData.trackHeight] is used.
+  /// If it is not provided, then a radius of 4 is used.
   final double? tickMarkRadius;
 
+  /// The theme data that configures the tick marks.
   final MySliderThemeData themeData;
 
   @override

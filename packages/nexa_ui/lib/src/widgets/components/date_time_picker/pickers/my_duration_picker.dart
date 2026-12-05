@@ -19,7 +19,19 @@ const _kPiByTwo = math.pi / 2; // 90 degrees in radians
 const _kCircleTop = _kPiByTwo;
 
 /// Units for the DurationPicker.
-enum BaseUnit { millisecond, second, minute, hour }
+enum BaseUnit {
+  /// One full turn of the dial is one second, counted in milliseconds.
+  millisecond,
+
+  /// One full turn of the dial is one minute, counted in seconds.
+  second,
+
+  /// One full turn of the dial is one hour, counted in minutes.
+  minute,
+
+  /// One full turn of the dial is one day, counted in hours.
+  hour,
+}
 
 /// --- Painter ---
 
@@ -647,7 +659,12 @@ class _DialState extends State<_Dial> with SingleTickerProviderStateMixin {
   }
 }
 
+/// A dialog with a circular dial that lets the user pick a [Duration].
+///
+/// Pops with the chosen [Duration] when confirmed. Usually shown through
+/// `MyDatePicker.duration`.
 class MyDurationPickerDialog extends StatefulWidget {
+  /// Creates a [MyDurationPickerDialog].
   const MyDurationPickerDialog({
     required this.initialTime,
     super.key,
@@ -658,10 +675,21 @@ class MyDurationPickerDialog extends StatefulWidget {
     this.snapTo,
   });
 
+  /// The duration the dial starts at.
   final Duration initialTime;
+
+  /// The unit counted by the dial, defaults to [BaseUnit.minute].
   final BaseUnit baseUnit;
+
+  /// A decoration for the picker.
+  ///
+  /// Currently not applied by the dialog.
   final BoxDecoration? decoration;
+
+  /// The upper limit of the selectable duration, or `null` for no limit.
   final Duration? upperBound;
+
+  /// The lower limit of the selectable duration, or `null` for no limit.
   final Duration? lowerBound;
 
   /// Generic snapping step in selected base unit (see _Dial.snapTo).

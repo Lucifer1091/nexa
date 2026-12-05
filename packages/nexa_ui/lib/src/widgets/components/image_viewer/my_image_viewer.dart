@@ -7,13 +7,52 @@ import 'package:nexa_theme/nexa_theme.dart';
 import '../../common/my_gesture_detector.dart';
 import '../image/my_image.dart';
 
-enum MyThumbnailAlignment { left, right, bottom }
+/// The edge of a [MyImageViewer] along which the thumbnails are laid out.
+enum MyThumbnailAlignment {
+  /// Thumbnails run vertically along the left edge.
+  left,
 
-enum MyThumbnailShape { circle, custom }
+  /// Thumbnails run vertically along the right edge.
+  right,
 
-enum MyThumbnailStyle { overSlider, nextToSlider }
+  /// Thumbnails run horizontally along the bottom edge.
+  bottom,
+}
 
+/// The shape of the thumbnails of an image viewer.
+///
+/// Currently not used by [MyImageViewer].
+enum MyThumbnailShape {
+  /// Thumbnails are circular.
+  circle,
+
+  /// Thumbnails use a custom shape.
+  custom,
+}
+
+/// How the thumbnails of a [MyImageViewer] are positioned relative to the
+/// slider.
+enum MyThumbnailStyle {
+  /// Thumbnails are drawn on top of the image slider.
+  overSlider,
+
+  /// Thumbnails are placed beside the image slider.
+  nextToSlider,
+}
+
+/// An image slider with a strip of selectable thumbnails.
+///
+/// The images are shown in a swipeable, zoomable page view; the thumbnails
+/// scroll along with the current page and jump to an image when tapped.
+///
+/// ```dart
+/// MyImageViewer(
+///   images: ['https://example.com/a.jpg', 'https://example.com/b.jpg'],
+///   aspectRatio: 4 / 3,
+/// )
+/// ```
 class MyImageViewer extends StatefulWidget {
+  /// Creates a [MyImageViewer] showing [images].
   const MyImageViewer({
     required this.images,
     super.key,
@@ -36,21 +75,62 @@ class MyImageViewer extends StatefulWidget {
     this.builder,
   });
 
+  /// The index of the image shown first, defaults to 0.
   final int initialIndex;
+
+  /// The images to show, each in any form accepted by `MyImage.source`.
   final List<Object?> images;
+
+  /// The aspect ratio of the viewer, defaults to 16 / 9.
   final double aspectRatio;
+
+  /// How the images and the thumbnails are fitted in their boxes.
+  ///
+  /// The thumbnails default to [BoxFit.cover].
   final BoxFit? fit, thumbnailFit;
+
+  /// The width of a thumbnail, defaults to 55.
   final double thumbnailWidth;
+
+  /// The height of a thumbnail, defaults to 55.
   final double thumbnailHeight;
+
+  /// The edge the thumbnails are laid out along, defaults to
+  /// [MyThumbnailAlignment.bottom].
   final MyThumbnailAlignment thumbnailAlignment;
+
+  /// The border color of the selected thumbnail.
   final Color? thumbnailBorderColor;
+
+  /// The border width of the selected thumbnail, defaults to 2.
   final double thumbnailBorderWidth;
+
+  /// The corner radii of the thumbnail image and of the thumbnail border.
+  ///
+  /// They default to the small and the medium theme radius respectively.
   final BorderRadius? borderRadius, thumbnailBorderRadius;
+
+  /// Whether the thumbnails are drawn over or next to the slider.
+  ///
+  /// Defaults to [MyThumbnailStyle.nextToSlider].
   final MyThumbnailStyle style;
+
+  /// The smallest zoom factor of an image, defaults to 0.5.
   final double minZoom;
+
+  /// The largest zoom factor of an image, defaults to 10.
   final double maxZoom;
+
+  /// Whether the pages run in reverse order.
   final bool reverse;
+
+  /// Whether the thumbnails are shown, defaults to `true`.
   final bool showThumbnails;
+
+  /// A builder that lays out the slider and the thumbnails itself.
+  ///
+  /// When set, [style] is ignored and the thumbnails are always built, so
+  /// [showThumbnails] has no effect.
   final Widget Function(BuildContext context, Widget viewer, Widget thumbnails)?
   builder;
 

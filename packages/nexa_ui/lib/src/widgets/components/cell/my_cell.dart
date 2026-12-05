@@ -5,14 +5,40 @@ import 'package:nexa_theme/nexa_theme.dart';
 
 import '../../common/my_gesture_detector.dart';
 import '../../packages/gap/src/widgets/gap.dart';
-import '../swipe_cell/td_swipe_cell_inherited.dart';
+import '../swipe_cell/my_swipe_cell_inherited.dart';
 import '../text/my_text.dart';
 import './my_cell_inherited.dart';
 import './my_cell_style.dart';
 
-enum MyCellAlignment { top, middle, bottom }
+/// The vertical alignment of the parts of a [MyCell].
+enum MyCellAlignment {
+  /// Aligned to the top.
+  top,
 
+  /// Centered vertically.
+  middle,
+
+  /// Aligned to the bottom.
+  bottom,
+}
+
+/// A list row showing a title with optional description, icons, image and note.
+///
+/// The row is laid out as [image] or [imageWidget], then [leftIcon], the
+/// [title] with its [description], and finally the [note], [rightIcon] and
+/// [arrow] at the end. Give it [onTap] to make it tappable. Place cells in a
+/// [MyCellGroup] to share a style and separators.
+///
+/// ```dart
+/// MyCell(
+///   title: 'Notifications',
+///   description: 'Push and email',
+///   arrow: true,
+///   onTap: (cell) {},
+/// )
+/// ```
 class MyCell extends StatefulWidget {
+  /// Creates a cell.
   const MyCell({
     super.key,
     this.align = MyCellAlignment.middle,
@@ -42,30 +68,103 @@ class MyCell extends StatefulWidget {
     this.height,
   });
 
+  /// How the image, content and trailing parts are aligned vertically.
+  ///
+  /// Defaults to centered when null.
   final MyCellAlignment? align;
+
+  /// Whether a chevron is shown at the end of the row.
   final bool? arrow;
+
+  /// Whether a separator is drawn below this cell inside a [MyCellGroup].
+  ///
+  /// Defaults to true when null.
   final bool? bordered;
+
+  /// Secondary text shown below the title.
+  ///
+  /// Ignored when [descriptionWidget] is set.
   final String? description;
+
+  /// A custom widget shown below the title instead of [description].
   final Widget? descriptionWidget;
+
+  /// Whether the background changes while the cell is hovered or pressed.
   final bool hover;
+
+  /// An image shown at the start of the row, clipped with [imageRadius].
+  ///
+  /// Ignored when [imageWidget] is set.
   final ImageProvider? image;
+
+  /// The width and height of [image]; defaults to 48.
   final double? imageSize;
+
+  /// The corner radius of [image]; defaults to 50, which makes it circular.
   final double? imageRadius;
+
+  /// A custom widget shown at the start of the row instead of [image].
   final Widget? imageWidget;
+
+  /// An icon shown before the title, using the style's left icon color.
+  ///
+  /// Ignored when [leftIconWidget] is set.
   final IconData? leftIcon;
+
+  /// A custom widget shown before the title instead of [leftIcon].
   final Widget? leftIconWidget;
+
+  /// Text shown at the end of the row, before the right icon.
+  ///
+  /// Ignored when [noteWidget] is set.
   final String? note;
+
+  /// A custom widget shown at the end of the row instead of [note].
   final Widget? noteWidget;
+
+  /// Whether a red asterisk is shown after the title.
   final bool? required;
+
+  /// An icon shown at the end of the row, using the style's right icon color.
+  ///
+  /// Ignored when [rightIconWidget] is set.
   final IconData? rightIcon;
+
+  /// A custom widget shown at the end of the row instead of [rightIcon].
   final Widget? rightIconWidget;
+
+  /// The main text of the cell.
+  ///
+  /// Ignored when [titleWidget] is set.
   final String? title;
+
+  /// A custom widget shown as the title instead of [title].
   final Widget? titleWidget;
+
+  /// Called with this cell when it is tapped.
+  ///
+  /// Not called when the cell is not [enabled]. The cell is not tappable when
+  /// null.
   final ValueChanged<MyCell>? onTap;
+
+  /// Called with this cell when it is long-pressed.
+  ///
+  /// Not called when the cell is not [enabled].
   final ValueChanged<MyCell>? onLongPress;
+
+  /// The style of the cell.
+  ///
+  /// Defaults to the style of the enclosing [MyCellGroup], or else the theme's
+  /// default cell style.
   final MyCellStyle? style;
+
+  /// Whether the cell reacts to taps, hovering and long presses.
   final bool enabled;
+
+  /// Whether a border is drawn along the bottom edge of the cell itself.
   final bool? showBottomBorder;
+
+  /// The height of the cell; when null the cell sizes itself to its content.
   final double? height;
 
   @override
@@ -140,7 +239,7 @@ class _MyCellState extends State<MyCell> {
             onTap: widget.onTap != null
                 ? () {
                     if (widget.enabled) widget.onTap!(widget);
-                    TDSwipeCellInherited.of(context)?.onTap();
+                    MySwipeCellInherited.of(context)?.onTap();
                   }
                 : null,
             onLongPress: widget.onLongPress != null

@@ -1,7 +1,15 @@
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
+/// Builds a focusable, hoverable and pressable control.
+///
+/// Wraps the widget returned by [builder] with a [FocusableActionDetector] and
+/// a gesture detector, and passes the current [FocusableControlState] so the
+/// content can react to hover, focus and press changes. Pressing is also
+/// triggered by the keyboard through [ActivateIntent] (usually space and
+/// enter).
 class FocusableControlBuilder extends StatefulWidget {
+  /// Creates a [FocusableControlBuilder].
   const FocusableControlBuilder({
     required this.builder,
     super.key,
@@ -77,23 +85,42 @@ class FocusableControlBuilder extends StatefulWidget {
 /// This is passed to the builder function, and can be used to determine the current state of the control.
 class FocusableControlState extends State<FocusableControlBuilder> {
   final FocusNode _focusNode = FocusNode();
+
+  /// The focus node of the control.
   FocusNode get focusNode => _focusNode;
 
   bool _isHovered = false;
+
+  /// Whether a pointer is currently hovering over the control.
   bool get isHovered => _isHovered;
 
   bool _isFocused = false;
+
+  /// Whether the control currently has focus.
   bool get isFocused => _isFocused;
 
   bool _isPressed = false;
+
+  /// Whether the control is currently being pressed.
   bool get isPressed => _isPressed;
 
+  /// Whether [FocusableControlBuilder.onPressed] is set.
   bool get hasPressHandler => widget.onPressed != null;
 
   bool _wasHovered = false;
+
+  /// Whether the control was hovered before the latest hover change.
+  ///
+  /// The value is updated after [FocusableControlBuilder.onHoverChanged] runs,
+  /// so inside that callback it still holds the previous state.
   bool get wasHovered => _wasHovered;
 
   bool _wasFocused = false;
+
+  /// Whether the control was focused before the latest focus change.
+  ///
+  /// The value is updated after [FocusableControlBuilder.onFocusChanged] runs,
+  /// so inside that callback it still holds the previous state.
   bool get wasFocused => _wasFocused;
 
   @override

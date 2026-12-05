@@ -8,9 +8,35 @@ import '../cell/my_cell_style.dart';
 import '../popup/my_popup_route.dart';
 import './my_drawer_widget.dart';
 
-enum MyDrawerPlacement { left, right }
+/// The edge of the screen a [MyDrawer] slides in from.
+enum MyDrawerPlacement {
+  /// The drawer slides in from the left edge.
+  left,
 
+  /// The drawer slides in from the right edge.
+  right,
+}
+
+/// A side panel that slides in over the current route.
+///
+/// The drawer is pushed as a route on the navigator of [context]. It lists
+/// [items] with an optional [title] and [footer], or shows custom [content].
+/// Constructing it with `visible: true` shows it immediately; otherwise call
+/// [show] or [open].
+///
+/// ```dart
+/// final drawer = MyDrawer(
+///   context,
+///   title: 'Menu',
+///   items: [MyDrawerItem(title: 'Home')],
+///   onItemTap: (index, item) {},
+/// );
+/// drawer.show();
+/// ```
 class MyDrawer {
+  /// Creates a [MyDrawer] that is shown on the navigator of [context].
+  ///
+  /// The drawer is shown right away when [visible] is `true`.
   MyDrawer(
     this.context, {
     this.closeOnOverlayClick = true,
@@ -35,31 +61,48 @@ class MyDrawer {
     if (visible.getOr()) show();
   }
 
+  /// The context whose navigator the drawer is pushed on.
   final BuildContext context;
 
+  /// Whether tapping the overlay closes the drawer, defaults to `true`.
+  ///
+  /// Has no effect when [showOverlay] is `false`.
   final bool? closeOnOverlayClick;
 
+  /// A widget shown below the item list, with 16 pixels of padding.
   final Widget? footer;
 
+  /// The entries shown in the drawer.
   final List<MyDrawerItem>? items;
 
   /// Custom content has higher priority than [items]/[footer]/[title]
   final Widget? content;
 
+  /// The edge the drawer slides in from, defaults to [MyDrawerPlacement.right].
   final MyDrawerPlacement? placement;
 
+  /// Whether the rest of the screen is dimmed behind the drawer.
+  ///
+  /// Defaults to `true`. When `false` the drawer cannot be dismissed by tapping
+  /// outside it.
   final bool? showOverlay;
 
+  /// The title shown above the items.
   final String? title;
 
+  /// A widget shown as the title, in addition to [title].
   final Widget? titleWidget;
 
+  /// Whether the drawer is shown as soon as it is created.
   final bool? visible;
 
+  /// Called once each time the drawer has been closed.
   final VoidCallback? onClose;
 
+  /// Called with the index and the item when an item is tapped.
   final OnTapMyDrawerItem? onItemTap;
 
+  /// The width of the drawer, defaults to 280.
   final double? width;
 
   /// The distance from the top
@@ -68,16 +111,21 @@ class MyDrawer {
   /// The custom style for the list
   final MyCellStyle? style;
 
+  /// Whether items react to pointer hover, defaults to `true`.
   final bool hover;
 
+  /// The background color, defaults to the theme background color.
   final Color? backgroundColor;
 
+  /// Whether items are separated by borders, defaults to `true`.
   final bool? bordered;
 
+  /// Whether the border below the last item is shown, defaults to `true`.
   final bool? showLastBorder;
 
   MySlidePopupRoute<void>? _drawerRoute;
 
+  /// Shows the drawer, unless it is already shown.
   void show() {
     // If the drawer is already shown, don't show it again
     if (_drawerRoute != null) return;
@@ -117,8 +165,10 @@ class MyDrawer {
     );
   }
 
+  /// Shows the drawer; an alias of [show].
   void open() => show();
 
+  /// Closes the drawer if it is shown and calls [onClose].
   @mustCallSuper
   void close() {
     if (_drawerRoute != null) {

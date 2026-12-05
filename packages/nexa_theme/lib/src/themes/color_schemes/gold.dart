@@ -3,8 +3,11 @@ import 'package:material_ui/material_ui.dart';
 import '../my_color_scheme.dart';
 import 'status_colors.dart';
 
+/// Color scheme with a gold accent as primary color, available in a light and a
+/// dark variant.
 @immutable
 class MyGoldColorScheme extends MyColorScheme {
+  /// Creates a gold color scheme from explicit colors.
   const MyGoldColorScheme({
     required super.brightness,
     required super.background,
@@ -38,6 +41,9 @@ class MyGoldColorScheme extends MyColorScheme {
     required super.chart5,
   });
 
+  /// Creates the light variant of the gold color scheme.
+  ///
+  /// Every color can be overridden.
   const MyGoldColorScheme.light({
     super.brightness = Brightness.light,
     super.background = const Color(0xffffffff),
@@ -71,6 +77,9 @@ class MyGoldColorScheme extends MyColorScheme {
     super.chart5 = const Color(0xffc8675d),
   });
 
+  /// Creates the dark variant of the gold color scheme.
+  ///
+  /// Every color can be overridden.
   const MyGoldColorScheme.dark({
     super.brightness = Brightness.dark,
     super.background = const Color(0xff0c0a09),

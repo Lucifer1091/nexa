@@ -6,18 +6,25 @@ import '../../../packages/gap/src/widgets/gap.dart';
 import '../../button/my_button.dart';
 import '../../text/my_text.dart';
 
-/// A model that represents a quick selection dateRange in the quick selection widget.
-/// The date range is required but can be null. If null, the quick selection
+/// A model that represents a quick selection date range in the quick selection
+/// widget.
+///
+/// The [range] is required but can be null. If null, the quick selection
 /// will reset the selected date range.
 class MyQuickDateRange {
+  /// Creates a [MyQuickDateRange] with the given [range] and [label].
   const MyQuickDateRange({required this.range, required this.label});
 
+  /// The date range applied when this entry is chosen, or `null` to clear.
   final DateTimeRange? range;
+
+  /// The text shown for this entry.
   final String label;
 }
 
 /// A widget that displays a list of quick dateRanges that can be selected.
 class MyQuickSelectorWidget extends StatelessWidget {
+  /// Creates a [MyQuickSelectorWidget] for the given [ranges].
   const MyQuickSelectorWidget({
     required this.selected,
     required this.ranges,
@@ -38,10 +45,16 @@ class MyQuickSelectorWidget extends StatelessWidget {
   /// Called when a quick dateRange is selected.
   final ValueChanged<DateTimeRange?> onChanged;
 
+  /// The color used to highlight the selected entry.
+  ///
+  /// Defaults to the theme primary color.
   final Color? selectedColor;
 
+  /// The text style of the chip labels when [showChips] is `true`.
   final TextStyle? style;
 
+  /// Whether entries are laid out as a wrapping set of chips instead of a
+  /// vertical list of buttons.
   final bool showChips;
 
   @override
@@ -53,6 +66,9 @@ class MyQuickSelectorWidget extends StatelessWidget {
     );
   }
 
+  /// Builds the chip layout used when [showChips] is `true`.
+  ///
+  /// The first entry of [ranges] is skipped.
   Widget buildWrap(BuildContext context) {
     return Wrap(
       spacing: 4,
@@ -82,6 +98,10 @@ class MyQuickSelectorWidget extends StatelessWidget {
     );
   }
 
+  /// Builds the button list layout used when [showChips] is `false`.
+  ///
+  /// The first entry of [ranges] is pinned below the scrolling list of the
+  /// remaining entries.
   SizedBox buildListView(BuildContext context) {
     return SizedBox(
       width: double.infinity,

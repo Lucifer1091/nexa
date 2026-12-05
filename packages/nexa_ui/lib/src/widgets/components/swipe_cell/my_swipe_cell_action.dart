@@ -1,0 +1,148 @@
+import 'dart:async';
+
+import 'package:material_ui/material_ui.dart';
+import 'package:nexa_core/nexa_core.dart';
+
+import 'package:nexa_theme/nexa_theme.dart';
+
+import '../text/my_text.dart';
+import './my_swipe_cell_inherited.dart';
+import './my_swipe_cell_panel.dart';
+
+/// A button inside a [MySwipeCellPanel], showing an icon, a label or a custom
+/// widget.
+///
+/// At least one of [icon] and [label] must be given. Tapping the action calls
+/// [onPressed] and then closes the panel if [autoClose] is true, unless the
+/// action has a confirmation (see [MySwipeCellPanel.confirms]).
+class MySwipeCellAction extends StatelessWidget {
+  /// Creates a [MySwipeCellAction].
+  const MySwipeCellAction({
+    super.key,
+    this.flex = 1,
+    this.backgroundColor,
+    this.autoClose = true,
+    this.onPressed,
+    this.icon,
+    this.iconColor,
+    this.iconSize = 18,
+    this.spacing = 2,
+    this.label,
+    this.labelStyle,
+    this.direction = Axis.horizontal,
+    this.confirmIndex,
+    this.builder,
+  }) : assert((flex ?? 1) > 0, 'flex must be greater than 0'),
+       assert(icon != null || label != null, 'icon or label must not be null');
+
+  /// Width ratio, default is 1, invalid under [MySwipeCellPanel.confirms]
+  /// (missing occupies the entire [MySwipeCellPanel] width)
+  final int? flex;
+
+  /// The background color of the action.
+  final Color? backgroundColor;
+
+  /// Whether the panel is closed after the action is tapped; defaults to true.
+  final bool? autoClose;
+
+  /// Called when the action is tapped.
+  final void Function(BuildContext context)? onPressed;
+
+  /// An icon shown before the label.
+  final IconData? icon;
+
+  /// The color of the icon.
+  ///
+  /// Currently not applied: the icon is white unless [labelStyle] sets a color.
+  final Color? iconColor;
+
+  /// The size of the icon; defaults to 18.
+  final double? iconSize;
+
+  /// The space between the icon and the label; defaults to 2.
+  final double? spacing;
+
+  /// The text shown on the action; drawn in white, ellipsized to one line.
+  final String? label;
+
+  /// The text style of the label; defaults to the theme's `labelMedium` style.
+  final TextStyle? labelStyle;
+
+  /// Whether the icon and the label are laid out in a row
+  /// ([Axis.horizontal], the default) or a column ([Axis.vertical]).
+  final Axis? direction;
+
+  /// The indexes of the [MySwipeCellPanel.children] whose tap shows this
+  /// action as a confirmation.
+  ///
+  /// Only used for actions in [MySwipeCellPanel.confirms].
+  final List<int>? confirmIndex;
+
+  /// Builds a widget that replaces the default icon and label content,
+  /// including the background color.
+  final WidgetBuilder? builder;
+
+  @override
+  Widget build(BuildContext context) {
+    final style = context.labelMedium;
+
+    final children = <Widget>[
+      if (icon != null)
+        Icon(
+          icon,
+          size: iconSize ?? 18,
+          color: labelStyle?.color ?? Colors.white,
+        ),
+
+      if (icon != null && label != null) SizedBox(width: spacing ?? 2),
+
+      if (label != null)
+        Flexible(
+          child: MyText(
+            label,
+            textColor: Colors.white,
+            style: labelStyle ?? style,
+            overflow: TextOverflow.ellipsis,
+            maxLines: 1,
+          ),
+        ),
+    ];
+
+    final child = GestureDetector(
+      onTap: () {
+        _handleTap(context);
+      },
+      child:
+          builder?.call(context) ??
+          Container(
+            width: double.infinity,
+            height: double.infinity,
+            color: backgroundColor,
+            child: Flex(
+              mainAxisAlignment: MainAxisAlignment.center,
+              direction: direction ?? Axis.horizontal,
+              children: children,
+            ),
+          ),
+    );
+
+    return confirmIndex.isNotBlank
+        ? child
+        : Expanded(flex: flex ?? 1, child: child);
+  }
+
+  void _handleTap(BuildContext context) {
+    final swipeInherited = MySwipeCellInherited.of(context)!;
+    final openConfirm = swipeInherited.onAction(this);
+
+    if (openConfirm) return;
+
+    onPressed?.call(context);
+
+    if (autoClose ?? true) {
+      unawaited(
+        swipeInherited.controller.close(duration: swipeInherited.duration),
+      );
+    }
+  }
+}

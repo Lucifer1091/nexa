@@ -11,7 +11,18 @@ import './flutter_swiper/src/swiper_plugin.dart';
 
 const _kAminatedDuration = 100;
 
+/// Pagination for a `MySwiper` that positions one of the built-in styles
+/// ([dots], [dotsBar], [fraction], [controls]) over or beside the swiper.
+///
+/// ```dart
+/// MySwiper(
+///   itemCount: 3,
+///   itemBuilder: (context, index) => Center(child: Text('\$index')),
+///   pagination: const MySwiperPagination(),
+/// )
+/// ```
 class MySwiperPagination extends SwiperPlugin {
+  /// Creates a [MySwiperPagination] that shows [builder].
   const MySwiperPagination({
     this.alignment,
     this.key,
@@ -40,8 +51,10 @@ class MySwiperPagination extends SwiperPlugin {
   /// The distance between the indicator and the container
   final EdgeInsetsGeometry margin;
 
+  /// The plugin that builds the indicator, [dots] by default.
   final SwiperPlugin builder;
 
+  /// The key given to the widget that aligns the pagination.
   final Key? key;
 
   @override
@@ -65,7 +78,15 @@ class MySwiperPagination extends SwiperPlugin {
   }
 }
 
+/// A row or column of dots that shows the active slide.
+///
+/// When the swiper's indicator layout is not `PageIndicatorLayout.NONE` and it
+/// uses the default layout, an animated page indicator is built instead.
 class MySwiperDotsPagination extends SwiperPlugin {
+  /// Creates a [MySwiperDotsPagination].
+  ///
+  /// When [roundedRectangleWidth] is set, the active dot is drawn as a rounded
+  /// rectangle of that width.
   const MySwiperDotsPagination({
     this.activeColor,
     this.color,
@@ -77,13 +98,39 @@ class MySwiperDotsPagination extends SwiperPlugin {
     this.animationDuration,
   });
 
+  /// The color of the active dot.
+  ///
+  /// Defaults to the theme's primary color when the pagination is outside the
+  /// swiper and to white otherwise.
   final Color? activeColor;
+
+  /// The color of the inactive dots.
+  ///
+  /// Defaults to the theme's secondary color when the pagination is outside the
+  /// swiper and to translucent white otherwise.
   final Color? color;
+
+  /// The height of the active dot in logical pixels.
   final double activeSize;
+
+  /// The size of inactive dots in logical pixels.
   final double size;
+
+  /// The margin around each dot in logical pixels.
   final double space;
+
+  /// The length of the active dot along the scroll axis, which turns it into a
+  /// rounded rectangle.
+  ///
+  /// Ignored when null or not positive.
   final double? roundedRectangleWidth;
+
+  /// The duration, in milliseconds, of the size animation of the dots.
+  ///
+  /// Defaults to 100.
   final int? animationDuration;
+
+  /// The key given to the root widget of the pagination.
   final Key? key;
 
   @override
@@ -168,7 +215,10 @@ class MySwiperDotsPagination extends SwiperPlugin {
   }
 }
 
+/// A pagination that shows the active slide and the total as text, such as
+/// `2 / 5`, on a rounded translucent background.
 class MyFractionPagination extends SwiperPlugin {
+  /// Creates a [MyFractionPagination].
   const MyFractionPagination({
     this.width,
     this.height,
@@ -189,14 +239,43 @@ class MyFractionPagination extends SwiperPlugin {
     this.activeColor = Colors.white,
   });
 
+  /// The width of the background.
+  ///
+  /// Defaults to 20 when the swiper scrolls vertically and 40 otherwise.
   final double? width;
+
+  /// The height of the background.
+  ///
+  /// Defaults to 56 when the swiper scrolls vertically and 20 otherwise.
   final double? height;
+
+  /// The corner radius of the background.
+  ///
+  /// Defaults to 10.
   final double? borderRadius;
+
+  /// The color of the background.
+  ///
+  /// Defaults to a translucent black.
   final Color? backgroundColor;
+
+  /// The color of the text.
+  ///
+  /// Currently not used, the text is styled by [textStyle].
   final Color? color;
+
+  /// The color of the active slide number.
+  ///
+  /// Currently not used, the number is styled by [activeTextStyle].
   final Color? activeColor;
+
+  /// The text style of the separator and the total count.
   final TextStyle? textStyle;
+
+  /// The text style of the active slide number.
   final TextStyle? activeTextStyle;
+
+  /// The key given to the row or column that lays out the text.
   final Key? key;
 
   @override
@@ -238,7 +317,11 @@ class MyFractionPagination extends SwiperPlugin {
   }
 }
 
+/// A pagination that shows previous and next arrow buttons.
+///
+/// The buttons call `previous` and `next` on the swiper controller.
 class MySwiperArrowPagination extends SwiperPlugin {
+  /// Creates a [MySwiperArrowPagination].
   const MySwiperArrowPagination({
     this.radius,
     this.backgroundColor,
@@ -247,10 +330,30 @@ class MySwiperArrowPagination extends SwiperPlugin {
     this.autoHideWhenAtBoundary = true,
   });
 
+  /// Whether an arrow is hidden at the first or last slide.
+  ///
+  /// Arrows are always shown when the swiper loops. When this is false or null
+  /// and the swiper does not loop, no arrow is shown.
   final bool? autoHideWhenAtBoundary;
+
+  /// The widget shown in the previous button.
+  ///
+  /// Defaults to a small back arrow icon.
   final Widget? backArrow;
+
+  /// The widget shown in the next button.
+  ///
+  /// Defaults to a small forward arrow icon.
   final Widget? forwardArrow;
+
+  /// The radius of the circular buttons.
+  ///
+  /// Defaults to 10.
   final double? radius;
+
+  /// The background color of the buttons.
+  ///
+  /// Defaults to translucent black.
   final Color? backgroundColor;
 
   @override

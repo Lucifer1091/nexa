@@ -8,7 +8,16 @@ import '../../common/my_decoration.dart';
 import '../../form/field.dart';
 import './my_input.dart';
 
+/// A form field that wraps a [MyInput] and stores its text as a [String].
+///
+/// Use it inside a form to get label, description and error layout, validation
+/// and value saving. Most text-input options are forwarded to the underlying
+/// [MyInput].
 class MyInputFormField extends MyFormBuilderField<String> {
+  /// Creates a [MyInputFormField].
+  ///
+  /// If [controller] is given, its text is used as the initial value instead of
+  /// `initialValue`.
   MyInputFormField({
     super.id,
     super.key,
@@ -166,7 +175,7 @@ class MyInputFormField extends MyFormBuilderField<String> {
     /// {@macro flutter.widgets.editableText.groupId}
     Object? groupId,
 
-    /// {@macro ShadKeyboardToolbar.toolbarBuilder}
+    /// {@macro MyKeyboardToolbar.toolbarBuilder}
     WidgetBuilder? keyboardToolbarBuilder,
 
     EdgeInsetsGeometry? contentPadding,
@@ -244,6 +253,9 @@ class MyInputFormField extends MyFormBuilderField<String> {
          },
        );
 
+  /// The controller of the text being edited.
+  ///
+  /// If null, the field creates and owns its own controller.
   final TextEditingController? controller;
 
   @override

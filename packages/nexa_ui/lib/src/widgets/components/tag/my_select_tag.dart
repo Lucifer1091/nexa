@@ -4,9 +4,19 @@ import '../../common/my_gesture_detector.dart';
 import './my_tag.dart';
 import './my_tag_styles.dart';
 
-/// Clickable label component, changes its own state internally when clicked
-/// Supported styles: square/rounded/semicircle/with close icon
+/// A label that toggles between a selected and an unselected style when
+/// tapped.
+///
+/// Use [onSelectChanged] to react to the new state.
+///
+/// ```dart
+/// MySelectTag(
+///   'Sale',
+///   onSelectChanged: (selected) {},
+/// )
+/// ```
 class MySelectTag extends StatefulWidget {
+  /// Creates a [MySelectTag] that shows [text].
   const MySelectTag(
     this.text, {
     this.theme,
@@ -28,22 +38,82 @@ class MySelectTag extends StatefulWidget {
     super.key,
   });
 
+  /// The text shown in the tag.
   final String text;
+
+  /// The color theme of the selected tag.
+  ///
+  /// Defaults to the neutral theme. Unselected tags always use the neutral
+  /// theme.
   final MyTagTheme? theme;
+
+  /// The icon shown before the text.
+  ///
+  /// Ignored when [iconWidget] is set.
   final IconData? icon;
+
+  /// A widget shown before the text, instead of [icon].
   final Widget? iconWidget;
+
+  /// The style used while the tag is selected.
+  ///
+  /// Defaults to a style generated from [theme], [isOutline] and [shape].
   final MyTagStyle? selectStyle;
+
+  /// The style used while the tag is not selected.
+  ///
+  /// Defaults to the neutral style.
   final MyTagStyle? unSelectStyle;
+
+  /// The style used while the tag is disabled.
+  ///
+  /// Defaults to the standard disabled style.
   final MyTagStyle? disableSelectStyle;
+
+  /// Called with the new selection state when the user taps the tag.
   final ValueChanged<bool>? onSelectChanged;
+
+  /// Whether the tag is initially selected.
+  ///
+  /// The selection is reset to this value whenever the widget is updated.
   final bool isSelected;
+
+  /// Whether the tag can be tapped.
+  ///
+  /// Defaults to true.
   final bool enable;
+
+  /// The size of the tag.
+  ///
+  /// Defaults to [MyTagSize.medium].
   final MyTagSize size;
+
+  /// The padding inside the tag.
+  ///
+  /// Defaults to a padding that depends on [size].
   final EdgeInsets? padding;
+
+  /// Whether the generated styles are outlined instead of filled.
+  ///
+  /// Defaults to false.
   final bool isOutline;
+
+  /// The corner shape of the tag.
+  ///
+  /// Defaults to [MyTagShape.square].
   final MyTagShape shape;
+
+  /// Whether a close icon is shown after the text.
+  ///
+  /// Defaults to false.
   final bool needCloseIcon;
+
+  /// Called when the close icon is tapped.
   final VoidCallback? onCloseTap;
+
+  /// The fixed width of the tag.
+  ///
+  /// When null the tag sizes itself to its content.
   final double? fixedWidth;
 
   @override

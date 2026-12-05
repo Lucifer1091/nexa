@@ -6,7 +6,12 @@ import '../button/my_button.dart';
 import './my_dialog_config.dart';
 import './my_dialog_widget.dart';
 
+/// A dialog with a title, a body, a text input and two buttons.
+///
+/// The text entered is held by [textEditingController]; read it in the button
+/// callbacks.
 class MyInputDialog extends StatelessWidget {
+  /// Creates a [MyInputDialog] that edits [textEditingController].
   const MyInputDialog({
     required this.textEditingController,
     super.key,
@@ -33,25 +38,68 @@ class MyInputDialog extends StatelessWidget {
     this.customInputWidget,
   }) : assert((title != null || content != null || contentWidget != null), '');
 
+  /// The height and width of the dialog; the width defaults to 320.
   final double? height, width;
+
+  /// The background color, defaults to the theme popover color.
   final Color? backgroundColor;
+
+  /// The corner radius, defaults to the large theme radius.
   final BorderRadius? radius;
+
+  /// The title shown at the top.
   final String? title;
+
+  /// The color of the [title].
   final Color? titleColor;
+
+  /// How the [title] and the [content] are aligned; both default to centered.
   final AlignmentGeometry? titleAlignment, contentAlignment;
+
+  /// A widget shown as the body instead of [content].
   final Widget? contentWidget;
+
+  /// The body text, shown below the title.
   final String? content;
+
+  /// The hint shown while the input is empty.
   final String? hintText;
+
+  /// The color of the [content].
   final Color? contentColor;
+
+  /// The controller of the built-in text input.
   final TextEditingController textEditingController;
+
+  /// The left button, an outlined "Cancel" button by default.
   final MyDialogButtonOptions? leftBtn;
+
+  /// The right button, a strong "Confirm" button by default.
   final MyDialogButtonOptions? rightBtn;
+
+  /// Called when the default left button is pressed.
+  ///
+  /// Ignored when [leftBtn] is set.
   final VoidCallback? leftBtnAction;
+
+  /// Called when the default right button is pressed.
+  ///
+  /// Ignored when [rightBtn] is set.
   final VoidCallback? rightBtnAction;
+
+  /// Whether a close button is shown in the top right corner.
   final bool? showCloseButton;
+
+  /// The padding around the title and content.
   final EdgeInsetsGeometry? padding;
+
+  /// The space around the dialog.
   final EdgeInsetsGeometry? margin;
+
+  /// A widget that replaces the default button row.
   final Widget? buttonWidget;
+
+  /// A widget that replaces the built-in text input.
   final Widget? customInputWidget;
 
   @override

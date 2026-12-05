@@ -109,12 +109,12 @@ void main() {
     await popped;
   });
 
-  testWidgets('TDPopupBottomDisplayPanel close button', (tester) async {
+  testWidgets('MyPopupBottomDisplayPanel close button', (tester) async {
     final context = await pumpNavContext(tester, size: _size);
     var closes = 0;
     final popped = Navigator.of(context).push(
       MySlidePopupRoute<void>(
-        builder: (_) => TDPopupBottomDisplayPanel(
+        builder: (_) => MyPopupBottomDisplayPanel(
           title: 'Display',
           titleLeft: true,
           closeColor: Colors.red,
@@ -138,7 +138,7 @@ void main() {
     unawaited(
       Navigator.of(context).push(
         MySlidePopupRoute<void>(
-          builder: (_) => const TDPopupBottomDisplayPanel(
+          builder: (_) => const MyPopupBottomDisplayPanel(
             title: 'Drag',
             hideClose: true,
             draggable: true,
@@ -152,14 +152,14 @@ void main() {
   }
 
   Offset handleOf(WidgetTester tester) =>
-      tester.getTopLeft(find.byType(TDPopupBottomDisplayPanel)) +
+      tester.getTopLeft(find.byType(MyPopupBottomDisplayPanel)) +
       const Offset(400, 8);
 
   testWidgets('draggable display panel handles drags and double taps', (
     tester,
   ) async {
     await pushDraggable(tester);
-    final panel = find.byType(TDPopupBottomDisplayPanel);
+    final panel = find.byType(MyPopupBottomDisplayPanel);
     await tester.dragFrom(handleOf(tester), const Offset(0, 150));
     await tester.pumpAndSettle();
     await tester.dragFrom(handleOf(tester), const Offset(0, -900));
@@ -179,10 +179,10 @@ void main() {
 
   testWidgets(
     'dragging the handle down shrinks the panel',
-    skip: true, // Bug: _TDPopupBaseState.build re-measures the child after every frame and resets the height to the content height, so a drag (and the snap animation after it) never sticks.
+    skip: true, // Bug: _MyPopupBaseState.build re-measures the child after every frame and resets the height to the content height, so a drag (and the snap animation after it) never sticks.
     (tester) async {
       await pushDraggable(tester);
-      final panel = find.byType(TDPopupBottomDisplayPanel);
+      final panel = find.byType(MyPopupBottomDisplayPanel);
       final start = tester.getSize(panel).height;
       await tester.dragFrom(handleOf(tester), const Offset(0, 150));
       await tester.pumpAndSettle();
@@ -192,14 +192,14 @@ void main() {
     },
   );
 
-  testWidgets('TDPopupBottomConfirmPanel left and right actions', (
+  testWidgets('MyPopupBottomConfirmPanel left and right actions', (
     tester,
   ) async {
     final context = await pumpNavContext(tester, size: _size);
     final taps = <String>[];
     final popped = Navigator.of(context).push(
       MySlidePopupRoute<void>(
-        builder: (_) => TDPopupBottomConfirmPanel(
+        builder: (_) => MyPopupBottomConfirmPanel(
           title: 'Confirm panel',
           leftText: 'Back',
           rightText: 'Done',
@@ -215,7 +215,7 @@ void main() {
     await tester.tap(find.text('Done'));
     expect(taps, ['left', 'right']);
 
-    final panel = find.byType(TDPopupBottomConfirmPanel);
+    final panel = find.byType(MyPopupBottomConfirmPanel);
     await tester.dragFrom(
       tester.getTopLeft(panel) + const Offset(400, 8),
       const Offset(0, -900),
@@ -232,14 +232,14 @@ void main() {
     await popped;
   });
 
-  testWidgets('TDPopupCenterPanel close buttons', (tester) async {
+  testWidgets('MyPopupCenterPanel close buttons', (tester) async {
     final context = await pumpNavContext(tester, size: _size);
     var closes = 0;
     for (final under in [false, true]) {
       final popped = Navigator.of(context).push(
         MySlidePopupRoute<void>(
           slideTransitionFrom: MySlideFrom.center,
-          builder: (_) => TDPopupCenterPanel(
+          builder: (_) => MyPopupCenterPanel(
             closeUnderBottom: under,
             closeClick: () => closes++,
             child: const SizedBox(

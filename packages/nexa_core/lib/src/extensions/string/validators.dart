@@ -645,6 +645,9 @@ extension StringValidators on String? {
   bool containsAllCharacters(String pattern) => containsAll(pattern.split(''));
 }
 
+/// Validators that detect the kind of file a path, URL or MIME type refers to.
+///
+/// They are backed by the patterns in [Regex].
 extension StringToFileValidators on String? {
   /// Returns `true` when this value is an image path/url/data URI.
   bool get isImage =>

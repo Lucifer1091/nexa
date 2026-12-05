@@ -125,11 +125,21 @@ void main() {
   });
 
   group('Guid', () {
-    test('uuid has the requested length and alphabet', () {
-      expect(Guid.uuid(), matches(RegExp(r'^[A-Za-z0-9]{36}$')));
-      expect(Guid.uuid(8), hasLength(8));
-      expect(Guid.uuid(0), isEmpty);
+    test('uuid is an RFC 4122 version 4 UUID', () {
+      final v4 = RegExp(
+        r'^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$',
+      );
+      for (var i = 0; i < 100; i++) {
+        expect(Guid.uuid(), matches(v4));
+      }
       expect(Guid.uuid(), isNot(Guid.uuid()));
+    });
+
+    test('randomId has the requested length and alphabet', () {
+      expect(Guid.randomId(), matches(RegExp(r'^[A-Za-z0-9]{36}$')));
+      expect(Guid.randomId(8), hasLength(8));
+      expect(Guid.randomId(0), isEmpty);
+      expect(Guid.randomId(), isNot(Guid.randomId()));
     });
 
     test('ulid is 26 Crockford base32 chars encoding the current time', () {

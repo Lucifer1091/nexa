@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 /// Shows navigation beside content when enough width is available.
 class SplitView extends StatelessWidget {
+  /// Creates a [SplitView].
   const SplitView({
     required this.navigationBuilder,
     required this.contentBuilder,
@@ -11,9 +12,18 @@ class SplitView extends StatelessWidget {
   }) : assert(breakpoint >= 0, 'breakpoint must be non-negative'),
        assert(navigationWidth >= 0, 'navigationWidth must be non-negative');
 
+  /// Builds the navigation shown beside the content on wide screens.
   final WidgetBuilder navigationBuilder;
+
+  /// Builds the content, shown alone when there is not enough width.
   final WidgetBuilder contentBuilder;
+
+  /// The minimum available width, in logical pixels, for the split layout.
   final double breakpoint;
+
+  /// The width of the navigation pane, in logical pixels.
+  ///
+  /// It is limited to the available width.
   final double navigationWidth;
 
   @override

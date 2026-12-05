@@ -12,6 +12,7 @@ typedef SliverStickyHeaderWidgetBuilder = Widget Function(
 );
 
 // ignore: prefer_mixin
+/// Notifies listeners about the scroll offset of the current sticky header.
 class StickyHeaderController with ChangeNotifier {
   /// The offset to use in order to jump to the first item
   /// of current the sticky header.
@@ -38,13 +39,13 @@ class StickyHeaderController with ChangeNotifier {
 /// headers are created by a stateless parent widget or by different parent
 /// widgets.
 class DefaultStickyHeaderController extends StatefulWidget {
+  /// Creates a [DefaultStickyHeaderController] that provides a controller to
+  /// [child].
   const DefaultStickyHeaderController({required this.child, super.key});
 
   /// The widget below this widget in the tree.
   ///
   /// Typically a [Scaffold] whose [AppBar] includes a [TabBar].
-  ///
-  /// {@macro flutter.widgets.child}
   final Widget child;
 
   /// The closest instance of this class that encloses the given context.
@@ -102,12 +103,17 @@ class _StickyHeaderControllerScope extends InheritedWidget {
 }
 
 /// State describing how a sticky header is rendered.
+/// How far a sticky header has been scrolled and whether it is pinned.
 @immutable
 class SliverStickyHeaderState {
+  /// Creates a [SliverStickyHeaderState].
   const SliverStickyHeaderState(this.scrollPercentage, this.isPinned);
 
+  /// How far the header has scrolled out of view, from 0 (fully visible) to 1
+  /// (fully scrolled away).
   final double scrollPercentage;
 
+  /// Whether the header is currently pinned to the edge of the viewport.
   final bool isPinned;
 
   @override
@@ -215,8 +221,8 @@ class SliverStickyHeader extends RenderObjectWidget {
   }
 
   @override
-  SliverStickyHeaderRenderObjectElement createElement() =>
-      SliverStickyHeaderRenderObjectElement(this);
+  RenderObjectElement createElement() =>
+      _SliverStickyHeaderRenderObjectElement(this);
 
   @override
   void updateRenderObject(
@@ -231,9 +237,9 @@ class SliverStickyHeader extends RenderObjectWidget {
   }
 }
 
-class SliverStickyHeaderRenderObjectElement extends RenderObjectElement {
+class _SliverStickyHeaderRenderObjectElement extends RenderObjectElement {
   /// Creates an element that uses the given widget as its configuration.
-  SliverStickyHeaderRenderObjectElement(SliverStickyHeader super.widget);
+  _SliverStickyHeaderRenderObjectElement(SliverStickyHeader super.widget);
 
   @override
   SliverStickyHeader get widget => super.widget as SliverStickyHeader;

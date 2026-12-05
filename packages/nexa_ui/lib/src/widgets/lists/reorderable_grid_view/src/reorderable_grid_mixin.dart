@@ -1,3 +1,6 @@
+// Internal: not exported from package:nexa_ui.
+// ignore_for_file: public_member_api_docs
+
 import 'dart:async';
 import 'dart:math';
 import 'dart:typed_data';
@@ -237,7 +240,7 @@ mixin ReorderableGridStateMixin<T extends ReorderableGridWidgetMixin>
 
   @override
   Widget build(BuildContext context) {
-    if (widget.isSliver ?? false || !(widget.restrictDragScope ?? false)) {
+    if ((widget.isSliver ?? false) || !(widget.restrictDragScope ?? false)) {
       return widget.child;
     }
     return Stack(

@@ -4,6 +4,7 @@ import 'adaptive_ui.dart';
 
 /// Base class for building different widgets at each [BreakpointType].
 abstract class AdaptiveWidget extends StatelessWidget {
+  /// Creates an [AdaptiveWidget].
   const AdaptiveWidget({super.key});
 
   @override

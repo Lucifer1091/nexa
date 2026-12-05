@@ -9,6 +9,8 @@ typedef ValueLayoutWidgetBuilder<T> = Widget Function(
 
 /// Constraints with an extra value.
 class BoxValueConstraints<T> extends BoxConstraints {
+  /// Creates constraints with the size limits of [constraints] and an extra
+  /// [value].
   BoxValueConstraints({
     required this.value,
     required BoxConstraints constraints,
@@ -19,6 +21,7 @@ class BoxValueConstraints<T> extends BoxConstraints {
          maxHeight: constraints.maxHeight,
        );
 
+  /// The extra value carried alongside the size constraints.
   final T value;
 
   @override
@@ -52,6 +55,7 @@ class ValueLayoutBuilder<T>
       ValueLayoutRenderObject<T>();
 }
 
+/// The render object used by [ValueLayoutBuilder].
 class ValueLayoutRenderObject<T> extends RenderBox
     with
         RenderObjectWithChildMixin<RenderBox>,

@@ -1,14 +1,81 @@
 # nexa_services
 
-Device services for nexa apps: biometric authentication, image, video and file picking, URL launching and image conversion.
+Device services for Flutter apps built with
+[nexa_ui](https://pub.dev/packages/nexa_ui): biometric authentication with a
+typed result, image, video and file picking with format and size checks,
+URL, email, phone and SMS launching, and `PlatformServices`, which connects
+nexa_ui components to these plugins.
 
-> Work in progress: being split out of `common_tools`. See the [repository](https://github.com/Lucifer1091/nexa) for status.
+Part of the [nexa](https://pub.dev/packages/nexa) family.
 
 ## Install
 
 ```sh
 flutter pub add nexa_services
 ```
+
+## Usage
+
+```dart
+import 'package:nexa_services/nexa_services.dart';
+
+// Let MyUpload and MyLinkText pick files and open links.
+MyUILayer(theme: theme, platform: const PlatformServices(), child: child);
+
+// Biometrics: BiometricResult is sealed, so every outcome is handled.
+final result = await Biometric.authenticate(context: context);
+switch (result) {
+  case BiometricSuccess():
+    unlock();
+  case BiometricLockedOut(:final permanent):
+    showLockedOut(permanent);
+  case BiometricCancelled() ||
+      BiometricNotEnrolled() ||
+      BiometricUnavailable() ||
+      BiometricFailed():
+    stayLocked();
+}
+
+// Picking: gallery or camera on mobile, a file dialog on desktop and web.
+final photo = await FileService.pickImage(maxSizeInBytes: 5 << 20);
+final pdfs = await FileService.pickFiles(allowedExtensions: ['pdf']);
+
+// Launching.
+await UrlLauncher.launchWebUrl('nexa.dev/docs'); // adds https://
+await UrlLauncher.launchEmail('support@example.com', subject: 'Hello');
+await UrlLauncher.launchPhone('+1 555 010 9999');
+```
+
+Picked files are `MyPickedFile`s (from nexa_core). `toMyPickedFile()` and
+`toXFile()` convert to and from `XFile`.
+
+## Platform setup
+
+These plugins need the usual setup. Add only what your app uses.
+
+**Android**
+- Biometrics: `MainActivity` must extend `FlutterFragmentActivity`, and the
+  manifest needs `<uses-permission android:name="android.permission.USE_BIOMETRIC"/>`.
+- Links on Android 11+: declare the schemes you open in a `<queries>` element
+  (`https`, `mailto`, `tel`, `sms`) so `canLaunch` checks work.
+
+**iOS**
+- `NSFaceIDUsageDescription` for Face ID.
+- `NSPhotoLibraryUsageDescription`, plus `NSCameraUsageDescription` and
+  `NSMicrophoneUsageDescription` if you capture photos or videos.
+- `LSApplicationQueriesSchemes` for schemes you check with `canLaunch`.
+
+**macOS**
+- The `com.apple.security.files.user-selected.read-only` entitlement for the
+  file dialog.
+
+See each plugin's documentation for details:
+[local_auth](https://pub.dev/packages/local_auth),
+[image_picker](https://pub.dev/packages/image_picker),
+[file_picker](https://pub.dev/packages/file_picker) and
+[url_launcher](https://pub.dev/packages/url_launcher).
+
+See [example/main.dart](example/main.dart).
 
 ## License
 

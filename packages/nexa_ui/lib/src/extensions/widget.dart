@@ -184,7 +184,8 @@ extension WidgetExtensions on Widget {
   }
 
   /// Returns a widget that is shown conditionally based on the [condition].
-  /// If [condition] is true, returns this widget; otherwise [NoWidget].
+  /// If [condition] is true, returns this widget; otherwise an empty
+  /// [SizedBox].
   Widget showIfOrEmpty(bool condition) {
     if (condition) return this;
 

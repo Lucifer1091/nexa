@@ -8,6 +8,10 @@ import 'package:material_ui/material_ui.dart';
 /// twice within a 2-second window. It displays a customizable message
 /// prompting the user for the second press.
 class DoublePressBackWidget extends StatefulWidget {
+  /// Creates a [DoublePressBackWidget] around [child].
+  ///
+  /// The first back press shows [message] in a SnackBar, a second press within
+  /// two seconds pops the route and calls [onWillPop].
   const DoublePressBackWidget({
     required this.child,
     super.key,

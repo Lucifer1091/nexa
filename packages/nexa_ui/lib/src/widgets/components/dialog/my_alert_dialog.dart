@@ -7,15 +7,28 @@ import '../button/my_button.dart';
 import './my_dialog_config.dart';
 import './my_dialog_widget.dart';
 
-/// Pop-up Control
+/// An alert dialog with a title, a body and one or two action buttons.
 ///
-/// Supports horizontal or vertical button placement
-/// Maximum of two buttons can be placed horizontally
+/// The default constructor lays the buttons out horizontally (at most two);
+/// [MyAlertDialog.vertical] stacks any number of buttons. Show it with
+/// [MyDialog.show]:
+///
+/// ```dart
+/// MyDialog.show<void>(
+///   context: context,
+///   builder: (context) => MyAlertDialog(
+///     title: 'Delete item?',
+///     content: 'This cannot be undone.',
+///     rightBtnAction: () => Navigator.pop(context),
+///   ),
+/// );
+/// ```
 class MyAlertDialog extends StatelessWidget {
-  /// Dialog box with horizontal button arrangement
+  /// Creates an alert dialog with the buttons arranged horizontally.
   ///
-  /// If you don't pass a style parameter to [leftBtn] and [rightBtn], the default
-  ///  style will be applied: a weak button on the left and a strong button on the right.
+  /// If [leftBtn] and [rightBtn] are not passed, a weak "Cancel" button is
+  /// shown on the left and a strong "Confirm" button on the right. At least
+  /// one of [title], [content] or [contentWidget] is required.
   const MyAlertDialog({
     super.key,
     this.height,
@@ -42,9 +55,11 @@ class MyAlertDialog extends StatelessWidget {
        _vertical = false,
        _buttons = null;
 
-  /// Dialog box with vertical button arrangement
+  /// Creates an alert dialog with the buttons stacked vertically.
   ///
-  /// The [_buttons] parameter is required.
+  /// Each entry of the required `buttons` list becomes one button; a button
+  /// without an action pops the dialog. At least one of [title], [content] or
+  /// [contentWidget] is required.
   const MyAlertDialog.vertical({
     required List<MyDialogButtonOptions> this._buttons,
     super.key,
@@ -71,22 +86,53 @@ class MyAlertDialog extends StatelessWidget {
        leftBtnAction = null,
        rightBtnAction = null;
 
+  /// The height and width of the dialog; the width defaults to 320.
   final double? height, width;
+
+  /// The background color, defaults to the theme popover color.
   final Color? backgroundColor;
+
+  /// The corner radius, defaults to the large theme radius.
   final BorderRadius? radius;
+
+  /// The title shown at the top.
   final String? title;
+
+  /// The color of the [title].
   final Color? titleColor;
+
+  /// How the [title] and the [content] are aligned; both default to centered.
   final AlignmentGeometry? titleAlignment, contentAlignment;
+
+  /// A widget shown as the body instead of [content].
   final Widget? contentWidget;
+
+  /// The body text, shown below the title.
   final String? content;
+
+  /// The color of the [content].
   final Color? contentColor;
 
-  /// The maximum height of the content, the default is 0, which means there is no height limit
+  /// The maximum height of the content; `0` (the default) means no limit.
   final double contentMaxHeight;
+
+  /// The left button, a weak "Cancel" button by default.
   final MyDialogButtonOptions? leftBtn;
+
+  /// The right button, a strong "Confirm" button by default.
   final MyDialogButtonOptions? rightBtn;
+
+  /// Called when the default left button is pressed.
+  ///
+  /// Ignored when [leftBtn] is set.
   final VoidCallback? leftBtnAction;
+
+  /// Called when the default right button is pressed.
+  ///
+  /// Ignored when [rightBtn] is set.
   final VoidCallback? rightBtnAction;
+
+  /// Whether a close button is shown in the top right corner.
   final bool? showCloseButton;
 
   /// Whether the option is arranged vertically, the default is left and right
@@ -95,8 +141,13 @@ class MyAlertDialog extends StatelessWidget {
   /// Vertically arranged button list
   final List<MyDialogButtonOptions>? _buttons;
 
+  /// The padding around the title and content.
   final EdgeInsetsGeometry? padding;
+
+  /// The space around the dialog.
   final EdgeInsetsGeometry? margin;
+
+  /// A widget that replaces the default horizontal button row.
   final Widget? buttonWidget;
 
   @override

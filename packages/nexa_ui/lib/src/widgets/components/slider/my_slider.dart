@@ -6,9 +6,35 @@ import 'package:nexa_theme/nexa_theme.dart';
 import '../text/my_text.dart';
 import './my_slider_theme.dart';
 
-enum Position { start, end }
+/// Identifies one of the two thumbs of a [MyRangeSlider].
+enum Position {
+  /// The thumb at the lower end of the range.
+  start,
 
+  /// The thumb at the upper end of the range.
+  end,
+}
+
+/// A slider for choosing a single value from a range.
+///
+/// The range, divisions, value texts and track style come from
+/// [sliderThemeData]; by default the range is 0 to 1. The slider is disabled
+/// when [onChanged] is null.
+///
+/// ```dart
+/// MySlider(
+///   value: _value,
+///   onChanged: (v) => setState(() => _value = v),
+///   sliderThemeData: MySliderThemeData(
+///     context: context,
+///     min: 0,
+///     max: 100,
+///     showThumbValue: true,
+///   ),
+/// )
+/// ```
 class MySlider extends StatefulWidget {
+  /// Creates a [MySlider] showing [value].
   const MySlider({
     required this.value,
     super.key,
@@ -23,15 +49,45 @@ class MySlider extends StatefulWidget {
     this.onThumbTextTap,
   });
 
+  /// The current value; it should lie within the range of [sliderThemeData].
   final double value;
+
+  /// The decoration of the box around the slider; defaults to a box in the
+  /// theme's background color.
   final Decoration? boxDecoration;
+
+  /// Text shown before the slider.
   final String? leftLabel;
+
+  /// Text shown after the slider.
   final String? rightLabel;
+
+  /// Called while the user drags the thumb, with the new value.
+  ///
+  /// The slider is disabled when this is null.
   final ValueChanged<double>? onChanged;
+
+  /// Called when the user starts a drag, with the value at that moment.
   final ValueChanged<double>? onChangeStart;
+
+  /// Called when the user ends a drag, with the final value.
   final ValueChanged<double>? onChangeEnd;
+
+  /// The range, divisions, value texts and track style of the slider.
+  ///
+  /// Defaults to the round style with the range 0 to 1.
   final MySliderThemeData? sliderThemeData;
+
+  /// Called when the slider is touched while enabled.
+  ///
+  /// Receives the touch position relative to the slider and the current value.
   final void Function(Offset offset, double value)? onTap;
+
+  /// Called when the value text above the thumb is touched.
+  ///
+  /// Only used when [MySliderThemeData.showThumbValue] of [sliderThemeData] is
+  /// true. Receives the touch position relative to the slider and the current
+  /// value.
   final void Function(Offset offset, double value)? onThumbTextTap;
 
   @override
@@ -40,8 +96,11 @@ class MySlider extends StatefulWidget {
   }
 }
 
+/// The state of a [MySlider].
 class MySliderState extends State<MySlider> {
   final GlobalKey _sliderKey = GlobalKey();
+
+  /// The current value shown by the slider.
   double value = 0;
 
   @override
@@ -56,8 +115,10 @@ class MySliderState extends State<MySlider> {
     value = widget.value;
   }
 
+  /// Whether the slider is enabled, which is when [MySlider.onChanged] is set.
   bool get enabled => widget.onChanged != null;
 
+  /// The text style of the left and right labels.
   TextStyle get labelTextStyle => context.bodyMedium.copyWith(
     fontSize: 16,
     color: enabled
@@ -65,6 +126,7 @@ class MySliderState extends State<MySlider> {
         : context.colorScheme.mutedForeground,
   );
 
+  /// The widget showing [MySlider.leftLabel], or an empty box when it is blank.
   Widget get leftLabel => widget.leftLabel.isNotBlank
       ? Padding(
           padding: const EdgeInsets.only(left: 16),
@@ -72,6 +134,8 @@ class MySliderState extends State<MySlider> {
         )
       : const SizedBox.shrink();
 
+  /// The widget showing [MySlider.rightLabel], or an empty box when it is
+  /// blank.
   Widget get rightLabel => widget.rightLabel.isNotBlank
       ? Padding(
           padding: const EdgeInsets.only(right: 16),
@@ -167,7 +231,20 @@ class MySliderState extends State<MySlider> {
   }
 }
 
+/// A slider for choosing a range of values with two thumbs.
+///
+/// The range, divisions, value texts and track style come from
+/// [sliderThemeData]; by default the range is 0 to 1. The slider is disabled
+/// when [onChanged] is null.
+///
+/// ```dart
+/// MyRangeSlider(
+///   value: _range,
+///   onChanged: (v) => setState(() => _range = v),
+/// )
+/// ```
 class MyRangeSlider extends StatefulWidget {
+  /// Creates a [MyRangeSlider] showing [value].
   const MyRangeSlider({
     required this.value,
     super.key,
@@ -182,15 +259,48 @@ class MyRangeSlider extends StatefulWidget {
     this.onThumbTextTap,
   });
 
+  /// The currently selected range; it should lie within the range of
+  /// [sliderThemeData].
   final RangeValues value;
+
+  /// The decoration of the box around the slider; defaults to a box in the
+  /// theme's background color.
   final Decoration? boxDecoration;
+
+  /// Text shown before the slider.
   final String? leftLabel;
+
+  /// Text shown after the slider.
   final String? rightLabel;
+
+  /// Called while the user drags a thumb, with the new range.
+  ///
+  /// The slider is disabled when this is null.
   final ValueChanged<RangeValues>? onChanged;
+
+  /// Called when the user starts a drag, with the range at that moment.
   final ValueChanged<RangeValues>? onChangeStart;
+
+  /// Called when the user ends a drag, with the final range.
   final ValueChanged<RangeValues>? onChangeEnd;
+
+  /// The range, divisions, value texts and track style of the slider.
+  ///
+  /// Defaults to the round style with the range 0 to 1.
   final MySliderThemeData? sliderThemeData;
+
+  /// Called when the slider is touched while enabled.
+  ///
+  /// Receives the nearer thumb ([Position.start] or [Position.end]), the
+  /// touch position relative to the slider, and that thumb's value (or, when
+  /// the touch is not on a thumb, the value at the touch position).
   final void Function(Position position, Offset offset, double value)? onTap;
+
+  /// Called when the value text above a thumb is touched.
+  ///
+  /// Only used when [MySliderThemeData.showThumbValue] of [sliderThemeData] is
+  /// true. Receives the thumb, the touch position relative to the slider and
+  /// the value of that thumb.
   final void Function(Position position, Offset offset, double value)?
   onThumbTextTap;
 

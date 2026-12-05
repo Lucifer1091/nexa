@@ -489,10 +489,10 @@ extension IterableSanitizers<T> on Iterable<T>? {
   }
 
   /// Transforms an iterable like:
-  /// duplicate(3): [a,b] => [a,b,a,b,a,b]
-  /// duplicate(2): [a,b] => [a,b,a,b]
-  /// duplicate(1): [a,b] => [a,b]
-  /// duplicate(0): [a,b] => []
+  /// duplicate(3): `[a, b]` => `[a, b, a, b, a, b]`
+  /// duplicate(2): `[a, b]` => `[a, b, a, b]`
+  /// duplicate(1): `[a, b]` => `[a, b]`
+  /// duplicate(0): `[a, b]` => `[]`
   List<T> duplicate(int times) {
     if (isBlank) return <T>[];
 

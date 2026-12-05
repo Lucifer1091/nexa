@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/services.dart';
 
+/// A list of [TextInputFormatter]s, as accepted by `TextField.inputFormatters`.
 typedef Formatters = List<TextInputFormatter>;
 
 /// A utility class for creating various input formatters for text fields.
@@ -24,6 +25,11 @@ typedef Formatters = List<TextInputFormatter>;
 class InputFormat {
   InputFormat._();
 
+  /// Formatters that accept only a number from 0 to 100 with at most two
+  /// decimal places.
+  ///
+  /// Commas are replaced by periods and input that would make the text invalid
+  /// is rejected.
   static final percentage = <TextInputFormatter>[
     // Replace comma with a period to ensure decimal consistency
     FilteringTextInputFormatter.deny(',', replacementString: '.'),
@@ -262,6 +268,7 @@ TextInputFormatter _allowWhole(RegExp pattern) {
   );
 }
 
+/// A [TextInputFormatter] that removes whitespace at the start of the text.
 class NoLeadingSpaceFormatter extends TextInputFormatter {
   @override
   TextEditingValue formatEditUpdate(
@@ -411,7 +418,9 @@ class IpAddressInputFormatter extends TextInputFormatter {
   }
 }
 
+/// A [TextInputFormatter] that converts the text to upper case.
 class UpperCaseTextInputFormatter extends TextInputFormatter {
+  /// Creates a formatter that converts the text to upper case.
   const UpperCaseTextInputFormatter();
 
   @override
@@ -426,7 +435,9 @@ class UpperCaseTextInputFormatter extends TextInputFormatter {
   }
 }
 
+/// A [TextInputFormatter] that converts the text to lower case.
 class LowerCaseTextInputFormatter extends TextInputFormatter {
+  /// Creates a formatter that converts the text to lower case.
   const LowerCaseTextInputFormatter();
 
   @override

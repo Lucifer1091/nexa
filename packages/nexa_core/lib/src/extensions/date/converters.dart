@@ -27,21 +27,50 @@ enum Abbreviation {
 class MyDateFormats {
   MyDateFormats._();
 
+  /// Sortable date and time pattern, for example `2024-12-31 23:59:59`.
   static const defaultDateTime = 'yyyy-MM-dd HH:mm:ss';
+
+  /// Sortable date pattern, for example `2024-12-31`.
   static const defaultDate = 'yyyy-MM-dd';
+
+  /// Date and 12-hour time pattern, for example `Dec 31, 2024 11:59 PM`.
   static const dateTime = 'MMM dd, yyyy hh:mm a';
+
+  /// Abbreviated month date pattern, for example `Dec 31, 2024`.
   static const date = 'MMM dd, yyyy';
+
+  /// 12-hour time pattern, for example `11:59 PM`.
   static const time = 'hh:mm a';
+
+  /// 24-hour time pattern with seconds, for example `23:59:59`.
   static const time24 = 'HH:mm:ss';
+
+  /// Full month name pattern, for example `December`.
   static const month = 'MMMM';
+
+  /// Four digit year pattern, for example `2024`.
   static const year = 'yyyy';
+
+  /// Full month name and year pattern, for example `December, 2024`.
   static const monthYear = 'MMMM, yyyy';
+
+  /// Abbreviated month and day pattern, for example `Dec 31`.
   static const monthDay = 'MMM dd';
+
+  /// Two digit day of month pattern, for example `31`.
   static const day = 'dd';
+
+  /// Full weekday name pattern, for example `Tuesday`.
   static const fullDay = 'EEEE';
+
+  /// Abbreviated weekday name pattern, for example `Tue`.
   static const shortDay = 'EEE';
+
+  /// Abbreviated weekday, month, day and year pattern, for example `Tue Dec 31,
+  /// 2024`.
   static const fullDate = 'EEE MMM dd, yyyy';
 
+  /// English month names, from January to December.
   static const List<String> months = [
     'January',
     'February',
@@ -57,6 +86,7 @@ class MyDateFormats {
     'December',
   ];
 
+  /// Abbreviated English month names, from `Jan` to `Dec`.
   static const List<String> shortMonths = [
     'Jan',
     'Feb',
@@ -72,6 +102,7 @@ class MyDateFormats {
     'Dec',
   ];
 
+  /// English weekday names, from Monday to Sunday.
   static const List<String> days = [
     'Monday',
     'Tuesday',
@@ -82,6 +113,7 @@ class MyDateFormats {
     'Sunday',
   ];
 
+  /// Abbreviated English weekday names, from `Mon` to `Sun`.
   static const List<String> shortDays = [
     'Mon',
     'Tue',
@@ -92,6 +124,7 @@ class MyDateFormats {
     'Sun',
   ];
 
+  /// Single-letter English weekday names, from Monday to Sunday.
   static const List<String> veryShortDays = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
 }
 

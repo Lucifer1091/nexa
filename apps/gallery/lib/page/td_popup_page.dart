@@ -71,7 +71,7 @@ class TDPopupPageState extends State<TDPopupPage> {
                     modalBarrierColor: ThemeColors.neutral.shade800,
                     slideTransitionFrom: MySlideFrom.bottom,
                     builder: (context) {
-                      return TDPopupBottomConfirmPanel(
+                      return MyPopupBottomConfirmPanel(
                         title: 'Title CharacterTitle CharacterTitle CharacterTitle CharacterTitle CharacterTitle CharacterTitle CharacterTitle Character',
                         leftText: '点这里确认!',
                         leftTextColor: context.colorScheme.primary,
@@ -108,7 +108,7 @@ class TDPopupPageState extends State<TDPopupPage> {
                     modalBarrierColor: ThemeColors.neutral.shade800,
                     slideTransitionFrom: MySlideFrom.bottom,
                     builder: (context) {
-                      return TDPopupBottomDisplayPanel(
+                      return MyPopupBottomDisplayPanel(
                         title: 'Title CharacterTitle CharacterTitle CharacterTitle CharacterTitle CharacterTitle CharacterTitle Character',
                         closeColor: ThemeColors.error.shade500,
                         closeClick: () {
@@ -144,7 +144,7 @@ class TDPopupPageState extends State<TDPopupPage> {
                           modalBarrierColor: ThemeColors.neutral.shade800,
                           slideTransitionFrom: MySlideFrom.bottom,
                           builder: (context) {
-                            return TDPopupBottomDisplayPanel(
+                            return MyPopupBottomDisplayPanel(
                               title: 'Title CharacterTitle CharacterTitle CharacterTitle CharacterTitle CharacterTitle CharacterTitle Character',
                               closeColor: ThemeColors.error.shade500,
                               closeClick: () {
@@ -173,7 +173,7 @@ class TDPopupPageState extends State<TDPopupPage> {
                           modalBarrierColor: ThemeColors.neutral.shade800,
                           slideTransitionFrom: MySlideFrom.bottom,
                           builder: (context) {
-                            return TDPopupBottomConfirmPanel(
+                            return MyPopupBottomConfirmPanel(
                               title: 'Title CharacterTitle CharacterTitle CharacterTitle CharacterTitle CharacterTitle CharacterTitle Character',
                               leftText: '点这里确认!',
                               leftTextColor: context.colorScheme.primary,
@@ -209,7 +209,7 @@ class TDPopupPageState extends State<TDPopupPage> {
                           modalBarrierColor: ThemeColors.neutral.shade800,
                           slideTransitionFrom: MySlideFrom.center,
                           builder: (context) {
-                            return TDPopupCenterPanel(
+                            return MyPopupCenterPanel(
                               closeColor: ThemeColors.error.shade500,
                               closeClick: () {
                                 Navigator.maybePop(context);
@@ -237,7 +237,7 @@ class TDPopupPageState extends State<TDPopupPage> {
                           modalBarrierColor: ThemeColors.neutral.shade800,
                           slideTransitionFrom: MySlideFrom.center,
                           builder: (context) {
-                            return TDPopupCenterPanel(
+                            return MyPopupCenterPanel(
                               closeUnderBottom: true,
                               closeClick: () {
                                 Navigator.maybePop(context);
@@ -302,7 +302,7 @@ class TDPopupPageState extends State<TDPopupPage> {
                           modalBarrierColor: ThemeColors.neutral.shade800,
                           slideTransitionFrom: MySlideFrom.bottom,
                           builder: (context) {
-                            return TDPopupBottomDisplayPanel(
+                            return MyPopupBottomDisplayPanel(
                               title: 'Title CharacterTitle CharacterTitle CharacterTitle CharacterTitle CharacterTitle CharacterTitle Character',
                               closeColor: ThemeColors.error.shade500,
                               closeClick: () {
@@ -344,7 +344,7 @@ class TDPopupPageState extends State<TDPopupPage> {
                           slideTransitionFrom: MySlideFrom.bottom,
                           focusMove: true,
                           builder: (context) {
-                            return TDPopupBottomDisplayPanel(
+                            return MyPopupBottomDisplayPanel(
                               title: 'Title CharacterTitle CharacterTitle CharacterTitle CharacterTitle CharacterTitle CharacterTitle Character',
                               closeColor: ThemeColors.error.shade500,
                               closeClick: () {
@@ -386,7 +386,7 @@ class TDPopupPageState extends State<TDPopupPage> {
                           slideTransitionFrom: MySlideFrom.center,
                           focusMove: true,
                           builder: (context) {
-                            return TDPopupCenterPanel(
+                            return MyPopupCenterPanel(
                               closeColor: ThemeColors.error.shade500,
                               closeClick: () {
                                 Navigator.maybePop(context);
@@ -475,7 +475,7 @@ class TDPopupPageState extends State<TDPopupPage> {
                           modalBarrierColor: ThemeColors.neutral.shade800,
                           slideTransitionFrom: MySlideFrom.bottom,
                           builder: (context) {
-                            return TDPopupBottomDisplayPanel(
+                            return MyPopupBottomDisplayPanel(
                               title: 'Title Character',
                               draggable: true,
                               closeColor: ThemeColors.error.shade500,
@@ -504,7 +504,7 @@ class TDPopupPageState extends State<TDPopupPage> {
                           modalBarrierColor: ThemeColors.neutral.shade800,
                           slideTransitionFrom: MySlideFrom.bottom,
                           builder: (context) {
-                            return TDPopupBottomConfirmPanel(
+                            return MyPopupBottomConfirmPanel(
                               title: 'Title Character',
                               draggable: true,
                               leftClick: () {
@@ -654,7 +654,7 @@ class TDPopupPageState extends State<TDPopupPage> {
             modalBarrierColor: ThemeColors.neutral.shade800,
             slideTransitionFrom: MySlideFrom.bottom,
             builder: (context) {
-              return TDPopupBottomConfirmPanel(
+              return MyPopupBottomConfirmPanel(
                 title: 'Title Character',
                 leftClick: () {
                   Navigator.maybePop(context);
@@ -685,7 +685,7 @@ class TDPopupPageState extends State<TDPopupPage> {
             modalBarrierColor: ThemeColors.neutral.shade800,
             slideTransitionFrom: MySlideFrom.bottom,
             builder: (context) {
-              return TDPopupBottomConfirmPanel(
+              return MyPopupBottomConfirmPanel(
                 leftClick: () {
                   Navigator.maybePop(context);
                 },
@@ -715,7 +715,7 @@ class TDPopupPageState extends State<TDPopupPage> {
             modalBarrierColor: ThemeColors.neutral.shade800,
             slideTransitionFrom: MySlideFrom.bottom,
             builder: (context) {
-              return TDPopupBottomDisplayPanel(
+              return MyPopupBottomDisplayPanel(
                 title: 'Title Character',
                 closeClick: () {
                   Navigator.maybePop(context);
@@ -742,7 +742,7 @@ class TDPopupPageState extends State<TDPopupPage> {
             modalBarrierColor: ThemeColors.neutral.shade800,
             slideTransitionFrom: MySlideFrom.bottom,
             builder: (context) {
-              return TDPopupBottomDisplayPanel(
+              return MyPopupBottomDisplayPanel(
                 title: 'Title Character',
                 titleLeft: true,
                 closeClick: () {
@@ -770,7 +770,7 @@ class TDPopupPageState extends State<TDPopupPage> {
             modalBarrierColor: ThemeColors.neutral.shade800,
             slideTransitionFrom: MySlideFrom.bottom,
             builder: (context) {
-              return TDPopupBottomDisplayPanel(
+              return MyPopupBottomDisplayPanel(
                 closeClick: () {
                   Navigator.maybePop(context);
                 },
@@ -796,7 +796,7 @@ class TDPopupPageState extends State<TDPopupPage> {
             modalBarrierColor: ThemeColors.neutral.shade800,
             slideTransitionFrom: MySlideFrom.bottom,
             builder: (context) {
-              return TDPopupBottomDisplayPanel(
+              return MyPopupBottomDisplayPanel(
                 title: 'Title Character',
                 hideClose: true,
                 // closeClick: () {
@@ -825,7 +825,7 @@ class TDPopupPageState extends State<TDPopupPage> {
             isDismissible: false,
             slideTransitionFrom: MySlideFrom.center,
             builder: (context) {
-              return TDPopupCenterPanel(
+              return MyPopupCenterPanel(
                 closeClick: () {
                   Navigator.maybePop(context);
                 },
@@ -852,7 +852,7 @@ class TDPopupPageState extends State<TDPopupPage> {
             isDismissible: false,
             slideTransitionFrom: MySlideFrom.center,
             builder: (context) {
-              return TDPopupCenterPanel(
+              return MyPopupCenterPanel(
                 closeUnderBottom: true,
                 closeClick: () {
                   Navigator.maybePop(context);

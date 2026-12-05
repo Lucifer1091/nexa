@@ -4,6 +4,9 @@ import 'package:material_ui/material_ui.dart';
 
 /// Adds a tilt-and-depth hover effect around a custom child.
 class AnimatedHover extends StatefulWidget {
+  /// Creates an [AnimatedHover].
+  ///
+  /// [depth] must be zero or greater.
   const AnimatedHover({
     required this.builder,
     super.key,
@@ -29,11 +32,11 @@ class AnimatedHover extends StatefulWidget {
   final GestureTapCallback? onTap;
 
   @override
-  AnimatedHoverState createState() => AnimatedHoverState();
+  State<AnimatedHover> createState() => _AnimatedHoverState();
 }
 
 /// State for [AnimatedHover].
-class AnimatedHoverState extends State<AnimatedHover>
+class _AnimatedHoverState extends State<AnimatedHover>
     with SingleTickerProviderStateMixin {
   static const BorderRadius _outerBorderRadius = BorderRadius.all(
     Radius.circular(15),
@@ -341,8 +344,8 @@ class _HoverGlow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return const SizedBox(
-      width: AnimatedHoverState._glowSize,
-      height: AnimatedHoverState._glowSize,
+      width: _AnimatedHoverState._glowSize,
+      height: _AnimatedHoverState._glowSize,
       child: DecoratedBox(
         decoration: BoxDecoration(boxShadow: <BoxShadow>[_glowShadow]),
       ),
@@ -374,15 +377,15 @@ class _HoverMetrics {
           ? Offset.zero
           : Offset(depth * translatedX, depth * translatedY),
       glowOffset: Offset(
-        (size.width - AnimatedHoverState._glowHalfSize) - pointer.dx,
-        (size.height - AnimatedHoverState._glowHalfSize) - pointer.dy,
+        (size.width - _AnimatedHoverState._glowHalfSize) - pointer.dx,
+        (size.height - _AnimatedHoverState._glowHalfSize) - pointer.dy,
       ),
       rotateX: isDefaultPosition
           ? 0.0
-          : AnimatedHoverState._maxTilt * translatedY,
+          : _AnimatedHoverState._maxTilt * translatedY,
       rotateY: isDefaultPosition
           ? 0.0
-          : -AnimatedHoverState._maxTilt * translatedX,
+          : -_AnimatedHoverState._maxTilt * translatedX,
     );
   }
 

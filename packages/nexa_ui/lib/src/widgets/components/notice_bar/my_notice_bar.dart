@@ -9,7 +9,27 @@ import '../../../extensions/widget.dart';
 import '../text/my_text.dart';
 import './my_notice_bar_style.dart';
 
+/// A bar that shows a short notice, optionally scrolling it as a marquee.
+///
+/// The [content] is a single string or a list of strings. With [marquee] set, a
+/// horizontal bar scrolls the first string continuously, and a vertical bar
+/// cycles through all strings. Icons or custom widgets can be placed on either
+/// side.
+///
+/// ```dart
+/// MyNoticeBar(
+///   content: 'Maintenance starts at 22:00.',
+///   theme: MyNoticeBarTheme.warning,
+///   prefixIcon: LucideIcons.triangleAlert,
+///   marquee: true,
+/// )
+/// ```
 class MyNoticeBar extends StatefulWidget {
+  /// Creates a [MyNoticeBar].
+  ///
+  /// Throws an [ArgumentError] if [content] is not a `String` or
+  /// `List<String>`, or if [speed], [interval] or [maxLines] is not greater
+  /// than 0.
   const MyNoticeBar({
     super.key,
     this.content,
@@ -30,8 +50,15 @@ class MyNoticeBar extends StatefulWidget {
     this.maxLines = 1,
   });
 
+  /// The text to show.
+  ///
+  /// Must be a `String` or a `List<String>`; any other type throws. A list is
+  /// only useful with a vertical [direction] and [marquee].
   final Object? content;
 
+  /// The style of the bar.
+  ///
+  /// If null, the style of [theme] is used.
   final MyNoticeBarStyle? style;
 
   /// Left content (custom left content, higher priority than prefixIcon)
@@ -40,31 +67,51 @@ class MyNoticeBar extends StatefulWidget {
   /// Right content (custom right content, higher priority than suffixIcon)
   final Widget? right;
 
+  /// Whether the content scrolls automatically. Defaults to false.
+  ///
+  /// With [Axis.horizontal] the text moves continuously at [speed]. With
+  /// [Axis.vertical] the bar steps through the strings of [content] every
+  /// [interval] milliseconds.
   final bool marquee;
 
+  /// The horizontal scroll speed, and the speed of vertical steps, in logical
+  /// pixels per second.
+  ///
+  /// Must be greater than 0. Defaults to 50.
   final double speed;
 
   /// Step scrolling interval (milliseconds)
   final int interval;
 
+  /// The direction of the marquee. Defaults to [Axis.horizontal].
   final Axis direction;
 
+  /// The themed style to use when [style] is null. Defaults to
+  /// [MyNoticeBarTheme.info].
   final MyNoticeBarTheme theme;
 
+  /// The icon shown before the content, unless [left] is set.
   final IconData? prefixIcon;
 
+  /// The icon shown after the content, unless [right] is set.
   final IconData? suffixIcon;
 
+  /// Called when the bar is tapped.
   final VoidCallback? onTap;
 
+  /// Called when the [prefixIcon] or [left] widget is tapped.
   final VoidCallback? onPrefixTap;
 
+  /// Called when the [suffixIcon] or [right] widget is tapped.
   final VoidCallback? onSuffixTap;
 
   /// Text height (When using prefixIcon or suffixIcon, the icon size value
   /// is equal to this attribute)
   final double height;
 
+  /// The maximum number of text lines when [marquee] is false.
+  ///
+  /// Must be greater than 0. Defaults to 1.
   final int maxLines;
 
   @override

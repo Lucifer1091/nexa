@@ -2,7 +2,16 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../extensions/context/index.dart';
 
+/// A themed tooltip that is shown when [child] is tapped or long pressed.
+///
+/// Wraps the Flutter [Tooltip] with the popover colors of the theme. Provide
+/// either [message] or [richMessage].
+///
+/// ```dart
+/// const MyTooltip(message: 'Delete', child: Icon(Icons.delete))
+/// ```
 class MyTooltip extends StatelessWidget {
+  /// Creates a [MyTooltip] for [child].
   const MyTooltip({
     required this.child,
     super.key,
@@ -23,21 +32,57 @@ class MyTooltip extends StatelessWidget {
     this.cursor,
   });
 
+  /// The widget the tooltip is attached to.
   final Widget child;
+
+  /// The plain text of the tooltip, ignored when [richMessage] is set.
   final String? message;
+
+  /// The styled text of the tooltip, which takes precedence over [message].
   final InlineSpan? richMessage;
+
+  /// The height of the tooltip.
+  ///
+  /// Currently not applied by this widget.
   final double? height;
+
+  /// The padding inside the tooltip, defaults to 12 horizontally and 8
+  /// vertically.
   final EdgeInsetsGeometry? padding;
+
+  /// The space around the tooltip.
   final EdgeInsetsGeometry? margin;
+
+  /// The distance between [child] and the tooltip.
   final double? verticalOffset;
+
+  /// Whether the tooltip is placed below [child] when there is room.
   final bool? preferBelow;
+
+  /// Whether the tooltip message is excluded from the semantics tree.
   final bool? excludeFromSemantics;
+
+  /// The decoration of the tooltip.
+  ///
+  /// Defaults to a bordered box in the popover color.
   final Decoration? decoration;
+
+  /// The text style of the message, defaults to the small body style.
   final TextStyle? textStyle;
+
+  /// The alignment of the message text.
   final TextAlign? textAlign;
+
+  /// How long the pointer must hover before the tooltip appears.
   final Duration? waitDuration;
+
+  /// How long the tooltip stays visible, defaults to 4 seconds.
   final Duration? showDuration;
+
+  /// The size constraints of the tooltip.
   final BoxConstraints? constraints;
+
+  /// The mouse cursor shown over [child].
   final MouseCursor? cursor;
 
   @override

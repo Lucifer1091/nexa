@@ -8,6 +8,12 @@ import 'package:path/path.dart' as p;
 
 import 'x_file_adapter.dart';
 
+/// Helpers for picking images, videos and documents from the device.
+///
+/// On mobile and web the pickers of `image_picker` are used for images and
+/// videos, on desktop the `file_picker` dialog. Methods return `null` when the
+/// user cancels, the platform reports an error or a picked file fails
+/// validation.
 class FileService {
   FileService._();
 
@@ -68,6 +74,12 @@ class FileService {
     'video/mp2t',
   };
 
+  /// Picks a single image from [imageSource].
+  ///
+  /// [maxWidth], [maxHeight] and [quality] are forwarded to the image picker on
+  /// non-desktop platforms and ignored on desktop. Returns `null` if nothing
+  /// was picked, the format is not supported (jpg, jpeg, png, gif) or the file
+  /// is larger than [maxSizeInBytes].
   static Future<MyPickedFile?> pickImage({
     ImageSource imageSource = ImageSource.gallery,
     double? maxWidth,
@@ -173,6 +185,11 @@ class FileService {
     return true;
   }
 
+  /// Picks a single file whose extension is in [allowedExtensions].
+  ///
+  /// [allowedExtensions] defaults to the supported image and document
+  /// extensions. Returns `null` if nothing was picked, the extension is not
+  /// allowed or the file is larger than [maxSizeInBytes].
   static Future<MyPickedFile?> pickFile({
     List<String>? allowedExtensions,
     int? maxSizeInBytes,
@@ -202,6 +219,11 @@ class FileService {
     return ext != null && extensions0.contains(ext);
   }
 
+  /// Picks several images.
+  ///
+  /// [maxWidth], [maxHeight] and [quality] apply to non-desktop platforms only.
+  /// At most [maxLimit] images are returned when it is set. Returns `null` on a
+  /// platform error.
   static Future<List<MyPickedFile>?> pickMultipleImages({
     double? maxWidth,
     double? maxHeight,
@@ -228,6 +250,11 @@ class FileService {
     return null;
   }
 
+  /// Picks a single video from [source].
+  ///
+  /// [maxDuration] is applied by the image picker on non-desktop platforms.
+  /// Returns `null` if nothing was picked, the format is not a supported video
+  /// format or the file is larger than [maxSizeInBytes].
   static Future<MyPickedFile?> pickVideo({
     int? maxSizeInBytes,
     Duration? maxDuration,
@@ -288,6 +315,12 @@ class FileService {
     return file;
   }
 
+  /// Picks several videos.
+  ///
+  /// At most [maxLimit] videos are returned when it is set, and [maxDuration]
+  /// is applied on non-desktop platforms. On desktop, videos larger than
+  /// [maxSizeInBytes] are dropped and `null` is returned if any remaining file
+  /// is not a supported video format.
   static Future<List<MyPickedFile>?> pickMultipleVideos({
     Duration? maxDuration,
     int? maxSizeInBytes,
@@ -316,6 +349,11 @@ class FileService {
     return null;
   }
 
+  /// Picks several files whose extensions are in [allowedExtensions].
+  ///
+  /// [allowedExtensions] defaults to all supported image, document, video and
+  /// audio extensions. Returns `null` if any picked file has a disallowed
+  /// extension. Files larger than [maxSizeInBytes] are dropped from the result.
   static Future<List<MyPickedFile>?> pickFiles({
     List<String>? allowedExtensions,
     int? maxSizeInBytes,
@@ -351,6 +389,13 @@ class FileService {
     return result;
   }
 
+  /// Lets the user pick an image or file, asking for the source first on
+  /// mobile.
+  ///
+  /// On desktop it opens [pickFile] when [isFilePicker] is `true` (with
+  /// [allowedExtensions]) and [pickImage] otherwise. On other platforms it
+  /// shows a dialog offering camera and gallery. Returns `null` if the user
+  /// cancels.
   static Future<MyPickedFile?> showFilePickerPopup(
     BuildContext context, {
     bool isFilePicker = false,

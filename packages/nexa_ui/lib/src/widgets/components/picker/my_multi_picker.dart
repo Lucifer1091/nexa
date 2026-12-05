@@ -11,9 +11,16 @@ import '../text/my_text.dart';
 import './my_picker_item.dart';
 import './no_wave_behavior.dart';
 
+/// Called with the picker's selection, one entry per column.
 typedef MultiPickerCallback = void Function(List selected);
 
+/// A bottom-sheet style picker with one scrolling column for each list in
+/// [data].
+///
+/// Usually shown with [MyPicker.showMultiPicker]. The confirm button calls
+/// [onConfirm] with the selected index of each column.
 class MyMultiPicker extends StatelessWidget {
+  /// Creates a [MyMultiPicker].
   const MyMultiPicker({
     required this.title,
     required this.onConfirm,
@@ -39,26 +46,80 @@ class MyMultiPicker extends StatelessWidget {
     super.key,
   });
 
+  /// The title shown between the buttons, or null for none.
   final String? title;
+
+  /// Called with the selected index of each column when confirm is pressed.
+  ///
+  /// The picker does not close itself.
   final MultiPickerCallback? onConfirm;
+
+  /// Called with the selected index of each column when cancel is pressed.
+  ///
+  /// If null, the picker pops the current route instead.
   final MultiPickerCallback? onCancel;
+
+  /// The options of each column.
   final List<List<String>> data;
+
+  /// The height of the wheel area in logical pixels.
   final double pickerHeight;
+
+  /// The number of rows visible in a column at once.
   final int pickerItemCount;
+
+  /// A widget drawn behind the selected row.
+  ///
+  /// If null, a rounded highlight bar is used.
   final Widget? customSelectWidget;
+
+  /// The text of the confirm button. Defaults to 'Confirm'.
   final String? rightText;
+
+  /// The text of the cancel button. Defaults to 'Cancel'.
   final String? leftText;
+
+  /// The text style of the [title], or null for the theme's medium title style.
   final TextStyle? centerTextStyle;
+
+  /// The height of the header with the buttons.
+  ///
+  /// Defaults to 56.
   final double? titleHeight;
+
+  /// The padding above the header buttons. Defaults to 0.
   final double? topPadding;
+
+  /// The padding to the left of the header buttons. Defaults to 12.
   final double? leftPadding;
+
+  /// The padding to the right of the header buttons. Defaults to 12.
   final double? rightPadding;
+
+  /// The color of the line below the header, or null for the theme's border
+  /// color.
   final Color? titleDividerColor;
+
+  /// The background color of the picker, or null for the theme's popover color.
   final Color? backgroundColor;
+
+  /// The radius of the top corners. Defaults to 12.
   final double? topRadius;
+
+  /// Computes the text style of rows from their distance to the selected row.
   final ItemDistanceCalculator? itemDistanceCalculator;
+
+  /// The padding around the picker.
+  ///
+  /// If null, only the bottom safe-area inset is applied.
   final EdgeInsets? padding;
+
+  /// The initially selected row of each column.
+  ///
+  /// Defaults to the first row of every column.
   final List<int>? initialIndexes;
+
+  /// Builds a custom row; see [MyPickerItemBuilder].
   final MyPickerItemBuilder? itemBuilder;
   static const _pickerTitleHeight = 56.0;
 
@@ -270,7 +331,12 @@ class MyMultiPicker extends StatelessWidget {
   }
 }
 
+/// A picker whose columns depend on the selection of the previous columns.
+///
+/// Usually shown with [MyPicker.showMultiLinkedPicker]. Changing a column
+/// resets the columns to its right to their first option.
 class MyMultiLinkedPicker extends StatefulWidget {
+  /// Creates a [MyMultiLinkedPicker].
   const MyMultiLinkedPicker({
     required this.onConfirm,
     required this.selectedData,
@@ -297,27 +363,87 @@ class MyMultiLinkedPicker extends StatefulWidget {
     super.key,
   });
 
+  /// The title shown between the buttons, or null for none.
   final String? title;
+
+  /// Called with the selected value of each column when confirm is pressed.
+  ///
+  /// The picker does not close itself.
   final MultiPickerCallback? onConfirm;
+
+  /// Called with the selected value of each column when cancel is pressed.
+  ///
+  /// If null, the picker pops the current route instead.
   final MultiPickerCallback? onCancel;
+
+  /// The initially selected value of each column.
+  ///
+  /// Missing or unknown values fall back to the first option.
   final List selectedData;
+
+  /// The options as a tree.
+  ///
+  /// The keys are the options of the first column; each value is a map (whose
+  /// keys are the next column's options) or a list of options for the last
+  /// column.
   final Map data;
+
+  /// The number of columns.
   final int columnNum;
+
+  /// The height of the wheel area in logical pixels. Defaults to 200.
   final double pickerHeight;
+
+  /// The number of rows visible in a column at once. Defaults to 5.
   final int pickerItemCount;
+
+  /// A widget drawn behind the selected row.
+  ///
+  /// If null, a rounded highlight bar is used.
   final Widget? customSelectWidget;
+
+  /// The text of the confirm button. Defaults to 'Confirm'.
   final String? rightText;
+
+  /// The text of the cancel button. Defaults to 'Cancel'.
   final String? leftText;
+
+  /// The text style of the [title], or null for the theme's medium title style.
   final TextStyle? centerTextStyle;
+
+  /// The padding around the picker.
+  ///
+  /// If null, only the bottom safe-area inset is applied.
   final EdgeInsets? padding;
+
+  /// The height of the header with the buttons.
+  ///
+  /// Defaults to 56.
   final double? titleHeight;
+
+  /// The padding above the header buttons. Defaults to 0.
   final double? topPadding;
+
+  /// The padding to the left of the header buttons. Defaults to 12.
   final double? leftPadding;
+
+  /// The padding to the right of the header buttons. Defaults to 12.
   final double? rightPadding;
+
+  /// The color of the line below the header, or null for the theme's border
+  /// color.
   final Color? titleDividerColor;
+
+  /// The background color of the picker, or null for the theme's popover color.
   final Color? backgroundColor;
+
+  /// The radius of the top corners. Defaults to 12.
   final double? topRadius;
+
+  /// Computes the text style of rows from their distance to the selected row.
   final ItemDistanceCalculator? itemDistanceCalculator;
+
+  /// Builds a custom row; see [MyPickerItemBuilder].
   final MyPickerItemBuilder? itemBuilder;
 
   @override
@@ -545,7 +671,11 @@ class _MyMultiLinkedPickerState extends State<MyMultiLinkedPicker> {
   double _getTitleHeight() => widget.titleHeight ?? _pickerTitleHeight;
 }
 
+/// The state behind a [MyMultiLinkedPicker]: the selected values and the
+/// options of each column.
 class MultiLinkedPickerModel {
+  /// Creates the model for [columnNum] columns, selecting [initialData] where
+  /// it matches the options.
   MultiLinkedPickerModel({
     required this.data,
     required this.columnNum,
@@ -564,12 +694,26 @@ class MultiLinkedPickerModel {
     _init(initialData);
   }
 
+  /// The placeholder option of a column that has no options because an earlier
+  /// column is not selected.
   static const placeData = '';
+
+  /// The option tree, see [MyMultiLinkedPicker.data].
   late Map data;
+
+  /// The selected row index of each column.
   late List<int> selectedIndexes;
+
+  /// The number of columns.
   late int columnNum;
+
+  /// The selected value of each column.
   late List selectedData;
+
+  /// The scroll controller of each column.
   late List<FixedExtentScrollController> controllers = [];
+
+  /// The options currently shown in each column.
   late List<List> presentData = [];
 
   /// Disposes the scroll controllers of every column.
@@ -620,6 +764,11 @@ class MultiLinkedPickerModel {
     }
   }
 
+  /// Returns what lies below the current selection of the columns before
+  /// [position].
+  ///
+  /// The result is a map or list for column [position], or a list holding
+  /// [placeData] if an earlier column has no options.
   dynamic findNextData(int position) {
     dynamic nextData;
     for (var i = 0; i < position; i++) {
@@ -667,6 +816,8 @@ class MultiLinkedPickerModel {
     }
   }
 
+  /// Returns the options of column [position] given the selection of the
+  /// earlier columns.
   List findColumnData(int position) {
     dynamic nextData;
     for (var i = 0; i < position; i++) {

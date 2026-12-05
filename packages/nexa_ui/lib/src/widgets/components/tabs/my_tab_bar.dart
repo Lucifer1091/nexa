@@ -15,7 +15,20 @@ import './my_tab_indicator.dart';
 
 part 'my_horizontal_tab_bar.dart';
 
+/// A themed tab bar with a bottom divider and a [MyTabIndicator].
+///
+/// Pair it with a [MyTabView] that uses the same [controller].
+///
+/// ```dart
+/// MyTabBar(
+///   controller: tabController,
+///   tabs: const [MyTab(text: 'One'), MyTab(text: 'Two')],
+/// )
+/// ```
 class MyTabBar extends StatefulWidget {
+  /// Creates a [MyTabBar] that shows [tabs].
+  ///
+  /// Only one of [backgroundColor] and [decoration] may be given.
   const MyTabBar({
     required this.tabs,
     super.key,
@@ -43,42 +56,85 @@ class MyTabBar extends StatefulWidget {
          'To provide both, use "decoration: BoxDecoration(color: color)".',
        );
 
+  /// The tabs to show.
   final List<MyTab> tabs;
 
+  /// The controller that coordinates the selected tab with a [MyTabView].
+  ///
+  /// When null, the nearest [DefaultTabController] is used.
   final TabController? controller;
 
+  /// The decoration of the bar.
+  ///
+  /// Replaces the background color and the bottom divider.
   final Decoration? decoration;
 
+  /// The background color of the bar.
   final Color? backgroundColor;
 
+  /// The color of the label and icon of the selected tab.
   final Color? labelColor;
 
+  /// The color of the label and icon of the unselected tabs.
   final Color? unselectedLabelColor;
 
+  /// Whether the tabs scroll horizontally instead of sharing the bar width.
+  ///
+  /// Defaults to false.
   final bool isScrollable;
 
+  /// The text style of the selected tab label.
+  ///
+  /// Defaults to a semi-bold style in the theme foreground color.
   final TextStyle? labelStyle;
 
+  /// The text style of unselected tab labels.
+  ///
+  /// Defaults to a regular style in the theme muted foreground color.
   final TextStyle? unselectedLabelStyle;
 
+  /// The width of the bar.
+  ///
+  /// Defaults to the width of the screen.
   final double? width;
 
+  /// The height of the bar.
+  ///
+  /// Defaults to 48.
   final double? height;
 
+  /// The padding around the indicator.
+  ///
+  /// Defaults to none.
   final EdgeInsets? indicatorPadding;
 
+  /// The indicator of the selected tab.
+  ///
+  /// Defaults to a [MyTabIndicator] built from the theme.
   final MyTabIndicator? indicator;
 
+  /// The scroll physics when [isScrollable] is true.
   final ScrollPhysics? physics;
 
+  /// Called with the index of the tab that was tapped.
   final void Function(int)? onTap;
 
+  /// The padding around each tab label.
+  ///
+  /// Defaults to 8 pixels on all sides.
   final EdgeInsetsGeometry? labelPadding;
 
+  /// The color of the bottom divider.
+  ///
+  /// Defaults to the theme border color.
   final Color? dividerColor;
 
+  /// The thickness of the bottom divider.
+  ///
+  /// No divider is drawn when it is zero or less. Defaults to 0.5.
   final double dividerHeight;
 
+  /// How the tabs are aligned in the bar.
   final TabAlignment? tabAlignment;
 
   @override

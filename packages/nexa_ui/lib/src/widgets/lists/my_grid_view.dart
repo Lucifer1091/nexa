@@ -1,6 +1,7 @@
 import 'package:flutter/gestures.dart';
 import 'package:material_ui/material_ui.dart';
 
+/// Builds the widget for the item at [index].
 typedef MyGridViewBuilder<T> = Widget Function(int index, T item);
 
 /// A type-safe grid view with optional header, footer, and pagination slots.
@@ -12,6 +13,10 @@ typedef MyGridViewBuilder<T> = Widget Function(int index, T item);
 /// rendered as full-width slivers before or after the grid content rather than
 /// being forced into grid cells.
 class MyGridView<T> extends StatelessWidget {
+  /// Creates a [MyGridView] showing [items] built with [itemBuilder] in the
+  /// layout given by [gridDelegate].
+  ///
+  /// The remaining parameters mirror [GridView.builder].
   const MyGridView({
     required this._items,
     required this._itemBuilder,

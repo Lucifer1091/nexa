@@ -11,18 +11,29 @@ import '../widgets/components/dialog/my_dialog_widget.dart';
 import '../widgets/components/divider/my_divider.dart';
 import '../widgets/packages/gap/src/widgets/gap.dart';
 
+/// The selection made in a [MyThemePicker]: a theme mode, a base color and an
+/// optional accent color.
 @immutable
 class MyThemePickerValue {
+  /// Creates a picker value.
   const MyThemePickerValue({
     required this.mode,
     required this.baseColor,
     this.accentColor,
   });
 
+  /// Whether to follow the system, or use the light or dark theme.
   final ThemeMode mode;
+
+  /// The neutral palette used as the base of the color scheme.
   final MyBaseColor baseColor;
+
+  /// The accent palette that tints primary and chart colors, or `null` to use
+  /// the one of [baseColor].
   final MyAccentColor? accentColor;
 
+  /// The accent color in use: [accentColor], or the accent with the same name
+  /// as [baseColor] when it is `null`.
   MyAccentColor get effectiveAccentColor {
     return accentColor ??
         MyAccentColor.values.firstWhere(
@@ -30,6 +41,7 @@ class MyThemePickerValue {
         );
   }
 
+  /// Returns the [MyColorScheme] that results from this value for [brightness].
   MyColorScheme colorScheme({Brightness brightness = Brightness.light}) {
     return MyColorScheme.fromParts(
       base: baseColor,
@@ -38,6 +50,9 @@ class MyThemePickerValue {
     );
   }
 
+  /// Returns a copy with the given fields replaced.
+  ///
+  /// The [accentColor] is reset to `null` when [clearAccentColor] is `true`.
   MyThemePickerValue copyWith({
     ThemeMode? mode,
     MyBaseColor? baseColor,
@@ -71,7 +86,13 @@ class MyThemePickerValue {
   }
 }
 
+/// A panel for choosing the theme mode, base color and accent color.
+///
+/// It is controlled: it shows the current selection and reports changes through
+/// the callbacks. Use [MyThemePicker.showDialog] to show it in a dialog with
+/// Cancel and Apply buttons.
 class MyThemePicker extends StatelessWidget {
+  /// Creates a theme picker showing the given selection.
   const MyThemePicker({
     required this.selectedMode,
     required this.selectedBaseColor,
@@ -84,15 +105,36 @@ class MyThemePicker extends StatelessWidget {
     this.padding = const EdgeInsets.all(24),
   });
 
+  /// The currently selected theme mode.
   final ThemeMode selectedMode;
+
+  /// The currently selected base color.
   final MyBaseColor selectedBaseColor;
+
+  /// The currently selected accent color, or `null` for none.
   final MyAccentColor? selectedAccentColor;
+
+  /// Called when the user selects a theme mode.
   final ValueChanged<ThemeMode> onModeChanged;
+
+  /// Called when the user selects a base color.
   final ValueChanged<MyBaseColor> onBaseColorChanged;
+
+  /// Called when the user selects an accent color, or `null` when the accent is
+  /// cleared.
   final ValueChanged<MyAccentColor?> onAccentColorChanged;
+
+  /// Called when the user closes the picker, if it shows a close action.
   final VoidCallback? onClose;
+
+  /// Padding around the content of the picker.
   final EdgeInsetsGeometry padding;
 
+  /// Shows the picker in a dialog initialised with [value].
+  ///
+  /// Returns the new value when the user presses Apply, or `null` if the dialog
+  /// is cancelled or dismissed. The dialog can be dismissed by tapping outside
+  /// when [barrierDismissible] is `true`.
   static Future<MyThemePickerValue?> showDialog({
     required BuildContext context,
     required MyThemePickerValue value,
@@ -110,6 +152,7 @@ class MyThemePicker extends StatelessWidget {
     );
   }
 
+  /// The accent colors that are not also base colors, as an unmodifiable list.
   static List<MyAccentColor> get explicitAccentColors {
     final baseNames = MyColorScheme.baseColors.map((base) => base.name).toSet();
 
@@ -249,9 +292,12 @@ class MyThemePicker extends StatelessWidget {
   }
 }
 
+/// The dialog content shown by [MyThemePicker.showDialog].
 class MyThemePickerDialog extends StatefulWidget {
+  /// Creates the dialog showing a picker initialised with [value].
   const MyThemePickerDialog({required this.value, super.key});
 
+  /// The selection the dialog starts with.
   final MyThemePickerValue value;
 
   @override

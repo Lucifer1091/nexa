@@ -1,54 +1,10 @@
-import 'package:flutter/rendering.dart';
+// Internal: not exported from package:nexa_ui.
+// ignore_for_file: public_member_api_docs
+
 import 'package:flutter/widgets.dart';
 
 import '../reorderable_grid_view.dart';
 import 'reorderable_grid_mixin.dart';
-import 'reorderable_item.dart';
-
-class GridChildPosDelegate extends ReorderableChildPosDelegate {
-  const GridChildPosDelegate({
-    required this.crossAxisCount,
-    this.mainAxisSpacing = 0.0,
-    this.crossAxisSpacing = 0.0,
-    this.childAspectRatio = 1.0,
-  });
-  final int crossAxisCount;
-  final double crossAxisSpacing;
-  final double mainAxisSpacing;
-  final double childAspectRatio;
-
-  @override
-  Offset getPos(
-    int index,
-    Map<int, ReorderableItemViewState> items,
-    BuildContext context,
-  ) {
-    double width;
-    final RenderObject? renderObject = context.findRenderObject();
-
-    if (renderObject == null) {
-      return Offset.zero;
-    }
-
-    if (renderObject is RenderSliver) {
-      width = renderObject.constraints.crossAxisExtent;
-    } else {
-      width = (renderObject as RenderBox).size.width;
-    }
-
-    final double itemWidth =
-        (width - (crossAxisCount - 1) * crossAxisSpacing) / crossAxisCount;
-
-    final int row = index ~/ crossAxisCount;
-    final int col = index % crossAxisCount;
-
-    final double x = (col - 1) * (itemWidth + crossAxisSpacing);
-    final double y =
-        (row - 1) * (itemWidth / childAspectRatio + mainAxisSpacing);
-
-    return Offset(x, y);
-  }
-}
 
 class ReorderableWrapperWidget extends StatefulWidget
     with ReorderableGridWidgetMixin {
@@ -112,15 +68,15 @@ class ReorderableWrapperWidget extends StatefulWidget
   final OnDropIndexChange? onDropIndexChange;
 
   @override
-  ReorderableWrapperWidgetState createState() {
-    return ReorderableWrapperWidgetState();
+  State<ReorderableWrapperWidget> createState() {
+    return _ReorderableWrapperWidgetState();
   }
 }
 
 /// Yes we can't get grid delegate here, because we don't know child.
-class ReorderableWrapperWidgetState extends State<ReorderableWrapperWidget>
+class _ReorderableWrapperWidgetState extends State<ReorderableWrapperWidget>
     with
         TickerProviderStateMixin<ReorderableWrapperWidget>,
         ReorderableGridStateMixin {
-  ReorderableWrapperWidgetState();
+  _ReorderableWrapperWidgetState();
 }

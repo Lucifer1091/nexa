@@ -4,7 +4,12 @@ import 'package:material_ui/material_ui.dart';
 
 import '../flutter_swiper.dart';
 
+/// Navigation arrows for a swiper that move to the previous or next slide.
+///
+/// When the swiper does not loop, the arrow that cannot be used is drawn in
+/// [disableColor].
 class MySwiperControl extends SwiperPlugin {
+  /// Creates a [MySwiperControl].
   const MySwiperControl({
     this.iconPrevious = Icons.arrow_back_ios,
     this.iconNext = Icons.arrow_forward_ios,
@@ -15,26 +20,36 @@ class MySwiperControl extends SwiperPlugin {
     this.padding = const EdgeInsets.all(5),
   });
 
-  /// IconData for previous
+  /// The icon of the previous button.
   final IconData iconPrevious;
 
-  /// IconData fopr next
+  /// The icon of the next button.
   final IconData iconNext;
 
-  /// Icon size
+  /// The size of the arrow icons in logical pixels.
   final double size;
 
-  /// Icon normal color, The theme's [ThemeData.primaryColor] by default.
+  /// The color of the arrows.
+  ///
+  /// Defaults to [ThemeData.primaryColor].
   final Color? color;
 
-  /// If set loop=false on Swiper, this color will be used when swiper goto the last slide.
-  /// The theme's [ThemeData.disabledColor] by default.
+  /// The color of an arrow that cannot be used because the swiper is at its
+  /// first or last slide and does not loop.
+  ///
+  /// Defaults to [ThemeData.disabledColor].
   final Color? disableColor;
 
+  /// The padding around each arrow icon.
   final EdgeInsetsGeometry padding;
 
+  /// The key given to the row or column that lays out the arrows.
   final Key? key;
 
+  /// Builds one tappable arrow button.
+  ///
+  /// Tapping calls [IndexController.previous] when [previous] is true and
+  /// [IndexController.next] otherwise. [quarterTurns] rotates the icon.
   Widget buildButton(
     SwiperPluginConfig config,
     Color color,

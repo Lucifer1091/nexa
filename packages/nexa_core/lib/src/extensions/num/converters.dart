@@ -736,10 +736,19 @@ extension HumanReadableWords on num? {
 
 /// File-size unit for [NumConverters.fileSize].
 enum SizeUnit {
+  /// Bytes, exponent 0.
   BYTES(0),
+
+  /// Kilobytes (1024 bytes), exponent 1.
   KB(1),
+
+  /// Megabytes, exponent 2.
   MB(2),
+
+  /// Gigabytes, exponent 3.
   GB(3),
+
+  /// Terabytes, exponent 4.
   TB(4);
 
   const SizeUnit(this.id);

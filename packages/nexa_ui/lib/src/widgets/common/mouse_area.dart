@@ -4,6 +4,9 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
+/// A registry that tracks [MyMouseAreaRenderBox]es so they can be treated as
+/// one
+/// hover region.
 abstract class MouseAreaRegistry {
   /// Register the given [MyMouseAreaRenderBox] with the registry.
   void registerMouseArea(MyMouseAreaRenderBox region);
@@ -39,6 +42,10 @@ MouseRegionRegistry.of() was called with a context that does not contain a Mouse
   }
 }
 
+/// The render box that dispatches enter and exit events to the registered
+/// [MyMouseAreaRenderBox]es below it.
+///
+/// Regions in the same group are treated as a single region.
 class MouseAreaSurfaceRenderBox extends RenderProxyBoxWithHitTestBehavior
     implements MouseAreaRegistry {
   final Expando<BoxHitTestResult> _cachedResults = Expando<BoxHitTestResult>();
@@ -197,6 +204,11 @@ class MouseAreaSurfaceRenderBox extends RenderProxyBoxWithHitTestBehavior
   }
 }
 
+/// A region that reports pointer enter and exit events, optionally grouped
+/// with other regions.
+///
+/// It must be below a surface that implements [MouseAreaRegistry] to be
+/// notified.
 class MyMouseArea extends SingleChildRenderObjectWidget {
   /// Creates a const [MyMouseArea].
   ///
@@ -228,7 +240,7 @@ class MyMouseArea extends SingleChildRenderObjectWidget {
   /// {@template MyMouseArea.groupId}
   /// An optional group ID that groups [MyMouseArea]s together so that they
   /// operate as one region. If any member of a group is hit by a particular
-  /// hover, then all members will have their [onEnter] or [onExit] called.
+  /// hover, then all members will have their `onEnter` or `onExit` called.
   ///
   /// If the group id is null, then only this region is hit tested.
   /// {@endtemplate}
@@ -318,6 +330,7 @@ class MyMouseArea extends SingleChildRenderObjectWidget {
   }
 }
 
+/// The render box of a [MyMouseArea].
 class MyMouseAreaRenderBox extends RenderProxyBoxWithHitTestBehavior {
   /// Creates a [MyMouseAreaRenderBox].
   MyMouseAreaRenderBox({
@@ -344,9 +357,14 @@ class MyMouseAreaRenderBox extends RenderProxyBoxWithHitTestBehavior {
   bool _validForMouseTracker;
 
   MouseCursor _cursor;
+
+  /// Called when a pointer enters the region or any region of its group.
   PointerEnterEventListener? onEnter;
+
+  /// Called when a pointer leaves the region and all regions of its group.
   PointerExitEventListener? onExit;
 
+  /// The mouse cursor shown over the region.
   MouseCursor get cursor => _cursor;
   set cursor(MouseCursor value) {
     if (_cursor != value) {
@@ -407,6 +425,7 @@ class MyMouseAreaRenderBox extends RenderProxyBoxWithHitTestBehavior {
     }
   }
 
+  /// Whether this region is valid for the mouse tracker.
   bool get validForMouseTracker => _validForMouseTracker;
 
   @override

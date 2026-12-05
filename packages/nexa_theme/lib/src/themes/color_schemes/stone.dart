@@ -3,8 +3,11 @@ import 'package:material_ui/material_ui.dart';
 import '../my_color_scheme.dart';
 import 'status_colors.dart';
 
+/// Color scheme with a stone accent as primary color, available in a light and
+/// a dark variant.
 @immutable
 class MyStoneColorScheme extends MyColorScheme {
+  /// Creates a stone color scheme from explicit colors.
   const MyStoneColorScheme({
     required super.brightness,
     required super.background,
@@ -38,6 +41,9 @@ class MyStoneColorScheme extends MyColorScheme {
     required super.chart5,
   });
 
+  /// Creates the light variant of the stone color scheme.
+  ///
+  /// Every color can be overridden.
   const MyStoneColorScheme.light({
     super.brightness = Brightness.light,
     super.background = const Color(0xffffffff),
@@ -71,6 +77,9 @@ class MyStoneColorScheme extends MyColorScheme {
     super.chart5 = const Color(0xff292524),
   });
 
+  /// Creates the dark variant of the stone color scheme.
+  ///
+  /// Every color can be overridden.
   const MyStoneColorScheme.dark({
     super.brightness = Brightness.dark,
     super.background = const Color(0xff0c0a09),

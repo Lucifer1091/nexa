@@ -5,13 +5,58 @@ import 'package:nexa_core/nexa_core.dart';
 
 import 'package:nexa_theme/nexa_theme.dart';
 
-enum MyTabIndicatorPosition { center, top, bottom }
+/// The vertical position of a [MyTabIndicator] within a tab.
+enum MyTabIndicatorPosition {
+  /// The indicator is vertically centered.
+  center,
 
-enum MyTabIndicatorSize { tiny, normal, full }
+  /// The indicator sits at the top edge.
+  top,
 
-enum MyTabIndicatorType { none, dot, line, material, capsule }
+  /// The indicator sits at the bottom edge.
+  bottom,
+}
 
+/// The width of a [MyTabIndicator] relative to its tab.
+enum MyTabIndicatorSize {
+  /// A short indicator, 20 pixels wide unless [MyTabIndicator.width] is set.
+  tiny,
+
+  /// An indicator slightly narrower than the tab (by 16 pixels) unless
+  /// [MyTabIndicator.width] is set.
+  normal,
+
+  /// An indicator as wide as the tab, minus its padding.
+  full,
+}
+
+/// The shape of a [MyTabIndicator].
+enum MyTabIndicatorType {
+  /// No indicator is drawn.
+  none,
+
+  /// A dot.
+  dot,
+
+  /// A rounded line.
+  line,
+
+  /// A material style bar with rounded corners on the side away from the edge.
+  material,
+
+  /// A capsule that fills the tab.
+  capsule,
+}
+
+/// A [Decoration] that paints the indicator under the selected tab of a
+/// [MyTabBar].
+///
+/// Use [type], [size] and [position] to choose the look, for example
+/// `MyTabIndicator(context, type: MyTabIndicatorType.capsule)`.
 class MyTabIndicator extends Decoration {
+  /// Creates a [MyTabIndicator] that reads theme colors from [context].
+  ///
+  /// The indicator color defaults to the theme primary color.
   const MyTabIndicator(
     this.context, {
     this.height,
@@ -28,22 +73,65 @@ class MyTabIndicator extends Decoration {
     this.position = MyTabIndicatorPosition.bottom,
   });
 
+  /// The context used to look up the theme colors.
   final BuildContext context;
+
+  /// The height of the indicator in logical pixels.
+  ///
+  /// The default depends on [type]: 3 for lines, 36 for capsules and 4 for
+  /// material indicators.
   final double? height;
+
+  /// The width of the indicator in logical pixels.
+  ///
+  /// When null it is derived from [size].
   final double? width;
+
+  /// The shape of the indicator.
+  ///
+  /// Defaults to [MyTabIndicatorType.line].
   final MyTabIndicatorType type;
+
+  /// How wide the indicator is relative to its tab.
+  ///
+  /// Defaults to [MyTabIndicatorSize.tiny].
   final MyTabIndicatorSize size;
+
+  /// The color of the indicator.
+  ///
+  /// Defaults to the theme primary color.
   final Color? color;
+
+  /// Colors of a horizontal gradient that replaces [color] when not empty.
   final List<Color>? gradient;
+
+  /// The corner radius of the indicator, or the radius of a dot indicator.
+  ///
+  /// The default depends on [type].
   final double? radius;
+
+  /// The stroke width used when [style] is [PaintingStyle.stroke].
+  ///
+  /// Defaults to 2.
   final double strokeWidth;
+
+  /// Whether the indicator is filled or stroked.
+  ///
+  /// Defaults to [PaintingStyle.fill].
   final PaintingStyle style;
+
+  /// Insets applied to the tab bounds before a dot indicator is positioned.
   final EdgeInsetsGeometry insets;
+
+  /// The vertical position of the indicator within the tab.
+  ///
+  /// Defaults to [MyTabIndicatorPosition.bottom].
   final MyTabIndicatorPosition position;
 
   @override
   final EdgeInsetsGeometry padding;
 
+  /// Returns a copy of this indicator with the given fields replaced.
   MyTabIndicator copyWith({
     BuildContext? context,
     double? height,

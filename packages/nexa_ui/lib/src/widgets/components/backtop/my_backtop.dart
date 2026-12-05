@@ -7,9 +7,21 @@ import 'package:nexa_theme/nexa_theme.dart';
 import '../../../extensions/widget.dart';
 import '../text/my_text.dart';
 
-enum MyBackTopStyle { circle, halfCircle }
+/// The visual style of a [MyBackTop].
+enum MyBackTopStyle {
+  /// A circular button.
+  circle,
 
+  /// A button rounded on its leading side, meant to sit at a screen edge.
+  halfCircle,
+}
+
+/// A button that scrolls a scrollable back to its top.
+///
+/// Pair it with the [controller] of the scrollable, and usually show it only
+/// once the user has scrolled down.
 class MyBackTop extends StatelessWidget {
+  /// Creates a back-to-top button.
   const MyBackTop({
     super.key,
     this.controller,
@@ -21,12 +33,29 @@ class MyBackTop extends StatelessWidget {
     this.foreground,
   });
 
+  /// The controller of the scrollable to animate to offset 0 on tap.
+  ///
+  /// Nothing is scrolled when null or not attached to a scrollable.
   final ScrollController? controller;
+
+  /// The visual style of the button.
   final MyBackTopStyle style;
+
+  /// Whether a text label is shown below (circle) or beside (half circle) the
+  /// icon.
   final bool showText;
+
+  /// Called when the button is tapped, after scrolling has started.
   final VoidCallback? onTap;
+
+  /// The duration of the scroll animation; defaults to [Durations.medium2].
   final Duration? duration;
+
+  /// The background color; defaults to the theme's secondary color.
   final Color? color;
+
+  /// The color of the icon and label; defaults to the theme's secondary
+  /// foreground color.
   final Color? foreground;
 
   @override

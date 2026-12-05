@@ -4,7 +4,7 @@ import 'dart:io';
 import 'package:analyzer/dart/analysis/utilities.dart';
 import 'package:analyzer/dart/ast/ast.dart';
 
-const _skillPath = '.agents/skills/common-tools-flutter';
+const _skillPath = '.agents/skills/nexa-flutter';
 
 const _referenceTitles = <String, String>{
   'themes-and-styling.md': 'Themes and styling',
@@ -610,7 +610,7 @@ class CatalogGenerator {
       ..writeln()
       ..writeln('```shell')
       ..writeln(
-        'dart run .agents/skills/common-tools-flutter/scripts/query_catalog.dart MyButton',
+        'dart run .agents/skills/nexa-flutter/scripts/query_catalog.dart MyButton',
       )
       ..writeln('```')
       ..writeln()
@@ -645,7 +645,7 @@ class CatalogGenerator {
 
   String _buildLlmsIndex(Map<String, String> references) {
     final buffer = StringBuffer()
-      ..writeln('# common_tools')
+      ..writeln('# nexa')
       ..writeln()
       ..writeln(
         '> Catalogue of the nexa Flutter packages, generated exclusively from `packages/*/lib/**/*.dart`.',
@@ -679,7 +679,7 @@ class CatalogGenerator {
       'internal-file-index.md',
     ];
     final buffer = StringBuffer()
-      ..writeln('# common_tools full LLM reference')
+      ..writeln('# nexa full LLM reference')
       ..writeln()
       ..writeln('Generated exclusively from `packages/*/lib/**/*.dart`.')
       ..writeln()

@@ -2,15 +2,21 @@ import 'package:flutter/widgets.dart';
 
 import '../flutter_swiper.dart';
 
-/// plugin to display swiper components
+/// Builds an additional widget, such as pagination or controls, that is shown
+/// over or beside the swiper.
 ///
+/// Implemented by pagination and control builders.
 abstract class SwiperPlugin {
+  /// Creates a [SwiperPlugin].
   const SwiperPlugin();
 
+  /// Builds the plugin widget for the swiper state described by [config].
   Widget build(BuildContext context, SwiperPluginConfig config);
 }
 
+/// Describes the swiper state that is passed to a [SwiperPlugin].
 class SwiperPluginConfig {
+  /// Creates a [SwiperPluginConfig].
   const SwiperPluginConfig({
     required this.scrollDirection,
     required this.controller,
@@ -23,25 +29,30 @@ class SwiperPluginConfig {
     this.loop = false,
   });
 
+  /// The index of the active slide.
   final int activeIndex;
+
+  /// The number of slides.
   final int itemCount;
+
+  /// The layout of the page indicator, used by the dot pagination.
   final PageIndicatorLayout? indicatorLayout;
+
+  /// The axis along which the swiper scrolls.
   final Axis scrollDirection;
+
+  /// Whether the swiper loops.
   final bool loop;
+
+  /// Whether the plugin is placed outside of the swiper instead of over it.
   final bool outer;
+
+  /// The controller of the underlying page view, if any.
   final PageController? pageController;
+
+  /// The controller of the swiper.
   final MySwiperController controller;
+
+  /// The layout of the swiper.
   final SwiperLayout? layout;
-}
-
-class SwiperPluginView extends StatelessWidget {
-  const SwiperPluginView(this.plugin, this.config, {super.key});
-
-  final SwiperPlugin plugin;
-  final SwiperPluginConfig config;
-
-  @override
-  Widget build(BuildContext context) {
-    return plugin.build(context, config);
-  }
 }

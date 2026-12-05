@@ -4,7 +4,13 @@ import 'package:flutter/widgets.dart';
 
 import '../../extensions/misc/async.dart';
 
+/// Builds from a [FutureOr], resolving it with a [FutureBuilder] when needed.
+///
+/// If [future] is a [Future], this behaves like [MyFutureBuilder]. If it is
+/// already a value, [onSuccess] is called with it right away, or [onError] (or
+/// [inProgress]) when the value is null.
 class FutureOrBuilder<T> extends StatelessWidget {
+  /// Creates a [FutureOrBuilder].
   const FutureOrBuilder({
     required this.future,
     required this.onSuccess,
@@ -67,7 +73,13 @@ class FutureOrBuilder<T> extends StatelessWidget {
   }
 }
 
+/// Builds a widget for each state of a [Future].
+///
+/// Shows [onLoading] (or [inProgress]) while waiting, [onSuccess] once the
+/// future has completed with data, and [onError] (or [inProgress]) when it
+/// fails.
 class MyFutureBuilder<T> extends StatefulWidget {
+  /// Creates a [MyFutureBuilder].
   const MyFutureBuilder({
     required this.future,
     required this.onSuccess,

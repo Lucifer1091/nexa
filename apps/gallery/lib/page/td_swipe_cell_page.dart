@@ -57,14 +57,14 @@ class TDSwipeCellPage extends StatelessWidget {
               )
               .toList(),
           builder: (context, cell, index) {
-            return TDSwipeCell(
+            return MySwipeCell(
               slidableKey: ValueKey(list[index]['id']),
               groupTag: 'test',
               onChange: (direction, open) {
                 debugPrint('打开方向：$direction');
                 debugPrint('打开转态$open');
               },
-              right: TDSwipeCellPanel(
+              right: MySwipeCellPanel(
                 extentRatio: 60 / screenWidth,
                 // dragDismissible: true,
                 onDismissed: (context) {
@@ -72,12 +72,12 @@ class TDSwipeCellPage extends StatelessWidget {
                   cellLength.value = list.length;
                 },
                 children: [
-                  TDSwipeCellAction(
+                  MySwipeCellAction(
                     backgroundColor: ThemeColors.error.shade500,
                     label: '删除',
                     onPressed: (context) {
                       debugPrint('点击action');
-                      debugPrint('${TDSwipeCell.of(context)}');
+                      debugPrint('${MySwipeCell.of(context)}');
                       list.removeAt(index);
                       cellLength.value = list.length;
                     },
@@ -95,17 +95,17 @@ class TDSwipeCellPage extends StatelessWidget {
   Widget _buildSwiperMuliCell(BuildContext context) {
     // 屏幕宽度
     var screenWidth = MediaQuery.of(context).size.width;
-    return TDSwipeCell(
+    return MySwipeCell(
       groupTag: 'test',
-      right: TDSwipeCellPanel(
+      right: MySwipeCellPanel(
         extentRatio: 120 / screenWidth,
         children: [
-          TDSwipeCellAction(
+          MySwipeCellAction(
             flex: 60,
             backgroundColor: MyColors.warning.shade300,
             label: '编辑',
           ),
-          TDSwipeCellAction(
+          MySwipeCellAction(
             flex: 60,
             backgroundColor: ThemeColors.error.shade500,
             label: '删除',
@@ -119,22 +119,22 @@ class TDSwipeCellPage extends StatelessWidget {
   Widget _buildSwiper3Cell(BuildContext context) {
     // 屏幕宽度
     var screenWidth = MediaQuery.of(context).size.width;
-    return TDSwipeCell(
+    return MySwipeCell(
       groupTag: 'test',
-      right: TDSwipeCellPanel(
+      right: MySwipeCellPanel(
         extentRatio: 180 / screenWidth,
         children: [
-          TDSwipeCellAction(
+          MySwipeCellAction(
             flex: 60,
             backgroundColor: ThemeColors.blue.shade600,
             label: '保存',
           ),
-          TDSwipeCellAction(
+          MySwipeCellAction(
             flex: 60,
             backgroundColor: MyColors.warning.shade300,
             label: '编辑',
           ),
-          TDSwipeCellAction(
+          MySwipeCellAction(
             flex: 60,
             backgroundColor: ThemeColors.error.shade500,
             label: '删除',
@@ -148,12 +148,12 @@ class TDSwipeCellPage extends StatelessWidget {
   Widget _buildSwiperRightCell(BuildContext context) {
     // 屏幕宽度
     var screenWidth = MediaQuery.of(context).size.width;
-    return TDSwipeCell(
+    return MySwipeCell(
       groupTag: 'test',
-      left: TDSwipeCellPanel(
+      left: MySwipeCellPanel(
         extentRatio: 60 / screenWidth,
         children: [
-          TDSwipeCellAction(
+          MySwipeCellAction(
             backgroundColor: ThemeColors.blue.shade600,
             label: '选择',
           ),
@@ -166,26 +166,26 @@ class TDSwipeCellPage extends StatelessWidget {
   Widget _buildSwiperRightLeftCell(BuildContext context) {
     // 屏幕宽度
     var screenWidth = MediaQuery.of(context).size.width;
-    return TDSwipeCell(
+    return MySwipeCell(
       groupTag: 'test',
-      left: TDSwipeCellPanel(
+      left: MySwipeCellPanel(
         extentRatio: 60 / screenWidth,
         children: [
-          TDSwipeCellAction(
+          MySwipeCellAction(
             backgroundColor: ThemeColors.blue.shade600,
             label: '选择',
           ),
         ],
       ),
-      right: TDSwipeCellPanel(
+      right: MySwipeCellPanel(
         extentRatio: 120 / screenWidth,
         children: [
-          TDSwipeCellAction(
+          MySwipeCellAction(
             flex: 60,
             backgroundColor: MyColors.warning.shade300,
             label: '编辑',
           ),
-          TDSwipeCellAction(
+          MySwipeCellAction(
             flex: 60,
             backgroundColor: ThemeColors.error.shade500,
             label: '删除',
@@ -205,18 +205,18 @@ class TDSwipeCellPage extends StatelessWidget {
       itemCount: 3,
       itemBuilder: (context, index) {
         if (index == 0) {
-          return TDSwipeCell(
+          return MySwipeCell(
             groupTag: 'test',
-            right: TDSwipeCellPanel(
+            right: MySwipeCellPanel(
               extentRatio: (80 + 80) / screenWidth,
               children: [
-                TDSwipeCellAction(
+                MySwipeCellAction(
                   flex: 80,
                   backgroundColor: MyColors.warning.shade300,
                   icon: Icons.edit,
                   label: '编辑',
                 ),
-                TDSwipeCellAction(
+                MySwipeCellAction(
                   flex: 80,
                   backgroundColor: ThemeColors.error.shade500,
                   icon: Icons.delete,
@@ -227,17 +227,17 @@ class TDSwipeCellPage extends StatelessWidget {
             cell: const MyCell(title: '左滑操作', note: '辅助信息'),
           );
         } else if (index == 1) {
-          return TDSwipeCell(
+          return MySwipeCell(
             groupTag: 'test',
-            right: TDSwipeCellPanel(
+            right: MySwipeCellPanel(
               extentRatio: 120 / screenWidth,
               children: [
-                TDSwipeCellAction(
+                MySwipeCellAction(
                   flex: 60,
                   backgroundColor: MyColors.warning.shade300,
                   icon: Icons.edit,
                 ),
-                TDSwipeCellAction(
+                MySwipeCellAction(
                   flex: 60,
                   backgroundColor: ThemeColors.error.shade500,
                   icon: Icons.delete,
@@ -247,19 +247,19 @@ class TDSwipeCellPage extends StatelessWidget {
             cell: const MyCell(title: '左滑操作', note: '辅助信息'),
           );
         } else {
-          return TDSwipeCell(
+          return MySwipeCell(
             groupTag: 'test',
-            right: TDSwipeCellPanel(
+            right: MySwipeCellPanel(
               extentRatio: 120 / screenWidth,
               children: [
-                TDSwipeCellAction(
+                MySwipeCellAction(
                   flex: 60,
                   backgroundColor: MyColors.warning.shade300,
                   direction: Axis.vertical,
                   icon: Icons.edit,
                   label: '编辑',
                 ),
-                TDSwipeCellAction(
+                MySwipeCellAction(
                   flex: 60,
                   backgroundColor: ThemeColors.error.shade500,
                   direction: Axis.vertical,
@@ -285,24 +285,24 @@ class TDSwipeCellPage extends StatelessWidget {
   Widget _buildSwiperConfirmCell(BuildContext context) {
     // 屏幕宽度
     var screenWidth = MediaQuery.of(context).size.width;
-    return TDSwipeCell(
+    return MySwipeCell(
       groupTag: 'test',
-      right: TDSwipeCellPanel(
+      right: MySwipeCellPanel(
         extentRatio: (60 + 60) / screenWidth,
         children: [
-          TDSwipeCellAction(
+          MySwipeCellAction(
             flex: 60,
             backgroundColor: MyColors.warning.shade300,
             label: '编辑',
           ),
-          TDSwipeCellAction(
+          MySwipeCellAction(
             flex: 60,
             backgroundColor: ThemeColors.error.shade500,
             label: '删除',
           ),
         ],
         confirms: [
-          TDSwipeCellAction(
+          MySwipeCellAction(
             backgroundColor: ThemeColors.error.shade500,
             label: '确认删除',
             confirmIndex: const [1],

@@ -17,31 +17,74 @@ import '../input/my_input.dart';
 import '../popover/popover.dart';
 import '../select/select.dart';
 
-enum MyColorPickerMode { rgb, hsl, hsv, hex }
+/// The color model whose inputs a [MyColorPicker] shows.
+enum MyColorPickerMode {
+  /// Red, green and blue channel inputs.
+  rgb,
 
-enum MyColorPickerPresentation { popover, dialog, inline }
+  /// Hue, saturation and lightness inputs.
+  hsl,
+
+  /// Hue, saturation and value inputs.
+  hsv,
+
+  /// A single hexadecimal color input.
+  hex,
+}
+
+/// How a [MyColorPicker] presents its picker panel.
+enum MyColorPickerPresentation {
+  /// A color swatch that opens the panel in a popover.
+  popover,
+
+  /// A color swatch that opens the panel in a dialog.
+  dialog,
+
+  /// The panel is shown directly in the layout, without a trigger.
+  inline,
+}
 
 enum _MyColorPickerPanelLayout { compact, stacked }
 
+/// A [ValueNotifier] holding the color of a [MyColorPicker].
+///
+/// Pass it as [MyColorPicker.controller] to read or change the picked color
+/// from code; while set, its value takes precedence over [MyColorPicker.value].
 class MyColorPickerController extends ValueNotifier<Color> {
+  /// Creates a controller with the given initial color.
   MyColorPickerController(super.value);
 
+  /// Returns the color as a hex string with a leading `#`.
+  ///
+  /// The alpha channel comes first and is left out when [showAlpha] is false.
   String toHex({bool showAlpha = true}) => value
       .toHex(leadingHashSign: true)
       .let((hex) => showAlpha ? hex : '#${hex.substring(3)}');
 }
 
+/// Keeps the list of recently picked colors.
+///
+/// The most recent color comes first, a color appears at most once, and the
+/// list never grows beyond [capacity]. Listeners are notified when it changes.
 class MyColorHistoryController extends ChangeNotifier {
+  /// Creates a history with the given [initialColors], truncated to [capacity].
   MyColorHistoryController({
     List<Color> initialColors = const [],
     this.capacity = 50,
   }) : _recentColors = List<Color>.of(initialColors.take(capacity));
 
+  /// The maximum number of colors kept.
   final int capacity;
   final List<Color> _recentColors;
 
+  /// The recent colors, most recent first, as an unmodifiable list.
   List<Color> get recentColors => List<Color>.unmodifiable(_recentColors);
 
+  /// Records [color] as the most recent color.
+  ///
+  /// If it is already in the history it is moved to the front; the oldest
+  /// colors
+  /// beyond [capacity] are dropped.
   void add(Color color) {
     _recentColors.remove(color);
     _recentColors.insert(0, color);
@@ -51,6 +94,7 @@ class MyColorHistoryController extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Replaces the history with [colors], keeping at most [capacity] of them.
   void setColors(List<Color> colors) {
     _recentColors
       ..clear()
@@ -58,13 +102,20 @@ class MyColorHistoryController extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Removes all colors from the history.
   void clear() {
     _recentColors.clear();
     notifyListeners();
   }
 }
 
+/// Provides a [MyColorHistoryController] to the color pickers below it.
+///
+/// Pickers record committed colors in the nearest scope and show them as the
+/// recent colors. Without a [controller] the scope creates and owns one
+/// initialized with [initialColors].
 class MyRecentColorsScope extends StatefulWidget {
+  /// Creates a scope around [child].
   const MyRecentColorsScope({
     required this.child,
     super.key,
@@ -73,17 +124,30 @@ class MyRecentColorsScope extends StatefulWidget {
     this.capacity = 50,
   });
 
+  /// The widget below this scope.
   final Widget child;
+
+  /// The history to provide.
+  ///
+  /// When null the scope creates its own.
   final MyColorHistoryController? controller;
+
+  /// The colors of the history the scope creates when [controller] is null.
   final List<Color> initialColors;
+
+  /// The capacity of the history the scope creates when [controller] is null.
   final int capacity;
 
+  /// Returns the history of the closest scope above [context], or null if none.
   static MyColorHistoryController? maybeOf(BuildContext context) {
     return context
         .dependOnInheritedWidgetOfExactType<_MyRecentColorsInherited>()
         ?.notifier;
   }
 
+  /// Returns the history of the closest scope above [context].
+  ///
+  /// Throws a [FlutterError] if there is no [MyRecentColorsScope].
   static MyColorHistoryController of(BuildContext context) {
     final controller = maybeOf(context);
     if (controller == null) {
@@ -139,12 +203,22 @@ class _MyRecentColorsInherited
   });
 }
 
+/// Signature of a function that builds the label shown under the eye dropper
+/// preview for the [color] under the pointer.
 typedef MyEyeDropperPreviewLabelBuilder = Widget Function(
   BuildContext context,
   Color color,
 );
 
+/// A layer that lets the user pick a color from anywhere in its [child].
+///
+/// When a pick starts, the child is captured as an image and the pointer shows
+/// a
+/// magnifying preview of the pixels around it. Releasing the pointer picks the
+/// color; Escape cancels. Place it above the content to sample, usually around
+/// the whole app.
 class MyEyeDropperLayer extends StatefulWidget {
+  /// Creates an eye dropper layer around [child].
   const MyEyeDropperLayer({
     required this.child,
     super.key,
@@ -155,19 +229,38 @@ class MyEyeDropperLayer extends StatefulWidget {
     this.previewLabelBuilder,
   });
 
+  /// The content that is captured and sampled.
   final Widget child;
+
+  /// Whether a magnified preview follows the pointer while picking.
   final bool showPreview;
+
+  /// Where the preview is fixed within the layer.
+  ///
+  /// When null the preview follows the pointer.
   final AlignmentGeometry? previewAlignment;
+
+  /// The size of the magnifier; its shorter side is used as the diameter.
   final Size previewSize;
+
+  /// How many times the sampled pixels are magnified in the preview.
   final double previewScale;
+
+  /// Builds the label shown under the preview.
+  ///
+  /// Defaults to the hex value of the color under the pointer.
   final MyEyeDropperPreviewLabelBuilder? previewLabelBuilder;
 
+  /// Returns the state of the closest layer above [context], or null if none.
   static MyEyeDropperLayerState? maybeOf(BuildContext context) {
     return context
         .dependOnInheritedWidgetOfExactType<_MyEyeDropperInherited>()
         ?.state;
   }
 
+  /// Returns the state of the closest layer above [context].
+  ///
+  /// Throws a [FlutterError] if there is no [MyEyeDropperLayer].
   static MyEyeDropperLayerState of(BuildContext context) {
     final state = maybeOf(context);
     if (state == null) {
@@ -183,6 +276,7 @@ class MyEyeDropperLayer extends StatefulWidget {
   State<MyEyeDropperLayer> createState() => MyEyeDropperLayerState();
 }
 
+/// The state of a [MyEyeDropperLayer], used to start a pick.
 class MyEyeDropperLayerState extends State<MyEyeDropperLayer> {
   final GlobalKey _repaintKey = GlobalKey();
   final FocusNode _focusNode = FocusNode(debugLabel: 'MyEyeDropperLayer');
@@ -191,6 +285,12 @@ class MyEyeDropperLayerState extends State<MyEyeDropperLayer> {
   _EyeDropperPreview? _preview;
   Offset? _previewPosition;
 
+  /// Starts picking a color from the screen and returns the picked color.
+  ///
+  /// Completes with null if the user cancels or the content cannot be captured.
+  /// If a pick is already in progress its future is returned. The picked color
+  /// is
+  /// added to [history] when given.
   Future<Color?> pickColor([MyColorHistoryController? history]) async {
     if (!mounted) return null;
     if (_activeSession != null) return _activeSession!.future;
@@ -416,7 +516,21 @@ class _MyEyeDropperInherited extends InheritedWidget {
       state != oldWidget.state;
 }
 
+/// A control for choosing a color, with RGB, HSL, HSV and hex inputs.
+///
+/// Depending on [presentation] it is shown as a color swatch that opens the
+/// picker in a popover or a dialog, or as the picker panel itself. Changes are
+/// reported through [onChanging] while dragging and [onChanged] once committed.
+///
+/// ```dart
+/// MyColorPicker(
+///   value: color,
+///   showAlpha: true,
+///   onChanged: (value) => setState(() => color = value),
+/// )
+/// ```
 class MyColorPicker extends StatefulWidget {
+  /// Creates a color picker showing [value].
   const MyColorPicker({
     required this.value,
     super.key,
@@ -438,24 +552,75 @@ class MyColorPicker extends StatefulWidget {
     this.width,
   });
 
+  /// The current color.
+  ///
+  /// Ignored in favor of [controller]'s value when a controller is given.
   final Color value;
+
+  /// Optionally holds the color; changes are written to it and its changes
+  /// rebuild the picker.
   final MyColorPickerController? controller;
+
+  /// Called with the color once a change is committed.
   final ValueChanged<Color>? onChanged;
+
+  /// Called continuously with the color while the user is adjusting it.
   final ValueChanged<Color>? onChanging;
+
+  /// Whether the swatch can be tapped to open the picker.
   final bool enabled;
+
+  /// Whether the opacity can be edited and is included in the displayed value.
   final bool showAlpha;
+
+  /// Whether the color value (or [placeholder]) is shown next to the swatch.
   final bool showLabel;
+
+  /// Whether the recent colors of the enclosing [MyRecentColorsScope] are
+  /// offered.
   final bool showHistory;
+
+  /// Whether the picker offers picking a color from the screen.
+  ///
+  /// Requires a [MyEyeDropperLayer] above the picker.
   final bool enableEyeDropper;
+
+  /// The color model shown first.
   final MyColorPickerMode initialMode;
+
+  /// How the picker panel is presented.
   final MyColorPickerPresentation presentation;
+
+  /// Shown in place of the color value next to the swatch when [showLabel] is
+  /// true.
   final Widget? placeholder;
+
+  /// The title of the dialog when [presentation] is
+  /// [MyColorPickerPresentation.dialog].
   final Widget? dialogTitle;
+
+  /// Where the popover is placed relative to the swatch when [presentation] is
+  /// [MyColorPickerPresentation.popover].
   final MyAnchorBase? popoverAnchor;
+
+  /// The padding inside the popover; defaults to 12 on all sides.
   final EdgeInsetsGeometry? popoverPadding;
+
+  /// The group id of the popover, shared with the overlays opened from the
+  /// panel.
+  ///
+  /// An internal id is used when null.
   final Object? popoverGroupId;
+
+  /// The width of the swatch button; not used by the inline presentation.
   final double? width;
 
+  /// Lets the user pick a color from the screen and returns it.
+  ///
+  /// Uses the closest [MyEyeDropperLayer] above [context], which must exist,
+  /// and
+  /// records the result in the closest [MyRecentColorsScope], if any. Completes
+  /// with null if the pick is cancelled.
   static Future<Color?> pickColorFromScreen(BuildContext context) {
     return MyEyeDropperLayer.of(context)
         .pickColor(MyRecentColorsScope.maybeOf(context));
@@ -758,7 +923,11 @@ class _ColorPickerDialogResult {
   final bool pickFromScreen;
 }
 
+/// A form field that holds the color chosen with a [MyColorPicker].
+///
+/// The other parameters are passed on to the [MyColorPicker] it shows.
 class MyColorPickerFormField extends MyFormBuilderField<Color> {
+  /// Creates a form field showing a color picker with the given [initialValue].
   MyColorPickerFormField({
     required super.initialValue,
     super.key,

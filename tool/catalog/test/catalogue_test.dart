@@ -5,9 +5,7 @@ import 'package:test/test.dart';
 
 void main() {
   final repository = Directory('../..').absolute;
-  final skill = Directory(
-    '${repository.path}/.agents/skills/common-tools-flutter',
-  );
+  final skill = Directory('${repository.path}/.agents/skills/nexa-flutter');
   late Map<String, Object?> catalogue;
   late List<Map<String, Object?>> symbols;
   late List<Map<String, Object?>> files;

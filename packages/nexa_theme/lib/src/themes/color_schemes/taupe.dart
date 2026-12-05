@@ -3,8 +3,11 @@ import 'package:material_ui/material_ui.dart';
 import '../my_color_scheme.dart';
 import 'status_colors.dart';
 
+/// Color scheme with a taupe accent as primary color, available in a light and
+/// a dark variant.
 @immutable
 class MyTaupeColorScheme extends MyColorScheme {
+  /// Creates a taupe color scheme from explicit colors.
   const MyTaupeColorScheme({
     required super.brightness,
     required super.background,
@@ -38,6 +41,9 @@ class MyTaupeColorScheme extends MyColorScheme {
     required super.chart5,
   });
 
+  /// Creates the light variant of the taupe color scheme.
+  ///
+  /// Every color can be overridden.
   const MyTaupeColorScheme.light({
     super.brightness = Brightness.light,
     super.background = const Color(0xffffffff),
@@ -71,6 +77,9 @@ class MyTaupeColorScheme extends MyColorScheme {
     super.chart5 = const Color(0xff2b2422),
   });
 
+  /// Creates the dark variant of the taupe color scheme.
+  ///
+  /// Every color can be overridden.
   const MyTaupeColorScheme.dark({
     super.brightness = Brightness.dark,
     super.background = const Color(0xff0c0a09),

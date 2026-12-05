@@ -10,7 +10,12 @@ import '../button/my_button_style.dart';
 import '../text/my_text.dart';
 import './my_dialog_config.dart';
 
+/// The frame shared by the dialogs: a centered, bordered, rounded surface.
+///
+/// The surface is 320 logical pixels wide unless [width] is set, and shows an
+/// optional close button in its top right corner.
 class MyDialogScaffold extends StatelessWidget {
+  /// Creates a [MyDialogScaffold] around [body].
   const MyDialogScaffold({
     required this.body,
     super.key,
@@ -22,11 +27,26 @@ class MyDialogScaffold extends StatelessWidget {
     this.radius,
   });
 
+  /// The content of the dialog.
   final Widget body;
+
+  /// The height and width of the dialog.
+  ///
+  /// The width defaults to 320; the height defaults to the height of [body].
   final double? height, width;
+
+  /// The space around the dialog, defaults to 24 logical pixels on all sides.
   final EdgeInsetsGeometry? margin;
+
+  /// Whether a button that pops the dialog is shown in the top right corner.
+  ///
+  /// Defaults to `false` when `null`.
   final bool? showCloseButton;
+
+  /// The background color, defaults to the theme popover color.
   final Color? backgroundColor;
+
+  /// The corner radius, defaults to the large theme radius.
   final BorderRadius? radius;
 
   @override
@@ -73,10 +93,15 @@ class MyDialogScaffold extends StatelessWidget {
   }
 }
 
+/// A centered, semi-bold dialog title.
 class MyDialogTitle extends StatelessWidget {
+  /// Creates a [MyDialogTitle].
   const MyDialogTitle({super.key, this.title, this.titleColor});
 
+  /// The color of the [title].
   final Color? titleColor;
+
+  /// The text of the title.
   final String? title;
 
   @override
@@ -91,7 +116,9 @@ class MyDialogTitle extends StatelessWidget {
   }
 }
 
+/// A centered body text for a dialog.
 class MyDialogContent extends StatelessWidget {
+  /// Creates a [MyDialogContent].
   const MyDialogContent({
     super.key,
     this.content,
@@ -99,8 +126,16 @@ class MyDialogContent extends StatelessWidget {
     this.contentAlignment,
   });
 
+  /// How the [content] is aligned.
+  ///
+  /// Only [Alignment.centerLeft] and [Alignment.centerRight] change the text
+  /// alignment; anything else centers it.
   final AlignmentGeometry? contentAlignment;
+
+  /// The color of the [content].
   final Color? contentColor;
+
+  /// The text of the body.
   final String? content;
 
   @override
@@ -118,7 +153,11 @@ class MyDialogContent extends StatelessWidget {
   }
 }
 
+/// The title and content block of a dialog.
+///
+/// At least one of [title], [content] or [contentWidget] must be provided.
 class MyDialogInfoWidget extends StatelessWidget {
+  /// Creates a [MyDialogInfoWidget].
   const MyDialogInfoWidget({
     super.key,
     this.title,
@@ -133,14 +172,35 @@ class MyDialogInfoWidget extends StatelessWidget {
     this.fullscreen = false,
   });
 
+  /// The title shown at the top.
   final String? title;
+
+  /// The color of the [title], defaults to the theme popover foreground.
   final Color? titleColor;
+
+  /// How the [title] and the [content] are aligned; both default to centered.
   final AlignmentGeometry? titleAlignment, contentAlignment;
+
+  /// The body text, shown below the title.
+  ///
+  /// Ignored when [contentWidget] is set.
   final String? content;
+
+  /// The color of the [content], defaults to the theme muted foreground.
   final Color? contentColor;
+
+  /// A widget shown as the body instead of [content].
   final Widget? contentWidget;
+
+  /// The maximum height of the content; `0` (the default) means no limit.
   final double contentMaxHeight;
+
+  /// The padding around the block.
+  ///
+  /// Defaults to 24 logical pixels on the left, top and right.
   final EdgeInsetsGeometry? padding;
+
+  /// Whether the content expands to fill the available height.
   final bool fullscreen;
 
   @override
@@ -194,7 +254,9 @@ class MyDialogInfoWidget extends StatelessWidget {
   }
 }
 
+/// A row of dialog buttons aligned to the end, each sized to its label.
 class MyDialogShrinkButtons extends StatelessWidget {
+  /// Creates a [MyDialogShrinkButtons] row.
   const MyDialogShrinkButtons({
     required this.rightBtn,
     this.leftBtn,
@@ -202,8 +264,15 @@ class MyDialogShrinkButtons extends StatelessWidget {
     super.key,
   });
 
+  /// The optional left button.
   final MyDialogButtonOptions? leftBtn;
+
+  /// The right button.
   final MyDialogButtonOptions rightBtn;
+
+  /// The padding around the row.
+  ///
+  /// Defaults to 24 logical pixels on the left, right and bottom.
   final EdgeInsetsGeometry? padding;
 
   @override
@@ -255,7 +324,9 @@ class MyDialogShrinkButtons extends StatelessWidget {
   }
 }
 
+/// A row of two dialog buttons that share the available width equally.
 class MyDialogExpandedButtons extends StatelessWidget {
+  /// Creates a [MyDialogExpandedButtons] row.
   const MyDialogExpandedButtons({
     required this.leftBtn,
     required this.rightBtn,
@@ -263,8 +334,15 @@ class MyDialogExpandedButtons extends StatelessWidget {
     super.key,
   });
 
+  /// The left button.
   final MyDialogButtonOptions leftBtn;
+
+  /// The right button.
   final MyDialogButtonOptions rightBtn;
+
+  /// The padding around the row.
+  ///
+  /// Defaults to 24 logical pixels on the left, right and bottom.
   final EdgeInsetsGeometry? padding;
 
   @override
@@ -317,7 +395,9 @@ class MyDialogExpandedButtons extends StatelessWidget {
   }
 }
 
+/// A button styled for use inside a dialog.
 class MyDialogButton extends StatelessWidget {
+  /// Creates a [MyDialogButton] that calls [onPressed] when tapped.
   const MyDialogButton({
     required this.onPressed,
     super.key,
@@ -332,15 +412,34 @@ class MyDialogButton extends StatelessWidget {
     this.isExpanded = true,
   });
 
+  /// The label of the button.
   final String? buttonText;
+
+  /// The color of the label.
   final Color? buttonTextColor;
+
+  /// The font size of the label, defaults to 14.
   final double? buttonTextSize;
+
+  /// The font weight of the label, defaults to [FontWeight.w400].
   final FontWeight? buttonTextFontWeight;
+
+  /// A style that overrides the style of the button.
   final MyButtonStyle? buttonStyle;
+
+  /// The type of the button, defaults to [MyButtonType.primary].
   final MyButtonType? buttonType;
+
+  /// The width of the button.
   final double? width;
+
+  /// The height of the button, defaults to 36.
   final double? height;
+
+  /// Whether the button expands to fill the available width.
   final bool isExpanded;
+
+  /// Called when the button is tapped.
   final VoidCallback onPressed;
 
   @override

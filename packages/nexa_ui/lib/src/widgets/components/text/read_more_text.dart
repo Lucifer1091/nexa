@@ -1,11 +1,26 @@
 import 'package:flutter/gestures.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// TrimMode enum
-enum TrimMode { Length, Line }
+/// How [MyReadMoreText] decides where to cut the collapsed text.
+enum TrimMode {
+  /// Cut after [MyReadMoreText.trimLength] characters.
+  Length,
 
-/// Add read more button to a long text
+  /// Cut after [MyReadMoreText.trimLines] lines.
+  Line,
+}
+
+/// Selectable text that is collapsed when it is long and can be expanded
+/// with a trailing "read more" link.
+///
+/// The text is collapsed by [trimLength] characters or [trimLines] lines,
+/// depending on [trimMode]. It needs a bounded width.
+///
+/// ```dart
+/// MyReadMoreText(longText, trimMode: TrimMode.Line, trimLines: 3)
+/// ```
 class MyReadMoreText extends StatefulWidget {
+  /// Creates a [MyReadMoreText] for [data].
   const MyReadMoreText(
     this.data, {
     super.key,
@@ -23,18 +38,60 @@ class MyReadMoreText extends StatefulWidget {
     this.semanticsLabel,
   });
 
+  /// The full text.
   final String data;
+
+  /// The link text shown after the expanded text.
+  ///
+  /// Defaults to `' read less'`.
   final String trimExpandedText;
+
+  /// The link text shown after the collapsed text.
+  ///
+  /// Defaults to `' ...read more'`.
   final String trimCollapsedText;
+
+  /// The color of the link.
+  ///
+  /// Defaults to the theme secondary color.
   final Color? colorClickableText;
+
+  /// The number of characters shown when collapsed, for [TrimMode.Length].
+  ///
+  /// Defaults to 240.
   final int trimLength;
+
+  /// The number of lines shown when collapsed, for [TrimMode.Line].
+  ///
+  /// Defaults to 2.
   final int trimLines;
+
+  /// How the collapsed text is cut.
+  ///
+  /// Defaults to [TrimMode.Length].
   final TrimMode trimMode;
+
+  /// The text style, merged with the ambient [DefaultTextStyle] when it
+  /// inherits.
   final TextStyle? style;
+
+  /// How the text is aligned horizontally.
   final TextAlign? textAlign;
+
+  /// The text direction.
+  ///
+  /// Defaults to the ambient directionality.
   final TextDirection? textDirection;
+
+  /// The locale used to choose among glyph variants.
   final Locale? locale;
+
+  /// The text scaler.
+  ///
+  /// Defaults to the ambient text scaler.
   final TextScaler? textScaleFactor;
+
+  /// An alternative semantics label for the text.
   final String? semanticsLabel;
 
   @override
@@ -45,6 +102,7 @@ const String _kEllipsis = '\u2026';
 
 const String _kLineSeparator = '\u2028';
 
+/// The state of a [MyReadMoreText].
 class MyReadMoreTextState extends State<MyReadMoreText> {
   bool _readMore = true;
   late final TapGestureRecognizer _linkRecognizer = TapGestureRecognizer()

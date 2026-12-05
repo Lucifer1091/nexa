@@ -13,8 +13,15 @@ import '../../common/portal.dart';
 import '../popover/popover.dart';
 import 'my_input.dart';
 
+/// Maps a selected suggestion to the text that is inserted into the input.
 typedef MyAutoCompleteCompleter = String Function(String suggestion);
+
+/// Returns whether [option] should be offered for the current [query].
 typedef MyAutoCompleteFilter = bool Function(String option, String query);
+
+/// Builds the row for a suggestion.
+///
+/// [highlighted] is true for the row focused with the keyboard or the pointer.
 typedef MyAutoCompleteItemBuilder = Widget Function(
   BuildContext context,
   String suggestion,
@@ -54,6 +61,7 @@ TextRange? currentWordRange(TextEditingValue value) {
   return TextRange(start: start, end: end);
 }
 
+/// Adds autocomplete helpers to [TextEditingController].
 extension MyAutoCompleteTextEditingController on TextEditingController {
   /// The selected text or whitespace-delimited word around the caret.
   String? get currentWord {
@@ -63,12 +71,33 @@ extension MyAutoCompleteTextEditingController on TextEditingController {
   }
 }
 
-enum MyAutoCompleteMode { append, replaceWord, replaceAll }
+/// How an accepted suggestion is applied to the input text.
+///
+/// [append] inserts it at the selection (or at the end if there is none),
+/// [replaceWord] replaces the selection or the word at the caret, and
+/// [replaceAll] replaces the whole text.
+enum MyAutoCompleteMode {
+  /// Inserts the suggestion at the selection, or at the end of the text.
+  append,
 
+  /// Replaces the selection, or the word at the caret.
+  replaceWord,
+
+  /// Replaces the whole text.
+  replaceAll,
+}
+
+/// An [Intent] that asks a text input to apply an autocomplete suggestion.
+///
+/// [MyInput] handles it by editing its controller.
 class MyAutoCompleteIntent extends Intent {
+  /// Creates an intent that applies [suggestion] according to [mode].
   const MyAutoCompleteIntent(this.suggestion, this.mode);
 
+  /// The text to insert.
   final String suggestion;
+
+  /// How [suggestion] is applied to the current text.
   final MyAutoCompleteMode mode;
 }
 
@@ -77,6 +106,10 @@ class MyAutoCompleteIntent extends Intent {
 /// [MyInput] handles [MyAutoCompleteIntent] automatically. When [controller]
 /// is supplied, it must be the same controller used by the child.
 class MyAutoComplete extends StatefulWidget {
+  /// Creates an autocomplete that shows the given [suggestions].
+  ///
+  /// The list is expected to be already filtered. Use [MyAutoComplete.filtered]
+  /// to filter a list of options by the text being typed.
   const MyAutoComplete({
     required this.suggestions,
     required this.child,
@@ -102,6 +135,12 @@ class MyAutoComplete extends StatefulWidget {
        _usesInternalFiltering = false,
        suggestionFilter = null;
 
+  /// Creates an autocomplete that filters [options] by the word at the caret of
+  /// [controller].
+  ///
+  /// Options are filtered with [suggestionFilter], which defaults to a case-
+  /// insensitive substring match. No suggestions are shown while the current
+  /// word is empty.
   MyAutoComplete.filtered({
     required this.options,
     required this.controller,
@@ -142,23 +181,77 @@ class MyAutoComplete extends StatefulWidget {
   /// Controller observed for edits and built-in filtering.
   final TextEditingController? controller;
 
+  /// The text input that suggestions are attached to, for example a [MyInput].
   final Widget child;
+
+  /// Decides whether an option matches the current word.
+  ///
+  /// Only used by [MyAutoComplete.filtered]; defaults to a case-insensitive
+  /// substring match.
   final MyAutoCompleteFilter? suggestionFilter;
+
+  /// How an accepted suggestion is applied to the text. Defaults to
+  /// [MyAutoCompleteMode.replaceWord].
   final MyAutoCompleteMode mode;
+
+  /// Converts the accepted suggestion into the text to insert.
+  ///
+  /// Defaults to inserting the suggestion unchanged.
   final MyAutoCompleteCompleter completer;
+
+  /// Called with the original suggestion when one is accepted.
   final ValueChanged<String>? onSelected;
+
+  /// The constraints of the suggestion popover.
+  ///
+  /// Defaults to a maximum height of 300. When [matchInputWidth] is true the
+  /// width is also fixed to that of the input.
   final BoxConstraints popoverConstraints;
+
+  /// Whether the popover is as wide as the input. Defaults to true.
   final bool matchInputWidth;
+
+  /// Where the popover is anchored relative to the input.
+  ///
+  /// Defaults to an automatically chosen side with a 4 pixel vertical offset.
   final MyAnchorBase anchor;
+
+  /// The padding around the list of suggestions inside the popover. Defaults to
+  /// 4 on all sides.
   final EdgeInsetsGeometry popoverPadding;
+
+  /// The decoration of the popover, or null for the popover default.
   final MyDecoration? popoverDecoration;
+
+  /// The shadows of the popover, or null for the popover default.
   final List<BoxShadow>? shadows;
+
+  /// An image filter applied behind the popover, or null for none.
   final ImageFilter? filter;
+
+  /// The duration of the popover's closing animation, or null for the popover
+  /// default.
   final Duration? reverseDuration;
+
+  /// Builds a custom row for each suggestion.
+  ///
+  /// If null, a text row is used.
   final MyAutoCompleteItemBuilder? itemBuilder;
+
+  /// The padding of the default suggestion row. Defaults to 8 horizontally and
+  /// 6 vertically.
   final EdgeInsetsGeometry optionPadding;
+
+  /// The background of the highlighted default row, or null to use the theme's
+  /// accent color.
   final Color? highlightedBackgroundColor;
+
+  /// Whether tapping outside the popover closes it. Defaults to true.
   final bool closeOnTapOutside;
+
+  /// The controller of the suggestions list, or null to use an internal one.
+  ///
+  /// Use it to read or drive the scroll position of the popover.
   final ScrollController? scrollController;
   final bool _usesInternalFiltering;
 

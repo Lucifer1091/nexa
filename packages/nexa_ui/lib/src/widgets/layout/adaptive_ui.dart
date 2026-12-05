@@ -3,7 +3,23 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../utilities/my_platform.dart';
 
-enum BreakpointType { compact, medium, expanded, large, extraLarge }
+/// The size classes of the Material 3 adaptive layout guidelines.
+enum BreakpointType {
+  /// Widths below 600 logical pixels, such as phones.
+  compact,
+
+  /// Widths from 600 to 840 logical pixels.
+  medium,
+
+  /// Widths from 840 to 1200 logical pixels.
+  expanded,
+
+  /// Widths from 1200 to 1600 logical pixels.
+  large,
+
+  /// Widths of 1600 logical pixels and more.
+  extraLarge,
+}
 
 /// Material 3 adaptive layout breakpoint.
 ///
@@ -14,30 +30,38 @@ class Breakpoint {
   /// Creates an instance of [Breakpoint] with a specific width and type.
   const Breakpoint({required this.start, required this.type, this.end});
 
+  /// Creates the compact [Breakpoint], from 0 to 600 logical pixels by default.
   const Breakpoint.compact({
     this.start = 0,
     this.end = 600,
     this.type = BreakpointType.compact,
   });
 
+  /// Creates the medium [Breakpoint], from 600 to 840 logical pixels by
+  /// default.
   const Breakpoint.medium({
     this.start = 600,
     this.end = 840,
     this.type = BreakpointType.medium,
   });
 
+  /// Creates the expanded [Breakpoint], from 840 to 1200 logical pixels by
+  /// default.
   const Breakpoint.expanded({
     this.start = 840,
     this.end = 1200,
     this.type = BreakpointType.expanded,
   });
 
+  /// Creates the large [Breakpoint], from 1200 to 1600 logical pixels by
+  /// default.
   const Breakpoint.large({
     this.start = 1200,
     this.end = 1600,
     this.type = BreakpointType.large,
   });
 
+  /// Creates the extra-large [Breakpoint], from 1600 logical pixels by default.
   const Breakpoint.extraLarge({
     this.start = 1600,
     this.end = double.maxFinite,
@@ -53,14 +77,19 @@ class Breakpoint {
   /// The breakpoint category.
   final BreakpointType type;
 
+  /// Whether this is the [BreakpointType.compact] breakpoint.
   bool get isCompact => type == BreakpointType.compact;
 
+  /// Whether this is the [BreakpointType.medium] breakpoint.
   bool get isMedium => type == BreakpointType.medium;
 
+  /// Whether this is the [BreakpointType.expanded] breakpoint.
   bool get isExpanded => type == BreakpointType.expanded;
 
+  /// Whether this is the [BreakpointType.large] breakpoint.
   bool get isLarge => type == BreakpointType.large;
 
+  /// Whether this is the [BreakpointType.extraLarge] breakpoint.
   bool get isExtraLarge => type == BreakpointType.extraLarge;
 
   /// Returns true if the breakpoint matches the provided [name].
@@ -249,9 +278,16 @@ class PlatformSizeInfo {
     this.screenSize = Size.zero,
   });
 
+  /// The active breakpoint.
   final Breakpoint breakpoint;
+
+  /// The orientation of the screen.
   final Orientation orientation;
+
+  /// The platform the app is running on.
   final TargetPlatform platform;
+
+  /// The logical size of the screen.
   final Size screenSize;
 }
 
@@ -379,10 +415,13 @@ extension BuildContextPlatformExtension on BuildContext {
   );
 }
 
+/// Builds a widget from the current [PlatformSizeInfo].
 class PlatformInfoLayoutBuilder extends StatelessWidget {
   /// Creates an instance of [PlatformInfoLayoutBuilder].
   const PlatformInfoLayoutBuilder({required this.builder, super.key});
 
+  /// Builds the content from the platform, breakpoint, orientation and screen
+  /// size.
   final Widget Function(BuildContext, PlatformSizeInfo) builder;
 
   @override
@@ -391,10 +430,12 @@ class PlatformInfoLayoutBuilder extends StatelessWidget {
   }
 }
 
+/// Builds a widget from the current [Breakpoint] and rebuilds when it changes.
 class BreakpointLayoutBuilder extends StatelessWidget {
   /// Creates an instance of [BreakpointLayoutBuilder].
   const BreakpointLayoutBuilder({required this.builder, super.key});
 
+  /// Builds the content for the current breakpoint.
   final Widget Function(BuildContext, Breakpoint) builder;
 
   @override

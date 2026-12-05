@@ -9,6 +9,7 @@ import './my_button.dart';
 ///
 /// It displays favorite icon for in favorite and favorite_border for else.
 class MyFavoriteButton extends StatefulWidget {
+  /// Creates a favorite button.
   const MyFavoriteButton({
     super.key,
     this.enabled = true,
@@ -29,16 +30,23 @@ class MyFavoriteButton extends StatefulWidget {
     this.padding,
   });
 
+  /// Whether the button reacts to taps.
   final bool enabled;
 
   /// Whether the item is in favorites.
   final bool selected;
 
+  /// The icon shown while the item is in favorites.
+  ///
+  /// Defaults to [Icons.favorite_rounded].
   final IconData? icon;
 
   /// Color of icon when the item is not in favorites.
   final Color iconColor;
 
+  /// The icon shown while the item is not in favorites.
+  ///
+  /// Defaults to [Icons.favorite_border_rounded].
   final IconData? selectedIcon;
 
   /// Color of icon when the item in favorites.
@@ -53,18 +61,25 @@ class MyFavoriteButton extends StatefulWidget {
   /// Size for the icon.
   final double? iconSize;
 
+  /// The width of the button; see [MyButton.width].
   final double? width;
 
+  /// The height of the button; see [MyButton.height].
   final double? height;
 
+  /// The size preset of the underlying [MyButton].
   final MyButtonSize size;
 
+  /// The visual variant of the underlying [MyButton].
   final MyButtonType type;
 
+  /// The shape of the underlying [MyButton].
   final MyButtonShape shape;
 
+  /// The padding of the underlying [MyButton].
   final EdgeInsetsGeometry? padding;
 
+  /// Focus behavior of the underlying [MyButton].
   final MyFocusableParams focus;
 
   @override

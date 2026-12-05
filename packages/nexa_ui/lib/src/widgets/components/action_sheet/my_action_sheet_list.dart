@@ -10,7 +10,9 @@ import '../text/my_text.dart';
 import './my_action_sheet.dart';
 import './my_action_sheet_item_widget.dart';
 
+/// The list layout of a [MyActionSheet]: one tappable row per item.
 class MyActionSheetList extends StatelessWidget {
+  /// Creates the list layout for [items].
   const MyActionSheetList({
     required this.items,
     super.key,
@@ -24,14 +26,31 @@ class MyActionSheetList extends StatelessWidget {
     this.radius = 32,
   });
 
+  /// The actions to list.
   final List<ActionSheetItem> items;
+
+  /// How the row content and description are aligned.
   final MyActionSheetAlign align;
+
+  /// The label of the cancel button.
   final String cancelText;
+
+  /// Optional text shown above the items.
   final String? description;
+
+  /// Whether a cancel button is shown below the items.
   final bool showCancel;
+
+  /// Called when the cancel button is tapped.
   final VoidCallback? onCancel;
+
+  /// Called with the item and its index when an enabled item is tapped.
   final MyActionSheetItemCallback? onSelected;
+
+  /// Whether the sheet is padded by the bottom safe-area inset.
   final bool useSafeArea;
+
+  /// The radius of the sheet's top corners.
   final double radius;
 
   @override

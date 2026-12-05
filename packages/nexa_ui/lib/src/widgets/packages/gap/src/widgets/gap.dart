@@ -211,6 +211,10 @@ class MaxGap extends StatelessWidget {
   }
 }
 
+/// A widget that takes, at least, the given extent in the main axis of its
+/// parent flex.
+///
+/// It can grow to share free space, see [flex].
 class MinGap extends StatelessWidget {
   /// Creates a widget that takes, at least, the specified [mainAxisExtent]
   /// of space in a [Row], [Column], or [Flex] widget.
@@ -379,13 +383,14 @@ class AnimatedGap extends ImplicitlyAnimatedWidget {
          'crossAxisExtent must be null or non-negative',
        );
 
-  /// {@macro gap.mainAxisExtent}
+  /// The space taken in the main axis of the parent. Changes are animated.
   final double mainAxisExtent;
 
-  /// {@macro gap.crossAxisExtent}
+  /// The space taken in the cross axis, or `null` for zero. Changes
+  /// are animated.
   final double? crossAxisExtent;
 
-  /// {@macro gap.color}
+  /// The fill color of the gap, or `null` for none. Changes are animated.
   final Color? color;
 
   @override

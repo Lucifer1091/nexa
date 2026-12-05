@@ -13,6 +13,22 @@ import 'my_menu.dart';
 
 /// A desktop-style horizontal menu bar.
 class MyMenuBar extends StatefulWidget {
+  /// Creates a menu bar that shows [items].
+  ///
+  /// ```dart
+  /// MyMenuBar(
+  ///   items: [
+  ///     MyMenuBarItem(
+  ///       text: 'File',
+  ///       items: [
+  ///         MyMenuButton(text: 'New', onPressed: () {}),
+  ///         const MyMenuDivider(),
+  ///         MyMenuButton(text: 'Quit', onPressed: () {}),
+  ///       ],
+  ///     ),
+  ///   ],
+  /// )
+  /// ```
   const MyMenuBar({
     required this.items,
     super.key,
@@ -28,16 +44,43 @@ class MyMenuBar extends StatefulWidget {
     this.onOpenChanged,
   });
 
+  /// The top-level entries of the bar.
   final List<MyMenuBarItem> items;
+
+  /// Whether the bar is drawn with a border. Defaults to true.
   final bool border;
+
+  /// The padding around the entries.
+  ///
+  /// If null, 4 logical pixels on all sides.
   final EdgeInsetsGeometry? padding;
+
+  /// The decoration of the bar, merged over a themed background and border.
   final MyDecoration? decoration;
+
+  /// The shadows of the menu popovers, or null for the popover default.
   final List<BoxShadow>? shadows;
+
+  /// The size constraints of the popover menus.
+  ///
+  /// Defaults to a width between 192 and 320 logical pixels.
   final BoxConstraints constraints;
+
+  /// The offset of the popover relative to its entry.
+  ///
+  /// If null, 4 logical pixels below it.
   final Offset? popoverOffset;
+
+  /// Whether selecting an item closes the open menu. Defaults to true.
   final bool closeOnSelect;
+
+  /// Whether tapping outside an open menu closes it. Defaults to true.
   final bool closeOnTapOutside;
+
+  /// Whether focus moves to a menu when it opens. Defaults to true.
   final bool requestFocusOnOpen;
+
+  /// Called with whether any menu of the bar is open whenever that changes.
   final ValueChanged<bool>? onOpenChanged;
 
   @override
@@ -250,7 +293,12 @@ class _MyMenuBarState extends State<MyMenuBar> {
 }
 
 @immutable
+/// A top-level entry of a [MyMenuBar].
+///
+/// Provide exactly one of [child] and [text] as its label. Selecting it opens a
+/// menu with [items], or only calls [onPressed] when there are no items.
 class MyMenuBarItem {
+  /// Creates a menu bar entry.
   const MyMenuBarItem({
     this.key,
     this.child,
@@ -267,15 +315,41 @@ class MyMenuBarItem {
          'Provide either child or text, but not both.',
        );
 
+  /// Identifies the entry across rebuilds.
+  ///
+  /// If null, the position in the bar is used.
   final Key? key;
+
+  /// The label of the entry. Exactly one of [child] and [text] must be set.
   final Widget? child;
+
+  /// The text label of the entry. Exactly one of [child] and [text] must be
+  /// set.
   final String? text;
+
+  /// The items of the menu that opens from this entry.
   final List<MyMenuItem> items;
+
+  /// Whether the entry can be used. Defaults to true.
   final bool enabled;
+
+  /// A widget shown before the label.
   final Widget? leading;
+
+  /// A widget shown after the label.
   final Widget? trailing;
+
+  /// Controls and observes the popover of this entry.
+  ///
+  /// If null, the bar creates one.
   final MyPopoverController? controller;
+
+  /// The focus node of the entry.
+  ///
+  /// If null, the bar creates one.
   final FocusNode? focusNode;
+
+  /// Called when the entry is activated, before its menu opens.
   final VoidCallback? onPressed;
 
   @override

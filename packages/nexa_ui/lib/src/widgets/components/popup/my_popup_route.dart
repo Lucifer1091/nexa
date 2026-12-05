@@ -6,11 +6,28 @@ import 'package:material_ui/material_ui.dart';
 const Duration _bottomSheetEnterDuration = Duration(milliseconds: 250);
 const Duration _bottomSheetExitDuration = Duration(milliseconds: 200);
 
-enum MySlideFrom { top, right, left, bottom, center }
+/// The edge from which a [MySlidePopupRoute] slides in.
+enum MySlideFrom {
+  /// Slides down from the top.
+  top,
 
-/// The route of the Dialog box that pops up by sliding from a certain direction
-/// of the screen, such as sliding out the page from the top, bottom, left, or right
+  /// Slides in from the right.
+  right,
+
+  /// Slides in from the left.
+  left,
+
+  /// Slides up from the bottom.
+  bottom,
+
+  /// Scales up from the center.
+  center,
+}
+
+/// A popup route whose page slides in from an edge of the screen (top,
+/// bottom, left or right) or scales up from the center.
 class MySlidePopupRoute<T> extends PopupRoute<T> {
+  /// Creates a [MySlidePopupRoute] that shows the page built by [builder].
   MySlidePopupRoute({
     required this.builder,
     this.barrierLabel,
@@ -29,28 +46,48 @@ class MySlidePopupRoute<T> extends PopupRoute<T> {
     this.focusMove = false,
   });
 
+  /// Builds the content of the popup page.
   final WidgetBuilder builder;
 
+  /// Color of the barrier behind the popup; defaults to `Colors.black54`.
+  ///
+  /// It is only painted when [modalBarrierFull] is true, otherwise a mask of
+  /// this color is faded in behind the popup instead.
   final Color? modalBarrierColor;
 
+  /// Whether tapping the barrier dismisses the popup.
   final bool isDismissible;
 
+  /// Whether the barrier covers the whole screen.
+  ///
+  /// When false, the barrier is laid out over the same area as the popup
+  /// (see [modalTop], [modalLeft], [modalWidth] and [modalHeight]).
   final bool modalBarrierFull;
 
+  /// The edge the popup slides in from.
   final MySlideFrom slideTransitionFrom;
 
+  /// Width of the area the popup occupies; defaults to the screen width.
   final double? modalWidth;
 
+  /// Height of the area the popup occupies; defaults to the screen height.
   final double? modalHeight;
 
+  /// Distance in logical pixels from the top of the screen to the area the
+  /// popup occupies.
   final double? modalTop;
 
+  /// Distance in logical pixels from the left of the screen to the area the
+  /// popup occupies.
   final double? modalLeft;
 
+  /// Called when the route is pushed, before the transition starts.
   final VoidCallback? open;
 
+  /// Called once the enter transition has completed.
   final VoidCallback? opened;
 
+  /// Called when the route is popped.
   final VoidCallback? close;
 
   /// Mask click event, triggered only when [modalBarrierFull] is false
@@ -121,7 +158,7 @@ class MySlidePopupRoute<T> extends PopupRoute<T> {
                 ? FractionalTranslation(
                     translation: _getOffset(animValue, slideTransitionFrom),
                     child: ClipRect(
-                      clipper: RectClipper(animValue, slideTransitionFrom),
+                      clipper: _RectClipper(animValue, slideTransitionFrom),
                       child: child,
                     ),
                   )
@@ -163,10 +200,13 @@ class MySlidePopupRoute<T> extends PopupRoute<T> {
     super.dispose();
   }
 
+  /// Starts listening for focus changes so the popup can move out of the way
+  /// of the focused input when [focusMove] is true.
   void startFocusListener(BuildContext context) {
     FocusManager.instance.addListener(_handleFocusChange);
   }
 
+  /// Stops listening for the focus changes started by [startFocusListener].
   void stopFocusListener(BuildContext context) {
     FocusManager.instance.removeListener(_handleFocusChange);
   }
@@ -245,6 +285,8 @@ class MySlidePopupRoute<T> extends PopupRoute<T> {
   }
 }
 
+/// Returns the [Alignment] at which a popup that slides in from [from] is
+/// placed.
 Alignment slideTransitionFromToAlignment(MySlideFrom from) {
   switch (from) {
     case MySlideFrom.top:
@@ -260,8 +302,8 @@ Alignment slideTransitionFromToAlignment(MySlideFrom from) {
   }
 }
 
-class RectClipper extends CustomClipper<Rect> {
-  RectClipper(this.animValue, this.slideTransitionFrom);
+class _RectClipper extends CustomClipper<Rect> {
+  _RectClipper(this.animValue, this.slideTransitionFrom);
 
   final double animValue;
   final MySlideFrom slideTransitionFrom;

@@ -42,7 +42,12 @@ String _formatRangeEndDate(
       : localizations.formatShortDate(endDate);
 }
 
+/// A dialog that lets the user pick a [DateTimeRange].
+///
+/// Pops with the chosen range when confirmed. Usually shown through
+/// `MyDatePicker.range`.
 class MyDateRangePickerDialog extends StatefulWidget {
+  /// Creates a [MyDateRangePickerDialog].
   const MyDateRangePickerDialog({
     required this.firstDate,
     required this.lastDate,
@@ -54,12 +59,25 @@ class MyDateRangePickerDialog extends StatefulWidget {
     this.showQuickSelector,
   });
 
+  /// The range selected when the dialog opens, or `null` for none.
   final DateTimeRange? initialDateRange;
+
+  /// The earliest selectable date.
   final DateTime firstDate;
+
+  /// The latest selectable date.
   final DateTime lastDate;
+
+  /// The date highlighted as today, defaults to the current date.
   final DateTime? currentDate;
+
+  /// The identifier used to restore the dialog state.
   final String? restorationId;
+
+  /// Decides whether a day can be selected given the current start and end.
   final SelectableDayForRangePredicate? selectableDayPredicate;
+
+  /// Whether the quick range selector is shown, treated as `true` when `null`.
   final bool? showQuickSelector;
 
   @override

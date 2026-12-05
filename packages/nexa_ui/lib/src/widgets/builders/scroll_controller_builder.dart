@@ -12,9 +12,11 @@ class ScrollControllerBuilder extends StatefulWidget {
     this.listener,
   });
 
+  /// Builds the content with the [ScrollController] owned by this widget.
   final Widget Function(BuildContext context, ScrollController controller)
   builder;
 
+  /// Called every time the scroll controller notifies its listeners.
   final void Function(ScrollController controller)? listener;
 
   @override

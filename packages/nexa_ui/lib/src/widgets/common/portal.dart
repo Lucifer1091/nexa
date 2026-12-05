@@ -12,6 +12,7 @@ sealed class MyAnchorBase {
 /// [followerAnchor] and [targetAnchor] properties.
 @immutable
 class MyAnchorAuto extends MyAnchorBase {
+  /// Creates a [MyAnchorAuto].
   const MyAnchorAuto({
     this.offset = Offset.zero,
     this.followTargetOnResize = true,
@@ -74,21 +75,30 @@ class MyAnchorAuto extends MyAnchorBase {
 /// coordinate system.
 @immutable
 class MyAnchor extends MyAnchorBase {
+  /// Creates a [MyAnchor].
   const MyAnchor({
     this.childAlignment = Alignment.topLeft,
     this.overlayAlignment = Alignment.bottomLeft,
     this.offset = Offset.zero,
   });
 
+  /// The alignment of the overlay content that is placed on [overlayAlignment].
   final Alignment childAlignment;
+
+  /// The alignment of the portal child to which [childAlignment] is attached.
   final Alignment overlayAlignment;
+
+  /// The offset of the overlay from the aligned position.
   final Offset offset;
 
+  /// An anchor that places the top center of the overlay content on the bottom
+  /// center of the portal child.
   static const center = MyAnchor(
     childAlignment: Alignment.topCenter,
     overlayAlignment: Alignment.bottomCenter,
   );
 
+  /// Returns a copy with the given fields replaced.
   MyAnchor copyWith({
     Alignment? childAlignment,
     Alignment? overlayAlignment,
@@ -119,8 +129,11 @@ class MyAnchor extends MyAnchorBase {
   }
 }
 
+/// Positions the [MyPortal] overlay at a fixed point in the global coordinate
+/// system.
 @immutable
 class MyGlobalAnchor extends MyAnchorBase {
+  /// Creates a [MyGlobalAnchor] at the global [offset].
   const MyGlobalAnchor(
     this.offset, {
     this.followerAnchor = Alignment.topLeft,
@@ -165,7 +178,12 @@ class MyGlobalAnchor extends MyAnchorBase {
       viewportPadding.hashCode;
 }
 
+/// Shows an overlay next to [child], positioned according to [anchor].
+///
+/// The overlay is built by [portalBuilder] and rendered in the nearest
+/// [Overlay] while [visible] is true.
 class MyPortal extends StatefulWidget {
+  /// Creates a [MyPortal].
   const MyPortal({
     required this.child,
     required this.portalBuilder,
@@ -174,9 +192,16 @@ class MyPortal extends StatefulWidget {
     super.key,
   });
 
+  /// The widget the overlay is anchored to.
   final Widget child;
+
+  /// Builds the overlay content.
   final WidgetBuilder portalBuilder;
+
+  /// Whether the overlay is shown.
   final bool visible;
+
+  /// How the overlay is positioned.
   final MyAnchorBase anchor;
 
   @override

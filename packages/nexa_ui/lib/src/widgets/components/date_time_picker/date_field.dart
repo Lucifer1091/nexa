@@ -15,17 +15,38 @@ import '../text/my_text.dart';
 import './date_picker.dart';
 import './pickers/my_calendar_picker.dart';
 
+/// Callback invoked when a date and/or time has been selected.
+///
+/// Either argument is `null` when the corresponding part was not chosen.
 typedef OnDateTimeSelect = void Function(DateTime? dateTime, TimeOfDay? time);
 
+/// The kind of value a [MyDateField] lets the user pick.
 enum DateTimeFieldPickerMode {
+  /// Picks a calendar date.
   date,
+
+  /// Picks a time of day.
   time,
+
+  /// Picks a calendar date followed by a time of day.
   dateTime,
+
+  /// Picks a month.
   month,
+
+  /// Picks a year.
   year,
+
+  /// Picks a month and a year.
   monthYear,
+
+  /// Picks a date range.
   range;
 
+  /// Returns the default [DateFormat] used to display a value in this mode.
+  ///
+  /// [range] has no dedicated format and falls back to the default
+  /// [DateFormat] of the current locale.
   DateFormat format() => switch (this) {
     DateTimeFieldPickerMode.date => DateFormat('MMM dd, yyyy'),
     DateTimeFieldPickerMode.time => DateFormat('hh:mm a'),
@@ -84,7 +105,8 @@ class MyDateField extends StatefulWidget {
   });
 
   /// {@template MyDateField.variant}
-  /// The variant of the date picker.
+  /// The kind of value the field picks, defaults to
+  /// [DateTimeFieldPickerMode.date].
   /// {@endtemplate}
   final DateTimeFieldPickerMode mode;
 
@@ -113,13 +135,17 @@ class MyDateField extends StatefulWidget {
   /// {@endtemplate}
   final String Function(DateTimeRange)? formatDateRange;
 
-  /// {@macro ShadCalendar.onChanged}
+  /// Called with the new date when the user picks one in a single-value
+  /// mode.
   final ValueChanged<DateTime?>? onChanged;
 
-  /// {@macro ShadCalendar.onRangeChanged}
+  /// Called with the new range when the user picks one in
+  /// [DateTimeFieldPickerMode.range] mode.
   final ValueChanged<DateTimeRange?>? onRangeChanged;
 
-  /// {@macro ShadCalendar.showOutsideDays}
+  /// Whether days from adjacent months are shown in the calendar.
+  ///
+  /// Treated as `true` when `null`.
   final bool? showOutsideDays;
 
   /// The first [DateTime] the user can select.
@@ -128,23 +154,27 @@ class MyDateField extends StatefulWidget {
   /// The last [DateTime] the user can select.
   final DateTime? lastDate;
 
-  /// {@macro ShadCalendar.min}
+  /// The minimum number of days a selected range must span.
   final int? min;
 
-  /// {@macro ShadCalendar.max}
+  /// The maximum number of days a selected range may span.
   final int? max;
 
-  /// {@macro ShadCalendar.selectableDayPredicate}
+  /// Decides whether a given day can be selected.
+  ///
+  /// Days for which it returns `false` are disabled in the calendar.
   final bool Function(DateTime day)? selectableDayPredicate;
 
   // ---
   // BUTTON
   // ---
 
-  /// {@macro ShadButton.onPressed}
+  /// Called when the field is tapped.
+  ///
+  /// When `null`, tapping opens the picker for [mode].
   final VoidCallback? onTap;
 
-  /// {@macro ShadButton.onLongPress}
+  /// Called when the field is long-pressed.
   final VoidCallback? onLongPress;
 
   /// {@template MyInput.leading}
@@ -159,56 +189,67 @@ class MyDateField extends StatefulWidget {
   /// {@endtemplate}
   final Widget? trailing;
 
-  /// {@macro ShadButton.child}
+  /// A widget that replaces the default content (leading, formatted value or
+  /// placeholder, and trailing).
   final Widget? child;
 
+  /// The shape of the underlying button, defaults to
+  /// [MyButtonShape.rectangle].
   final MyButtonShape? shape;
 
+  /// The type of the underlying button, defaults to [MyButtonType.outline].
   final MyButtonType? type;
 
-  /// {@macro ShadButton.size}
+  /// The size of the underlying button, defaults to [MyButtonSize.large].
   final MyButtonSize? size;
 
-  /// {@macro ShadButton.width}
+  /// The width of the underlying button.
   final double? width;
 
-  /// {@macro ShadButton.height}
+  /// The height of the underlying button.
   final double? height;
 
-  /// {@macro ShadButton.padding}
+  /// The margin around the underlying button.
   final EdgeInsetsGeometry? margin;
 
-  /// {@macro ShadButton.padding}
+  /// The padding inside the underlying button.
+  ///
+  /// Defaults to 12 logical pixels horizontally.
   final EdgeInsetsGeometry? padding;
 
-  /// {@macro ShadButton.autofocus}
+  /// Whether the field requests focus when first built.
   final bool autofocus;
 
-  /// {@macro ShadButton.focusNode}
+  /// The focus node of the underlying button.
   final FocusNode? focusNode;
 
-  /// {@macro ShadButton.shadows}
+  /// The shadows painted behind the underlying button.
   final List<BoxShadow>? shadows;
 
-  /// {@macro ShadButton.gradient}
+  /// The gradient painted as the button background.
   final Gradient? gradient;
 
-  /// {@macro ShadButton.enabled}
+  /// Whether the field is enabled, defaults to `true`.
   final bool enabled;
 
-  /// {@macro ShadButton.gap}
+  /// The spacing between [leading] and the value, in logical pixels.
+  ///
+  /// Defaults to 8 for the leading gap.
   final double? gap;
 
-  /// {@macro ShadButton.mainAxisAlignment}
+  /// How the content row is aligned horizontally, defaults to
+  /// [MainAxisAlignment.start].
   final MainAxisAlignment? mainAxisAlignment;
 
-  /// {@macro ShadButton.onFocusChange}
+  /// Called when the focus state of the field changes.
   final ValueChanged<bool>? onFocusChange;
 
-  /// {@macro ShadButton.expands}
+  /// Whether the button expands to fill the available width.
   final bool? expands;
 
-  /// {@macro ShadButton.textStyle}
+  /// The text style of the value and placeholder.
+  ///
+  /// Defaults to the body style, muted when the field is disabled.
   final TextStyle? textStyle;
 
   @override

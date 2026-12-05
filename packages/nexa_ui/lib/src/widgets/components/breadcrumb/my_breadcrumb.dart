@@ -7,7 +7,23 @@ import '../button/my_button.dart';
 import '../popover/popover.dart';
 import '../text/my_text.dart';
 
+/// A navigation trail that shows the path to the current page.
+///
+/// The [children] are laid out in a [Wrap] with a [separator] between them. All
+/// but the last child use [textStyle]; the last one represents the current page
+/// and uses [currentTextStyle].
+///
+/// ```dart
+/// MyBreadcrumb(
+///   children: [
+///     MyBreadcrumbLink(text: 'Home', onTap: () {}),
+///     MyBreadcrumbLink(text: 'Library', onTap: () {}),
+///     const Text('Data'),
+///   ],
+/// )
+/// ```
 class MyBreadcrumb extends StatelessWidget {
+  /// Creates a breadcrumb trail from [children].
   const MyBreadcrumb({
     required this.children,
     super.key,
@@ -23,20 +39,54 @@ class MyBreadcrumb extends StatelessWidget {
     this.separatorColor,
   });
 
+  /// A separator showing a chevron icon.
   static const Widget arrowSeparator = MyBreadcrumbSeparator();
 
+  /// A separator showing a slash.
   static const Widget slashSeparator = MyBreadcrumbSeparator.slash();
 
+  /// The items of the trail, from the root to the current page.
+  ///
+  /// Nothing is built when empty.
   final List<Widget> children;
+
+  /// The widget placed between two items; defaults to [arrowSeparator].
   final Widget? separator;
+
+  /// The horizontal space on each side of a separator.
+  ///
+  /// Also the vertical space between wrapped lines unless [runSpacing] is set.
   final double spacing;
+
+  /// The vertical space between lines when the trail wraps.
+  ///
+  /// Defaults to [spacing].
   final double? runSpacing;
+
+  /// How the items are aligned along the main axis of the [Wrap].
   final WrapAlignment alignment;
+
+  /// How the items are aligned within each line of the [Wrap].
   final WrapCrossAlignment crossAxisAlignment;
+
+  /// The direction in which the items are laid out; defaults to the ambient
+  /// direction.
   final TextDirection? textDirection;
+
+  /// The direction in which wrapped lines are stacked.
   final VerticalDirection verticalDirection;
+
+  /// The text style of all items except the last.
+  ///
+  /// Defaults to the small body style in the muted foreground color.
   final TextStyle? textStyle;
+
+  /// The text style of the last item, which represents the current page.
+  ///
+  /// Defaults to the small body style in the foreground color.
   final TextStyle? currentTextStyle;
+
+  /// The color of the separators; defaults to the muted foreground color.
   final Color? separatorColor;
 
   @override
@@ -93,7 +143,11 @@ class MyBreadcrumb extends StatelessWidget {
   }
 }
 
+/// A tappable item of a [MyBreadcrumb], rendered as a compact [MyButton].
+///
+/// Provide either [child] or [text], but not both.
 class MyBreadcrumbLink extends StatefulWidget {
+  /// Creates a breadcrumb link showing either [child] or [text].
   const MyBreadcrumbLink({
     super.key,
     this.child,
@@ -109,13 +163,32 @@ class MyBreadcrumbLink extends StatefulWidget {
          'Provide either child or text, but not both.',
        );
 
+  /// A custom widget to show; mutually exclusive with [text].
   final Widget? child;
+
+  /// The label to show; mutually exclusive with [child].
   final String? text;
+
+  /// Called when the link is tapped.
   final VoidCallback? onTap;
+
+  /// Whether the link responds to taps.
   final bool enabled;
+
+  /// The color of the link in its normal state.
+  ///
+  /// Currently not applied by [MyBreadcrumbLink].
   final Color? normalColor;
+
+  /// The color of the link while hovered.
+  ///
+  /// Currently not applied by [MyBreadcrumbLink].
   final Color? hoverColor;
+
+  /// The text style of [text].
   final TextStyle? textStyle;
+
+  /// The type of the underlying button; defaults to [MyButtonType.link].
   final MyButtonType type;
 
   @override
@@ -139,7 +212,12 @@ class _MyBreadcrumbLinkState extends State<MyBreadcrumbLink> {
   }
 }
 
+/// A separator between two items of a [MyBreadcrumb].
+///
+/// Shows an icon (a chevron by default) or, with [MyBreadcrumbSeparator.slash],
+/// a slash character.
 class MyBreadcrumbSeparator extends StatelessWidget {
+  /// Creates a separator showing [icon].
   const MyBreadcrumbSeparator({
     super.key,
     this.icon = LucideIcons.chevronRight,
@@ -147,13 +225,21 @@ class MyBreadcrumbSeparator extends StatelessWidget {
     this.color,
   }) : slash = null;
 
+  /// Creates a separator showing a slash character.
   const MyBreadcrumbSeparator.slash({super.key, this.size = 14, this.color})
     : icon = null,
       slash = '/';
 
+  /// The icon to show; null for the slash variant.
   final IconData? icon;
+
+  /// The character to show instead of an icon; null for the icon variant.
   final String? slash;
+
+  /// The size of the icon; only used by the icon variant.
   final double? size;
+
+  /// The color of the separator; defaults to the ambient icon color.
   final Color? color;
 
   @override
@@ -171,10 +257,17 @@ class MyBreadcrumbSeparator extends StatelessWidget {
   }
 }
 
+/// An ellipsis icon that stands for collapsed items of a [MyBreadcrumb].
+///
+/// Usually used as the child of a [MyBreadcrumbDropdown].
 class MyBreadcrumbEllipsis extends StatelessWidget {
+  /// Creates an ellipsis icon.
   const MyBreadcrumbEllipsis({super.key, this.size = 16, this.color});
 
+  /// The size of the icon.
   final double? size;
+
+  /// The color of the icon; defaults to the muted foreground color.
   final Color? color;
 
   @override
@@ -187,7 +280,13 @@ class MyBreadcrumbEllipsis extends StatelessWidget {
   }
 }
 
+/// A breadcrumb item that opens a popover menu of [items] when tapped.
+///
+/// The [child] is shown as the trigger, followed by a chevron that rotates
+/// while
+/// the menu is open.
 class MyBreadcrumbDropdown extends StatefulWidget {
+  /// Creates a dropdown item with the given trigger [child] and menu [items].
   const MyBreadcrumbDropdown({
     required this.child,
     required this.items,
@@ -198,11 +297,26 @@ class MyBreadcrumbDropdown extends StatefulWidget {
     this.showDropdownArrow = true,
   });
 
+  /// The trigger content, such as a [MyBreadcrumbEllipsis] or a label.
   final Widget child;
+
+  /// The widgets shown in the popover, typically [MyBreadcrumbMenuItem]s.
   final List<Widget> items;
+
+  /// Controls and reports whether the popover is open.
+  ///
+  /// When null the dropdown manages its own controller.
   final MyPopoverController? controller;
+
+  /// Where the popover is placed relative to the trigger.
+  ///
+  /// Defaults to just below the trigger, aligned to its left edge.
   final MyAnchorBase? anchor;
+
+  /// The padding inside the popover; defaults to 4 on all sides.
   final EdgeInsetsGeometry? padding;
+
+  /// Whether a chevron is shown after [child].
   final bool showDropdownArrow;
 
   @override
@@ -299,7 +413,11 @@ class _MyBreadcrumbDropdownState extends State<MyBreadcrumbDropdown> {
   }
 }
 
+/// A row inside the popover of a [MyBreadcrumbDropdown].
+///
+/// Provide either [child] or [text], but not both.
 class MyBreadcrumbMenuItem extends StatelessWidget {
+  /// Creates a menu item showing either [child] or [text].
   const MyBreadcrumbMenuItem({
     super.key,
     this.child,
@@ -312,10 +430,21 @@ class MyBreadcrumbMenuItem extends StatelessWidget {
          'Provide either child or text, but not both.',
        );
 
+  /// A custom widget to show; mutually exclusive with [text].
   final Widget? child;
+
+  /// The label to show; mutually exclusive with [child].
   final String? text;
+
+  /// Called when the item is tapped.
   final VoidCallback? onTap;
+
+  /// The padding inside the item; defaults to 12 horizontally and 8 vertically.
   final EdgeInsetsGeometry? padding;
+
+  /// The text style of the item.
+  ///
+  /// Defaults to the small body style in the popover foreground color.
   final TextStyle? textStyle;
 
   @override

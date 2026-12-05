@@ -3,8 +3,11 @@ import 'package:material_ui/material_ui.dart';
 import '../my_color_scheme.dart';
 import 'status_colors.dart';
 
+/// Color scheme with a neutral accent as primary color, available in a light
+/// and a dark variant.
 @immutable
 class MyNeutralColorScheme extends MyColorScheme {
+  /// Creates a neutral color scheme from explicit colors.
   const MyNeutralColorScheme({
     required super.brightness,
     required super.background,
@@ -38,6 +41,9 @@ class MyNeutralColorScheme extends MyColorScheme {
     required super.chart5,
   });
 
+  /// Creates the light variant of the neutral color scheme.
+  ///
+  /// Every color can be overridden.
   const MyNeutralColorScheme.light({
     super.brightness = Brightness.light,
     super.background = const Color(0xffffffff),
@@ -71,6 +77,9 @@ class MyNeutralColorScheme extends MyColorScheme {
     super.chart5 = const Color(0xff262626),
   });
 
+  /// Creates the dark variant of the neutral color scheme.
+  ///
+  /// Every color can be overridden.
   const MyNeutralColorScheme.dark({
     super.brightness = Brightness.dark,
     super.background = const Color(0xff0a0a0a),

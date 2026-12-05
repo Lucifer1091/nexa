@@ -30,7 +30,24 @@ class _TextFieldSelectionGestureDetectorBuilder
   }
 }
 
+/// A text input built on Flutter's editable text machinery and styled with the
+/// nexa theme.
+///
+/// Supports a [placeholder], [leading] and [trailing] widgets, an optional
+/// keyboard toolbar and the usual text-field options (formatters, max length,
+/// multiline, obscuring, selection).
+///
+/// ```dart
+/// MyInput(
+///   placeholder: 'Email',
+///   keyboardType: TextInputType.emailAddress,
+///   onChanged: (value) => debugPrint(value),
+/// )
+/// ```
 class MyInput extends StatefulWidget {
+  /// Creates a [MyInput].
+  ///
+  /// Provide either [initialValue] or [controller], not both.
   const MyInput({
     super.key,
     this.groupId = EditableText,
@@ -146,6 +163,9 @@ class MyInput extends StatefulWidget {
   /// with [initialValue] if provided.
   final TextEditingController? controller;
 
+  /// The focus node used by this input.
+  ///
+  /// If null, the input creates and owns its own [FocusNode].
   final FocusNode? focusNode;
 
   /// {@macro flutter.widgets.editableText.keyboardType}
@@ -524,11 +544,17 @@ class MyInput extends StatefulWidget {
   /// {@endtemplate}
   final Widget? trailing;
 
-  /// {@macro ShadKeyboardToolbar.toolbarBuilder}
+  /// {@macro MyKeyboardToolbar.toolbarBuilder}
   final WidgetBuilder? keyboardToolbarBuilder;
 
+  /// The padding around the editable text inside the input.
+  ///
+  /// Defaults to 12 logical pixels horizontally and 13 vertically.
   final EdgeInsetsGeometry? contentPadding;
 
+  /// The visual density of the input.
+  ///
+  /// Defaults to a compact density of -2 horizontally and -2.5 vertically.
   final VisualDensity? visualDensity;
 
   static Widget _defaultContextMenuBuilder(
@@ -618,6 +644,9 @@ class MyInput extends StatefulWidget {
     );
   }
 
+  /// A `buildCounter` callback that never shows a counter.
+  ///
+  /// Pass it as [buildCounter] to hide the built-in character counter.
   // ignore: prefer_function_declarations_over_variables
   static final noCounter = (
     context, {
@@ -630,6 +659,7 @@ class MyInput extends StatefulWidget {
   State<MyInput> createState() => MyInputState();
 }
 
+/// The state of a [MyInput].
 class MyInputState extends State<MyInput>
     with RestorationMixin
     implements TextSelectionGestureDetectorBuilderDelegate, AutofillClient {
@@ -649,6 +679,8 @@ class MyInputState extends State<MyInput>
 
   bool _isHovering = false;
 
+  /// Whether a character counter is needed, which is the case when
+  /// [MyInput.maxLength] is set.
   bool get needsCounter => widget.maxLength != null;
 
   bool _showSelectionHandles = false;

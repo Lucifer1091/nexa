@@ -24,8 +24,13 @@ import '../popover/popover.dart';
 import '../tag/my_tag.dart';
 import '../tag/my_tag_styles.dart';
 
+/// The default minimum width of the select trigger and popup.
 const kDefaultSelectMinWidth = 128.0;
+
+/// The default maximum height of the select popup.
 const kDefaultSelectMaxHeight = 384.0;
+
+/// The default spacing between selected chips in a multiple select.
 const kDefaultSelectChipSpacing = 4.0;
 
 /// Builder for the selected option widget in [MySelect].
@@ -59,32 +64,64 @@ typedef MySelectErrorBuilder = Widget Function(
 /// It extends [ValueNotifier] to provide reactive updates when the selected
 /// values change.
 class MySelectController<T> extends ValueNotifier<Set<T>> {
+  /// Creates a [MySelectController] holding [initialValue], or an empty
+  /// selection when it is null.
   MySelectController({Set<T>? initialValue}) : super(initialValue ?? {});
 }
 
 /// Defines the different variants of the [MySelect] widget.
-enum MySelectVariant { primary, search, multiple, multipleWithSearch }
+/// Defines the different variants of the [MySelect] widget.
+enum MySelectVariant {
+  /// Single selection without a search field.
+  primary,
+
+  /// Single selection with a search field in the popup.
+  search,
+
+  /// Multiple selection without a search field.
+  multiple,
+
+  /// Multiple selection with a search field in the popup.
+  multipleWithSearch,
+}
 
 /// Controls how the popover width is resolved.
-enum MySelectPopupWidth { matchTrigger, minTrigger }
+/// Controls how the popover width is resolved.
+enum MySelectPopupWidth {
+  /// The popup is as wide as the trigger.
+  matchTrigger,
+
+  /// The popup is at least as wide as the trigger.
+  minTrigger,
+}
 
 /// Delegate that lazily builds the selectable content of a [MySelect].
 abstract class MySelectItemDelegate {
+  /// Creates a [MySelectItemDelegate].
   const MySelectItemDelegate();
 
+  /// A delegate without any items.
   static const empty = MySelectEmptyItemDelegate();
 
+  /// Builds the item at [index], or returns null if there is none.
   Widget? build(BuildContext context, int index);
 
+  /// The number of items, or null if it is unknown.
   int? get itemCount => null;
 
+  /// Whether the items should be laid out shrink-wrapped.
   bool get preferShrinkWrap => false;
 }
 
 /// Delegate backed by an indexed widget builder.
 class MySelectItemBuilder extends MySelectItemDelegate {
+  /// Creates a [MySelectItemBuilder] that builds items with [builder].
+  ///
+  /// [itemCount] bounds the number of items; when null the builder is called
+  /// until it returns null.
   const MySelectItemBuilder({required this.builder, this.itemCount});
 
+  /// Builds the item at the given index, or returns null if there is none.
   final Widget? Function(BuildContext context, int index) builder;
 
   @override
@@ -98,8 +135,10 @@ class MySelectItemBuilder extends MySelectItemDelegate {
 
 /// Delegate backed by a static list of widgets.
 class MySelectItemList extends MySelectItemDelegate {
+  /// Creates a [MySelectItemList] with the given [children].
   const MySelectItemList(this.children);
 
+  /// The widgets to show, in order.
   final List<Widget> children;
 
   @override
@@ -116,6 +155,7 @@ class MySelectItemList extends MySelectItemDelegate {
 
 /// Empty delegate used when there are no options to render.
 class MySelectEmptyItemDelegate extends MySelectItemDelegate {
+  /// Creates a [MySelectEmptyItemDelegate].
   const MySelectEmptyItemDelegate();
 
   @override
@@ -791,10 +831,14 @@ class MySelect<T> extends StatefulWidget {
   /// {@endtemplate}
   final bool? clearSearchOnClose;
 
-  /// {@macro MyPopover.shadows}
+  /// The shadows applied to the popup.
+  ///
+  /// When null, the default shadows of [MyPopover] are used.
   final List<BoxShadow>? shadows;
 
-  /// {@macro MyPopover.filter}
+  /// The image filter applied behind the popup, for example a blur.
+  ///
+  /// When null, the value from the popover theme is used.
   final ImageFilter? filter;
 
   /// {@template MySelect.popoverController}
@@ -882,6 +926,10 @@ class MySelect<T> extends StatefulWidget {
   MySelectState<T> createState() => MySelectState();
 }
 
+/// The state of a [MySelect].
+///
+/// Exposes the effective controllers and focus nodes (the ones passed to the
+/// widget, or internally owned ones) and the selection operations.
 class MySelectState<T> extends State<MySelect<T>> {
   FocusNode? _internalFocusNode;
   FocusNode? _internalSearchFocusNode;
@@ -890,38 +938,64 @@ class MySelectState<T> extends State<MySelect<T>> {
   MyPopoverController? _popoverController;
   ScrollController? _scrollController;
 
+  /// Whether the scroll-to-bottom chevron is currently shown.
   final showScrollToBottom = ValueNotifier(false);
+
+  /// Whether the scroll-to-top chevron is currently shown.
   final showScrollToTop = ValueNotifier(false);
   final _triggerKey = GlobalKey();
+
+  /// Whether the popup list is being auto-scrolled towards the top.
+  ///
+  /// Set while the pointer is over the scroll-to-top chevron; see
+  /// [animateToTop].
   bool shouldAnimateToTop = false;
+
+  /// Whether the popup list is being auto-scrolled towards the bottom.
+  ///
+  /// Set while the pointer is over the scroll-to-bottom chevron; see
+  /// [animateToBottom].
   bool shouldAnimateToBottom = false;
 
+  /// The effective selection controller: the widget's own or an internal one.
   MySelectController<T> get controller => widget.controller ?? _controller!;
 
+  /// The effective popover controller: the widget's own or an internal one.
   MyPopoverController get popoverController =>
       widget.popoverController ??
       (_popoverController ??= MyPopoverController());
 
+  /// The effective scroll controller of the popup list.
   ScrollController get scrollController =>
       widget.scrollController ?? _scrollController!;
 
+  /// The effective focus node of the trigger.
   FocusNode get focusNode => widget.focusNode ?? _internalFocusNode!;
 
+  /// The effective focus node of the search field.
   FocusNode get searchFocusNode =>
       widget.searchFocusNode ?? (_internalSearchFocusNode ??= FocusNode());
 
+  /// The effective controller of the search field.
   TextEditingController get searchController =>
       widget.searchController ??
       (_internalSearchController ??= TextEditingController());
 
+  /// Whether the popup contains a search field.
   bool get hasSearch =>
       widget.variant == MySelectVariant.search ||
       widget.variant == MySelectVariant.multipleWithSearch;
 
+  /// Whether more than one value can be selected.
   bool get isMultiSelection =>
       widget.variant == MySelectVariant.multiple ||
       widget.variant == MySelectVariant.multipleWithSearch;
 
+  /// Whether the popup scrolls so that the selected value is visible when
+  /// it opens.
+  ///
+  /// Defaults to true for single selection variants and false for multiple
+  /// selection variants.
   bool get ensureSelectedVisible =>
       widget.ensureSelectedVisible ??
       (widget.variant == MySelectVariant.primary ||
@@ -1191,6 +1265,8 @@ class MySelectState<T> extends State<MySelect<T>> {
     return minimum;
   }
 
+  /// Scrolls the popup list towards the top for as long as
+  /// [shouldAnimateToTop] stays true and the list is not at the top.
   Future<void> animateToTop() async {
     await Future<void>.delayed(const Duration(milliseconds: 200));
     while (shouldAnimateToTop && scrollController.hasClients) {
@@ -1203,6 +1279,8 @@ class MySelectState<T> extends State<MySelect<T>> {
     }
   }
 
+  /// Scrolls the popup list towards the bottom for as long as
+  /// [shouldAnimateToBottom] stays true and the list is not at the bottom.
   Future<void> animateToBottom() async {
     await Future<void>.delayed(const Duration(milliseconds: 200));
     while (shouldAnimateToBottom && scrollController.hasClients) {
@@ -1219,6 +1297,13 @@ class MySelectState<T> extends State<MySelect<T>> {
     }
   }
 
+  /// Selects [value].
+  ///
+  /// In single selection the previous selection is replaced. If
+  /// `allowDeselection` is true and [value] is already selected, it is
+  /// deselected instead. Updates the controller, notifies `onChanged` or
+  /// `onMultipleChanged` when the selection changed, and closes the popup if
+  /// `closeOnSelect` is true.
   void select(T value) {
     final previousSelection = controller.value.toSet();
     final nextSelection = previousSelection.toSet();
@@ -1255,6 +1340,10 @@ class MySelectState<T> extends State<MySelect<T>> {
     }
   }
 
+  /// Removes [value] from the selection.
+  ///
+  /// Does nothing unless this is a multiple selection that allows deselection
+  /// and [value] is currently selected. Notifies `onMultipleChanged`.
   void deselect(T value) {
     if (!isMultiSelection ||
         !widget.allowDeselection ||
@@ -1789,7 +1878,13 @@ class MySelectState<T> extends State<MySelect<T>> {
   }
 }
 
+/// An option of a [MySelect] popup.
+///
+/// It shows [child], highlights on hover or focus and, when its [value] is
+/// the selected one, shows [selectedIcon] and the selected styling. Selecting
+/// it (by tap or the enter key) selects [value] in the enclosing [MySelect].
 class MyOption<T> extends StatefulWidget {
+  /// Creates a [MyOption] for [value] that shows [child].
   const MyOption({
     required this.value,
     required this.child,

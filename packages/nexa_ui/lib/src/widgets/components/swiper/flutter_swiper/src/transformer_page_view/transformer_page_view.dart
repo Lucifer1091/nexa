@@ -4,22 +4,20 @@ import 'package:flutter/widgets.dart';
 
 import 'index_controller.dart';
 
-///
-/// NOTICE::
-///
-/// In order to make package smaller,currently we're not supporting any build-in page transformers
-/// You can find build in transforms here:
-///
-///
-///
-
+/// The number of extra pages added to the item count in loop mode.
 const int kMaxValue = 2000000000;
+
+/// The real page index that item zero maps to in loop mode, so the view can
+/// be scrolled backwards as well as forwards.
 const int kMiddleValue = 1000000000;
 
-///  Default auto play transition duration (in millisecond)
+/// The default duration of page transitions, in milliseconds.
 const int kDefaultTransactionDuration = 300;
 
+/// Describes the position and state of one page, passed to
+/// [PageTransformer.transform].
 class TransformInfo {
+  /// Creates a [TransformInfo].
   TransformInfo({
     this.index = 0,
     this.position = 0,
@@ -39,13 +37,12 @@ class TransformInfo {
   /// The `height` of the `TransformerPageView`
   final double? height;
 
-  /// The `position` of the widget pass to [PageTransformer.transform]
-  ///  A `position` describes how visible the widget is.
-  ///  The widget in the center of the screen' which is  full visible, position is 0.0.
-  ///  The widge in the left ,may be hidden, of the screen's position is less than 0.0, -1.0 when out of the screen.
-  ///  The widge in the right ,may be hidden, of the screen's position is greater than 0.0,  1.0 when out of the screen
+  /// How visible the page is, clamped to the range -1 to 1.
   ///
-  ///
+  /// A page that is fully visible in the center has a position of 0. Pages to
+  /// the left (or above) have a negative position, reaching -1 when they are
+  /// out of view. Pages to the right (or below) are positive, reaching 1 when
+  /// out of view.
   final double position;
 
   /// The `index` of the widget pass to [PageTransformer.transform]
@@ -71,23 +68,35 @@ class TransformInfo {
   final Axis? scrollDirection;
 }
 
+/// Transforms pages of a [TransformerPageView] as they scroll.
+///
+/// Implement [transform] to wrap each page in the widgets that produce the
+/// desired effect, using the page position in [TransformInfo.position].
 abstract class PageTransformer {
+  /// Creates a [PageTransformer].
+  ///
+  /// Set [reverse] when the page view scrolls in reverse.
   PageTransformer({this.reverse = false});
 
+  /// Whether the position of the pages is computed in reverse.
   final bool reverse;
 
-  /// Return a transformed widget, based on child and TransformInfo
+  /// Returns [child] wrapped in the transform described by [info].
   Widget transform(Widget child, TransformInfo info);
 }
 
+/// Signature of a function that transforms [child] using [info].
 typedef PageTransformerBuilderCallback = Widget Function(
   Widget child,
   TransformInfo info,
 );
 
+/// A [PageTransformer] that delegates to a [builder] function.
 class PageTransformerBuilder extends PageTransformer {
+  /// Creates a [PageTransformerBuilder] that transforms with [builder].
   PageTransformerBuilder({required this.builder, super.reverse});
 
+  /// The function called to transform each page.
   final PageTransformerBuilderCallback builder;
 
   @override
@@ -96,7 +105,15 @@ class PageTransformerBuilder extends PageTransformer {
   }
 }
 
+/// A [PageController] that maps real page indices to render indices.
+///
+/// In loop mode the real index is offset by a large value so the view can be
+/// scrolled in both directions endlessly.
 class TransformerPageController extends PageController {
+  /// Creates a [TransformerPageController].
+  ///
+  /// The [initialPage] is a render index, it is converted to a real index
+  /// considering [loop], [itemCount] and [reverse].
   TransformerPageController({
     int initialPage = 0,
     super.keepPage,
@@ -112,14 +129,23 @@ class TransformerPageController extends PageController {
            reverse,
          ),
        );
+
+  /// Whether the pages loop endlessly.
   final bool loop;
+
+  /// The number of pages.
   final int itemCount;
+
+  /// Whether the page order is reversed.
   final bool reverse;
 
+  /// Returns the render index (the index of the item) for real page [index].
   int getRenderIndexFromRealIndex(int index) {
     return _getRenderIndexFromRealIndex(index, loop, itemCount, reverse);
   }
 
+  /// Returns the real number of pages, which is much larger than [itemCount] in
+  /// loop mode.
   int getRealItemCount() {
     if (itemCount == 0) return 0;
 
@@ -150,6 +176,7 @@ class TransformerPageController extends PageController {
     return renderIndex;
   }
 
+  /// The real page, without the loop and reverse mapping applied.
   double? get realPage {
     return super.page;
   }
@@ -185,6 +212,7 @@ class TransformerPageController extends PageController {
         : realPage;
   }
 
+  /// Returns the real page index for the render index [index].
   int getRealIndexFromRenderIndex(int index) {
     return _getRealIndexFromRenderIndex(index, loop, itemCount, reverse);
   }
@@ -203,6 +231,8 @@ class TransformerPageController extends PageController {
   }
 }
 
+/// A page view that lets a [PageTransformer] transform each page while it
+/// scrolls.
 class TransformerPageView extends StatefulWidget {
   /// Creates a scrollable list that works page by page using widgets that are
   /// created on demand.
@@ -235,6 +265,7 @@ class TransformerPageView extends StatefulWidget {
   }) : duration =
            duration ?? Duration(milliseconds: kDefaultTransactionDuration);
 
+  /// Creates a [TransformerPageView] from a list of [children].
   factory TransformerPageView.children({
     required PageTransformer transformer,
     required List<Widget> children,
@@ -272,9 +303,9 @@ class TransformerPageView extends StatefulWidget {
     );
   }
 
-  /// Create a `transformed` widget base on the widget that has been passed to  the [PageTransformer.transform].
-  /// See [TransformInfo]
+  /// Transforms each page while it scrolls.
   ///
+  /// See [PageTransformer] and [TransformInfo].
   final PageTransformer? transformer;
 
   /// Same as [PageView.scrollDirection]
@@ -293,9 +324,10 @@ class TransformerPageView extends StatefulWidget {
   /// Same as [PageView.onPageChanged]
   final ValueChanged<int>? onPageChanged;
 
+  /// Builds the page for a render index between zero and [itemCount].
   final IndexedWidgetBuilder itemBuilder;
 
-  // See [IndexController.mode],[IndexController.next],[IndexController.previous]
+  /// The controller used to move to another page programmatically.
   final IndexController? controller;
 
   /// Animation duration
@@ -304,18 +336,26 @@ class TransformerPageView extends StatefulWidget {
   /// Animation curve
   final Curve curve;
 
+  /// The page controller used by the underlying page view.
+  ///
+  /// When null a controller is created from [index], [loop], [itemCount] and
+  /// [viewportFraction].
   final TransformerPageController? pageController;
 
   /// Set true to open infinity loop mode.
   final bool loop;
 
-  /// This value is only valid when `pageController` is not set,
+  /// The number of pages.
+  ///
+  /// Only used when [pageController] is not set.
   final int itemCount;
 
-  /// This value is only valid when `pageController` is not set,
+  /// The fraction of the viewport that each page occupies.
+  ///
+  /// Only used when [pageController] is not set.
   final double viewportFraction;
 
-  /// If not set, it is controlled by this widget.
+  /// The index of the initially shown page.
   final int index;
 
   @override
@@ -323,6 +363,10 @@ class TransformerPageView extends StatefulWidget {
     return _TransformerPageViewState();
   }
 
+  /// Returns the real page index for the render index [index].
+  ///
+  /// The result accounts for [reverse] and, in [loop] mode, for the offset of
+  /// `kMiddleValue`.
   static int getRealIndexFromRenderIndex({
     bool reverse = false,
     int index = 0,
@@ -336,6 +380,7 @@ class TransformerPageView extends StatefulWidget {
     return initPage;
   }
 
+  /// Creates a [PageController] that starts at the real index of [index].
   static PageController createPageController({
     bool reverse = false,
     int index = 0,

@@ -1,11 +1,19 @@
 import 'package:material_ui/material_ui.dart';
 
+/// Dismisses the keyboard when the area of [child] is tapped.
+///
+/// Taps on any part of [child], including empty space, remove the focus from
+/// the focused input.
 class DismissKeyboard extends StatelessWidget {
+  /// Creates a widget that dismisses the keyboard when [child] is tapped.
   const DismissKeyboard({required this.child, super.key});
 
+  /// The widget to wrap.
   final Widget child;
 
   // Can be added in Context Extensions
+  /// Removes the focus from the focused input of [context], which hides the
+  /// keyboard.
   static void hideKeyboard(BuildContext context) {
     // https://github.com/flutter/flutter/issues/54277#issuecomment-640998757
     final currentScope = FocusScope.of(context);

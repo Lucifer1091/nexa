@@ -73,10 +73,10 @@ class SliverAnimatedGap extends ImplicitlyAnimatedWidget {
          'mainAxisExtent must be non-negative and less than infinity',
        );
 
-  /// {@macro sliverGap.mainAxisExtent}
+  /// The space taken along the scroll axis. Changes are animated.
   final double mainAxisExtent;
 
-  /// {@macro sliverGap.color}
+  /// The fill color of the gap, or `null` for none. Changes are animated.
   final Color? color;
 
   @override

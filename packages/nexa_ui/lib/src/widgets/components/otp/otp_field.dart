@@ -10,6 +10,10 @@ import '../../common/my_provider.dart';
 import '../input/controllers/text_edit_controller.dart';
 import '../input/my_input.dart';
 
+/// A zero-width space that marks an empty OTP slot.
+///
+/// Each slot holds this character while it has no digit, so that backspace can
+/// still be detected in an empty slot.
 const kInvisibleCharCode = '\u200b';
 
 /// A customizable one-time password (OTP) input widget with multiple fields.
@@ -86,16 +90,28 @@ class MyOtp extends StatefulWidget {
   State<MyOtp> createState() => MyOtpState();
 }
 
+/// The state of a [MyOtp].
+///
+/// Slots and groups register themselves here so the OTP can move focus between
+/// slots and combine their text into a single value. It is exposed to
+/// descendants through a provider and is mostly meant for [MyOtpSlot] and
+/// [MyOtpGroup].
 class MyOtpState extends State<MyOtp> {
+  /// The focus nodes and controllers of the slots registered so far, in order.
   final registeredOTPs =
       <({FocusNode focusNode, TextEditingController controller})>[];
 
-  late Listenable listenable;
-
+  /// The current character of each slot, with an empty string for an empty
+  /// slot.
   late final values = List<String>.filled(widget.maxLength, '');
 
+  /// The whole OTP value, with a space for each empty slot.
+  ///
+  /// Listeners are notified on every change, which also calls
+  /// [MyOtp.onChanged].
   late final ValueNotifier<String> result;
 
+  /// The number of [MyOtpGroup]s registered so far.
   int groups = 0;
 
   @override
@@ -116,6 +132,9 @@ class MyOtpState extends State<MyOtp> {
   }
 
   // Call this method to register a slot, returns the index of the slot
+  /// Registers a slot and returns its zero-based index.
+  ///
+  /// The slot is filled from the OTP's initial value if it is still empty.
   int registerSlot({
     required FocusNode focusNode,
     required TextEditingController controller,
@@ -151,6 +170,7 @@ class MyOtpState extends State<MyOtp> {
   }
 
   // Call this method to register a group, returns the index of the group
+  /// Registers a group and returns its zero-based index.
   int registerGroup() {
     groups++;
     WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -159,6 +179,7 @@ class MyOtpState extends State<MyOtp> {
     return groups - 1;
   }
 
+  /// Starts updating [values] and [result] when the slot at [index] changes.
   void listenToSlot(int index) {
     final slot = registeredOTPs[index];
 
@@ -176,6 +197,10 @@ class MyOtpState extends State<MyOtp> {
     });
   }
 
+  /// Moves focus to the slot at [index] if it exists.
+  ///
+  /// If [clear] is true the slot's text is reset to empty. Does nothing when
+  /// [MyOtp.jumpToNextWhenFilled] is false.
   void jumpToSlot(int index, {bool clear = false}) {
     if (!widget.jumpToNextWhenFilled) return;
     if (index < registeredOTPs.length) {
@@ -185,6 +210,7 @@ class MyOtpState extends State<MyOtp> {
     }
   }
 
+  /// Moves focus to the slot after the focused one, unless it is the last.
   void jumpToNextSlot() {
     final focusedSlotIndex = registeredOTPs.indexWhere(
       (slot) => slot.focusNode.hasFocus,
@@ -193,6 +219,9 @@ class MyOtpState extends State<MyOtp> {
     jumpToSlot(focusedSlotIndex + 1);
   }
 
+  /// Moves focus to the slot before the focused one, unless it is the first.
+  ///
+  /// If [clear] is true that slot is emptied.
   void jumpToPreviousSlot({bool clear = false}) {
     final focusedSlotIndex = registeredOTPs.indexWhere(
       (slot) => slot.focusNode.hasFocus,
@@ -201,6 +230,9 @@ class MyOtpState extends State<MyOtp> {
     jumpToSlot(focusedSlotIndex - 1, clear: clear);
   }
 
+  /// Writes each character of [values] into the slot with the same index.
+  ///
+  /// The string must not be longer than the number of registered slots.
   void setValues(String values) {
     for (var i = 0; i < values.length; i++) {
       final slot = registeredOTPs[i];
@@ -228,9 +260,15 @@ class MyOtpState extends State<MyOtp> {
   }
 }
 
+/// A group of consecutive [MyOtpSlot]s inside a [MyOtp].
+///
+/// Slots of one group share rounded corners: the first and last slot of a group
+/// get the outer radius.
 class MyOtpGroup extends StatefulWidget {
+  /// Creates a group that lays out [children] in a row.
   const MyOtpGroup({required this.children, super.key});
 
+  /// The slots, and any other widgets, of the group.
   final List<Widget> children;
 
   @override
@@ -256,7 +294,13 @@ class _MyOtpGroupState extends State<MyOtpGroup> {
   }
 }
 
+/// A single-character input of a [MyOtp].
+///
+/// Must be placed inside a [MyOtp]. Typing a character moves focus to the next
+/// slot, deleting one moves it to the previous slot, and pasting a full code
+/// into the first slot fills all slots.
 class MyOtpSlot extends StatefulWidget {
+  /// Creates a slot.
   const MyOtpSlot({
     super.key,
     this.focusNode,

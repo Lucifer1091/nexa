@@ -5,9 +5,25 @@ import 'package:nexa_theme/nexa_theme.dart';
 import '../image/my_image.dart';
 import '../link/my_link.dart';
 
-enum MyFooterType { text, link, brand }
+/// The layout of a [MyFooter].
+enum MyFooterType {
+  /// Shows only [MyFooter.text].
+  text,
 
+  /// Shows [MyFooter.links] above [MyFooter.text].
+  link,
+
+  /// Shows the [MyFooter.logo].
+  brand,
+}
+
+/// A small centered page footer showing text, links or a brand logo.
+///
+/// ```dart
+/// const MyFooter(MyFooterType.text, text: 'Copyright 2025')
+/// ```
 class MyFooter extends StatelessWidget {
+  /// Creates a [MyFooter] with the given layout [type].
   const MyFooter(
     this.type, {
     super.key,
@@ -18,11 +34,26 @@ class MyFooter extends StatelessWidget {
     this.height,
   });
 
+  /// The image source of the logo shown by [MyFooterType.brand].
+  ///
+  /// The text is shown when there is no logo.
   final String? logo;
+
+  /// The layout of the footer.
   final MyFooterType type;
+
+  /// The small muted text, such as a copyright line.
   final String text;
+
+  /// The width of the logo image.
   final double? width;
+
+  /// The height of the logo image.
   final double? height;
+
+  /// The links shown by [MyFooterType.link], separated by vertical dividers.
+  ///
+  /// The text is shown instead when the list is empty.
   final List<MyLink> links;
 
   @override

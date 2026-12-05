@@ -5,11 +5,26 @@ import 'package:nexa_theme/nexa_theme.dart';
 import '../widgets/components/dialog/my_dialog.dart';
 
 /// Enum representing types of bottom sheet dialogs.
-enum BottomSheetDialog { dialog, bottomSheet }
+enum BottomSheetDialog {
+  /// Shows the content in a dialog.
+  dialog,
 
+  /// Shows the content in a bottom sheet.
+  bottomSheet,
+}
+
+/// Helpers for showing bottom sheets.
 class MyBottomSheet {
   MyBottomSheet._();
 
+  /// Shows a modal bottom sheet with [bottomSheet] as its body and returns the
+  /// value it is popped with.
+  ///
+  /// The sheet has a drag handle ([showTopBar]), an optional [header] and
+  /// [title], and a divider below them ([showDivider]). Its background is
+  /// [color], its size is limited to [maxHeight] and [maxWidth] (both 500 when
+  /// null) and [isScrollControlled] and [isDismissible] behave as in
+  /// [showModalBottomSheet]. [duration] is currently not used.
   static Future<T?> show<T>(
     BuildContext context, {
     required Widget bottomSheet,
@@ -51,6 +66,10 @@ class MyBottomSheet {
     );
   }
 
+  /// Builds the rounded, white content of a bottom sheet used by [show].
+  ///
+  /// It stacks the optional drag handle ([showTopBar]), [header], [title] and
+  /// divider ([showDivider]) above [bottomSheet].
   static ClipRRect buildBottomSheetContent(
     BuildContext context, {
     required Widget bottomSheet,
@@ -112,6 +131,12 @@ class MyBottomSheet {
     }
   }
 
+  /// Shows a bottom sheet that floats above the content, with a transparent
+  /// background so [builder] decides its look.
+  ///
+  /// The barrier fades between [MyColors.lightScrim] and [MyColors.darkScrim]
+  /// depending on the theme. The remaining parameters behave as in
+  /// [showModalBottomSheet].
   static Future<T?> floating<T>({
     required BuildContext context,
     required WidgetBuilder builder,
@@ -152,7 +177,12 @@ class MyBottomSheet {
   }
 }
 
+/// A modal bottom sheet route with a transparent background and a themed,
+/// fading barrier.
+///
+/// It is the route pushed by [MyBottomSheet.floating].
 class BottomSheetRoute<T> extends ModalBottomSheetRoute<T> {
+  /// Creates a [BottomSheetRoute] that shows the sheet built by [builder].
   BottomSheetRoute({
     required super.builder,
     required super.isScrollControlled,

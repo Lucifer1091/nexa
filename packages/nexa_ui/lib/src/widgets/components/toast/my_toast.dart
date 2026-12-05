@@ -18,6 +18,9 @@ part 'my_toast_impl.dart';
 
 /// App-root-scoped owner for toast configuration and overlay entries.
 class MyToastController {
+  /// Creates a [MyToastController] with a default [setting] and [style].
+  ///
+  /// Both default to [MyToast.defaultSetting] and [MyToast.defaultStyle].
   MyToastController({
     this._setting = MyToast.defaultSetting,
     this._style = MyToast.defaultStyle,
@@ -28,15 +31,31 @@ class MyToastController {
   final Set<ToastController> _ownedToasts = <ToastController>{};
   bool _disposed = false;
 
+  /// The default sliding setting used by toasts shown through this controller.
   SlidingToastSetting get setting => _setting;
+
+  /// The default style used by toasts shown through this controller.
   ToastStyle get style => _style;
 
+  /// Replaces the default [setting] and [style] when they are not null.
+  ///
+  /// Does nothing after the controller is disposed.
   void configure({SlidingToastSetting? setting, ToastStyle? style}) {
     if (_disposed) return;
     _setting = setting ?? _setting;
     _style = style ?? _style;
   }
 
+  /// Shows a toast with the given [title] and returns a controller to close it.
+  ///
+  /// The [leading] and [trailing] widgets are shown at the start and end of the
+  /// toast. Without [toastSetting] and [toastStyle] the defaults of this
+  /// controller are used. [onTapped] is called when the toast is tapped and
+  /// [onDisposed] after it is removed.
+  ///
+  /// The toast is shown in [overlayState], or in the root overlay found from
+  /// [context]. When no overlay is found, or the controller is disposed,
+  /// nothing is shown and an empty [ToastController] is returned.
   ToastController show({
     required BuildContext context,
     required Widget title,
@@ -69,6 +88,7 @@ class MyToastController {
     return controller;
   }
 
+  /// Closes every toast that was shown through this controller.
   void closeAll() {
     for (final toast in _ownedToasts.toList(growable: false)) {
       toast.close();
@@ -76,6 +96,7 @@ class MyToastController {
     _ownedToasts.clear();
   }
 
+  /// Closes all toasts and stops this controller from showing new ones.
   void dispose() {
     if (_disposed) return;
     closeAll();
@@ -83,9 +104,29 @@ class MyToastController {
   }
 }
 
+/// Shows toast messages that slide in over the app.
+///
+/// Use [simple], [success], [info], [warning] and [error] for common messages,
+/// or [show] with your own widgets. Call [init] once to change the defaults.
+///
+/// ```dart
+/// MyToast.success(context: context, title: 'Saved')
+/// ```
 class MyToast {
   MyToast._();
 
+  /// Shows a toast with the given [title] and returns a controller to close it.
+  ///
+  /// The [leading] and [trailing] widgets are shown at the start and end of the
+  /// toast. [onTapped] is called when the toast is tapped and [onDisposed]
+  /// after it is removed.
+  ///
+  /// When [context] belongs to an app that provides a toast controller, the
+  /// defaults of that controller are used for [toastSetting] and [toastStyle],
+  /// otherwise [defaultSetting] and [defaultStyle]. The toast is shown in
+  /// [overlayState], or in the root overlay found from [context]. When no
+  /// overlay is found, nothing is shown and an empty [ToastController] is
+  /// returned.
   static ToastController show({
     required Widget title,
     BuildContext? context,
@@ -127,6 +168,11 @@ class MyToast {
     );
   }
 
+  /// Shows a toast with a [title] and optional [subtitle], without an icon
+  /// or progress bar.
+  ///
+  /// The toast stays for [duration] (3 seconds by default), [action] is shown
+  /// at its end and [toastAlignment] sets where it appears.
   static void simple({
     BuildContext? context,
     String? title,
@@ -146,6 +192,9 @@ class MyToast {
     );
   }
 
+  /// Shows a toast with a success icon and a [title] and optional [subtitle].
+  ///
+  /// See [simple] for the parameters.
   static void success({
     BuildContext? context,
     String? title,
@@ -166,6 +215,9 @@ class MyToast {
     );
   }
 
+  /// Shows a toast with an info icon and a [title] and optional [subtitle].
+  ///
+  /// See [simple] for the parameters.
   static void info({
     BuildContext? context,
     String? title,
@@ -186,6 +238,9 @@ class MyToast {
     );
   }
 
+  /// Shows a toast with a warning icon and a [title] and optional [subtitle].
+  ///
+  /// See [simple] for the parameters.
   static void warning({
     BuildContext? context,
     String? title,
@@ -206,6 +261,9 @@ class MyToast {
     );
   }
 
+  /// Shows a toast with an error icon and a [title] and optional [subtitle].
+  ///
+  /// See [simple] for the parameters.
   static void error({
     BuildContext? context,
     String? title,
@@ -264,16 +322,27 @@ class MyToast {
     );
   }
 
+  /// Closes all toasts that were shown through the toast controller of the app
+  /// that contains [context].
   static void closeAll(BuildContext context) {
     MyOverlayScope.of(context).toast.closeAll();
   }
 
+  /// The sliding setting used when no other setting is given.
+  ///
+  /// Toasts appear at the top center.
   static const SlidingToastSetting defaultSetting = SlidingToastSetting(
     toastAlignment: Alignment.topCenter,
     toastStartPosition: ToastPosition.top,
   );
+
+  /// The style used when no other style is given.
   static const ToastStyle defaultStyle = ToastStyle();
 
+  /// Changes the default [setting] and [style] of the toasts of the app that
+  /// contains [context].
+  ///
+  /// Only the values that are not null are replaced.
   static void init({
     required BuildContext context,
     SlidingToastSetting? setting,

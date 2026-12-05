@@ -3,7 +3,14 @@ import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
 
+/// Plays a one-shot scale bounce on [child] whenever it is built or
+/// reconfigured.
+///
+/// The child scales from [beginScale] (or a value derived from [value]) to
+/// [endScale] over [duration] using [curve], which defaults to an elastic
+/// curve.
 class AnimatedBounce extends StatefulWidget {
+  /// Creates an [AnimatedBounce].
   const AnimatedBounce({
     required this.child,
     super.key,
@@ -15,8 +22,13 @@ class AnimatedBounce extends StatefulWidget {
     this.alignment = Alignment.center,
   });
 
+  /// The widget that is scaled.
   final Widget child;
+
+  /// The duration of the bounce.
   final Duration duration;
+
+  /// The curve of the scale animation.
   final Curve curve;
 
   /// Bounce intensity used to derive the default starting scale.

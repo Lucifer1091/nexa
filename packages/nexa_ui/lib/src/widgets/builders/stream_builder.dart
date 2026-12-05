@@ -2,7 +2,12 @@ import 'package:flutter/widgets.dart';
 
 import '../../extensions/misc/async.dart';
 
+/// Builds a widget for each value of a [Stream].
+///
+/// Shows [onLoading] (or [inProgress]) while waiting for the first event,
+/// [onSuccess] for every data event and [onError] (or [inProgress]) on errors.
 class MyStreamBuilder<T> extends StatelessWidget {
+  /// Creates a [MyStreamBuilder].
   const MyStreamBuilder({
     required this.stream,
     required this.onSuccess,

@@ -7,6 +7,9 @@ import 'package:material_ui/material_ui.dart';
 /// If you only need to blur the child itself, prefer [ImageFiltered] because
 /// it is usually cheaper than a [BackdropFilter].
 class MyBlur extends StatelessWidget {
+  /// Creates a [MyBlur].
+  ///
+  /// [blur] and [elevation] must not be negative.
   const MyBlur({
     super.key,
     this.child,
@@ -21,14 +24,35 @@ class MyBlur extends StatelessWidget {
   }) : assert(blur >= 0, 'blur must be non-negative'),
        assert(elevation >= 0, 'elevation must be non-negative');
 
+  /// The widget shown on top of the blurred backdrop.
   final Widget? child;
+
+  /// The height of the blurred area, or null to size to [child].
   final double? height;
+
+  /// The width of the blurred area, or null to size to [child].
   final double? width;
+
+  /// The elevation of the [Material] shadow below the blurred area.
+  ///
+  /// No shadow is drawn when this is zero.
   final double elevation;
+
+  /// The blur sigma applied to the backdrop, in logical pixels.
+  ///
+  /// No filter is applied when it is effectively zero.
   final double blur;
+
+  /// The padding between the blurred area and [child].
   final EdgeInsetsGeometry padding;
+
+  /// The tint painted over the blurred backdrop.
   final Color color;
+
+  /// The corner radius used to clip the blurred area and its shadow.
   final BorderRadius? borderRadius;
+
+  /// How the blurred area is clipped. Use [Clip.none] to disable clipping.
   final Clip clipBehavior;
 
   static const _kMinVisibleBlur = 0.001;

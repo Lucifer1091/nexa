@@ -1,10 +1,17 @@
 import 'package:flutter/rendering.dart';
 
+/// A render sliver that takes a fixed extent along the scroll axis.
+///
+/// It is the render object behind [SliverGap].
 class RenderSliverGap extends RenderSliver {
+  /// Creates a render sliver of the given extent and optional color.
   RenderSliverGap({required this._mainAxisExtent, this._color});
 
+  /// The extent along the scroll axis.
   double get mainAxisExtent => _mainAxisExtent;
   double _mainAxisExtent;
+
+  /// Sets the extent along the scroll axis and marks the layout dirty.
   set mainAxisExtent(double value) {
     if (_mainAxisExtent != value) {
       _mainAxisExtent = value;
@@ -12,8 +19,11 @@ class RenderSliverGap extends RenderSliver {
     }
   }
 
+  /// The color painted over the gap, or `null` to paint nothing.
   Color? get color => _color;
   Color? _color;
+
+  /// Sets the color and marks the paint dirty.
   set color(Color? value) {
     if (_color != value) {
       _color = value;

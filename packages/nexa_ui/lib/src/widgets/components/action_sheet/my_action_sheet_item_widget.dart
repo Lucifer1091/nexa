@@ -9,7 +9,12 @@ import '../../packages/gap/src/widgets/gap.dart';
 import '../text/my_text.dart';
 import './my_action_sheet.dart';
 
+/// An icon-and-label tile used by the grid and group action sheet layouts.
+///
+/// Tapping an enabled item calls [onSelected] and then pops the enclosing
+/// route.
 class MyActionSheetItemWidget extends StatefulWidget {
+  /// Creates a tile for [item] at position [index].
   const MyActionSheetItemWidget({
     required this.index,
     super.key,
@@ -17,8 +22,13 @@ class MyActionSheetItemWidget extends StatefulWidget {
     this.onSelected,
   });
 
+  /// The item to display; nothing is shown when null.
   final ActionSheetItem? item;
+
+  /// The position of [item], passed to [onSelected].
   final int index;
+
+  /// Called with [item] and [index] when the tile is tapped.
   final MyActionSheetItemCallback? onSelected;
 
   @override
@@ -113,6 +123,7 @@ class _MyActionSheetItemWidgetState extends State<MyActionSheetItemWidget> {
   }
 }
 
+/// Returns the row main-axis alignment that corresponds to [align].
 MainAxisAlignment getMainAxisAlignment(MyActionSheetAlign align) {
   switch (align) {
     case MyActionSheetAlign.left:
@@ -124,6 +135,10 @@ MainAxisAlignment getMainAxisAlignment(MyActionSheetAlign align) {
   }
 }
 
+/// Builds the cancel button shown below the grid and group layouts.
+///
+/// The top padding is larger when [showPagination] is true. Tapping the button
+/// calls [onCancel] and then pops the enclosing route.
 Widget buildCancelButton(
   BuildContext context,
   bool showPagination,

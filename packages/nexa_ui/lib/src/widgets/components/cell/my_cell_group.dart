@@ -7,15 +7,42 @@ import './my_cell.dart';
 import './my_cell_inherited.dart';
 import './my_cell_style.dart';
 
+/// Signature of a function that builds the widget for a cell of a
+/// [MyCellGroup].
+///
+/// Receives the original [cell] and its [index] in the group.
 typedef MyCellBuilder = Widget Function(
   BuildContext context,
   MyCell cell,
   int index,
 );
 
-enum MyCellGroupTheme { defaults, card }
+/// The look of a [MyCellGroup].
+enum MyCellGroupTheme {
+  /// Cells are laid out edge to edge.
+  defaults,
 
+  /// Cells are inset in a card with rounded corners.
+  card,
+}
+
+/// A vertical list of [MyCell]s with an optional title, border and separators.
+///
+/// The group gives its cells a shared [MyCellStyle] and draws a separator
+/// between them (unless a cell's [MyCell.bordered] is false).
+///
+/// ```dart
+/// MyCellGroup(
+///   title: 'Account',
+///   theme: MyCellGroupTheme.card,
+///   cells: const [
+///     MyCell(title: 'Profile', arrow: true),
+///     MyCell(title: 'Security', arrow: true),
+///   ],
+/// )
+/// ```
 class MyCellGroup extends StatefulWidget {
+  /// Creates a group of [cells].
   const MyCellGroup({
     required this.cells,
     super.key,
@@ -29,14 +56,39 @@ class MyCellGroup extends StatefulWidget {
     this.showLastBorder = false,
   });
 
+  /// Whether an outline is drawn around the group.
   final bool? bordered;
+
+  /// The look of the group.
   final MyCellGroupTheme? theme;
+
+  /// A heading shown above the cells.
+  ///
+  /// Ignored when [titleWidget] is set.
   final String? title;
+
+  /// A custom heading widget shown above the cells instead of [title].
   final Widget? titleWidget;
+
+  /// The cells shown in the group.
   final List<MyCell> cells;
+
+  /// Builds the widget shown for each cell, e.g. to wrap or replace it.
+  ///
+  /// When null the cells are shown as they are.
   final MyCellBuilder? builder;
+
+  /// The style shared by the cells and the title of the group.
+  ///
+  /// Defaults to the theme's default cell style.
   final MyCellStyle? style;
+
+  /// Whether the cells scroll inside the group.
+  ///
+  /// When false the group is as tall as its cells and does not scroll.
   final bool? scrollable;
+
+  /// Whether a separator is also drawn below the last cell.
   final bool? showLastBorder;
 
   @override

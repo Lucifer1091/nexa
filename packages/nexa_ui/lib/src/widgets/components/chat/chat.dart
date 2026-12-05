@@ -11,7 +11,8 @@ import 'axis_direction.dart';
 
 /// Scoped styling defaults for chat widgets.
 ///
-/// Values provided here are used when a [MyChatBubble] does not specify the same
+/// Values provided here are used when a [MyChatBubble] does not specify the
+/// same
 /// property directly.
 class MyChatTheme {
   /// Default alignment for chat bubbles.
@@ -126,14 +127,18 @@ Border? _borderFromSide(BorderSide? side) {
   );
 }
 
-/// A widget that constrains the width of its child based on a factor and aligns it.
+/// A widget that constrains the width of its child based on a factor and aligns
+/// it.
 ///
-/// This widget is used by [MyChatBubble] to limit the width of the bubble relative to
+/// This widget is used by [MyChatBubble] to limit the width of the bubble
+/// relative to
 /// the available width and to align it within that space.
 ///
 /// Parameters:
-/// - [widthFactor] (`double`, required): The fraction of the available width that the child should occupy.
-/// - [alignment] (`AxisAlignmentGeometry`, required): The alignment of the child within the available space.
+/// - [widthFactor] (`double`, required): The fraction of the available width
+/// that the child should occupy.
+/// - [alignment] (`AxisAlignmentGeometry`, required): The alignment of the
+/// child within the available space.
 /// - [child] (`Widget`, required): The widget below this widget in the tree.
 class _ChatConstrainedBox extends SingleChildRenderObjectWidget {
   /// The fraction of the available width that the child should occupy.
@@ -182,8 +187,10 @@ class _RenderChatConstrainedBox extends RenderShiftedBox {
   /// Creates a [_RenderChatConstrainedBox].
   ///
   /// Parameters:
-  /// - [_widthFactor] (`double`, required): The fraction of the available width that the child should occupy.
-  /// - [_alignment] (`AxisAlignment`, required): The alignment of the child within the available space.
+  /// - [_widthFactor] (`double`, required): The fraction of the available width
+  /// that the child should occupy.
+  /// - [_alignment] (`AxisAlignment`, required): The alignment of the child
+  /// within the available space.
   /// - [child] (`RenderBox?`, optional): The child render object.
   _RenderChatConstrainedBox({
     required this._widthFactor,
@@ -317,19 +324,28 @@ class MyChatGroup extends StatelessWidget {
   /// Creates a [MyChatGroup].
   ///
   /// Parameters:
-  /// - [children] (`List<Widget>`, required): The list of chat bubbles to display.
-  /// - [alignment] (`AxisAlignmentGeometry?`, optional): The alignment of the chat bubbles within the group.
+  /// - [children] (`List<Widget>`, required): The list of chat bubbles to
+  /// display.
+  /// - [alignment] (`AxisAlignmentGeometry?`, optional): The alignment of the
+  /// chat bubbles within the group.
   /// - [color] (`Color?`, optional): The background color of the chat bubbles.
   /// - [type] (`ChatBubbleType?`, optional): The type of the chat bubbles.
-  /// - [borderRadius] (`BorderRadiusGeometry?`, optional): The border radius of the chat bubbles.
-  /// - [padding] (`EdgeInsetsGeometry?`, optional): The padding inside the chat bubbles.
+  /// - [borderRadius] (`BorderRadiusGeometry?`, optional): The border radius of
+  /// the chat bubbles.
+  /// - [padding] (`EdgeInsetsGeometry?`, optional): The padding inside the chat
+  /// bubbles.
   /// - [border] (`BorderSide?`, optional): The border of the chat bubbles.
   /// - [spacing] (`double?`, optional): The spacing between chat bubbles.
-  /// - [avatarPrefix] (`Widget?`, optional): The widget to display before the chat bubbles.
-  /// - [avatarSuffix] (`Widget?`, optional): The widget to display after the chat bubbles.
-  /// - [avatarAlignment] (`AxisAlignmentGeometry?`, optional): The alignment of the avatar.
-  /// - [avatarSpacing] (`double?`, optional): The spacing between the avatar and the chat bubbles.
-  /// - [textStyle] (`TextStyle?`, optional): The text style for chat bubble content.
+  /// - [avatarPrefix] (`Widget?`, optional): The widget to display before the
+  /// chat bubbles.
+  /// - [avatarSuffix] (`Widget?`, optional): The widget to display after the
+  /// chat bubbles.
+  /// - [avatarAlignment] (`AxisAlignmentGeometry?`, optional): The alignment of
+  /// the avatar.
+  /// - [avatarSpacing] (`double?`, optional): The spacing between the avatar
+  /// and the chat bubbles.
+  /// - [textStyle] (`TextStyle?`, optional): The text style for chat bubble
+  /// content.
   const MyChatGroup({
     super.key,
     required this.children,
@@ -427,7 +443,8 @@ abstract class MyChatBubbleType {
   /// Parameters:
   /// - [context] (`BuildContext`, required): The build context.
   /// - [child] (`Widget`, required): The child widget to wrap.
-  /// - [data] (`ChatBubbleData`, required): The data associated with the bubble.
+  /// - [data] (`ChatBubbleData`, required): The data associated with the
+  /// bubble.
   /// - [chat] (`ChatBubble`, required): The chat bubble widget itself.
   ///
   /// Returns:
@@ -472,7 +489,8 @@ enum MyChatBubbleCornerDirectional {
   /// The bottom-end corner (bottom-right in LTR, bottom-left in RTL).
   bottomEnd;
 
-  /// Resolves the directional corner to a concrete [MyChatBubbleCorner] based on the text direction.
+  /// Resolves the directional corner to a concrete [MyChatBubbleCorner] based
+  /// on the text direction.
   MyChatBubbleCorner resolve(TextDirection direction) {
     return switch ((this, direction)) {
       (MyChatBubbleCornerDirectional.topStart, TextDirection.ltr) =>
@@ -515,10 +533,14 @@ class MySharpCornerChatBubbleType extends MyChatBubbleType {
   /// Creates a [MySharpCornerChatBubbleType].
   ///
   /// Parameters:
-  /// - [corner] (`ChatBubbleCornerDirectional?`, optional): The corner that should be sharp.
-  /// - [borderRadius] (`BorderRadiusGeometry?`, optional): The border radius of the bubble.
-  /// - [padding] (`EdgeInsetsGeometry?`, optional): The padding inside the bubble.
-  /// - [tailBehavior] (`TailBehavior?`, optional): The behavior determining when to show the sharp corner.
+  /// - [corner] (`ChatBubbleCornerDirectional?`, optional): The corner that
+  /// should be sharp.
+  /// - [borderRadius] (`BorderRadiusGeometry?`, optional): The border radius of
+  /// the bubble.
+  /// - [padding] (`EdgeInsetsGeometry?`, optional): The padding inside the
+  /// bubble.
+  /// - [tailBehavior] (`TailBehavior?`, optional): The behavior determining
+  /// when to show the sharp corner.
   const MySharpCornerChatBubbleType({
     this.corner,
     this.borderRadius,
@@ -526,13 +548,18 @@ class MySharpCornerChatBubbleType extends MyChatBubbleType {
     this.tailBehavior,
   });
 
-  /// Creates a copy of this bubble type with the given fields replaced with the new values.
+  /// Creates a copy of this bubble type with the given fields replaced with the
+  /// new values.
   ///
   /// Parameters:
-  /// - [corner] (`ValueGetter<ChatBubbleCornerDirectional?>?`, optional): New corner value.
-  /// - [borderRadius] (`ValueGetter<BorderRadiusGeometry?>?`, optional): New border radius value.
-  /// - [padding] (`ValueGetter<EdgeInsetsGeometry?>?`, optional): New padding value.
-  /// - [tailBehavior] (`ValueGetter<TailBehavior?>?`, optional): New tail behavior value.
+  /// - [corner] (`ValueGetter<ChatBubbleCornerDirectional?>?`, optional): New
+  /// corner value.
+  /// - [borderRadius] (`ValueGetter<BorderRadiusGeometry?>?`, optional): New
+  /// border radius value.
+  /// - [padding] (`ValueGetter<EdgeInsetsGeometry?>?`, optional): New padding
+  /// value.
+  /// - [tailBehavior] (`ValueGetter<TailBehavior?>?`, optional): New tail
+  /// behavior value.
   ///
   /// Returns:
   /// A new [MySharpCornerChatBubbleType] with the specified values updated.
@@ -617,9 +644,11 @@ class MyPlainChatBubbleType extends MyChatBubbleType {
   /// Creates a [MyPlainChatBubbleType].
   ///
   /// Parameters:
-  /// - [borderRadius] (`BorderRadiusGeometry?`, optional): The border radius of the bubble.
+  /// - [borderRadius] (`BorderRadiusGeometry?`, optional): The border radius of
+  /// the bubble.
   /// - [border] (`BorderSide?`, optional): The border of the bubble.
-  /// - [padding] (`EdgeInsetsGeometry?`, optional): The padding inside the bubble.
+  /// - [padding] (`EdgeInsetsGeometry?`, optional): The padding inside the
+  /// bubble.
   const MyPlainChatBubbleType({this.borderRadius, this.border, this.padding});
   @override
   Widget wrap(
@@ -697,13 +726,18 @@ class MyTailChatBubbleType extends MyChatBubbleType {
   /// Creates a [MyTailChatBubbleType].
   ///
   /// Parameters:
-  /// - [tailAlignment] (`AxisAlignmentGeometry?`, optional): The alignment of the tail along the bubble's edge.
-  /// - [position] (`AxisDirectional?`, optional): The position of the tail relative to the bubble.
+  /// - [tailAlignment] (`AxisAlignmentGeometry?`, optional): The alignment of
+  /// the tail along the bubble's edge.
+  /// - [position] (`AxisDirectional?`, optional): The position of the tail
+  /// relative to the bubble.
   /// - [size] (`Size?`, optional): The size of the tail.
-  /// - [borderRadius] (`BorderRadiusGeometry?`, optional): The border radius of the bubble.
+  /// - [borderRadius] (`BorderRadiusGeometry?`, optional): The border radius of
+  /// the bubble.
   /// - [tailRadius] (`double?`, optional): The radius of the tail's curve.
-  /// - [tailBehavior] (`TailBehavior?`, optional): The behavior determining when to show the tail.
-  /// - [padding] (`EdgeInsetsGeometry?`, optional): The padding inside the bubble.
+  /// - [tailBehavior] (`TailBehavior?`, optional): The behavior determining
+  /// when to show the tail.
+  /// - [padding] (`EdgeInsetsGeometry?`, optional): The padding inside the
+  /// bubble.
   const MyTailChatBubbleType({
     this.tailAlignment,
     this.position,
@@ -714,15 +748,20 @@ class MyTailChatBubbleType extends MyChatBubbleType {
     this.padding,
   });
 
-  /// Creates a copy of this bubble type with the given fields replaced with the new values.
+  /// Creates a copy of this bubble type with the given fields replaced with the
+  /// new values.
   ///
   /// Parameters:
-  /// - [tailAlignment] (`ValueGetter<AxisAlignmentGeometry>?`, optional): New tail alignment value.
-  /// - [position] (`ValueGetter<AxisDirectional>?`, optional): New position value.
+  /// - [tailAlignment] (`ValueGetter<AxisAlignmentGeometry>?`, optional): New
+  /// tail alignment value.
+  /// - [position] (`ValueGetter<AxisDirectional>?`, optional): New position
+  /// value.
   /// - [size] (`ValueGetter<Size>?`, optional): New size value.
-  /// - [borderRadius] (`ValueGetter<BorderRadiusGeometry>?`, optional): New border radius value.
+  /// - [borderRadius] (`ValueGetter<BorderRadiusGeometry>?`, optional): New
+  /// border radius value.
   /// - [tailRadius] (`ValueGetter<double>?`, optional): New tail radius value.
-  /// - [tailBehavior] (`ValueGetter<TailBehavior>?`, optional): New tail behavior value.
+  /// - [tailBehavior] (`ValueGetter<TailBehavior>?`, optional): New tail
+  /// behavior value.
   ///
   /// Returns:
   /// A new [MyTailChatBubbleType] with the specified values updated.
@@ -977,7 +1016,8 @@ class MyChatBubbleData {
   /// - [length] (`int`, required): The total number of bubbles in the group.
   const MyChatBubbleData({required this.index, required this.length});
 
-  /// Creates a copy of this data with the given fields replaced with the new values.
+  /// Creates a copy of this data with the given fields replaced with the new
+  /// values.
   ///
   /// Parameters:
   /// - [index] (`int?`, optional): New index value.
@@ -1058,12 +1098,17 @@ class MyChatBubble extends StatelessWidget {
   /// - [child] (`Widget`, required): The content of the chat bubble.
   /// - [type] (`ChatBubbleType?`, optional): The type of the chat bubble.
   /// - [color] (`Color?`, optional): The background color of the chat bubble.
-  /// - [alignment] (`AxisAlignmentGeometry?`, optional): The alignment of the chat bubble.
+  /// - [alignment] (`AxisAlignmentGeometry?`, optional): The alignment of the
+  /// chat bubble.
   /// - [border] (`BorderSide?`, optional): The border of the chat bubble.
-  /// - [padding] (`EdgeInsetsGeometry?`, optional): The padding inside the chat bubble.
-  /// - [borderRadius] (`BorderRadiusGeometry?`, optional): The border radius of the chat bubble.
-  /// - [widthFactor] (`double?`, optional): The width factor of the chat bubble.
-  /// - [textStyle] (`TextStyle?`, optional): The text style for chat bubble content.
+  /// - [padding] (`EdgeInsetsGeometry?`, optional): The padding inside the chat
+  /// bubble.
+  /// - [borderRadius] (`BorderRadiusGeometry?`, optional): The border radius of
+  /// the chat bubble.
+  /// - [widthFactor] (`double?`, optional): The width factor of the chat
+  /// bubble.
+  /// - [textStyle] (`TextStyle?`, optional): The text style for chat bubble
+  /// content.
   const MyChatBubble({
     super.key,
     required this.child,
@@ -1162,19 +1207,35 @@ class MyChatBubble extends StatelessWidget {
   }
 }
 
+/// Attaches a [reaction] (such as an emoji badge) to a corner of a chat bubble.
+///
+/// The [child] is the bubble, usually a [MyChatBubble]. The reaction overlaps
+/// one of the bubble's bottom or top corners, and the bubble is widened when
+/// the
+/// reaction is wider than it.
 class MyChatReaction extends StatelessWidget {
+  /// The chat bubble the reaction is attached to.
   final Widget child;
 
   /// The alignment used to infer the reaction corner when [corner] is not set.
   final AxisAlignmentGeometry? alignment;
 
+  /// The bubble corner that holds the reaction.
+  ///
+  /// When null, the reaction is placed on the bottom corner opposite the
+  /// bubble's
+  /// alignment.
   final MyChatBubbleCornerDirectional? corner;
+
+  /// The widget drawn over the corner of the bubble, such as a
+  /// [MyChatReactionContainer].
   final Widget reaction;
 
   /// The minimum extra width the bubble keeps beyond the reaction when the
   /// reaction is wider than the bubble.
   final double? extraWidth;
 
+  /// Creates a reaction attached to [child].
   const MyChatReaction({
     super.key,
     this.alignment,
@@ -1250,8 +1311,14 @@ class MyChatReaction extends StatelessWidget {
   }
 }
 
+/// A rounded, bordered pill intended to hold the content of a chat reaction.
+///
+/// Typically used as the `reaction` of a [MyChatReaction].
 class MyChatReactionContainer extends StatelessWidget {
+  /// The content of the pill, such as an emoji.
   final Widget child;
+
+  /// Creates a reaction pill around [child].
   const MyChatReactionContainer({super.key, required this.child});
 
   @override
@@ -1521,10 +1588,20 @@ class _ChatReactionRenderObject extends RenderBox
   }
 }
 
+/// A wrapper intended to collapse its [child] in a chat.
+///
+/// The current implementation always builds [child] and does not use
+/// [collapsed].
 class MyChatCollapsible extends StatelessWidget {
+  /// The widget to show.
   final Widget child;
+
+  /// Whether the child is meant to be collapsed.
+  ///
+  /// Currently has no effect.
   final bool collapsed;
 
+  /// Creates a collapsible wrapper around [child].
   const MyChatCollapsible({
     super.key,
     required this.collapsed,

@@ -4,7 +4,15 @@ import 'package:material_ui/material_ui.dart';
 import '../../form/field.dart';
 import './my_check_box.dart';
 
+/// A form field that holds the bool value of a [MyCheckbox].
+///
+/// Use it inside a [MyForm]. The value defaults to false when it is null.
 class MyCheckboxFormField extends MyFormBuilderField<bool> {
+  /// Creates a form field showing a checkbox with the given [initialValue].
+  ///
+  /// [title], [subtitle], [shape], [size], [showDivider] and [duration]
+  /// configure
+  /// the checkbox; [onChanged] and [validator] receive bool values.
   MyCheckboxFormField({
     required bool initialValue,
 

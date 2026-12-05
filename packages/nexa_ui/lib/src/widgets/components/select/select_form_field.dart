@@ -10,7 +10,15 @@ import '../../form/field.dart';
 import '../popover/popover.dart';
 import './select.dart';
 
+/// A form field that wraps a single-selection [MySelect].
+///
+/// Its value is the selected item, or null when nothing is selected. Use the
+/// default constructor for a plain select, [MySelectFormField.withSearch] for a
+/// select with a search field in the popup, or [MySelectFormField.raw] to pick
+/// the [MySelectVariant] explicitly. Remaining parameters are forwarded to
+/// [MySelect].
 class MySelectFormField<T> extends MyFormBuilderField<T> {
+  /// Creates a [MySelectFormField] without a search field.
   MySelectFormField({
     /// {@macro MySelect.selectedOptionBuilder}
     required MySelectedOptionBuilder<T> selectedOptionBuilder,
@@ -172,6 +180,7 @@ class MySelectFormField<T> extends MyFormBuilderField<T> {
          },
        );
 
+  /// Creates a [MySelectFormField] whose popup has a search field.
   MySelectFormField.withSearch({
     required MySelectedOptionBuilder<T> selectedOptionBuilder,
     super.id,
@@ -318,6 +327,7 @@ class MySelectFormField<T> extends MyFormBuilderField<T> {
          },
        );
 
+  /// Creates a [MySelectFormField] of the given [variant].
   MySelectFormField.raw({
     required MySelectVariant variant,
     required MySelectedOptionBuilder<T> selectedOptionBuilder,
@@ -562,7 +572,15 @@ class _MyFormBuilderSelectState<T>
   }
 }
 
+/// A form field that wraps a multiple-selection [MySelect].
+///
+/// Its value is the set of selected items. Use the default constructor for a
+/// plain select, [MySelectMultipleFormField.withSearch] for a select with a
+/// search field in the popup, or [MySelectMultipleFormField.raw] to pick the
+/// [MySelectVariant] explicitly. Remaining parameters are forwarded to
+/// [MySelect].
 class MySelectMultipleFormField<T> extends MyFormBuilderField<Set<T>> {
+  /// Creates a [MySelectMultipleFormField] without a search field.
   MySelectMultipleFormField({
     MySelectedOptionBuilder<List<T>>? selectedOptionsBuilder,
     super.id,
@@ -676,6 +694,7 @@ class MySelectMultipleFormField<T> extends MyFormBuilderField<Set<T>> {
          },
        );
 
+  /// Creates a [MySelectMultipleFormField] whose popup has a search field.
   MySelectMultipleFormField.withSearch({
     MySelectedOptionBuilder<List<T>>? selectedOptionsBuilder,
     super.id,
@@ -813,6 +832,7 @@ class MySelectMultipleFormField<T> extends MyFormBuilderField<Set<T>> {
          },
        );
 
+  /// Creates a [MySelectMultipleFormField] of the given [variant].
   MySelectMultipleFormField.raw({
     required MySelectVariant variant,
     MySelectedOptionBuilder<List<T>>? selectedOptionsBuilder,

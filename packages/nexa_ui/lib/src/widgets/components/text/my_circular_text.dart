@@ -4,13 +4,41 @@ import 'package:material_ui/material_ui.dart';
 
 import 'my_text.dart';
 
-enum MyCircularTextDirection { clockwise, anticlockwise }
+/// The direction in which circular text is written.
+enum MyCircularTextDirection {
+  /// The text runs clockwise around the circle.
+  clockwise,
 
-enum MyCircularTextPosition { outside, inside }
+  /// The text runs anticlockwise around the circle.
+  anticlockwise,
+}
 
-enum MyStartAngleAlignment { start, center, end }
+/// Where circular text is placed relative to the circle.
+enum MyCircularTextPosition {
+  /// The text is outside of the circle.
+  outside,
 
+  /// The text is inside of the circle.
+  inside,
+}
+
+/// How circular text is aligned around its start angle.
+enum MyStartAngleAlignment {
+  /// The text starts at the start angle.
+  start,
+
+  /// The text is centered on the start angle.
+  center,
+
+  /// The text ends at the start angle.
+  end,
+}
+
+/// A piece of text that [MyCircularText] draws along a circle.
 class MyCircularTextItem {
+  /// Creates a [MyCircularTextItem] that draws [text].
+  ///
+  /// The [space] must not be negative.
   MyCircularTextItem({
     required this.text,
     this.space = 10,
@@ -19,24 +47,33 @@ class MyCircularTextItem {
     this.direction = MyCircularTextDirection.clockwise,
   }) : assert(space >= 0, 'Space between characters must be non-negative.');
 
-  /// Text
+  /// The text to draw, styled by its own style.
+  ///
+  /// Only the string and style of the [MyText] are used.
   final MyText text;
 
-  /// Space between characters
+  /// The angle between consecutive characters in degrees.
+  ///
+  /// Defaults to 10.
   final double space;
 
-  /// Text starting position
+  /// The angle in degrees at which the text starts.
+  ///
+  /// Defaults to 0, the top of the circle.
   final double startAngle;
 
-  /// Text alignment around [startAngle]
-  /// [MyStartAngleAlignment.start] text will starts from [startAngle]
-  /// [MyStartAngleAlignment.center] text will be centered on [startAngle]
-  /// [MyStartAngleAlignment.end] text will ends on [startAngle]
+  /// How the text is aligned around [startAngle].
+  ///
+  /// Defaults to [MyStartAngleAlignment.start].
   final MyStartAngleAlignment startAngleAlignment;
 
-  /// Text direction either clockwise or anticlockwise
+  /// The direction in which the text runs around the circle.
+  ///
+  /// Defaults to [MyCircularTextDirection.clockwise].
   final MyCircularTextDirection direction;
 
+  /// Returns whether this item differs from [oldTextItem] in a way that needs
+  /// repainting.
   bool isChanged(MyCircularTextItem oldTextItem) {
     bool isTextChanged() {
       return oldTextItem.text.text != text.text ||
@@ -51,7 +88,20 @@ class MyCircularTextItem {
   }
 }
 
+/// Draws one or more texts along a circle, one character at a time.
+///
+/// ```dart
+/// MyCircularText(
+///   radius: 100,
+///   children: [
+///     MyCircularTextItem(text: const MyText('Hello circular world')),
+///   ],
+/// )
+/// ```
 class MyCircularText extends StatelessWidget {
+  /// Creates a [MyCircularText] that draws [children] on a circle of [radius].
+  ///
+  /// The [radius] must not be negative.
   const MyCircularText({
     required this.children,
     super.key,
@@ -60,16 +110,23 @@ class MyCircularText extends StatelessWidget {
     this.backgroundPaint,
   }) : assert(radius >= 0, 'Radius must be non-negative.');
 
-  /// List of text
+  /// The texts that are drawn on the circle.
   final List<MyCircularTextItem> children;
 
-  /// Circle radius
+  /// The radius of the circle in logical pixels.
+  ///
+  /// Defaults to 125.
   final double radius;
 
-  /// Text position either outside or inside circle
+  /// Whether the text is drawn outside or inside the circle.
+  ///
+  /// Defaults to [MyCircularTextPosition.inside].
   final MyCircularTextPosition position;
 
-  /// Background paint
+  /// The paint used to draw the circle behind the text.
+  ///
+  /// Defaults to transparent. A stroke style moves the text so it sits on the
+  /// stroke.
   final Paint? backgroundPaint;
 
   @override

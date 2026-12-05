@@ -1,5 +1,8 @@
 import 'package:flutter/widgets.dart';
 
+/// A set of text styles that matches the Material text theme slots.
+///
+/// Use [MyTypography.geist] for the default Geist styles.
 class MyTypography {
   /// The package that owns the bundled Geist font assets.
   static const String fontPackage = 'nexa_theme';
@@ -31,6 +34,7 @@ class MyTypography {
     package: fontPackage,
   );
 
+  /// Creates typography from a text style for every slot.
   const MyTypography({
     required this.displayLarge,
     required this.displayMedium,
@@ -207,6 +211,7 @@ class MyTypography {
     );
   }
 
+  /// Returns a copy of this typography with the given styles replaced.
   MyTypography copyWith({
     TextStyle? displayLarge,
     TextStyle? displayMedium,
@@ -243,22 +248,52 @@ class MyTypography {
     );
   }
 
+  /// Style of the largest display text.
   final TextStyle displayLarge;
+
+  /// Style of medium display text.
   final TextStyle displayMedium;
+
+  /// Style of small display text.
   final TextStyle displaySmall;
+
+  /// Style of large headlines.
   final TextStyle headlineLarge;
+
+  /// Style of medium headlines.
   final TextStyle headlineMedium;
+
+  /// Style of small headlines.
   final TextStyle headlineSmall;
+
+  /// Style of large titles.
   final TextStyle titleLarge;
+
+  /// Style of medium titles.
   final TextStyle titleMedium;
+
+  /// Style of small titles.
   final TextStyle titleSmall;
+
+  /// Style of large body text.
   final TextStyle bodyLarge;
+
+  /// Style of medium body text, the default text style.
   final TextStyle bodyMedium;
+
+  /// Style of small body text.
   final TextStyle bodySmall;
+
+  /// Style of large labels, for example on buttons.
   final TextStyle labelLarge;
+
+  /// Style of medium labels.
   final TextStyle labelMedium;
+
+  /// Style of small labels, for example captions.
   final TextStyle labelSmall;
 
+  /// Linearly interpolates between [a] and [b] by [t].
   static MyTypography lerp(MyTypography a, MyTypography b, double t) {
     return MyTypography(
       displayLarge: TextStyle.lerp(a.displayLarge, b.displayLarge, t)!,

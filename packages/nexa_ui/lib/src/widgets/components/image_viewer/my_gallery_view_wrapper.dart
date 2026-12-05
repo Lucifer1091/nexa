@@ -4,7 +4,13 @@ import '../image/my_image.dart';
 import './my_image_model.dart';
 
 // to view image in full screen
+/// A full-screen page that shows a gallery of zoomable images.
+///
+/// The images are shown in a swipeable page view with an optional app bar and
+/// thumbnail strip, and it can be closed by swiping vertically. Push it as a
+/// route, for example from the `onTap` of a `MyImageGrid`.
 class GalleryImageViewWrapper extends StatefulWidget {
+  /// Creates a [GalleryImageViewWrapper] showing [galleryItems].
   const GalleryImageViewWrapper({
     required this.galleryItems,
     required this.minScale,
@@ -23,19 +29,48 @@ class GalleryImageViewWrapper extends StatefulWidget {
     super.key,
   });
 
+  /// The background color of the page.
   final Color? backgroundColor;
+
+  /// The index of the image shown first, defaults to 0.
   final int? initialIndex;
+
+  /// The images to show.
   final List<MyImageModel> galleryItems;
+
+  /// The app bar title, defaults to "Gallery".
   final String? titleGallery;
+
+  /// A widget shown while an image loads.
   final Widget? loadingWidget;
+
+  /// A widget shown when an image cannot be loaded.
   final Widget? errorWidget;
+
+  /// The smallest zoom factor of an image.
   final double minScale;
+
+  /// The largest zoom factor of an image.
   final double maxScale;
+
+  /// The corner radius of the images.
+  ///
+  /// Currently not applied by this widget.
   final BorderRadius? radius;
+
+  /// Whether the pages run in reverse order.
   final bool reverse;
+
+  /// Whether a strip of thumbnails is shown below the page view.
   final bool showListInGalley;
+
+  /// Whether an app bar with the title is shown.
   final bool showAppBar;
+
+  /// Whether swiping up closes the page.
   final bool closeWhenSwipeUp;
+
+  /// Whether swiping down closes the page.
   final bool closeWhenSwipeDown;
 
   @override

@@ -98,9 +98,17 @@ Map<String, LookupMessages> _lookupMessagesMap = {
   'hu_short': HuShortMessages(),
 };
 
+/// Formats dates as relative text such as "5 minutes ago".
+///
+/// Texts come from the language registered under the locale code, falling back
+/// to English.
 class TimeAgo {
   const TimeAgo._();
 
+  /// Returns [value] formatted as a duration in [unit] in the given [langCode].
+  ///
+  /// [unit] is one of `year`, `month`, `day`, `hour` or `minute`, anything else
+  /// is treated as `minute`. [langCode] defaults to `en`.
   static String toUnitString(int value, {String? unit, String? langCode}) {
     final langCodeVal = langCode ?? _default;
     final messages = _lookupMessagesMap[langCodeVal] ?? EnMessages();
@@ -120,6 +128,12 @@ class TimeAgo {
     }
   }
 
+  /// Returns how long ago [date] was relative to [clock], in the language of
+  /// [locale].
+  ///
+  /// [clock] defaults to [DateTime.now] and [locale] to `en`. If [allowFromNow]
+  /// is `true`, dates in the future are formatted with the "from now" wording
+  /// instead of "ago".
   static String format(
     DateTime date, {
     String? locale,

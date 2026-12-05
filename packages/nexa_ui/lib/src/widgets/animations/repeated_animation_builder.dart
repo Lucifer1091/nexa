@@ -4,9 +4,29 @@ import 'package:flutter/widgets.dart';
 
 import './animated_value_builder.dart';
 
-enum MyRepeatMode { repeat, reverse, pingPong, pingPongReverse }
+/// How [RepeatedAnimationBuilder] loops its animation.
+enum MyRepeatMode {
+  /// Runs from start to end, then jumps back to start.
+  repeat,
 
+  /// Runs from end to start, then jumps back to end.
+  reverse,
+
+  /// Runs from start to end and back again.
+  pingPong,
+
+  /// Like [pingPong], but beginning at the end value.
+  pingPongReverse,
+}
+
+/// Repeatedly animates a value from [start] to [end] and rebuilds with the
+/// interpolated value.
+///
+/// How the loop restarts is controlled by [mode]. Playback can be paused with
+/// [play]. Values are interpolated like in [AnimatedValueBuilder].
 class RepeatedAnimationBuilder<T> extends StatefulWidget {
+  /// Creates a [RepeatedAnimationBuilder] that calls [builder] with the
+  /// interpolated value.
   const RepeatedAnimationBuilder({
     required this.start,
     required this.end,
@@ -22,6 +42,8 @@ class RepeatedAnimationBuilder<T> extends StatefulWidget {
     this.reverseDuration,
   }) : animationBuilder = null;
 
+  /// Creates a [RepeatedAnimationBuilder] whose [animationBuilder] receives
+  /// the [Animation] driving the value.
   const RepeatedAnimationBuilder.animation({
     required this.start,
     required this.end,
@@ -37,18 +59,51 @@ class RepeatedAnimationBuilder<T> extends StatefulWidget {
     this.reverseDuration,
   }) : builder = null;
 
+  /// The value at the start of each cycle.
   final T start;
+
+  /// The value at the end of each cycle.
   final T end;
+
+  /// The duration of one pass from [start] to [end].
   final Duration duration;
+
+  /// The duration of the return pass in the ping-pong modes.
+  ///
+  /// Defaults to [duration].
   final Duration? reverseDuration;
+
+  /// The curve of the forward pass.
   final Curve curve;
+
+  /// The curve of the return pass.
+  ///
+  /// Defaults to [curve].
   final Curve? reverseCurve;
+
+  /// How the animation loops.
   final MyRepeatMode mode;
+
+  /// Builds the content from the interpolated value and [child].
   final Widget Function(BuildContext context, T value, Widget? child)? builder;
+
+  /// Builds the content from the animation, used by the `animation`
+  /// constructor.
   final Widget Function(BuildContext context, Animation<T> animation)?
   animationBuilder;
+
+  /// A subtree that does not depend on the animated value and is passed to
+  /// [builder] unchanged.
   final Widget? child;
+
+  /// Interpolates between [start] and [end].
+  ///
+  /// When null, [lerpValue] picks a built-in interpolation for the type.
   final ValueLerp<T>? lerp;
+
+  /// Whether the animation is running.
+  ///
+  /// Setting this to false pauses the animation at its current value.
   final bool play;
 
   @override

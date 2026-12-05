@@ -6,9 +6,37 @@ import '../../packages/gap/src/widgets/gap.dart';
 import '../button/my_button.dart';
 import '../text/my_text.dart';
 
-enum MyErrorType { generic, empty, noInternet, restricted, pageNotFound }
+/// The kind of problem a [MyError] reports; it selects the default icon.
+enum MyErrorType {
+  /// An unknown error.
+  generic,
 
+  /// No data to show.
+  empty,
+
+  /// The device has no internet connection.
+  noInternet,
+
+  /// The user is not allowed to see the content.
+  restricted,
+
+  /// The requested page does not exist.
+  pageNotFound,
+}
+
+/// A centered message for error and empty states.
+///
+/// Shows an icon, a [title], a [subtitle] and, when [action] or [onAction] is
+/// given, a retry button. The named constructors preset the texts for common
+/// cases.
+///
+/// ```dart
+/// MyError.noInternet(onAction: () => reload())
+/// ```
 class MyError extends StatelessWidget {
+  /// Creates a [MyError] of the given [type].
+  ///
+  /// Unlike the named constructors it has no default [title] or [subtitle].
   const MyError({
     this.type = MyErrorType.generic,
     this.icon,
@@ -25,6 +53,7 @@ class MyError extends StatelessWidget {
     super.key,
   });
 
+  /// Creates a [MyError] for an unknown error with preset texts.
   const MyError.generic({
     this.icon,
     this.iconSize,
@@ -40,6 +69,7 @@ class MyError extends StatelessWidget {
     super.key,
   }) : type = MyErrorType.generic;
 
+  /// Creates a [MyError] for an empty state with preset texts.
   const MyError.empty({
     this.icon,
     this.iconSize,
@@ -57,6 +87,7 @@ class MyError extends StatelessWidget {
     super.key,
   }) : type = MyErrorType.empty;
 
+  /// Creates a [MyError] for a missing connection with preset texts.
   const MyError.noInternet({
     this.icon,
     this.iconSize,
@@ -72,6 +103,7 @@ class MyError extends StatelessWidget {
     super.key,
   }) : type = MyErrorType.noInternet;
 
+  /// Creates a [MyError] for restricted access with preset texts.
   const MyError.restricted({
     this.icon,
     this.iconSize,
@@ -87,6 +119,7 @@ class MyError extends StatelessWidget {
     super.key,
   }) : type = MyErrorType.restricted;
 
+  /// Creates a [MyError] for a missing page with preset texts.
   const MyError.pageNotFound({
     this.icon,
     this.iconSize,
@@ -102,15 +135,36 @@ class MyError extends StatelessWidget {
     super.key,
   }) : type = MyErrorType.pageNotFound;
 
+  /// The kind of problem, which selects the default [icon].
   final MyErrorType type;
+
+  /// A widget shown instead of the default icon of [type].
   final Widget? icon;
+
+  /// The size of the default icon, defaults to 96.
   final double? iconSize;
+
+  /// The color of the default icon, defaults to a faded muted foreground.
   final Color? iconColor;
+
+  /// The headline and the explanatory text shown below the icon.
   final String? title, subtitle;
+
+  /// The text styles of [title] and [subtitle].
   final TextStyle? titleStyle, subtitleStyle;
+
+  /// A widget shown below the texts instead of the default button.
   final Widget? action;
+
+  /// Called when the default button is tapped.
+  ///
+  /// The button is only shown when this or [action] is set.
   final VoidCallback? onAction;
+
+  /// The label of the default button, defaults to "Try Again".
   final String? buttonText;
+
+  /// The type of the default button, defaults to [MyButtonType.primary].
   final MyButtonType? buttonType;
 
   @override

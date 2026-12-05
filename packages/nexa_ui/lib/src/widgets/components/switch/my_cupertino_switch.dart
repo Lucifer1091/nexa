@@ -42,7 +42,7 @@ import 'package:material_ui/material_ui.dart';
 /// MergeSemantics(
 ///   child: ListTile(
 ///     title: const Text('Lights'),
-///     trailing: TDCupertinoSwitch(
+///     trailing: MyCupertinoSwitch(
 ///       value: _lights,
 ///       onChanged: (bool value) { setState(() { _lights = value; }); },
 ///     ),
@@ -90,7 +90,7 @@ class MyCupertinoSwitch extends StatefulWidget {
   /// gets rebuilt; for example:
   ///
   /// ```dart
-  /// TDCupertinoSwitch(
+  /// MyCupertinoSwitch(
   ///   value: _giveVerse,
   ///   onChanged: (bool newValue) {
   ///     setState(() {
@@ -120,7 +120,7 @@ class MyCupertinoSwitch extends StatefulWidget {
   /// The custom widget over the thumb.
   final Widget? thumbView;
 
-  /// {@template flutter.cupertino.TDCupertinoSwitch.dragStartBehavior}
+  /// {@template flutter.cupertino.MyCupertinoSwitch.dragStartBehavior}
   /// Determines the way that drag start behavior is handled.
   ///
   /// If set to [DragStartBehavior.start], the drag behavior used to move the
@@ -335,7 +335,7 @@ class _MyCupertinoSwitchState extends State<MyCupertinoSwitch>
         opacity: widget.onChanged == null
             ? _kTDCupertinoSwitchDisabledOpacity
             : 1.0,
-        child: _TDCupertinoSwitchRenderObjectWidget(
+        child: _MyCupertinoSwitchRenderObjectWidget(
           value: widget.value,
           activeColor: CupertinoDynamicColor.resolve(
             widget.activeColor ?? CupertinoColors.systemGreen,
@@ -371,9 +371,9 @@ class _MyCupertinoSwitchState extends State<MyCupertinoSwitch>
   }
 }
 
-class _TDCupertinoSwitchRenderObjectWidget
+class _MyCupertinoSwitchRenderObjectWidget
     extends SingleChildRenderObjectWidget {
-  const _TDCupertinoSwitchRenderObjectWidget({
+  const _MyCupertinoSwitchRenderObjectWidget({
     required super.child,
     required this.value,
     required this.activeColor,

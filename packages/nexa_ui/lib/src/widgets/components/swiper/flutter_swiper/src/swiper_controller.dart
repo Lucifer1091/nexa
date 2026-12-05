@@ -1,35 +1,46 @@
 import '../flutter_swiper.dart';
 
+/// A [IndexController] that can also start and stop autoplay.
+///
+/// The swiper shares it with its plugins through [SwiperPluginConfig].
 class MySwiperController extends IndexController {
+  /// Creates a [MySwiperController].
   MySwiperController();
-  // Autoplay is started
+
+  /// Event code set on [event] when autoplay is started.
   static const int START_AUTOPLAY = 2;
 
-  // Autoplay is stopped.
+  /// Event code set on [event] when autoplay is stopped.
   static const int STOP_AUTOPLAY = 3;
 
-  // Indicate that the user is swiping
+  /// Event code that indicates the user is swiping.
   static const int SWIPE = 4;
 
-  // Indicate that the `Swiper` has changed it's index and is building it's ui ,so that the
-  // `SwiperPluginConfig` is available.
+  /// Event code that indicates the swiper changed its index and is building its
+  /// UI, so that [config] is available.
   static const int BUILD = 5;
 
-  // available when `event` == SwiperController.BUILD
+  /// The current plugin configuration.
+  ///
+  /// Available when [event] is [BUILD].
   SwiperPluginConfig? config;
 
-  // available when `event` == SwiperController.SWIPE
-  // this value is PageViewController.pos
+  /// The current page position of the underlying page view.
+  ///
+  /// Available when [event] is [SWIPE].
   double? pos;
 
+  /// Whether autoplay is currently requested, or null if it was never set.
   bool? autoplay;
 
+  /// Starts autoplay and notifies listeners with [START_AUTOPLAY].
   void startAutoplay() {
     event = MySwiperController.START_AUTOPLAY;
     autoplay = true;
     notifyListeners();
   }
 
+  /// Stops autoplay and notifies listeners with [STOP_AUTOPLAY].
   void stopAutoplay() {
     event = MySwiperController.STOP_AUTOPLAY;
     autoplay = false;

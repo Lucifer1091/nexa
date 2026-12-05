@@ -284,7 +284,7 @@ class _MyHorizontalTabBar extends StatefulWidget
   ///
   /// This callback has no effect on the default handling of taps. It's for
   /// applications that want to do a little extra work when a tab is tapped,
-  /// even if the tap doesn't change the TabController's index. TDHorizontalTabBar [onTap]
+  /// even if the tap doesn't change the TabController's index. [onTap]
   /// callbacks should not make changes to the TabController since that would
   /// interfere with the default tap handler.
   final ValueChanged<int>? onTap;
@@ -746,7 +746,7 @@ class _MyHorizontalTabBarState extends State<_MyHorizontalTabBar> {
   void _handleTabControllerAnimationTick() {
     assert(mounted, '');
     if (!_controller!.indexIsChanging && widget.isScrollable) {
-      // Sync the TDHorizontalTabBar's scroll position with the TDHorizontalTabBarView's PageView.
+      // Sync the tab bar's scroll position with the TabBarView's PageView.
       _currentIndex = _controller!.index;
       _scrollToControllerValue();
     }
@@ -833,7 +833,7 @@ class _MyHorizontalTabBarState extends State<_MyHorizontalTabBar> {
       if (_controller!.length != widget.tabs.length) {
         throw FlutterError(
           "Controller's length property (${_controller!.length}) does not match the "
-          "number of tabs (${widget.tabs.length}) present in TDHorizontalTabBar's tabs property.",
+          "number of tabs (${widget.tabs.length}) present in tab bar's tabs property.",
         );
       }
       return true;
@@ -901,7 +901,7 @@ class _MyHorizontalTabBarState extends State<_MyHorizontalTabBar> {
           animation,
         );
       } else {
-        // The user is dragging the TDHorizontalTabBarView's PageView left or right.
+        // The user is dragging the TabBarView's PageView left or right.
         final tabIndex = _currentIndex!;
         final Animation<double> centerAnimation = _DragAnimation(
           _controller!,

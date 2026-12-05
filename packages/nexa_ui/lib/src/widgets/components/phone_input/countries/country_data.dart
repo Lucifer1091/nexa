@@ -1,8 +1,11 @@
 import 'models/models.dart';
 
+/// The built-in list of countries.
 class CountryData {
   CountryData._();
 
+  /// All known countries, each with its dial code, currencies, languages and
+  /// time zones.
   static const List<Country> all = <Country>[
     Country(
       name: "Afghanistan",

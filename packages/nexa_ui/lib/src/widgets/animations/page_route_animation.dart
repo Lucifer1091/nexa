@@ -2,9 +2,25 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:nexa_core/nexa_core.dart';
 
-/// Enum for page route
-enum PageRouteAnimation { Fade, Scale, Rotate, Slide, SlideBottomTop }
+/// The transition used by [MyPageRoute.build].
+enum PageRouteAnimation {
+  /// Fades the page in.
+  Fade,
 
+  /// Scales the page up from nothing.
+  Scale,
+
+  /// Rotates the page in.
+  Rotate,
+
+  /// Slides the page in from the right.
+  Slide,
+
+  /// Slides the page in from the bottom.
+  SlideBottomTop,
+}
+
+/// Builds page routes with a selectable transition animation.
 class MyPageRoute<T> {
   MyPageRoute._();
 

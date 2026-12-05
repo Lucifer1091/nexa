@@ -2,7 +2,12 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:nexa_theme/nexa_theme.dart';
 
+/// The colors, border and text decoration of a [MyButton].
+///
+/// Instances are produced by the named constructors for each [MyButtonType], or
+/// built by hand for [MyButton.style].
 class MyButtonStyle {
+  /// Creates a style from explicit values; omitted values are left null.
   MyButtonStyle({
     this.backgroundColor,
     this.borderColor,
@@ -12,6 +17,8 @@ class MyButtonStyle {
     this.decoration,
   });
 
+  /// Creates the style of a [MyButtonType.primary] button for the given
+  /// [states].
   MyButtonStyle.primary(BuildContext context, Set<WidgetState> states) {
     final pressed = states.contains(WidgetState.pressed);
     final hovered = states.contains(WidgetState.hovered);
@@ -28,6 +35,8 @@ class MyButtonStyle {
     textColor ??= context.colorScheme.primaryForeground;
   }
 
+  /// Creates the style of a [MyButtonType.secondary] button for the given
+  /// [states].
   MyButtonStyle.secondary(BuildContext context, Set<WidgetState> states) {
     final pressed = states.contains(WidgetState.pressed);
     final hovered = states.contains(WidgetState.hovered);
@@ -45,6 +54,8 @@ class MyButtonStyle {
     textColor ??= context.colorScheme.secondaryForeground;
   }
 
+  /// Creates the style of a [MyButtonType.destructive] button for the given
+  /// [states].
   MyButtonStyle.destructive(BuildContext context, Set<WidgetState> states) {
     final pressed = states.contains(WidgetState.pressed);
     final hovered = states.contains(WidgetState.hovered);
@@ -62,6 +73,8 @@ class MyButtonStyle {
     borderColor ??= backgroundColor;
   }
 
+  /// Creates the style of a [MyButtonType.outline] button for the given
+  /// [states].
   MyButtonStyle.outline(BuildContext context, Set<WidgetState> states) {
     final pressed = states.contains(WidgetState.pressed);
     final hovered = states.contains(WidgetState.hovered);
@@ -82,6 +95,7 @@ class MyButtonStyle {
     textColor ??= context.colorScheme.foreground;
   }
 
+  /// Creates the style of a [MyButtonType.ghost] button for the given [states].
   MyButtonStyle.ghost(BuildContext context, Set<WidgetState> states) {
     final pressed = states.contains(WidgetState.pressed);
     final hovered = states.contains(WidgetState.hovered);
@@ -100,6 +114,7 @@ class MyButtonStyle {
     textColor ??= context.colorScheme.foreground;
   }
 
+  /// Creates the style of a [MyButtonType.text] button for the given [states].
   MyButtonStyle.text(BuildContext context, Set<WidgetState> states) {
     final pressed = states.contains(WidgetState.pressed);
     final hovered = states.contains(WidgetState.hovered);
@@ -111,6 +126,7 @@ class MyButtonStyle {
     textColor ??= context.colorScheme.mutedForeground;
   }
 
+  /// Creates the style of a [MyButtonType.link] button for the given [states].
   MyButtonStyle.link(BuildContext context, Set<WidgetState> states) {
     final pressed = states.contains(WidgetState.pressed);
     final hovered = states.contains(WidgetState.hovered);
@@ -126,13 +142,25 @@ class MyButtonStyle {
     decoration ??= TextDecoration.none;
   }
 
+  /// The fill color of the button.
   Color? backgroundColor;
+
+  /// The color of the border; falls back to the theme's border color.
   Color? borderColor;
+
+  /// The color of the text and icon.
   Color? textColor;
+
+  /// The decoration of the text, such as an underline.
   TextDecoration? decoration;
+
+  /// The width of the border; no border is drawn when null or 0.
   double? borderWidth;
+
+  /// The corner radius; when null the radius is derived from [MyButton.shape].
   BorderRadius? radius;
 
+  /// Returns a copy of this style with the given values replaced.
   MyButtonStyle copyWith({
     Color? backgroundColor,
     Color? borderColor,

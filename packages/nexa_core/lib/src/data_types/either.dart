@@ -366,7 +366,10 @@ sealed class Either<L, R> {
 
 /// The failure branch of [Either].
 class Left<L, R> extends Either<L, R> {
+  /// Creates a [Left] holding [value].
   const Left(this.value);
+
+  /// The failure value held by this [Left].
   final L value;
 
   @override
@@ -438,7 +441,10 @@ class Left<L, R> extends Either<L, R> {
 
 /// The success branch of [Either].
 class Right<L, R> extends Either<L, R> {
+  /// Creates a [Right] holding [value].
   const Right(this.value);
+
+  /// The success value held by this [Right].
   final R value;
 
   @override

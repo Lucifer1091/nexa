@@ -1,8 +1,13 @@
 import 'package:material_ui/material_ui.dart';
 
+/// A mixin for [State] objects that reacts to app lifecycle changes.
+///
+/// Override [onChangeLifecycleState] to be notified. The listener is registered
+/// in `initState` and removed in `dispose`.
 mixin LifecycleMixin<T extends StatefulWidget> on State<T> {
   LifecycleEventHandler? _lifecycleHandler;
 
+  /// Called when the app lifecycle state changes to [lifecycleState].
   void onChangeLifecycleState(AppLifecycleState lifecycleState) {}
 
   @override
@@ -30,8 +35,10 @@ mixin LifecycleMixin<T extends StatefulWidget> on State<T> {
 /// Register one with [listenLifecycle] (or use [LifecycleMixin]), and read the
 /// app-wide state with [stateCurrent], [statePrevious] and [isPaused].
 class LifecycleEventHandler extends WidgetsBindingObserver {
+  /// Creates a [LifecycleEventHandler] that reports changes to [onChangeState].
   LifecycleEventHandler({required this.onChangeState});
 
+  /// Called with the new state whenever the app lifecycle state changes.
   final void Function(AppLifecycleState) onChangeState;
 
   @override
@@ -39,6 +46,10 @@ class LifecycleEventHandler extends WidgetsBindingObserver {
     onChangeState(state);
   }
 
+  /// Creates a [LifecycleEventHandler], registers it with the widgets binding
+  /// and returns it.
+  ///
+  /// Pass the result to [unlistenLifecycle] to stop listening.
   static LifecycleEventHandler listenLifecycle({
     required void Function(AppLifecycleState) onChangeState,
   }) {
@@ -48,6 +59,7 @@ class LifecycleEventHandler extends WidgetsBindingObserver {
     return observer;
   }
 
+  /// Stops [observer] from receiving lifecycle changes.
   static void unlistenLifecycle(LifecycleEventHandler observer) {
     WidgetsBinding.instance.removeObserver(observer);
   }
@@ -88,10 +100,15 @@ final class _LifecycleTracker with WidgetsBindingObserver {
   }
 }
 
+/// Convenience getters for [AppLifecycleState].
 extension AppLifecycleStateExt on AppLifecycleState {
+  /// Whether this is [AppLifecycleState.inactive].
   bool get isInactive => this == AppLifecycleState.inactive;
+
+  /// Whether this is [AppLifecycleState.hidden] or [AppLifecycleState.paused].
   bool get isPause =>
       [AppLifecycleState.hidden, AppLifecycleState.paused].contains(this);
 
+  /// Whether this is [AppLifecycleState.resumed].
   bool get isResume => [AppLifecycleState.resumed].contains(this);
 }

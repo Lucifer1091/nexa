@@ -13,7 +13,19 @@ export 'my_indexes_anchor.dart';
 export 'my_indexes_list.dart';
 export 'sticky_header/sticky_header_widget.dart';
 
+/// A scrolling list divided into sections with sticky headers and a side
+/// strip of index letters.
+///
+/// Tapping or dragging on the strip scrolls to the matching section.
+///
+/// ```dart
+/// MyIndexes(
+///   indexList: const ['A', 'B', 'C'],
+///   builder: (context, index) => Text('Items for $index'),
+/// )
+/// ```
 class MyIndexes extends StatefulWidget {
+  /// Creates a [MyIndexes] list.
   const MyIndexes({
     required this.builder,
     super.key,
@@ -36,22 +48,39 @@ class MyIndexes extends StatefulWidget {
   /// Maximum height of the index list (percentage of parent container height, default 0.8)
   final double? indexListMaxHeight;
 
+  /// Whether the section headers stick to the top while scrolling.
+  ///
+  /// Defaults to `true`.
   final bool? sticky;
 
+  /// The distance from the top at which sticky headers pin, defaults to 0.
   final double? stickyOffset;
 
+  /// Whether the headers are drawn as rounded capsules, defaults to `false`.
   final bool? capsuleTheme;
 
+  /// Whether the list scrolls in reverse, defaults to `false`.
   final bool? reverse;
 
+  /// The controller of the list.
+  ///
+  /// When `null`, the widget creates and owns one.
   final ScrollController? scrollController;
 
+  /// Called with the active index when it changes, whether by scrolling or by
+  /// selecting it in the index strip.
   final void Function(String index)? onChange;
 
+  /// Called with the index the user selects in the index strip.
   final void Function(String index)? onSelect;
 
+  /// Builds the content of the section for an index.
   final Widget? Function(BuildContext context, String index) builder;
 
+  /// Builds a custom section header.
+  ///
+  /// Receives the index and whether the header is the active one. When it
+  /// returns `null`, the default header is used.
   final Widget? Function(
     BuildContext context,
     String index,
@@ -59,6 +88,9 @@ class MyIndexes extends StatefulWidget {
   )?
   anchorBuilder;
 
+  /// Builds a custom entry of the index strip.
+  ///
+  /// Receives the index and whether it is the active one.
   final Widget Function(BuildContext context, String index, bool isActive)?
   indexBuilder;
 

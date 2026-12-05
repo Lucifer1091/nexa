@@ -20,7 +20,21 @@ String _getMark(String format, String? type) {
   return part.split('')[0];
 }
 
+/// Shows a count down or count up timer, formatted into days, hours, minutes,
+/// seconds and milliseconds.
+///
+/// All times are in milliseconds. Use a [MyTimeCounterController] to start,
+/// pause, resume or reset the timer.
+///
+/// ```dart
+/// MyTimeCounter(
+///   time: 60 * 1000,
+///   format: 'mm:ss',
+///   onFinish: () {},
+/// )
+/// ```
 class MyTimeCounter extends StatefulWidget {
+  /// Creates a [MyTimeCounter] for the given [time] in milliseconds.
   const MyTimeCounter({
     required this.time,
     super.key,
@@ -38,21 +52,65 @@ class MyTimeCounter extends StatefulWidget {
     this.controller,
   });
 
+  /// Whether the timer starts on its own once it is built or reset.
+  ///
+  /// Defaults to true.
   final bool autoStart;
+
+  /// Builds the counter display from the remaining (or elapsed) time in
+  /// milliseconds, instead of the default formatted text.
   final Widget Function(int time)? content;
 
-  /// Time format, DD-day, HH-hour, mm-minute, ss-second, SSS-millisecond
-  /// (the separator must be a non-space character with a length of 1)
+  /// The format of the displayed time.
+  ///
+  /// `D` is days, `H` hours, `m` minutes, `s` seconds and `S` milliseconds.
+  /// Repeat a letter to pad the number, for example `HH:mm:ss`. The separator
+  /// after a number must be a single non-space character.
+  ///
+  /// Defaults to `HH:mm:ss`.
   final String format;
+
+  /// Whether milliseconds are appended to the format.
+  ///
+  /// Defaults to false.
   final bool millisecond;
+
+  /// The size of the counter.
+  ///
+  /// Defaults to [MyTimeCounterSize.medium].
   final MyTimeCounterSize size;
+
+  /// Whether the separators are replaced with unit names such as `hour`.
+  ///
+  /// Defaults to false.
   final bool splitWithUnit;
+
+  /// The look of the time boxes.
+  ///
+  /// Defaults to [MyTimeCounterTheme.defaultTheme].
   final MyTimeCounterTheme theme;
+
+  /// The duration of the timer in milliseconds.
+  ///
+  /// The timer is reset when this value changes.
   final int time;
+
+  /// A style that replaces the one generated from [size], [theme] and
+  /// [splitWithUnit].
   final MyTimeCounterStyle? style;
+
+  /// Called with the current time in milliseconds on every tick.
   final void Function(int time)? onChange;
+
+  /// Called when the timer reaches its end.
   final VoidCallback? onFinish;
+
+  /// Whether the timer counts down or up.
+  ///
+  /// Defaults to [MyTimeCounterDirection.down].
   final MyTimeCounterDirection direction;
+
+  /// Controls the timer from outside.
   final MyTimeCounterController? controller;
 
   @override

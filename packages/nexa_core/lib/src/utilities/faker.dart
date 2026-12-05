@@ -3,6 +3,7 @@ import 'dart:math';
 import '../constants/types.dart';
 import './guid.dart';
 
+/// Generates fake data such as placeholder text, for tests and prototypes.
 class MyFaker {
   MyFaker._();
 

@@ -1,8 +1,12 @@
 import 'package:material_ui/material_ui.dart';
 
+/// Positions a toast on the screen at an alignment, inside the safe area.
+///
+/// The toast width is limited to [newMaxWidth] (320 by default) and its
+/// height to 40% of the screen height.
 class ToastPositionWidget extends StatelessWidget {
-  /// A widget to position the toast in the screen
-  /// with the given toast start position and alignment
+  /// Creates a [ToastPositionWidget] that aligns [child] using [alignment]
+  /// and [padding].
   const ToastPositionWidget({
     required this.alignment,
     required this.padding,
@@ -12,10 +16,23 @@ class ToastPositionWidget extends StatelessWidget {
     this.newMaxHeight,
   });
 
+  /// The alignment on the screen where the toast is placed.
   final Alignment alignment;
+
+  /// The padding around the toast.
   final EdgeInsets padding;
+
+  /// The width of the toast, which is also its minimum width.
+  ///
+  /// Defaults to 320.
   final double? newMaxWidth;
+
+  /// The requested maximum height of the toast.
+  ///
+  /// Currently not applied, the height is limited to 40% of the screen height.
   final double? newMaxHeight;
+
+  /// The toast to position.
   final Widget child;
 
   @override

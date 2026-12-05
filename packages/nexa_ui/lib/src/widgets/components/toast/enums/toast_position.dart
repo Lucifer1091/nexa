@@ -2,9 +2,16 @@ import 'package:material_ui/material_ui.dart';
 
 /// The toast will start sliding from this direction
 enum ToastPosition {
+  /// The toast slides in from the top edge.
   top,
+
+  /// The toast slides in from the right edge.
   right,
+
+  /// The toast slides in from the bottom edge.
   bottom,
+
+  /// The toast slides in from the left edge.
   left;
 
   /// Tween with start and end offsets based on the toast start position

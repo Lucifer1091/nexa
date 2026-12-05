@@ -23,6 +23,7 @@ import '../input/my_input.dart';
 /// See also:
 /// - [resizeHandleBuilder], for customizing the drag handle
 class MyTextarea extends StatefulWidget {
+  /// Creates a [MyTextarea].
   const MyTextarea({
     super.key,
     this.initialValue,
@@ -462,6 +463,7 @@ class _MyTextareaState extends State<MyTextarea> {
 /// This widget appears in the bottom-right corner and allows
 /// the user to drag and resize the textarea vertically.
 class MyDefaultResizeGrip extends StatelessWidget {
+  /// Creates a [MyDefaultResizeGrip].
   const MyDefaultResizeGrip({super.key});
 
   @override

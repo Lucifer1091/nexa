@@ -8,9 +8,25 @@ const double _kTabHeight = 48;
 
 const double _kTextAndIconTabHeight = 72;
 
-enum MyTabSize { large, small }
+/// The size of a [MyTab].
+enum MyTabSize {
+  /// A 16 pixel label and a 22 pixel icon.
+  large,
 
+  /// A 14 pixel label and a 20 pixel icon.
+  small,
+}
+
+/// A [Tab] with optional icon data, badge, margin and a disabled state.
+///
+/// ```dart
+/// const MyTab(text: 'Home', iconData: Icons.home)
+/// ```
 class MyTab extends Tab {
+  /// Creates a [MyTab].
+  ///
+  /// The tab height is 48, or 72 when it has both an icon and a label. It can
+  /// be overridden with [height].
   const MyTab({
     super.key,
     super.text,
@@ -25,10 +41,23 @@ class MyTab extends Tab {
     super.iconMargin = const EdgeInsets.only(bottom: 4, right: 8),
   });
 
+  /// Whether the tab reacts to taps.
+  ///
+  /// Defaults to true.
   final bool enabled;
+
+  /// The icon shown when no [icon] widget is given, sized according to [size].
   final IconData? iconData;
+
+  /// The badge shown on top of the tab, when its `enabled` flag is true.
   final MyBadgeConfig? badge;
+
+  /// The margin around the label when a [badge] is shown.
   final EdgeInsetsGeometry? textMargin;
+
+  /// The size of the label text and [iconData].
+  ///
+  /// Defaults to [MyTabSize.small].
   final MyTabSize size;
 
   @override

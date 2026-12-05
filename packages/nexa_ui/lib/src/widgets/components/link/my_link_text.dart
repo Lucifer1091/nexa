@@ -36,6 +36,10 @@ class MyLinkText extends StatefulWidget {
   /// the link with all params will stay the same.
   final bool shouldTrimParams;
 
+  /// The maximum number of lines to show.
+  ///
+  /// If the text is longer it is truncated with an ellipsis. If null, there is
+  /// no limit.
   final int? maxLines;
 
   /// Overrides default behavior when tapping on links.

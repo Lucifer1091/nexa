@@ -12,6 +12,7 @@ import '../divider/my_divider.dart';
 import '../popover/popover.dart';
 import '../text/my_text.dart';
 
+/// Builds the layout of a menu group from its already built [children].
 typedef MyMenuGroupBuilder = Widget Function(
   BuildContext context,
   List<Widget> children,
@@ -19,15 +20,21 @@ typedef MyMenuGroupBuilder = Widget Function(
 
 /// Base type for widgets that participate in a [MyMenuGroup].
 abstract class MyMenuItem extends Widget {
+  /// Creates a menu item.
   const MyMenuItem({super.key});
 
+  /// Whether the item reserves or shows a leading slot.
+  ///
+  /// If any item of a group has a leading slot, the others align with it.
   bool get hasLeading;
 
+  /// The controller of the item's submenu popover, or null if it has none.
   MyPopoverController? get submenuController;
 }
 
 /// Coordinates layout, focus, submenus, and dismissal for menu items.
 class MyMenuGroup extends StatefulWidget {
+  /// Creates a menu group that lays out [children].
   const MyMenuGroup({
     required this.children,
     super.key,
@@ -43,16 +50,52 @@ class MyMenuGroup extends StatefulWidget {
     this.constraints = const BoxConstraints(minWidth: 192, maxWidth: 320),
   });
 
+  /// The items of the group.
   final List<MyMenuItem> children;
+
+  /// Lays out the built items instead of the default [MyMenuPanel].
   final MyMenuGroupBuilder? builder;
+
+  /// The direction in which the items are laid out. Defaults to
+  /// [Axis.vertical].
   final Axis direction;
+
+  /// Extra padding added around each item. Defaults to none.
   final EdgeInsetsGeometry itemPadding;
+
+  /// The offset of submenus relative to their item.
+  ///
+  /// Defaults to 4 logical pixels along the reading direction and -2
+  /// vertically.
   final Offset subMenuOffset;
+
+  /// Whether focus moves to the first selectable item when the group is first
+  /// built.
+  ///
+  /// Defaults to true.
   final bool autofocus;
+
+  /// The focus node of the group.
   final FocusNode? focusNode;
+
+  /// Identifies the group for tap-outside handling.
+  ///
+  /// If null, the id of the enclosing group is used.
   final Object? groupId;
+
+  /// Called when an item asks to close the whole menu.
+  ///
+  /// If null, the enclosing group's callback is used.
   final VoidCallback? onDismissed;
+
+  /// Whether selecting an item may close the menu.
+  ///
+  /// Items also have their own `autoClose` flag. Defaults to true.
   final bool allowAutoClose;
+
+  /// The size constraints of the default panel.
+  ///
+  /// Defaults to a width between 192 and 320 logical pixels.
   final BoxConstraints constraints;
 
   @override
@@ -169,6 +212,7 @@ class _MyMenuGroupState extends State<MyMenuGroup> {
 
 /// Constrains and lays out a rendered menu group.
 class MyMenuPanel extends StatelessWidget {
+  /// Creates a panel that lays out [children] in [direction].
   const MyMenuPanel({
     required this.children,
     super.key,
@@ -176,8 +220,17 @@ class MyMenuPanel extends StatelessWidget {
     this.constraints = const BoxConstraints(minWidth: 192, maxWidth: 320),
   });
 
+  /// The built menu items.
   final List<Widget> children;
+
+  /// The direction in which [children] are laid out. Defaults to
+  /// [Axis.vertical].
   final Axis direction;
+
+  /// The size constraints of the panel.
+  ///
+  /// The maximum width is also limited to the screen width minus 16 logical
+  /// pixels.
   final BoxConstraints constraints;
 
   @override
@@ -205,6 +258,10 @@ class MyMenuPanel extends StatelessWidget {
 
 /// Clickable menu row with optional leading, trailing, and submenu content.
 class MyMenuButton extends StatefulWidget implements MyMenuItem {
+  /// Creates a menu row.
+  ///
+  /// Provide exactly one of [child] and [text]. If [subMenu] is not empty,
+  /// activating the row opens it as a submenu instead of closing the menu.
   const MyMenuButton({
     super.key,
     this.child,
@@ -224,18 +281,46 @@ class MyMenuButton extends StatefulWidget implements MyMenuItem {
          'Provide either child or text, but not both.',
        );
 
+  /// The content of the row. Exactly one of [child] and [text] must be set.
   final Widget? child;
+
+  /// The text of the row. Exactly one of [child] and [text] must be set.
   final String? text;
+
+  /// A widget shown before the content.
   final Widget? leading;
+
+  /// A widget shown after the content.
   final Widget? trailing;
+
+  /// Whether the row can be used. Defaults to true.
   final bool enabled;
+
+  /// Called when the row is activated.
   final VoidCallback? onPressed;
+
+  /// Whether activating the row closes the menu. Defaults to true.
+  ///
+  /// Ignored for rows with a submenu and when the group's `allowAutoClose` is
+  /// false.
   final bool autoClose;
+
+  /// The focus node of the row.
+  ///
+  /// If null, the row creates one.
   final FocusNode? focusNode;
+
+  /// The items of the submenu that opens from this row.
   final List<MyMenuItem>? subMenu;
   @override
   final MyPopoverController? submenuController;
+
+  /// The padding of the row.
+  ///
+  /// If null, a themed default is used.
   final EdgeInsetsGeometry? padding;
+
+  /// The text style of the row, or null for the themed default.
   final TextStyle? textStyle;
 
   @override
@@ -570,6 +655,7 @@ class _MyMenuButtonState extends State<MyMenuButton> {
 
 /// Non-interactive menu heading or informational row.
 class MyMenuLabel extends StatelessWidget implements MyMenuItem {
+  /// Creates a heading row that shows [child] or [text].
   const MyMenuLabel({
     super.key,
     this.child,
@@ -583,11 +669,22 @@ class MyMenuLabel extends StatelessWidget implements MyMenuItem {
          'Provide either child or text, but not both.',
        );
 
+  /// The content of the row. Exactly one of [child] and [text] must be set.
   final Widget? child;
+
+  /// The text of the row. Exactly one of [child] and [text] must be set.
   final String? text;
+
+  /// A widget shown before the content.
   final Widget? leading;
+
+  /// A widget shown after the content.
   final Widget? trailing;
+
+  /// The padding of the row. Defaults to 8 horizontally and 6 vertically.
   final EdgeInsetsGeometry? padding;
+
+  /// The text style of the row, or null for the themed body style.
   final TextStyle? textStyle;
 
   @override
@@ -629,9 +726,15 @@ class MyMenuLabel extends StatelessWidget implements MyMenuItem {
 
 /// Divider that follows the containing menu's direction.
 class MyMenuDivider extends StatelessWidget implements MyMenuItem {
+  /// Creates a divider with the given [margin] and [color].
   const MyMenuDivider({super.key, this.margin, this.color});
 
+  /// The space around the divider.
+  ///
+  /// Defaults to 4 logical pixels on each side along the menu's direction.
   final EdgeInsetsGeometry? margin;
+
+  /// The color of the divider, or null for the theme's border color.
   final Color? color;
 
   @override
@@ -658,6 +761,8 @@ class MyMenuDivider extends StatelessWidget implements MyMenuItem {
 
 /// Boolean menu action with a stable checkmark leading slot.
 class MyMenuCheckbox extends StatelessWidget implements MyMenuItem {
+  /// Creates a checkable row that shows [value] and calls [onChanged] with the
+  /// toggled value.
   const MyMenuCheckbox({
     required this.value,
     required this.onChanged,
@@ -673,13 +778,32 @@ class MyMenuCheckbox extends StatelessWidget implements MyMenuItem {
          'Provide either child or text, but not both.',
        );
 
+  /// Whether the row is checked.
   final bool value;
+
+  /// Called with the toggled value when the row is activated.
+  ///
+  /// If null, activating the row does nothing.
   final ValueChanged<bool>? onChanged;
+
+  /// The content of the row. Exactly one of [child] and [text] must be set.
   final Widget? child;
+
+  /// The text of the row. Exactly one of [child] and [text] must be set.
   final String? text;
+
+  /// A widget shown after the content.
   final Widget? trailing;
+
+  /// Whether the row can be used. Defaults to true.
   final bool enabled;
+
+  /// Whether activating the row closes the menu. Defaults to true.
   final bool autoClose;
+
+  /// The focus node of the row.
+  ///
+  /// If null, the row creates one.
   final FocusNode? focusNode;
 
   @override
@@ -709,6 +833,7 @@ class MyMenuCheckbox extends StatelessWidget implements MyMenuItem {
 
 /// Provides the selected value for descendant [MyMenuRadio] widgets.
 class MyMenuRadioGroup<T> extends StatelessWidget implements MyMenuItem {
+  /// Creates a group of radio rows in which [value] is selected.
   const MyMenuRadioGroup({
     required this.value,
     required this.onChanged,
@@ -716,8 +841,15 @@ class MyMenuRadioGroup<T> extends StatelessWidget implements MyMenuItem {
     super.key,
   });
 
+  /// The value of the selected radio row.
   final T? value;
+
+  /// Called with the value of a row when it is activated.
+  ///
+  /// If null, activating a row does nothing.
   final ValueChanged<T>? onChanged;
+
+  /// The radio rows of the group.
   final List<MyMenuRadio<T>> children;
 
   @override
@@ -742,6 +874,7 @@ class MyMenuRadioGroup<T> extends StatelessWidget implements MyMenuItem {
 
 /// A selectable item within a [MyMenuRadioGroup].
 class MyMenuRadio<T> extends StatelessWidget {
+  /// Creates a radio row for [value].
   const MyMenuRadio({
     required this.value,
     super.key,
@@ -756,12 +889,29 @@ class MyMenuRadio<T> extends StatelessWidget {
          'Provide either child or text, but not both.',
        );
 
+  /// The value this row stands for.
+  ///
+  /// The row is selected when it equals [MyMenuRadioGroup.value].
   final T value;
+
+  /// The content of the row. Exactly one of [child] and [text] must be set.
   final Widget? child;
+
+  /// The text of the row. Exactly one of [child] and [text] must be set.
   final String? text;
+
+  /// A widget shown after the content.
   final Widget? trailing;
+
+  /// Whether the row can be used. Defaults to true.
   final bool enabled;
+
+  /// Whether activating the row closes the menu. Defaults to true.
   final bool autoClose;
+
+  /// The focus node of the row.
+  ///
+  /// If null, the row creates one.
   final FocusNode? focusNode;
 
   @override
@@ -790,6 +940,7 @@ class MyMenuRadio<T> extends StatelessWidget {
 
 /// Displays a keyboard shortcut at the trailing edge of a menu item.
 class MyMenuShortcut extends StatelessWidget {
+  /// Creates a label for the shortcut [activator].
   const MyMenuShortcut({
     required this.activator,
     super.key,
@@ -797,8 +948,16 @@ class MyMenuShortcut extends StatelessWidget {
     this.style,
   });
 
+  /// The shortcut to display.
+  ///
+  /// A [SingleActivator] is shown as its modifiers and key; other activators
+  /// use their `toString`.
   final ShortcutActivator activator;
+
+  /// The text between the parts of the shortcut. Defaults to ' + '.
   final String combiner;
+
+  /// The text style of the label, or null for the themed small style.
   final TextStyle? style;
 
   @override

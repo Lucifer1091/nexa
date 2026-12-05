@@ -6,7 +6,21 @@ import 'package:nexa_theme/nexa_theme.dart';
 
 import '../button/my_button.dart';
 
+/// A row of page buttons with previous and next controls.
+///
+/// Shows at most [maxPages] page numbers around the current [page], with
+/// ellipsis buttons that move to the neighboring pages and optional buttons
+/// that jump to the first and last page. Pages are numbered from 1.
+///
+/// ```dart
+/// MyPagination(
+///   page: page,
+///   totalPages: 20,
+///   onPageChanged: (value) => setState(() => page = value),
+/// )
+/// ```
 class MyPagination extends StatelessWidget {
+  /// Creates a [MyPagination].
   const MyPagination({
     required this.page,
     required this.totalPages,
@@ -33,39 +47,104 @@ class MyPagination extends StatelessWidget {
     this.lastIcon = LucideIcons.chevronsRight,
   });
 
+  /// The current page, starting at 1.
+  ///
+  /// Values outside 1 to [totalPages] are clamped.
   final int page;
+
+  /// The number of pages.
+  ///
+  /// Values below 1 are treated as 1.
   final int totalPages;
+
+  /// Called with the requested page when the user selects another page.
   final ValueChanged<int> onPageChanged;
+
+  /// The maximum number of page buttons shown. Defaults to 3.
+  ///
+  /// Values below 1 are treated as 1.
   final int maxPages;
+
+  /// Whether a button that jumps to the first page is shown when the first page
+  /// is not visible. Defaults to true.
   final bool showSkipToFirstPage;
+
+  /// Whether a button that jumps to the last page is shown when the last page
+  /// is not visible. Defaults to true.
   final bool showSkipToLastPage;
+
+  /// Whether the previous button is hidden on the first page instead of
+  /// disabled. Defaults to false.
   final bool hidePreviousOnFirstPage;
+
+  /// Whether the next button is hidden on the last page instead of disabled.
+  /// Defaults to false.
   final bool hideNextOnLastPage;
+
+  /// Whether the previous and next buttons show [previousLabel] and [nextLabel]
+  /// next to their icons. Defaults to true.
   final bool showLabel;
+
+  /// The space between buttons, in logical pixels. Defaults to 4.
   final double gap;
+
+  /// How the buttons are aligned within the available width. Defaults to
+  /// [WrapAlignment.center].
   final WrapAlignment alignment;
+
+  /// The size of all buttons. Defaults to [MyButtonSize.small].
   final MyButtonSize buttonSize;
+
+  /// The button type of the current page. Defaults to [MyButtonType.outline].
   final MyButtonType activeButtonType;
+
+  /// The button type of the other pages and the ellipsis and skip buttons.
+  /// Defaults to [MyButtonType.ghost].
   final MyButtonType inactiveButtonType;
+
+  /// The button type of the previous and next buttons. Defaults to
+  /// [MyButtonType.ghost].
   final MyButtonType navigationButtonType;
+
+  /// The label of the previous button. Defaults to 'Previous'.
   final String previousLabel;
+
+  /// The label of the next button. Defaults to 'Next'.
   final String nextLabel;
+
+  /// The widget shown in the ellipsis buttons, or null for an ellipsis icon.
   final Widget? ellipsis;
+
+  /// The icon of the previous button.
   final IconData previousIcon;
+
+  /// The icon of the next button.
   final IconData nextIcon;
+
+  /// The icon of the button that jumps to the first page.
   final IconData firstIcon;
+
+  /// The icon of the button that jumps to the last page.
   final IconData lastIcon;
 
+  /// The total number of pages, at least 1.
   int get effectiveTotalPages => math.max(1, totalPages);
 
+  /// The maximum number of page buttons, at least 1.
   int get effectiveMaxPages => math.max(1, maxPages);
 
+  /// The current page, clamped to 1 through [effectiveTotalPages].
   int get effectivePage => page.clamp(1, effectiveTotalPages);
 
+  /// Whether there is a page before the current one.
   bool get hasPrevious => effectivePage > 1;
 
+  /// Whether there is a page after the current one.
   bool get hasNext => effectivePage < effectiveTotalPages;
 
+  /// The page numbers shown as buttons, in ascending order.
+  ///
+  /// A window of up to [effectiveMaxPages] pages around the current page.
   List<int> get pages {
     final visibleCount = math.min(effectiveMaxPages, effectiveTotalPages);
     var start = effectivePage - visibleCount ~/ 2;
@@ -84,12 +163,16 @@ class MyPagination extends StatelessWidget {
     return List<int>.generate(end - start + 1, (index) => start + index);
   }
 
+  /// The first page number that is shown as a button.
   int get firstShownPage => pages.first;
 
+  /// The last page number that is shown as a button.
   int get lastShownPage => pages.last;
 
+  /// Whether pages before the shown ones exist.
   bool get hasMorePreviousPages => firstShownPage > 1;
 
+  /// Whether pages after the shown ones exist.
   bool get hasMoreNextPages => lastShownPage < effectiveTotalPages;
 
   @override

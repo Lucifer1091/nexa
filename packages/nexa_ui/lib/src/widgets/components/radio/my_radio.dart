@@ -6,10 +6,22 @@ import '../checkbox/my_check_box.dart';
 import '../checkbox/my_check_box_group.dart';
 import '../divider/my_divider.dart';
 
-enum MyRadioStyle { circle, square }
+/// The shape of the indicator drawn by a [MyRadio].
+enum MyRadioStyle {
+  /// A circular indicator.
+  circle,
 
-/// Radio button, inherited from TDCheckbox, the field meaning is consistent with the parent class
+  /// A rounded-square indicator.
+  square,
+}
+
+/// A radio button; a [MyCheckbox] that draws a radio indicator.
+///
+/// All fields common with [MyCheckbox] have the same meaning. Usually used
+/// inside a [MyRadioGroup], which keeps at most one radio selected. [cardMode]
+/// defaults to false and [showDivider] to true.
 class MyRadio extends MyCheckbox {
+  /// Creates a [MyRadio].
   const MyRadio({
     super.id,
     super.key,
@@ -35,6 +47,10 @@ class MyRadio extends MyCheckbox {
     super.checkBoxLeftSpace,
   }) : super(cardMode: cardMode ?? false, showDivider: showDivider ?? true);
 
+  /// The shape of the radio indicator.
+  ///
+  /// Overridden by [MyRadioGroup.radioCheckStyle] when the radio is inside a
+  /// group that sets it.
   final MyRadioStyle radioStyle;
 
   @override
@@ -69,6 +85,10 @@ class MyRadio extends MyCheckbox {
   }
 }
 
+/// The state of a [MyRadio].
+///
+/// In a strict-mode [MyRadioGroup], the selection cannot be cleared by tapping
+/// the selected radio.
 class MyRadioState extends MyCheckboxState {
   @override
   Widget build(BuildContext context) {
@@ -83,34 +103,23 @@ class MyRadioState extends MyCheckboxState {
   }
 }
 
-class HollowCircle extends CustomPainter {
-  HollowCircle(this.color);
-
-  final Color color;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final paint = Paint()
-      ..color = color
-      ..strokeWidth = 1.5
-      ..style = PaintingStyle.stroke;
-    canvas.drawCircle(const Offset(10.5, 10.5), 10.5, paint);
-    paint.style = PaintingStyle.fill;
-    canvas.drawCircle(const Offset(10.5, 10.5), 6, paint);
-  }
-
-  @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
-}
-
-/// RadioGroup grouping object, inherited from MyCheckboxGroup, the field
-/// meaning is consistent with the parent class
-/// RadioGroup should be nested in [MyRadioGroup], and only one RadioButton in
-/// RadioGroup can be selected
+/// A group of [MyRadio] buttons of which at most one is selected.
 ///
-/// cardMode: Use the card style, need to be used with direction and directionalTdRadios,
-/// Combine into horizontal and vertical cards, and set the cardMode parameter on each TDRadio.
+/// Inherited from [MyCheckboxGroup]; fields common with it have the same
+/// meaning. Provide the radios either as an arbitrary `child` subtree, or as
+/// `directionalTdRadios` laid out along `direction` (the two are mutually
+/// exclusive: with a `direction` the `child` is ignored).
+///
+/// With `cardMode`, every [MyRadio] in `directionalTdRadios` must also set its
+/// own `cardMode` to true. Violations of these rules throw a [FlutterError]
+/// in debug builds.
 class MyRadioGroup extends MyCheckboxGroup {
+  /// Creates a [MyRadioGroup].
+  ///
+  /// `selectId` is the id of the initially selected radio and
+  /// `onRadioGroupChange` receives the id of the selected radio, or null when
+  /// none is selected. `passThrough` styles the group as one rounded block and
+  /// `margin` is the outer margin of cards in `cardMode`.
   MyRadioGroup({
     super.key,
     Widget? child, // Do not set direction if using child
@@ -155,17 +164,17 @@ class MyRadioGroup extends MyCheckboxGroup {
              }
            }
          }
-         // Card mode requires that each TDRadio must have the cardMode property
+         // Card mode requires that each MyRadio must have the cardMode property
          // set to true and cannot have a subTitle (insufficient space)
          if (cardMode) {
            assert(direction != null && directionalTdRadios != null, '');
            for (final element in directionalTdRadios!) {
-             // if use cardMode at MyRadioGroup, then every TDRadio should
-             // set it's own carMode to true.
+             // if use cardMode at MyRadioGroup, then every MyRadio should
+             // set its own cardMode to true.
              if (!element.cardMode) {
                throw FlutterError(
                  'if use cardMode at MyRadioGroup, then every '
-                 "TDRadio should set it's own carMode to true.",
+                 "MyRadio should set its own cardMode to true.",
                );
              }
              if (element.subtitle != null && direction == Axis.horizontal) {
@@ -271,11 +280,24 @@ class MyRadioGroup extends MyCheckboxGroup {
          shape: null,
        );
 
-  /// In strict mode, users cannot uncheck a selection, they can only toggle the selection.
+  /// In strict mode, users cannot uncheck the selected radio; they can only
+  /// select another one.
   final bool strictMode;
+
+  /// The indicator style used by every radio in the group.
+  ///
+  /// When null, each [MyRadio] uses its own [MyRadio.radioStyle].
   final MyRadioStyle? radioCheckStyle;
+
+  /// Whether a divider is drawn below the row of radios in a horizontal group
+  /// (when not in card mode).
   final bool showDivider;
+
+  /// The divider drawn when [showDivider] is true; defaults to a [MyDivider]
+  /// indented by 16.
   final Widget? divider;
+
+  /// The number of columns of the grid used by horizontal groups in card mode.
   final int rowCount;
 
   @override
@@ -284,6 +306,9 @@ class MyRadioGroup extends MyCheckboxGroup {
   }
 }
 
+/// The state of a [MyRadioGroup].
+///
+/// Selecting a radio deselects all others.
 class MyRadioGroupState extends MyCheckboxGroupState {
   @override
   bool toggle(String id, bool? check, [bool notify = false]) {
@@ -294,12 +319,19 @@ class MyRadioGroupState extends MyCheckboxGroupState {
   }
 }
 
+/// Signature of the callback invoked when the selection of a [MyRadioGroup]
+/// changes.
+///
+/// `selectedId` is the id of the selected radio, or null if none is selected.
 typedef OnRadioGroupChange = void Function(String? selectedId);
 
 // Horizontal card radio buttons, according to the designer's requirement of
 // 'maintain consistent spacing and adapt width'. The implementation method is
 // to add a SizedBox with a fixed width between the two radio buttons, and
 // each radio button is Expanded, so that it can divide the entire Row equally.
+/// Yields [child] wrapped in an [Expanded] followed by a 12 pixel wide gap.
+///
+/// Used to lay out horizontal card radios so that they share the row equally.
 Iterable<Widget> horizontalChild(Widget child) sync* {
   yield Expanded(child: child);
   yield const SizedBox(width: 12);

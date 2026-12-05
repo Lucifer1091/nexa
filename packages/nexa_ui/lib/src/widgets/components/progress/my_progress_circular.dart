@@ -2,7 +2,11 @@ import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
 
+/// A ring that is filled clockwise from the top according to a value.
+///
+/// The ring is painted with a round-capped stroke over a full-circle track.
 class MyProgressCircular extends StatelessWidget {
+  /// Creates a [MyProgressCircular] filled to the given value.
   const MyProgressCircular({
     required this._value,
     required this.strokeWidth,
@@ -13,11 +17,20 @@ class MyProgressCircular extends StatelessWidget {
   });
 
   final double _value;
+
+  /// The thickness of the ring.
   final double strokeWidth;
+
+  /// The color of the full-circle track.
   final Color backgroundColor;
+
+  /// The animation providing the color of the filled arc.
   final Animation<Color> valueColor;
+
+  /// The radius of the widget; its size is twice this value.
   final double circleRadius;
 
+  /// The fill fraction, clamped to 0.0 to 1.0.
   double get value => _value.clamp(0.0, 1.0);
 
   @override

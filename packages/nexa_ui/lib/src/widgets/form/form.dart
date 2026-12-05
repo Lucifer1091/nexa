@@ -27,6 +27,7 @@ typedef MyFormFields =
 
 /// A stateful widget that manages a form with validation and field management.
 class MyForm extends StatefulWidget {
+  /// Creates a [MyForm].
   const MyForm({
     required this.child,
     super.key,
@@ -96,6 +97,11 @@ class MyFormState extends State<MyForm> {
   final MyFormFields _fields = {};
   final Map<Object, dynamic> _value = {};
   final Map<Object, Function> _transformers = {};
+
+  /// The autovalidate mode currently applied to the fields of the form.
+  ///
+  /// It starts from [MyForm.autovalidateMode] and may change as the form is
+  /// validated or the user interacts with it.
   late final ValueNotifier<AutovalidateMode> autovalidateMode;
 
   /// Returns the registered form fields
@@ -148,6 +154,9 @@ class MyFormState extends State<MyForm> {
       ..setValue(_value[id]);
   }
 
+  /// Stores [value] as the internal value of the field with [id].
+  ///
+  /// The value is stored without calling the field or notifying listeners.
   void setInternalFieldValue<T>(Object id, T? value) {
     _value[id] = value;
   }
@@ -264,6 +273,7 @@ class MyFormState extends State<MyForm> {
 
 /// An inherited widget that provides access to the [MyFormState]
 class MyFormScope extends InheritedWidget {
+  /// Creates a [MyFormScope] that exposes the given form state to [child].
   const MyFormScope({
     required super.child,
     required this._formState,

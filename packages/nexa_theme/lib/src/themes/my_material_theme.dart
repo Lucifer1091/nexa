@@ -3,7 +3,11 @@ import 'package:material_ui/material_ui.dart';
 import 'my_color_scheme.dart';
 import 'my_typography.dart';
 
+/// Converts a [MyTypography] to Material types.
 extension MyTypographyMaterialExtension on MyTypography {
+  /// Returns a Material [TextTheme] with the same text styles.
+  ///
+  /// If [color] is given, it is applied to every style.
   TextTheme toMaterialTextTheme({Color? color}) {
     TextStyle applyColor(TextStyle style) =>
         color == null ? style : style.copyWith(color: color);
@@ -28,7 +32,14 @@ extension MyTypographyMaterialExtension on MyTypography {
   }
 }
 
+/// Converts a [MyColorScheme] to Material types.
 extension MyColorSchemeMaterialExtension on MyColorScheme {
+  /// Returns a Material [ColorScheme] derived from this scheme.
+  ///
+  /// The colors are seeded from [primary]. Then primary, secondary, accent (as
+  /// tertiary), destructive (as error), background (as surface), foreground,
+  /// border (as outline) and the matching `*Foreground` colors are overridden
+  /// with this scheme's tokens.
   ColorScheme toMaterialColorScheme() {
     final base = ColorScheme.fromSeed(
       seedColor: primary,
@@ -54,6 +65,11 @@ extension MyColorSchemeMaterialExtension on MyColorScheme {
     );
   }
 
+  /// Returns a Material 3 [ThemeData] built from this scheme and [typography].
+  ///
+  /// [typography] defaults to [MyTypography.geist]. Text is colored with
+  /// [foreground], and the scaffold, canvas, card, divider, splash, highlight
+  /// and app bar colors are taken from this scheme.
   ThemeData toMaterialTheme({
     MyTypography typography = const MyTypography.geist(),
   }) {

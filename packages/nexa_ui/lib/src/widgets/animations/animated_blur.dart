@@ -2,7 +2,13 @@ import 'dart:ui';
 
 import 'package:material_ui/material_ui.dart';
 
+/// Implicitly animates a backdrop blur applied behind [child].
+///
+/// Whenever [blur] changes, the blur sigma is tweened over [duration] using
+/// [curve]. While [enabled] is false, or the animated sigma is close to zero,
+/// the child is returned without any filter.
 class AnimatedBlur extends ImplicitlyAnimatedWidget {
+  /// Creates an [AnimatedBlur].
   const AnimatedBlur({
     this.enabled = true,
     this.blur = 8,
@@ -15,9 +21,16 @@ class AnimatedBlur extends ImplicitlyAnimatedWidget {
     super.onEnd,
   });
 
+  /// The blur sigma applied on both axes, in logical pixels.
   final double blur;
+
+  /// The widget that is blurred, or an empty box when null.
   final Widget? child;
+
+  /// Whether the blur is applied.
   final bool enabled;
+
+  /// The blend mode used to composite the blurred backdrop.
   final BlendMode blendMode;
 
   /// Clips the backdrop filter to this widget's paint bounds.

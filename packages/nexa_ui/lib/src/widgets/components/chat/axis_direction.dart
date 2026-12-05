@@ -17,10 +17,12 @@ enum AxisDirectional {
   /// End direction (right in LTR, left in RTL).
   end;
 
-  /// Resolves the directional axis to a concrete [AxisDirection] based on the text direction.
+  /// Resolves the directional axis to a concrete [AxisDirection] based on the
+  /// text direction.
   ///
   /// Parameters:
-  /// - [textDirection] (`TextDirection`, required): The text direction to resolve against.
+  /// - [textDirection] (`TextDirection`, required): The text direction to
+  /// resolve against.
   ///
   /// Returns:
   /// An [AxisDirection] corresponding to the resolved direction.
@@ -52,10 +54,12 @@ abstract class AxisInsetsGeometry {
   /// Creates an [AxisInsetsGeometry].
   const AxisInsetsGeometry();
 
-  /// Resolves the insets to a concrete [AxisInsets] based on the text direction.
+  /// Resolves the insets to a concrete [AxisInsets] based on the text
+  /// direction.
   ///
   /// Parameters:
-  /// - [textDirection] (`TextDirection`, required): The text direction to resolve against.
+  /// - [textDirection] (`TextDirection`, required): The text direction to
+  /// resolve against.
   ///
   /// Returns:
   /// An [AxisInsets] with resolved start/end values.
@@ -134,10 +138,12 @@ abstract class AxisAlignmentGeometry {
   /// Creates an [AxisAlignmentGeometry].
   const AxisAlignmentGeometry();
 
-  /// Resolves the alignment to a concrete [AxisAlignment] based on the text direction.
+  /// Resolves the alignment to a concrete [AxisAlignment] based on the text
+  /// direction.
   ///
   /// Parameters:
-  /// - [textDirection] (`TextDirection`, required): The text direction to resolve against.
+  /// - [textDirection] (`TextDirection`, required): The text direction to
+  /// resolve against.
   ///
   /// Returns:
   /// An [AxisAlignment] corresponding to the resolved alignment.
@@ -199,24 +205,30 @@ class AxisAlignment extends AxisAlignmentGeometry {
     return center + resolveValue(axis) * center;
   }
 
-  /// Converts this alignment to a standard [Alignment] with this as the horizontal component.
+  /// Converts this alignment to a standard [Alignment] with this as the
+  /// horizontal component.
   ///
   /// Parameters:
-  /// - [crossAxisAlignment] (`AxisAlignment`, required): The vertical alignment component.
+  /// - [crossAxisAlignment] (`AxisAlignment`, required): The vertical alignment
+  /// component.
   ///
   /// Returns:
-  /// An [Alignment] combining this horizontal alignment with the given vertical alignment.
+  /// An [Alignment] combining this horizontal alignment with the given vertical
+  /// alignment.
   Alignment asHorizontalAlignment(AxisAlignment crossAxisAlignment) {
     return Alignment(resolveValue(Axis.horizontal), crossAxisAlignment.value);
   }
 
-  /// Converts this alignment to a standard [Alignment] with this as the vertical component.
+  /// Converts this alignment to a standard [Alignment] with this as the
+  /// vertical component.
   ///
   /// Parameters:
-  /// - [crossAxisAlignment] (`AxisAlignment`, required): The horizontal alignment component.
+  /// - [crossAxisAlignment] (`AxisAlignment`, required): The horizontal
+  /// alignment component.
   ///
   /// Returns:
-  /// An [Alignment] combining this vertical alignment with the given horizontal alignment.
+  /// An [Alignment] combining this vertical alignment with the given horizontal
+  /// alignment.
   Alignment asVerticalAlignment(AxisAlignment crossAxisAlignment) {
     return Alignment(crossAxisAlignment.value, resolveValue(Axis.vertical));
   }

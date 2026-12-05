@@ -73,6 +73,34 @@ To depend on less, map each old entrypoint to its new library:
   extensions both defined `replaceWhere`, so a plain call didn't compile.
   `list.replaceWhere(test, replacement)` (every match, in place, returns
   `bool`) and the lazy `Iterable.replaceWhere` are unchanged.
+- **TDesign names are gone.** Rename:
+
+  | common_tools | nexa_ui |
+  |---|---|
+  | `TDSwipeCell` | `MySwipeCell` |
+  | `TDSwipeCellAction` | `MySwipeCellAction` |
+  | `TDSwipeCellPanel` | `MySwipeCellPanel` |
+  | `TDSwipeDirection` | `MySwipeDirection` |
+  | `TDPopupBottomDisplayPanel` | `MyPopupBottomDisplayPanel` |
+  | `TDPopupBottomConfirmPanel` | `MyPopupBottomConfirmPanel` |
+  | `TDPopupCenterPanel` | `MyPopupCenterPanel` |
+
+- **Internals are no longer exported:** `TDPopupBasePanel`, the slider's
+  `TDCapsule*` track shapes, `TDLoadingPainter` (unused, removed), the page
+  indicator painters, `DelayTween` (unused, removed), the reorderable grid's
+  internals (`ReorderableWrapperWidget`, `ReorderableItemView`, `DragInfo`,
+  the grid mixins and position delegates), `RenderSliverStickyHeader`,
+  `InfiniteProgressMixin`, `ChevronPainter`, and the `State` classes of
+  `AnimatedHover`, `AnimatedValueBuilder`, `RippleWave` and
+  `KeepAliveWrapper`. Use `ReorderableGridView` / `ReorderableSliverGridView`
+  and the public widgets instead. `MyOtpState.listenable` (never assigned, so
+  reading it always threw) is removed.
+- **`MyMultiTapDetector.tapCount`** defaults to 2 (the old default of 1 failed
+  its own assert).
+- **`Guid.uuid()`** returns a real RFC 4122 version 4 UUID
+  (`f47ac10b-58cc-4372-a567-0e02b2c3d479`) and no longer takes a length. For
+  the old random letters-and-digits string use `Guid.randomId([length])`. All
+  IDs now come from `Random.secure()`.
 - **Behaviour fixes you may notice** (each was a bug against the docs):
   - `DateTime.isNight` ends at 04:59, not 05:59. `isSameDate`, `isToday`
     and the month-boundary checks no longer slip a day near midnight outside

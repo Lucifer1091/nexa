@@ -10,9 +10,26 @@ import './pickers/my_duration_picker.dart';
 import './pickers/my_quick_selector.dart';
 import './pickers/my_time_picker.dart';
 
+/// Static helpers that show date and time pickers in a [MyDialog].
+///
+/// Every method returns a future that completes with the picked value, or
+/// `null` when the user dismisses the dialog without confirming. All of them
+/// require a [BuildContext] with Material localizations.
+///
+/// ```dart
+/// final date = await MyDatePicker.date(context: context);
+/// final range = await MyDatePicker.range(context: context);
+/// ```
 class MyDatePicker {
   MyDatePicker._();
 
+  /// Shows a calendar dialog to pick a single date.
+  ///
+  /// [initial] is the preselected date and defaults to now. [firstDate] and
+  /// [lastDate] bound the selectable days. [showOutsideDays] controls whether
+  /// days of adjacent months are displayed, and [stateBuilder] can disable
+  /// individual days. When [barrierDismissible] is `false` the dialog can only
+  /// be closed with its buttons.
   static Future<DateTime?> date({
     required BuildContext context,
     DateTime? initial,
@@ -81,6 +98,11 @@ class MyDatePicker {
     return List<DateTime>.from(multi.dates);
   }
 
+  /// Shows a dialog to pick a month.
+  ///
+  /// [initialMonth] defaults to the current month. [firstDate] and [lastDate]
+  /// bound the selectable months and [stateBuilder] can disable individual
+  /// ones. Completes with a [DateTime] in the chosen month.
   static Future<DateTime?> month({
     required BuildContext context,
     DateTime? initialMonth,
@@ -103,6 +125,11 @@ class MyDatePicker {
     );
   }
 
+  /// Shows a dialog to pick a year.
+  ///
+  /// [initialYear] defaults to the current year. [firstDate] and [lastDate]
+  /// bound the selectable years and [stateBuilder] can disable individual
+  /// ones. Completes with the chosen year.
   static Future<int?> year({
     required BuildContext context,
     int? initialYear,
@@ -125,6 +152,12 @@ class MyDatePicker {
     );
   }
 
+  /// Shows a date picker followed by a time picker.
+  ///
+  /// The time dialog is only shown once a date was chosen. Completes with the
+  /// chosen date combined with the chosen time, or `null` if the date dialog
+  /// was cancelled. [use24HrFormat] switches the time dialog to a 24 hour
+  /// clock; the remaining parameters behave as in [date].
   static Future<DateTime?> dateTime({
     required BuildContext context,
     DateTime? initial,
@@ -167,6 +200,15 @@ class MyDatePicker {
     return date?.copyTime(time);
   }
 
+  /// Shows a dialog to pick a date range.
+  ///
+  /// [initialDateRange] is the preselected range. [firstDate] and [lastDate]
+  /// default to 1960 and 2099, and [currentDate] to today.
+  /// [selectableDayPredicate] can disable days depending on the selected
+  /// start and end. [minRangeDays] and [maxRangeDays] limit the length of the
+  /// range in days, inclusive of both ends; a result outside that limit
+  /// completes with `null`. [showQuickSelector] toggles the shortcuts panel
+  /// and [ranges] provides its entries.
   static Future<DateTimeRange?> range({
     required BuildContext context,
     DateTime? firstDate,
@@ -251,6 +293,10 @@ class MyDatePicker {
     return picked;
   }
 
+  /// Shows a dialog to pick a time of day.
+  ///
+  /// [initial] defaults to now. When [use24HrFormat] is `true` the dialog is
+  /// shown with a 24 hour clock.
   static Future<TimeOfDay?> time({
     required BuildContext context,
     TimeOfDay? initial,
@@ -278,6 +324,11 @@ class MyDatePicker {
     );
   }
 
+  /// Shows a dialog to pick a start and an end time.
+  ///
+  /// [startTime] and [endTime] are the initial values. [autoAdjust] defaults
+  /// to `true` and is forwarded to the dialog. When [use24HrFormat] is `true`
+  /// a 24 hour clock is used.
   static Future<TimeRange?> timeRange({
     required BuildContext context,
     TimeOfDay? startTime,
@@ -311,10 +362,11 @@ class MyDatePicker {
 
   /// Shows a dialog containing the duration picker.
   ///
-  /// The returned Future resolves to the duration selected by the user when the user
-  /// closes the dialog. If the user cancels the dialog, null is returned.
+  /// The returned Future resolves to the duration selected by the user when
+  /// the user closes the dialog. If the user cancels the dialog, null is
+  /// returned.
   ///
-  /// To show a dialog with [initial] equal to the current time:
+  /// To show a dialog starting at zero:
   ///
   /// ```dart
   /// MyDatePicker.duration(

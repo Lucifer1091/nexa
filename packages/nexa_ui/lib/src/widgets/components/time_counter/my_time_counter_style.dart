@@ -2,13 +2,44 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:nexa_theme/nexa_theme.dart';
 
-enum MyTimeCounterDirection { down, up }
+/// The direction in which a [MyTimeCounter] counts.
+enum MyTimeCounterDirection {
+  /// The counter counts down from the time to zero.
+  down,
 
-enum MyTimeCounterSize { small, medium, large }
+  /// The counter counts up from zero to the time.
+  up,
+}
 
-enum MyTimeCounterTheme { defaultTheme, round, square }
+/// The size of a [MyTimeCounter].
+enum MyTimeCounterSize {
+  /// A small counter.
+  small,
 
+  /// A medium counter.
+  medium,
+
+  /// A large counter.
+  large,
+}
+
+/// The look of the time boxes of a [MyTimeCounter].
+enum MyTimeCounterTheme {
+  /// Plain text without a box.
+  defaultTheme,
+
+  /// Each number sits in a circle.
+  round,
+
+  /// Each number sits in a rounded square.
+  square,
+}
+
+/// The sizes, colors and spacing used to draw a [MyTimeCounter].
+///
+/// Use [MyTimeCounterStyle.generateStyle] to derive a style from the theme.
 class MyTimeCounterStyle {
+  /// Creates a [MyTimeCounterStyle] from explicit values.
   MyTimeCounterStyle({
     this.width,
     this.height,
@@ -26,6 +57,10 @@ class MyTimeCounterStyle {
     this.space,
   });
 
+  /// Creates the style for [size] and [theme] from the current theme.
+  ///
+  /// When [splitWithUnit] is true the separators use the muted foreground
+  /// color.
   MyTimeCounterStyle.generateStyle(
     BuildContext context, {
     MyTimeCounterSize? size,
@@ -102,18 +137,45 @@ class MyTimeCounterStyle {
     }
   }
 
+  /// The width of each number box.
   double? width;
+
+  /// The height of each number box.
   double? height;
+
+  /// The padding of each number box.
   EdgeInsets? padding;
+
+  /// The margin of each number box.
   EdgeInsets? margin;
+
+  /// The decoration of each number box.
   BoxDecoration? decoration;
+
+  /// The font size of the numbers.
   double? fontSize;
+
+  /// The line height of the numbers as a multiple of the font size.
   double? fontHeight;
+
+  /// The font weight of the numbers.
   FontWeight? fontWeight;
+
+  /// The color of the numbers.
   Color? color;
+
+  /// The font size of the separators.
   double? splitFontSize;
+
+  /// The line height of the separators as a multiple of the font size.
   double? splitFontHeight;
+
+  /// The font weight of the separators.
   FontWeight? splitFontWeight;
+
+  /// The color of the separators.
   Color? splitColor;
+
+  /// The horizontal space around each separator.
   double? space;
 }

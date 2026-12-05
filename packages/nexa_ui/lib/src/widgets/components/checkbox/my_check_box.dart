@@ -14,21 +14,65 @@ import './my_check_box_group.dart';
 
 part 'my_check_icon.dart';
 
-enum MyCheckboxShape { circle, square, check }
+/// The shape of the indicator of a [MyCheckbox].
+enum MyCheckboxShape {
+  /// A circular indicator.
+  circle,
 
-enum MyContentDirection { left, right }
+  /// A rounded-square indicator.
+  square,
 
-enum MyCheckboxSize { large, small }
+  /// A bare check mark without a box.
+  check,
+}
 
+/// Where the content of a [MyCheckbox] is placed relative to its indicator.
+enum MyContentDirection {
+  /// The content is on the left and the indicator on the right.
+  left,
+
+  /// The indicator is on the left and the content on the right.
+  right,
+}
+
+/// The size preset of a [MyCheckbox].
+enum MyCheckboxSize {
+  /// A 24 logical pixel indicator with larger vertical padding.
+  large,
+
+  /// A 20 logical pixel indicator.
+  small,
+}
+
+/// Signature of a function that builds the indicator of a [MyCheckbox].
+///
+/// [checked] is the current value; a null result hides the indicator.
 typedef IconBuilder = Widget? Function(BuildContext context, bool? checked);
 
+/// Signature of a function that builds the content of a [MyCheckbox].
+///
+/// [checked] is the current value and [content] the checkbox's title.
 typedef ContentBuilder = Widget Function(
   BuildContext context,
   bool? checked,
   String? content,
 );
 
+/// A checkbox with an optional title and subtitle.
+///
+/// It can be used on its own, or inside a [MyCheckboxGroup] when it has an
+/// [id]. The indicator is customized with [shape], [size] and the color
+/// properties; [cardMode] draws it as a selectable card instead.
+///
+/// ```dart
+/// MyCheckbox(
+///   title: 'Accept terms',
+///   checked: accepted,
+///   onChanged: (value) => setState(() => accepted = value ?? false),
+/// )
+/// ```
 class MyCheckbox extends StatefulWidget {
+  /// Creates a checkbox.
   const MyCheckbox({
     this.id,
     super.key,
@@ -67,45 +111,128 @@ class MyCheckbox extends StatefulWidget {
   /// be assigned, otherwise it will not be included in the Group management
   final String? id;
 
+  /// The text shown next to the indicator.
   final String? title;
+
+  /// The color of [title]; defaults to the foreground color, or the muted
+  /// foreground color when the checkbox is disabled.
   final Color? titleColor;
+
+  /// The text style of [title]; defaults to the large body style.
   final TextStyle? titleStyle;
+
+  /// The maximum number of lines of [title].
+  ///
+  /// Defaults to the value of the enclosing [MyCheckboxGroup].
   final int? titleMaxLine;
 
+  /// Secondary text shown below the title.
   final String? subtitle;
+
+  /// The color of [subtitle]; defaults to the muted foreground color.
   final Color? subtitleColor;
+
+  /// The text style of [subtitle]; defaults to the medium body style.
   final TextStyle? subtitleStyle;
+
+  /// The maximum number of lines of [subtitle].
   final int? subtitleMaxLine;
 
+  /// Whether the checkbox reacts to taps and keyboard activation.
   final bool enabled;
+
+  /// Whether the checkbox is checked.
+  ///
+  /// A null value is drawn as indeterminate when [tristate] is true and as
+  /// unchecked otherwise.
   final bool? checked;
+
+  /// Whether a null [checked] value is drawn as indeterminate.
   final bool tristate;
+
+  /// Whether the checkbox is drawn as a card with a border and a corner mark
+  /// instead of an indicator.
   final bool cardMode;
+
+  /// Whether a divider is drawn below the checkbox.
+  ///
+  /// Never shown in [cardMode].
   final bool showDivider;
 
+  /// The padding around the checkbox row.
+  ///
+  /// Defaults to a vertical padding depending on [size] (and on [cardMode]).
   final EdgeInsets? margin;
+
+  /// The space between the content and the outer edge of the checkbox.
+  ///
+  /// Defaults to 16.
   final double? insetSpacing;
+
+  /// The space between the indicator and the content.
+  ///
+  /// Defaults to the value of the enclosing [MyCheckboxGroup], or else 12.
   final double? spacing;
+
+  /// The padding around [subtitle] when the content is on the right of the
+  /// indicator.
   final EdgeInsets? subtitlePadding;
 
+  /// The shape of the indicator.
+  ///
+  /// Defaults to the shape of the enclosing [MyCheckboxGroup], or else
+  /// [MyCheckboxShape.circle].
   final MyCheckboxShape? shape;
+
+  /// The size preset of the indicator.
   final MyCheckboxSize size;
 
+  /// Where the content is placed relative to the indicator.
+  ///
+  /// The direction of an enclosing [MyCheckboxGroup] takes precedence when set.
   final MyContentDirection contentDirection;
+
+  /// Called with the new value when the user toggles the checkbox.
   final ValueChanged<bool?>? onChanged;
+
+  /// Builds a custom indicator in place of the default one.
+  ///
+  /// Defaults to the builder of the enclosing [MyCheckboxGroup].
   final IconBuilder? customIconBuilder;
+
+  /// Builds a custom content widget in place of [title].
+  ///
+  /// Defaults to the builder of the enclosing [MyCheckboxGroup].
   final ContentBuilder? customContentBuilder;
 
+  /// Currently unused.
   final Duration? duration;
+
+  /// The background color of the checkbox; defaults to the theme's background.
   final Color? backgroundColor;
+
+  /// The color of the indicator, and of the card border in [cardMode], when
+  /// checked; defaults to the theme's primary color.
   final Color? selectedColor;
+
+  /// The color of the check mark.
   final Color? checkColor;
+
+  /// The space before the indicator when the content is on the right.
+  ///
+  /// Defaults to 16.
   final double? checkBoxLeftSpace;
+
+  /// Focus behavior of the checkbox, such as autofocus and the focus node.
   final MyFocusableParams focus;
 
   @override
   State createState() => MyCheckboxState();
 
+  /// Builds the default indicator for the given check state.
+  ///
+  /// [groupState] supplies the group's shape when [shape] is null. Returns an
+  /// empty box in [cardMode].
   Widget buildDefaultIcon(
     BuildContext context,
     MyCheckboxGroupState? groupState,
@@ -128,14 +255,19 @@ class MyCheckbox extends StatefulWidget {
   }
 }
 
+/// The state of a [MyCheckbox], which holds its current check value.
 class MyCheckboxState extends State<MyCheckbox> {
   FocusNode? _focusNode;
 
+  /// The focus node of the checkbox: the one given in [MyCheckbox.focus], or an
+  /// internally created one.
   FocusNode get focusNode => widget.focus.focusNode ?? _focusNode!;
 
+  /// The current check value.
   bool? checked;
 
-  /// Cannot be unchecked. In strict mode of radioButton, you can only toggle but not uncheck.
+  /// Cannot be unchecked. In strict mode of radioButton, you can only toggle
+  /// but not uncheck.
   bool canNotCancel = false;
 
   @override
@@ -408,6 +540,11 @@ class MyCheckboxState extends State<MyCheckbox> {
         : container;
   }
 
+  /// Sets the check value to [value] and notifies the group and
+  /// [MyCheckbox.onChanged].
+  ///
+  /// Does nothing when the checkbox is disabled. [id] and [groupState] identify
+  /// the checkbox within its [MyCheckboxGroup], if any.
   void onValueChange(
     String? id,
     bool? value,
@@ -487,7 +624,10 @@ class MyCheckboxState extends State<MyCheckbox> {
   }
 }
 
+/// The check mark painted in the top-left corner of a selected card-mode
+/// checkbox.
 class RadioCornerIcon extends StatelessWidget {
+  /// Creates a corner mark of the given [length] and [radius].
   const RadioCornerIcon({
     required this.length,
     required this.radius,
@@ -495,8 +635,13 @@ class RadioCornerIcon extends StatelessWidget {
     super.key,
   });
 
+  /// The side length of the mark.
   final double length;
+
+  /// The corner radius of the mark's rounded corner.
   final double radius;
+
+  /// The fill color of the mark; defaults to the theme's primary color.
   final Color? selectColor;
 
   @override
@@ -535,15 +680,23 @@ class RadioCornerIcon extends StatelessWidget {
   }
 }
 
+/// A painter that draws the filled triangular corner shape of a
+/// [RadioCornerIcon].
 class RadioCorner extends CustomPainter {
+  /// Creates a painter for a corner of the given [length] and [radius].
   RadioCorner({
     required this.length,
     required this.radius,
     required this.fillColor,
   });
 
+  /// The side length of the corner shape.
   final double length;
+
+  /// The radius of the rounded corner.
   final double radius;
+
+  /// The color the shape is filled with.
   final Color fillColor;
 
   @override

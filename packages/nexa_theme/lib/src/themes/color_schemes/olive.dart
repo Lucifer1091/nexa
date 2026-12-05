@@ -3,8 +3,11 @@ import 'package:material_ui/material_ui.dart';
 import '../my_color_scheme.dart';
 import 'status_colors.dart';
 
+/// Color scheme with a olive accent as primary color, available in a light and
+/// a dark variant.
 @immutable
 class MyOliveColorScheme extends MyColorScheme {
+  /// Creates a olive color scheme from explicit colors.
   const MyOliveColorScheme({
     required super.brightness,
     required super.background,
@@ -38,6 +41,9 @@ class MyOliveColorScheme extends MyColorScheme {
     required super.chart5,
   });
 
+  /// Creates the light variant of the olive color scheme.
+  ///
+  /// Every color can be overridden.
   const MyOliveColorScheme.light({
     super.brightness = Brightness.light,
     super.background = const Color(0xffffffff),
@@ -71,6 +77,9 @@ class MyOliveColorScheme extends MyColorScheme {
     super.chart5 = const Color(0xff2b2b22),
   });
 
+  /// Creates the dark variant of the olive color scheme.
+  ///
+  /// Every color can be overridden.
   const MyOliveColorScheme.dark({
     super.brightness = Brightness.dark,
     super.background = const Color(0xff0c0c09),

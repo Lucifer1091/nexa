@@ -135,6 +135,10 @@ void main() {
       expect(people.sumBy((p) => p.age), 95);
       expect([1.5, 2.5].sumBy((e) => e), 4.0);
       expect(noPeople.sumBy((p) => p.age), 0);
+      // With R inferred as num, a sum of ints stays an int.
+      final num total = people.sumBy((p) => p.age)!;
+      expect(total, isA<int>());
+      expect(noPeople.sumBy((p) => p.age), isA<int>());
       expect([2, 3, 4].prodBy((e) => e), 24);
       expect(noPeople.prodBy((p) => p.age), 0);
       expect(people.averageBy((p) => p.age), 95 / 3);

@@ -11,13 +11,72 @@ import '../text/my_text.dart';
 
 part 'my_steps_item.dart';
 
-enum MyStepType { indexed, icon, simple, line, steps, timeline }
+/// The visual style of a [MySteps].
+enum MyStepType {
+  /// Numbered circles; completed steps show a check mark.
+  indexed,
 
-enum MyStepState { success, error }
+  /// Step icons without a circle; completed steps show a check mark.
+  icon,
 
-enum MyStepSize { large, medium, small, extraSmall }
+  /// Small dots; the current step is a filled dot.
+  simple,
 
+  /// Line segments instead of markers.
+  line,
+
+  /// Vertical numbered steps on a muted background.
+  steps,
+
+  /// A vertical timeline with a time column before the dots.
+  timeline,
+}
+
+/// A state that can be assigned to a step of a [MySteps].
+enum MyStepState {
+  /// The step completed successfully.
+  success,
+
+  /// The step failed; drawn with the destructive color and an error icon.
+  error,
+}
+
+/// The size of a [MySteps].
+enum MyStepSize {
+  /// The largest size.
+  large,
+
+  /// A medium size.
+  medium,
+
+  /// A small size.
+  small,
+
+  /// The smallest size; the default.
+  extraSmall,
+}
+
+/// A step indicator that shows the progress through a sequence of steps.
+///
+/// The steps before the current one are shown as completed. Change the current
+/// step with a [MyStepController]; without one, the first step is current.
+/// [MyStepType.steps] and [MyStepType.timeline] are always laid out
+/// vertically.
+///
+/// ```dart
+/// final controller = MyStepController(total: 3);
+///
+/// MySteps(
+///   controller: controller,
+///   steps: [
+///     MyStepItem(title: 'Cart'),
+///     MyStepItem(title: 'Payment'),
+///     MyStepItem(title: 'Done'),
+///   ],
+/// )
+/// ```
 class MySteps extends StatefulWidget {
+  /// Creates a [MySteps] showing [steps].
   const MySteps({
     required this.steps,
     this.controller,
@@ -29,12 +88,31 @@ class MySteps extends StatefulWidget {
     this.clickable = false,
   });
 
+  /// The steps to show, in order.
   final List<MyStepItem> steps;
+
+  /// The controller that holds the current step and the step states.
+  ///
+  /// When null, the widget creates its own with the first step current.
   final MyStepController? controller;
+
+  /// The direction in which the steps are laid out; ignored for
+  /// [MyStepType.steps] and [MyStepType.timeline], which are vertical.
   final Axis direction;
+
+  /// The size of the markers and text; defaults to [MyStepSize.extraSmall].
   final MyStepSize size;
+
+  /// The visual style of the steps; defaults to [MyStepType.indexed].
   final MyStepType type;
+
+  /// Whether the steps are shown in a neutral color without a highlighted
+  /// current step; also disables taps.
   final bool readOnly;
+
+  /// Whether tapping a step makes it the current step.
+  ///
+  /// Has no effect when [readOnly] is true.
   final bool clickable;
 
   @override
@@ -117,7 +195,14 @@ class _MyStepsState extends State<MySteps> {
   }
 }
 
+/// Holds and changes the current step and the step states of a [MySteps].
+///
+/// The value is a [MyStepValue]; listeners are notified whenever it changes.
 class MyStepController extends ValueNotifier<MyStepValue> {
+  /// Creates a [MyStepController] for [total] steps.
+  ///
+  /// `current` is the index of the initially current step (default 0) and
+  /// `states` assigns initial [MyStepState]s to step indexes.
   MyStepController({
     required int total,
     Map<int, MyStepState>? states,
@@ -126,6 +211,10 @@ class MyStepController extends ValueNotifier<MyStepValue> {
          MyStepValue(total: total, states: states ?? {}, current: current ?? 0),
        );
 
+  /// Advances to the next step.
+  ///
+  /// The current index can reach [MyStepValue.total], which marks every step as
+  /// completed; it does not go beyond that.
   void next() {
     if (value.current < value.total) {
       value = MyStepValue(
@@ -136,6 +225,7 @@ class MyStepController extends ValueNotifier<MyStepValue> {
     }
   }
 
+  /// Goes back to the previous step; does nothing at the first step.
   void previous() {
     if (value.current != 0) {
       value = MyStepValue(
@@ -146,6 +236,10 @@ class MyStepController extends ValueNotifier<MyStepValue> {
     }
   }
 
+  /// Sets the [MyStepState] of the step at index [step], or clears it when
+  /// [state] is null.
+  ///
+  /// The state is only shown while that step is the current one.
   void setState(int step, MyStepState? state) {
     final Map<int, MyStepState> newStates = Map.from(value.states);
     if (state == null) {
@@ -160,6 +254,9 @@ class MyStepController extends ValueNotifier<MyStepValue> {
     );
   }
 
+  /// Makes the step at index [step] the current step.
+  ///
+  /// The index is not checked against [MyStepValue.total].
   void jumpTo(int step) {
     value = MyStepValue(
       states: value.states,
@@ -169,15 +266,25 @@ class MyStepController extends ValueNotifier<MyStepValue> {
   }
 }
 
+/// The value of a [MyStepController]: the current step, the number of steps
+/// and the states of the steps.
 class MyStepValue {
+  /// Creates a [MyStepValue].
   MyStepValue({
     required this.states,
     required this.current,
     required this.total,
   });
 
+  /// The states assigned to step indexes; steps without an entry have no state.
   final Map<int, MyStepState> states;
+
+  /// The index of the current step.
+  ///
+  /// Steps with a lower index are shown as completed.
   final int current;
+
+  /// The total number of steps.
   final int total;
 
   @override
@@ -198,7 +305,12 @@ class MyStepValue {
   }
 }
 
+/// The content of one step in a [MySteps].
+///
+/// At least one of [title], [customTitle], [content] or [customContent] must
+/// be given.
 class MyStepItem {
+  /// Creates a [MyStepItem].
   MyStepItem({
     this.title,
     this.content,
@@ -216,12 +328,28 @@ class MyStepItem {
          'At least one of title, customTitle, content, or customContent must be non-null',
        );
 
+  /// The title of the step.
   final String? title;
+
+  /// The description shown below the title.
   final String? content;
+
+  /// An icon that replaces the default marker of a completed step.
   final IconData? successIcon;
+
+  /// An icon that replaces the default marker when the step is in the
+  /// [MyStepState.error] state.
   final IconData? errorIcon;
+
+  /// A widget shown below the title in place of [content].
   final Widget? customContent;
+
+  /// A widget shown in place of [title].
   final Widget? customTitle;
+
+  /// The time shown beside the step in [MyStepType.timeline].
   final String? time;
+
+  /// A widget shown in place of [time].
   final Widget? customTime;
 }

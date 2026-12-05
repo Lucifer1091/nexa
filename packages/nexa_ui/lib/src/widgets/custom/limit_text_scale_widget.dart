@@ -4,7 +4,9 @@ import 'package:cupertino_ui/cupertino_ui.dart';
 
 import '../../extensions/context/size.dart';
 
+/// Limits the system text scale factor for [child] to [maxTextScaleFactor].
 class LimitTextScaleWidget extends StatelessWidget {
+  /// Creates a widget that limits the text scale factor of [child].
   const LimitTextScaleWidget({
     required this.child,
     super.key,
@@ -15,6 +17,7 @@ class LimitTextScaleWidget extends StatelessWidget {
   /// the application defaults to using the system textscale
   final double? maxTextScaleFactor;
 
+  /// The widget whose text scale is limited.
   final Widget child;
 
   @override

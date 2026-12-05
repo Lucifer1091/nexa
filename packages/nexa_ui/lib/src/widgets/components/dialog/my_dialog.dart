@@ -5,11 +5,31 @@ import 'package:material_ui/material_ui.dart';
 import '../../custom/dismiss_keyboard.dart';
 import './my_draggable_dialog.dart';
 
+/// Shows dialogs on top of the current route.
+///
+/// The dialog widgets in this folder, such as `MyAlertDialog`, are meant to be
+/// the result of the `builder` passed to [show].
+///
+/// ```dart
+/// final result = await MyDialog.show<bool>(
+///   context: context,
+///   builder: (context) => const Text('Hello'),
+/// );
+/// ```
 class MyDialog {
   MyDialog._();
 
+  /// The default duration of the dialog transition, 150 milliseconds.
   static const Duration animationDuration = Duration(milliseconds: 150);
 
+  /// Shows a dialog built by [builder] and returns the value it is popped with.
+  ///
+  /// The future completes with `null` if the dialog is dismissed without a
+  /// result. [duration] overrides [animationDuration] and [dialogAnimation]
+  /// selects the transition. A [fullscreen] dialog is pushed as a fullscreen
+  /// dialog route, and a [draggable] one is wrapped so the user can drag it
+  /// around. When [hideSoftKeyboard] is `true` (the default) the keyboard is
+  /// closed first, and [barrierDismissible] allows closing by tapping outside.
   static Future<T?> show<T>({
     required BuildContext context,
     required WidgetBuilder builder,
@@ -149,15 +169,30 @@ class MyDialog {
   }
 }
 
-/// Enum for Dialog Animation
+/// The transition used when a dialog opens through [MyDialog.show].
 enum MyDialogAnimation {
+  /// No transition; the dialog appears immediately.
   none,
+
+  /// Scales up from 70% while fading in.
   scale,
+
+  /// Fades in.
   fadeIn,
+
+  /// Rotates a full turn while fading in.
   rotate,
+
+  /// Slides down from above while fading in.
   slideTopBottom,
+
+  /// Slides up from the bottom edge while fading in.
   slideBottomTop,
+
+  /// Slides in from the right edge while fading in.
   slideLeftRight,
+
+  /// Slides in from the left edge while fading in.
   slideRightLeft,
 }
 

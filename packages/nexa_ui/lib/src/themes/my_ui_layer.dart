@@ -6,9 +6,18 @@ import '../overlays/my_overlay_scope.dart';
 import '../utilities/my_platform.dart';
 import '../widgets/common/my_platform_scope.dart';
 
+/// The default duration of theme change animations.
 const kDefaultDuration = Duration(milliseconds: 150);
 
+/// The root widget of a nexa_ui application.
+///
+/// Place it above the app content, for example in `MaterialApp.builder`. It
+/// provides the [MyTheme] (selected from [theme] and [darkTheme] by
+/// [themeMode]), the translations, a [MyOverlayScope] with the toast and
+/// loading controllers, and scroll behavior for the subtree.
 class MyUILayer extends StatelessWidget {
+  /// Creates a UI layer that applies [theme] to [child] or to the result of
+  /// [builder].
   const MyUILayer({
     required this.theme,
     super.key,
@@ -24,15 +33,39 @@ class MyUILayer extends StatelessWidget {
     this.platform,
   });
 
+  /// The widget below the layer.
+  ///
+  /// Ignored if [builder] is given, which receives it.
   final Widget? child;
+
+  /// The color scheme used in light mode, and in dark mode when [darkTheme] is
+  /// `null`.
   final MyColorScheme theme;
+
+  /// The color scheme used in dark mode.
   final MyColorScheme? darkTheme;
+
+  /// The text styles of the theme, or `null` for [MyTypography.geist].
   final MyTypography? typography;
+
+  /// Whether to use [theme] or [darkTheme], or follow the system brightness.
   final ThemeMode themeMode;
+
+  /// Builds the content of the layer, receiving [child].
   final Widget Function(BuildContext context, Widget? child)? builder;
+
+  /// Whether theme changes are animated.
+  ///
+  /// Animations are skipped when the system disables them.
   final bool enableThemeAnimation;
+
+  /// Whether focusable widgets draw a focus outline.
   final bool enableFocusOutline;
+
+  /// How long theme changes animate, or `null` for [kDefaultDuration].
   final Duration? duration;
+
+  /// Provides custom [MyTranslations] for a locale, or `null` to use English.
   final MyTranslationsResolver? translationsResolver;
 
   /// Platform services (opening links, picking files) for components such as
@@ -88,7 +121,9 @@ class MyUILayer extends StatelessWidget {
   }
 }
 
+/// Provides a [MyThemeData], optionally animating changes to it.
 class MyAnimatedTheme extends StatelessWidget {
+  /// Creates a widget that provides [data] to [child].
   const MyAnimatedTheme({
     required this.data,
     required this.duration,
@@ -99,11 +134,24 @@ class MyAnimatedTheme extends StatelessWidget {
     this.enableThemeAnimation = true,
   });
 
+  /// The widget below this one.
   final Widget child;
+
+  /// The theme data to provide.
   final MyThemeData data;
+
+  /// How long a change of [data] animates.
   final Duration duration;
+
+  /// The curve of the animation.
   final Curve curve;
+
+  /// Not used by this widget.
   final VoidCallback? onEnd;
+
+  /// Whether changes of [data] are animated.
+  ///
+  /// When `false` or when [duration] is zero, the data is applied immediately.
   final bool enableThemeAnimation;
 
   @override

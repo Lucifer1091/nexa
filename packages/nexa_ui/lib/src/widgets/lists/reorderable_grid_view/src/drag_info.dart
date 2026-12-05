@@ -1,3 +1,6 @@
+// Internal: not exported from package:nexa_ui.
+// ignore_for_file: public_member_api_docs
+
 import 'dart:async';
 import 'dart:math';
 import 'dart:typed_data';
@@ -286,22 +289,21 @@ class DragInfo extends Drag {
   }
 }
 
-class ScreenshotWidget extends StatefulWidget {
-  const ScreenshotWidget({
+class _ScreenshotWidget extends StatefulWidget {
+  const _ScreenshotWidget({
     required this.renderRepaintBoundary,
     required this.dragWidgetCallback,
     required this.devicePixelRatio,
-    super.key,
   });
   final RenderRepaintBoundary renderRepaintBoundary;
   final DragWidgetReadyCallback dragWidgetCallback;
   final double devicePixelRatio;
 
   @override
-  State<ScreenshotWidget> createState() => _ScreenshotWidgetState();
+  State<_ScreenshotWidget> createState() => _ScreenshotWidgetState();
 }
 
-class _ScreenshotWidgetState extends State<ScreenshotWidget> {
+class _ScreenshotWidgetState extends State<_ScreenshotWidget> {
   _ScreenshotWidgetState();
   ImageProvider? imageProvider;
 

@@ -15,6 +15,9 @@ import 'package:material_ui/material_ui.dart';
 /// This is useful for scenarios such as tab navigation with heavy
 /// child widgets that should not all be built at once.
 class MyIndexedStack extends StatefulWidget {
+  /// Creates a [MyIndexedStack].
+  ///
+  /// Either [index] or [controller] must be provided.
   const MyIndexedStack({
     required this.children,
     this.index,
@@ -31,14 +34,38 @@ class MyIndexedStack extends StatefulWidget {
          'Either index or controller must be provided to switch between pages.',
        );
 
+  /// The index of the visible child.
+  ///
+  /// When set, it takes precedence over the index of [controller].
   final int? index;
+
+  /// Controls the visible index and which children are kept built.
+  ///
+  /// When null, an internal controller is created for the lifetime of the
+  /// stack.
   final MyIndexedStackController? controller;
+
+  /// The pages of the stack.
+  ///
+  /// Only the pages that the controller has loaded are built.
   final List<Widget> children;
+
+  /// How the children are aligned within the stack.
   final AlignmentGeometry alignment;
+
+  /// The text direction used to resolve [alignment].
   final TextDirection? textDirection;
+
+  /// How the stack is clipped.
   final Clip clipBehavior;
+
+  /// How the stack is sized relative to its children.
   final StackFit fit;
+
+  /// The duration of the fade between pages.
   final Duration duration;
+
+  /// Whether the stack fades when the visible page changes.
   final bool animate;
 
   @override
@@ -203,8 +230,16 @@ class _MyIndexedStackState extends State<MyIndexedStack>
   }
 }
 
+/// Decides which pages of a [MyIndexedStack] are built and kept alive.
+///
+/// The controller tracks the current index and the set of loaded pages. Pages
+/// are evicted least recently used first once more than [maxCachedPages] are
+/// loaded; the current page and [preloadIndexes] are never evicted.
 class MyIndexedStackController extends ChangeNotifier
     with WidgetsBindingObserver {
+  /// Creates a [MyIndexedStackController] showing page [initialIndex].
+  ///
+  /// The initial page and all [preloadIndexes] are loaded right away.
   MyIndexedStackController({
     int initialIndex = 0,
     this.preloadIndexes = const [],
@@ -236,11 +271,28 @@ class MyIndexedStackController extends ChangeNotifier
   }
 
   int _currentIndex;
+
+  /// The number of pages, if known.
+  ///
+  /// When set, [jumpTo] and [preloadPage] ignore indexes beyond it.
+  /// Required by [preloadAdjacentPages].
   final int? totalPages;
+
+  /// The number of pages that may stay loaded at the same time.
   final int maxCachedPages;
+
+  /// The pages that are loaded right away and never evicted.
   final List<int> preloadIndexes;
+
+  /// Whether pages beyond [maxCachedPages] are also evicted after a page
+  /// switch, once the next frame has rendered.
   final bool disposeUnused;
+
+  /// The pages that are evicted when the system reports memory pressure.
   final List<int> removableIndexes;
+
+  /// Whether the controller listens for memory pressure to evict
+  /// [removableIndexes].
   final bool isListenMemoryPressure;
 
   final LinkedHashSet<int> _loadedPages = LinkedHashSet<int>();
@@ -248,9 +300,17 @@ class MyIndexedStackController extends ChangeNotifier
     _loadedPages,
   );
 
+  /// The indexes of the pages that are currently loaded, as an unmodifiable
+  /// view.
   Set<int> get loadedIndexes => _loadedIndexesView;
+
+  /// The index of the visible page.
   int get currentIndex => _currentIndex;
+
+  /// Whether the current index is greater than zero.
   bool get canGoBack => _currentIndex > 0;
+
+  /// Whether the page at [index] is loaded.
   bool isLoaded(int index) => _loadedPages.contains(index);
 
   @override
@@ -325,6 +385,7 @@ class MyIndexedStackController extends ChangeNotifier
     return toRemove.isNotEmpty;
   }
 
+  /// Unloads all pages, then loads the current page and [preloadIndexes].
   void reset() {
     _loadedPages.clear();
     _markAsUsed(_currentIndex);
@@ -332,6 +393,9 @@ class MyIndexedStackController extends ChangeNotifier
     notifyListeners();
   }
 
+  /// Unloads the page at [index].
+  ///
+  /// Does nothing for the current page and the [preloadIndexes].
   void disposePage(int index) {
     if (index == _currentIndex || preloadIndexes.contains(index)) {
       return;
@@ -340,6 +404,9 @@ class MyIndexedStackController extends ChangeNotifier
     if (_loadedPages.remove(index)) notifyListeners();
   }
 
+  /// Unloads the pages at [indexes].
+  ///
+  /// The current page and the [preloadIndexes] are skipped.
   void disposePages(List<int> indexes) {
     bool changed = false;
     final protectedIndexes = {_currentIndex, ...preloadIndexes};
@@ -353,6 +420,9 @@ class MyIndexedStackController extends ChangeNotifier
     if (changed) notifyListeners();
   }
 
+  /// Loads the page at [index] without showing it.
+  ///
+  /// Does nothing for an invalid index or a page that is already loaded.
   void preloadPage(int index) {
     if (index < 0 ||
         (totalPages != null && index >= totalPages!) ||
@@ -364,6 +434,9 @@ class MyIndexedStackController extends ChangeNotifier
     notifyListeners();
   }
 
+  /// Loads up to [range] pages before and after the current page.
+  ///
+  /// Requires [totalPages]; otherwise only a debug warning is printed.
   void preloadAdjacentPages([int range = 1]) {
     if (totalPages == null) {
       _debugWarn(

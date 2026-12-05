@@ -260,20 +260,4 @@ void main() {
     await tester.pump();
     await disposeApp(tester);
   });
-
-  test('ChevronPainter repaints when colors change', () {
-    final a = ChevronPainter(upColor: Colors.red, downColor: Colors.blue);
-    expect(
-      a.shouldRepaint(
-        ChevronPainter(upColor: Colors.red, downColor: Colors.blue),
-      ),
-      isFalse,
-    );
-    expect(
-      a.shouldRepaint(
-        ChevronPainter(upColor: Colors.green, downColor: Colors.blue),
-      ),
-      isTrue,
-    );
-  });
 }

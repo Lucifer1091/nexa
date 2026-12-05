@@ -14,23 +14,93 @@ import '../../packages/gap/src/widgets/gap.dart';
 import '../text/my_text.dart';
 import './my_button_style.dart';
 
-enum MyButtonSize { extraLarge, large, medium, small, extraSmall }
+/// The size preset of a [MyButton].
+enum MyButtonSize {
+  /// A 48 logical pixel high button.
+  extraLarge,
 
+  /// A 40 logical pixel high button.
+  large,
+
+  /// A 36 logical pixel high button.
+  medium,
+
+  /// A 32 logical pixel high button.
+  small,
+
+  /// A 28 logical pixel high button.
+  extraSmall,
+}
+
+/// The visual variant of a [MyButton].
 enum MyButtonType {
+  /// A solid button in the primary color.
   primary,
+
+  /// A solid button in the secondary color.
   secondary,
+
+  /// A solid button in the destructive color, for dangerous actions.
   destructive,
+
+  /// A transparent button with a border.
   outline,
+
+  /// A transparent button that gains a background on hover and press.
   ghost,
+
+  /// A button without background or border whose label highlights on hover.
   text,
+
+  /// A button that looks like a link and is underlined on hover.
   link,
 }
 
-enum MyButtonShape { rectangle, round, square, circle, filled }
+/// The outline and proportions of a [MyButton].
+enum MyButtonShape {
+  /// A rectangle with medium rounded corners.
+  rectangle,
 
-enum MyButtonIconPosition { left, right }
+  /// A rectangle with fully rounded ends (a pill).
+  round,
 
+  /// An equal-sided button with medium rounded corners.
+  square,
+
+  /// An equal-sided button with fully rounded corners.
+  circle,
+
+  /// A button without rounded corners whose content is centered.
+  filled,
+}
+
+/// Where the icon of a [MyButton] is placed relative to its text.
+enum MyButtonIconPosition {
+  /// Before the text.
+  left,
+
+  /// After the text.
+  right,
+}
+
+/// A button with a text label and/or icon, available in several visual
+/// variants, sizes and shapes.
+///
+/// Choose the look with [type], [size] and [shape]; show a label with [text] or
+/// a custom [child], optionally with an [icon]. The button is disabled when
+/// [enabled] is false. The button reports taps through [onTap] and supports
+/// keyboard activation with Enter.
+///
+/// ```dart
+/// MyButton(
+///   text: 'Save',
+///   icon: Icons.save,
+///   type: MyButtonType.primary,
+///   onTap: () {},
+/// )
+/// ```
 class MyButton extends StatefulWidget {
+  /// Creates a button.
   const MyButton({
     super.key,
     this.text,
@@ -58,28 +128,95 @@ class MyButton extends StatefulWidget {
     this.padding,
   });
 
+  /// Whether the button reacts to taps and focus.
+  ///
+  /// A disabled button is drawn in its disabled style.
   final bool enabled;
+
+  /// A custom widget shown instead of [text] and the icon.
   final Widget? child;
+
+  /// The label of the button.
   final String? text;
+
+  /// The width of the button.
+  ///
+  /// When null the button sizes itself to its content, except for the square
+  /// and
+  /// circle shapes which use a width equal to their height for the given
+  /// [size].
   final double? width;
+
+  /// The height of the button; defaults to a value depending on [size].
   final double? height;
+
+  /// The size preset, which sets the default height, padding and text style.
   final MyButtonSize size;
+
+  /// The visual variant of the button.
   final MyButtonType type;
+
+  /// The outline and proportions of the button.
   final MyButtonShape shape;
+
+  /// Builds the style of the button from its current widget states.
+  ///
+  /// When set, it replaces the style that [type] would produce.
   final Transformer<Set<WidgetState>, MyButtonStyle>? style;
+
+  /// The text style of [text]; defaults to a style depending on [size] and the
+  /// button's style.
   final TextStyle? textStyle;
+
+  /// The shadows drawn below the button.
+  ///
+  /// Defaults to a large shadow when [isFloating] is true and none otherwise.
   final List<BoxShadow>? shadows;
+
+  /// A gradient painted over the background color of the button.
   final Gradient? gradient;
+
+  /// Called when the button is tapped or activated with the Enter key.
+  ///
+  /// The button does not react to taps when null.
   final VoidCallback? onTap;
+
+  /// Called when the button is long-pressed.
   final VoidCallback? onLongPress;
+
+  /// An icon shown next to [text], sized according to [size].
+  ///
+  /// Ignored when [child] or [iconWidget] is set.
   final IconData? icon;
+
+  /// A custom widget shown as the icon, taking precedence over [icon].
   final Widget? iconWidget;
+
+  /// The space between the icon and [text]; defaults to 8.
   final double? iconTextSpacing;
+
+  /// Whether the icon is shown before or after [text].
   final MyButtonIconPosition? iconPosition;
+
+  /// The padding between the button's edge and its content.
+  ///
+  /// Defaults to a value depending on [size] and [shape].
   final EdgeInsetsGeometry? padding;
+
+  /// The space around the button.
+  ///
+  /// Defaults to 16 on the left and right when [isExpanded] is true and none
+  /// otherwise.
   final EdgeInsetsGeometry? margin;
+
+  /// Whether the button fills the available width, centering its content.
   final bool isExpanded;
+
+  /// Whether the button is drawn with a shadow, as a floating button.
   final bool isFloating;
+
+  /// Focus behavior of the button, such as autofocus, the focus node and the
+  /// tap feedback.
   final MyFocusableParams focus;
 
   @override

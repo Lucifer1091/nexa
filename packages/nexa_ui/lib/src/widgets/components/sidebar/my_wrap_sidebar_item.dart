@@ -6,7 +6,11 @@ import '../badge/my_badge.dart';
 import '../text/my_text.dart';
 import './my_sidebar.dart';
 
+/// A single row of a [MySideBar], drawn for the given [style].
+///
+/// Used internally by [MySideBar]; it only reports taps through [onTap].
 class MyWrapSideBarItem extends StatelessWidget {
+  /// Creates a [MyWrapSideBarItem].
   const MyWrapSideBarItem({
     required this.enabled,
     required this.style,
@@ -27,22 +31,60 @@ class MyWrapSideBarItem extends StatelessWidget {
     this.unSelectedBgColor,
   });
 
+  /// A badge shown at the upper right of the label.
   final MyBadge? badge;
+
+  /// Whether the item can be selected; disabled items are drawn muted.
   final bool enabled;
+
+  /// An icon shown before the label.
   final IconData? icon;
+
+  /// The text of the item.
   final String label;
+
+  /// The padding inside the item in [MySideBarStyle.normal].
+  ///
+  /// Defaults to 16 horizontally and 12 vertically.
   final EdgeInsetsGeometry? contentPadding;
+
+  /// The label text styles when the item is unselected ([textStyle]) and when
+  /// it is selected ([selectedTextStyle]).
   final TextStyle? textStyle, selectedTextStyle;
+
+  /// The value that identifies the item.
   final int value;
+
+  /// Whether the item is selected.
   final bool selected;
+
+  /// The color of the selected item's icon, label and marker line; defaults to
+  /// the theme's primary color.
   final Color? selectedColor;
+
+  /// The background color of the selected item in [MySideBarStyle.normal].
   final Color? selectedBgColor;
+
+  /// The background color of unselected items in [MySideBarStyle.normal].
   final Color? unSelectedBgColor;
+
+  /// Whether the item directly above is the selected one.
+  ///
+  /// In [MySideBarStyle.normal] this rounds the top right corner.
   final bool topAdjacent;
+
+  /// Whether the item directly below is the selected one.
+  ///
+  /// In [MySideBarStyle.normal] this rounds the bottom right corner.
   final bool bottomAdjacent;
+
+  /// Called when the item is tapped.
   final VoidCallback? onTap;
+
+  /// The visual style of the item.
   final MySideBarStyle style;
 
+  /// The width of the marker line shown beside the selected item.
   static const double preLineWidth = 3.0;
 
   @override
@@ -55,6 +97,7 @@ class MyWrapSideBarItem extends StatelessWidget {
     );
   }
 
+  /// Builds the item in [MySideBarStyle.normal].
   Widget renderNormalItem(BuildContext context) {
     final selectedBg = selectedBgColor ?? context.colorScheme.background;
     return DecoratedBox(
@@ -87,6 +130,7 @@ class MyWrapSideBarItem extends StatelessWidget {
     );
   }
 
+  /// Builds the item in [MySideBarStyle.outline].
   Widget renderOutlineItem(BuildContext context) {
     return ConstrainedBox(
       constraints: const BoxConstraints(minHeight: 56),
@@ -105,6 +149,7 @@ class MyWrapSideBarItem extends StatelessWidget {
     );
   }
 
+  /// Builds the icon and the label of the item.
   Widget renderMainContent(BuildContext context) {
     return Row(
       children: [
@@ -114,6 +159,7 @@ class MyWrapSideBarItem extends StatelessWidget {
     );
   }
 
+  /// Builds the marker line shown beside the selected item.
   Widget renderPreLine(BuildContext context) {
     return Visibility(
       visible: enabled && selected,
@@ -136,6 +182,7 @@ class MyWrapSideBarItem extends StatelessWidget {
     );
   }
 
+  /// Builds the icon of the item.
   Widget renderIcon(BuildContext context) {
     return Visibility(
       visible: icon != null,
@@ -156,6 +203,7 @@ class MyWrapSideBarItem extends StatelessWidget {
     );
   }
 
+  /// Builds the label of the item, with its badge.
   Widget renderLabel(BuildContext context) {
     return MyBadgeWrapper(
       badge: badge,

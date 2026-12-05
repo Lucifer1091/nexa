@@ -1,8 +1,20 @@
 part of 'my_time_picker.dart';
 
-enum TimeRangeViewType { start, end }
+/// Which end of a time range a view edits.
+enum TimeRangeViewType {
+  /// The start of the range.
+  start,
 
+  /// The end of the range.
+  end,
+}
+
+/// A dialog that lets the user pick a start and an end time on two tabs.
+///
+/// Pops with a [TimeRange] when confirmed. Usually shown through
+/// `MyDatePicker.timeRange`.
 class MyTimeRangeDialog extends StatefulWidget {
+  /// Creates a [MyTimeRangeDialog].
   const MyTimeRangeDialog({
     required this.autoAdjust,
     this.startTime,
@@ -10,8 +22,14 @@ class MyTimeRangeDialog extends StatefulWidget {
     super.key,
   });
 
+  /// Whether changing one end automatically moves the other end of the range
+  /// so that the start never lies after the end.
   final bool autoAdjust;
+
+  /// The initial start time, defaults to the current time.
   final TimeOfDay? startTime;
+
+  /// The initial end time, defaults to the current time.
   final TimeOfDay? endTime;
 
   @override

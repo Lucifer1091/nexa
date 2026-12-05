@@ -7,6 +7,10 @@ import './date_field.dart';
 /// A form field that wraps [MyDateField], integrating it with the form
 /// infrastructure (MyFormBuilderField).
 class MyDateRangeFormField extends MyFormBuilderField<DateTimeRange?> {
+  /// Creates a [MyDateRangeFormField].
+  ///
+  /// The parameters after `// MyDateField params` are forwarded to the
+  /// wrapped [MyDateField].
   MyDateRangeFormField({
     super.initialValue,
     super.id,

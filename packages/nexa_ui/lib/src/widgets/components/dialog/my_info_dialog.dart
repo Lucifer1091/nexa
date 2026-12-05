@@ -8,7 +8,13 @@ import './my_dialog_widget.dart';
 /// A popup control with only one button
 ///
 /// Button styles support plain and text
+/// A dialog with a title, a body and a single button.
+///
+/// The button is labeled "OK" by default and pops the dialog unless [action]
+/// is given.
 class MyInfoDialog extends StatelessWidget {
+  /// Creates a [MyInfoDialog]. At least one of [title], [content] or
+  /// [contentWidget] is required.
   const MyInfoDialog({
     super.key,
     this.action,
@@ -35,22 +41,59 @@ class MyInfoDialog extends StatelessWidget {
          'Title, content or contentWidget cannot be empty at the same time',
        );
 
+  /// The height and width of the dialog; the width defaults to 320.
   final double? height, width;
+
+  /// The title shown at the top.
   final String? title;
+
+  /// The color of the [title].
   final Color? titleColor;
+
+  /// How the [title] and the [content] are aligned; both default to centered.
   final AlignmentGeometry? titleAlignment, contentAlignment;
+
+  /// A widget shown as the body instead of [content].
   final Widget? contentWidget;
+
+  /// The body text, shown below the title.
   final String? content;
+
+  /// The color of the [content].
   final Color? contentColor;
+
+  /// The maximum height of the content, which scrolls beyond it.
+  ///
+  /// When `0` (the default), 60% of the available height is used.
   final double contentMaxHeight;
+
+  /// The label of the button, defaults to "OK".
   final String? buttonText;
+
+  /// The color of the button label, defaults to the theme primary foreground.
   final Color? buttonTextColor;
+
+  /// Called when the button is pressed.
+  ///
+  /// When `null`, the button pops the dialog.
   final VoidCallback? action;
+
+  /// The background color, defaults to the theme popover color.
   final Color? backgroundColor;
+
+  /// The corner radius, defaults to the large theme radius.
   final BorderRadius? radius;
+
+  /// Whether a close button is shown in the top right corner.
   final bool? showCloseButton;
+
+  /// The padding around the title and content.
   final EdgeInsets? padding;
+
+  /// The space around the dialog.
   final EdgeInsetsGeometry? margin;
+
+  /// A widget that replaces the default button row.
   final Widget? buttonWidget;
 
   @override

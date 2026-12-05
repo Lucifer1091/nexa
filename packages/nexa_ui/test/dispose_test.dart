@@ -77,12 +77,12 @@ void main() {
     );
   });
 
-  testWidgets('TDPopupBottomDisplayPanel disposes its animation', (
+  testWidgets('MyPopupBottomDisplayPanel disposes its animation', (
     tester,
   ) async {
     await _pumpAndDispose(
       tester,
-      const TDPopupBottomDisplayPanel(child: SizedBox(height: 100)),
+      const MyPopupBottomDisplayPanel(child: SizedBox(height: 100)),
     );
   });
 

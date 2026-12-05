@@ -10,18 +10,54 @@ import '../loading/indicators/my_loader_options.dart';
 import '../loading/my_loader.dart';
 import '../text/my_text.dart';
 
-enum MyTableColumnFixed { left, right, none }
+/// How a [MyTableColumn] is pinned within a [MyTable].
+enum MyTableColumnFixed {
+  /// The column is pinned to the left edge.
+  left,
 
-enum MyTableColumnAlign { left, center, right }
+  /// The column is pinned to the right edge.
+  right,
 
+  /// The column is not pinned and scrolls with the table.
+  none,
+}
+
+/// The horizontal alignment of the content of a [MyTableColumn].
+enum MyTableColumnAlign {
+  /// Content is aligned to the left.
+  left,
+
+  /// Content is centered.
+  center,
+
+  /// Content is aligned to the right.
+  right,
+}
+
+/// Signature of a callback that is called when the cell of [col] in row
+/// [rowIndex] is tapped, with the data of that [row].
 typedef OnCellTap = void Function(int rowIndex, Json? row, MyTableColumn col);
+
+/// Signature of a callback that is called when the table body scrolls.
 typedef OnScroll = void Function(ScrollController controller);
+
+/// Signature of a callback that receives the currently selected rows.
 typedef OnSelect = void Function(List<dynamic>? data);
+
+/// Signature of a callback that is called when the row at [index] is checked
+/// or unchecked.
 typedef OnRowSelect = void Function(int index, bool checked);
+
+/// Signature of a function that tells whether the row at [index] can be
+/// selected.
 typedef SelectableFunc = bool Function(int index, Json? row);
+
+/// Signature of a function that tells whether the row at [index] is selected.
 typedef RowCheckFunc = bool Function(int index, Json row);
 
+/// Describes one column of a [MyTable].
 class MyTableColumn {
+  /// Creates a [MyTableColumn].
   MyTableColumn({
     this.title,
     this.field,
@@ -37,35 +73,91 @@ class MyTableColumn {
     this.checked,
   });
 
-  /// Whether to display a checkbox in the row, invalid when customizing columns
+  /// Whether the cells of this column show a selection checkbox.
+  ///
+  /// Only one column of a table may have a selection. Ignored for cells that
+  /// have a [cellBuilder].
   bool? selection;
+
+  /// The text shown in the header cell.
   String? title;
+
+  /// The key into the row data whose value is shown in the cells.
   String? field;
+
+  /// The width of the column in logical pixels.
+  ///
+  /// When null the column shares the remaining width with the other columns.
   double? width;
+
+  /// Whether the column is pinned to the left or right.
   MyTableColumnFixed? fixed;
+
+  /// Whether overflowing cell text is cut with an ellipsis instead of being
+  /// left visible.
   bool? ellipsis;
+
+  /// Whether an overflowing header text is cut with an ellipsis.
   bool? ellipsisTitle;
+
+  /// Builds the content of the cells instead of showing the row value.
+  ///
+  /// The index passed to the builder is the row index.
   IndexedWidgetBuilder? cellBuilder;
+
+  /// The horizontal alignment of the cell content.
   MyTableColumnAlign? align;
+
+  /// Whether the header shows sort arrows that sort the table data by this
+  /// column.
+  ///
+  /// Sorting reorders the [MyTable.data] list in place.
   bool? sortable;
 
-  /// Whether the CheckBox of the current row is selectable, only selection: true is valid
+  /// Whether the row at an index can be selected.
+  ///
+  /// Only used when [selection] is true. Rows are selectable by default.
   SelectableFunc? selectable;
 
-  /// Is the current row selected ?
+  /// Whether the row at an index is initially selected.
   RowCheckFunc? checked;
 
+  /// The width of the column in logical pixels, or null if it has none.
   double? get widthPx => width;
 }
 
+/// Describes the empty state of a table with an image and a text.
 class MyTableEmpty {
+  /// Creates a [MyTableEmpty].
   MyTableEmpty({this.assetUrl, this.text});
 
+  /// The URL of the asset shown for the empty state.
   String? assetUrl;
+
+  /// The text shown for the empty state.
   String? text;
 }
 
+/// A table with a header, optional sorting, selection, fixed columns and a
+/// loading and empty state.
+///
+/// Rows are plain maps; each [MyTableColumn.field] selects the value shown in
+/// a column.
+///
+/// ```dart
+/// MyTable(
+///   columns: [
+///     MyTableColumn(title: 'Name', field: 'name'),
+///     MyTableColumn(title: 'Age', field: 'age', sortable: true),
+///   ],
+///   data: [
+///     {'name': 'Ann', 'age': 31},
+///     {'name': 'Bob', 'age': 27},
+///   ],
+/// )
+/// ```
 class MyTable extends StatefulWidget {
+  /// Creates a [MyTable] that shows [data] in [columns].
   const MyTable({
     required this.columns,
     super.key,
@@ -87,28 +179,84 @@ class MyTable extends StatefulWidget {
     this.onRowSelect,
   });
 
+  /// Whether a vertical border is drawn between the columns.
   final bool? bordered;
+
+  /// The columns of the table.
+  ///
+  /// At most one column may have a selection.
   final List<MyTableColumn> columns;
+
+  /// The rows of the table.
+  ///
+  /// The list is reordered in place when a sortable column is used.
   final List<Json>? data;
+
+  /// The widget shown when [data] is null or empty.
+  ///
+  /// Defaults to the standard empty state widget.
   final Widget? empty;
+
+  /// The height of the scrolling table body.
+  ///
+  /// Not used when columns are fixed to the left or right.
   final double? height;
+
+  /// The height of the content of each row in logical pixels, before padding.
+  ///
+  /// Defaults to 22.
   final double? rowHeight;
+
+  /// Whether a loading indicator is shown instead of the rows.
   final bool? loading;
+
+  /// The widget shown while [loading] is true.
+  ///
+  /// Defaults to a small loader.
   final Widget? loadingWidget;
+
+  /// Whether the header row is shown.
+  ///
+  /// Not used when columns are fixed to the left or right.
   final bool? showHeader;
+
+  /// Whether every other row has a tinted background.
   final bool? stripe;
+
+  /// The background color of the table.
+  ///
+  /// Defaults to the theme background color.
   final Color? backgroundColor;
+
+  /// The width of the table.
+  ///
+  /// Defaults to the width of the screen.
   final double? width;
+
+  /// The field of the column whose ascending sort arrow is initially
+  /// highlighted.
+  ///
+  /// The data is not sorted automatically.
   final String? defaultSort;
+
+  /// Called with the row index, row data and column when a data cell is tapped.
   final OnCellTap? onCellTap;
+
+  /// Called with the controller of the table body when it scrolls.
   final OnScroll? onScroll;
+
+  /// Called with the selected rows whenever the selection changes.
   final OnSelect? onSelect;
+
+  /// Called with the row index and its new state when a row is checked or
+  /// unchecked.
   final OnRowSelect? onRowSelect;
 
   @override
   State<MyTable> createState() => MyTableState();
 }
 
+/// The state of a [MyTable].
 class MyTableState extends State<MyTable> {
   bool? _sortable;
   String? _sortKey;
@@ -467,7 +615,7 @@ class MyTableState extends State<MyTable> {
                 },
                 child: CustomPaint(
                   size: const Size(16, 16),
-                  painter: ChevronPainter(
+                  painter: _ChevronPainter(
                     upColor: (_sortable ?? false) && (_sortKey == column.field)
                         ? selectColor
                         : unSelectColor,
@@ -705,6 +853,10 @@ class MyTableState extends State<MyTable> {
     return list;
   }
 
+  /// Returns the icon of the select-all checkbox.
+  ///
+  /// The icon is checked when [checked] is true and indeterminate when
+  /// [halfSelected] is true.
   Widget getAllIcon(bool checked, bool halfSelected) {
     return Icon(
       checked
@@ -780,8 +932,8 @@ class MyTableState extends State<MyTable> {
   }
 }
 
-class ChevronPainter extends CustomPainter {
-  ChevronPainter({required this.upColor, required this.downColor});
+class _ChevronPainter extends CustomPainter {
+  _ChevronPainter({required this.upColor, required this.downColor});
 
   final Color upColor;
   final Color downColor;
@@ -821,7 +973,7 @@ class ChevronPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(covariant ChevronPainter oldDelegate) {
+  bool shouldRepaint(covariant _ChevronPainter oldDelegate) {
     return oldDelegate.upColor != upColor || oldDelegate.downColor != downColor;
   }
 }

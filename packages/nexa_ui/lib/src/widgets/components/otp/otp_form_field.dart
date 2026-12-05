@@ -4,7 +4,12 @@ import 'package:flutter/widgets.dart';
 import '../../form/field.dart';
 import './otp_field.dart';
 
+/// A form field that wraps a [MyOtp] and stores the code as a [String].
+///
+/// Empty slots are represented by spaces in the value, so the value always has
+/// [MyOtp.maxLength] characters.
 class MyOtpFormField extends MyFormBuilderField<String> {
+  /// Creates a [MyOtpFormField] for a code of [maxLength] characters.
   MyOtpFormField({
     /// {@macro MyOtp.maxLength}
     required int maxLength,

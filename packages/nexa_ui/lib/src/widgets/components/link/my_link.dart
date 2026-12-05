@@ -4,13 +4,68 @@ import 'package:nexa_theme/nexa_theme.dart';
 
 import '../text/my_text.dart';
 
-enum MyLinkType { basic, withUnderline, withPrefix, withSuffix }
+/// How a [MyLink] is decorated.
+///
+/// [basic] shows only the text, [withUnderline] underlines it, and [withPrefix]
+/// and [withSuffix] show an icon before or after it.
+enum MyLinkType {
+  /// Only the text.
+  basic,
 
-enum MyLinkStyle { defaults, primary, danger, warning, success }
+  /// The text is underlined.
+  withUnderline,
 
-enum MyLinkSize { small, medium, large }
+  /// An icon is shown before the text.
+  withPrefix,
 
+  /// An icon is shown after the text.
+  withSuffix,
+}
+
+/// The color style of a [MyLink] (see [MyLink.getColor]).
+enum MyLinkStyle {
+  /// The default foreground color.
+  defaults,
+
+  /// The primary theme color.
+  primary,
+
+  /// A destructive (error) color.
+  danger,
+
+  /// A warning color.
+  warning,
+
+  /// A success color.
+  success,
+}
+
+/// The size of a [MyLink], which sets its default font size, icon size and gap.
+enum MyLinkSize {
+  /// 12 logical pixel text and icon.
+  small,
+
+  /// 14 logical pixel text and icon.
+  medium,
+
+  /// 16 logical pixel text and icon.
+  large,
+}
+
+/// A tappable text link with an optional icon.
+///
+/// The link does not open [uri] itself; it passes [uri] to [onTap].
+///
+/// ```dart
+/// MyLink(
+///   text: 'Terms of service',
+///   uri: Uri.parse('https://example.com/terms'),
+///   type: MyLinkType.withUnderline,
+///   onTap: (uri) => debugPrint('$uri'),
+/// )
+/// ```
 class MyLink extends StatelessWidget {
+  /// Creates a [MyLink] that displays [text].
   const MyLink({
     required this.text,
     this.enabled = true,
@@ -27,28 +82,53 @@ class MyLink extends StatelessWidget {
     this.gap,
   });
 
+  /// Whether the link reacts to taps.
+  ///
+  /// A disabled link is drawn in a muted color. Defaults to true.
   final bool enabled;
 
+  /// The text of the link.
   final String text;
 
+  /// The URI passed to [onTap] when the link is tapped.
   final Uri? uri;
 
+  /// How the link is decorated. Defaults to [MyLinkType.basic].
   final MyLinkType type;
 
+  /// The color style of the link. Defaults to [MyLinkStyle.defaults].
   final MyLinkStyle style;
 
+  /// The size of the link. Defaults to [MyLinkSize.medium].
   final MyLinkSize size;
 
+  /// The icon shown for [MyLinkType.withPrefix] and [MyLinkType.withSuffix].
+  ///
+  /// If null, a link icon is used for the prefix and an external-link icon for
+  /// the suffix.
   final Icon? icon;
 
+  /// The color of the text and the default icon.
+  ///
+  /// If null, the color is derived from [style] and [enabled].
   final Color? color;
 
+  /// The size of the default icon.
+  ///
+  /// If null, it depends on [size]: 12, 14 or 16.
   final double? iconSize;
 
+  /// The font size of the text.
+  ///
+  /// If null, it depends on [size]: 12, 14 or 16.
   final double? fontSize;
 
+  /// The space between the text and the icon.
+  ///
+  /// If null, it depends on [size]: 7, 8 or 9.
   final double? gap;
 
+  /// Called with [uri] when the link is tapped while [enabled].
   final ValueChanged<Uri?>? onTap;
 
   @override
@@ -68,6 +148,10 @@ class MyLink extends StatelessWidget {
     return _buildLink(context);
   }
 
+  /// Returns the color of the text and default icon for the current theme.
+  ///
+  /// Returns [color] if set; otherwise the color of [style], muted when the
+  /// link is not [enabled].
   Color getColor(BuildContext context) {
     if (color != null) return color!;
 

@@ -7,7 +7,11 @@ import '../text/my_text.dart';
 import './my_action_sheet.dart';
 import './my_action_sheet_item_widget.dart';
 
+/// The group layout of a [MyActionSheet]: one titled row of items per group.
+///
+/// Items whose [ActionSheetItem.group] is null are not shown.
 class MyActionSheetGroup extends StatelessWidget {
+  /// Creates the group layout for [items].
   const MyActionSheetGroup({
     required this.items,
     super.key,
@@ -22,15 +26,34 @@ class MyActionSheetGroup extends StatelessWidget {
     this.useSafeArea = true,
   });
 
+  /// The actions to show, grouped by [ActionSheetItem.group].
   final List<ActionSheetItem> items;
+
+  /// How the group titles are aligned.
   final MyActionSheetAlign align;
+
+  /// The label of the cancel button.
   final String cancelText;
+
+  /// Whether a cancel button is shown below the groups.
   final bool showCancel;
+
+  /// Called when the cancel button is tapped.
   final VoidCallback? onCancel;
+
+  /// Called with the item and its index when an enabled item is tapped.
   final MyActionSheetItemCallback? onSelected;
+
+  /// The height of each group's row of items.
   final double itemHeight;
+
+  /// The minimum width of each item.
   final double itemMinWidth;
+
+  /// The radius of the sheet's top corners.
   final double radius;
+
+  /// Whether the sheet is padded by the bottom safe-area inset.
   final bool useSafeArea;
 
   @override

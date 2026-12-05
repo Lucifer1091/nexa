@@ -546,11 +546,12 @@ class MyRefreshTriggerState extends State<MyRefreshTrigger>
   /// Triggers a refresh programmatically.
   ///
   /// Initiates the refresh animation and invokes the provided callback or
-  /// widget's [onRefresh] callback. Can be called from parent widgets to
+  /// widget's [MyRefreshTrigger.onRefresh] callback. Can be called from parent widgets to
   /// trigger refresh without user gesture.
   ///
   /// Parameters:
-  /// - [refreshCallback]: Optional callback to use instead of widget's onRefresh
+  /// - [refreshCallback]: Optional callback to use instead of
+  ///   [MyRefreshTrigger.onRefresh].
   ///
   /// Returns a Future that completes when refresh finishes.
   Future<void> refresh([FutureVoidCallback? refreshCallback]) async {
@@ -728,7 +729,7 @@ class RefreshTriggerStage {
 
   /// Current numeric value of the pull extent.
   ///
-  /// Convenience getter for [extent.value].
+  /// Convenience getter for `extent.value`.
   double get extentValue => extent.value;
 }
 

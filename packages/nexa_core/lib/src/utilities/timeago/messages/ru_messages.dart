@@ -83,6 +83,7 @@ class RuMessages implements LookupMessages {
   }
 }
 
+/// Short Russian messages for [TimeAgo].
 class RuShortMessages implements LookupMessages {
   @override
   String prefixAgo() => '';

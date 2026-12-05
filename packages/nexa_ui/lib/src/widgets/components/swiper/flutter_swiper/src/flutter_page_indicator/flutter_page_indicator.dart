@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
-class WarmPainter extends BasePainter {
-  WarmPainter(super.widget, super.page, super.index, super._paint);
+class _WarmPainter extends _BasePainter {
+  _WarmPainter(super.widget, super.page, super.index, super._paint);
 
   @override
   void draw(Canvas canvas, double space, double size, double radius) {
@@ -30,8 +30,8 @@ class WarmPainter extends BasePainter {
   }
 }
 
-class DropPainter extends BasePainter {
-  DropPainter(super.widget, super.page, super.index, super._paint);
+class _DropPainter extends _BasePainter {
+  _DropPainter(super.widget, super.page, super.index, super._paint);
 
   @override
   void draw(Canvas canvas, double space, double size, double radius) {
@@ -53,8 +53,8 @@ class DropPainter extends BasePainter {
   }
 }
 
-class NonePainter extends BasePainter {
-  NonePainter(super.widget, super.page, super.index, super._paint);
+class _NonePainter extends _BasePainter {
+  _NonePainter(super.widget, super.page, super.index, super._paint);
 
   @override
   void draw(Canvas canvas, double space, double size, double radius) {
@@ -75,8 +75,8 @@ class NonePainter extends BasePainter {
   }
 }
 
-class SlidePainter extends BasePainter {
-  SlidePainter(super.widget, super.page, super.index, super._paint);
+class _SlidePainter extends _BasePainter {
+  _SlidePainter(super.widget, super.page, super.index, super._paint);
 
   @override
   void draw(Canvas canvas, double space, double size, double radius) {
@@ -88,8 +88,8 @@ class SlidePainter extends BasePainter {
   }
 }
 
-class ScalePainter extends BasePainter {
-  ScalePainter(super.widget, super.page, super.index, super._paint);
+class _ScalePainter extends _BasePainter {
+  _ScalePainter(super.widget, super.page, super.index, super._paint);
 
   // Two consecutive points, including the last and the first
   @override
@@ -144,8 +144,8 @@ class ScalePainter extends BasePainter {
   }
 }
 
-class ColorPainter extends BasePainter {
-  ColorPainter(super.widget, super.page, super.index, super._paint);
+class _ColorPainter extends _BasePainter {
+  _ColorPainter(super.widget, super.page, super.index, super._paint);
 
   @override
   bool _shouldSkip(int i) {
@@ -174,8 +174,8 @@ class ColorPainter extends BasePainter {
   }
 }
 
-abstract class BasePainter extends CustomPainter {
-  BasePainter(this.widget, this.page, this.index, this._paint);
+abstract class _BasePainter extends CustomPainter {
+  _BasePainter(this.widget, this.page, this.index, this._paint);
   final PageIndicator widget;
   final double page;
   final int index;
@@ -215,7 +215,7 @@ abstract class BasePainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(BasePainter oldDelegate) {
+  bool shouldRepaint(_BasePainter oldDelegate) {
     return oldDelegate.page != page;
   }
 }
@@ -224,45 +224,45 @@ class _PageIndicatorState extends State<PageIndicator> {
   int index = 0;
   final Paint _paint = Paint();
 
-  BasePainter _createPainer() {
+  _BasePainter _createPainer() {
     switch (widget.layout) {
       case PageIndicatorLayout.NONE:
-        return NonePainter(
+        return _NonePainter(
           widget,
           widget.controller?.page ?? 0.0,
           index,
           _paint,
         );
       case PageIndicatorLayout.SLIDE:
-        return SlidePainter(
+        return _SlidePainter(
           widget,
           widget.controller?.page ?? 0.0,
           index,
           _paint,
         );
       case PageIndicatorLayout.WARM:
-        return WarmPainter(
+        return _WarmPainter(
           widget,
           widget.controller?.page ?? 0.0,
           index,
           _paint,
         );
       case PageIndicatorLayout.COLOR:
-        return ColorPainter(
+        return _ColorPainter(
           widget,
           widget.controller?.page ?? 0.0,
           index,
           _paint,
         );
       case PageIndicatorLayout.SCALE:
-        return ScalePainter(
+        return _ScalePainter(
           widget,
           widget.controller?.page ?? 0.0,
           index,
           _paint,
         );
       case PageIndicatorLayout.DROP:
-        return DropPainter(
+        return _DropPainter(
           widget,
           widget.controller?.page ?? 0.0,
           index,
@@ -318,9 +318,34 @@ class _PageIndicatorState extends State<PageIndicator> {
   }
 }
 
-enum PageIndicatorLayout { NONE, SLIDE, WARM, COLOR, SCALE, DROP }
+/// The animation style of a [PageIndicator].
+enum PageIndicatorLayout {
+  /// The active dot jumps to the next dot once the page is halfway.
+  NONE,
 
+  /// A single active dot slides between the dots.
+  SLIDE,
+
+  /// The active dot stretches towards the next dot like a worm and then
+  /// shrinks back.
+  WARM,
+
+  /// The active and next dot cross-fade between the active and normal color.
+  COLOR,
+
+  /// Dots are scaled down by [PageIndicator.scale] and the active and next dot
+  /// scale and cross-fade between sizes and colors.
+  SCALE,
+
+  /// The active dot drops and rises by [PageIndicator.dropHeight] while it
+  /// moves to the next dot.
+  DROP,
+}
+
+/// Dots that show the progress of a [PageController] using an animated
+/// [PageIndicatorLayout].
 class PageIndicator extends StatefulWidget {
+  /// Creates a [PageIndicator].
   const PageIndicator({
     super.key,
     this.size = 20.0,
@@ -335,13 +360,13 @@ class PageIndicator extends StatefulWidget {
     this.dropHeight = 20.0,
   });
 
-  /// size of the dots
+  /// The diameter of the dots in logical pixels.
   final double size;
 
-  /// space between dots.
+  /// The space between dots in logical pixels.
   final double space;
 
-  /// count of dots
+  /// The number of dots.
   final int count;
 
   /// active color
@@ -353,14 +378,22 @@ class PageIndicator extends StatefulWidget {
   /// layout of the dots,default is [PageIndicatorLayout.SLIDE]
   final PageIndicatorLayout? layout;
 
-  // Only valid when layout==PageIndicatorLayout.scale
+  /// The scale of the inactive dots.
+  ///
+  /// Only used when [layout] is [PageIndicatorLayout.SCALE].
   final double scale;
 
-  // Only valid when layout==PageIndicatorLayout.drop
+  /// The height the active dot drops by while moving.
+  ///
+  /// Only used when [layout] is [PageIndicatorLayout.DROP].
   final double dropHeight;
 
+  /// The page controller whose page the indicator follows.
   final PageController? controller;
 
+  /// The size of the active dot.
+  ///
+  /// Currently not used by the painters.
   final double activeSize;
 
   @override

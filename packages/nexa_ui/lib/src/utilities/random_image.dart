@@ -2,26 +2,97 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:nexa_theme/nexa_theme.dart';
 
-enum ImageSet { any, set1, set2, set3, set4, set5 }
+/// The robohash image set, see [MyRandomImage.randomImage].
+enum ImageSet {
+  /// Any set.
+  any,
 
-enum ImageType { png, gif, jpg, bmp, jpeg, ppm }
+  /// Robots.
+  set1,
 
-enum ImageBg { bg1, bgt2, any }
+  /// Monsters.
+  set2,
 
+  /// Robot heads.
+  set3,
+
+  /// Cats.
+  set4,
+
+  /// Humans.
+  set5,
+}
+
+/// The file type of a generated image URL.
+enum ImageType {
+  /// PNG image.
+  png,
+
+  /// GIF image.
+  gif,
+
+  /// JPG image.
+  jpg,
+
+  /// BMP image.
+  bmp,
+
+  /// JPEG image.
+  jpeg,
+
+  /// PPM image.
+  ppm,
+}
+
+/// The robohash background set, see [MyRandomImage.randomImage].
+enum ImageBg {
+  /// The first background set.
+  bg1,
+
+  /// Sent as the `bgset` value `bgt2`.
+  bgt2,
+
+  /// Any background set.
+  any,
+}
+
+/// The color of a robohash image, see [MyRandomImage.randomImage].
 enum ImageColor {
+  /// Red.
   red,
+
+  /// Green.
   green,
+
+  /// Blue.
   blue,
+
+  /// Yellow.
   yellow,
+
+  /// Orange.
   orange,
+
+  /// Purple.
   purple,
+
+  /// Pink.
   pink,
+
+  /// Brown.
   brown,
+
+  /// Grey.
   grey,
+
+  /// Black.
   black,
+
+  /// White.
   white,
 }
 
+/// Builds URLs of random placeholder images from public image services.
 class MyRandomImage {
   MyRandomImage._();
 

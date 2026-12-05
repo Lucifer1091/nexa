@@ -3,8 +3,11 @@ import 'package:material_ui/material_ui.dart';
 import '../my_color_scheme.dart';
 import 'status_colors.dart';
 
+/// Color scheme with a mauve accent as primary color, available in a light and
+/// a dark variant.
 @immutable
 class MyMauveColorScheme extends MyColorScheme {
+  /// Creates a mauve color scheme from explicit colors.
   const MyMauveColorScheme({
     required super.brightness,
     required super.background,
@@ -38,6 +41,9 @@ class MyMauveColorScheme extends MyColorScheme {
     required super.chart5,
   });
 
+  /// Creates the light variant of the mauve color scheme.
+  ///
+  /// Every color can be overridden.
   const MyMauveColorScheme.light({
     super.brightness = Brightness.light,
     super.background = const Color(0xffffffff),
@@ -71,6 +77,9 @@ class MyMauveColorScheme extends MyColorScheme {
     super.chart5 = const Color(0xff2a212c),
   });
 
+  /// Creates the dark variant of the mauve color scheme.
+  ///
+  /// Every color can be overridden.
   const MyMauveColorScheme.dark({
     super.brightness = Brightness.dark,
     super.background = const Color(0xff0c090c),

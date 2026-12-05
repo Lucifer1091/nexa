@@ -2,7 +2,14 @@ import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
 
+/// Runs a callback and/or rebuilds periodically on a timer.
+///
+/// Every [duration] the widget calls [run] and, when [builder] is given,
+/// rebuilds with the current tick count. Without a [builder] it shows [child].
 class AutoRefreshBuilder extends StatefulWidget {
+  /// Creates an [AutoRefreshBuilder].
+  ///
+  /// Either [builder] or [child] must be provided.
   const AutoRefreshBuilder({
     super.key,
     this.run,

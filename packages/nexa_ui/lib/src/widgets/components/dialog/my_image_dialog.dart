@@ -7,9 +7,21 @@ import '../button/my_button.dart';
 import './my_dialog_config.dart';
 import './my_dialog_widget.dart';
 
-enum MyDialogImagePosition { top, middle }
+/// Where the image of a [MyImageDialog] is placed relative to its text.
+enum MyDialogImagePosition {
+  /// The image is shown above the title and content.
+  top,
 
+  /// The image is shown between the content and the buttons.
+  middle,
+}
+
+/// A dialog that shows an image together with a title, a body and two buttons.
+///
+/// The image is shown in a 160 logical pixel tall area. Without [title] and
+/// [content], only the image and the buttons are shown.
 class MyImageDialog extends StatelessWidget {
+  /// Creates a [MyImageDialog] showing [image].
   const MyImageDialog({
     required this.image,
     super.key,
@@ -35,24 +47,65 @@ class MyImageDialog extends StatelessWidget {
     this.buttonWidget,
   });
 
+  /// The height and width of the dialog; the width defaults to 320.
   final double? height, width;
+
+  /// The background color, defaults to the theme popover color.
   final Color? backgroundColor;
+
+  /// The corner radius, defaults to the large theme radius.
   final BorderRadius? radius;
+
+  /// The title shown at the top.
   final String? title;
+
+  /// The color of the [title].
   final Color? titleColor;
+
+  /// How the [title] and the [content] are aligned; both default to centered.
   final AlignmentGeometry? titleAlignment, contentAlignment;
+
+  /// A widget shown as the body instead of [content].
   final Widget? contentWidget;
+
+  /// The body text, shown below the title.
   final String? content;
+
+  /// The color of the [content].
   final Color? contentColor;
+
+  /// The left button, an outlined "Cancel" button by default.
   final MyDialogButtonOptions? leftBtn;
+
+  /// The right button, a strong "Confirm" button by default.
   final MyDialogButtonOptions? rightBtn;
+
+  /// The image shown in the dialog, covering a 160 pixel tall area.
   final Image image;
+
+  /// Where the [image] is placed, defaults to [MyDialogImagePosition.top].
   final MyDialogImagePosition? imagePosition;
+
+  /// Whether a close button is shown in the top right corner.
   final bool? showCloseButton;
+
+  /// The padding around the title and content.
   final EdgeInsets? padding;
+
+  /// The space around the dialog.
   final EdgeInsetsGeometry? margin;
+
+  /// A widget that replaces the default button row.
   final Widget? buttonWidget;
+
+  /// Called when the default left button is pressed.
+  ///
+  /// Ignored when [leftBtn] is set.
   final VoidCallback? leftBtnAction;
+
+  /// Called when the default right button is pressed.
+  ///
+  /// Ignored when [rightBtn] is set.
   final VoidCallback? rightBtnAction;
 
   Widget _buildImage(BuildContext context) {

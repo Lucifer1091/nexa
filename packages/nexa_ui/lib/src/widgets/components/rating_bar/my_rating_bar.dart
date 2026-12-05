@@ -6,7 +6,12 @@ import 'package:nexa_theme/nexa_theme.dart';
 
 import '../text/my_text.dart';
 
+/// Shows a row of icons, such as stars, that displays and edits a rating.
+///
+/// The rating is between 0 and [maxRating], and supports half steps when
+/// [allowHalfRating] is true. Changes are reported to [onRatingChanged].
 class MyRatingBar extends StatefulWidget {
+  /// Creates a [MyRatingBar].
   const MyRatingBar({
     super.key,
     this.initialRating = 0.0,

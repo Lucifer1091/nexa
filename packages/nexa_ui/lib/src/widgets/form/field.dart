@@ -158,6 +158,10 @@ class MyFormBuilderFieldState<F extends MyFormBuilderField<T>, T>
 
   String? _forceErrorText;
 
+  /// The error text forced on the field, if any.
+  ///
+  /// The widget's [FormField.forceErrorText] takes precedence over the one set
+  /// with [setInternalError].
   String? get forceErrorText => widget.forceErrorText ?? _forceErrorText;
 
   @override
