@@ -4,33 +4,43 @@
 Use a non-`src` facade. Prefer the narrowest facade that exposes the API.
 
 ```dart
-import 'package:common_tools/common_tools.dart';
+import 'package:nexa_ui/nexa_ui.dart';
 ```
 
-Never import `package:common_tools/src/...`.
+Never import `package:nexa_*/src/...`.
 
 ## Public entrypoints
 
-- `package:common_tools/common_tools.dart` — 0 symbols
-- `package:common_tools/components.dart` — 0 symbols
-- `package:common_tools/components/actions.dart` — 0 symbols
-- `package:common_tools/components/data_display.dart` — 0 symbols
-- `package:common_tools/components/feedback.dart` — 0 symbols
-- `package:common_tools/components/forms.dart` — 0 symbols
-- `package:common_tools/components/media.dart` — 0 symbols
-- `package:common_tools/components/navigation.dart` — 0 symbols
-- `package:common_tools/extensions/context.dart` — 0 symbols
-- `package:common_tools/extensions/date.dart` — 0 symbols
-- `package:common_tools/extensions/duration.dart` — 0 symbols
-- `package:common_tools/extensions/iterable.dart` — 0 symbols
-- `package:common_tools/extensions/map.dart` — 0 symbols
-- `package:common_tools/extensions/number.dart` — 0 symbols
-- `package:common_tools/extensions/string.dart` — 0 symbols
-- `package:common_tools/extensions/widget.dart` — 0 symbols
-- `package:common_tools/files.dart` — 0 symbols
-- `package:common_tools/layout.dart` — 0 symbols
-- `package:common_tools/localization.dart` — 0 symbols
-- `package:common_tools/network.dart` — 0 symbols
-- `package:common_tools/services.dart` — 4 symbols
-- `package:common_tools/theme.dart` — 0 symbols
-- `package:common_tools/utilities.dart` — 4 symbols
+- `package:nexa/nexa.dart` — 0 symbols
+- `package:nexa_core/date.dart` — 12 symbols
+- `package:nexa_core/duration.dart` — 1 symbols
+- `package:nexa_core/iterable.dart` — 22 symbols
+- `package:nexa_core/map.dart` — 6 symbols
+- `package:nexa_core/nexa_core.dart` — 188 symbols
+- `package:nexa_core/number.dart` — 11 symbols
+- `package:nexa_core/string.dart` — 16 symbols
+- `package:nexa_network/nexa_network.dart` — 47 symbols
+- `package:nexa_services/nexa_services.dart` — 10 symbols
+- `package:nexa_services/url_launcher.dart` — 4 symbols
+- `package:nexa_theme/color.dart` — 2 symbols
+- `package:nexa_theme/constants.dart` — 5 symbols
+- `package:nexa_theme/context.dart` — 2 symbols
+- `package:nexa_theme/localization.dart` — 4 symbols
+- `package:nexa_theme/nexa_theme.dart` — 56 symbols
+- `package:nexa_theme/themes.dart` — 43 symbols
+- `package:nexa_ui/components.dart` — 704 symbols
+- `package:nexa_ui/components/actions.dart` — 33 symbols
+- `package:nexa_ui/components/data_display.dart` — 111 symbols
+- `package:nexa_ui/components/feedback.dart` — 104 symbols
+- `package:nexa_ui/components/forms.dart` — 172 symbols
+- `package:nexa_ui/components/media.dart` — 24 symbols
+- `package:nexa_ui/components/navigation.dart` — 131 symbols
+- `package:nexa_ui/extensions/context.dart` — 5 symbols
+- `package:nexa_ui/extensions/date.dart` — 21 symbols
+- `package:nexa_ui/extensions/iterable.dart` — 23 symbols
+- `package:nexa_ui/extensions/widget.dart` — 4 symbols
+- `package:nexa_ui/files.dart` — 1 symbols
+- `package:nexa_ui/layout.dart` — 19 symbols
+- `package:nexa_ui/nexa_ui.dart` — 991 symbols
+- `package:nexa_ui/theme.dart` — 49 symbols
+- `package:nexa_ui/utilities.dart` — 214 symbols

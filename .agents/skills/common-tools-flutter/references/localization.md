@@ -3,3 +3,100 @@
 
 Use only the public imports shown below. Search exact APIs with `scripts/query_catalog.dart`.
 
+## My Translations
+
+### Purpose
+
+Built-in English fallback.
+
+### Setup and platform
+
+No conditional platform restriction is declared for this family under `packages/*/lib/`.
+
+### Minimal supported import
+
+Preferred imports:
+- `package:nexa_theme/localization.dart`
+
+```dart
+import 'package:nexa_theme/localization.dart';
+```
+
+### State, callbacks, and async
+
+- No public controller type is declared in this family.
+- No callback-bearing public type was detected.
+- Async-bearing types: `MyLocalizationsDelegate`.
+
+### Common mistakes
+
+- Do not import the defining `lib/src/` file.
+- Do not infer parameters or defaults beyond the signatures below.
+
+### Related public symbols
+
+`MyEnglishTranslations`, `MyLocalizationsDelegate`, `MyTranslations`, `MyTranslationsResolver`
+
+### `MyEnglishTranslations`
+
+- Kind: class
+- Import: `package:nexa_theme/localization.dart`
+- Source: `packages/nexa_theme/lib/src/localization/my_translations.dart`
+- Signature: `class MyEnglishTranslations extends MyTranslations`
+
+Built-in English fallback.
+
+Owned public members:
+- `const MyEnglishTranslations ()`
+
+### `MyLocalizationsDelegate`
+
+- Kind: class
+- Import: `package:nexa_theme/localization.dart`
+- Source: `packages/nexa_theme/lib/src/localization/my_translations.dart`
+- Signature: `class MyLocalizationsDelegate extends LocalizationsDelegate<MyTranslations>`
+
+Loads host-provided translations and falls back to English.
+
+Owned public members:
+- `Future<MyTranslations> load (Locale locale)`
+- `bool isSupported (Locale locale)`
+- `bool shouldReload (covariant MyLocalizationsDelegate old)`
+- `const MyLocalizationsDelegate ({this.resolver})`
+- `final MyTranslationsResolver? resolver;`
+
+### `MyTranslations`
+
+- Kind: class
+- Import: `package:nexa_theme/localization.dart`
+- Source: `packages/nexa_theme/lib/src/localization/my_translations.dart`
+- Signature: `@immutable class MyTranslations`
+
+Visible strings used by the design system.
+
+Applications can subclass this type or return a customized instance from
+[MyLocalizationsDelegate.resolver].
+
+Owned public members:
+- `const MyTranslations ({this.loading = 'Loading…', this.retry = 'Retry', this.error = 'Something went wrong.', this.filePickFailed = 'Could not pick the file.', this.invalidFileFormat = 'Unsupported file format.', this.linkLaunchFailed = 'Could not open link. Please try again later.', this.dismiss = 'Dismiss', this.uploadImage = 'Upload image', this.uploadImagePrompt = 'How would you like to add the image?', this.captureFromCamera = 'Capture from camera', this.uploadFromGallery = 'Choose from gallery', this.cancel = 'Cancel'})`
+- `final String cancel;`
+- `final String captureFromCamera;`
+- `final String dismiss;`
+- `final String error;`
+- `final String filePickFailed;`
+- `final String invalidFileFormat;`
+- `final String linkLaunchFailed;`
+- `final String loading;`
+- `final String retry;`
+- `final String uploadFromGallery;`
+- `final String uploadImage;`
+- `final String uploadImagePrompt;`
+- `static MyTranslations of (BuildContext context)`
+
+### `MyTranslationsResolver`
+
+- Kind: typedef
+- Import: `package:nexa_theme/localization.dart`
+- Source: `packages/nexa_theme/lib/src/localization/my_translations.dart`
+- Signature: `typedef MyTranslationsResolver = FutureOr<MyTranslations?> Function(Locale locale);`
+

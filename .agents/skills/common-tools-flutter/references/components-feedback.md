@@ -3,3 +3,2156 @@
 
 Use only the public imports shown below. Search exact APIs with `scripts/query_catalog.dart`.
 
+## Contents
+
+- [Dialog](#dialog)
+- [Error](#error)
+- [Loading](#loading)
+- [Notice Bar](#notice-bar)
+- [Popover](#popover)
+- [Popup](#popup)
+- [Progress](#progress)
+- [Refresh](#refresh)
+- [Result](#result)
+- [Skeleton](#skeleton)
+- [Swipe Cell](#swipe-cell)
+- [Toast](#toast)
+
+## Dialog
+
+### Purpose
+
+Pop-up Control
+
+### Setup and platform
+
+No conditional platform restriction is declared for this family under `packages/*/lib/`.
+
+### Minimal supported import
+
+Preferred imports:
+- `package:nexa_ui/components/feedback.dart`
+
+```dart
+import 'package:nexa_ui/components/feedback.dart';
+```
+
+### State, callbacks, and async
+
+- No public controller type is declared in this family.
+- Callback-bearing types: `MyAlertDialog`, `MyDialogButton`, `MyDialogButtonOptions`, `MyDraggableDialog`, `MyDraggableDialogState`, `MyImageDialog`, `MyInfoDialog`, `MyInputDialog`.
+- Async-bearing types: `MyDialog`.
+
+### Common mistakes
+
+- Do not import the defining `lib/src/` file.
+- Do not infer parameters or defaults beyond the signatures below.
+
+### Related public symbols
+
+`MyAlertDialog`, `MyDialog`, `MyDialogAnimation`, `MyDialogButton`, `MyDialogButtonOptions`, `MyDialogContent`, `MyDialogExpandedButtons`, `MyDialogImagePosition`, `MyDialogInfoWidget`, `MyDialogScaffold`, `MyDialogShrinkButtons`, `MyDialogTitle`, `MyDraggableDialog`, `MyDraggableDialogState`, `MyImageDialog`, `MyInfoDialog`, `MyInputDialog`
+
+### `MyAlertDialog`
+
+- Kind: class
+- Import: `package:nexa_ui/components/feedback.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/dialog/my_alert_dialog.dart`
+- Signature: `class MyAlertDialog extends StatelessWidget`
+
+Pop-up Control
+
+Supports horizontal or vertical button placement
+Maximum of two buttons can be placed horizontally
+
+Owned public members:
+- `Widget build (BuildContext context)`
+- `const MyAlertDialog ({super.key, this.height, this.width, this.backgroundColor, this.radius, this.title, this.titleColor, this.content, this.contentColor, this.titleAlignment, this.contentAlignment, this.contentWidget, this.contentMaxHeight = 0, this.leftBtn, this.rightBtn, this.leftBtnAction, this.rightBtnAction, this.showCloseButton, this.padding, this.margin, this.buttonWidget})`
+- `const MyAlertDialog.vertical ({required List<MyDialogButtonOptions> this._buttons, super.key, this.height, this.width, this.backgroundColor, this.radius, this.title, this.titleColor, this.titleAlignment, this.contentAlignment, this.contentWidget, this.content, this.contentColor, this.contentMaxHeight = 0, this.showCloseButton, this.padding, this.margin, this.buttonWidget})`
+- `final AlignmentGeometry? titleAlignment, contentAlignment;`
+- `final BorderRadius? radius;`
+- `final Color? backgroundColor;`
+- `final Color? contentColor;`
+- `final Color? titleColor;`
+- `final EdgeInsetsGeometry? margin;`
+- `final EdgeInsetsGeometry? padding;`
+- `final MyDialogButtonOptions? leftBtn;`
+- `final MyDialogButtonOptions? rightBtn;`
+- `final String? content;`
+- `final String? title;`
+- `final VoidCallback? leftBtnAction;`
+- `final VoidCallback? rightBtnAction;`
+- `final Widget? buttonWidget;`
+- `final Widget? contentWidget;`
+- `final bool? showCloseButton;`
+- `final double contentMaxHeight;`
+- `final double? height, width;`
+
+### `MyDialog`
+
+- Kind: class
+- Import: `package:nexa_ui/components/feedback.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/dialog/my_dialog.dart`
+- Signature: `class MyDialog`
+
+Owned public members:
+- `static Future<T?> show <T> ({required BuildContext context, required WidgetBuilder builder, Duration? duration, bool fullscreen = false, bool draggable = false, bool hideSoftKeyboard = true, bool barrierDismissible = true, MyDialogAnimation dialogAnimation = MyDialogAnimation.scale})`
+- `static Widget dialogAnimatedWrapperWidget ({required Animation<double> animation, required Widget child, required MyDialogAnimation dialogAnimation, Curve curve = Curves.easeOut, Curve reverseCurve = Curves.easeIn})`
+- `static const Duration animationDuration;`
+- `static const double degrees2Radians;`
+- `static double radians (double degrees)`
+
+### `MyDialogAnimation`
+
+- Kind: enum
+- Import: `package:nexa_ui/components/feedback.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/dialog/my_dialog.dart`
+- Signature: `enum MyDialogAnimation`
+
+Enum for Dialog Animation
+
+Owned public members:
+- `fadeIn`
+- `none`
+- `rotate`
+- `scale`
+- `slideBottomTop`
+- `slideLeftRight`
+- `slideRightLeft`
+- `slideTopBottom`
+
+### `MyDialogButton`
+
+- Kind: class
+- Import: `package:nexa_ui/components/feedback.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/dialog/my_dialog_widget.dart`
+- Signature: `class MyDialogButton extends StatelessWidget`
+
+Owned public members:
+- `Widget build (BuildContext context)`
+- `const MyDialogButton ({required this.onPressed, super.key, this.buttonText, this.buttonTextColor, this.buttonTextSize, this.buttonTextFontWeight, this.buttonStyle, this.buttonType, this.height, this.width, this.isExpanded = true})`
+- `final Color? buttonTextColor;`
+- `final FontWeight? buttonTextFontWeight;`
+- `final MyButtonStyle? buttonStyle;`
+- `final MyButtonType? buttonType;`
+- `final String? buttonText;`
+- `final VoidCallback onPressed;`
+- `final bool isExpanded;`
+- `final double? buttonTextSize;`
+- `final double? height;`
+- `final double? width;`
+
+### `MyDialogButtonOptions`
+
+- Kind: class
+- Import: `package:nexa_ui/components/feedback.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/dialog/my_dialog_config.dart`
+- Signature: `class MyDialogButtonOptions`
+
+Owned public members:
+- `Color? titleColor;`
+- `MyDialogButtonOptions ({required this.title, this.action, this.titleColor, this.titleSize, this.style, this.type, this.height, this.fontWeight})`
+- `final FontWeight? fontWeight;`
+- `final MyButtonStyle? style;`
+- `final MyButtonType? type;`
+- `final String title;`
+- `final VoidCallback? action;`
+- `final double? height;`
+- `final double? titleSize;`
+
+### `MyDialogContent`
+
+- Kind: class
+- Import: `package:nexa_ui/components/feedback.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/dialog/my_dialog_widget.dart`
+- Signature: `class MyDialogContent extends StatelessWidget`
+
+Owned public members:
+- `Widget build (BuildContext context)`
+- `const MyDialogContent ({super.key, this.content, this.contentColor, this.contentAlignment})`
+- `final AlignmentGeometry? contentAlignment;`
+- `final Color? contentColor;`
+- `final String? content;`
+
+### `MyDialogExpandedButtons`
+
+- Kind: class
+- Import: `package:nexa_ui/components/feedback.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/dialog/my_dialog_widget.dart`
+- Signature: `class MyDialogExpandedButtons extends StatelessWidget`
+
+Owned public members:
+- `Widget build (BuildContext context)`
+- `const MyDialogExpandedButtons ({required this.leftBtn, required this.rightBtn, this.padding, super.key})`
+- `final EdgeInsetsGeometry? padding;`
+- `final MyDialogButtonOptions leftBtn;`
+- `final MyDialogButtonOptions rightBtn;`
+
+### `MyDialogImagePosition`
+
+- Kind: enum
+- Import: `package:nexa_ui/components/feedback.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/dialog/my_image_dialog.dart`
+- Signature: `enum MyDialogImagePosition`
+
+Owned public members:
+- `middle`
+- `top`
+
+### `MyDialogInfoWidget`
+
+- Kind: class
+- Import: `package:nexa_ui/components/feedback.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/dialog/my_dialog_widget.dart`
+- Signature: `class MyDialogInfoWidget extends StatelessWidget`
+
+Owned public members:
+- `Widget build (BuildContext context)`
+- `const MyDialogInfoWidget ({super.key, this.title, this.titleColor, this.titleAlignment, this.contentAlignment, this.contentWidget, this.content, this.contentColor, this.contentMaxHeight = 0, this.padding, this.fullscreen = false})`
+- `final AlignmentGeometry? titleAlignment, contentAlignment;`
+- `final Color? contentColor;`
+- `final Color? titleColor;`
+- `final EdgeInsetsGeometry? padding;`
+- `final String? content;`
+- `final String? title;`
+- `final Widget? contentWidget;`
+- `final bool fullscreen;`
+- `final double contentMaxHeight;`
+
+### `MyDialogScaffold`
+
+- Kind: class
+- Import: `package:nexa_ui/components/feedback.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/dialog/my_dialog_widget.dart`
+- Signature: `class MyDialogScaffold extends StatelessWidget`
+
+Owned public members:
+- `Widget build (BuildContext context)`
+- `const MyDialogScaffold ({required this.body, super.key, this.height, this.width, this.margin, this.showCloseButton, this.backgroundColor, this.radius})`
+- `final BorderRadius? radius;`
+- `final Color? backgroundColor;`
+- `final EdgeInsetsGeometry? margin;`
+- `final Widget body;`
+- `final bool? showCloseButton;`
+- `final double? height, width;`
+
+### `MyDialogShrinkButtons`
+
+- Kind: class
+- Import: `package:nexa_ui/components/feedback.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/dialog/my_dialog_widget.dart`
+- Signature: `class MyDialogShrinkButtons extends StatelessWidget`
+
+Owned public members:
+- `Widget build (BuildContext context)`
+- `const MyDialogShrinkButtons ({required this.rightBtn, this.leftBtn, this.padding, super.key})`
+- `final EdgeInsetsGeometry? padding;`
+- `final MyDialogButtonOptions rightBtn;`
+- `final MyDialogButtonOptions? leftBtn;`
+
+### `MyDialogTitle`
+
+- Kind: class
+- Import: `package:nexa_ui/components/feedback.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/dialog/my_dialog_widget.dart`
+- Signature: `class MyDialogTitle extends StatelessWidget`
+
+Owned public members:
+- `Widget build (BuildContext context)`
+- `const MyDialogTitle ({super.key, this.title, this.titleColor})`
+- `final Color? titleColor;`
+- `final String? title;`
+
+### `MyDraggableDialog`
+
+- Kind: class
+- Import: `package:nexa_ui/components/feedback.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/dialog/my_draggable_dialog.dart`
+- Signature: `class MyDraggableDialog extends StatefulWidget`
+
+Owned public members:
+- `MyDraggableDialogState createState ()`
+- `const MyDraggableDialog ({super.key, this.onDrag, this.child, this.autoCenter = true, this.enableDragAnimation = true, this.keepInBounds = true, this.dialogLeft, this.dialogTop})`
+- `final Widget? child;`
+- `final bool autoCenter;`
+- `final bool enableDragAnimation;`
+- `final bool keepInBounds;`
+- `final double? dialogLeft;`
+- `final double? dialogTop;`
+- `final void Function(double x, double y)? onDrag;`
+
+### `MyDraggableDialogState`
+
+- Kind: class
+- Import: `package:nexa_ui/components/feedback.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/dialog/my_draggable_dialog.dart`
+- Signature: `class MyDraggableDialogState extends State<MyDraggableDialog>`
+
+Owned public members:
+- `Widget build (BuildContext context)`
+- `final widgetKey;`
+- `void initState ()`
+- `void postFrameCallback (_)`
+
+### `MyImageDialog`
+
+- Kind: class
+- Import: `package:nexa_ui/components/feedback.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/dialog/my_image_dialog.dart`
+- Signature: `class MyImageDialog extends StatelessWidget`
+
+Owned public members:
+- `Widget build (BuildContext context)`
+- `const MyImageDialog ({required this.image, super.key, this.height, this.width, this.imagePosition = MyDialogImagePosition.top, this.backgroundColor, this.radius, this.title, this.titleColor, this.titleAlignment, this.contentAlignment, this.contentWidget, this.content, this.contentColor, this.leftBtn, this.rightBtn, this.leftBtnAction, this.rightBtnAction, this.showCloseButton, this.padding, this.margin, this.buttonWidget})`
+- `final AlignmentGeometry? titleAlignment, contentAlignment;`
+- `final BorderRadius? radius;`
+- `final Color? backgroundColor;`
+- `final Color? contentColor;`
+- `final Color? titleColor;`
+- `final EdgeInsets? padding;`
+- `final EdgeInsetsGeometry? margin;`
+- `final Image image;`
+- `final MyDialogButtonOptions? leftBtn;`
+- `final MyDialogButtonOptions? rightBtn;`
+- `final MyDialogImagePosition? imagePosition;`
+- `final String? content;`
+- `final String? title;`
+- `final VoidCallback? leftBtnAction;`
+- `final VoidCallback? rightBtnAction;`
+- `final Widget? buttonWidget;`
+- `final Widget? contentWidget;`
+- `final bool? showCloseButton;`
+- `final double? height, width;`
+
+### `MyInfoDialog`
+
+- Kind: class
+- Import: `package:nexa_ui/components/feedback.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/dialog/my_info_dialog.dart`
+- Signature: `class MyInfoDialog extends StatelessWidget`
+
+A popup control with only one button
+
+Button styles support plain and text
+
+Owned public members:
+- `Widget build (BuildContext context)`
+- `const MyInfoDialog ({super.key, this.action, this.height, this.width, this.backgroundColor, this.radius, this.title, this.titleColor, this.titleAlignment, this.contentAlignment, this.contentWidget, this.content, this.contentColor, this.contentMaxHeight = 0, this.buttonText, this.buttonTextColor, this.showCloseButton, this.padding, this.margin, this.buttonWidget})`
+- `final AlignmentGeometry? titleAlignment, contentAlignment;`
+- `final BorderRadius? radius;`
+- `final Color? backgroundColor;`
+- `final Color? buttonTextColor;`
+- `final Color? contentColor;`
+- `final Color? titleColor;`
+- `final EdgeInsets? padding;`
+- `final EdgeInsetsGeometry? margin;`
+- `final String? buttonText;`
+- `final String? content;`
+- `final String? title;`
+- `final VoidCallback? action;`
+- `final Widget? buttonWidget;`
+- `final Widget? contentWidget;`
+- `final bool? showCloseButton;`
+- `final double contentMaxHeight;`
+- `final double? height, width;`
+
+### `MyInputDialog`
+
+- Kind: class
+- Import: `package:nexa_ui/components/feedback.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/dialog/my_input_dialog.dart`
+- Signature: `class MyInputDialog extends StatelessWidget`
+
+Owned public members:
+- `Widget build (BuildContext context)`
+- `const MyInputDialog ({required this.textEditingController, super.key, this.height, this.width, this.backgroundColor, this.radius, this.title, this.titleColor, this.titleAlignment, this.contentAlignment, this.contentWidget, this.content, this.hintText = '', this.contentColor, this.leftBtn, this.rightBtn, this.leftBtnAction, this.rightBtnAction, this.showCloseButton, this.padding, this.margin, this.buttonWidget, this.customInputWidget})`
+- `final AlignmentGeometry? titleAlignment, contentAlignment;`
+- `final BorderRadius? radius;`
+- `final Color? backgroundColor;`
+- `final Color? contentColor;`
+- `final Color? titleColor;`
+- `final EdgeInsetsGeometry? margin;`
+- `final EdgeInsetsGeometry? padding;`
+- `final MyDialogButtonOptions? leftBtn;`
+- `final MyDialogButtonOptions? rightBtn;`
+- `final String? content;`
+- `final String? hintText;`
+- `final String? title;`
+- `final TextEditingController textEditingController;`
+- `final VoidCallback? leftBtnAction;`
+- `final VoidCallback? rightBtnAction;`
+- `final Widget? buttonWidget;`
+- `final Widget? contentWidget;`
+- `final Widget? customInputWidget;`
+- `final bool? showCloseButton;`
+- `final double? height, width;`
+
+## Error
+
+### Purpose
+
+This family contains 2 public APIs defined by the `packages/nexa_ui/lib/src/widgets/components/error/my_error.dart` source family. No source-level purpose prose is available.
+
+### Setup and platform
+
+No conditional platform restriction is declared for this family under `packages/*/lib/`.
+
+### Minimal supported import
+
+Preferred imports:
+- `package:nexa_ui/components/feedback.dart`
+
+```dart
+import 'package:nexa_ui/components/feedback.dart';
+```
+
+### State, callbacks, and async
+
+- No public controller type is declared in this family.
+- Callback-bearing types: `MyError`.
+- No public `Future` or `Stream` signature was detected.
+
+### Common mistakes
+
+- Do not import the defining `lib/src/` file.
+- Do not infer parameters or defaults beyond the signatures below.
+
+### Related public symbols
+
+`MyError`, `MyErrorType`
+
+### `MyError`
+
+- Kind: class
+- Import: `package:nexa_ui/components/feedback.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/error/my_error.dart`
+- Signature: `class MyError extends StatelessWidget`
+
+Owned public members:
+- `Widget build (BuildContext context)`
+- `const MyError ({this.type = MyErrorType.generic, this.icon, this.iconSize, this.iconColor, this.title, this.subtitle, this.titleStyle, this.subtitleStyle, this.action, this.onAction, this.buttonText, this.buttonType, super.key})`
+- `const MyError.empty ({this.icon, this.iconSize, this.iconColor, this.title = 'No Records Found !!', this.subtitle = 'If using a custom view, try adjusting the filters.\n' 'Otherwise, create some data !', this.titleStyle, this.subtitleStyle, this.action, this.onAction, this.buttonText, this.buttonType, super.key})`
+- `const MyError.generic ({this.icon, this.iconSize, this.iconColor, this.title = 'Something Went Wrong !!', this.subtitle = 'The application has encountered an unknown error.\nPlease try again later.', this.titleStyle, this.subtitleStyle, this.action, this.onAction, this.buttonText, this.buttonType, super.key})`
+- `const MyError.noInternet ({this.icon, this.iconSize, this.iconColor, this.title = 'No Internet Connection !!', this.subtitle = 'Please check your internet connection and try again.', this.titleStyle, this.subtitleStyle, this.action, this.onAction, this.buttonText, this.buttonType, super.key})`
+- `const MyError.pageNotFound ({this.icon, this.iconSize, this.iconColor, this.title = '404, Page Not Found !!', this.subtitle = "The page you are looking for doesn't seem to exist.", this.titleStyle, this.subtitleStyle, this.action, this.onAction, this.buttonText, this.buttonType, super.key})`
+- `const MyError.restricted ({this.icon, this.iconSize, this.iconColor, this.title = 'Restricted Access !!', this.subtitle = 'Please refer to your system administrator.', this.titleStyle, this.subtitleStyle, this.action, this.onAction, this.buttonText, this.buttonType, super.key})`
+- `final Color? iconColor;`
+- `final MyButtonType? buttonType;`
+- `final MyErrorType type;`
+- `final String? buttonText;`
+- `final String? title, subtitle;`
+- `final TextStyle? titleStyle, subtitleStyle;`
+- `final VoidCallback? onAction;`
+- `final Widget? action;`
+- `final Widget? icon;`
+- `final double? iconSize;`
+
+### `MyErrorType`
+
+- Kind: enum
+- Import: `package:nexa_ui/components/feedback.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/error/my_error.dart`
+- Signature: `enum MyErrorType`
+
+Owned public members:
+- `empty`
+- `generic`
+- `noInternet`
+- `pageNotFound`
+- `restricted`
+
+## Loading
+
+### Purpose
+
+Options class for configuring loaders.
+
+### Setup and platform
+
+No conditional platform restriction is declared for this family under `packages/*/lib/`.
+
+### Minimal supported import
+
+Preferred imports:
+- `package:nexa_ui/components/feedback.dart`
+
+```dart
+import 'package:nexa_ui/components/feedback.dart';
+```
+
+### State, callbacks, and async
+
+- Controller types: `MyLoadingController`.
+- No callback-bearing public type was detected.
+- Async-bearing types: `MyLoadingController`, `MyLoadingOverlay`.
+
+### Common mistakes
+
+- Do not import the defining `lib/src/` file.
+- Do not infer parameters or defaults beyond the signatures below.
+
+### Related public symbols
+
+`DelayTween`, `InfiniteProgressMixin`, `LineWobblePainter`, `MyActivityLoader`, `MyCardioLoader`, `MyCircleLoader`, `MyClockLoader`, `MyDotsLoader`, `MyLineLoader`, `MyLoader`, `MyLoaderIcon`, `MyLoaderOptions`, `MyLoaderSize`, `MyLoadingController`, `MyLoadingOverlay`, `MySpinLoader`, `MySquareLoader`, `MyTextLoader`, `MyTrefoilLoader`, `MyTriangleLoader`, `MyWobbleLoader`
+
+### `DelayTween`
+
+- Kind: class
+- Import: `package:nexa_ui/components/feedback.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/loading/indicators/delay_tween.dart`
+- Signature: `class DelayTween extends Tween<double>`
+
+Owned public members:
+- `DelayTween ({required this.delay, super.begin, super.end})`
+- `double evaluate (Animation<double> animation)`
+- `double lerp (double t)`
+- `final double delay;`
+
+### `InfiniteProgressMixin`
+
+- Kind: mixin
+- Import: `package:nexa_ui/components/feedback.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/loading/indicators/infinite_progress.dart`
+- Signature: `mixin InfiniteProgressMixin`
+
+Owned public members:
+- `Size measureSize ()`
+- `double get animationValue`
+- `late AnimationController controller;`
+- `void closeEngine ()`
+- `void startEngine (TickerProvider vsync, Duration duration)`
+
+### `LineWobblePainter`
+
+- Kind: class
+- Import: `package:nexa_ui/components/feedback.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/loading/indicators/wobble_indicator.dart`
+- Signature: `class LineWobblePainter extends CustomPainter`
+
+Owned public members:
+- `LineWobblePainter (this.animation, this.background, this.color)`
+- `bool shouldRepaint (LineWobblePainter oldDelegate)`
+- `final Animation<double> animation;`
+- `final Color background, color;`
+- `void paint (Canvas canvas, Size size)`
+
+### `MyActivityLoader`
+
+- Kind: class
+- Import: `package:nexa_ui/components/feedback.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/loading/indicators/my_loader_icon.dart`
+- Signature: `class MyActivityLoader extends MyLoaderIcon`
+
+Owned public members:
+- `Widget buildIcon (BuildContext context, MyLoaderOptions? defaults)`
+- `const MyActivityLoader ({super.options = const MyLoaderOptions(duration: Duration(milliseconds: 500)), this.radius, this.minLineWidth, this.maxLineWidth, this.minLineHeight, this.maxLineHeight, this.minBallAlpha, this.maxBallAlpha})`
+- `final double? maxBallAlpha;`
+- `final double? maxLineHeight;`
+- `final double? maxLineWidth;`
+- `final double? minBallAlpha;`
+- `final double? minLineHeight;`
+- `final double? minLineWidth;`
+- `final double? radius;`
+
+### `MyCardioLoader`
+
+- Kind: class
+- Import: `package:nexa_ui/components/feedback.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/loading/indicators/my_loader_icon.dart`
+- Signature: `class MyCardioLoader extends MyLoaderIcon`
+
+Owned public members:
+- `Widget buildIcon (BuildContext context, MyLoaderOptions? defaults)`
+- `const MyCardioLoader ({super.options = const MyLoaderOptions(duration: Duration(milliseconds: 1750)), this.size})`
+- `final double? size;`
+
+### `MyCircleLoader`
+
+- Kind: class
+- Import: `package:nexa_ui/components/feedback.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/loading/indicators/my_loader_icon.dart`
+- Signature: `class MyCircleLoader extends MyLoaderIcon`
+
+Owned public members:
+- `Widget buildIcon (BuildContext context, MyLoaderOptions? defaults)`
+- `const MyCircleLoader ({super.options, this.size})`
+- `final double? size;`
+
+### `MyClockLoader`
+
+- Kind: class
+- Import: `package:nexa_ui/components/feedback.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/loading/indicators/my_loader_icon.dart`
+- Signature: `class MyClockLoader extends MyLoaderIcon`
+
+Owned public members:
+- `Widget buildIcon (BuildContext context, MyLoaderOptions? defaults)`
+- `const MyClockLoader ({super.options = const MyLoaderOptions(duration: Duration(milliseconds: 2000)), this.size})`
+- `final double? size;`
+
+### `MyDotsLoader`
+
+- Kind: class
+- Import: `package:nexa_ui/components/feedback.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/loading/indicators/my_loader_icon.dart`
+- Signature: `class MyDotsLoader extends MyLoaderIcon`
+
+Owned public members:
+- `Widget buildIcon (BuildContext context, MyLoaderOptions? defaults)`
+- `const MyDotsLoader ({super.options = const MyLoaderOptions(duration: Duration(milliseconds: 400)), this.radius, this.extent, this.spacing})`
+- `final double? extent;`
+- `final double? radius;`
+- `final double? spacing;`
+
+### `MyLineLoader`
+
+- Kind: class
+- Import: `package:nexa_ui/components/feedback.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/loading/indicators/my_loader_icon.dart`
+- Signature: `class MyLineLoader extends MyLoaderIcon`
+
+Owned public members:
+- `Widget buildIcon (BuildContext context, MyLoaderOptions? defaults)`
+- `const MyLineLoader ({super.options, this.height, this.borderRadius})`
+- `final BorderRadius? borderRadius;`
+- `final double? height;`
+
+### `MyLoader`
+
+- Kind: class
+- Import: `package:nexa_ui/components/feedback.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/loading/my_loader.dart`
+- Signature: `class MyLoader extends StatelessWidget`
+
+Owned public members:
+- `Widget build (BuildContext context)`
+- `Widget textWidget (BuildContext context)`
+- `const MyLoader ({super.key, this.icon, this.gap, this.axis = Axis.vertical, this.text, this.style, this.textColor, this.refreshWidget, this.size = MyLoaderSize.medium, this.options})`
+- `final Axis axis;`
+- `final Color? textColor;`
+- `final MyLoaderIcon? icon;`
+- `final MyLoaderOptions? options;`
+- `final MyLoaderSize size;`
+- `final String? text;`
+- `final TextStyle? style;`
+- `final Widget? refreshWidget;`
+- `final double? gap;`
+
+### `MyLoaderIcon`
+
+- Kind: class
+- Import: `package:nexa_ui/components/feedback.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/loading/indicators/my_loader_icon.dart`
+- Signature: `abstract class MyLoaderIcon`
+
+Owned public members:
+- `Widget buildIcon (BuildContext context, MyLoaderOptions? options)`
+- `const MyLoaderIcon ({this.options = const MyLoaderOptions()})`
+- `final MyLoaderOptions options;`
+- `static const MyLoaderIcon activity;`
+- `static const MyLoaderIcon cardio;`
+- `static const MyLoaderIcon circle;`
+- `static const MyLoaderIcon clock;`
+- `static const MyLoaderIcon dots;`
+- `static const MyLoaderIcon line;`
+- `static const MyLoaderIcon spin;`
+- `static const MyLoaderIcon square;`
+- `static const MyLoaderIcon text;`
+- `static const MyLoaderIcon trefoil;`
+- `static const MyLoaderIcon triangle;`
+- `static const MyLoaderIcon wobble;`
+
+### `MyLoaderOptions`
+
+- Kind: class
+- Import: `package:nexa_ui/components/feedback.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/loading/indicators/my_loader_options.dart`
+- Signature: `class MyLoaderOptions`
+
+Options class for configuring loaders.
+
+This class defines common configuration options that can be applied
+to all loader animations in this package.
+
+Owned public members:
+- `MyLoaderOptions copyWith ({Color? color, MyLoaderSize? size, Duration? duration, Color? backgroundColor, Color? secondaryColor, Color? tertiaryColor, double? strokeWidth, StrokeCap? strokeCap})`
+- `MyLoaderOptions merge (MyLoaderOptions? options)`
+- `const MyLoaderOptions ({this.color, this.size, this.duration, this.backgroundColor, this.secondaryColor, this.tertiaryColor, this.strokeWidth, this.strokeCap})`
+- `final Color? backgroundColor;`
+- `final Color? color;`
+- `final Color? secondaryColor;`
+- `final Color? tertiaryColor;`
+- `final Duration? duration;`
+- `final MyLoaderSize? size;`
+- `final StrokeCap? strokeCap;`
+- `final double? strokeWidth;`
+
+### `MyLoaderSize`
+
+- Kind: enum
+- Import: `package:nexa_ui/components/feedback.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/loading/indicators/my_loader_options.dart`
+- Signature: `enum MyLoaderSize`
+
+Owned public members:
+- `const MyLoaderSize (this.value)`
+- `extraLarge(64)`
+- `extraSmall(16)`
+- `final double value;`
+- `large(48)`
+- `medium(32)`
+- `small(24)`
+
+### `MyLoadingController`
+
+- Kind: class
+- Import: `package:nexa_ui/components/feedback.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/loading/my_loading_overlay.dart`
+- Signature: `class MyLoadingController`
+
+App-root-scoped controller for loading overlays.
+
+Owned public members:
+- `Future<T?> run <T> (BuildContext context, {required Future<T> Function() future, bool enabled = true, Widget? child, MyLoaderSize size = MyLoaderSize.medium, MyLoaderIcon? icon, String? text, Widget? refreshWidget, Color? textColor, Axis axis = Axis.vertical, bool blurBackground = true, double opacity = 0.3, Color opacityColor = Colors.black})`
+- `bool get isShowing`
+- `void dismiss ()`
+- `void dispose ()`
+- `void show (BuildContext context, {Widget? child, MyLoaderSize size = MyLoaderSize.medium, MyLoaderIcon? icon, String? text, Widget? refreshWidget, Color? textColor, Axis axis = Axis.vertical, bool blurBackground = true, double opacity = 0.3, Color opacityColor = Colors.black})`
+
+### `MyLoadingOverlay`
+
+- Kind: class
+- Import: `package:nexa_ui/components/feedback.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/loading/my_loading_overlay.dart`
+- Signature: `abstract final class MyLoadingOverlay`
+
+Backwards-friendly facade that resolves the app-scoped controller.
+
+Owned public members:
+- `static Future<T?> async <T> (BuildContext context, {required Future<T> Function() future, bool enabled = true, Widget? child, MyLoaderSize size = MyLoaderSize.medium, MyLoaderIcon? icon, String? text, Widget? refreshWidget, Color? textColor, Axis axis = Axis.vertical, bool blurBackground = true, double opacity = 0.3, Color opacityColor = Colors.black})`
+- `static void dismiss (BuildContext context)`
+- `static void show (BuildContext context, {Widget? child, MyLoaderSize size = MyLoaderSize.medium, MyLoaderIcon? icon, String? text, Widget? refreshWidget, Color? textColor, Axis axis = Axis.vertical, bool blurBackground = true, double opacity = 0.3, Color opacityColor = Colors.black})`
+
+### `MySpinLoader`
+
+- Kind: class
+- Import: `package:nexa_ui/components/feedback.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/loading/indicators/my_loader_icon.dart`
+- Signature: `class MySpinLoader extends MyLoaderIcon`
+
+Owned public members:
+- `Widget buildIcon (BuildContext context, MyLoaderOptions? defaults)`
+- `const MySpinLoader ({super.options = const MyLoaderOptions(duration: Duration(milliseconds: 500)), this.radius, this.minBallRadius, this.maxBallRadius, this.minBallAlpha, this.maxBallAlpha})`
+- `final double? maxBallAlpha;`
+- `final double? maxBallRadius;`
+- `final double? minBallAlpha;`
+- `final double? minBallRadius;`
+- `final double? radius;`
+
+### `MySquareLoader`
+
+- Kind: class
+- Import: `package:nexa_ui/components/feedback.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/loading/indicators/my_loader_icon.dart`
+- Signature: `class MySquareLoader extends MyLoaderIcon`
+
+Owned public members:
+- `Widget buildIcon (BuildContext context, MyLoaderOptions? defaults)`
+- `const MySquareLoader ({super.options = const MyLoaderOptions(duration: Duration(milliseconds: 1500)), this.size})`
+- `final double? size;`
+
+### `MyTextLoader`
+
+- Kind: class
+- Import: `package:nexa_ui/components/feedback.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/loading/indicators/my_loader_icon.dart`
+- Signature: `class MyTextLoader extends MyLoaderIcon`
+
+Owned public members:
+- `Widget buildIcon (BuildContext context, MyLoaderOptions? defaults)`
+- `const MyTextLoader ({super.options = const MyLoaderOptions(duration: Duration(milliseconds: 1500)), this.size, this.style})`
+- `final TextStyle? style;`
+- `final double? size;`
+
+### `MyTrefoilLoader`
+
+- Kind: class
+- Import: `package:nexa_ui/components/feedback.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/loading/indicators/my_loader_icon.dart`
+- Signature: `class MyTrefoilLoader extends MyLoaderIcon`
+
+Owned public members:
+- `Widget buildIcon (BuildContext context, MyLoaderOptions? defaults)`
+- `const MyTrefoilLoader ({super.options = const MyLoaderOptions(duration: Duration(seconds: 3)), this.size})`
+- `final double? size;`
+
+### `MyTriangleLoader`
+
+- Kind: class
+- Import: `package:nexa_ui/components/feedback.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/loading/indicators/my_loader_icon.dart`
+- Signature: `class MyTriangleLoader extends MyLoaderIcon`
+
+Owned public members:
+- `Widget buildIcon (BuildContext context, MyLoaderOptions? defaults)`
+- `const MyTriangleLoader ({super.options = const MyLoaderOptions(duration: Duration(milliseconds: 1500)), this.size})`
+- `final double? size;`
+
+### `MyWobbleLoader`
+
+- Kind: class
+- Import: `package:nexa_ui/components/feedback.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/loading/indicators/my_loader_icon.dart`
+- Signature: `class MyWobbleLoader extends MyLoaderIcon`
+
+Owned public members:
+- `Widget buildIcon (BuildContext context, MyLoaderOptions? defaults)`
+- `const MyWobbleLoader ({super.options = const MyLoaderOptions(duration: Duration(milliseconds: 1000)), this.height, this.width})`
+- `final double? height;`
+- `final double? width;`
+
+## Notice Bar
+
+### Purpose
+
+This family contains 3 public APIs defined by the `packages/nexa_ui/lib/src/widgets/components/notice_bar/my_notice_bar.dart` source family. No source-level purpose prose is available.
+
+### Setup and platform
+
+No conditional platform restriction is declared for this family under `packages/*/lib/`.
+
+### Minimal supported import
+
+Preferred imports:
+- `package:nexa_ui/components/feedback.dart`
+
+```dart
+import 'package:nexa_ui/components/feedback.dart';
+```
+
+### State, callbacks, and async
+
+- No public controller type is declared in this family.
+- Callback-bearing types: `MyNoticeBar`.
+- No public `Future` or `Stream` signature was detected.
+
+### Common mistakes
+
+- Do not import the defining `lib/src/` file.
+- Do not infer parameters or defaults beyond the signatures below.
+
+### Related public symbols
+
+`MyNoticeBar`, `MyNoticeBarStyle`, `MyNoticeBarTheme`
+
+### `MyNoticeBar`
+
+- Kind: class
+- Import: `package:nexa_ui/components/feedback.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/notice_bar/my_notice_bar.dart`
+- Signature: `class MyNoticeBar extends StatefulWidget`
+
+Owned public members:
+- `State<StatefulWidget> createState ()`
+- `const MyNoticeBar ({super.key, this.content, this.style, this.left, this.right, this.speed = 50, this.interval = 3000, this.marquee = false, this.direction = Axis.horizontal, this.theme = MyNoticeBarTheme.info, this.prefixIcon, this.suffixIcon, this.onTap, this.onPrefixTap, this.onSuffixTap, this.height = 22, this.maxLines = 1})`
+- `final Axis direction;`
+- `final IconData? prefixIcon;`
+- `final IconData? suffixIcon;`
+- `final MyNoticeBarStyle? style;`
+- `final MyNoticeBarTheme theme;`
+- `final Object? content;`
+- `final VoidCallback? onPrefixTap;`
+- `final VoidCallback? onSuffixTap;`
+- `final VoidCallback? onTap;`
+- `final Widget? left;`
+- `final Widget? right;`
+- `final bool marquee;`
+- `final double height;`
+- `final double speed;`
+- `final int interval;`
+- `final int maxLines;`
+
+### `MyNoticeBarStyle`
+
+- Kind: class
+- Import: `package:nexa_ui/components/feedback.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/notice_bar/my_notice_bar_style.dart`
+- Signature: `class MyNoticeBarStyle`
+
+Owned public members:
+- `BuildContext context;`
+- `Color? backgroundColor;`
+- `Color? leftIconColor;`
+- `Color? rightIconColor;`
+- `EdgeInsetsGeometry get getPadding`
+- `EdgeInsetsGeometry? padding;`
+- `MyNoticeBarStyle ({required this.context, this.backgroundColor, this.textStyle, this.leftIconColor, this.rightIconColor, this.padding})`
+- `MyNoticeBarStyle.generateTheme ({required this.context, MyNoticeBarTheme? theme = MyNoticeBarTheme.info})`
+- `TextStyle get getTextStyle`
+- `TextStyle? textStyle;`
+
+### `MyNoticeBarTheme`
+
+- Kind: enum
+- Import: `package:nexa_ui/components/feedback.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/notice_bar/my_notice_bar_style.dart`
+- Signature: `enum MyNoticeBarTheme`
+
+Owned public members:
+- `error`
+- `info`
+- `success`
+- `warning`
+
+## Popover
+
+### Purpose
+
+{@template modalDrawerHandle} A customizable 'handle' intended for use with modal [BottomSheet] widgets. {@endtemplate}
+
+### Setup and platform
+
+No conditional platform restriction is declared for this family under `packages/*/lib/`.
+
+### Minimal supported import
+
+Preferred imports:
+- `package:nexa_ui/components/feedback.dart`
+
+```dart
+import 'package:nexa_ui/components/feedback.dart';
+```
+
+### State, callbacks, and async
+
+- Controller types: `MyPopoverController`.
+- No callback-bearing public type was detected.
+- No public `Future` or `Stream` signature was detected.
+
+### Common mistakes
+
+- Do not import the defining `lib/src/` file.
+- Do not infer parameters or defaults beyond the signatures below.
+
+### Related public symbols
+
+`ModalDrawerHandle`, `MyPopover`, `MyPopoverController`
+
+### `ModalDrawerHandle`
+
+- Kind: class
+- Import: `package:nexa_ui/components/feedback.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/popover/modal_drawer_handle.dart`
+- Signature: `class ModalDrawerHandle extends StatelessWidget`
+
+{@template modalDrawerHandle}
+A customizable 'handle' intended for use with modal [BottomSheet] widgets.
+{@endtemplate}
+
+Owned public members:
+- `Widget build (BuildContext context)`
+- `const ModalDrawerHandle ({super.key, this.rowAlignment = MainAxisAlignment.center, this.height = 5.0, this.width = 25.0, this.color, this.borderRadius = const BorderRadius.all(Radius.circular(10))})`
+- `final BorderRadius borderRadius;`
+- `final Color? color;`
+- `final MainAxisAlignment rowAlignment;`
+- `final double height;`
+- `final double width;`
+
+### `MyPopover`
+
+- Kind: class
+- Import: `package:nexa_ui/components/feedback.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/popover/popover.dart`
+- Signature: `class MyPopover extends StatefulWidget`
+
+Owned public members:
+- `State<MyPopover> createState ()`
+- `const MyPopover ({required this.child, required this.popover, super.key, this.controller, this.visible, this.closeOnTapOutside = true, this.focusNode, this.anchor, this.reverseDuration, this.shadows, this.padding, this.decoration, this.filter, this.groupId, this.areaGroupId, this.useSameGroupIdForChild = true, this.requestFocusOnOpen = true})`
+- `final Duration? reverseDuration;`
+- `final EdgeInsetsGeometry? padding;`
+- `final FocusNode? focusNode;`
+- `final ImageFilter? filter;`
+- `final List<BoxShadow>? shadows;`
+- `final MyAnchorBase? anchor;`
+- `final MyDecoration? decoration;`
+- `final MyPopoverController? controller;`
+- `final Object? areaGroupId;`
+- `final Object? groupId;`
+- `final Widget child;`
+- `final WidgetBuilder popover;`
+- `final bool closeOnTapOutside;`
+- `final bool requestFocusOnOpen;`
+- `final bool useSameGroupIdForChild;`
+- `final bool? visible;`
+
+### `MyPopoverController`
+
+- Kind: class
+- Import: `package:nexa_ui/components/feedback.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/popover/popover.dart`
+- Signature: `class MyPopoverController extends ChangeNotifier`
+
+Controls the visibility of a [MyPopover].
+
+Owned public members:
+- `MyPopoverController ({this._isOpen = false})`
+- `bool get isOpen`
+- `void hide ()`
+- `void setOpen (bool open)`
+- `void show ()`
+- `void toggle ()`
+
+## Popup
+
+### Purpose
+
+The route of the Dialog box that pops up by sliding from a certain direction of the screen, such as sliding out the page from the top, bottom, left, or right
+
+### Setup and platform
+
+No conditional platform restriction is declared for this family under `packages/*/lib/`.
+
+### Minimal supported import
+
+Preferred imports:
+- `package:nexa_ui/components/feedback.dart`
+
+```dart
+import 'package:nexa_ui/components/feedback.dart';
+```
+
+### State, callbacks, and async
+
+- No public controller type is declared in this family.
+- Callback-bearing types: `MySlidePopupRoute`.
+- No public `Future` or `Stream` signature was detected.
+
+### Common mistakes
+
+- Do not import the defining `lib/src/` file.
+- Do not infer parameters or defaults beyond the signatures below.
+
+### Related public symbols
+
+`MySlideFrom`, `MySlidePopupRoute`, `PopupClick`, `RectClipper`, `TDPopupBasePanel`, `TDPopupBottomConfirmPanel`, `TDPopupBottomDisplayPanel`, `TDPopupCenterPanel`, `slideTransitionFromToAlignment`
+
+### `MySlideFrom`
+
+- Kind: enum
+- Import: `package:nexa_ui/components/feedback.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/popup/my_popup_route.dart`
+- Signature: `enum MySlideFrom`
+
+Owned public members:
+- `bottom`
+- `center`
+- `left`
+- `right`
+- `top`
+
+### `MySlidePopupRoute`
+
+- Kind: class
+- Import: `package:nexa_ui/components/feedback.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/popup/my_popup_route.dart`
+- Signature: `class MySlidePopupRoute<T> extends PopupRoute<T>`
+
+The route of the Dialog box that pops up by sliding from a certain direction
+of the screen, such as sliding out the page from the top, bottom, left, or right
+
+Owned public members:
+- `Color get barrierColor`
+- `Duration get reverseTransitionDuration`
+- `Duration get transitionDuration`
+- `MySlidePopupRoute ({required this.builder, this.barrierLabel, this.modalBarrierColor = Colors.black54, this.isDismissible = true, this.modalBarrierFull = false, this.slideTransitionFrom = MySlideFrom.bottom, this.modalWidth, this.modalHeight, this.modalTop = 0, this.modalLeft = 0, this.open, this.opened, this.close, this.barrierClick, this.focusMove = false})`
+- `TickerFuture didPush ()`
+- `Widget buildPage (BuildContext context, Animation<double> animation, Animation<double> secondaryAnimation)`
+- `Widget buildTransitions (BuildContext context, Animation<double> animation, Animation<double> secondaryAnimation, Widget child)`
+- `bool didPop (T? result)`
+- `bool get barrierDismissible`
+- `final Color? modalBarrierColor;`
+- `final MySlideFrom slideTransitionFrom;`
+- `final String? barrierLabel;`
+- `final VoidCallback? barrierClick;`
+- `final VoidCallback? close;`
+- `final VoidCallback? open;`
+- `final VoidCallback? opened;`
+- `final WidgetBuilder builder;`
+- `final bool focusMove;`
+- `final bool isDismissible;`
+- `final bool modalBarrierFull;`
+- `final double? modalHeight;`
+- `final double? modalLeft;`
+- `final double? modalTop;`
+- `final double? modalWidth;`
+- `void dispose ()`
+- `void startFocusListener (BuildContext context)`
+- `void stopFocusListener (BuildContext context)`
+
+### `PopupClick`
+
+- Kind: typedef
+- Import: `package:nexa_ui/components/feedback.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/popup/td_popup_panel.dart`
+- Signature: `typedef PopupClick = VoidCallback;`
+
+### `RectClipper`
+
+- Kind: class
+- Import: `package:nexa_ui/components/feedback.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/popup/my_popup_route.dart`
+- Signature: `class RectClipper extends CustomClipper<Rect>`
+
+Owned public members:
+- `Rect getClip (Size size)`
+- `RectClipper (this.animValue, this.slideTransitionFrom)`
+- `bool shouldReclip (covariant CustomClipper<Rect> oldClipper)`
+- `final MySlideFrom slideTransitionFrom;`
+- `final double animValue;`
+
+### `TDPopupBasePanel`
+
+- Kind: class
+- Import: `package:nexa_ui/components/feedback.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/popup/td_popup_panel.dart`
+- Signature: `abstract class TDPopupBasePanel extends StatefulWidget`
+
+Owned public members:
+- `State<TDPopupBasePanel> createState ()`
+- `const TDPopupBasePanel ({required this.child, super.key, this.title, this.titleColor, this.backgroundColor, this.radius, this.draggable = false, this.maxHeightRatio = 0.9, this.minHeightRatio = 0.3})`
+- `final Color? backgroundColor;`
+- `final Color? titleColor;`
+- `final String? title;`
+- `final Widget child;`
+- `final bool draggable;`
+- `final double maxHeightRatio;`
+- `final double minHeightRatio;`
+- `final double? radius;`
+
+### `TDPopupBottomConfirmPanel`
+
+- Kind: class
+- Import: `package:nexa_ui/components/feedback.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/popup/td_popup_panel.dart`
+- Signature: `class TDPopupBottomConfirmPanel extends TDPopupBasePanel`
+
+Owned public members:
+- `State<TDPopupBasePanel> createState ()`
+- `const TDPopupBottomConfirmPanel ({required super.child, super.key, super.title, super.titleColor, this.leftText, this.leftTextColor, this.leftClick, this.rightText, this.rightTextColor, this.rightClick, this.titleFontSize, this.leftTextFontSize, this.rightTextFontSize, super.backgroundColor, super.radius, super.draggable, super.maxHeightRatio, super.minHeightRatio})`
+- `final Color? leftTextColor;`
+- `final Color? rightTextColor;`
+- `final PopupClick? leftClick;`
+- `final PopupClick? rightClick;`
+- `final String? leftText;`
+- `final String? rightText;`
+- `final double? leftTextFontSize;`
+- `final double? rightTextFontSize;`
+- `final double? titleFontSize;`
+
+### `TDPopupBottomDisplayPanel`
+
+- Kind: class
+- Import: `package:nexa_ui/components/feedback.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/popup/td_popup_panel.dart`
+- Signature: `class TDPopupBottomDisplayPanel extends TDPopupBasePanel`
+
+Bottom floating panel with closed in the upper right corner
+
+Owned public members:
+- `State<TDPopupBasePanel> createState ()`
+- `const TDPopupBottomDisplayPanel ({required super.child, super.key, super.title, super.titleColor, this.titleFontSize, this.titleLeft = false, this.hideClose = false, this.closeColor, this.closeSize, this.closeClick, super.backgroundColor, super.radius, super.draggable, super.maxHeightRatio, super.minHeightRatio})`
+- `final Color? closeColor;`
+- `final PopupClick? closeClick;`
+- `final bool hideClose;`
+- `final bool titleLeft;`
+- `final double? closeSize;`
+- `final double? titleFontSize;`
+
+### `TDPopupCenterPanel`
+
+- Kind: class
+- Import: `package:nexa_ui/components/feedback.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/popup/td_popup_panel.dart`
+- Signature: `class TDPopupCenterPanel extends StatelessWidget`
+
+Owned public members:
+- `Widget build (BuildContext context)`
+- `const TDPopupCenterPanel ({required this.child, super.key, this.closeUnderBottom = false, this.closeColor, this.closeClick, this.backgroundColor, this.radius, this.closeSize})`
+- `final Color? backgroundColor;`
+- `final Color? closeColor;`
+- `final PopupClick? closeClick;`
+- `final Widget child;`
+- `final bool closeUnderBottom;`
+- `final double? closeSize;`
+- `final double? radius;`
+
+### `slideTransitionFromToAlignment`
+
+- Kind: function
+- Import: `package:nexa_ui/components/feedback.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/popup/my_popup_route.dart`
+- Signature: `Alignment slideTransitionFromToAlignment(MySlideFrom from)`
+
+## Progress
+
+### Purpose
+
+This family contains 9 public APIs defined by the `packages/nexa_ui/lib/src/widgets/components/progress/my_progress.dart` source family. No source-level purpose prose is available.
+
+### Setup and platform
+
+No conditional platform restriction is declared for this family under `packages/*/lib/`.
+
+### Minimal supported import
+
+Preferred imports:
+- `package:nexa_ui/components/feedback.dart`
+
+```dart
+import 'package:nexa_ui/components/feedback.dart';
+```
+
+### State, callbacks, and async
+
+- No public controller type is declared in this family.
+- Callback-bearing types: `MyProgress`, `ProgressIndicator`.
+- No public `Future` or `Stream` signature was detected.
+
+### Common mistakes
+
+- Do not import the defining `lib/src/` file.
+- Do not infer parameters or defaults beyond the signatures below.
+
+### Related public symbols
+
+`MyIconLabel`, `MyLabelWidget`, `MyProgress`, `MyProgressCircular`, `MyProgressLabelPosition`, `MyProgressStatus`, `MyProgressType`, `MyTextLabel`, `ProgressIndicator`
+
+### `MyIconLabel`
+
+- Kind: class
+- Import: `package:nexa_ui/components/feedback.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/progress/my_progress.dart`
+- Signature: `class MyIconLabel extends Icon with MyLabelWidget`
+
+Owned public members:
+- `const MyIconLabel (IconData super.icon, {super.key, super.size, super.color})`
+
+### `MyLabelWidget`
+
+- Kind: mixin
+- Import: `package:nexa_ui/components/feedback.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/progress/my_progress.dart`
+- Signature: `mixin MyLabelWidget on Widget`
+
+### `MyProgress`
+
+- Kind: class
+- Import: `package:nexa_ui/components/feedback.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/progress/my_progress.dart`
+- Signature: `class MyProgress extends StatelessWidget`
+
+Owned public members:
+- `MyProgress ({required this.type, super.key, double? value, this.label, this.progressStatus = MyProgressStatus.primary, this.progressLabelPosition = MyProgressLabelPosition.inside, double? strokeWidth, this.color, this.backgroundColor, this.linearBorderRadius, double? circleRadius, this.showLabel = true, this.customProgressLabel, this.labelWidgetWidth, this.labelWidgetAlignment, this.onTap, this.onLongPress, int animationDuration = 300})`
+- `Widget build (BuildContext context)`
+- `final Alignment? labelWidgetAlignment;`
+- `final BorderRadiusGeometry? linearBorderRadius;`
+- `final Color? backgroundColor;`
+- `final Color? color;`
+- `final MyLabelWidget? label;`
+- `final MyProgressLabelPosition progressLabelPosition;`
+- `final MyProgressStatus progressStatus;`
+- `final MyProgressType type;`
+- `final VoidCallback? onLongPress;`
+- `final VoidCallback? onTap;`
+- `final Widget? customProgressLabel;`
+- `final bool showLabel;`
+- `final double? circleRadius;`
+- `final double? labelWidgetWidth;`
+- `final double? strokeWidth;`
+- `final double? value;`
+- `final int? animationDuration;`
+
+### `MyProgressCircular`
+
+- Kind: class
+- Import: `package:nexa_ui/components/feedback.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/progress/my_progress_circular.dart`
+- Signature: `class MyProgressCircular extends StatelessWidget`
+
+Owned public members:
+- `Widget build (BuildContext context)`
+- `const MyProgressCircular ({required this._value, required this.strokeWidth, required this.backgroundColor, required this.valueColor, required this.circleRadius, super.key})`
+- `double get value`
+- `final Animation<Color> valueColor;`
+- `final Color backgroundColor;`
+- `final double circleRadius;`
+- `final double strokeWidth;`
+
+### `MyProgressLabelPosition`
+
+- Kind: enum
+- Import: `package:nexa_ui/components/feedback.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/progress/my_progress.dart`
+- Signature: `enum MyProgressLabelPosition`
+
+Owned public members:
+- `inside`
+- `left`
+- `right`
+
+### `MyProgressStatus`
+
+- Kind: enum
+- Import: `package:nexa_ui/components/feedback.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/progress/my_progress.dart`
+- Signature: `enum MyProgressStatus`
+
+Owned public members:
+- `danger`
+- `primary`
+- `success`
+- `warning`
+
+### `MyProgressType`
+
+- Kind: enum
+- Import: `package:nexa_ui/components/feedback.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/progress/my_progress.dart`
+- Signature: `enum MyProgressType`
+
+Owned public members:
+- `circular`
+- `linear`
+- `micro`
+
+### `MyTextLabel`
+
+- Kind: class
+- Import: `package:nexa_ui/components/feedback.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/progress/my_progress.dart`
+- Signature: `class MyTextLabel extends MyText with MyLabelWidget`
+
+Owned public members:
+- `const MyTextLabel (super.text, {super.key, super.style})`
+
+### `ProgressIndicator`
+
+- Kind: class
+- Import: `package:nexa_ui/components/feedback.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/progress/my_progress.dart`
+- Signature: `class ProgressIndicator extends StatefulWidget`
+
+Owned public members:
+- `State<ProgressIndicator> createState ()`
+- `const ProgressIndicator ({required this.strokeWidth, required this.linearBorderRadius, required this.circleRadius, required this.backgroundColor, required this.type, super.key, this.value, this.label, this.progressLabelPosition = MyProgressLabelPosition.inside, this.color, this.progressStatus = MyProgressStatus.primary, this.showLabel = true, this.customProgressLabel, this.labelWidgetWidth, this.labelWidgetAlignment, this.onTap, this.onLongPress, this.animationDuration = 300, this.context})`
+- `final Alignment? labelWidgetAlignment;`
+- `final BorderRadiusGeometry linearBorderRadius;`
+- `final BuildContext? context;`
+- `final Color backgroundColor;`
+- `final Color? color;`
+- `final MyLabelWidget? label;`
+- `final MyProgressLabelPosition progressLabelPosition;`
+- `final MyProgressStatus progressStatus;`
+- `final MyProgressType type;`
+- `final VoidCallback? onLongPress;`
+- `final VoidCallback? onTap;`
+- `final Widget? customProgressLabel;`
+- `final bool showLabel;`
+- `final double circleRadius;`
+- `final double strokeWidth;`
+- `final double? labelWidgetWidth;`
+- `final double? value;`
+- `final int animationDuration;`
+
+## Refresh
+
+### Purpose
+
+A widget that provides a cross-fade transition between two child widgets.
+
+### Setup and platform
+
+No conditional platform restriction is declared for this family under `packages/*/lib/`.
+
+### Minimal supported import
+
+Preferred imports:
+- `package:nexa_ui/components.dart`
+
+```dart
+import 'package:nexa_ui/components.dart';
+```
+
+### State, callbacks, and async
+
+- No public controller type is declared in this family.
+- Callback-bearing types: `MyRefreshTrigger`, `MyRefreshTriggerState`.
+- Async-bearing types: `FutureVoidCallback`, `MyRefreshTriggerState`.
+
+### Common mistakes
+
+- Do not import the defining `lib/src/` file.
+- Do not infer parameters or defaults beyond the signatures below.
+
+### Related public symbols
+
+`CrossFadedTransition`, `DefaultRefreshIndicator`, `FutureVoidCallback`, `MyRefreshTrigger`, `MyRefreshTriggerState`, `RefreshIndicatorBuilder`, `RefreshTriggerPhysics`, `RefreshTriggerStage`, `TriggerStage`
+
+### `CrossFadedTransition`
+
+- Kind: class
+- Import: `package:nexa_ui/components.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/refresh/my_refresh_trigger.dart`
+- Signature: `class CrossFadedTransition extends StatefulWidget`
+
+A widget that provides a cross-fade transition between two child widgets.
+
+This widget is a [StatefulWidget] that manages the animation state and
+allows for smooth transitions between two widgets. It is useful for
+scenarios where you want to visually transition between two different
+UI elements with a fade effect.
+
+Owned public members:
+- `State<CrossFadedTransition> createState ()`
+- `const CrossFadedTransition ({super.key, required this.child, this.duration = const Duration(milliseconds: 300), this.alignment = Alignment.center, this.lerp = lerpOpacity})`
+- `final AlignmentGeometry alignment;`
+- `final Duration duration;`
+- `final Widget Function(Widget a, Widget b, double t, {AlignmentGeometry alignment}) lerp;`
+- `final Widget child;`
+- `static Widget lerpOpacity (Widget a, Widget b, double t, {AlignmentGeometry alignment = Alignment.center})`
+- `static Widget lerpStep (Widget a, Widget b, double t, {AlignmentGeometry alignment = Alignment.center})`
+
+### `DefaultRefreshIndicator`
+
+- Kind: class
+- Import: `package:nexa_ui/components.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/refresh/my_refresh_trigger.dart`
+- Signature: `class DefaultRefreshIndicator extends StatefulWidget`
+
+Default refresh indicator widget with platform-appropriate styling.
+
+Displays a circular progress indicator that responds to pull gestures
+and animates during the refresh lifecycle stages.
+
+Owned public members:
+- `State<DefaultRefreshIndicator> createState ()`
+- `const DefaultRefreshIndicator ({super.key, required this.stage})`
+- `final RefreshTriggerStage stage;`
+
+### `FutureVoidCallback`
+
+- Kind: typedef
+- Import: `package:nexa_ui/components.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/refresh/my_refresh_trigger.dart`
+- Signature: `typedef FutureVoidCallback = Future<void> Function();`
+
+Callback for async refresh operations.
+
+Returns a Future that completes when the refresh operation finishes.
+
+### `MyRefreshTrigger`
+
+- Kind: class
+- Import: `package:nexa_ui/components.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/refresh/my_refresh_trigger.dart`
+- Signature: `class MyRefreshTrigger extends StatefulWidget`
+
+A widget that provides pull-to-refresh functionality.
+
+The [MyRefreshTrigger] wraps a scrollable widget and provides pull-to-refresh
+functionality. When the user pulls the content beyond the [minExtent],
+the [onRefresh] callback is triggered.
+
+Pull-to-refresh gesture handler with customizable visual indicators.
+
+Wraps scrollable content to provide pull-to-refresh functionality similar to
+native mobile applications. Supports both vertical and horizontal refresh
+gestures with fully customizable visual indicators and animation behavior.
+
+Key Features:
+- **Pull Gesture Detection**: Recognizes pull gestures beyond scroll boundaries
+- **Visual Feedback**: Customizable refresh indicators with progress animation
+- **Flexible Direction**: Supports vertical and horizontal refresh directions
+- **Reverse Mode**: Can trigger from opposite direction (e.g., bottom-up)
+- **Theme Integration**: Full theme support with customizable appearance
+- **Async Support**: Handles async refresh operations with loading states
+- **Physics Integration**: Works with any ScrollPhysics implementation
+
+Operation Flow:
+1. User pulls scrollable content beyond normal bounds
+2. Visual indicator appears and updates based on pull distance
+3. When minimum threshold reached, indicator shows "ready to refresh" state
+4. On release, onRefresh callback is triggered
+5. Loading indicator shows during async refresh operation
+6. Completion animation plays when refresh finishes
+7. Content returns to normal scroll position
+
+The component integrates seamlessly with ListView, GridView, CustomScrollView,
+and other scrollable widgets without requiring changes to existing scroll behavior.
+
+Example:
+```dart
+RefreshTrigger(
+  minExtent: 80.0,
+  maxExtent: 150.0,
+  onRefresh: () async {
+    await Future.delayed(Duration(seconds: 2));
+    // Refresh data here
+  },
+  child: ListView.builder(
+    itemCount: items.length,
+    itemBuilder: (context, index) => ListTile(
+      title: Text(items[index]),
+    ),
+  ),
+)
+```
+
+Owned public members:
+- `State<MyRefreshTrigger> createState ()`
+- `const MyRefreshTrigger ({super.key, this.minExtent, this.maxExtent, this.onRefresh, this.direction = Axis.vertical, this.reverse = false, this.indicatorBuilder, this.curve, this.completeDuration, this.physics, this.dragDevices, required this.child})`
+- `final Axis direction;`
+- `final Curve? curve;`
+- `final Duration? completeDuration;`
+- `final FutureVoidCallback? onRefresh;`
+- `final RefreshIndicatorBuilder? indicatorBuilder;`
+- `final ScrollPhysics? physics;`
+- `final Set<PointerDeviceKind>? dragDevices;`
+- `final Widget child;`
+- `final bool reverse;`
+- `final double? maxExtent;`
+- `final double? minExtent;`
+- `static Widget defaultIndicatorBuilder (BuildContext context, RefreshTriggerStage stage)`
+
+### `MyRefreshTriggerState`
+
+- Kind: class
+- Import: `package:nexa_ui/components.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/refresh/my_refresh_trigger.dart`
+- Signature: `class MyRefreshTriggerState extends State<MyRefreshTrigger> with SingleTickerProviderStateMixin`
+
+State for the refresh trigger widget.
+
+Manages the refresh lifecycle, gesture detection, and animation coordination
+for pull-to-refresh functionality.
+
+Owned public members:
+- `Future<void> refresh ([FutureVoidCallback? refreshCallback])`
+- `Widget build (BuildContext context)`
+- `void didChangeDependencies ()`
+- `void didUpdateWidget (MyRefreshTrigger oldWidget)`
+- `void dispose ()`
+
+### `RefreshIndicatorBuilder`
+
+- Kind: typedef
+- Import: `package:nexa_ui/components.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/refresh/my_refresh_trigger.dart`
+- Signature: `typedef RefreshIndicatorBuilder = Widget Function(BuildContext context, RefreshTriggerStage stage);`
+
+Builder function for custom refresh indicators.
+
+Parameters:
+- [context]: The build context
+- [stage]: Current refresh trigger stage with progress information
+
+Returns a widget that visualizes the refresh state.
+
+### `RefreshTriggerPhysics`
+
+- Kind: class
+- Import: `package:nexa_ui/components.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/refresh/my_refresh_trigger.dart`
+- Signature: `class RefreshTriggerPhysics extends BouncingScrollPhysics`
+
+Custom scroll physics for refresh trigger behavior.
+
+Enables over-scroll to allow pulling beyond content bounds for refresh.
+Applied automatically by [MyRefreshTrigger] to its child scrollable.
+
+Owned public members:
+- `RefreshTriggerPhysics applyTo (ScrollPhysics? ancestor)`
+- `bool shouldAcceptUserOffset (ScrollMetrics position)`
+- `const RefreshTriggerPhysics ({super.parent})`
+
+### `RefreshTriggerStage`
+
+- Kind: class
+- Import: `package:nexa_ui/components.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/refresh/my_refresh_trigger.dart`
+- Signature: `class RefreshTriggerStage`
+
+Immutable snapshot of refresh trigger state.
+
+Provides information about the current refresh stage and pull extent
+to indicator builders for rendering appropriate UI.
+
+Owned public members:
+- `const RefreshTriggerStage (this.stage, this.extent, this.direction, this.reverse)`
+- `double get extentValue`
+- `final Animation<double> extent;`
+- `final Axis direction;`
+- `final TriggerStage stage;`
+- `final bool reverse;`
+
+### `TriggerStage`
+
+- Kind: enum
+- Import: `package:nexa_ui/components.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/refresh/my_refresh_trigger.dart`
+- Signature: `enum TriggerStage`
+
+Lifecycle stages of a refresh trigger.
+
+Represents the different states a refresh indicator can be in:
+- [idle]: No refresh in progress, waiting for user interaction
+- [pulling]: User is pulling but hasn't reached min extent
+- [refreshing]: Refresh callback is executing
+- [completed]: Refresh completed, showing completion state
+
+Owned public members:
+- `completed`
+- `idle`
+- `pulling`
+- `refreshing`
+
+## Result
+
+### Purpose
+
+This family contains 2 public APIs defined by the `packages/nexa_ui/lib/src/widgets/components/result/my_result.dart` source family. No source-level purpose prose is available.
+
+### Setup and platform
+
+No conditional platform restriction is declared for this family under `packages/*/lib/`.
+
+### Minimal supported import
+
+Preferred imports:
+- `package:nexa_ui/components/feedback.dart`
+
+```dart
+import 'package:nexa_ui/components/feedback.dart';
+```
+
+### State, callbacks, and async
+
+- No public controller type is declared in this family.
+- No callback-bearing public type was detected.
+- No public `Future` or `Stream` signature was detected.
+
+### Common mistakes
+
+- Do not import the defining `lib/src/` file.
+- Do not infer parameters or defaults beyond the signatures below.
+
+### Related public symbols
+
+`MyResult`, `MyResultTheme`
+
+### `MyResult`
+
+- Kind: class
+- Import: `package:nexa_ui/components/feedback.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/result/my_result.dart`
+- Signature: `class MyResult extends StatelessWidget`
+
+Owned public members:
+- `Widget build (BuildContext context)`
+- `const MyResult ({super.key, this.theme = MyResultTheme.primary, this.icon, this.iconSize, this.iconColor, this.title = '', this.subtitle, this.titleStyle, this.subtitleStyle})`
+- `final Color? iconColor;`
+- `final MyResultTheme theme;`
+- `final String title;`
+- `final String? subtitle;`
+- `final TextStyle? titleStyle, subtitleStyle;`
+- `final Widget? icon;`
+- `final double? iconSize;`
+
+### `MyResultTheme`
+
+- Kind: enum
+- Import: `package:nexa_ui/components/feedback.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/result/my_result.dart`
+- Signature: `enum MyResultTheme`
+
+Owned public members:
+- `error`
+- `primary`
+- `success`
+- `warning`
+
+## Skeleton
+
+### Purpose
+
+This family contains 9 public APIs defined by the `packages/nexa_ui/lib/src/widgets/components/skeleton/my_skeleton.dart` source family. No source-level purpose prose is available.
+
+### Setup and platform
+
+No conditional platform restriction is declared for this family under `packages/*/lib/`.
+
+### Minimal supported import
+
+Preferred imports:
+- `package:nexa_ui/components/feedback.dart`
+
+```dart
+import 'package:nexa_ui/components/feedback.dart';
+```
+
+### State, callbacks, and async
+
+- No public controller type is declared in this family.
+- No callback-bearing public type was detected.
+- No public `Future` or `Stream` signature was detected.
+
+### Common mistakes
+
+- Do not import the defining `lib/src/` file.
+- Do not infer parameters or defaults beyond the signatures below.
+
+### Related public symbols
+
+`MySkeleton`, `MySkeletonAnimation`, `MySkeletonDirection`, `MySkeletonItem`, `MySkeletonItemStyle`, `MySkeletonRowCol`, `MySkeletonRowColStyle`, `MySkeletonStyle`, `MySkeletonTheme`
+
+### `MySkeleton`
+
+- Kind: class
+- Import: `package:nexa_ui/components/feedback.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/skeleton/my_skeleton.dart`
+- Signature: `class MySkeleton extends StatefulWidget`
+
+Owned public members:
+- `State<MySkeleton> createState ()`
+- `const MySkeleton.fromRowCol ({required this.rowCol, super.key, this.animation = MySkeletonAnimation.gradient, this.style = const MySkeletonStyle()})`
+- `factory MySkeleton ({Key? key, MySkeletonAnimation animation = MySkeletonAnimation.gradient, MySkeletonTheme theme = MySkeletonTheme.text, MySkeletonStyle style = const MySkeletonStyle()})`
+- `factory MySkeleton.card ({Key? key, double mediaHeight = 140, double rowSpacing = 12, MySkeletonAnimation animation = MySkeletonAnimation.gradient, MySkeletonStyle style = const MySkeletonStyle()})`
+- `factory MySkeleton.lines ({Key? key, int count = 3, double rowSpacing = 8, MySkeletonAnimation animation = MySkeletonAnimation.gradient, MySkeletonStyle style = const MySkeletonStyle()})`
+- `final MySkeletonAnimation animation;`
+- `final MySkeletonRowCol rowCol;`
+- `final MySkeletonStyle style;`
+
+### `MySkeletonAnimation`
+
+- Kind: enum
+- Import: `package:nexa_ui/components/feedback.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/skeleton/my_skeleton.dart`
+- Signature: `enum MySkeletonAnimation`
+
+Owned public members:
+- `gradient`
+- `none`
+
+### `MySkeletonDirection`
+
+- Kind: enum
+- Import: `package:nexa_ui/components/feedback.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/skeleton/my_skeleton.dart`
+- Signature: `enum MySkeletonDirection`
+
+Owned public members:
+- `btt`
+- `ltr`
+- `rtl`
+- `ttb`
+
+### `MySkeletonItem`
+
+- Kind: class
+- Import: `package:nexa_ui/components/feedback.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/skeleton/my_skeleton_rowcol.dart`
+- Signature: `class MySkeletonItem`
+
+Owned public members:
+- `const MySkeletonItem ({this.width, this.height = 16, this.flex = 1, this.margin = EdgeInsets.zero, this.style = const MySkeletonItemStyle()})`
+- `const MySkeletonItem.circle ({this.width = 48, this.height = 48, this.flex, this.margin = EdgeInsets.zero, this.style = const MySkeletonItemStyle.circle()})`
+- `const MySkeletonItem.rect ({this.width, this.height = 16, this.flex = 1, this.margin = EdgeInsets.zero, this.style = const MySkeletonItemStyle.rect()})`
+- `const MySkeletonItem.spacer ({this.width, this.height, this.flex, this.margin = EdgeInsets.zero})`
+- `const MySkeletonItem.text ({this.width, this.height = 16, this.flex = 1, this.margin = EdgeInsets.zero, this.style = const MySkeletonItemStyle.text()})`
+- `double get visualHeight`
+- `final EdgeInsets margin;`
+- `final MySkeletonItemStyle style;`
+- `final double? height;`
+- `final double? width;`
+- `final int? flex;`
+
+### `MySkeletonItemStyle`
+
+- Kind: class
+- Import: `package:nexa_ui/components/feedback.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/skeleton/my_skeleton_rowcol.dart`
+- Signature: `class MySkeletonItemStyle`
+
+Owned public members:
+- `const MySkeletonItemStyle ({this.background = _defaultBackground, this.borderRadius = _textBorderRadius})`
+- `const MySkeletonItemStyle.circle ({this.background = _defaultBackground})`
+- `const MySkeletonItemStyle.rect ({this.background = _defaultBackground})`
+- `const MySkeletonItemStyle.spacer ()`
+- `const MySkeletonItemStyle.text ({this.background = _defaultBackground})`
+- `final Color Function(BuildContext) background;`
+- `final double Function(BuildContext) borderRadius;`
+
+### `MySkeletonRowCol`
+
+- Kind: class
+- Import: `package:nexa_ui/components/feedback.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/skeleton/my_skeleton_rowcol.dart`
+- Signature: `class MySkeletonRowCol`
+
+Owned public members:
+- `MySkeletonRowCol ({required this.objects, this.style = const MySkeletonRowColStyle()})`
+- `double visualHeight (BuildContext context)`
+- `final List<List<MySkeletonItem>> objects;`
+- `final MySkeletonRowColStyle style;`
+
+### `MySkeletonRowColStyle`
+
+- Kind: class
+- Import: `package:nexa_ui/components/feedback.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/skeleton/my_skeleton_rowcol.dart`
+- Signature: `class MySkeletonRowColStyle`
+
+Owned public members:
+- `const MySkeletonRowColStyle ({this.rowSpacing = _defaultRowSpacing})`
+- `final double Function(BuildContext) rowSpacing;`
+
+### `MySkeletonStyle`
+
+- Kind: class
+- Import: `package:nexa_ui/components/feedback.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/skeleton/my_skeleton_rowcol.dart`
+- Signature: `@immutable class MySkeletonStyle`
+
+Owned public members:
+- `List<Color> resolveColors (BuildContext context)`
+- `MySkeletonStyle copyWith ({Duration? duration, Curve? curve, MySkeletonDirection? direction, bool? enabled, List<Color>? lightColors, List<Color>? darkColors, List<double>? stops})`
+- `bool operator == (Object other)`
+- `const MySkeletonStyle ({this.duration = const Duration(milliseconds: 1500), this.curve = Curves.linear, this.direction = MySkeletonDirection.ltr, this.enabled = true, this.lightColors = _defaultLightColors, this.darkColors = _defaultDarkColors, this.stops = _defaultStops})`
+- `final Curve curve;`
+- `final Duration duration;`
+- `final List<Color> darkColors;`
+- `final List<Color> lightColors;`
+- `final List<double> stops;`
+- `final MySkeletonDirection direction;`
+- `final bool enabled;`
+- `int get hashCode`
+
+### `MySkeletonTheme`
+
+- Kind: enum
+- Import: `package:nexa_ui/components/feedback.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/skeleton/my_skeleton.dart`
+- Signature: `enum MySkeletonTheme`
+
+Owned public members:
+- `avatar`
+- `image`
+- `paragraph`
+- `text`
+
+## Swipe Cell
+
+### Purpose
+
+Package-owned controller for a swipe cell.
+
+### Setup and platform
+
+No conditional platform restriction is declared for this family under `packages/*/lib/`.
+
+### Minimal supported import
+
+Preferred imports:
+- `package:nexa_ui/components/actions.dart`
+
+```dart
+import 'package:nexa_ui/components/actions.dart';
+```
+
+### State, callbacks, and async
+
+- Controller types: `MySwipeCellController`.
+- Callback-bearing types: `TDSwipeCell`, `TDSwipeCellAction`, `TDSwipeCellPanel`.
+- Async-bearing types: `MySwipeCellController`, `TDSwipeCellPanel`.
+
+### Common mistakes
+
+- Do not import the defining `lib/src/` file.
+- Do not infer parameters or defaults beyond the signatures below.
+
+### Related public symbols
+
+`MySwipeCellController`, `SwipeMotion`, `TDSwipeCell`, `TDSwipeCellAction`, `TDSwipeCellPanel`, `TDSwipeDirection`
+
+### `MySwipeCellController`
+
+- Kind: class
+- Import: `package:nexa_ui/components/actions.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/swipe_cell/td_swipe_cell.dart`
+- Signature: `class MySwipeCellController`
+
+Package-owned controller for a swipe cell.
+
+Owned public members:
+- `Future<void> close ({Duration duration = const Duration(milliseconds: 200)})`
+- `Future<void> openEnd ({Duration duration = const Duration(milliseconds: 200)})`
+- `Future<void> openStart ({Duration duration = const Duration(milliseconds: 200)})`
+- `bool get isAttached`
+
+### `SwipeMotion`
+
+- Kind: enum
+- Import: `package:nexa_ui/components/actions.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/swipe_cell/td_swipe_cell_panel.dart`
+- Signature: `enum SwipeMotion`
+
+Owned public members:
+- `behind`
+- `drawer`
+- `scroll`
+- `stretch`
+
+### `TDSwipeCell`
+
+- Kind: class
+- Import: `package:nexa_ui/components/actions.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/swipe_cell/td_swipe_cell.dart`
+- Signature: `class TDSwipeCell extends StatefulWidget`
+
+Owned public members:
+- `Duration get getDuration`
+- `State<TDSwipeCell> createState ()`
+- `const TDSwipeCell ({required this.cell, super.key, this.slidableKey, this.disabled = false, this.opened = const [false, false], this.right, this.left, this.onChange, this.controller, this.groupTag, this.closeWhenOpened = true, this.closeWhenTapped = true, this.dragStartBehavior = DragStartBehavior.start, this.direction = Axis.horizontal, this.duration = const Duration(milliseconds: 200)})`
+- `final Axis? direction;`
+- `final DragStartBehavior? dragStartBehavior;`
+- `final Duration? duration;`
+- `final Key? slidableKey;`
+- `final List<bool>? opened;`
+- `final MySwipeCellController? controller;`
+- `final Object? groupTag;`
+- `final TDSwipeCellPanel? left;`
+- `final TDSwipeCellPanel? right;`
+- `final Widget cell;`
+- `final bool? closeWhenOpened;`
+- `final bool? closeWhenTapped;`
+- `final bool? disabled;`
+- `final void Function(TDSwipeDirection direction, bool open)? onChange;`
+- `static MySwipeCellController? of (BuildContext context)`
+- `static void close (Object? tag, {MySwipeCellController? current})`
+
+### `TDSwipeCellAction`
+
+- Kind: class
+- Import: `package:nexa_ui/components/actions.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/swipe_cell/td_swipe_cell_action.dart`
+- Signature: `class TDSwipeCellAction extends StatelessWidget`
+
+Owned public members:
+- `Widget build (BuildContext context)`
+- `const TDSwipeCellAction ({super.key, this.flex = 1, this.backgroundColor, this.autoClose = true, this.onPressed, this.icon, this.iconColor, this.iconSize = 18, this.spacing = 2, this.label, this.labelStyle, this.direction = Axis.horizontal, this.confirmIndex, this.builder})`
+- `final Axis? direction;`
+- `final Color? backgroundColor;`
+- `final Color? iconColor;`
+- `final IconData? icon;`
+- `final List<int>? confirmIndex;`
+- `final String? label;`
+- `final TextStyle? labelStyle;`
+- `final WidgetBuilder? builder;`
+- `final bool? autoClose;`
+- `final double? iconSize;`
+- `final double? spacing;`
+- `final int? flex;`
+- `final void Function(BuildContext context)? onPressed;`
+
+### `TDSwipeCellPanel`
+
+- Kind: class
+- Import: `package:nexa_ui/components/actions.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/swipe_cell/td_swipe_cell_panel.dart`
+- Signature: `class TDSwipeCellPanel`
+
+Owned public members:
+- `TDSwipeCellPanel ({required this.children, this.extentRatio = 0.3, this.openThreshold, this.closeThreshold, this.motionType, this.dragDismissible = false, this.dismissThreshold = 0.75, this.dismissalDuration = const Duration(milliseconds: 300), this.resizeDuration = const Duration(milliseconds: 300), this.closeOnCancel = false, this.confirmDismiss, this.onDismissed, this.confirms})`
+- `Widget build (BuildContext context)`
+- `Widget getMotionWidget ()`
+- `final Duration? dismissalDuration;`
+- `final Duration? resizeDuration;`
+- `final Future<bool> Function(BuildContext context)? confirmDismiss;`
+- `final List<TDSwipeCellAction> children;`
+- `final List<TDSwipeCellAction>? confirms;`
+- `final SwipeMotion? motionType;`
+- `final bool? closeOnCancel;`
+- `final bool? dragDismissible;`
+- `final double? closeThreshold;`
+- `final double? dismissThreshold;`
+- `final double? extentRatio;`
+- `final double? openThreshold;`
+- `final void Function(BuildContext context)? onDismissed;`
+
+### `TDSwipeDirection`
+
+- Kind: enum
+- Import: `package:nexa_ui/components/actions.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/swipe_cell/td_swipe_cell.dart`
+- Signature: `enum TDSwipeDirection`
+
+Owned public members:
+- `left`
+- `right`
+
+## Toast
+
+### Purpose
+
+App-root-scoped owner for toast configuration and overlay entries.
+
+### Setup and platform
+
+No conditional platform restriction is declared for this family under `packages/*/lib/`.
+
+### Minimal supported import
+
+Preferred imports:
+- `package:nexa_ui/components/feedback.dart`
+
+```dart
+import 'package:nexa_ui/components/feedback.dart';
+```
+
+### State, callbacks, and async
+
+- Controller types: `MyToastController`, `ToastController`.
+- Callback-bearing types: `MyToast`, `MyToastController`, `ToastController`.
+- No public `Future` or `Stream` signature was detected.
+
+### Common mistakes
+
+- Do not import the defining `lib/src/` file.
+- Do not infer parameters or defaults beyond the signatures below.
+
+### Related public symbols
+
+`MyToast`, `MyToastController`, `SlidingToastSetting`, `ToastController`, `ToastPosition`, `ToastStyle`
+
+### `MyToast`
+
+- Kind: class
+- Import: `package:nexa_ui/components/feedback.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/toast/my_toast.dart`
+- Signature: `class MyToast`
+
+Owned public members:
+- `static ToastController show ({required Widget title, BuildContext? context, OverlayState? overlayState, Widget? leading, Widget? trailing, SlidingToastSetting? toastSetting, ToastStyle? toastStyle, void Function()? onDisposed, void Function()? onTapped})`
+- `static const SlidingToastSetting defaultSetting;`
+- `static const ToastStyle defaultStyle;`
+- `static void closeAll (BuildContext context)`
+- `static void error ({BuildContext? context, String? title, String? subtitle, Duration? duration, Widget? action, Alignment? toastAlignment})`
+- `static void info ({BuildContext? context, String? title, String? subtitle, Duration? duration, Widget? action, Alignment? toastAlignment})`
+- `static void init ({required BuildContext context, SlidingToastSetting? setting, ToastStyle? style})`
+- `static void simple ({BuildContext? context, String? title, String? subtitle, Duration? duration, Widget? action, Alignment? toastAlignment})`
+- `static void success ({BuildContext? context, String? title, String? subtitle, Duration? duration, Widget? action, Alignment? toastAlignment})`
+- `static void warning ({BuildContext? context, String? title, String? subtitle, Duration? duration, Widget? action, Alignment? toastAlignment})`
+
+### `MyToastController`
+
+- Kind: class
+- Import: `package:nexa_ui/components/feedback.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/toast/my_toast.dart`
+- Signature: `class MyToastController`
+
+App-root-scoped owner for toast configuration and overlay entries.
+
+Owned public members:
+- `MyToastController ({this._setting = MyToast.defaultSetting, this._style = MyToast.defaultStyle})`
+- `SlidingToastSetting get setting`
+- `ToastController show ({required BuildContext context, required Widget title, OverlayState? overlayState, Widget? leading, Widget? trailing, SlidingToastSetting? toastSetting, ToastStyle? toastStyle, VoidCallback? onDisposed, VoidCallback? onTapped})`
+- `ToastStyle get style`
+- `void closeAll ()`
+- `void configure ({SlidingToastSetting? setting, ToastStyle? style})`
+- `void dispose ()`
+
+### `SlidingToastSetting`
+
+- Kind: class
+- Import: `package:nexa_ui/components/feedback.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/toast/models/sliding_toast_setting.dart`
+- Signature: `class SlidingToastSetting`
+
+The setting for the sliding animation
+
+Owned public members:
+- `SlidingToastSetting copyWith ({double? maxWidth, double? maxHeight, Curve? curve, Duration? animationDuration, Duration? displayDuration, bool? showReverseAnimation, double? progressBarHeight, bool? showProgressBar, bool? disableMultiTapping, bool? pauseOnHover, bool? dismissible, bool? expandOnHover, ToastPosition? toastStartPosition, Alignment? toastAlignment, EdgeInsets? padding})`
+- `const SlidingToastSetting ({this.maxWidth, this.maxHeight, this.curve = Curves.easeOutCubic, this.animationDuration = const Duration(milliseconds: 500), this.displayDuration = const Duration(seconds: 3), this.showReverseAnimation = true, this.showProgressBar = true, this.progressBarHeight = 3, this.disableMultiTapping = false, this.pauseOnHover = false, this.dismissible = true, this.expandOnHover = false, this.toastStartPosition = ToastPosition.bottom, this.toastAlignment = Alignment.bottomCenter, this.padding = const EdgeInsets.all(10)})`
+- `final Alignment toastAlignment;`
+- `final Curve curve;`
+- `final Duration animationDuration;`
+- `final Duration displayDuration;`
+- `final EdgeInsets padding;`
+- `final ToastPosition toastStartPosition;`
+- `final bool disableMultiTapping;`
+- `final bool dismissible;`
+- `final bool expandOnHover;`
+- `final bool pauseOnHover;`
+- `final bool showProgressBar;`
+- `final bool showReverseAnimation;`
+- `final double progressBarHeight;`
+- `final double? maxHeight;`
+- `final double? maxWidth;`
+
+### `ToastController`
+
+- Kind: class
+- Import: `package:nexa_ui/components/feedback.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/toast/models/toast_controller.dart`
+- Signature: `@immutable class ToastController`
+
+Owned public members:
+- `String toString ()`
+- `const ToastController ({required this.id, required this.close})`
+- `factory ToastController.empty ()`
+- `final String id;`
+- `final VoidCallback close;`
+
+### `ToastPosition`
+
+- Kind: enum
+- Import: `package:nexa_ui/components/feedback.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/toast/enums/toast_position.dart`
+- Signature: `enum ToastPosition`
+
+The toast will start sliding from this direction
+
+Owned public members:
+- `DismissDirection dismissDirection ()`
+- `Tween<Offset> tween ()`
+- `bottom`
+- `left`
+- `right`
+- `top`
+
+### `ToastStyle`
+
+- Kind: class
+- Import: `package:nexa_ui/components/feedback.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/toast/models/toast_style.dart`
+- Signature: `@immutable class ToastStyle`
+
+A style for the toast container.
+
+Owned public members:
+- `ToastStyle copyWith ({EdgeInsets? padding, double? titleLeadingGap, double? titleTrailingGap, Color? backgroundColor, Gradient? gradient, DecorationImage? image, double? glassBlur, double? backgroundColorOpacity, List<BoxShadow>? boxShadow, BorderRadius? borderRadius, Border? border, Color? progressBarColor, bool? expandedTitle, CrossAxisAlignment? widgetCrossAxisAlignment})`
+- `const ToastStyle ({this.padding, this.titleLeadingGap = 5, this.titleTrailingGap = 5, this.backgroundColor, this.gradient, this.image, this.glassBlur, this.backgroundColorOpacity, this.boxShadow = const [BoxShadow(color: Color(0x10000000), blurRadius: 5, spreadRadius: 3, offset: Offset(2, 2))], this.borderRadius = const BorderRadius.all(Radius.circular(8)), this.border, this.progressBarColor, this.expandedTitle = true, this.widgetCrossAxisAlignment = CrossAxisAlignment.center})`
+- `final Border? border;`
+- `final BorderRadius borderRadius;`
+- `final Color? backgroundColor;`
+- `final Color? progressBarColor;`
+- `final CrossAxisAlignment widgetCrossAxisAlignment;`
+- `final DecorationImage? image;`
+- `final EdgeInsets? padding;`
+- `final Gradient? gradient;`
+- `final List<BoxShadow>? boxShadow;`
+- `final bool expandedTitle;`
+- `final double titleLeadingGap;`
+- `final double titleTrailingGap;`
+- `final double? backgroundColorOpacity;`
+- `final double? glassBlur;`
+

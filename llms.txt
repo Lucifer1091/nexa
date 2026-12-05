@@ -1,8 +1,8 @@
 # common_tools
 
-> Private Flutter package catalogue generated exclusively from `lib/**/*.dart`.
+> Catalogue of the nexa Flutter packages, generated exclusively from `packages/*/lib/**/*.dart`.
 
-Never import `package:common_tools/src/...`. Use the narrowest public facade.
+Never import `package:nexa_*/src/...`. Use the narrowest public facade.
 
 ## Guides
 

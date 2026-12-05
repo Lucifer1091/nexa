@@ -3,3 +3,139 @@
 
 Use only the public imports shown below. Search exact APIs with `scripts/query_catalog.dart`.
 
+## Bottom Sheets
+
+### Purpose
+
+Enum representing types of bottom sheet dialogs.
+
+### Setup and platform
+
+No conditional platform restriction is declared for this family under `packages/*/lib/`.
+
+### Minimal supported import
+
+Preferred imports:
+- `package:nexa_ui/components/feedback.dart`
+
+```dart
+import 'package:nexa_ui/components/feedback.dart';
+```
+
+### State, callbacks, and async
+
+- No public controller type is declared in this family.
+- No callback-bearing public type was detected.
+- Async-bearing types: `MyBottomSheet`.
+
+### Common mistakes
+
+- Do not import the defining `lib/src/` file.
+- Do not infer parameters or defaults beyond the signatures below.
+
+### Related public symbols
+
+`BottomSheetDialog`, `BottomSheetRoute`, `MyBottomSheet`
+
+### `BottomSheetDialog`
+
+- Kind: enum
+- Import: `package:nexa_ui/components/feedback.dart`
+- Source: `packages/nexa_ui/lib/src/overlays/bottom_sheets.dart`
+- Signature: `enum BottomSheetDialog`
+
+Enum representing types of bottom sheet dialogs.
+
+Owned public members:
+- `bottomSheet`
+- `dialog`
+
+### `BottomSheetRoute`
+
+- Kind: class
+- Import: `package:nexa_ui/components/feedback.dart`
+- Source: `packages/nexa_ui/lib/src/overlays/bottom_sheets.dart`
+- Signature: `class BottomSheetRoute<T> extends ModalBottomSheetRoute<T>`
+
+Owned public members:
+- `BottomSheetRoute ({required super.builder, required super.isScrollControlled, super.capturedThemes, super.barrierLabel, super.barrierOnTapHint, super.shape, super.clipBehavior, super.constraints, super.isDismissible = true, super.enableDrag = true, super.settings})`
+- `Widget buildModalBarrier ()`
+
+### `MyBottomSheet`
+
+- Kind: class
+- Import: `package:nexa_ui/components/feedback.dart`
+- Source: `packages/nexa_ui/lib/src/overlays/bottom_sheets.dart`
+- Signature: `class MyBottomSheet`
+
+Owned public members:
+- `static ClipRRect buildBottomSheetContent (BuildContext context, {required Widget bottomSheet, Widget? header, String? title, bool showDivider = true, bool showTopBar = true})`
+- `static Future<T?> floating <T> ({required BuildContext context, required WidgetBuilder builder, String? barrierLabel, ShapeBorder? shape, Clip? clipBehavior, BoxConstraints? constraints, bool isScrollControlled = false, bool useRootNavigator = false, bool isDismissible = true, bool enableDrag = true, bool useSafeArea = false, RouteSettings? routeSettings})`
+- `static Future<T?> show <T> (BuildContext context, {required Widget bottomSheet, String? title, Widget? header, Color? color, Duration? duration, bool isScrollControlled = false, double? maxHeight, double? maxWidth, bool showDivider = true, bool isDismissible = true, bool showTopBar = true})`
+- `static Future<dynamic> showBottomSheetOrDialog ({required BuildContext context, required Widget child, BottomSheetDialog bottomSheetDialog = BottomSheetDialog.dialog, bool floating = false})`
+
+## My Overlay Scope
+
+### Purpose
+
+Provides overlay controllers owned by one application root.
+
+### Setup and platform
+
+No conditional platform restriction is declared for this family under `packages/*/lib/`.
+
+### Minimal supported import
+
+Preferred imports:
+- `package:nexa_ui/components/feedback.dart`
+
+```dart
+import 'package:nexa_ui/components/feedback.dart';
+```
+
+### State, callbacks, and async
+
+- No public controller type is declared in this family.
+- No callback-bearing public type was detected.
+- No public `Future` or `Stream` signature was detected.
+
+### Common mistakes
+
+- Do not import the defining `lib/src/` file.
+- Do not infer parameters or defaults beyond the signatures below.
+
+### Related public symbols
+
+`MyOverlayScope`, `MyOverlayScopeHost`
+
+### `MyOverlayScope`
+
+- Kind: class
+- Import: `package:nexa_ui/components/feedback.dart`
+- Source: `packages/nexa_ui/lib/src/overlays/my_overlay_scope.dart`
+- Signature: `class MyOverlayScope extends InheritedWidget`
+
+Provides overlay controllers owned by one application root.
+
+Owned public members:
+- `bool updateShouldNotify (MyOverlayScope oldWidget)`
+- `const MyOverlayScope ({required this.toast, required this.loading, required super.child, super.key})`
+- `final MyLoadingController loading;`
+- `final MyToastController toast;`
+- `static MyOverlayScope of (BuildContext context)`
+- `static MyOverlayScope? maybeOf (BuildContext context)`
+
+### `MyOverlayScopeHost`
+
+- Kind: class
+- Import: `package:nexa_ui/components/feedback.dart`
+- Source: `packages/nexa_ui/lib/src/overlays/my_overlay_scope.dart`
+- Signature: `class MyOverlayScopeHost extends StatefulWidget`
+
+Owns and disposes one isolated pair of app overlay controllers.
+
+Owned public members:
+- `State<MyOverlayScopeHost> createState ()`
+- `const MyOverlayScopeHost ({required this.child, super.key})`
+- `final Widget child;`
+

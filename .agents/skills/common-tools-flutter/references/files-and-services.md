@@ -8,25 +8,28 @@ Use only the public imports shown below. Search exact APIs with `scripts/query_c
 - [Biometric](#biometric)
 - [File Service](#file-service)
 - [Image Converter](#image-converter)
+- [Ip Address](#ip-address)
+- [Jwt Decoder](#jwt-decoder)
 - [Platform Services](#platform-services)
+- [X File Adapter](#x-file-adapter)
 
 ## Biometric
 
 ### Purpose
 
-This family contains 1 public APIs defined by the `lib/src/services/biometric.dart` source family. No source-level purpose prose is available.
+This family contains 1 public APIs defined by the `packages/nexa_services/lib/src/services/biometric.dart` source family. No source-level purpose prose is available.
 
 ### Setup and platform
 
-No conditional platform restriction is declared for this family under `lib/`.
+No conditional platform restriction is declared for this family under `packages/*/lib/`.
 
 ### Minimal supported import
 
 Preferred imports:
-- `package:common_tools/services.dart`
+- `package:nexa_services/nexa_services.dart`
 
 ```dart
-import 'package:common_tools/services.dart';
+import 'package:nexa_services/nexa_services.dart';
 ```
 
 ### State, callbacks, and async
@@ -47,8 +50,8 @@ import 'package:common_tools/services.dart';
 ### `Biometric`
 
 - Kind: class
-- Import: `package:common_tools/services.dart`
-- Source: `lib/src/services/biometric.dart`
+- Import: `package:nexa_services/nexa_services.dart`
+- Source: `packages/nexa_services/lib/src/services/biometric.dart`
 - Signature: `class Biometric`
 
 Owned public members:
@@ -59,19 +62,19 @@ Owned public members:
 
 ### Purpose
 
-This family contains 1 public APIs defined by the `lib/src/services/file_service.dart` source family. No source-level purpose prose is available.
+This family contains 1 public APIs defined by the `packages/nexa_services/lib/src/services/file_service.dart` source family. No source-level purpose prose is available.
 
 ### Setup and platform
 
-No conditional platform restriction is declared for this family under `lib/`.
+No conditional platform restriction is declared for this family under `packages/*/lib/`.
 
 ### Minimal supported import
 
 Preferred imports:
-- `package:common_tools/services.dart`
+- `package:nexa_services/nexa_services.dart`
 
 ```dart
-import 'package:common_tools/services.dart';
+import 'package:nexa_services/nexa_services.dart';
 ```
 
 ### State, callbacks, and async
@@ -92,8 +95,8 @@ import 'package:common_tools/services.dart';
 ### `FileService`
 
 - Kind: class
-- Import: `package:common_tools/services.dart`
-- Source: `lib/src/services/file_service.dart`
+- Import: `package:nexa_services/nexa_services.dart`
+- Source: `packages/nexa_services/lib/src/services/file_service.dart`
 - Signature: `class FileService`
 
 Owned public members:
@@ -109,19 +112,19 @@ Owned public members:
 
 ### Purpose
 
-This family contains 1 public APIs defined by the `lib/src/services/image_converter.dart` source family. No source-level purpose prose is available.
+This family contains 1 public APIs defined by the `packages/nexa_services/lib/src/services/image_converter.dart` source family. No source-level purpose prose is available.
 
 ### Setup and platform
 
-No conditional platform restriction is declared for this family under `lib/`.
+No conditional platform restriction is declared for this family under `packages/*/lib/`.
 
 ### Minimal supported import
 
 Preferred imports:
-- `package:common_tools/services.dart`
+- `package:nexa_services/nexa_services.dart`
 
 ```dart
-import 'package:common_tools/services.dart';
+import 'package:nexa_services/nexa_services.dart';
 ```
 
 ### State, callbacks, and async
@@ -142,8 +145,8 @@ import 'package:common_tools/services.dart';
 ### `ImageConverter`
 
 - Kind: class
-- Import: `package:common_tools/services.dart`
-- Source: `lib/src/services/image_converter.dart`
+- Import: `package:nexa_services/nexa_services.dart`
+- Source: `packages/nexa_services/lib/src/services/image_converter.dart`
 - Signature: `class ImageConverter`
 
 Owned public members:
@@ -153,6 +156,167 @@ Owned public members:
 - `static Uint8List fromBase64String (String base64String)`
 - `static bool get isCupertino`
 
+## Ip Address
+
+### Purpose
+
+Exception thrown when an IP address cannot be resolved as a string.
+
+### Setup and platform
+
+No conditional platform restriction is declared for this family under `packages/*/lib/`.
+
+### Minimal supported import
+
+Preferred imports:
+- `package:nexa_network/nexa_network.dart`
+
+```dart
+import 'package:nexa_network/nexa_network.dart';
+```
+
+### State, callbacks, and async
+
+- No public controller type is declared in this family.
+- No callback-bearing public type was detected.
+- Async-bearing types: `IPAddressService`, `getIPAddress`.
+
+### Common mistakes
+
+- Do not import the defining `lib/src/` file.
+- Do not infer parameters or defaults beyond the signatures below.
+
+### Related public symbols
+
+`IPAddressException`, `IPAddressFormat`, `IPAddressService`, `IPAddressVersion`, `getIPAddress`, `handleJSONResponse`
+
+### `IPAddressException`
+
+- Kind: class
+- Import: `package:nexa_network/nexa_network.dart`
+- Source: `packages/nexa_network/lib/src/services/ip_address.dart`
+- Signature: `class IPAddressException implements Exception`
+
+Exception thrown when an IP address cannot be resolved as a string.
+
+Owned public members:
+- `String toString ()`
+- `const IPAddressException (this.message, {this.cause})`
+- `final Object? cause;`
+- `final String message;`
+
+### `IPAddressFormat`
+
+- Kind: enum
+- Import: `package:nexa_network/nexa_network.dart`
+- Source: `packages/nexa_network/lib/src/services/ip_address.dart`
+- Signature: `enum IPAddressFormat`
+
+Enum representing the format in which the IP address should be returned.
+
+Owned public members:
+- `json`
+- `string`
+
+### `IPAddressService`
+
+- Kind: class
+- Import: `package:nexa_network/nexa_network.dart`
+- Source: `packages/nexa_network/lib/src/services/ip_address.dart`
+- Signature: `class IPAddressService`
+
+Retrieves the public IP address using the package network layer.
+
+Owned public members:
+- `Future<Object> getIPAddress ({IPAddressFormat ipAddressFormat = IPAddressFormat.string, String defaultErrorMessage = 'Not able to find the IP Address.', IPAddressVersion ipAddressVersion = IPAddressVersion.v64})`
+- `IPAddressService ({NetworkClient? networkClient})`
+
+### `IPAddressVersion`
+
+- Kind: enum
+- Import: `package:nexa_network/nexa_network.dart`
+- Source: `packages/nexa_network/lib/src/services/ip_address.dart`
+- Signature: `enum IPAddressVersion`
+
+IP protocol endpoint to use when resolving the public address.
+
+Owned public members:
+- `v4`
+- `v6`
+- `v64`
+
+### `getIPAddress`
+
+- Kind: function
+- Import: `package:nexa_network/nexa_network.dart`
+- Source: `packages/nexa_network/lib/src/services/ip_address.dart`
+- Signature: `Future<Object> getIPAddress({IPAddressFormat ipAddressFormat = IPAddressFormat.string, String defaultErrorMessage = 'Not able to find the IP Address.', IPAddressVersion ipAddressVersion = IPAddressVersion.v64, NetworkClient? networkClient})`
+
+Retrieves the public IP address using the package network layer.
+
+This top-level helper preserves the previous API while allowing callers to
+inject a custom [networkClient] for shared configuration or tests.
+
+### `handleJSONResponse`
+
+- Kind: function
+- Import: `package:nexa_network/nexa_network.dart`
+- Source: `packages/nexa_network/lib/src/services/ip_address.dart`
+- Signature: `Map<String, Object> handleJSONResponse({bool status = false, String value = ''})`
+
+Handles the JSON response for IP address retrieval.
+
+Returns a map with `status` and `ip_address` keys.
+
+## Jwt Decoder
+
+### Purpose
+
+This family contains 1 public APIs defined by the `packages/nexa_network/lib/src/services/jwt_decoder.dart` source family. No source-level purpose prose is available.
+
+### Setup and platform
+
+No conditional platform restriction is declared for this family under `packages/*/lib/`.
+
+### Minimal supported import
+
+Preferred imports:
+- `package:nexa_network/nexa_network.dart`
+
+```dart
+import 'package:nexa_network/nexa_network.dart';
+```
+
+### State, callbacks, and async
+
+- No public controller type is declared in this family.
+- No callback-bearing public type was detected.
+- No public `Future` or `Stream` signature was detected.
+
+### Common mistakes
+
+- Do not import the defining `lib/src/` file.
+- Do not infer parameters or defaults beyond the signatures below.
+
+### Related public symbols
+
+`JwtDecoder`
+
+### `JwtDecoder`
+
+- Kind: class
+- Import: `package:nexa_network/nexa_network.dart`
+- Source: `packages/nexa_network/lib/src/services/jwt_decoder.dart`
+- Signature: `class JwtDecoder`
+
+Owned public members:
+- `static DateTime getExpirationDate (String token)`
+- `static Duration getRemainingTime (String token)`
+- `static Duration getTokenTime (String token)`
+- `static Map<String, dynamic>? decode (String token)`
+- `static Map<String, dynamic>? tryDecode (String token)`
+- `static bool isExpired (String token)`
+
 ## Platform Services
 
 ### Purpose
@@ -161,15 +325,15 @@ The plugin-backed [MyPlatformDelegate]: opens links with `url_launcher` and pick
 
 ### Setup and platform
 
-No conditional platform restriction is declared for this family under `lib/`.
+No conditional platform restriction is declared for this family under `packages/*/lib/`.
 
 ### Minimal supported import
 
 Preferred imports:
-- `package:common_tools/services.dart`
+- `package:nexa_services/nexa_services.dart`
 
 ```dart
-import 'package:common_tools/services.dart';
+import 'package:nexa_services/nexa_services.dart';
 ```
 
 ### State, callbacks, and async
@@ -190,8 +354,8 @@ import 'package:common_tools/services.dart';
 ### `PlatformServices`
 
 - Kind: class
-- Import: `package:common_tools/services.dart`
-- Source: `lib/src/services/platform_services.dart`
+- Import: `package:nexa_services/nexa_services.dart`
+- Source: `packages/nexa_services/lib/src/services/platform_services.dart`
 - Signature: `final class PlatformServices implements MyPlatformDelegate`
 
 The plugin-backed [MyPlatformDelegate]: opens links with `url_launcher`
@@ -209,4 +373,63 @@ Owned public members:
 - `Future<MyPickedFile?> pickVideo ()`
 - `Future<bool> openUrl (Uri url)`
 - `const PlatformServices ()`
+
+## X File Adapter
+
+### Purpose
+
+Converts [MyPickedFile]s back into `cross_file` [XFile]s.
+
+### Setup and platform
+
+No conditional platform restriction is declared for this family under `packages/*/lib/`.
+
+### Minimal supported import
+
+Preferred imports:
+- `package:nexa_services/nexa_services.dart`
+
+```dart
+import 'package:nexa_services/nexa_services.dart';
+```
+
+### State, callbacks, and async
+
+- No public controller type is declared in this family.
+- No callback-bearing public type was detected.
+- Async-bearing types: `MyPickedFileToXFile`.
+
+### Common mistakes
+
+- Do not import the defining `lib/src/` file.
+- Do not infer parameters or defaults beyond the signatures below.
+
+### Related public symbols
+
+`MyPickedFileToXFile`, `XFileToMyPickedFile`
+
+### `MyPickedFileToXFile`
+
+- Kind: extension
+- Import: `package:nexa_services/nexa_services.dart`
+- Source: `packages/nexa_services/lib/src/services/x_file_adapter.dart`
+- Signature: `extension MyPickedFileToXFile on MyPickedFile`
+
+Converts [MyPickedFile]s back into `cross_file` [XFile]s.
+
+Owned public members:
+- `Future<XFile> toXFile ()`
+
+### `XFileToMyPickedFile`
+
+- Kind: extension
+- Import: `package:nexa_services/nexa_services.dart`
+- Source: `packages/nexa_services/lib/src/services/x_file_adapter.dart`
+- Signature: `extension XFileToMyPickedFile on XFile`
+
+Converts `cross_file` [XFile]s, as returned by image_picker and
+file_picker, into [MyPickedFile]s.
+
+Owned public members:
+- `MyPickedFile toMyPickedFile ()`
 

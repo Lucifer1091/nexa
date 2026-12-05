@@ -3,3 +3,977 @@
 
 Use only the public imports shown below. Search exact APIs with `scripts/query_catalog.dart`.
 
+## Contents
+
+- [Image](#image)
+- [Image Viewer](#image-viewer)
+- [Swiper](#swiper)
+
+## Image
+
+### Purpose
+
+A widget to display all image types for all platforms.
+
+### Setup and platform
+
+No conditional platform restriction is declared for this family under `packages/*/lib/`.
+
+### Minimal supported import
+
+Preferred imports:
+- `package:nexa_ui/components/media.dart`
+
+```dart
+import 'package:nexa_ui/components/media.dart';
+```
+
+### State, callbacks, and async
+
+- No public controller type is declared in this family.
+- No callback-bearing public type was detected.
+- Async-bearing types: `MyImageProvider`.
+
+### Common mistakes
+
+- Do not import the defining `lib/src/` file.
+- Do not infer parameters or defaults beyond the signatures below.
+
+### Related public symbols
+
+`$String`, `$Uint8List`, `MyImage`, `MyImageProvider`, `MyImageType`
+
+### `$String`
+
+- Kind: extension
+- Import: `package:nexa_ui/components/media.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/image/my_image_provider.dart`
+- Signature: `extension $String on String`
+
+Owned public members:
+- `Uint8List get base64Bytes`
+
+### `$Uint8List`
+
+- Kind: extension
+- Import: `package:nexa_ui/components/media.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/image/my_image_provider.dart`
+- Signature: `extension $Uint8List on Uint8List`
+
+Owned public members:
+- `String get base64Image`
+
+### `MyImage`
+
+- Kind: class
+- Import: `package:nexa_ui/components/media.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/image/my_image.dart`
+- Signature: `class MyImage extends StatelessWidget`
+
+Owned public members:
+- `Widget build (BuildContext context)`
+- `const MyImage ({this.source, super.key, this.fit, this.width, this.height, this.type = MyImageType.squircle, this.loader, this.error, this.frameBuilder, this.semanticLabel, this.excludeFromSemantics = false, this.color, this.opacity, this.colorBlendMode, this.colorFilter, this.alignment = Alignment.center, this.repeat = ImageRepeat.noRepeat, this.centerSlice, this.matchTextDirection = false, this.gaplessPlayback = false, this.isAntiAlias = false, this.filterQuality = FilterQuality.low, this.cacheHeight, this.cacheWidth, this.scale = 1, this.textDirection, this.size, this.allowDrawingOutsideViewBox = false, this.cache = true, this.assetPrefix = 'assets', this.headers, this.fadeDuration = const Duration(milliseconds: 400), this.enableZoom = false, this.minZoom = 1, this.maxZoom = 4, this.enableScaleAnimation = false, this.normalScale = 1.0, this.hoverScale = 1.05, this.borderRadius})`
+- `final Alignment alignment;`
+- `final Animation<double>? opacity;`
+- `final BlendMode? colorBlendMode;`
+- `final BorderRadiusGeometry? borderRadius;`
+- `final BoxFit? fit;`
+- `final Color? color;`
+- `final Duration fadeDuration;`
+- `final FilterQuality filterQuality;`
+- `final ImageFrameBuilder? frameBuilder;`
+- `final ImageRepeat repeat;`
+- `final Map<String, String>? headers;`
+- `final MyImageType type;`
+- `final Object? source;`
+- `final Rect? centerSlice;`
+- `final String assetPrefix;`
+- `final String? semanticLabel;`
+- `final TextDirection? textDirection;`
+- `final Widget? error;`
+- `final Widget? loader;`
+- `final bool allowDrawingOutsideViewBox;`
+- `final bool cache;`
+- `final bool enableScaleAnimation;`
+- `final bool enableZoom;`
+- `final bool excludeFromSemantics;`
+- `final bool gaplessPlayback;`
+- `final bool isAntiAlias;`
+- `final bool matchTextDirection;`
+- `final double hoverScale;`
+- `final double maxZoom;`
+- `final double minZoom;`
+- `final double normalScale;`
+- `final double scale;`
+- `final double? height;`
+- `final double? size;`
+- `final double? width;`
+- `final int? cacheHeight;`
+- `final int? cacheWidth;`
+- `final ui.ColorFilter? colorFilter;`
+
+### `MyImageProvider`
+
+- Kind: class
+- Import: `package:nexa_ui/components/media.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/image/my_image_provider.dart`
+- Signature: `class MyImageProvider extends StatelessWidget`
+
+A widget to display all image types for all platforms.
+
+It does supports `JPEG`, `PNG`, `GIF`, `Animated GIF`, `WebP`, `Animated WebP`, `BMP`, and `WBMP` from [Image](https://api.flutter.dev/flutter/widgets/Image-class.html)
+
+For `SVG`, it uses [flutter_svg](https://pub.dev/packages/flutter_svg)
+
+It also supports caching image with [cached_network_image](https://pub.dev/packages/cached_network_image)
+
+It can handle all providers without specifying network, assets or file, just use `imageUri`
+
+It can work with Icons font & memory image as well
+
+Example:
+
+`Assets provider`: `MyImageProvider('assets/image.png')`
+
+`File provider`: `MyImageProvider('/user/app/image.png')`
+
+`Network provider`: `MyImageProvider('https://flutter.github.io/assets-for-api-docs/assets/widgets/owl.jpg')`
+
+`Icon provider`: `MyImageProvider(Icons.add)`
+
+`Memory provider`: `MyImageProvider('base64://base64string')`
+
+Owned public members:
+- `IconData? get icon`
+- `String get imageUri`
+- `Widget build (BuildContext context)`
+- `const MyImageProvider (this.source, {super.key, this.scale = 1.0, this.frameBuilder, this.semanticLabel, this.excludeFromSemantics = false, this.width, this.height, this.color, this.colorBlendMode, this.fit = BoxFit.none, this.alignment = Alignment.center, this.repeat = ImageRepeat.noRepeat, this.centerSlice, this.matchTextDirection = false, this.gaplessPlayback = false, this.isAntiAlias = false, this.filterQuality = FilterQuality.low, this.cacheWidth, this.cacheHeight, this.allowDrawingOutsideViewBox = false, this.size, this.textDirection, this.loader, this.error, this.cache = true, this.assetPrefix = 'assets', this.colorFilter, this.headers, this.opacity, this.fadeDuration = const Duration(milliseconds: 400), this.enableZoom = false, this.minZoom = 1, this.maxZoom = 4, this.enableScaleAnimation = false, this.normalScale = 1.0, this.hoverScale = 1.05})`
+- `final Alignment alignment;`
+- `final Animation<double>? opacity;`
+- `final BlendMode? colorBlendMode;`
+- `final BoxFit fit;`
+- `final Color? color;`
+- `final Duration fadeDuration;`
+- `final FilterQuality filterQuality;`
+- `final ImageFrameBuilder? frameBuilder;`
+- `final ImageRepeat repeat;`
+- `final Map<String, String>? headers;`
+- `final Object? source;`
+- `final Rect? centerSlice;`
+- `final String assetPrefix;`
+- `final String? semanticLabel;`
+- `final TextDirection? textDirection;`
+- `final Widget? error;`
+- `final Widget? loader;`
+- `final bool allowDrawingOutsideViewBox;`
+- `final bool cache;`
+- `final bool enableScaleAnimation;`
+- `final bool enableZoom;`
+- `final bool excludeFromSemantics;`
+- `final bool gaplessPlayback;`
+- `final bool isAntiAlias;`
+- `final bool matchTextDirection;`
+- `final double hoverScale;`
+- `final double maxZoom;`
+- `final double minZoom;`
+- `final double normalScale;`
+- `final double scale;`
+- `final double? height;`
+- `final double? size;`
+- `final double? width;`
+- `final int? cacheHeight;`
+- `final int? cacheWidth;`
+- `final ui.ColorFilter? colorFilter;`
+- `static Future<void> precache (BuildContext context, String imageUri, {String assetPrefix = 'assets'})`
+
+### `MyImageType`
+
+- Kind: enum
+- Import: `package:nexa_ui/components/media.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/image/my_image.dart`
+- Signature: `enum MyImageType`
+
+Owned public members:
+- `circle`
+- `clip`
+- `fitHeight`
+- `fitWidth`
+- `square`
+- `squircle`
+- `stretch`
+
+## Image Viewer
+
+### Purpose
+
+This family contains 7 public APIs defined by the `packages/nexa_ui/lib/src/widgets/components/image_viewer/my_gallery_view_wrapper.dart` source family. No source-level purpose prose is available.
+
+### Setup and platform
+
+No conditional platform restriction is declared for this family under `packages/*/lib/`.
+
+### Minimal supported import
+
+Preferred imports:
+- `package:nexa_ui/components/media.dart`
+
+```dart
+import 'package:nexa_ui/components/media.dart';
+```
+
+### State, callbacks, and async
+
+- No public controller type is declared in this family.
+- Callback-bearing types: `MyImageGrid`.
+- No public `Future` or `Stream` signature was detected.
+
+### Common mistakes
+
+- Do not import the defining `lib/src/` file.
+- Do not infer parameters or defaults beyond the signatures below.
+
+### Related public symbols
+
+`GalleryImageViewWrapper`, `MyImageGrid`, `MyImageModel`, `MyImageViewer`, `MyThumbnailAlignment`, `MyThumbnailShape`, `MyThumbnailStyle`
+
+### `GalleryImageViewWrapper`
+
+- Kind: class
+- Import: `package:nexa_ui/components/media.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/image_viewer/my_gallery_view_wrapper.dart`
+- Signature: `class GalleryImageViewWrapper extends StatefulWidget`
+
+Owned public members:
+- `State<StatefulWidget> createState ()`
+- `const GalleryImageViewWrapper ({required this.galleryItems, required this.minScale, required this.maxScale, required this.radius, required this.reverse, required this.showListInGalley, required this.showAppBar, required this.closeWhenSwipeUp, required this.closeWhenSwipeDown, this.titleGallery, this.backgroundColor, this.initialIndex, this.loadingWidget, this.errorWidget, super.key})`
+- `final BorderRadius? radius;`
+- `final Color? backgroundColor;`
+- `final List<MyImageModel> galleryItems;`
+- `final String? titleGallery;`
+- `final Widget? errorWidget;`
+- `final Widget? loadingWidget;`
+- `final bool closeWhenSwipeDown;`
+- `final bool closeWhenSwipeUp;`
+- `final bool reverse;`
+- `final bool showAppBar;`
+- `final bool showListInGalley;`
+- `final double maxScale;`
+- `final double minScale;`
+- `final int? initialIndex;`
+
+### `MyImageGrid`
+
+- Kind: class
+- Import: `package:nexa_ui/components/media.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/image_viewer/my_image_grid.dart`
+- Signature: `class MyImageGrid extends StatelessWidget`
+
+Owned public members:
+- `Widget build (BuildContext context)`
+- `const MyImageGrid ({required this.images, this.gridDelegate, super.key, this.numOfShowImages = 3, this.colorOfNumberWidget, this.textStyleOfNumberWidget, this.padding = EdgeInsets.zero, this.loader, this.error, this.radius, this.reverse = false, this.onTap})`
+- `final BorderRadius? radius;`
+- `final Color? colorOfNumberWidget;`
+- `final EdgeInsetsGeometry padding;`
+- `final List<Object?> images;`
+- `final SliverGridDelegate? gridDelegate;`
+- `final TextStyle? textStyleOfNumberWidget;`
+- `final Widget? error;`
+- `final Widget? loader;`
+- `final bool reverse;`
+- `final int numOfShowImages;`
+- `final void Function(List<Object?> images, int index)? onTap;`
+- `int get count`
+
+### `MyImageModel`
+
+- Kind: class
+- Import: `package:nexa_ui/components/media.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/image_viewer/my_image_model.dart`
+- Signature: `class MyImageModel`
+
+Owned public members:
+- `MyImageModel ({required this.heroTag, required this.source, required this.index})`
+- `final Object? source;`
+- `final String heroTag;`
+- `final int index;`
+
+### `MyImageViewer`
+
+- Kind: class
+- Import: `package:nexa_ui/components/media.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/image_viewer/my_image_viewer.dart`
+- Signature: `class MyImageViewer extends StatefulWidget`
+
+Owned public members:
+- `State<MyImageViewer> createState ()`
+- `const MyImageViewer ({required this.images, super.key, this.initialIndex = 0, this.aspectRatio = 16 / 9, this.fit, this.borderRadius, this.thumbnailFit, this.thumbnailWidth = 55, this.thumbnailHeight = 55, this.thumbnailAlignment = MyThumbnailAlignment.bottom, this.thumbnailBorderRadius, this.thumbnailBorderWidth = 2, this.thumbnailBorderColor, this.style = MyThumbnailStyle.nextToSlider, this.minZoom = .5, this.maxZoom = 10, this.reverse = false, this.showThumbnails = true, this.builder})`
+- `final BorderRadius? borderRadius, thumbnailBorderRadius;`
+- `final BoxFit? fit, thumbnailFit;`
+- `final Color? thumbnailBorderColor;`
+- `final List<Object?> images;`
+- `final MyThumbnailAlignment thumbnailAlignment;`
+- `final MyThumbnailStyle style;`
+- `final Widget Function(BuildContext context, Widget viewer, Widget thumbnails)? builder;`
+- `final bool reverse;`
+- `final bool showThumbnails;`
+- `final double aspectRatio;`
+- `final double maxZoom;`
+- `final double minZoom;`
+- `final double thumbnailBorderWidth;`
+- `final double thumbnailHeight;`
+- `final double thumbnailWidth;`
+- `final int initialIndex;`
+
+### `MyThumbnailAlignment`
+
+- Kind: enum
+- Import: `package:nexa_ui/components/media.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/image_viewer/my_image_viewer.dart`
+- Signature: `enum MyThumbnailAlignment`
+
+Owned public members:
+- `bottom`
+- `left`
+- `right`
+
+### `MyThumbnailShape`
+
+- Kind: enum
+- Import: `package:nexa_ui/components/media.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/image_viewer/my_image_viewer.dart`
+- Signature: `enum MyThumbnailShape`
+
+Owned public members:
+- `circle`
+- `custom`
+
+### `MyThumbnailStyle`
+
+- Kind: enum
+- Import: `package:nexa_ui/components/media.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/image_viewer/my_image_viewer.dart`
+- Signature: `enum MyThumbnailStyle`
+
+Owned public members:
+- `nextToSlider`
+- `overSlider`
+
+## Swiper
+
+### Purpose
+
+plugin to display swiper components
+
+### Setup and platform
+
+No conditional platform restriction is declared for this family under `packages/*/lib/`.
+
+### Minimal supported import
+
+Preferred imports:
+- `package:nexa_ui/components/navigation.dart`
+
+```dart
+import 'package:nexa_ui/components/navigation.dart';
+```
+
+### State, callbacks, and async
+
+- Controller types: `IndexController`, `MySwiperController`.
+- Callback-bearing types: `MySwiper`.
+- Async-bearing types: `IndexController`.
+
+### Common mistakes
+
+- Do not import the defining `lib/src/` file.
+- Do not infer parameters or defaults beyond the signatures below.
+
+### Related public symbols
+
+`BasePainter`, `ColorPainter`, `CustomLayoutOption`, `DotSwiperPaginationBuilder`, `DropPainter`, `FractionPaginationBuilder`, `IndexController`, `MyFractionPagination`, `MyPageTransformer`, `MySwiper`, `MySwiperArrowPagination`, `MySwiperControl`, `MySwiperController`, `MySwiperDotsPagination`, `MySwiperPagination`, `NonePainter`, `OpacityTransformBuilder`, `PageIndicator`, `PageIndicatorLayout`, `RectSwiperPaginationBuilder`, `RotateTransformBuilder`, `ScaleAndFadeTransformer`, `ScalePainter`, `ScaleTransformBuilder`, `SlidePainter`, `SwiperCustomPagination`, `SwiperDataBuilder`, `SwiperLayout`, `SwiperOnTap`, `SwiperPagination`, `SwiperPaginationBuilder`, `SwiperPlugin`, `SwiperPluginConfig`, `SwiperPluginView`, `TransformBuilder`, `TranslateTransformBuilder`, `WarmPainter`, `kDefaultAutoplayDelayMs`, `kDefaultAutoplayTransactionDuration`, `kMaxValue`, `kMiddleValue`
+
+### `BasePainter`
+
+- Kind: class
+- Import: `package:nexa_ui/components/navigation.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/flutter_page_indicator/flutter_page_indicator.dart`
+- Signature: `abstract class BasePainter extends CustomPainter`
+
+Owned public members:
+- `BasePainter (this.widget, this.page, this.index, this._paint)`
+- `bool shouldRepaint (BasePainter oldDelegate)`
+- `double lerp (double begin, double end, double progress)`
+- `final PageIndicator widget;`
+- `final double page;`
+- `final int index;`
+- `void draw (Canvas canvas, double space, double size, double radius)`
+- `void paint (Canvas canvas, Size size)`
+
+### `ColorPainter`
+
+- Kind: class
+- Import: `package:nexa_ui/components/navigation.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/flutter_page_indicator/flutter_page_indicator.dart`
+- Signature: `class ColorPainter extends BasePainter`
+
+Owned public members:
+- `ColorPainter (super.widget, super.page, super.index, super._paint)`
+- `void draw (Canvas canvas, double space, double size, double radius)`
+
+### `CustomLayoutOption`
+
+- Kind: class
+- Import: `package:nexa_ui/components/navigation.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/custom_layout.dart`
+- Signature: `class CustomLayoutOption`
+
+Owned public members:
+- `CustomLayoutOption ({required this.stateCount, required this.startIndex})`
+- `CustomLayoutOption addOpacity (List<double> values)`
+- `CustomLayoutOption addRotate (List<double> values)`
+- `CustomLayoutOption addScale (List<double> values, Alignment alignment)`
+- `CustomLayoutOption addTranslate (List<Offset> values)`
+- `final List<TransformBuilder<void>> builders;`
+- `final int startIndex;`
+- `final int stateCount;`
+
+### `DotSwiperPaginationBuilder`
+
+- Kind: class
+- Import: `package:nexa_ui/components/navigation.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/swiper_pagination.dart`
+- Signature: `class DotSwiperPaginationBuilder extends SwiperPlugin`
+
+Owned public members:
+- `Widget build (BuildContext context, SwiperPluginConfig config)`
+- `const DotSwiperPaginationBuilder ({this.activeColor, this.color, this.key, this.size = 10.0, this.activeSize = 10.0, this.space = 3.0})`
+- `final Color? activeColor;`
+- `final Color? color;`
+- `final Key? key;`
+- `final double activeSize;`
+- `final double size;`
+- `final double space;`
+
+### `DropPainter`
+
+- Kind: class
+- Import: `package:nexa_ui/components/navigation.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/flutter_page_indicator/flutter_page_indicator.dart`
+- Signature: `class DropPainter extends BasePainter`
+
+Owned public members:
+- `DropPainter (super.widget, super.page, super.index, super._paint)`
+- `void draw (Canvas canvas, double space, double size, double radius)`
+
+### `FractionPaginationBuilder`
+
+- Kind: class
+- Import: `package:nexa_ui/components/navigation.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/swiper_pagination.dart`
+- Signature: `class FractionPaginationBuilder extends SwiperPlugin`
+
+Owned public members:
+- `Widget build (BuildContext context, SwiperPluginConfig config)`
+- `const FractionPaginationBuilder ({this.color, this.fontSize = 20.0, this.key, this.activeColor, this.activeFontSize = 35.0})`
+- `final Color? activeColor;`
+- `final Color? color;`
+- `final Key? key;`
+- `final double activeFontSize;`
+- `final double fontSize;`
+
+### `IndexController`
+
+- Kind: class
+- Import: `package:nexa_ui/components/navigation.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/transformer_page_view/index_controller.dart`
+- Signature: `class IndexController extends ChangeNotifier`
+
+Owned public members:
+- `Future<void> move (int index, {bool animation = true})`
+- `Future<void> next ({bool animation = true})`
+- `Future<void> previous ({bool animation = true})`
+- `bool animation;`
+- `int event;`
+- `int index;`
+- `static const int MOVE;`
+- `static const int NEXT;`
+- `static const int PREVIOUS;`
+- `void complete ()`
+
+### `MyFractionPagination`
+
+- Kind: class
+- Import: `package:nexa_ui/components/navigation.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/swiper/my_swiper.dart`
+- Signature: `class MyFractionPagination extends SwiperPlugin`
+
+Owned public members:
+- `Widget build (BuildContext context, SwiperPluginConfig config)`
+- `const MyFractionPagination ({this.width, this.height, this.borderRadius, this.backgroundColor, this.color = Colors.white, this.textStyle = const TextStyle(fontSize: 12, color: Colors.white, fontFamily: MyTypography.kDefaultFontFamily), this.activeTextStyle = const TextStyle(fontSize: 12, color: Colors.white, fontFamily: MyTypography.kDefaultFontFamily), this.key, this.activeColor = Colors.white})`
+- `final Color? activeColor;`
+- `final Color? backgroundColor;`
+- `final Color? color;`
+- `final Key? key;`
+- `final TextStyle? activeTextStyle;`
+- `final TextStyle? textStyle;`
+- `final double? borderRadius;`
+- `final double? height;`
+- `final double? width;`
+
+### `MyPageTransformer`
+
+- Kind: class
+- Import: `package:nexa_ui/components/navigation.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/swiper/my_page_transform.dart`
+- Signature: `class MyPageTransformer extends PageTransformer`
+
+Owned public members:
+- `MyPageTransformer ({this.fade, this.scale, this.margin})`
+- `MyPageTransformer.margin ({this.margin = 6.0})`
+- `MyPageTransformer.scaleAndFade ({this.fade = 1, this.scale = 0.8})`
+- `Widget transform (Widget item, TransformInfo info)`
+- `final double? fade;`
+- `final double? margin;`
+- `final double? scale;`
+
+### `MySwiper`
+
+- Kind: class
+- Import: `package:nexa_ui/components/navigation.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/swiper.dart`
+- Signature: `class MySwiper extends StatefulWidget`
+
+Owned public members:
+- `State<StatefulWidget> createState ()`
+- `const MySwiper ({required this.itemBuilder, required this.itemCount, this.indicatorLayout = PageIndicatorLayout.NONE, this.transformer, this.autoplay = false, this.layout = SwiperLayout.DEFAULT, this.autoplayDelay = kDefaultAutoplayDelayMs, this.autoplayDisableOnInteraction = true, this.duration = kDefaultAutoplayTransactionDuration, this.onIndexChanged, this.index, this.onTap, this.control, this.loop = true, this.curve = Curves.ease, this.scrollDirection = Axis.horizontal, this.pagination, this.plugins, this.physics, super.key, this.controller, this.customLayoutOption, this.containerHeight, this.containerWidth, this.viewportFraction = 1.0, this.itemHeight = double.infinity, this.itemWidth = double.infinity, this.outer = false, this.scale, this.fade})`
+- `factory MySwiper.children ({required List<Widget> children, bool autoplay = false, PageTransformer? transformer, int autoplayDelay = kDefaultAutoplayDelayMs, bool autoplayDisableOnInteraction = true, int duration = kDefaultAutoplayTransactionDuration, ValueChanged<int>? onIndexChanged, int index = 0, SwiperOnTap? onTap, bool loop = true, Curve curve = Curves.ease, Axis scrollDirection = Axis.horizontal, SwiperPlugin? pagination, SwiperPlugin? control, List<SwiperPlugin>? plugins, MySwiperController? controller, Key? key, CustomLayoutOption? customLayoutOption, ScrollPhysics? physics, double? containerHeight, double? containerWidth, double viewportFraction = 1.0, double itemHeight = double.infinity, double itemWidth = double.infinity, bool outer = false, double scale = 1.0})`
+- `factory MySwiper.list ({required List<dynamic> list, required SwiperDataBuilder<dynamic> builder, PageTransformer? transformer, CustomLayoutOption? customLayoutOption, bool autoplay = false, int autoplayDelay = kDefaultAutoplayDelayMs, bool autoplayDisableOnInteraction = true, int duration = kDefaultAutoplayTransactionDuration, ValueChanged<int>? onIndexChanged, int index = 0, SwiperOnTap? onTap, bool loop = true, Curve curve = Curves.ease, Axis scrollDirection = Axis.horizontal, SwiperPlugin? pagination, SwiperPlugin? control, List<SwiperPlugin>? plugins, MySwiperController? controller, Key? key, ScrollPhysics? physics, double? containerHeight, double? containerWidth, double viewportFraction = 1.0, double itemHeight = double.infinity, double itemWidth = double.infinity, bool outer = false, double scale = 1.0})`
+- `final Axis scrollDirection;`
+- `final Curve curve;`
+- `final CustomLayoutOption? customLayoutOption;`
+- `final IndexedWidgetBuilder itemBuilder;`
+- `final List<SwiperPlugin>? plugins;`
+- `final MySwiperController? controller;`
+- `final PageIndicatorLayout indicatorLayout;`
+- `final PageTransformer? transformer;`
+- `final ScrollPhysics? physics;`
+- `final SwiperLayout? layout;`
+- `final SwiperOnTap? onTap;`
+- `final SwiperPlugin? control;`
+- `final SwiperPlugin? pagination;`
+- `final ValueChanged<int>? onIndexChanged;`
+- `final bool autoplay;`
+- `final bool autoplayDisableOnInteraction;`
+- `final bool loop;`
+- `final bool outer;`
+- `final double itemHeight;`
+- `final double itemWidth;`
+- `final double viewportFraction;`
+- `final double? containerHeight;`
+- `final double? containerWidth;`
+- `final double? fade;`
+- `final double? scale;`
+- `final int autoplayDelay;`
+- `final int duration;`
+- `final int itemCount;`
+- `final int? index;`
+
+### `MySwiperArrowPagination`
+
+- Kind: class
+- Import: `package:nexa_ui/components/navigation.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/swiper/my_swiper.dart`
+- Signature: `class MySwiperArrowPagination extends SwiperPlugin`
+
+Owned public members:
+- `Widget build (BuildContext context, SwiperPluginConfig config)`
+- `const MySwiperArrowPagination ({this.radius, this.backgroundColor, this.backArrow, this.forwardArrow, this.autoHideWhenAtBoundary = true})`
+- `final Color? backgroundColor;`
+- `final Widget? backArrow;`
+- `final Widget? forwardArrow;`
+- `final bool? autoHideWhenAtBoundary;`
+- `final double? radius;`
+
+### `MySwiperControl`
+
+- Kind: class
+- Import: `package:nexa_ui/components/navigation.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/swiper_control.dart`
+- Signature: `class MySwiperControl extends SwiperPlugin`
+
+Owned public members:
+- `Widget build (BuildContext context, SwiperPluginConfig config)`
+- `Widget buildButton (SwiperPluginConfig config, Color color, IconData iconDaga, int quarterTurns, bool previous)`
+- `const MySwiperControl ({this.iconPrevious = Icons.arrow_back_ios, this.iconNext = Icons.arrow_forward_ios, this.color, this.disableColor, this.key, this.size = 30.0, this.padding = const EdgeInsets.all(5)})`
+- `final Color? color;`
+- `final Color? disableColor;`
+- `final EdgeInsetsGeometry padding;`
+- `final IconData iconNext;`
+- `final IconData iconPrevious;`
+- `final Key? key;`
+- `final double size;`
+
+### `MySwiperController`
+
+- Kind: class
+- Import: `package:nexa_ui/components/navigation.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/swiper_controller.dart`
+- Signature: `class MySwiperController extends IndexController`
+
+Owned public members:
+- `MySwiperController ()`
+- `SwiperPluginConfig? config;`
+- `bool? autoplay;`
+- `double? pos;`
+- `static const int BUILD;`
+- `static const int START_AUTOPLAY;`
+- `static const int STOP_AUTOPLAY;`
+- `static const int SWIPE;`
+- `void startAutoplay ()`
+- `void stopAutoplay ()`
+
+### `MySwiperDotsPagination`
+
+- Kind: class
+- Import: `package:nexa_ui/components/navigation.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/swiper/my_swiper.dart`
+- Signature: `class MySwiperDotsPagination extends SwiperPlugin`
+
+Owned public members:
+- `Widget build (BuildContext context, SwiperPluginConfig config)`
+- `const MySwiperDotsPagination ({this.activeColor, this.color, this.key, this.size = 6.0, this.activeSize = 6.0, this.space = 4.0, this.roundedRectangleWidth, this.animationDuration})`
+- `final Color? activeColor;`
+- `final Color? color;`
+- `final Key? key;`
+- `final double activeSize;`
+- `final double size;`
+- `final double space;`
+- `final double? roundedRectangleWidth;`
+- `final int? animationDuration;`
+
+### `MySwiperPagination`
+
+- Kind: class
+- Import: `package:nexa_ui/components/navigation.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/swiper/my_swiper.dart`
+- Signature: `class MySwiperPagination extends SwiperPlugin`
+
+Owned public members:
+- `Widget build (BuildContext context, SwiperPluginConfig config)`
+- `const MySwiperPagination ({this.alignment, this.key, this.margin = const EdgeInsets.all(10), this.builder = MySwiperPagination.dots})`
+- `final Alignment? alignment;`
+- `final EdgeInsetsGeometry margin;`
+- `final Key? key;`
+- `final SwiperPlugin builder;`
+- `static const SwiperPlugin controls;`
+- `static const SwiperPlugin dots;`
+- `static const SwiperPlugin dotsBar;`
+- `static const SwiperPlugin fraction;`
+
+### `NonePainter`
+
+- Kind: class
+- Import: `package:nexa_ui/components/navigation.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/flutter_page_indicator/flutter_page_indicator.dart`
+- Signature: `class NonePainter extends BasePainter`
+
+Owned public members:
+- `NonePainter (super.widget, super.page, super.index, super._paint)`
+- `void draw (Canvas canvas, double space, double size, double radius)`
+
+### `OpacityTransformBuilder`
+
+- Kind: class
+- Import: `package:nexa_ui/components/navigation.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/custom_layout.dart`
+- Signature: `class OpacityTransformBuilder extends TransformBuilder<double>`
+
+Owned public members:
+- `OpacityTransformBuilder ({required super.values})`
+- `Widget build (int i, double animationValue, Widget widget)`
+
+### `PageIndicator`
+
+- Kind: class
+- Import: `package:nexa_ui/components/navigation.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/flutter_page_indicator/flutter_page_indicator.dart`
+- Signature: `class PageIndicator extends StatefulWidget`
+
+Owned public members:
+- `State<StatefulWidget> createState ()`
+- `const PageIndicator ({super.key, this.size = 20.0, this.space = 5.0, this.count = 0, this.activeSize = 20.0, this.controller, this.color = Colors.white30, this.layout = PageIndicatorLayout.SLIDE, this.activeColor = Colors.white, this.scale = 0.6, this.dropHeight = 20.0})`
+- `final Color activeColor;`
+- `final Color color;`
+- `final PageController? controller;`
+- `final PageIndicatorLayout? layout;`
+- `final double activeSize;`
+- `final double dropHeight;`
+- `final double scale;`
+- `final double size;`
+- `final double space;`
+- `final int count;`
+
+### `PageIndicatorLayout`
+
+- Kind: enum
+- Import: `package:nexa_ui/components/navigation.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/flutter_page_indicator/flutter_page_indicator.dart`
+- Signature: `enum PageIndicatorLayout`
+
+Owned public members:
+- `COLOR`
+- `DROP`
+- `NONE`
+- `SCALE`
+- `SLIDE`
+- `WARM`
+
+### `RectSwiperPaginationBuilder`
+
+- Kind: class
+- Import: `package:nexa_ui/components/navigation.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/swiper_pagination.dart`
+- Signature: `class RectSwiperPaginationBuilder extends SwiperPlugin`
+
+Owned public members:
+- `Widget build (BuildContext context, SwiperPluginConfig config)`
+- `const RectSwiperPaginationBuilder ({this.activeColor, this.color, this.key, this.size = const Size(10, 2), this.activeSize = const Size(10, 2), this.space = 3.0})`
+- `final Color? activeColor;`
+- `final Color? color;`
+- `final Key? key;`
+- `final Size activeSize;`
+- `final Size size;`
+- `final double space;`
+
+### `RotateTransformBuilder`
+
+- Kind: class
+- Import: `package:nexa_ui/components/navigation.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/custom_layout.dart`
+- Signature: `class RotateTransformBuilder extends TransformBuilder<double>`
+
+Owned public members:
+- `RotateTransformBuilder ({required super.values})`
+- `Widget build (int i, double animationValue, Widget widget)`
+
+### `ScaleAndFadeTransformer`
+
+- Kind: class
+- Import: `package:nexa_ui/components/navigation.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/swiper.dart`
+- Signature: `class ScaleAndFadeTransformer extends PageTransformer`
+
+Owned public members:
+- `ScaleAndFadeTransformer ({this._fade = 0.3, this._scale = 0.8})`
+- `Widget transform (Widget item, TransformInfo info)`
+
+### `ScalePainter`
+
+- Kind: class
+- Import: `package:nexa_ui/components/navigation.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/flutter_page_indicator/flutter_page_indicator.dart`
+- Signature: `class ScalePainter extends BasePainter`
+
+Owned public members:
+- `ScalePainter (super.widget, super.page, super.index, super._paint)`
+- `void draw (Canvas canvas, double space, double size, double radius)`
+- `void paint (Canvas canvas, Size size)`
+
+### `ScaleTransformBuilder`
+
+- Kind: class
+- Import: `package:nexa_ui/components/navigation.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/custom_layout.dart`
+- Signature: `class ScaleTransformBuilder extends TransformBuilder<double>`
+
+Owned public members:
+- `ScaleTransformBuilder ({required super.values, this.alignment = Alignment.center})`
+- `Widget build (int i, double animationValue, Widget widget)`
+- `final Alignment alignment;`
+
+### `SlidePainter`
+
+- Kind: class
+- Import: `package:nexa_ui/components/navigation.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/flutter_page_indicator/flutter_page_indicator.dart`
+- Signature: `class SlidePainter extends BasePainter`
+
+Owned public members:
+- `SlidePainter (super.widget, super.page, super.index, super._paint)`
+- `void draw (Canvas canvas, double space, double size, double radius)`
+
+### `SwiperCustomPagination`
+
+- Kind: class
+- Import: `package:nexa_ui/components/navigation.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/swiper_pagination.dart`
+- Signature: `class SwiperCustomPagination extends SwiperPlugin`
+
+Owned public members:
+- `SwiperCustomPagination ({required this.builder})`
+- `Widget build (BuildContext context, SwiperPluginConfig config)`
+- `final SwiperPaginationBuilder builder;`
+
+### `SwiperDataBuilder`
+
+- Kind: typedef
+- Import: `package:nexa_ui/components/navigation.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/swiper.dart`
+- Signature: `typedef SwiperDataBuilder<T> = Widget Function(BuildContext context, T data, int index);`
+
+### `SwiperLayout`
+
+- Kind: enum
+- Import: `package:nexa_ui/components/navigation.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/swiper.dart`
+- Signature: `enum SwiperLayout`
+
+Owned public members:
+- `CUSTOM`
+- `DEFAULT`
+- `STACK`
+- `TINDER`
+
+### `SwiperOnTap`
+
+- Kind: typedef
+- Import: `package:nexa_ui/components/navigation.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/swiper.dart`
+- Signature: `typedef SwiperOnTap = void Function(int index);`
+
+### `SwiperPagination`
+
+- Kind: class
+- Import: `package:nexa_ui/components/navigation.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/swiper_pagination.dart`
+- Signature: `class SwiperPagination extends SwiperPlugin`
+
+Owned public members:
+- `Widget build (BuildContext context, SwiperPluginConfig config)`
+- `const SwiperPagination ({this.alignment, this.key, this.margin = const EdgeInsets.all(10), this.builder = SwiperPagination.dots})`
+- `final Alignment? alignment;`
+- `final EdgeInsetsGeometry margin;`
+- `final Key? key;`
+- `final SwiperPlugin builder;`
+- `static const SwiperPlugin dots;`
+- `static const SwiperPlugin fraction;`
+- `static const SwiperPlugin rect;`
+
+### `SwiperPaginationBuilder`
+
+- Kind: typedef
+- Import: `package:nexa_ui/components/navigation.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/swiper_pagination.dart`
+- Signature: `typedef SwiperPaginationBuilder = Widget Function(BuildContext context, SwiperPluginConfig config);`
+
+### `SwiperPlugin`
+
+- Kind: class
+- Import: `package:nexa_ui/components/navigation.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/swiper_plugin.dart`
+- Signature: `abstract class SwiperPlugin`
+
+plugin to display swiper components
+
+Owned public members:
+- `Widget build (BuildContext context, SwiperPluginConfig config)`
+- `const SwiperPlugin ()`
+
+### `SwiperPluginConfig`
+
+- Kind: class
+- Import: `package:nexa_ui/components/navigation.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/swiper_plugin.dart`
+- Signature: `class SwiperPluginConfig`
+
+Owned public members:
+- `const SwiperPluginConfig ({required this.scrollDirection, required this.controller, this.activeIndex = 0, this.itemCount = 0, this.indicatorLayout, this.outer = false, this.pageController, this.layout, this.loop = false})`
+- `final Axis scrollDirection;`
+- `final MySwiperController controller;`
+- `final PageController? pageController;`
+- `final PageIndicatorLayout? indicatorLayout;`
+- `final SwiperLayout? layout;`
+- `final bool loop;`
+- `final bool outer;`
+- `final int activeIndex;`
+- `final int itemCount;`
+
+### `SwiperPluginView`
+
+- Kind: class
+- Import: `package:nexa_ui/components/navigation.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/swiper_plugin.dart`
+- Signature: `class SwiperPluginView extends StatelessWidget`
+
+Owned public members:
+- `Widget build (BuildContext context)`
+- `const SwiperPluginView (this.plugin, this.config, {super.key})`
+- `final SwiperPlugin plugin;`
+- `final SwiperPluginConfig config;`
+
+### `TransformBuilder`
+
+- Kind: class
+- Import: `package:nexa_ui/components/navigation.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/custom_layout.dart`
+- Signature: `abstract class TransformBuilder<T>`
+
+Owned public members:
+- `List<T> values;`
+- `TransformBuilder ({required this.values})`
+- `Widget build (int i, double animationValue, Widget widget)`
+
+### `TranslateTransformBuilder`
+
+- Kind: class
+- Import: `package:nexa_ui/components/navigation.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/custom_layout.dart`
+- Signature: `class TranslateTransformBuilder extends TransformBuilder<Offset>`
+
+Owned public members:
+- `TranslateTransformBuilder ({required super.values})`
+- `Widget build (int i, double animationValue, Widget widget)`
+
+### `WarmPainter`
+
+- Kind: class
+- Import: `package:nexa_ui/components/navigation.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/flutter_page_indicator/flutter_page_indicator.dart`
+- Signature: `class WarmPainter extends BasePainter`
+
+Owned public members:
+- `WarmPainter (super.widget, super.page, super.index, super._paint)`
+- `void draw (Canvas canvas, double space, double size, double radius)`
+
+### `kDefaultAutoplayDelayMs`
+
+- Kind: variable
+- Import: `package:nexa_ui/components/navigation.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/swiper.dart`
+- Signature: `const int kDefaultAutoplayDelayMs;`
+
+default auto play delay
+
+### `kDefaultAutoplayTransactionDuration`
+
+- Kind: variable
+- Import: `package:nexa_ui/components/navigation.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/swiper.dart`
+- Signature: `const int kDefaultAutoplayTransactionDuration;`
+
+Default auto play transition duration (in millisecond)
+
+### `kMaxValue`
+
+- Kind: variable
+- Import: `package:nexa_ui/components/navigation.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/swiper.dart`
+- Signature: `const int kMaxValue;`
+
+### `kMiddleValue`
+
+- Kind: variable
+- Import: `package:nexa_ui/components/navigation.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/swiper.dart`
+- Signature: `const int kMiddleValue;`
+

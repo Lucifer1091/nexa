@@ -1,3 +1,5 @@
+// Legacy shim: the services now live in nexa_services (device services) and
+// nexa_network (IP address and JWT helpers).
 export 'package:nexa_network/nexa_network.dart'
     show
         IPAddressException,
@@ -6,9 +8,11 @@ export 'package:nexa_network/nexa_network.dart'
         IPAddressVersion,
         JwtDecoder,
         getIPAddress;
-
-export 'biometric.dart';
-export 'file_service.dart';
-export 'image_converter.dart';
-export 'platform_services.dart';
-export 'services.dart';
+export 'package:nexa_services/nexa_services.dart'
+    hide
+        MyBrowserConfiguration,
+        MyLaunchMode,
+        MyPickedFileToXFile,
+        MyWebViewConfiguration,
+        UrlLauncher,
+        XFileToMyPickedFile;
