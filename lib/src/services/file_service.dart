@@ -2,15 +2,10 @@ import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:nexa_core/nexa_core.dart';
 import 'package:nexa_theme/nexa_theme.dart';
+import 'package:nexa_ui/nexa_ui.dart';
 import 'package:path/path.dart' as p;
 
-import '../utilities/my_platform.dart';
-import '../widgets/components/button/my_button.dart';
-import '../widgets/components/dialog/my_alert_dialog.dart';
-import '../widgets/components/dialog/my_dialog.dart';
-import '../widgets/components/dialog/my_dialog_config.dart';
 import 'x_file_adapter.dart';
 
 class FileService {

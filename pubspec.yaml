@@ -24,18 +24,15 @@ dependencies:
 
   #--- UI packages ---#
   cross_file: ^0.3.5+4
-  cached_network_image: ^3.4.1
   flutter_svg: ^2.3.0
-  flutter_slidable: ^4.0.3
-  lucide_icons_flutter: ^3.1.15
   
   #--- nexa packages (being split out of common_tools) ---#
   nexa_core: ^0.1.0
   nexa_network: ^0.1.0
   nexa_theme: ^0.1.0
+  nexa_ui: ^0.1.0
 
   #--- Logic packages ---#
-  intl: ^0.20.2
 
   #--- Http packages ---#
   url_launcher: ^6.3.2

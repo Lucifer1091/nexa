@@ -1,11 +1,10 @@
 // ignore_for_file: avoid_classes_with_only_static_members
 
 import 'package:flutter/material.dart';
-import 'package:nexa_core/nexa_core.dart';
 import 'package:nexa_theme/nexa_theme.dart';
+import 'package:nexa_ui/nexa_ui.dart';
 import 'package:url_launcher/url_launcher.dart' as launcher;
 
-import '../my_platform.dart';
 import '_url_launcher_file_stub.dart'
     if (dart.library.io) '_url_launcher_file_io.dart'
     as file_system;

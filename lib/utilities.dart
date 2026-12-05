@@ -1,6 +1,5 @@
 /// General utility, constant, and data-type APIs.
 library common_tools.utilities;
 
-export 'src/constants/index.dart';
-export 'src/data_types/index.dart';
-export 'src/utilities/index.dart';
+export 'package:nexa_ui/utilities.dart';
+export 'src/utilities/url_launcher/url_launcher.dart';

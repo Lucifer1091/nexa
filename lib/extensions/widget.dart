@@ -1,4 +1,4 @@
 /// Fluent widget composition extensions.
 library common_tools.extensions.widget;
 
-export '../src/extensions/widget.dart';
+export 'package:nexa_ui/extensions/widget.dart';

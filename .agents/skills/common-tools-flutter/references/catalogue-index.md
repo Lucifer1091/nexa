@@ -2,28 +2,28 @@
 # Common Tools catalogue
 
 - Source boundary: `lib/**/*.dart`
-- Inventoried Dart files: 427
-- Supported public symbols: 758
+- Inventoried Dart files: 34
+- Supported public symbols: 8
 
 ## Domains
 
-- [Themes and styling](themes-and-styling.md) — 6 symbols
-- [Layout and responsive APIs](layout-and-responsive.md) — 19 symbols
-- [Action components](components-actions.md) — 35 symbols
-- [Form components](components-forms.md) — 179 symbols
-- [Feedback components](components-feedback.md) — 96 symbols
-- [Data-display components](components-data-display.md) — 121 symbols
-- [Navigation components](components-navigation.md) — 37 symbols
-- [Media components](components-media.md) — 53 symbols
-- [Other components](components-other.md) — 10 symbols
-- [Animations, builders, and lists](animations-builders-lists.md) — 138 symbols
-- [Form foundations and validation](forms-and-validation.md) — 14 symbols
-- [Overlay foundations](overlays-and-feedback.md) — 5 symbols
-- [Context and widget extensions](extensions-context-widget.md) — 6 symbols
-- [Value extensions](extensions-values.md) — 11 symbols
+- [Themes and styling](themes-and-styling.md) — 0 symbols
+- [Layout and responsive APIs](layout-and-responsive.md) — 0 symbols
+- [Action components](components-actions.md) — 0 symbols
+- [Form components](components-forms.md) — 0 symbols
+- [Feedback components](components-feedback.md) — 0 symbols
+- [Data-display components](components-data-display.md) — 0 symbols
+- [Navigation components](components-navigation.md) — 0 symbols
+- [Media components](components-media.md) — 0 symbols
+- [Other components](components-other.md) — 0 symbols
+- [Animations, builders, and lists](animations-builders-lists.md) — 0 symbols
+- [Form foundations and validation](forms-and-validation.md) — 0 symbols
+- [Overlay foundations](overlays-and-feedback.md) — 0 symbols
+- [Context and widget extensions](extensions-context-widget.md) — 0 symbols
+- [Value extensions](extensions-values.md) — 0 symbols
 - [Networking](networking.md) — 0 symbols
-- [Files and services](files-and-services.md) — 3 symbols
-- [Utilities and data types](utilities-and-data-types.md) — 25 symbols
+- [Files and services](files-and-services.md) — 4 symbols
+- [Utilities and data types](utilities-and-data-types.md) — 4 symbols
 - [Localization](localization.md) — 0 symbols
 
 ## Lookup

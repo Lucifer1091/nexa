@@ -10,3 +10,4 @@ export 'package:nexa_network/nexa_network.dart'
 export 'biometric.dart';
 export 'file_service.dart';
 export 'image_converter.dart';
+export 'platform_services.dart';

@@ -1,4 +1,4 @@
 /// Theme, color, and typography APIs.
 library common_tools.theme;
 
-export 'src/themes/index.dart';
+export 'package:nexa_ui/theme.dart';

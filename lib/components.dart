@@ -3,14 +3,4 @@
 /// Prefer a library under `components/` for a smaller completion namespace.
 library common_tools.components;
 
-export 'src/widgets/animations/index.dart';
-export 'src/widgets/builders/index.dart';
-export 'src/widgets/common/index.dart';
-export 'src/widgets/components/index.dart';
-export 'src/widgets/custom/index.dart';
-export 'src/widgets/display/index.dart';
-export 'src/widgets/form/index.dart';
-export 'src/widgets/layout/index.dart';
-export 'src/widgets/lists/index.dart';
-export 'src/widgets/misc/index.dart';
-export 'src/widgets/packages/gap/gap.dart';
+export 'package:nexa_ui/components.dart';

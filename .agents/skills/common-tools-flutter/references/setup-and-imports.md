@@ -11,26 +11,26 @@ Never import `package:common_tools/src/...`.
 
 ## Public entrypoints
 
-- `package:common_tools/common_tools.dart` — 708 symbols
-- `package:common_tools/components.dart` — 702 symbols
-- `package:common_tools/components/actions.dart` — 33 symbols
-- `package:common_tools/components/data_display.dart` — 111 symbols
-- `package:common_tools/components/feedback.dart` — 104 symbols
-- `package:common_tools/components/forms.dart` — 172 symbols
-- `package:common_tools/components/media.dart` — 23 symbols
-- `package:common_tools/components/navigation.dart` — 131 symbols
-- `package:common_tools/extensions/context.dart` — 3 symbols
-- `package:common_tools/extensions/date.dart` — 9 symbols
+- `package:common_tools/common_tools.dart` — 0 symbols
+- `package:common_tools/components.dart` — 0 symbols
+- `package:common_tools/components/actions.dart` — 0 symbols
+- `package:common_tools/components/data_display.dart` — 0 symbols
+- `package:common_tools/components/feedback.dart` — 0 symbols
+- `package:common_tools/components/forms.dart` — 0 symbols
+- `package:common_tools/components/media.dart` — 0 symbols
+- `package:common_tools/components/navigation.dart` — 0 symbols
+- `package:common_tools/extensions/context.dart` — 0 symbols
+- `package:common_tools/extensions/date.dart` — 0 symbols
 - `package:common_tools/extensions/duration.dart` — 0 symbols
-- `package:common_tools/extensions/iterable.dart` — 1 symbols
+- `package:common_tools/extensions/iterable.dart` — 0 symbols
 - `package:common_tools/extensions/map.dart` — 0 symbols
 - `package:common_tools/extensions/number.dart` — 0 symbols
 - `package:common_tools/extensions/string.dart` — 0 symbols
-- `package:common_tools/extensions/widget.dart` — 4 symbols
+- `package:common_tools/extensions/widget.dart` — 0 symbols
 - `package:common_tools/files.dart` — 0 symbols
-- `package:common_tools/layout.dart` — 19 symbols
+- `package:common_tools/layout.dart` — 0 symbols
 - `package:common_tools/localization.dart` — 0 symbols
 - `package:common_tools/network.dart` — 0 symbols
-- `package:common_tools/services.dart` — 3 symbols
-- `package:common_tools/theme.dart` — 6 symbols
-- `package:common_tools/utilities.dart` — 25 symbols
+- `package:common_tools/services.dart` — 4 symbols
+- `package:common_tools/theme.dart` — 0 symbols
+- `package:common_tools/utilities.dart` — 4 symbols

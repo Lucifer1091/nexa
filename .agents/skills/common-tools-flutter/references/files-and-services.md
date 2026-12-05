@@ -8,6 +8,7 @@ Use only the public imports shown below. Search exact APIs with `scripts/query_c
 - [Biometric](#biometric)
 - [File Service](#file-service)
 - [Image Converter](#image-converter)
+- [Platform Services](#platform-services)
 
 ## Biometric
 
@@ -151,4 +152,61 @@ Owned public members:
 - `static Future<Uint8List> getFromWidget (Widget widget, {Duration delay = const Duration(milliseconds: 100), BuildContext? context, Size logicalSize = const Size(800, 600)})`
 - `static Uint8List fromBase64String (String base64String)`
 - `static bool get isCupertino`
+
+## Platform Services
+
+### Purpose
+
+The plugin-backed [MyPlatformDelegate]: opens links with `url_launcher` and picks media with `image_picker` / `file_picker` through [FileService].
+
+### Setup and platform
+
+No conditional platform restriction is declared for this family under `lib/`.
+
+### Minimal supported import
+
+Preferred imports:
+- `package:common_tools/services.dart`
+
+```dart
+import 'package:common_tools/services.dart';
+```
+
+### State, callbacks, and async
+
+- No public controller type is declared in this family.
+- No callback-bearing public type was detected.
+- Async-bearing types: `PlatformServices`.
+
+### Common mistakes
+
+- Do not import the defining `lib/src/` file.
+- Do not infer parameters or defaults beyond the signatures below.
+
+### Related public symbols
+
+`PlatformServices`
+
+### `PlatformServices`
+
+- Kind: class
+- Import: `package:common_tools/services.dart`
+- Source: `lib/src/services/platform_services.dart`
+- Signature: `final class PlatformServices implements MyPlatformDelegate`
+
+The plugin-backed [MyPlatformDelegate]: opens links with `url_launcher`
+and picks media with `image_picker` / `file_picker` through [FileService].
+
+Install it once at the app root:
+
+```dart
+MyUILayer(theme: ..., platform: const PlatformServices(), child: ...)
+```
+
+Owned public members:
+- `Future<List<MyPickedFile>> pickImages ()`
+- `Future<MyPickedFile?> pickImage ()`
+- `Future<MyPickedFile?> pickVideo ()`
+- `Future<bool> openUrl (Uri url)`
+- `const PlatformServices ()`
 
