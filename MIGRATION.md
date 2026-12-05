@@ -101,6 +101,12 @@ To depend on less, map each old entrypoint to its new library:
   (`f47ac10b-58cc-4372-a567-0e02b2c3d479`) and no longer takes a length. For
   the old random letters-and-digits string use `Guid.randomId([length])`. All
   IDs now come from `Random.secure()`.
+- **`logger`** no longer uses `package:logger` (it imported `dart:io`,
+  which made every nexa package incompatible with Wasm). It has the same
+  methods and still prints in debug builds only, but as one plain line
+  (`[nexa] INFO message`) instead of a boxed `PrettyPrinter` block; the
+  stack is printed only for `showDetails: true` or a given `stackTrace`. Apps
+  that relied on nexa for `package:logger` must depend on it themselves.
 - **Behaviour fixes you may notice** (each was a bug against the docs):
   - `DateTime.isNight` ends at 04:59, not 05:59. `isSameDate`, `isToday`
     and the month-boundary checks no longer slip a day near midnight outside

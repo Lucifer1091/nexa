@@ -1,0 +1,69 @@
+# Publishes one package to pub.dev when its release tag is pushed, for
+# example nexa_ui-v0.2.0 (create it with tool/release.dart).
+#
+# Uses pub.dev automated publishing (GitHub OIDC, no stored secret). One-time
+# setup per package, after its first manual publish: on its pub.dev admin
+# page, enable "Publishing from GitHub Actions" for this repository with the
+# tag pattern `<package>-v{{version}}` and require the `pub.dev` environment.
+# In the GitHub repository settings, create the `pub.dev` environment with
+# required reviewers so every publish waits for approval.
+name: Publish to pub.dev
+
+on:
+  push:
+    tags:
+      - 'nexa-v[0-9]+.[0-9]+.[0-9]+*'
+      - 'nexa_*-v[0-9]+.[0-9]+.[0-9]+*'
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: pub.dev
+    permissions:
+      contents: read
+      id-token: write # pub.dev verifies this OIDC token.
+    steps:
+      - uses: actions/checkout@v4
+      # Exchanges the GitHub OIDC token for a pub.dev token and stores it
+      # where `flutter pub publish` finds it.
+      - uses: dart-lang/setup-dart@v1
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.50.1'
+          cache: true
+      - name: Check the tag against the package
+        id: package
+        run: |
+          tag="$GITHUB_REF_NAME"
+          name="${tag%-v*}"
+          version="${tag##*-v}"
+          dir="packages/$name"
+          if [ ! -f "$dir/pubspec.yaml" ]; then
+            echo "::error::Tag $tag names no package (no $dir/pubspec.yaml)."
+            exit 1
+          fi
+          actual=$(sed -n 's/^version: *//p' "$dir/pubspec.yaml")
+          if [ "$actual" != "$version" ]; then
+            echo "::error::Tag $tag, but $dir/pubspec.yaml has version $actual."
+            exit 1
+          fi
+          if ! grep -qx "## $version" "$dir/CHANGELOG.md"; then
+            echo "::error::$dir/CHANGELOG.md has no '## $version' section."
+            exit 1
+          fi
+          echo "dir=$dir" >> "$GITHUB_OUTPUT"
+      - run: flutter pub get
+      - run: flutter analyze
+        working-directory: ${{ steps.package.outputs.dir }}
+      # nexa_core and nexa_network are pure Dart (no flutter_test).
+      - run: |
+          if grep -q '^  flutter_test:' pubspec.yaml; then
+            flutter test
+          else
+            dart test
+          fi
+        working-directory: ${{ steps.package.outputs.dir }}
+      - run: flutter pub publish --dry-run
+        working-directory: ${{ steps.package.outputs.dir }}
+      - run: flutter pub publish --force
+        working-directory: ${{ steps.package.outputs.dir }}

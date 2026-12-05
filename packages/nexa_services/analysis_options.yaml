@@ -1,4 +1,5 @@
-# Keep in sync with the root analysis_options.yaml (checked in CI).
+# Generated from tool/package_analysis_options.yaml by
+# tool/sync_analysis_options.dart. Do not edit by hand.
 include: package:flutter_lints/flutter.yaml
 
 analyzer:

@@ -61,7 +61,7 @@ Files under `packages/*/lib/src/` are implementation details. Navigate them when
 | `packages/nexa_core/lib/src/utilities/faker.dart` | internal implementation | utilities / utilities | 1 | no |
 | `packages/nexa_core/lib/src/utilities/guid.dart` | internal implementation | utilities / utilities | 1 | no |
 | `packages/nexa_core/lib/src/utilities/in_memory_cache.dart` | internal implementation | utilities / utilities | 1 | no |
-| `packages/nexa_core/lib/src/utilities/logger.dart` | internal implementation | utilities / utilities | 1 | no |
+| `packages/nexa_core/lib/src/utilities/logger.dart` | internal implementation | utilities / utilities | 3 | no |
 | `packages/nexa_core/lib/src/utilities/time_utils.dart` | internal implementation | utilities / utilities | 1 | no |
 | `packages/nexa_core/lib/src/utilities/timeago/index.dart` | internal export index | utilities / utilities | 0 | no |
 | `packages/nexa_core/lib/src/utilities/timeago/messages/ar_messages.dart` | internal implementation | utilities / utilities | 2 | no |

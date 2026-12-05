@@ -811,6 +811,8 @@ NetworkLogSink	packages/nexa_network/lib/src/core/network_logger_config.dart
 NetworkLoggerConfig	packages/nexa_network/lib/src/core/network_logger_config.dart
 NetworkRequest	packages/nexa_network/lib/src/core/network_request.dart
 NetworkResponse	packages/nexa_network/lib/src/core/network_response.dart
+NexaLogLevel	packages/nexa_core/lib/src/utilities/logger.dart
+NexaLogger	packages/nexa_core/lib/src/utilities/logger.dart
 NlMessages	packages/nexa_core/lib/src/utilities/timeago/messages/nl_messages.dart
 NlShortMessages	packages/nexa_core/lib/src/utilities/timeago/messages/nl_messages.dart
 NoLeadingSpaceFormatter	packages/nexa_ui/lib/src/constants/input_format.dart

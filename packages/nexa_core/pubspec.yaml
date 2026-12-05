@@ -16,7 +16,6 @@ resolution: workspace
 
 dependencies:
   intl: ^0.20.3
-  logger: ^2.8.0
   meta: ^1.19.0
   mime: ^2.1.0
   path: ^1.9.1

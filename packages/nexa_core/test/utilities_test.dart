@@ -292,13 +292,41 @@ void main() {
           print: (self, parent, zone, line) => printed.add(line),
         ),
       );
-      for (final level in ['debug', 'info', 'warn', 'error', 'fatal']) {
+      for (final level in [
+        'TRACE',
+        'DEBUG',
+        'INFO',
+        'WARN',
+        'ERROR',
+        'FATAL',
+      ]) {
         expect(
           printed.any((line) => line.contains(level)),
           isTrue,
           reason: level,
         );
       }
+    });
+
+    test('showDetails prints the caller stack; a given trace is printed', () {
+      final printed = <String>[];
+      runZoned(
+        () {
+          logger
+            ..info('plain')
+            ..info('details', showDetails: true)
+            ..error('failed', stackTrace: StackTrace.fromString('#0 here'));
+        },
+        zoneSpecification: ZoneSpecification(
+          print: (self, parent, zone, line) => printed.add(line),
+        ),
+      );
+      expect(printed[0], '[nexa] INFO plain');
+      final details = printed[1].split('\n');
+      expect(details.first, '[nexa] INFO details');
+      expect(details.length, greaterThan(1));
+      expect(details[1], isNot(contains('NexaLogger')));
+      expect(printed[2], '[nexa] ERROR failed\n#0 here');
     });
   });
 }

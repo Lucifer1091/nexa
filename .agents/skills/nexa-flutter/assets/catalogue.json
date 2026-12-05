@@ -3,7 +3,7 @@
   "source": "packages/*/lib/**/*.dart",
   "generatedBy": "dart run tool/generate_catalog.dart",
   "fileCount": 586,
-  "publicSymbolCount": 1024,
+  "publicSymbolCount": 1026,
   "entrypointCount": 33,
   "entrypoints": [
     "package:nexa/nexa.dart",
@@ -7355,6 +7355,28 @@
       "directImportAllowed": true
     },
     {
+      "name": "left",
+      "kind": "function",
+      "signature": "Either<L, R> left<L, R>(L l)",
+      "documentation": "Returns a `Left(l)`.\n\nShortcut for `Either.left(l)`.",
+      "members": [],
+      "deprecation": "",
+      "platforms": [],
+      "source": "packages/nexa_core/lib/src/data_types/either.dart",
+      "domain": "data-types",
+      "family": "data_types",
+      "reference": "references/utilities-and-data-types.md",
+      "imports": [
+        "package:nexa_core/nexa_core.dart",
+        "package:nexa_ui/nexa_ui.dart",
+        "package:nexa_ui/utilities.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_core/nexa_core.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
       "name": "Left",
       "kind": "class",
       "signature": "class Left<L, R> extends Either<L, R>",
@@ -7376,28 +7398,6 @@
         "const Left (this.value)",
         "final L value;"
       ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_core/lib/src/data_types/either.dart",
-      "domain": "data-types",
-      "family": "data_types",
-      "reference": "references/utilities-and-data-types.md",
-      "imports": [
-        "package:nexa_core/nexa_core.dart",
-        "package:nexa_ui/nexa_ui.dart",
-        "package:nexa_ui/utilities.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_core/nexa_core.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "left",
-      "kind": "function",
-      "signature": "Either<L, R> left<L, R>(L l)",
-      "documentation": "Returns a `Left(l)`.\n\nShortcut for `Either.left(l)`.",
-      "members": [],
       "deprecation": "",
       "platforms": [],
       "source": "packages/nexa_core/lib/src/data_types/either.dart",
@@ -7705,8 +7705,8 @@
     {
       "name": "logger",
       "kind": "variable",
-      "signature": "final logger;",
-      "documentation": "Shared console logger used across the nexa packages.",
+      "signature": "const logger;",
+      "documentation": "Shared console logger used across the nexa packages.\n\nMessages are printed only in debug builds (when assertions are enabled),\nso release builds stay silent.",
       "members": [],
       "deprecation": "",
       "platforms": [],
@@ -25231,6 +25231,66 @@
       "directImportAllowed": true
     },
     {
+      "name": "NexaLogger",
+      "kind": "class",
+      "signature": "final class NexaLogger",
+      "documentation": "A minimal debug-only console logger; use the shared [logger] instance.\n\nIt has no dependencies, so it works on every platform, Wasm included.",
+      "members": [
+        "static const int detailFrames;",
+        "void debug (Object? message, {bool showDetails = false})",
+        "void error (Object? message, {StackTrace? stackTrace, bool showDetails = false})",
+        "void fatal (Object? message, {StackTrace? stackTrace, bool showDetails = false})",
+        "void info (Object? message, {bool showDetails = false})",
+        "void log (NexaLogLevel level, Object? message, {StackTrace? stackTrace, bool showDetails = false})",
+        "void trace (Object? message, {bool showDetails = false})",
+        "void warn (Object? message, {bool showDetails = false})"
+      ],
+      "deprecation": "",
+      "platforms": [],
+      "source": "packages/nexa_core/lib/src/utilities/logger.dart",
+      "domain": "utilities",
+      "family": "utilities",
+      "reference": "references/utilities-and-data-types.md",
+      "imports": [
+        "package:nexa_core/nexa_core.dart",
+        "package:nexa_ui/nexa_ui.dart",
+        "package:nexa_ui/utilities.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_core/nexa_core.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
+      "name": "NexaLogLevel",
+      "kind": "enum",
+      "signature": "enum NexaLogLevel",
+      "documentation": "The severity of a [NexaLogger] message, from least to most severe.",
+      "members": [
+        "debug",
+        "error",
+        "fatal",
+        "info",
+        "trace",
+        "warn"
+      ],
+      "deprecation": "",
+      "platforms": [],
+      "source": "packages/nexa_core/lib/src/utilities/logger.dart",
+      "domain": "utilities",
+      "family": "utilities",
+      "reference": "references/utilities-and-data-types.md",
+      "imports": [
+        "package:nexa_core/nexa_core.dart",
+        "package:nexa_ui/nexa_ui.dart",
+        "package:nexa_ui/utilities.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_core/nexa_core.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
       "name": "NlMessages",
       "kind": "class",
       "signature": "class NlMessages implements LookupMessages",
@@ -32596,9 +32656,13 @@
       "internal": true,
       "directImportAllowed": false,
       "declarations": [
+        "NexaLogLevel",
+        "NexaLogger",
         "logger"
       ],
       "exportedDeclarations": [
+        "NexaLogLevel",
+        "NexaLogger",
         "logger"
       ],
       "exposedBy": [
@@ -32615,7 +32679,7 @@
         "packages/nexa_core/lib/src/utilities/in_memory_cache.dart",
         "packages/nexa_core/lib/src/utilities/time_utils.dart"
       ],
-      "privateDeclarationCount": 1,
+      "privateDeclarationCount": 0,
       "platforms": []
     },
     {

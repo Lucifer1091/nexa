@@ -1,5 +1,5 @@
-# Template for the per-package copies in packages/*/analysis_options.yaml;
-# at the root it covers tool/.
+# Analysis options for tool/ (the root package). The published packages use
+# tool/package_analysis_options.yaml, synced by tool/sync_analysis_options.dart.
 include: package:flutter_lints/flutter.yaml
 
 analyzer:

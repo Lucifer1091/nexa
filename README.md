@@ -85,8 +85,24 @@ flutter pub get                         # resolves the whole workspace
 flutter analyze
 (cd packages/nexa_ui && flutter test)   # tests run per package
 dart run tool/generate_catalog.dart     # regenerate the API catalogue
+dart run tool/sync_analysis_options.dart  # after editing tool/package_analysis_options.yaml
 cd apps/gallery && flutter run          # the component catalog
 ```
+
+### Releasing a package
+
+Packages are versioned independently. List the changes under `## Unreleased`
+in the package's `CHANGELOG.md`, then:
+
+```sh
+dart run tool/release.dart nexa_ui 0.2.0   # bumps pubspec and CHANGELOG
+```
+
+It prints the commit and tag commands. Pushing the `nexa_ui-v0.2.0` tag runs
+`.github/workflows/publish.yml`, which publishes to pub.dev after approval
+in the `pub.dev` environment. If the version leaves the caret range other
+packages depend on (0.1.x to 0.2.0), the script raises their constraints;
+release them afterwards.
 
 ## License
 

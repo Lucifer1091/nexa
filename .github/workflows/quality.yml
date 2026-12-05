@@ -3,8 +3,8 @@ name: Workspace quality
 on:
   pull_request:
   push:
-    tags:
-      - 'v*'
+    branches:
+      - main
 
 jobs:
   quality:
@@ -21,6 +21,7 @@ jobs:
       # documented (public_member_api_docs).
       - run: flutter analyze
       - run: dart run tool/check_layers.dart
+      - run: dart run tool/sync_analysis_options.dart --check
       # nexa_core and nexa_network are pure Dart: test them without Flutter,
       # on the VM and in Chrome (their web implementations).
       - name: Test the pure-Dart packages
@@ -64,6 +65,36 @@ jobs:
         run: |
           for package in packages/*/; do
             (cd "$package" && flutter pub publish --dry-run) || exit 1
+          done
+      # The pub.dev score. A package is skipped until the nexa packages it
+      # depends on are published (pana resolves them from pub.dev).
+      - name: Check pub.dev scores (pana)
+        run: |
+          dart pub global activate pana
+          dart run tool/check_pana.dart --min 150
+
+  # Early warning for the next Flutter release; it doesn't block merging.
+  stable:
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - run: flutter analyze
+      - name: Test every package
+        run: |
+          for package in packages/*/; do
+            echo "::group::$package"
+            if grep -q '^  flutter_test:' "$package/pubspec.yaml"; then
+              (cd "$package" && flutter test) || exit 1
+            else
+              (cd "$package" && dart test) || exit 1
+            fi
+            echo "::endgroup::"
           done
 
   platform-smoke:

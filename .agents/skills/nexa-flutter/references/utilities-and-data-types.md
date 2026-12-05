@@ -1770,7 +1770,7 @@ import 'package:nexa_core/nexa_core.dart';
 
 ### Related public symbols
 
-`ArMessages`, `ArShortMessages`, `AzMessages`, `AzShortMessages`, `CaMessages`, `CaShortMessages`, `CancelableCompleter`, `CancelableCompleterX`, `CancelableOperation`, `CancelableRetry`, `Clipboard`, `CommonUtils`, `CsMessages`, `CsShortMessages`, `DaMessages`, `DaShortMessages`, `DeMessages`, `DeShortMessages`, `Debouncer`, `DvMessages`, `DvShortMessages`, `EnMessages`, `EnShortMessages`, `EsMessages`, `EsShortMessages`, `FaMessages`, `FaShortMessages`, `FrMessages`, `FrShortMessages`, `GrMessages`, `GrShortMessages`, `Guid`, `HeMessages`, `HeShortMessages`, `HiMessages`, `HiShortMessages`, `HuMessages`, `HuShortMessages`, `IdMessages`, `IdShortMessages`, `ImageBg`, `ImageColor`, `ImageSet`, `ImageType`, `InMemoryCache`, `ItMessages`, `ItShortMessages`, `JaMessages`, `JaShortMessages`, `KmMessages`, `KmShortMessages`, `KoMessages`, `KoShortMessages`, `KuMessages`, `KuShortMessages`, `LookupMessages`, `MyBrowserConfiguration`, `MyFaker`, `MyLaunchMode`, `MyPlatform`, `MyRandomImage`, `MyWebViewConfiguration`, `NlMessages`, `NlShortMessages`, `PlMessages`, `PlShortMessages`, `RoMessages`, `RoShortMessages`, `RuMessages`, `RuShortMessages`, `SvMessages`, `SvShortMessages`, `System`, `TaMessages`, `TaShortMessages`, `ThMessages`, `ThShortMessages`, `Throttler`, `TimeAgo`, `TimeUtils`, `TrMessages`, `TrShortMessages`, `UrlLauncher`, `ViMessages`, `ViShortMessages`, `Vibration`, `ZhMessages`, `ZhShortMessages`, `logger`
+`ArMessages`, `ArShortMessages`, `AzMessages`, `AzShortMessages`, `CaMessages`, `CaShortMessages`, `CancelableCompleter`, `CancelableCompleterX`, `CancelableOperation`, `CancelableRetry`, `Clipboard`, `CommonUtils`, `CsMessages`, `CsShortMessages`, `DaMessages`, `DaShortMessages`, `DeMessages`, `DeShortMessages`, `Debouncer`, `DvMessages`, `DvShortMessages`, `EnMessages`, `EnShortMessages`, `EsMessages`, `EsShortMessages`, `FaMessages`, `FaShortMessages`, `FrMessages`, `FrShortMessages`, `GrMessages`, `GrShortMessages`, `Guid`, `HeMessages`, `HeShortMessages`, `HiMessages`, `HiShortMessages`, `HuMessages`, `HuShortMessages`, `IdMessages`, `IdShortMessages`, `ImageBg`, `ImageColor`, `ImageSet`, `ImageType`, `InMemoryCache`, `ItMessages`, `ItShortMessages`, `JaMessages`, `JaShortMessages`, `KmMessages`, `KmShortMessages`, `KoMessages`, `KoShortMessages`, `KuMessages`, `KuShortMessages`, `LookupMessages`, `MyBrowserConfiguration`, `MyFaker`, `MyLaunchMode`, `MyPlatform`, `MyRandomImage`, `MyWebViewConfiguration`, `NexaLogLevel`, `NexaLogger`, `NlMessages`, `NlShortMessages`, `PlMessages`, `PlShortMessages`, `RoMessages`, `RoShortMessages`, `RuMessages`, `RuShortMessages`, `SvMessages`, `SvShortMessages`, `System`, `TaMessages`, `TaShortMessages`, `ThMessages`, `ThShortMessages`, `Throttler`, `TimeAgo`, `TimeUtils`, `TrMessages`, `TrShortMessages`, `UrlLauncher`, `ViMessages`, `ViShortMessages`, `Vibration`, `ZhMessages`, `ZhShortMessages`, `logger`
 
 ### `ArMessages`
 
@@ -3082,6 +3082,44 @@ Owned public members:
 - `final bool enableDomStorage;`
 - `final bool enableJavaScript;`
 
+### `NexaLogLevel`
+
+- Kind: enum
+- Import: `package:nexa_core/nexa_core.dart`
+- Source: `packages/nexa_core/lib/src/utilities/logger.dart`
+- Signature: `enum NexaLogLevel`
+
+The severity of a [NexaLogger] message, from least to most severe.
+
+Owned public members:
+- `debug`
+- `error`
+- `fatal`
+- `info`
+- `trace`
+- `warn`
+
+### `NexaLogger`
+
+- Kind: class
+- Import: `package:nexa_core/nexa_core.dart`
+- Source: `packages/nexa_core/lib/src/utilities/logger.dart`
+- Signature: `final class NexaLogger`
+
+A minimal debug-only console logger; use the shared [logger] instance.
+
+It has no dependencies, so it works on every platform, Wasm included.
+
+Owned public members:
+- `static const int detailFrames;`
+- `void debug (Object? message, {bool showDetails = false})`
+- `void error (Object? message, {StackTrace? stackTrace, bool showDetails = false})`
+- `void fatal (Object? message, {StackTrace? stackTrace, bool showDetails = false})`
+- `void info (Object? message, {bool showDetails = false})`
+- `void log (NexaLogLevel level, Object? message, {StackTrace? stackTrace, bool showDetails = false})`
+- `void trace (Object? message, {bool showDetails = false})`
+- `void warn (Object? message, {bool showDetails = false})`
+
 ### `NlMessages`
 
 - Kind: class
@@ -3667,7 +3705,10 @@ Owned public members:
 - Kind: variable
 - Import: `package:nexa_core/nexa_core.dart`
 - Source: `packages/nexa_core/lib/src/utilities/logger.dart`
-- Signature: `final logger;`
+- Signature: `const logger;`
 
 Shared console logger used across the nexa packages.
+
+Messages are printed only in debug builds (when assertions are enabled),
+so release builds stay silent.
 
