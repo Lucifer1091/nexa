@@ -5,7 +5,7 @@ Files under `packages/*/lib/src/` are implementation details. Navigate them when
 
 | File | Role | Domain / family | Public symbols | Direct import |
 |---|---|---|---:|:---:|
-| `packages/nexa/lib/nexa.dart` | public entrypoint | core / general | 0 | yes |
+| `packages/nexa/lib/nexa.dart` | public facade | core / general | 0 | yes |
 | `packages/nexa_core/lib/date.dart` | public facade | core / general | 0 | yes |
 | `packages/nexa_core/lib/duration.dart` | public facade | core / general | 0 | yes |
 | `packages/nexa_core/lib/iterable.dart` | public facade | core / general | 0 | yes |

@@ -11,7 +11,7 @@ Never import `package:nexa_*/src/...`.
 
 ## Public entrypoints
 
-- `package:nexa/nexa.dart` — 0 symbols
+- `package:nexa/nexa.dart` — 1053 symbols
 - `package:nexa_core/date.dart` — 12 symbols
 - `package:nexa_core/duration.dart` — 1 symbols
 - `package:nexa_core/iterable.dart` — 22 symbols

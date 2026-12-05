@@ -1143,6 +1143,11 @@ Classification _classify(String sourcePath) {
 }
 
 int _compareImports(String a, String b) {
+  // The umbrella package:nexa/nexa.dart re-exports everything; recommend it
+  // only when no narrower library exposes the symbol.
+  final aUmbrella = a.startsWith('package:nexa/');
+  final bUmbrella = b.startsWith('package:nexa/');
+  if (aUmbrella != bUmbrella) return aUmbrella ? 1 : -1;
   final aSegments = '/'.allMatches(a).length;
   final bSegments = '/'.allMatches(b).length;
   if (aSegments != bSegments) return bSegments.compareTo(aSegments);

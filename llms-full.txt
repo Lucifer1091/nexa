@@ -18,7 +18,7 @@ Never import `package:nexa_*/src/...`.
 
 ## Public entrypoints
 
-- `package:nexa/nexa.dart` — 0 symbols
+- `package:nexa/nexa.dart` — 1053 symbols
 - `package:nexa_core/date.dart` — 12 symbols
 - `package:nexa_core/duration.dart` — 1 symbols
 - `package:nexa_core/iterable.dart` — 22 symbols
@@ -23183,7 +23183,7 @@ Files under `packages/*/lib/src/` are implementation details. Navigate them when
 
 | File | Role | Domain / family | Public symbols | Direct import |
 |---|---|---|---:|:---:|
-| `packages/nexa/lib/nexa.dart` | public entrypoint | core / general | 0 | yes |
+| `packages/nexa/lib/nexa.dart` | public facade | core / general | 0 | yes |
 | `packages/nexa_core/lib/date.dart` | public facade | core / general | 0 | yes |
 | `packages/nexa_core/lib/duration.dart` | public facade | core / general | 0 | yes |
 | `packages/nexa_core/lib/iterable.dart` | public facade | core / general | 0 | yes |
