@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:nexa_gallery/common_tools_catalog.dart';
+import 'package:nexa_gallery/nexa_catalog.dart';
+
 import '../../base/example_widget.dart';
 
 class MyCellPage extends StatelessWidget {
@@ -9,8 +10,7 @@ class MyCellPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return ExamplePage(
       title: myTitle(context),
-      desc:
-          'A vertical arrangement of a row of content/functions. The left side of a row of items is the main content display area, and more operational content can be added on the right side.',
+      desc: 'A vertical arrangement of a row of content/functions. The left side of a row of items is the main content display area, and more operational content can be added on the right side.',
       exampleCodeGroup: 'cell',
       children: [
         ExampleModule(
@@ -154,8 +154,7 @@ Widget _buildDesSimple(BuildContext context) {
       ),
       MyCell(
         arrow: false,
-        title:
-            'Multi-line height is uncertain, long text automatically wraps, the description of this option is a long piece of content',
+        title: 'Multi-line height is uncertain, long text automatically wraps, the description of this option is a long piece of content',
         description: 'A long piece of content text',
       ),
       MyCell(
@@ -186,9 +185,8 @@ Widget _buildDesSimple(BuildContext context) {
 Widget _buildCard(BuildContext context) {
   return MyCellGroup(
     theme: MyCellGroupTheme.card,
-    style: MyCellStyle.style(
-      context,
-    ).copyWith(backgroundColor: context.colorScheme.secondary),
+    style: MyCellStyle.style(context)
+        .copyWith(backgroundColor: context.colorScheme.secondary),
     cells: [
       MyCell(arrow: true, title: 'Single Row Title'),
       MyCell(arrow: true, title: 'Single Row Title', required: true),

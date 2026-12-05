@@ -23,9 +23,13 @@ void main() {
     files = (catalogue['files']! as List<Object?>).cast<Map<String, Object?>>();
   });
 
-  test('inventories every Dart file under lib', () {
-    final sourceCount = Directory('${repository.path}/lib')
-        .listSync(recursive: true)
+  test('inventories every Dart file under packages/*/lib', () {
+    final sourceCount = Directory('${repository.path}/packages')
+        .listSync()
+        .whereType<Directory>()
+        .map((package) => Directory('${package.path}/lib'))
+        .where((lib) => lib.existsSync())
+        .expand((lib) => lib.listSync(recursive: true))
         .whereType<File>()
         .where((file) => file.path.endsWith('.dart'))
         .length;
@@ -42,7 +46,10 @@ void main() {
       expect(
         imports,
         everyElement(
-          allOf(startsWith('package:common_tools/'), isNot(contains('/src/'))),
+          allOf(
+            matches(RegExp(r'^package:nexa(_\w+)?/')),
+            isNot(contains('/src/')),
+          ),
         ),
         reason: '${symbol['name']} exposes an unsupported import',
       );

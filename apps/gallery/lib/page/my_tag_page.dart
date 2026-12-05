@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:nexa_gallery/common_tools_catalog.dart';
+import 'package:nexa_gallery/nexa_catalog.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+
 import '../../base/example_widget.dart';
 
 class MyTagPage extends StatelessWidget {
@@ -10,8 +11,7 @@ class MyTagPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return ExamplePage(
       title: myTitle(context),
-      desc:
-          'A tag is a small, interactive element that represents an attribute, text, entity, or action.',
+      desc: 'A tag is a small, interactive element that represents an attribute, text, entity, or action.',
       exampleCodeGroup: 'tag',
       children: [
         ExampleModule(

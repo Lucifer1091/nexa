@@ -1,4 +1,4 @@
-import 'package:nexa_gallery/common_tools_catalog.dart';
+import 'package:nexa_gallery/nexa_catalog.dart';
 import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
@@ -18,8 +18,7 @@ class MyBreadcrumbPage extends StatelessWidget {
           title: 'Basic',
           children: [
             ExampleItem(
-              desc:
-                  'Links button for parent pages and text for the current page.',
+              desc: 'Links button for parent pages and text for the current page.',
               center: false,
               padding: const EdgeInsets.symmetric(horizontal: 16),
               builder: _buildBasicLink,

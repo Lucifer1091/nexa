@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:nexa_gallery/common_tools_catalog.dart';
+import 'package:nexa_gallery/nexa_catalog.dart';
 
 import '../base/example_widget.dart';
 
@@ -48,8 +48,7 @@ class MySwitchPageState extends State<MySwitchPage> {
       ],
       test: [
         ExampleItem(
-          desc:
-              'Custom switch text - usually only supports one character, any text exceeding this character cannot be displayed',
+          desc: 'Custom switch text - usually only supports one character, any text exceeding this character cannot be displayed',
           builder: _customText,
         ),
         ExampleItem(builder: _customTextFont),

@@ -1,4 +1,4 @@
-import 'package:nexa_gallery/common_tools_catalog.dart';
+import 'package:nexa_gallery/nexa_catalog.dart';
 import 'package:flutter/material.dart';
 
 import '../../base/example_widget.dart';
@@ -19,8 +19,7 @@ class _MyLoaderPageState extends State<MyLoaderPage> {
       title: myTitle(),
       backgroundColor: context.colorScheme.primaryForeground,
       exampleCodeGroup: 'loading',
-      desc:
-          'Used to indicate the loading status of a page or operation, giving users feedback while alleviating the anxiety of waiting. It consists of one or a group of feedback animations.',
+      desc: 'Used to indicate the loading status of a page or operation, giving users feedback while alleviating the anxiety of waiting. It consists of one or a group of feedback animations.',
       children: [
         ExampleModule(
           title: 'Basic Usage',

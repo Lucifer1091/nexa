@@ -1,4 +1,4 @@
-import 'package:nexa_gallery/common_tools_catalog.dart';
+import 'package:nexa_gallery/nexa_catalog.dart';
 import 'package:flutter/material.dart';
 
 import '../base/example_widget.dart';
@@ -14,8 +14,7 @@ class MyCustomPage extends StatelessWidget {
     return ExamplePage(
       title: myTitle(context),
       exampleCodeGroup: 'custom',
-      desc:
-          'Utility widgets from the custom and display directories, with route-level demos where navigation behavior matters.',
+      desc: 'Utility widgets from the custom and display directories, with route-level demos where navigation behavior matters.',
       children: [
         ExampleModule(
           title: 'Playgrounds',
@@ -254,9 +253,8 @@ class _CustomPlaygroundLinks extends StatelessWidget {
       child: MyCellGroup(
         bordered: true,
         theme: MyCellGroupTheme.card,
-        style: MyCellStyle.style(
-          context,
-        ).copyWith(cardPadding: EdgeInsets.zero),
+        style: MyCellStyle.style(context)
+            .copyWith(cardPadding: EdgeInsets.zero),
         cells: [
           MyCell(
             title: 'DoublePressBackWidget',
@@ -285,8 +283,7 @@ class _DoublePressBackDemoPage extends StatelessWidget {
       message: 'Press back again to leave this demo',
       child: ExamplePage(
         title: 'DoublePressBackWidget',
-        desc:
-            'Use the app-bar back button or system back. The first press shows a prompt, and the second press within two seconds exits.',
+        desc: 'Use the app-bar back button or system back. The first press shows a prompt, and the second press within two seconds exits.',
         exampleCodeGroup: 'custom',
         children: [
           ExampleModule(
@@ -335,9 +332,8 @@ class _LimitTextScaleDemo extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final scaledData = MediaQuery.of(
-      context,
-    ).copyWith(textScaler: const TextScaler.linear(1.8));
+    final scaledData = MediaQuery.of(context)
+        .copyWith(textScaler: const TextScaler.linear(1.8));
 
     Widget panel({
       required BuildContext context,

@@ -1,3 +1,8 @@
+# common_tools changelog (legacy)
+
+The nexa packages keep their own `CHANGELOG.md` under `packages/`. This file
+is the history of the `common_tools` package they were split from.
+
 ## Unreleased
 
 - Add shadcn-style base/accent color composition through `MyBaseColor`,

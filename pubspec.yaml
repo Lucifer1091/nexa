@@ -1,16 +1,12 @@
-name: common_tools
-description: "Private reusable Flutter design system, components, and application tools."
-version: 0.1.0
-homepage: https://github.com/Lucifer1091/common_tools
-repository: https://github.com/Lucifer1091/common_tools
+# Workspace root of the nexa package family. Not a package: the code lives in
+# packages/nexa_* (published to pub.dev) and apps/gallery (the catalog app).
+name: nexa_workspace
 publish_to: none
+repository: https://github.com/Lucifer1091/nexa
 
 environment:
-  sdk: '>=3.12.0 <4.0.0'
-  flutter: '>=3.44.0'
+  sdk: ^3.14.0
 
-# Pub workspace (Dart 3.6+). The legacy common_tools package stays at the root
-# while its code moves into packages/nexa_*; see MIGRATION.md.
 workspace:
   - packages/nexa_core
   - packages/nexa_network
@@ -20,21 +16,6 @@ workspace:
   - packages/nexa
   - apps/gallery
 
-dependencies:
-  flutter:
-    sdk: flutter
-
-  # Legacy facade: every API now lives in the nexa_* packages.
-  nexa_core: ^0.1.0
-  nexa_network: ^0.1.0
-  nexa_services: ^0.1.0
-  nexa_theme: ^0.1.0
-  nexa_ui: ^0.1.0
-
 dev_dependencies:
-  flutter_test:
-    sdk: flutter
+  # The root analysis_options.yaml (used by tool/) includes flutter_lints.
   flutter_lints: ^6.0.0
-
-flutter:
-  uses-material-design: true

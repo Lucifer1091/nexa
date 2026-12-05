@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:nexa_gallery/common_tools_catalog.dart';
+import 'package:nexa_gallery/nexa_catalog.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../base/example_widget.dart';
@@ -25,8 +25,7 @@ class _MyStepsPageState extends State<MyStepsPage> {
       backgroundColor: context.colorScheme.primaryForeground,
       title: myTitle(),
       exampleCodeGroup: 'steps',
-      desc:
-          'A stepper is a fundamental part of material design guidelines. Steps convey progress through numbered steps.',
+      desc: 'A stepper is a fundamental part of material design guidelines. Steps convey progress through numbered steps.',
       children: [
         //  ExampleModule(
         //   title: 'Controls',
@@ -126,8 +125,7 @@ class _MyStepsPageState extends State<MyStepsPage> {
           title: 'Timeline',
           children: [
             ExampleItem(
-              desc:
-                  'A timeline is a way of displaying a list of events in chronological order, sometimes described as a project artifact.',
+              desc: 'A timeline is a way of displaying a list of events in chronological order, sometimes described as a project artifact.',
               builder: _buildVTimelineSteps,
             ),
           ],
@@ -524,8 +522,7 @@ class _MyStepsPageState extends State<MyStepsPage> {
         steps: [
           MyStepItem(title: 'Step 1', content: 'Customize content'),
           MyStepItem(
-            title:
-                'This is a very long, very long text, it is used to show the title of this step',
+            title: 'This is a very long, very long text, it is used to show the title of this step',
             content: 'Customize content',
             customContent: Container(
               margin: const EdgeInsets.only(bottom: 16),
@@ -646,20 +643,17 @@ class _MyStepsPageState extends State<MyStepsPage> {
           MyStepItem(
             time: '2022-01-01',
             title: 'First event',
-            content:
-                'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Odio euismod lacinia at quis risus sed vulputate odio ut. Quam viverra orci sagittis eu volutpat odio facilisis mauris.',
+            content: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Odio euismod lacinia at quis risus sed vulputate odio ut. Quam viverra orci sagittis eu volutpat odio facilisis mauris.',
           ),
           MyStepItem(
             time: '2022-01-02',
             title: 'Second event',
-            content:
-                'Aut eius excepturi ex recusandae eius est minima molestiae. Nam dolores iusto ad fugit reprehenderit hic dolorem quisquam et quia omnis non suscipit nihil sit libero distinctio. Ad dolorem tempora sit nostrum voluptatem qui tempora unde? Sit rerum magnam nam ipsam nesciunt aut rerum necessitatibus est quia esse non magni quae.',
+            content: 'Aut eius excepturi ex recusandae eius est minima molestiae. Nam dolores iusto ad fugit reprehenderit hic dolorem quisquam et quia omnis non suscipit nihil sit libero distinctio. Ad dolorem tempora sit nostrum voluptatem qui tempora unde? Sit rerum magnam nam ipsam nesciunt aut rerum necessitatibus est quia esse non magni quae.',
           ),
           MyStepItem(
             time: '2022-01-03',
             title: 'Third event',
-            content:
-                'Sit culpa quas ex nulla animi qui deleniti minus rem placeat mollitia. Et enim doloremque et quia sequi ea dolores voluptatem ea rerum vitae. Aut itaque incidunt est aperiam vero sit explicabo fuga id optio quis et molestiae nulla ex quae quam. Ab eius dolores ab tempora dolorum eos beatae soluta At ullam placeat est incidunt cumque.',
+            content: 'Sit culpa quas ex nulla animi qui deleniti minus rem placeat mollitia. Et enim doloremque et quia sequi ea dolores voluptatem ea rerum vitae. Aut itaque incidunt est aperiam vero sit explicabo fuga id optio quis et molestiae nulla ex quae quam. Ab eius dolores ab tempora dolorum eos beatae soluta At ullam placeat est incidunt cumque.',
           ),
         ],
       ),

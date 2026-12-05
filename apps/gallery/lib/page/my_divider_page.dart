@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:nexa_gallery/common_tools_catalog.dart';
+import 'package:nexa_gallery/nexa_catalog.dart';
 
 import '../../base/example_widget.dart';
 
@@ -10,8 +10,7 @@ class MyDividerPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return ExamplePage(
       title: myTitle(context),
-      desc:
-          'Used to segment, organize, and refine logically organized element content and page structure.',
+      desc: 'Used to segment, organize, and refine logically organized element content and page structure.',
       exampleCodeGroup: 'divider',
       children: [
         ExampleModule(

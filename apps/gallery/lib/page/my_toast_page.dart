@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:nexa_gallery/common_tools_catalog.dart';
+import 'package:nexa_gallery/nexa_catalog.dart';
 
 import '../../base/example_widget.dart';
 
@@ -14,8 +14,7 @@ class MyToastPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return ExamplePage(
       title: myTitle(context),
-      desc:
-          'A non-modal, unobtrusive window element used to display brief, auto-expiring information to the user.',
+      desc: 'A non-modal, unobtrusive window element used to display brief, auto-expiring information to the user.',
       exampleCodeGroup: 'toast',
       children: [
         ExampleModule(

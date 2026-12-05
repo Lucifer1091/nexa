@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:nexa_gallery/common_tools_catalog.dart';
+import 'package:nexa_gallery/nexa_catalog.dart';
 
 import '../base/example_widget.dart';
 
@@ -35,8 +35,7 @@ class _MyBackTopPageState extends State<MyBackTopPage> {
     return ExamplePage(
       scrollController: controller,
       title: myTitle(),
-      desc:
-          'Used to help users quickly return to the top of the page when the page is too long and slides down.',
+      desc: 'Used to help users quickly return to the top of the page when the page is too long and slides down.',
       exampleCodeGroup: 'backtop',
       floatingActionButton: Stack(
         clipBehavior: Clip.none,

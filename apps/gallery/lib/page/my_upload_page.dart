@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:nexa_gallery/common_tools_catalog.dart';
+import 'package:nexa_gallery/nexa_catalog.dart';
 
 import '../base/example_widget.dart';
 
@@ -98,8 +98,7 @@ class MyUploadState extends State<MyUploadPage> {
     return ExamplePage(
       title: myTitle(),
       exampleCodeGroup: 'upload',
-      desc:
-          'This is used for uploading images from the photo gallery or uploading images taken by a camera.',
+      desc: 'This is used for uploading images from the photo gallery or uploading images taken by a camera.',
       children: [
         ExampleModule(
           title: 'Component Types',

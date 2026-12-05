@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:nexa_gallery/common_tools_catalog.dart';
+import 'package:nexa_gallery/nexa_catalog.dart';
 
 import '../../base/example_widget.dart';
 
@@ -15,8 +15,7 @@ class _MySkeletonPageState extends State<MySkeletonPage> {
   Widget build(BuildContext context) {
     return ExamplePage(
       title: myTitle(),
-      desc:
-          'When the network is slow, show the user the general structure of the page before the actual page data loads.',
+      desc: 'When the network is slow, show the user the general structure of the page before the actual page data loads.',
       exampleCodeGroup: 'skeleton',
       children: [
         ExampleModule(

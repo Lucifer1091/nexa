@@ -1,4 +1,4 @@
-import 'package:nexa_gallery/common_tools_catalog.dart';
+import 'package:nexa_gallery/nexa_catalog.dart';
 import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
@@ -11,8 +11,7 @@ class MyTreePage extends StatelessWidget {
   Widget build(BuildContext context) {
     return ExamplePage(
       title: myTitle(context),
-      desc:
-          'Trees display hierarchical data with expandable branches, nested items, and optional node selection.',
+      desc: 'Trees display hierarchical data with expandable branches, nested items, and optional node selection.',
       exampleCodeGroup: 'tree',
       children: [
         ExampleModule(

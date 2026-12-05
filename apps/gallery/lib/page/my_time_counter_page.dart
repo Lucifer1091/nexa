@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:nexa_gallery/common_tools_catalog.dart';
+import 'package:nexa_gallery/nexa_catalog.dart';
+
 import '../../base/example_widget.dart';
 
 class MyTimeCounterPage extends StatelessWidget {
@@ -9,8 +10,7 @@ class MyTimeCounterPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return ExamplePage(
       title: myTitle(context),
-      desc:
-          'Used as a visual tool that tracks the remaining days, hours, and minutes',
+      desc: 'Used as a visual tool that tracks the remaining days, hours, and minutes',
       exampleCodeGroup: 'timeCounter',
       children: [
         ExampleModule(

@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:nexa_gallery/common_tools_catalog.dart';
+import 'package:nexa_gallery/nexa_catalog.dart';
 
 import '../base/example_widget.dart';
 
@@ -25,8 +25,7 @@ class MyCollapsePageState extends State<MyCollapsePage> {
     return ExamplePage(
       title: myTitle(),
       exampleCodeGroup: 'collapse',
-      desc:
-          'A vertically stacked list of items. Each item can be "expanded" or "collapsed" to reveal the content associated with that item.',
+      desc: 'A vertically stacked list of items. Each item can be "expanded" or "collapsed" to reveal the content associated with that item.',
       children: [
         ExampleModule(
           title: 'Component Types',

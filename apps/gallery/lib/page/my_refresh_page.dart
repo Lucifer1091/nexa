@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:nexa_gallery/common_tools_catalog.dart';
+import 'package:nexa_gallery/nexa_catalog.dart';
 
 import '../../base/example_widget.dart';
 
@@ -18,8 +18,7 @@ class _MyPullDownRefreshPageState extends State<MyPullDownRefreshPage> {
     return ExamplePage(
       title: myTitle(),
       exampleCodeGroup: 'refresh',
-      desc:
-          'Used to quickly refresh page information; the refresh can be either a full-page refresh or a partial page refresh.',
+      desc: 'Used to quickly refresh page information; the refresh can be either a full-page refresh or a partial page refresh.',
       showSingleChild: true,
       singleChild: _buildRefresh,
     );

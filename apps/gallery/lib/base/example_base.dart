@@ -1,8 +1,10 @@
-import 'package:nexa_gallery/common_tools_catalog.dart';
+import 'package:nexa_gallery/nexa_catalog.dart';
 import 'package:flutter/material.dart';
 
-typedef PageBuilder =
-    Widget Function(BuildContext context, ExamplePageModel model);
+typedef PageBuilder = Widget Function(
+  BuildContext context,
+  ExamplePageModel model,
+);
 
 class ExamplePageModel {
   ExamplePageModel({

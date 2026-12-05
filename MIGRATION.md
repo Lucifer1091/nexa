@@ -1,4 +1,52 @@
-# Migration to 0.1.0
+# Migrating from common_tools to nexa
+
+`common_tools` is now split into the `nexa_*` packages. The quickest move is
+to depend on the umbrella and replace every `common_tools` import with it:
+
+```yaml
+dependencies:
+  nexa: ^0.1.0
+```
+
+```dart
+import 'package:nexa/nexa.dart';
+```
+
+To depend on less, map each old entrypoint to its new library:
+
+| `package:common_tools/...` | New import |
+|---|---|
+| `common_tools.dart` | `package:nexa_ui/nexa_ui.dart` + `package:nexa_theme/localization.dart` |
+| `components.dart`, `components/*.dart`, `layout.dart`, `theme.dart`, `files.dart`, `utilities.dart` | `package:nexa_ui/<same path>` |
+| `extensions/context.dart`, `extensions/widget.dart` | `package:nexa_ui/extensions/<same name>` |
+| `extensions/date.dart`, `extensions/iterable.dart` | `package:nexa_core/date.dart` / `iterable.dart`; the Flutter parts (`TimeOfDay`, `DateTimeRange`, `toWidgetList`) are in `package:nexa_ui/extensions/<same name>` |
+| `extensions/duration.dart`, `map.dart`, `number.dart`, `string.dart` | `package:nexa_core/<same name>` |
+| `localization.dart` | `package:nexa_theme/localization.dart` |
+| `network.dart` | `package:nexa_network/nexa_network.dart` |
+| `services.dart` | `package:nexa_services/nexa_services.dart`; `IPAddressService` and `JwtDecoder` are in `nexa_network` |
+| URL launcher (`UrlLauncher`, `MyLaunchMode`, ...) | `package:nexa_services/url_launcher.dart` |
+
+## Breaking changes
+
+- **`MyUILayer(platform: ...)`.** `MyUpload` and `MyLinkText` no longer call
+  the image picker and `url_launcher` directly; they use the
+  `MyPlatformDelegate` installed by `MyUILayer`. Pass
+  `platform: const PlatformServices()` (from `nexa_services`). Without it,
+  `MyUpload` throws an error that explains the fix, and `MyLinkText` needs an
+  `onLinkTap`.
+- **Font family names.** The Geist fonts ship in `nexa_theme`, so the families
+  are `packages/nexa_theme/Geist` and `packages/nexa_theme/GeistMono`. Only
+  code that hard-coded `packages/common_tools/Geist` is affected; `MyTypography`
+  picks the right name.
+- **`MyPickedFile` is an interface.** It is pure Dart now, with the same
+  members and the same `fromPath` / `fromData` factories, but it can no longer
+  be extended; implement it instead. Convert from and to `XFile` with
+  `xFile.toMyPickedFile()` and `pickedFile.toXFile()` from `nexa_services`.
+- **`Map.printDebug`** logs through the nexa logger, in debug builds only.
+
+The sections below are the history of `common_tools` itself.
+
+## common_tools: migration to 0.1.0
 
 1. Pin the `v0.1.0` Git tag.
 2. Replace `package:common_tools/index.dart` and deep imports with a documented
@@ -12,7 +60,7 @@
 
 Theme construction and Lucide icon APIs are unchanged.
 
-## Unreleased color-scheme migration
+### common_tools: unreleased color-scheme migration
 
 `MyColorScheme` now requires these additional colors:
 

@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:nexa_gallery/common_tools_catalog.dart';
+import 'package:nexa_gallery/nexa_catalog.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../base/example_widget.dart';
@@ -44,8 +44,7 @@ class MyDrawerPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return ExamplePage(
       title: myTitle(context),
-      desc:
-          'Used as a switcher for a set of parallel pages/contents, it can display more options on the same screen than Tab.',
+      desc: 'Used as a switcher for a set of parallel pages/contents, it can display more options on the same screen than Tab.',
       exampleCodeGroup: 'drawer',
       navBarKey: navBarkey,
       children: [

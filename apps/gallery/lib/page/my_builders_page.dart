@@ -4,7 +4,7 @@ import '../base/example_widget.dart';
 
 import 'dart:async';
 
-import 'package:nexa_gallery/common_tools_catalog.dart';
+import 'package:nexa_gallery/nexa_catalog.dart';
 import 'package:flutter/rendering.dart';
 
 class MyBuildersPage extends StatelessWidget {
@@ -15,37 +15,32 @@ class MyBuildersPage extends StatelessWidget {
     return ExamplePage(
       title: myTitle(context),
       exampleCodeGroup: 'builders',
-      desc:
-          'Utility builders for async data, focus and hover state, lifecycle hooks, scroll controllers, and layout-driven composition.',
+      desc: 'Utility builders for async data, focus and hover state, lifecycle hooks, scroll controllers, and layout-driven composition.',
       children: [
         _buildModule('Async & Refresh', [
           BuilderDemoEntry(
             title: 'AutoRefreshBuilder',
             subtitle: 'Periodic rebuilds and scheduled callbacks.',
-            pageDescription:
-                'Runs a timer-driven builder or callback on a fixed interval. This demo shows a live ticker you can pause, resume, and reset.',
+            pageDescription: 'Runs a timer-driven builder or callback on a fixed interval. This demo shows a live ticker you can pause, resume, and reset.',
             demoBuilder: _buildAutoRefreshDemo,
           ),
           BuilderDemoEntry(
             title: 'FutureOrBuilder',
             subtitle: 'One API for immediate values and Futures.',
-            pageDescription:
-                'Accepts either a synchronous value or a Future and normalizes them into the same loading and success flow.',
+            pageDescription: 'Accepts either a synchronous value or a Future and normalizes them into the same loading and success flow.',
             demoBuilder: _buildFutureOrDemo,
           ),
           BuilderDemoEntry(
             title: 'EnhancedFutureBuilder',
             subtitle:
                 'Consistent loading, success, and error states for futures.',
-            pageDescription:
-                'Wraps FutureBuilder with explicit loading, success, and error slots. This demo simulates retryable async requests.',
+            pageDescription: 'Wraps FutureBuilder with explicit loading, success, and error slots. This demo simulates retryable async requests.',
             demoBuilder: _buildEnhancedFutureDemo,
           ),
           BuilderDemoEntry(
             title: 'EnhancedStreamBuilder',
             subtitle: 'Final-success and error handling for finite streams.',
-            pageDescription:
-                'Wraps StreamBuilder with explicit loading and error slots. In this implementation, success is shown when the stream completes.',
+            pageDescription: 'Wraps StreamBuilder with explicit loading and error slots. In this implementation, success is shown when the stream completes.',
             demoBuilder: _buildEnhancedStreamDemo,
           ),
         ]),
@@ -53,16 +48,14 @@ class MyBuildersPage extends StatelessWidget {
           BuilderDemoEntry(
             title: 'HoverBuilder',
             subtitle: 'Boolean hover state for desktop and web interactions.',
-            pageDescription:
-                'Exposes a simple hover boolean so widgets can react to pointer entry and exit without managing MouseRegion state directly.',
+            pageDescription: 'Exposes a simple hover boolean so widgets can react to pointer entry and exit without managing MouseRegion state directly.',
             demoBuilder: _buildHoverDemo,
           ),
           BuilderDemoEntry(
             title: 'FocusableControlBuilder',
             subtitle:
                 'Hover, focus, press, and keyboard activation in one builder.',
-            pageDescription:
-                'Combines gesture handling and FocusableActionDetector so a control can render directly from its current interaction state.',
+            pageDescription: 'Combines gesture handling and FocusableActionDetector so a control can render directly from its current interaction state.',
             demoBuilder: _buildFocusableControlDemo,
           ),
         ]),
@@ -70,23 +63,19 @@ class MyBuildersPage extends StatelessWidget {
           BuilderDemoEntry(
             title: 'KeepAliveWrapper',
             subtitle: 'Preserve child state across tab and page switches.',
-            pageDescription:
-                'Keeps a subtree alive when it would otherwise be disposed, which is handy for tab views and lazily built pages.',
+            pageDescription: 'Keeps a subtree alive when it would otherwise be disposed, which is handy for tab views and lazily built pages.',
             demoBuilder: _buildKeepAliveDemo,
           ),
           BuilderDemoEntry(
             title: 'LifecycleEventHandler',
-            subtitle:
-                'Listen to app lifecycle changes with current and previous state.',
-            pageDescription:
-                'Provides app lifecycle notifications and shared current and previous state access. Background the app and return to see it update.',
+            subtitle: 'Listen to app lifecycle changes with current and previous state.',
+            pageDescription: 'Provides app lifecycle notifications and shared current and previous state access. Background the app and return to see it update.',
             demoBuilder: _buildLifecycleDemo,
           ),
           BuilderDemoEntry(
             title: 'ListenablesBuilder',
             subtitle: 'Rebuild from multiple Listenable sources at once.',
-            pageDescription:
-                'Listens to several ValueNotifier or ChangeNotifier sources and rebuilds once whenever any of them change.',
+            pageDescription: 'Listens to several ValueNotifier or ChangeNotifier sources and rebuilds once whenever any of them change.',
             demoBuilder: _buildListenablesDemo,
           ),
         ]),
@@ -94,16 +83,14 @@ class MyBuildersPage extends StatelessWidget {
           BuilderDemoEntry(
             title: 'ScrollControllerBuilder',
             subtitle: 'Expose and own a ScrollController declaratively.',
-            pageDescription:
-                'Creates a ScrollController and hands it to the builder, keeping controller setup inside the widget tree.',
+            pageDescription: 'Creates a ScrollController and hands it to the builder, keeping controller setup inside the widget tree.',
             demoBuilder: _buildScrollControllerDemo,
           ),
           BuilderDemoEntry(
             title: 'ValueLayoutBuilder',
             subtitle:
                 'LayoutBuilder plus an extra injected value in constraints.',
-            pageDescription:
-                'A lower-level layout builder that receives both box constraints and a custom value. This demo feeds it a slider-controlled value directly.',
+            pageDescription: 'A lower-level layout builder that receives both box constraints and a custom value. This demo feeds it a slider-controlled value directly.',
             demoBuilder: _buildValueLayoutDemo,
           ),
         ]),
@@ -195,9 +182,8 @@ class BuilderEntryGroup extends StatelessWidget {
       child: MyCellGroup(
         bordered: true,
         theme: MyCellGroupTheme.card,
-        style: MyCellStyle.style(
-          context,
-        ).copyWith(cardPadding: EdgeInsets.zero),
+        style: MyCellStyle.style(context)
+            .copyWith(cardPadding: EdgeInsets.zero),
         cells: [
           for (final entry in entries)
             MyCell(
@@ -792,8 +778,7 @@ class _EnhancedStreamBuilderDemoState extends State<EnhancedStreamBuilderDemo> {
               ),
               inProgress: const LoadingPanel(
                 title: 'Receiving events',
-                message:
-                    'This builder shows its success view after the stream closes.',
+                message: 'This builder shows its success view after the stream closes.',
               ),
               onLoading: const LoadingPanel(
                 title: 'Subscribing to stream',

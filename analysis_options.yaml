@@ -1,3 +1,5 @@
+# Template for the per-package copies in packages/*/analysis_options.yaml;
+# at the root it covers tool/.
 include: package:flutter_lints/flutter.yaml
 
 analyzer:
@@ -18,7 +20,6 @@ analyzer:
     discarded_futures: error
     unawaited_futures: error
   exclude:
-    - test/.test_coverage.dart
     - build/**
 
 linter:

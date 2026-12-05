@@ -1,65 +1,49 @@
-# common_tools
+# nexa
 
-Private Flutter design-system package for Flutter 3.44+ and Dart 3.12+. It
-contains the supported `My*` component families, the existing animated theme,
-layout primitives, application-scoped overlays, localization contracts,
-networking, and services.
+A Flutter design system and app toolkit, split into focused packages. This
+repository is a [Dart pub workspace](https://dart.dev/tools/pub/workspaces):
+each package under `packages/` is published to pub.dev on its own, and
+`apps/gallery` is the interactive component catalog.
 
-## Install from a pinned Git tag
+> Work in progress: nexa is being split out of the private `common_tools`
+> package. See [MIGRATION.md](MIGRATION.md) to move an app over.
 
-```yaml
-dependencies:
-  common_tools:
-    git:
-      url: git@github.com:Lucifer1091/common_tools.git
-      ref: v0.1.0
-```
+| Package | What it contains | Needs Flutter |
+|---|---|---|
+| [nexa_core](packages/nexa_core) | Extensions, utilities, `Either`, `MyPickedFile` | no |
+| [nexa_network](packages/nexa_network) | `NetworkClient` and its Dio implementation | no |
+| [nexa_theme](packages/nexa_theme) | Color schemes, Geist typography, translations | yes |
+| [nexa_ui](packages/nexa_ui) | Components, layout, overlays, `MyUILayer` | yes |
+| [nexa_services](packages/nexa_services) | Biometrics, file and image picking, URL launching | yes |
+| [nexa](packages/nexa) | All of the above in one import | yes |
 
-Do not depend on a branch or commit from a production app. Tags are the release
-contract, and this package is intentionally excluded from pub.dev with
-`publish_to: none`.
-
-## Choose a public entrypoint
-
-```dart
-import 'package:common_tools/common_tools.dart'; // theme, layout, components
-import 'package:common_tools/components/forms.dart';
-import 'package:common_tools/components/feedback.dart';
-import 'package:common_tools/extensions/context.dart';
-import 'package:common_tools/network.dart';
-```
-
-`common_tools.dart` is the convenient UI facade. Prefer a narrow entrypoint in
-shared features and large apps so completions stay focused and ownership is
-obvious. Never import `package:common_tools/src/...`.
+Requires Flutter 3.50+ and Dart 3.14+.
 
 ## Install the UI layer
 
-Use `MyUILayer` from `MaterialApp.builder`. This preserves the package's
-existing inherited theme and animated interpolation while adding isolated
-toast/loading controllers and package localization.
+Use `MyUILayer` from `MaterialApp.builder`. It installs the animated theme,
+the toast and loading overlays, the package translations, and the platform
+services that `MyUpload` and `MyLinkText` use.
 
 ```dart
+import 'package:nexa/nexa.dart';
+
 MaterialApp(
   builder: (context, child) => MyUILayer(
     theme: MyColorScheme.fromName('blue'),
-    darkTheme: MyColorScheme.fromName(
-      'blue',
-      brightness: Brightness.dark,
-    ),
+    darkTheme: MyColorScheme.fromName('blue', brightness: Brightness.dark),
+    platform: const PlatformServices(), // from nexa_services
+    translationsResolver: (locale) => null, // null: built-in English
     child: child,
-    translationsResolver: (locale) {
-      // Return null to use the built-in English fallback.
-      return null;
-    },
   ),
 );
 ```
 
-## Provide an app-owned color scheme
+Apps that use only `nexa_ui` can pass their own `MyPlatformDelegate` instead
+of `PlatformServices`, or leave `platform` out if they never use `MyUpload`
+and give `MyLinkText` an `onLinkTap`.
 
-Apps can keep their own brand palettes outside this package and pass complete
-`MyColorScheme` values into both Material and `MyUILayer`:
+## Provide an app-owned color scheme
 
 ```dart
 final base = MyColorScheme.fromName('stone');
@@ -67,53 +51,44 @@ final brandScheme = base.copyWith(
   primary: const Color(0xFF983127),
   primaryForeground: const Color(0xFFFAFAF9),
   ring: const Color(0xFF983127),
-  selection: const Color(0xFF983127).withValues(alpha: .28),
-  chart1: const Color(0xFF983127),
-  chart2: const Color(0xFFB0A06C),
-  chart3: const Color(0xFF000000),
 );
 
 MaterialApp(
   theme: brandScheme.toMaterialTheme(),
-  builder: (context, child) => MyUILayer(
-    theme: brandScheme,
-    child: child,
-  ),
+  builder: (context, child) => MyUILayer(theme: brandScheme, child: child),
 );
 ```
 
-For a color picker, pass custom `MyColorSwitcherOption` values to
-`MyColorSwitcher` and resolve them in the consuming app.
-
-Overlay calls require a context below `MyUILayer`:
+Overlay calls need a context below `MyUILayer`:
 
 ```dart
 MyToast.success(context: context, title: 'Saved');
-await MyLoadingOverlay.async(
-  context,
-  future: repository.refresh,
-);
+await MyLoadingOverlay.async(context, future: repository.refresh);
 ```
 
-## Files and dependency boundaries
+## Imports
 
-Picker and download APIs return `MyPickedFile`; consumers do not need to import
-or depend on `XFile`. Component APIs similarly avoid re-exporting dependency
-packages. Supply caller-owned widgets through the documented widget slots when
-customizing icons or content.
+Every package has a main library (`package:nexa_ui/nexa_ui.dart`) and narrower
+ones (`package:nexa_ui/components/forms.dart`,
+`package:nexa_core/string.dart`, ...). Prefer the narrowest library that
+exposes what you need, and never import `package:nexa_*/src/...`.
 
 ## Platforms
 
-The supported matrix is Android, iOS, web, Windows, macOS, and Linux. A feature
-can still be platform-limited when its underlying OS capability is unavailable
-(for example biometrics).
+Android, iOS, web (including Wasm), Windows, macOS and Linux. A feature can
+still be limited by the platform (for example biometrics).
 
-## Version policy
+## Working in this repository
 
-The redesigned API starts at `0.1.0`. Before `1.0.0`, minor versions may contain
-breaking changes and patch versions contain compatible fixes. Every consuming
-app should pin an exact Git tag and review `CHANGELOG.md` plus
-`MIGRATION.md` before updating.
+```sh
+flutter pub get                         # resolves the whole workspace
+flutter analyze
+(cd packages/nexa_ui && flutter test)   # tests run per package
+dart run tool/generate_catalog.dart     # regenerate the API catalogue
+cd apps/gallery && flutter run          # the component catalog
+```
 
-The example application is the component catalog and uses only supported public
-entrypoints.
+## License
+
+The packages are MIT licensed; see each package's `LICENSE` and
+[THIRD_PARTY_NOTICES](THIRD_PARTY_NOTICES).

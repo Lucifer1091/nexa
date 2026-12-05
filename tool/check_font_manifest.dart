@@ -19,9 +19,9 @@ void main(List<String> arguments) {
     return;
   }
 
-  final manifest =
-      (jsonDecode(manifestFile.readAsStringSync()) as List<dynamic>)
-          .cast<Map<String, dynamic>>();
+  final manifest = (jsonDecode(
+    manifestFile.readAsStringSync(),
+  ) as List<dynamic>).cast<Map<String, dynamic>>();
   final entries = {
     for (final entry in manifest) entry['family'] as String: entry,
   };

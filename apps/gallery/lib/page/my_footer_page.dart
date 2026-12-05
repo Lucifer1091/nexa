@@ -1,6 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:nexa_gallery/common_tools_catalog.dart';
+import 'package:nexa_gallery/nexa_catalog.dart';
+
 import '../../base/example_widget.dart';
 
 class MyFooterPage extends StatefulWidget {
@@ -15,8 +16,7 @@ class _MyFooterPageState extends State<MyFooterPage> {
   Widget build(BuildContext context) {
     return ExamplePage(
       title: myTitle(),
-      desc:
-          "This is used to display the app's copyright notice, contact information, links to important pages, and other relevant content.",
+      desc: "This is used to display the app's copyright notice, contact information, links to important pages, and other relevant content.",
       exampleCodeGroup: 'footer',
       children: [
         ExampleModule(

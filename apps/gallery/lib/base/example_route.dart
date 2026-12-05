@@ -52,15 +52,13 @@ class MyRoute {
   }
 
   static String namedPagePath(String name) {
-    return Uri(
-      path: '/$componentsPath/${Uri.encodeComponent(name)}',
-    ).toString();
+    return Uri(path: '/$componentsPath/${Uri.encodeComponent(name)}')
+        .toString();
   }
 
   static String getApiPath(ExamplePageModel? model) {
-    return Uri(
-      path: '/$apiPath/${Uri.encodeComponent(model?.name ?? '')}',
-    ).toString();
+    return Uri(path: '/$apiPath/${Uri.encodeComponent(model?.name ?? '')}')
+        .toString();
   }
 
   static Route<dynamic> onGenerateRoute(RouteSettings settings) {

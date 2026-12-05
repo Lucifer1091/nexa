@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:nexa_gallery/common_tools_catalog.dart';
+import 'package:nexa_gallery/nexa_catalog.dart';
 
 import '../../base/example_widget.dart';
 
@@ -20,8 +20,7 @@ class MySwiperPage extends StatelessWidget {
     return ExamplePage(
       title: myTitle(context),
       exampleCodeGroup: 'swiper',
-      desc:
-          'A carousel widget displays multiple content items (images, text, videos, etc.) in a single, compact space, allowing users to swipe or click through them horizontally or vertically.',
+      desc: 'A carousel widget displays multiple content items (images, text, videos, etc.) in a single, compact space, allowing users to swipe or click through them horizontally or vertically.',
       children: [
         ExampleModule(
           title: 'Component Types',

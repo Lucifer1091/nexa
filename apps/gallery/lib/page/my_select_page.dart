@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:nexa_gallery/common_tools_catalog.dart';
+import 'package:nexa_gallery/nexa_catalog.dart';
+
 import '../../base/example_widget.dart';
 
 class UserModel {
@@ -29,8 +30,7 @@ class _MyelectPageState extends State<MyelectPage> {
   Widget build(BuildContext context) {
     return ExamplePage(
       title: myTitle(),
-      desc:
-          'Displays a list of options for the user to pick from—triggered by a button.',
+      desc: 'Displays a list of options for the user to pick from—triggered by a button.',
       exampleCodeGroup: 'dropdownMenu',
       children: [
         ExampleModule(

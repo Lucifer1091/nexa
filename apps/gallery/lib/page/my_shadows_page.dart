@@ -1,4 +1,4 @@
-import 'package:nexa_gallery/common_tools_catalog.dart';
+import 'package:nexa_gallery/nexa_catalog.dart';
 import 'package:flutter/material.dart';
 
 import '../../base/example_widget.dart';
@@ -65,8 +65,7 @@ class MyShadowsPage extends StatelessWidget {
           title: 'Elevation scale',
           children: [
             ExampleItem(
-              desc:
-                  'The main outward shadow scale from small controls to modal depth.',
+              desc: 'The main outward shadow scale from small controls to modal depth.',
               builder: _buildElevationScale,
               center: false,
               padding: const EdgeInsets.symmetric(horizontal: 16),

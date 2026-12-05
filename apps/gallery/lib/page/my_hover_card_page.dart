@@ -1,4 +1,4 @@
-import 'package:nexa_gallery/common_tools_catalog.dart';
+import 'package:nexa_gallery/nexa_catalog.dart';
 import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
@@ -11,8 +11,7 @@ class MyHoverCardPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return ExamplePage(
       title: myTitle(context),
-      desc:
-          'Hover cards display contextual content when users hover over or long-press an anchor.',
+      desc: 'Hover cards display contextual content when users hover over or long-press an anchor.',
       exampleCodeGroup: 'hover-card',
       children: [
         ExampleModule(
@@ -44,8 +43,7 @@ class MyHoverCardPage extends StatelessWidget {
         return const _ProfileCard(
           leading: FlutterLogo(),
           title: '@flutter',
-          content:
-              'The Flutter SDK provides the tools to build beautiful apps for mobile, web, and desktop from a single codebase.',
+          content: 'The Flutter SDK provides the tools to build beautiful apps for mobile, web, and desktop from a single codebase.',
         );
       },
       child: MyButton(type: MyButtonType.link, text: '@flutter', onTap: () {}),
@@ -59,8 +57,7 @@ class MyHoverCardPage extends StatelessWidget {
       hoverBuilder: (context) {
         return const _ProfileCard(
           title: 'Delayed reveal',
-          content:
-              'This card waits longer before opening and closes quickly after hover exits.',
+          content: 'This card waits longer before opening and closes quickly after hover exits.',
         );
       },
       child: MyButton(
@@ -76,8 +73,7 @@ class MyHoverCardPage extends StatelessWidget {
       hoverBuilder: (context) {
         return const _ProfileCard(
           title: 'Touch friendly',
-          content:
-              'Hover opens this card on desktop. Long press opens it on touch devices.',
+          content: 'Hover opens this card on desktop. Long press opens it on touch devices.',
         );
       },
       child: MyButton(

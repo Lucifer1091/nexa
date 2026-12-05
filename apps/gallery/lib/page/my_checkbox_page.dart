@@ -1,4 +1,4 @@
-import 'package:nexa_gallery/common_tools_catalog.dart';
+import 'package:nexa_gallery/nexa_catalog.dart';
 import 'package:flutter/material.dart';
 
 import '../../base/example_widget.dart';
@@ -32,8 +32,7 @@ class MyCheckboxPageState extends State<MyCheckboxPage> {
   Widget build(BuildContext context) {
     return ExamplePage(
       title: myTitle(),
-      desc:
-          'Used to perform multiple selections in a preset set of Options and present the selection results.',
+      desc: 'Used to perform multiple selections in a preset set of Options and present the selection results.',
       exampleCodeGroup: 'checkbox',
       children: [
         ExampleModule(
@@ -99,12 +98,10 @@ class MyCheckboxPageState extends State<MyCheckboxPage> {
           var title = 'Multiple Choice';
           var subTitle = '';
           if (index == 2) {
-            title =
-                'Multiple selections of Title, multiple lines, multiple selections of Title, multiple lines, multiple selections of Title, multiple lines, multiple selections of Title, multiple lines, multiple selections of Title, multiple lines, multiple selections of Title';
+            title = 'Multiple selections of Title, multiple lines, multiple selections of Title, multiple lines, multiple selections of Title, multiple lines, multiple selections of Title, multiple lines, multiple selections of Title, multiple lines, multiple selections of Title';
           }
           if (index == 3) {
-            subTitle =
-                'Description information description information description information description information description information description information description information description information';
+            subTitle = 'Description information description information description information description information description information description information description information description information';
           }
           return MyCheckbox(
             id: 'index:$index',

@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:nexa_gallery/common_tools_catalog.dart';
+import 'package:nexa_gallery/nexa_catalog.dart';
 import 'package:flutter/services.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
@@ -37,8 +37,7 @@ class _MyOtpPageState extends State<MyOtpPage> {
   Widget build(BuildContext context) {
     return ExamplePage(
       title: myTitle(),
-      desc:
-          'Accessible one-time password component with copy paste functionality.',
+      desc: 'Accessible one-time password component with copy paste functionality.',
       exampleCodeGroup: 'otp',
       children: [
         ExampleModule(

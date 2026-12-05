@@ -1,4 +1,4 @@
-import 'package:nexa_gallery/common_tools_catalog.dart';
+import 'package:nexa_gallery/nexa_catalog.dart';
 import 'package:flutter/material.dart';
 
 import '../base/example_widget.dart';
@@ -75,8 +75,7 @@ class _MyThemeColorsPageState extends State<MyThemeColorsPage> {
           title: 'Current semantic scheme',
           children: [
             ExampleItem(
-              desc:
-                  'The active context.colorScheme roles resolved for this page.',
+              desc: 'The active context.colorScheme roles resolved for this page.',
               builder: _buildSemanticRoles,
               center: false,
               padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -93,8 +92,7 @@ class _MyThemeColorsPageState extends State<MyThemeColorsPage> {
           title: 'Built-in color schemes',
           children: [
             ExampleItem(
-              desc:
-                  'Generated shadcn-style schemes composed from a base color and an accent color.',
+              desc: 'Generated shadcn-style schemes composed from a base color and an accent color.',
               builder: _buildBaseAccentSchemes,
               center: false,
               padding: const EdgeInsets.symmetric(horizontal: 16),

@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:nexa_gallery/common_tools_catalog.dart';
+import 'package:nexa_gallery/nexa_catalog.dart';
 import 'package:flutter/material.dart';
 
 import '../base/example_widget.dart';
@@ -13,8 +13,7 @@ class MyListsPage extends StatelessWidget {
     return ExamplePage(
       title: myTitle(context),
       exampleCodeGroup: 'lists',
-      desc:
-          'Examples for the list, paging, expansion, and reorder widgets exported from lib/widgets/lists.',
+      desc: 'Examples for the list, paging, expansion, and reorder widgets exported from lib/widgets/lists.',
       children: [
         ExampleModule(
           title: 'Tiles & Expansion',
@@ -594,8 +593,7 @@ class _TimerSmoothPageIndicatorDemoState
                 padding: const EdgeInsets.only(bottom: 8, left: 16, right: 16),
                 child: _PagerCard(
                   title: 'Step ${index + 1}',
-                  message:
-                      'This panel advances when TimerSmoothPageIndicator changes to the next step.',
+                  message: 'This panel advances when TimerSmoothPageIndicator changes to the next step.',
                   color: _palette[index],
                 ),
               );

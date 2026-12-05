@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import 'package:nexa_gallery/common_tools_catalog.dart';
+import 'package:nexa_gallery/nexa_catalog.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../base/example_widget.dart';
@@ -50,8 +50,7 @@ class MyImageState extends State<MyImagePage>
     return ExamplePage(
       title: myTitle(),
       exampleCodeGroup: 'image',
-      desc:
-          'Used for displaying images, it mainly involves centering, stretching, and tiling in various ways.',
+      desc: 'Used for displaying images, it mainly involves centering, stretching, and tiling in various ways.',
       children: [
         ExampleModule(
           title: 'Component Types',

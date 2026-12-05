@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:nexa_gallery/common_tools_catalog.dart';
+import 'package:nexa_gallery/nexa_catalog.dart';
 
 import '../base/example_widget.dart';
 
@@ -10,8 +10,7 @@ class MyLinkPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return ExamplePage(
       title: myTitle(context),
-      desc:
-          'When the function can be clearly expressed by an icon, you can use a pure icon floating button, such as: add, publish.',
+      desc: 'When the function can be clearly expressed by an icon, you can use a pure icon floating button, such as: add, publish.',
       exampleCodeGroup: 'link',
       children: [
         ExampleModule(

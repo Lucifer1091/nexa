@@ -1,4 +1,4 @@
-import 'package:nexa_gallery/common_tools_catalog.dart';
+import 'package:nexa_gallery/nexa_catalog.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
@@ -72,8 +72,7 @@ class _MyInputViewPageState extends State<MyInputViewPage> {
   Widget build(BuildContext context) {
     return ExamplePage(
       title: myTitle(),
-      desc:
-          'Displays a form input field or a component that looks like an input field.',
+      desc: 'Displays a form input field or a component that looks like an input field.',
       exampleCodeGroup: 'input',
       children: [
         ExampleModule(

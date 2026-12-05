@@ -1,4 +1,4 @@
-import 'package:nexa_gallery/common_tools_catalog.dart';
+import 'package:nexa_gallery/nexa_catalog.dart';
 import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
@@ -53,8 +53,7 @@ class MyTablePage extends StatelessWidget {
   Widget build(BuildContext context) {
     return ExamplePage(
       title: myTitle(context),
-      desc:
-          'Tables are commonly used to display multiple data sets with similar structures, facilitating organization, comparison, and analysis. They also allow for data searching, filtering, and sorting. Generally, they consist of three parts: a header, data rows, and a footer.',
+      desc: 'Tables are commonly used to display multiple data sets with similar structures, facilitating organization, comparison, and analysis. They also allow for data searching, filtering, and sorting. Generally, they consist of three parts: a header, data rows, and a footer.',
       exampleCodeGroup: 'table',
       children: [
         ExampleModule(

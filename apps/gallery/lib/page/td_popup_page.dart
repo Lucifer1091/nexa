@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:nexa_gallery/common_tools_catalog.dart';
+import 'package:nexa_gallery/nexa_catalog.dart';
 
 import '../base/example_widget.dart';
 
@@ -72,8 +72,7 @@ class TDPopupPageState extends State<TDPopupPage> {
                     slideTransitionFrom: MySlideFrom.bottom,
                     builder: (context) {
                       return TDPopupBottomConfirmPanel(
-                        title:
-                            'Title CharacterTitle CharacterTitle CharacterTitle CharacterTitle CharacterTitle CharacterTitle CharacterTitle Character',
+                        title: 'Title CharacterTitle CharacterTitle CharacterTitle CharacterTitle CharacterTitle CharacterTitle CharacterTitle Character',
                         leftText: '点这里确认!',
                         leftTextColor: context.colorScheme.primary,
                         leftClick: () {
@@ -110,8 +109,7 @@ class TDPopupPageState extends State<TDPopupPage> {
                     slideTransitionFrom: MySlideFrom.bottom,
                     builder: (context) {
                       return TDPopupBottomDisplayPanel(
-                        title:
-                            'Title CharacterTitle CharacterTitle CharacterTitle CharacterTitle CharacterTitle CharacterTitle Character',
+                        title: 'Title CharacterTitle CharacterTitle CharacterTitle CharacterTitle CharacterTitle CharacterTitle Character',
                         closeColor: ThemeColors.error.shade500,
                         closeClick: () {
                           Navigator.maybePop(context);
@@ -147,8 +145,7 @@ class TDPopupPageState extends State<TDPopupPage> {
                           slideTransitionFrom: MySlideFrom.bottom,
                           builder: (context) {
                             return TDPopupBottomDisplayPanel(
-                              title:
-                                  'Title CharacterTitle CharacterTitle CharacterTitle CharacterTitle CharacterTitle CharacterTitle Character',
+                              title: 'Title CharacterTitle CharacterTitle CharacterTitle CharacterTitle CharacterTitle CharacterTitle Character',
                               closeColor: ThemeColors.error.shade500,
                               closeClick: () {
                                 Navigator.maybePop(context);
@@ -177,8 +174,7 @@ class TDPopupPageState extends State<TDPopupPage> {
                           slideTransitionFrom: MySlideFrom.bottom,
                           builder: (context) {
                             return TDPopupBottomConfirmPanel(
-                              title:
-                                  'Title CharacterTitle CharacterTitle CharacterTitle CharacterTitle CharacterTitle CharacterTitle Character',
+                              title: 'Title CharacterTitle CharacterTitle CharacterTitle CharacterTitle CharacterTitle CharacterTitle Character',
                               leftText: '点这里确认!',
                               leftTextColor: context.colorScheme.primary,
                               leftClick: () {
@@ -307,8 +303,7 @@ class TDPopupPageState extends State<TDPopupPage> {
                           slideTransitionFrom: MySlideFrom.bottom,
                           builder: (context) {
                             return TDPopupBottomDisplayPanel(
-                              title:
-                                  'Title CharacterTitle CharacterTitle CharacterTitle CharacterTitle CharacterTitle CharacterTitle Character',
+                              title: 'Title CharacterTitle CharacterTitle CharacterTitle CharacterTitle CharacterTitle CharacterTitle Character',
                               closeColor: ThemeColors.error.shade500,
                               closeClick: () {
                                 Navigator.maybePop(context);
@@ -350,8 +345,7 @@ class TDPopupPageState extends State<TDPopupPage> {
                           focusMove: true,
                           builder: (context) {
                             return TDPopupBottomDisplayPanel(
-                              title:
-                                  'Title CharacterTitle CharacterTitle CharacterTitle CharacterTitle CharacterTitle CharacterTitle Character',
+                              title: 'Title CharacterTitle CharacterTitle CharacterTitle CharacterTitle CharacterTitle CharacterTitle Character',
                               closeColor: ThemeColors.error.shade500,
                               closeClick: () {
                                 Navigator.maybePop(context);

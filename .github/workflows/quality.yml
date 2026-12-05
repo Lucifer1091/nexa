@@ -1,4 +1,4 @@
-name: Package quality
+name: Workspace quality
 
 on:
   pull_request:
@@ -20,15 +20,26 @@ jobs:
       # TODO(nexa Phase 4): drop --no-fatal-infos once the material_ui /
       # cupertino_ui import migration removes the Flutter 3.47 deprecations.
       - run: flutter analyze --no-fatal-infos
-      - run: dart analyze lib
-      - run: flutter test --coverage
-      # Flutter 3.44 bundles Dartdoc 9.0.4, which crashes on Flutter's own
-      # @docImport metadata. Run the isolated patched Dartdoc instead.
-      - run: dart run tool/check_dartdoc.dart
+      - name: Test every package
+        run: |
+          for package in packages/*/; do
+            echo "::group::$package"
+            (cd "$package" && flutter test --coverage) || exit 1
+            echo "::endgroup::"
+          done
+      - name: Check API docs build (dartdoc)
+        run: |
+          for package in packages/*/; do
+            (cd "$package" && dart doc --dry-run) || exit 1
+          done
       - run: dart run tool/generate_catalog.dart --check
       - run: dart test
         working-directory: tool/catalog
-      - run: dart pub publish --dry-run
+      - name: Publish dry-run
+        run: |
+          for package in packages/*/; do
+            (cd "$package" && flutter pub publish --dry-run) || exit 1
+          done
 
   platform-smoke:
     strategy:

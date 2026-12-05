@@ -1,4 +1,4 @@
-import 'package:nexa_gallery/common_tools_catalog.dart';
+import 'package:nexa_gallery/nexa_catalog.dart';
 import 'package:flutter/material.dart';
 
 import '../../base/example_widget.dart';
@@ -12,8 +12,7 @@ class MyButtonPage extends StatelessWidget {
       color: context.colorScheme.background,
       child: ExamplePage(
         title: myTitle(context),
-        desc:
-            'Used to start a closed-loop operation task, such as "delete" an object, "purchase" a product, etc. ',
+        desc: 'Used to start a closed-loop operation task, such as "delete" an object, "purchase" a product, etc. ',
         exampleCodeGroup: 'button',
         children: [
           ExampleModule(

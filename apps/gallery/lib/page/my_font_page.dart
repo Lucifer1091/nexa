@@ -1,4 +1,4 @@
-import 'package:nexa_gallery/common_tools_catalog.dart';
+import 'package:nexa_gallery/nexa_catalog.dart';
 import 'package:flutter/material.dart';
 
 import '../../base/example_widget.dart';
@@ -25,8 +25,7 @@ class MyFontPage extends StatelessWidget {
     return ExamplePage(
       padding: const EdgeInsets.all(8),
       title: myTitle(context),
-      desc:
-          'By default it uses Geist as default font family. To change it, add the local font to your project, for example in the /fonts directory. Then update your pubspec.yaml',
+      desc: 'By default it uses Geist as default font family. To change it, add the local font to your project, for example in the /fonts directory. Then update your pubspec.yaml',
       exampleCodeGroup: 'fonts',
       children: [
         ExampleModule(
@@ -62,8 +61,7 @@ class MyFontPage extends StatelessWidget {
           title: 'Applied typography',
           children: [
             ExampleItem(
-              desc:
-                  'Product copy, labels, source text, and aligned numeric data.',
+              desc: 'Product copy, labels, source text, and aligned numeric data.',
               builder: _buildAppliedExamples,
               center: false,
               padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -302,7 +300,7 @@ class _WeightRamp extends StatelessWidget {
           _SectionLabel(familyLabel),
           const Gap(12),
           Text(
-            'Weights 100-900 are bundled in common_tools.',
+            'Weights 100-900 are bundled in nexa_theme.',
             style: MyTypography.geistSansStyle.copyWith(
               color: colors.mutedForeground,
               fontSize: 13,

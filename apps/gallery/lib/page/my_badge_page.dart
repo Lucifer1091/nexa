@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:nexa_gallery/common_tools_catalog.dart';
+import 'package:nexa_gallery/nexa_catalog.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+
 import '../../base/example_widget.dart';
 
 class MyBadgePage extends StatefulWidget {
@@ -15,8 +16,7 @@ class _MyBadgePageState extends State<MyBadgePage> {
   Widget build(BuildContext context) {
     return ExamplePage(
       title: myTitle(),
-      desc:
-          'Used to inform users of the status changes of the area or the number of pending tasks. ',
+      desc: 'Used to inform users of the status changes of the area or the number of pending tasks. ',
       exampleCodeGroup: 'badge',
       children: [
         ExampleModule(

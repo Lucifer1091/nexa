@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:nexa_gallery/common_tools_catalog.dart';
+import 'package:nexa_gallery/nexa_catalog.dart';
+
 import '../../base/example_widget.dart';
 
 class MyResultPage extends StatefulWidget {
@@ -45,8 +46,7 @@ class _MyResultPageState extends State<MyResultPage> {
     return const MyResult(
       title: 'Success',
       theme: MyResultTheme.success,
-      subtitle:
-          'Your booking has been confirmed.\nPlease check your email for details.',
+      subtitle: 'Your booking has been confirmed.\nPlease check your email for details.',
     );
   }
 
@@ -62,8 +62,7 @@ class _MyResultPageState extends State<MyResultPage> {
     return const MyResult(
       title: 'Warning',
       theme: MyResultTheme.warning,
-      subtitle:
-          'There was a problem with your network connection.\nPlease check your connection and try again.',
+      subtitle: 'There was a problem with your network connection.\nPlease check your connection and try again.',
     );
   }
 
@@ -71,8 +70,7 @@ class _MyResultPageState extends State<MyResultPage> {
     return const MyResult(
       title: 'Info',
       theme: MyResultTheme.primary,
-      subtitle:
-          'Please read the comment carefully and search again.\n You can watch the tutorials for futher guidance.',
+      subtitle: 'Please read the comment carefully and search again.\n You can watch the tutorials for futher guidance.',
     );
   }
 
@@ -96,8 +94,7 @@ class _MyResultPageState extends State<MyResultPage> {
               contentWidget: const MyResult(
                 title: 'Success',
                 theme: MyResultTheme.success,
-                subtitle:
-                    'Your booking has been confirmed.\nPlease check your email for details.',
+                subtitle: 'Your booking has been confirmed.\nPlease check your email for details.',
               ),
             );
           },

@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:nexa_gallery/common_tools_catalog.dart';
+import 'package:nexa_gallery/nexa_catalog.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../base/example_widget.dart';
@@ -12,8 +12,7 @@ class MyNoticeBarPage extends StatelessWidget {
     return ExamplePage(
       title: myTitle(context),
       exampleCodeGroup: 'noticeBar',
-      desc:
-          'Displayed below the navigation bar to show helpful messages to users.',
+      desc: 'Displayed below the navigation bar to show helpful messages to users.',
       children: [
         ExampleModule(
           title: 'Component Types',
@@ -72,8 +71,7 @@ Widget _textNoticeBar(BuildContext context) {
 Widget _scrollNoticeBar(BuildContext context) {
   return const MyNoticeBar(
     marquee: true,
-    content:
-        'Informational message description informational message description informational message description informational message description informational message',
+    content: 'Informational message description informational message description informational message description informational message description informational message',
   );
 }
 
@@ -83,8 +81,7 @@ Widget _scrollIconNoticeBar(BuildContext context) {
     child: MyNoticeBar(
       prefixIcon: LucideIcons.megaphone,
       marquee: true,
-      content:
-          'Informational message description informational message description informational message description informational message description informational message',
+      content: 'Informational message description informational message description informational message description informational message description informational message',
     ),
   );
 }
