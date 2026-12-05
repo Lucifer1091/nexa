@@ -489,14 +489,7 @@ class _TransformerPageViewState extends State<TransformerPageView> {
     _transformer = widget.transformer;
     //  int index = widget.index ?? 0;
 
-    _pageController =
-        widget.pageController ??
-        TransformerPageController(
-          initialPage: widget.index,
-          itemCount: widget.itemCount,
-          loop: widget.loop,
-          reverse: widget.transformer != null && widget.transformer!.reverse,
-        );
+    _pageController = widget.pageController ?? _createPageController();
     // int initPage = _getRealIndexFromRenderIndex(index);
     // _pageController = new PageController(initialPage: initPage,viewportFraction: widget.viewportFraction);
     _fromIndex = _activeIndex = _pageController.initialPage;
@@ -513,17 +506,22 @@ class _TransformerPageViewState extends State<TransformerPageView> {
     _transformer = widget.transformer;
     final int index = widget.index;
     bool created = false;
-    if (_pageController != widget.pageController) {
+    // Swap controllers only when the parent passes a different one. A
+    // controller this state created is kept across rebuilds and disposed when
+    // replaced, after the PageView has detached from it.
+    if (widget.pageController != oldWidget.pageController) {
+      final TransformerPageController? owned = widget.pageController == null
+          ? null
+          : _ownedPageController;
       if (widget.pageController != null) {
         _pageController = widget.pageController!;
+        _ownedPageController = null;
       } else {
         created = true;
-        _pageController = TransformerPageController(
-          initialPage: widget.index,
-          itemCount: widget.itemCount,
-          loop: widget.loop,
-          reverse: widget.transformer != null && widget.transformer!.reverse,
-        );
+        _pageController = _createPageController();
+      }
+      if (owned != null) {
+        WidgetsBinding.instance.addPostFrameCallback((_) => owned.dispose());
       }
     }
 
@@ -631,11 +629,22 @@ class _TransformerPageViewState extends State<TransformerPageView> {
 
   ChangeNotifier? _controller;
 
+  /// The controller this state created because none was passed in.
+  TransformerPageController? _ownedPageController;
+
+  TransformerPageController _createPageController() {
+    return _ownedPageController = TransformerPageController(
+      initialPage: widget.index,
+      itemCount: widget.itemCount,
+      loop: widget.loop,
+      reverse: widget.transformer != null && widget.transformer!.reverse,
+    );
+  }
+
   @override
   void dispose() {
+    _controller?.removeListener(onChangeNotifier);
+    _ownedPageController?.dispose();
     super.dispose();
-    if (_controller != null) {
-      _controller?.removeListener(onChangeNotifier);
-    }
   }
 }

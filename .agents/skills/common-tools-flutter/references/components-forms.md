@@ -1728,6 +1728,7 @@ Owned public members:
 - `late Map data;`
 - `late int columnNum;`
 - `static const placeData;`
+- `void dispose ()`
 - `void refreshPresentDataAndController (int position, int selectedIndex, bool jump)`
 
 ### `MultiPickerCallback`

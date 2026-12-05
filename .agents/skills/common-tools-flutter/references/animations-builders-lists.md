@@ -722,6 +722,11 @@ Owned public members:
 - Source: `packages/nexa_ui/lib/src/widgets/builders/lifecycle_event_handler.dart`
 - Signature: `class LifecycleEventHandler extends WidgetsBindingObserver`
 
+Calls [onChangeState] when the app lifecycle state changes.
+
+Register one with [listenLifecycle] (or use [LifecycleMixin]), and read the
+app-wide state with [stateCurrent], [statePrevious] and [isPaused].
+
 Owned public members:
 - `Future<void> didChangeAppLifecycleState (AppLifecycleState state)`
 - `LifecycleEventHandler ({required this.onChangeState})`
@@ -729,7 +734,7 @@ Owned public members:
 - `static AppLifecycleState get stateCurrent`
 - `static AppLifecycleState get statePrevious`
 - `static LifecycleEventHandler listenLifecycle ({required void Function(AppLifecycleState) onChangeState})`
-- `static bool isPaused;`
+- `static bool get isPaused`
 - `static void unlistenLifecycle (LifecycleEventHandler observer)`
 
 ### `LifecycleMixin`

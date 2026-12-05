@@ -23,29 +23,6 @@ class GridChildPosDelegate extends ReorderableChildPosDelegate {
     Map<int, ReorderableItemViewState> items,
     BuildContext context,
   ) {
-    // can I get pos by child?
-    final child = items[index];
-    // I think the better is use the sliverGrid?
-    final childObject = child?.context.findRenderObject();
-
-    // so from the childObject, I still can't get pos?
-    if (childObject == null) {
-      debugPrint('index: $index is null');
-    } else {
-      if (childObject is RenderSliver) {
-        debugPrint('index: $index, pos: ${childObject.constraints}');
-      } else if (childObject is RenderBox) {
-        // childObject.localToGlobal(point)
-        debugPrint('index: $index, pos: ${childObject.semanticBounds}');
-      } else {
-        debugPrint('index: $index, $childObject');
-      }
-    }
-
-    // will it be not ready?
-    // index and the next is not ready?
-    // ok, but let's do it
-
     double width;
     final RenderObject? renderObject = context.findRenderObject();
 

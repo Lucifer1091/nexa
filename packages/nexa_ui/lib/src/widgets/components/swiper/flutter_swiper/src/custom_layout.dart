@@ -134,14 +134,14 @@ abstract class _CustomLayoutStateBase<T extends _SubSwiper> extends State<T>
       if (nextIndex != null && widget.onIndexChanged != null) {
         widget.onIndexChanged!(widget.getCorrectIndex(nextIndex));
       }
-    } catch (e) {
-      debugPrint(e.toString());
+    } catch (exception, stack) {
+      _reportSwiperError(exception, stack);
     } finally {
       if (nextIndex != null) {
         try {
           _animationController.value = 0.5;
-        } catch (e) {
-          debugPrint(e.toString());
+        } catch (exception, stack) {
+          _reportSwiperError(exception, stack);
         }
 
         _currentIndex = nextIndex;
@@ -412,4 +412,15 @@ class _CustomLayoutState extends _CustomLayoutStateBase<_CustomLayoutSwiper> {
 
     return child;
   }
+}
+
+void _reportSwiperError(Object exception, StackTrace stack) {
+  FlutterError.reportError(
+    FlutterErrorDetails(
+      exception: exception,
+      stack: stack,
+      library: 'nexa_ui',
+      context: ErrorDescription('while animating MySwiper'),
+    ),
+  );
 }

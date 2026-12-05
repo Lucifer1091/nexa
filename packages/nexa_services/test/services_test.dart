@@ -7,6 +7,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:local_auth_platform_interface/local_auth_platform_interface.dart';
 import 'package:nexa_core/nexa_core.dart';
 import 'package:nexa_services/nexa_services.dart';
+import 'package:nexa_theme/localization.dart';
 import 'package:plugin_platform_interface/plugin_platform_interface.dart';
 import 'package:url_launcher_platform_interface/link.dart';
 import 'package:url_launcher_platform_interface/url_launcher_platform_interface.dart';
@@ -35,6 +36,7 @@ final class _FakeLocalAuth extends LocalAuthPlatform
 
   final LocalAuthException? error;
   int calls = 0;
+  final List<String> reasons = <String>[];
 
   @override
   Future<bool> authenticate({
@@ -43,6 +45,7 @@ final class _FakeLocalAuth extends LocalAuthPlatform
     AuthenticationOptions options = const AuthenticationOptions(),
   }) async {
     calls += 1;
+    reasons.add(localizedReason);
     if (error != null) throw error!;
     return true;
   }
@@ -117,21 +120,59 @@ void main() {
   });
 
   group('Biometric.authenticate', () {
-    test('returns the platform result', () async {
+    test('returns BiometricSuccess when the platform authenticates', () async {
       LocalAuthPlatform.instance = _FakeLocalAuth();
-      expect(await Biometric.authenticate(), isTrue);
+      expect(await Biometric.authenticate(), isA<BiometricSuccess>());
     });
 
-    test('catches LocalAuthException instead of throwing', () async {
-      final auth = _FakeLocalAuth(
-        error: const LocalAuthException(
-          code: LocalAuthExceptionCode.noBiometricsEnrolled,
-        ),
-      );
+    test('passes the reason to the system prompt', () async {
+      final auth = _FakeLocalAuth();
       LocalAuthPlatform.instance = auth;
 
-      expect(await Biometric.authenticate(), isFalse);
-      expect(auth.calls, 1);
+      await Biometric.authenticate(reason: 'Unlock the vault');
+
+      expect(auth.reasons, ['Unlock the vault']);
     });
+
+    test('uses the English default reason without a context', () async {
+      final auth = _FakeLocalAuth();
+      LocalAuthPlatform.instance = auth;
+
+      await Biometric.authenticate();
+
+      expect(auth.reasons, [const MyEnglishTranslations().biometricReason]);
+    });
+
+    final cases = <LocalAuthExceptionCode, Matcher>{
+      LocalAuthExceptionCode.userCanceled: isA<BiometricCancelled>(),
+      LocalAuthExceptionCode.timeout: isA<BiometricCancelled>(),
+      LocalAuthExceptionCode.noBiometricsEnrolled: isA<BiometricNotEnrolled>(),
+      LocalAuthExceptionCode.noCredentialsSet: isA<BiometricNotEnrolled>(),
+      LocalAuthExceptionCode.temporaryLockout: isA<BiometricLockedOut>().having(
+        (r) => r.permanent,
+        'permanent',
+        isFalse,
+      ),
+      LocalAuthExceptionCode.biometricLockout: isA<BiometricLockedOut>().having(
+        (r) => r.permanent,
+        'permanent',
+        isTrue,
+      ),
+      LocalAuthExceptionCode.noBiometricHardware: isA<BiometricUnavailable>(),
+      LocalAuthExceptionCode.deviceError: isA<BiometricFailed>().having(
+        (r) => r.error,
+        'error',
+        isA<LocalAuthException>(),
+      ),
+    };
+    for (final MapEntry(key: code, value: matcher) in cases.entries) {
+      test('maps ${code.name} instead of throwing', () async {
+        final auth = _FakeLocalAuth(error: LocalAuthException(code: code));
+        LocalAuthPlatform.instance = auth;
+
+        expect(await Biometric.authenticate(), matcher);
+        expect(auth.calls, 1);
+      });
+    }
   });
 }

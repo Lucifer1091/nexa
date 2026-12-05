@@ -66,6 +66,14 @@ abstract class _TDPopupBaseState<T extends TDPopupBasePanel> extends State<T>
     WidgetsBinding.instance.addPostFrameCallback((_) => _measureChildHeight());
   }
 
+  @override
+  void dispose() {
+    _controller
+      ..removeListener(_updateHeight)
+      ..dispose();
+    super.dispose();
+  }
+
   /// Measure the subcomponent height and update the popup layout parameters
   /// 1. Get the subcomponent's rendered size
   /// 2. Calculate the actual required base height

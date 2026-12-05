@@ -2,8 +2,8 @@
 
 import 'dart:math';
 
+import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
-
 import 'package:nexa_theme/nexa_theme.dart';
 
 import '../button/my_button.dart';
@@ -64,12 +64,16 @@ class MyMultiPicker extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final lines = data.length;
-    final indexes = initialIndexes ?? [for (var i = 0; i < lines; i++) 0];
-    final controllers = <FixedExtentScrollController>[
-      for (var i = 0; i < lines; i++)
-        FixedExtentScrollController(initialItem: indexes[i]),
-    ];
+    return _ScrollControllers(
+      initialItems: initialIndexes ?? List<int>.filled(data.length, 0),
+      builder: (controllers) => _buildPicker(context, controllers),
+    );
+  }
+
+  Widget _buildPicker(
+    BuildContext context,
+    List<FixedExtentScrollController> controllers,
+  ) {
     final maxWidth = MediaQuery.of(context).size.width;
     return Container(
       width: maxWidth,
@@ -339,6 +343,12 @@ class _MyMultiLinkedPickerState extends State<MyMultiLinkedPicker> {
   }
 
   @override
+  void dispose() {
+    model.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     final maxWidth = MediaQuery.of(context).size.width;
     return Container(
@@ -562,6 +572,13 @@ class MultiLinkedPickerModel {
   late List<FixedExtentScrollController> controllers = [];
   late List<List> presentData = [];
 
+  /// Disposes the scroll controllers of every column.
+  void dispose() {
+    for (final controller in controllers) {
+      controller.dispose();
+    }
+  }
+
   void _init(List initialData) {
     int pIndex;
     controllers.clear();
@@ -677,4 +694,49 @@ class MultiLinkedPickerModel {
 
     return nextData as List;
   }
+}
+
+/// Owns one [FixedExtentScrollController] per column, so they are created
+/// once instead of on every build, and disposed with the picker.
+class _ScrollControllers extends StatefulWidget {
+  const _ScrollControllers({required this.initialItems, required this.builder});
+
+  final List<int> initialItems;
+  final Widget Function(List<FixedExtentScrollController> controllers) builder;
+
+  @override
+  State<_ScrollControllers> createState() => _ScrollControllersState();
+}
+
+class _ScrollControllersState extends State<_ScrollControllers> {
+  late List<FixedExtentScrollController> _controllers = _create();
+
+  List<FixedExtentScrollController> _create() => [
+    for (final item in widget.initialItems)
+      FixedExtentScrollController(initialItem: item),
+  ];
+
+  @override
+  void didUpdateWidget(_ScrollControllers oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (!listEquals(oldWidget.initialItems, widget.initialItems)) {
+      _disposeAll();
+      _controllers = _create();
+    }
+  }
+
+  void _disposeAll() {
+    for (final controller in _controllers) {
+      controller.dispose();
+    }
+  }
+
+  @override
+  void dispose() {
+    _disposeAll();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => widget.builder(_controllers);
 }

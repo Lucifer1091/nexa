@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'auth_refresh_strategy.dart';
 import 'cache_policy.dart';
 import 'cache_store.dart';
@@ -6,6 +8,10 @@ import 'network_interceptor.dart';
 import 'network_logger_config.dart';
 import 'retry_policy.dart';
 import 'token_provider.dart';
+
+/// Returns the scope that cached responses belong to, such as the signed-in
+/// user's ID, or `null` for responses shared by everyone.
+typedef CacheScope = FutureOr<String?> Function();
 
 /// Shared configuration applied to a network client.
 class NetworkConfig {
@@ -19,6 +25,7 @@ class NetworkConfig {
     this.tokenProvider,
     this.authRefreshStrategy,
     this.cacheStore,
+    this.cacheScope,
     this.defaultCachePolicy = CachePolicy.none,
     this.defaultRetryPolicy = RetryPolicy.standard,
     this.interceptors = const <NetworkInterceptor>[],
@@ -48,6 +55,14 @@ class NetworkConfig {
   /// Cache store used when a request enables caching.
   final CacheStore? cacheStore;
 
+  /// Separates cached responses by scope, read before every cached request.
+  ///
+  /// Return the signed-in user's ID (or `null` when signed out) so one user
+  /// never receives another user's cached responses. Without a scope, every
+  /// response is cached under its method and URL only; in that case call
+  /// `NetworkClient.clearCache` when the user signs out.
+  final CacheScope? cacheScope;
+
   /// Default cache policy applied when a request does not override it.
   final CachePolicy defaultCachePolicy;
 
@@ -67,6 +82,7 @@ class NetworkConfig {
     TokenProvider? tokenProvider,
     AuthRefreshStrategy? authRefreshStrategy,
     CacheStore? cacheStore,
+    CacheScope? cacheScope,
     CachePolicy? defaultCachePolicy,
     RetryPolicy? defaultRetryPolicy,
     List<NetworkInterceptor>? interceptors,
@@ -80,6 +96,7 @@ class NetworkConfig {
       tokenProvider: tokenProvider ?? this.tokenProvider,
       authRefreshStrategy: authRefreshStrategy ?? this.authRefreshStrategy,
       cacheStore: cacheStore ?? this.cacheStore,
+      cacheScope: cacheScope ?? this.cacheScope,
       defaultCachePolicy: defaultCachePolicy ?? this.defaultCachePolicy,
       defaultRetryPolicy: defaultRetryPolicy ?? this.defaultRetryPolicy,
       interceptors: interceptors ?? this.interceptors,

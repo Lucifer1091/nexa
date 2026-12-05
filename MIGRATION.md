@@ -56,6 +56,18 @@ To depend on less, map each old entrypoint to its new library:
   be extended; implement it instead. Convert from and to `XFile` with
   `xFile.toMyPickedFile()` and `pickedFile.toXFile()` from `nexa_services`.
 - **`Map.printDebug`** logs through the nexa logger, in debug builds only.
+- **`Biometric.authenticate` returns a `BiometricResult`** instead of `bool`:
+  `BiometricSuccess`, `BiometricCancelled`, `BiometricNotEnrolled`,
+  `BiometricLockedOut(permanent:)`, `BiometricUnavailable` or
+  `BiometricFailed(error)`. Use `result.isSuccess` for the old behaviour, or
+  `switch` over it. The `message` parameter is now `reason`; pass `context:`
+  to take the prompt from `MyTranslations.biometricReason`.
+- **`NetworkClient.clearCache()`** is new; custom `NetworkClient`
+  implementations must add it. Set `NetworkConfig.cacheScope` (for example
+  `() => session.userId`) so cached responses are never shared between users,
+  or call `clearCache()` on sign-out.
+- **`LifecycleEventHandler.isPaused`** can no longer be assigned; it, and
+  `stateCurrent`, now read the binding's real lifecycle state.
 
 The sections below are the history of `common_tools` itself.
 

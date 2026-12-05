@@ -78,7 +78,8 @@ Applications can subclass this type or return a customized instance from
 [MyLocalizationsDelegate.resolver].
 
 Owned public members:
-- `const MyTranslations ({this.loading = 'Loading…', this.retry = 'Retry', this.error = 'Something went wrong.', this.filePickFailed = 'Could not pick the file.', this.invalidFileFormat = 'Unsupported file format.', this.linkLaunchFailed = 'Could not open link. Please try again later.', this.dismiss = 'Dismiss', this.uploadImage = 'Upload image', this.uploadImagePrompt = 'How would you like to add the image?', this.captureFromCamera = 'Capture from camera', this.uploadFromGallery = 'Choose from gallery', this.cancel = 'Cancel'})`
+- `const MyTranslations ({this.loading = 'Loading…', this.retry = 'Retry', this.error = 'Something went wrong.', this.filePickFailed = 'Could not pick the file.', this.invalidFileFormat = 'Unsupported file format.', this.linkLaunchFailed = 'Could not open link. Please try again later.', this.dismiss = 'Dismiss', this.uploadImage = 'Upload image', this.uploadImagePrompt = 'How would you like to add the image?', this.captureFromCamera = 'Capture from camera', this.uploadFromGallery = 'Choose from gallery', this.cancel = 'Cancel', this.biometricReason = 'Confirm it’s you to continue.'})`
+- `final String biometricReason;`
 - `final String cancel;`
 - `final String captureFromCamera;`
 - `final String dismiss;`

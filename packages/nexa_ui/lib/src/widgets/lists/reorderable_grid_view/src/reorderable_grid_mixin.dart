@@ -118,10 +118,6 @@ mixin ReorderableGridStateMixin<T extends ReorderableGridWidgetMixin>
 
     final child = __items[index];
 
-    if (child == null) {
-      debugPrint('why child is null for index: $index, and __item: $__items');
-    }
-
     // how to do?
     final thisRenderObject = context.findRenderObject();
     // RenderSliverGrid
@@ -255,7 +251,6 @@ mixin ReorderableGridStateMixin<T extends ReorderableGridWidgetMixin>
   // position is the global position
   Drag _onDragStart(Offset position) {
     // how can I delay for take snapshot?
-    debugPrint('_onDragStart: $position, __dragIndex: $_dragIndex');
     assert(_dragInfo == null);
     widget.onDragStart?.call(_dragIndex!);
 

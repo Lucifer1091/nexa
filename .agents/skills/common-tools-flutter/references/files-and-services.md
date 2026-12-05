@@ -17,7 +17,7 @@ Use only the public imports shown below. Search exact APIs with `scripts/query_c
 
 ### Purpose
 
-This family contains 1 public APIs defined by the `packages/nexa_services/lib/src/services/biometric.dart` source family. No source-level purpose prose is available.
+Biometric and device-credential authentication through `local_auth`.
 
 ### Setup and platform
 
@@ -45,18 +45,126 @@ import 'package:nexa_services/nexa_services.dart';
 
 ### Related public symbols
 
-`Biometric`
+`Biometric`, `BiometricCancelled`, `BiometricFailed`, `BiometricLockedOut`, `BiometricNotEnrolled`, `BiometricResult`, `BiometricSuccess`, `BiometricUnavailable`
 
 ### `Biometric`
 
 - Kind: class
 - Import: `package:nexa_services/nexa_services.dart`
 - Source: `packages/nexa_services/lib/src/services/biometric.dart`
-- Signature: `class Biometric`
+- Signature: `abstract final class Biometric`
+
+Biometric and device-credential authentication through `local_auth`.
 
 Owned public members:
-- `static Future<bool> authenticate ({String? message = 'Please Authenticate to login automatically', bool biometricOnly = false})`
+- `static Future<BiometricResult> authenticate ({BuildContext? context, String? reason, bool biometricOnly = false})`
 - `static Future<bool> get isSupported`
+
+### `BiometricCancelled`
+
+- Kind: class
+- Import: `package:nexa_services/nexa_services.dart`
+- Source: `packages/nexa_services/lib/src/services/biometric.dart`
+- Signature: `final class BiometricCancelled extends BiometricResult`
+
+The user, the system or a timeout cancelled the prompt, or the user chose
+the fallback button.
+
+Owned public members:
+- `const BiometricCancelled ()`
+
+### `BiometricFailed`
+
+- Kind: class
+- Import: `package:nexa_services/nexa_services.dart`
+- Source: `packages/nexa_services/lib/src/services/biometric.dart`
+- Signature: `final class BiometricFailed extends BiometricResult`
+
+Authentication failed for another reason.
+
+Owned public members:
+- `const BiometricFailed ([this.error])`
+- `final Object? error;`
+
+### `BiometricLockedOut`
+
+- Kind: class
+- Import: `package:nexa_services/nexa_services.dart`
+- Source: `packages/nexa_services/lib/src/services/biometric.dart`
+- Signature: `final class BiometricLockedOut extends BiometricResult`
+
+Too many failed attempts locked authentication.
+
+Owned public members:
+- `const BiometricLockedOut ({required this.permanent})`
+- `final bool permanent;`
+
+### `BiometricNotEnrolled`
+
+- Kind: class
+- Import: `package:nexa_services/nexa_services.dart`
+- Source: `packages/nexa_services/lib/src/services/biometric.dart`
+- Signature: `final class BiometricNotEnrolled extends BiometricResult`
+
+The device supports authentication, but no biometrics or device
+credentials are enrolled.
+
+Owned public members:
+- `const BiometricNotEnrolled ()`
+
+### `BiometricResult`
+
+- Kind: class
+- Import: `package:nexa_services/nexa_services.dart`
+- Source: `packages/nexa_services/lib/src/services/biometric.dart`
+- Signature: `sealed class BiometricResult`
+
+The outcome of [Biometric.authenticate].
+
+Switch over it to handle every case:
+
+```dart
+switch (await Biometric.authenticate(context: context)) {
+  case BiometricSuccess():
+    signIn();
+  case BiometricCancelled():
+    break;
+  case BiometricNotEnrolled():
+    showEnrollHint();
+  case BiometricLockedOut(:final permanent):
+    showLockedOut(permanent);
+  case BiometricUnavailable() || BiometricFailed():
+    usePassword();
+}
+```
+
+Owned public members:
+- `bool get isSuccess`
+- `const BiometricResult ()`
+
+### `BiometricSuccess`
+
+- Kind: class
+- Import: `package:nexa_services/nexa_services.dart`
+- Source: `packages/nexa_services/lib/src/services/biometric.dart`
+- Signature: `final class BiometricSuccess extends BiometricResult`
+
+The user was authenticated.
+
+Owned public members:
+- `const BiometricSuccess ()`
+
+### `BiometricUnavailable`
+
+- Kind: class
+- Import: `package:nexa_services/nexa_services.dart`
+- Source: `packages/nexa_services/lib/src/services/biometric.dart`
+- Signature: `final class BiometricUnavailable extends BiometricResult`
+
+The device has no usable authentication hardware or support.
+
+Owned public members:
+- `const BiometricUnavailable ()`
 
 ## File Service
 

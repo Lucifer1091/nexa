@@ -1506,6 +1506,7 @@ Owned public members:
 - `Widget build (BuildContext context)`
 - `Widget getAllIcon (bool checked, bool halfSelected)`
 - `void didUpdateWidget (covariant MyTable oldWidget)`
+- `void dispose ()`
 - `void initState ()`
 
 ### `OnCellTap`

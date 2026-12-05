@@ -8,6 +8,8 @@ enum PageRouteAnimation { Fade, Scale, Rotate, Slide, SlideBottomTop }
 class MyPageRoute<T> {
   MyPageRoute._();
 
+  /// App-wide default transition duration for [build], used when no
+  /// duration is passed. Set it once at startup, before `runApp`.
   static Duration kDefaultTransitionDuration = 400.milliseconds;
 
   /// Builds a page route with the specified animation.

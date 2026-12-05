@@ -41,6 +41,13 @@ BasePainter	packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/sr
 BaseUnit	packages/nexa_ui/lib/src/widgets/components/date_time_picker/pickers/my_duration_picker.dart
 BinaryOperator	packages/nexa_core/lib/src/constants/types.dart
 Biometric	packages/nexa_services/lib/src/services/biometric.dart
+BiometricCancelled	packages/nexa_services/lib/src/services/biometric.dart
+BiometricFailed	packages/nexa_services/lib/src/services/biometric.dart
+BiometricLockedOut	packages/nexa_services/lib/src/services/biometric.dart
+BiometricNotEnrolled	packages/nexa_services/lib/src/services/biometric.dart
+BiometricResult	packages/nexa_services/lib/src/services/biometric.dart
+BiometricSuccess	packages/nexa_services/lib/src/services/biometric.dart
+BiometricUnavailable	packages/nexa_services/lib/src/services/biometric.dart
 BoolCallback	packages/nexa_core/lib/src/constants/types.dart
 BoolWidgetBuilder	packages/nexa_ui/lib/src/widgets/builders/hover_builder.dart
 BooleanExtensions	packages/nexa_core/lib/src/extensions/misc/bool.dart
@@ -62,6 +69,7 @@ CaMessages	packages/nexa_core/lib/src/utilities/timeago/messages/ca_messages.dar
 CaShortMessages	packages/nexa_core/lib/src/utilities/timeago/messages/ca_messages.dart
 CacheMode	packages/nexa_network/lib/src/core/cache_policy.dart
 CachePolicy	packages/nexa_network/lib/src/core/cache_policy.dart
+CacheScope	packages/nexa_network/lib/src/core/network_config.dart
 CacheStore	packages/nexa_network/lib/src/core/cache_store.dart
 CalendarValue	packages/nexa_ui/lib/src/widgets/components/date_time_picker/pickers/my_calendar_picker.dart
 CancelableCompleter	packages/nexa_core/lib/src/utilities/cancelable_retry.dart

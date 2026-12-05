@@ -980,7 +980,7 @@ import 'package:nexa_network/nexa_network.dart';
 
 ### Related public symbols
 
-`AuthRefreshStrategy`, `CacheMode`, `CachePolicy`, `CacheStore`, `CancelledNetworkException`, `ConnectionNetworkException`, `ConnectivityProbe`, `DioCancelToken`, `DioNetworkClient`, `DownloadRequest`, `DownloadResult`, `ForbiddenNetworkException`, `LogLevel`, `MemoryCacheStore`, `NetworkCacheEntry`, `NetworkCancelToken`, `NetworkClient`, `NetworkConfig`, `NetworkException`, `NetworkInterceptor`, `NetworkLogSink`, `NetworkLoggerConfig`, `NetworkRequest`, `NetworkResponse`, `NotFoundNetworkException`, `ParsingNetworkException`, `ProgressCallback`, `RateLimitedNetworkException`, `RequestMethod`, `RequestMethodX`, `ResponseDecoder`, `RetryPolicy`, `ServerNetworkException`, `StorageNetworkException`, `TimeoutNetworkException`, `TokenProvider`, `UnauthorizedNetworkException`, `UnknownNetworkException`, `ValidationNetworkException`
+`AuthRefreshStrategy`, `CacheMode`, `CachePolicy`, `CacheScope`, `CacheStore`, `CancelledNetworkException`, `ConnectionNetworkException`, `ConnectivityProbe`, `DioCancelToken`, `DioNetworkClient`, `DownloadRequest`, `DownloadResult`, `ForbiddenNetworkException`, `LogLevel`, `MemoryCacheStore`, `NetworkCacheEntry`, `NetworkCancelToken`, `NetworkClient`, `NetworkConfig`, `NetworkException`, `NetworkInterceptor`, `NetworkLogSink`, `NetworkLoggerConfig`, `NetworkRequest`, `NetworkResponse`, `NotFoundNetworkException`, `ParsingNetworkException`, `ProgressCallback`, `RateLimitedNetworkException`, `RequestMethod`, `RequestMethodX`, `ResponseDecoder`, `RetryPolicy`, `ServerNetworkException`, `StorageNetworkException`, `TimeoutNetworkException`, `TokenProvider`, `UnauthorizedNetworkException`, `UnknownNetworkException`, `ValidationNetworkException`
 
 ### `AuthRefreshStrategy`
 
@@ -1027,6 +1027,16 @@ Owned public members:
 - `final Duration ttl;`
 - `final bool allowStale;`
 - `static const CachePolicy none;`
+
+### `CacheScope`
+
+- Kind: typedef
+- Import: `package:nexa_network/nexa_network.dart`
+- Source: `packages/nexa_network/lib/src/core/network_config.dart`
+- Signature: `typedef CacheScope = FutureOr<String?> Function();`
+
+Returns the scope that cached responses belong to, such as the signed-in
+user's ID, or `null` for responses shared by everyone.
 
 ### `CacheStore`
 
@@ -1108,6 +1118,7 @@ Owned public members:
 - `DioNetworkClient ({required NetworkConfig config, Dio? dio, DioDownloadDelegate? downloadDelegate})`
 - `Future<DownloadResult> download (DownloadRequest request)`
 - `Future<NetworkResponse<T>> send <T> (NetworkRequest request, {required ResponseDecoder<T> decoder})`
+- `Future<void> clearCache ()`
 
 ### `DownloadRequest`
 
@@ -1239,6 +1250,7 @@ Public contract implemented by concrete network transports.
 Owned public members:
 - `Future<DownloadResult> download (DownloadRequest request)`
 - `Future<NetworkResponse<T>> send <T> (NetworkRequest request, {required ResponseDecoder<T> decoder})`
+- `Future<void> clearCache ()`
 
 ### `NetworkConfig`
 
@@ -1250,10 +1262,11 @@ Owned public members:
 Shared configuration applied to a network client.
 
 Owned public members:
-- `NetworkConfig copyWith ({String? baseUrl, Map<String, String>? defaultHeaders, Duration? defaultTimeout, NetworkLoggerConfig? loggerConfig, ConnectivityProbe? connectivityProbe, TokenProvider? tokenProvider, AuthRefreshStrategy? authRefreshStrategy, CacheStore? cacheStore, CachePolicy? defaultCachePolicy, RetryPolicy? defaultRetryPolicy, List<NetworkInterceptor>? interceptors})`
-- `const NetworkConfig ({this.baseUrl = '', this.defaultHeaders = const <String, String>{}, this.defaultTimeout = const Duration(seconds: 30), this.loggerConfig = const NetworkLoggerConfig(), this.connectivityProbe, this.tokenProvider, this.authRefreshStrategy, this.cacheStore, this.defaultCachePolicy = CachePolicy.none, this.defaultRetryPolicy = RetryPolicy.standard, this.interceptors = const <NetworkInterceptor>[]})`
+- `NetworkConfig copyWith ({String? baseUrl, Map<String, String>? defaultHeaders, Duration? defaultTimeout, NetworkLoggerConfig? loggerConfig, ConnectivityProbe? connectivityProbe, TokenProvider? tokenProvider, AuthRefreshStrategy? authRefreshStrategy, CacheStore? cacheStore, CacheScope? cacheScope, CachePolicy? defaultCachePolicy, RetryPolicy? defaultRetryPolicy, List<NetworkInterceptor>? interceptors})`
+- `const NetworkConfig ({this.baseUrl = '', this.defaultHeaders = const <String, String>{}, this.defaultTimeout = const Duration(seconds: 30), this.loggerConfig = const NetworkLoggerConfig(), this.connectivityProbe, this.tokenProvider, this.authRefreshStrategy, this.cacheStore, this.cacheScope, this.defaultCachePolicy = CachePolicy.none, this.defaultRetryPolicy = RetryPolicy.standard, this.interceptors = const <NetworkInterceptor>[]})`
 - `final AuthRefreshStrategy? authRefreshStrategy;`
 - `final CachePolicy defaultCachePolicy;`
+- `final CacheScope? cacheScope;`
 - `final CacheStore? cacheStore;`
 - `final ConnectivityProbe? connectivityProbe;`
 - `final Duration defaultTimeout;`

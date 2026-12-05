@@ -25,6 +25,10 @@ mixin LifecycleMixin<T extends StatefulWidget> on State<T> {
   }
 }
 
+/// Calls [onChangeState] when the app lifecycle state changes.
+///
+/// Register one with [listenLifecycle] (or use [LifecycleMixin]), and read the
+/// app-wide state with [stateCurrent], [statePrevious] and [isPaused].
 class LifecycleEventHandler extends WidgetsBindingObserver {
   LifecycleEventHandler({required this.onChangeState});
 
@@ -32,16 +36,13 @@ class LifecycleEventHandler extends WidgetsBindingObserver {
 
   @override
   Future<void> didChangeAppLifecycleState(AppLifecycleState state) async {
-    _statePrevious = _stateCurrent;
-    _stateCurrent = state;
-    isPaused = state.isPause;
-
     onChangeState(state);
   }
 
   static LifecycleEventHandler listenLifecycle({
     required void Function(AppLifecycleState) onChangeState,
   }) {
+    _LifecycleTracker.ensureInstalled();
     final observer = LifecycleEventHandler(onChangeState: onChangeState);
     WidgetsBinding.instance.addObserver(observer);
     return observer;
@@ -51,12 +52,40 @@ class LifecycleEventHandler extends WidgetsBindingObserver {
     WidgetsBinding.instance.removeObserver(observer);
   }
 
-  static AppLifecycleState _statePrevious = AppLifecycleState.resumed;
-  static AppLifecycleState _stateCurrent = AppLifecycleState.resumed;
+  /// The current app lifecycle state, as reported by the binding.
+  static AppLifecycleState get stateCurrent =>
+      WidgetsBinding.instance.lifecycleState ?? AppLifecycleState.resumed;
 
-  static AppLifecycleState get statePrevious => _statePrevious;
-  static AppLifecycleState get stateCurrent => _stateCurrent;
-  static bool isPaused = false;
+  /// The state before the last change, tracked since the first handler was
+  /// registered.
+  static AppLifecycleState get statePrevious =>
+      _LifecycleTracker.previous ?? stateCurrent;
+
+  /// Whether the app is hidden or paused.
+  static bool get isPaused => stateCurrent.isPause;
+}
+
+/// Tracks the previous lifecycle state once for the whole app. The app
+/// lifecycle is process-wide, so one observer is enough; individual handlers
+/// only receive events and never write shared state.
+final class _LifecycleTracker with WidgetsBindingObserver {
+  _LifecycleTracker._();
+
+  static _LifecycleTracker? _instance;
+  static AppLifecycleState? previous;
+  static AppLifecycleState? _last;
+
+  static void ensureInstalled() {
+    if (_instance != null) return;
+    _last = WidgetsBinding.instance.lifecycleState;
+    WidgetsBinding.instance.addObserver(_instance = _LifecycleTracker._());
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    previous = _last;
+    _last = state;
+  }
 }
 
 extension AppLifecycleStateExt on AppLifecycleState {

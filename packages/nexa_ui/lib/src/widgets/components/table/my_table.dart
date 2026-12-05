@@ -119,6 +119,12 @@ class MyTableState extends State<MyTable> {
   late List<bool> _checkedList;
   final _scrollController = ScrollController();
 
+  @override
+  void dispose() {
+    _scrollController.dispose();
+    super.dispose();
+  }
+
   Alignment _getVerticalAlign(MyTableColumnAlign x) {
     var xPos = 0.0;
     switch (x) {

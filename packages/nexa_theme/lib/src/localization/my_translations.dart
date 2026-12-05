@@ -21,6 +21,7 @@ class MyTranslations {
     this.captureFromCamera = 'Capture from camera',
     this.uploadFromGallery = 'Choose from gallery',
     this.cancel = 'Cancel',
+    this.biometricReason = 'Confirm it’s you to continue.',
   });
 
   final String loading;
@@ -35,6 +36,9 @@ class MyTranslations {
   final String captureFromCamera;
   final String uploadFromGallery;
   final String cancel;
+
+  /// The reason shown in the system biometric prompt.
+  final String biometricReason;
 
   static MyTranslations of(BuildContext context) {
     return Localizations.of<MyTranslations>(context, MyTranslations) ??

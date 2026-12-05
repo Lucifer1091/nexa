@@ -14,8 +14,13 @@ class DelayedBuilder extends StatefulWidget {
     this.alwaysTransition = false,
   });
 
+  /// App-wide default for [delay]. Set it once at startup, before `runApp`.
   static Duration defaultDelay = const Duration(milliseconds: 200);
+
+  /// App-wide default for [fadeDuration]. Set it once at startup.
   static Duration defaultDuration = const Duration(milliseconds: 300);
+
+  /// App-wide default for [placeholder]. Set it once at startup.
   static Widget? defaultPlaceholder;
 
   final WidgetBuilder builder;

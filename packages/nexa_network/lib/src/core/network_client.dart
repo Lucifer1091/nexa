@@ -1,5 +1,3 @@
-// ignore_for_file: one_member_abstracts
-
 import 'download_request.dart';
 import 'download_result.dart';
 import 'network_request.dart';
@@ -16,4 +14,7 @@ abstract interface class NetworkClient {
 
   /// Downloads a file and returns a cross-platform file result.
   Future<DownloadResult> download(DownloadRequest request);
+
+  /// Removes every cached response, for example when the user signs out.
+  Future<void> clearCache();
 }

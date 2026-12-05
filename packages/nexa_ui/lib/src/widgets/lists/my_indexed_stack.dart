@@ -220,7 +220,7 @@ class MyIndexedStackController extends ChangeNotifier
       removableIndexes.toSet(),
     );
     if (conflictingIndexes.isNotEmpty) {
-      debugPrint(
+      _debugWarn(
         '[MyIndexedStack] Warning: The same index is in both preloadIndexes and removableIndexes. '
         'It will be preloaded initially but disposed when not visible. Conflicting indexes: $conflictingIndexes',
       );
@@ -366,7 +366,9 @@ class MyIndexedStackController extends ChangeNotifier
 
   void preloadAdjacentPages([int range = 1]) {
     if (totalPages == null) {
-      debugPrint('Total pages are required to preload adjacent pages.');
+      _debugWarn(
+        '[MyIndexedStack] totalPages is required to preload adjacent pages.',
+      );
       return;
     }
 
@@ -398,4 +400,12 @@ class MyIndexedStackController extends ChangeNotifier
     }
     super.dispose();
   }
+}
+
+/// Prints a usage warning in debug builds only.
+void _debugWarn(String message) {
+  assert(() {
+    debugPrint(message);
+    return true;
+  }());
 }

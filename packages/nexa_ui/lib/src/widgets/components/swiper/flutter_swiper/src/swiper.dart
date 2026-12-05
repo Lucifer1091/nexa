@@ -294,10 +294,13 @@ abstract class _SwiperTimerMixin extends State<MySwiper> {
 
   MySwiperController? _controller;
 
+  /// The controller this state created because none was passed in.
+  MySwiperController? _ownedController;
+
   @override
   void initState() {
-    _controller = widget.controller;
-    _controller ??= MySwiperController();
+    _controller =
+        widget.controller ?? (_ownedController = MySwiperController());
 
     _controller?.addListener(_onController);
     _handleAutoplay();
@@ -316,12 +319,16 @@ abstract class _SwiperTimerMixin extends State<MySwiper> {
 
   @override
   void didUpdateWidget(MySwiper oldWidget) {
-    if (_controller != oldWidget.controller) {
-      if (oldWidget.controller != null) {
-        oldWidget.controller?.removeListener(_onController);
-        _controller = oldWidget.controller;
-        _controller?.addListener(_onController);
+    if (widget.controller != oldWidget.controller) {
+      _controller?.removeListener(_onController);
+      if (widget.controller != null) {
+        _ownedController?.dispose();
+        _ownedController = null;
+        _controller = widget.controller;
+      } else {
+        _controller = _ownedController = MySwiperController();
       }
+      _controller?.addListener(_onController);
     }
     _handleAutoplay();
     super.didUpdateWidget(oldWidget);
@@ -329,10 +336,8 @@ abstract class _SwiperTimerMixin extends State<MySwiper> {
 
   @override
   void dispose() {
-    if (_controller != null) {
-      _controller?.removeListener(_onController);
-      //  _controller.dispose();
-    }
+    _controller?.removeListener(_onController);
+    _ownedController?.dispose();
 
     _stopAutoplay();
     super.dispose();
@@ -400,6 +405,14 @@ class _MySwiperState extends _SwiperTimerMixin {
     super.initState();
   }
 
+  @override
+  void dispose() {
+    // Children (the page view) are unmounted first, so it is detached here.
+    _pageController?.dispose();
+    _pageController = null;
+    super.dispose();
+  }
+
   bool _isPageViewLayout() {
     return widget.layout == null || widget.layout == SwiperLayout.DEFAULT;
   }
@@ -422,6 +435,7 @@ class _MySwiperState extends _SwiperTimerMixin {
               widget.itemCount != oldWidget.itemCount ||
               widget.viewportFraction != oldWidget.viewportFraction ||
               _getReverse(widget) != _getReverse(oldWidget))) {
+        final TransformerPageController? old = _pageController;
         _pageController = TransformerPageController(
           initialPage: widget.index ?? 0,
           loop: widget.loop,
@@ -429,6 +443,10 @@ class _MySwiperState extends _SwiperTimerMixin {
           reverse: _getReverse(widget),
           viewportFraction: widget.viewportFraction,
         );
+        // The page view detaches from the old controller in this build.
+        if (old != null) {
+          WidgetsBinding.instance.addPostFrameCallback((_) => old.dispose());
+        }
       }
     } else {
       scheduleMicrotask(() {

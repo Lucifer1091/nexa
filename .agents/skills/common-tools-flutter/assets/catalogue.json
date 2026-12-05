@@ -3,7 +3,7 @@
   "source": "packages/*/lib/**/*.dart",
   "generatedBy": "dart run tool/generate_catalog.dart",
   "fileCount": 590,
-  "publicSymbolCount": 1053,
+  "publicSymbolCount": 1061,
   "entrypointCount": 33,
   "entrypoints": [
     "package:nexa/nexa.dart",
@@ -1203,11 +1203,168 @@
     {
       "name": "Biometric",
       "kind": "class",
-      "signature": "class Biometric",
-      "documentation": "",
+      "signature": "abstract final class Biometric",
+      "documentation": "Biometric and device-credential authentication through `local_auth`.",
       "members": [
-        "static Future<bool> authenticate ({String? message = 'Please Authenticate to login automatically', bool biometricOnly = false})",
+        "static Future<BiometricResult> authenticate ({BuildContext? context, String? reason, bool biometricOnly = false})",
         "static Future<bool> get isSupported"
+      ],
+      "deprecation": "",
+      "platforms": [],
+      "source": "packages/nexa_services/lib/src/services/biometric.dart",
+      "domain": "files-services",
+      "family": "biometric",
+      "reference": "references/files-and-services.md",
+      "imports": [
+        "package:nexa_services/nexa_services.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_services/nexa_services.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
+      "name": "BiometricCancelled",
+      "kind": "class",
+      "signature": "final class BiometricCancelled extends BiometricResult",
+      "documentation": "The user, the system or a timeout cancelled the prompt, or the user chose\nthe fallback button.",
+      "members": [
+        "const BiometricCancelled ()"
+      ],
+      "deprecation": "",
+      "platforms": [],
+      "source": "packages/nexa_services/lib/src/services/biometric.dart",
+      "domain": "files-services",
+      "family": "biometric",
+      "reference": "references/files-and-services.md",
+      "imports": [
+        "package:nexa_services/nexa_services.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_services/nexa_services.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
+      "name": "BiometricFailed",
+      "kind": "class",
+      "signature": "final class BiometricFailed extends BiometricResult",
+      "documentation": "Authentication failed for another reason.",
+      "members": [
+        "const BiometricFailed ([this.error])",
+        "final Object? error;"
+      ],
+      "deprecation": "",
+      "platforms": [],
+      "source": "packages/nexa_services/lib/src/services/biometric.dart",
+      "domain": "files-services",
+      "family": "biometric",
+      "reference": "references/files-and-services.md",
+      "imports": [
+        "package:nexa_services/nexa_services.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_services/nexa_services.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
+      "name": "BiometricLockedOut",
+      "kind": "class",
+      "signature": "final class BiometricLockedOut extends BiometricResult",
+      "documentation": "Too many failed attempts locked authentication.",
+      "members": [
+        "const BiometricLockedOut ({required this.permanent})",
+        "final bool permanent;"
+      ],
+      "deprecation": "",
+      "platforms": [],
+      "source": "packages/nexa_services/lib/src/services/biometric.dart",
+      "domain": "files-services",
+      "family": "biometric",
+      "reference": "references/files-and-services.md",
+      "imports": [
+        "package:nexa_services/nexa_services.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_services/nexa_services.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
+      "name": "BiometricNotEnrolled",
+      "kind": "class",
+      "signature": "final class BiometricNotEnrolled extends BiometricResult",
+      "documentation": "The device supports authentication, but no biometrics or device\ncredentials are enrolled.",
+      "members": [
+        "const BiometricNotEnrolled ()"
+      ],
+      "deprecation": "",
+      "platforms": [],
+      "source": "packages/nexa_services/lib/src/services/biometric.dart",
+      "domain": "files-services",
+      "family": "biometric",
+      "reference": "references/files-and-services.md",
+      "imports": [
+        "package:nexa_services/nexa_services.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_services/nexa_services.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
+      "name": "BiometricResult",
+      "kind": "class",
+      "signature": "sealed class BiometricResult",
+      "documentation": "The outcome of [Biometric.authenticate].\n\nSwitch over it to handle every case:\n\n```dart\nswitch (await Biometric.authenticate(context: context)) {\n  case BiometricSuccess():\n    signIn();\n  case BiometricCancelled():\n    break;\n  case BiometricNotEnrolled():\n    showEnrollHint();\n  case BiometricLockedOut(:final permanent):\n    showLockedOut(permanent);\n  case BiometricUnavailable() || BiometricFailed():\n    usePassword();\n}\n```",
+      "members": [
+        "bool get isSuccess",
+        "const BiometricResult ()"
+      ],
+      "deprecation": "",
+      "platforms": [],
+      "source": "packages/nexa_services/lib/src/services/biometric.dart",
+      "domain": "files-services",
+      "family": "biometric",
+      "reference": "references/files-and-services.md",
+      "imports": [
+        "package:nexa_services/nexa_services.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_services/nexa_services.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
+      "name": "BiometricSuccess",
+      "kind": "class",
+      "signature": "final class BiometricSuccess extends BiometricResult",
+      "documentation": "The user was authenticated.",
+      "members": [
+        "const BiometricSuccess ()"
+      ],
+      "deprecation": "",
+      "platforms": [],
+      "source": "packages/nexa_services/lib/src/services/biometric.dart",
+      "domain": "files-services",
+      "family": "biometric",
+      "reference": "references/files-and-services.md",
+      "imports": [
+        "package:nexa_services/nexa_services.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_services/nexa_services.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
+      "name": "BiometricUnavailable",
+      "kind": "class",
+      "signature": "final class BiometricUnavailable extends BiometricResult",
+      "documentation": "The device has no usable authentication hardware or support.",
+      "members": [
+        "const BiometricUnavailable ()"
       ],
       "deprecation": "",
       "platforms": [],
@@ -1772,6 +1929,26 @@
       "deprecation": "",
       "platforms": [],
       "source": "packages/nexa_network/lib/src/core/cache_policy.dart",
+      "domain": "core",
+      "family": "general",
+      "reference": "references/utilities-and-data-types.md",
+      "imports": [
+        "package:nexa_network/nexa_network.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_network/nexa_network.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
+      "name": "CacheScope",
+      "kind": "typedef",
+      "signature": "typedef CacheScope = FutureOr<String?> Function();",
+      "documentation": "Returns the scope that cached responses belong to, such as the signed-in\nuser's ID, or `null` for responses shared by everyone.",
+      "members": [],
+      "deprecation": "",
+      "platforms": [],
+      "source": "packages/nexa_network/lib/src/core/network_config.dart",
       "domain": "core",
       "family": "general",
       "reference": "references/utilities-and-data-types.md",
@@ -3631,7 +3808,8 @@
         "Dio get dio",
         "DioNetworkClient ({required NetworkConfig config, Dio? dio, DioDownloadDelegate? downloadDelegate})",
         "Future<DownloadResult> download (DownloadRequest request)",
-        "Future<NetworkResponse<T>> send <T> (NetworkRequest request, {required ResponseDecoder<T> decoder})"
+        "Future<NetworkResponse<T>> send <T> (NetworkRequest request, {required ResponseDecoder<T> decoder})",
+        "Future<void> clearCache ()"
       ],
       "deprecation": "",
       "platforms": [],
@@ -7510,6 +7688,28 @@
       "directImportAllowed": true
     },
     {
+      "name": "left",
+      "kind": "function",
+      "signature": "Either<L, R> left<L, R>(L l)",
+      "documentation": "Returns a `Left(l)`.\n\nShortcut for `Either.left(l)`.",
+      "members": [],
+      "deprecation": "",
+      "platforms": [],
+      "source": "packages/nexa_core/lib/src/data_types/either.dart",
+      "domain": "data-types",
+      "family": "data_types",
+      "reference": "references/utilities-and-data-types.md",
+      "imports": [
+        "package:nexa_core/nexa_core.dart",
+        "package:nexa_ui/nexa_ui.dart",
+        "package:nexa_ui/utilities.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_core/nexa_core.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
       "name": "Left",
       "kind": "class",
       "signature": "class Left<L, R> extends Either<L, R>",
@@ -7531,28 +7731,6 @@
         "const Left (this.value)",
         "final L value;"
       ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_core/lib/src/data_types/either.dart",
-      "domain": "data-types",
-      "family": "data_types",
-      "reference": "references/utilities-and-data-types.md",
-      "imports": [
-        "package:nexa_core/nexa_core.dart",
-        "package:nexa_ui/nexa_ui.dart",
-        "package:nexa_ui/utilities.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_core/nexa_core.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "left",
-      "kind": "function",
-      "signature": "Either<L, R> left<L, R>(L l)",
-      "documentation": "Returns a `Left(l)`.\n\nShortcut for `Either.left(l)`.",
-      "members": [],
       "deprecation": "",
       "platforms": [],
       "source": "packages/nexa_core/lib/src/data_types/either.dart",
@@ -7624,7 +7802,7 @@
       "name": "LifecycleEventHandler",
       "kind": "class",
       "signature": "class LifecycleEventHandler extends WidgetsBindingObserver",
-      "documentation": "",
+      "documentation": "Calls [onChangeState] when the app lifecycle state changes.\n\nRegister one with [listenLifecycle] (or use [LifecycleMixin]), and read the\napp-wide state with [stateCurrent], [statePrevious] and [isPaused].",
       "members": [
         "Future<void> didChangeAppLifecycleState (AppLifecycleState state)",
         "LifecycleEventHandler ({required this.onChangeState})",
@@ -7632,7 +7810,7 @@
         "static AppLifecycleState get stateCurrent",
         "static AppLifecycleState get statePrevious",
         "static LifecycleEventHandler listenLifecycle ({required void Function(AppLifecycleState) onChangeState})",
-        "static bool isPaused;",
+        "static bool get isPaused",
         "static void unlistenLifecycle (LifecycleEventHandler observer)"
       ],
       "deprecation": "",
@@ -8551,6 +8729,7 @@
         "late Map data;",
         "late int columnNum;",
         "static const placeData;",
+        "void dispose ()",
         "void refreshPresentDataAndController (int position, int selectedIndex, bool jump)"
       ],
       "deprecation": "",
@@ -22313,6 +22492,7 @@
         "Widget build (BuildContext context)",
         "Widget getAllIcon (bool checked, bool halfSelected)",
         "void didUpdateWidget (covariant MyTable oldWidget)",
+        "void dispose ()",
         "void initState ()"
       ],
       "deprecation": "",
@@ -23627,7 +23807,8 @@
       "signature": "@immutable class MyTranslations",
       "documentation": "Visible strings used by the design system.\n\nApplications can subclass this type or return a customized instance from\n[MyLocalizationsDelegate.resolver].",
       "members": [
-        "const MyTranslations ({this.loading = 'Loading…', this.retry = 'Retry', this.error = 'Something went wrong.', this.filePickFailed = 'Could not pick the file.', this.invalidFileFormat = 'Unsupported file format.', this.linkLaunchFailed = 'Could not open link. Please try again later.', this.dismiss = 'Dismiss', this.uploadImage = 'Upload image', this.uploadImagePrompt = 'How would you like to add the image?', this.captureFromCamera = 'Capture from camera', this.uploadFromGallery = 'Choose from gallery', this.cancel = 'Cancel'})",
+        "const MyTranslations ({this.loading = 'Loading…', this.retry = 'Retry', this.error = 'Something went wrong.', this.filePickFailed = 'Could not pick the file.', this.invalidFileFormat = 'Unsupported file format.', this.linkLaunchFailed = 'Could not open link. Please try again later.', this.dismiss = 'Dismiss', this.uploadImage = 'Upload image', this.uploadImagePrompt = 'How would you like to add the image?', this.captureFromCamera = 'Capture from camera', this.uploadFromGallery = 'Choose from gallery', this.cancel = 'Cancel', this.biometricReason = 'Confirm it’s you to continue.'})",
+        "final String biometricReason;",
         "final String cancel;",
         "final String captureFromCamera;",
         "final String dismiss;",
@@ -24934,7 +25115,8 @@
       "documentation": "Public contract implemented by concrete network transports.",
       "members": [
         "Future<DownloadResult> download (DownloadRequest request)",
-        "Future<NetworkResponse<T>> send <T> (NetworkRequest request, {required ResponseDecoder<T> decoder})"
+        "Future<NetworkResponse<T>> send <T> (NetworkRequest request, {required ResponseDecoder<T> decoder})",
+        "Future<void> clearCache ()"
       ],
       "deprecation": "",
       "platforms": [],
@@ -24956,10 +25138,11 @@
       "signature": "class NetworkConfig",
       "documentation": "Shared configuration applied to a network client.",
       "members": [
-        "NetworkConfig copyWith ({String? baseUrl, Map<String, String>? defaultHeaders, Duration? defaultTimeout, NetworkLoggerConfig? loggerConfig, ConnectivityProbe? connectivityProbe, TokenProvider? tokenProvider, AuthRefreshStrategy? authRefreshStrategy, CacheStore? cacheStore, CachePolicy? defaultCachePolicy, RetryPolicy? defaultRetryPolicy, List<NetworkInterceptor>? interceptors})",
-        "const NetworkConfig ({this.baseUrl = '', this.defaultHeaders = const <String, String>{}, this.defaultTimeout = const Duration(seconds: 30), this.loggerConfig = const NetworkLoggerConfig(), this.connectivityProbe, this.tokenProvider, this.authRefreshStrategy, this.cacheStore, this.defaultCachePolicy = CachePolicy.none, this.defaultRetryPolicy = RetryPolicy.standard, this.interceptors = const <NetworkInterceptor>[]})",
+        "NetworkConfig copyWith ({String? baseUrl, Map<String, String>? defaultHeaders, Duration? defaultTimeout, NetworkLoggerConfig? loggerConfig, ConnectivityProbe? connectivityProbe, TokenProvider? tokenProvider, AuthRefreshStrategy? authRefreshStrategy, CacheStore? cacheStore, CacheScope? cacheScope, CachePolicy? defaultCachePolicy, RetryPolicy? defaultRetryPolicy, List<NetworkInterceptor>? interceptors})",
+        "const NetworkConfig ({this.baseUrl = '', this.defaultHeaders = const <String, String>{}, this.defaultTimeout = const Duration(seconds: 30), this.loggerConfig = const NetworkLoggerConfig(), this.connectivityProbe, this.tokenProvider, this.authRefreshStrategy, this.cacheStore, this.cacheScope, this.defaultCachePolicy = CachePolicy.none, this.defaultRetryPolicy = RetryPolicy.standard, this.interceptors = const <NetworkInterceptor>[]})",
         "final AuthRefreshStrategy? authRefreshStrategy;",
         "final CachePolicy defaultCachePolicy;",
+        "final CacheScope? cacheScope;",
         "final CacheStore? cacheStore;",
         "final ConnectivityProbe? connectivityProbe;",
         "final Duration defaultTimeout;",
@@ -35922,9 +36105,11 @@
       "internal": true,
       "directImportAllowed": false,
       "declarations": [
+        "CacheScope",
         "NetworkConfig"
       ],
       "exportedDeclarations": [
+        "CacheScope",
         "NetworkConfig"
       ],
       "exposedBy": [
@@ -36646,10 +36831,24 @@
       "internal": true,
       "directImportAllowed": false,
       "declarations": [
-        "Biometric"
+        "Biometric",
+        "BiometricCancelled",
+        "BiometricFailed",
+        "BiometricLockedOut",
+        "BiometricNotEnrolled",
+        "BiometricResult",
+        "BiometricSuccess",
+        "BiometricUnavailable"
       ],
       "exportedDeclarations": [
-        "Biometric"
+        "Biometric",
+        "BiometricCancelled",
+        "BiometricFailed",
+        "BiometricLockedOut",
+        "BiometricNotEnrolled",
+        "BiometricResult",
+        "BiometricSuccess",
+        "BiometricUnavailable"
       ],
       "exposedBy": [
         "package:nexa_services/nexa_services.dart",
@@ -40748,7 +40947,7 @@
         "packages/nexa_ui/lib/src/widgets/builders/value_builder.dart",
         "packages/nexa_ui/lib/src/widgets/builders/value_layout_builder.dart"
       ],
-      "privateDeclarationCount": 0,
+      "privateDeclarationCount": 1,
       "platforms": []
     },
     {
@@ -45389,7 +45588,7 @@
         "packages/nexa_ui/lib/src/widgets/components/picker/my_picker_item.dart",
         "packages/nexa_ui/lib/src/widgets/components/picker/no_wave_behavior.dart"
       ],
-      "privateDeclarationCount": 1,
+      "privateDeclarationCount": 3,
       "platforms": []
     },
     {
@@ -46676,7 +46875,7 @@
         "packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/swiper_pagination.dart",
         "packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/swiper_plugin.dart"
       ],
-      "privateDeclarationCount": 5,
+      "privateDeclarationCount": 6,
       "platforms": []
     },
     {
@@ -49263,7 +49462,7 @@
         "packages/nexa_ui/lib/src/widgets/lists/overflowable_stack.dart",
         "packages/nexa_ui/lib/src/widgets/lists/storyboard.dart"
       ],
-      "privateDeclarationCount": 1,
+      "privateDeclarationCount": 2,
       "platforms": []
     },
     {

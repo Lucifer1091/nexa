@@ -167,6 +167,10 @@ class _MyContextMenuState extends State<MyContextMenu> {
   }
 }
 
+/// Disables the browser's own context menu while any MyContextMenu is open.
+///
+/// The browser context menu belongs to the whole page, not to a widget tree,
+/// so this reference count is deliberately process-wide.
 class _MyBrowserContextMenuSuppressor {
   _MyBrowserContextMenuSuppressor._();
 

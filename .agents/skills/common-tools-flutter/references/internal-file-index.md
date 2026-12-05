@@ -110,7 +110,7 @@ Files under `packages/*/lib/src/` are implementation details. Navigate them when
 | `packages/nexa_network/lib/src/core/log_level.dart` | internal implementation | core / general | 1 | no |
 | `packages/nexa_network/lib/src/core/network_cancel_token.dart` | internal implementation | core / general | 1 | no |
 | `packages/nexa_network/lib/src/core/network_client.dart` | internal implementation | core / general | 1 | no |
-| `packages/nexa_network/lib/src/core/network_config.dart` | internal implementation | core / general | 1 | no |
+| `packages/nexa_network/lib/src/core/network_config.dart` | internal implementation | core / general | 2 | no |
 | `packages/nexa_network/lib/src/core/network_exception.dart` | internal implementation | core / general | 13 | no |
 | `packages/nexa_network/lib/src/core/network_interceptor.dart` | internal implementation | core / general | 1 | no |
 | `packages/nexa_network/lib/src/core/network_logger_config.dart` | internal implementation | core / general | 2 | no |
@@ -131,7 +131,7 @@ Files under `packages/*/lib/src/` are implementation details. Navigate them when
 | `packages/nexa_network/lib/src/services/ip_address.dart` | internal implementation | files-services / ip_address | 6 | no |
 | `packages/nexa_network/lib/src/services/jwt_decoder.dart` | internal implementation | files-services / jwt_decoder | 1 | no |
 | `packages/nexa_services/lib/nexa_services.dart` | public facade | core / general | 0 | yes |
-| `packages/nexa_services/lib/src/services/biometric.dart` | internal implementation | files-services / biometric | 1 | no |
+| `packages/nexa_services/lib/src/services/biometric.dart` | internal implementation | files-services / biometric | 8 | no |
 | `packages/nexa_services/lib/src/services/file_service.dart` | internal implementation | files-services / file_service | 1 | no |
 | `packages/nexa_services/lib/src/services/image_converter.dart` | internal implementation | files-services / image_converter | 1 | no |
 | `packages/nexa_services/lib/src/services/platform_services.dart` | internal implementation | files-services / platform_services | 1 | no |

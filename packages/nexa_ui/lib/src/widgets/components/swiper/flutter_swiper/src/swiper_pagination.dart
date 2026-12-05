@@ -104,11 +104,15 @@ class RectSwiperPaginationBuilder extends SwiperPlugin {
 
     final List<Widget> list = [];
 
-    if (config.itemCount > 20) {
-      debugPrint(
-        'The itemCount is too big, we suggest use FractionPaginationBuilder instead of DotSwiperPaginationBuilder in this sitituation',
-      );
-    }
+    assert(() {
+      if (config.itemCount > 20) {
+        debugPrint(
+          '[DotSwiperPaginationBuilder] ${config.itemCount} items is a lot of '
+          'dots; consider FractionPaginationBuilder.',
+        );
+      }
+      return true;
+    }());
 
     final int itemCount = config.itemCount;
     final int activeIndex = config.activeIndex;
@@ -166,11 +170,15 @@ class DotSwiperPaginationBuilder extends SwiperPlugin {
 
   @override
   Widget build(BuildContext context, SwiperPluginConfig config) {
-    if (config.itemCount > 20) {
-      debugPrint(
-        'The itemCount is too big, we suggest use FractionPaginationBuilder instead of DotSwiperPaginationBuilder in this sitituation',
-      );
-    }
+    assert(() {
+      if (config.itemCount > 20) {
+        debugPrint(
+          '[DotSwiperPaginationBuilder] ${config.itemCount} items is a lot of '
+          'dots; consider FractionPaginationBuilder.',
+        );
+      }
+      return true;
+    }());
     Color? activeColor = this.activeColor;
     Color? color = this.color;
 

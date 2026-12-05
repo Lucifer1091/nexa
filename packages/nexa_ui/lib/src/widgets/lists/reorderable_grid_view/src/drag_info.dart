@@ -326,8 +326,6 @@ class _ScreenshotWidgetState extends State<ScreenshotWidget> {
     setState(() {
       if (byteData != null) {
         imageProvider = MemoryImage(Uint8List.view(byteData.buffer));
-      } else {
-        debugPrint('why byteData is null?');
       }
     });
   }

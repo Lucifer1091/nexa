@@ -96,6 +96,12 @@ class _MySideBarState extends State<MySideBar> {
   final double itemHeight = 56;
   bool _loading = false;
 
+  @override
+  void dispose() {
+    _scrollerController.dispose();
+    super.dispose();
+  }
+
   MySideItemProps findSideItem(int value) {
     return displayChildren.where((element) => element.value == value).first;
   }
@@ -130,8 +136,15 @@ class _MySideBarState extends State<MySideBar> {
             ),
           );
         }
-      } catch (e) {
-        debugPrint(e.toString());
+      } catch (exception, stack) {
+        FlutterError.reportError(
+          FlutterErrorDetails(
+            exception: exception,
+            stack: stack,
+            library: 'nexa_ui',
+            context: ErrorDescription('while scrolling MySideBar to an item'),
+          ),
+        );
       }
     }
 

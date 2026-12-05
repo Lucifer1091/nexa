@@ -110,6 +110,9 @@ class DioNetworkClient implements NetworkClient {
             _config.authRefreshStrategy!,
           );
           if (refreshed) {
+            // The retry with the new token doesn't count as an attempt, so it
+            // also happens with RetryPolicy.none. hasRetriedAuth stops loops.
+            attempt -= 1;
             continue;
           }
         }
@@ -233,6 +236,9 @@ class DioNetworkClient implements NetworkClient {
             _config.authRefreshStrategy!,
           );
           if (refreshed) {
+            // The retry with the new token doesn't count as an attempt, so it
+            // also happens with RetryPolicy.none. hasRetriedAuth stops loops.
+            attempt -= 1;
             continue;
           }
         }
@@ -522,7 +528,7 @@ class DioNetworkClient implements NetworkClient {
       return null;
     }
 
-    final String cacheKey = _cacheKeyFor(request);
+    final String cacheKey = await _cacheKeyFor(request);
     final NetworkCacheEntry? entry = await cacheStore.read(cacheKey);
     if (entry == null) {
       return null;
@@ -563,7 +569,7 @@ class DioNetworkClient implements NetworkClient {
       return;
     }
 
-    final String cacheKey = _cacheKeyFor(request);
+    final String cacheKey = await _cacheKeyFor(request);
     await cacheStore.write(
       cacheKey,
       NetworkCacheEntry(
@@ -835,9 +841,17 @@ class DioNetworkClient implements NetworkClient {
     return Map<String, Object?>.unmodifiable(sanitized);
   }
 
-  String _cacheKeyFor(NetworkRequest request) {
+  Future<String> _cacheKeyFor(NetworkRequest request) async {
     final Uri uri = _composeUri(request);
-    return '${request.method.value}:$uri';
+    final String key = '${request.method.value}:$uri';
+    final String? scope = await _config.cacheScope?.call();
+    // Length-prefixed so a scope can't be crafted to collide with another.
+    return scope == null ? key : '${scope.length}:$scope|$key';
+  }
+
+  @override
+  Future<void> clearCache() async {
+    await _config.cacheStore?.clear();
   }
 
   Uri _composeUri(NetworkRequest request) {

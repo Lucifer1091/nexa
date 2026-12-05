@@ -88,12 +88,15 @@ class MySwiperDotsPagination extends SwiperPlugin {
 
   @override
   Widget build(BuildContext context, SwiperPluginConfig config) {
-    if (config.itemCount > 20) {
-      debugPrint(
-        'warning: The itemCount is too big, '
-        'we suggest use MyFractionPaginationBuilder',
-      );
-    }
+    assert(() {
+      if (config.itemCount > 20) {
+        debugPrint(
+          '[MySwiperDotsPagination] ${config.itemCount} items is a lot of '
+          'dots; consider MyFractionPagination.',
+        );
+      }
+      return true;
+    }());
     final activeColor =
         this.activeColor ??
         (config.outer ? context.colorScheme.primary : Colors.white);

@@ -100,7 +100,16 @@ class MyActionSheet {
 
   final bool useSafeArea;
 
-  static MySlidePopupRoute<void>? _actionSheetRoute;
+  /// The open action sheet of each navigator: one sheet at a time per
+  /// navigator, so nested and multi-window navigators work independently.
+  static final Expando<MySlidePopupRoute<void>> _routes = Expando();
+
+  static MySlidePopupRoute<void>? _openRoute(NavigatorState navigator) {
+    final route = _routes[navigator];
+    // A route removed without being popped never completes its future, so
+    // treat any inactive route as closed.
+    return route != null && route.isActive ? route : null;
+  }
 
   static void showListActionSheet(
     BuildContext context, {
@@ -233,10 +242,18 @@ class MyActionSheet {
 
   void open() => show();
 
+  /// Closes the action sheet opened on this context's navigator, even when
+  /// another route (such as a dialog) is shown above it.
   @mustCallSuper
   void close() {
-    if (_actionSheetRoute != null) {
-      Navigator.of(context).pop();
+    final navigator = Navigator.of(context);
+    final route = _openRoute(navigator);
+    if (route == null) return;
+    if (route.isCurrent) {
+      navigator.pop();
+    } else {
+      navigator.removeRoute(route);
+      _routes[navigator] = null;
     }
   }
 
@@ -261,9 +278,10 @@ class MyActionSheet {
     VoidCallback? onClose,
     bool useSafeArea = true,
   }) {
-    if (_actionSheetRoute != null) return;
+    final navigator = Navigator.of(context);
+    if (_openRoute(navigator) != null) return;
 
-    _actionSheetRoute = MySlidePopupRoute(
+    final route = MySlidePopupRoute<void>(
       isDismissible: showOverlay && closeOnOverlayClick,
       modalBarrierColor: showOverlay ? null : Colors.transparent,
       builder: (context) {
@@ -311,9 +329,10 @@ class MyActionSheet {
         }
       },
     );
+    _routes[navigator] = route;
     unawaited(
-      Navigator.of(context).push(_actionSheetRoute!).then((_) {
-        _actionSheetRoute = null;
+      navigator.push(route).then((_) {
+        if (identical(_routes[navigator], route)) _routes[navigator] = null;
         onClose?.call();
       }),
     );
