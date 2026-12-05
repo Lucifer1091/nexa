@@ -534,7 +534,7 @@ class DioNetworkClient implements NetworkClient {
     }
 
     try {
-      return _decodeResponse<T>(
+      return await _decodeResponse<T>(
         request: request,
         response: Response<dynamic>(
           requestOptions: RequestOptions(path: request.path),

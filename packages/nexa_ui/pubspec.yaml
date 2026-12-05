@@ -1,0 +1,30 @@
+name: nexa_ui
+description: >-
+  Sixty-plus production Flutter components (forms, pickers, dialogs, navigation, data display) and app-root overlays for the nexa design system.
+version: 0.1.0
+repository: https://github.com/Lucifer1091/nexa/tree/main/packages/nexa_ui
+issue_tracker: https://github.com/Lucifer1091/nexa/issues
+topics:
+  - ui
+  - widget
+  - components
+  - design-system
+
+environment:
+  sdk: ^3.14.0
+  flutter: '>=3.50.0'
+
+resolution: workspace
+
+dependencies:
+  flutter:
+    sdk: flutter
+  material_ui: ^1.12.0
+  cupertino_ui: ^1.1.7
+  nexa_core: ^0.1.0
+  nexa_theme: ^0.1.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0

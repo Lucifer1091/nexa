@@ -1,0 +1,30 @@
+name: nexa_services
+description: >-
+  Device services for nexa apps: biometric authentication, image, video and file picking, URL launching and image conversion.
+version: 0.1.0
+repository: https://github.com/Lucifer1091/nexa/tree/main/packages/nexa_services
+issue_tracker: https://github.com/Lucifer1091/nexa/issues
+topics:
+  - biometrics
+  - file-picker
+  - image-picker
+  - services
+
+environment:
+  sdk: ^3.14.0
+  flutter: '>=3.50.0'
+
+resolution: workspace
+
+dependencies:
+  flutter:
+    sdk: flutter
+  nexa_core: ^0.1.0
+  nexa_network: ^0.1.0
+  nexa_theme: ^0.1.0
+  nexa_ui: ^0.1.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0

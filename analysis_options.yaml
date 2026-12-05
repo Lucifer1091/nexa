@@ -19,6 +19,7 @@ analyzer:
     unawaited_futures: error
   exclude:
     - test/.test_coverage.dart
+    - build/**
 
 linter:
   rules:

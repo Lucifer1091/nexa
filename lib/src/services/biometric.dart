@@ -20,7 +20,7 @@ class Biometric {
     try {
       if (!await isSupported) return false;
 
-      return _auth.authenticate(
+      return await _auth.authenticate(
         localizedReason: message ?? 'Please Authenticate to continue.',
         persistAcrossBackgrounding: true,
         biometricOnly: biometricOnly,

@@ -1,0 +1,35 @@
+# Keep in sync with the root analysis_options.yaml (checked in CI).
+include: package:flutter_lints/flutter.yaml
+
+analyzer:
+  language:
+    strict-casts: true
+    strict-inference: true
+    strict-raw-types: true
+  errors:
+    avoid_renaming_method_parameters: ignore
+    constant_identifier_names: ignore
+    implementation_imports: error
+    library_private_types_in_public_api: error
+    provide_deprecation_message: error
+    hash_and_equals: error
+    non_constant_identifier_names: ignore
+    unnecessary_library_name: ignore
+    depend_on_referenced_packages: error
+    discarded_futures: error
+    avoid_print: error
+    public_member_api_docs: warning
+    unawaited_futures: error
+  exclude:
+    - build/**
+
+linter:
+  rules:
+    avoid_print: true
+    directives_ordering: true
+    discarded_futures: true
+    hash_and_equals: true
+    prefer_final_locals: true
+    prefer_relative_imports: true
+    public_member_api_docs: true
+    unawaited_futures: true

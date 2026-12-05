@@ -1,0 +1,22 @@
+name: nexa_core
+description: >-
+  Pure Dart building blocks for the nexa family: extensions, utilities, data types, timeago and a file model that works on every platform.
+version: 0.1.0
+repository: https://github.com/Lucifer1091/nexa/tree/main/packages/nexa_core
+issue_tracker: https://github.com/Lucifer1091/nexa/issues
+topics:
+  - extensions
+  - utilities
+  - dart
+
+environment:
+  sdk: ^3.14.0
+
+resolution: workspace
+
+dependencies:
+
+
+dev_dependencies:
+  lints: ^6.1.0
+  test: ^1.29.0

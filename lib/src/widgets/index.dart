@@ -8,5 +8,4 @@ export 'form/index.dart';
 export 'layout/index.dart';
 export 'lists/index.dart';
 export 'misc/index.dart';
-export 'new/index.dart';
 export 'packages/index.dart';

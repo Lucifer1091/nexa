@@ -13,11 +13,13 @@ jobs:
       - uses: actions/checkout@v4
       - uses: subosito/flutter-action@v2
         with:
-          flutter-version: '3.44.0'
+          flutter-version: '3.50.1'
           cache: true
       - run: flutter pub get
       - run: dart format --output=none --set-exit-if-changed .
-      - run: flutter analyze
+      # TODO(nexa Phase 4): drop --no-fatal-infos once the material_ui /
+      # cupertino_ui import migration removes the Flutter 3.47 deprecations.
+      - run: flutter analyze --no-fatal-infos
       - run: dart analyze lib
       - run: flutter test --coverage
       # Flutter 3.44 bundles Dartdoc 9.0.4, which crashes on Flutter's own
@@ -50,29 +52,29 @@ jobs:
       - uses: actions/checkout@v4
       - uses: subosito/flutter-action@v2
         with:
-          flutter-version: '3.44.0'
+          flutter-version: '3.50.1'
           cache: true
       - if: matrix.target == 'linux'
         run: sudo apt-get update && sudo apt-get install -y clang cmake ninja-build pkg-config libgtk-3-dev liblzma-dev
       - run: flutter pub get
-        working-directory: example
+        working-directory: apps/gallery
       - if: matrix.target == 'apk'
         run: flutter build apk --debug
-        working-directory: example
+        working-directory: apps/gallery
       - if: matrix.target == 'web'
         run: flutter build web --release
-        working-directory: example
+        working-directory: apps/gallery
       - if: matrix.target == 'web'
-        run: dart run tool/check_font_manifest.dart example/build/web/assets/FontManifest.json
+        run: dart run tool/check_font_manifest.dart apps/gallery/build/web/assets/FontManifest.json
       - if: matrix.target == 'linux'
         run: flutter build linux --debug
-        working-directory: example
+        working-directory: apps/gallery
       - if: matrix.target == 'windows'
         run: flutter build windows --debug
-        working-directory: example
+        working-directory: apps/gallery
       - if: matrix.target == 'macos'
         run: flutter build macos --debug
-        working-directory: example
+        working-directory: apps/gallery
       - if: matrix.target == 'ios'
         run: flutter build ios --simulator --debug
-        working-directory: example
+        working-directory: apps/gallery

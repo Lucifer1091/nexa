@@ -32,3 +32,6 @@ build/
 coverage/
 
 .vscode/settings.json
+
+# Kotlin compiler daemon sessions
+**/.kotlin/

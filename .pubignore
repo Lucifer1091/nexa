@@ -1,11 +1,11 @@
-.dart_tool/
-.flutter-plugins
-.flutter-plugins-dependencies
-.github/
-coverage/
-doc/
-test/
-tool/
-
-example/.dart_tool/
-example/build/
+# Applies to the legacy root package only. Patterns are anchored with "/".
+# Never list packages/ or apps/ here: pub also applies this file when
+# publishing the nested packages/nexa_* packages, and would hide all of them.
+/.dart_tool/
+/.flutter-plugins
+/.flutter-plugins-dependencies
+/.github/
+/coverage/
+/doc/
+/test/
+/tool/

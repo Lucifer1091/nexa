@@ -9,7 +9,7 @@ const _expectedWeights = {100, 200, 300, 400, 500, 600, 700, 800, 900};
 
 void main(List<String> arguments) {
   final manifestPath = arguments.isEmpty
-      ? 'example/build/web/assets/FontManifest.json'
+      ? 'apps/gallery/build/web/assets/FontManifest.json'
       : arguments.single;
   final manifestFile = File(manifestPath);
 

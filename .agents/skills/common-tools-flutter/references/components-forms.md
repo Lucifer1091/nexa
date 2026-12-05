@@ -1255,6 +1255,7 @@ Owned public members:
 - `final ContentInsertionConfiguration? contentInsertionConfiguration;`
 - `final DragStartBehavior dragStartBehavior;`
 - `final EdgeInsets scrollPadding;`
+- `final EdgeInsetsGeometry? contentPadding;`
 - `final EditableTextContextMenuBuilder? contextMenuBuilder;`
 - `final FocusNode? focusNode;`
 - `final GestureTapCallback? onTap;`
@@ -1288,6 +1289,7 @@ Owned public members:
 - `final UndoHistoryController? undoController;`
 - `final ValueChanged<String>? onChanged;`
 - `final ValueChanged<String>? onSubmitted;`
+- `final VisualDensity? visualDensity;`
 - `final VoidCallback? onEditingComplete;`
 - `final Widget? leading;`
 - `final Widget? trailing;`

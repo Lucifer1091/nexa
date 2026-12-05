@@ -568,7 +568,6 @@ Files under `lib/src/` are implementation details. Navigate them when debugging,
 | `lib/src/widgets/misc/hero_page_widget/hero_dialog_route.dart` | internal implementation | widgets / misc | 1 | no |
 | `lib/src/widgets/misc/hero_page_widget/index.dart` | internal export index | widgets / misc | 0 | no |
 | `lib/src/widgets/misc/index.dart` | internal export index | widgets / misc | 0 | no |
-| `lib/src/widgets/new/index.dart` | internal implementation | core / general | 0 | no |
 | `lib/src/widgets/packages/gap/gap.dart` | internal export index | widgets / packages | 0 | no |
 | `lib/src/widgets/packages/gap/index.dart` | internal export index | widgets / packages | 0 | no |
 | `lib/src/widgets/packages/gap/src/extensions.dart` | internal implementation | widgets / packages | 2 | no |

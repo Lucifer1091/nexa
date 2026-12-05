@@ -9,6 +9,17 @@ environment:
   sdk: '>=3.12.0 <4.0.0'
   flutter: '>=3.44.0'
 
+# Pub workspace (Dart 3.6+). The legacy common_tools package stays at the root
+# while its code moves into packages/nexa_*; see MIGRATION.md.
+workspace:
+  - packages/nexa_core
+  - packages/nexa_network
+  - packages/nexa_theme
+  - packages/nexa_ui
+  - packages/nexa_services
+  - packages/nexa
+  - apps/gallery
+
 dependencies:
 
   #--- UI packages ---#
