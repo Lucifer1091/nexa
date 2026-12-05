@@ -49,42 +49,12 @@ Files under `lib/src/` are implementation details. Navigate them when debugging,
 | `lib/src/extensions/iterable/widgets.dart` | internal implementation | extensions / iterable | 1 | no |
 | `lib/src/extensions/misc/async.dart` | internal implementation | extensions / misc | 0 | no |
 | `lib/src/extensions/misc/color.dart` | internal implementation | extensions / misc | 0 | no |
-| `lib/src/extensions/misc/file.dart` | internal implementation | extensions / misc | 0 | no |
 | `lib/src/extensions/misc/index.dart` | internal export index | extensions / misc | 0 | no |
 | `lib/src/extensions/scaffold_messenger_extension.dart` | internal implementation | extensions / scaffold_messenger_extension | 1 | no |
 | `lib/src/extensions/state_extensions.dart` | internal implementation | extensions / state_extensions | 0 | no |
 | `lib/src/extensions/widget.dart` | internal implementation | extensions / widget | 4 | no |
 | `lib/src/localization/my_translations.dart` | internal implementation | localization / my_translations | 4 | no |
-| `lib/src/models/my_picked_file.dart` | internal implementation | data-types / models | 1 | no |
-| `lib/src/network/core/auth_refresh_strategy.dart` | internal implementation | networking / core | 1 | no |
-| `lib/src/network/core/cache_policy.dart` | internal implementation | networking / core | 2 | no |
-| `lib/src/network/core/cache_store.dart` | internal implementation | networking / core | 3 | no |
-| `lib/src/network/core/connectivity_probe.dart` | internal implementation | networking / core | 1 | no |
-| `lib/src/network/core/download_request.dart` | internal implementation | networking / core | 1 | no |
-| `lib/src/network/core/download_result.dart` | internal implementation | networking / core | 1 | no |
-| `lib/src/network/core/index.dart` | internal export index | networking / core | 0 | no |
-| `lib/src/network/core/log_level.dart` | internal implementation | networking / core | 1 | no |
-| `lib/src/network/core/network_cancel_token.dart` | internal implementation | networking / core | 1 | no |
-| `lib/src/network/core/network_client.dart` | internal implementation | networking / core | 1 | no |
-| `lib/src/network/core/network_config.dart` | internal implementation | networking / core | 1 | no |
-| `lib/src/network/core/network_exception.dart` | internal implementation | networking / core | 13 | no |
-| `lib/src/network/core/network_interceptor.dart` | internal implementation | networking / core | 1 | no |
-| `lib/src/network/core/network_logger_config.dart` | internal implementation | networking / core | 2 | no |
-| `lib/src/network/core/network_method.dart` | internal implementation | networking / core | 2 | no |
-| `lib/src/network/core/network_request.dart` | internal implementation | networking / core | 2 | no |
-| `lib/src/network/core/network_response.dart` | internal implementation | networking / core | 1 | no |
-| `lib/src/network/core/response_decoder.dart` | internal implementation | networking / core | 1 | no |
-| `lib/src/network/core/retry_policy.dart` | internal implementation | networking / core | 1 | no |
-| `lib/src/network/core/token_provider.dart` | internal implementation | networking / core | 1 | no |
 | `lib/src/network/data_handler.dart` | internal export index | networking / data_handler | 0 | no |
-| `lib/src/network/dio/dio_cancel_token.dart` | internal implementation | networking / dio | 1 | no |
-| `lib/src/network/dio/dio_download_delegate.dart` | conditional platform implementation | networking / dio | 0 | no |
-| `lib/src/network/dio/dio_download_delegate_io.dart` | internal implementation | networking / dio | 0 | no |
-| `lib/src/network/dio/dio_download_delegate_stub.dart` | internal implementation | networking / dio | 0 | no |
-| `lib/src/network/dio/dio_download_delegate_web.dart` | internal implementation | networking / dio | 0 | no |
-| `lib/src/network/dio/dio_network_client.dart` | internal implementation | networking / dio | 1 | no |
-| `lib/src/network/dio/index.dart` | internal export index | networking / dio | 0 | no |
-| `lib/src/network/dio/network_log_interceptor.dart` | internal implementation | networking / dio | 0 | no |
 | `lib/src/network/index.dart` | internal export index | networking / index | 0 | no |
 | `lib/src/network/network.dart` | internal export index | networking / network | 0 | no |
 | `lib/src/network/ui/data_handler.dart` | internal implementation | networking / ui | 0 | no |
@@ -96,9 +66,8 @@ Files under `lib/src/` are implementation details. Navigate them when debugging,
 | `lib/src/services/file_service.dart` | internal implementation | files-services / file_service | 1 | no |
 | `lib/src/services/image_converter.dart` | internal implementation | files-services / image_converter | 1 | no |
 | `lib/src/services/index.dart` | internal export index | files-services / index | 0 | no |
-| `lib/src/services/ip_address.dart` | internal implementation | files-services / ip_address | 6 | no |
-| `lib/src/services/jwt_decoder.dart` | internal implementation | files-services / jwt_decoder | 1 | no |
 | `lib/src/services/services.dart` | internal export index | files-services / services | 0 | no |
+| `lib/src/services/x_file_adapter.dart` | internal implementation | files-services / x_file_adapter | 0 | no |
 | `lib/src/themes/color_schemes/amber.dart` | internal implementation | theme / color_schemes | 1 | no |
 | `lib/src/themes/color_schemes/blue.dart` | internal implementation | theme / color_schemes | 1 | no |
 | `lib/src/themes/color_schemes/brown.dart` | internal implementation | theme / color_schemes | 1 | no |

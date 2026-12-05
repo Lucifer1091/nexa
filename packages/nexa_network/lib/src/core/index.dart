@@ -1,4 +1,4 @@
-export '../../models/my_picked_file.dart' show MyPickedFile;
+export 'package:nexa_core/nexa_core.dart' show MyPickedFile;
 
 export 'auth_refresh_strategy.dart';
 export 'cache_policy.dart';

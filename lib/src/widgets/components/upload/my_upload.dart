@@ -7,7 +7,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../../constants/my_radius.dart';
 import '../../../extensions/context/theme.dart';
-import '../../../models/my_picked_file.dart';
+import 'package:nexa_core/nexa_core.dart';
 import '../../../services/file_service.dart';
 import '../../common/my_gesture_detector.dart';
 import '../image/my_image.dart';

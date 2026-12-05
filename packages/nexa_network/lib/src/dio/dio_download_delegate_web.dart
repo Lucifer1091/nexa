@@ -2,7 +2,8 @@ import 'dart:typed_data';
 
 import 'package:dio/dio.dart';
 
-import '../../models/my_picked_file.dart';
+import 'package:nexa_core/nexa_core.dart';
+
 import '../core/download_request.dart';
 import '../core/network_method.dart';
 import '../core/network_request.dart';

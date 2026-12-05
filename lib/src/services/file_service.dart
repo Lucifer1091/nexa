@@ -6,8 +6,9 @@ import 'package:path/path.dart' as p;
 
 import '../extensions/context/theme.dart';
 import '../localization/my_translations.dart';
-import '../models/my_picked_file.dart';
+import 'package:nexa_core/nexa_core.dart';
 import '../utilities/my_platform.dart';
+import 'x_file_adapter.dart';
 import '../widgets/components/button/my_button.dart';
 import '../widgets/components/dialog/my_alert_dialog.dart';
 import '../widgets/components/dialog/my_dialog.dart';
@@ -110,7 +111,7 @@ class FileService {
       imageQuality: quality,
     );
     if (platformFile == null) return null;
-    final image = myPickedFileFromPlatformFile(platformFile);
+    final image = platformFile.toMyPickedFile();
 
     if (!_isValidImageFormat(image)) {
       return null;
@@ -225,7 +226,7 @@ class FileService {
           imageQuality: quality,
           limit: maxLimit,
         );
-        return files.map(myPickedFileFromPlatformFile).toList();
+        return files.map((file) => file.toMyPickedFile()).toList();
       } else {
         final FilePickerResult? result = await FilePicker.pickFiles(
           type: FileType.image,
@@ -269,7 +270,7 @@ class FileService {
       maxDuration: maxDuration,
     );
     if (platformFile == null) return null;
-    final video = myPickedFileFromPlatformFile(platformFile);
+    final video = platformFile.toMyPickedFile();
 
     if (!_isValidVideoFormat(video)) {
       return null;
@@ -312,7 +313,7 @@ class FileService {
           limit: maxLimit,
           maxDuration: maxDuration,
         );
-        return files.map(myPickedFileFromPlatformFile).toList();
+        return files.map((file) => file.toMyPickedFile()).toList();
       } else {
         final FilePickerResult? result = await FilePicker.pickFiles(
           allowMultiple: true,

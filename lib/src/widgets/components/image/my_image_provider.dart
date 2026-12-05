@@ -7,7 +7,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
-import '../../../models/my_picked_file.dart';
+import 'package:nexa_core/nexa_core.dart';
 import '../../../themes/my_ui_layer.dart';
 import '../../../utilities/my_platform.dart';
 import '../../builders/hover_builder.dart';

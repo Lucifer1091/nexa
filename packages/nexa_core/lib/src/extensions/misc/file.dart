@@ -1,7 +1,10 @@
 import 'dart:math' as math;
 
 import 'package:mime/mime.dart';
-import 'package:nexa_core/nexa_core.dart';
+
+import '../../constants/regex.dart';
+import '../num/converters.dart';
+
 import 'package:path/path.dart' as p;
 
 import '../../models/my_picked_file.dart';

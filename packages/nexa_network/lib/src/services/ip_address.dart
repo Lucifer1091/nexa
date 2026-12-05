@@ -1,9 +1,9 @@
-import '../network/core/network_client.dart';
-import '../network/core/network_config.dart';
-import '../network/core/network_exception.dart';
-import '../network/core/network_request.dart';
-import '../network/core/network_response.dart';
-import '../network/dio/dio_network_client.dart';
+import '../core/network_client.dart';
+import '../core/network_config.dart';
+import '../core/network_exception.dart';
+import '../core/network_request.dart';
+import '../core/network_response.dart';
+import '../dio/dio_network_client.dart';
 
 /// Enum representing the format in which the IP address should be returned.
 enum IPAddressFormat {

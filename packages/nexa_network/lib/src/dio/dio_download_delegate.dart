@@ -1,6 +1,7 @@
 import 'package:dio/dio.dart';
 
-import '../../models/my_picked_file.dart';
+import 'package:nexa_core/nexa_core.dart';
+
 import '../core/download_request.dart';
 import '../core/network_request.dart';
 import 'dio_download_delegate_stub.dart'

@@ -1,5 +1,11 @@
 export 'biometric.dart';
 export 'file_service.dart';
 export 'image_converter.dart';
-export 'ip_address.dart';
-export 'jwt_decoder.dart';
+export 'package:nexa_network/nexa_network.dart'
+    show
+        IPAddressException,
+        IPAddressFormat,
+        IPAddressService,
+        IPAddressVersion,
+        JwtDecoder,
+        getIPAddress;

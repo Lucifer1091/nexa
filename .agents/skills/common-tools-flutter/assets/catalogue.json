@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "source": "lib/**/*.dart",
   "generatedBy": "dart run tool/generate_catalog.dart",
-  "fileCount": 499,
-  "publicSymbolCount": 858,
+  "fileCount": 468,
+  "publicSymbolCount": 811,
   "entrypointCount": 23,
   "entrypoints": [
     "package:common_tools/common_tools.dart",
@@ -653,27 +653,6 @@
         "package:common_tools/components.dart"
       ],
       "recommendedImport": "package:common_tools/common_tools.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "AuthRefreshStrategy",
-      "kind": "class",
-      "signature": "abstract interface class AuthRefreshStrategy",
-      "documentation": "Refreshes authentication state after an unauthorized response.",
-      "members": [
-        "Future<bool> refreshToken ()"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "lib/src/network/core/auth_refresh_strategy.dart",
-      "domain": "networking",
-      "family": "core",
-      "reference": "references/networking.md",
-      "imports": [
-        "package:common_tools/network.dart"
-      ],
-      "recommendedImport": "package:common_tools/network.dart",
       "internal": false,
       "directImportAllowed": true
     },
@@ -1335,82 +1314,6 @@
       "directImportAllowed": true
     },
     {
-      "name": "CacheMode",
-      "kind": "enum",
-      "signature": "enum CacheMode",
-      "documentation": "Describes the cache medium requested for a network call.",
-      "members": [
-        "disk",
-        "memory",
-        "none"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "lib/src/network/core/cache_policy.dart",
-      "domain": "networking",
-      "family": "core",
-      "reference": "references/networking.md",
-      "imports": [
-        "package:common_tools/network.dart"
-      ],
-      "recommendedImport": "package:common_tools/network.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "CachePolicy",
-      "kind": "class",
-      "signature": "class CachePolicy",
-      "documentation": "Configures cache behavior for a request.",
-      "members": [
-        "CachePolicy copyWith ({CacheMode? mode, Duration? ttl, bool? allowStale})",
-        "bool get isEnabled",
-        "const CachePolicy ({this.mode = CacheMode.none, this.ttl = Duration.zero, this.allowStale = false})",
-        "const CachePolicy.disk ({Duration ttl = const Duration(minutes: 5), bool allowStale = false})",
-        "const CachePolicy.memory ({Duration ttl = const Duration(minutes: 5), bool allowStale = false})",
-        "final CacheMode mode;",
-        "final Duration ttl;",
-        "final bool allowStale;",
-        "static const CachePolicy none;"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "lib/src/network/core/cache_policy.dart",
-      "domain": "networking",
-      "family": "core",
-      "reference": "references/networking.md",
-      "imports": [
-        "package:common_tools/network.dart"
-      ],
-      "recommendedImport": "package:common_tools/network.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "CacheStore",
-      "kind": "class",
-      "signature": "abstract interface class CacheStore",
-      "documentation": "Storage contract for cached network responses.",
-      "members": [
-        "Future<NetworkCacheEntry?> read (String key)",
-        "Future<void> clear ()",
-        "Future<void> remove (String key)",
-        "Future<void> write (String key, NetworkCacheEntry entry)"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "lib/src/network/core/cache_store.dart",
-      "domain": "networking",
-      "family": "core",
-      "reference": "references/networking.md",
-      "imports": [
-        "package:common_tools/network.dart"
-      ],
-      "recommendedImport": "package:common_tools/network.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
       "name": "CalendarValue",
       "kind": "class",
       "signature": "abstract class CalendarValue",
@@ -1434,27 +1337,6 @@
         "package:common_tools/components.dart"
       ],
       "recommendedImport": "package:common_tools/components/forms.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "CancelledNetworkException",
-      "kind": "class",
-      "signature": "final class CancelledNetworkException extends NetworkException",
-      "documentation": "Raised when the request is cancelled.",
-      "members": [
-        "const CancelledNetworkException ({required super.message, required super.request, super.responseBody, super.headers, super.cause, super.stackTrace})"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "lib/src/network/core/network_exception.dart",
-      "domain": "networking",
-      "family": "core",
-      "reference": "references/networking.md",
-      "imports": [
-        "package:common_tools/network.dart"
-      ],
-      "recommendedImport": "package:common_tools/network.dart",
       "internal": false,
       "directImportAllowed": true
     },
@@ -1601,48 +1483,6 @@
         "package:common_tools/utilities.dart"
       ],
       "recommendedImport": "package:common_tools/utilities.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "ConnectionNetworkException",
-      "kind": "class",
-      "signature": "final class ConnectionNetworkException extends NetworkException",
-      "documentation": "Raised when the request cannot reach the network.",
-      "members": [
-        "const ConnectionNetworkException ({required super.message, required super.request, super.responseBody, super.headers, super.cause, super.stackTrace})"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "lib/src/network/core/network_exception.dart",
-      "domain": "networking",
-      "family": "core",
-      "reference": "references/networking.md",
-      "imports": [
-        "package:common_tools/network.dart"
-      ],
-      "recommendedImport": "package:common_tools/network.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "ConnectivityProbe",
-      "kind": "class",
-      "signature": "abstract interface class ConnectivityProbe",
-      "documentation": "Checks whether the client should attempt network work right now.",
-      "members": [
-        "Future<bool> hasConnection ()"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "lib/src/network/core/connectivity_probe.dart",
-      "domain": "networking",
-      "family": "core",
-      "reference": "references/networking.md",
-      "imports": [
-        "package:common_tools/network.dart"
-      ],
-      "recommendedImport": "package:common_tools/network.dart",
       "internal": false,
       "directImportAllowed": true
     },
@@ -2309,54 +2149,6 @@
       "directImportAllowed": true
     },
     {
-      "name": "DioCancelToken",
-      "kind": "class",
-      "signature": "class DioCancelToken implements NetworkCancelToken",
-      "documentation": "Network cancellation token backed by Dio's [CancelToken].",
-      "members": [
-        "DioCancelToken ({CancelToken? token})",
-        "Object get rawValue",
-        "bool get isCancelled",
-        "void cancel ([Object? reason])"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "lib/src/network/dio/dio_cancel_token.dart",
-      "domain": "networking",
-      "family": "dio",
-      "reference": "references/networking.md",
-      "imports": [
-        "package:common_tools/network.dart"
-      ],
-      "recommendedImport": "package:common_tools/network.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "DioNetworkClient",
-      "kind": "class",
-      "signature": "class DioNetworkClient implements NetworkClient",
-      "documentation": "Dio-backed implementation of [NetworkClient].",
-      "members": [
-        "Dio get dio",
-        "DioNetworkClient ({required NetworkConfig config, Dio? dio, DioDownloadDelegate? downloadDelegate})",
-        "Future<DownloadResult> download (DownloadRequest request)",
-        "Future<NetworkResponse<T>> send <T> (NetworkRequest request, {required ResponseDecoder<T> decoder})"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "lib/src/network/dio/dio_network_client.dart",
-      "domain": "networking",
-      "family": "dio",
-      "reference": "references/networking.md",
-      "imports": [
-        "package:common_tools/network.dart"
-      ],
-      "recommendedImport": "package:common_tools/network.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
       "name": "DisableScrollbar",
       "kind": "class",
       "signature": "class DisableScrollbar extends StatelessWidget",
@@ -2458,68 +2250,6 @@
         "package:common_tools/components.dart"
       ],
       "recommendedImport": "package:common_tools/common_tools.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "DownloadRequest",
-      "kind": "class",
-      "signature": "class DownloadRequest",
-      "documentation": "Immutable description of a file download request.",
-      "members": [
-        "DownloadRequest copyWith ({String? path, Object? savePath = _savePathNotOverridden, Map<String, dynamic>? query, Map<String, String>? headers, Duration? timeout, bool? requiresAuth, RetryPolicy? retryPolicy, NetworkCancelToken? cancelToken, Map<String, Object?>? extra, ProgressCallback? onReceiveProgress, bool? overwriteExisting})",
-        "const DownloadRequest ({required this.path, this.savePath, this.query = const <String, dynamic>{}, this.headers = const <String, String>{}, this.timeout, this.requiresAuth = false, this.retryPolicy, this.cancelToken, this.extra = const <String, Object?>{}, this.onReceiveProgress, this.overwriteExisting = true})",
-        "final Duration? timeout;",
-        "final Map<String, Object?> extra;",
-        "final Map<String, String> headers;",
-        "final Map<String, dynamic> query;",
-        "final NetworkCancelToken? cancelToken;",
-        "final ProgressCallback? onReceiveProgress;",
-        "final RetryPolicy? retryPolicy;",
-        "final String path;",
-        "final String? savePath;",
-        "final bool overwriteExisting;",
-        "final bool requiresAuth;"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "lib/src/network/core/download_request.dart",
-      "domain": "networking",
-      "family": "core",
-      "reference": "references/networking.md",
-      "imports": [
-        "package:common_tools/network.dart"
-      ],
-      "recommendedImport": "package:common_tools/network.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "DownloadResult",
-      "kind": "class",
-      "signature": "class DownloadResult",
-      "documentation": "Completed file download metadata.",
-      "members": [
-        "const DownloadResult ({required this.file, required this.filePath, required this.statusCode, required this.headers, required this.bytesWritten, required this.request, this.contentLength, this.mimeType})",
-        "final DownloadRequest request;",
-        "final Map<String, List<String>> headers;",
-        "final MyPickedFile file;",
-        "final String? filePath;",
-        "final String? mimeType;",
-        "final int bytesWritten;",
-        "final int statusCode;",
-        "final int? contentLength;"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "lib/src/network/core/download_result.dart",
-      "domain": "networking",
-      "family": "core",
-      "reference": "references/networking.md",
-      "imports": [
-        "package:common_tools/network.dart"
-      ],
-      "recommendedImport": "package:common_tools/network.dart",
       "internal": false,
       "directImportAllowed": true
     },
@@ -2878,27 +2608,6 @@
       "directImportAllowed": true
     },
     {
-      "name": "ForbiddenNetworkException",
-      "kind": "class",
-      "signature": "final class ForbiddenNetworkException extends NetworkException",
-      "documentation": "Raised after a `403 Forbidden` response.",
-      "members": [
-        "const ForbiddenNetworkException ({required super.message, required super.request, super.statusCode = 403, super.responseBody, super.headers, super.cause, super.stackTrace})"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "lib/src/network/core/network_exception.dart",
-      "domain": "networking",
-      "family": "core",
-      "reference": "references/networking.md",
-      "imports": [
-        "package:common_tools/network.dart"
-      ],
-      "recommendedImport": "package:common_tools/network.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
       "name": "Formatters",
       "kind": "typedef",
       "signature": "typedef Formatters = List<TextInputFormatter>;",
@@ -3087,25 +2796,6 @@
       "directImportAllowed": true
     },
     {
-      "name": "getIPAddress",
-      "kind": "function",
-      "signature": "Future<Object> getIPAddress({IPAddressFormat ipAddressFormat = IPAddressFormat.string, String defaultErrorMessage = 'Not able to find the IP Address.', IPAddressVersion ipAddressVersion = IPAddressVersion.v64, NetworkClient? networkClient})",
-      "documentation": "Retrieves the public IP address using the package network layer.\n\nThis top-level helper preserves the previous API while allowing callers to\ninject a custom [networkClient] for shared configuration or tests.",
-      "members": [],
-      "deprecation": "",
-      "platforms": [],
-      "source": "lib/src/services/ip_address.dart",
-      "domain": "files-services",
-      "family": "ip_address",
-      "reference": "references/files-and-services.md",
-      "imports": [
-        "package:common_tools/services.dart"
-      ],
-      "recommendedImport": "package:common_tools/services.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
       "name": "getMainAxisAlignment",
       "kind": "function",
       "signature": "MainAxisAlignment getMainAxisAlignment(MyActionSheetAlign align)",
@@ -3207,25 +2897,6 @@
         "package:common_tools/components.dart"
       ],
       "recommendedImport": "package:common_tools/components/navigation.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "handleJSONResponse",
-      "kind": "function",
-      "signature": "Map<String, Object> handleJSONResponse({bool status = false, String value = ''})",
-      "documentation": "Handles the JSON response for IP address retrieval.\n\nReturns a map with `status` and `ip_address` keys.",
-      "members": [],
-      "deprecation": "",
-      "platforms": [],
-      "source": "lib/src/services/ip_address.dart",
-      "domain": "files-services",
-      "family": "ip_address",
-      "reference": "references/files-and-services.md",
-      "imports": [
-        "package:common_tools/services.dart"
-      ],
-      "recommendedImport": "package:common_tools/services.dart",
       "internal": false,
       "directImportAllowed": true
     },
@@ -3597,52 +3268,6 @@
       "directImportAllowed": true
     },
     {
-      "name": "IPAddressException",
-      "kind": "class",
-      "signature": "class IPAddressException implements Exception",
-      "documentation": "Exception thrown when an IP address cannot be resolved as a string.",
-      "members": [
-        "String toString ()",
-        "const IPAddressException (this.message, {this.cause})",
-        "final Object? cause;",
-        "final String message;"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "lib/src/services/ip_address.dart",
-      "domain": "files-services",
-      "family": "ip_address",
-      "reference": "references/files-and-services.md",
-      "imports": [
-        "package:common_tools/services.dart"
-      ],
-      "recommendedImport": "package:common_tools/services.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "IPAddressFormat",
-      "kind": "enum",
-      "signature": "enum IPAddressFormat",
-      "documentation": "Enum representing the format in which the IP address should be returned.",
-      "members": [
-        "json",
-        "string"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "lib/src/services/ip_address.dart",
-      "domain": "files-services",
-      "family": "ip_address",
-      "reference": "references/files-and-services.md",
-      "imports": [
-        "package:common_tools/services.dart"
-      ],
-      "recommendedImport": "package:common_tools/services.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
       "name": "IpAddressInputFormatter",
       "kind": "class",
       "signature": "class IpAddressInputFormatter extends TextInputFormatter",
@@ -3660,51 +3285,6 @@
         "package:common_tools/utilities.dart"
       ],
       "recommendedImport": "package:common_tools/utilities.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "IPAddressService",
-      "kind": "class",
-      "signature": "class IPAddressService",
-      "documentation": "Retrieves the public IP address using the package network layer.",
-      "members": [
-        "Future<Object> getIPAddress ({IPAddressFormat ipAddressFormat = IPAddressFormat.string, String defaultErrorMessage = 'Not able to find the IP Address.', IPAddressVersion ipAddressVersion = IPAddressVersion.v64})",
-        "IPAddressService ({NetworkClient? networkClient})"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "lib/src/services/ip_address.dart",
-      "domain": "files-services",
-      "family": "ip_address",
-      "reference": "references/files-and-services.md",
-      "imports": [
-        "package:common_tools/services.dart"
-      ],
-      "recommendedImport": "package:common_tools/services.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "IPAddressVersion",
-      "kind": "enum",
-      "signature": "enum IPAddressVersion",
-      "documentation": "IP protocol endpoint to use when resolving the public address.",
-      "members": [
-        "v4",
-        "v6",
-        "v64"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "lib/src/services/ip_address.dart",
-      "domain": "files-services",
-      "family": "ip_address",
-      "reference": "references/files-and-services.md",
-      "imports": [
-        "package:common_tools/services.dart"
-      ],
-      "recommendedImport": "package:common_tools/services.dart",
       "internal": false,
       "directImportAllowed": true
     },
@@ -3731,32 +3311,6 @@
         "package:common_tools/components.dart"
       ],
       "recommendedImport": "package:common_tools/components/forms.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "JwtDecoder",
-      "kind": "class",
-      "signature": "class JwtDecoder",
-      "documentation": "",
-      "members": [
-        "static DateTime getExpirationDate (String token)",
-        "static Duration getRemainingTime (String token)",
-        "static Duration getTokenTime (String token)",
-        "static Map<String, dynamic>? decode (String token)",
-        "static Map<String, dynamic>? tryDecode (String token)",
-        "static bool isExpired (String token)"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "lib/src/services/jwt_decoder.dart",
-      "domain": "files-services",
-      "family": "jwt_decoder",
-      "reference": "references/files-and-services.md",
-      "imports": [
-        "package:common_tools/services.dart"
-      ],
-      "recommendedImport": "package:common_tools/services.dart",
       "internal": false,
       "directImportAllowed": true
     },
@@ -4200,30 +3754,6 @@
       "directImportAllowed": true
     },
     {
-      "name": "LogLevel",
-      "kind": "enum",
-      "signature": "enum LogLevel",
-      "documentation": "Controls how much request and response data is logged.",
-      "members": [
-        "basic",
-        "body",
-        "headers",
-        "off"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "lib/src/network/core/log_level.dart",
-      "domain": "networking",
-      "family": "core",
-      "reference": "references/networking.md",
-      "imports": [
-        "package:common_tools/network.dart"
-      ],
-      "recommendedImport": "package:common_tools/network.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
       "name": "LongPressDownDetailsExtension",
       "kind": "extension",
       "signature": "extension LongPressDownDetailsExtension on LongPressDownDetails",
@@ -4358,31 +3888,6 @@
         "package:common_tools/components.dart"
       ],
       "recommendedImport": "package:common_tools/common_tools.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "MemoryCacheStore",
-      "kind": "class",
-      "signature": "class MemoryCacheStore implements CacheStore",
-      "documentation": "In-memory cache store for lightweight caching needs.",
-      "members": [
-        "Future<NetworkCacheEntry?> read (String key)",
-        "Future<void> clear ()",
-        "Future<void> remove (String key)",
-        "Future<void> write (String key, NetworkCacheEntry entry)",
-        "MemoryCacheStore ()"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "lib/src/network/core/cache_store.dart",
-      "domain": "networking",
-      "family": "core",
-      "reference": "references/networking.md",
-      "imports": [
-        "package:common_tools/network.dart"
-      ],
-      "recommendedImport": "package:common_tools/network.dart",
       "internal": false,
       "directImportAllowed": true
     },
@@ -13647,41 +13152,6 @@
       "directImportAllowed": true
     },
     {
-      "name": "MyPickedFile",
-      "kind": "class",
-      "signature": "@immutable class MyPickedFile",
-      "documentation": "Package-owned cross-platform file selected by a picker or download.",
-      "members": [
-        "Future<DateTime> lastModified ()",
-        "Future<String> readAsString ({Encoding encoding = utf8})",
-        "Future<Uint8List> readAsBytes ()",
-        "Future<int> length ()",
-        "Future<void> saveTo (String path)",
-        "MyPickedFile.fromData (Uint8List bytes, {String? mimeType, String? name, int? length, DateTime? lastModified, String? path})",
-        "MyPickedFile.fromPath (String path, {String? mimeType, String? name, int? length, DateTime? lastModified})",
-        "Stream<Uint8List> openRead ([int? start, int? end])",
-        "String get name",
-        "String get path",
-        "String? get mimeType"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "lib/src/models/my_picked_file.dart",
-      "domain": "data-types",
-      "family": "models",
-      "reference": "references/utilities-and-data-types.md",
-      "imports": [
-        "package:common_tools/components/media.dart",
-        "package:common_tools/common_tools.dart",
-        "package:common_tools/files.dart",
-        "package:common_tools/network.dart",
-        "package:common_tools/services.dart"
-      ],
-      "recommendedImport": "package:common_tools/components/media.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
       "name": "MyPicker",
       "kind": "class",
       "signature": "class MyPicker",
@@ -20028,285 +19498,6 @@
       "directImportAllowed": true
     },
     {
-      "name": "NetworkCacheEntry",
-      "kind": "class",
-      "signature": "class NetworkCacheEntry",
-      "documentation": "A cached network payload with metadata used by the transport.",
-      "members": [
-        "bool get isExpired",
-        "const NetworkCacheEntry ({required this.rawData, required this.statusCode, required this.headers, required this.cachedAt, required this.ttl})",
-        "final DateTime cachedAt;",
-        "final Duration ttl;",
-        "final Map<String, List<String>> headers;",
-        "final Object? rawData;",
-        "final int statusCode;"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "lib/src/network/core/cache_store.dart",
-      "domain": "networking",
-      "family": "core",
-      "reference": "references/networking.md",
-      "imports": [
-        "package:common_tools/network.dart"
-      ],
-      "recommendedImport": "package:common_tools/network.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "NetworkCancelToken",
-      "kind": "class",
-      "signature": "abstract interface class NetworkCancelToken",
-      "documentation": "Transport-agnostic cancellation handle for network requests.",
-      "members": [
-        "Object get rawValue",
-        "bool get isCancelled"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "lib/src/network/core/network_cancel_token.dart",
-      "domain": "networking",
-      "family": "core",
-      "reference": "references/networking.md",
-      "imports": [
-        "package:common_tools/network.dart"
-      ],
-      "recommendedImport": "package:common_tools/network.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "NetworkClient",
-      "kind": "class",
-      "signature": "abstract interface class NetworkClient",
-      "documentation": "Public contract implemented by concrete network transports.",
-      "members": [
-        "Future<DownloadResult> download (DownloadRequest request)",
-        "Future<NetworkResponse<T>> send <T> (NetworkRequest request, {required ResponseDecoder<T> decoder})"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "lib/src/network/core/network_client.dart",
-      "domain": "networking",
-      "family": "core",
-      "reference": "references/networking.md",
-      "imports": [
-        "package:common_tools/network.dart"
-      ],
-      "recommendedImport": "package:common_tools/network.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "NetworkConfig",
-      "kind": "class",
-      "signature": "class NetworkConfig",
-      "documentation": "Shared configuration applied to a network client.",
-      "members": [
-        "NetworkConfig copyWith ({String? baseUrl, Map<String, String>? defaultHeaders, Duration? defaultTimeout, NetworkLoggerConfig? loggerConfig, ConnectivityProbe? connectivityProbe, TokenProvider? tokenProvider, AuthRefreshStrategy? authRefreshStrategy, CacheStore? cacheStore, CachePolicy? defaultCachePolicy, RetryPolicy? defaultRetryPolicy, List<NetworkInterceptor>? interceptors})",
-        "const NetworkConfig ({this.baseUrl = '', this.defaultHeaders = const <String, String>{}, this.defaultTimeout = const Duration(seconds: 30), this.loggerConfig = const NetworkLoggerConfig(), this.connectivityProbe, this.tokenProvider, this.authRefreshStrategy, this.cacheStore, this.defaultCachePolicy = CachePolicy.none, this.defaultRetryPolicy = RetryPolicy.standard, this.interceptors = const <NetworkInterceptor>[]})",
-        "final AuthRefreshStrategy? authRefreshStrategy;",
-        "final CachePolicy defaultCachePolicy;",
-        "final CacheStore? cacheStore;",
-        "final ConnectivityProbe? connectivityProbe;",
-        "final Duration defaultTimeout;",
-        "final List<NetworkInterceptor> interceptors;",
-        "final Map<String, String> defaultHeaders;",
-        "final NetworkLoggerConfig loggerConfig;",
-        "final RetryPolicy defaultRetryPolicy;",
-        "final String baseUrl;",
-        "final TokenProvider? tokenProvider;"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "lib/src/network/core/network_config.dart",
-      "domain": "networking",
-      "family": "core",
-      "reference": "references/networking.md",
-      "imports": [
-        "package:common_tools/network.dart"
-      ],
-      "recommendedImport": "package:common_tools/network.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "NetworkException",
-      "kind": "class",
-      "signature": "sealed class NetworkException implements Exception",
-      "documentation": "Base type for all transport-independent network failures.",
-      "members": [
-        "String toString ()",
-        "const NetworkException ({required this.message, required this.request, this.statusCode, this.responseBody, this.headers = const <String, List<String>>{}, this.cause, this.stackTrace})",
-        "factory NetworkException.cancelled ({required String message, required NetworkRequest request, Object? responseBody, Map<String, List<String>> headers = const <String, List<String>>{}, Object? cause, StackTrace? stackTrace})",
-        "factory NetworkException.connection ({required String message, required NetworkRequest request, Object? responseBody, Map<String, List<String>> headers = const <String, List<String>>{}, Object? cause, StackTrace? stackTrace})",
-        "factory NetworkException.forbidden ({required String message, required NetworkRequest request, int statusCode = 403, Object? responseBody, Map<String, List<String>> headers = const <String, List<String>>{}, Object? cause, StackTrace? stackTrace})",
-        "factory NetworkException.notFound ({required String message, required NetworkRequest request, int statusCode = 404, Object? responseBody, Map<String, List<String>> headers = const <String, List<String>>{}, Object? cause, StackTrace? stackTrace})",
-        "factory NetworkException.parsing ({required String message, required NetworkRequest request, Object? responseBody, Map<String, List<String>> headers = const <String, List<String>>{}, Object? cause, StackTrace? stackTrace})",
-        "factory NetworkException.rateLimited ({required String message, required NetworkRequest request, int statusCode = 429, Object? responseBody, Map<String, List<String>> headers = const <String, List<String>>{}, Object? cause, StackTrace? stackTrace})",
-        "factory NetworkException.server ({required String message, required NetworkRequest request, required int statusCode, Object? responseBody, Map<String, List<String>> headers = const <String, List<String>>{}, Object? cause, StackTrace? stackTrace})",
-        "factory NetworkException.storage ({required String message, required NetworkRequest request, Object? responseBody, Map<String, List<String>> headers = const <String, List<String>>{}, Object? cause, StackTrace? stackTrace})",
-        "factory NetworkException.timeout ({required String message, required NetworkRequest request, Object? responseBody, Map<String, List<String>> headers = const <String, List<String>>{}, Object? cause, StackTrace? stackTrace})",
-        "factory NetworkException.unauthorized ({required String message, required NetworkRequest request, int statusCode = 401, Object? responseBody, Map<String, List<String>> headers = const <String, List<String>>{}, Object? cause, StackTrace? stackTrace})",
-        "factory NetworkException.unknown ({required String message, required NetworkRequest request, int? statusCode, Object? responseBody, Map<String, List<String>> headers = const <String, List<String>>{}, Object? cause, StackTrace? stackTrace})",
-        "factory NetworkException.validation ({required String message, required NetworkRequest request, required int statusCode, Object? responseBody, Map<String, List<String>> headers = const <String, List<String>>{}, Object? cause, StackTrace? stackTrace})",
-        "final Map<String, List<String>> headers;",
-        "final NetworkRequest request;",
-        "final Object? cause;",
-        "final Object? responseBody;",
-        "final StackTrace? stackTrace;",
-        "final String message;",
-        "final int? statusCode;"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "lib/src/network/core/network_exception.dart",
-      "domain": "networking",
-      "family": "core",
-      "reference": "references/networking.md",
-      "imports": [
-        "package:common_tools/network.dart"
-      ],
-      "recommendedImport": "package:common_tools/network.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "NetworkInterceptor",
-      "kind": "class",
-      "signature": "abstract class NetworkInterceptor",
-      "documentation": "Cross-cutting hook for request, response, and error handling.",
-      "members": [
-        "Future<NetworkRequest> onRequest (NetworkRequest request)",
-        "Future<NetworkResponse<dynamic>> onResponse (NetworkResponse<dynamic> response)",
-        "Future<void> onError (NetworkException exception)",
-        "const NetworkInterceptor ()"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "lib/src/network/core/network_interceptor.dart",
-      "domain": "networking",
-      "family": "core",
-      "reference": "references/networking.md",
-      "imports": [
-        "package:common_tools/network.dart"
-      ],
-      "recommendedImport": "package:common_tools/network.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "NetworkLoggerConfig",
-      "kind": "class",
-      "signature": "class NetworkLoggerConfig",
-      "documentation": "Settings for request and response logging.",
-      "members": [
-        "NetworkLoggerConfig copyWith ({LogLevel? level, bool? enabledInRelease, int? maxBodyCharacters, Set<String>? redactedHeaders, NetworkLogSink? sink})",
-        "bool get isEnabled",
-        "const NetworkLoggerConfig ({this.level = LogLevel.off, this.enabledInRelease = false, this.maxBodyCharacters = 2048, this.redactedHeaders = const <String>{'authorization', 'cookie', 'set-cookie', 'x-api-key', 'api-key', 'token', 'access-token', 'access_token', 'refresh-token', 'refresh_token'}, this.sink = _defaultNetworkLogSink})",
-        "final LogLevel level;",
-        "final NetworkLogSink sink;",
-        "final Set<String> redactedHeaders;",
-        "final bool enabledInRelease;",
-        "final int maxBodyCharacters;"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "lib/src/network/core/network_logger_config.dart",
-      "domain": "networking",
-      "family": "core",
-      "reference": "references/networking.md",
-      "imports": [
-        "package:common_tools/network.dart"
-      ],
-      "recommendedImport": "package:common_tools/network.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "NetworkLogSink",
-      "kind": "typedef",
-      "signature": "typedef NetworkLogSink = void Function(String message);",
-      "documentation": "Signature used by the transport logger to emit messages.",
-      "members": [],
-      "deprecation": "",
-      "platforms": [],
-      "source": "lib/src/network/core/network_logger_config.dart",
-      "domain": "networking",
-      "family": "core",
-      "reference": "references/networking.md",
-      "imports": [
-        "package:common_tools/network.dart"
-      ],
-      "recommendedImport": "package:common_tools/network.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "NetworkRequest",
-      "kind": "class",
-      "signature": "class NetworkRequest",
-      "documentation": "Immutable description of a transport request.",
-      "members": [
-        "NetworkRequest copyWith ({String? path, RequestMethod? method, Map<String, dynamic>? query, Map<String, String>? headers, Object? body = _bodyNotOverridden, String? contentType, Duration? timeout, bool? requiresAuth, RetryPolicy? retryPolicy, CachePolicy? cachePolicy, NetworkCancelToken? cancelToken, Map<String, Object?>? extra, ProgressCallback? onSendProgress, ProgressCallback? onReceiveProgress})",
-        "const NetworkRequest ({required this.path, this.method = RequestMethod.get, this.query = const <String, dynamic>{}, this.headers = const <String, String>{}, this.body, this.contentType, this.timeout, this.requiresAuth = false, this.retryPolicy, this.cachePolicy, this.cancelToken, this.extra = const <String, Object?>{}, this.onSendProgress, this.onReceiveProgress})",
-        "final CachePolicy? cachePolicy;",
-        "final Duration? timeout;",
-        "final Map<String, Object?> extra;",
-        "final Map<String, String> headers;",
-        "final Map<String, dynamic> query;",
-        "final NetworkCancelToken? cancelToken;",
-        "final Object? body;",
-        "final ProgressCallback? onReceiveProgress;",
-        "final ProgressCallback? onSendProgress;",
-        "final RequestMethod method;",
-        "final RetryPolicy? retryPolicy;",
-        "final String path;",
-        "final String? contentType;",
-        "final bool requiresAuth;"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "lib/src/network/core/network_request.dart",
-      "domain": "networking",
-      "family": "core",
-      "reference": "references/networking.md",
-      "imports": [
-        "package:common_tools/network.dart"
-      ],
-      "recommendedImport": "package:common_tools/network.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "NetworkResponse",
-      "kind": "class",
-      "signature": "class NetworkResponse<T>",
-      "documentation": "Decoded network response returned by the transport.",
-      "members": [
-        "const NetworkResponse ({required this.data, required this.statusCode, required this.headers, required this.rawData, required this.request, this.isFromCache = false})",
-        "final Map<String, List<String>> headers;",
-        "final NetworkRequest request;",
-        "final Object? rawData;",
-        "final T data;",
-        "final bool isFromCache;",
-        "final int statusCode;"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "lib/src/network/core/network_response.dart",
-      "domain": "networking",
-      "family": "core",
-      "reference": "references/networking.md",
-      "imports": [
-        "package:common_tools/network.dart"
-      ],
-      "recommendedImport": "package:common_tools/network.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
       "name": "NoLeadingSpaceFormatter",
       "kind": "class",
       "signature": "class NoLeadingSpaceFormatter extends TextInputFormatter",
@@ -20369,27 +19560,6 @@
         "package:common_tools/utilities.dart"
       ],
       "recommendedImport": "package:common_tools/utilities.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "NotFoundNetworkException",
-      "kind": "class",
-      "signature": "final class NotFoundNetworkException extends NetworkException",
-      "documentation": "Raised after a `404 Not Found` response.",
-      "members": [
-        "const NotFoundNetworkException ({required super.message, required super.request, super.statusCode = 404, super.responseBody, super.headers, super.cause, super.stackTrace})"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "lib/src/network/core/network_exception.dart",
-      "domain": "networking",
-      "family": "core",
-      "reference": "references/networking.md",
-      "imports": [
-        "package:common_tools/network.dart"
-      ],
-      "recommendedImport": "package:common_tools/network.dart",
       "internal": false,
       "directImportAllowed": true
     },
@@ -20945,27 +20115,6 @@
       "directImportAllowed": true
     },
     {
-      "name": "ParsingNetworkException",
-      "kind": "class",
-      "signature": "final class ParsingNetworkException extends NetworkException",
-      "documentation": "Raised when the raw payload cannot be decoded into the requested model.",
-      "members": [
-        "const ParsingNetworkException ({required super.message, required super.request, super.responseBody, super.headers, super.cause, super.stackTrace})"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "lib/src/network/core/network_exception.dart",
-      "domain": "networking",
-      "family": "core",
-      "reference": "references/networking.md",
-      "imports": [
-        "package:common_tools/network.dart"
-      ],
-      "recommendedImport": "package:common_tools/network.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
       "name": "PlaceholderBuilder",
       "kind": "typedef",
       "signature": "typedef PlaceholderBuilder = Widget Function(int dropIndex, int dropInddex, Widget dragWidget);",
@@ -21080,25 +20229,6 @@
         "package:common_tools/components.dart"
       ],
       "recommendedImport": "package:common_tools/components/forms.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "ProgressCallback",
-      "kind": "typedef",
-      "signature": "typedef ProgressCallback = void Function(int count, int total);",
-      "documentation": "Signature for transfer progress notifications.",
-      "members": [],
-      "deprecation": "",
-      "platforms": [],
-      "source": "lib/src/network/core/network_request.dart",
-      "domain": "networking",
-      "family": "core",
-      "reference": "references/networking.md",
-      "imports": [
-        "package:common_tools/network.dart"
-      ],
-      "recommendedImport": "package:common_tools/network.dart",
       "internal": false,
       "directImportAllowed": true
     },
@@ -21242,27 +20372,6 @@
         "package:common_tools/components.dart"
       ],
       "recommendedImport": "package:common_tools/components/forms.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "RateLimitedNetworkException",
-      "kind": "class",
-      "signature": "final class RateLimitedNetworkException extends NetworkException",
-      "documentation": "Raised after a `429 Too Many Requests` response.",
-      "members": [
-        "const RateLimitedNetworkException ({required super.message, required super.request, super.statusCode = 429, super.responseBody, super.headers, super.cause, super.stackTrace})"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "lib/src/network/core/network_exception.dart",
-      "domain": "networking",
-      "family": "core",
-      "reference": "references/networking.md",
-      "imports": [
-        "package:common_tools/network.dart"
-      ],
-      "recommendedImport": "package:common_tools/network.dart",
       "internal": false,
       "directImportAllowed": true
     },
@@ -21798,73 +20907,6 @@
       "directImportAllowed": true
     },
     {
-      "name": "RequestMethod",
-      "kind": "enum",
-      "signature": "enum RequestMethod",
-      "documentation": "HTTP methods supported by the reusable network layer.",
-      "members": [
-        "delete",
-        "get",
-        "head",
-        "patch",
-        "post",
-        "put"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "lib/src/network/core/network_method.dart",
-      "domain": "networking",
-      "family": "core",
-      "reference": "references/networking.md",
-      "imports": [
-        "package:common_tools/network.dart"
-      ],
-      "recommendedImport": "package:common_tools/network.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "RequestMethodX",
-      "kind": "extension",
-      "signature": "extension RequestMethodX on RequestMethod",
-      "documentation": "Convenience helpers for [RequestMethod].",
-      "members": [
-        "String get value",
-        "bool get isIdempotent"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "lib/src/network/core/network_method.dart",
-      "domain": "networking",
-      "family": "core",
-      "reference": "references/networking.md",
-      "imports": [
-        "package:common_tools/network.dart"
-      ],
-      "recommendedImport": "package:common_tools/network.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "ResponseDecoder",
-      "kind": "typedef",
-      "signature": "typedef ResponseDecoder<T> = FutureOr<T> Function(Object? rawData);",
-      "documentation": "Converts raw transport payloads into typed models.",
-      "members": [],
-      "deprecation": "",
-      "platforms": [],
-      "source": "lib/src/network/core/response_decoder.dart",
-      "domain": "networking",
-      "family": "core",
-      "reference": "references/networking.md",
-      "imports": [
-        "package:common_tools/network.dart"
-      ],
-      "recommendedImport": "package:common_tools/network.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
       "name": "Responsive",
       "kind": "class",
       "signature": "class Responsive extends AdaptiveWidget",
@@ -21933,42 +20975,6 @@
         "package:common_tools/layout.dart"
       ],
       "recommendedImport": "package:common_tools/common_tools.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "RetryPolicy",
-      "kind": "class",
-      "signature": "class RetryPolicy",
-      "documentation": "Configures automatic retries for transient failures.",
-      "members": [
-        "Duration delayForAttempt (int attemptNumber)",
-        "RetryPolicy copyWith ({int? maxAttempts, Duration? baseDelay, Duration? maxDelay, bool? useExponentialBackoff, bool? useJitter, Set<RequestMethod>? retryableMethods, Set<int>? retryableStatusCodes, bool? retryConnectionErrors, bool? retryTimeouts})",
-        "bool allowsException (NetworkException exception)",
-        "bool allowsMethod (RequestMethod method)",
-        "const RetryPolicy ({this.maxAttempts = 1, this.baseDelay = const Duration(milliseconds: 250), this.maxDelay = const Duration(seconds: 5), this.useExponentialBackoff = true, this.useJitter = true, this.retryableMethods = const <RequestMethod>{RequestMethod.get, RequestMethod.put, RequestMethod.delete, RequestMethod.head}, this.retryableStatusCodes = const <int>{408, 429, 500, 502, 503, 504}, this.retryConnectionErrors = true, this.retryTimeouts = true})",
-        "final Duration baseDelay;",
-        "final Duration maxDelay;",
-        "final Set<RequestMethod> retryableMethods;",
-        "final Set<int> retryableStatusCodes;",
-        "final bool retryConnectionErrors;",
-        "final bool retryTimeouts;",
-        "final bool useExponentialBackoff;",
-        "final bool useJitter;",
-        "final int maxAttempts;",
-        "static const RetryPolicy none;",
-        "static const RetryPolicy standard;"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "lib/src/network/core/retry_policy.dart",
-      "domain": "networking",
-      "family": "core",
-      "reference": "references/networking.md",
-      "imports": [
-        "package:common_tools/network.dart"
-      ],
-      "recommendedImport": "package:common_tools/network.dart",
       "internal": false,
       "directImportAllowed": true
     },
@@ -22264,27 +21270,6 @@
         "package:common_tools/components.dart"
       ],
       "recommendedImport": "package:common_tools/components/data_display.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "ServerNetworkException",
-      "kind": "class",
-      "signature": "final class ServerNetworkException extends NetworkException",
-      "documentation": "Raised after a `5xx` server-side response.",
-      "members": [
-        "const ServerNetworkException ({required super.message, required super.request, required super.statusCode, super.responseBody, super.headers, super.cause, super.stackTrace})"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "lib/src/network/core/network_exception.dart",
-      "domain": "networking",
-      "family": "core",
-      "reference": "references/networking.md",
-      "imports": [
-        "package:common_tools/network.dart"
-      ],
-      "recommendedImport": "package:common_tools/network.dart",
       "internal": false,
       "directImportAllowed": true
     },
@@ -22688,27 +21673,6 @@
         "package:common_tools/components.dart"
       ],
       "recommendedImport": "package:common_tools/components/data_display.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "StorageNetworkException",
-      "kind": "class",
-      "signature": "final class StorageNetworkException extends NetworkException",
-      "documentation": "Raised when a local file system operation fails.",
-      "members": [
-        "const StorageNetworkException ({required super.message, required super.request, super.responseBody, super.headers, super.cause, super.stackTrace})"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "lib/src/network/core/network_exception.dart",
-      "domain": "networking",
-      "family": "core",
-      "reference": "references/networking.md",
-      "imports": [
-        "package:common_tools/network.dart"
-      ],
-      "recommendedImport": "package:common_tools/network.dart",
       "internal": false,
       "directImportAllowed": true
     },
@@ -23591,27 +22555,6 @@
       "directImportAllowed": true
     },
     {
-      "name": "TimeoutNetworkException",
-      "kind": "class",
-      "signature": "final class TimeoutNetworkException extends NetworkException",
-      "documentation": "Raised when the request times out.",
-      "members": [
-        "const TimeoutNetworkException ({required super.message, required super.request, super.responseBody, super.headers, super.cause, super.stackTrace})"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "lib/src/network/core/network_exception.dart",
-      "domain": "networking",
-      "family": "core",
-      "reference": "references/networking.md",
-      "imports": [
-        "package:common_tools/network.dart"
-      ],
-      "recommendedImport": "package:common_tools/network.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
       "name": "TimeRange",
       "kind": "class",
       "signature": "class TimeRange",
@@ -23755,27 +22698,6 @@
         "package:common_tools/components.dart"
       ],
       "recommendedImport": "package:common_tools/components/feedback.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "TokenProvider",
-      "kind": "class",
-      "signature": "abstract interface class TokenProvider",
-      "documentation": "Provides access tokens for authenticated requests.",
-      "members": [
-        "Future<String?> getToken ()"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "lib/src/network/core/token_provider.dart",
-      "domain": "networking",
-      "family": "core",
-      "reference": "references/networking.md",
-      "imports": [
-        "package:common_tools/network.dart"
-      ],
-      "recommendedImport": "package:common_tools/network.dart",
       "internal": false,
       "directImportAllowed": true
     },
@@ -23947,48 +22869,6 @@
       "directImportAllowed": true
     },
     {
-      "name": "UnauthorizedNetworkException",
-      "kind": "class",
-      "signature": "final class UnauthorizedNetworkException extends NetworkException",
-      "documentation": "Raised after a `401 Unauthorized` response.",
-      "members": [
-        "const UnauthorizedNetworkException ({required super.message, required super.request, super.statusCode = 401, super.responseBody, super.headers, super.cause, super.stackTrace})"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "lib/src/network/core/network_exception.dart",
-      "domain": "networking",
-      "family": "core",
-      "reference": "references/networking.md",
-      "imports": [
-        "package:common_tools/network.dart"
-      ],
-      "recommendedImport": "package:common_tools/network.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "UnknownNetworkException",
-      "kind": "class",
-      "signature": "final class UnknownNetworkException extends NetworkException",
-      "documentation": "Raised when no more specific exception matches.",
-      "members": [
-        "const UnknownNetworkException ({required super.message, required super.request, super.statusCode, super.responseBody, super.headers, super.cause, super.stackTrace})"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "lib/src/network/core/network_exception.dart",
-      "domain": "networking",
-      "family": "core",
-      "reference": "references/networking.md",
-      "imports": [
-        "package:common_tools/network.dart"
-      ],
-      "recommendedImport": "package:common_tools/network.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
       "name": "UpperCaseTextInputFormatter",
       "kind": "class",
       "signature": "class UpperCaseTextInputFormatter extends TextInputFormatter",
@@ -24040,27 +22920,6 @@
         "package:common_tools/utilities.dart"
       ],
       "recommendedImport": "package:common_tools/utilities.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "ValidationNetworkException",
-      "kind": "class",
-      "signature": "final class ValidationNetworkException extends NetworkException",
-      "documentation": "Raised after a client-side validation response such as `400` or `422`.",
-      "members": [
-        "const ValidationNetworkException ({required super.message, required super.request, required super.statusCode, super.responseBody, super.headers, super.cause, super.stackTrace})"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "lib/src/network/core/network_exception.dart",
-      "domain": "networking",
-      "family": "core",
-      "reference": "references/networking.md",
-      "imports": [
-        "package:common_tools/network.dart"
-      ],
-      "recommendedImport": "package:common_tools/network.dart",
       "internal": false,
       "directImportAllowed": true
     },
@@ -25290,7 +24149,6 @@
       "exposedBy": [],
       "relatedFiles": [
         "lib/src/extensions/misc/color.dart",
-        "lib/src/extensions/misc/file.dart",
         "lib/src/extensions/misc/index.dart"
       ],
       "privateDeclarationCount": 0,
@@ -25311,27 +24169,6 @@
       "exposedBy": [],
       "relatedFiles": [
         "lib/src/extensions/misc/async.dart",
-        "lib/src/extensions/misc/file.dart",
-        "lib/src/extensions/misc/index.dart"
-      ],
-      "privateDeclarationCount": 0,
-      "platforms": []
-    },
-    {
-      "path": "lib/src/extensions/misc/file.dart",
-      "role": "internal implementation",
-      "domain": "extensions",
-      "family": "misc",
-      "internal": true,
-      "directImportAllowed": false,
-      "declarations": [
-        "FileExtensionX"
-      ],
-      "exportedDeclarations": [],
-      "exposedBy": [],
-      "relatedFiles": [
-        "lib/src/extensions/misc/async.dart",
-        "lib/src/extensions/misc/color.dart",
         "lib/src/extensions/misc/index.dart"
       ],
       "privateDeclarationCount": 0,
@@ -25349,8 +24186,7 @@
       "exposedBy": [],
       "relatedFiles": [
         "lib/src/extensions/misc/async.dart",
-        "lib/src/extensions/misc/color.dart",
-        "lib/src/extensions/misc/file.dart"
+        "lib/src/extensions/misc/color.dart"
       ],
       "privateDeclarationCount": 0,
       "platforms": []
@@ -25463,862 +24299,6 @@
       "platforms": []
     },
     {
-      "path": "lib/src/models/my_picked_file.dart",
-      "role": "internal implementation",
-      "domain": "data-types",
-      "family": "models",
-      "internal": true,
-      "directImportAllowed": false,
-      "declarations": [
-        "MyPickedFile",
-        "myPickedFileFromPlatformFile",
-        "platformFileFromMyPickedFile"
-      ],
-      "exportedDeclarations": [
-        "MyPickedFile"
-      ],
-      "exposedBy": [
-        "package:common_tools/components/media.dart",
-        "package:common_tools/common_tools.dart",
-        "package:common_tools/files.dart",
-        "package:common_tools/network.dart",
-        "package:common_tools/services.dart"
-      ],
-      "relatedFiles": [],
-      "privateDeclarationCount": 0,
-      "platforms": []
-    },
-    {
-      "path": "lib/src/network/core/auth_refresh_strategy.dart",
-      "role": "internal implementation",
-      "domain": "networking",
-      "family": "core",
-      "internal": true,
-      "directImportAllowed": false,
-      "declarations": [
-        "AuthRefreshStrategy"
-      ],
-      "exportedDeclarations": [
-        "AuthRefreshStrategy"
-      ],
-      "exposedBy": [
-        "package:common_tools/network.dart"
-      ],
-      "relatedFiles": [
-        "lib/src/network/core/cache_policy.dart",
-        "lib/src/network/core/cache_store.dart",
-        "lib/src/network/core/connectivity_probe.dart",
-        "lib/src/network/core/download_request.dart",
-        "lib/src/network/core/download_result.dart",
-        "lib/src/network/core/index.dart",
-        "lib/src/network/core/log_level.dart",
-        "lib/src/network/core/network_cancel_token.dart",
-        "lib/src/network/core/network_client.dart",
-        "lib/src/network/core/network_config.dart",
-        "lib/src/network/core/network_exception.dart",
-        "lib/src/network/core/network_interceptor.dart",
-        "lib/src/network/core/network_logger_config.dart",
-        "lib/src/network/core/network_method.dart",
-        "lib/src/network/core/network_request.dart",
-        "lib/src/network/core/network_response.dart",
-        "lib/src/network/core/response_decoder.dart",
-        "lib/src/network/core/retry_policy.dart",
-        "lib/src/network/core/token_provider.dart"
-      ],
-      "privateDeclarationCount": 0,
-      "platforms": []
-    },
-    {
-      "path": "lib/src/network/core/cache_policy.dart",
-      "role": "internal implementation",
-      "domain": "networking",
-      "family": "core",
-      "internal": true,
-      "directImportAllowed": false,
-      "declarations": [
-        "CacheMode",
-        "CachePolicy"
-      ],
-      "exportedDeclarations": [
-        "CacheMode",
-        "CachePolicy"
-      ],
-      "exposedBy": [
-        "package:common_tools/network.dart"
-      ],
-      "relatedFiles": [
-        "lib/src/network/core/auth_refresh_strategy.dart",
-        "lib/src/network/core/cache_store.dart",
-        "lib/src/network/core/connectivity_probe.dart",
-        "lib/src/network/core/download_request.dart",
-        "lib/src/network/core/download_result.dart",
-        "lib/src/network/core/index.dart",
-        "lib/src/network/core/log_level.dart",
-        "lib/src/network/core/network_cancel_token.dart",
-        "lib/src/network/core/network_client.dart",
-        "lib/src/network/core/network_config.dart",
-        "lib/src/network/core/network_exception.dart",
-        "lib/src/network/core/network_interceptor.dart",
-        "lib/src/network/core/network_logger_config.dart",
-        "lib/src/network/core/network_method.dart",
-        "lib/src/network/core/network_request.dart",
-        "lib/src/network/core/network_response.dart",
-        "lib/src/network/core/response_decoder.dart",
-        "lib/src/network/core/retry_policy.dart",
-        "lib/src/network/core/token_provider.dart"
-      ],
-      "privateDeclarationCount": 0,
-      "platforms": []
-    },
-    {
-      "path": "lib/src/network/core/cache_store.dart",
-      "role": "internal implementation",
-      "domain": "networking",
-      "family": "core",
-      "internal": true,
-      "directImportAllowed": false,
-      "declarations": [
-        "CacheStore",
-        "MemoryCacheStore",
-        "NetworkCacheEntry"
-      ],
-      "exportedDeclarations": [
-        "CacheStore",
-        "MemoryCacheStore",
-        "NetworkCacheEntry"
-      ],
-      "exposedBy": [
-        "package:common_tools/network.dart"
-      ],
-      "relatedFiles": [
-        "lib/src/network/core/auth_refresh_strategy.dart",
-        "lib/src/network/core/cache_policy.dart",
-        "lib/src/network/core/connectivity_probe.dart",
-        "lib/src/network/core/download_request.dart",
-        "lib/src/network/core/download_result.dart",
-        "lib/src/network/core/index.dart",
-        "lib/src/network/core/log_level.dart",
-        "lib/src/network/core/network_cancel_token.dart",
-        "lib/src/network/core/network_client.dart",
-        "lib/src/network/core/network_config.dart",
-        "lib/src/network/core/network_exception.dart",
-        "lib/src/network/core/network_interceptor.dart",
-        "lib/src/network/core/network_logger_config.dart",
-        "lib/src/network/core/network_method.dart",
-        "lib/src/network/core/network_request.dart",
-        "lib/src/network/core/network_response.dart",
-        "lib/src/network/core/response_decoder.dart",
-        "lib/src/network/core/retry_policy.dart",
-        "lib/src/network/core/token_provider.dart"
-      ],
-      "privateDeclarationCount": 0,
-      "platforms": []
-    },
-    {
-      "path": "lib/src/network/core/connectivity_probe.dart",
-      "role": "internal implementation",
-      "domain": "networking",
-      "family": "core",
-      "internal": true,
-      "directImportAllowed": false,
-      "declarations": [
-        "ConnectivityProbe"
-      ],
-      "exportedDeclarations": [
-        "ConnectivityProbe"
-      ],
-      "exposedBy": [
-        "package:common_tools/network.dart"
-      ],
-      "relatedFiles": [
-        "lib/src/network/core/auth_refresh_strategy.dart",
-        "lib/src/network/core/cache_policy.dart",
-        "lib/src/network/core/cache_store.dart",
-        "lib/src/network/core/download_request.dart",
-        "lib/src/network/core/download_result.dart",
-        "lib/src/network/core/index.dart",
-        "lib/src/network/core/log_level.dart",
-        "lib/src/network/core/network_cancel_token.dart",
-        "lib/src/network/core/network_client.dart",
-        "lib/src/network/core/network_config.dart",
-        "lib/src/network/core/network_exception.dart",
-        "lib/src/network/core/network_interceptor.dart",
-        "lib/src/network/core/network_logger_config.dart",
-        "lib/src/network/core/network_method.dart",
-        "lib/src/network/core/network_request.dart",
-        "lib/src/network/core/network_response.dart",
-        "lib/src/network/core/response_decoder.dart",
-        "lib/src/network/core/retry_policy.dart",
-        "lib/src/network/core/token_provider.dart"
-      ],
-      "privateDeclarationCount": 0,
-      "platforms": []
-    },
-    {
-      "path": "lib/src/network/core/download_request.dart",
-      "role": "internal implementation",
-      "domain": "networking",
-      "family": "core",
-      "internal": true,
-      "directImportAllowed": false,
-      "declarations": [
-        "DownloadRequest"
-      ],
-      "exportedDeclarations": [
-        "DownloadRequest"
-      ],
-      "exposedBy": [
-        "package:common_tools/network.dart"
-      ],
-      "relatedFiles": [
-        "lib/src/network/core/auth_refresh_strategy.dart",
-        "lib/src/network/core/cache_policy.dart",
-        "lib/src/network/core/cache_store.dart",
-        "lib/src/network/core/connectivity_probe.dart",
-        "lib/src/network/core/download_result.dart",
-        "lib/src/network/core/index.dart",
-        "lib/src/network/core/log_level.dart",
-        "lib/src/network/core/network_cancel_token.dart",
-        "lib/src/network/core/network_client.dart",
-        "lib/src/network/core/network_config.dart",
-        "lib/src/network/core/network_exception.dart",
-        "lib/src/network/core/network_interceptor.dart",
-        "lib/src/network/core/network_logger_config.dart",
-        "lib/src/network/core/network_method.dart",
-        "lib/src/network/core/network_request.dart",
-        "lib/src/network/core/network_response.dart",
-        "lib/src/network/core/response_decoder.dart",
-        "lib/src/network/core/retry_policy.dart",
-        "lib/src/network/core/token_provider.dart"
-      ],
-      "privateDeclarationCount": 1,
-      "platforms": []
-    },
-    {
-      "path": "lib/src/network/core/download_result.dart",
-      "role": "internal implementation",
-      "domain": "networking",
-      "family": "core",
-      "internal": true,
-      "directImportAllowed": false,
-      "declarations": [
-        "DownloadResult"
-      ],
-      "exportedDeclarations": [
-        "DownloadResult"
-      ],
-      "exposedBy": [
-        "package:common_tools/network.dart"
-      ],
-      "relatedFiles": [
-        "lib/src/network/core/auth_refresh_strategy.dart",
-        "lib/src/network/core/cache_policy.dart",
-        "lib/src/network/core/cache_store.dart",
-        "lib/src/network/core/connectivity_probe.dart",
-        "lib/src/network/core/download_request.dart",
-        "lib/src/network/core/index.dart",
-        "lib/src/network/core/log_level.dart",
-        "lib/src/network/core/network_cancel_token.dart",
-        "lib/src/network/core/network_client.dart",
-        "lib/src/network/core/network_config.dart",
-        "lib/src/network/core/network_exception.dart",
-        "lib/src/network/core/network_interceptor.dart",
-        "lib/src/network/core/network_logger_config.dart",
-        "lib/src/network/core/network_method.dart",
-        "lib/src/network/core/network_request.dart",
-        "lib/src/network/core/network_response.dart",
-        "lib/src/network/core/response_decoder.dart",
-        "lib/src/network/core/retry_policy.dart",
-        "lib/src/network/core/token_provider.dart"
-      ],
-      "privateDeclarationCount": 0,
-      "platforms": []
-    },
-    {
-      "path": "lib/src/network/core/index.dart",
-      "role": "internal export index",
-      "domain": "networking",
-      "family": "core",
-      "internal": true,
-      "directImportAllowed": false,
-      "declarations": [],
-      "exportedDeclarations": [],
-      "exposedBy": [],
-      "relatedFiles": [
-        "lib/src/network/core/auth_refresh_strategy.dart",
-        "lib/src/network/core/cache_policy.dart",
-        "lib/src/network/core/cache_store.dart",
-        "lib/src/network/core/connectivity_probe.dart",
-        "lib/src/network/core/download_request.dart",
-        "lib/src/network/core/download_result.dart",
-        "lib/src/network/core/log_level.dart",
-        "lib/src/network/core/network_cancel_token.dart",
-        "lib/src/network/core/network_client.dart",
-        "lib/src/network/core/network_config.dart",
-        "lib/src/network/core/network_exception.dart",
-        "lib/src/network/core/network_interceptor.dart",
-        "lib/src/network/core/network_logger_config.dart",
-        "lib/src/network/core/network_method.dart",
-        "lib/src/network/core/network_request.dart",
-        "lib/src/network/core/network_response.dart",
-        "lib/src/network/core/response_decoder.dart",
-        "lib/src/network/core/retry_policy.dart",
-        "lib/src/network/core/token_provider.dart"
-      ],
-      "privateDeclarationCount": 0,
-      "platforms": []
-    },
-    {
-      "path": "lib/src/network/core/log_level.dart",
-      "role": "internal implementation",
-      "domain": "networking",
-      "family": "core",
-      "internal": true,
-      "directImportAllowed": false,
-      "declarations": [
-        "LogLevel"
-      ],
-      "exportedDeclarations": [
-        "LogLevel"
-      ],
-      "exposedBy": [
-        "package:common_tools/network.dart"
-      ],
-      "relatedFiles": [
-        "lib/src/network/core/auth_refresh_strategy.dart",
-        "lib/src/network/core/cache_policy.dart",
-        "lib/src/network/core/cache_store.dart",
-        "lib/src/network/core/connectivity_probe.dart",
-        "lib/src/network/core/download_request.dart",
-        "lib/src/network/core/download_result.dart",
-        "lib/src/network/core/index.dart",
-        "lib/src/network/core/network_cancel_token.dart",
-        "lib/src/network/core/network_client.dart",
-        "lib/src/network/core/network_config.dart",
-        "lib/src/network/core/network_exception.dart",
-        "lib/src/network/core/network_interceptor.dart",
-        "lib/src/network/core/network_logger_config.dart",
-        "lib/src/network/core/network_method.dart",
-        "lib/src/network/core/network_request.dart",
-        "lib/src/network/core/network_response.dart",
-        "lib/src/network/core/response_decoder.dart",
-        "lib/src/network/core/retry_policy.dart",
-        "lib/src/network/core/token_provider.dart"
-      ],
-      "privateDeclarationCount": 0,
-      "platforms": []
-    },
-    {
-      "path": "lib/src/network/core/network_cancel_token.dart",
-      "role": "internal implementation",
-      "domain": "networking",
-      "family": "core",
-      "internal": true,
-      "directImportAllowed": false,
-      "declarations": [
-        "NetworkCancelToken"
-      ],
-      "exportedDeclarations": [
-        "NetworkCancelToken"
-      ],
-      "exposedBy": [
-        "package:common_tools/network.dart"
-      ],
-      "relatedFiles": [
-        "lib/src/network/core/auth_refresh_strategy.dart",
-        "lib/src/network/core/cache_policy.dart",
-        "lib/src/network/core/cache_store.dart",
-        "lib/src/network/core/connectivity_probe.dart",
-        "lib/src/network/core/download_request.dart",
-        "lib/src/network/core/download_result.dart",
-        "lib/src/network/core/index.dart",
-        "lib/src/network/core/log_level.dart",
-        "lib/src/network/core/network_client.dart",
-        "lib/src/network/core/network_config.dart",
-        "lib/src/network/core/network_exception.dart",
-        "lib/src/network/core/network_interceptor.dart",
-        "lib/src/network/core/network_logger_config.dart",
-        "lib/src/network/core/network_method.dart",
-        "lib/src/network/core/network_request.dart",
-        "lib/src/network/core/network_response.dart",
-        "lib/src/network/core/response_decoder.dart",
-        "lib/src/network/core/retry_policy.dart",
-        "lib/src/network/core/token_provider.dart"
-      ],
-      "privateDeclarationCount": 0,
-      "platforms": []
-    },
-    {
-      "path": "lib/src/network/core/network_client.dart",
-      "role": "internal implementation",
-      "domain": "networking",
-      "family": "core",
-      "internal": true,
-      "directImportAllowed": false,
-      "declarations": [
-        "NetworkClient"
-      ],
-      "exportedDeclarations": [
-        "NetworkClient"
-      ],
-      "exposedBy": [
-        "package:common_tools/network.dart"
-      ],
-      "relatedFiles": [
-        "lib/src/network/core/auth_refresh_strategy.dart",
-        "lib/src/network/core/cache_policy.dart",
-        "lib/src/network/core/cache_store.dart",
-        "lib/src/network/core/connectivity_probe.dart",
-        "lib/src/network/core/download_request.dart",
-        "lib/src/network/core/download_result.dart",
-        "lib/src/network/core/index.dart",
-        "lib/src/network/core/log_level.dart",
-        "lib/src/network/core/network_cancel_token.dart",
-        "lib/src/network/core/network_config.dart",
-        "lib/src/network/core/network_exception.dart",
-        "lib/src/network/core/network_interceptor.dart",
-        "lib/src/network/core/network_logger_config.dart",
-        "lib/src/network/core/network_method.dart",
-        "lib/src/network/core/network_request.dart",
-        "lib/src/network/core/network_response.dart",
-        "lib/src/network/core/response_decoder.dart",
-        "lib/src/network/core/retry_policy.dart",
-        "lib/src/network/core/token_provider.dart"
-      ],
-      "privateDeclarationCount": 0,
-      "platforms": []
-    },
-    {
-      "path": "lib/src/network/core/network_config.dart",
-      "role": "internal implementation",
-      "domain": "networking",
-      "family": "core",
-      "internal": true,
-      "directImportAllowed": false,
-      "declarations": [
-        "NetworkConfig"
-      ],
-      "exportedDeclarations": [
-        "NetworkConfig"
-      ],
-      "exposedBy": [
-        "package:common_tools/network.dart"
-      ],
-      "relatedFiles": [
-        "lib/src/network/core/auth_refresh_strategy.dart",
-        "lib/src/network/core/cache_policy.dart",
-        "lib/src/network/core/cache_store.dart",
-        "lib/src/network/core/connectivity_probe.dart",
-        "lib/src/network/core/download_request.dart",
-        "lib/src/network/core/download_result.dart",
-        "lib/src/network/core/index.dart",
-        "lib/src/network/core/log_level.dart",
-        "lib/src/network/core/network_cancel_token.dart",
-        "lib/src/network/core/network_client.dart",
-        "lib/src/network/core/network_exception.dart",
-        "lib/src/network/core/network_interceptor.dart",
-        "lib/src/network/core/network_logger_config.dart",
-        "lib/src/network/core/network_method.dart",
-        "lib/src/network/core/network_request.dart",
-        "lib/src/network/core/network_response.dart",
-        "lib/src/network/core/response_decoder.dart",
-        "lib/src/network/core/retry_policy.dart",
-        "lib/src/network/core/token_provider.dart"
-      ],
-      "privateDeclarationCount": 0,
-      "platforms": []
-    },
-    {
-      "path": "lib/src/network/core/network_exception.dart",
-      "role": "internal implementation",
-      "domain": "networking",
-      "family": "core",
-      "internal": true,
-      "directImportAllowed": false,
-      "declarations": [
-        "CancelledNetworkException",
-        "ConnectionNetworkException",
-        "ForbiddenNetworkException",
-        "NetworkException",
-        "NotFoundNetworkException",
-        "ParsingNetworkException",
-        "RateLimitedNetworkException",
-        "ServerNetworkException",
-        "StorageNetworkException",
-        "TimeoutNetworkException",
-        "UnauthorizedNetworkException",
-        "UnknownNetworkException",
-        "ValidationNetworkException"
-      ],
-      "exportedDeclarations": [
-        "CancelledNetworkException",
-        "ConnectionNetworkException",
-        "ForbiddenNetworkException",
-        "NetworkException",
-        "NotFoundNetworkException",
-        "ParsingNetworkException",
-        "RateLimitedNetworkException",
-        "ServerNetworkException",
-        "StorageNetworkException",
-        "TimeoutNetworkException",
-        "UnauthorizedNetworkException",
-        "UnknownNetworkException",
-        "ValidationNetworkException"
-      ],
-      "exposedBy": [
-        "package:common_tools/network.dart"
-      ],
-      "relatedFiles": [
-        "lib/src/network/core/auth_refresh_strategy.dart",
-        "lib/src/network/core/cache_policy.dart",
-        "lib/src/network/core/cache_store.dart",
-        "lib/src/network/core/connectivity_probe.dart",
-        "lib/src/network/core/download_request.dart",
-        "lib/src/network/core/download_result.dart",
-        "lib/src/network/core/index.dart",
-        "lib/src/network/core/log_level.dart",
-        "lib/src/network/core/network_cancel_token.dart",
-        "lib/src/network/core/network_client.dart",
-        "lib/src/network/core/network_config.dart",
-        "lib/src/network/core/network_interceptor.dart",
-        "lib/src/network/core/network_logger_config.dart",
-        "lib/src/network/core/network_method.dart",
-        "lib/src/network/core/network_request.dart",
-        "lib/src/network/core/network_response.dart",
-        "lib/src/network/core/response_decoder.dart",
-        "lib/src/network/core/retry_policy.dart",
-        "lib/src/network/core/token_provider.dart"
-      ],
-      "privateDeclarationCount": 0,
-      "platforms": []
-    },
-    {
-      "path": "lib/src/network/core/network_interceptor.dart",
-      "role": "internal implementation",
-      "domain": "networking",
-      "family": "core",
-      "internal": true,
-      "directImportAllowed": false,
-      "declarations": [
-        "NetworkInterceptor"
-      ],
-      "exportedDeclarations": [
-        "NetworkInterceptor"
-      ],
-      "exposedBy": [
-        "package:common_tools/network.dart"
-      ],
-      "relatedFiles": [
-        "lib/src/network/core/auth_refresh_strategy.dart",
-        "lib/src/network/core/cache_policy.dart",
-        "lib/src/network/core/cache_store.dart",
-        "lib/src/network/core/connectivity_probe.dart",
-        "lib/src/network/core/download_request.dart",
-        "lib/src/network/core/download_result.dart",
-        "lib/src/network/core/index.dart",
-        "lib/src/network/core/log_level.dart",
-        "lib/src/network/core/network_cancel_token.dart",
-        "lib/src/network/core/network_client.dart",
-        "lib/src/network/core/network_config.dart",
-        "lib/src/network/core/network_exception.dart",
-        "lib/src/network/core/network_logger_config.dart",
-        "lib/src/network/core/network_method.dart",
-        "lib/src/network/core/network_request.dart",
-        "lib/src/network/core/network_response.dart",
-        "lib/src/network/core/response_decoder.dart",
-        "lib/src/network/core/retry_policy.dart",
-        "lib/src/network/core/token_provider.dart"
-      ],
-      "privateDeclarationCount": 0,
-      "platforms": []
-    },
-    {
-      "path": "lib/src/network/core/network_logger_config.dart",
-      "role": "internal implementation",
-      "domain": "networking",
-      "family": "core",
-      "internal": true,
-      "directImportAllowed": false,
-      "declarations": [
-        "NetworkLogSink",
-        "NetworkLoggerConfig"
-      ],
-      "exportedDeclarations": [
-        "NetworkLogSink",
-        "NetworkLoggerConfig"
-      ],
-      "exposedBy": [
-        "package:common_tools/network.dart"
-      ],
-      "relatedFiles": [
-        "lib/src/network/core/auth_refresh_strategy.dart",
-        "lib/src/network/core/cache_policy.dart",
-        "lib/src/network/core/cache_store.dart",
-        "lib/src/network/core/connectivity_probe.dart",
-        "lib/src/network/core/download_request.dart",
-        "lib/src/network/core/download_result.dart",
-        "lib/src/network/core/index.dart",
-        "lib/src/network/core/log_level.dart",
-        "lib/src/network/core/network_cancel_token.dart",
-        "lib/src/network/core/network_client.dart",
-        "lib/src/network/core/network_config.dart",
-        "lib/src/network/core/network_exception.dart",
-        "lib/src/network/core/network_interceptor.dart",
-        "lib/src/network/core/network_method.dart",
-        "lib/src/network/core/network_request.dart",
-        "lib/src/network/core/network_response.dart",
-        "lib/src/network/core/response_decoder.dart",
-        "lib/src/network/core/retry_policy.dart",
-        "lib/src/network/core/token_provider.dart"
-      ],
-      "privateDeclarationCount": 2,
-      "platforms": []
-    },
-    {
-      "path": "lib/src/network/core/network_method.dart",
-      "role": "internal implementation",
-      "domain": "networking",
-      "family": "core",
-      "internal": true,
-      "directImportAllowed": false,
-      "declarations": [
-        "RequestMethod",
-        "RequestMethodX"
-      ],
-      "exportedDeclarations": [
-        "RequestMethod",
-        "RequestMethodX"
-      ],
-      "exposedBy": [
-        "package:common_tools/network.dart"
-      ],
-      "relatedFiles": [
-        "lib/src/network/core/auth_refresh_strategy.dart",
-        "lib/src/network/core/cache_policy.dart",
-        "lib/src/network/core/cache_store.dart",
-        "lib/src/network/core/connectivity_probe.dart",
-        "lib/src/network/core/download_request.dart",
-        "lib/src/network/core/download_result.dart",
-        "lib/src/network/core/index.dart",
-        "lib/src/network/core/log_level.dart",
-        "lib/src/network/core/network_cancel_token.dart",
-        "lib/src/network/core/network_client.dart",
-        "lib/src/network/core/network_config.dart",
-        "lib/src/network/core/network_exception.dart",
-        "lib/src/network/core/network_interceptor.dart",
-        "lib/src/network/core/network_logger_config.dart",
-        "lib/src/network/core/network_request.dart",
-        "lib/src/network/core/network_response.dart",
-        "lib/src/network/core/response_decoder.dart",
-        "lib/src/network/core/retry_policy.dart",
-        "lib/src/network/core/token_provider.dart"
-      ],
-      "privateDeclarationCount": 0,
-      "platforms": []
-    },
-    {
-      "path": "lib/src/network/core/network_request.dart",
-      "role": "internal implementation",
-      "domain": "networking",
-      "family": "core",
-      "internal": true,
-      "directImportAllowed": false,
-      "declarations": [
-        "NetworkRequest",
-        "ProgressCallback"
-      ],
-      "exportedDeclarations": [
-        "NetworkRequest",
-        "ProgressCallback"
-      ],
-      "exposedBy": [
-        "package:common_tools/network.dart"
-      ],
-      "relatedFiles": [
-        "lib/src/network/core/auth_refresh_strategy.dart",
-        "lib/src/network/core/cache_policy.dart",
-        "lib/src/network/core/cache_store.dart",
-        "lib/src/network/core/connectivity_probe.dart",
-        "lib/src/network/core/download_request.dart",
-        "lib/src/network/core/download_result.dart",
-        "lib/src/network/core/index.dart",
-        "lib/src/network/core/log_level.dart",
-        "lib/src/network/core/network_cancel_token.dart",
-        "lib/src/network/core/network_client.dart",
-        "lib/src/network/core/network_config.dart",
-        "lib/src/network/core/network_exception.dart",
-        "lib/src/network/core/network_interceptor.dart",
-        "lib/src/network/core/network_logger_config.dart",
-        "lib/src/network/core/network_method.dart",
-        "lib/src/network/core/network_response.dart",
-        "lib/src/network/core/response_decoder.dart",
-        "lib/src/network/core/retry_policy.dart",
-        "lib/src/network/core/token_provider.dart"
-      ],
-      "privateDeclarationCount": 1,
-      "platforms": []
-    },
-    {
-      "path": "lib/src/network/core/network_response.dart",
-      "role": "internal implementation",
-      "domain": "networking",
-      "family": "core",
-      "internal": true,
-      "directImportAllowed": false,
-      "declarations": [
-        "NetworkResponse"
-      ],
-      "exportedDeclarations": [
-        "NetworkResponse"
-      ],
-      "exposedBy": [
-        "package:common_tools/network.dart"
-      ],
-      "relatedFiles": [
-        "lib/src/network/core/auth_refresh_strategy.dart",
-        "lib/src/network/core/cache_policy.dart",
-        "lib/src/network/core/cache_store.dart",
-        "lib/src/network/core/connectivity_probe.dart",
-        "lib/src/network/core/download_request.dart",
-        "lib/src/network/core/download_result.dart",
-        "lib/src/network/core/index.dart",
-        "lib/src/network/core/log_level.dart",
-        "lib/src/network/core/network_cancel_token.dart",
-        "lib/src/network/core/network_client.dart",
-        "lib/src/network/core/network_config.dart",
-        "lib/src/network/core/network_exception.dart",
-        "lib/src/network/core/network_interceptor.dart",
-        "lib/src/network/core/network_logger_config.dart",
-        "lib/src/network/core/network_method.dart",
-        "lib/src/network/core/network_request.dart",
-        "lib/src/network/core/response_decoder.dart",
-        "lib/src/network/core/retry_policy.dart",
-        "lib/src/network/core/token_provider.dart"
-      ],
-      "privateDeclarationCount": 0,
-      "platforms": []
-    },
-    {
-      "path": "lib/src/network/core/response_decoder.dart",
-      "role": "internal implementation",
-      "domain": "networking",
-      "family": "core",
-      "internal": true,
-      "directImportAllowed": false,
-      "declarations": [
-        "ResponseDecoder"
-      ],
-      "exportedDeclarations": [
-        "ResponseDecoder"
-      ],
-      "exposedBy": [
-        "package:common_tools/network.dart"
-      ],
-      "relatedFiles": [
-        "lib/src/network/core/auth_refresh_strategy.dart",
-        "lib/src/network/core/cache_policy.dart",
-        "lib/src/network/core/cache_store.dart",
-        "lib/src/network/core/connectivity_probe.dart",
-        "lib/src/network/core/download_request.dart",
-        "lib/src/network/core/download_result.dart",
-        "lib/src/network/core/index.dart",
-        "lib/src/network/core/log_level.dart",
-        "lib/src/network/core/network_cancel_token.dart",
-        "lib/src/network/core/network_client.dart",
-        "lib/src/network/core/network_config.dart",
-        "lib/src/network/core/network_exception.dart",
-        "lib/src/network/core/network_interceptor.dart",
-        "lib/src/network/core/network_logger_config.dart",
-        "lib/src/network/core/network_method.dart",
-        "lib/src/network/core/network_request.dart",
-        "lib/src/network/core/network_response.dart",
-        "lib/src/network/core/retry_policy.dart",
-        "lib/src/network/core/token_provider.dart"
-      ],
-      "privateDeclarationCount": 0,
-      "platforms": []
-    },
-    {
-      "path": "lib/src/network/core/retry_policy.dart",
-      "role": "internal implementation",
-      "domain": "networking",
-      "family": "core",
-      "internal": true,
-      "directImportAllowed": false,
-      "declarations": [
-        "RetryPolicy"
-      ],
-      "exportedDeclarations": [
-        "RetryPolicy"
-      ],
-      "exposedBy": [
-        "package:common_tools/network.dart"
-      ],
-      "relatedFiles": [
-        "lib/src/network/core/auth_refresh_strategy.dart",
-        "lib/src/network/core/cache_policy.dart",
-        "lib/src/network/core/cache_store.dart",
-        "lib/src/network/core/connectivity_probe.dart",
-        "lib/src/network/core/download_request.dart",
-        "lib/src/network/core/download_result.dart",
-        "lib/src/network/core/index.dart",
-        "lib/src/network/core/log_level.dart",
-        "lib/src/network/core/network_cancel_token.dart",
-        "lib/src/network/core/network_client.dart",
-        "lib/src/network/core/network_config.dart",
-        "lib/src/network/core/network_exception.dart",
-        "lib/src/network/core/network_interceptor.dart",
-        "lib/src/network/core/network_logger_config.dart",
-        "lib/src/network/core/network_method.dart",
-        "lib/src/network/core/network_request.dart",
-        "lib/src/network/core/network_response.dart",
-        "lib/src/network/core/response_decoder.dart",
-        "lib/src/network/core/token_provider.dart"
-      ],
-      "privateDeclarationCount": 0,
-      "platforms": []
-    },
-    {
-      "path": "lib/src/network/core/token_provider.dart",
-      "role": "internal implementation",
-      "domain": "networking",
-      "family": "core",
-      "internal": true,
-      "directImportAllowed": false,
-      "declarations": [
-        "TokenProvider"
-      ],
-      "exportedDeclarations": [
-        "TokenProvider"
-      ],
-      "exposedBy": [
-        "package:common_tools/network.dart"
-      ],
-      "relatedFiles": [
-        "lib/src/network/core/auth_refresh_strategy.dart",
-        "lib/src/network/core/cache_policy.dart",
-        "lib/src/network/core/cache_store.dart",
-        "lib/src/network/core/connectivity_probe.dart",
-        "lib/src/network/core/download_request.dart",
-        "lib/src/network/core/download_result.dart",
-        "lib/src/network/core/index.dart",
-        "lib/src/network/core/log_level.dart",
-        "lib/src/network/core/network_cancel_token.dart",
-        "lib/src/network/core/network_client.dart",
-        "lib/src/network/core/network_config.dart",
-        "lib/src/network/core/network_exception.dart",
-        "lib/src/network/core/network_interceptor.dart",
-        "lib/src/network/core/network_logger_config.dart",
-        "lib/src/network/core/network_method.dart",
-        "lib/src/network/core/network_request.dart",
-        "lib/src/network/core/network_response.dart",
-        "lib/src/network/core/response_decoder.dart",
-        "lib/src/network/core/retry_policy.dart"
-      ],
-      "privateDeclarationCount": 0,
-      "platforms": []
-    },
-    {
       "path": "lib/src/network/data_handler.dart",
       "role": "internal export index",
       "domain": "networking",
@@ -26331,216 +24311,6 @@
       "relatedFiles": [
         "lib/src/network/index.dart",
         "lib/src/network/network.dart"
-      ],
-      "privateDeclarationCount": 0,
-      "platforms": []
-    },
-    {
-      "path": "lib/src/network/dio/dio_cancel_token.dart",
-      "role": "internal implementation",
-      "domain": "networking",
-      "family": "dio",
-      "internal": true,
-      "directImportAllowed": false,
-      "declarations": [
-        "DioCancelToken"
-      ],
-      "exportedDeclarations": [
-        "DioCancelToken"
-      ],
-      "exposedBy": [
-        "package:common_tools/network.dart"
-      ],
-      "relatedFiles": [
-        "lib/src/network/dio/dio_download_delegate.dart",
-        "lib/src/network/dio/dio_download_delegate_io.dart",
-        "lib/src/network/dio/dio_download_delegate_stub.dart",
-        "lib/src/network/dio/dio_download_delegate_web.dart",
-        "lib/src/network/dio/dio_network_client.dart",
-        "lib/src/network/dio/index.dart",
-        "lib/src/network/dio/network_log_interceptor.dart"
-      ],
-      "privateDeclarationCount": 0,
-      "platforms": []
-    },
-    {
-      "path": "lib/src/network/dio/dio_download_delegate.dart",
-      "role": "conditional platform implementation",
-      "domain": "networking",
-      "family": "dio",
-      "internal": true,
-      "directImportAllowed": false,
-      "declarations": [
-        "DioDownloadDelegate",
-        "DownloadArtifact",
-        "PreparedDownload",
-        "createDioDownloadDelegate",
-        "filenameFromHeaders",
-        "inferDownloadFileName"
-      ],
-      "exportedDeclarations": [],
-      "exposedBy": [],
-      "relatedFiles": [
-        "lib/src/network/dio/dio_cancel_token.dart",
-        "lib/src/network/dio/dio_download_delegate_io.dart",
-        "lib/src/network/dio/dio_download_delegate_stub.dart",
-        "lib/src/network/dio/dio_download_delegate_web.dart",
-        "lib/src/network/dio/dio_network_client.dart",
-        "lib/src/network/dio/index.dart",
-        "lib/src/network/dio/network_log_interceptor.dart"
-      ],
-      "privateDeclarationCount": 0,
-      "platforms": [
-        "html",
-        "io",
-        "js_interop"
-      ]
-    },
-    {
-      "path": "lib/src/network/dio/dio_download_delegate_io.dart",
-      "role": "internal implementation",
-      "domain": "networking",
-      "family": "dio",
-      "internal": true,
-      "directImportAllowed": false,
-      "declarations": [
-        "IoDioDownloadDelegate",
-        "createDioDownloadDelegate"
-      ],
-      "exportedDeclarations": [],
-      "exposedBy": [],
-      "relatedFiles": [
-        "lib/src/network/dio/dio_cancel_token.dart",
-        "lib/src/network/dio/dio_download_delegate.dart",
-        "lib/src/network/dio/dio_download_delegate_stub.dart",
-        "lib/src/network/dio/dio_download_delegate_web.dart",
-        "lib/src/network/dio/dio_network_client.dart",
-        "lib/src/network/dio/index.dart",
-        "lib/src/network/dio/network_log_interceptor.dart"
-      ],
-      "privateDeclarationCount": 0,
-      "platforms": []
-    },
-    {
-      "path": "lib/src/network/dio/dio_download_delegate_stub.dart",
-      "role": "internal implementation",
-      "domain": "networking",
-      "family": "dio",
-      "internal": true,
-      "directImportAllowed": false,
-      "declarations": [
-        "UnsupportedDioDownloadDelegate",
-        "createDioDownloadDelegate"
-      ],
-      "exportedDeclarations": [],
-      "exposedBy": [],
-      "relatedFiles": [
-        "lib/src/network/dio/dio_cancel_token.dart",
-        "lib/src/network/dio/dio_download_delegate.dart",
-        "lib/src/network/dio/dio_download_delegate_io.dart",
-        "lib/src/network/dio/dio_download_delegate_web.dart",
-        "lib/src/network/dio/dio_network_client.dart",
-        "lib/src/network/dio/index.dart",
-        "lib/src/network/dio/network_log_interceptor.dart"
-      ],
-      "privateDeclarationCount": 0,
-      "platforms": []
-    },
-    {
-      "path": "lib/src/network/dio/dio_download_delegate_web.dart",
-      "role": "internal implementation",
-      "domain": "networking",
-      "family": "dio",
-      "internal": true,
-      "directImportAllowed": false,
-      "declarations": [
-        "WebDioDownloadDelegate",
-        "createDioDownloadDelegate"
-      ],
-      "exportedDeclarations": [],
-      "exposedBy": [],
-      "relatedFiles": [
-        "lib/src/network/dio/dio_cancel_token.dart",
-        "lib/src/network/dio/dio_download_delegate.dart",
-        "lib/src/network/dio/dio_download_delegate_io.dart",
-        "lib/src/network/dio/dio_download_delegate_stub.dart",
-        "lib/src/network/dio/dio_network_client.dart",
-        "lib/src/network/dio/index.dart",
-        "lib/src/network/dio/network_log_interceptor.dart"
-      ],
-      "privateDeclarationCount": 0,
-      "platforms": []
-    },
-    {
-      "path": "lib/src/network/dio/dio_network_client.dart",
-      "role": "internal implementation",
-      "domain": "networking",
-      "family": "dio",
-      "internal": true,
-      "directImportAllowed": false,
-      "declarations": [
-        "DioNetworkClient"
-      ],
-      "exportedDeclarations": [
-        "DioNetworkClient"
-      ],
-      "exposedBy": [
-        "package:common_tools/network.dart"
-      ],
-      "relatedFiles": [
-        "lib/src/network/dio/dio_cancel_token.dart",
-        "lib/src/network/dio/dio_download_delegate.dart",
-        "lib/src/network/dio/dio_download_delegate_io.dart",
-        "lib/src/network/dio/dio_download_delegate_stub.dart",
-        "lib/src/network/dio/dio_download_delegate_web.dart",
-        "lib/src/network/dio/index.dart",
-        "lib/src/network/dio/network_log_interceptor.dart"
-      ],
-      "privateDeclarationCount": 2,
-      "platforms": []
-    },
-    {
-      "path": "lib/src/network/dio/index.dart",
-      "role": "internal export index",
-      "domain": "networking",
-      "family": "dio",
-      "internal": true,
-      "directImportAllowed": false,
-      "declarations": [],
-      "exportedDeclarations": [],
-      "exposedBy": [],
-      "relatedFiles": [
-        "lib/src/network/dio/dio_cancel_token.dart",
-        "lib/src/network/dio/dio_download_delegate.dart",
-        "lib/src/network/dio/dio_download_delegate_io.dart",
-        "lib/src/network/dio/dio_download_delegate_stub.dart",
-        "lib/src/network/dio/dio_download_delegate_web.dart",
-        "lib/src/network/dio/dio_network_client.dart",
-        "lib/src/network/dio/network_log_interceptor.dart"
-      ],
-      "privateDeclarationCount": 0,
-      "platforms": []
-    },
-    {
-      "path": "lib/src/network/dio/network_log_interceptor.dart",
-      "role": "internal implementation",
-      "domain": "networking",
-      "family": "dio",
-      "internal": true,
-      "directImportAllowed": false,
-      "declarations": [
-        "NetworkLogInterceptor"
-      ],
-      "exportedDeclarations": [],
-      "exposedBy": [],
-      "relatedFiles": [
-        "lib/src/network/dio/dio_cancel_token.dart",
-        "lib/src/network/dio/dio_download_delegate.dart",
-        "lib/src/network/dio/dio_download_delegate_io.dart",
-        "lib/src/network/dio/dio_download_delegate_stub.dart",
-        "lib/src/network/dio/dio_download_delegate_web.dart",
-        "lib/src/network/dio/dio_network_client.dart",
-        "lib/src/network/dio/index.dart"
       ],
       "privateDeclarationCount": 0,
       "platforms": []
@@ -26705,9 +24475,8 @@
         "lib/src/services/file_service.dart",
         "lib/src/services/image_converter.dart",
         "lib/src/services/index.dart",
-        "lib/src/services/ip_address.dart",
-        "lib/src/services/jwt_decoder.dart",
-        "lib/src/services/services.dart"
+        "lib/src/services/services.dart",
+        "lib/src/services/x_file_adapter.dart"
       ],
       "privateDeclarationCount": 0,
       "platforms": []
@@ -26732,9 +24501,8 @@
         "lib/src/services/biometric.dart",
         "lib/src/services/image_converter.dart",
         "lib/src/services/index.dart",
-        "lib/src/services/ip_address.dart",
-        "lib/src/services/jwt_decoder.dart",
-        "lib/src/services/services.dart"
+        "lib/src/services/services.dart",
+        "lib/src/services/x_file_adapter.dart"
       ],
       "privateDeclarationCount": 0,
       "platforms": []
@@ -26759,9 +24527,8 @@
         "lib/src/services/biometric.dart",
         "lib/src/services/file_service.dart",
         "lib/src/services/index.dart",
-        "lib/src/services/ip_address.dart",
-        "lib/src/services/jwt_decoder.dart",
-        "lib/src/services/services.dart"
+        "lib/src/services/services.dart",
+        "lib/src/services/x_file_adapter.dart"
       ],
       "privateDeclarationCount": 0,
       "platforms": []
@@ -26780,73 +24547,8 @@
         "lib/src/services/biometric.dart",
         "lib/src/services/file_service.dart",
         "lib/src/services/image_converter.dart",
-        "lib/src/services/ip_address.dart",
-        "lib/src/services/jwt_decoder.dart",
-        "lib/src/services/services.dart"
-      ],
-      "privateDeclarationCount": 0,
-      "platforms": []
-    },
-    {
-      "path": "lib/src/services/ip_address.dart",
-      "role": "internal implementation",
-      "domain": "files-services",
-      "family": "ip_address",
-      "internal": true,
-      "directImportAllowed": false,
-      "declarations": [
-        "IPAddressException",
-        "IPAddressFormat",
-        "IPAddressService",
-        "IPAddressVersion",
-        "getIPAddress",
-        "handleJSONResponse"
-      ],
-      "exportedDeclarations": [
-        "IPAddressException",
-        "IPAddressFormat",
-        "IPAddressService",
-        "IPAddressVersion",
-        "getIPAddress",
-        "handleJSONResponse"
-      ],
-      "exposedBy": [
-        "package:common_tools/services.dart"
-      ],
-      "relatedFiles": [
-        "lib/src/services/biometric.dart",
-        "lib/src/services/file_service.dart",
-        "lib/src/services/image_converter.dart",
-        "lib/src/services/index.dart",
-        "lib/src/services/jwt_decoder.dart",
-        "lib/src/services/services.dart"
-      ],
-      "privateDeclarationCount": 3,
-      "platforms": []
-    },
-    {
-      "path": "lib/src/services/jwt_decoder.dart",
-      "role": "internal implementation",
-      "domain": "files-services",
-      "family": "jwt_decoder",
-      "internal": true,
-      "directImportAllowed": false,
-      "declarations": [
-        "JwtDecoder"
-      ],
-      "exportedDeclarations": [
-        "JwtDecoder"
-      ],
-      "exposedBy": [
-        "package:common_tools/services.dart"
-      ],
-      "relatedFiles": [
-        "lib/src/services/biometric.dart",
-        "lib/src/services/file_service.dart",
-        "lib/src/services/image_converter.dart",
-        "lib/src/services/index.dart",
-        "lib/src/services/ip_address.dart",
-        "lib/src/services/services.dart"
+        "lib/src/services/services.dart",
+        "lib/src/services/x_file_adapter.dart"
       ],
       "privateDeclarationCount": 0,
       "platforms": []
@@ -26866,10 +24568,32 @@
         "lib/src/services/file_service.dart",
         "lib/src/services/image_converter.dart",
         "lib/src/services/index.dart",
-        "lib/src/services/ip_address.dart",
-        "lib/src/services/jwt_decoder.dart"
+        "lib/src/services/x_file_adapter.dart"
       ],
       "privateDeclarationCount": 0,
+      "platforms": []
+    },
+    {
+      "path": "lib/src/services/x_file_adapter.dart",
+      "role": "internal implementation",
+      "domain": "files-services",
+      "family": "x_file_adapter",
+      "internal": true,
+      "directImportAllowed": false,
+      "declarations": [
+        "MyPickedFileToXFile",
+        "XFileToMyPickedFile"
+      ],
+      "exportedDeclarations": [],
+      "exposedBy": [],
+      "relatedFiles": [
+        "lib/src/services/biometric.dart",
+        "lib/src/services/file_service.dart",
+        "lib/src/services/image_converter.dart",
+        "lib/src/services/index.dart",
+        "lib/src/services/services.dart"
+      ],
+      "privateDeclarationCount": 1,
       "platforms": []
     },
     {

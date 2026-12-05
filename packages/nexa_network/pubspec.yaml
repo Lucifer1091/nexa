@@ -18,6 +18,7 @@ resolution: workspace
 dependencies:
   dio: ^5.11.1
   nexa_core: ^0.1.0
+  path: ^1.9.1
 
 dev_dependencies:
   lints: ^6.1.0

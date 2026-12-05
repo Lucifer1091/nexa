@@ -1,4 +1,5 @@
-import '../../models/my_picked_file.dart';
+import 'package:nexa_core/nexa_core.dart';
+
 import 'download_request.dart';
 
 /// Completed file download metadata.

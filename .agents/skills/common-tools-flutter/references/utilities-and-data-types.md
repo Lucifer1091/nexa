@@ -7,7 +7,6 @@ Use only the public imports shown below. Search exact APIs with `scripts/query_c
 
 - [Constants](#constants)
 - [Data Types](#data-types)
-- [Models](#models)
 - [Utilities](#utilities)
 
 ## Constants
@@ -389,62 +388,6 @@ Owned public members:
 - `final TimeOfDay end;`
 - `final TimeOfDay start;`
 - `int get hashCode`
-
-## Models
-
-### Purpose
-
-Package-owned cross-platform file selected by a picker or download.
-
-### Setup and platform
-
-No conditional platform restriction is declared for this family under `lib/`.
-
-### Minimal supported import
-
-Preferred imports:
-- `package:common_tools/components/media.dart`
-
-```dart
-import 'package:common_tools/components/media.dart';
-```
-
-### State, callbacks, and async
-
-- No public controller type is declared in this family.
-- No callback-bearing public type was detected.
-- Async-bearing types: `MyPickedFile`.
-
-### Common mistakes
-
-- Do not import the defining `lib/src/` file.
-- Do not infer parameters or defaults beyond the signatures below.
-
-### Related public symbols
-
-`MyPickedFile`
-
-### `MyPickedFile`
-
-- Kind: class
-- Import: `package:common_tools/components/media.dart`
-- Source: `lib/src/models/my_picked_file.dart`
-- Signature: `@immutable class MyPickedFile`
-
-Package-owned cross-platform file selected by a picker or download.
-
-Owned public members:
-- `Future<DateTime> lastModified ()`
-- `Future<String> readAsString ({Encoding encoding = utf8})`
-- `Future<Uint8List> readAsBytes ()`
-- `Future<int> length ()`
-- `Future<void> saveTo (String path)`
-- `MyPickedFile.fromData (Uint8List bytes, {String? mimeType, String? name, int? length, DateTime? lastModified, String? path})`
-- `MyPickedFile.fromPath (String path, {String? mimeType, String? name, int? length, DateTime? lastModified})`
-- `Stream<Uint8List> openRead ([int? start, int? end])`
-- `String get name`
-- `String get path`
-- `String? get mimeType`
 
 ## Utilities
 
