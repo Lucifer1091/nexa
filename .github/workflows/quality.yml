@@ -20,9 +20,17 @@ jobs:
       # TODO(nexa Phase 4): drop --no-fatal-infos once the material_ui /
       # cupertino_ui import migration removes the Flutter 3.47 deprecations.
       - run: flutter analyze --no-fatal-infos
-      - name: Test every package
+      - run: dart run tool/check_layers.dart
+      # nexa_core and nexa_network are pure Dart: test them without Flutter,
+      # on the VM and in Chrome (their web implementations).
+      - name: Test the pure-Dart packages
         run: |
-          for package in packages/*/; do
+          for package in packages/nexa_core packages/nexa_network; do
+            (cd "$package" && dart test --coverage=coverage && dart test -p chrome) || exit 1
+          done
+      - name: Test the Flutter packages
+        run: |
+          for package in packages/nexa_theme packages/nexa_ui packages/nexa_services packages/nexa; do
             echo "::group::$package"
             (cd "$package" && flutter test --coverage) || exit 1
             echo "::endgroup::"
