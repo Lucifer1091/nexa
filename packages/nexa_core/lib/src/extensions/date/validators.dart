@@ -1,8 +1,5 @@
-import 'package:flutter/material.dart';
-
 import 'converters.dart';
 import 'operators.dart';
-import 'range.dart';
 import 'sanitizers.dart';
 
 /// Validation and boolean checks for nullable [DateTime] values.
@@ -465,24 +462,6 @@ extension DateValidators on DateTime? {
 
   /// Returns `true` if this date is in December.
   bool get isInDecember => this != null && this!.month == DateTime.december;
-
-  /// Checks if a [DateTime] is within a given [DateTimeRange].
-  ///
-  /// Returns `true` if this [DateTime] is not null and falls within the provided
-  /// [range], inclusive of the start and end dates. Returns `false` if the
-  /// [DateTime] is `null`.
-  ///
-  /// Example:
-  /// ```dart
-  /// final date = DateTime.now();
-  /// final range = DateTimeRange(
-  ///   start: DateTime.now().subtract(const Duration(days: 1)),
-  ///   end: DateTime.now().add(const Duration(days: 1)),
-  /// );
-  /// print(date.isWithinRange(range)); // Outputs: true
-  /// ```
-  bool isWithinRange(DateTimeRange range) =>
-      this != null && range.includes(this!);
 
   /// Checks if the datetime has passed a specified duration.
   ///

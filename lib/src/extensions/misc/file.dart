@@ -1,11 +1,10 @@
 import 'dart:math' as math;
 
 import 'package:mime/mime.dart';
+import 'package:nexa_core/nexa_core.dart';
 import 'package:path/path.dart' as p;
 
-import '../../constants/regex.dart';
 import '../../models/my_picked_file.dart';
-import '../num/converters.dart';
 
 /// Extra metadata and file-type helpers for [MyPickedFile].
 ///

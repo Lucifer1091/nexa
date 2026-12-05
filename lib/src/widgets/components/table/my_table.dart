@@ -1,9 +1,8 @@
 import 'package:flutter/material.dart';
 
-import '../../../constants/types.dart';
+import 'package:nexa_core/nexa_core.dart';
 import '../../../extensions/context/theme.dart';
 import '../../../extensions/context/typography.dart';
-import '../../../extensions/misc/bool.dart';
 import '../../../extensions/misc/color.dart';
 import '../../common/my_gesture_detector.dart';
 import '../checkbox/my_check_box.dart';

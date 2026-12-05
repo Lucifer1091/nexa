@@ -1,9 +1,9 @@
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
+import 'package:nexa_core/nexa_core.dart';
 
 import '../../../extensions/context/theme.dart';
-import '../../../extensions/iterable/validators.dart';
 
 enum MyTabIndicatorPosition { center, top, bottom }
 

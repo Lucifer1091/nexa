@@ -1,8 +1,7 @@
 import 'dart:collection';
 import 'dart:convert';
 
-import 'package:flutter/material.dart';
-
+import '../utilities/logger.dart';
 import './string/converters.dart';
 import 'date/converters.dart';
 
@@ -167,7 +166,7 @@ extension MapUtils<K, V> on Map<K, V> {
     for (final MapEntry(:key, :value) in entries) {
       sb.writeln('$indent$key$separator$value');
     }
-    debugPrint(sb.toString());
+    logger.debug(sb.toString());
   }
 
   /// Returns a map keeping only the first key for each unique value.

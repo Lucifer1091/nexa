@@ -3,7 +3,7 @@ import 'dart:async';
 import 'dart:collection';
 import 'dart:math';
 
-import 'package:flutter/material.dart';
+import 'package:meta/meta.dart';
 
 /// Algorithms used for comparing how similar two strings are.
 ///

@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:nexa_core/nexa_core.dart';
+
 import '../../../extensions/context/theme.dart';
 import '../../../extensions/context/typography.dart';
-import '../../../extensions/string/validators.dart';
 import '../text/my_text.dart';
 import './my_slider_theme.dart';
 

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../extensions/string/converters.dart';
+import 'package:nexa_core/nexa_core.dart';
 import './color_schemes/amber.dart';
 import './color_schemes/blue.dart';
 import './color_schemes/brown.dart';

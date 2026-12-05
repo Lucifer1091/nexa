@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:nexa_core/nexa_core.dart';
 
 import '../../../data_types/time_range.dart';
-import '../../../extensions/date/misc.dart';
-import '../../../extensions/date/sanitizers.dart';
+import '../../../extensions/date/date_flutter.dart';
 import '../dialog/my_dialog.dart';
 import './pickers/my_calendar_picker.dart';
 import './pickers/my_date_range_picker.dart';

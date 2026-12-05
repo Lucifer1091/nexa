@@ -1,5 +1,3 @@
-import 'package:flutter/material.dart';
-
 import 'operators.dart';
 
 /// Read-only derived values for [DateTime], such as period boundaries
@@ -136,19 +134,6 @@ extension DateTimeSetters on DateTime {
           millisecond ?? this.millisecond,
           microsecond ?? this.microsecond,
         );
-
-  /// Returns a copy using [time] for hour/minute while preserving the date.
-  ///
-  /// If [time] is omitted, the original time is preserved.
-  DateTime copyTime([TimeOfDay? time]) {
-    return (isUtc ? DateTime.utc : DateTime.new)(
-      year,
-      month,
-      day,
-      time?.hour ?? hour,
-      time?.minute ?? minute,
-    );
-  }
 
   /// Returns [DateTime] with only information that is passed to the method.
   /// In contrast to [copyWith] method, this method does not copy

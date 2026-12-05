@@ -3,10 +3,10 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
 import 'package:flutter/services.dart';
+import 'package:nexa_core/nexa_core.dart';
 
 import '../../../constants/my_radius.dart';
 import '../../../constants/shadows.dart';
-import '../../../constants/types.dart';
 import '../../../extensions/context/theme.dart';
 import '../../../extensions/context/typography.dart';
 import '../../../utilities/my_platform.dart';

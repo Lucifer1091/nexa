@@ -1,5 +1,3 @@
-import 'package:flutter/material.dart';
-
 import './sanitizers.dart';
 import './validators.dart';
 
@@ -196,9 +194,9 @@ extension MiscExtensions on String? {
             .join();
 
     final Set<String> commonLettersSet = {};
-    final Set<String> otherStringSet = processString(
-      otherString,
-    ).split('').toSet();
+    final Set<String> otherStringSet = processString(otherString)
+        .split('')
+        .toSet();
 
     for (final letter in processString(this!).split('')) {
       if (otherStringSet.contains(letter)) {
@@ -236,9 +234,9 @@ extension MiscExtensions on String? {
             .join();
 
     final Set<String> thisSet = processString(this!).split('').toSet();
-    final Set<String> otherStringSet = processString(
-      otherString,
-    ).split('').toSet();
+    final Set<String> otherStringSet = processString(otherString)
+        .split('')
+        .toSet();
 
     final Set<String> uncommonSet = thisSet
         .union(otherStringSet)
@@ -255,7 +253,7 @@ extension MiscExtensions on String? {
   /// ```dart
   /// ''.ifEmpty(() => 'fallback'); // fallback
   /// ```
-  String? ifEmpty(ValueGetter<String?> action) {
+  String? ifEmpty(String? Function() action) {
     if (isNull) return null;
 
     return this!.trim().isEmpty ? action() : this;
@@ -270,7 +268,7 @@ extension MiscExtensions on String? {
   /// ''.ifNull(() => 'fallback'); // fallback
   /// 'ok'.ifNull(() => 'fallback'); // ok
   /// ```
-  String ifNull(ValueGetter<String> action) {
+  String ifNull(String Function() action) {
     if (isNotBlank) return this!;
 
     return action();

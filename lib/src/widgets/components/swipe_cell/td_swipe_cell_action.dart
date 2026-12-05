@@ -1,9 +1,9 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:nexa_core/nexa_core.dart';
 
 import '../../../extensions/context/typography.dart';
-import '../../../extensions/iterable/validators.dart';
 import '../text/my_text.dart';
 import './td_swipe_cell_inherited.dart';
 import './td_swipe_cell_panel.dart';

@@ -1,6 +1,6 @@
 import 'package:flutter/foundation.dart';
 
-import 'logger.dart';
+import 'package:nexa_core/nexa_core.dart';
 
 /// A class to check all platforms supported by Flutter.
 class MyPlatform {

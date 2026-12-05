@@ -4,8 +4,7 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 
-import '../../../extensions/generic/scope_functions.dart';
-import '../../../extensions/iterable/sanitizers.dart';
+import 'package:nexa_core/nexa_core.dart';
 import '../text/my_text.dart';
 import './my_time_counter_controller.dart';
 import './my_time_counter_style.dart';

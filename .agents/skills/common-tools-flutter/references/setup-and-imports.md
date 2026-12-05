@@ -20,12 +20,12 @@ Never import `package:common_tools/src/...`.
 - `package:common_tools/components/media.dart` — 24 symbols
 - `package:common_tools/components/navigation.dart` — 131 symbols
 - `package:common_tools/extensions/context.dart` — 5 symbols
-- `package:common_tools/extensions/date.dart` — 18 symbols
-- `package:common_tools/extensions/duration.dart` — 1 symbols
-- `package:common_tools/extensions/iterable.dart` — 22 symbols
-- `package:common_tools/extensions/map.dart` — 6 symbols
-- `package:common_tools/extensions/number.dart` — 11 symbols
-- `package:common_tools/extensions/string.dart` — 16 symbols
+- `package:common_tools/extensions/date.dart` — 9 symbols
+- `package:common_tools/extensions/duration.dart` — 0 symbols
+- `package:common_tools/extensions/iterable.dart` — 1 symbols
+- `package:common_tools/extensions/map.dart` — 0 symbols
+- `package:common_tools/extensions/number.dart` — 0 symbols
+- `package:common_tools/extensions/string.dart` — 0 symbols
 - `package:common_tools/extensions/widget.dart` — 4 symbols
 - `package:common_tools/files.dart` — 1 symbols
 - `package:common_tools/layout.dart` — 19 symbols
@@ -33,4 +33,4 @@ Never import `package:common_tools/src/...`.
 - `package:common_tools/network.dart` — 40 symbols
 - `package:common_tools/services.dart` — 11 symbols
 - `package:common_tools/theme.dart` — 48 symbols
-- `package:common_tools/utilities.dart` — 136 symbols
+- `package:common_tools/utilities.dart` — 30 symbols

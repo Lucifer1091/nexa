@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:nexa_core/nexa_core.dart';
 
 import '../../../extensions/context/theme.dart';
-import '../../../extensions/string/validators.dart';
 import '../../common/my_gesture_detector.dart';
 import '../../packages/gap/src/widgets/gap.dart';
 import '../swipe_cell/td_swipe_cell_inherited.dart';

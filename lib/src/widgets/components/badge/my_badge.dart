@@ -1,11 +1,10 @@
 import 'dart:math';
 
 import 'package:flutter/material.dart';
+import 'package:nexa_core/nexa_core.dart';
 
 import '../../../extensions/context/theme.dart';
 import '../../../extensions/context/typography.dart';
-import '../../../extensions/num/converters.dart';
-import '../../../extensions/string/validators.dart';
 import '../text/my_text.dart';
 
 enum MyBadgeType { redPoint, message, bubble, square, subscript }

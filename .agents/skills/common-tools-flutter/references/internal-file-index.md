@@ -26,69 +26,33 @@ Files under `lib/src/` are implementation details. Navigate them when debugging,
 | `lib/localization.dart` | public facade | localization / general | 0 | yes |
 | `lib/network.dart` | public facade | networking / general | 0 | yes |
 | `lib/services.dart` | public facade | files-services / files | 0 | yes |
+| `lib/src/constants/flutter_types.dart` | internal implementation | data-types / constants | 3 | no |
 | `lib/src/constants/index.dart` | internal export index | data-types / constants | 0 | no |
 | `lib/src/constants/input_format.dart` | internal implementation | data-types / constants | 7 | no |
 | `lib/src/constants/my_radius.dart` | internal implementation | data-types / constants | 3 | no |
-| `lib/src/constants/regex.dart` | internal implementation | data-types / constants | 3 | no |
 | `lib/src/constants/shadows.dart` | internal implementation | data-types / constants | 1 | no |
 | `lib/src/constants/theme_colors.dart` | internal implementation | data-types / constants | 1 | no |
-| `lib/src/constants/types.dart` | internal implementation | data-types / constants | 21 | no |
-| `lib/src/data_types/either.dart` | internal implementation | data-types / data_types | 7 | no |
 | `lib/src/data_types/index.dart` | internal export index | data-types / data_types | 0 | no |
-| `lib/src/data_types/stack.dart` | internal implementation | data-types / data_types | 3 | no |
 | `lib/src/data_types/time_range.dart` | internal implementation | data-types / data_types | 1 | no |
 | `lib/src/extensions/context/index.dart` | internal export index | extensions / context | 0 | no |
 | `lib/src/extensions/context/size.dart` | internal implementation | extensions / context | 1 | no |
 | `lib/src/extensions/context/state.dart` | internal implementation | extensions / context | 1 | no |
 | `lib/src/extensions/context/theme.dart` | internal implementation | extensions / context | 1 | no |
 | `lib/src/extensions/context/typography.dart` | internal implementation | extensions / context | 1 | no |
-| `lib/src/extensions/date/converters.dart` | internal implementation | extensions / date | 4 | no |
-| `lib/src/extensions/date/index.dart` | internal export index | extensions / date | 0 | no |
-| `lib/src/extensions/date/iterable.dart` | internal implementation | extensions / date | 1 | no |
-| `lib/src/extensions/date/misc.dart` | internal implementation | extensions / date | 2 | no |
-| `lib/src/extensions/date/operators.dart` | internal implementation | extensions / date | 2 | no |
+| `lib/src/extensions/date/date_flutter.dart` | internal implementation | extensions / date | 3 | no |
 | `lib/src/extensions/date/range.dart` | internal implementation | extensions / date | 4 | no |
-| `lib/src/extensions/date/sanitizers.dart` | internal implementation | extensions / date | 2 | no |
 | `lib/src/extensions/date/time.dart` | internal implementation | extensions / date | 2 | no |
-| `lib/src/extensions/date/validators.dart` | internal implementation | extensions / date | 1 | no |
 | `lib/src/extensions/form.dart` | internal implementation | extensions / form | 0 | no |
-| `lib/src/extensions/generic/either.dart` | internal implementation | extensions / generic | 0 | no |
 | `lib/src/extensions/generic/function_extension.dart` | internal implementation | extensions / generic | 0 | no |
-| `lib/src/extensions/generic/index.dart` | internal export index | extensions / generic | 0 | no |
-| `lib/src/extensions/generic/predicate_functions.dart` | internal implementation | extensions / generic | 0 | no |
-| `lib/src/extensions/generic/scope_functions.dart` | internal implementation | extensions / generic | 0 | no |
 | `lib/src/extensions/global_keys.dart` | internal implementation | extensions / global_keys | 0 | no |
 | `lib/src/extensions/index.dart` | internal export index | extensions / index | 0 | no |
-| `lib/src/extensions/iterable/converters.dart` | internal implementation | extensions / iterable | 5 | no |
-| `lib/src/extensions/iterable/index.dart` | internal export index | extensions / iterable | 0 | no |
-| `lib/src/extensions/iterable/misc.dart` | internal implementation | extensions / iterable | 1 | no |
-| `lib/src/extensions/iterable/operators.dart` | internal implementation | extensions / iterable | 7 | no |
-| `lib/src/extensions/iterable/sanitizers.dart` | internal implementation | extensions / iterable | 7 | no |
-| `lib/src/extensions/iterable/sets.dart` | internal implementation | extensions / iterable | 1 | no |
-| `lib/src/extensions/iterable/validators.dart` | internal implementation | extensions / iterable | 1 | no |
-| `lib/src/extensions/map.dart` | internal implementation | extensions / map | 6 | no |
+| `lib/src/extensions/iterable/widgets.dart` | internal implementation | extensions / iterable | 1 | no |
 | `lib/src/extensions/misc/async.dart` | internal implementation | extensions / misc | 0 | no |
-| `lib/src/extensions/misc/bool.dart` | internal implementation | extensions / misc | 0 | no |
 | `lib/src/extensions/misc/color.dart` | internal implementation | extensions / misc | 0 | no |
-| `lib/src/extensions/misc/duration.dart` | internal implementation | extensions / misc | 1 | no |
 | `lib/src/extensions/misc/file.dart` | internal implementation | extensions / misc | 0 | no |
 | `lib/src/extensions/misc/index.dart` | internal export index | extensions / misc | 0 | no |
-| `lib/src/extensions/num/converters.dart` | internal implementation | extensions / num | 4 | no |
-| `lib/src/extensions/num/currency.dart` | internal implementation | extensions / num | 2 | no |
-| `lib/src/extensions/num/index.dart` | internal export index | extensions / num | 0 | no |
-| `lib/src/extensions/num/misc.dart` | internal implementation | extensions / num | 1 | no |
-| `lib/src/extensions/num/operators.dart` | internal implementation | extensions / num | 2 | no |
-| `lib/src/extensions/num/sanitizers.dart` | internal implementation | extensions / num | 1 | no |
-| `lib/src/extensions/num/validators.dart` | internal implementation | extensions / num | 1 | no |
 | `lib/src/extensions/scaffold_messenger_extension.dart` | internal implementation | extensions / scaffold_messenger_extension | 1 | no |
 | `lib/src/extensions/state_extensions.dart` | internal implementation | extensions / state_extensions | 0 | no |
-| `lib/src/extensions/string/converters.dart` | internal implementation | extensions / string | 2 | no |
-| `lib/src/extensions/string/index.dart` | internal export index | extensions / string | 0 | no |
-| `lib/src/extensions/string/misc.dart` | internal implementation | extensions / string | 1 | no |
-| `lib/src/extensions/string/operators.dart` | internal implementation | extensions / string | 1 | no |
-| `lib/src/extensions/string/sanitizers.dart` | internal implementation | extensions / string | 1 | no |
-| `lib/src/extensions/string/string_similarity.dart` | internal implementation | extensions / string | 9 | no |
-| `lib/src/extensions/string/validators.dart` | internal implementation | extensions / string | 2 | no |
 | `lib/src/extensions/widget.dart` | internal implementation | extensions / widget | 4 | no |
 | `lib/src/localization/my_translations.dart` | internal implementation | localization / my_translations | 4 | no |
 | `lib/src/models/my_picked_file.dart` | internal implementation | data-types / models | 1 | no |
@@ -172,53 +136,12 @@ Files under `lib/src/` are implementation details. Navigate them when debugging,
 | `lib/src/themes/my_theme_picker.dart` | internal implementation | theme / my_theme_picker | 3 | no |
 | `lib/src/themes/my_typography.dart` | internal implementation | theme / my_typography | 1 | no |
 | `lib/src/themes/my_ui_layer.dart` | internal implementation | theme / my_ui_layer | 3 | no |
-| `lib/src/utilities/cancelable_retry.dart` | internal implementation | utilities / utilities | 4 | no |
 | `lib/src/utilities/clipboard.dart` | internal implementation | utilities / utilities | 1 | no |
 | `lib/src/utilities/common.dart` | internal implementation | utilities / utilities | 1 | no |
-| `lib/src/utilities/debouncer.dart` | internal implementation | utilities / utilities | 2 | no |
-| `lib/src/utilities/faker.dart` | internal implementation | utilities / utilities | 6 | no |
-| `lib/src/utilities/guid.dart` | internal implementation | utilities / utilities | 1 | no |
-| `lib/src/utilities/in_memory_cache.dart` | internal implementation | utilities / utilities | 1 | no |
 | `lib/src/utilities/index.dart` | internal export index | utilities / utilities | 0 | no |
-| `lib/src/utilities/logger.dart` | internal implementation | utilities / utilities | 1 | no |
 | `lib/src/utilities/my_platform.dart` | internal implementation | utilities / utilities | 1 | no |
+| `lib/src/utilities/random_image.dart` | internal implementation | utilities / utilities | 5 | no |
 | `lib/src/utilities/system.dart` | internal implementation | utilities / utilities | 1 | no |
-| `lib/src/utilities/time_utils.dart` | internal implementation | utilities / utilities | 1 | no |
-| `lib/src/utilities/timeago/index.dart` | internal export index | utilities / utilities | 0 | no |
-| `lib/src/utilities/timeago/messages/ar_messages.dart` | internal implementation | utilities / utilities | 2 | no |
-| `lib/src/utilities/timeago/messages/az_messages.dart` | internal implementation | utilities / utilities | 2 | no |
-| `lib/src/utilities/timeago/messages/ca_messages.dart` | internal implementation | utilities / utilities | 2 | no |
-| `lib/src/utilities/timeago/messages/cs_messages.dart` | internal implementation | utilities / utilities | 2 | no |
-| `lib/src/utilities/timeago/messages/da_messages.dart` | internal implementation | utilities / utilities | 2 | no |
-| `lib/src/utilities/timeago/messages/de_messages.dart` | internal implementation | utilities / utilities | 2 | no |
-| `lib/src/utilities/timeago/messages/dv_messages.dart` | internal implementation | utilities / utilities | 2 | no |
-| `lib/src/utilities/timeago/messages/en_messages.dart` | internal implementation | utilities / utilities | 2 | no |
-| `lib/src/utilities/timeago/messages/es_messages.dart` | internal implementation | utilities / utilities | 2 | no |
-| `lib/src/utilities/timeago/messages/fa_messages.dart` | internal implementation | utilities / utilities | 2 | no |
-| `lib/src/utilities/timeago/messages/fr_messages.dart` | internal implementation | utilities / utilities | 2 | no |
-| `lib/src/utilities/timeago/messages/gr_messages.dart` | internal implementation | utilities / utilities | 2 | no |
-| `lib/src/utilities/timeago/messages/he_messages.dart` | internal implementation | utilities / utilities | 2 | no |
-| `lib/src/utilities/timeago/messages/hi_messages.dart` | internal implementation | utilities / utilities | 2 | no |
-| `lib/src/utilities/timeago/messages/hu_messages.dart` | internal implementation | utilities / utilities | 2 | no |
-| `lib/src/utilities/timeago/messages/id_messages.dart` | internal implementation | utilities / utilities | 2 | no |
-| `lib/src/utilities/timeago/messages/index.dart` | internal export index | utilities / utilities | 0 | no |
-| `lib/src/utilities/timeago/messages/it_messages.dart` | internal implementation | utilities / utilities | 2 | no |
-| `lib/src/utilities/timeago/messages/ja_messages.dart` | internal implementation | utilities / utilities | 2 | no |
-| `lib/src/utilities/timeago/messages/km_messages.dart` | internal implementation | utilities / utilities | 2 | no |
-| `lib/src/utilities/timeago/messages/ko_messages.dart` | internal implementation | utilities / utilities | 2 | no |
-| `lib/src/utilities/timeago/messages/ku_messages.dart` | internal implementation | utilities / utilities | 2 | no |
-| `lib/src/utilities/timeago/messages/lookupmessages.dart` | internal implementation | utilities / utilities | 1 | no |
-| `lib/src/utilities/timeago/messages/nl_messages.dart` | internal implementation | utilities / utilities | 2 | no |
-| `lib/src/utilities/timeago/messages/pl_messages.dart` | internal implementation | utilities / utilities | 2 | no |
-| `lib/src/utilities/timeago/messages/ro_messages.dart` | internal implementation | utilities / utilities | 2 | no |
-| `lib/src/utilities/timeago/messages/ru_messages.dart` | internal implementation | utilities / utilities | 2 | no |
-| `lib/src/utilities/timeago/messages/sv_messages.dart` | internal implementation | utilities / utilities | 2 | no |
-| `lib/src/utilities/timeago/messages/ta_messages.dart` | internal implementation | utilities / utilities | 2 | no |
-| `lib/src/utilities/timeago/messages/th_messages.dart` | internal implementation | utilities / utilities | 2 | no |
-| `lib/src/utilities/timeago/messages/tr_messages.dart` | internal implementation | utilities / utilities | 2 | no |
-| `lib/src/utilities/timeago/messages/vi_messages.dart` | internal implementation | utilities / utilities | 2 | no |
-| `lib/src/utilities/timeago/messages/zh_messages.dart` | internal implementation | utilities / utilities | 2 | no |
-| `lib/src/utilities/timeago/timeago.dart` | internal implementation | utilities / utilities | 1 | no |
 | `lib/src/utilities/url_launcher/_url_launcher_file_io.dart` | internal implementation | utilities / utilities | 0 | no |
 | `lib/src/utilities/url_launcher/_url_launcher_file_stub.dart` | internal implementation | utilities / utilities | 0 | no |
 | `lib/src/utilities/url_launcher/url_launcher.dart` | conditional platform implementation | utilities / utilities | 4 | no |

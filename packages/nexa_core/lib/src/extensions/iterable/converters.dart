@@ -2,8 +2,6 @@ import 'dart:async';
 import 'dart:collection';
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
-
 import '../../constants/types.dart';
 import './sanitizers.dart';
 import './validators.dart';
@@ -374,7 +372,7 @@ extension IterableScrewDriver<T> on Iterable<T>? {
 
   /// Performs the given [action] on each element and returns the
   /// iterable itself afterwards.
-  Iterable<T> onEach(ValueChanged<T> action) sync* {
+  Iterable<T> onEach(void Function(T value) action) sync* {
     if (isBlank) return;
 
     final it = this!.iterator;

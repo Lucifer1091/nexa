@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../../constants/types.dart';
+import 'package:nexa_core/nexa_core.dart';
 import '../../animations/animated_value_builder.dart';
 import '../text/my_text.dart';
 

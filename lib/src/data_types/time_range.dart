@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
 
-import '../extensions/date/converters.dart';
-import '../extensions/date/operators.dart';
-import '../extensions/date/sanitizers.dart';
+import 'package:nexa_core/nexa_core.dart';
+import '../extensions/date/date_flutter.dart';
 
 /// Represents a daily time-of-day interval.
 ///

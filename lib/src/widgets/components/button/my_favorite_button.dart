@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../../constants/types.dart';
+import 'package:nexa_core/nexa_core.dart';
 import '../../form/focusable.dart';
 import './my_button.dart';
 

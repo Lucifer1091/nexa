@@ -2,7 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
-import '../extensions/iterable/converters.dart';
+import 'package:nexa_core/nexa_core.dart';
 import '../extensions/misc/color.dart';
 
 class MyColors {

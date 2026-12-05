@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../extensions/num/converters.dart';
+import 'package:nexa_core/nexa_core.dart';
 
 /// Enum for page route
 enum PageRouteAnimation { Fade, Scale, Rotate, Slide, SlideBottomTop }

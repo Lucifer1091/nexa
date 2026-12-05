@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-import '../extensions/string/converters.dart';
+import 'package:nexa_core/nexa_core.dart';
 
 // Decode a string JWT token into a `Map<String, dynamic>`
 class JwtDecoder {

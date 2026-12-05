@@ -1,7 +1,5 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
-
 /// A map with [String] keys and [String] values.
 ///
 /// Useful for query parameters, headers, and key-value form data.
@@ -50,40 +48,19 @@ typedef IsEqual<T> = bool Function(T a, T b);
 typedef FutureOrCallback<T> = FutureOr<T> Function();
 
 /// Callback that emits a [bool] value.
-typedef BoolCallback = ValueChanged<bool>;
+typedef BoolCallback = void Function(bool value);
 
 /// Callback that emits a [num] value.
-typedef NumCallback = ValueChanged<num>;
+typedef NumCallback = void Function(num value);
 
 /// Callback that emits an [int] value.
-typedef IntCallback = ValueChanged<int>;
+typedef IntCallback = void Function(int value);
 
 /// Callback that emits a [double] value.
-typedef DoubleCallback = ValueChanged<double>;
+typedef DoubleCallback = void Function(double value);
 
 /// Callback that emits a [String] value.
-typedef StringCallback = ValueChanged<String>;
-
-/// Callback that emits a [BuildContext].
-typedef ContextCallback = ValueChanged<BuildContext>;
-
-/// Callback that receives a [BuildContext] and a value.
-///
-/// Useful in widgets where both context and payload are required.
-typedef ContextValueChanged<T> = void Function(BuildContext context, T value);
-
-/// Builder signature for showing a bottom sheet with a custom child.
-///
-/// Example:
-/// ```dart
-/// final BottomSheetBuilder builder = <T>(Widget child) {
-///   return showModalBottomSheet<T>(
-///     context: context,
-///     builder: (_) => child,
-///   );
-/// };
-/// ```
-typedef BottomSheetBuilder = Future<T?> Function<T>(Widget child);
+typedef StringCallback = void Function(String value);
 
 /// Maps an [E] element into a value of type [T].
 ///

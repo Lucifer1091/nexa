@@ -3,7 +3,7 @@ import 'dart:math';
 
 import 'package:flutter/material.dart';
 
-import '../../../extensions/iterable/converters.dart';
+import 'package:nexa_core/nexa_core.dart';
 import './my_indexes_anchor.dart';
 import './my_indexes_list.dart';
 import './sticky_header/sticky_header_widget.dart';

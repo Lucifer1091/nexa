@@ -1,4 +1,5 @@
 /// Iterable, list, and set extensions.
 library common_tools.extensions.iterable;
 
-export '../src/extensions/iterable/index.dart';
+export 'package:nexa_core/iterable.dart';
+export '../src/extensions/iterable/widgets.dart';

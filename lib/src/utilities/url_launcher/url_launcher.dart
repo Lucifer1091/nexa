@@ -1,10 +1,9 @@
 // ignore_for_file: avoid_classes_with_only_static_members
 
 import 'package:flutter/material.dart';
+import 'package:nexa_core/nexa_core.dart';
 import 'package:url_launcher/url_launcher.dart' as launcher;
 
-import '../../extensions/string/converters.dart';
-import '../../extensions/string/validators.dart';
 import '../../localization/my_translations.dart';
 import '../my_platform.dart';
 import '_url_launcher_file_stub.dart'

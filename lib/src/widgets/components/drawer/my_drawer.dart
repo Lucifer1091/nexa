@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
-import '../../../extensions/misc/bool.dart';
+import 'package:nexa_core/nexa_core.dart';
 import '../cell/my_cell_style.dart';
 import '../popup/my_popup_route.dart';
 import './my_drawer_widget.dart';

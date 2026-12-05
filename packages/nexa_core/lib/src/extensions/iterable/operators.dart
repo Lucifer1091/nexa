@@ -1,7 +1,5 @@
 import 'dart:collection';
 
-import 'package:flutter/material.dart';
-
 import '../../constants/types.dart';
 import './sanitizers.dart';
 import './validators.dart';
@@ -42,12 +40,6 @@ extension GenericListExtensions<T> on Iterable<T> {
 
 /// Utility mutations and partitioning helpers for nullable lists.
 extension ListExt<T> on List<T>? {
-  /// Maps each element to a [Widget] and returns a materialized widget list.
-  ///
-  /// Returns an empty list when the source list is `null` or empty.
-  List<Widget> toWidgetList(Widget Function(T value) map) =>
-      isBlank ? [] : [...this!.map(map)];
-
   /// Remove all occurrences of [item] from the list.
   void removeAll(T item) {
     if (isBlank) return;

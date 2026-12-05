@@ -1,4 +1,4 @@
 /// Map and JSON extensions.
 library common_tools.extensions.map;
 
-export '../src/extensions/map.dart';
+export 'package:nexa_core/map.dart';

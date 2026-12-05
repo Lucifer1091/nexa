@@ -1,10 +1,8 @@
-import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
 import '../../constants/regex.dart';
 import '../num/converters.dart';
 import '../string/validators.dart';
-import './operators.dart';
 import './validators.dart';
 
 /// Controls how month/day text should be abbreviated when formatting.
@@ -167,11 +165,6 @@ extension DateConversions on DateTime {
   /// Returns the total minutes.
   int get totalMinutes => hour * 60 + minute;
 
-  /// Converts the [DateTime] value to a [TimeOfDay] object.
-  ///
-  /// Returns the [TimeOfDay] object.
-  TimeOfDay get timeOfDay => TimeOfDay(hour: hour, minute: minute);
-
   /// Returns a string representing the time ago from this [DateTime] to now.
   ///
   /// Returns the formatted time ago string.
@@ -302,16 +295,6 @@ extension DateConversions on DateTime {
   /// Returns the duration difference between this value and current time.
   Duration fromNow() => difference(DateTime.now());
 
-  /// Creates a [DateTimeRange] from this to [other].
-  ///
-  /// If this is after [other], the range is swapped to maintain chronological order.
-  /// Returns a [DateTimeRange] with the correct start and end dates.
-  DateTimeRange toRange(DateTime other) {
-    if (this <= other) return DateTimeRange(start: this, end: other);
-
-    return DateTimeRange(start: other, end: this);
-  }
-
   /// Returns the hour in 12-hour format.
   ///
   /// Useful for formatting times with AM/PM. Returns 12 for midnight and noon.
@@ -392,20 +375,6 @@ extension ParseDateTime on String? {
     } on FormatException {
       return false;
     }
-  }
-
-  /// Converts the string to a [TimeOfDay] object using the 'hh:mm a' format.
-  ///
-  /// The string must be in the format 'hh:mm a', for example, '02:30 PM'.
-  ///
-  /// Throws a [FormatException] if the string does not conform to the expected format.
-  ///
-  /// Returns a [TimeOfDay] object representing the parsed time.
-  TimeOfDay? toTime() {
-    if (isBlank) return null;
-
-    final format = DateFormat.jm();
-    return TimeOfDay.fromDateTime(format.parse(this!));
   }
 
   /// Parses this string into [DateTime] using an optional [format].

@@ -2,12 +2,12 @@ import 'dart:collection' show Queue;
 
 import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:nexa_core/nexa_core.dart';
 
 import '../../../extensions/context/typography.dart';
 import '../../../extensions/widget.dart';
 import '../../../overlays/my_overlay_scope.dart';
 import '../../../themes/my_colors.dart';
-import '../../../utilities/guid.dart';
 import '../text/my_text.dart';
 import './enums/toast_position.dart';
 import './models/sliding_toast_setting.dart';
