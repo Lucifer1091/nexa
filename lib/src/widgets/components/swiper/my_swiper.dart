@@ -2,8 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
-import '../../../extensions/context/theme.dart';
-import '../../../themes/my_typography.dart';
+import 'package:nexa_theme/nexa_theme.dart';
 import '../../common/my_gesture_detector.dart';
 import './flutter_swiper/src/flutter_page_indicator/flutter_page_indicator.dart';
 import './flutter_swiper/src/swiper.dart';

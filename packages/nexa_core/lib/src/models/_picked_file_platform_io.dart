@@ -31,11 +31,9 @@ final class _IoPickedFile implements MyPickedFile {
     this._file, {
     this.mimeType,
     String? name,
-    int? length,
-    DateTime? lastModified,
-  }) : name = name ?? p.basename(_file.path),
-       _length = length,
-       _lastModified = lastModified;
+    this._length,
+    this._lastModified,
+  }) : name = name ?? p.basename(_file.path);
 
   final File _file;
   final int? _length;

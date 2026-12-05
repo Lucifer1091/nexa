@@ -41,7 +41,7 @@ import 'package:common_tools/utilities.dart';
 
 ### Related public symbols
 
-`BottomSheetBuilder`, `ContextCallback`, `ContextValueChanged`, `Formatters`, `InputFormat`, `IpAddressInputFormatter`, `LowerCaseTextInputFormatter`, `MyBorderRadius`, `MyBoxShadows`, `MyRadi`, `MyRadius`, `NoLeadingSpaceFormatter`, `NoSpaceFormatter`, `ThemeColors`, `UpperCaseTextInputFormatter`
+`BottomSheetBuilder`, `ContextCallback`, `ContextValueChanged`, `Formatters`, `InputFormat`, `IpAddressInputFormatter`, `LowerCaseTextInputFormatter`, `NoLeadingSpaceFormatter`, `NoSpaceFormatter`, `UpperCaseTextInputFormatter`
 
 ### `BottomSheetBuilder`
 
@@ -168,65 +168,6 @@ Owned public members:
 - `TextEditingValue formatEditUpdate (TextEditingValue oldValue, TextEditingValue newValue)`
 - `const LowerCaseTextInputFormatter ()`
 
-### `MyBorderRadius`
-
-- Kind: class
-- Import: `package:common_tools/utilities.dart`
-- Source: `lib/src/constants/my_radius.dart`
-- Signature: `class MyBorderRadius`
-
-Owned public members:
-- `static const extraLarge;`
-- `static const large;`
-- `static const medium;`
-- `static const round;`
-- `static const small;`
-
-### `MyBoxShadows`
-
-- Kind: class
-- Import: `package:common_tools/utilities.dart`
-- Source: `lib/src/constants/shadows.dart`
-- Signature: `class MyBoxShadows`
-
-Owned public members:
-- `static const inner;`
-- `static const lg2;`
-- `static const lg;`
-- `static const md;`
-- `static const regular;`
-- `static const sm;`
-- `static const xl2;`
-- `static const xl;`
-
-### `MyRadi`
-
-- Kind: class
-- Import: `package:common_tools/utilities.dart`
-- Source: `lib/src/constants/my_radius.dart`
-- Signature: `class MyRadi`
-
-Owned public members:
-- `static const extraLarge;`
-- `static const large;`
-- `static const medium;`
-- `static const round;`
-- `static const small;`
-
-### `MyRadius`
-
-- Kind: class
-- Import: `package:common_tools/utilities.dart`
-- Source: `lib/src/constants/my_radius.dart`
-- Signature: `class MyRadius`
-
-Owned public members:
-- `static const double extraLarge;`
-- `static const double large;`
-- `static const double medium;`
-- `static const double round;`
-- `static const double small;`
-
 ### `NoLeadingSpaceFormatter`
 
 - Kind: class
@@ -274,36 +215,6 @@ TextField(
 
 Owned public members:
 - `TextEditingValue formatEditUpdate (TextEditingValue oldValue, TextEditingValue newValue)`
-
-### `ThemeColors`
-
-- Kind: class
-- Import: `package:common_tools/utilities.dart`
-- Source: `lib/src/constants/theme_colors.dart`
-- Signature: `class ThemeColors`
-
-Owned public members:
-- `static MaterialColor fromColor (Color color)`
-- `static MaterialColor fromInt (int color)`
-- `static const blue;`
-- `static const brown;`
-- `static const error;`
-- `static const green;`
-- `static const grey;`
-- `static const indigo;`
-- `static const lime;`
-- `static const neutral;`
-- `static const orange;`
-- `static const pink;`
-- `static const purple;`
-- `static const red;`
-- `static const sky;`
-- `static const success;`
-- `static const warning;`
-- `static const yellow;`
-- `static const zinc;`
-- `static final List<Color> picker;`
-- `static final List<MaterialColor> colors;`
 
 ### `UpperCaseTextInputFormatter`
 

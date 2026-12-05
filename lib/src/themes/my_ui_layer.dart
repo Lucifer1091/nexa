@@ -1,12 +1,8 @@
 import 'package:flutter/material.dart';
 
-import '../localization/my_translations.dart';
+import 'package:nexa_theme/nexa_theme.dart';
 import '../overlays/my_overlay_scope.dart';
 import '../utilities/my_platform.dart';
-import './my_color_scheme.dart';
-import './my_scroll_wrapper.dart';
-import './my_theme.dart';
-import './my_typography.dart';
 
 const kDefaultDuration = Duration(milliseconds: 150);
 

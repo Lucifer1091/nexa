@@ -6,10 +6,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
-import '../../../constants/my_radius.dart';
-import '../../../extensions/context/theme.dart';
-import '../../../extensions/context/typography.dart';
-import '../../../themes/my_theme.dart';
+import 'package:nexa_theme/nexa_theme.dart';
 import '../../common/my_border.dart';
 import '../../common/my_decoration.dart';
 import '../../common/my_decorator.dart';

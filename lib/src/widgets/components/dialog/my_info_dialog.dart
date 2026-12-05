@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../../extensions/context/theme.dart';
+import 'package:nexa_theme/nexa_theme.dart';
 import '../../packages/gap/src/widgets/gap.dart';
 import './my_dialog_widget.dart';
 

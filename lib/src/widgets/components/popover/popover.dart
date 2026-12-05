@@ -4,9 +4,7 @@ import 'dart:ui';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
-import '../../../constants/my_radius.dart';
-import '../../../constants/shadows.dart';
-import '../../../extensions/context/theme.dart';
+import 'package:nexa_theme/nexa_theme.dart';
 import '../../common/mouse_area.dart';
 import '../../common/my_border.dart';
 import '../../common/my_decoration.dart';

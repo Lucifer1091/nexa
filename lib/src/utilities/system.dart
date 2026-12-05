@@ -5,7 +5,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-import '../extensions/misc/color.dart';
+import 'package:nexa_theme/nexa_theme.dart';
 
 /// Utility class for system-level operations in a Flutter application.
 ///

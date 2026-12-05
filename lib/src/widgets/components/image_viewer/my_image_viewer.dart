@@ -2,9 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
-import '../../../constants/my_radius.dart';
-import '../../../extensions/context/theme.dart';
-import '../../../themes/my_scroll_wrapper.dart';
+import 'package:nexa_theme/nexa_theme.dart';
 import '../../common/my_gesture_detector.dart';
 import '../image/my_image.dart';
 

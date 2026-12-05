@@ -6,13 +6,10 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
+import 'package:nexa_theme/nexa_theme.dart';
 
 import '../../../../data_types/time_range.dart';
-import '../../../../extensions/context/theme.dart';
-import '../../../../extensions/context/typography.dart';
 import '../../../../extensions/widget.dart';
-import '../../../../themes/my_color_scheme.dart';
-import '../../../../themes/my_typography.dart';
 import '../../../common/my_gesture_detector.dart';
 import '../../../packages/gap/src/widgets/gap.dart';
 import '../../button/my_button.dart';

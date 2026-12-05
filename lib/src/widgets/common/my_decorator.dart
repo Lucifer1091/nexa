@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../constants/my_radius.dart';
-import '../../extensions/context/theme.dart';
+import 'package:nexa_theme/nexa_theme.dart';
 import './my_border.dart';
 import './my_decoration.dart';
 

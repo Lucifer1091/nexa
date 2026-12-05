@@ -1,6 +1,6 @@
 import 'package:flutter/widgets.dart';
 
-import '../../themes/my_theme.dart';
+import 'package:nexa_theme/nexa_theme.dart';
 import '../common/my_border.dart';
 import '../common/my_decoration.dart';
 

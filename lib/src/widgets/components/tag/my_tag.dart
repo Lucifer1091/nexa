@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../../../extensions/context/typography.dart';
+import 'package:nexa_theme/nexa_theme.dart';
 import '../../common/my_gesture_detector.dart';
 import '../text/my_text.dart';
 import './my_tag_styles.dart';

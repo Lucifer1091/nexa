@@ -2,7 +2,7 @@ import 'dart:ui';
 
 import 'package:flutter/material.dart';
 
-import '../../../localization/my_translations.dart';
+import 'package:nexa_theme/nexa_theme.dart';
 import '../../../overlays/my_overlay_scope.dart';
 import './indicators/my_loader_icon.dart';
 import './indicators/my_loader_options.dart';

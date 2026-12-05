@@ -29,16 +29,11 @@ Files under `lib/src/` are implementation details. Navigate them when debugging,
 | `lib/src/constants/flutter_types.dart` | internal implementation | data-types / constants | 3 | no |
 | `lib/src/constants/index.dart` | internal export index | data-types / constants | 0 | no |
 | `lib/src/constants/input_format.dart` | internal implementation | data-types / constants | 7 | no |
-| `lib/src/constants/my_radius.dart` | internal implementation | data-types / constants | 3 | no |
-| `lib/src/constants/shadows.dart` | internal implementation | data-types / constants | 1 | no |
-| `lib/src/constants/theme_colors.dart` | internal implementation | data-types / constants | 1 | no |
 | `lib/src/data_types/index.dart` | internal export index | data-types / data_types | 0 | no |
 | `lib/src/data_types/time_range.dart` | internal implementation | data-types / data_types | 1 | no |
 | `lib/src/extensions/context/index.dart` | internal export index | extensions / context | 0 | no |
 | `lib/src/extensions/context/size.dart` | internal implementation | extensions / context | 1 | no |
 | `lib/src/extensions/context/state.dart` | internal implementation | extensions / context | 1 | no |
-| `lib/src/extensions/context/theme.dart` | internal implementation | extensions / context | 1 | no |
-| `lib/src/extensions/context/typography.dart` | internal implementation | extensions / context | 1 | no |
 | `lib/src/extensions/date/date_flutter.dart` | internal implementation | extensions / date | 3 | no |
 | `lib/src/extensions/date/range.dart` | internal implementation | extensions / date | 4 | no |
 | `lib/src/extensions/date/time.dart` | internal implementation | extensions / date | 2 | no |
@@ -48,12 +43,10 @@ Files under `lib/src/` are implementation details. Navigate them when debugging,
 | `lib/src/extensions/index.dart` | internal export index | extensions / index | 0 | no |
 | `lib/src/extensions/iterable/widgets.dart` | internal implementation | extensions / iterable | 1 | no |
 | `lib/src/extensions/misc/async.dart` | internal implementation | extensions / misc | 0 | no |
-| `lib/src/extensions/misc/color.dart` | internal implementation | extensions / misc | 0 | no |
 | `lib/src/extensions/misc/index.dart` | internal export index | extensions / misc | 0 | no |
 | `lib/src/extensions/scaffold_messenger_extension.dart` | internal implementation | extensions / scaffold_messenger_extension | 1 | no |
 | `lib/src/extensions/state_extensions.dart` | internal implementation | extensions / state_extensions | 0 | no |
 | `lib/src/extensions/widget.dart` | internal implementation | extensions / widget | 4 | no |
-| `lib/src/localization/my_translations.dart` | internal implementation | localization / my_translations | 4 | no |
 | `lib/src/network/data_handler.dart` | internal export index | networking / data_handler | 0 | no |
 | `lib/src/network/index.dart` | internal export index | networking / index | 0 | no |
 | `lib/src/network/network.dart` | internal export index | networking / network | 0 | no |
@@ -68,42 +61,8 @@ Files under `lib/src/` are implementation details. Navigate them when debugging,
 | `lib/src/services/index.dart` | internal export index | files-services / index | 0 | no |
 | `lib/src/services/services.dart` | internal export index | files-services / services | 0 | no |
 | `lib/src/services/x_file_adapter.dart` | internal implementation | files-services / x_file_adapter | 0 | no |
-| `lib/src/themes/color_schemes/amber.dart` | internal implementation | theme / color_schemes | 1 | no |
-| `lib/src/themes/color_schemes/blue.dart` | internal implementation | theme / color_schemes | 1 | no |
-| `lib/src/themes/color_schemes/brown.dart` | internal implementation | theme / color_schemes | 1 | no |
-| `lib/src/themes/color_schemes/cyan.dart` | internal implementation | theme / color_schemes | 1 | no |
-| `lib/src/themes/color_schemes/emerald.dart` | internal implementation | theme / color_schemes | 1 | no |
-| `lib/src/themes/color_schemes/fuchsia.dart` | internal implementation | theme / color_schemes | 1 | no |
-| `lib/src/themes/color_schemes/gold.dart` | internal implementation | theme / color_schemes | 1 | no |
-| `lib/src/themes/color_schemes/green.dart` | internal implementation | theme / color_schemes | 1 | no |
-| `lib/src/themes/color_schemes/index.dart` | internal export index | theme / color_schemes | 0 | no |
-| `lib/src/themes/color_schemes/indigo.dart` | internal implementation | theme / color_schemes | 1 | no |
-| `lib/src/themes/color_schemes/lime.dart` | internal implementation | theme / color_schemes | 1 | no |
-| `lib/src/themes/color_schemes/mauve.dart` | internal implementation | theme / color_schemes | 1 | no |
-| `lib/src/themes/color_schemes/mist.dart` | internal implementation | theme / color_schemes | 1 | no |
-| `lib/src/themes/color_schemes/neutral.dart` | internal implementation | theme / color_schemes | 1 | no |
-| `lib/src/themes/color_schemes/olive.dart` | internal implementation | theme / color_schemes | 1 | no |
-| `lib/src/themes/color_schemes/orange.dart` | internal implementation | theme / color_schemes | 1 | no |
-| `lib/src/themes/color_schemes/pink.dart` | internal implementation | theme / color_schemes | 1 | no |
-| `lib/src/themes/color_schemes/purple.dart` | internal implementation | theme / color_schemes | 1 | no |
-| `lib/src/themes/color_schemes/red.dart` | internal implementation | theme / color_schemes | 1 | no |
-| `lib/src/themes/color_schemes/rose.dart` | internal implementation | theme / color_schemes | 1 | no |
-| `lib/src/themes/color_schemes/sky.dart` | internal implementation | theme / color_schemes | 1 | no |
-| `lib/src/themes/color_schemes/status_colors.dart` | internal implementation | theme / color_schemes | 0 | no |
-| `lib/src/themes/color_schemes/stone.dart` | internal implementation | theme / color_schemes | 1 | no |
-| `lib/src/themes/color_schemes/taupe.dart` | internal implementation | theme / color_schemes | 1 | no |
-| `lib/src/themes/color_schemes/teal.dart` | internal implementation | theme / color_schemes | 1 | no |
-| `lib/src/themes/color_schemes/violet.dart` | internal implementation | theme / color_schemes | 1 | no |
-| `lib/src/themes/color_schemes/yellow.dart` | internal implementation | theme / color_schemes | 1 | no |
-| `lib/src/themes/color_schemes/zinc.dart` | internal implementation | theme / color_schemes | 1 | no |
 | `lib/src/themes/index.dart` | internal export index | theme / index | 0 | no |
-| `lib/src/themes/my_color_scheme.dart` | internal implementation | theme / my_color_scheme | 3 | no |
-| `lib/src/themes/my_colors.dart` | internal implementation | theme / my_colors | 1 | no |
-| `lib/src/themes/my_material_theme.dart` | internal implementation | theme / my_material_theme | 2 | no |
-| `lib/src/themes/my_scroll_wrapper.dart` | internal implementation | theme / my_scroll_wrapper | 5 | no |
-| `lib/src/themes/my_theme.dart` | internal implementation | theme / my_theme | 4 | no |
 | `lib/src/themes/my_theme_picker.dart` | internal implementation | theme / my_theme_picker | 3 | no |
-| `lib/src/themes/my_typography.dart` | internal implementation | theme / my_typography | 1 | no |
 | `lib/src/themes/my_ui_layer.dart` | internal implementation | theme / my_ui_layer | 3 | no |
 | `lib/src/utilities/clipboard.dart` | internal implementation | utilities / utilities | 1 | no |
 | `lib/src/utilities/common.dart` | internal implementation | utilities / utilities | 1 | no |

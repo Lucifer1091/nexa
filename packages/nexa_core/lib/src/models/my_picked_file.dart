@@ -93,12 +93,11 @@ final class _BytesPickedFile implements MyPickedFile {
     this._bytes, {
     this.mimeType,
     String? name,
-    int? length,
+    this._length,
     DateTime? lastModified,
     String? path,
   }) : name = name ?? '',
        path = path ?? '',
-       _length = length,
        _lastModified = lastModified ?? DateTime.now();
 
   final Uint8List _bytes;

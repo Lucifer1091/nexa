@@ -4,8 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart' as intl;
 import 'package:intl/intl.dart';
 
-import '../../../extensions/context/theme.dart';
-import '../../../extensions/context/typography.dart';
+import 'package:nexa_theme/nexa_theme.dart';
 import '../../../extensions/date/date_flutter.dart';
 import '../../../extensions/date/time.dart';
 import '../../form/focusable.dart';

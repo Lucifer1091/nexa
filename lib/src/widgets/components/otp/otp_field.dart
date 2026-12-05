@@ -1,10 +1,7 @@
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
-import '../../../constants/my_radius.dart';
-import '../../../extensions/context/typography.dart';
-import '../../../themes/my_theme.dart';
-import '../../../themes/my_typography.dart';
+import 'package:nexa_theme/nexa_theme.dart';
 import '../../common/my_border.dart';
 import '../../common/my_decoration.dart';
 import '../../common/my_disabled.dart';

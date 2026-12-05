@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../../extensions/context/theme.dart';
-import '../../../extensions/misc/color.dart';
+import 'package:nexa_theme/nexa_theme.dart';
 
 class MyButtonStyle {
   MyButtonStyle({

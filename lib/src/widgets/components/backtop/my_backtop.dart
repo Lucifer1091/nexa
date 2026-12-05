@@ -3,8 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
-import '../../../constants/shadows.dart';
-import '../../../extensions/context/theme.dart';
+import 'package:nexa_theme/nexa_theme.dart';
 import '../../../extensions/widget.dart';
 import '../text/my_text.dart';
 

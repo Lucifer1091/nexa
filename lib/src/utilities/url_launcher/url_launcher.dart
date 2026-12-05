@@ -2,9 +2,9 @@
 
 import 'package:flutter/material.dart';
 import 'package:nexa_core/nexa_core.dart';
+import 'package:nexa_theme/nexa_theme.dart';
 import 'package:url_launcher/url_launcher.dart' as launcher;
 
-import '../../localization/my_translations.dart';
 import '../my_platform.dart';
 import '_url_launcher_file_stub.dart'
     if (dart.library.io) '_url_launcher_file_io.dart'

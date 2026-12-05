@@ -1,10 +1,7 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter/widgets.dart';
 
-import '../../../extensions/context/theme.dart';
-import '../../../extensions/context/typography.dart';
-import '../../../themes/my_scroll_wrapper.dart';
-import '../../../themes/my_theme.dart';
+import 'package:nexa_theme/nexa_theme.dart';
 import '../../common/my_decoration.dart';
 import '../input/my_input.dart';
 

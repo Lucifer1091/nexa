@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../extensions/context/theme.dart';
-import '../../extensions/context/typography.dart';
+import 'package:nexa_theme/nexa_theme.dart';
 
 enum MySymbolType { bullet, numbered, custom }
 

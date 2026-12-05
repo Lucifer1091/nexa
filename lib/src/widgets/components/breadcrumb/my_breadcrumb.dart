@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
-import '../../../extensions/context/theme.dart';
-import '../../../extensions/context/typography.dart';
+import 'package:nexa_theme/nexa_theme.dart';
 import '../../common/portal.dart';
 import '../button/my_button.dart';
 import '../popover/popover.dart';

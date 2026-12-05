@@ -3,9 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 
-import '../../../constants/my_radius.dart';
-import '../../../extensions/context/theme.dart';
-import '../../../extensions/context/typography.dart';
+import 'package:nexa_theme/nexa_theme.dart';
 import '../text/my_text.dart';
 
 class MyIndexesList extends StatefulWidget {

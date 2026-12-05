@@ -6,9 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
-import '../../../constants/my_radius.dart';
-import '../../../extensions/context/theme.dart';
-import '../../../extensions/context/typography.dart';
+import 'package:nexa_theme/nexa_theme.dart';
 import '../../common/portal.dart';
 import '../divider/my_divider.dart';
 import '../popover/popover.dart';

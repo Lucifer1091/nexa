@@ -4,9 +4,7 @@ import 'dart:math';
 
 import 'package:flutter/material.dart';
 
-import '../../../constants/my_radius.dart';
-import '../../../extensions/context/theme.dart';
-import '../../../extensions/context/typography.dart';
+import 'package:nexa_theme/nexa_theme.dart';
 import '../button/my_button.dart';
 import '../text/my_text.dart';
 import './my_picker_item.dart';

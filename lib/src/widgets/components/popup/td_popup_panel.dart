@@ -3,8 +3,7 @@ import 'dart:math';
 
 import 'package:flutter/material.dart';
 
-import '../../../constants/theme_colors.dart';
-import '../../../extensions/context/typography.dart';
+import 'package:nexa_theme/nexa_theme.dart';
 import '../text/my_text.dart';
 
 typedef PopupClick = VoidCallback;

@@ -2,12 +2,12 @@
 # Common Tools catalogue
 
 - Source boundary: `lib/**/*.dart`
-- Inventoried Dart files: 468
-- Supported public symbols: 811
+- Inventoried Dart files: 427
+- Supported public symbols: 758
 
 ## Domains
 
-- [Themes and styling](themes-and-styling.md) — 48 symbols
+- [Themes and styling](themes-and-styling.md) — 6 symbols
 - [Layout and responsive APIs](layout-and-responsive.md) — 19 symbols
 - [Action components](components-actions.md) — 35 symbols
 - [Form components](components-forms.md) — 179 symbols
@@ -19,12 +19,12 @@
 - [Animations, builders, and lists](animations-builders-lists.md) — 138 symbols
 - [Form foundations and validation](forms-and-validation.md) — 14 symbols
 - [Overlay foundations](overlays-and-feedback.md) — 5 symbols
-- [Context and widget extensions](extensions-context-widget.md) — 8 symbols
+- [Context and widget extensions](extensions-context-widget.md) — 6 symbols
 - [Value extensions](extensions-values.md) — 11 symbols
 - [Networking](networking.md) — 0 symbols
 - [Files and services](files-and-services.md) — 3 symbols
-- [Utilities and data types](utilities-and-data-types.md) — 30 symbols
-- [Localization](localization.md) — 4 symbols
+- [Utilities and data types](utilities-and-data-types.md) — 25 symbols
+- [Localization](localization.md) — 0 symbols
 
 ## Lookup
 

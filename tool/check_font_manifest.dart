@@ -2,8 +2,8 @@ import 'dart:convert';
 import 'dart:io';
 
 const _expectedFamilies = {
-  'packages/common_tools/Geist': 'lib/fonts/geist/',
-  'packages/common_tools/GeistMono': 'lib/fonts/geist_mono/',
+  'packages/nexa_theme/Geist': 'lib/fonts/geist/',
+  'packages/nexa_theme/GeistMono': 'lib/fonts/geist_mono/',
 };
 const _expectedWeights = {100, 200, 300, 400, 500, 600, 700, 800, 900};
 
@@ -56,7 +56,7 @@ void main(List<String> arguments) {
 
     for (final font in fonts) {
       final asset = font['asset'] as String;
-      final expectedPrefix = 'packages/common_tools/${expected.value}';
+      final expectedPrefix = 'packages/nexa_theme/${expected.value}';
       if (!asset.startsWith(expectedPrefix)) {
         errors.add(
           'Unexpected asset for ${expected.key}: $asset '

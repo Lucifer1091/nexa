@@ -2,8 +2,7 @@
 
 import 'package:flutter/material.dart';
 
-import '../../../extensions/context/theme.dart';
-import '../../../themes/my_colors.dart';
+import 'package:nexa_theme/nexa_theme.dart';
 import './my_multi_picker.dart';
 import './my_picker_item.dart';
 

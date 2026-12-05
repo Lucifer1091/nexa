@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../../../extensions/context/theme.dart';
+import 'package:nexa_theme/nexa_theme.dart';
 import '../models/sliding_toast_setting.dart';
 import '../models/toast_style.dart';
 

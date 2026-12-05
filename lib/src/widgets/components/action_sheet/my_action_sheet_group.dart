@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:nexa_core/nexa_core.dart';
 
-import '../../../extensions/context/theme.dart';
-import '../../../extensions/context/typography.dart';
+import 'package:nexa_theme/nexa_theme.dart';
 import '../text/my_text.dart';
 import './my_action_sheet.dart';
 import './my_action_sheet_item_widget.dart';

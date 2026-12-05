@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
-import '../../../themes/my_scroll_wrapper.dart';
+import 'package:nexa_theme/nexa_theme.dart';
 import '../badge/my_badge.dart';
 import '../loading/indicators/my_loader_options.dart';
 import '../loading/my_loader.dart';

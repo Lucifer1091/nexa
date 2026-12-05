@@ -1,7 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:nexa_core/nexa_core.dart';
 
-import '../../../constants/my_radius.dart';
+import 'package:nexa_theme/nexa_theme.dart';
 import './my_check_box.dart';
 
 typedef OnGroupChange = void Function(List<String> checkedIds);

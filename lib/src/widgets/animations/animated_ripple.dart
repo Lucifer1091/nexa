@@ -3,7 +3,7 @@ import 'dart:math' as math show max, min, pi, sin;
 
 import 'package:flutter/material.dart';
 
-import '../../extensions/context/theme.dart';
+import 'package:nexa_theme/nexa_theme.dart';
 
 /// Paints expanding ripple waves behind a centered child widget.
 class RippleWave extends StatefulWidget {

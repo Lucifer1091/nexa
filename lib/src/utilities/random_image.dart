@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../extensions/misc/color.dart';
+import 'package:nexa_theme/nexa_theme.dart';
 
 enum ImageSet { any, set1, set2, set3, set4, set5 }
 

@@ -2,9 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
-import '../../../extensions/context/theme.dart';
-import '../../../extensions/context/typography.dart';
-import '../../../extensions/misc/color.dart';
+import 'package:nexa_theme/nexa_theme.dart';
 import '../../common/my_gesture_detector.dart';
 import '../../packages/gap/src/widgets/gap.dart';
 import '../text/my_text.dart';

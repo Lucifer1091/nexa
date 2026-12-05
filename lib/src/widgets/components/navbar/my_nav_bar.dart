@@ -1,9 +1,7 @@
 import 'package:flutter/material.dart';
 
-import '../../../extensions/context/theme.dart';
-import '../../../extensions/context/typography.dart';
+import 'package:nexa_theme/nexa_theme.dart';
 import '../../../extensions/widget.dart';
-import '../../../themes/my_theme.dart';
 
 class MyNavBar extends StatelessWidget {
   const MyNavBar({

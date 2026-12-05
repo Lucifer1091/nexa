@@ -3,8 +3,7 @@ import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
-import '../../../constants/my_radius.dart';
-import '../../../extensions/context/theme.dart';
+import 'package:nexa_theme/nexa_theme.dart';
 import '../loading/indicators/my_loader_options.dart';
 import '../loading/my_loader.dart';
 import './my_image_provider.dart';

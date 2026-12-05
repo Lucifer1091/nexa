@@ -4,9 +4,7 @@ import 'dart:ui' show PathMetric, Tangent;
 
 import 'package:flutter/material.dart';
 
-import '../../../../constants/my_radius.dart';
-import '../../../../extensions/context/theme.dart';
-import '../../../../extensions/context/typography.dart';
+import 'package:nexa_theme/nexa_theme.dart';
 import './infinite_progress.dart';
 import './my_loader_options.dart';
 

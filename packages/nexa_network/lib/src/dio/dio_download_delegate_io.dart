@@ -3,9 +3,8 @@
 import 'dart:io';
 
 import 'package:dio/dio.dart';
-import 'package:path/path.dart' as path;
-
 import 'package:nexa_core/nexa_core.dart';
+import 'package:path/path.dart' as path;
 
 import '../core/download_request.dart';
 import '../core/network_exception.dart';

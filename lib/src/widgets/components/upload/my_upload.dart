@@ -1,13 +1,13 @@
 import 'dart:async';
 import 'dart:io';
 import 'dart:math';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
-
-import '../../../constants/my_radius.dart';
-import '../../../extensions/context/theme.dart';
 import 'package:nexa_core/nexa_core.dart';
+import 'package:nexa_theme/nexa_theme.dart';
+
 import '../../../services/file_service.dart';
 import '../../common/my_gesture_detector.dart';
 import '../image/my_image.dart';

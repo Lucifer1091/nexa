@@ -35,7 +35,7 @@ import 'package:common_tools/extensions/context.dart';
 
 ### Related public symbols
 
-`ContextSizeExtension`, `ContextStateExtension`, `ContextThemeExtension`, `ContextTypographyExtension`
+`ContextSizeExtension`, `ContextStateExtension`
 
 ### `ContextSizeExtension`
 
@@ -117,71 +117,6 @@ Owned public members:
 - `void openEndDrawer ()`
 - `void requestFocus (FocusNode focus)`
 - `void unFocus (FocusNode focus)`
-
-### `ContextThemeExtension`
-
-- Kind: extension
-- Import: `package:common_tools/extensions/context.dart`
-- Source: `lib/src/extensions/context/theme.dart`
-- Signature: `extension ContextThemeExtension on BuildContext`
-
-Theme-oriented shortcuts for [BuildContext].
-
-Works with package-specific theme types ([MyThemeData], [MyColorScheme]).
-
-Example:
-```dart
-final Color bg = context.themed<Color>(
-  Colors.white,
-  Colors.black,
-);
-```
-
-Owned public members:
-- `Brightness get platformBrightness`
-- `MyColorScheme get colorScheme`
-- `MyThemeData get theme`
-- `T themed <T> (T light, [T? dark])`
-- `bool get enableFocusOutline`
-- `bool get isDark`
-
-### `ContextTypographyExtension`
-
-- Kind: extension
-- Import: `package:common_tools/extensions/context.dart`
-- Source: `lib/src/extensions/context/typography.dart`
-- Signature: `extension ContextTypographyExtension on BuildContext`
-
-Typography shortcuts for [BuildContext].
-
-Exposes [MyTypography] tokens directly from the active [MyTheme].
-
-Example:
-```dart
-Text(
-  'Section Title',
-  style: context.titleLarge,
-);
-```
-
-Owned public members:
-- `DefaultTextStyle get defaultTextStyle`
-- `MyTypography get textTheme`
-- `TextStyle get bodyLarge`
-- `TextStyle get bodyMedium`
-- `TextStyle get bodySmall`
-- `TextStyle get displayLarge`
-- `TextStyle get displayMedium`
-- `TextStyle get displaySmall`
-- `TextStyle get headlineLarge`
-- `TextStyle get headlineMedium`
-- `TextStyle get headlineSmall`
-- `TextStyle get labelLarge`
-- `TextStyle get labelMedium`
-- `TextStyle get labelSmall`
-- `TextStyle get titleLarge`
-- `TextStyle get titleMedium`
-- `TextStyle get titleSmall`
 
 ## Widget
 

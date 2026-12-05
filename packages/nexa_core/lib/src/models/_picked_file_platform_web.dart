@@ -50,11 +50,9 @@ final class _UrlPickedFile implements MyPickedFile {
     this.path, {
     this.mimeType,
     String? name,
-    int? length,
-    DateTime? lastModified,
-  }) : name = name ?? Uri.tryParse(path)?.pathSegments.lastOrNull ?? '',
-       _length = length,
-       _lastModified = lastModified;
+    this._length,
+    this._lastModified,
+  }) : name = name ?? Uri.tryParse(path)?.pathSegments.lastOrNull ?? '';
 
   final int? _length;
   final DateTime? _lastModified;

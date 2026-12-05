@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../../extensions/context/theme.dart';
+import 'package:nexa_theme/nexa_theme.dart';
 
 /// {@template modalDrawerHandle}
 /// A customizable 'handle' intended for use with modal [BottomSheet] widgets.

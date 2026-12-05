@@ -7,11 +7,7 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
-import '../../../constants/my_radius.dart';
-import '../../../extensions/context/theme.dart';
-import '../../../extensions/context/typography.dart';
-import '../../../extensions/misc/color.dart';
-import '../../../themes/my_theme.dart';
+import 'package:nexa_theme/nexa_theme.dart';
 import '../../common/portal.dart';
 import '../../form/field.dart';
 import '../../packages/gap/src/widgets/gap.dart';

@@ -1,8 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
-import '../../../extensions/context/theme.dart';
-import '../../../themes/my_theme.dart';
+import 'package:nexa_theme/nexa_theme.dart';
 import './my_skeleton.dart';
 
 @immutable

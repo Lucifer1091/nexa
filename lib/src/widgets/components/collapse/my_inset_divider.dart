@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../../extensions/context/theme.dart';
+import 'package:nexa_theme/nexa_theme.dart';
 
 class MyInsetDivider extends StatelessWidget {
   const MyInsetDivider({super.key});

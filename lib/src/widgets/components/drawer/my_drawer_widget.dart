@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../../extensions/context/theme.dart';
+import 'package:nexa_theme/nexa_theme.dart';
 import '../cell/my_cell.dart';
 import '../cell/my_cell_group.dart';
 import '../cell/my_cell_style.dart';

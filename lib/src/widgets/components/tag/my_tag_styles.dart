@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../../constants/my_radius.dart';
-import '../../../extensions/context/theme.dart';
-import '../../../themes/my_colors.dart';
+import 'package:nexa_theme/nexa_theme.dart';
 
 enum MyTagTheme { defaults, primary, warning, danger, success }
 

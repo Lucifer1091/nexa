@@ -3,9 +3,9 @@ import 'dart:async';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
+import 'package:nexa_theme/nexa_theme.dart';
 
 import '../../../extensions/widget.dart';
-import '../../../themes/my_scroll_wrapper.dart';
 import '../text/my_text.dart';
 import './my_notice_bar_style.dart';
 

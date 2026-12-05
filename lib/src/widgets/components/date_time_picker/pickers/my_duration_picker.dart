@@ -2,10 +2,8 @@ import 'dart:async';
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
-import '../../../../extensions/context/theme.dart';
-import '../../../../extensions/context/typography.dart';
+import 'package:nexa_theme/nexa_theme.dart';
 import '../../../../extensions/widget.dart';
-import '../../../../themes/my_typography.dart';
 import '../../../packages/gap/src/widgets/gap.dart';
 import '../../button/my_button.dart';
 import '../../dialog/my_dialog_config.dart';

@@ -2,10 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import '../../../constants/theme_colors.dart';
-import '../../../extensions/context/theme.dart';
-import '../../../extensions/context/typography.dart';
-import '../../../themes/my_colors.dart';
+import 'package:nexa_theme/nexa_theme.dart';
 import '../text/my_text.dart';
 import './my_progress_circular.dart';
 

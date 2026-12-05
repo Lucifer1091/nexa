@@ -5,10 +5,7 @@ import 'package:flutter/semantics.dart';
 import 'package:flutter/services.dart';
 import 'package:nexa_core/nexa_core.dart';
 
-import '../../../constants/my_radius.dart';
-import '../../../constants/shadows.dart';
-import '../../../extensions/context/theme.dart';
-import '../../../extensions/context/typography.dart';
+import 'package:nexa_theme/nexa_theme.dart';
 import '../../../utilities/my_platform.dart';
 import '../../common/my_decorator.dart';
 import '../../common/my_gesture_detector.dart';

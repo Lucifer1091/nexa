@@ -2,10 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:nexa_core/nexa_core.dart';
 
-import '../constants/my_radius.dart';
-import '../extensions/context/theme.dart';
-import '../extensions/context/typography.dart';
-import '../extensions/misc/color.dart';
+import 'package:nexa_theme/nexa_theme.dart';
 import '../widgets/animations/animated_on_tap.dart';
 import '../widgets/components/button/my_button.dart';
 import '../widgets/components/dialog/my_dialog.dart';
@@ -13,9 +10,6 @@ import '../widgets/components/dialog/my_dialog_config.dart';
 import '../widgets/components/dialog/my_dialog_widget.dart';
 import '../widgets/components/divider/my_divider.dart';
 import '../widgets/packages/gap/src/widgets/gap.dart';
-import './my_color_scheme.dart';
-import './my_theme.dart';
-import 'my_colors.dart';
 
 @immutable
 class MyThemePickerValue {
