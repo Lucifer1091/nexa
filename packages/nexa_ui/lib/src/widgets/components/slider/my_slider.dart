@@ -312,8 +312,10 @@ class _MyRangeSliderState extends State<MyRangeSlider> {
                   final tapOffset = sliderBox.globalToLocal(event.position);
                   final sliderWidth = sliderBox.size.width;
 
-                  final sliderTheme = SliderTheme.of(context);
-                  final thumbShape = sliderTheme.rangeThumbShape;
+                  // The SliderTheme below is not an ancestor of this
+                  // context, so read the thumb shape from the theme data.
+                  final thumbShape =
+                      mySliderThemeData.sliderThemeData.rangeThumbShape;
                   final thumbSize =
                       thumbShape?.getPreferredSize(
                         enabled,
@@ -323,8 +325,10 @@ class _MyRangeSliderState extends State<MyRangeSlider> {
 
                   final thumbRadius = thumbSize.width / 2;
 
-                  final min = widget.sliderThemeData?.min ?? 0;
-                  final max = widget.sliderThemeData?.max ?? 100;
+                  // Same bounds as the RangeSlider below, also when no
+                  // sliderThemeData is given.
+                  final min = mySliderThemeData.min;
+                  final max = mySliderThemeData.max;
                   final startRatio = (rangeValues.start - min) / (max - min);
                   final endRatio = (rangeValues.end - min) / (max - min);
 

@@ -187,6 +187,12 @@ class _MyUploadState extends State<MyUpload> {
     });
   }
 
+  @override
+  void didUpdateWidget(covariant MyUpload oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (!identical(widget.files, oldWidget.files)) fileList = widget.files;
+  }
+
   void _validateInitialFiles() {
     if (widget.max > 0 && fileList.length > widget.max) {
       if (widget.onMaxLimitReached != null) {

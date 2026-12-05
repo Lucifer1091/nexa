@@ -17,7 +17,7 @@ enum MyStepState { success, error }
 
 enum MyStepSize { large, medium, small, extraSmall }
 
-class MySteps extends StatelessWidget {
+class MySteps extends StatefulWidget {
   const MySteps({
     required this.steps,
     this.controller,
@@ -38,8 +38,43 @@ class MySteps extends StatelessWidget {
   final bool clickable;
 
   @override
+  State<MySteps> createState() => _MyStepsState();
+}
+
+class _MyStepsState extends State<MySteps> {
+  /// The controller this state created because none was passed in.
+  MyStepController? _ownedController;
+
+  MyStepController get _controller =>
+      widget.controller ??
+      (_ownedController ??= MyStepController(total: widget.steps.length));
+
+  @override
+  void didUpdateWidget(MySteps oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.controller == null &&
+        _ownedController != null &&
+        _ownedController!.value.total != widget.steps.length) {
+      _ownedController!.dispose();
+      _ownedController = null;
+    }
+  }
+
+  @override
+  void dispose() {
+    _ownedController?.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
-    final controller0 = controller ?? MyStepController(total: steps.length);
+    final steps = widget.steps;
+    final type = widget.type;
+    final size = widget.size;
+    final readOnly = widget.readOnly;
+    final clickable = widget.clickable;
+    final direction = widget.direction;
+    final controller0 = _controller;
 
     final direction0 = type == MyStepType.steps || type == MyStepType.timeline
         ? Axis.vertical

@@ -133,23 +133,10 @@ abstract class TimeUtils {
     required FutureOr<T> Function() task,
     required Duration timeout,
   }) async {
-    final completer = Completer<T>();
-    final timer = Timer(timeout, () {
-      if (!completer.isCompleted) {
-        completer.completeError(
-          TimeoutException('The operation has timed out.'),
-        );
-      }
-    });
-    try {
-      final result = await task();
-      if (!completer.isCompleted) completer.complete(result);
-    } catch (e) {
-      if (!completer.isCompleted) completer.completeError(e);
-    } finally {
-      timer.cancel();
-    }
-
-    return completer.future;
+    return Future<T>.sync(task).timeout(
+      timeout,
+      onTimeout: () =>
+          throw TimeoutException('The operation has timed out.', timeout),
+    );
   }
 }

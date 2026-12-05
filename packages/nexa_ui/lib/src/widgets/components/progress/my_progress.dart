@@ -220,8 +220,12 @@ class _ProgressIndicatorState extends State<ProgressIndicator>
     if (oldWidget.value != widget.value) {
       _updateAnimation(oldWidgetValue: oldWidget.value);
     }
+    // The default label shows the value (e.g. "40%"), so it follows value.
     if (oldWidget.label != widget.label ||
-        oldWidget.progressStatus != widget.progressStatus) {
+        oldWidget.progressStatus != widget.progressStatus ||
+        oldWidget.value != widget.value ||
+        oldWidget.type != widget.type ||
+        oldWidget.progressLabelPosition != widget.progressLabelPosition) {
       _updateEffectiveLabel();
     }
   }

@@ -162,6 +162,7 @@ extension NumValidators on num? {
   bool isFibonacci() {
     if (isNull) return false;
     final value = getOr().toInt();
+    if (value < 0) return false;
 
     final n1 = 5 * value * value + 4;
     final n2 = 5 * value * value - 4;

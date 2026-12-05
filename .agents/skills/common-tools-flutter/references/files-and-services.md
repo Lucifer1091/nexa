@@ -380,7 +380,7 @@ Returns a map with `status` and `ip_address` keys.
 
 ### Purpose
 
-This family contains 1 public APIs defined by the `packages/nexa_network/lib/src/services/jwt_decoder.dart` source family. No source-level purpose prose is available.
+Decodes JWT payloads and reads their expiry claims.
 
 ### Setup and platform
 
@@ -416,6 +416,8 @@ import 'package:nexa_network/nexa_network.dart';
 - Import: `package:nexa_network/nexa_network.dart`
 - Source: `packages/nexa_network/lib/src/services/jwt_decoder.dart`
 - Signature: `class JwtDecoder`
+
+Decodes JWT payloads and reads their expiry claims.
 
 Owned public members:
 - `static DateTime getExpirationDate (String token)`

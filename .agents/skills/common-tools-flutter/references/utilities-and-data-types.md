@@ -363,20 +363,6 @@ Owned public members:
 - Source: `packages/nexa_ui/lib/src/constants/input_format.dart`
 - Signature: `class NoLeadingSpaceFormatter extends TextInputFormatter`
 
-A text input formatter that removes leading spaces from input text.
-
-This formatter ensures that any input text does not begin with a space
-character by trimming leading spaces when detected.
-
-Example usage:
-```dart
-TextField(
-  inputFormatters: [
-    NoLeadingSpaceFormatter(),
-  ],
-)
-```
-
 Owned public members:
 - `TextEditingValue formatEditUpdate (TextEditingValue oldValue, TextEditingValue newValue)`
 
@@ -956,7 +942,9 @@ Refreshes authentication state after an unauthorized response.
 
 ### Setup and platform
 
-No conditional platform restriction is declared for this family under `packages/*/lib/`.
+- html
+- io
+- js_interop
 
 ### Minimal supported import
 
@@ -971,7 +959,7 @@ import 'package:nexa_network/nexa_network.dart';
 
 - No public controller type is declared in this family.
 - Callback-bearing types: `DownloadRequest`, `NetworkRequest`.
-- Async-bearing types: `AuthRefreshStrategy`, `CacheStore`, `ConnectivityProbe`, `DioNetworkClient`, `MemoryCacheStore`, `NetworkClient`, `NetworkInterceptor`, `TokenProvider`.
+- Async-bearing types: `AuthRefreshStrategy`, `CacheStore`, `ConnectivityProbe`, `DioDownloadDelegate`, `DioNetworkClient`, `MemoryCacheStore`, `NetworkClient`, `NetworkInterceptor`, `TokenProvider`.
 
 ### Common mistakes
 
@@ -980,7 +968,7 @@ import 'package:nexa_network/nexa_network.dart';
 
 ### Related public symbols
 
-`AuthRefreshStrategy`, `CacheMode`, `CachePolicy`, `CacheScope`, `CacheStore`, `CancelledNetworkException`, `ConnectionNetworkException`, `ConnectivityProbe`, `DioCancelToken`, `DioNetworkClient`, `DownloadRequest`, `DownloadResult`, `ForbiddenNetworkException`, `LogLevel`, `MemoryCacheStore`, `NetworkCacheEntry`, `NetworkCancelToken`, `NetworkClient`, `NetworkConfig`, `NetworkException`, `NetworkInterceptor`, `NetworkLogSink`, `NetworkLoggerConfig`, `NetworkRequest`, `NetworkResponse`, `NotFoundNetworkException`, `ParsingNetworkException`, `ProgressCallback`, `RateLimitedNetworkException`, `RequestMethod`, `RequestMethodX`, `ResponseDecoder`, `RetryPolicy`, `ServerNetworkException`, `StorageNetworkException`, `TimeoutNetworkException`, `TokenProvider`, `UnauthorizedNetworkException`, `UnknownNetworkException`, `ValidationNetworkException`
+`AuthRefreshStrategy`, `CacheMode`, `CachePolicy`, `CacheScope`, `CacheStore`, `CancelledNetworkException`, `ConnectionNetworkException`, `ConnectivityProbe`, `DioCancelToken`, `DioDownloadDelegate`, `DioNetworkClient`, `DownloadArtifact`, `DownloadRequest`, `DownloadResult`, `ForbiddenNetworkException`, `LogLevel`, `MemoryCacheStore`, `NetworkCacheEntry`, `NetworkCancelToken`, `NetworkClient`, `NetworkConfig`, `NetworkException`, `NetworkInterceptor`, `NetworkLogSink`, `NetworkLoggerConfig`, `NetworkRequest`, `NetworkResponse`, `NotFoundNetworkException`, `ParsingNetworkException`, `PreparedDownload`, `ProgressCallback`, `RateLimitedNetworkException`, `RequestMethod`, `RequestMethodX`, `ResponseDecoder`, `RetryPolicy`, `ServerNetworkException`, `StorageNetworkException`, `TimeoutNetworkException`, `TokenProvider`, `UnauthorizedNetworkException`, `UnknownNetworkException`, `ValidationNetworkException`, `createDioDownloadDelegate`
 
 ### `AuthRefreshStrategy`
 
@@ -1104,6 +1092,23 @@ Owned public members:
 - `bool get isCancelled`
 - `void cancel ([Object? reason])`
 
+### `DioDownloadDelegate`
+
+- Kind: class
+- Import: `package:nexa_network/nexa_network.dart`
+- Source: `packages/nexa_network/lib/src/dio/dio_download_delegate.dart`
+- Signature: `abstract interface class DioDownloadDelegate`
+
+Platform-specific download adapter used by the Dio network client.
+
+Owned public members:
+- `Future<DownloadArtifact> finalize ({required DownloadRequest request, required NetworkRequest networkRequest, required PreparedDownload preparedDownload, required Response<dynamic> response})`
+- `Future<PreparedDownload> prepare ({required DownloadRequest request, required NetworkRequest networkRequest})`
+- `Future<Response<dynamic>> dispatch ({required Dio dio, required NetworkRequest request, required PreparedDownload preparedDownload, required Map<String, String> headers, required CancelToken? cancelToken, required Duration timeout})`
+- `Future<void> cleanup ({required PreparedDownload preparedDownload, required NetworkRequest networkRequest, bool bestEffort = false})`
+- `String? storageErrorMessage (Object? error)`
+- `bool isStorageError (Object? error)`
+
 ### `DioNetworkClient`
 
 - Kind: class
@@ -1119,6 +1124,21 @@ Owned public members:
 - `Future<DownloadResult> download (DownloadRequest request)`
 - `Future<NetworkResponse<T>> send <T> (NetworkRequest request, {required ResponseDecoder<T> decoder})`
 - `Future<void> clearCache ()`
+
+### `DownloadArtifact`
+
+- Kind: class
+- Import: `package:nexa_network/nexa_network.dart`
+- Source: `packages/nexa_network/lib/src/dio/dio_download_delegate.dart`
+- Signature: `class DownloadArtifact`
+
+Completed platform-specific download artifact.
+
+Owned public members:
+- `const DownloadArtifact ({required this.file, required this.bytesWritten, this.filePath})`
+- `final MyPickedFile file;`
+- `final String? filePath;`
+- `final int bytesWritten;`
 
 ### `DownloadRequest`
 
@@ -1421,6 +1441,21 @@ Raised when the raw payload cannot be decoded into the requested model.
 Owned public members:
 - `const ParsingNetworkException ({required super.message, required super.request, super.responseBody, super.headers, super.cause, super.stackTrace})`
 
+### `PreparedDownload`
+
+- Kind: class
+- Import: `package:nexa_network/nexa_network.dart`
+- Source: `packages/nexa_network/lib/src/dio/dio_download_delegate.dart`
+- Signature: `class PreparedDownload`
+
+Prepared platform-specific download target information.
+
+Owned public members:
+- `const PreparedDownload ({required this.suggestedFileName, this.filePath, this.tempPath})`
+- `final String suggestedFileName;`
+- `final String? filePath;`
+- `final String? tempPath;`
+
 ### `ProgressCallback`
 
 - Kind: typedef
@@ -1591,6 +1626,15 @@ Raised after a client-side validation response such as `400` or `422`.
 
 Owned public members:
 - `const ValidationNetworkException ({required super.message, required super.request, required super.statusCode, super.responseBody, super.headers, super.cause, super.stackTrace})`
+
+### `createDioDownloadDelegate`
+
+- Kind: function
+- Import: `package:nexa_network/nexa_network.dart`
+- Source: `packages/nexa_network/lib/src/dio/dio_download_delegate.dart`
+- Signature: `DioDownloadDelegate createDioDownloadDelegate()`
+
+Creates the platform-specific download delegate.
 
 ## Models
 
@@ -2388,14 +2432,14 @@ of a specified length using alphanumeric characters.
 
 Example usage:
 ```dart
-// Generate a UUID with the default length of 48 characters
-String uuid = Uuid.create();
+// Generate a UUID with the default length of 36 characters
+String uuid = Guid.uuid();
 
 // Generate a UUID with a custom length
-String customUuid = Uuid.create(32);
+String customUuid = Guid.uuid(32);
 
 // Generate a ULID
-String ulid = Uuid.createUlid();
+String ulid = Guid.ulid();
 ```
 
 Owned public members:

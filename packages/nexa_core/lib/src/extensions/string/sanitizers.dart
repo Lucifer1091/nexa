@@ -206,20 +206,18 @@ extension SanitizerExtensions on String? {
   /// Trims characters from the left side.
   ///
   /// If [chars] is omitted, trims leading whitespace.
-  String? leftTrim([String? chars]) => isNotBlank
-      ? (chars != null)
-            ? this!.replaceAll(RegExp('^[${RegExp.escape(chars)}]+'), '')
-            : this!.replaceAll(RegExp(r'^\s+'), '')
-      : null;
+  String? leftTrim([String? chars]) => this?.replaceAll(
+    chars != null ? RegExp('^[${RegExp.escape(chars)}]+') : RegExp(r'^\s+'),
+    '',
+  );
 
   /// Trims characters from the right side.
   ///
   /// If [chars] is omitted, trims trailing whitespace.
-  String? rightTrim([String? chars]) => isNotBlank
-      ? (chars != null)
-            ? this!.replaceAll(RegExp('[${RegExp.escape(chars)}]+\$'), '')
-            : this!.replaceAll(RegExp(r'\s+$'), '')
-      : null;
+  String? rightTrim([String? chars]) => this?.replaceAll(
+    chars != null ? RegExp('[${RegExp.escape(chars)}]+\$') : RegExp(r'\s+$'),
+    '',
+  );
 
   /// Keeps only characters listed in [chars].
   String? whitelist(String chars) =>

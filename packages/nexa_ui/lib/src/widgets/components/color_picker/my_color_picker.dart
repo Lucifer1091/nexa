@@ -217,11 +217,14 @@ class MyEyeDropperLayerState extends State<MyEyeDropperLayer> {
     if (renderObject is! RenderRepaintBoundary) return null;
     final image = await renderObject.toImage(pixelRatio: 1);
     final byteData = await image.toByteData(format: ui.ImageByteFormat.rawRgba);
+    final width = image.width;
+    final height = image.height;
+    image.dispose();
     if (byteData == null) return null;
     return _ScreenshotResult(
       bytes: byteData.buffer.asUint8List(),
-      width: image.width,
-      height: image.height,
+      width: width,
+      height: height,
     );
   }
 

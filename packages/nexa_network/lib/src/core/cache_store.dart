@@ -55,20 +55,12 @@ class MemoryCacheStore implements CacheStore {
     _entries.clear();
   }
 
+  /// Returns the entry for [key], expired or not.
+  ///
+  /// Expired entries are kept so the client can serve them when the request's
+  /// `CachePolicy.allowStale` is set; otherwise the client removes them.
   @override
-  Future<NetworkCacheEntry?> read(String key) async {
-    final NetworkCacheEntry? entry = _entries[key];
-    if (entry == null) {
-      return null;
-    }
-
-    if (entry.isExpired && !entry.ttl.isNegative) {
-      _entries.remove(key);
-      return null;
-    }
-
-    return entry;
-  }
+  Future<NetworkCacheEntry?> read(String key) async => _entries[key];
 
   @override
   Future<void> remove(String key) async {

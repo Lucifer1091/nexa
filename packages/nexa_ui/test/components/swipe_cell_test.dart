@@ -1,0 +1,252 @@
+import 'dart:async';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:nexa_ui/nexa_ui.dart';
+
+import '../support/pump.dart';
+
+TDSwipeCellPanel _panel(
+  List<String> labels,
+  List<String> pressed, {
+  SwipeMotion? motion,
+  List<TDSwipeCellAction>? confirms,
+}) {
+  return TDSwipeCellPanel(
+    extentRatio: 0.5,
+    motionType: motion,
+    confirms: confirms,
+    children: [
+      for (final label in labels)
+        TDSwipeCellAction(
+          label: label,
+          icon: Icons.edit,
+          backgroundColor: Colors.blue,
+          onPressed: (_) => pressed.add(label),
+        ),
+    ],
+  );
+}
+
+void main() {
+  testWidgets('dragging reveals actions, tapping one calls it and closes', (
+    tester,
+  ) async {
+    final pressed = <String>[];
+    final changes = <(TDSwipeDirection, bool)>[];
+    await pumpApp(
+      tester,
+      Column(
+        children: [
+          TDSwipeCell(
+            onChange: (direction, open) => changes.add((direction, open)),
+            right: _panel(['Delete'], pressed),
+            left: _panel(['Select'], pressed, motion: SwipeMotion.behind),
+            cell: const MyCell(title: 'Row'),
+          ),
+        ],
+      ),
+    );
+    expect(find.text('Delete'), findsNothing);
+
+    await tester.drag(find.text('Row'), const Offset(-500, 0));
+    await tester.pumpAndSettle();
+    expect(find.text('Delete'), findsOneWidget);
+    expect(changes.last, (TDSwipeDirection.right, true));
+
+    await tester.tap(find.text('Delete'));
+    await tester.pumpAndSettle();
+    expect(pressed, ['Delete']);
+    expect(find.text('Delete'), findsNothing);
+    expect(changes.last, (TDSwipeDirection.right, false));
+
+    await tester.drag(find.text('Row'), const Offset(500, 0));
+    await tester.pumpAndSettle();
+    expect(find.text('Select'), findsOneWidget);
+    expect(changes.last, (TDSwipeDirection.left, true));
+    await disposeApp(tester);
+  });
+
+  testWidgets('disabled cell cannot be swiped', (tester) async {
+    await pumpApp(
+      tester,
+      Column(
+        children: [
+          TDSwipeCell(
+            disabled: true,
+            right: _panel(['Delete'], []),
+            cell: const MyCell(title: 'Row'),
+          ),
+        ],
+      ),
+    );
+    await tester.drag(find.text('Row'), const Offset(-500, 0));
+    await tester.pumpAndSettle();
+    expect(find.text('Delete'), findsNothing);
+    await disposeApp(tester);
+  });
+
+  testWidgets('controller and opened open and close the panes', (tester) async {
+    final controller = MySwipeCellController();
+    expect(controller.isAttached, isFalse);
+    await pumpApp(
+      tester,
+      Column(
+        children: [
+          TDSwipeCell(
+            controller: controller,
+            opened: const [false, true],
+            right: _panel(['End'], [], motion: SwipeMotion.drawer),
+            left: _panel(['Start'], [], motion: SwipeMotion.stretch),
+            cell: const MyCell(title: 'Row'),
+          ),
+        ],
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(controller.isAttached, isTrue);
+    expect(find.text('End'), findsOneWidget);
+
+    unawaited(controller.close());
+    await tester.pumpAndSettle();
+    expect(find.text('End'), findsNothing);
+
+    unawaited(controller.openStart());
+    await tester.pumpAndSettle();
+    expect(find.text('Start'), findsOneWidget);
+
+    unawaited(controller.openEnd());
+    await tester.pumpAndSettle();
+    expect(find.text('End'), findsOneWidget);
+    await disposeApp(tester);
+    expect(controller.isAttached, isFalse);
+  });
+
+  testWidgets('cells in a group close each other', (tester) async {
+    final first = MySwipeCellController();
+    final second = MySwipeCellController();
+    var cellTaps = 0;
+    await pumpApp(
+      tester,
+      Column(
+        children: [
+          TDSwipeCell(
+            groupTag: 'group',
+            controller: first,
+            right: _panel(['A'], []),
+            cell: MyCell(title: 'First', onTap: (_) => cellTaps++),
+          ),
+          TDSwipeCell(
+            groupTag: 'group',
+            controller: second,
+            right: _panel(['B'], []),
+            cell: const MyCell(title: 'Second'),
+          ),
+        ],
+      ),
+    );
+    unawaited(first.openEnd());
+    await tester.pumpAndSettle();
+    expect(find.text('A'), findsOneWidget);
+
+    unawaited(second.openEnd());
+    await tester.pumpAndSettle();
+    expect(find.text('B'), findsOneWidget);
+    expect(find.text('A'), findsNothing, reason: 'closeWhenOpened');
+
+    // Tapping a cell closes every cell of the group.
+    await tester.tap(find.text('First'));
+    await tester.pumpAndSettle();
+    expect(cellTaps, 1);
+    expect(find.text('B'), findsNothing);
+
+    unawaited(second.openEnd());
+    await tester.pumpAndSettle();
+    TDSwipeCell.close('group');
+    await tester.pumpAndSettle();
+    expect(find.text('B'), findsNothing);
+    await disposeApp(tester);
+  });
+
+  testWidgets('confirm actions show before the action runs', (tester) async {
+    final pressed = <String>[];
+    await pumpApp(
+      tester,
+      Column(
+        children: [
+          TDSwipeCell(
+            right: _panel(
+              ['Delete'],
+              pressed,
+              confirms: [
+                TDSwipeCellAction(
+                  label: 'Confirm delete',
+                  confirmIndex: const [0],
+                  backgroundColor: Colors.red,
+                  onPressed: (_) => pressed.add('confirmed'),
+                ),
+              ],
+            ),
+            cell: const MyCell(title: 'Row'),
+          ),
+        ],
+      ),
+    );
+    await tester.drag(find.text('Row'), const Offset(-500, 0));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Delete'));
+    await tester.pumpAndSettle();
+    expect(pressed, isEmpty);
+    expect(find.text('Confirm delete'), findsOneWidget);
+    await tester.tap(find.text('Confirm delete'));
+    await tester.pumpAndSettle();
+    expect(pressed, ['confirmed']);
+    await disposeApp(tester);
+  });
+
+  testWidgets('rebuilding the parent keeps an open cell open', (tester) async {
+    Widget build(String title) => Column(
+      children: [
+        TDSwipeCell(
+          right: _panel(['Delete'], []),
+          cell: MyCell(title: title),
+        ),
+      ],
+    );
+    await pumpApp(tester, build('Row'));
+    await tester.drag(find.text('Row'), const Offset(-500, 0));
+    await tester.pumpAndSettle();
+    expect(find.text('Delete'), findsOneWidget);
+    await tester.pumpWidget(buildTestApp(build('Row 2')));
+    await tester.pumpAndSettle();
+    expect(find.text('Delete'), findsOneWidget);
+    await disposeApp(tester);
+  });
+
+  testWidgets('a replaced controller drives the same cell', (tester) async {
+    final first = MySwipeCellController();
+    final second = MySwipeCellController();
+    Widget build(MySwipeCellController c, String tag) => Column(
+      children: [
+        TDSwipeCell(
+          controller: c,
+          groupTag: tag,
+          right: _panel(['End'], []),
+          cell: const MyCell(title: 'Row'),
+        ),
+      ],
+    );
+    await pumpApp(tester, build(first, 'a'));
+    await tester.pumpWidget(buildTestApp(build(second, 'b')));
+    await tester.pump();
+    expect(first.isAttached, isFalse);
+    expect(second.isAttached, isTrue);
+    unawaited(second.openEnd());
+    await tester.pumpAndSettle();
+    expect(find.text('End'), findsOneWidget);
+    TDSwipeCell.close('b');
+    await tester.pumpAndSettle();
+    expect(find.text('End'), findsNothing);
+    await disposeApp(tester);
+  });
+}

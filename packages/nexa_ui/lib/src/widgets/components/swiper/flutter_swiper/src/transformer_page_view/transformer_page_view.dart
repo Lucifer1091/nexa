@@ -523,6 +523,14 @@ class _TransformerPageViewState extends State<TransformerPageView> {
       if (owned != null) {
         WidgetsBinding.instance.addPostFrameCallback((_) => owned.dispose());
       }
+      // The PageView's new position inherits the old pixels, so move it to
+      // the new controller's initial page once it is attached.
+      final TransformerPageController current = _pageController;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted && current.hasClients) {
+          current.jumpToPage(current.initialPage);
+        }
+      });
     }
 
     if (_pageController.getRenderIndexFromRealIndex(_activeIndex) != index) {

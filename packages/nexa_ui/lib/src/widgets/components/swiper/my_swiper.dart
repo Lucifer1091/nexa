@@ -208,7 +208,7 @@ class MyFractionPagination extends SwiperPlugin {
         mainAxisSize: MainAxisSize.min,
         children: <Widget>[
           Text('${config.activeIndex + 1}', style: activeTextStyle),
-          Text(' / ', style: textStyle),
+          Text('/', style: textStyle),
           Text('${config.itemCount}', style: textStyle),
         ],
       );
@@ -223,9 +223,11 @@ class MyFractionPagination extends SwiperPlugin {
       );
     }
 
+    // A vertical fraction stacks three lines, so it needs a taller box.
+    final vertical = Axis.vertical == config.scrollDirection;
     return Container(
-      width: width ?? 40,
-      height: height ?? 20,
+      width: width ?? (vertical ? 20 : 40),
+      height: height ?? (vertical ? 56 : 20),
       alignment: Alignment.center,
       decoration: BoxDecoration(
         color: backgroundColor ?? const Color(0x66000000),

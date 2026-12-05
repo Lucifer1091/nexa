@@ -61,7 +61,8 @@ class AnimatedFadeSlide extends StatefulWidget {
 class _AnimatedFadeSlideState extends State<AnimatedFadeSlide>
     with SingleTickerProviderStateMixin {
   late final AnimationController _controller;
-  late Animation<double> _fadeAnimation;
+  late CurvedAnimation _fadeAnimation;
+  late CurvedAnimation _slideCurve;
   late Animation<Offset> _slideAnimation;
 
   late Widget _displayedChild;
@@ -99,6 +100,7 @@ class _AnimatedFadeSlideState extends State<AnimatedFadeSlide>
         widget.initialSlideOffset != oldWidget.initialSlideOffset;
 
     if (animationConfigChanged) {
+      _disposeAnimations();
       _configureAnimations();
     }
 
@@ -107,8 +109,14 @@ class _AnimatedFadeSlideState extends State<AnimatedFadeSlide>
 
   @override
   void dispose() {
+    _disposeAnimations();
     _controller.dispose();
     super.dispose();
+  }
+
+  void _disposeAnimations() {
+    _fadeAnimation.dispose();
+    _slideCurve.dispose();
   }
 
   void _configureAnimations() {
@@ -117,10 +125,16 @@ class _AnimatedFadeSlideState extends State<AnimatedFadeSlide>
       curve: Interval(0, 0.6, curve: widget.fadeCurve),
     );
 
-    _slideAnimation = Tween<Offset>(
-      begin: widget.initialSlideOffset,
-      end: Offset.zero,
-    ).animate(CurvedAnimation(parent: _controller, curve: widget.slideCurve));
+    _slideAnimation =
+        Tween<Offset>(
+          begin: widget.initialSlideOffset,
+          end: Offset.zero,
+        ).animate(
+          _slideCurve = CurvedAnimation(
+            parent: _controller,
+            curve: widget.slideCurve,
+          ),
+        );
   }
 
   void _handleContentUpdate() {

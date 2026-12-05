@@ -155,6 +155,7 @@ class MyDropCapText extends StatelessWidget {
             ? ls[0].descent * 0.95
             : capPainter.height * 0.2;
       }
+      capPainter.dispose();
     }
 
     // Compute drop cap padding
@@ -172,12 +173,14 @@ class MyDropCapText extends StatelessWidget {
       style: textStyle,
     );
 
-    final TextPainter textPainter = TextPainter(
+    TextPainter createTextPainter() => TextPainter(
       textDirection: textDirection,
       text: textSpan,
       textAlign: textAlign,
     );
-    final double lineHeight = textPainter.preferredLineHeight;
+    final TextPainter linePainter = createTextPainter();
+    final double lineHeight = linePainter.preferredLineHeight;
+    linePainter.dispose();
 
     int rows = ((capHeight - indentation.dy) / lineHeight).ceil();
 
@@ -196,7 +199,8 @@ class MyDropCapText extends StatelessWidget {
         int charIndexEnd = data.length;
 
         if (rows > 0) {
-          textPainter.layout(maxWidth: boundsWidth);
+          final TextPainter textPainter = createTextPainter()
+            ..layout(maxWidth: boundsWidth);
           final double yPos = rows * lineHeight;
           final int charIndex = textPainter
               .getPositionForOffset(Offset(0, yPos))
@@ -205,6 +209,7 @@ class MyDropCapText extends StatelessWidget {
             ..maxLines = rows
             ..layout(maxWidth: boundsWidth);
           if (textPainter.didExceedMaxLines) charIndexEnd = charIndex;
+          textPainter.dispose();
         } else {
           charIndexEnd = dropCapChars;
         }

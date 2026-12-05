@@ -30,6 +30,8 @@ class MyLoadingController {
     Color opacityColor = Colors.black,
   }) {
     if (_disposed || isShowing) return;
+    // Drop an entry whose Overlay went away without a dismiss().
+    if (_entry != null) dismiss();
 
     final overlay = Overlay.maybeOf(context, rootOverlay: true);
     if (overlay == null) {
@@ -78,11 +80,12 @@ class MyLoadingController {
   void dismiss() {
     final entry = _entry;
     _entry = null;
-    if (entry?.mounted ?? false) {
-      entry!
-        ..remove()
-        ..dispose();
-    }
+    // Remove and dispose even when the entry is no longer mounted (its
+    // Overlay was torn down first, e.g. when the app unmounts); otherwise the
+    // entry leaks. remove() is safe once the Overlay is gone.
+    entry
+      ?..remove()
+      ..dispose();
   }
 
   Future<T?> run<T>(

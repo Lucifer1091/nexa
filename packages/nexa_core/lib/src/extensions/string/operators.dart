@@ -244,21 +244,9 @@ extension StringOperators on String? {
     if (isBlank || pattern.isEmpty) return [];
 
     final List<int> occurrences = [];
-    // How many times the pattern can fit the text provided
-    final fitCount = (this!.length / pattern.length).truncate();
 
-    if (fitCount > this!.length) return [];
-
-    if (fitCount == 1) {
-      if (this == pattern) return [0];
-
-      return [];
-    }
-
-    for (var i = 0; i <= this!.length; i++) {
-      if (i + pattern.length > this!.length) return occurrences;
-
-      if (this!.substring(i, i + pattern.length) == pattern) occurrences.add(i);
+    for (var i = 0; i + pattern.length <= this!.length; i++) {
+      if (this!.startsWith(pattern, i)) occurrences.add(i);
     }
 
     return occurrences;
@@ -332,7 +320,7 @@ extension StringOperators on String? {
   /// ```dart
   /// String foo1 = 'esentis';
   /// String char1 = foo1.charAt(0); // returns 'e'
-  /// String char2 = foo1.charAt(4); // returns 'n'
+  /// String char2 = foo1.charAt(3); // returns 'n'
   /// String? char3 = foo1.charAt(-20); // returns null
   /// String? char4 = foo1.charAt(20); // returns null
   /// ```
@@ -469,8 +457,8 @@ extension StringOperators on String? {
   ///
   /// Example:
   /// ```dart
-  /// print('hello'.center(10)); // Output: '   hello   '
-  /// print('hello'.center(10, '-')); // Output: '---hello---'
+  /// print('hello'.center(11)); // Output: '   hello   '
+  /// print('hello'.center(11, '-')); // Output: '---hello---'
   /// ```
   String? center(int width, [String char = ' ']) {
     if (isBlank) return this;

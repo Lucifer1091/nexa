@@ -107,10 +107,12 @@ class MyDrawer {
       },
     );
 
+    final route = _drawerRoute!;
     unawaited(
-      Navigator.of(context).push(_drawerRoute!).then((_) {
-        // When the drawer is closed, set _drawerRoute to null
-        _deleteRouter();
+      Navigator.of(context).push(route).then((_) {
+        // When the drawer is closed, set _drawerRoute to null. close() may
+        // already have done so; report each close once.
+        if (identical(_drawerRoute, route)) _deleteRouter();
       }),
     );
   }

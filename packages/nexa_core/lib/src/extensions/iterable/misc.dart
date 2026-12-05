@@ -19,29 +19,22 @@ extension IterableJoinToString<T> on Iterable<T> {
     int? limit,
     String truncated = '...',
   }) {
-    final buffer = StringBuffer();
+    final buffer = StringBuffer(prefix);
     var count = 0;
 
     for (final element in this) {
-      if (limit != null && count >= limit) {
-        buffer.write(truncated);
-        return buffer.toString();
-      }
-
       if (count > 0) buffer.write(separator);
 
-      buffer.write(prefix);
-
-      if (transform != null) {
-        buffer.write(transform(element));
-      } else {
-        buffer.write(element.toString());
+      if (limit != null && count >= limit) {
+        buffer.write(truncated);
+        break;
       }
-      buffer.write(postfix);
 
+      buffer.write(transform != null ? transform(element) : element.toString());
       count++;
     }
 
+    buffer.write(postfix);
     return buffer.toString();
   }
 }

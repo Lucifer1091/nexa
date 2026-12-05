@@ -57,7 +57,7 @@ class MyFaker {
     return '$username@$domain';
   }
 
-  /// Generates a random phone number.
+  /// Generates a random phone number in the `XXX-XXX-XXXX` format.
   ///
   /// Returns a [String] containing a randomly generated phone number.
   static String generatePhoneNumber() {
@@ -69,7 +69,7 @@ class MyFaker {
 
     for (var i = 0; i < 9; i++) {
       buffer.write(random.nextInt(10).toString());
-      if (i == 2 || i == 5) {
+      if (i == 1 || i == 4) {
         buffer.write('-');
       }
     }

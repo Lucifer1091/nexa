@@ -94,16 +94,11 @@ class MyDialog {
 
       // Animation for scaling the dialog.
       case MyDialogAnimation.scale:
-        return ScaleTransition(
-          scale: CurvedAnimation(
-            parent: animation.drive(Tween<double>(begin: 0.7, end: 1)),
-            curve: curve,
-            reverseCurve: reverseCurve,
-          ),
-          child: FadeTransition(
-            opacity: CurvedAnimation(parent: animation, curve: curve),
-            child: child,
-          ),
+        return _ScaleFadeTransition(
+          animation: animation,
+          curve: curve,
+          reverseCurve: reverseCurve,
+          child: child,
         );
 
       // Animation for sliding the dialog from bottom to top.
@@ -164,4 +159,70 @@ enum MyDialogAnimation {
   slideBottomTop,
   slideLeftRight,
   slideRightLeft,
+}
+
+/// Scales from 70% and fades in. A State owns the [CurvedAnimation]s so they
+/// are disposed (a transition builder runs on every frame).
+class _ScaleFadeTransition extends StatefulWidget {
+  const _ScaleFadeTransition({
+    required this.animation,
+    required this.curve,
+    required this.reverseCurve,
+    required this.child,
+  });
+
+  final Animation<double> animation;
+  final Curve curve;
+  final Curve reverseCurve;
+  final Widget child;
+
+  @override
+  State<_ScaleFadeTransition> createState() => _ScaleFadeTransitionState();
+}
+
+class _ScaleFadeTransitionState extends State<_ScaleFadeTransition> {
+  late CurvedAnimation _scale;
+  late CurvedAnimation _opacity;
+
+  void _create() {
+    _scale = CurvedAnimation(
+      parent: widget.animation.drive(Tween<double>(begin: 0.7, end: 1)),
+      curve: widget.curve,
+      reverseCurve: widget.reverseCurve,
+    );
+    _opacity = CurvedAnimation(parent: widget.animation, curve: widget.curve);
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    _create();
+  }
+
+  @override
+  void didUpdateWidget(_ScaleFadeTransition oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.animation != widget.animation ||
+        oldWidget.curve != widget.curve ||
+        oldWidget.reverseCurve != widget.reverseCurve) {
+      _scale.dispose();
+      _opacity.dispose();
+      _create();
+    }
+  }
+
+  @override
+  void dispose() {
+    _scale.dispose();
+    _opacity.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return ScaleTransition(
+      scale: _scale,
+      child: FadeTransition(opacity: _opacity, child: widget.child),
+    );
+  }
 }

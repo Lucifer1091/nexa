@@ -206,10 +206,10 @@ extension IterableScrewDriver<T> on Iterable<T>? {
   /// applied to each element in the collection.
   R? sumBy<R extends num>(Transformer<T, R> selector) =>
       this?.fold<R>(
-        _zero() as R,
+        _zero<R>(),
         (previous, element) => previous + selector(element) as R,
       ) ??
-      _zero() as R;
+      _zero<R>();
 
   num prodBy<R extends num>(Transformer<T, R> selector) => isBlank
       ? _zero()
@@ -230,9 +230,11 @@ extension IterableScrewDriver<T> on Iterable<T>? {
   /// [90, 10, 20, 30].maxBy((a, b) => a.compareTo(b)); // 90
   /// persons.maxBy((a, b) => a.age.compareTo(b.age));  // the oldest person
   /// ```
-  T? maxBy(Comparator<T> comparator) => this?.reduce(
-    (value, element) => comparator(value, element) > 0 ? value : element,
-  );
+  T? maxBy(Comparator<T> comparator) => isBlank
+      ? null
+      : this!.reduce(
+          (value, element) => comparator(value, element) > 0 ? value : element,
+        );
 
   /// Returns the minimal value based on the [comparator] function.
   /// If collection is empty this returns `null`.
@@ -242,9 +244,11 @@ extension IterableScrewDriver<T> on Iterable<T>? {
   /// [1, 0, 2].minBy((a, b) => a.compareTo(b));       // 0
   /// persons.minBy((a, b) => a.age.compareTo(b.age)); // the youngest person
   /// ```
-  T? minBy(Comparator<T> comparator) => this?.reduce(
-    (value, element) => comparator(value, element) < 0 ? value : element,
-  );
+  T? minBy(Comparator<T> comparator) => isBlank
+      ? null
+      : this!.reduce(
+          (value, element) => comparator(value, element) < 0 ? value : element,
+        );
 
   /// Returns a map that contains [MapEntry]s provided by a [transform] function.
   ///

@@ -14,6 +14,7 @@ class _LineWobbleIndicatorState extends State<_LineWobbleIndicator>
     with SingleTickerProviderStateMixin {
   late AnimationController _controller;
   late Animation<double> _animation;
+  late CurvedAnimation _curve;
 
   @override
   void initState() {
@@ -24,14 +25,13 @@ class _LineWobbleIndicatorState extends State<_LineWobbleIndicator>
     );
     unawaited(_controller.repeat(reverse: true));
 
-    _animation = Tween<double>(
-      begin: -1,
-      end: 1,
-    ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeInOut));
+    _curve = CurvedAnimation(parent: _controller, curve: Curves.easeInOut);
+    _animation = Tween<double>(begin: -1, end: 1).animate(_curve);
   }
 
   @override
   void dispose() {
+    _curve.dispose();
     _controller.dispose();
     super.dispose();
   }

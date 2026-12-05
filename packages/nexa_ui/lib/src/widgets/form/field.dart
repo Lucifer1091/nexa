@@ -237,6 +237,10 @@ class MyFormBuilderFieldState<F extends MyFormBuilderField<T>, T>
 
   /// Requests focus for the field's focus node.
   void focus() {
+    // Only focus a node the field's builder attached to a Focus widget.
+    // Requesting focus on a detached node (e.g. MyOtpFormField, whose slots
+    // own their nodes) left it in the focus manager after it was disposed.
+    if (focusNode.context == null) return;
     FocusScope.of(context).requestFocus(focusNode);
   }
 

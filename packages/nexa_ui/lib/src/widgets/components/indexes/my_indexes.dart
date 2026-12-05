@@ -70,6 +70,7 @@ class _MyIndexesState extends State<MyIndexes> {
   late List<String> _indexList;
   late ValueNotifier<String> _activeIndex;
   late ScrollController _scrollController;
+  ScrollController? _ownedScrollController;
   final _anchorKeys = <String, BuildContext>{};
   final _contentKeys = <String, BuildContext>{};
   var _isAnimating = false;
@@ -79,25 +80,31 @@ class _MyIndexesState extends State<MyIndexes> {
     super.initState();
     _indexList = widget.indexList ?? _azList();
     _activeIndex = ValueNotifier(_indexList.getOrNull(0) ?? '');
-    _scrollController = widget.scrollController ?? ScrollController();
+    _scrollController = widget.scrollController ?? _createScrollController();
   }
+
+  ScrollController _createScrollController() =>
+      _ownedScrollController = ScrollController();
 
   @override
   void didUpdateWidget(MyIndexes oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (widget.indexList != oldWidget.indexList) {
       _indexList = widget.indexList ?? _azList();
-      _activeIndex = ValueNotifier(_indexList.getOrNull(0) ?? '');
+      _activeIndex.value = _indexList.getOrNull(0) ?? '';
     }
     if (widget.scrollController != oldWidget.scrollController) {
-      _scrollController.dispose();
-      _scrollController = widget.scrollController ?? ScrollController();
+      // Only dispose the controller this state created, never the caller's.
+      _ownedScrollController?.dispose();
+      _ownedScrollController = null;
+      _scrollController = widget.scrollController ?? _createScrollController();
     }
   }
 
   @override
   void dispose() {
-    _scrollController.dispose();
+    _ownedScrollController?.dispose();
+    _activeIndex.dispose();
     super.dispose();
   }
 
@@ -180,14 +187,18 @@ class _MyIndexesState extends State<MyIndexes> {
   }
 
   void _scrollToTarget(String newIndex, String oldIndex) {
+    // Steps run in post-frame callbacks and may outlive this state.
+    if (!mounted) return;
     _isAnimating = true;
 
     /// isUp: Whether (finger) slides up
     final isUp = _indexList.indexOf(newIndex) > _indexList.indexOf(oldIndex);
     if (isUp) {
       var index = oldIndex;
-      final contentRenderBox =
-          _contentKeys[index]?.findRenderObject() as RenderBox?;
+      final contentContext = _contentKeys[index];
+      final contentRenderBox = contentContext != null && contentContext.mounted
+          ? contentContext.findRenderObject() as RenderBox?
+          : null;
       if (contentRenderBox != null) {
         final contentHeight = contentRenderBox.size.height;
         final maxScrollExtent = _scrollController.position.maxScrollExtent;
@@ -208,7 +219,7 @@ class _MyIndexesState extends State<MyIndexes> {
       });
     } else {
       final anchorContext = _anchorKeys[newIndex];
-      if (anchorContext != null) {
+      if (anchorContext != null && anchorContext.mounted) {
         unawaited(
           Scrollable.ensureVisible(anchorContext).then((value) {
             WidgetsBinding.instance.addPostFrameCallback((_) {

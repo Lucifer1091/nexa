@@ -100,50 +100,57 @@ class Regex {
   );
   static RegExp mimeTypeImage = RegExp(r'^image\/.*$');
 
-  static RegExp svg = RegExp(r'\.svg$');
+  static RegExp svg = RegExp(r'\.svg$', caseSensitive: false);
   static RegExp mimeTypeSvg = RegExp(r'^image\/svg\+xml$');
 
-  static RegExp audio = RegExp(r'\.(mp3|wav|wma|amr|ogg|wav|flac|aac)$');
+  static RegExp audio = RegExp(
+    r'\.(mp3|wav|wma|amr|ogg|wav|flac|aac)$',
+    caseSensitive: false,
+  );
   static RegExp mimeTypeAudio = RegExp(r'^audio\/.*$');
 
   static RegExp video = RegExp(
     r'\.(mp4|avi|wmv|rmvb|mpg|mpeg|3gp|mkv|flv|mov|webm)$',
+    caseSensitive: false,
   );
   static RegExp mimeTypeVideo = RegExp(r'^video\/.*$');
 
-  static RegExp txt = RegExp(r'\.(txt|rtf)$');
+  static RegExp txt = RegExp(r'\.(txt|rtf)$', caseSensitive: false);
   static RegExp mimeTypeTxt = RegExp(r'^(application\/rtf|text\/plain)$');
 
-  static RegExp doc = RegExp(r'\.(doc|docx)$');
+  static RegExp doc = RegExp(r'\.(doc|docx)$', caseSensitive: false);
   static RegExp mimeTypeDoc = RegExp(
     r'^application\/(msword|vnd\.openxmlformats-officedocument\.wordprocessingml\.document)$',
   );
 
-  static RegExp csv = RegExp(r'\.csv$');
+  static RegExp csv = RegExp(r'\.csv$', caseSensitive: false);
   static RegExp mimeTypeCsv = RegExp(r'^text\/(csv|comma-separated-values)$');
 
-  static RegExp excel = RegExp(r'\.(xls|xlsx)$');
+  static RegExp excel = RegExp(r'\.(xls|xlsx)$', caseSensitive: false);
   static RegExp mimeTypeExcel = RegExp(
     r'^application\/(vnd.ms-excel|vnd.openxmlformats-officedocument.spreadsheetml.sheet)$',
   );
 
-  static RegExp ppt = RegExp(r'\.(ppt|pptx)$');
+  static RegExp ppt = RegExp(r'\.(ppt|pptx)$', caseSensitive: false);
   static RegExp mimeTypePpt = RegExp(
     r'^application\/(vnd.ms-powerpoint|vnd.openxmlformats-officedocument.presentationml.presentation)$',
   );
 
-  static RegExp pdf = RegExp(r'\.pdf$');
+  static RegExp pdf = RegExp(r'\.pdf$', caseSensitive: false);
   static RegExp mimeTypePdf = RegExp(r'^application\/pdf$');
 
-  static RegExp json = RegExp(r'\.json$');
+  static RegExp json = RegExp(r'\.json$', caseSensitive: false);
   static RegExp mimeTypeJson = RegExp(r'^application\/json$');
 
-  static RegExp archive = RegExp(r'\.(zip|rar|7z|tar|gz)$');
+  static RegExp archive = RegExp(
+    r'\.(zip|rar|7z|tar|gz)$',
+    caseSensitive: false,
+  );
   static RegExp mimeTypeArchive = RegExp(
     r'^application\/(zip|x-tar|x-gzip|x-bzip2)$',
   );
 
-  static RegExp xml = RegExp(r'\.xml$');
+  static RegExp xml = RegExp(r'\.xml$', caseSensitive: false);
   static RegExp mimeTypeXml = RegExp(r'^(application\/xml|text\/xml)$');
 
   static RegExp date = RegExp(

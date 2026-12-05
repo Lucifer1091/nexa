@@ -296,6 +296,8 @@ extension IterableMapNotNull<T> on Iterable<T> {
   ///
   /// If [n] is omitted, the Iterable cycles forever.
   Iterable<T> cycle([int? n]) sync* {
+    if (n != null && n <= 0) return;
+
     var it = iterator;
     if (!it.moveNext()) {
       return;
@@ -430,7 +432,7 @@ extension ListExtension2<T> on List<T> {
 
   /// Replaces the first element in the list that matches the [predicate]
   /// with the [newElement]. If no matching element is found, no replacement occurs.
-  void replaceWhere(
+  void updateFirstWhere(
     bool Function(T element) predicate, {
     T? newElement,
     T Function(T)? replaceWith,

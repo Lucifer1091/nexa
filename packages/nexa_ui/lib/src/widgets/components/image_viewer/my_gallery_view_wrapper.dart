@@ -52,13 +52,12 @@ class _GalleryImageViewWrapperState extends State<GalleryImageViewWrapper> {
 
   @override
   void initState() {
-    _currentPage = 0;
-    _controller.addListener(() {
-      setState(() {
-        _currentPage = _controller.page?.toInt() ?? 0;
-      });
-    });
     super.initState();
+    _currentPage = widget.initialIndex ?? 0;
+    _controller.addListener(() {
+      final page = _controller.page?.round() ?? _currentPage;
+      if (page != _currentPage) setState(() => _currentPage = page);
+    });
   }
 
   @override

@@ -47,6 +47,14 @@ const String _kLineSeparator = '\u2028';
 
 class MyReadMoreTextState extends State<MyReadMoreText> {
   bool _readMore = true;
+  late final TapGestureRecognizer _linkRecognizer = TapGestureRecognizer()
+    ..onTap = _onTapLink;
+
+  @override
+  void dispose() {
+    _linkRecognizer.dispose();
+    super.dispose();
+  }
 
   void _onTapLink() {
     setState(() => _readMore = !_readMore);
@@ -75,7 +83,7 @@ class MyReadMoreTextState extends State<MyReadMoreText> {
     final TextSpan link = TextSpan(
       text: _readMore ? widget.trimCollapsedText : widget.trimExpandedText,
       style: effectiveTextStyle!.copyWith(color: colorClickableText),
-      recognizer: TapGestureRecognizer()..onTap = _onTapLink,
+      recognizer: _linkRecognizer,
     );
 
     Widget result = LayoutBuilder(
@@ -126,6 +134,9 @@ class MyReadMoreTextState extends State<MyReadMoreText> {
           linkLongerThanLine = true;
         }
 
+        final didExceedMaxLines = textPainter.didExceedMaxLines;
+        textPainter.dispose();
+
         final TextSpan textSpan;
 
         switch (widget.trimMode) {
@@ -142,7 +153,7 @@ class MyReadMoreTextState extends State<MyReadMoreText> {
               textSpan = TextSpan(style: effectiveTextStyle, text: widget.data);
             }
           case TrimMode.Line:
-            if (textPainter.didExceedMaxLines) {
+            if (didExceedMaxLines) {
               textSpan = TextSpan(
                 style: effectiveTextStyle,
                 text: _readMore

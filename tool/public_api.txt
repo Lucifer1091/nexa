@@ -127,12 +127,14 @@ DefaultStickyHeaderController	packages/nexa_ui/lib/src/widgets/components/indexe
 DelayTween	packages/nexa_ui/lib/src/widgets/components/loading/indicators/delay_tween.dart
 DelayedBuilder	packages/nexa_ui/lib/src/widgets/builders/delayed_builder.dart
 DioCancelToken	packages/nexa_network/lib/src/dio/dio_cancel_token.dart
+DioDownloadDelegate	packages/nexa_network/lib/src/dio/dio_download_delegate.dart
 DioNetworkClient	packages/nexa_network/lib/src/dio/dio_network_client.dart
 DisableScrollbar	packages/nexa_theme/lib/src/themes/my_scroll_wrapper.dart
 DismissKeyboard	packages/nexa_ui/lib/src/widgets/custom/dismiss_keyboard.dart
 DotSwiperPaginationBuilder	packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/swiper_pagination.dart
 DoubleCallback	packages/nexa_core/lib/src/constants/types.dart
 DoublePressBackWidget	packages/nexa_ui/lib/src/widgets/custom/double_press_back_widget.dart
+DownloadArtifact	packages/nexa_network/lib/src/dio/dio_download_delegate.dart
 DownloadRequest	packages/nexa_network/lib/src/core/download_request.dart
 DownloadResult	packages/nexa_network/lib/src/core/download_result.dart
 DragEnableConfig	packages/nexa_ui/lib/src/widgets/lists/reorderable_grid_view/reorderable_grid_view.dart
@@ -868,6 +870,7 @@ PlatformSizeInfo	packages/nexa_ui/lib/src/widgets/layout/adaptive_ui.dart
 PopupClick	packages/nexa_ui/lib/src/widgets/components/popup/td_popup_panel.dart
 Position	packages/nexa_ui/lib/src/widgets/components/slider/my_slider.dart
 Predicate	packages/nexa_core/lib/src/constants/types.dart
+PreparedDownload	packages/nexa_network/lib/src/dio/dio_download_delegate.dart
 ProgressCallback	packages/nexa_network/lib/src/core/network_request.dart
 ProgressIndicator	packages/nexa_ui/lib/src/widgets/components/progress/my_progress.dart
 ProviderReadExt	packages/nexa_ui/lib/src/widgets/common/my_provider.dart
@@ -1036,6 +1039,7 @@ XFileToMyPickedFile	packages/nexa_services/lib/src/services/x_file_adapter.dart
 ZhMessages	packages/nexa_core/lib/src/utilities/timeago/messages/zh_messages.dart
 ZhShortMessages	packages/nexa_core/lib/src/utilities/timeago/messages/zh_messages.dart
 buildCancelButton	packages/nexa_ui/lib/src/widgets/components/action_sheet/my_action_sheet_item_widget.dart
+createDioDownloadDelegate	packages/nexa_network/lib/src/dio/dio_download_delegate.dart
 currentWordRange	packages/nexa_ui/lib/src/widgets/components/input/my_auto_complete.dart
 getIPAddress	packages/nexa_network/lib/src/services/ip_address.dart
 getMainAxisAlignment	packages/nexa_ui/lib/src/widgets/components/action_sheet/my_action_sheet_item_widget.dart

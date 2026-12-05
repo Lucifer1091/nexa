@@ -313,7 +313,9 @@ class _QuickSelectorWidget extends StatelessWidget {
   final DateTime firstDate;
   final DateTime lastDate;
 
-  static final List<MyQuickDateRange> _ranges = [
+  // A getter, not a static final: the presets are relative to today and
+  // must not freeze at the first time a picker was opened.
+  static List<MyQuickDateRange> get _ranges => [
     const MyQuickDateRange(label: 'Clear', range: null),
     MyQuickDateRange(
       label: 'Last 3 days',

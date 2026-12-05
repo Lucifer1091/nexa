@@ -285,11 +285,12 @@ extension DateConversions on DateTime {
   /// within its year. For example, January 1st returns 1, February 1st returns 32,
   /// and December 31st returns 365 (or 366 in a leap year).
   int get dayOfYear {
-    // Get the date of January 1st of the current year
-    final DateTime jan1st = DateTime(year);
+    // Compare calendar dates in UTC so DST shifts and the time of day cannot
+    // shorten the difference by a day.
+    final DateTime jan1st = DateTime.utc(year);
 
     // Add 1 because differenceInDays returns a 0-based difference
-    return difference(jan1st).inDays + 1;
+    return DateTime.utc(year, month, day).difference(jan1st).inDays + 1;
   }
 
   /// Returns the duration difference between this value and current time.

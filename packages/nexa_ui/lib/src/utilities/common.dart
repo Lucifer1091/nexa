@@ -75,16 +75,21 @@ class CommonUtils {
       assert(max > min, 'max must be greater than min');
     }
     final rand = Random(seed);
-    return (min ?? 0) + rand.nextDouble() * (max ?? 1 - (min ?? 0));
+    // Parenthesised: `max ?? 1 - min` parsed as `max ?? (1 - min)`, so a
+    // given max produced values up to min + max.
+    return (min ?? 0) + rand.nextDouble() * ((max ?? 1) - (min ?? 0));
   }
 
   /// returns random string.
   static String randomString(int length, [int? seed]) {
     const characters =
         'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+    // One generator for the whole string: a new Random(seed) per character
+    // repeated the same character when a seed was given.
+    final rand = Random(seed);
     return List.generate(
       length,
-      (index) => characters[randomInt(characters.length, seed)],
+      (index) => characters[rand.nextInt(characters.length)],
     ).join();
   }
 }

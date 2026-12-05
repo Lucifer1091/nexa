@@ -151,10 +151,11 @@ class MySkeleton extends StatefulWidget {
   State<MySkeleton> createState() => _MySkeletonState();
 }
 
-class _MySkeletonState extends State<MySkeleton>
-    with SingleTickerProviderStateMixin {
+// TickerProviderStateMixin: a style/animation change replaces the controller,
+// which needs a new ticker.
+class _MySkeletonState extends State<MySkeleton> with TickerProviderStateMixin {
   AnimationController? _controller;
-  Animation<double>? _animation;
+  CurvedAnimation? _animation;
 
   @override
   void initState() {
@@ -172,6 +173,7 @@ class _MySkeletonState extends State<MySkeleton>
   }
 
   void _syncAnimationController() {
+    _animation?.dispose();
     _controller?.dispose();
     _controller = null;
     _animation = null;
@@ -274,6 +276,7 @@ class _MySkeletonState extends State<MySkeleton>
 
   @override
   void dispose() {
+    _animation?.dispose();
     _controller?.dispose();
     super.dispose();
   }

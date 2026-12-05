@@ -18,7 +18,7 @@ Never import `package:nexa_*/src/...`.
 
 ## Public entrypoints
 
-- `package:nexa/nexa.dart` — 1061 symbols
+- `package:nexa/nexa.dart` — 1065 symbols
 - `package:nexa_core/date.dart` — 12 symbols
 - `package:nexa_core/duration.dart` — 1 symbols
 - `package:nexa_core/iterable.dart` — 22 symbols
@@ -26,7 +26,7 @@ Never import `package:nexa_*/src/...`.
 - `package:nexa_core/nexa_core.dart` — 188 symbols
 - `package:nexa_core/number.dart` — 11 symbols
 - `package:nexa_core/string.dart` — 16 symbols
-- `package:nexa_network/nexa_network.dart` — 48 symbols
+- `package:nexa_network/nexa_network.dart` — 52 symbols
 - `package:nexa_services/nexa_services.dart` — 17 symbols
 - `package:nexa_services/url_launcher.dart` — 4 symbols
 - `package:nexa_theme/color.dart` — 2 symbols
@@ -1839,10 +1839,10 @@ Owned public members:
 - Kind: class
 - Import: `package:nexa_ui/components/actions.dart`
 - Source: `packages/nexa_ui/lib/src/widgets/components/action_sheet/my_action_sheet_item_widget.dart`
-- Signature: `class MyActionSheetItemWidget extends StatelessWidget`
+- Signature: `class MyActionSheetItemWidget extends StatefulWidget`
 
 Owned public members:
-- `Widget build (BuildContext context)`
+- `State<MyActionSheetItemWidget> createState ()`
 - `const MyActionSheetItemWidget ({required this.index, super.key, this.item, this.onSelected})`
 - `final ActionSheetItem? item;`
 - `final MyActionSheetItemCallback? onSelected;`
@@ -10139,6 +10139,7 @@ Owned public members:
 
 Owned public members:
 - `Widget build (BuildContext context)`
+- `void dispose ()`
 
 ### `MyStartAngleAlignment`
 
@@ -11495,10 +11496,10 @@ Owned public members:
 - Kind: class
 - Import: `package:nexa_ui/components/data_display.dart`
 - Source: `packages/nexa_ui/lib/src/widgets/components/steps/my_steps.dart`
-- Signature: `class MySteps extends StatelessWidget`
+- Signature: `class MySteps extends StatefulWidget`
 
 Owned public members:
-- `Widget build (BuildContext context)`
+- `State<MySteps> createState ()`
 - `const MySteps ({required this.steps, this.controller, super.key, this.direction = Axis.horizontal, this.size = MyStepSize.extraSmall, this.type = MyStepType.indexed, this.readOnly = false, this.clickable = false})`
 - `final Axis direction;`
 - `final List<MyStepItem> steps;`
@@ -14018,6 +14019,7 @@ Owned public members:
 - `MyBorder merge (MyBorder? other)`
 - `String toString ()`
 - `bool get hasBorder`
+- `bool operator == (Object other)`
 - `const MyBorder ({this.canMerge = true, this.padding, this.radius, this.top, this.right, this.bottom, this.left, this.offset})`
 - `const MyBorder.fromBorderSide (MyBorderSide side, {this.canMerge = true, this.padding, this.radius, this.offset})`
 - `const MyBorder.symmetric ({MyBorderSide? vertical, MyBorderSide? horizontal, this.canMerge = true, this.padding, this.radius, this.offset})`
@@ -14030,6 +14032,7 @@ Owned public members:
 - `final MyBorderSide? top;`
 - `final bool canMerge;`
 - `final double? offset;`
+- `int get hashCode`
 - `static MyBorder? lerp (MyBorder? a, MyBorder? b, double t)`
 - `static const MyBorder none;`
 
@@ -17801,8 +17804,8 @@ Owned public members:
 - `List<T> dropWhile (Predicate<T> predicate)`
 - `int get firstIndex`
 - `int get lastIndex`
-- `void replaceWhere (bool Function(T element) predicate, {T? newElement, T Function(T)? replaceWith})`
 - `void swap (int indexA, int indexB)`
+- `void updateFirstWhere (bool Function(T element) predicate, {T? newElement, T Function(T)? replaceWith})`
 
 ### `ListExtensions1`
 
@@ -19462,7 +19465,7 @@ Returns a map with `status` and `ip_address` keys.
 
 ### Purpose
 
-This family contains 1 public APIs defined by the `packages/nexa_network/lib/src/services/jwt_decoder.dart` source family. No source-level purpose prose is available.
+Decodes JWT payloads and reads their expiry claims.
 
 ### Setup and platform
 
@@ -19498,6 +19501,8 @@ import 'package:nexa_network/nexa_network.dart';
 - Import: `package:nexa_network/nexa_network.dart`
 - Source: `packages/nexa_network/lib/src/services/jwt_decoder.dart`
 - Signature: `class JwtDecoder`
+
+Decodes JWT payloads and reads their expiry claims.
 
 Owned public members:
 - `static DateTime getExpirationDate (String token)`
@@ -19989,20 +19994,6 @@ Owned public members:
 - Import: `package:nexa_ui/nexa_ui.dart`
 - Source: `packages/nexa_ui/lib/src/constants/input_format.dart`
 - Signature: `class NoLeadingSpaceFormatter extends TextInputFormatter`
-
-A text input formatter that removes leading spaces from input text.
-
-This formatter ensures that any input text does not begin with a space
-character by trimming leading spaces when detected.
-
-Example usage:
-```dart
-TextField(
-  inputFormatters: [
-    NoLeadingSpaceFormatter(),
-  ],
-)
-```
 
 Owned public members:
 - `TextEditingValue formatEditUpdate (TextEditingValue oldValue, TextEditingValue newValue)`
@@ -20583,7 +20574,9 @@ Refreshes authentication state after an unauthorized response.
 
 ### Setup and platform
 
-No conditional platform restriction is declared for this family under `packages/*/lib/`.
+- html
+- io
+- js_interop
 
 ### Minimal supported import
 
@@ -20598,7 +20591,7 @@ import 'package:nexa_network/nexa_network.dart';
 
 - No public controller type is declared in this family.
 - Callback-bearing types: `DownloadRequest`, `NetworkRequest`.
-- Async-bearing types: `AuthRefreshStrategy`, `CacheStore`, `ConnectivityProbe`, `DioNetworkClient`, `MemoryCacheStore`, `NetworkClient`, `NetworkInterceptor`, `TokenProvider`.
+- Async-bearing types: `AuthRefreshStrategy`, `CacheStore`, `ConnectivityProbe`, `DioDownloadDelegate`, `DioNetworkClient`, `MemoryCacheStore`, `NetworkClient`, `NetworkInterceptor`, `TokenProvider`.
 
 ### Common mistakes
 
@@ -20607,7 +20600,7 @@ import 'package:nexa_network/nexa_network.dart';
 
 ### Related public symbols
 
-`AuthRefreshStrategy`, `CacheMode`, `CachePolicy`, `CacheScope`, `CacheStore`, `CancelledNetworkException`, `ConnectionNetworkException`, `ConnectivityProbe`, `DioCancelToken`, `DioNetworkClient`, `DownloadRequest`, `DownloadResult`, `ForbiddenNetworkException`, `LogLevel`, `MemoryCacheStore`, `NetworkCacheEntry`, `NetworkCancelToken`, `NetworkClient`, `NetworkConfig`, `NetworkException`, `NetworkInterceptor`, `NetworkLogSink`, `NetworkLoggerConfig`, `NetworkRequest`, `NetworkResponse`, `NotFoundNetworkException`, `ParsingNetworkException`, `ProgressCallback`, `RateLimitedNetworkException`, `RequestMethod`, `RequestMethodX`, `ResponseDecoder`, `RetryPolicy`, `ServerNetworkException`, `StorageNetworkException`, `TimeoutNetworkException`, `TokenProvider`, `UnauthorizedNetworkException`, `UnknownNetworkException`, `ValidationNetworkException`
+`AuthRefreshStrategy`, `CacheMode`, `CachePolicy`, `CacheScope`, `CacheStore`, `CancelledNetworkException`, `ConnectionNetworkException`, `ConnectivityProbe`, `DioCancelToken`, `DioDownloadDelegate`, `DioNetworkClient`, `DownloadArtifact`, `DownloadRequest`, `DownloadResult`, `ForbiddenNetworkException`, `LogLevel`, `MemoryCacheStore`, `NetworkCacheEntry`, `NetworkCancelToken`, `NetworkClient`, `NetworkConfig`, `NetworkException`, `NetworkInterceptor`, `NetworkLogSink`, `NetworkLoggerConfig`, `NetworkRequest`, `NetworkResponse`, `NotFoundNetworkException`, `ParsingNetworkException`, `PreparedDownload`, `ProgressCallback`, `RateLimitedNetworkException`, `RequestMethod`, `RequestMethodX`, `ResponseDecoder`, `RetryPolicy`, `ServerNetworkException`, `StorageNetworkException`, `TimeoutNetworkException`, `TokenProvider`, `UnauthorizedNetworkException`, `UnknownNetworkException`, `ValidationNetworkException`, `createDioDownloadDelegate`
 
 ### `AuthRefreshStrategy`
 
@@ -20731,6 +20724,23 @@ Owned public members:
 - `bool get isCancelled`
 - `void cancel ([Object? reason])`
 
+### `DioDownloadDelegate`
+
+- Kind: class
+- Import: `package:nexa_network/nexa_network.dart`
+- Source: `packages/nexa_network/lib/src/dio/dio_download_delegate.dart`
+- Signature: `abstract interface class DioDownloadDelegate`
+
+Platform-specific download adapter used by the Dio network client.
+
+Owned public members:
+- `Future<DownloadArtifact> finalize ({required DownloadRequest request, required NetworkRequest networkRequest, required PreparedDownload preparedDownload, required Response<dynamic> response})`
+- `Future<PreparedDownload> prepare ({required DownloadRequest request, required NetworkRequest networkRequest})`
+- `Future<Response<dynamic>> dispatch ({required Dio dio, required NetworkRequest request, required PreparedDownload preparedDownload, required Map<String, String> headers, required CancelToken? cancelToken, required Duration timeout})`
+- `Future<void> cleanup ({required PreparedDownload preparedDownload, required NetworkRequest networkRequest, bool bestEffort = false})`
+- `String? storageErrorMessage (Object? error)`
+- `bool isStorageError (Object? error)`
+
 ### `DioNetworkClient`
 
 - Kind: class
@@ -20746,6 +20756,21 @@ Owned public members:
 - `Future<DownloadResult> download (DownloadRequest request)`
 - `Future<NetworkResponse<T>> send <T> (NetworkRequest request, {required ResponseDecoder<T> decoder})`
 - `Future<void> clearCache ()`
+
+### `DownloadArtifact`
+
+- Kind: class
+- Import: `package:nexa_network/nexa_network.dart`
+- Source: `packages/nexa_network/lib/src/dio/dio_download_delegate.dart`
+- Signature: `class DownloadArtifact`
+
+Completed platform-specific download artifact.
+
+Owned public members:
+- `const DownloadArtifact ({required this.file, required this.bytesWritten, this.filePath})`
+- `final MyPickedFile file;`
+- `final String? filePath;`
+- `final int bytesWritten;`
 
 ### `DownloadRequest`
 
@@ -21048,6 +21073,21 @@ Raised when the raw payload cannot be decoded into the requested model.
 Owned public members:
 - `const ParsingNetworkException ({required super.message, required super.request, super.responseBody, super.headers, super.cause, super.stackTrace})`
 
+### `PreparedDownload`
+
+- Kind: class
+- Import: `package:nexa_network/nexa_network.dart`
+- Source: `packages/nexa_network/lib/src/dio/dio_download_delegate.dart`
+- Signature: `class PreparedDownload`
+
+Prepared platform-specific download target information.
+
+Owned public members:
+- `const PreparedDownload ({required this.suggestedFileName, this.filePath, this.tempPath})`
+- `final String suggestedFileName;`
+- `final String? filePath;`
+- `final String? tempPath;`
+
 ### `ProgressCallback`
 
 - Kind: typedef
@@ -21218,6 +21258,15 @@ Raised after a client-side validation response such as `400` or `422`.
 
 Owned public members:
 - `const ValidationNetworkException ({required super.message, required super.request, required super.statusCode, super.responseBody, super.headers, super.cause, super.stackTrace})`
+
+### `createDioDownloadDelegate`
+
+- Kind: function
+- Import: `package:nexa_network/nexa_network.dart`
+- Source: `packages/nexa_network/lib/src/dio/dio_download_delegate.dart`
+- Signature: `DioDownloadDelegate createDioDownloadDelegate()`
+
+Creates the platform-specific download delegate.
 
 ## Models
 
@@ -22015,14 +22064,14 @@ of a specified length using alphanumeric characters.
 
 Example usage:
 ```dart
-// Generate a UUID with the default length of 48 characters
-String uuid = Uuid.create();
+// Generate a UUID with the default length of 36 characters
+String uuid = Guid.uuid();
 
 // Generate a UUID with a custom length
-String customUuid = Uuid.create(32);
+String customUuid = Guid.uuid(32);
 
 // Generate a ULID
-String ulid = Uuid.createUlid();
+String ulid = Guid.ulid();
 ```
 
 Owned public members:
@@ -23428,7 +23477,7 @@ Files under `packages/*/lib/src/` are implementation details. Navigate them when
 | `packages/nexa_network/lib/src/core/retry_policy.dart` | internal implementation | core / general | 1 | no |
 | `packages/nexa_network/lib/src/core/token_provider.dart` | internal implementation | core / general | 1 | no |
 | `packages/nexa_network/lib/src/dio/dio_cancel_token.dart` | internal implementation | core / general | 1 | no |
-| `packages/nexa_network/lib/src/dio/dio_download_delegate.dart` | conditional platform implementation | core / general | 0 | no |
+| `packages/nexa_network/lib/src/dio/dio_download_delegate.dart` | conditional platform implementation | core / general | 4 | no |
 | `packages/nexa_network/lib/src/dio/dio_download_delegate_io.dart` | internal implementation | core / general | 0 | no |
 | `packages/nexa_network/lib/src/dio/dio_download_delegate_stub.dart` | internal implementation | core / general | 0 | no |
 | `packages/nexa_network/lib/src/dio/dio_download_delegate_web.dart` | internal implementation | core / general | 0 | no |

@@ -1,0 +1,271 @@
+import 'package:flutter/gestures.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:nexa_ui/nexa_ui.dart';
+
+import '../support/pump.dart';
+
+/// Default toasts slide in for 500ms and stay for 3s.
+const _lifetime = Duration(seconds: 5);
+
+Future<void> _runOut(WidgetTester tester) async {
+  for (var i = 0; i < 10; i++) {
+    await tester.pump(const Duration(milliseconds: 500));
+  }
+}
+
+void main() {
+  testWidgets('MyToast.simple shows and auto-dismisses', (tester) async {
+    final context = await pumpNavContext(tester);
+    MyToast.simple(context: context, title: 'Saved', subtitle: 'All good');
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 600));
+    expect(find.text('Saved'), findsOneWidget);
+    expect(find.text('All good'), findsOneWidget);
+
+    await _runOut(tester);
+    expect(find.text('Saved'), findsNothing);
+  });
+
+  testWidgets('typed toasts show their icon and disappear', (tester) async {
+    final context = await pumpNavContext(tester, size: const Size(800, 1200));
+    MyToast.success(context: context, title: 'success');
+    MyToast.info(
+      context: context,
+      title: 'info',
+      toastAlignment: Alignment.bottomCenter,
+    );
+    MyToast.warning(
+      context: context,
+      title: 'warning',
+      toastAlignment: Alignment.centerLeft,
+    );
+    MyToast.error(
+      context: context,
+      title: 'error',
+      toastAlignment: Alignment.centerRight,
+      action: const Text('undo'),
+      duration: const Duration(seconds: 1),
+    );
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 600));
+    for (final text in ['success', 'info', 'warning', 'error', 'undo']) {
+      expect(find.text(text), findsOneWidget);
+    }
+    await _runOut(tester);
+    expect(find.text('success'), findsNothing);
+  });
+
+  testWidgets('stacked toasts in one corner all show', (tester) async {
+    final context = await pumpNavContext(tester);
+    for (var i = 0; i < 4; i++) {
+      MyToast.simple(
+        context: context,
+        title: 'toast $i',
+        toastAlignment: Alignment.topRight,
+      );
+    }
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 600));
+    expect(find.textContaining('toast '), findsNWidgets(4));
+    await _runOut(tester);
+    expect(find.textContaining('toast '), findsNothing);
+  });
+
+  testWidgets('MyToast.show taps, closes and reports disposal', (tester) async {
+    final context = await pumpNavContext(tester);
+    var taps = 0;
+    var disposed = 0;
+    final controller = MyToast.show(
+      context: context,
+      title: const Text('tap me'),
+      leading: const Icon(Icons.star),
+      trailing: const Text('trail'),
+      toastSetting: const SlidingToastSetting(disableMultiTapping: true),
+      toastStyle: const ToastStyle(
+        backgroundColor: Colors.white,
+        glassBlur: 4,
+        backgroundColorOpacity: .5,
+        border: Border.fromBorderSide(BorderSide()),
+        expandedTitle: false,
+      ),
+      onTapped: () => taps++,
+      onDisposed: () => disposed++,
+    );
+    expect(controller.id, isNotEmpty);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 600));
+    await tester.tap(find.text('tap me'));
+    await tester.tap(find.text('tap me'));
+    expect(taps, 1, reason: 'disableMultiTapping ignores the second tap');
+
+    controller.close();
+    await tester.pump();
+    expect(find.text('tap me'), findsNothing);
+    expect(disposed, 1);
+  });
+
+  testWidgets('a long press pauses the countdown', (tester) async {
+    final context = await pumpNavContext(tester);
+    MyToast.show(
+      context: context,
+      title: const Text('hold'),
+      toastSetting: const SlidingToastSetting(
+        displayDuration: Duration(seconds: 1),
+        animationDuration: Duration(milliseconds: 100),
+      ),
+    );
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 200));
+    final gesture = await tester.startGesture(
+      tester.getCenter(find.text('hold')),
+    );
+    await tester.pump(kLongPressTimeout + const Duration(milliseconds: 50));
+    await tester.pump(const Duration(seconds: 3));
+    expect(find.text('hold'), findsOneWidget, reason: 'paused while held');
+    await gesture.up();
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 2));
+    await tester.pump(const Duration(milliseconds: 200));
+    expect(find.text('hold'), findsNothing);
+  });
+
+  testWidgets('swiping a dismissible toast closes it', (tester) async {
+    final context = await pumpNavContext(tester);
+    var disposed = 0;
+    MyToast.show(
+      context: context,
+      title: const Text('swipe'),
+      toastSetting: const SlidingToastSetting(
+        toastAlignment: Alignment.bottomCenter,
+        toastStartPosition: ToastPosition.bottom,
+      ),
+      onDisposed: () => disposed++,
+    );
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 600));
+    await tester.fling(find.text('swipe'), const Offset(0, 300), 1000);
+    await tester.pumpAndSettle();
+    expect(find.text('swipe'), findsNothing);
+    expect(disposed, 1);
+  });
+
+  testWidgets('hover expands the stack and pauses the timer', (tester) async {
+    final context = await pumpNavContext(tester);
+    MyToast.init(
+      context: context,
+      setting: const SlidingToastSetting(
+        expandOnHover: true,
+        pauseOnHover: true,
+        dismissible: false,
+        showReverseAnimation: false,
+        toastAlignment: Alignment.topCenter,
+        toastStartPosition: ToastPosition.top,
+      ),
+      style: const ToastStyle(progressBarColor: Colors.red),
+    );
+    MyToast.simple(context: context, title: 'first');
+    MyToast.simple(context: context, title: 'second');
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 600));
+
+    final mouse = await tester.createGesture(kind: PointerDeviceKind.mouse);
+    await mouse.addPointer(location: Offset.zero);
+    addTearDown(mouse.removePointer);
+    await mouse.moveTo(tester.getCenter(find.text('second')));
+    await tester.pump(const Duration(milliseconds: 300));
+    await tester.pump(const Duration(seconds: 5));
+    expect(find.text('second'), findsOneWidget, reason: 'paused on hover');
+
+    await mouse.moveTo(const Offset(1, 599));
+    await tester.pump();
+    await _runOut(tester);
+    expect(find.text('first'), findsNothing);
+    expect(find.text('second'), findsNothing);
+  });
+
+  testWidgets('closeAll removes every toast of the app', (tester) async {
+    final context = await pumpNavContext(tester);
+    MyToast.simple(context: context, title: 'one');
+    MyToast.simple(context: context, title: 'two');
+    await tester.pump();
+    MyToast.closeAll(context);
+    await tester.pump();
+    expect(find.text('one'), findsNothing);
+    expect(find.text('two'), findsNothing);
+  });
+
+  testWidgets('toasts still open when the app unmounts are cleaned up', (
+    tester,
+  ) async {
+    final context = await pumpNavContext(tester);
+    MyToast.simple(context: context, title: 'left open');
+    await tester.pump();
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(_lifetime);
+  });
+
+  testWidgets('without a context or overlay no toast is shown', (tester) async {
+    final controller = MyToast.show(title: const Text('nowhere'));
+    expect(controller.id, isEmpty);
+    controller.close();
+    expect(controller.toString(), contains('ToastController'));
+  });
+
+  testWidgets('a toast shown on an explicit overlay state', (tester) async {
+    final context = await pumpNavContext(tester);
+    final overlay = Overlay.of(context);
+    final controller = MyToast.show(
+      overlayState: overlay,
+      title: const Text('explicit'),
+    );
+    await tester.pump();
+    expect(find.text('explicit'), findsOneWidget);
+    controller.close();
+    await tester.pump();
+  });
+
+  test('settings and styles copy', () {
+    const setting = SlidingToastSetting();
+    final copy = setting.copyWith(
+      maxWidth: 300,
+      maxHeight: 100,
+      curve: Curves.linear,
+      animationDuration: const Duration(milliseconds: 100),
+      displayDuration: const Duration(seconds: 1),
+      showReverseAnimation: false,
+      showProgressBar: false,
+      progressBarHeight: 1,
+      disableMultiTapping: true,
+      pauseOnHover: true,
+      dismissible: false,
+      expandOnHover: true,
+      toastStartPosition: ToastPosition.left,
+      toastAlignment: Alignment.centerLeft,
+      padding: EdgeInsets.zero,
+    );
+    expect(copy.maxWidth, 300);
+    expect(copy.toastStartPosition, ToastPosition.left);
+    const style = ToastStyle();
+    final styled = style.copyWith(
+      padding: EdgeInsets.zero,
+      titleLeadingGap: 1,
+      titleTrailingGap: 1,
+      backgroundColor: Colors.red,
+      gradient: const LinearGradient(colors: [Colors.red, Colors.blue]),
+      glassBlur: 2,
+      backgroundColorOpacity: .4,
+      boxShadow: const [],
+      borderRadius: BorderRadius.zero,
+      border: const Border(),
+      progressBarColor: Colors.green,
+      expandedTitle: false,
+      widgetCrossAxisAlignment: CrossAxisAlignment.start,
+    );
+    expect(styled.backgroundColor, Colors.red);
+    for (final p in ToastPosition.values) {
+      expect(p.tween().end, Offset.zero);
+      expect(p.dismissDirection(), isNotNull);
+    }
+  });
+}

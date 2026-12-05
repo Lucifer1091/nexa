@@ -494,6 +494,7 @@ class MyRoundSliderThumbShape extends SliderComponentShape {
         painter.width,
         painter.height,
       );
+      painter.dispose();
     }
     final paint = Paint()..color = color;
     canvas
@@ -656,6 +657,7 @@ class MyRoundSliderTickMarkShape extends SliderTickMarkShape {
           context.canvas,
           Offset(x, center.dy - painter.height - 14),
         );
+        painter.dispose();
       }
       // draw ticks
       context.canvas.drawCircle(center, tickMarkRadius, paint);
@@ -1019,6 +1021,7 @@ class MyRoundRangeSliderThumbShape extends RangeSliderThumbShape {
           painter.height,
         );
       }
+      painter.dispose();
     }
 
     canvas
@@ -1166,6 +1169,7 @@ class MyRoundRangeSliderTickMarkShape extends RangeSliderTickMarkShape {
           context.canvas,
           Offset(x, center.dy - painter.height - 14),
         );
+        painter.dispose();
       }
       context.canvas.drawCircle(center, tickMarkRadius, paint);
     }
@@ -1489,6 +1493,7 @@ class MyCapsuleSliderThumbShape extends SliderComponentShape
           center.dy - painter.height - 14,
         ),
       );
+      painter.dispose();
     }
     final paint = Paint()..color = color;
     canvas
@@ -1628,6 +1633,7 @@ class MyCapsuleSliderTickMarkShape extends SliderTickMarkShape {
             paint,
           );
         }
+        painter.dispose();
       }
     }
   }
@@ -1970,6 +1976,7 @@ class MyCapsuleRangeSliderThumbShape extends RangeSliderThumbShape
           center.dy - painter.height - 16,
         ),
       );
+      painter.dispose();
     }
 
     canvas
@@ -2130,6 +2137,7 @@ class MyCapsuleRangeSliderTickMarkShape extends RangeSliderTickMarkShape {
             paint,
           );
         }
+        painter.dispose();
       }
     }
   }

@@ -16,8 +16,7 @@ class RippleWave extends StatefulWidget {
     this.childTween,
     this.animationController,
     this.waveCount = 5,
-  }) : assert(waveCount > 0, 'waveCount must be greater than zero.'),
-       assert(duration > Duration.zero, 'duration must be greater than zero.');
+  }) : assert(waveCount > 0, 'waveCount must be greater than zero.');
 
   /// Color used for the ripple waves and the radial glow behind [child].
   final Color? color;
@@ -69,6 +68,12 @@ class RippleWaveState extends State<RippleWave>
   @override
   void initState() {
     super.initState();
+    // Checked here: comparing Durations is not allowed in a const
+    // constructor's initializer, which made `const RippleWave(...)` fail.
+    assert(
+      widget.duration > Duration.zero,
+      'duration must be greater than zero.',
+    );
     _controller = _createController();
     _createScaleAnimation();
     _syncPlayback();

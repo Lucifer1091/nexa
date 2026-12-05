@@ -96,8 +96,17 @@ class _MySideBarState extends State<MySideBar> {
   final double itemHeight = 56;
   bool _loading = false;
 
+  void _onControllerChanged() {
+    final controller = widget.controller!;
+    _loading = controller.loading;
+    getDisplayChildren();
+    selectValue(controller.currentValue, needScroll: true);
+    setState(() {});
+  }
+
   @override
   void dispose() {
+    widget.controller?.removeListener(_onControllerChanged);
     _scrollerController.dispose();
     super.dispose();
   }
@@ -114,7 +123,8 @@ class _MySideBarState extends State<MySideBar> {
       }
     }
 
-    if (needScroll && item != null) {
+    // While the loader was showing the list is not laid out yet.
+    if (needScroll && item != null && globalKey.currentContext != null) {
       try {
         final height = globalKey.currentContext!.size!.height;
         final offset = _scrollerController.offset;
@@ -159,14 +169,7 @@ class _MySideBarState extends State<MySideBar> {
 
     _loading = widget.loading ?? widget.controller?.loading ?? false;
 
-    if (widget.controller != null) {
-      widget.controller!.addListener(() {
-        selectValue(widget.controller!.currentValue, needScroll: true);
-        _loading = widget.controller!.loading;
-        getDisplayChildren();
-        setState(() {});
-      });
-    }
+    widget.controller?.addListener(_onControllerChanged);
 
     displayChildren = widget.children
         .asMap()
@@ -322,6 +325,10 @@ class _MySideBarState extends State<MySideBar> {
 
   @override
   void didUpdateWidget(covariant MySideBar oldWidget) {
+    if (widget.controller != oldWidget.controller) {
+      oldWidget.controller?.removeListener(_onControllerChanged);
+      widget.controller?.addListener(_onControllerChanged);
+    }
     getDisplayChildren();
     super.didUpdateWidget(oldWidget);
   }

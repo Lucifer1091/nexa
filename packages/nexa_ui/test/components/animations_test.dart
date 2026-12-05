@@ -1,0 +1,450 @@
+import 'package:flutter/gestures.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:nexa_ui/nexa_ui.dart';
+
+import '../support/pump.dart';
+
+const _box = SizedBox(width: 40, height: 40, child: Text('box'));
+
+void main() {
+  group('one-shot animations', () {
+    testWidgets('AnimatedBlur animates between blur values', (tester) async {
+      await pumpApp(tester, const AnimatedBlur(blur: 0, child: _box));
+      await tester.pumpWidget(
+        buildTestApp(
+          const AnimatedBlur(
+            blur: 10,
+            clipToBounds: true,
+            duration: Duration(milliseconds: 200),
+            child: _box,
+          ),
+        ),
+      );
+      await tester.pump(const Duration(milliseconds: 100));
+      await tester.pump(const Duration(milliseconds: 200));
+      await tester.pumpWidget(
+        buildTestApp(const AnimatedBlur(enabled: false, child: _box)),
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('box'), findsOneWidget);
+      await disposeApp(tester);
+    });
+
+    testWidgets('AnimatedBounce bounces in and settles at endScale', (
+      tester,
+    ) async {
+      await pumpApp(
+        tester,
+        const AnimatedBounce(
+          duration: Duration(milliseconds: 300),
+          child: _box,
+        ),
+      );
+      await tester.pump(const Duration(milliseconds: 150));
+      await tester.pumpAndSettle();
+      final scale = tester.widget<Transform>(
+        find
+            .ancestor(of: find.text('box'), matching: find.byType(Transform))
+            .first,
+      );
+      expect(scale.transform.getMaxScaleOnAxis(), closeTo(1.0, 0.01));
+      await disposeApp(tester);
+    });
+
+    testWidgets('AnimatedFadeScale fades in after its delay', (tester) async {
+      double opacity() => tester
+          .widget<FadeTransition>(
+            find
+                .ancestor(
+                  of: find.text('box'),
+                  matching: find.byType(FadeTransition),
+                )
+                .first,
+          )
+          .opacity
+          .value;
+
+      await pumpApp(
+        tester,
+        const AnimatedFadeScale(
+          delay: Duration(milliseconds: 100),
+          reverseCurve: Curves.easeIn,
+          child: _box,
+        ),
+      );
+      expect(opacity(), 0);
+      await tester.pump(const Duration(milliseconds: 100));
+      await tester.pumpAndSettle();
+      expect(opacity(), 1);
+
+      // A driven value overrides the automatic animation.
+      await tester.pumpWidget(
+        buildTestApp(
+          const AnimatedFadeScale(
+            value: 0.5,
+            curve: Curves.linear,
+            child: _box,
+          ),
+        ),
+      );
+      await tester.pump();
+      expect(opacity(), closeTo(0.5, 0.001));
+      await disposeApp(tester);
+    });
+
+    testWidgets('AnimatedFadeSlide reports completion on key change', (
+      tester,
+    ) async {
+      var done = 0;
+      Widget build(Object key) => AnimatedFadeSlide(
+        transitionKey: key,
+        onTransitionComplete: () => done++,
+        child: Text('slide $key'),
+      );
+      await pumpApp(tester, build(1));
+      await tester.pumpAndSettle();
+      // The initial entrance is not a transition.
+      expect(done, 0);
+      await tester.pumpWidget(buildTestApp(build(2)));
+      await tester.pumpAndSettle();
+      expect(done, 1);
+      expect(find.text('slide 2'), findsOneWidget);
+
+      await tester.pumpWidget(
+        buildTestApp(
+          Column(
+            children: [
+              AnimatedFadeSlide.fast(child: const Text('fast')),
+              AnimatedFadeSlide.slow(child: const Text('slow')),
+              const AnimatedFadeSlide(
+                animateOnInitialBuild: false,
+                child: Text('static'),
+              ),
+            ],
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('static'), findsOneWidget);
+      await disposeApp(tester);
+    });
+
+    testWidgets('AnimatedOnTap scales down and calls onTap', (tester) async {
+      var taps = 0;
+      await pumpApp(
+        tester,
+        Center(
+          child: AnimatedOnTap(onTap: () => taps++, child: _box),
+        ),
+      );
+      final gesture = await tester.startGesture(
+        tester.getCenter(find.text('box')),
+      );
+      await tester.pump(const Duration(milliseconds: 100));
+      await gesture.up();
+      await tester.pumpAndSettle();
+      expect(taps, 1);
+      await disposeApp(tester);
+    });
+
+    testWidgets('disabled AnimatedOnTap ignores taps', (tester) async {
+      var taps = 0;
+      await pumpApp(
+        tester,
+        Center(
+          child: AnimatedOnTap(
+            enabled: false,
+            onTap: () => taps++,
+            child: _box,
+          ),
+        ),
+      );
+      await tester.tap(find.text('box'), warnIfMissed: false);
+      await tester.pumpAndSettle();
+      expect(taps, 0);
+      await disposeApp(tester);
+    });
+
+    testWidgets('AnimatedValueBuilder interpolates to the new value', (
+      tester,
+    ) async {
+      final values = <double>[];
+      var ended = 0;
+      Widget build(double v) => Column(
+        children: [
+          AnimatedValueBuilder<double>(
+            value: v,
+            initialValue: 0,
+            duration: const Duration(milliseconds: 200),
+            onEnd: (_) => ended++,
+            builder: (context, value, child) {
+              values.add(value);
+              return Text('v=${value.toStringAsFixed(1)}');
+            },
+          ),
+          AnimatedValueBuilder<double>.raw(
+            value: v,
+            duration: const Duration(milliseconds: 200),
+            builder: (context, a, b, t, child) => Text('raw $a $b'),
+          ),
+          AnimatedValueBuilder<double>.animation(
+            value: v,
+            duration: const Duration(milliseconds: 200),
+            builder: (context, animation) => Text('anim ${animation.value}'),
+          ),
+        ],
+      );
+      await pumpApp(tester, build(10));
+      await tester.pumpAndSettle();
+      expect(find.text('v=10.0'), findsOneWidget);
+      await tester.pumpWidget(buildTestApp(build(20)));
+      await tester.pump(const Duration(milliseconds: 100));
+      expect(values.last, inExclusiveRange(10, 20));
+      await tester.pumpAndSettle();
+      expect(find.text('v=20.0'), findsOneWidget);
+      expect(ended, greaterThan(0));
+      await disposeApp(tester);
+    });
+
+    testWidgets('AnimatedShake shakes when enabled and settles when not', (
+      tester,
+    ) async {
+      Widget build(bool enabled) => AnimatedShake(
+        enabled: enabled,
+        delay: const Duration(milliseconds: 50),
+        child: _box,
+      );
+      await pumpApp(tester, build(true));
+      await tester.pump(const Duration(milliseconds: 100));
+      await tester.pump(const Duration(milliseconds: 200));
+      await tester.pumpWidget(buildTestApp(build(false)));
+      await tester.pumpAndSettle();
+      expect(find.text('box'), findsOneWidget);
+      await disposeApp(tester);
+    });
+  });
+
+  group('AnimatedHover', () {
+    testWidgets('reports hover state and taps', (tester) async {
+      var taps = 0;
+      final states = <bool>[];
+      await pumpApp(
+        tester,
+        Center(
+          child: SizedBox(
+            width: 200,
+            height: 200,
+            child: AnimatedHover(
+              depth: 8,
+              shadow: const BoxShadow(blurRadius: 4),
+              onTap: () => taps++,
+              builder: (context, hovered) {
+                states.add(hovered);
+                return const ColoredBox(
+                  color: Color(0xFF00FF00),
+                  child: SizedBox.expand(),
+                );
+              },
+            ),
+          ),
+        ),
+      );
+      final center = tester.getCenter(find.byType(AnimatedHover));
+      final mouse = await tester.createGesture(kind: PointerDeviceKind.mouse);
+      addTearDown(mouse.removePointer);
+      await mouse.addPointer(location: Offset.zero);
+      await mouse.moveTo(center);
+      await tester.pump(const Duration(milliseconds: 50));
+      await mouse.moveTo(center + const Offset(40, 30));
+      await tester.pumpAndSettle();
+      expect(states, contains(true));
+      await mouse.moveTo(Offset.zero);
+      await tester.pumpAndSettle();
+      expect(states.last, isFalse);
+
+      await tester.tap(find.byType(AnimatedHover));
+      await tester.pumpAndSettle();
+      expect(taps, 1);
+      await disposeApp(tester);
+    });
+  });
+
+  group('repeating animations', () {
+    testWidgets('RippleWave repeats and stops when removed', (tester) async {
+      await pumpApp(
+        tester,
+        const Center(
+          child: RippleWave(
+            color: Color(0xFF2196F3),
+            duration: Duration(milliseconds: 300),
+            waveCount: 3,
+            child: _box,
+          ),
+        ),
+      );
+      await tester.pump(const Duration(milliseconds: 150));
+      await tester.pump(const Duration(milliseconds: 400));
+      expect(find.byType(CustomPaint), findsWidgets);
+      await disposeApp(tester);
+    });
+
+    testWidgets('RippleWave with an external controller', (tester) async {
+      final controller = AnimationController(
+        vsync: const TestVSync(),
+        duration: const Duration(milliseconds: 300),
+      );
+      addTearDown(controller.dispose);
+      await pumpApp(
+        tester,
+        Center(
+          child: RippleWave(
+            animationController: controller,
+            childTween: Tween(begin: 0.5, end: 1),
+            child: _box,
+          ),
+        ),
+      );
+      controller.value = 0.5;
+      await tester.pump();
+      await tester.pumpWidget(
+        buildTestApp(
+          const Center(child: RippleWave(repeat: false, child: _box)),
+        ),
+      );
+      await tester.pumpAndSettle();
+      await disposeApp(tester);
+    });
+
+    for (final mode in MyRepeatMode.values) {
+      testWidgets('RepeatedAnimationBuilder $mode cycles values', (
+        tester,
+      ) async {
+        final seen = <double>{};
+        await pumpApp(
+          tester,
+          RepeatedAnimationBuilder<double>(
+            start: 0,
+            end: 100,
+            mode: mode,
+            duration: const Duration(milliseconds: 100),
+            reverseDuration: const Duration(milliseconds: 100),
+            reverseCurve: Curves.easeIn,
+            builder: (context, value, child) {
+              seen.add(value);
+              return Text('r=$value');
+            },
+          ),
+        );
+        for (var i = 0; i < 8; i++) {
+          await tester.pump(const Duration(milliseconds: 30));
+        }
+        expect(seen.length, greaterThan(3));
+        // Pausing stops value changes.
+        await tester.pumpWidget(
+          buildTestApp(
+            RepeatedAnimationBuilder<double>.animation(
+              start: 0,
+              end: 100,
+              mode: mode,
+              play: false,
+              duration: const Duration(milliseconds: 100),
+              animationBuilder: (context, animation) =>
+                  Text('a=${animation.value}'),
+            ),
+          ),
+        );
+        await tester.pump(const Duration(milliseconds: 50));
+        await disposeApp(tester);
+      });
+    }
+  });
+
+  group('animated text', () {
+    testWidgets('typewriter types text, then finishes', (tester) async {
+      var finished = 0;
+      final nexts = <int>[];
+      await pumpApp(
+        tester,
+        AnimatedTextKit(
+          isRepeatingAnimation: false,
+          pause: const Duration(milliseconds: 100),
+          onFinished: () => finished++,
+          onNext: (i, last) => nexts.add(i),
+          texts: [
+            AnimatedTypewriter(
+              'hello',
+              speed: const Duration(milliseconds: 10),
+            ),
+            AnimatedTextReveal(
+              'world',
+              duration: const Duration(milliseconds: 100),
+            ),
+          ],
+        ),
+      );
+      await tester.pump(const Duration(milliseconds: 30));
+      expect(find.textContaining('hel', findRichText: true), findsWidgets);
+      for (var i = 0; i < 40; i++) {
+        await tester.pump(const Duration(milliseconds: 20));
+      }
+      expect(finished, 1);
+      expect(nexts, isNotEmpty);
+      expect(find.text('world', findRichText: true), findsOneWidget);
+      await disposeApp(tester);
+    });
+
+    testWidgets('tap displays full text and skips pause', (tester) async {
+      var taps = 0;
+      await pumpApp(
+        tester,
+        AnimatedTextKit(
+          repeatForever: true,
+          displayFullTextOnTap: true,
+          stopPauseOnTap: true,
+          onTap: () => taps++,
+          texts: [
+            AnimatedTypewriter(
+              'abcdefgh',
+              speed: const Duration(milliseconds: 50),
+            ),
+          ],
+        ),
+      );
+      await tester.pump(const Duration(milliseconds: 60));
+      await tester.tap(find.byType(AnimatedTextKit));
+      await tester.pump();
+      expect(taps, 1);
+      expect(find.textContaining('abcdefgh', findRichText: true), findsWidgets);
+      await tester.tap(find.byType(AnimatedTextKit));
+      await tester.pump(const Duration(milliseconds: 100));
+      await disposeApp(tester);
+    });
+  });
+
+  group('MyPageRoute', () {
+    for (final animation in [...PageRouteAnimation.values, null]) {
+      testWidgets('builds a $animation route that pushes and pops', (
+        tester,
+      ) async {
+        final navKey = GlobalKey<NavigatorState>();
+        await tester.pumpWidget(
+          MaterialApp(navigatorKey: navKey, home: const Text('home')),
+        );
+        final pushed = navKey.currentState!.push(
+          MyPageRoute.build<void>(
+            const Text('next'),
+            animation,
+            const Duration(milliseconds: 100),
+          ),
+        );
+        await tester.pumpAndSettle();
+        expect(find.text('next'), findsOneWidget);
+        navKey.currentState!.pop();
+        await tester.pumpAndSettle();
+        await pushed;
+        expect(find.text('next'), findsNothing);
+      });
+    }
+  });
+}

@@ -1,4 +1,3 @@
-import 'dart:collection';
 import 'dart:convert';
 
 import '../utilities/logger.dart';
@@ -260,14 +259,16 @@ extension MapScrewdriver<K, V> on Map<K, V> {
   /// For unmodifiable maps, it returns a new filtered map.
   Map<K, V> removeKeys(Iterable<K> keys) {
     final keySet = keys.toSet();
-    if (this is UnmodifiableMapBase) {
+    try {
+      removeWhere((key, _) => keySet.contains(key));
+      return this;
+    } on UnsupportedError {
+      // Unmodifiable maps (const, Map.unmodifiable, UnmodifiableMapView).
       return {
         for (final MapEntry(:key, :value) in entries)
           if (!keySet.contains(key)) key: value,
       };
     }
-    removeWhere((key, _) => keySet.contains(key));
-    return this;
   }
 }
 

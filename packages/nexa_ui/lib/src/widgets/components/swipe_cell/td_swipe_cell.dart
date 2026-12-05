@@ -175,14 +175,14 @@ class _TDSwipeCellState extends State<TDSwipeCell>
   void didUpdateWidget(covariant TDSwipeCell oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.controller != widget.controller) {
-      controller.actionPaneType.removeListener(_handleActionPanelTypeChanged);
-      TDSwipeCell._pushController(controller, widget.groupTag, del: true);
-      controller.dispose();
+      // Keep the internal SlidableController (the Slidable still listens to
+      // it); only re-point the public controller at it.
       exposedController._delegate = null;
       exposedController = widget.controller ?? MySwipeCellController();
-      controller = SlidableController(this)
-        ..actionPaneType.addListener(_handleActionPanelTypeChanged);
       exposedController._delegate = controller;
+    }
+    if (oldWidget.groupTag != widget.groupTag) {
+      TDSwipeCell._pushController(controller, oldWidget.groupTag, del: true);
       TDSwipeCell._pushController(controller, widget.groupTag);
     }
   }
@@ -191,6 +191,14 @@ class _TDSwipeCellState extends State<TDSwipeCell>
   void dispose() {
     controller.actionPaneType.removeListener(_handleActionPanelTypeChanged);
     controller.dispose();
+    // flutter_slidable 5.2's SlidableController.dispose() leaves these
+    // notifiers undisposed. The Slidable child is already disposed here, so
+    // nothing listens to them any more.
+    controller.endGesture.dispose();
+    controller.dismissGesture.dispose();
+    controller.resizeRequest.dispose();
+    controller.actionPaneType.dispose();
+    confirmListenable.dispose();
     exposedController._delegate = null;
     TDSwipeCell._pushController(controller, widget.groupTag, del: true);
     super.dispose();

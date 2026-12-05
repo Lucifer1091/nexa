@@ -142,6 +142,8 @@ class _DialPainter extends CustomPainter {
         -2.5 + center.dy - centerValue.height / 2,
       ),
     );
+    final centerValueHeight = centerValue.height;
+    centerValue.dispose();
 
     final baseUnitPainter = TextPainter(
       textAlign: TextAlign.center,
@@ -158,9 +160,10 @@ class _DialPainter extends CustomPainter {
       canvas,
       Offset(
         center.dx - baseUnitPainter.width / 2,
-        2.5 + center.dy + (centerValue.height / 2) - baseUnitPainter.height / 2,
+        2.5 + center.dy + (centerValueHeight / 2) - baseUnitPainter.height / 2,
       ),
     );
+    baseUnitPainter.dispose();
 
     // Elapsed arc
     final arc = Paint()
@@ -233,6 +236,14 @@ class _DialState extends State<_Dial> with SingleTickerProviderStateMixin {
   late final AnimationController _thetaController;
   late final Tween<double> _thetaTween;
   late Animation<double> _theta;
+  late final CurvedAnimation _thetaCurve;
+
+  // Tick labels, rebuilt only when their inputs change and disposed with
+  // the state.
+  List<TextPainter>? _labels;
+  MyTypography? _labelsTypography;
+  BaseUnit? _labelsBaseUnit;
+  int? _labelsSnapTo;
 
   // Cumulative angle (math coordinates). Can exceed a single turn.
   double _turningAngle = 0;
@@ -258,9 +269,12 @@ class _DialState extends State<_Dial> with SingleTickerProviderStateMixin {
       begin: _getThetaForDuration(widget.duration, widget.baseUnit),
       end: 0,
     );
-    _theta = _thetaTween.animate(
-      CurvedAnimation(parent: _thetaController, curve: Curves.fastOutSlowIn),
-    )..addListener(() => setState(() {}));
+    _thetaCurve = CurvedAnimation(
+      parent: _thetaController,
+      curve: Curves.fastOutSlowIn,
+    );
+    _theta = _thetaTween.animate(_thetaCurve)
+      ..addListener(() => setState(() {}));
 
     _thetaController.addStatusListener((status) {
       if (status == AnimationStatus.completed) {
@@ -284,8 +298,31 @@ class _DialState extends State<_Dial> with SingleTickerProviderStateMixin {
 
   @override
   void dispose() {
+    _disposeLabels();
+    _thetaCurve.dispose();
     _thetaController.dispose();
     super.dispose();
+  }
+
+  void _disposeLabels() {
+    for (final label in _labels ?? const <TextPainter>[]) {
+      label.dispose();
+    }
+    _labels = null;
+  }
+
+  List<TextPainter> _labelsFor(MyTypography typography) {
+    if (_labels == null ||
+        _labelsTypography != typography ||
+        _labelsBaseUnit != widget.baseUnit ||
+        _labelsSnapTo != widget.snapTo) {
+      _disposeLabels();
+      _labels = _buildBaseUnitLabels(typography);
+      _labelsTypography = typography;
+      _labelsBaseUnit = widget.baseUnit;
+      _labelsSnapTo = widget.snapTo;
+    }
+    return _labels!;
   }
 
   @override
@@ -598,7 +635,7 @@ class _DialState extends State<_Dial> with SingleTickerProviderStateMixin {
           baseUnit: widget.baseUnit,
           context: context,
           selectedValue: null,
-          labels: _buildBaseUnitLabels(context.textTheme),
+          labels: _labelsFor(context.textTheme),
           backgroundColor: context.colorScheme.border,
           innerCircleColor: context.colorScheme.background,
           accentColor: context.colorScheme.primary,

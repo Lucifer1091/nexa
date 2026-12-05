@@ -106,7 +106,11 @@ class MyBackTop extends StatelessWidget {
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(LucideIcons.arrowUpToLine, size: 22, color: color),
+            Icon(
+              LucideIcons.arrowUpToLine,
+              size: 22,
+              color: _getForeground(context),
+            ),
             const SizedBox(width: 2),
             Visibility(
               visible: showText,

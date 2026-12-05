@@ -74,7 +74,13 @@ final class Debouncer {
   }
 
   Future<R> _runAction<R>(FutureOrCallback<R> action, Completer<R> completer) {
-    final FutureOr<R> result = action();
+    final FutureOr<R> result;
+    try {
+      result = action();
+    } catch (e, s) {
+      completer.completeError(e, s);
+      return completer.future;
+    }
 
     if (result is Future<R>) {
       // action is async and returns a future. Wait for the future to complete
@@ -82,7 +88,7 @@ final class Debouncer {
       unawaited(
         result
             .then((result) => completer.complete(result))
-            .catchError((Object e) => completer.completeError(e)),
+            .catchError(completer.completeError),
       );
       return completer.future;
     }

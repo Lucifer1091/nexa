@@ -65,11 +65,12 @@ class _MyKeyboardToolbarState extends State<MyKeyboardToolbar>
   @override
   void didChangeMetrics() {
     super.didChangeMetrics();
-    if (!keyboardSupported) return;
-    final bottomInset =
-        PlatformDispatcher.instance.implicitView?.viewInsets.bottom ?? 0.0;
-    final devicePixelRatio =
-        PlatformDispatcher.instance.implicitView?.devicePixelRatio ?? 1.0;
+    if (!mounted || !keyboardSupported) return;
+    // Read the view this widget is drawn in, not the platform's implicit
+    // view, so the toolbar follows the right window (and test views).
+    final view = View.maybeOf(context);
+    final bottomInset = view?.viewInsets.bottom ?? 0.0;
+    final devicePixelRatio = view?.devicePixelRatio ?? 1.0;
 
     // Convert from physical pixels to logical pixels
     final logicalBottomInset = bottomInset / devicePixelRatio;

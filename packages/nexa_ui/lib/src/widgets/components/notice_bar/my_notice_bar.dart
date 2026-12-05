@@ -352,8 +352,9 @@ class _MyNoticeBarState extends State<MyNoticeBar> {
       textDirection: TextDirection.ltr,
       maxLines: maxLines,
     )..layout(maxWidth: maxWidth);
-
-    return textPainter.size;
+    final size = textPainter.size;
+    textPainter.dispose();
+    return size;
   }
 
   double _getViewportWidth() {

@@ -654,6 +654,7 @@ class _MyHorizontalTabBarState extends State<_MyHorizontalTabBar> {
     }
     _controller = null;
     // We don't own the _controller Animation, so it's not disposed here.
+    _scrollController?.dispose();
     super.dispose();
   }
 

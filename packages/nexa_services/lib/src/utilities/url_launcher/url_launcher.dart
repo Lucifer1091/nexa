@@ -443,7 +443,7 @@ bool _isValidWebUri(Uri? uri) {
 }
 
 String? _normalizeEmail(String? email) {
-  final String? trimmedEmail = email.getOrNull();
+  final String? trimmedEmail = email?.trim().getOrNull();
   if (trimmedEmail == null) return null;
 
   return trimmedEmail.isEmail ? trimmedEmail : null;

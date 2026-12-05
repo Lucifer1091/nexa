@@ -43,12 +43,9 @@ class MyStreamBuilder<T> extends StatelessWidget {
       builder: (context, snapshot) {
         return snapshot.when(
           loading: () => onLoading ?? inProgress,
-          data: (data, isComplete) {
-            if (isComplete) {
-              return onSuccess(data);
-            }
-            return inProgress;
-          },
+          // A stream delivers data while active, so every value is shown,
+          // not only the last one after the stream closes.
+          data: (data, isComplete) => onSuccess(data),
           error: (error, stackTrace) {
             if (onError != null) {
               return onError!(error);

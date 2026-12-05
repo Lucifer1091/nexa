@@ -1,8 +1,6 @@
 import 'dart:convert';
 
-import 'package:nexa_core/nexa_core.dart';
-
-// Decode a string JWT token into a `Map<String, dynamic>`
+/// Decodes JWT payloads and reads their expiry claims.
 class JwtDecoder {
   JwtDecoder._();
 
@@ -33,7 +31,7 @@ class JwtDecoder {
     }
   }
 
-  /// Returns true if the token is valid, false if it is expired.
+  /// Returns `true` if the token is expired, `false` if it is still valid.
   static bool isExpired(String token) {
     final expirationDate = getExpirationDate(token);
     // If the current date is after the expiration date, the token is already expired
@@ -45,7 +43,7 @@ class JwtDecoder {
     final decodedToken = decode(token)!;
 
     final expirationDate = DateTime.fromMillisecondsSinceEpoch(0)
-        .add(Duration(seconds: decodedToken['exp'].toString().toInt()));
+        .add(Duration(seconds: _claimSeconds(decodedToken['exp'])));
     return expirationDate;
   }
 
@@ -54,7 +52,7 @@ class JwtDecoder {
     final decodedToken = decode(token)!;
 
     final issuedAtDate = DateTime.fromMillisecondsSinceEpoch(0)
-        .add(Duration(seconds: decodedToken['iat'].toString().toInt()));
+        .add(Duration(seconds: _claimSeconds(decodedToken['iat'])));
     return DateTime.now().difference(issuedAtDate);
   }
 
@@ -63,5 +61,15 @@ class JwtDecoder {
     final expirationDate = getExpirationDate(token);
 
     return expirationDate.difference(DateTime.now());
+  }
+
+  /// Reads a NumericDate claim, which may be fractional or a numeric string.
+  /// A missing or non-numeric claim counts as the epoch.
+  static int _claimSeconds(Object? value) {
+    return switch (value) {
+      final num seconds => seconds.toInt(),
+      final String text => num.tryParse(text.trim())?.toInt() ?? 0,
+      _ => 0,
+    };
   }
 }

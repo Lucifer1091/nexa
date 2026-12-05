@@ -170,12 +170,22 @@ abstract class _CustomLayoutStateBase<T extends _SubSwiper> extends State<T>
     switch (widget.controller.event) {
       case IndexController.PREVIOUS:
         final int prevIndex = _prevIndex();
-        if (prevIndex == _currentIndex) return;
-        unawaited(_move(1, nextIndex: prevIndex));
+        if (prevIndex == _currentIndex) return widget.controller.complete();
+        unawaited(
+          _move(
+            1,
+            nextIndex: prevIndex,
+          ).whenComplete(widget.controller.complete),
+        );
       case IndexController.NEXT:
         final int nextIndex = _nextIndex();
-        if (nextIndex == _currentIndex) return;
-        unawaited(_move(0, nextIndex: nextIndex));
+        if (nextIndex == _currentIndex) return widget.controller.complete();
+        unawaited(
+          _move(
+            0,
+            nextIndex: nextIndex,
+          ).whenComplete(widget.controller.complete),
+        );
       case IndexController.MOVE:
         throw Exception(
           'Custom layout does not support SwiperControllerEvent.MOVE_INDEX yet!',
@@ -218,13 +228,12 @@ abstract class _CustomLayoutStateBase<T extends _SubSwiper> extends State<T>
 
   void _onPanUpdate(DragUpdateDetails details) {
     if (_lockScroll) return;
+    final double position = widget.scrollDirection == Axis.horizontal
+        ? details.globalPosition.dx
+        : details.globalPosition.dy;
     double value =
-        _currentValue ??
-        0 +
-            ((widget.scrollDirection == Axis.horizontal
-                    ? details.globalPosition.dx
-                    : details.globalPosition.dy) -
-                (_currentPos ?? 0) / _swiperWidth / 2);
+        (_currentValue ?? 0.5) +
+        (position - (_currentPos ?? position)) / _swiperWidth / 2;
     // no loop ?
     if (!widget.loop) {
       if (_currentIndex >= widget.itemCount - 1) {

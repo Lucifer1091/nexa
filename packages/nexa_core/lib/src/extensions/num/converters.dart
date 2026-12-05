@@ -67,11 +67,13 @@ extension NumConverters on num? {
   /// print(0.75.asFraction()); // 3/4
   /// ```
   String asFraction() {
-    final intPart = getOr().truncate();
-    final fraction = getOr() - intPart;
+    final value = getOr();
+    final intPart = value.truncate();
+    final fraction = (value - intPart).abs();
     if (fraction == 0) return intPart.toString();
+    final sign = value < 0 && intPart == 0 ? '-' : '';
     final gcd = NumbersHelper.gcd((fraction * 1000000).round(), 1000000);
-    return '${intPart != 0 ? '$intPart ' : ''}${(fraction * 1000000 / gcd).round()}/${1000000 ~/ gcd}';
+    return '$sign${intPart != 0 ? '$intPart ' : ''}${(fraction * 1000000 / gcd).round()}/${1000000 ~/ gcd}';
   }
 
   /// Converts this integer to a binary string.
@@ -179,9 +181,10 @@ extension NumConverters on num? {
   String get ordinal {
     if (isNull) return '0';
 
-    if ([11, 12, 13].contains(this! % 100)) return '${this}th';
+    final magnitude = this!.abs();
+    if ([11, 12, 13].contains(magnitude % 100)) return '${this}th';
 
-    switch (this! % 10) {
+    switch (magnitude % 10) {
       case 1:
         return '${this}st';
       case 2:
@@ -282,7 +285,8 @@ extension NumConverters on num? {
   /// Returns this integer as a 2-character string with leading zero if needed.
   String twoDigits() {
     final value = toInt();
-    return value.abs() < 10 ? '0$value' : value.toString();
+    if (value < 0) return '-${(-value).twoDigits()}';
+    return value < 10 ? '0$value' : value.toString();
   }
 
   /// Returns the last [n] digits from this integer value.
@@ -432,27 +436,27 @@ extension NumTimeConverters on num? {
   String timeAgo({bool addAgo = true}) {
     if (isNull) return '';
 
-    final String ago = addAgo ? 'ago' : '';
+    final String ago = addAgo ? ' ago' : '';
 
     final diff = Duration(seconds: toInt());
     final sec = diff.inSeconds;
 
     if (diff.inDays > 365) {
-      return "${(diff.inDays / 365).floor()} ${(diff.inDays / 365).floor() == 1 ? "year" : "years"}${' $ago'}";
+      return "${(diff.inDays / 365).floor()} ${(diff.inDays / 365).floor() == 1 ? "year" : "years"}$ago";
     }
     if (diff.inDays > 30) {
-      return "${(diff.inDays / 30).floor()} ${(diff.inDays / 30).floor() == 1 ? "month" : "months"}${' $ago'}";
+      return "${(diff.inDays / 30).floor()} ${(diff.inDays / 30).floor() == 1 ? "month" : "months"}$ago";
     }
     if (diff.inDays > 7) {
-      return "${(diff.inDays / 7).floor()} ${(diff.inDays / 7).floor() == 1 ? "week" : "weeks"}${' $ago'}";
+      return "${(diff.inDays / 7).floor()} ${(diff.inDays / 7).floor() == 1 ? "week" : "weeks"}$ago";
     } else if (diff.inDays > 0) {
-      return "${diff.inDays} ${diff.inDays == 1 ? "day" : "days"}${' $ago'}";
+      return "${diff.inDays} ${diff.inDays == 1 ? "day" : "days"}$ago";
     } else if (diff.inHours > 0) {
-      return "${diff.inHours} ${diff.inHours == 1 ? "hour" : "hours"}${' $ago'}";
+      return "${diff.inHours} ${diff.inHours == 1 ? "hour" : "hours"}$ago";
     } else if (diff.inMinutes > 0) {
-      return "${diff.inMinutes} ${diff.inMinutes == 1 ? "minute" : "minutes"}${' $ago'}";
+      return "${diff.inMinutes} ${diff.inMinutes == 1 ? "minute" : "minutes"}$ago";
     } else {
-      return "$sec ${sec == 1 ? "second" : "seconds"}${' $ago'}";
+      return "$sec ${sec == 1 ? "second" : "seconds"}$ago";
     }
   }
 
@@ -686,64 +690,47 @@ extension HumanReadableWords on num? {
 
     while (integerPart > 0) {
       if (integerPart % 1000 != 0) {
-        words =
-            _convertLessThanThousand(
-              integerPart % 1000,
-              thousandCounter > 0,
-              useAnd,
-            ) +
-            (thousandCounter > 0 ? ' ${_thousands[thousandCounter]} ' : '') +
-            words;
+        words = [
+          _convertLessThanThousand(integerPart % 1000, useAnd),
+          if (thousandCounter > 0) _thousands[thousandCounter],
+          if (words.isNotEmpty) words,
+        ].join(' ');
       }
       integerPart ~/= 1000;
       thousandCounter++;
     }
 
     String fractionalWords = '';
-    if (this is double) {
+    if (this!.truncate() != this) {
       final String fractionalPart = toString().split('.').last;
-      if (int.parse(fractionalPart) > 0) {
-        fractionalWords =
-            ' point ${fractionalPart.split('').map((digit) => _units[int.parse(digit)]).join(' ')}';
-      }
+      fractionalWords =
+          ' point ${fractionalPart.split('').map((digit) => _units[int.parse(digit)]).join(' ')}';
     }
 
-    return (words.trim() + fractionalWords).trim();
+    return ((words.isEmpty ? _units[0] : words) + fractionalWords).trim();
   }
 
-  String _convertLessThanThousand(
-    int number,
-    bool isThousandGroup,
-    bool useAnd,
-  ) {
-    String words = '';
+  String _convertLessThanThousand(int number, bool useAnd) {
+    final parts = <String>[];
 
     if (number >= 100) {
-      words += '${_units[number ~/ 100]} hundred';
+      parts.add('${_units[number ~/ 100]} hundred');
       number %= 100;
-      if (useAnd && number > 0) {
-        words += ' and ';
-      } else {
-        words += ' ';
-      }
+      if (useAnd && number > 0) parts.add('and');
     }
 
     if (number >= 20) {
-      words += _tens[number ~/ 10];
-      if (number % 10 > 0) {
-        words += '-${_units[number % 10]}';
-      }
+      parts.add(
+        _tens[number ~/ 10] +
+            (number % 10 > 0 ? '-${_units[number % 10]}' : ''),
+      );
     } else if (number >= 10) {
-      words += _teens[number - 10];
+      parts.add(_teens[number - 10]);
     } else if (number > 0) {
-      words += _units[number];
-    } else if (useAnd && isThousandGroup && words.isNotEmpty) {
-      words += ' and';
-    } else {
-      words += ' ';
+      parts.add(_units[number]);
     }
 
-    return words;
+    return parts.join(' ');
   }
 }
 

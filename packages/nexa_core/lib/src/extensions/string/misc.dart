@@ -100,7 +100,8 @@ extension MiscExtensions on String? {
   ///
   /// Example:
   /// ```dart
-  /// 'esentis'.charOccurrences; // [{'e': 2}, {'i': 1}, {'n': 1}, {'s': 2}]
+  /// 'esentis'.charOccurrences;
+  /// // [{'e': 2}, {'i': 1}, {'n': 1}, {'s': 2}, {'t': 1}]
   /// ```
   List<Map<String, int>> get charOccurrences {
     if (isBlank) return [];
@@ -113,16 +114,13 @@ extension MiscExtensions on String? {
     for (var i = 0; i < letters.length; i++) {
       if (letters[i] == checkingLetter) {
         count++;
-        if (i == letters.length - 1) {
-          occurrences.add({checkingLetter: count});
-          checkingLetter = letters[i];
-        }
       } else {
         occurrences.add({checkingLetter: count});
         checkingLetter = letters[i];
         count = 1;
       }
     }
+    occurrences.add({checkingLetter: count});
     return occurrences;
   }
 
@@ -147,15 +145,13 @@ extension MiscExtensions on String? {
     for (var i = 0, len = letters.length; i < len; i++) {
       if (letters[i] == checkingLetter) {
         count++;
-        if (i == len - 1) {
-          occurrences[checkingLetter] = count;
-        }
       } else {
         occurrences[checkingLetter] = count;
         checkingLetter = letters[i];
         count = 1;
       }
     }
+    occurrences[checkingLetter] = count;
 
     var mostFrequent = '';
     var occursCount = -1;
@@ -177,7 +173,7 @@ extension MiscExtensions on String? {
   /// Example:
   /// ```dart
   /// 'Hello World'.commonCharacters('World Hello!');
-  /// // {' ', 'H', 'W', 'd', 'e', 'l', 'o', 'r'}
+  /// // {'H', 'W', 'd', 'e', 'l', 'o', 'r'}
   /// ```
   Set<String> commonCharacters(
     String otherString, {
@@ -218,7 +214,7 @@ extension MiscExtensions on String? {
   ///
   /// Example:
   /// ```dart
-  /// 'Hello'.uncommonCharacters('World'); // {'H', 'W', 'r', 'd'}
+  /// 'Hello'.uncommonCharacters('World'); // {'H', 'e', 'W', 'r', 'd'}
   /// ```
   Set<String> uncommonCharacters(
     String otherString, {

@@ -1132,8 +1132,8 @@ Owned public members:
 - `List<T> dropWhile (Predicate<T> predicate)`
 - `int get firstIndex`
 - `int get lastIndex`
-- `void replaceWhere (bool Function(T element) predicate, {T? newElement, T Function(T)? replaceWith})`
 - `void swap (int indexA, int indexB)`
+- `void updateFirstWhere (bool Function(T element) predicate, {T? newElement, T Function(T)? replaceWith})`
 
 ### `ListExtensions1`
 

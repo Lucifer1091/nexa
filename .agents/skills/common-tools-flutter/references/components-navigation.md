@@ -770,10 +770,10 @@ Owned public members:
 - Kind: class
 - Import: `package:nexa_ui/components/data_display.dart`
 - Source: `packages/nexa_ui/lib/src/widgets/components/steps/my_steps.dart`
-- Signature: `class MySteps extends StatelessWidget`
+- Signature: `class MySteps extends StatefulWidget`
 
 Owned public members:
-- `Widget build (BuildContext context)`
+- `State<MySteps> createState ()`
 - `const MySteps ({required this.steps, this.controller, super.key, this.direction = Axis.horizontal, this.size = MyStepSize.extraSmall, this.type = MyStepType.indexed, this.readOnly = false, this.clickable = false})`
 - `final Axis direction;`
 - `final List<MyStepItem> steps;`

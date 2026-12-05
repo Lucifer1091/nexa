@@ -167,10 +167,10 @@ Owned public members:
 - Kind: class
 - Import: `package:nexa_ui/components/actions.dart`
 - Source: `packages/nexa_ui/lib/src/widgets/components/action_sheet/my_action_sheet_item_widget.dart`
-- Signature: `class MyActionSheetItemWidget extends StatelessWidget`
+- Signature: `class MyActionSheetItemWidget extends StatefulWidget`
 
 Owned public members:
-- `Widget build (BuildContext context)`
+- `State<MyActionSheetItemWidget> createState ()`
 - `const MyActionSheetItemWidget ({required this.index, super.key, this.item, this.onSelected})`
 - `final ActionSheetItem? item;`
 - `final MyActionSheetItemCallback? onSelected;`

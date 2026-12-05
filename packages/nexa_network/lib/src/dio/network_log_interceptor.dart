@@ -29,7 +29,7 @@ class NetworkLogInterceptor extends Interceptor {
       '${err.type}: ${err.message}',
     );
 
-    if (config.level == LogLevel.headers) {
+    if (config.level == LogLevel.headers || config.level == LogLevel.body) {
       _logHeaders(err.requestOptions.headers, prefix: '[dio] Request headers');
     }
 

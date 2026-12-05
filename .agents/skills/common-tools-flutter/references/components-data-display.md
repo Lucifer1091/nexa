@@ -1910,6 +1910,7 @@ Owned public members:
 
 Owned public members:
 - `Widget build (BuildContext context)`
+- `void dispose ()`
 
 ### `MyStartAngleAlignment`
 

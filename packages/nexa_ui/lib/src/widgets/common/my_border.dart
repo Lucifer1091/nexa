@@ -156,6 +156,7 @@ class MyBorder {
     double? offset,
   }) {
     return MyBorder(
+      canMerge: canMerge,
       top: top ?? this.top,
       right: right ?? this.right,
       bottom: bottom ?? this.bottom,
@@ -193,8 +194,36 @@ class MyBorder {
   final double? offset;
 
   @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other.runtimeType != runtimeType) return false;
+    return other is MyBorder &&
+        other.canMerge == canMerge &&
+        other.padding == padding &&
+        other.radius == radius &&
+        other.top == top &&
+        other.right == right &&
+        other.bottom == bottom &&
+        other.left == left &&
+        other.offset == offset;
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    runtimeType,
+    canMerge,
+    padding,
+    radius,
+    top,
+    right,
+    bottom,
+    left,
+    offset,
+  );
+
+  @override
   String toString() {
-    return '''MyBorder(merge: $merge, padding: $padding, radius: $radius, top: $top, right: $right, bottom: $bottom, left: $left, offset: $offset)''';
+    return '''MyBorder(canMerge: $canMerge, padding: $padding, radius: $radius, top: $top, right: $right, bottom: $bottom, left: $left, offset: $offset)''';
   }
 }
 
@@ -309,7 +338,7 @@ class MyBorderSide with Diagnosticable {
       return false;
     }
     return other is MyBorderSide &&
-        other.merge == merge &&
+        other.canMerge == canMerge &&
         other.color == color &&
         other.width == width &&
         other.style == style &&
@@ -317,7 +346,7 @@ class MyBorderSide with Diagnosticable {
   }
 
   @override
-  int get hashCode => Object.hash(merge, color, width, style, strokeAlign);
+  int get hashCode => Object.hash(canMerge, color, width, style, strokeAlign);
 
   @override
   String toStringShort() => 'MyBorderSide';
@@ -380,18 +409,18 @@ class MyRoundedSuperellipseBorder extends MyBorder {
 
   @override
   String toString() {
-    return '''MyRoundedSuperellipseBorder(merge: $merge, side: $side, radius: $radius)''';
+    return '''MyRoundedSuperellipseBorder(canMerge: $canMerge, side: $side, radius: $radius)''';
   }
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     return other is MyRoundedSuperellipseBorder &&
-        other.merge == merge &&
+        other.canMerge == canMerge &&
         other.side == side &&
         other.radius == radius;
   }
 
   @override
-  int get hashCode => side.hashCode;
+  int get hashCode => Object.hash(canMerge, side, radius);
 }

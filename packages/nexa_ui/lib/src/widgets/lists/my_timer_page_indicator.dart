@@ -235,18 +235,12 @@ class _MyTimerPageIndicatorState extends State<MyTimerPageIndicator>
           double width = widget.indicatorWidth;
 
           if (isActive) {
-            width =
-                Tween<double>(
-                      begin: widget.indicatorWidth,
-                      end: widget.activeIndicatorWidth,
-                    )
-                    .animate(
-                      CurvedAnimation(
-                        parent: _widthController,
-                        curve: widget.curve,
-                      ),
-                    )
-                    .value;
+            // Evaluate the curve directly: a CurvedAnimation built here
+            // would leak on every frame.
+            width = Tween<double>(
+              begin: widget.indicatorWidth,
+              end: widget.activeIndicatorWidth,
+            ).transform(widget.curve.transform(_widthController.value));
           }
 
           return AnimatedContainer(

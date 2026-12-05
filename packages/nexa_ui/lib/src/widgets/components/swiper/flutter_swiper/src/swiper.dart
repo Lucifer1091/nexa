@@ -623,7 +623,7 @@ class _MySwiperState extends _SwiperTimerMixin {
       config = _ensureConfig(config);
       if (widget.outer) {
         return _buildOuterPagination(
-          widget.pagination! as SwiperPagination,
+          widget.pagination!,
           listForStack == null ? swiper : Stack(children: listForStack),
           config,
         );
@@ -642,7 +642,7 @@ class _MySwiperState extends _SwiperTimerMixin {
   }
 
   Widget _buildOuterPagination(
-    SwiperPagination pagination,
+    SwiperPlugin pagination,
     Widget swiper,
     SwiperPluginConfig config,
   ) {

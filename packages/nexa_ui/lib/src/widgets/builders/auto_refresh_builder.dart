@@ -61,14 +61,16 @@ class _AutoRefreshBuilderState extends State<AutoRefreshBuilder>
     _tick = 0;
 
     if (widget.initialDelay != null) {
-      Future.delayed(Duration(seconds: widget.initialDelay!), _runPeriodic);
+      // A cancellable Timer (not Future.delayed), so dispose() can stop it
+      // before it starts the periodic timer on an unmounted State.
+      _timer = Timer(Duration(seconds: widget.initialDelay!), _runPeriodic);
     } else {
       _runPeriodic();
     }
   }
 
   void _runPeriodic() {
-    if (!widget.enableTimer) return;
+    if (!mounted || !widget.enableTimer) return;
 
     _timer = Timer.periodic(widget.duration, (timer) {
       _tick = timer.tick;

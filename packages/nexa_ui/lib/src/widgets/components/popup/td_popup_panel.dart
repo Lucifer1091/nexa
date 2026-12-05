@@ -103,11 +103,19 @@ abstract class _TDPopupBaseState<T extends TDPopupBasePanel> extends State<T>
     }
 
     // Initialize current height
+    final previousHeight = _currentHeight;
     _currentHeight = baseHeight.clamp(_minHeight, _maxHeight);
-    // Synchronized animation controllers
-    _controller.value =
-        (_currentHeight - _minHeight) /
-        (_maxHeight - _minHeight).clamp(0.1, 1.0);
+    // Synchronized animation controllers. Setting the value always notifies
+    // (and rebuilds, which measures again after the frame), so only set it
+    // when it changes; otherwise the panel schedules frames forever.
+    final value =
+        ((_currentHeight - _minHeight) / max(_maxHeight - _minHeight, 0.1))
+            .clamp(0.0, 1.0);
+    if (value != _controller.value) {
+      _controller.value = value;
+    } else if (previousHeight != _currentHeight) {
+      setState(() {});
+    }
   }
 
   void _updateHeight() => setState(() {
@@ -199,7 +207,15 @@ abstract class _TDPopupBaseState<T extends TDPopupBasePanel> extends State<T>
             children: [
               _buildDragHandle(),
               buildHeader(context),
-              SizedBox(child: _buildContent()),
+              // The content keeps its natural height (so it can be
+              // measured) and is clipped, not overflowed, while the panel is
+              // dragged smaller than it.
+              Flexible(
+                child: SingleChildScrollView(
+                  physics: const NeverScrollableScrollPhysics(),
+                  child: _buildContent(),
+                ),
+              ),
             ],
           ),
         ),
@@ -243,7 +259,8 @@ abstract class _TDPopupBaseState<T extends TDPopupBasePanel> extends State<T>
 
   void _baseHandleDragEnd(DragEndDetails details) {
     final velocity = details.velocity.pixelsPerSecond.dy;
-    final predictedHeight = _currentHeight + velocity * 0.15;
+    // A downward fling (positive velocity) predicts a smaller panel.
+    final predictedHeight = _currentHeight - velocity * 0.15;
 
     if (predictedHeight > _maxHeight * 0.7 || velocity < -800) {
       _animateTo(_maxHeight);

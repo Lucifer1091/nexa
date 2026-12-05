@@ -568,9 +568,9 @@ extension StringValidators on String? {
 
   /// Compares this and [other] after converting to lower case.
   ///
-  /// Both this and [other] must not be null.
+  /// A `null` value is compared as the empty string.
   int compareIgnoreCase(String other) =>
-      isNotBlank ? lowercase!.compareTo(other.toLowerCase()) : 0;
+      (this ?? '').toLowerCase().compareTo(other.toLowerCase());
 
   /// Returns `true` if any character satisfies [predicate].
   bool anyChar(Predicate<String> predicate) {

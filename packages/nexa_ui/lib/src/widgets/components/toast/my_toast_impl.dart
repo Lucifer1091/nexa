@@ -195,11 +195,15 @@ class _MyToastImpl {
 
     final String toastId = Guid.uuid();
     late final OverlayEntry overlayEntry;
+    var closed = false;
 
     final toastController = ToastController(
       id: toastId,
       close: () {
-        if (overlayEntry.mounted) {
+        // Remove and dispose exactly once, even when the Overlay was torn
+        // down first (the entry is then unmounted but still owned by us).
+        if (!closed) {
+          closed = true;
           overlayEntry
             ..remove()
             ..dispose();

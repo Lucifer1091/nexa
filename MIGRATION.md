@@ -68,6 +68,32 @@ To depend on less, map each old entrypoint to its new library:
   or call `clearCache()` on sign-out.
 - **`LifecycleEventHandler.isPaused`** can no longer be assigned; it, and
   `stateCurrent`, now read the binding's real lifecycle state.
+- **`List.replaceWhere(predicate, newElement: / replaceWith:)`**, which
+  replaced only the first match, is now **`updateFirstWhere`**. Two `List`
+  extensions both defined `replaceWhere`, so a plain call didn't compile.
+  `list.replaceWhere(test, replacement)` (every match, in place, returns
+  `bool`) and the lazy `Iterable.replaceWhere` are unchanged.
+- **Behaviour fixes you may notice** (each was a bug against the docs):
+  - `DateTime.isNight` ends at 04:59, not 05:59. `isSameDate`, `isToday`
+    and the month-boundary checks no longer slip a day near midnight outside
+    UTC. `isSameWeek` also compares the year.
+  - `CancelableRetry.maxAttempts` counts the first call (the default of 8
+    used to allow 9 calls). A request that throws no longer leaves it stuck
+    "running".
+  - `runWithTimeout` now throws `TimeoutException` when the task is slow.
+  - `String?.leftTrim` / `rightTrim` return `''` for blank input (null only
+    for null). File-type checks such as `isPdf` ignore case.
+  - `Iterable.joinToString` follows Kotlin: prefix and postfix wrap the whole
+    result, and truncation is `1, 2, ...`.
+  - `MemoryCacheStore.read` returns expired entries; the client drops them
+    unless `CachePolicy.allowStale` is set (stale entries used to be
+    unreachable). Custom `CacheStore`s should do the same.
+  - The `decimal`, `decimalWithDp` and `signNumber` input formatters reject
+    only the invalid keystroke instead of clearing the field.
+  - Tapping the mask of a `MySlidePopupRoute` (action sheets, drawers,
+    popups) closes it immediately and calls `barrierClick`; it used to wait
+    for the double-tap timeout, or never call it.
+  - `MyIndexes` no longer disposes a `scrollController` you pass in.
 
 The sections below are the history of `common_tools` itself.
 

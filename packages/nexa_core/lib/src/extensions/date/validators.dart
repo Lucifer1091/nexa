@@ -1,4 +1,3 @@
-import 'converters.dart';
 import 'operators.dart';
 import 'sanitizers.dart';
 
@@ -15,8 +14,7 @@ extension DateValidators on DateTime? {
 
   DateTime? _utcDateOnly(DateTime? value) {
     if (value == null) return null;
-    final DateTime utc = value.toUtc();
-    return DateTime.utc(utc.year, utc.month, utc.day);
+    return DateTime.utc(value.year, value.month, value.day);
   }
 
   /// Whether the time of the date is zero/empty.
@@ -105,7 +103,7 @@ extension DateValidators on DateTime? {
   bool get isEvening => this != null && this!.hour >= 17 && this!.hour < 21;
 
   /// Returns `true` if this time is in the night window (`21:00` to `04:59`).
-  bool get isNight => this != null && (this!.hour >= 21 || this!.hour < 6);
+  bool get isNight => this != null && (this!.hour >= 21 || this!.hour < 5);
 
   /// Checks if this [DateTime] is greater than [other].
   ///
@@ -236,7 +234,10 @@ extension DateValidators on DateTime? {
     final DateTime a = DateTime.utc(this!.year, this!.month, this!.day);
     final DateTime b = DateTime.utc(other.year, other.month, other.day);
 
-    return a.weekNumber == b.weekNumber && a.weekNumber == b.weekNumber;
+    // Same ISO week <=> same Monday (also distinguishes equal week numbers
+    // in different years).
+    return a.subtract(Duration(days: a.weekday - 1)) ==
+        b.subtract(Duration(days: b.weekday - 1));
   }
 
   /// Returns `true` if this date and [other] are in the same month and year.

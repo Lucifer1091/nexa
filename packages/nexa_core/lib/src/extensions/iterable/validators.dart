@@ -11,7 +11,10 @@ extension IterableValidators<T> on Iterable<T>? {
   /// Returns `true` if the iterable contains exactly one element.
   ///
   /// Returns `false` for `null`, empty, or multi-item iterables.
-  bool get isSingle => this?.singleOrNull != null;
+  bool get isSingle {
+    final iterator = this?.iterator;
+    return iterator != null && iterator.moveNext() && !iterator.moveNext();
+  }
 
   /// Returns `true` if no entries match the given [predicate] or if the
   /// collection is empty.

@@ -136,6 +136,7 @@ class _MyTimeCounterState extends State<MyTimeCounter>
           }
         });
         _tempMilliseconds = elapsed.inMilliseconds;
+        widget.onChange?.call(_time);
       } else {
         pauseTimer();
         widget.onFinish?.call();
@@ -189,7 +190,7 @@ class _MyTimeCounterState extends State<MyTimeCounter>
 
   @override
   Widget build(BuildContext context) {
-    if (widget.content.isFalsy) {
+    if (widget.content == null) {
       return Row(
         mainAxisSize: MainAxisSize.min,
         children: _buildTimeWidget(context),

@@ -20,7 +20,7 @@ class NumEditController<T extends num> extends TextEditingController {
 
   /// Set a new number and update the text accordingly
   void setValue(T? newValue) {
-    if (newValue == value) return;
+    if (newValue == _value) return;
     previous = _value;
     _value = newValue;
 
@@ -68,7 +68,14 @@ class NumEditController<T extends num> extends TextEditingController {
 
   void _parseAndStore(String inputText) {
     final parsed = num.tryParse(inputText);
-    _value = parsed as T?;
+    // num.tryParse returns an int for '3' and a double for '3.0', so a plain
+    // cast threw for NumEditController<double> and <int>; convert instead.
+    _value = switch (parsed) {
+      null => null,
+      final T number => number,
+      _ when T == int => parsed.toInt() as T,
+      _ => parsed.toDouble() as T,
+    };
   }
 
   /// Select all the [text]

@@ -1058,6 +1058,7 @@ Owned public members:
 - `MyBorder merge (MyBorder? other)`
 - `String toString ()`
 - `bool get hasBorder`
+- `bool operator == (Object other)`
 - `const MyBorder ({this.canMerge = true, this.padding, this.radius, this.top, this.right, this.bottom, this.left, this.offset})`
 - `const MyBorder.fromBorderSide (MyBorderSide side, {this.canMerge = true, this.padding, this.radius, this.offset})`
 - `const MyBorder.symmetric ({MyBorderSide? vertical, MyBorderSide? horizontal, this.canMerge = true, this.padding, this.radius, this.offset})`
@@ -1070,6 +1071,7 @@ Owned public members:
 - `final MyBorderSide? top;`
 - `final bool canMerge;`
 - `final double? offset;`
+- `int get hashCode`
 - `static MyBorder? lerp (MyBorder? a, MyBorder? b, double t)`
 - `static const MyBorder none;`
 

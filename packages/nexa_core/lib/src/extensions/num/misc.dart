@@ -63,8 +63,7 @@ extension NumHelper on num? {
 
     final count = (n - value).abs() + 1;
     final direction = (n - value).sign;
-    var i = value - direction;
-    return Iterable.generate(count, (int index) => i += direction);
+    return Iterable.generate(count, (int index) => value + index * direction);
   }
 
   /// Returns all integer values from this value until [n] (exclusive).

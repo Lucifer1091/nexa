@@ -787,8 +787,12 @@ class StringSimilarity {
 
       final currentCode = soundexMap[currentChar];
 
-      // Skip vowels and y
-      if (currentCode == null) continue;
+      // Vowels and y are not coded, but they separate consonants with the
+      // same code, so both consonants are kept (e.g. Tymczak -> T522).
+      if (currentCode == null) {
+        previousCode = null;
+        continue;
+      }
 
       // Only add code if different from previous
       if (currentCode != previousCode) {

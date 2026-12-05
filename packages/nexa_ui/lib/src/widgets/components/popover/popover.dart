@@ -170,6 +170,7 @@ class _MyPopoverState extends State<MyPopover>
   MyPopoverController get controller => widget.controller ?? _controller!;
 
   late final AnimationController animationController;
+  late final CurvedAnimation popoverAnimation;
 
   late final _popoverKey = UniqueKey();
 
@@ -188,6 +189,12 @@ class _MyPopoverState extends State<MyPopover>
     animationController = AnimationController(
       vsync: this,
       duration: const Duration(milliseconds: 150),
+    );
+    // Created once (not in build) so it is disposed with the state.
+    popoverAnimation = CurvedAnimation(
+      parent: animationController,
+      curve: Curves.easeInOut,
+      reverseCurve: Curves.easeInOut,
     );
     controller.addListener(_onPopoverToggle);
     widget.focusNode?.addListener(_onChildFocusChange);
@@ -227,6 +234,7 @@ class _MyPopoverState extends State<MyPopover>
     controller.removeListener(_onPopoverToggle);
     widget.focusNode?.removeListener(_onChildFocusChange);
 
+    popoverAnimation.dispose();
     animationController.dispose();
     _popoverFocusNode.dispose();
     _controller?.dispose();
@@ -257,11 +265,6 @@ class _MyPopoverState extends State<MyPopover>
 
     animationController.duration = const Duration(milliseconds: 150);
     animationController.reverseDuration = effectiveReverseDuration;
-    final popoverAnimation = CurvedAnimation(
-      parent: animationController,
-      curve: Curves.easeInOut,
-      reverseCurve: Curves.easeInOut,
-    );
 
     final effectivePadding =
         widget.padding ??

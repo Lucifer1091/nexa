@@ -83,6 +83,7 @@ class _MyRatingBarState extends State<MyRatingBar>
     with SingleTickerProviderStateMixin {
   late double _rating;
   late AnimationController _controller;
+  late CurvedAnimation _curve;
   late Animation<double> _animation;
   final List<GlobalKey> _starKeys = [];
 
@@ -96,10 +97,10 @@ class _MyRatingBarState extends State<MyRatingBar>
       duration: widget.animationDuration,
     );
 
-    _animation = Tween<double>(
-      begin: 0,
-      end: _rating,
-    ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeInOut));
+    // One curve shared by every tween; creating a new CurvedAnimation per
+    // change leaked them.
+    _curve = CurvedAnimation(parent: _controller, curve: Curves.easeInOut);
+    _animation = Tween<double>(begin: 0, end: _rating).animate(_curve);
 
     unawaited(_controller.forward());
 
@@ -127,13 +128,14 @@ class _MyRatingBarState extends State<MyRatingBar>
       _animation = Tween<double>(
         begin: _animation.value,
         end: _rating,
-      ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeInOut));
+      ).animate(_curve);
       unawaited(_controller.forward(from: 0));
     }
   }
 
   @override
   void dispose() {
+    _curve.dispose();
     _controller.dispose();
     super.dispose();
   }
@@ -236,10 +238,10 @@ class _MyRatingBarState extends State<MyRatingBar>
     if (_rating != newRating) {
       setState(() {
         _rating = newRating;
-        _animation = Tween<double>(begin: _animation.value, end: _rating)
-            .animate(
-              CurvedAnimation(parent: _controller, curve: Curves.easeInOut),
-            );
+        _animation = Tween<double>(
+          begin: _animation.value,
+          end: _rating,
+        ).animate(_curve);
         unawaited(_controller.forward(from: 0));
       });
 

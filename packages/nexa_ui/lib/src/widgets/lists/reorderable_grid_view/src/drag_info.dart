@@ -116,7 +116,9 @@ class DragInfo extends Drag {
   }
 
   void dispose() {
-    _overlayEntry?.remove();
+    _overlayEntry
+      ?..remove()
+      ..dispose();
     _overlayEntry = null;
 
     _proxyAnimationController?.dispose();

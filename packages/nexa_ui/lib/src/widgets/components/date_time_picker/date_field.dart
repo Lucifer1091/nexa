@@ -13,6 +13,7 @@ import '../../packages/gap/src/widgets/gap.dart';
 import '../button/my_button.dart';
 import '../text/my_text.dart';
 import './date_picker.dart';
+import './pickers/my_calendar_picker.dart';
 
 typedef OnDateTimeSelect = void Function(DateTime? dateTime, TimeOfDay? time);
 
@@ -311,18 +312,27 @@ class _MyDateFieldState extends State<MyDateField> {
     );
   }
 
+  MyDateStateBuilder? get _stateBuilder {
+    final predicate = widget.selectableDayPredicate;
+    if (predicate == null) return null;
+    return (date) =>
+        predicate(date) ? MyDateState.enabled : MyDateState.disabled;
+  }
+
   Future<void> _openPicker(BuildContext context) async {
     if (widget.mode == DateTimeFieldPickerMode.range) {
-      selectedRange = await MyDatePicker.range(
+      final range = await MyDatePicker.range(
         context: context,
         firstDate: widget.firstDate,
         lastDate: widget.lastDate,
-        initialDateRange: widget.selectedRange,
+        initialDateRange: selectedRange,
         minRangeDays: widget.min,
         maxRangeDays: widget.max,
       );
 
-      setState(() {});
+      // null means the dialog was cancelled: keep the current range.
+      if (range == null || !mounted) return;
+      setState(() => selectedRange = range);
       widget.onRangeChanged?.call(selectedRange);
       return;
     }
@@ -335,8 +345,9 @@ class _MyDateFieldState extends State<MyDateField> {
           context: context,
           firstDate: widget.firstDate,
           lastDate: widget.lastDate,
-          initial: widget.selected,
+          initial: selected,
           showOutsideDays: widget.showOutsideDays ?? true,
+          stateBuilder: _stateBuilder,
         );
 
         if (date != null) {
@@ -348,7 +359,7 @@ class _MyDateFieldState extends State<MyDateField> {
 
         final date = (await MyDatePicker.time(
           context: context,
-          initial: widget.selected?.timeOfDay,
+          initial: selected?.timeOfDay,
         )).toDateTime();
 
         if (date != null) {
@@ -363,8 +374,9 @@ class _MyDateFieldState extends State<MyDateField> {
           context: context,
           firstDate: widget.firstDate,
           lastDate: widget.lastDate,
-          initial: widget.selected,
+          initial: selected,
           showOutsideDays: widget.showOutsideDays ?? true,
+          stateBuilder: _stateBuilder,
         );
         if (date != null) {
           setState(() => selected = date);
@@ -377,7 +389,7 @@ class _MyDateFieldState extends State<MyDateField> {
           context: context,
           firstDate: widget.firstDate,
           lastDate: widget.lastDate,
-          initialMonth: widget.selected,
+          initialMonth: selected,
         );
 
         if (date != null) {
@@ -391,7 +403,7 @@ class _MyDateFieldState extends State<MyDateField> {
           context: context,
           firstDate: widget.firstDate,
           lastDate: widget.lastDate,
-          initialYear: widget.selected?.year,
+          initialYear: selected?.year,
         );
 
         if (year != null) {
@@ -408,7 +420,7 @@ class _MyDateFieldState extends State<MyDateField> {
           context: context,
           firstDate: widget.firstDate,
           lastDate: widget.lastDate,
-          initialMonth: widget.selected,
+          initialMonth: selected,
         );
 
         if (date != null) {

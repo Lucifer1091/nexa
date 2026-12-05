@@ -175,11 +175,14 @@ class FocusableControlState extends State<FocusableControlBuilder> {
     // Wrap gestures
     return GestureDetector(
       behavior: widget.hitTestBehavior,
-      onTap: widget.onPressed == null ? null : _handlePressed,
+      // A disabled control must not react to pointer presses either.
+      onTap: !widget.enabled || widget.onPressed == null
+          ? null
+          : _handlePressed,
       onTapDown: (_) => _handleTapDown(true),
       onTapUp: (_) => _handleTapDown(false),
       onTapCancel: () => _handleTapDown(false),
-      onLongPress: widget.onLongPressed,
+      onLongPress: widget.enabled ? widget.onLongPressed : null,
       child: content,
     );
   }

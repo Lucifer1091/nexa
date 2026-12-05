@@ -81,6 +81,7 @@ class _MyStepperState extends State<MyStepper> {
   late MyStepperController _controller;
   late TextEditingController _textController;
   final FocusNode _focusNode = FocusNode();
+  StreamSubscription<MyStepperEventType>? _eventSubscription;
 
   @override
   void initState() {
@@ -94,7 +95,9 @@ class _MyStepperState extends State<MyStepper> {
     _controller._bindState(this);
 
     if (widget.eventController != null) {
-      widget.eventController?.stream.listen((MyStepperEventType event) {
+      _eventSubscription = widget.eventController?.stream.listen((
+        MyStepperEventType event,
+      ) {
         if (event == MyStepperEventType.cleanValue) {
           cleanValue();
         }
@@ -111,6 +114,8 @@ class _MyStepperState extends State<MyStepper> {
 
   @override
   void dispose() {
+    unawaited(_eventSubscription?.cancel());
+    if (_controller._state == this) _controller._state = null;
     _textController.dispose();
     _focusNode.dispose();
     super.dispose();
@@ -200,7 +205,7 @@ class _MyStepperState extends State<MyStepper> {
   }
 
   void cleanValue() {
-    _controller._value = 0;
+    setState(() => _controller._value = 0);
     _textController.value = TextEditingValue(
       text: _controller._value.toString(),
       selection: TextSelection.fromPosition(
@@ -345,6 +350,8 @@ class _MyStepperState extends State<MyStepper> {
 
   void updateUI() {
     if (mounted) {
+      // Rebuild too, so the +/- buttons follow the new value.
+      setState(() {});
       _textController.value = TextEditingValue(
         text: _controller._value.toString(),
         selection: TextSelection.fromPosition(

@@ -131,6 +131,9 @@ class _CircularTextPainter extends CustomPainter {
       } else {
         _paintTextAntiClockwise(canvas, size, textItem, charPainters);
       }
+      for (final painter in charPainters) {
+        painter.dispose();
+      }
       canvas.restore();
     }
   }

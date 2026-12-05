@@ -414,19 +414,21 @@ class _DatePickerDialogState extends State<_DatePickerDialog> {
     MyCalendarViewType.year => '',
   };
 
+  // True when the month on show is the first (or last) month that still
+  // contains selectable days, so paging further would leave the range.
   bool get _atFirstMonth =>
       widget.firstDate != null &&
-      !_CalendarView(
+      _CalendarView(
         widget.firstDate!.year,
         widget.firstDate!.month,
-      ).isBeforeOrSameMonth(_view);
+      ).isAfterOrSameMonth(_view);
 
   bool get _atLastMonth =>
       widget.lastDate != null &&
-      !_CalendarView(
+      _CalendarView(
         widget.lastDate!.year,
         widget.lastDate!.month,
-      ).isAfterOrSameMonth(_view);
+      ).isBeforeOrSameMonth(_view);
 
   void _goPrev() {
     setState(() {
@@ -940,9 +942,8 @@ class _CalendarState extends State<_Calendar> {
       if (lookup == _CalendarValueLookup.none) {
         if (!_enabled(date)) return;
 
+        // Adding a date can never go below min, so only max applies here.
         final multi = calendarValue.toMulti();
-        final nextCount = multi.dates.length - 1;
-        if (!_canDeselectMulti(nextCount)) return;
         multi.dates.add(date);
         // Prevent exceeding max explicitly (safety in case _enabled path changes)
         if (widget.max != null && multi.dates.length > widget.max!) {

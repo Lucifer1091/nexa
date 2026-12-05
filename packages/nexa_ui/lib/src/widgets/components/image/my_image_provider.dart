@@ -253,8 +253,11 @@ class MyImageProvider extends StatelessWidget {
       );
     }
 
-    return SvgPicture.string(
-      imageUri,
+    // Neither an asset nor a URL: a local file path ending in .svg. Read it
+    // through MyPickedFile, which works on IO and the web (`SvgPicture.file`
+    // takes flutter_svg's own File type, which doesn't compile for the web).
+    return SvgPicture(
+      _SvgPathLoader(imageUri),
       key: key,
       fit: fit,
       width: width,
@@ -688,4 +691,26 @@ String _detectFormat(Uint8List bytes) {
   }
 
   return 'image/unknown';
+}
+
+/// Loads an SVG from a local file path (a blob/object URL on the web).
+@immutable
+final class _SvgPathLoader extends SvgLoader<String> {
+  const _SvgPathLoader(this.path);
+
+  final String path;
+
+  @override
+  Future<String?> prepareMessage(BuildContext? context) =>
+      MyPickedFile.fromPath(path).readAsString();
+
+  @override
+  String provideSvg(String? message) => message ?? '';
+
+  @override
+  int get hashCode => Object.hash(_SvgPathLoader, path);
+
+  @override
+  bool operator ==(Object other) =>
+      other is _SvgPathLoader && other.path == path;
 }

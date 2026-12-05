@@ -177,7 +177,7 @@ class _MyCupertinoSwitchState extends State<MyCupertinoSwitch>
   late CurvedAnimation position;
 
   late AnimationController _reactionController;
-  late Animation<double> _reaction;
+  late CurvedAnimation _reaction;
 
   bool get isInteractive => widget.onChanged != null;
 
@@ -363,6 +363,8 @@ class _MyCupertinoSwitchState extends State<MyCupertinoSwitch>
     _tap.dispose();
     _drag.dispose();
 
+    position.dispose();
+    _reaction.dispose();
     _positionController.dispose();
     _reactionController.dispose();
     super.dispose();

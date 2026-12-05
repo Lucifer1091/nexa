@@ -78,7 +78,11 @@ class RetryPolicy {
   Duration delayForAttempt(int attemptNumber) {
     int delayInMilliseconds = baseDelay.inMilliseconds;
     if (useExponentialBackoff && attemptNumber > 1) {
-      delayInMilliseconds *= 1 << (attemptNumber - 1);
+      // Grow in floating point: `1 << n` overflows for large attempt numbers.
+      final num grown = delayInMilliseconds * pow(2.0, attemptNumber - 1);
+      delayInMilliseconds = grown >= maxDelay.inMilliseconds
+          ? maxDelay.inMilliseconds
+          : grown.toInt();
     }
     if (delayInMilliseconds > maxDelay.inMilliseconds) {
       delayInMilliseconds = maxDelay.inMilliseconds;

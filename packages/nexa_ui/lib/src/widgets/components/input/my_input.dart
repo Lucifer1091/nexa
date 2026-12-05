@@ -831,7 +831,12 @@ class MyInputState extends State<MyInput>
       }
     }
 
-    _initStatesController();
+    // Update the existing controller; creating a new one on every rebuild
+    // leaked the previous controller.
+    _statesController
+      ..update(WidgetState.disabled, !_isEnabled)
+      ..update(WidgetState.focused, _effectiveFocusNode.hasFocus)
+      ..update(WidgetState.error, _hasError);
   }
 
   @override

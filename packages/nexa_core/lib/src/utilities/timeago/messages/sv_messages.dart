@@ -35,7 +35,7 @@ class SvMessages implements LookupMessages {
 /// Swedish Short messages
 class SvShortMessages implements LookupMessages {
   @override
-  String prefixAgo() => 'för ';
+  String prefixAgo() => 'för';
   @override
   String prefixFromNow() => 'om';
   @override

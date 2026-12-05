@@ -273,10 +273,13 @@ class MinGap extends StatelessWidget {
               ? crossAxisExtent ?? 0
               : mainAxisExtent,
         ),
+        // The ConstrainedBox sits between the gap and the Flex, so the gap
+        // cannot read the Flex direction itself: pass it down.
         child: _RawGap(
           mainAxisExtent,
           crossAxisExtent: crossAxisExtent,
           color: color,
+          fallbackDirection: _getAxis(context),
         ),
       ),
     );

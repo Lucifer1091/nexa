@@ -73,6 +73,7 @@ class _ToastSliderState extends State<ToastSlider>
   late final Animation<Offset> slideAnimation;
   late final Animation<double> fadeAnimation;
   late final Animation<double> sizeAnimation;
+  late final CurvedAnimation slideCurve;
 
   /// Is the toast clicked by the user
   bool isToastTapped = false;
@@ -108,13 +109,14 @@ class _ToastSliderState extends State<ToastSlider>
     final tween = toastSetting.toastStartPosition.tween();
 
     // Create a curved tween animation for the slide
-    slideAnimation = tween.animate(
-      CurvedAnimation(parent: slideController, curve: toastSetting.curve),
+    slideCurve = CurvedAnimation(
+      parent: slideController,
+      curve: toastSetting.curve,
     );
 
-    fadeAnimation = Tween<double>(begin: 0, end: 1).animate(
-      CurvedAnimation(parent: slideController, curve: toastSetting.curve),
-    );
+    slideAnimation = tween.animate(slideCurve);
+
+    fadeAnimation = Tween<double>(begin: 0, end: 1).animate(slideCurve);
 
     // Create a size animation for the progress bar
     sizeAnimation = Tween<double>(begin: 1, end: 0).animate(sizeController);
@@ -141,6 +143,7 @@ class _ToastSliderState extends State<ToastSlider>
 
   @override
   void dispose() {
+    slideCurve.dispose();
     slideController.dispose();
     sizeController.dispose();
     super.dispose();

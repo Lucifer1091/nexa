@@ -97,25 +97,19 @@ class MySlidePopupRoute<T> extends PopupRoute<T> {
         if (!modalBarrierFull)
           _getPositionWidget(
             context,
-            IgnorePointer(
-              child: ColoredBox(
-                color: _barrierColor.withAlpha(
-                  (animValue * (_barrierColor.a * 255.0).round()).toInt(),
-                ),
-                child: GestureDetector(
-                  onTap: () {
-                    barrierClick?.call();
-                    if (isDismissible) {
-                      Navigator.pop(context);
-                    }
-                  },
-                  onDoubleTap: () {
-                    barrierClick?.call();
-                    if (isDismissible) {
-                      Navigator.pop(context);
-                    }
-                  },
-                ),
+            // Not wrapped in IgnorePointer: the mask must receive taps so
+            // barrierClick fires (the ModalRoute barrier never calls it).
+            ColoredBox(
+              color: _barrierColor.withAlpha(
+                (animValue * (_barrierColor.a * 255.0).round()).toInt(),
+              ),
+              child: GestureDetector(
+                onTap: () {
+                  barrierClick?.call();
+                  if (isDismissible) {
+                    Navigator.pop(context);
+                  }
+                },
               ),
             ),
           ),

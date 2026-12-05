@@ -3,7 +3,7 @@
   "source": "packages/*/lib/**/*.dart",
   "generatedBy": "dart run tool/generate_catalog.dart",
   "fileCount": 590,
-  "publicSymbolCount": 1061,
+  "publicSymbolCount": 1065,
   "entrypointCount": 33,
   "entrypoints": [
     "package:nexa/nexa.dart",
@@ -2737,6 +2737,30 @@
       "directImportAllowed": true
     },
     {
+      "name": "createDioDownloadDelegate",
+      "kind": "function",
+      "signature": "DioDownloadDelegate createDioDownloadDelegate()",
+      "documentation": "Creates the platform-specific download delegate.",
+      "members": [],
+      "deprecation": "",
+      "platforms": [
+        "html",
+        "io",
+        "js_interop"
+      ],
+      "source": "packages/nexa_network/lib/src/dio/dio_download_delegate.dart",
+      "domain": "core",
+      "family": "general",
+      "reference": "references/utilities-and-data-types.md",
+      "imports": [
+        "package:nexa_network/nexa_network.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_network/nexa_network.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
       "name": "CrossFadedTransition",
       "kind": "class",
       "signature": "class CrossFadedTransition extends StatefulWidget",
@@ -3800,6 +3824,37 @@
       "directImportAllowed": true
     },
     {
+      "name": "DioDownloadDelegate",
+      "kind": "class",
+      "signature": "abstract interface class DioDownloadDelegate",
+      "documentation": "Platform-specific download adapter used by the Dio network client.",
+      "members": [
+        "Future<DownloadArtifact> finalize ({required DownloadRequest request, required NetworkRequest networkRequest, required PreparedDownload preparedDownload, required Response<dynamic> response})",
+        "Future<PreparedDownload> prepare ({required DownloadRequest request, required NetworkRequest networkRequest})",
+        "Future<Response<dynamic>> dispatch ({required Dio dio, required NetworkRequest request, required PreparedDownload preparedDownload, required Map<String, String> headers, required CancelToken? cancelToken, required Duration timeout})",
+        "Future<void> cleanup ({required PreparedDownload preparedDownload, required NetworkRequest networkRequest, bool bestEffort = false})",
+        "String? storageErrorMessage (Object? error)",
+        "bool isStorageError (Object? error)"
+      ],
+      "deprecation": "",
+      "platforms": [
+        "html",
+        "io",
+        "js_interop"
+      ],
+      "source": "packages/nexa_network/lib/src/dio/dio_download_delegate.dart",
+      "domain": "core",
+      "family": "general",
+      "reference": "references/utilities-and-data-types.md",
+      "imports": [
+        "package:nexa_network/nexa_network.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_network/nexa_network.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
       "name": "DioNetworkClient",
       "kind": "class",
       "signature": "class DioNetworkClient implements NetworkClient",
@@ -3955,6 +4010,35 @@
         "package:nexa/nexa.dart"
       ],
       "recommendedImport": "package:nexa_ui/components.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
+      "name": "DownloadArtifact",
+      "kind": "class",
+      "signature": "class DownloadArtifact",
+      "documentation": "Completed platform-specific download artifact.",
+      "members": [
+        "const DownloadArtifact ({required this.file, required this.bytesWritten, this.filePath})",
+        "final MyPickedFile file;",
+        "final String? filePath;",
+        "final int bytesWritten;"
+      ],
+      "deprecation": "",
+      "platforms": [
+        "html",
+        "io",
+        "js_interop"
+      ],
+      "source": "packages/nexa_network/lib/src/dio/dio_download_delegate.dart",
+      "domain": "core",
+      "family": "general",
+      "reference": "references/utilities-and-data-types.md",
+      "imports": [
+        "package:nexa_network/nexa_network.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_network/nexa_network.dart",
       "internal": false,
       "directImportAllowed": true
     },
@@ -5505,7 +5589,7 @@
       "name": "Guid",
       "kind": "class",
       "signature": "class Guid",
-      "documentation": "A utility class for generating random UUID and ULID strings.\n\nThe `Uuid` class provides static methods to generate random UUID and ULID strings\nof a specified length using alphanumeric characters.\n\nExample usage:\n```dart\n// Generate a UUID with the default length of 48 characters\nString uuid = Uuid.create();\n\n// Generate a UUID with a custom length\nString customUuid = Uuid.create(32);\n\n// Generate a ULID\nString ulid = Uuid.createUlid();\n```",
+      "documentation": "A utility class for generating random UUID and ULID strings.\n\nThe `Uuid` class provides static methods to generate random UUID and ULID strings\nof a specified length using alphanumeric characters.\n\nExample usage:\n```dart\n// Generate a UUID with the default length of 36 characters\nString uuid = Guid.uuid();\n\n// Generate a UUID with a custom length\nString customUuid = Guid.uuid(32);\n\n// Generate a ULID\nString ulid = Guid.ulid();\n```",
       "members": [
         "static String ulid ()",
         "static String uuid ([int len = 36])"
@@ -7168,7 +7252,7 @@
       "name": "JwtDecoder",
       "kind": "class",
       "signature": "class JwtDecoder",
-      "documentation": "",
+      "documentation": "Decodes JWT payloads and reads their expiry claims.",
       "members": [
         "static DateTime getExpirationDate (String token)",
         "static Duration getRemainingTime (String token)",
@@ -7688,28 +7772,6 @@
       "directImportAllowed": true
     },
     {
-      "name": "left",
-      "kind": "function",
-      "signature": "Either<L, R> left<L, R>(L l)",
-      "documentation": "Returns a `Left(l)`.\n\nShortcut for `Either.left(l)`.",
-      "members": [],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_core/lib/src/data_types/either.dart",
-      "domain": "data-types",
-      "family": "data_types",
-      "reference": "references/utilities-and-data-types.md",
-      "imports": [
-        "package:nexa_core/nexa_core.dart",
-        "package:nexa_ui/nexa_ui.dart",
-        "package:nexa_ui/utilities.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_core/nexa_core.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
       "name": "Left",
       "kind": "class",
       "signature": "class Left<L, R> extends Either<L, R>",
@@ -7731,6 +7793,28 @@
         "const Left (this.value)",
         "final L value;"
       ],
+      "deprecation": "",
+      "platforms": [],
+      "source": "packages/nexa_core/lib/src/data_types/either.dart",
+      "domain": "data-types",
+      "family": "data_types",
+      "reference": "references/utilities-and-data-types.md",
+      "imports": [
+        "package:nexa_core/nexa_core.dart",
+        "package:nexa_ui/nexa_ui.dart",
+        "package:nexa_ui/utilities.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_core/nexa_core.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
+      "name": "left",
+      "kind": "function",
+      "signature": "Either<L, R> left<L, R>(L l)",
+      "documentation": "Returns a `Left(l)`.\n\nShortcut for `Either.left(l)`.",
+      "members": [],
       "deprecation": "",
       "platforms": [],
       "source": "packages/nexa_core/lib/src/data_types/either.dart",
@@ -7976,8 +8060,8 @@
         "List<T> dropWhile (Predicate<T> predicate)",
         "int get firstIndex",
         "int get lastIndex",
-        "void replaceWhere (bool Function(T element) predicate, {T? newElement, T Function(T)? replaceWith})",
-        "void swap (int indexA, int indexB)"
+        "void swap (int indexA, int indexB)",
+        "void updateFirstWhere (bool Function(T element) predicate, {T? newElement, T Function(T)? replaceWith})"
       ],
       "deprecation": "",
       "platforms": [],
@@ -8995,10 +9079,10 @@
     {
       "name": "MyActionSheetItemWidget",
       "kind": "class",
-      "signature": "class MyActionSheetItemWidget extends StatelessWidget",
+      "signature": "class MyActionSheetItemWidget extends StatefulWidget",
       "documentation": "",
       "members": [
-        "Widget build (BuildContext context)",
+        "State<MyActionSheetItemWidget> createState ()",
         "const MyActionSheetItemWidget ({required this.index, super.key, this.item, this.onSelected})",
         "final ActionSheetItem? item;",
         "final MyActionSheetItemCallback? onSelected;",
@@ -10045,6 +10129,7 @@
         "MyBorder merge (MyBorder? other)",
         "String toString ()",
         "bool get hasBorder",
+        "bool operator == (Object other)",
         "const MyBorder ({this.canMerge = true, this.padding, this.radius, this.top, this.right, this.bottom, this.left, this.offset})",
         "const MyBorder.fromBorderSide (MyBorderSide side, {this.canMerge = true, this.padding, this.radius, this.offset})",
         "const MyBorder.symmetric ({MyBorderSide? vertical, MyBorderSide? horizontal, this.canMerge = true, this.padding, this.radius, this.offset})",
@@ -10057,6 +10142,7 @@
         "final MyBorderSide? top;",
         "final bool canMerge;",
         "final double? offset;",
+        "int get hashCode",
         "static MyBorder? lerp (MyBorder? a, MyBorder? b, double t)",
         "static const MyBorder none;"
       ],
@@ -19308,7 +19394,8 @@
       "signature": "class MyReadMoreTextState extends State<MyReadMoreText>",
       "documentation": "",
       "members": [
-        "Widget build (BuildContext context)"
+        "Widget build (BuildContext context)",
+        "void dispose ()"
       ],
       "deprecation": "",
       "platforms": [],
@@ -21491,10 +21578,10 @@
     {
       "name": "MySteps",
       "kind": "class",
-      "signature": "class MySteps extends StatelessWidget",
+      "signature": "class MySteps extends StatefulWidget",
       "documentation": "",
       "members": [
-        "Widget build (BuildContext context)",
+        "State<MySteps> createState ()",
         "const MySteps ({required this.steps, this.controller, super.key, this.direction = Axis.horizontal, this.size = MyStepSize.extraSmall, this.type = MyStepType.indexed, this.readOnly = false, this.clickable = false})",
         "final Axis direction;",
         "final List<MyStepItem> steps;",
@@ -25420,7 +25507,7 @@
       "name": "NoLeadingSpaceFormatter",
       "kind": "class",
       "signature": "class NoLeadingSpaceFormatter extends TextInputFormatter",
-      "documentation": "A text input formatter that removes leading spaces from input text.\n\nThis formatter ensures that any input text does not begin with a space\ncharacter by trimming leading spaces when detected.\n\nExample usage:\n```dart\nTextField(\n  inputFormatters: [\n    NoLeadingSpaceFormatter(),\n  ],\n)\n```",
+      "documentation": "",
       "members": [
         "TextEditingValue formatEditUpdate (TextEditingValue oldValue, TextEditingValue newValue)"
       ],
@@ -26742,6 +26829,35 @@
       "directImportAllowed": true
     },
     {
+      "name": "PreparedDownload",
+      "kind": "class",
+      "signature": "class PreparedDownload",
+      "documentation": "Prepared platform-specific download target information.",
+      "members": [
+        "const PreparedDownload ({required this.suggestedFileName, this.filePath, this.tempPath})",
+        "final String suggestedFileName;",
+        "final String? filePath;",
+        "final String? tempPath;"
+      ],
+      "deprecation": "",
+      "platforms": [
+        "html",
+        "io",
+        "js_interop"
+      ],
+      "source": "packages/nexa_network/lib/src/dio/dio_download_delegate.dart",
+      "domain": "core",
+      "family": "general",
+      "reference": "references/utilities-and-data-types.md",
+      "imports": [
+        "package:nexa_network/nexa_network.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_network/nexa_network.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
       "name": "ProgressCallback",
       "kind": "typedef",
       "signature": "typedef ProgressCallback = void Function(int count, int total);",
@@ -27817,6 +27933,28 @@
       "directImportAllowed": true
     },
     {
+      "name": "right",
+      "kind": "function",
+      "signature": "Either<L, R> right<L, R>(R r)",
+      "documentation": "Returns a `Right(r)`.\n\nShortcut for `Either.of(r)`.",
+      "members": [],
+      "deprecation": "",
+      "platforms": [],
+      "source": "packages/nexa_core/lib/src/data_types/either.dart",
+      "domain": "data-types",
+      "family": "data_types",
+      "reference": "references/utilities-and-data-types.md",
+      "imports": [
+        "package:nexa_core/nexa_core.dart",
+        "package:nexa_ui/nexa_ui.dart",
+        "package:nexa_ui/utilities.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_core/nexa_core.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
       "name": "Right",
       "kind": "class",
       "signature": "class Right<L, R> extends Either<L, R>",
@@ -27838,28 +27976,6 @@
         "const Right (this.value)",
         "final R value;"
       ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_core/lib/src/data_types/either.dart",
-      "domain": "data-types",
-      "family": "data_types",
-      "reference": "references/utilities-and-data-types.md",
-      "imports": [
-        "package:nexa_core/nexa_core.dart",
-        "package:nexa_ui/nexa_ui.dart",
-        "package:nexa_ui/utilities.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_core/nexa_core.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "right",
-      "kind": "function",
-      "signature": "Either<L, R> right<L, R>(R r)",
-      "documentation": "Returns a `Right(r)`.\n\nShortcut for `Either.of(r)`.",
-      "members": [],
       "deprecation": "",
       "platforms": [],
       "source": "packages/nexa_core/lib/src/data_types/either.dart",
@@ -36583,8 +36699,16 @@
         "filenameFromHeaders",
         "inferDownloadFileName"
       ],
-      "exportedDeclarations": [],
-      "exposedBy": [],
+      "exportedDeclarations": [
+        "DioDownloadDelegate",
+        "DownloadArtifact",
+        "PreparedDownload",
+        "createDioDownloadDelegate"
+      ],
+      "exposedBy": [
+        "package:nexa_network/nexa_network.dart",
+        "package:nexa/nexa.dart"
+      ],
       "relatedFiles": [
         "packages/nexa_network/lib/src/dio/dio_cancel_token.dart",
         "packages/nexa_network/lib/src/dio/dio_download_delegate_io.dart",
@@ -39386,7 +39510,7 @@
         "packages/nexa_ui/lib/src/constants/flutter_types.dart",
         "packages/nexa_ui/lib/src/constants/index.dart"
       ],
-      "privateDeclarationCount": 0,
+      "privateDeclarationCount": 1,
       "platforms": []
     },
     {
@@ -41672,7 +41796,7 @@
         "packages/nexa_ui/lib/src/widgets/components/action_sheet/my_action_sheet_item.dart",
         "packages/nexa_ui/lib/src/widgets/components/action_sheet/my_action_sheet_list.dart"
       ],
-      "privateDeclarationCount": 0,
+      "privateDeclarationCount": 1,
       "platforms": []
     },
     {
@@ -43100,7 +43224,7 @@
         "packages/nexa_ui/lib/src/widgets/components/dialog/my_info_dialog.dart",
         "packages/nexa_ui/lib/src/widgets/components/dialog/my_input_dialog.dart"
       ],
-      "privateDeclarationCount": 0,
+      "privateDeclarationCount": 2,
       "platforms": []
     },
     {
@@ -43741,7 +43865,7 @@
         "packages/nexa_ui/lib/src/widgets/components/image/index.dart",
         "packages/nexa_ui/lib/src/widgets/components/image/my_image.dart"
       ],
-      "privateDeclarationCount": 2,
+      "privateDeclarationCount": 3,
       "platforms": []
     },
     {
@@ -46656,7 +46780,7 @@
         "packages/nexa_ui/lib/src/widgets/components/steps/index.dart",
         "packages/nexa_ui/lib/src/widgets/components/steps/my_steps_item.dart"
       ],
-      "privateDeclarationCount": 0,
+      "privateDeclarationCount": 1,
       "platforms": []
     },
     {

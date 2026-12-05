@@ -72,7 +72,7 @@ class InputFormat {
   static List<TextInputFormatter> decimal({int max = 15}) =>
       <TextInputFormatter>[
         FilteringTextInputFormatter.deny(',', replacementString: '.'),
-        FilteringTextInputFormatter.allow(RegExp(r'^\d*\.?\d*$')),
+        _allowWhole(RegExp(r'^\d*\.?\d*$')),
         LengthLimitingTextInputFormatter(
           max,
           maxLengthEnforcement: MaxLengthEnforcement.enforced,
@@ -91,7 +91,7 @@ class InputFormat {
   static List<TextInputFormatter> decimalWithDp({int max = 15, int dp = 2}) =>
       <TextInputFormatter>[
         FilteringTextInputFormatter.deny(',', replacementString: '.'),
-        FilteringTextInputFormatter.allow(
+        _allowWhole(
           RegExp(
             r'^\d*\.?\d{0,'
             '$dp'
@@ -116,7 +116,7 @@ class InputFormat {
   static List<TextInputFormatter> signNumber({int max = 15, int dp = 2}) =>
       <TextInputFormatter>[
         FilteringTextInputFormatter.deny(',', replacementString: '.'),
-        FilteringTextInputFormatter.allow(
+        _allowWhole(
           RegExp(
             r'^[-+]?\d*\.?\d{0,'
             '$dp'
@@ -249,6 +249,19 @@ class InputFormat {
 ///   ],
 /// )
 /// ```
+/// Keeps an edit only when the whole text matches [pattern], otherwise keeps
+/// the previous value.
+///
+/// `FilteringTextInputFormatter.allow` with an anchored pattern keeps only
+/// matching substrings, so one invalid keystroke (a second `.`) cleared the
+/// whole field.
+TextInputFormatter _allowWhole(RegExp pattern) {
+  return TextInputFormatter.withFunction(
+    (oldValue, newValue) =>
+        pattern.hasMatch(newValue.text) ? newValue : oldValue,
+  );
+}
+
 class NoLeadingSpaceFormatter extends TextInputFormatter {
   @override
   TextEditingValue formatEditUpdate(

@@ -39,6 +39,7 @@ extension DateTimeIterables on DateTime {
     }
 
     DateTime current = this;
+    DateTime? last;
 
     if (current.isAtSameMomentAs(end) && !inclusive) return;
     final bool ascending =
@@ -47,13 +48,13 @@ extension DateTimeIterables on DateTime {
     if (ascending) {
       while (current.isBefore(end) ||
           (inclusive && current.isAtSameMomentAs(end))) {
-        yield current;
+        yield last = current;
         current = current.add(by);
       }
     } else {
       while (current.isAfter(end) ||
           (inclusive && current.isAtSameMomentAs(end))) {
-        yield current;
+        yield last = current;
         current = current.subtract(by);
       }
     }
@@ -62,7 +63,11 @@ extension DateTimeIterables on DateTime {
         ? current.isAfter(end)
         : current.isBefore(end);
 
-    if (forceIncludeLast && overshot && !current.isAtSameMomentAs(end)) {
+    // Only add [end] when it was not yielded already (a step that lands
+    // exactly on [end] would otherwise produce it twice).
+    if (forceIncludeLast &&
+        overshot &&
+        (last == null || !last.isAtSameMomentAs(end))) {
       yield end;
     }
   }

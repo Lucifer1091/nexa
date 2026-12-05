@@ -361,8 +361,9 @@ class MyTableState extends State<MyTable> {
               }
               _checkAll = checked ?? false;
               _hasChecked = checked ?? false ? _totalSelectable : 0;
-              for (var i = 0; i < widget.data!.length; i++) {
-                if (_selectableColumn.selectable!(i, widget.data![i])) {
+              final data = widget.data ?? const <Json>[];
+              for (var i = 0; i < data.length; i++) {
+                if (_selectableColumn.selectable?.call(i, data[i]) ?? true) {
                   _checkedList[i] = checked ?? false;
                 }
               }
@@ -516,7 +517,12 @@ class MyTableState extends State<MyTable> {
   @override
   void didUpdateWidget(covariant MyTable oldWidget) {
     super.didUpdateWidget(oldWidget);
-    _initColumns();
+    // Keep the selection across rebuilds; reset it only for new data.
+    if (!identical(oldWidget.data, widget.data) ||
+        oldWidget.data?.length != _checkedList.length ||
+        oldWidget.columns.length != widget.columns.length) {
+      _initColumns();
+    }
   }
 
   void _initColumns() {
@@ -538,7 +544,7 @@ class MyTableState extends State<MyTable> {
         if (check) {
           _hasChecked++;
         }
-        if (_selectableColumn.selectable?.call(i, data[i]) ?? false) {
+        if (_selectableColumn.selectable?.call(i, data[i]) ?? true) {
           _totalSelectable++;
         }
       }
@@ -671,7 +677,8 @@ class MyTableState extends State<MyTable> {
           col,
           j == 0,
           j == 0 ? '' : widget.data?[j - 1],
-          i,
+          // Row index of the data cell (j - 1); the header row uses 0.
+          j == 0 ? 0 : j - 1,
           i == titles.length - 1,
         );
         cells.add(SizedBox(width: col.width ?? cellWidth, child: cell));

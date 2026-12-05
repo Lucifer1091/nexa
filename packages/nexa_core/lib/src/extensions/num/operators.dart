@@ -160,6 +160,7 @@ class NumbersHelper {
 
   /// Returns `true` if [n] is a perfect square.
   static bool isPerfectSquare(int n) {
+    if (n < 0) return false;
     final sqrtN = math.sqrt(n).toInt();
     return sqrtN * sqrtN == n;
   }

@@ -7,14 +7,14 @@ import 'dart:math';
 ///
 /// Example usage:
 /// ```dart
-/// // Generate a UUID with the default length of 48 characters
-/// String uuid = Uuid.create();
+/// // Generate a UUID with the default length of 36 characters
+/// String uuid = Guid.uuid();
 ///
 /// // Generate a UUID with a custom length
-/// String customUuid = Uuid.create(32);
+/// String customUuid = Guid.uuid(32);
 ///
 /// // Generate a ULID
-/// String ulid = Uuid.createUlid();
+/// String ulid = Guid.ulid();
 /// ```
 class Guid {
   Guid._();
@@ -67,7 +67,8 @@ class Guid {
     String encodeTime(int time, int length) {
       final buffer = StringBuffer();
       for (var i = length - 1; i >= 0; i--) {
-        buffer.write(encodingChars[(time >> (i * 5)) & 0x1f]);
+        // Divide instead of shifting: on the web, shifts truncate to 32 bits.
+        buffer.write(encodingChars[(time ~/ pow(32, i)) % 32]);
       }
       return buffer.toString();
     }

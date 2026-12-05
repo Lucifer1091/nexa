@@ -33,7 +33,10 @@ jobs:
       - name: Test the pure-Dart packages
         run: |
           for package in packages/nexa_core packages/nexa_network; do
-            (cd "$package" && dart test --coverage=coverage && dart test -p chrome) || exit 1
+            name=$(basename "$package")
+            (cd "$package" &&
+              dart test --coverage-path=coverage/lcov.info --coverage-package="^$name\$" &&
+              dart test -p chrome) || exit 1
           done
       - name: Test the Flutter packages
         run: |
@@ -42,6 +45,17 @@ jobs:
             (cd "$package" && flutter test --coverage) || exit 1
             echo "::endgroup::"
           done
+      # Line-coverage floors, a few points below the current levels (core
+      # 99.5%, network 93.7%, ui 89.4%, services 75.6%, theme 71.7%). Raise
+      # them as coverage grows; never lower one to make a change pass.
+      - name: Check coverage floors
+        run: |
+          dart run tool/check_coverage.dart \
+            packages/nexa_core/coverage/lcov.info 95 \
+            packages/nexa_network/coverage/lcov.info 90 \
+            packages/nexa_ui/coverage/lcov.info 85 \
+            packages/nexa_services/coverage/lcov.info 70 \
+            packages/nexa_theme/coverage/lcov.info 65
       - name: Check API docs build (dartdoc)
         run: |
           for package in packages/*/; do

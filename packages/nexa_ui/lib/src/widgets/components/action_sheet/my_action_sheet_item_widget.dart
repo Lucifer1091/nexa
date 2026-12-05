@@ -9,7 +9,7 @@ import '../../packages/gap/src/widgets/gap.dart';
 import '../text/my_text.dart';
 import './my_action_sheet.dart';
 
-class MyActionSheetItemWidget extends StatelessWidget {
+class MyActionSheetItemWidget extends StatefulWidget {
   const MyActionSheetItemWidget({
     required this.index,
     super.key,
@@ -22,16 +22,31 @@ class MyActionSheetItemWidget extends StatelessWidget {
   final MyActionSheetItemCallback? onSelected;
 
   @override
+  State<MyActionSheetItemWidget> createState() =>
+      _MyActionSheetItemWidgetState();
+}
+
+class _MyActionSheetItemWidgetState extends State<MyActionSheetItemWidget> {
+  // Owned here (not created in build) so the notifier is disposed.
+  final ValueNotifier<List<double>> offsetValue = ValueNotifier(const [
+    0.0,
+    0.0,
+  ]);
+  final GlobalKey offsetKey = GlobalKey();
+
+  ActionSheetItem? get item => widget.item;
+  int get index => widget.index;
+  MyActionSheetItemCallback? get onSelected => widget.onSelected;
+
+  @override
+  void dispose() {
+    offsetValue.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     if (item == null) return const SizedBox.shrink();
-
-    late ValueNotifier<List<double>> offsetValue;
-    late GlobalKey offsetKey;
-
-    if (item!.badge != null) {
-      offsetValue = ValueNotifier(const [0.0, 0.0]);
-      offsetKey = GlobalKey();
-    }
 
     return MyGestureDetector(
       onTap: item!.disabled
@@ -85,6 +100,7 @@ class MyActionSheetItemWidget extends StatelessWidget {
     ValueNotifier<List<double>> offsetValue,
   ) {
     WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
+      if (!mounted) return;
       final renderBox =
           offsetKey.currentContext!.findRenderObject()! as RenderBox;
       final size = renderBox.size;

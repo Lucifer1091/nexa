@@ -25,6 +25,8 @@ class CancelableRetry<T> {
   final FutureOr<bool> Function(T) retryIf;
   final Duration delayFactor;
   final Duration maxDelay;
+
+  /// Maximum number of calls to [request], including the first one.
   final int maxAttempts;
   final double randomizationFactor;
 
@@ -51,24 +53,25 @@ class CancelableRetry<T> {
     var attempts = 0;
     T res;
 
-    // ignore: literal_only_boolean_expressions
-    while (true) {
-      res = await request();
-      if (!_canceled && attempts < maxAttempts && await retryIf(res)) {
+    try {
+      // ignore: literal_only_boolean_expressions
+      while (true) {
+        res = await request();
         attempts++;
-
-        final delay = _delay = CancelableOperation<void>.fromFuture(
-          Future<void>.delayed(_getDelay(attempts)),
-        );
-        await delay.valueOrCancellation();
-        _delay = null;
-        if (delay.isCanceled) break;
-      } else {
-        break;
+        if (!_canceled && attempts < maxAttempts && await retryIf(res)) {
+          final delay = _delay = CancelableOperation<void>.fromFuture(
+            Future<void>.delayed(_getDelay(attempts)),
+          );
+          await delay.valueOrCancellation();
+          _delay = null;
+          if (delay.isCanceled) break;
+        } else {
+          break;
+        }
       }
+    } finally {
+      _running = false;
     }
-
-    _running = false;
     return res;
   }
 

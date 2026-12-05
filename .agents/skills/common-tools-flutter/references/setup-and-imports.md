@@ -11,7 +11,7 @@ Never import `package:nexa_*/src/...`.
 
 ## Public entrypoints
 
-- `package:nexa/nexa.dart` — 1061 symbols
+- `package:nexa/nexa.dart` — 1065 symbols
 - `package:nexa_core/date.dart` — 12 symbols
 - `package:nexa_core/duration.dart` — 1 symbols
 - `package:nexa_core/iterable.dart` — 22 symbols
@@ -19,7 +19,7 @@ Never import `package:nexa_*/src/...`.
 - `package:nexa_core/nexa_core.dart` — 188 symbols
 - `package:nexa_core/number.dart` — 11 symbols
 - `package:nexa_core/string.dart` — 16 symbols
-- `package:nexa_network/nexa_network.dart` — 48 symbols
+- `package:nexa_network/nexa_network.dart` — 52 symbols
 - `package:nexa_services/nexa_services.dart` — 17 symbols
 - `package:nexa_services/url_launcher.dart` — 4 symbols
 - `package:nexa_theme/color.dart` — 2 symbols

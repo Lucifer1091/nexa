@@ -121,7 +121,7 @@ Files under `packages/*/lib/src/` are implementation details. Navigate them when
 | `packages/nexa_network/lib/src/core/retry_policy.dart` | internal implementation | core / general | 1 | no |
 | `packages/nexa_network/lib/src/core/token_provider.dart` | internal implementation | core / general | 1 | no |
 | `packages/nexa_network/lib/src/dio/dio_cancel_token.dart` | internal implementation | core / general | 1 | no |
-| `packages/nexa_network/lib/src/dio/dio_download_delegate.dart` | conditional platform implementation | core / general | 0 | no |
+| `packages/nexa_network/lib/src/dio/dio_download_delegate.dart` | conditional platform implementation | core / general | 4 | no |
 | `packages/nexa_network/lib/src/dio/dio_download_delegate_io.dart` | internal implementation | core / general | 0 | no |
 | `packages/nexa_network/lib/src/dio/dio_download_delegate_stub.dart` | internal implementation | core / general | 0 | no |
 | `packages/nexa_network/lib/src/dio/dio_download_delegate_web.dart` | internal implementation | core / general | 0 | no |
