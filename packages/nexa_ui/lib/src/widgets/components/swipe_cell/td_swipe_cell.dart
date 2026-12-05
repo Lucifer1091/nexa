@@ -1,9 +1,8 @@
 import 'dart:async';
 
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_slidable/flutter_slidable.dart';
-
+import 'package:material_ui/material_ui.dart';
 import 'package:nexa_core/nexa_core.dart';
 
 import '../cell/my_cell.dart';

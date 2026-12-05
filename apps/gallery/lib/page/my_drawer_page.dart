@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons_300.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nexa_gallery/nexa_catalog.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../base/example_widget.dart';
 
@@ -113,7 +113,7 @@ Widget _buildIconSimple(BuildContext context) {
           30,
           (index) => MyDrawerItem(
             title: _nums[index],
-            icon: const Icon(LucideIcons.layoutDashboard300),
+            icon: const Icon(LucideIcons300.layoutDashboard),
           ),
         ).toList(),
       );

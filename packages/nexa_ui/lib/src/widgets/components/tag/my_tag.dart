@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nexa_theme/nexa_theme.dart';
 
 import '../../common/my_gesture_detector.dart';

@@ -1,9 +1,8 @@
 import 'dart:async';
 import 'dart:math';
 
-import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
-
+import 'package:material_ui/material_ui.dart';
 import 'package:nexa_core/nexa_core.dart';
 
 import '../text/my_text.dart';

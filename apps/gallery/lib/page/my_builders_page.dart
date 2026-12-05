@@ -1,11 +1,10 @@
-import 'package:flutter/material.dart';
-
-import '../base/example_widget.dart';
-
 import 'dart:async';
 
-import 'package:nexa_gallery/nexa_catalog.dart';
 import 'package:flutter/rendering.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:nexa_gallery/nexa_catalog.dart';
+
+import '../base/example_widget.dart';
 
 class MyBuildersPage extends StatelessWidget {
   const MyBuildersPage({super.key});
@@ -410,7 +409,7 @@ class MessagePanel extends StatelessWidget {
               ),
             ],
           ),
-          if (footer != null) footer!,
+          ?footer,
         ],
       ),
     );
@@ -1413,7 +1412,7 @@ class _ScrollControllerBuilderDemoState
                       child: ListView.separated(
                         controller: controller,
                         itemCount: 20,
-                        separatorBuilder: (_, __) => const SizedBox(height: 8),
+                        separatorBuilder: (_, _) => const SizedBox(height: 8),
                         itemBuilder: (context, index) {
                           return Container(
                             padding: const EdgeInsets.all(14),

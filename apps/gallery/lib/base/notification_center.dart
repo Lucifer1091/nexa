@@ -42,7 +42,7 @@ class TNotification {
     }
   }
 
-  static void _postNotificationCallHandler(arguments) {
+  static void _postNotificationCallHandler(Map<String, dynamic> arguments) {
     var observerMap = _eventMap[arguments['eventName']];
     observerMap?.forEach((key, observer) {
       try {

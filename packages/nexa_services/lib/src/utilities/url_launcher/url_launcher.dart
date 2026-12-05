@@ -1,6 +1,6 @@
 // ignore_for_file: avoid_classes_with_only_static_members
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nexa_theme/nexa_theme.dart';
 import 'package:nexa_ui/nexa_ui.dart';
 import 'package:url_launcher/url_launcher.dart' as launcher;

@@ -1,6 +1,6 @@
 import 'dart:async' show unawaited;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Adds a tilt-and-depth hover effect around a custom child.
 class AnimatedHover extends StatefulWidget {

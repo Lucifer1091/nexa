@@ -5,10 +5,9 @@ import 'dart:typed_data';
 import 'dart:ui' as ui;
 
 import 'package:flutter/foundation.dart' show kIsWeb;
-import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-
+import 'package:material_ui/material_ui.dart';
 import 'package:nexa_core/nexa_core.dart';
 
 class ImageConverter {

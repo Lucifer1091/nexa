@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class ToastPositionWidget extends StatelessWidget {
   /// A widget to position the toast in the screen

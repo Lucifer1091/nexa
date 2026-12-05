@@ -1,7 +1,7 @@
 import 'package:file_picker/file_picker.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nexa_theme/nexa_theme.dart';
 import 'package:nexa_ui/nexa_ui.dart';
 import 'package:path/path.dart' as p;
@@ -119,14 +119,13 @@ class FileService {
   static Future<MyPickedFile?> _pickUsingFilePicker({
     int? maxSizeInBytes,
   }) async {
-    final FilePickerResult? result = await FilePicker.pickFiles(
+    final picked = await FilePicker.pickFile(
       type: FileType.custom,
       allowedExtensions: _imageExtensions,
     );
+    if (picked == null) return null;
 
-    if (result == null) return null;
-
-    final file = MyPickedFile.fromPath(result.files.single.path!);
+    final file = _toMyPickedFile(picked);
 
     if (!_isValidImageFormat(file)) {
       return null;
@@ -137,16 +136,28 @@ class FileService {
     return file;
   }
 
+  /// Converts a file_picker result through its XFile, which works on every
+  /// platform (on the web the path is a blob: URL and the bytes are kept).
+  static MyPickedFile _toMyPickedFile(PlatformFile file) =>
+      file.xFile.toMyPickedFile();
+
+  /// The lower-case extension without the dot. Uses the name, because on the
+  /// web the path is a blob: URL without one.
+  static String _extensionOf(MyPickedFile file) => p
+      .extension(file.name.isNotEmpty ? file.name : file.path)
+      .toLowerCase()
+      .replaceFirst('.', '');
+
   static bool _isValidImageFormat(MyPickedFile image) {
-    final ext = p.extension(image.path).toLowerCase();
+    final ext = _extensionOf(image);
     return _imageMimeTypes.contains(image.mimeType) ||
-        _imageExtensions.contains(ext.replaceFirst('.', ''));
+        _imageExtensions.contains(ext);
   }
 
   static bool _isValidVideoFormat(MyPickedFile video) {
-    final ext = p.extension(video.path).toLowerCase();
+    final ext = _extensionOf(video);
     return _videoMimeTypes.contains(video.mimeType) ||
-        _videoExtensions.contains(ext.replaceFirst('.', ''));
+        _videoExtensions.contains(ext);
   }
 
   static Future<bool> _validateFileSize(
@@ -167,36 +178,21 @@ class FileService {
     int? maxSizeInBytes,
   }) async {
     try {
-      final FilePickerResult? result = await FilePicker.pickFiles(
+      final picked = await FilePicker.pickFile(
         type: FileType.custom,
         allowedExtensions:
             allowedExtensions ?? [..._imageExtensions, ..._documentExtensions],
       );
+      if (picked == null) return null;
 
-      if (result == null) return null;
-
-      final file = result.files.single;
-      final fileExt = file.extension?.toLowerCase();
-
+      final fileExt = picked.extension?.toLowerCase();
       if (!_isValidFileExtension(fileExt, extensions: allowedExtensions)) {
         return null;
       }
 
-      if (maxSizeInBytes != null && file.size > maxSizeInBytes) {
-        return null;
-      }
-
-      return MyPlatform.isWeb
-          ? MyPickedFile.fromData(
-              file.bytes!,
-              mimeType: fileExt,
-              name: file.name,
-            )
-          : MyPickedFile.fromPath(
-              file.path!,
-              mimeType: fileExt,
-              name: file.name,
-            );
+      final file = _toMyPickedFile(picked);
+      if (!await _validateFileSize(file, maxSizeInBytes)) return null;
+      return file;
     } on PlatformException catch (_) {}
     return null;
   }
@@ -222,14 +218,11 @@ class FileService {
         );
         return files.map((file) => file.toMyPickedFile()).toList();
       } else {
-        final FilePickerResult? result = await FilePicker.pickFiles(
-          type: FileType.image,
-          allowMultiple: true,
-        );
-        final files = result?.paths
-            .map((path) => MyPickedFile.fromPath(path!))
+        final picked = await FilePicker.pickFiles(type: FileType.image);
+        return picked
+            .take(maxLimit ?? picked.length)
+            .map(_toMyPickedFile)
             .toList();
-        return files?.sublist(0, maxLimit ?? files.length);
       }
     } on PlatformException catch (_) {}
     return null;
@@ -278,14 +271,13 @@ class FileService {
   static Future<MyPickedFile?> _pickVideoUsingFilePicker({
     int? maxSizeInBytes,
   }) async {
-    final FilePickerResult? result = await FilePicker.pickFiles(
+    final picked = await FilePicker.pickFile(
       type: FileType.custom,
       allowedExtensions: _videoExtensions,
     );
+    if (picked == null) return null;
 
-    if (result == null) return null;
-
-    final file = MyPickedFile.fromPath(result.files.single.path!);
+    final file = _toMyPickedFile(picked);
 
     if (!_isValidVideoFormat(file)) {
       return null;
@@ -309,28 +301,16 @@ class FileService {
         );
         return files.map((file) => file.toMyPickedFile()).toList();
       } else {
-        final FilePickerResult? result = await FilePicker.pickFiles(
-          allowMultiple: true,
+        final picked = await FilePicker.pickFiles(
           type: FileType.custom,
           allowedExtensions: _videoExtensions,
         );
-
-        if (result == null) return null;
-
-        final videos = result.paths
-            .map((path) => MyPickedFile.fromPath(path!))
-            .toList();
-
-        for (final video in videos) {
-          if (!_isValidVideoFormat(video)) {
-            return null;
-          }
-        }
-
-        return _buildXFilesList(
-          result.files,
+        final videos = await _withinSize(
+          picked.map(_toMyPickedFile),
           maxSizeInBytes,
-        ).sublist(0, maxLimit ?? videos.length);
+        );
+        if (!videos.every(_isValidVideoFormat)) return null;
+        return videos.take(maxLimit ?? videos.length).toList();
       }
     } on PlatformException catch (_) {}
     return null;
@@ -341,47 +321,34 @@ class FileService {
     int? maxSizeInBytes,
   }) async {
     try {
-      final FilePickerResult? result = await FilePicker.pickFiles(
+      final picked = await FilePicker.pickFiles(
         type: FileType.custom,
-        allowMultiple: true,
         allowedExtensions: allowedExtensions ?? _allExtensions,
       );
 
-      if (result == null) return null;
-
       // Validate all file extensions
-      for (final file in result.files) {
+      for (final file in picked) {
         final fileExt = file.extension?.toLowerCase();
-        if (!_isValidFileExtension(fileExt)) {
+        if (!_isValidFileExtension(fileExt, extensions: allowedExtensions)) {
           return null;
         }
       }
 
-      return _buildXFilesList(result.files, maxSizeInBytes);
+      return await _withinSize(picked.map(_toMyPickedFile), maxSizeInBytes);
     } on PlatformException catch (_) {}
     return null;
   }
 
-  static List<MyPickedFile> _buildXFilesList(
-    List<PlatformFile> files,
+  /// The files no larger than [maxSizeInBytes] (all of them when it is null).
+  static Future<List<MyPickedFile>> _withinSize(
+    Iterable<MyPickedFile> files,
     int? maxSizeInBytes,
-  ) {
-    return files
-        .where((file) => maxSizeInBytes == null || file.size <= maxSizeInBytes)
-        .map(
-          (file) => MyPlatform.isWeb
-              ? MyPickedFile.fromData(
-                  file.bytes!,
-                  mimeType: file.extension?.toLowerCase(),
-                  name: file.name,
-                )
-              : MyPickedFile.fromPath(
-                  file.path!,
-                  mimeType: file.extension?.toLowerCase(),
-                  name: file.name,
-                ),
-        )
-        .toList();
+  ) async {
+    final result = <MyPickedFile>[];
+    for (final file in files) {
+      if (await _validateFileSize(file, maxSizeInBytes)) result.add(file);
+    }
+    return result;
   }
 
   static Future<MyPickedFile?> showFilePickerPopup(

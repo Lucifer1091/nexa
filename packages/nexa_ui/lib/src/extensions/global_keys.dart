@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Geometry helpers for a mounted widget referenced by a [GlobalKey].
 extension GlobalKeyExt on GlobalKey<State<StatefulWidget>> {

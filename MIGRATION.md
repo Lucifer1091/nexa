@@ -28,6 +28,19 @@ To depend on less, map each old entrypoint to its new library:
 
 ## Breaking changes
 
+- **Flutter 3.50 and `material_ui`.** nexa requires Flutter 3.50+ and Dart
+  3.14+, and uses `package:material_ui` and `package:cupertino_ui` instead of
+  the deprecated `package:flutter/material.dart` and `cupertino.dart`. Those
+  are separate copies of the libraries, so types such as `ThemeData` from
+  `toMaterialTheme()` belong to `material_ui`. Migrate the app the same way:
+
+  ```sh
+  dart fix --apply --code=migrate_design_widgets
+  ```
+
+  If a dependency still uses `package:flutter/material.dart`, wrap the app in
+  `MaterialUiCompatibilityBridge` (from `material_ui`) in `MaterialApp.builder`
+  so its widgets see the theme and localizations.
 - **`MyUILayer(platform: ...)`.** `MyUpload` and `MyLinkText` no longer call
   the image picker and `url_launcher` directly; they use the
   `MyPlatformDelegate` installed by `MyUILayer`. Pass

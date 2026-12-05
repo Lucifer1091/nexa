@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nexa_gallery/nexa_catalog.dart';
 
 import '../../base/example_widget.dart';

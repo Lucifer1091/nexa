@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'dart:collection';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// A custom [IndexedStack] implementation with optional fade transition
 /// and page caching logic controlled by optional [MyIndexedStackController].

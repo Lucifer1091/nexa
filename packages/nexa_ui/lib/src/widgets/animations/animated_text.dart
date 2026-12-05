@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'dart:math';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Animated Text that displays a [Text] element as if it is being typed one
 /// character at a time. Similar to [AnimatedTypewriter], but shows a cursor.

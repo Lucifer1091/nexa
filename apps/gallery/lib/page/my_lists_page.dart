@@ -1,7 +1,7 @@
 import 'dart:async';
 
+import 'package:material_ui/material_ui.dart';
 import 'package:nexa_gallery/nexa_catalog.dart';
-import 'package:flutter/material.dart';
 
 import '../base/example_widget.dart';
 
@@ -187,7 +187,7 @@ class MyListsPage extends StatelessWidget {
           header: header,
           footer: footer,
           paginationWidget: pagination,
-          separatorBuilder: (_, __) => const MyDivider(),
+          separatorBuilder: (_, _) => const MyDivider(),
           itemBuilder: (index, item) {
             return ListTile(
               leading: CircleAvatar(

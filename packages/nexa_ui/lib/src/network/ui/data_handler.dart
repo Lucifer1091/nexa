@@ -1,6 +1,6 @@
 // ignore_for_file: use_setters_to_change_properties
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Enum to represent different data states in the application
 ///

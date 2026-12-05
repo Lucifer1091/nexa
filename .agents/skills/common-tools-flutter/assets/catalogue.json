@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "source": "packages/*/lib/**/*.dart",
   "generatedBy": "dart run tool/generate_catalog.dart",
-  "fileCount": 592,
+  "fileCount": 590,
   "publicSymbolCount": 1053,
   "entrypointCount": 33,
   "entrypoints": [
@@ -43559,9 +43559,7 @@
         "packages/nexa_ui/lib/src/widgets/components/image_viewer/my_gallery_view_wrapper.dart",
         "packages/nexa_ui/lib/src/widgets/components/image_viewer/my_image_grid.dart",
         "packages/nexa_ui/lib/src/widgets/components/image_viewer/my_image_model.dart",
-        "packages/nexa_ui/lib/src/widgets/components/image_viewer/my_image_viewer.dart",
-        "packages/nexa_ui/lib/src/widgets/components/image_viewer/td_image_viewer.dart",
-        "packages/nexa_ui/lib/src/widgets/components/image_viewer/td_image_viewer_widget.dart"
+        "packages/nexa_ui/lib/src/widgets/components/image_viewer/my_image_viewer.dart"
       ],
       "privateDeclarationCount": 0,
       "platforms": []
@@ -43589,9 +43587,7 @@
         "packages/nexa_ui/lib/src/widgets/components/image_viewer/index.dart",
         "packages/nexa_ui/lib/src/widgets/components/image_viewer/my_image_grid.dart",
         "packages/nexa_ui/lib/src/widgets/components/image_viewer/my_image_model.dart",
-        "packages/nexa_ui/lib/src/widgets/components/image_viewer/my_image_viewer.dart",
-        "packages/nexa_ui/lib/src/widgets/components/image_viewer/td_image_viewer.dart",
-        "packages/nexa_ui/lib/src/widgets/components/image_viewer/td_image_viewer_widget.dart"
+        "packages/nexa_ui/lib/src/widgets/components/image_viewer/my_image_viewer.dart"
       ],
       "privateDeclarationCount": 1,
       "platforms": []
@@ -43619,9 +43615,7 @@
         "packages/nexa_ui/lib/src/widgets/components/image_viewer/index.dart",
         "packages/nexa_ui/lib/src/widgets/components/image_viewer/my_gallery_view_wrapper.dart",
         "packages/nexa_ui/lib/src/widgets/components/image_viewer/my_image_model.dart",
-        "packages/nexa_ui/lib/src/widgets/components/image_viewer/my_image_viewer.dart",
-        "packages/nexa_ui/lib/src/widgets/components/image_viewer/td_image_viewer.dart",
-        "packages/nexa_ui/lib/src/widgets/components/image_viewer/td_image_viewer_widget.dart"
+        "packages/nexa_ui/lib/src/widgets/components/image_viewer/my_image_viewer.dart"
       ],
       "privateDeclarationCount": 1,
       "platforms": []
@@ -43649,9 +43643,7 @@
         "packages/nexa_ui/lib/src/widgets/components/image_viewer/index.dart",
         "packages/nexa_ui/lib/src/widgets/components/image_viewer/my_gallery_view_wrapper.dart",
         "packages/nexa_ui/lib/src/widgets/components/image_viewer/my_image_grid.dart",
-        "packages/nexa_ui/lib/src/widgets/components/image_viewer/my_image_viewer.dart",
-        "packages/nexa_ui/lib/src/widgets/components/image_viewer/td_image_viewer.dart",
-        "packages/nexa_ui/lib/src/widgets/components/image_viewer/td_image_viewer_widget.dart"
+        "packages/nexa_ui/lib/src/widgets/components/image_viewer/my_image_viewer.dart"
       ],
       "privateDeclarationCount": 0,
       "platforms": []
@@ -43685,53 +43677,9 @@
         "packages/nexa_ui/lib/src/widgets/components/image_viewer/index.dart",
         "packages/nexa_ui/lib/src/widgets/components/image_viewer/my_gallery_view_wrapper.dart",
         "packages/nexa_ui/lib/src/widgets/components/image_viewer/my_image_grid.dart",
-        "packages/nexa_ui/lib/src/widgets/components/image_viewer/my_image_model.dart",
-        "packages/nexa_ui/lib/src/widgets/components/image_viewer/td_image_viewer.dart",
-        "packages/nexa_ui/lib/src/widgets/components/image_viewer/td_image_viewer_widget.dart"
+        "packages/nexa_ui/lib/src/widgets/components/image_viewer/my_image_model.dart"
       ],
       "privateDeclarationCount": 2,
-      "platforms": []
-    },
-    {
-      "path": "packages/nexa_ui/lib/src/widgets/components/image_viewer/td_image_viewer.dart",
-      "role": "internal implementation",
-      "domain": "components",
-      "family": "image_viewer",
-      "internal": true,
-      "directImportAllowed": false,
-      "declarations": [],
-      "exportedDeclarations": [],
-      "exposedBy": [],
-      "relatedFiles": [
-        "packages/nexa_ui/lib/src/widgets/components/image_viewer/index.dart",
-        "packages/nexa_ui/lib/src/widgets/components/image_viewer/my_gallery_view_wrapper.dart",
-        "packages/nexa_ui/lib/src/widgets/components/image_viewer/my_image_grid.dart",
-        "packages/nexa_ui/lib/src/widgets/components/image_viewer/my_image_model.dart",
-        "packages/nexa_ui/lib/src/widgets/components/image_viewer/my_image_viewer.dart",
-        "packages/nexa_ui/lib/src/widgets/components/image_viewer/td_image_viewer_widget.dart"
-      ],
-      "privateDeclarationCount": 0,
-      "platforms": []
-    },
-    {
-      "path": "packages/nexa_ui/lib/src/widgets/components/image_viewer/td_image_viewer_widget.dart",
-      "role": "internal implementation",
-      "domain": "components",
-      "family": "image_viewer",
-      "internal": true,
-      "directImportAllowed": false,
-      "declarations": [],
-      "exportedDeclarations": [],
-      "exposedBy": [],
-      "relatedFiles": [
-        "packages/nexa_ui/lib/src/widgets/components/image_viewer/index.dart",
-        "packages/nexa_ui/lib/src/widgets/components/image_viewer/my_gallery_view_wrapper.dart",
-        "packages/nexa_ui/lib/src/widgets/components/image_viewer/my_image_grid.dart",
-        "packages/nexa_ui/lib/src/widgets/components/image_viewer/my_image_model.dart",
-        "packages/nexa_ui/lib/src/widgets/components/image_viewer/my_image_viewer.dart",
-        "packages/nexa_ui/lib/src/widgets/components/image_viewer/td_image_viewer.dart"
-      ],
-      "privateDeclarationCount": 0,
       "platforms": []
     },
     {

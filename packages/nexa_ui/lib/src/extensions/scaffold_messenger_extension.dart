@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Convenience accessors for [ScaffoldMessenger] operations from [BuildContext].
 extension FHUScaffoldMessengerExtension on BuildContext {

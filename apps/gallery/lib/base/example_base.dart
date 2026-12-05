@@ -1,5 +1,5 @@
+import 'package:material_ui/material_ui.dart';
 import 'package:nexa_gallery/nexa_catalog.dart';
-import 'package:flutter/material.dart';
 
 typedef PageBuilder = Widget Function(
   BuildContext context,

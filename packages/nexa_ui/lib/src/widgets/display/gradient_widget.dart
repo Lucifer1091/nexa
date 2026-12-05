@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// A [GradientWidget] applies a gradient effect to its child widget
 /// and offers extensive customization options for blending, alignment,

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Extensions for [State] classes to provide safe widget operations.
 extension StateExtensions<T extends StatefulWidget> on State<T> {

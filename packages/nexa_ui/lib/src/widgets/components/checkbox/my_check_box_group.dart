@@ -1,4 +1,4 @@
-import 'package:flutter/cupertino.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:nexa_core/nexa_core.dart';
 
 import 'package:nexa_theme/nexa_theme.dart';

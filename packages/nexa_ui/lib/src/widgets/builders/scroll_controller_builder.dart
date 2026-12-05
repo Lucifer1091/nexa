@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// {@template ScrollControllerBuilder}
 /// A widget that exposes a ScrollController to the child, thereby allowing

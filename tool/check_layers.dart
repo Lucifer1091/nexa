@@ -7,6 +7,9 @@
 //   nexa_services  Flutter     -> nexa_core, nexa_theme, nexa_ui
 //   nexa           umbrella    -> all of the above
 //
+// It also rejects deprecated libraries (dart:html, dart:js, dart:js_util, and
+// package:flutter/material.dart and cupertino.dart since Flutter 3.47).
+//
 // Usage: dart run tool/check_layers.dart [workspace root]
 //
 // It checks the pubspec dependencies and every import, export and part URI
@@ -36,8 +39,15 @@ const _pureDart = {'nexa_core', 'nexa_network'};
 /// URIs that pure-Dart packages may not use.
 final _flutterUri = RegExp(r'^(package:flutter(_\w+)?/|dart:ui$)');
 
-/// Legacy web libraries; use package:web and dart:js_interop instead.
-const _legacyWebUris = {'dart:html', 'dart:js', 'dart:js_util'};
+/// Deprecated libraries and their replacements.
+const _replacedUris = {
+  'dart:html': 'package:web and dart:js_interop',
+  'dart:js': 'dart:js_interop',
+  'dart:js_util': 'dart:js_interop',
+  // Deprecated since Flutter 3.47; the design libraries moved to packages.
+  'package:flutter/material.dart': 'package:material_ui/material_ui.dart',
+  'package:flutter/cupertino.dart': 'package:cupertino_ui/cupertino_ui.dart',
+};
 
 final _directive = RegExp(
   r'^[ \t]*(?:import|export|part)\b([^;]*);',
@@ -132,8 +142,8 @@ Iterable<String> _checkSources(
         file.path.substring(dir.parent.parent.path.length + 1),
       );
       for (final uri in _uris(file.readAsStringSync())) {
-        if (_legacyWebUris.contains(uri)) {
-          yield '$path: uses $uri; use package:web and dart:js_interop.';
+        if (_replacedUris[uri] case final replacement?) {
+          yield '$path: uses $uri; use $replacement.';
         }
         if (_pureDart.contains(name) && _flutterUri.hasMatch(uri)) {
           yield '$path: $name must stay pure Dart, but imports $uri.';

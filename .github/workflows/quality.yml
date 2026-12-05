@@ -17,9 +17,16 @@ jobs:
           cache: true
       - run: flutter pub get
       - run: dart format --output=none --set-exit-if-changed .
-      # TODO(nexa Phase 4): drop --no-fatal-infos once the material_ui /
-      # cupertino_ui import migration removes the Flutter 3.47 deprecations.
-      - run: flutter analyze --no-fatal-infos
+      # Every analyzer info fails the build except missing API docs, which
+      # stay infos until Phase 7 documents the public API.
+      # TODO(nexa Phase 7): replace with plain `flutter analyze`.
+      - name: Analyze
+        run: |
+          flutter analyze --no-fatal-infos | tee analyze.txt
+          if grep -E '^\s*info •' analyze.txt | grep -v 'public_member_api_docs$'; then
+            echo "Analyzer infos other than missing docs must be fixed."
+            exit 1
+          fi
       - run: dart run tool/check_layers.dart
       # nexa_core and nexa_network are pure Dart: test them without Flutter,
       # on the VM and in Chrome (their web implementations).
@@ -85,6 +92,9 @@ jobs:
         working-directory: apps/gallery
       - if: matrix.target == 'web'
         run: dart run tool/check_font_manifest.dart apps/gallery/build/web/assets/FontManifest.json
+      - if: matrix.target == 'web'
+        run: flutter build web --wasm
+        working-directory: apps/gallery
       - if: matrix.target == 'linux'
         run: flutter build linux --debug
         working-directory: apps/gallery

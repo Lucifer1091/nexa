@@ -1,6 +1,6 @@
-import 'package:nexa_ui/theme.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:nexa_ui/theme.dart';
 
 class ThemeState {
   final ThemeMode mode;
@@ -47,8 +47,9 @@ class ThemeState {
   }
 }
 
-class ThemeNotifier extends StateNotifier<ThemeState> {
-  ThemeNotifier() : super(const ThemeState());
+class ThemeNotifier extends Notifier<ThemeState> {
+  @override
+  ThemeState build() => const ThemeState();
 
   void setMode(ThemeMode mode) {
     state = state.copyWith(mode: mode);
@@ -75,9 +76,9 @@ class ThemeNotifier extends StateNotifier<ThemeState> {
 }
 
 // Provider
-final themeProvider = StateNotifierProvider<ThemeNotifier, ThemeState>((ref) {
-  return ThemeNotifier();
-});
+final themeProvider = NotifierProvider<ThemeNotifier, ThemeState>(
+  ThemeNotifier.new,
+);
 
 String _labelFor(String value) {
   return value.isEmpty

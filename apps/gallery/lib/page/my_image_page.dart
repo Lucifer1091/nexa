@@ -1,11 +1,10 @@
-import 'package:flutter/material.dart';
+import 'dart:io';
 
-import 'package:nexa_gallery/nexa_catalog.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:nexa_gallery/nexa_catalog.dart';
 
 import '../../base/example_widget.dart';
-
-import 'dart:io';
 
 class MyImagePage extends StatefulWidget {
   const MyImagePage({super.key});

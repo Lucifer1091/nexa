@@ -360,8 +360,6 @@ Files under `packages/*/lib/src/` are implementation details. Navigate them when
 | `packages/nexa_ui/lib/src/widgets/components/image_viewer/my_image_grid.dart` | internal implementation | components / image_viewer | 1 | no |
 | `packages/nexa_ui/lib/src/widgets/components/image_viewer/my_image_model.dart` | internal implementation | components / image_viewer | 1 | no |
 | `packages/nexa_ui/lib/src/widgets/components/image_viewer/my_image_viewer.dart` | internal implementation | components / image_viewer | 4 | no |
-| `packages/nexa_ui/lib/src/widgets/components/image_viewer/td_image_viewer.dart` | internal implementation | components / image_viewer | 0 | no |
-| `packages/nexa_ui/lib/src/widgets/components/image_viewer/td_image_viewer_widget.dart` | internal implementation | components / image_viewer | 0 | no |
 | `packages/nexa_ui/lib/src/widgets/components/index.dart` | internal export index | components / index | 0 | no |
 | `packages/nexa_ui/lib/src/widgets/components/indexes/index.dart` | internal export index | components / indexes | 0 | no |
 | `packages/nexa_ui/lib/src/widgets/components/indexes/my_indexes.dart` | internal implementation | components / indexes | 1 | no |

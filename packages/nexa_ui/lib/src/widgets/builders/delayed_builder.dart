@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Delays showing [builder] and fades from [placeholder] to the built content.
 class DelayedBuilder extends StatefulWidget {

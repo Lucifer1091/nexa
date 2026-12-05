@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons_300.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nexa_gallery/nexa_catalog.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../base/example_widget.dart';
 
@@ -89,7 +89,7 @@ class MySideBarIconPageState extends State<MySideBarIconPage> {
           index: i,
           label: 'Options',
           value: i,
-          icon: LucideIcons.layoutDashboard300,
+          icon: LucideIcons300.layoutDashboard,
         ),
       );
       pages.add(getAnchorDemo(i));

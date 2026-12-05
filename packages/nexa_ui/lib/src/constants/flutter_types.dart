@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Callback that emits a [BuildContext].
 typedef ContextCallback = ValueChanged<BuildContext>;

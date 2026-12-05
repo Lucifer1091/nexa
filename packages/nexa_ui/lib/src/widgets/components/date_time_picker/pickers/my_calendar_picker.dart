@@ -1,8 +1,7 @@
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nexa_core/nexa_core.dart';
-
 import 'package:nexa_theme/nexa_theme.dart';
 
 import '../../../packages/gap/src/widgets/gap.dart';

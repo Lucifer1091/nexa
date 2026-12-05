@@ -1,7 +1,6 @@
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
-
+import 'package:material_ui/material_ui.dart';
 import 'package:nexa_theme/nexa_theme.dart';
 
 import '../../common/my_decorator.dart';
@@ -12,6 +11,7 @@ import '../../packages/gap/src/widgets/gap.dart';
 import '../divider/my_divider.dart';
 import '../text/my_text.dart';
 import './my_check_box_group.dart';
+
 part 'my_check_icon.dart';
 
 enum MyCheckboxShape { circle, square, check }

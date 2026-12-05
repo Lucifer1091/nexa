@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nexa/nexa.dart';
 
 /// A minimal app wired up with nexa: themes, the UI layer and the platform

@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// A [Stack] that lets overflowing children receive pointer events.
 class OverflowableStack extends Stack {

@@ -1,8 +1,8 @@
-import 'package:nexa_gallery/nexa_catalog.dart';
-import 'package:nexa_gallery/theme_notifier.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:nexa_gallery/nexa_catalog.dart';
+import 'package:nexa_gallery/theme_notifier.dart';
 
 class MyAppBar extends ConsumerWidget implements PreferredSizeWidget {
   const MyAppBar({super.key, this.title, this.titleWidget})

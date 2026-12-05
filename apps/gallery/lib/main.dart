@@ -1,8 +1,8 @@
-import 'package:nexa_gallery/nexa_catalog.dart';
-import 'package:nexa_gallery/theme_notifier.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_web_plugins/url_strategy.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:nexa_gallery/nexa_catalog.dart';
+import 'package:nexa_gallery/theme_notifier.dart';
 
 import 'base/example_route.dart';
 import 'config.dart';

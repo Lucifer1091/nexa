@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Convenience helpers for nullable [GlobalKey] of [FormState].
 extension FormStateX on GlobalKey<FormState>? {
