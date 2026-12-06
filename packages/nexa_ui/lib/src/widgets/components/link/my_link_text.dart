@@ -1,5 +1,6 @@
 import 'package:flutter/gestures.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:nexa_theme/nexa_theme.dart';
 
 import '../../../extensions/widget.dart';
 import '../../common/my_platform_scope.dart';
@@ -44,6 +45,11 @@ class MyLinkText extends StatefulWidget {
 
   /// Overrides default behavior when tapping on links.
   /// Provides the url that was tapped.
+  ///
+  /// When null, the link is opened with [MyPlatformDelegate.openUrl]. If that
+  /// fails, a [SnackBar] with [MyTranslations.linkLaunchFailed] is shown in
+  /// the closest [ScaffoldMessenger], if any; an exception thrown by the
+  /// delegate is also reported through [FlutterError.reportError].
   final void Function(String url)? onLinkTap;
 
   @override
@@ -111,10 +117,34 @@ class _MyLinkTextState extends State<MyLinkText> {
     }
 
     final uri = Uri.parse(url);
+    final platform = MyPlatformScope.of(context, listen: false);
 
-    if (!await MyPlatformScope.of(context, listen: false).openUrl(uri)) {
-      throw Exception('Could not launch $uri');
+    bool opened;
+    try {
+      opened = await platform.openUrl(uri);
+    } catch (exception, stack) {
+      opened = false;
+      FlutterError.reportError(
+        FlutterErrorDetails(
+          exception: exception,
+          stack: stack,
+          library: 'nexa_ui',
+          context: ErrorDescription('while opening $uri from MyLinkText'),
+        ),
+      );
     }
+
+    if (!opened && mounted) _showLaunchFailed();
+  }
+
+  void _showLaunchFailed() {
+    ScaffoldMessenger.maybeOf(context)?.showSnackBar(
+      SnackBar(
+        content: Text(MyTranslations.of(context).linkLaunchFailed),
+        backgroundColor: Theme.of(context).colorScheme.error,
+        behavior: SnackBarBehavior.floating,
+      ),
+    );
   }
 
   @override

@@ -11,6 +11,10 @@ import './my_picker_item.dart';
 class MyPicker {
   MyPicker._();
 
+  static AnimationStyle? _animationStyle(Duration? duration) => duration == null
+      ? null
+      : AnimationStyle(duration: duration, reverseDuration: duration);
+
   /// Shows a bottom sheet with one scrolling column per list in [data].
   ///
   /// [onConfirm] is called with the selected index of every column when the
@@ -20,7 +24,8 @@ class MyPicker {
   /// [initialIndexes] sets the initially selected row of each column and
   /// defaults to the first. The result is the value the sheet is popped with.
   ///
-  /// The [duration] parameter is currently unused.
+  /// [duration] sets how long the sheet takes to slide in and out; when null
+  /// the Material bottom sheet default is used.
   static Future<T?> showMultiPicker<T>(
     BuildContext context, {
     required MultiPickerCallback? onConfirm,
@@ -28,7 +33,7 @@ class MyPicker {
     String? title,
     MultiPickerCallback? onCancel,
     List<int>? initialIndexes,
-    Duration duration = const Duration(milliseconds: 100),
+    Duration? duration,
     Color? barrierColor,
     double pickerHeight = 200,
     String? rightText,
@@ -43,6 +48,7 @@ class MyPicker {
     return showModalBottomSheet<T>(
       context: context,
       backgroundColor: Colors.transparent,
+      sheetAnimationStyle: _animationStyle(duration),
       barrierColor:
           barrierColor ??
           context.themed(MyColors.lightScrim, MyColors.darkScrim),
@@ -77,7 +83,8 @@ class MyPicker {
   /// column. [onConfirm] and [onCancel] receive the selected values, one per
   /// column. The sheet is not closed automatically on confirm.
   ///
-  /// The [duration] parameter is currently unused.
+  /// [duration] sets how long the sheet takes to slide in and out; when null
+  /// the Material bottom sheet default is used.
   static Future<void> showMultiLinkedPicker(
     BuildContext context, {
     required MultiPickerCallback? onConfirm,
@@ -86,7 +93,7 @@ class MyPicker {
     required List initialData,
     String? title,
     MultiPickerCallback? onCancel,
-    Duration duration = const Duration(milliseconds: 100),
+    Duration? duration,
     Color? barrierColor,
     String? rightText,
     String? leftText,
@@ -100,6 +107,7 @@ class MyPicker {
     return showModalBottomSheet(
       context: context,
       backgroundColor: Colors.transparent,
+      sheetAnimationStyle: _animationStyle(duration),
       barrierColor:
           barrierColor ??
           context.themed(MyColors.lightScrim, MyColors.darkScrim),

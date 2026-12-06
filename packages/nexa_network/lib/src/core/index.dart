@@ -16,6 +16,6 @@ export 'network_logger_config.dart';
 export 'network_method.dart';
 export 'network_request.dart';
 export 'network_response.dart';
-export 'response_decoder.dart';
+export 'network_response_decoder.dart';
 export 'retry_policy.dart';
 export 'token_provider.dart';

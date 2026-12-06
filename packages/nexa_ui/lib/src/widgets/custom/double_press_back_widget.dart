@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
+import 'package:nexa_theme/nexa_theme.dart';
 
 /// A widget that handles double press back navigation.
 ///
@@ -23,6 +24,8 @@ class DoublePressBackWidget extends StatefulWidget {
   final Widget child;
 
   /// The message to display when prompting the user to double press back.
+  ///
+  /// Defaults to [MyTranslations.pressBackAgainToExit].
   final String? message;
 
   /// Callback function that gets called on pop confirmation (double press).
@@ -62,7 +65,10 @@ class _DoublePressBackWidgetState extends State<DoublePressBackWidget> {
           ?..hideCurrentSnackBar()
           ..showSnackBar(
             SnackBar(
-              content: Text(widget.message ?? 'Press back again to exit'),
+              content: Text(
+                widget.message ??
+                    MyTranslations.of(context).pressBackAgainToExit,
+              ),
               duration: _timeout,
             ),
           );

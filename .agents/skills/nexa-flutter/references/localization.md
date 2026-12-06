@@ -74,24 +74,115 @@ Owned public members:
 
 Visible strings used by the design system.
 
-Applications can subclass this type or return a customized instance from
-[MyLocalizationsDelegate.resolver].
+Every text that nexa_ui and nexa_services show by default comes from here,
+so an application can translate them in one place. Applications can
+subclass this type or return a customized instance from
+[MyLocalizationsDelegate.resolver]. Strings that contain a placeholder in
+braces, such as `{count}`, have it replaced before they are shown.
 
 Owned public members:
-- `const MyTranslations ({this.loading = 'Loading…', this.retry = 'Retry', this.error = 'Something went wrong.', this.filePickFailed = 'Could not pick the file.', this.invalidFileFormat = 'Unsupported file format.', this.linkLaunchFailed = 'Could not open link. Please try again later.', this.dismiss = 'Dismiss', this.uploadImage = 'Upload image', this.uploadImagePrompt = 'How would you like to add the image?', this.captureFromCamera = 'Capture from camera', this.uploadFromGallery = 'Choose from gallery', this.cancel = 'Cancel', this.biometricReason = 'Confirm it’s you to continue.'})`
+- `const MyTranslations ({this.loading = 'Loading…', this.retry = 'Retry', this.error = 'Something went wrong.', this.filePickFailed = 'Could not pick the file.', this.invalidFileFormat = 'Unsupported file format.', this.linkLaunchFailed = 'Could not open link. Please try again later.', this.dismiss = 'Dismiss', this.uploadImage = 'Upload image', this.uploadImagePrompt = 'How would you like to add the image?', this.captureFromCamera = 'Capture from camera', this.uploadFromGallery = 'Choose from gallery', this.cancel = 'Cancel', this.biometricReason = 'Confirm it’s you to continue.', this.confirm = 'Confirm', this.ok = 'OK', this.next = 'Next', this.previous = 'Previous', this.back = 'Back', this.save = 'Save', this.apply = 'Apply', this.clear = 'Clear', this.top = 'Top', this.tryAgain = 'Try Again', this.firstPage = 'First page', this.lastPage = 'Last page', this.pageIndicatorLabel = 'Indicator {index} of {count}', this.switchOn = 'Open', this.switchOff = 'Close', this.noData = 'No dat...`
+- `final String accentColor;`
+- `final String accentColorDescription;`
+- `final String accentColorLabel;`
+- `final String apply;`
+- `final String back;`
+- `final String base;`
+- `final String baseColor;`
+- `final String baseColorDescription;`
+- `final String baseColorLabel;`
 - `final String biometricReason;`
 - `final String cancel;`
 - `final String captureFromCamera;`
+- `final String clear;`
+- `final String closeThemePicker;`
+- `final String confirm;`
+- `final String country;`
+- `final String daysSymbol;`
 - `final String dismiss;`
+- `final String emptySubtitle;`
+- `final String emptyTitle;`
 - `final String error;`
+- `final String errorSubtitle;`
+- `final String errorTitle;`
+- `final String errorWithMessage;`
 - `final String filePickFailed;`
+- `final String firstPage;`
+- `final String foundationLabel;`
+- `final String from;`
+- `final String gallery;`
+- `final String hoursSymbol;`
+- `final String hoursUnit;`
 - `final String invalidFileFormat;`
+- `final String keyAlt;`
+- `final String keyControl;`
+- `final String keyMeta;`
+- `final String keyShift;`
+- `final String lastDays;`
+- `final String lastMonth;`
+- `final String lastMonths;`
+- `final String lastPage;`
+- `final String lastYear;`
 - `final String linkLaunchFailed;`
 - `final String loading;`
+- `final String millisecondsUnit;`
+- `final String minutesSymbol;`
+- `final String minutesUnit;`
+- `final String next;`
+- `final String noData;`
+- `final String noInternetSubtitle;`
+- `final String noInternetTitle;`
+- `final String noOptions;`
+- `final String ok;`
+- `final String pageIndicatorLabel;`
+- `final String pageNotFoundSubtitle;`
+- `final String pageNotFoundTitle;`
+- `final String pressBackAgainToExit;`
+- `final String previous;`
+- `final String pullToRefresh;`
+- `final String readLess;`
+- `final String readMore;`
+- `final String refreshComplete;`
+- `final String refreshing;`
+- `final String releaseToRefresh;`
+- `final String restrictedSubtitle;`
+- `final String restrictedTitle;`
 - `final String retry;`
+- `final String sameAsBase;`
+- `final String sameAsBaseAccentLabel;`
+- `final String save;`
+- `final String secondsSymbol;`
+- `final String secondsUnit;`
+- `final String selectColor;`
+- `final String selectDate;`
+- `final String selectDateRange;`
+- `final String selectDuration;`
+- `final String selectMonth;`
+- `final String selectTime;`
+- `final String selectTimeRange;`
+- `final String selectYear;`
+- `final String switchOff;`
+- `final String switchOn;`
+- `final String themeMode;`
+- `final String themeModeDark;`
+- `final String themeModeDarkDescription;`
+- `final String themeModeLabel;`
+- `final String themeModeLight;`
+- `final String themeModeLightDescription;`
+- `final String themeModeSystem;`
+- `final String themeModeSystemDescription;`
+- `final String themePickerDescription;`
+- `final String themePickerTitle;`
+- `final String thisMonth;`
+- `final String thisYear;`
+- `final String to;`
+- `final String top;`
+- `final String tryAgain;`
+- `final String uploadError;`
 - `final String uploadFromGallery;`
 - `final String uploadImage;`
 - `final String uploadImagePrompt;`
+- `final String uploadRetry;`
 - `static MyTranslations of (BuildContext context)`
 
 ### `MyTranslationsResolver`

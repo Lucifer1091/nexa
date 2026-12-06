@@ -38,8 +38,8 @@ class MyPagination extends StatelessWidget {
     this.activeButtonType = MyButtonType.outline,
     this.inactiveButtonType = MyButtonType.ghost,
     this.navigationButtonType = MyButtonType.ghost,
-    this.previousLabel = 'Previous',
-    this.nextLabel = 'Next',
+    this.previousLabel,
+    this.nextLabel,
     this.ellipsis,
     this.previousIcon = LucideIcons.chevronLeft,
     this.nextIcon = LucideIcons.chevronRight,
@@ -106,11 +106,11 @@ class MyPagination extends StatelessWidget {
   /// [MyButtonType.ghost].
   final MyButtonType navigationButtonType;
 
-  /// The label of the previous button. Defaults to 'Previous'.
-  final String previousLabel;
+  /// The label of the previous button. Defaults to [MyTranslations.previous].
+  final String? previousLabel;
 
-  /// The label of the next button. Defaults to 'Next'.
-  final String nextLabel;
+  /// The label of the next button. Defaults to [MyTranslations.next].
+  final String? nextLabel;
 
   /// The widget shown in the ellipsis buttons, or null for an ellipsis icon.
   final Widget? ellipsis;
@@ -177,12 +177,13 @@ class MyPagination extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final t = MyTranslations.of(context);
     final controls = <Widget>[
       if (!hidePreviousOnFirstPage || hasPrevious)
         _navigationButton(
           key: const ValueKey('my_pagination.previous'),
           icon: previousIcon,
-          label: showLabel ? previousLabel : null,
+          label: showLabel ? previousLabel ?? t.previous : null,
           enabled: hasPrevious,
           onTap: () => _selectPage(effectivePage - 1),
         ),
@@ -192,7 +193,7 @@ class MyPagination extends StatelessWidget {
             key: const ValueKey('my_pagination.first'),
             icon: firstIcon,
             onTap: () => _selectPage(1),
-            tooltip: 'First page',
+            tooltip: t.firstPage,
           ),
         _ellipsisButton(
           key: const ValueKey('my_pagination.previous_more'),
@@ -210,14 +211,14 @@ class MyPagination extends StatelessWidget {
             key: const ValueKey('my_pagination.last'),
             icon: lastIcon,
             onTap: () => _selectPage(effectiveTotalPages),
-            tooltip: 'Last page',
+            tooltip: t.lastPage,
           ),
       ],
       if (!hideNextOnLastPage || hasNext)
         _navigationButton(
           key: const ValueKey('my_pagination.next'),
           icon: nextIcon,
-          label: showLabel ? nextLabel : null,
+          label: showLabel ? nextLabel ?? t.next : null,
           iconPosition: MyButtonIconPosition.right,
           enabled: hasNext,
           onTap: () => _selectPage(effectivePage + 1),

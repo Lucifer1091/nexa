@@ -90,13 +90,13 @@ MyActionSheet.showListActionSheet(
 ```
 
 Owned public members:
-- `MyActionSheet (this.context, {required this.items, this.align = MyActionSheetAlign.center, this.cancelText = 'Cancel', this.count = 8, this.rows = 2, this.itemHeight = 96.0, this.itemMinWidth = 80.0, this.description, this.showCancel = true, this.showPagination = false, this.scrollable = false, this.theme = MyActionSheetTheme.list, this.visible = false, this.onCancel, this.onClose, this.onSelected, this.showOverlay = true, this.closeOnOverlayClick = true, this.useSafeArea = true})`
+- `MyActionSheet (this.context, {required this.items, this.align = MyActionSheetAlign.center, this.cancelText, this.count = 8, this.rows = 2, this.itemHeight = 96.0, this.itemMinWidth = 80.0, this.description, this.showCancel = true, this.showPagination = false, this.scrollable = false, this.theme = MyActionSheetTheme.list, this.visible = false, this.onCancel, this.onClose, this.onSelected, this.showOverlay = true, this.closeOnOverlayClick = true, this.useSafeArea = true})`
 - `final BuildContext context;`
 - `final List<ActionSheetItem> items;`
 - `final MyActionSheetAlign align;`
 - `final MyActionSheetItemCallback? onSelected;`
 - `final MyActionSheetTheme theme;`
-- `final String cancelText;`
+- `final String? cancelText;`
 - `final String? description;`
 - `final VoidCallback? onCancel;`
 - `final VoidCallback? onClose;`
@@ -111,9 +111,9 @@ Owned public members:
 - `final double itemMinWidth;`
 - `final int count;`
 - `final int rows;`
-- `static void showGridActionSheet (BuildContext context, {required List<ActionSheetItem> items, MyActionSheetAlign align = MyActionSheetAlign.center, String cancelText = 'Cancel', bool showCancel = true, MyActionSheetItemCallback? onSelected, bool showOverlay = true, bool closeOnOverlayClick = true, int count = 8, int rows = 2, double itemHeight = 96.0, double itemMinWidth = 80.0, bool scrollable = false, bool showPagination = false, VoidCallback? onCancel, String? description, VoidCallback? onClose, bool useSafeArea = true})`
-- `static void showGroupActionSheet (BuildContext context, {required List<ActionSheetItem> items, MyActionSheetAlign align = MyActionSheetAlign.left, String cancelText = 'Cancel', bool showCancel = true, MyActionSheetItemCallback? onSelected, bool showOverlay = true, bool closeOnOverlayClick = true, double itemHeight = 96.0, double itemMinWidth = 80.0, VoidCallback? onCancel, VoidCallback? onClose, bool useSafeArea = true})`
-- `static void showListActionSheet (BuildContext context, {required List<ActionSheetItem> items, MyActionSheetAlign align = MyActionSheetAlign.center, String cancelText = 'Cancel', bool showCancel = true, VoidCallback? onCancel, MyActionSheetItemCallback? onSelected, bool showOverlay = true, bool closeOnOverlayClick = true, VoidCallback? onClose, bool useSafeArea = true})`
+- `static void showGridActionSheet (BuildContext context, {required List<ActionSheetItem> items, MyActionSheetAlign align = MyActionSheetAlign.center, String? cancelText, bool showCancel = true, MyActionSheetItemCallback? onSelected, bool showOverlay = true, bool closeOnOverlayClick = true, int count = 8, int rows = 2, double itemHeight = 96.0, double itemMinWidth = 80.0, bool scrollable = false, bool showPagination = false, VoidCallback? onCancel, String? description, VoidCallback? onClose, bool useSafeArea = true})`
+- `static void showGroupActionSheet (BuildContext context, {required List<ActionSheetItem> items, MyActionSheetAlign align = MyActionSheetAlign.left, String? cancelText, bool showCancel = true, MyActionSheetItemCallback? onSelected, bool showOverlay = true, bool closeOnOverlayClick = true, double itemHeight = 96.0, double itemMinWidth = 80.0, VoidCallback? onCancel, VoidCallback? onClose, bool useSafeArea = true})`
+- `static void showListActionSheet (BuildContext context, {required List<ActionSheetItem> items, MyActionSheetAlign align = MyActionSheetAlign.center, String? cancelText, bool showCancel = true, VoidCallback? onCancel, MyActionSheetItemCallback? onSelected, bool showOverlay = true, bool closeOnOverlayClick = true, VoidCallback? onClose, bool useSafeArea = true})`
 - `void close ()`
 - `void open ()`
 - `void show ()`
@@ -147,11 +147,11 @@ true.
 
 Owned public members:
 - `State<MyActionSheetGrid> createState ()`
-- `const MyActionSheetGrid ({required this.items, super.key, this.description, this.align = MyActionSheetAlign.center, this.count = 8, this.rows = 2, this.cancelText = 'Cancel', this.showCancel = true, this.showPagination = false, this.scrollable = false, this.onCancel, this.onSelected, this.itemHeight = 96.0, this.itemMinWidth = 80.0, this.useSafeArea = true})`
+- `const MyActionSheetGrid ({required this.items, super.key, this.description, this.align = MyActionSheetAlign.center, this.count = 8, this.rows = 2, this.cancelText, this.showCancel = true, this.showPagination = false, this.scrollable = false, this.onCancel, this.onSelected, this.itemHeight = 96.0, this.itemMinWidth = 80.0, this.useSafeArea = true})`
 - `final List<ActionSheetItem> items;`
 - `final MyActionSheetAlign align;`
 - `final MyActionSheetItemCallback? onSelected;`
-- `final String cancelText;`
+- `final String? cancelText;`
 - `final String? description;`
 - `final VoidCallback? onCancel;`
 - `final bool scrollable;`
@@ -176,11 +176,11 @@ Items whose [ActionSheetItem.group] is null are not shown.
 
 Owned public members:
 - `Widget build (BuildContext context)`
-- `const MyActionSheetGroup ({required this.items, super.key, this.align = MyActionSheetAlign.left, this.cancelText = 'Cancel', this.showCancel = true, this.onCancel, this.onSelected, this.itemHeight = 96.0, this.itemMinWidth = 80.0, this.radius = 32.0, this.useSafeArea = true})`
+- `const MyActionSheetGroup ({required this.items, super.key, this.align = MyActionSheetAlign.left, this.cancelText, this.showCancel = true, this.onCancel, this.onSelected, this.itemHeight = 96.0, this.itemMinWidth = 80.0, this.radius = 32.0, this.useSafeArea = true})`
 - `final List<ActionSheetItem> items;`
 - `final MyActionSheetAlign align;`
 - `final MyActionSheetItemCallback? onSelected;`
-- `final String cancelText;`
+- `final String? cancelText;`
 - `final VoidCallback? onCancel;`
 - `final bool showCancel;`
 - `final bool useSafeArea;`
@@ -229,11 +229,11 @@ The list layout of a [MyActionSheet]: one tappable row per item.
 
 Owned public members:
 - `Widget build (BuildContext context)`
-- `const MyActionSheetList ({required this.items, super.key, this.align = MyActionSheetAlign.center, this.cancelText = 'Cancel', this.description, this.showCancel = true, this.onCancel, this.onSelected, this.useSafeArea = true, this.radius = 32})`
+- `const MyActionSheetList ({required this.items, super.key, this.align = MyActionSheetAlign.center, this.cancelText, this.description, this.showCancel = true, this.onCancel, this.onSelected, this.useSafeArea = true, this.radius = 32})`
 - `final List<ActionSheetItem> items;`
 - `final MyActionSheetAlign align;`
 - `final MyActionSheetItemCallback? onSelected;`
-- `final String cancelText;`
+- `final String? cancelText;`
 - `final String? description;`
 - `final VoidCallback? onCancel;`
 - `final bool showCancel;`
@@ -259,12 +259,13 @@ Owned public members:
 - Kind: function
 - Import: `package:nexa_ui/components/actions.dart`
 - Source: `packages/nexa_ui/lib/src/widgets/components/action_sheet/my_action_sheet_item_widget.dart`
-- Signature: `Widget buildCancelButton(BuildContext context, bool showPagination, String cancelText, VoidCallback? onCancel)`
+- Signature: `Widget buildCancelButton(BuildContext context, bool showPagination, String? cancelText, VoidCallback? onCancel)`
 
 Builds the cancel button shown below the grid and group layouts.
 
 The top padding is larger when [showPagination] is true. Tapping the button
-calls [onCancel] and then pops the enclosing route.
+calls [onCancel] and then pops the enclosing route. [cancelText] defaults
+to [MyTranslations.cancel].
 
 ### `getMainAxisAlignment`
 
@@ -716,6 +717,10 @@ Owned public members:
 
 Clickable menu row with optional leading, trailing, and submenu content.
 
+In a vertical group the content fills the row, so [trailing] widgets line
+up at the end. In a horizontal group the row takes its natural
+width.
+
 Owned public members:
 - `State<MyMenuButton> createState ()`
 - `bool get hasLeading`
@@ -828,6 +833,9 @@ Owned public members:
 - Signature: `class MyMenuLabel extends StatelessWidget implements MyMenuItem`
 
 Non-interactive menu heading or informational row.
+
+Like [MyMenuButton], it fills the row in a vertical group and takes its
+natural width in a horizontal one.
 
 Owned public members:
 - `MyPopoverController? get submenuController`

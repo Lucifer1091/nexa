@@ -123,61 +123,70 @@ final class Debouncer {
 
 /// Runs an action at most once per [duration].
 ///
-/// Calls made while a previous call is still throttled are ignored and the
-/// future they return never completes.
+/// The first call opens a throttle window of [duration]. With
+/// [immediateFirstRun] its action runs at the start of the window (leading
+/// edge); without it the action runs when the window ends (trailing edge).
+/// Calls made while a window is open are ignored and the future they return
+/// never completes.
 final class Throttler {
-  /// Creates a [Throttler] that waits [duration] between runs.
+  /// Creates a [Throttler] with a throttle window of [duration].
   ///
   /// [duration] defaults to 300 milliseconds. If [immediateFirstRun] is `true`,
-  /// the first call runs immediately.
+  /// the call that opens a window runs immediately; otherwise it runs when
+  /// the window ends.
   Throttler([Duration? duration, this.immediateFirstRun = false])
     : duration = duration ?? const Duration(milliseconds: 300);
 
-  /// Creates a [Throttler] whose first call runs immediately.
+  /// Creates a [Throttler] whose calls run immediately when they open a
+  /// window.
   ///
   /// [duration] defaults to 300 milliseconds.
   Throttler.immediate([Duration? duration])
     : duration = duration ?? const Duration(milliseconds: 300),
       immediateFirstRun = true;
 
-  /// The throttle duration.
+  /// The throttle window.
   final Duration duration;
 
-  /// If true, the first call is executed immediately.
+  /// Whether the call that opens a window runs immediately (`true`) or when
+  /// the window ends (`false`, the default).
   final bool immediateFirstRun;
 
   Timer? _timer;
   bool _isAvailable = true;
 
-  /// Returns true if a throttle is in progress.
+  /// Returns true while a throttle window is open.
   bool get isRunning => _timer?.isActive ?? false;
 
-  /// Runs [action] if throttle period has elapsed.
-  /// Returns a [Future] that completes with the result of [action] when executed.
+  /// Runs [action] unless a throttle window is open.
+  ///
+  /// If no window is open, this call opens one and [action] runs immediately
+  /// when [immediateFirstRun] is `true`, or when the window closes otherwise.
+  /// The [immediateFirstRun] argument overrides the instance setting for this
+  /// call.
+  ///
+  /// Returns a [Future] that completes with the result (or error) of [action]
+  /// once it has run. If the call is throttled, or [cancel] is called before
+  /// a trailing action runs, the returned future never completes.
   Future<R> run<R>(FutureOrCallback<R> action, {bool? immediateFirstRun}) {
     immediateFirstRun ??= this.immediateFirstRun;
     final completer = Completer<R>();
 
-    if (immediateFirstRun && _isAvailable) {
-      _timer?.cancel();
-      _isAvailable = false;
-      _timer = Timer(duration, () {
-        _isAvailable = true;
-      });
-      unawaited(_runAction<R>(action, completer));
-      return completer.future;
-    }
-
-    if (_isAvailable) {
-      _isAvailable = false;
-      _timer = Timer(duration, () {
-        _isAvailable = true;
-      });
-      unawaited(_runAction<R>(action, completer));
-      return completer.future;
-    }
-
     // If throttled, return a future that never completes.
+    if (!_isAvailable) return completer.future;
+
+    _isAvailable = false;
+    if (immediateFirstRun) {
+      _timer = Timer(duration, () {
+        _isAvailable = true;
+      });
+      unawaited(_runAction<R>(action, completer));
+    } else {
+      _timer = Timer(duration, () {
+        _isAvailable = true;
+        unawaited(_runAction<R>(action, completer));
+      });
+    }
     return completer.future;
   }
 
@@ -209,7 +218,10 @@ final class Throttler {
   /// when it is executed. See [run] for more details.
   Future<R> call<R>(FutureOrCallback<R> action) => run<R>(action);
 
-  /// Allows to cancel current timer.
+  /// Closes the current throttle window so the next call is not throttled.
+  ///
+  /// A trailing action that has not run yet is dropped and its future never
+  /// completes.
   void cancel() {
     _timer?.cancel();
     _timer = null;

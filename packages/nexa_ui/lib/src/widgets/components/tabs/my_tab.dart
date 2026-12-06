@@ -8,6 +8,18 @@ const double _kTabHeight = 48;
 
 const double _kTextAndIconTabHeight = 72;
 
+/// Stands in for the [Icon] built from [MyTab.iconData], so that [Tab]'s
+/// "text, child or icon" assert and its [Tab.preferredSize] see an icon while
+/// the constructor stays const. [MyTab.icon] never returns it.
+class _IconDataPlaceholder extends StatelessWidget {
+  const _IconDataPlaceholder();
+
+  @override
+  Widget build(BuildContext context) => const SizedBox.shrink();
+}
+
+const Widget _kIconDataPlaceholder = _IconDataPlaceholder();
+
 /// The size of a [MyTab].
 enum MyTabSize {
   /// A 16 pixel label and a 22 pixel icon.
@@ -25,12 +37,16 @@ enum MyTabSize {
 class MyTab extends Tab {
   /// Creates a [MyTab].
   ///
-  /// The tab height is 48, or 72 when it has both an icon and a label. It can
-  /// be overridden with [height].
+  /// At least one of [text], [child], [icon] and [iconData] must be non-null;
+  /// [iconData] alone gives an icon-only tab. [icon] wins over [iconData].
+  ///
+  /// The tab height is 48, or 72 when it has both an icon (from [icon] or
+  /// [iconData]) and a label. It can be overridden with [height]. An icon from
+  /// [iconData] counts as an icon for [preferredSize] too.
   const MyTab({
     super.key,
     super.text,
-    super.icon,
+    Widget? icon,
     this.iconData,
     super.child,
     this.badge,
@@ -39,7 +55,7 @@ class MyTab extends Tab {
     this.enabled = true,
     this.size = MyTabSize.small,
     super.iconMargin = const EdgeInsets.only(bottom: 4, right: 8),
-  });
+  }) : super(icon: icon ?? (iconData == null ? null : _kIconDataPlaceholder));
 
   /// Whether the tab reacts to taps.
   ///
@@ -48,6 +64,16 @@ class MyTab extends Tab {
 
   /// The icon shown when no [icon] widget is given, sized according to [size].
   final IconData? iconData;
+
+  /// The icon of the tab: the `icon` widget passed to the constructor or, when
+  /// there is none, an [Icon] built from [iconData] and sized according to
+  /// [size].
+  @override
+  Widget? get icon {
+    final Widget? icon = super.icon;
+    if (!identical(icon, _kIconDataPlaceholder)) return icon;
+    return Icon(iconData, size: _getIconSize);
+  }
 
   /// The badge shown on top of the tab, when its `enabled` flag is true.
   final MyBadgeConfig? badge;
@@ -65,21 +91,20 @@ class MyTab extends Tab {
     final double calculatedHeight;
     Widget label;
 
-    final Widget? icon0 =
-        icon ?? (iconData != null ? Icon(iconData, size: _getIconSize) : null);
+    final Widget? tabIcon = icon;
 
-    if (icon0 == null) {
+    if (tabIcon == null) {
       calculatedHeight = _kTabHeight;
       label = _buildLabelText(context);
     } else if (text == null && child == null) {
       calculatedHeight = _kTabHeight;
-      label = icon0;
+      label = tabIcon;
     } else {
       calculatedHeight = _kTextAndIconTabHeight;
       label = Row(
         mainAxisAlignment: MainAxisAlignment.center,
         children: <Widget>[
-          icon0,
+          tabIcon,
           if (iconMargin != null)
             SizedBox(
               width: iconMargin?.horizontal,

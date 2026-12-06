@@ -138,11 +138,12 @@ MainAxisAlignment getMainAxisAlignment(MyActionSheetAlign align) {
 /// Builds the cancel button shown below the grid and group layouts.
 ///
 /// The top padding is larger when [showPagination] is true. Tapping the button
-/// calls [onCancel] and then pops the enclosing route.
+/// calls [onCancel] and then pops the enclosing route. [cancelText] defaults
+/// to [MyTranslations.cancel].
 Widget buildCancelButton(
   BuildContext context,
   bool showPagination,
-  String cancelText,
+  String? cancelText,
   VoidCallback? onCancel,
 ) {
   return Padding(
@@ -162,7 +163,7 @@ Widget buildCancelButton(
         height: 48,
         child: Center(
           child: MyText(
-            cancelText,
+            cancelText ?? MyTranslations.of(context).cancel,
             fontSize: context.bodyLarge.fontSize,
             textColor: context.colorScheme.foreground,
           ),

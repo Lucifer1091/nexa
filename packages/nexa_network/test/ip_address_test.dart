@@ -139,6 +139,6 @@ final class _ThrowingClient implements NetworkClient {
   @override
   Future<NetworkResponse<T>> send<T>(
     NetworkRequest request, {
-    required ResponseDecoder<T> decoder,
+    required NetworkResponseDecoder<T> decoder,
   }) async => throw StateError('boom');
 }

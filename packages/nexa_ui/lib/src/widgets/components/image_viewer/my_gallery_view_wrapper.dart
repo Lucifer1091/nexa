@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:nexa_theme/nexa_theme.dart';
 
 import '../image/my_image.dart';
 import './my_image_model.dart';
@@ -38,7 +39,7 @@ class GalleryImageViewWrapper extends StatefulWidget {
   /// The images to show.
   final List<MyImageModel> galleryItems;
 
-  /// The app bar title, defaults to "Gallery".
+  /// The app bar title, defaults to [MyTranslations.gallery].
   final String? titleGallery;
 
   /// A widget shown while an image loads.
@@ -53,9 +54,10 @@ class GalleryImageViewWrapper extends StatefulWidget {
   /// The largest zoom factor of an image.
   final double maxScale;
 
-  /// The corner radius of the images.
+  /// The corner radius of the images and of the thumbnails.
   ///
-  /// Currently not applied by this widget.
+  /// When null the images are not rounded and the thumbnails use the medium
+  /// theme radius.
   final BorderRadius? radius;
 
   /// Whether the pages run in reverse order.
@@ -105,7 +107,11 @@ class _GalleryImageViewWrapperState extends State<GalleryImageViewWrapper> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: widget.showAppBar
-          ? AppBar(title: Text(widget.titleGallery ?? 'Gallery'))
+          ? AppBar(
+              title: Text(
+                widget.titleGallery ?? MyTranslations.of(context).gallery,
+              ),
+            )
           : null,
       backgroundColor: widget.backgroundColor,
       body: SafeArea(
@@ -165,11 +171,14 @@ class _GalleryImageViewWrapperState extends State<GalleryImageViewWrapper> {
         minScale: widget.minScale,
         maxScale: widget.maxScale,
         child: Center(
-          child: MyImage(
-            source: item.source,
-            type: MyImageType.fitWidth,
-            loader: widget.loadingWidget,
-            error: widget.errorWidget,
+          child: ClipRRect(
+            borderRadius: widget.radius ?? BorderRadius.zero,
+            child: MyImage(
+              source: item.source,
+              type: MyImageType.fitWidth,
+              loader: widget.loadingWidget,
+              error: widget.errorWidget,
+            ),
           ),
         ),
       ),
@@ -191,6 +200,7 @@ class _GalleryImageViewWrapperState extends State<GalleryImageViewWrapper> {
           height: _currentPage == item.index ? 70 : 60,
           width: _currentPage == item.index ? 70 : 60,
           fit: BoxFit.cover,
+          borderRadius: widget.radius,
           error: widget.errorWidget,
           loader: widget.loadingWidget,
         ),

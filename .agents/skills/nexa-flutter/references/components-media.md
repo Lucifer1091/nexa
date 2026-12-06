@@ -17,7 +17,7 @@ Helpers to read a base64 image string.
 
 ### Setup and platform
 
-No conditional platform restriction is declared for this family under `packages/*/lib/`.
+- io
 
 ### Minimal supported import
 
@@ -362,12 +362,13 @@ MyImageViewer(
 
 Owned public members:
 - `State<MyImageViewer> createState ()`
-- `const MyImageViewer ({required this.images, super.key, this.initialIndex = 0, this.aspectRatio = 16 / 9, this.fit, this.borderRadius, this.thumbnailFit, this.thumbnailWidth = 55, this.thumbnailHeight = 55, this.thumbnailAlignment = MyThumbnailAlignment.bottom, this.thumbnailBorderRadius, this.thumbnailBorderWidth = 2, this.thumbnailBorderColor, this.style = MyThumbnailStyle.nextToSlider, this.minZoom = .5, this.maxZoom = 10, this.reverse = false, this.showThumbnails = true, this.builder})`
+- `const MyImageViewer ({required this.images, super.key, this.initialIndex = 0, this.aspectRatio = 16 / 9, this.fit, this.borderRadius, this.thumbnailFit, this.thumbnailWidth = 55, this.thumbnailHeight = 55, this.thumbnailAlignment = MyThumbnailAlignment.bottom, this.thumbnailBorderRadius, this.thumbnailBorderWidth = 2, this.thumbnailBorderColor, this.thumbnailShape = MyThumbnailShape.custom, this.style = MyThumbnailStyle.nextToSlider, this.minZoom = .5, this.maxZoom = 10, this.reverse = false, this.showThumbnails = true, this.builder})`
 - `final BorderRadius? borderRadius, thumbnailBorderRadius;`
 - `final BoxFit? fit, thumbnailFit;`
 - `final Color? thumbnailBorderColor;`
 - `final List<Object?> images;`
 - `final MyThumbnailAlignment thumbnailAlignment;`
+- `final MyThumbnailShape thumbnailShape;`
 - `final MyThumbnailStyle style;`
 - `final Widget Function(BuildContext context, Widget viewer, Widget thumbnails)? builder;`
 - `final bool reverse;`
@@ -401,9 +402,8 @@ Owned public members:
 - Source: `packages/nexa_ui/lib/src/widgets/components/image_viewer/my_image_viewer.dart`
 - Signature: `enum MyThumbnailShape`
 
-The shape of the thumbnails of an image viewer.
-
-Currently not used by [MyImageViewer].
+The shape of the thumbnails of a [MyImageViewer], set with
+[MyImageViewer.thumbnailShape].
 
 Owned public members:
 - `circle`
@@ -556,7 +556,7 @@ A pagination that shows the active slide and the total as text, such as
 
 Owned public members:
 - `Widget build (BuildContext context, SwiperPluginConfig config)`
-- `const MyFractionPagination ({this.width, this.height, this.borderRadius, this.backgroundColor, this.color = Colors.white, this.textStyle = const TextStyle(fontSize: 12, color: Colors.white, fontFamily: MyTypography.kDefaultFontFamily), this.activeTextStyle = const TextStyle(fontSize: 12, color: Colors.white, fontFamily: MyTypography.kDefaultFontFamily), this.key, this.activeColor = Colors.white})`
+- `const MyFractionPagination ({this.width, this.height, this.borderRadius, this.backgroundColor, this.color, this.textStyle, this.activeTextStyle, this.key, this.activeColor})`
 - `final Color? activeColor;`
 - `final Color? backgroundColor;`
 - `final Color? color;`
@@ -611,8 +611,8 @@ MySwiper(
 Owned public members:
 - `State<StatefulWidget> createState ()`
 - `const MySwiper ({required this.itemBuilder, required this.itemCount, this.indicatorLayout = PageIndicatorLayout.NONE, this.transformer, this.autoplay = false, this.layout = SwiperLayout.DEFAULT, this.autoplayDelay = kDefaultAutoplayDelayMs, this.autoplayDisableOnInteraction = true, this.duration = kDefaultAutoplayTransactionDuration, this.onIndexChanged, this.index, this.onTap, this.control, this.loop = true, this.curve = Curves.ease, this.scrollDirection = Axis.horizontal, this.pagination, this.plugins, this.physics, super.key, this.controller, this.customLayoutOption, this.containerHeight, this.containerWidth, this.viewportFraction = 1.0, this.itemHeight = double.infinity, this.itemWidth = double.infinity, this.outer = false, this.scale, this.fade})`
-- `factory MySwiper.children ({required List<Widget> children, bool autoplay = false, PageTransformer? transformer, int autoplayDelay = kDefaultAutoplayDelayMs, bool autoplayDisableOnInteraction = true, int duration = kDefaultAutoplayTransactionDuration, ValueChanged<int>? onIndexChanged, int index = 0, SwiperOnTap? onTap, bool loop = true, Curve curve = Curves.ease, Axis scrollDirection = Axis.horizontal, SwiperPlugin? pagination, SwiperPlugin? control, List<SwiperPlugin>? plugins, MySwiperController? controller, Key? key, CustomLayoutOption? customLayoutOption, ScrollPhysics? physics, double? containerHeight, double? containerWidth, double viewportFraction = 1.0, double itemHeight = double.infinity, double itemWidth = double.infinity, bool outer = false, double scale = 1.0})`
-- `factory MySwiper.list ({required List<dynamic> list, required SwiperDataBuilder<dynamic> builder, PageTransformer? transformer, CustomLayoutOption? customLayoutOption, bool autoplay = false, int autoplayDelay = kDefaultAutoplayDelayMs, bool autoplayDisableOnInteraction = true, int duration = kDefaultAutoplayTransactionDuration, ValueChanged<int>? onIndexChanged, int index = 0, SwiperOnTap? onTap, bool loop = true, Curve curve = Curves.ease, Axis scrollDirection = Axis.horizontal, SwiperPlugin? pagination, SwiperPlugin? control, List<SwiperPlugin>? plugins, MySwiperController? controller, Key? key, ScrollPhysics? physics, double? containerHeight, double? containerWidth, double viewportFraction = 1.0, double itemHeight = double.infinity, double itemWidth = double.infinity, bool outer = false, double scale = 1.0})`
+- `factory MySwiper.children ({required List<Widget> children, bool autoplay = false, PageTransformer? transformer, int autoplayDelay = kDefaultAutoplayDelayMs, bool autoplayDisableOnInteraction = true, int duration = kDefaultAutoplayTransactionDuration, ValueChanged<int>? onIndexChanged, int index = 0, SwiperOnTap? onTap, bool loop = true, Curve curve = Curves.ease, Axis scrollDirection = Axis.horizontal, SwiperPlugin? pagination, SwiperPlugin? control, List<SwiperPlugin>? plugins, MySwiperController? controller, Key? key, CustomLayoutOption? customLayoutOption, ScrollPhysics? physics, double? containerHeight, double? containerWidth, double viewportFraction = 1.0, double itemHeight = double.infinity, double itemWidth = double.infinity, bool outer = false, double? scale, double? fade})`
+- `factory MySwiper.list ({required List<dynamic> list, required SwiperDataBuilder<dynamic> builder, PageTransformer? transformer, CustomLayoutOption? customLayoutOption, bool autoplay = false, int autoplayDelay = kDefaultAutoplayDelayMs, bool autoplayDisableOnInteraction = true, int duration = kDefaultAutoplayTransactionDuration, ValueChanged<int>? onIndexChanged, int index = 0, SwiperOnTap? onTap, bool loop = true, Curve curve = Curves.ease, Axis scrollDirection = Axis.horizontal, SwiperPlugin? pagination, SwiperPlugin? control, List<SwiperPlugin>? plugins, MySwiperController? controller, Key? key, ScrollPhysics? physics, double? containerHeight, double? containerWidth, double viewportFraction = 1.0, double itemHeight = double.infinity, double itemWidth = double.infinity, bool outer = false, double? scale, double? fade})`
 - `final Axis scrollDirection;`
 - `final Curve curve;`
 - `final CustomLayoutOption? customLayoutOption;`
@@ -652,7 +652,10 @@ Owned public members:
 
 A pagination that shows previous and next arrow buttons.
 
-The buttons call `previous` and `next` on the swiper controller.
+The buttons call `previous` and `next` on the swiper controller. When the
+swiper does not loop, the previous button is hidden (or disabled, see
+[autoHideWhenAtBoundary]) on the first slide and the next button on the
+last slide.
 
 Owned public members:
 - `Widget build (BuildContext context, SwiperPluginConfig config)`
@@ -660,7 +663,7 @@ Owned public members:
 - `final Color? backgroundColor;`
 - `final Widget? backArrow;`
 - `final Widget? forwardArrow;`
-- `final bool? autoHideWhenAtBoundary;`
+- `final bool autoHideWhenAtBoundary;`
 - `final double? radius;`
 
 ### `MySwiperControl`
@@ -677,7 +680,7 @@ When the swiper does not loop, the arrow that cannot be used is drawn in
 
 Owned public members:
 - `Widget build (BuildContext context, SwiperPluginConfig config)`
-- `Widget buildButton (SwiperPluginConfig config, Color color, IconData iconDaga, int quarterTurns, bool previous)`
+- `Widget buildButton (BuildContext context, SwiperPluginConfig config, Color color, IconData iconDaga, int quarterTurns, bool previous)`
 - `const MySwiperControl ({this.iconPrevious = Icons.arrow_back_ios, this.iconNext = Icons.arrow_forward_ios, this.color, this.disableColor, this.key, this.size = 30.0, this.padding = const EdgeInsets.all(5)})`
 - `final Color? color;`
 - `final Color? disableColor;`
@@ -789,16 +792,16 @@ Dots that show the progress of a [PageController] using an animated
 
 Owned public members:
 - `State<StatefulWidget> createState ()`
-- `const PageIndicator ({super.key, this.size = 20.0, this.space = 5.0, this.count = 0, this.activeSize = 20.0, this.controller, this.color = Colors.white30, this.layout = PageIndicatorLayout.SLIDE, this.activeColor = Colors.white, this.scale = 0.6, this.dropHeight = 20.0})`
+- `const PageIndicator ({super.key, this.size = 20.0, this.space = 5.0, this.count = 0, this.activeSize, this.controller, this.color = Colors.white30, this.layout = PageIndicatorLayout.SLIDE, this.activeColor = Colors.white, this.scale = 0.6, this.dropHeight = 20.0})`
 - `final Color activeColor;`
 - `final Color color;`
 - `final PageController? controller;`
 - `final PageIndicatorLayout? layout;`
-- `final double activeSize;`
 - `final double dropHeight;`
 - `final double scale;`
 - `final double size;`
 - `final double space;`
+- `final double? activeSize;`
 - `final int count;`
 
 ### `PageIndicatorLayout`

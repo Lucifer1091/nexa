@@ -84,6 +84,8 @@ To depend on less, map each old entrypoint to its new library:
   | `TDPopupBottomDisplayPanel` | `MyPopupBottomDisplayPanel` |
   | `TDPopupBottomConfirmPanel` | `MyPopupBottomConfirmPanel` |
   | `TDPopupCenterPanel` | `MyPopupCenterPanel` |
+  | `MyRadioGroup(directionalTdRadios:)` | `MyRadioGroup(radios:)` |
+  | `Position` (range slider thumb) | `MySliderThumb` |
 
 - **Internals are no longer exported:** `TDPopupBasePanel`, the slider's
   `TDCapsule*` track shapes, `TDLoadingPainter` (unused, removed), the page
@@ -107,6 +109,93 @@ To depend on less, map each old entrypoint to its new library:
   (`[nexa] INFO message`) instead of a boxed `PrettyPrinter` block; the
   stack is printed only for `showDetails: true` or a given `stackTrace`. Apps
   that relied on nexa for `package:logger` must depend on it themselves.
+- **Renamed and retyped before 0.1.0:**
+  - `ResponseDecoder` is now `NetworkResponseDecoder` (the old name clashed
+    with dio's, so importing both needed `hide`).
+  - `JwtDecoder.getExpirationDate` returns `DateTime?`, `getRemainingTime`
+    and `getTokenTime` return `Duration?` (null when the claim is missing).
+  - `MySliderThemeData.copyWith(themeData:)` is now
+    `copyWith(sliderThemeData:)`.
+  - `MySwiper.children` / `.list`: `scale` is `double?` with no default, and
+    both take `fade`. `PageIndicator.activeSize` is `double?` (defaults to
+    `size`). `MySwiperArrowPagination.autoHideWhenAtBoundary` is a `bool`.
+  - `MyPicker.showMultiPicker` / `showMultiLinkedPicker`: `duration` is
+    `Duration?` (null uses the Material default).
+  - New: `MyImageViewer.thumbnailShape`, `MyChatCollapsible.duration` and
+    `curve`.
+- **Parameters that were silently ignored now work.** If you set them, the
+  look may change: `MyBadge.style`, `MyBanner.bannerWidth`,
+  `MyResult.iconSize` / `iconColor`, `MyTooltip.height`,
+  `MyBreadcrumbLink.normalColor` / `hoverColor`, `MyCheckbox.duration`,
+  `MyDecorator.borderWidth`, `MyUpload.onCancel`, `MyFractionPagination`
+  `color` / `activeColor`, `ScaleTransformBuilder.alignment`,
+  `PageIndicator.activeSize`, toast `maxHeight`,
+  `MySwipeCellAction.iconColor`, `MyImageGrid.reverse`,
+  `GalleryImageViewWrapper.radius`, `MyDurationPickerDialog.decoration`,
+  `MyBottomSheet.show(duration:)`, the picker `duration` and
+  `MyChatCollapsible.collapsed`.
+- **Behaviour changes:**
+  - `MyText` without `textScaler` follows the system text size (it used to
+    ignore it). Pass `textScaler: 1` for the old look.
+  - `MyFavoriteButton`: `icon` is the unselected icon and `selectedIcon` the
+    selected one (they were swapped). Swap them back if you worked around it.
+  - `MyDialogAnimation.slideLeftRight` / `slideRightLeft` move in the
+    direction their names say (they were reversed).
+  - `MyTable` no longer sorts your `data` list in place, and callback row
+    indices always refer to your `data`. A third click on a sort arrow
+    restores the original order.
+  - `MyLinkText` shows a SnackBar with `MyTranslations.linkLaunchFailed`
+    when a link can't be opened, instead of throwing.
+  - `MyBadge` with no `count` and no `message` shows a dot, not "null".
+  - `MySwiper`: an explicit `transformer` wins over `scale` / `fade`.
+    `MySwiperArrowPagination` on a non-looping swiper hides (or, with
+    `autoHideWhenAtBoundary: false`, disables) only the arrow at the end
+    instead of hiding both.
+  - `MySliderThemeData.copyWith` keeps the capsule style.
+  - `MyImage` with a `MyPickedFile` reads its bytes (in-memory files work).
+  - `MyTab(iconData:)` alone works; with text plus `iconData` its
+    `preferredSize` is 72 (it was 46).
+  - Draggable popup panels keep the dragged height.
+  - `CrossFadedTransition` shows a new child of the same type and key at
+    once (it used to keep the old one).
+  - `MyMenuButton` / `MyMenuLabel` work in horizontal `MyMenuGroup`s.
+  - `JwtDecoder.isExpired` is false for a token without `exp`, and true at
+    exactly `exp`. A non-numeric `exp` / `iat` throws `FormatException`.
+  - `RetryPolicy(maxAttempts:)` below 1 fails an assert (release builds
+    send once).
+  - `Throttler()` (default `immediateFirstRun: false`) runs the action when
+    the window ends; use `Throttler.immediate()` to run it at once.
+  - `InMemoryCache.fetch` runs the callback once for concurrent calls on a
+    key, and doesn't cache failures.
+  - `start.to(end, inclusive: false)` excludes `start` as well as `end`.
+- **All default UI text comes from `MyTranslations`** (`nexa_theme`), so
+  an app translates nexa in one place via `MyLocalizationsDelegate` /
+  `MyUILayer`. The English defaults are unchanged, apart from the hero dialog
+  barrier label (now `dismiss`, "Dismiss"). Signature changes:
+  - `cancelText` is `String?` (default `MyTranslations.cancel`) on
+    `MyActionSheet`, its `show*ActionSheet` methods, `MyActionSheetList`,
+    `MyActionSheetGrid`, `MyActionSheetGroup` and `buildCancelButton`.
+  - `MyPagination.previousLabel` / `nextLabel`, `MyUploadFile.loadingText` /
+    `retryText` / `errorText` and `MyReadMoreText.trimExpandedText` /
+    `trimCollapsedText` are `String?`.
+  - `MyError.generic` / `.empty` / `.noInternet` / `.restricted` /
+    `.pageNotFound`: `title` / `subtitle` default to the translated text, so
+    passing `null` no longer hides them; pass `''` instead.
+  - `MySwiperControl.buildButton` takes a `BuildContext` first.
+  - Custom `MyTranslations` subclasses get the new fields with English
+    defaults; override the ones you translate.
+- **More behaviour changes:**
+  - Bottom popup panels (`MyPopupBottomDisplayPanel`,
+    `MyPopupBottomConfirmPanel`) are 24 px shorter: the header space was
+    reserved twice.
+  - `MyTable.defaultSort` sorts the first display (it only highlighted the
+    arrow), and the active sort stays applied when `data` changes.
+  - `MyFavoriteButton` follows changes to `selected`.
+  - `MySwipeCellAction`: `spacing` runs along `direction`, and the label
+    uses `labelStyle.color` (white by default).
+  - `MyImage` reads file paths and `File`s through `MyPickedFile` instead of
+    `FileImage`; nexa_ui and nexa_services no longer import `dart:io`
+    outside conditional imports.
 - **Behaviour fixes you may notice** (each was a bug against the docs):
   - `DateTime.isNight` ends at 04:59, not 05:59. `isSameDate`, `isToday`
     and the month-boundary checks no longer slip a day near midnight outside

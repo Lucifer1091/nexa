@@ -161,6 +161,7 @@ class MySwiperDotsPagination extends SwiperPlugin {
         controller: config.pageController,
         layout: config.indicatorLayout,
         size: size,
+        activeSize: activeSize,
         activeColor: activeColor,
         color: color,
         space: space,
@@ -224,20 +225,18 @@ class MyFractionPagination extends SwiperPlugin {
     this.height,
     this.borderRadius,
     this.backgroundColor,
-    this.color = Colors.white,
-    this.textStyle = const TextStyle(
-      fontSize: 12,
-      color: Colors.white,
-      fontFamily: MyTypography.kDefaultFontFamily,
-    ),
-    this.activeTextStyle = const TextStyle(
-      fontSize: 12,
-      color: Colors.white,
-      fontFamily: MyTypography.kDefaultFontFamily,
-    ),
+    this.color,
+    this.textStyle,
+    this.activeTextStyle,
     this.key,
-    this.activeColor = Colors.white,
+    this.activeColor,
   });
+
+  static const TextStyle _defaultTextStyle = TextStyle(
+    fontSize: 12,
+    color: Colors.white,
+    fontFamily: MyTypography.kDefaultFontFamily,
+  );
 
   /// The width of the background.
   ///
@@ -259,20 +258,27 @@ class MyFractionPagination extends SwiperPlugin {
   /// Defaults to a translucent black.
   final Color? backgroundColor;
 
-  /// The color of the text.
+  /// The color of the separator and the total count.
   ///
-  /// Currently not used, the text is styled by [textStyle].
+  /// When set it overrides the color of [textStyle]; otherwise the color of
+  /// [textStyle] is used, or white.
   final Color? color;
 
   /// The color of the active slide number.
   ///
-  /// Currently not used, the number is styled by [activeTextStyle].
+  /// When set it overrides the color of [activeTextStyle]; otherwise the color
+  /// of [activeTextStyle] is used, or white.
   final Color? activeColor;
 
   /// The text style of the separator and the total count.
+  ///
+  /// It is merged onto the default style: white text of size 12 in the
+  /// default font family.
   final TextStyle? textStyle;
 
   /// The text style of the active slide number.
+  ///
+  /// It is merged onto the same default style as [textStyle].
   final TextStyle? activeTextStyle;
 
   /// The key given to the row or column that lays out the text.
@@ -280,6 +286,12 @@ class MyFractionPagination extends SwiperPlugin {
 
   @override
   Widget build(BuildContext context, SwiperPluginConfig config) {
+    final textStyle = _defaultTextStyle
+        .merge(this.textStyle)
+        .copyWith(color: color);
+    final activeTextStyle = _defaultTextStyle
+        .merge(this.activeTextStyle)
+        .copyWith(color: activeColor);
     Widget child;
     if (Axis.vertical == config.scrollDirection) {
       child = Column(
@@ -319,7 +331,10 @@ class MyFractionPagination extends SwiperPlugin {
 
 /// A pagination that shows previous and next arrow buttons.
 ///
-/// The buttons call `previous` and `next` on the swiper controller.
+/// The buttons call `previous` and `next` on the swiper controller. When the
+/// swiper does not loop, the previous button is hidden (or disabled, see
+/// [autoHideWhenAtBoundary]) on the first slide and the next button on the
+/// last slide.
 class MySwiperArrowPagination extends SwiperPlugin {
   /// Creates a [MySwiperArrowPagination].
   const MySwiperArrowPagination({
@@ -330,11 +345,13 @@ class MySwiperArrowPagination extends SwiperPlugin {
     this.autoHideWhenAtBoundary = true,
   });
 
-  /// Whether an arrow is hidden at the first or last slide.
+  /// What happens to an arrow that cannot be used because a swiper that does
+  /// not loop is at its first or last slide.
   ///
-  /// Arrows are always shown when the swiper loops. When this is false or null
-  /// and the swiper does not loop, no arrow is shown.
-  final bool? autoHideWhenAtBoundary;
+  /// When true (the default) the arrow is hidden; when false it stays visible,
+  /// dimmed and not tappable. Both arrows are always usable when the swiper
+  /// loops.
+  final bool autoHideWhenAtBoundary;
 
   /// The widget shown in the previous button.
   ///
@@ -356,56 +373,55 @@ class MySwiperArrowPagination extends SwiperPlugin {
   /// Defaults to translucent black.
   final Color? backgroundColor;
 
+  Widget _button({
+    required bool enabled,
+    required Widget child,
+    required VoidCallback onTap,
+  }) {
+    if (!enabled && autoHideWhenAtBoundary) return const SizedBox.shrink();
+    return Opacity(
+      opacity: enabled ? 1 : 0.4,
+      child: MyGestureDetector(
+        onTap: enabled ? onTap : null,
+        child: CircleAvatar(
+          radius: radius ?? 10.0,
+          backgroundColor: backgroundColor ?? Colors.black54,
+          child: child,
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context, SwiperPluginConfig config) {
-    final itemCount = config.itemCount;
-    final activeIndex = config.activeIndex;
+    final canGoBack = config.loop || config.activeIndex > 0;
+    final canGoForward =
+        config.loop || config.activeIndex < config.itemCount - 1;
 
     return Row(
       children: [
-        Visibility(
-          visible:
-              config.loop ||
-              ((autoHideWhenAtBoundary ?? false) && activeIndex != 0),
-          child: MyGestureDetector(
-            child: CircleAvatar(
-              radius: radius ?? 10.0,
-              backgroundColor: backgroundColor ?? Colors.black54,
-              child:
-                  backArrow ??
-                  const Icon(
-                    Icons.arrow_back_ios_outlined,
-                    color: Colors.white,
-                    size: 9,
-                  ),
-            ),
-            onTap: () {
-              unawaited(config.controller.previous());
-            },
-          ),
+        _button(
+          enabled: canGoBack,
+          onTap: () => unawaited(config.controller.previous()),
+          child:
+              backArrow ??
+              const Icon(
+                Icons.arrow_back_ios_outlined,
+                color: Colors.white,
+                size: 9,
+              ),
         ),
         const Spacer(),
-        Visibility(
-          visible:
-              config.loop ||
-              ((autoHideWhenAtBoundary ?? false) &&
-                  activeIndex != itemCount - 1),
-          child: MyGestureDetector(
-            child: CircleAvatar(
-              radius: radius ?? 10.0,
-              backgroundColor: backgroundColor ?? Colors.black54,
-              child:
-                  forwardArrow ??
-                  const Icon(
-                    Icons.arrow_forward_ios_outlined,
-                    color: Colors.white,
-                    size: 9,
-                  ),
-            ),
-            onTap: () {
-              unawaited(config.controller.next());
-            },
-          ),
+        _button(
+          enabled: canGoForward,
+          onTap: () => unawaited(config.controller.next()),
+          child:
+              forwardArrow ??
+              const Icon(
+                Icons.arrow_forward_ios_outlined,
+                color: Colors.white,
+                size: 9,
+              ),
         ),
       ],
     );

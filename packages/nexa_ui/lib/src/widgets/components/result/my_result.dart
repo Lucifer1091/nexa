@@ -53,7 +53,8 @@ class MyResult extends StatelessWidget {
 
   /// The icon shown above the title.
   ///
-  /// When null, a 70 pixel icon matching [theme] is shown.
+  /// When null, an icon matching [theme] is shown, sized by [iconSize] and
+  /// colored by [iconColor].
   final Widget? icon;
 
   /// The main text, shown below the icon.
@@ -67,14 +68,14 @@ class MyResult extends StatelessWidget {
   /// Optional secondary text shown below the title.
   final String? subtitle;
 
-  /// The intended size of the icon.
+  /// The size of the default icon; defaults to 70.
   ///
-  /// Currently not applied: the default icon is always 70 pixels.
+  /// Not applied to a custom [icon].
   final double? iconSize;
 
-  /// The intended color of the icon.
+  /// The color of the default icon; defaults to the color of [theme].
   ///
-  /// Currently not applied: the default icon uses the color of [theme].
+  /// Not applied to a custom [icon].
   final Color? iconColor;
 
   @override
@@ -108,26 +109,26 @@ class MyResult extends StatelessWidget {
       case MyResultTheme.success:
         return Icon(
           CupertinoIcons.check_mark_circled_solid,
-          color: MyColors.success,
-          size: 70,
+          color: iconColor ?? MyColors.success,
+          size: iconSize ?? 70,
         );
       case MyResultTheme.error:
         return Icon(
           CupertinoIcons.xmark_circle_fill,
-          color: context.colorScheme.destructive,
-          size: 70,
+          color: iconColor ?? context.colorScheme.destructive,
+          size: iconSize ?? 70,
         );
       case MyResultTheme.warning:
         return Icon(
           CupertinoIcons.exclamationmark_triangle_fill,
-          color: MyColors.warning,
-          size: 70,
+          color: iconColor ?? MyColors.warning,
+          size: iconSize ?? 70,
         );
       case MyResultTheme.primary:
         return Icon(
           Icons.info_rounded,
-          color: context.colorScheme.primary,
-          size: 70,
+          color: iconColor ?? context.colorScheme.primary,
+          size: iconSize ?? 70,
         );
     }
   }

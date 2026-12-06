@@ -2,7 +2,7 @@
 # Common Tools catalogue
 
 - Source boundary: `packages/*/lib/**/*.dart`
-- Inventoried Dart files: 586
+- Inventoried Dart files: 590
 - Supported public symbols: 1026
 
 ## Domains

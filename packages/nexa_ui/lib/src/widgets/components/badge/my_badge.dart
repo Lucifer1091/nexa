@@ -47,6 +47,9 @@ enum MyBadgeSize {
 ///
 /// [type] selects the shape. The displayed value is [message] when it is not
 /// blank, otherwise [count], capped as `maxCount+` once it exceeds [maxCount].
+/// When there is no value (no [message] and no [count]) the message, bubble
+/// and square types show a plain dot, like [MyBadgeType.redPoint], and the
+/// subscript type shows its ribbon without text.
 /// Use [MyBadgeWrapper] to attach a badge to another widget.
 ///
 /// ```dart
@@ -101,7 +104,8 @@ class MyBadge extends StatelessWidget {
   /// color.
   final Color? textColor;
 
-  /// Currently unused: the text style is derived from [size] and [textColor].
+  /// The style of the text, merged over the style derived from [size] and
+  /// [textColor].
   final TextStyle? style;
 
   /// The large dimension of the trapezoid clip used by [MyBadgeType.subscript].
@@ -125,13 +129,13 @@ class MyBadge extends StatelessWidget {
     };
   }
 
-  TextStyle? _getBadgeStyle(BuildContext context) {
+  TextStyle _getBadgeStyle(BuildContext context) {
     final foreground = textColor ?? context.colorScheme.destructiveForeground;
 
     return switch (size) {
       MyBadgeSize.large => context.labelMedium,
       MyBadgeSize.small => context.labelSmall.copyWith(fontSize: 10.5),
-    }.copyWith(color: foreground, fontWeight: FontWeight.w500);
+    }.copyWith(color: foreground, fontWeight: FontWeight.w500).merge(style);
   }
 
   bool _isVisible() {
@@ -145,6 +149,7 @@ class MyBadge extends StatelessWidget {
 
   String _getValue() {
     if (message.isNotBlank) return message!;
+    if (count == null) return '';
 
     // If count exceeds maxCount, display '${maxCount}+ such as 99+'
     if (maxCount.getOr() > 0 && count.getOr() > maxCount.getOr()) {
@@ -166,17 +171,21 @@ class MyBadge extends StatelessWidget {
       ),
     );
 
+    final dot = Container(
+      alignment: Alignment.center,
+      height: _getBadgeSize() / 2,
+      width: _getBadgeSize() / 2,
+      decoration: BoxDecoration(
+        color: background,
+        borderRadius: BorderRadius.circular(_getBadgeSize() / 4),
+      ),
+    );
+    final value = _getValue();
+    if (value.isEmpty && type != MyBadgeType.subscript) return dot;
+
     switch (type) {
       case MyBadgeType.redPoint:
-        return Container(
-          alignment: Alignment.center,
-          height: _getBadgeSize() / 2,
-          width: _getBadgeSize() / 2,
-          decoration: BoxDecoration(
-            color: background,
-            borderRadius: BorderRadius.circular(_getBadgeSize() / 4),
-          ),
-        );
+        return dot;
       case MyBadgeType.message:
         return Visibility(
           visible: _isVisible(),

@@ -177,20 +177,16 @@ void main() {
     await tester.pumpAndSettle();
   });
 
-  testWidgets(
-    'dragging the handle down shrinks the panel',
-    skip: true, // Bug: _MyPopupBaseState.build re-measures the child after every frame and resets the height to the content height, so a drag (and the snap animation after it) never sticks.
-    (tester) async {
-      await pushDraggable(tester);
-      final panel = find.byType(MyPopupBottomDisplayPanel);
-      final start = tester.getSize(panel).height;
-      await tester.dragFrom(handleOf(tester), const Offset(0, 150));
-      await tester.pumpAndSettle();
-      expect(tester.getSize(panel).height, lessThan(start));
-      Navigator.of(tester.element(panel)).pop();
-      await tester.pumpAndSettle();
-    },
-  );
+  testWidgets('dragging the handle down shrinks the panel', (tester) async {
+    await pushDraggable(tester);
+    final panel = find.byType(MyPopupBottomDisplayPanel);
+    final start = tester.getSize(panel).height;
+    await tester.dragFrom(handleOf(tester), const Offset(0, 150));
+    await tester.pumpAndSettle();
+    expect(tester.getSize(panel).height, lessThan(start));
+    Navigator.of(tester.element(panel)).pop();
+    await tester.pumpAndSettle();
+  });
 
   testWidgets('MyPopupBottomConfirmPanel left and right actions', (
     tester,

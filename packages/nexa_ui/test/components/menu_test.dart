@@ -341,17 +341,11 @@ void main() {
     expect(find.text('Two'), findsOneWidget);
   });
 
-  testWidgets(
-    'a horizontal MyMenuGroup lays out its buttons',
-    // Bug: MyMenuButton wraps its label in Expanded, which throws "non-zero
-    // flex but unbounded width" inside a horizontal MyMenuGroup.
-    skip: true,
-    (tester) async {
-      await pumpGroup(tester, Axis.horizontal);
-      expect(
-        tester.getTopLeft(find.text('Two')).dx,
-        greaterThan(tester.getTopLeft(find.text('One')).dx),
-      );
-    },
-  );
+  testWidgets('a horizontal MyMenuGroup lays out its buttons', (tester) async {
+    await pumpGroup(tester, Axis.horizontal);
+    expect(
+      tester.getTopLeft(find.text('Two')).dx,
+      greaterThan(tester.getTopLeft(find.text('One')).dx),
+    );
+  });
 }

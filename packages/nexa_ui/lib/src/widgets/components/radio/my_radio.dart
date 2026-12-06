@@ -107,10 +107,10 @@ class MyRadioState extends MyCheckboxState {
 ///
 /// Inherited from [MyCheckboxGroup]; fields common with it have the same
 /// meaning. Provide the radios either as an arbitrary `child` subtree, or as
-/// `directionalTdRadios` laid out along `direction` (the two are mutually
+/// `radios` laid out along `direction` (the two are mutually
 /// exclusive: with a `direction` the `child` is ignored).
 ///
-/// With `cardMode`, every [MyRadio] in `directionalTdRadios` must also set its
+/// With `cardMode`, every [MyRadio] in `radios` must also set its
 /// own `cardMode` to true. Violations of these rules throw a [FlutterError]
 /// in debug builds.
 class MyRadioGroup extends MyCheckboxGroup {
@@ -123,8 +123,8 @@ class MyRadioGroup extends MyCheckboxGroup {
   MyRadioGroup({
     super.key,
     Widget? child, // Do not set direction if using child
-    Axis? direction, // Direction applies to directionalTdRadios
-    List<MyRadio>? directionalTdRadios,
+    Axis? direction, // Direction applies to radios
+    List<MyRadio>? radios,
     String? selectId, // Default selected item ID
     bool? passThrough, // Non-throughout radio selection style. For use with child or direction == Axis.vertical
     bool cardMode = false,
@@ -141,10 +141,10 @@ class MyRadioGroup extends MyCheckboxGroup {
     this.showDivider = false,
     this.divider,
   }) : assert(() {
-         // Using the direction property requires directionalTdRadios; the child field is invalid
-         if (direction != null && directionalTdRadios == null) {
+         // Using the direction property requires radios; the child field is invalid
+         if (direction != null && radios == null) {
            throw FlutterError(
-             '[MyRadioGroup] direction and directionalTdRadios must set at the same time',
+             '[MyRadioGroup] direction and radios must set at the same time',
            );
          }
          // If direction is not used, child must be set
@@ -154,8 +154,8 @@ class MyRadioGroup extends MyCheckboxGroup {
            );
          }
          // Horizontal radio buttons. Each option has a character limit.
-         if (direction == Axis.horizontal && directionalTdRadios != null) {
-           for (final element in directionalTdRadios) {
+         if (direction == Axis.horizontal && radios != null) {
+           for (final element in radios) {
              if (element.subtitle != null) {
                throw FlutterError(
                  'Horizontal radio style should not have subTitle, '
@@ -167,8 +167,8 @@ class MyRadioGroup extends MyCheckboxGroup {
          // Card mode requires that each MyRadio must have the cardMode property
          // set to true and cannot have a subTitle (insufficient space)
          if (cardMode) {
-           assert(direction != null && directionalTdRadios != null, '');
-           for (final element in directionalTdRadios!) {
+           assert(direction != null && radios != null, '');
+           for (final element in radios!) {
              // if use cardMode at MyRadioGroup, then every MyRadio should
              // set its own cardMode to true.
              if (!element.cardMode) {
@@ -214,10 +214,10 @@ class MyRadioGroup extends MyCheckboxGroup {
                                        )
                                  : null,
                              height: cardMode ? 82 : null,
-                             child: directionalTdRadios[index],
+                             child: radios[index],
                            );
                          },
-                         itemCount: directionalTdRadios!.length,
+                         itemCount: radios!.length,
                          separatorBuilder: (BuildContext context, int index) {
                            if (cardMode) {
                              return const SizedBox(height: 12);
@@ -231,13 +231,12 @@ class MyRadioGroup extends MyCheckboxGroup {
                                    const EdgeInsets.symmetric(horizontal: 16)
                              : null,
                          height: cardMode
-                             ? (directionalTdRadios!.length / rowCount).ceil() *
-                                   (56 + 10)
+                             ? (radios!.length / rowCount).ceil() * (56 + 10)
                              : null,
                          alignment: cardMode ? Alignment.topLeft : null,
                          child: cardMode
                              ? GridView.builder(
-                                 itemCount: directionalTdRadios!.length,
+                                 itemCount: radios!.length,
                                  gridDelegate:
                                      SliverGridDelegateWithFixedCrossAxisCount(
                                        crossAxisSpacing: 10,
@@ -250,7 +249,7 @@ class MyRadioGroup extends MyCheckboxGroup {
                                        return SizedBox(
                                          width: 160,
                                          height: 56,
-                                         child: directionalTdRadios[index],
+                                         child: radios[index],
                                        );
                                      },
                                )
@@ -258,7 +257,7 @@ class MyRadioGroup extends MyCheckboxGroup {
                                  children: [
                                    Row(
                                      mainAxisSize: MainAxisSize.min,
-                                     children: directionalTdRadios!
+                                     children: radios!
                                          .map((e) => Expanded(child: e))
                                          .toList(),
                                    ),

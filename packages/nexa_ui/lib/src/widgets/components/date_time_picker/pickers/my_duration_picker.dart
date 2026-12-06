@@ -102,30 +102,31 @@ class _DialPainter extends CustomPainter {
       Paint()..color = accentColor,
     );
 
+    final translations = MyTranslations.of(context);
     // Unit labels shown in the center
     String baseUnitLabel() {
       switch (baseUnit) {
         case BaseUnit.millisecond:
-          return 'ms.';
+          return translations.millisecondsUnit;
         case BaseUnit.second:
-          return 'sec.';
+          return translations.secondsUnit;
         case BaseUnit.minute:
-          return 'min.';
+          return translations.minutesUnit;
         case BaseUnit.hour:
-          return 'hr.';
+          return translations.hoursUnit;
       }
     }
 
     String secondaryUnitLabel() {
       switch (baseUnit) {
         case BaseUnit.millisecond:
-          return 's';
+          return translations.secondsSymbol;
         case BaseUnit.second:
-          return 'm';
+          return translations.minutesSymbol;
         case BaseUnit.minute:
-          return 'h';
+          return translations.hoursSymbol;
         case BaseUnit.hour:
-          return 'd';
+          return translations.daysSymbol;
       }
     }
 
@@ -681,9 +682,8 @@ class MyDurationPickerDialog extends StatefulWidget {
   /// The unit counted by the dial, defaults to [BaseUnit.minute].
   final BaseUnit baseUnit;
 
-  /// A decoration for the picker.
-  ///
-  /// Currently not applied by the dialog.
+  /// A decoration painted behind the dial, for example a background color or
+  /// a border. No decoration is painted when null.
   final BoxDecoration? decoration;
 
   /// The upper limit of the selectable duration, or `null` for no limit.
@@ -717,19 +717,22 @@ class _MyDurationPickerDialogState extends State<MyDurationPickerDialog> {
 
   @override
   Widget build(BuildContext context) {
+    Widget dial = _Dial(
+      duration: _selectedDuration,
+      onChanged: _handleTimeChanged,
+      baseUnit: widget.baseUnit,
+      upperBound: widget.upperBound,
+      lowerBound: widget.lowerBound,
+      snapTo: widget.snapTo,
+    );
+    final decoration = widget.decoration;
+    if (decoration != null) {
+      dial = DecoratedBox(decoration: decoration, child: dial);
+    }
+
     final picker = Padding(
       padding: const EdgeInsets.all(16).except(top: 24),
-      child: AspectRatio(
-        aspectRatio: 1,
-        child: _Dial(
-          duration: _selectedDuration,
-          onChanged: _handleTimeChanged,
-          baseUnit: widget.baseUnit,
-          upperBound: widget.upperBound,
-          lowerBound: widget.lowerBound,
-          snapTo: widget.snapTo,
-        ),
-      ),
+      child: AspectRatio(aspectRatio: 1, child: dial),
     );
 
     return MyDialogScaffold(
@@ -737,7 +740,7 @@ class _MyDurationPickerDialogState extends State<MyDurationPickerDialog> {
         mainAxisSize: MainAxisSize.min,
         children: [
           MyDialogInfoWidget(
-            title: 'Select Duration',
+            title: MyTranslations.of(context).selectDuration,
             titleAlignment: Alignment.centerLeft,
             contentWidget: picker,
           ),
@@ -750,13 +753,13 @@ class _MyDurationPickerDialogState extends State<MyDurationPickerDialog> {
 
   Widget _horizontalButtons(BuildContext context) {
     final left = MyDialogButtonOptions(
-      title: 'Cancel',
+      title: MyTranslations.of(context).cancel,
       type: MyButtonType.outline,
       action: _handleCancel,
     );
 
     final right = MyDialogButtonOptions(
-      title: 'OK',
+      title: MyTranslations.of(context).ok,
       titleColor: context.colorScheme.primaryForeground,
       action: _handleOk,
     );

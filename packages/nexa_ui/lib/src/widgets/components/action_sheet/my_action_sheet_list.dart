@@ -17,7 +17,7 @@ class MyActionSheetList extends StatelessWidget {
     required this.items,
     super.key,
     this.align = MyActionSheetAlign.center,
-    this.cancelText = 'Cancel',
+    this.cancelText,
     this.description,
     this.showCancel = true,
     this.onCancel,
@@ -33,7 +33,9 @@ class MyActionSheetList extends StatelessWidget {
   final MyActionSheetAlign align;
 
   /// The label of the cancel button.
-  final String cancelText;
+  ///
+  /// Defaults to [MyTranslations.cancel].
+  final String? cancelText;
 
   /// Optional text shown above the items.
   final String? description;
@@ -183,7 +185,7 @@ class MyActionSheetList extends StatelessWidget {
             height: 48,
             child: Center(
               child: MyText(
-                cancelText,
+                cancelText ?? MyTranslations.of(context).cancel,
                 fontSize: context.bodyLarge.fontSize,
                 textColor: context.colorScheme.foreground,
               ),

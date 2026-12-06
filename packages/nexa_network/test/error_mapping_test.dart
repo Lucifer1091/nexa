@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:dio/dio.dart' hide ResponseDecoder;
+import 'package:dio/dio.dart';
 import 'package:nexa_network/nexa_network.dart';
 import 'package:test/test.dart';
 
@@ -14,7 +14,7 @@ const NetworkRequest _get = NetworkRequest(
 Future<NetworkException> _failure(
   FakeHandler handler, {
   NetworkRequest request = _get,
-  ResponseDecoder<Object?>? decoder,
+  NetworkResponseDecoder<Object?>? decoder,
 }) async {
   final (:client, adapter: _) = makeClient(handler);
   try {

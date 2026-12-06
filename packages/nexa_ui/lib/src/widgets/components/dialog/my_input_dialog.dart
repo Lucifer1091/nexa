@@ -71,10 +71,10 @@ class MyInputDialog extends StatelessWidget {
   /// The controller of the built-in text input.
   final TextEditingController textEditingController;
 
-  /// The left button, an outlined "Cancel" button by default.
+  /// The left button, an outlined [MyTranslations.cancel] button by default.
   final MyDialogButtonOptions? leftBtn;
 
-  /// The right button, a strong "Confirm" button by default.
+  /// The right button, a strong [MyTranslations.confirm] button by default.
   final MyDialogButtonOptions? rightBtn;
 
   /// Called when the default left button is pressed.
@@ -168,7 +168,7 @@ class MyInputDialog extends StatelessWidget {
     final left =
         leftBtn ??
         MyDialogButtonOptions(
-          title: 'Cancel',
+          title: MyTranslations.of(context).cancel,
           type: MyButtonType.outline,
           titleColor: context.colorScheme.popoverForeground,
           action: leftBtnAction,
@@ -177,7 +177,7 @@ class MyInputDialog extends StatelessWidget {
     final right =
         rightBtn ??
         MyDialogButtonOptions(
-          title: 'Confirm',
+          title: MyTranslations.of(context).confirm,
           titleColor: context.colorScheme.primaryForeground,
           action: rightBtnAction,
         );

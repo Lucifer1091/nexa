@@ -1588,28 +1588,48 @@ class _ChatReactionRenderObject extends RenderBox
   }
 }
 
-/// A wrapper intended to collapse its [child] in a chat.
+/// A wrapper that collapses its [child] to zero height in a chat, for
+/// example to fold away a long message or a group of messages.
 ///
-/// The current implementation always builds [child] and does not use
-/// [collapsed].
+/// Changing [collapsed] animates the height over [duration]. While
+/// collapsed, the child keeps its state but is hidden from hit testing and
+/// semantics.
 class MyChatCollapsible extends StatelessWidget {
   /// The widget to show.
   final Widget child;
 
-  /// Whether the child is meant to be collapsed.
-  ///
-  /// Currently has no effect.
+  /// Whether the child is collapsed to zero height.
   final bool collapsed;
+
+  /// How long collapsing and expanding take, defaults to 200 milliseconds.
+  final Duration duration;
+
+  /// The curve of the collapse and expand animation, defaults to
+  /// [Curves.easeInOut].
+  final Curve curve;
 
   /// Creates a collapsible wrapper around [child].
   const MyChatCollapsible({
     super.key,
     required this.collapsed,
     required this.child,
+    this.duration = const Duration(milliseconds: 200),
+    this.curve = Curves.easeInOut,
   });
 
   @override
   Widget build(BuildContext context) {
-    return child;
+    return ClipRect(
+      child: AnimatedAlign(
+        alignment: AlignmentDirectional.topStart,
+        heightFactor: collapsed ? 0 : 1,
+        duration: duration,
+        curve: curve,
+        child: IgnorePointer(
+          ignoring: collapsed,
+          child: ExcludeSemantics(excluding: collapsed, child: child),
+        ),
+      ),
+    );
   }
 }

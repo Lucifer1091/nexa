@@ -115,7 +115,7 @@ class _MyYearPickerDialogState extends State<MyYearPickerDialog> {
         mainAxisSize: MainAxisSize.min,
         children: [
           MyDialogInfoWidget(
-            title: 'Select Year',
+            title: MyTranslations.of(context).selectYear,
             titleAlignment: Alignment.centerLeft,
             contentWidget: Column(
               mainAxisSize: MainAxisSize.min,
@@ -165,12 +165,12 @@ class _MyYearPickerDialogState extends State<MyYearPickerDialog> {
           const Gap(24),
           MyDialogShrinkButtons(
             leftBtn: MyDialogButtonOptions(
-              title: 'Cancel',
+              title: MyTranslations.of(context).cancel,
               type: MyButtonType.outline,
               action: () => Navigator.pop(context),
             ),
             rightBtn: MyDialogButtonOptions(
-              title: 'OK',
+              title: MyTranslations.of(context).ok,
               titleColor: context.colorScheme.primaryForeground,
               action: () => Navigator.pop<int?>(context, _focusYear),
             ),
@@ -243,7 +243,7 @@ class _MyMonthPickerDialogState extends State<MyMonthPickerDialog> {
         mainAxisSize: MainAxisSize.min,
         children: [
           MyDialogInfoWidget(
-            title: 'Select Month',
+            title: MyTranslations.of(context).selectMonth,
             titleAlignment: Alignment.centerLeft,
             contentWidget: Column(
               mainAxisSize: MainAxisSize.min,
@@ -295,12 +295,12 @@ class _MyMonthPickerDialogState extends State<MyMonthPickerDialog> {
           const Gap(24),
           MyDialogShrinkButtons(
             leftBtn: MyDialogButtonOptions(
-              title: 'Cancel',
+              title: MyTranslations.of(context).cancel,
               type: MyButtonType.outline,
               action: () => Navigator.pop(context),
             ),
             rightBtn: MyDialogButtonOptions(
-              title: 'OK',
+              title: MyTranslations.of(context).ok,
               titleColor: context.colorScheme.primaryForeground,
               action: () => Navigator.pop<DateTime?>(
                 context,
@@ -403,7 +403,7 @@ class _MyCalendarPickerDialogState extends State<MyCalendarPickerDialog> {
         mainAxisSize: MainAxisSize.min,
         children: [
           MyDialogInfoWidget(
-            title: 'Select Date',
+            title: MyTranslations.of(context).selectDate,
             titleAlignment: Alignment.centerLeft,
             contentWidget: picker,
           ),
@@ -416,13 +416,13 @@ class _MyCalendarPickerDialogState extends State<MyCalendarPickerDialog> {
 
   Widget _horizontalButtons() {
     final left = MyDialogButtonOptions(
-      title: 'Cancel',
+      title: MyTranslations.of(context).cancel,
       type: MyButtonType.outline,
       action: _handleCancel,
     );
 
     final right = MyDialogButtonOptions(
-      title: 'OK',
+      title: MyTranslations.of(context).ok,
       titleColor: context.colorScheme.primaryForeground,
       action: _handleOk,
     );

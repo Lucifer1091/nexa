@@ -596,7 +596,8 @@ class MyColorPicker extends StatefulWidget {
   final Widget? placeholder;
 
   /// The title of the dialog when [presentation] is
-  /// [MyColorPickerPresentation.dialog].
+  /// [MyColorPickerPresentation.dialog]. Defaults to
+  /// [MyTranslations.selectColor].
   final Widget? dialogTitle;
 
   /// Where the popover is placed relative to the swatch when [presentation] is
@@ -738,7 +739,9 @@ class _MyColorPickerState extends State<MyColorPicker> {
                                 style: context.titleMedium,
                                 child:
                                     widget.dialogTitle ??
-                                    const Text('Select Color'),
+                                    Text(
+                                      MyTranslations.of(context).selectColor,
+                                    ),
                               ),
                               const Gap(16),
                               _MyColorPickerPanel(
@@ -799,7 +802,7 @@ class _MyColorPickerState extends State<MyColorPicker> {
                                     key: const Key(
                                       'my-color-picker-dialog-cancel',
                                     ),
-                                    text: 'Cancel',
+                                    text: MyTranslations.of(context).cancel,
                                     type: MyButtonType.outline,
                                     onTap: () => Navigator.of(context).pop(),
                                   ),
@@ -808,7 +811,7 @@ class _MyColorPickerState extends State<MyColorPicker> {
                                     key: const Key(
                                       'my-color-picker-dialog-save',
                                     ),
-                                    text: 'Save',
+                                    text: MyTranslations.of(context).save,
                                     onTap: () => Navigator.of(
                                       context,
                                     ).pop(_ColorPickerDialogResult.save(draft)),

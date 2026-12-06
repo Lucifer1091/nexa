@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "source": "packages/*/lib/**/*.dart",
   "generatedBy": "dart run tool/generate_catalog.dart",
-  "fileCount": 586,
+  "fileCount": 590,
   "publicSymbolCount": 1026,
   "entrypointCount": 33,
   "entrypoints": [
@@ -50,7 +50,9 @@
         "Uint8List get base64Bytes"
       ],
       "deprecation": "",
-      "platforms": [],
+      "platforms": [
+        "io"
+      ],
       "source": "packages/nexa_ui/lib/src/widgets/components/image/my_image_provider.dart",
       "domain": "components",
       "family": "image",
@@ -74,7 +76,9 @@
         "String get base64Image"
       ],
       "deprecation": "",
-      "platforms": [],
+      "platforms": [
+        "io"
+      ],
       "source": "packages/nexa_ui/lib/src/widgets/components/image/my_image_provider.dart",
       "domain": "components",
       "family": "image",
@@ -1756,8 +1760,8 @@
     {
       "name": "buildCancelButton",
       "kind": "function",
-      "signature": "Widget buildCancelButton(BuildContext context, bool showPagination, String cancelText, VoidCallback? onCancel)",
-      "documentation": "Builds the cancel button shown below the grid and group layouts.\n\nThe top padding is larger when [showPagination] is true. Tapping the button\ncalls [onCancel] and then pops the enclosing route.",
+      "signature": "Widget buildCancelButton(BuildContext context, bool showPagination, String? cancelText, VoidCallback? onCancel)",
+      "documentation": "Builds the cancel button shown below the grid and group layouts.\n\nThe top padding is larger when [showPagination] is true. Tapping the button\ncalls [onCancel] and then pops the enclosing route. [cancelText] defaults\nto [MyTranslations.cancel].",
       "members": [],
       "deprecation": "",
       "platforms": [],
@@ -2628,7 +2632,7 @@
       "name": "CrossFadedTransition",
       "kind": "class",
       "signature": "class CrossFadedTransition extends StatefulWidget",
-      "documentation": "A widget that provides a cross-fade transition between two child widgets.\n\nThis widget is a [StatefulWidget] that manages the animation state and\nallows for smooth transitions between two widgets. It is useful for\nscenarios where you want to visually transition between two different\nUI elements with a fade effect.",
+      "documentation": "A widget that provides a cross-fade transition between two child widgets.\n\nThis widget is a [StatefulWidget] that manages the animation state and\nallows for smooth transitions between two widgets. It is useful for\nscenarios where you want to visually transition between two different\nUI elements with a fade effect.\n\nWhen [child] is replaced by a widget with a different runtime type or key\n(see [Widget.canUpdate]), the old and new children are cross-faded with\n[lerp] over [duration]. Otherwise, as with unkeyed children of the same\ntype, the new child replaces the old one in place without a fade: give the\nchildren distinct keys to animate between them.",
       "members": [
         "State<CrossFadedTransition> createState ()",
         "const CrossFadedTransition ({super.key, required this.child, this.duration = const Duration(milliseconds: 300), this.alignment = Alignment.center, this.lerp = lerpOpacity})",
@@ -3700,7 +3704,7 @@
         "Dio get dio",
         "DioNetworkClient ({required NetworkConfig config, Dio? dio, DioDownloadDelegate? downloadDelegate})",
         "Future<DownloadResult> download (DownloadRequest request)",
-        "Future<NetworkResponse<T>> send <T> (NetworkRequest request, {required ResponseDecoder<T> decoder})",
+        "Future<NetworkResponse<T>> send <T> (NetworkRequest request, {required NetworkResponseDecoder<T> decoder})",
         "Future<void> clearCache ()"
       ],
       "deprecation": "",
@@ -5816,7 +5820,9 @@
         "static bool get isCupertino"
       ],
       "deprecation": "",
-      "platforms": [],
+      "platforms": [
+        "io"
+      ],
       "source": "packages/nexa_services/lib/src/services/image_converter.dart",
       "domain": "files-services",
       "family": "image_converter",
@@ -6861,9 +6867,9 @@
       "signature": "class JwtDecoder",
       "documentation": "Decodes JWT payloads and reads their expiry claims.",
       "members": [
-        "static DateTime getExpirationDate (String token)",
-        "static Duration getRemainingTime (String token)",
-        "static Duration getTokenTime (String token)",
+        "static DateTime? getExpirationDate (String token)",
+        "static Duration? getRemainingTime (String token)",
+        "static Duration? getTokenTime (String token)",
         "static Map<String, dynamic>? decode (String token)",
         "static Map<String, dynamic>? tryDecode (String token)",
         "static bool isExpired (String token)"
@@ -8465,13 +8471,13 @@
       "signature": "class MyActionSheet",
       "documentation": "A bottom sheet that offers a set of actions to pick from.\n\nChoose the layout with [theme] (list, grid or group). The sheet is shown\nas a slide-up popup route on the navigator of [context]; only one action\nsheet can be open per navigator at a time. Use the static\n[showListActionSheet], [showGridActionSheet] and [showGroupActionSheet]\nhelpers to show a sheet without keeping an instance.\n\n```dart\nMyActionSheet.showListActionSheet(\n  context,\n  items: [\n    ActionSheetItem(label: 'Edit'),\n    ActionSheetItem(label: 'Delete', disabled: true),\n  ],\n  onSelected: (item, index) => debugPrint(item.label),\n);\n```",
       "members": [
-        "MyActionSheet (this.context, {required this.items, this.align = MyActionSheetAlign.center, this.cancelText = 'Cancel', this.count = 8, this.rows = 2, this.itemHeight = 96.0, this.itemMinWidth = 80.0, this.description, this.showCancel = true, this.showPagination = false, this.scrollable = false, this.theme = MyActionSheetTheme.list, this.visible = false, this.onCancel, this.onClose, this.onSelected, this.showOverlay = true, this.closeOnOverlayClick = true, this.useSafeArea = true})",
+        "MyActionSheet (this.context, {required this.items, this.align = MyActionSheetAlign.center, this.cancelText, this.count = 8, this.rows = 2, this.itemHeight = 96.0, this.itemMinWidth = 80.0, this.description, this.showCancel = true, this.showPagination = false, this.scrollable = false, this.theme = MyActionSheetTheme.list, this.visible = false, this.onCancel, this.onClose, this.onSelected, this.showOverlay = true, this.closeOnOverlayClick = true, this.useSafeArea = true})",
         "final BuildContext context;",
         "final List<ActionSheetItem> items;",
         "final MyActionSheetAlign align;",
         "final MyActionSheetItemCallback? onSelected;",
         "final MyActionSheetTheme theme;",
-        "final String cancelText;",
+        "final String? cancelText;",
         "final String? description;",
         "final VoidCallback? onCancel;",
         "final VoidCallback? onClose;",
@@ -8486,9 +8492,9 @@
         "final double itemMinWidth;",
         "final int count;",
         "final int rows;",
-        "static void showGridActionSheet (BuildContext context, {required List<ActionSheetItem> items, MyActionSheetAlign align = MyActionSheetAlign.center, String cancelText = 'Cancel', bool showCancel = true, MyActionSheetItemCallback? onSelected, bool showOverlay = true, bool closeOnOverlayClick = true, int count = 8, int rows = 2, double itemHeight = 96.0, double itemMinWidth = 80.0, bool scrollable = false, bool showPagination = false, VoidCallback? onCancel, String? description, VoidCallback? onClose, bool useSafeArea = true})",
-        "static void showGroupActionSheet (BuildContext context, {required List<ActionSheetItem> items, MyActionSheetAlign align = MyActionSheetAlign.left, String cancelText = 'Cancel', bool showCancel = true, MyActionSheetItemCallback? onSelected, bool showOverlay = true, bool closeOnOverlayClick = true, double itemHeight = 96.0, double itemMinWidth = 80.0, VoidCallback? onCancel, VoidCallback? onClose, bool useSafeArea = true})",
-        "static void showListActionSheet (BuildContext context, {required List<ActionSheetItem> items, MyActionSheetAlign align = MyActionSheetAlign.center, String cancelText = 'Cancel', bool showCancel = true, VoidCallback? onCancel, MyActionSheetItemCallback? onSelected, bool showOverlay = true, bool closeOnOverlayClick = true, VoidCallback? onClose, bool useSafeArea = true})",
+        "static void showGridActionSheet (BuildContext context, {required List<ActionSheetItem> items, MyActionSheetAlign align = MyActionSheetAlign.center, String? cancelText, bool showCancel = true, MyActionSheetItemCallback? onSelected, bool showOverlay = true, bool closeOnOverlayClick = true, int count = 8, int rows = 2, double itemHeight = 96.0, double itemMinWidth = 80.0, bool scrollable = false, bool showPagination = false, VoidCallback? onCancel, String? description, VoidCallback? onClose, bool useSafeArea = true})",
+        "static void showGroupActionSheet (BuildContext context, {required List<ActionSheetItem> items, MyActionSheetAlign align = MyActionSheetAlign.left, String? cancelText, bool showCancel = true, MyActionSheetItemCallback? onSelected, bool showOverlay = true, bool closeOnOverlayClick = true, double itemHeight = 96.0, double itemMinWidth = 80.0, VoidCallback? onCancel, VoidCallback? onClose, bool useSafeArea = true})",
+        "static void showListActionSheet (BuildContext context, {required List<ActionSheetItem> items, MyActionSheetAlign align = MyActionSheetAlign.center, String? cancelText, bool showCancel = true, VoidCallback? onCancel, MyActionSheetItemCallback? onSelected, bool showOverlay = true, bool closeOnOverlayClick = true, VoidCallback? onClose, bool useSafeArea = true})",
         "void close ()",
         "void open ()",
         "void show ()"
@@ -8542,11 +8548,11 @@
       "documentation": "The grid layout of a [MyActionSheet].\n\nItems can be laid out in a plain grid, split into pages when\n[showPagination] is true, or scrolled horizontally when [scrollable] is\ntrue.",
       "members": [
         "State<MyActionSheetGrid> createState ()",
-        "const MyActionSheetGrid ({required this.items, super.key, this.description, this.align = MyActionSheetAlign.center, this.count = 8, this.rows = 2, this.cancelText = 'Cancel', this.showCancel = true, this.showPagination = false, this.scrollable = false, this.onCancel, this.onSelected, this.itemHeight = 96.0, this.itemMinWidth = 80.0, this.useSafeArea = true})",
+        "const MyActionSheetGrid ({required this.items, super.key, this.description, this.align = MyActionSheetAlign.center, this.count = 8, this.rows = 2, this.cancelText, this.showCancel = true, this.showPagination = false, this.scrollable = false, this.onCancel, this.onSelected, this.itemHeight = 96.0, this.itemMinWidth = 80.0, this.useSafeArea = true})",
         "final List<ActionSheetItem> items;",
         "final MyActionSheetAlign align;",
         "final MyActionSheetItemCallback? onSelected;",
-        "final String cancelText;",
+        "final String? cancelText;",
         "final String? description;",
         "final VoidCallback? onCancel;",
         "final bool scrollable;",
@@ -8581,11 +8587,11 @@
       "documentation": "The group layout of a [MyActionSheet]: one titled row of items per group.\n\nItems whose [ActionSheetItem.group] is null are not shown.",
       "members": [
         "Widget build (BuildContext context)",
-        "const MyActionSheetGroup ({required this.items, super.key, this.align = MyActionSheetAlign.left, this.cancelText = 'Cancel', this.showCancel = true, this.onCancel, this.onSelected, this.itemHeight = 96.0, this.itemMinWidth = 80.0, this.radius = 32.0, this.useSafeArea = true})",
+        "const MyActionSheetGroup ({required this.items, super.key, this.align = MyActionSheetAlign.left, this.cancelText, this.showCancel = true, this.onCancel, this.onSelected, this.itemHeight = 96.0, this.itemMinWidth = 80.0, this.radius = 32.0, this.useSafeArea = true})",
         "final List<ActionSheetItem> items;",
         "final MyActionSheetAlign align;",
         "final MyActionSheetItemCallback? onSelected;",
-        "final String cancelText;",
+        "final String? cancelText;",
         "final VoidCallback? onCancel;",
         "final bool showCancel;",
         "final bool useSafeArea;",
@@ -8666,11 +8672,11 @@
       "documentation": "The list layout of a [MyActionSheet]: one tappable row per item.",
       "members": [
         "Widget build (BuildContext context)",
-        "const MyActionSheetList ({required this.items, super.key, this.align = MyActionSheetAlign.center, this.cancelText = 'Cancel', this.description, this.showCancel = true, this.onCancel, this.onSelected, this.useSafeArea = true, this.radius = 32})",
+        "const MyActionSheetList ({required this.items, super.key, this.align = MyActionSheetAlign.center, this.cancelText, this.description, this.showCancel = true, this.onCancel, this.onSelected, this.useSafeArea = true, this.radius = 32})",
         "final List<ActionSheetItem> items;",
         "final MyActionSheetAlign align;",
         "final MyActionSheetItemCallback? onSelected;",
-        "final String cancelText;",
+        "final String? cancelText;",
         "final String? description;",
         "final VoidCallback? onCancel;",
         "final bool showCancel;",
@@ -9358,7 +9364,7 @@
       "name": "MyBadge",
       "kind": "class",
       "signature": "class MyBadge extends StatelessWidget",
-      "documentation": "A small badge for counts, short messages or status dots.\n\n[type] selects the shape. The displayed value is [message] when it is not\nblank, otherwise [count], capped as `maxCount+` once it exceeds [maxCount].\nUse [MyBadgeWrapper] to attach a badge to another widget.\n\n```dart\nconst MyBadge(MyBadgeType.message, count: 120) // shows \"99+\"\n```",
+      "documentation": "A small badge for counts, short messages or status dots.\n\n[type] selects the shape. The displayed value is [message] when it is not\nblank, otherwise [count], capped as `maxCount+` once it exceeds [maxCount].\nWhen there is no value (no [message] and no [count]) the message, bubble\nand square types show a plain dot, like [MyBadgeType.redPoint], and the\nsubscript type shows its ribbon without text.\nUse [MyBadgeWrapper] to attach a badge to another widget.\n\n```dart\nconst MyBadge(MyBadgeType.message, count: 120) // shows \"99+\"\n```",
       "members": [
         "Widget build (BuildContext context)",
         "const MyBadge (this.type, {super.key, this.count, this.maxCount = 99, this.message, this.border = MyBadgeBorder.large, this.size = MyBadgeSize.small, this.color, this.textColor, this.style, this.widthLarge = 32, this.widthSmall = 12, this.padding, this.showZero = true})",
@@ -11062,10 +11068,12 @@
       "name": "MyChatCollapsible",
       "kind": "class",
       "signature": "class MyChatCollapsible extends StatelessWidget",
-      "documentation": "A wrapper intended to collapse its [child] in a chat.\n\nThe current implementation always builds [child] and does not use\n[collapsed].",
+      "documentation": "A wrapper that collapses its [child] to zero height in a chat, for\nexample to fold away a long message or a group of messages.\n\nChanging [collapsed] animates the height over [duration]. While\ncollapsed, the child keeps its state but is hidden from hit testing and\nsemantics.",
       "members": [
         "Widget build (BuildContext context)",
-        "const MyChatCollapsible ({super.key, required this.collapsed, required this.child})",
+        "const MyChatCollapsible ({super.key, required this.collapsed, required this.child, this.duration = const Duration(milliseconds: 200), this.curve = Curves.easeInOut})",
+        "final Curve curve;",
+        "final Duration duration;",
         "final Widget child;",
         "final bool collapsed;"
       ],
@@ -14030,11 +14038,11 @@
       "members": [
         "Widget build (BuildContext context)",
         "const MyError ({this.type = MyErrorType.generic, this.icon, this.iconSize, this.iconColor, this.title, this.subtitle, this.titleStyle, this.subtitleStyle, this.action, this.onAction, this.buttonText, this.buttonType, super.key})",
-        "const MyError.empty ({this.icon, this.iconSize, this.iconColor, this.title = 'No Records Found !!', this.subtitle = 'If using a custom view, try adjusting the filters.\\n' 'Otherwise, create some data !', this.titleStyle, this.subtitleStyle, this.action, this.onAction, this.buttonText, this.buttonType, super.key})",
-        "const MyError.generic ({this.icon, this.iconSize, this.iconColor, this.title = 'Something Went Wrong !!', this.subtitle = 'The application has encountered an unknown error.\\nPlease try again later.', this.titleStyle, this.subtitleStyle, this.action, this.onAction, this.buttonText, this.buttonType, super.key})",
-        "const MyError.noInternet ({this.icon, this.iconSize, this.iconColor, this.title = 'No Internet Connection !!', this.subtitle = 'Please check your internet connection and try again.', this.titleStyle, this.subtitleStyle, this.action, this.onAction, this.buttonText, this.buttonType, super.key})",
-        "const MyError.pageNotFound ({this.icon, this.iconSize, this.iconColor, this.title = '404, Page Not Found !!', this.subtitle = \"The page you are looking for doesn't seem to exist.\", this.titleStyle, this.subtitleStyle, this.action, this.onAction, this.buttonText, this.buttonType, super.key})",
-        "const MyError.restricted ({this.icon, this.iconSize, this.iconColor, this.title = 'Restricted Access !!', this.subtitle = 'Please refer to your system administrator.', this.titleStyle, this.subtitleStyle, this.action, this.onAction, this.buttonText, this.buttonType, super.key})",
+        "const MyError.empty ({this.icon, this.iconSize, this.iconColor, this.title, this.subtitle, this.titleStyle, this.subtitleStyle, this.action, this.onAction, this.buttonText, this.buttonType, super.key})",
+        "const MyError.generic ({this.icon, this.iconSize, this.iconColor, this.title, this.subtitle, this.titleStyle, this.subtitleStyle, this.action, this.onAction, this.buttonText, this.buttonType, super.key})",
+        "const MyError.noInternet ({this.icon, this.iconSize, this.iconColor, this.title, this.subtitle, this.titleStyle, this.subtitleStyle, this.action, this.onAction, this.buttonText, this.buttonType, super.key})",
+        "const MyError.pageNotFound ({this.icon, this.iconSize, this.iconColor, this.title, this.subtitle, this.titleStyle, this.subtitleStyle, this.action, this.onAction, this.buttonText, this.buttonType, super.key})",
+        "const MyError.restricted ({this.icon, this.iconSize, this.iconColor, this.title, this.subtitle, this.titleStyle, this.subtitleStyle, this.action, this.onAction, this.buttonText, this.buttonType, super.key})",
         "final Color? iconColor;",
         "final MyButtonType? buttonType;",
         "final MyErrorType type;",
@@ -14596,7 +14604,7 @@
       "documentation": "A pagination that shows the active slide and the total as text, such as\n`2 / 5`, on a rounded translucent background.",
       "members": [
         "Widget build (BuildContext context, SwiperPluginConfig config)",
-        "const MyFractionPagination ({this.width, this.height, this.borderRadius, this.backgroundColor, this.color = Colors.white, this.textStyle = const TextStyle(fontSize: 12, color: Colors.white, fontFamily: MyTypography.kDefaultFontFamily), this.activeTextStyle = const TextStyle(fontSize: 12, color: Colors.white, fontFamily: MyTypography.kDefaultFontFamily), this.key, this.activeColor = Colors.white})",
+        "const MyFractionPagination ({this.width, this.height, this.borderRadius, this.backgroundColor, this.color, this.textStyle, this.activeTextStyle, this.key, this.activeColor})",
         "final Color? activeColor;",
         "final Color? backgroundColor;",
         "final Color? color;",
@@ -15212,7 +15220,9 @@
         "static Future<void> precache (BuildContext context, String imageUri, {String assetPrefix = 'assets'})"
       ],
       "deprecation": "",
-      "platforms": [],
+      "platforms": [
+        "io"
+      ],
       "source": "packages/nexa_ui/lib/src/widgets/components/image/my_image_provider.dart",
       "domain": "components",
       "family": "image",
@@ -15264,12 +15274,13 @@
       "documentation": "An image slider with a strip of selectable thumbnails.\n\nThe images are shown in a swipeable, zoomable page view; the thumbnails\nscroll along with the current page and jump to an image when tapped.\n\n```dart\nMyImageViewer(\n  images: ['https://example.com/a.jpg', 'https://example.com/b.jpg'],\n  aspectRatio: 4 / 3,\n)\n```",
       "members": [
         "State<MyImageViewer> createState ()",
-        "const MyImageViewer ({required this.images, super.key, this.initialIndex = 0, this.aspectRatio = 16 / 9, this.fit, this.borderRadius, this.thumbnailFit, this.thumbnailWidth = 55, this.thumbnailHeight = 55, this.thumbnailAlignment = MyThumbnailAlignment.bottom, this.thumbnailBorderRadius, this.thumbnailBorderWidth = 2, this.thumbnailBorderColor, this.style = MyThumbnailStyle.nextToSlider, this.minZoom = .5, this.maxZoom = 10, this.reverse = false, this.showThumbnails = true, this.builder})",
+        "const MyImageViewer ({required this.images, super.key, this.initialIndex = 0, this.aspectRatio = 16 / 9, this.fit, this.borderRadius, this.thumbnailFit, this.thumbnailWidth = 55, this.thumbnailHeight = 55, this.thumbnailAlignment = MyThumbnailAlignment.bottom, this.thumbnailBorderRadius, this.thumbnailBorderWidth = 2, this.thumbnailBorderColor, this.thumbnailShape = MyThumbnailShape.custom, this.style = MyThumbnailStyle.nextToSlider, this.minZoom = .5, this.maxZoom = 10, this.reverse = false, this.showThumbnails = true, this.builder})",
         "final BorderRadius? borderRadius, thumbnailBorderRadius;",
         "final BoxFit? fit, thumbnailFit;",
         "final Color? thumbnailBorderColor;",
         "final List<Object?> images;",
         "final MyThumbnailAlignment thumbnailAlignment;",
+        "final MyThumbnailShape thumbnailShape;",
         "final MyThumbnailStyle style;",
         "final Widget Function(BuildContext context, Widget viewer, Widget thumbnails)? builder;",
         "final bool reverse;",
@@ -15502,7 +15513,7 @@
       "name": "MyInfoDialog",
       "kind": "class",
       "signature": "class MyInfoDialog extends StatelessWidget",
-      "documentation": "A popup control with only one button\n\nButton styles support plain and text\nA dialog with a title, a body and a single button.\n\nThe button is labeled \"OK\" by default and pops the dialog unless [action]\nis given.",
+      "documentation": "A popup control with only one button\n\nButton styles support plain and text\nA dialog with a title, a body and a single button.\n\nThe button is labeled [MyTranslations.ok] by default and pops the dialog\nunless [action] is given.",
       "members": [
         "Widget build (BuildContext context)",
         "const MyInfoDialog ({super.key, this.action, this.height, this.width, this.backgroundColor, this.radius, this.title, this.titleColor, this.titleAlignment, this.contentAlignment, this.contentWidget, this.content, this.contentColor, this.contentMaxHeight = 0, this.buttonText, this.buttonTextColor, this.showCloseButton, this.padding, this.margin, this.buttonWidget})",
@@ -16505,7 +16516,7 @@
       "name": "MyMenuButton",
       "kind": "class",
       "signature": "class MyMenuButton extends StatefulWidget implements MyMenuItem",
-      "documentation": "Clickable menu row with optional leading, trailing, and submenu content.",
+      "documentation": "Clickable menu row with optional leading, trailing, and submenu content.\n\nIn a vertical group the content fills the row, so [trailing] widgets line\nup at the end. In a horizontal group the row takes its natural\nwidth.",
       "members": [
         "State<MyMenuButton> createState ()",
         "bool get hasLeading",
@@ -16697,7 +16708,7 @@
       "name": "MyMenuLabel",
       "kind": "class",
       "signature": "class MyMenuLabel extends StatelessWidget implements MyMenuItem",
-      "documentation": "Non-interactive menu heading or informational row.",
+      "documentation": "Non-interactive menu heading or informational row.\n\nLike [MyMenuButton], it fills the row in a vertical group and takes its\nnatural width in a horizontal one.",
       "members": [
         "MyPopoverController? get submenuController",
         "Widget build (BuildContext context)",
@@ -17821,7 +17832,7 @@
         "bool get hasMorePreviousPages",
         "bool get hasNext",
         "bool get hasPrevious",
-        "const MyPagination ({required this.page, required this.totalPages, required this.onPageChanged, super.key, this.maxPages = 3, this.showSkipToFirstPage = true, this.showSkipToLastPage = true, this.hidePreviousOnFirstPage = false, this.hideNextOnLastPage = false, this.showLabel = true, this.gap = 4, this.alignment = WrapAlignment.center, this.buttonSize = MyButtonSize.small, this.activeButtonType = MyButtonType.outline, this.inactiveButtonType = MyButtonType.ghost, this.navigationButtonType = MyButtonType.ghost, this.previousLabel = 'Previous', this.nextLabel = 'Next', this.ellipsis, this.previousIcon = LucideIcons.chevronLeft, this.nextIcon = LucideIcons.chevronRight, this.firstIcon = LucideIcons.chevronsLeft, this.lastIcon = LucideIcons.chevronsRight})",
+        "const MyPagination ({required this.page, required this.totalPages, required this.onPageChanged, super.key, this.maxPages = 3, this.showSkipToFirstPage = true, this.showSkipToLastPage = true, this.hidePreviousOnFirstPage = false, this.hideNextOnLastPage = false, this.showLabel = true, this.gap = 4, this.alignment = WrapAlignment.center, this.buttonSize = MyButtonSize.small, this.activeButtonType = MyButtonType.outline, this.inactiveButtonType = MyButtonType.ghost, this.navigationButtonType = MyButtonType.ghost, this.previousLabel, this.nextLabel, this.ellipsis, this.previousIcon = LucideIcons.chevronLeft, this.nextIcon = LucideIcons.chevronRight, this.firstIcon = LucideIcons.chevronsLeft, this.lastIcon = LucideIcons.chevronsRight})",
         "final IconData firstIcon;",
         "final IconData lastIcon;",
         "final IconData nextIcon;",
@@ -17830,8 +17841,8 @@
         "final MyButtonType activeButtonType;",
         "final MyButtonType inactiveButtonType;",
         "final MyButtonType navigationButtonType;",
-        "final String nextLabel;",
-        "final String previousLabel;",
+        "final String? nextLabel;",
+        "final String? previousLabel;",
         "final ValueChanged<int> onPageChanged;",
         "final Widget? ellipsis;",
         "final WrapAlignment alignment;",
@@ -18006,8 +18017,8 @@
       "signature": "class MyPicker",
       "documentation": "Helpers that show picker sheets.",
       "members": [
-        "static Future<T?> showMultiPicker <T> (BuildContext context, {required MultiPickerCallback? onConfirm, required List<List<String>> data, String? title, MultiPickerCallback? onCancel, List<int>? initialIndexes, Duration duration = const Duration(milliseconds: 100), Color? barrierColor, double pickerHeight = 200, String? rightText, String? leftText, TextStyle? centerTextStyle, Color? titleDividerColor, double? topPadding, int pickerItemCount = 5, Widget? customSelectWidget, MyPickerItemBuilder? itemBuilder})",
-        "static Future<void> showMultiLinkedPicker (BuildContext context, {required MultiPickerCallback? onConfirm, required Map data, required int columnNum, required List initialData, String? title, MultiPickerCallback? onCancel, Duration duration = const Duration(milliseconds: 100), Color? barrierColor, String? rightText, String? leftText, TextStyle? centerTextStyle, double pickerHeight = 200, Color? titleDividerColor, Widget? customSelectWidget, double? topPadding, int pickerItemCount = 5})"
+        "static Future<T?> showMultiPicker <T> (BuildContext context, {required MultiPickerCallback? onConfirm, required List<List<String>> data, String? title, MultiPickerCallback? onCancel, List<int>? initialIndexes, Duration? duration, Color? barrierColor, double pickerHeight = 200, String? rightText, String? leftText, TextStyle? centerTextStyle, Color? titleDividerColor, double? topPadding, int pickerItemCount = 5, Widget? customSelectWidget, MyPickerItemBuilder? itemBuilder})",
+        "static Future<void> showMultiLinkedPicker (BuildContext context, {required MultiPickerCallback? onConfirm, required Map data, required int columnNum, required List initialData, String? title, MultiPickerCallback? onCancel, Duration? duration, Color? barrierColor, String? rightText, String? leftText, TextStyle? centerTextStyle, double pickerHeight = 200, Color? titleDividerColor, Widget? customSelectWidget, double? topPadding, int pickerItemCount = 5})"
       ],
       "deprecation": "",
       "platforms": [],
@@ -18296,7 +18307,7 @@
       "name": "MyPopupBottomConfirmPanel",
       "kind": "class",
       "signature": "class MyPopupBottomConfirmPanel extends _MyPopupBasePanel",
-      "documentation": "A bottom panel with a cancel action on the left, a confirm action on the\nright and a title in between.\n\nThe panel is as tall as its content, capped by `maxHeightRatio` of the\nscreen height. When `draggable` is true it can be dragged or double-tapped\nto expand to full screen.",
+      "documentation": "A bottom panel with a cancel action on the left, a confirm action on the\nright and a title in between.\n\nThe panel is as tall as its content, capped by `maxHeightRatio` of the\nscreen height. When `draggable` is true it can be dragged between\n`minHeightRatio` of the screen height (or half the content height, if\nlarger) and that cap, and double-tapped to expand to full screen. A dragged\nheight is kept until the content or the screen changes size, which resets\nthe panel to the content height.",
       "members": [
         "State<MyPopupBottomConfirmPanel> createState ()",
         "const MyPopupBottomConfirmPanel ({required super.child, super.key, super.title, super.titleColor, this.leftText, this.leftTextColor, this.leftClick, this.rightText, this.rightTextColor, this.rightClick, this.titleFontSize, this.leftTextFontSize, this.rightTextFontSize, super.backgroundColor, super.radius, super.draggable, super.maxHeightRatio, super.minHeightRatio})",
@@ -18330,7 +18341,7 @@
       "name": "MyPopupBottomDisplayPanel",
       "kind": "class",
       "signature": "class MyPopupBottomDisplayPanel extends _MyPopupBasePanel",
-      "documentation": "Bottom floating panel with closed in the upper right corner",
+      "documentation": "Bottom floating panel with closed in the upper right corner\n\nThe panel is as tall as its content, capped by `maxHeightRatio` of the\nscreen height. When `draggable` is true it can be dragged between\n`minHeightRatio` of the screen height (or half the content height, if\nlarger) and that cap, and double-tapped to expand to full screen. A dragged\nheight is kept until the content or the screen changes size, which resets\nthe panel to the content height.",
       "members": [
         "State<MyPopupBottomDisplayPanel> createState ()",
         "const MyPopupBottomDisplayPanel ({required super.child, super.key, super.title, super.titleColor, this.titleFontSize, this.titleLeft = false, this.hideClose = false, this.closeColor, this.closeSize, this.closeClick, super.backgroundColor, super.radius, super.draggable, super.maxHeightRatio, super.minHeightRatio})",
@@ -18772,9 +18783,9 @@
       "name": "MyRadioGroup",
       "kind": "class",
       "signature": "class MyRadioGroup extends MyCheckboxGroup",
-      "documentation": "A group of [MyRadio] buttons of which at most one is selected.\n\nInherited from [MyCheckboxGroup]; fields common with it have the same\nmeaning. Provide the radios either as an arbitrary `child` subtree, or as\n`directionalTdRadios` laid out along `direction` (the two are mutually\nexclusive: with a `direction` the `child` is ignored).\n\nWith `cardMode`, every [MyRadio] in `directionalTdRadios` must also set its\nown `cardMode` to true. Violations of these rules throw a [FlutterError]\nin debug builds.",
+      "documentation": "A group of [MyRadio] buttons of which at most one is selected.\n\nInherited from [MyCheckboxGroup]; fields common with it have the same\nmeaning. Provide the radios either as an arbitrary `child` subtree, or as\n`radios` laid out along `direction` (the two are mutually\nexclusive: with a `direction` the `child` is ignored).\n\nWith `cardMode`, every [MyRadio] in `radios` must also set its\nown `cardMode` to true. Violations of these rules throw a [FlutterError]\nin debug builds.",
       "members": [
-        "MyRadioGroup ({super.key, Widget? child, Axis? direction, List<MyRadio>? directionalTdRadios, String? selectId, bool? passThrough, bool cardMode = false, EdgeInsets? margin, this.strictMode = false, this.radioCheckStyle, super.titleMaxLine, super.customIconBuilder, super.customContentBuilder, super.spacing, this.rowCount = 1, super.contentDirection, OnRadioGroupChange? onRadioGroupChange, this.showDivider = false, this.divider})",
+        "MyRadioGroup ({super.key, Widget? child, Axis? direction, List<MyRadio>? radios, String? selectId, bool? passThrough, bool cardMode = false, EdgeInsets? margin, this.strictMode = false, this.radioCheckStyle, super.titleMaxLine, super.customIconBuilder, super.customContentBuilder, super.spacing, this.rowCount = 1, super.contentDirection, OnRadioGroupChange? onRadioGroupChange, this.showDivider = false, this.divider})",
         "State<StatefulWidget> createState ()",
         "final MyRadioStyle? radioCheckStyle;",
         "final Widget? divider;",
@@ -18941,8 +18952,8 @@
         "final ValueChanged<RangeValues>? onChangeEnd;",
         "final ValueChanged<RangeValues>? onChangeStart;",
         "final ValueChanged<RangeValues>? onChanged;",
-        "final void Function(Position position, Offset offset, double value)? onTap;",
-        "final void Function(Position position, Offset offset, double value)? onThumbTextTap;"
+        "final void Function(MySliderThumb position, Offset offset, double value)? onTap;",
+        "final void Function(MySliderThumb position, Offset offset, double value)? onThumbTextTap;"
       ],
       "deprecation": "",
       "platforms": [],
@@ -19008,13 +19019,13 @@
       "documentation": "Selectable text that is collapsed when it is long and can be expanded\nwith a trailing \"read more\" link.\n\nThe text is collapsed by [trimLength] characters or [trimLines] lines,\ndepending on [trimMode]. It needs a bounded width.\n\n```dart\nMyReadMoreText(longText, trimMode: TrimMode.Line, trimLines: 3)\n```",
       "members": [
         "MyReadMoreTextState createState ()",
-        "const MyReadMoreText (this.data, {super.key, this.trimExpandedText = ' read less', this.trimCollapsedText = ' ...read more', this.colorClickableText, this.trimLength = 240, this.trimLines = 2, this.trimMode = TrimMode.Length, this.style, this.textAlign, this.textDirection, this.locale, this.textScaleFactor, this.semanticsLabel})",
+        "const MyReadMoreText (this.data, {super.key, this.trimExpandedText, this.trimCollapsedText, this.colorClickableText, this.trimLength = 240, this.trimLines = 2, this.trimMode = TrimMode.Length, this.style, this.textAlign, this.textDirection, this.locale, this.textScaleFactor, this.semanticsLabel})",
         "final Color? colorClickableText;",
         "final Locale? locale;",
         "final String data;",
-        "final String trimCollapsedText;",
-        "final String trimExpandedText;",
         "final String? semanticsLabel;",
+        "final String? trimCollapsedText;",
+        "final String? trimExpandedText;",
         "final TextAlign? textAlign;",
         "final TextDirection? textDirection;",
         "final TextScaler? textScaleFactor;",
@@ -20803,9 +20814,9 @@
       "signature": "class MySliderThemeData",
       "documentation": "The appearance of a [MySlider] or [MyRangeSlider]: the Flutter\n[SliderThemeData] plus the value range, divisions and the value texts shown\nabove the track.\n\nThe default constructor draws a thin round track; use\n[MySliderThemeData.capsule] for a thick capsule-shaped track. The custom\nshapes record where they paint in [sliderMeasureData].",
       "members": [
-        "MySliderThemeData ({required this.context, this.showScaleValue = false, this.showThumbValue = false, this.divisions, TextStyle? scaleTextStyle, TextStyle? disabledScaleTextStyle, TextStyle? thumbTextStyle, TextStyle? disabledThumbTextStyle, this.min = 0.0, this.max = 1.0, this.scaleFormatter, this.activeTrackColor, this.inactiveTrackColor, this._sliderThemeData})",
-        "MySliderThemeData copyWith ({SliderThemeData? themeData, bool? showScaleValue, bool? showThumbValue, TextStyle? disabledScaleTextStyle, TextStyle? disabledThumbTextStyle, TextStyle? scaleTextStyle, TextStyle? thumbTextStyle, int? divisions, double? min, double? max, MyScaleFormatter? scaleFormatter, Color? activeTrackColor, Color? inactiveTrackColor})",
-        "MySliderThemeData.capsule ({required this.context, this.showScaleValue = false, this.showThumbValue = false, this.divisions, TextStyle? scaleTextStyle, TextStyle? disabledScaleTextStyle, TextStyle? thumbTextStyle, TextStyle? disabledThumbTextStyle, this.min = 0.0, this.max = 1.0, this.scaleFormatter, this.activeTrackColor, this.inactiveTrackColor, this._sliderThemeData})",
+        "MySliderThemeData ({required this.context, this.showScaleValue = false, this.showThumbValue = false, this.divisions, TextStyle? scaleTextStyle, TextStyle? disabledScaleTextStyle, TextStyle? thumbTextStyle, TextStyle? disabledThumbTextStyle, this.min = 0.0, this.max = 1.0, this.scaleFormatter, this.activeTrackColor, this.inactiveTrackColor, SliderThemeData? sliderThemeData})",
+        "MySliderThemeData copyWith ({SliderThemeData? sliderThemeData, bool? showScaleValue, bool? showThumbValue, TextStyle? disabledScaleTextStyle, TextStyle? disabledThumbTextStyle, TextStyle? scaleTextStyle, TextStyle? thumbTextStyle, int? divisions, double? min, double? max, MyScaleFormatter? scaleFormatter, Color? activeTrackColor, Color? inactiveTrackColor})",
+        "MySliderThemeData.capsule ({required this.context, this.showScaleValue = false, this.showThumbValue = false, this.divisions, TextStyle? scaleTextStyle, TextStyle? disabledScaleTextStyle, TextStyle? thumbTextStyle, TextStyle? disabledThumbTextStyle, this.min = 0.0, this.max = 1.0, this.scaleFormatter, this.activeTrackColor, this.inactiveTrackColor, SliderThemeData? sliderThemeData})",
         "SliderThemeData capsule ()",
         "SliderThemeData get sliderThemeData",
         "SliderThemeData normal ()",
@@ -20828,6 +20839,31 @@
       "deprecation": "",
       "platforms": [],
       "source": "packages/nexa_ui/lib/src/widgets/components/slider/my_slider_theme.dart",
+      "domain": "components",
+      "family": "slider",
+      "reference": "references/components-forms.md",
+      "imports": [
+        "package:nexa_ui/components/forms.dart",
+        "package:nexa_ui/components.dart",
+        "package:nexa_ui/nexa_ui.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_ui/components/forms.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
+      "name": "MySliderThumb",
+      "kind": "enum",
+      "signature": "enum MySliderThumb",
+      "documentation": "Identifies one of the two thumbs of a [MyRangeSlider].",
+      "members": [
+        "end",
+        "start"
+      ],
+      "deprecation": "",
+      "platforms": [],
+      "source": "packages/nexa_ui/lib/src/widgets/components/slider/my_slider.dart",
       "domain": "components",
       "family": "slider",
       "reference": "references/components-forms.md",
@@ -21661,8 +21697,8 @@
       "members": [
         "State<StatefulWidget> createState ()",
         "const MySwiper ({required this.itemBuilder, required this.itemCount, this.indicatorLayout = PageIndicatorLayout.NONE, this.transformer, this.autoplay = false, this.layout = SwiperLayout.DEFAULT, this.autoplayDelay = kDefaultAutoplayDelayMs, this.autoplayDisableOnInteraction = true, this.duration = kDefaultAutoplayTransactionDuration, this.onIndexChanged, this.index, this.onTap, this.control, this.loop = true, this.curve = Curves.ease, this.scrollDirection = Axis.horizontal, this.pagination, this.plugins, this.physics, super.key, this.controller, this.customLayoutOption, this.containerHeight, this.containerWidth, this.viewportFraction = 1.0, this.itemHeight = double.infinity, this.itemWidth = double.infinity, this.outer = false, this.scale, this.fade})",
-        "factory MySwiper.children ({required List<Widget> children, bool autoplay = false, PageTransformer? transformer, int autoplayDelay = kDefaultAutoplayDelayMs, bool autoplayDisableOnInteraction = true, int duration = kDefaultAutoplayTransactionDuration, ValueChanged<int>? onIndexChanged, int index = 0, SwiperOnTap? onTap, bool loop = true, Curve curve = Curves.ease, Axis scrollDirection = Axis.horizontal, SwiperPlugin? pagination, SwiperPlugin? control, List<SwiperPlugin>? plugins, MySwiperController? controller, Key? key, CustomLayoutOption? customLayoutOption, ScrollPhysics? physics, double? containerHeight, double? containerWidth, double viewportFraction = 1.0, double itemHeight = double.infinity, double itemWidth = double.infinity, bool outer = false, double scale = 1.0})",
-        "factory MySwiper.list ({required List<dynamic> list, required SwiperDataBuilder<dynamic> builder, PageTransformer? transformer, CustomLayoutOption? customLayoutOption, bool autoplay = false, int autoplayDelay = kDefaultAutoplayDelayMs, bool autoplayDisableOnInteraction = true, int duration = kDefaultAutoplayTransactionDuration, ValueChanged<int>? onIndexChanged, int index = 0, SwiperOnTap? onTap, bool loop = true, Curve curve = Curves.ease, Axis scrollDirection = Axis.horizontal, SwiperPlugin? pagination, SwiperPlugin? control, List<SwiperPlugin>? plugins, MySwiperController? controller, Key? key, ScrollPhysics? physics, double? containerHeight, double? containerWidth, double viewportFraction = 1.0, double itemHeight = double.infinity, double itemWidth = double.infinity, bool outer = false, double scale = 1.0})",
+        "factory MySwiper.children ({required List<Widget> children, bool autoplay = false, PageTransformer? transformer, int autoplayDelay = kDefaultAutoplayDelayMs, bool autoplayDisableOnInteraction = true, int duration = kDefaultAutoplayTransactionDuration, ValueChanged<int>? onIndexChanged, int index = 0, SwiperOnTap? onTap, bool loop = true, Curve curve = Curves.ease, Axis scrollDirection = Axis.horizontal, SwiperPlugin? pagination, SwiperPlugin? control, List<SwiperPlugin>? plugins, MySwiperController? controller, Key? key, CustomLayoutOption? customLayoutOption, ScrollPhysics? physics, double? containerHeight, double? containerWidth, double viewportFraction = 1.0, double itemHeight = double.infinity, double itemWidth = double.infinity, bool outer = false, double? scale, double? fade})",
+        "factory MySwiper.list ({required List<dynamic> list, required SwiperDataBuilder<dynamic> builder, PageTransformer? transformer, CustomLayoutOption? customLayoutOption, bool autoplay = false, int autoplayDelay = kDefaultAutoplayDelayMs, bool autoplayDisableOnInteraction = true, int duration = kDefaultAutoplayTransactionDuration, ValueChanged<int>? onIndexChanged, int index = 0, SwiperOnTap? onTap, bool loop = true, Curve curve = Curves.ease, Axis scrollDirection = Axis.horizontal, SwiperPlugin? pagination, SwiperPlugin? control, List<SwiperPlugin>? plugins, MySwiperController? controller, Key? key, ScrollPhysics? physics, double? containerHeight, double? containerWidth, double viewportFraction = 1.0, double itemHeight = double.infinity, double itemWidth = double.infinity, bool outer = false, double? scale, double? fade})",
         "final Axis scrollDirection;",
         "final Curve curve;",
         "final CustomLayoutOption? customLayoutOption;",
@@ -21713,14 +21749,14 @@
       "name": "MySwiperArrowPagination",
       "kind": "class",
       "signature": "class MySwiperArrowPagination extends SwiperPlugin",
-      "documentation": "A pagination that shows previous and next arrow buttons.\n\nThe buttons call `previous` and `next` on the swiper controller.",
+      "documentation": "A pagination that shows previous and next arrow buttons.\n\nThe buttons call `previous` and `next` on the swiper controller. When the\nswiper does not loop, the previous button is hidden (or disabled, see\n[autoHideWhenAtBoundary]) on the first slide and the next button on the\nlast slide.",
       "members": [
         "Widget build (BuildContext context, SwiperPluginConfig config)",
         "const MySwiperArrowPagination ({this.radius, this.backgroundColor, this.backArrow, this.forwardArrow, this.autoHideWhenAtBoundary = true})",
         "final Color? backgroundColor;",
         "final Widget? backArrow;",
         "final Widget? forwardArrow;",
-        "final bool? autoHideWhenAtBoundary;",
+        "final bool autoHideWhenAtBoundary;",
         "final double? radius;"
       ],
       "deprecation": "",
@@ -21746,7 +21782,7 @@
       "documentation": "Navigation arrows for a swiper that move to the previous or next slide.\n\nWhen the swiper does not loop, the arrow that cannot be used is drawn in\n[disableColor].",
       "members": [
         "Widget build (BuildContext context, SwiperPluginConfig config)",
-        "Widget buildButton (SwiperPluginConfig config, Color color, IconData iconDaga, int quarterTurns, bool previous)",
+        "Widget buildButton (BuildContext context, SwiperPluginConfig config, Color color, IconData iconDaga, int quarterTurns, bool previous)",
         "const MySwiperControl ({this.iconPrevious = Icons.arrow_back_ios, this.iconNext = Icons.arrow_forward_ios, this.color, this.disableColor, this.key, this.size = 30.0, this.padding = const EdgeInsets.all(5)})",
         "final Color? color;",
         "final Color? disableColor;",
@@ -22022,7 +22058,8 @@
       "documentation": "A [Tab] with optional icon data, badge, margin and a disabled state.\n\n```dart\nconst MyTab(text: 'Home', iconData: Icons.home)\n```",
       "members": [
         "Widget build (BuildContext context)",
-        "const MyTab ({super.key, super.text, super.icon, this.iconData, super.child, this.badge, super.height, this.textMargin, this.enabled = true, this.size = MyTabSize.small, super.iconMargin = const EdgeInsets.only(bottom: 4, right: 8)})",
+        "Widget? get icon",
+        "const MyTab ({super.key, super.text, Widget? icon, this.iconData, super.child, this.badge, super.height, this.textMargin, this.enabled = true, this.size = MyTabSize.small, super.iconMargin = const EdgeInsets.only(bottom: 4, right: 8)})",
         "final EdgeInsetsGeometry? textMargin;",
         "final IconData? iconData;",
         "final MyBadgeConfig? badge;",
@@ -23231,7 +23268,7 @@
       "name": "MyThumbnailShape",
       "kind": "enum",
       "signature": "enum MyThumbnailShape",
-      "documentation": "The shape of the thumbnails of an image viewer.\n\nCurrently not used by [MyImageViewer].",
+      "documentation": "The shape of the thumbnails of a [MyImageViewer], set with\n[MyImageViewer.thumbnailShape].",
       "members": [
         "circle",
         "custom"
@@ -23687,22 +23724,110 @@
       "name": "MyTranslations",
       "kind": "class",
       "signature": "@immutable class MyTranslations",
-      "documentation": "Visible strings used by the design system.\n\nApplications can subclass this type or return a customized instance from\n[MyLocalizationsDelegate.resolver].",
+      "documentation": "Visible strings used by the design system.\n\nEvery text that nexa_ui and nexa_services show by default comes from here,\nso an application can translate them in one place. Applications can\nsubclass this type or return a customized instance from\n[MyLocalizationsDelegate.resolver]. Strings that contain a placeholder in\nbraces, such as `{count}`, have it replaced before they are shown.",
       "members": [
-        "const MyTranslations ({this.loading = 'Loading…', this.retry = 'Retry', this.error = 'Something went wrong.', this.filePickFailed = 'Could not pick the file.', this.invalidFileFormat = 'Unsupported file format.', this.linkLaunchFailed = 'Could not open link. Please try again later.', this.dismiss = 'Dismiss', this.uploadImage = 'Upload image', this.uploadImagePrompt = 'How would you like to add the image?', this.captureFromCamera = 'Capture from camera', this.uploadFromGallery = 'Choose from gallery', this.cancel = 'Cancel', this.biometricReason = 'Confirm it’s you to continue.'})",
+        "const MyTranslations ({this.loading = 'Loading…', this.retry = 'Retry', this.error = 'Something went wrong.', this.filePickFailed = 'Could not pick the file.', this.invalidFileFormat = 'Unsupported file format.', this.linkLaunchFailed = 'Could not open link. Please try again later.', this.dismiss = 'Dismiss', this.uploadImage = 'Upload image', this.uploadImagePrompt = 'How would you like to add the image?', this.captureFromCamera = 'Capture from camera', this.uploadFromGallery = 'Choose from gallery', this.cancel = 'Cancel', this.biometricReason = 'Confirm it’s you to continue.', this.confirm = 'Confirm', this.ok = 'OK', this.next = 'Next', this.previous = 'Previous', this.back = 'Back', this.save = 'Save', this.apply = 'Apply', this.clear = 'Clear', this.top = 'Top', this.tryAgain = 'Try Again', this.firstPage = 'First page', this.lastPage = 'Last page', this.pageIndicatorLabel = 'Indicator {index} of {count}', this.switchOn = 'Open', this.switchOff = 'Close', this.noData = 'No dat...",
+        "final String accentColor;",
+        "final String accentColorDescription;",
+        "final String accentColorLabel;",
+        "final String apply;",
+        "final String back;",
+        "final String base;",
+        "final String baseColor;",
+        "final String baseColorDescription;",
+        "final String baseColorLabel;",
         "final String biometricReason;",
         "final String cancel;",
         "final String captureFromCamera;",
+        "final String clear;",
+        "final String closeThemePicker;",
+        "final String confirm;",
+        "final String country;",
+        "final String daysSymbol;",
         "final String dismiss;",
+        "final String emptySubtitle;",
+        "final String emptyTitle;",
         "final String error;",
+        "final String errorSubtitle;",
+        "final String errorTitle;",
+        "final String errorWithMessage;",
         "final String filePickFailed;",
+        "final String firstPage;",
+        "final String foundationLabel;",
+        "final String from;",
+        "final String gallery;",
+        "final String hoursSymbol;",
+        "final String hoursUnit;",
         "final String invalidFileFormat;",
+        "final String keyAlt;",
+        "final String keyControl;",
+        "final String keyMeta;",
+        "final String keyShift;",
+        "final String lastDays;",
+        "final String lastMonth;",
+        "final String lastMonths;",
+        "final String lastPage;",
+        "final String lastYear;",
         "final String linkLaunchFailed;",
         "final String loading;",
+        "final String millisecondsUnit;",
+        "final String minutesSymbol;",
+        "final String minutesUnit;",
+        "final String next;",
+        "final String noData;",
+        "final String noInternetSubtitle;",
+        "final String noInternetTitle;",
+        "final String noOptions;",
+        "final String ok;",
+        "final String pageIndicatorLabel;",
+        "final String pageNotFoundSubtitle;",
+        "final String pageNotFoundTitle;",
+        "final String pressBackAgainToExit;",
+        "final String previous;",
+        "final String pullToRefresh;",
+        "final String readLess;",
+        "final String readMore;",
+        "final String refreshComplete;",
+        "final String refreshing;",
+        "final String releaseToRefresh;",
+        "final String restrictedSubtitle;",
+        "final String restrictedTitle;",
         "final String retry;",
+        "final String sameAsBase;",
+        "final String sameAsBaseAccentLabel;",
+        "final String save;",
+        "final String secondsSymbol;",
+        "final String secondsUnit;",
+        "final String selectColor;",
+        "final String selectDate;",
+        "final String selectDateRange;",
+        "final String selectDuration;",
+        "final String selectMonth;",
+        "final String selectTime;",
+        "final String selectTimeRange;",
+        "final String selectYear;",
+        "final String switchOff;",
+        "final String switchOn;",
+        "final String themeMode;",
+        "final String themeModeDark;",
+        "final String themeModeDarkDescription;",
+        "final String themeModeLabel;",
+        "final String themeModeLight;",
+        "final String themeModeLightDescription;",
+        "final String themeModeSystem;",
+        "final String themeModeSystemDescription;",
+        "final String themePickerDescription;",
+        "final String themePickerTitle;",
+        "final String thisMonth;",
+        "final String thisYear;",
+        "final String to;",
+        "final String top;",
+        "final String tryAgain;",
+        "final String uploadError;",
         "final String uploadFromGallery;",
         "final String uploadImage;",
         "final String uploadImagePrompt;",
+        "final String uploadRetry;",
         "static MyTranslations of (BuildContext context)"
       ],
       "deprecation": "",
@@ -24460,7 +24585,9 @@
         "final int max;"
       ],
       "deprecation": "",
-      "platforms": [],
+      "platforms": [
+        "io"
+      ],
       "source": "packages/nexa_ui/lib/src/widgets/components/upload/my_upload.dart",
       "domain": "components",
       "family": "upload",
@@ -24485,7 +24612,9 @@
         "roundedSquare"
       ],
       "deprecation": "",
-      "platforms": [],
+      "platforms": [
+        "io"
+      ],
       "source": "packages/nexa_ui/lib/src/widgets/components/upload/my_upload.dart",
       "domain": "components",
       "family": "upload",
@@ -24507,7 +24636,9 @@
       "documentation": "Called with the [MyUploadFile.id] of a tapped thumbnail.",
       "members": [],
       "deprecation": "",
-      "platforms": [],
+      "platforms": [
+        "io"
+      ],
       "source": "packages/nexa_ui/lib/src/widgets/components/upload/my_upload.dart",
       "domain": "components",
       "family": "upload",
@@ -24529,7 +24660,9 @@
       "documentation": "Called with the error when picking files fails.",
       "members": [],
       "deprecation": "",
-      "platforms": [],
+      "platforms": [
+        "io"
+      ],
       "source": "packages/nexa_ui/lib/src/widgets/components/upload/my_upload.dart",
       "domain": "components",
       "family": "upload",
@@ -24553,19 +24686,21 @@
         "Key get key",
         "MyUploadFile copyWith ({int? id, Object? source, int? progress, MyUploadFileStatus? status, String? loadingText, String? retryText, String? errorText, bool? canDelete})",
         "bool operator == (Object other)",
-        "const MyUploadFile ({required this.id, this.source, this.progress, this.status = MyUploadFileStatus.success, this.loadingText = 'Loading...', this.retryText = 'Re-Upload', this.errorText = 'Error', this.canDelete = true})",
+        "const MyUploadFile ({required this.id, this.source, this.progress, this.status = MyUploadFileStatus.success, this.loadingText, this.retryText, this.errorText, this.canDelete = true})",
         "final MyUploadFileStatus status;",
         "final Object? source;",
-        "final String errorText;",
-        "final String loadingText;",
-        "final String retryText;",
+        "final String? errorText;",
+        "final String? loadingText;",
+        "final String? retryText;",
         "final bool canDelete;",
         "final int id;",
         "final int? progress;",
         "int get hashCode"
       ],
       "deprecation": "",
-      "platforms": [],
+      "platforms": [
+        "io"
+      ],
       "source": "packages/nexa_ui/lib/src/widgets/components/upload/my_upload.dart",
       "domain": "components",
       "family": "upload",
@@ -24592,7 +24727,9 @@
         "success"
       ],
       "deprecation": "",
-      "platforms": [],
+      "platforms": [
+        "io"
+      ],
       "source": "packages/nexa_ui/lib/src/widgets/components/upload/my_upload.dart",
       "domain": "components",
       "family": "upload",
@@ -24617,7 +24754,9 @@
         "video"
       ],
       "deprecation": "",
-      "platforms": [],
+      "platforms": [
+        "io"
+      ],
       "source": "packages/nexa_ui/lib/src/widgets/components/upload/my_upload.dart",
       "domain": "components",
       "family": "upload",
@@ -24643,7 +24782,9 @@
         "replace"
       ],
       "deprecation": "",
-      "platforms": [],
+      "platforms": [
+        "io"
+      ],
       "source": "packages/nexa_ui/lib/src/widgets/components/upload/my_upload.dart",
       "domain": "components",
       "family": "upload",
@@ -24668,7 +24809,9 @@
         "overSize"
       ],
       "deprecation": "",
-      "platforms": [],
+      "platforms": [
+        "io"
+      ],
       "source": "packages/nexa_ui/lib/src/widgets/components/upload/my_upload.dart",
       "domain": "components",
       "family": "upload",
@@ -24690,7 +24833,9 @@
       "documentation": "Called when picked files are rejected.",
       "members": [],
       "deprecation": "",
-      "platforms": [],
+      "platforms": [
+        "io"
+      ],
       "source": "packages/nexa_ui/lib/src/widgets/components/upload/my_upload.dart",
       "domain": "components",
       "family": "upload",
@@ -24712,7 +24857,9 @@
       "documentation": "Called with the affected [files] and the kind of change.",
       "members": [],
       "deprecation": "",
-      "platforms": [],
+      "platforms": [
+        "io"
+      ],
       "source": "packages/nexa_ui/lib/src/widgets/components/upload/my_upload.dart",
       "domain": "components",
       "family": "upload",
@@ -24997,7 +25144,7 @@
       "documentation": "Public contract implemented by concrete network transports.",
       "members": [
         "Future<DownloadResult> download (DownloadRequest request)",
-        "Future<NetworkResponse<T>> send <T> (NetworkRequest request, {required ResponseDecoder<T> decoder})",
+        "Future<NetworkResponse<T>> send <T> (NetworkRequest request, {required NetworkResponseDecoder<T> decoder})",
         "Future<void> clearCache ()"
       ],
       "deprecation": "",
@@ -25219,6 +25366,26 @@
       "deprecation": "",
       "platforms": [],
       "source": "packages/nexa_network/lib/src/core/network_response.dart",
+      "domain": "core",
+      "family": "general",
+      "reference": "references/utilities-and-data-types.md",
+      "imports": [
+        "package:nexa_network/nexa_network.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_network/nexa_network.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
+      "name": "NetworkResponseDecoder",
+      "kind": "typedef",
+      "signature": "typedef NetworkResponseDecoder<T> = FutureOr<T> Function(Object? rawData);",
+      "documentation": "Converts raw transport payloads into typed models.",
+      "members": [],
+      "deprecation": "",
+      "platforms": [],
+      "source": "packages/nexa_network/lib/src/core/network_response_decoder.dart",
       "domain": "core",
       "family": "general",
       "reference": "references/utilities-and-data-types.md",
@@ -26261,16 +26428,16 @@
       "documentation": "Dots that show the progress of a [PageController] using an animated\n[PageIndicatorLayout].",
       "members": [
         "State<StatefulWidget> createState ()",
-        "const PageIndicator ({super.key, this.size = 20.0, this.space = 5.0, this.count = 0, this.activeSize = 20.0, this.controller, this.color = Colors.white30, this.layout = PageIndicatorLayout.SLIDE, this.activeColor = Colors.white, this.scale = 0.6, this.dropHeight = 20.0})",
+        "const PageIndicator ({super.key, this.size = 20.0, this.space = 5.0, this.count = 0, this.activeSize, this.controller, this.color = Colors.white30, this.layout = PageIndicatorLayout.SLIDE, this.activeColor = Colors.white, this.scale = 0.6, this.dropHeight = 20.0})",
         "final Color activeColor;",
         "final Color color;",
         "final PageController? controller;",
         "final PageIndicatorLayout? layout;",
-        "final double activeSize;",
         "final double dropHeight;",
         "final double scale;",
         "final double size;",
         "final double space;",
+        "final double? activeSize;",
         "final int count;"
       ],
       "deprecation": "",
@@ -26608,31 +26775,6 @@
         "package:nexa/nexa.dart"
       ],
       "recommendedImport": "package:nexa_ui/components/feedback.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "Position",
-      "kind": "enum",
-      "signature": "enum Position",
-      "documentation": "Identifies one of the two thumbs of a [MyRangeSlider].",
-      "members": [
-        "end",
-        "start"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_ui/lib/src/widgets/components/slider/my_slider.dart",
-      "domain": "components",
-      "family": "slider",
-      "reference": "references/components-forms.md",
-      "imports": [
-        "package:nexa_ui/components/forms.dart",
-        "package:nexa_ui/components.dart",
-        "package:nexa_ui/nexa_ui.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_ui/components/forms.dart",
       "internal": false,
       "directImportAllowed": true
     },
@@ -27321,26 +27463,6 @@
       "directImportAllowed": true
     },
     {
-      "name": "ResponseDecoder",
-      "kind": "typedef",
-      "signature": "typedef ResponseDecoder<T> = FutureOr<T> Function(Object? rawData);",
-      "documentation": "Converts raw transport payloads into typed models.",
-      "members": [],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_network/lib/src/core/response_decoder.dart",
-      "domain": "core",
-      "family": "general",
-      "reference": "references/utilities-and-data-types.md",
-      "imports": [
-        "package:nexa_network/nexa_network.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_network/nexa_network.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
       "name": "Responsive",
       "kind": "class",
       "signature": "class Responsive extends AdaptiveWidget",
@@ -27452,6 +27574,28 @@
       "directImportAllowed": true
     },
     {
+      "name": "right",
+      "kind": "function",
+      "signature": "Either<L, R> right<L, R>(R r)",
+      "documentation": "Returns a `Right(r)`.\n\nShortcut for `Either.of(r)`.",
+      "members": [],
+      "deprecation": "",
+      "platforms": [],
+      "source": "packages/nexa_core/lib/src/data_types/either.dart",
+      "domain": "data-types",
+      "family": "data_types",
+      "reference": "references/utilities-and-data-types.md",
+      "imports": [
+        "package:nexa_core/nexa_core.dart",
+        "package:nexa_ui/nexa_ui.dart",
+        "package:nexa_ui/utilities.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_core/nexa_core.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
       "name": "Right",
       "kind": "class",
       "signature": "class Right<L, R> extends Either<L, R>",
@@ -27473,28 +27617,6 @@
         "const Right (this.value)",
         "final R value;"
       ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_core/lib/src/data_types/either.dart",
-      "domain": "data-types",
-      "family": "data_types",
-      "reference": "references/utilities-and-data-types.md",
-      "imports": [
-        "package:nexa_core/nexa_core.dart",
-        "package:nexa_ui/nexa_ui.dart",
-        "package:nexa_ui/utilities.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_core/nexa_core.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "right",
-      "kind": "function",
-      "signature": "Either<L, R> right<L, R>(R r)",
-      "documentation": "Returns a `Right(r)`.\n\nShortcut for `Either.of(r)`.",
-      "members": [],
       "deprecation": "",
       "platforms": [],
       "source": "packages/nexa_core/lib/src/data_types/either.dart",
@@ -29659,7 +29781,7 @@
       "name": "Throttler",
       "kind": "class",
       "signature": "final class Throttler",
-      "documentation": "Runs an action at most once per [duration].\n\nCalls made while a previous call is still throttled are ignored and the\nfuture they return never completes.",
+      "documentation": "Runs an action at most once per [duration].\n\nThe first call opens a throttle window of [duration]. With\n[immediateFirstRun] its action runs at the start of the window (leading\nedge); without it the action runs when the window ends (trailing edge).\nCalls made while a window is open are ignored and the future they return\nnever completes.",
       "members": [
         "Future<R> call <R> (FutureOrCallback<R> action)",
         "Future<R> run <R> (FutureOrCallback<R> action, {bool? immediateFirstRun})",
@@ -34723,7 +34845,7 @@
         "packages/nexa_network/lib/src/core/network_method.dart",
         "packages/nexa_network/lib/src/core/network_request.dart",
         "packages/nexa_network/lib/src/core/network_response.dart",
-        "packages/nexa_network/lib/src/core/response_decoder.dart",
+        "packages/nexa_network/lib/src/core/network_response_decoder.dart",
         "packages/nexa_network/lib/src/core/retry_policy.dart",
         "packages/nexa_network/lib/src/core/token_provider.dart"
       ],
@@ -34766,7 +34888,7 @@
         "packages/nexa_network/lib/src/core/network_method.dart",
         "packages/nexa_network/lib/src/core/network_request.dart",
         "packages/nexa_network/lib/src/core/network_response.dart",
-        "packages/nexa_network/lib/src/core/response_decoder.dart",
+        "packages/nexa_network/lib/src/core/network_response_decoder.dart",
         "packages/nexa_network/lib/src/core/retry_policy.dart",
         "packages/nexa_network/lib/src/core/token_provider.dart"
       ],
@@ -34811,7 +34933,7 @@
         "packages/nexa_network/lib/src/core/network_method.dart",
         "packages/nexa_network/lib/src/core/network_request.dart",
         "packages/nexa_network/lib/src/core/network_response.dart",
-        "packages/nexa_network/lib/src/core/response_decoder.dart",
+        "packages/nexa_network/lib/src/core/network_response_decoder.dart",
         "packages/nexa_network/lib/src/core/retry_policy.dart",
         "packages/nexa_network/lib/src/core/token_provider.dart"
       ],
@@ -34852,7 +34974,7 @@
         "packages/nexa_network/lib/src/core/network_method.dart",
         "packages/nexa_network/lib/src/core/network_request.dart",
         "packages/nexa_network/lib/src/core/network_response.dart",
-        "packages/nexa_network/lib/src/core/response_decoder.dart",
+        "packages/nexa_network/lib/src/core/network_response_decoder.dart",
         "packages/nexa_network/lib/src/core/retry_policy.dart",
         "packages/nexa_network/lib/src/core/token_provider.dart"
       ],
@@ -34893,7 +35015,7 @@
         "packages/nexa_network/lib/src/core/network_method.dart",
         "packages/nexa_network/lib/src/core/network_request.dart",
         "packages/nexa_network/lib/src/core/network_response.dart",
-        "packages/nexa_network/lib/src/core/response_decoder.dart",
+        "packages/nexa_network/lib/src/core/network_response_decoder.dart",
         "packages/nexa_network/lib/src/core/retry_policy.dart",
         "packages/nexa_network/lib/src/core/token_provider.dart"
       ],
@@ -34934,7 +35056,7 @@
         "packages/nexa_network/lib/src/core/network_method.dart",
         "packages/nexa_network/lib/src/core/network_request.dart",
         "packages/nexa_network/lib/src/core/network_response.dart",
-        "packages/nexa_network/lib/src/core/response_decoder.dart",
+        "packages/nexa_network/lib/src/core/network_response_decoder.dart",
         "packages/nexa_network/lib/src/core/retry_policy.dart",
         "packages/nexa_network/lib/src/core/token_provider.dart"
       ],
@@ -34968,7 +35090,7 @@
         "packages/nexa_network/lib/src/core/network_method.dart",
         "packages/nexa_network/lib/src/core/network_request.dart",
         "packages/nexa_network/lib/src/core/network_response.dart",
-        "packages/nexa_network/lib/src/core/response_decoder.dart",
+        "packages/nexa_network/lib/src/core/network_response_decoder.dart",
         "packages/nexa_network/lib/src/core/retry_policy.dart",
         "packages/nexa_network/lib/src/core/token_provider.dart"
       ],
@@ -35009,7 +35131,7 @@
         "packages/nexa_network/lib/src/core/network_method.dart",
         "packages/nexa_network/lib/src/core/network_request.dart",
         "packages/nexa_network/lib/src/core/network_response.dart",
-        "packages/nexa_network/lib/src/core/response_decoder.dart",
+        "packages/nexa_network/lib/src/core/network_response_decoder.dart",
         "packages/nexa_network/lib/src/core/retry_policy.dart",
         "packages/nexa_network/lib/src/core/token_provider.dart"
       ],
@@ -35050,7 +35172,7 @@
         "packages/nexa_network/lib/src/core/network_method.dart",
         "packages/nexa_network/lib/src/core/network_request.dart",
         "packages/nexa_network/lib/src/core/network_response.dart",
-        "packages/nexa_network/lib/src/core/response_decoder.dart",
+        "packages/nexa_network/lib/src/core/network_response_decoder.dart",
         "packages/nexa_network/lib/src/core/retry_policy.dart",
         "packages/nexa_network/lib/src/core/token_provider.dart"
       ],
@@ -35091,7 +35213,7 @@
         "packages/nexa_network/lib/src/core/network_method.dart",
         "packages/nexa_network/lib/src/core/network_request.dart",
         "packages/nexa_network/lib/src/core/network_response.dart",
-        "packages/nexa_network/lib/src/core/response_decoder.dart",
+        "packages/nexa_network/lib/src/core/network_response_decoder.dart",
         "packages/nexa_network/lib/src/core/retry_policy.dart",
         "packages/nexa_network/lib/src/core/token_provider.dart"
       ],
@@ -35134,7 +35256,7 @@
         "packages/nexa_network/lib/src/core/network_method.dart",
         "packages/nexa_network/lib/src/core/network_request.dart",
         "packages/nexa_network/lib/src/core/network_response.dart",
-        "packages/nexa_network/lib/src/core/response_decoder.dart",
+        "packages/nexa_network/lib/src/core/network_response_decoder.dart",
         "packages/nexa_network/lib/src/core/retry_policy.dart",
         "packages/nexa_network/lib/src/core/token_provider.dart"
       ],
@@ -35199,7 +35321,7 @@
         "packages/nexa_network/lib/src/core/network_method.dart",
         "packages/nexa_network/lib/src/core/network_request.dart",
         "packages/nexa_network/lib/src/core/network_response.dart",
-        "packages/nexa_network/lib/src/core/response_decoder.dart",
+        "packages/nexa_network/lib/src/core/network_response_decoder.dart",
         "packages/nexa_network/lib/src/core/retry_policy.dart",
         "packages/nexa_network/lib/src/core/token_provider.dart"
       ],
@@ -35240,7 +35362,7 @@
         "packages/nexa_network/lib/src/core/network_method.dart",
         "packages/nexa_network/lib/src/core/network_request.dart",
         "packages/nexa_network/lib/src/core/network_response.dart",
-        "packages/nexa_network/lib/src/core/response_decoder.dart",
+        "packages/nexa_network/lib/src/core/network_response_decoder.dart",
         "packages/nexa_network/lib/src/core/retry_policy.dart",
         "packages/nexa_network/lib/src/core/token_provider.dart"
       ],
@@ -35283,7 +35405,7 @@
         "packages/nexa_network/lib/src/core/network_method.dart",
         "packages/nexa_network/lib/src/core/network_request.dart",
         "packages/nexa_network/lib/src/core/network_response.dart",
-        "packages/nexa_network/lib/src/core/response_decoder.dart",
+        "packages/nexa_network/lib/src/core/network_response_decoder.dart",
         "packages/nexa_network/lib/src/core/retry_policy.dart",
         "packages/nexa_network/lib/src/core/token_provider.dart"
       ],
@@ -35326,7 +35448,7 @@
         "packages/nexa_network/lib/src/core/network_logger_config.dart",
         "packages/nexa_network/lib/src/core/network_request.dart",
         "packages/nexa_network/lib/src/core/network_response.dart",
-        "packages/nexa_network/lib/src/core/response_decoder.dart",
+        "packages/nexa_network/lib/src/core/network_response_decoder.dart",
         "packages/nexa_network/lib/src/core/retry_policy.dart",
         "packages/nexa_network/lib/src/core/token_provider.dart"
       ],
@@ -35369,7 +35491,7 @@
         "packages/nexa_network/lib/src/core/network_logger_config.dart",
         "packages/nexa_network/lib/src/core/network_method.dart",
         "packages/nexa_network/lib/src/core/network_response.dart",
-        "packages/nexa_network/lib/src/core/response_decoder.dart",
+        "packages/nexa_network/lib/src/core/network_response_decoder.dart",
         "packages/nexa_network/lib/src/core/retry_policy.dart",
         "packages/nexa_network/lib/src/core/token_provider.dart"
       ],
@@ -35410,7 +35532,7 @@
         "packages/nexa_network/lib/src/core/network_logger_config.dart",
         "packages/nexa_network/lib/src/core/network_method.dart",
         "packages/nexa_network/lib/src/core/network_request.dart",
-        "packages/nexa_network/lib/src/core/response_decoder.dart",
+        "packages/nexa_network/lib/src/core/network_response_decoder.dart",
         "packages/nexa_network/lib/src/core/retry_policy.dart",
         "packages/nexa_network/lib/src/core/token_provider.dart"
       ],
@@ -35418,17 +35540,17 @@
       "platforms": []
     },
     {
-      "path": "packages/nexa_network/lib/src/core/response_decoder.dart",
+      "path": "packages/nexa_network/lib/src/core/network_response_decoder.dart",
       "role": "internal implementation",
       "domain": "core",
       "family": "general",
       "internal": true,
       "directImportAllowed": false,
       "declarations": [
-        "ResponseDecoder"
+        "NetworkResponseDecoder"
       ],
       "exportedDeclarations": [
-        "ResponseDecoder"
+        "NetworkResponseDecoder"
       ],
       "exposedBy": [
         "package:nexa_network/nexa_network.dart",
@@ -35493,7 +35615,7 @@
         "packages/nexa_network/lib/src/core/network_method.dart",
         "packages/nexa_network/lib/src/core/network_request.dart",
         "packages/nexa_network/lib/src/core/network_response.dart",
-        "packages/nexa_network/lib/src/core/response_decoder.dart",
+        "packages/nexa_network/lib/src/core/network_response_decoder.dart",
         "packages/nexa_network/lib/src/core/token_provider.dart"
       ],
       "privateDeclarationCount": 0,
@@ -35534,7 +35656,7 @@
         "packages/nexa_network/lib/src/core/network_method.dart",
         "packages/nexa_network/lib/src/core/network_request.dart",
         "packages/nexa_network/lib/src/core/network_response.dart",
-        "packages/nexa_network/lib/src/core/response_decoder.dart",
+        "packages/nexa_network/lib/src/core/network_response_decoder.dart",
         "packages/nexa_network/lib/src/core/retry_policy.dart"
       ],
       "privateDeclarationCount": 0,
@@ -35900,7 +36022,7 @@
     },
     {
       "path": "packages/nexa_services/lib/src/services/image_converter.dart",
-      "role": "internal implementation",
+      "role": "conditional platform implementation",
       "domain": "files-services",
       "family": "image_converter",
       "internal": true,
@@ -35922,7 +36044,9 @@
         "packages/nexa_services/lib/src/services/x_file_adapter.dart"
       ],
       "privateDeclarationCount": 0,
-      "platforms": []
+      "platforms": [
+        "io"
+      ]
     },
     {
       "path": "packages/nexa_services/lib/src/services/platform_services.dart",
@@ -35976,6 +36100,44 @@
         "packages/nexa_services/lib/src/services/platform_services.dart"
       ],
       "privateDeclarationCount": 1,
+      "platforms": []
+    },
+    {
+      "path": "packages/nexa_services/lib/src/utilities/_io_file.dart",
+      "role": "conditional platform implementation",
+      "domain": "utilities",
+      "family": "utilities",
+      "internal": true,
+      "directImportAllowed": false,
+      "declarations": [
+        "ioFilePath"
+      ],
+      "exportedDeclarations": [],
+      "exposedBy": [],
+      "relatedFiles": [
+        "packages/nexa_services/lib/src/utilities/_io_file_stub.dart"
+      ],
+      "privateDeclarationCount": 0,
+      "platforms": [
+        "io"
+      ]
+    },
+    {
+      "path": "packages/nexa_services/lib/src/utilities/_io_file_stub.dart",
+      "role": "internal implementation",
+      "domain": "utilities",
+      "family": "utilities",
+      "internal": true,
+      "directImportAllowed": false,
+      "declarations": [
+        "ioFilePath"
+      ],
+      "exportedDeclarations": [],
+      "exposedBy": [],
+      "relatedFiles": [
+        "packages/nexa_services/lib/src/utilities/_io_file.dart"
+      ],
+      "privateDeclarationCount": 0,
       "platforms": []
     },
     {
@@ -38998,6 +39160,58 @@
       "platforms": []
     },
     {
+      "path": "packages/nexa_ui/lib/src/utilities/_io_file.dart",
+      "role": "conditional platform implementation",
+      "domain": "utilities",
+      "family": "utilities",
+      "internal": true,
+      "directImportAllowed": false,
+      "declarations": [
+        "ioFilePath"
+      ],
+      "exportedDeclarations": [],
+      "exposedBy": [],
+      "relatedFiles": [
+        "packages/nexa_ui/lib/src/utilities/_io_file_stub.dart",
+        "packages/nexa_ui/lib/src/utilities/clipboard.dart",
+        "packages/nexa_ui/lib/src/utilities/common.dart",
+        "packages/nexa_ui/lib/src/utilities/index.dart",
+        "packages/nexa_ui/lib/src/utilities/my_platform.dart",
+        "packages/nexa_ui/lib/src/utilities/random_image.dart",
+        "packages/nexa_ui/lib/src/utilities/system.dart",
+        "packages/nexa_ui/lib/src/utilities/vibration.dart"
+      ],
+      "privateDeclarationCount": 0,
+      "platforms": [
+        "io"
+      ]
+    },
+    {
+      "path": "packages/nexa_ui/lib/src/utilities/_io_file_stub.dart",
+      "role": "internal implementation",
+      "domain": "utilities",
+      "family": "utilities",
+      "internal": true,
+      "directImportAllowed": false,
+      "declarations": [
+        "ioFilePath"
+      ],
+      "exportedDeclarations": [],
+      "exposedBy": [],
+      "relatedFiles": [
+        "packages/nexa_ui/lib/src/utilities/_io_file.dart",
+        "packages/nexa_ui/lib/src/utilities/clipboard.dart",
+        "packages/nexa_ui/lib/src/utilities/common.dart",
+        "packages/nexa_ui/lib/src/utilities/index.dart",
+        "packages/nexa_ui/lib/src/utilities/my_platform.dart",
+        "packages/nexa_ui/lib/src/utilities/random_image.dart",
+        "packages/nexa_ui/lib/src/utilities/system.dart",
+        "packages/nexa_ui/lib/src/utilities/vibration.dart"
+      ],
+      "privateDeclarationCount": 0,
+      "platforms": []
+    },
+    {
       "path": "packages/nexa_ui/lib/src/utilities/clipboard.dart",
       "role": "internal implementation",
       "domain": "utilities",
@@ -39016,6 +39230,8 @@
         "package:nexa/nexa.dart"
       ],
       "relatedFiles": [
+        "packages/nexa_ui/lib/src/utilities/_io_file.dart",
+        "packages/nexa_ui/lib/src/utilities/_io_file_stub.dart",
         "packages/nexa_ui/lib/src/utilities/common.dart",
         "packages/nexa_ui/lib/src/utilities/index.dart",
         "packages/nexa_ui/lib/src/utilities/my_platform.dart",
@@ -39045,6 +39261,8 @@
         "package:nexa/nexa.dart"
       ],
       "relatedFiles": [
+        "packages/nexa_ui/lib/src/utilities/_io_file.dart",
+        "packages/nexa_ui/lib/src/utilities/_io_file_stub.dart",
         "packages/nexa_ui/lib/src/utilities/clipboard.dart",
         "packages/nexa_ui/lib/src/utilities/index.dart",
         "packages/nexa_ui/lib/src/utilities/my_platform.dart",
@@ -39066,6 +39284,8 @@
       "exportedDeclarations": [],
       "exposedBy": [],
       "relatedFiles": [
+        "packages/nexa_ui/lib/src/utilities/_io_file.dart",
+        "packages/nexa_ui/lib/src/utilities/_io_file_stub.dart",
         "packages/nexa_ui/lib/src/utilities/clipboard.dart",
         "packages/nexa_ui/lib/src/utilities/common.dart",
         "packages/nexa_ui/lib/src/utilities/my_platform.dart",
@@ -39095,6 +39315,8 @@
         "package:nexa/nexa.dart"
       ],
       "relatedFiles": [
+        "packages/nexa_ui/lib/src/utilities/_io_file.dart",
+        "packages/nexa_ui/lib/src/utilities/_io_file_stub.dart",
         "packages/nexa_ui/lib/src/utilities/clipboard.dart",
         "packages/nexa_ui/lib/src/utilities/common.dart",
         "packages/nexa_ui/lib/src/utilities/index.dart",
@@ -39132,6 +39354,8 @@
         "package:nexa/nexa.dart"
       ],
       "relatedFiles": [
+        "packages/nexa_ui/lib/src/utilities/_io_file.dart",
+        "packages/nexa_ui/lib/src/utilities/_io_file_stub.dart",
         "packages/nexa_ui/lib/src/utilities/clipboard.dart",
         "packages/nexa_ui/lib/src/utilities/common.dart",
         "packages/nexa_ui/lib/src/utilities/index.dart",
@@ -39161,6 +39385,8 @@
         "package:nexa/nexa.dart"
       ],
       "relatedFiles": [
+        "packages/nexa_ui/lib/src/utilities/_io_file.dart",
+        "packages/nexa_ui/lib/src/utilities/_io_file_stub.dart",
         "packages/nexa_ui/lib/src/utilities/clipboard.dart",
         "packages/nexa_ui/lib/src/utilities/common.dart",
         "packages/nexa_ui/lib/src/utilities/index.dart",
@@ -39190,6 +39416,8 @@
         "package:nexa/nexa.dart"
       ],
       "relatedFiles": [
+        "packages/nexa_ui/lib/src/utilities/_io_file.dart",
+        "packages/nexa_ui/lib/src/utilities/_io_file_stub.dart",
         "packages/nexa_ui/lib/src/utilities/clipboard.dart",
         "packages/nexa_ui/lib/src/utilities/common.dart",
         "packages/nexa_ui/lib/src/utilities/index.dart",
@@ -42717,7 +42945,7 @@
     },
     {
       "path": "packages/nexa_ui/lib/src/widgets/components/image/my_image_provider.dart",
-      "role": "internal implementation",
+      "role": "conditional platform implementation",
       "domain": "components",
       "family": "image",
       "internal": true,
@@ -42742,8 +42970,10 @@
         "packages/nexa_ui/lib/src/widgets/components/image/index.dart",
         "packages/nexa_ui/lib/src/widgets/components/image/my_image.dart"
       ],
-      "privateDeclarationCount": 3,
-      "platforms": []
+      "privateDeclarationCount": 4,
+      "platforms": [
+        "io"
+      ]
     },
     {
       "path": "packages/nexa_ui/lib/src/widgets/components/image_viewer/index.dart",
@@ -44017,7 +44247,7 @@
         "packages/nexa_ui/lib/src/widgets/components/menu/my_context_menu.dart",
         "packages/nexa_ui/lib/src/widgets/components/menu/my_menu_bar.dart"
       ],
-      "privateDeclarationCount": 9,
+      "privateDeclarationCount": 10,
       "platforms": []
     },
     {
@@ -45376,13 +45606,13 @@
         "MyRangeSlider",
         "MySlider",
         "MySliderState",
-        "Position"
+        "MySliderThumb"
       ],
       "exportedDeclarations": [
         "MyRangeSlider",
         "MySlider",
         "MySliderState",
-        "Position"
+        "MySliderThumb"
       ],
       "exposedBy": [
         "package:nexa_ui/components/forms.dart",
@@ -45810,7 +46040,7 @@
       "relatedFiles": [
         "packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/flutter_page_indicator/index.dart"
       ],
-      "privateDeclarationCount": 8,
+      "privateDeclarationCount": 9,
       "platforms": []
     },
     {
@@ -46408,7 +46638,7 @@
         "packages/nexa_ui/lib/src/widgets/components/tabs/my_tab_indicator.dart",
         "packages/nexa_ui/lib/src/widgets/components/tabs/my_tab_view.dart"
       ],
-      "privateDeclarationCount": 2,
+      "privateDeclarationCount": 4,
       "platforms": []
     },
     {
@@ -47379,7 +47609,7 @@
     },
     {
       "path": "packages/nexa_ui/lib/src/widgets/components/upload/my_upload.dart",
-      "role": "internal implementation",
+      "role": "conditional platform implementation",
       "domain": "components",
       "family": "upload",
       "internal": true,
@@ -47420,7 +47650,9 @@
         "packages/nexa_ui/lib/src/widgets/components/upload/index.dart"
       ],
       "privateDeclarationCount": 1,
-      "platforms": []
+      "platforms": [
+        "io"
+      ]
     },
     {
       "path": "packages/nexa_ui/lib/src/widgets/custom/dismiss_keyboard.dart",

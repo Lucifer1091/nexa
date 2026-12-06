@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
+import 'package:nexa_theme/nexa_theme.dart';
 
 import '../popup/my_popup_route.dart';
 import 'my_action_sheet.dart';
@@ -69,7 +70,7 @@ class MyActionSheet {
     this.context, {
     required this.items,
     this.align = MyActionSheetAlign.center,
-    this.cancelText = 'Cancel',
+    this.cancelText,
     this.count = 8,
     this.rows = 2,
     this.itemHeight = 96.0,
@@ -97,7 +98,9 @@ class MyActionSheet {
   final MyActionSheetAlign align;
 
   /// The label of the cancel button, shown when [showCancel] is true.
-  final String cancelText;
+  ///
+  /// Defaults to [MyTranslations.cancel].
+  final String? cancelText;
 
   /// Number of items displayed per page
   /// Valid when [theme] equals [MyActionSheetTheme.grid] and [showPagination]
@@ -188,7 +191,7 @@ class MyActionSheet {
     BuildContext context, {
     required List<ActionSheetItem> items,
     MyActionSheetAlign align = MyActionSheetAlign.center,
-    String cancelText = 'Cancel',
+    String? cancelText,
     bool showCancel = true,
     VoidCallback? onCancel,
     MyActionSheetItemCallback? onSelected,
@@ -222,7 +225,7 @@ class MyActionSheet {
     BuildContext context, {
     required List<ActionSheetItem> items,
     MyActionSheetAlign align = MyActionSheetAlign.center,
-    String cancelText = 'Cancel',
+    String? cancelText,
     bool showCancel = true,
     MyActionSheetItemCallback? onSelected,
     bool showOverlay = true,
@@ -270,7 +273,7 @@ class MyActionSheet {
     BuildContext context, {
     required List<ActionSheetItem> items,
     MyActionSheetAlign align = MyActionSheetAlign.left,
-    String cancelText = 'Cancel',
+    String? cancelText,
     bool showCancel = true,
     MyActionSheetItemCallback? onSelected,
     bool showOverlay = true,
@@ -349,7 +352,7 @@ class MyActionSheet {
     required MyActionSheetTheme theme,
     required List<ActionSheetItem> items,
     MyActionSheetAlign align = MyActionSheetAlign.center,
-    String cancelText = 'Cancel',
+    String? cancelText,
     bool showCancel = true,
     MyActionSheetItemCallback? onSelected,
     bool showOverlay = true,

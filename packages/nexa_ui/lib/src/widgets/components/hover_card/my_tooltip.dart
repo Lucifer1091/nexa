@@ -41,9 +41,9 @@ class MyTooltip extends StatelessWidget {
   /// The styled text of the tooltip, which takes precedence over [message].
   final InlineSpan? richMessage;
 
-  /// The height of the tooltip.
+  /// The minimum height of the tooltip.
   ///
-  /// Currently not applied by this widget.
+  /// When [constraints] is also given, it replaces their minimum height.
   final double? height;
 
   /// The padding inside the tooltip, defaults to 12 horizontally and 8
@@ -91,7 +91,9 @@ class MyTooltip extends StatelessWidget {
       key: key,
       message: richMessage == null ? message ?? '' : null,
       richMessage: richMessage,
-      constraints: constraints,
+      constraints: height == null
+          ? constraints
+          : (constraints ?? const BoxConstraints()).copyWith(minHeight: height),
       mouseCursor: cursor,
       padding:
           padding ?? const EdgeInsets.symmetric(horizontal: 12, vertical: 8),

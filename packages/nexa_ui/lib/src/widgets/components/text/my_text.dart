@@ -125,7 +125,8 @@ class MyText extends StatelessWidget {
 
   /// A linear text scale factor.
   ///
-  /// When null the text is not scaled, the system text scale is ignored.
+  /// When null the ambient [TextScaler] (from [MediaQuery], which carries the
+  /// user's accessibility text size) is used.
   final double? textScaler;
 
   /// The maximum number of lines the text may span.
@@ -172,9 +173,7 @@ class MyText extends StatelessWidget {
         locale: locale,
         softWrap: softWrap,
         overflow: overflow,
-        textScaler: textScaler != null
-            ? TextScaler.linear(textScaler!)
-            : TextScaler.noScaling,
+        textScaler: textScaler != null ? TextScaler.linear(textScaler!) : null,
         maxLines: maxLines,
         semanticsLabel: semanticsLabel,
         textWidthBasis: textWidthBasis,
@@ -191,9 +190,7 @@ class MyText extends StatelessWidget {
         locale: locale,
         softWrap: softWrap,
         overflow: overflow,
-        textScaler: textScaler != null
-            ? TextScaler.linear(textScaler!)
-            : TextScaler.noScaling,
+        textScaler: textScaler != null ? TextScaler.linear(textScaler!) : null,
         maxLines: maxLines,
         semanticsLabel: semanticsLabel,
         textWidthBasis: textWidthBasis,

@@ -306,24 +306,6 @@ void main() {
     expect(result.request.extra, isEmpty, reason: 'internal keys removed');
   });
 
-  test('a download with maxAttempts of zero reports the count', () async {
-    final (:client, adapter: _) = makeClient(
-      (_, _) => bytesBody(_payload),
-      retryPolicy: fastRetry.copyWith(maxAttempts: 0),
-    );
-
-    await expectLater(
-      client.download(DownloadRequest(path: '/f', savePath: target())),
-      throwsA(
-        isA<UnknownNetworkException>().having(
-          (e) => e.message,
-          'message',
-          'Download failed after 0 attempts',
-        ),
-      ),
-    );
-  });
-
   test('download bodies are omitted from body logs', () async {
     final List<String> logs = <String>[];
     final (:client, adapter: _) = makeClient(

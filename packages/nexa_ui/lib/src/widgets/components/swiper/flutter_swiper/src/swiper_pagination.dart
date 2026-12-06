@@ -220,6 +220,7 @@ class DotSwiperPaginationBuilder extends SwiperPlugin {
         controller: config.pageController,
         layout: config.indicatorLayout,
         size: size,
+        activeSize: activeSize,
         activeColor: activeColor,
         color: color,
         space: space,

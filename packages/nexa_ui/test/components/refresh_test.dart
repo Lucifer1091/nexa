@@ -174,19 +174,16 @@ void main() {
     await disposeApp(tester);
   });
 
-  testWidgets(
-    'CrossFadedTransition shows a new unkeyed child',
-    (tester) async {
-      await pumpApp(tester, const CrossFadedTransition(child: Text('one')));
-      await tester.pumpWidget(
-        buildTestApp(const CrossFadedTransition(child: Text('two'))),
-      );
-      await tester.pumpAndSettle();
-      expect(find.text('two'), findsOneWidget);
-      await disposeApp(tester);
-    },
-    // Bug: didUpdateWidget only takes the new child when its key changed, so
-    // an unkeyed replacement is ignored and the old child stays on screen.
-    skip: true,
-  );
+  testWidgets('CrossFadedTransition shows a new unkeyed child', (tester) async {
+    await pumpApp(tester, const CrossFadedTransition(child: Text('one')));
+    await tester.pumpWidget(
+      buildTestApp(const CrossFadedTransition(child: Text('two'))),
+    );
+    // Same type and no key: updated in place, without a cross-fade.
+    expect(find.text('two'), findsOneWidget);
+    expect(find.text('one'), findsNothing);
+    await tester.pumpAndSettle();
+    expect(find.text('two'), findsOneWidget);
+    await disposeApp(tester);
+  });
 }

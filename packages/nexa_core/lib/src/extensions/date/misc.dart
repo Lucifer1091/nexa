@@ -3,15 +3,21 @@ import 'sanitizers.dart';
 
 /// Sequence and comparison helpers for [DateTime].
 extension DateTimeIterables on DateTime {
-  /// Generates an iterable sequence of dates between `this` date and `end` date,
-  /// optionally including or excluding both start and end dates based on [inclusive],
-  /// with a specified [by] step.
+  /// Generates the dates from `this` towards [end], stepping by [by].
   ///
-  /// If [forceIncludeLast] is `true` and stepping overshoots, [end] is yielded
-  /// as the final value.
+  /// When [inclusive] is `true` (the default) both `this` and [end] (if a
+  /// step lands on it) are yielded. When [inclusive] is `false` both
+  /// boundaries are excluded: the sequence starts one step after `this` and
+  /// stops before [end].
   ///
-  /// Dates are yielded in ascending order, adjusting for changes in timezone
-  /// offset during iteration.
+  /// If [forceIncludeLast] is `true` and the last step overshoots [end],
+  /// [end] is yielded as the final value (also when [inclusive] is `false`).
+  ///
+  /// When `this` is after [end] the dates are yielded in descending order.
+  /// Steps are exact durations ([DateTime.add]), so a daylight-saving change
+  /// can shift the wall-clock time of local dates.
+  ///
+  /// Throws an [ArgumentError] if [by] is not positive.
   ///
   /// Example:
   /// ```dart
@@ -44,6 +50,11 @@ extension DateTimeIterables on DateTime {
     if (current.isAtSameMomentAs(end) && !inclusive) return;
     final bool ascending =
         current.isBefore(end) || current.isAtSameMomentAs(end);
+
+    if (!inclusive) {
+      // Exclusive ranges skip the start as well as the end.
+      current = ascending ? current.add(by) : current.subtract(by);
+    }
 
     if (ascending) {
       while (current.isBefore(end) ||

@@ -51,15 +51,18 @@ class MyError extends StatelessWidget {
     this.buttonText,
     this.buttonType,
     super.key,
-  });
+  }) : _presetTexts = false;
 
   /// Creates a [MyError] for an unknown error with preset texts.
+  ///
+  /// [title] and [subtitle] default to [MyTranslations.errorTitle] and
+  /// [MyTranslations.errorSubtitle].
   const MyError.generic({
     this.icon,
     this.iconSize,
     this.iconColor,
-    this.title = 'Something Went Wrong !!',
-    this.subtitle = 'The application has encountered an unknown error.\nPlease try again later.',
+    this.title,
+    this.subtitle,
     this.titleStyle,
     this.subtitleStyle,
     this.action,
@@ -67,17 +70,19 @@ class MyError extends StatelessWidget {
     this.buttonText,
     this.buttonType,
     super.key,
-  }) : type = MyErrorType.generic;
+  }) : type = MyErrorType.generic,
+       _presetTexts = true;
 
   /// Creates a [MyError] for an empty state with preset texts.
+  ///
+  /// [title] and [subtitle] default to [MyTranslations.emptyTitle] and
+  /// [MyTranslations.emptySubtitle].
   const MyError.empty({
     this.icon,
     this.iconSize,
     this.iconColor,
-    this.title = 'No Records Found !!',
-    this.subtitle =
-        'If using a custom view, try adjusting the filters.\n'
-        'Otherwise, create some data !',
+    this.title,
+    this.subtitle,
     this.titleStyle,
     this.subtitleStyle,
     this.action,
@@ -85,15 +90,19 @@ class MyError extends StatelessWidget {
     this.buttonText,
     this.buttonType,
     super.key,
-  }) : type = MyErrorType.empty;
+  }) : type = MyErrorType.empty,
+       _presetTexts = true;
 
   /// Creates a [MyError] for a missing connection with preset texts.
+  ///
+  /// [title] and [subtitle] default to [MyTranslations.noInternetTitle] and
+  /// [MyTranslations.noInternetSubtitle].
   const MyError.noInternet({
     this.icon,
     this.iconSize,
     this.iconColor,
-    this.title = 'No Internet Connection !!',
-    this.subtitle = 'Please check your internet connection and try again.',
+    this.title,
+    this.subtitle,
     this.titleStyle,
     this.subtitleStyle,
     this.action,
@@ -101,15 +110,19 @@ class MyError extends StatelessWidget {
     this.buttonText,
     this.buttonType,
     super.key,
-  }) : type = MyErrorType.noInternet;
+  }) : type = MyErrorType.noInternet,
+       _presetTexts = true;
 
   /// Creates a [MyError] for restricted access with preset texts.
+  ///
+  /// [title] and [subtitle] default to [MyTranslations.restrictedTitle] and
+  /// [MyTranslations.restrictedSubtitle].
   const MyError.restricted({
     this.icon,
     this.iconSize,
     this.iconColor,
-    this.title = 'Restricted Access !!',
-    this.subtitle = 'Please refer to your system administrator.',
+    this.title,
+    this.subtitle,
     this.titleStyle,
     this.subtitleStyle,
     this.action,
@@ -117,15 +130,19 @@ class MyError extends StatelessWidget {
     this.buttonText,
     this.buttonType,
     super.key,
-  }) : type = MyErrorType.restricted;
+  }) : type = MyErrorType.restricted,
+       _presetTexts = true;
 
   /// Creates a [MyError] for a missing page with preset texts.
+  ///
+  /// [title] and [subtitle] default to [MyTranslations.pageNotFoundTitle] and
+  /// [MyTranslations.pageNotFoundSubtitle].
   const MyError.pageNotFound({
     this.icon,
     this.iconSize,
     this.iconColor,
-    this.title = '404, Page Not Found !!',
-    this.subtitle = "The page you are looking for doesn't seem to exist.",
+    this.title,
+    this.subtitle,
     this.titleStyle,
     this.subtitleStyle,
     this.action,
@@ -133,7 +150,8 @@ class MyError extends StatelessWidget {
     this.buttonText,
     this.buttonType,
     super.key,
-  }) : type = MyErrorType.pageNotFound;
+  }) : type = MyErrorType.pageNotFound,
+       _presetTexts = true;
 
   /// The kind of problem, which selects the default [icon].
   final MyErrorType type;
@@ -148,7 +166,12 @@ class MyError extends StatelessWidget {
   final Color? iconColor;
 
   /// The headline and the explanatory text shown below the icon.
+  ///
+  /// The named constructors fill them from [MyTranslations] when `null`.
   final String? title, subtitle;
+
+  /// Whether `null` [title] and [subtitle] fall back to the texts of [type].
+  final bool _presetTexts;
 
   /// The text styles of [title] and [subtitle].
   final TextStyle? titleStyle, subtitleStyle;
@@ -161,7 +184,8 @@ class MyError extends StatelessWidget {
   /// The button is only shown when this or [action] is set.
   final VoidCallback? onAction;
 
-  /// The label of the default button, defaults to "Try Again".
+  /// The label of the default button, defaults to
+  /// [MyTranslations.tryAgain].
   final String? buttonText;
 
   /// The type of the default button, defaults to [MyButtonType.primary].
@@ -169,6 +193,29 @@ class MyError extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final t = MyTranslations.of(context);
+    final title =
+        this.title ??
+        (_presetTexts
+            ? switch (type) {
+                MyErrorType.generic => t.errorTitle,
+                MyErrorType.empty => t.emptyTitle,
+                MyErrorType.noInternet => t.noInternetTitle,
+                MyErrorType.restricted => t.restrictedTitle,
+                MyErrorType.pageNotFound => t.pageNotFoundTitle,
+              }
+            : null);
+    final subtitle =
+        this.subtitle ??
+        (_presetTexts
+            ? switch (type) {
+                MyErrorType.generic => t.errorSubtitle,
+                MyErrorType.empty => t.emptySubtitle,
+                MyErrorType.noInternet => t.noInternetSubtitle,
+                MyErrorType.restricted => t.restrictedSubtitle,
+                MyErrorType.pageNotFound => t.pageNotFoundSubtitle,
+              }
+            : null);
     return Column(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
@@ -193,7 +240,7 @@ class MyError extends StatelessWidget {
           const Gap(24),
           action ??
               MyButton(
-                text: buttonText ?? 'Try Again',
+                text: buttonText ?? t.tryAgain,
                 type: buttonType ?? MyButtonType.primary,
                 onTap: onAction,
               ),

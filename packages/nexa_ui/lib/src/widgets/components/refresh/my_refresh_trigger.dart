@@ -4,9 +4,8 @@ import 'dart:ui' show PointerDeviceKind;
 
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:nexa_theme/nexa_theme.dart';
 
-import '../../../constants/index.dart';
-import '../../../extensions/index.dart';
 import '../../../themes/index.dart';
 import '../../index.dart';
 
@@ -217,7 +216,7 @@ class _DefaultRefreshIndicatorState extends State<DefaultRefreshIndicator> {
       mainAxisSize: MainAxisSize.min,
       spacing: densityGap,
       children: [
-        Flexible(child: MyText('Refreshing...')),
+        Flexible(child: MyText(MyTranslations.of(context).refreshing)),
         const MyLoader(
           options: MyLoaderOptions(strokeWidth: 2, size: MyLoaderSize.small),
           icon: MyLoaderIcon.activity,
@@ -232,7 +231,7 @@ class _DefaultRefreshIndicatorState extends State<DefaultRefreshIndicator> {
       spacing: densityGap,
       mainAxisSize: MainAxisSize.min,
       children: [
-        Flexible(child: MyText('Refresh complete')),
+        Flexible(child: MyText(MyTranslations.of(context).refreshComplete)),
         Icon(LucideIcons.check, color: context.colorScheme.success),
       ],
     );
@@ -262,8 +261,8 @@ class _DefaultRefreshIndicatorState extends State<DefaultRefreshIndicator> {
             Flexible(
               child: MyText(
                 widget.stage.extentValue < 1
-                    ? 'Pull to refresh'
-                    : 'Release to refresh',
+                    ? MyTranslations.of(context).pullToRefresh
+                    : MyTranslations.of(context).releaseToRefresh,
               ),
             ),
             Transform.rotate(
@@ -281,7 +280,9 @@ class _DefaultRefreshIndicatorState extends State<DefaultRefreshIndicator> {
     return Row(
       spacing: densityGap,
       mainAxisSize: MainAxisSize.min,
-      children: [Flexible(child: MyText('Pull to refresh'))],
+      children: [
+        Flexible(child: MyText(MyTranslations.of(context).pullToRefresh)),
+      ],
     );
   }
 
@@ -756,6 +757,12 @@ class RefreshTriggerPhysics extends BouncingScrollPhysics {
 /// allows for smooth transitions between two widgets. It is useful for
 /// scenarios where you want to visually transition between two different
 /// UI elements with a fade effect.
+///
+/// When [child] is replaced by a widget with a different runtime type or key
+/// (see [Widget.canUpdate]), the old and new children are cross-faded with
+/// [lerp] over [duration]. Otherwise, as with unkeyed children of the same
+/// type, the new child replaces the old one in place without a fade: give the
+/// children distinct keys to animate between them.
 class CrossFadedTransition extends StatefulWidget {
   /// Linearly interpolates the opacity of a widget between two values.
   ///
@@ -813,8 +820,9 @@ class CrossFadedTransition extends StatefulWidget {
 
   /// The widget to be displayed as the child of this widget.
   ///
-  /// This is the primary content that will be rendered and can be
-  /// dynamically updated to achieve crossfade or other animation effects.
+  /// This is the primary content that will be rendered. A new child with a
+  /// different runtime type or key is cross-faded in; any other new child is
+  /// shown at once.
   final Widget child;
 
   /// The duration of the crossfade animation.
@@ -864,43 +872,64 @@ class CrossFadedTransition extends StatefulWidget {
   State<CrossFadedTransition> createState() => _CrossFadedTransitionState();
 }
 
-class _CrossFadedTransitionState extends State<CrossFadedTransition> {
-  late Widget newChild;
+class _CrossFadedTransitionState extends State<CrossFadedTransition>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _controller = AnimationController(
+    vsync: this,
+    duration: widget.duration,
+    value: 1,
+  )..addListener(_onTick);
 
-  @override
-  void initState() {
-    super.initState();
-    newChild = widget.child;
-  }
+  /// The child being faded out, or null when no fade is running.
+  Widget? _previous;
+
+  /// The child being shown (or faded in).
+  late Widget _current = widget.child;
 
   @override
   void didUpdateWidget(covariant CrossFadedTransition oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (oldWidget.child != widget.child &&
-        oldWidget.child.key != widget.child.key) {
-      newChild = widget.child;
+    _controller.duration = widget.duration;
+    if (Widget.canUpdate(_current, widget.child)) {
+      // Same type and key: the child is updated in place, and a running fade
+      // keeps going with the updated child.
+      _current = widget.child;
+      return;
     }
+    // A different child: fade from the shown child to the new one.
+    _previous = _current;
+    _current = widget.child;
+    _controller.forward(from: 0).whenCompleteOrCancel(() {
+      if (mounted && _controller.isCompleted) {
+        setState(() => _previous = null);
+      }
+    });
   }
 
-  Widget _lerpWidget(Widget a, Widget b, double t) {
-    return widget.lerp(a, b, t, alignment: widget.alignment);
+  void _onTick() => setState(() {});
+
+  @override
+  void dispose() {
+    _controller
+      ..removeListener(_onTick)
+      ..dispose();
+    super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
+    final previous = _previous;
     return AnimatedSize(
       alignment: widget.alignment,
       duration: widget.duration,
-      child: AnimatedValueBuilder(
-        value: newChild,
-        lerp: _lerpWidget,
-        duration: widget.duration,
-        builder: _builder,
-      ),
+      child: previous == null || _controller.isCompleted
+          ? _current
+          : widget.lerp(
+              previous,
+              _current,
+              _controller.value,
+              alignment: widget.alignment,
+            ),
     );
-  }
-
-  Widget _builder(BuildContext context, Widget value, Widget? child) {
-    return value;
   }
 }

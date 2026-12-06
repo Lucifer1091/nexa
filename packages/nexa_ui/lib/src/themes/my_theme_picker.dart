@@ -165,6 +165,7 @@ class MyThemePicker extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final t = MyTranslations.of(context);
     final colors = context.colorScheme;
     final previewBrightness = _previewBrightness(context, selectedMode);
     final previewScheme = MyColorScheme.fromParts(
@@ -183,7 +184,7 @@ class MyThemePicker extends StatelessWidget {
             children: [
               Expanded(
                 child: Text(
-                  'Theme',
+                  t.themePickerTitle,
                   style: context.titleLarge.copyWith(
                     fontSize: 20,
                     color: colors.popoverForeground,
@@ -196,7 +197,7 @@ class MyThemePicker extends StatelessWidget {
           ),
           const Gap(8),
           Text(
-            'Choose how the app feels: mode, foundation, and accent.',
+            t.themePickerDescription,
             style: context.bodyMedium.copyWith(color: colors.mutedForeground),
           ),
           const Gap(12),
@@ -204,20 +205,20 @@ class MyThemePicker extends StatelessWidget {
             scheme: previewScheme,
             baseLabel: _enumLabel(selectedBaseColor),
             accentLabel: selectedAccentColor == null
-                ? 'Same as base'
+                ? t.sameAsBase
                 : _enumLabel(selectedAccentColor!),
           ),
           const Gap(12),
           const MyDivider(),
           const Gap(12),
-          _SectionTitle(title: 'Mode', caption: _modeCaption(selectedMode)),
+          _SectionTitle(
+            title: t.themeMode,
+            caption: _modeCaption(t, selectedMode),
+          ),
           const Gap(12),
           _ModeSelector(selectedMode: selectedMode, onChanged: onModeChanged),
           const Gap(16),
-          const _SectionTitle(
-            title: 'Base color',
-            caption: 'Restrained surfaces, text, borders, and focus rings.',
-          ),
+          _SectionTitle(title: t.baseColor, caption: t.baseColorDescription),
           const Gap(12),
           _ColorChoiceGrid(
             itemCount: MyColorScheme.baseColors.length,
@@ -233,7 +234,10 @@ class MyThemePicker extends StatelessWidget {
                   brightness: previewBrightness,
                 ).primary,
                 selected: selectedBaseColor == base,
-                semanticLabel: '${_enumLabel(base)} base color',
+                semanticLabel: t.baseColorLabel.replaceAll(
+                  '{name}',
+                  _enumLabel(base),
+                ),
                 onTap: () {
                   if (selectedBaseColor != base) onBaseColorChanged(base);
                 },
@@ -241,9 +245,9 @@ class MyThemePicker extends StatelessWidget {
             },
           ),
           const Gap(18),
-          const _SectionTitle(
-            title: 'Accent color',
-            caption: 'Primary actions, selection, and chart palette.',
+          _SectionTitle(
+            title: t.accentColor,
+            caption: t.accentColorDescription,
           ),
           const Gap(12),
           _ColorChoiceGrid(
@@ -253,16 +257,17 @@ class MyThemePicker extends StatelessWidget {
               if (index == 0) {
                 return _ColorChoice(
                   key: const ValueKey('my_theme_picker.accent.same_as_base'),
-                  label: 'Base',
-                  tooltip: 'Same as base',
+                  label: t.base,
+                  tooltip: t.sameAsBase,
                   color: MyColorScheme.fromParts(
                     base: selectedBaseColor,
                     brightness: previewBrightness,
                   ).primary,
                   selected: selectedAccentColor == null,
-                  semanticLabel:
-                      'Same as base accent color. Uses '
-                      '${_enumLabel(selectedBaseColor)} as accent',
+                  semanticLabel: t.sameAsBaseAccentLabel.replaceAll(
+                    '{name}',
+                    _enumLabel(selectedBaseColor),
+                  ),
                   onTap: () => onAccentColorChanged(null),
                 );
               }
@@ -277,7 +282,10 @@ class MyThemePicker extends StatelessWidget {
                   brightness: previewBrightness,
                 ).primary,
                 selected: selectedAccentColor == accent,
-                semanticLabel: '${_enumLabel(accent)} accent color',
+                semanticLabel: t.accentColorLabel.replaceAll(
+                  '{name}',
+                  _enumLabel(accent),
+                ),
                 onTap: () {
                   if (selectedAccentColor != accent) {
                     onAccentColorChanged(accent);
@@ -347,12 +355,12 @@ class _MyThemePickerDialogState extends State<MyThemePickerDialog> {
             const Gap(8),
             MyDialogShrinkButtons(
               leftBtn: MyDialogButtonOptions(
-                title: 'Cancel',
+                title: MyTranslations.of(context).cancel,
                 type: MyButtonType.outline,
                 action: () => Navigator.pop(context),
               ),
               rightBtn: MyDialogButtonOptions(
-                title: 'Apply',
+                title: MyTranslations.of(context).apply,
                 titleColor: context.colorScheme.primaryForeground,
                 action: () => Navigator.pop(context, _value),
               ),
@@ -423,7 +431,8 @@ class _ModeOption extends StatelessWidget {
     return Semantics(
       button: true,
       selected: selected,
-      label: '${_modeLabel(mode)} theme mode',
+      label: MyTranslations.of(context).themeModeLabel
+          .replaceAll('{mode}', _modeLabel(MyTranslations.of(context), mode)),
       child: AnimatedOnTap(
         onTap: onTap,
         child: AnimatedContainer(
@@ -451,7 +460,7 @@ class _ModeOption extends StatelessWidget {
               const Gap(8),
               Flexible(
                 child: Text(
-                  _modeLabel(mode),
+                  _modeLabel(MyTranslations.of(context), mode),
                   style: context.titleSmall.copyWith(
                     color: foreground,
                     fontWeight: FontWeight.w600,
@@ -577,7 +586,8 @@ class _ThemePreview extends StatelessWidget {
               children: [
                 Expanded(
                   child: Text(
-                    '$baseLabel foundation',
+                    MyTranslations.of(context).foundationLabel
+                        .replaceAll('{name}', baseLabel),
                     style: context.titleMedium.copyWith(
                       color: scheme.foreground,
                       fontWeight: FontWeight.w700,
@@ -715,7 +725,7 @@ class _CloseButton extends StatelessWidget {
 
     return Semantics(
       button: true,
-      label: 'Close theme picker',
+      label: MyTranslations.of(context).closeThemePicker,
       child: AnimatedOnTap(
         onTap: onTap,
         child: SizedBox.square(
@@ -748,19 +758,19 @@ Brightness _previewBrightness(BuildContext context, ThemeMode mode) {
 
 String _enumLabel(Enum value) => value.name.titleCase ?? value.name;
 
-String _modeLabel(ThemeMode mode) {
+String _modeLabel(MyTranslations t, ThemeMode mode) {
   return switch (mode) {
-    ThemeMode.system => 'System',
-    ThemeMode.light => 'Light',
-    ThemeMode.dark => 'Dark',
+    ThemeMode.system => t.themeModeSystem,
+    ThemeMode.light => t.themeModeLight,
+    ThemeMode.dark => t.themeModeDark,
   };
 }
 
-String _modeCaption(ThemeMode mode) {
+String _modeCaption(MyTranslations t, ThemeMode mode) {
   return switch (mode) {
-    ThemeMode.system => 'Following your device appearance.',
-    ThemeMode.light => 'Using the light theme preview.',
-    ThemeMode.dark => 'Using the dark theme preview.',
+    ThemeMode.system => t.themeModeSystemDescription,
+    ThemeMode.light => t.themeModeLightDescription,
+    ThemeMode.dark => t.themeModeDarkDescription,
   };
 }
 

@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:dio/dio.dart' hide ResponseDecoder;
+import 'package:dio/dio.dart';
 
 import '../core/auth_refresh_strategy.dart';
 import '../core/cache_policy.dart';
@@ -14,7 +14,7 @@ import '../core/network_interceptor.dart';
 import '../core/network_method.dart';
 import '../core/network_request.dart';
 import '../core/network_response.dart';
-import '../core/response_decoder.dart';
+import '../core/network_response_decoder.dart';
 import '../core/retry_policy.dart';
 import './dio_download_delegate.dart';
 import './network_log_interceptor.dart';
@@ -58,7 +58,7 @@ class DioNetworkClient implements NetworkClient {
   @override
   Future<NetworkResponse<T>> send<T>(
     NetworkRequest request, {
-    required ResponseDecoder<T> decoder,
+    required NetworkResponseDecoder<T> decoder,
   }) async {
     final NetworkRequest preparedRequest = await _applyRequestInterceptors(
       request,
@@ -92,10 +92,15 @@ class DioNetworkClient implements NetworkClient {
       throw exception;
     }
 
+    // Values below 1 are rejected by an assert in RetryPolicy; in release
+    // builds they behave as 1 (a single try, no retries).
+    final int maxAttempts = retryPolicy.maxAttempts < 1
+        ? 1
+        : retryPolicy.maxAttempts;
     int attempt = 0;
     bool hasRetriedAuth = false;
 
-    while (attempt < retryPolicy.maxAttempts) {
+    while (attempt < maxAttempts) {
       attempt += 1;
       try {
         final Response<dynamic> response = await _dispatch(preparedRequest);
@@ -166,7 +171,7 @@ class DioNetworkClient implements NetworkClient {
     }
 
     final NetworkException exception = NetworkException.unknown(
-      message: 'Request failed after ${retryPolicy.maxAttempts} attempts',
+      message: 'Request failed after $maxAttempts attempts',
       request: preparedRequest,
     );
     await _notifyErrorInterceptors(exception);
@@ -206,10 +211,15 @@ class DioNetworkClient implements NetworkClient {
       throw exception;
     }
 
+    // Values below 1 are rejected by an assert in RetryPolicy; in release
+    // builds they behave as 1 (a single try, no retries).
+    final int maxAttempts = retryPolicy.maxAttempts < 1
+        ? 1
+        : retryPolicy.maxAttempts;
     int attempt = 0;
     bool hasRetriedAuth = false;
 
-    while (attempt < retryPolicy.maxAttempts) {
+    while (attempt < maxAttempts) {
       attempt += 1;
       try {
         await _downloadDelegate.cleanup(
@@ -303,7 +313,7 @@ class DioNetworkClient implements NetworkClient {
     }
 
     final NetworkException exception = NetworkException.unknown(
-      message: 'Download failed after ${retryPolicy.maxAttempts} attempts',
+      message: 'Download failed after $maxAttempts attempts',
       request: preparedRequest,
     );
     await _notifyErrorInterceptors(exception);
@@ -459,7 +469,7 @@ class DioNetworkClient implements NetworkClient {
   Future<NetworkResponse<T>> _decodeResponse<T>({
     required NetworkRequest request,
     required Response<dynamic> response,
-    required ResponseDecoder<T> decoder,
+    required NetworkResponseDecoder<T> decoder,
     bool isFromCache = false,
     Object? rawData,
     Map<String, List<String>>? headers,
@@ -520,7 +530,7 @@ class DioNetworkClient implements NetworkClient {
 
   Future<NetworkResponse<T>?> _readFromCache<T>(
     NetworkRequest request,
-    ResponseDecoder<T> decoder,
+    NetworkResponseDecoder<T> decoder,
     CachePolicy cachePolicy,
   ) async {
     final CacheStore? cacheStore = _config.cacheStore;

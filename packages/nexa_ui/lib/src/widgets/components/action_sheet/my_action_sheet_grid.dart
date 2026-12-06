@@ -22,7 +22,7 @@ class MyActionSheetGrid extends StatefulWidget {
     this.align = MyActionSheetAlign.center,
     this.count = 8,
     this.rows = 2,
-    this.cancelText = 'Cancel',
+    this.cancelText,
     this.showCancel = true,
     this.showPagination = false,
     this.scrollable = false,
@@ -51,7 +51,9 @@ class MyActionSheetGrid extends StatefulWidget {
   final int rows;
 
   /// The label of the cancel button.
-  final String cancelText;
+  ///
+  /// Defaults to [MyTranslations.cancel].
+  final String? cancelText;
 
   /// Whether a cancel button is shown below the grid.
   final bool showCancel;

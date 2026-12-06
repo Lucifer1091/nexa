@@ -26,9 +26,10 @@ import './my_dialog_widget.dart';
 class MyAlertDialog extends StatelessWidget {
   /// Creates an alert dialog with the buttons arranged horizontally.
   ///
-  /// If [leftBtn] and [rightBtn] are not passed, a weak "Cancel" button is
-  /// shown on the left and a strong "Confirm" button on the right. At least
-  /// one of [title], [content] or [contentWidget] is required.
+  /// If [leftBtn] and [rightBtn] are not passed, a weak [MyTranslations.cancel]
+  /// button is shown on the left and a strong [MyTranslations.confirm] button
+  /// on the right. At least one of [title], [content] or [contentWidget] is
+  /// required.
   const MyAlertDialog({
     super.key,
     this.height,
@@ -116,10 +117,10 @@ class MyAlertDialog extends StatelessWidget {
   /// The maximum height of the content; `0` (the default) means no limit.
   final double contentMaxHeight;
 
-  /// The left button, a weak "Cancel" button by default.
+  /// The left button, a weak [MyTranslations.cancel] button by default.
   final MyDialogButtonOptions? leftBtn;
 
-  /// The right button, a strong "Confirm" button by default.
+  /// The right button, a strong [MyTranslations.confirm] button by default.
   final MyDialogButtonOptions? rightBtn;
 
   /// Called when the default left button is pressed.
@@ -189,7 +190,7 @@ class MyAlertDialog extends StatelessWidget {
     final left =
         leftBtn ??
         MyDialogButtonOptions(
-          title: 'Cancel',
+          title: MyTranslations.of(context).cancel,
           type: MyButtonType.outline,
           action: leftBtnAction,
         );
@@ -197,7 +198,7 @@ class MyAlertDialog extends StatelessWidget {
     final right =
         rightBtn ??
         MyDialogButtonOptions(
-          title: 'Confirm',
+          title: MyTranslations.of(context).confirm,
           titleColor: context.colorScheme.primaryForeground,
           action: rightBtnAction,
         );

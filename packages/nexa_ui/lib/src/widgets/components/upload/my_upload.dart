@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:io';
 import 'dart:math';
 
 import 'package:flutter/services.dart';
@@ -8,6 +7,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:nexa_core/nexa_core.dart';
 import 'package:nexa_theme/nexa_theme.dart';
 
+import '../../../utilities/_io_file_stub.dart'
+    if (dart.library.io) '../../../utilities/_io_file.dart';
 import '../../common/my_gesture_detector.dart';
 import '../../common/my_platform_scope.dart';
 import '../image/my_image.dart';
@@ -81,9 +82,9 @@ class MyUploadFile {
     this.source,
     this.progress,
     this.status = MyUploadFileStatus.success,
-    this.loadingText = 'Loading...',
-    this.retryText = 'Re-Upload',
-    this.errorText = 'Error',
+    this.loadingText,
+    this.retryText,
+    this.errorText,
     this.canDelete = true,
   });
 
@@ -102,13 +103,19 @@ class MyUploadFile {
   final int? progress;
 
   /// Text shown while loading without a [progress].
-  final String loadingText;
+  ///
+  /// Defaults to [MyTranslations.loading].
+  final String? loadingText;
 
   /// Text shown when [status] is [MyUploadFileStatus.retry].
-  final String retryText;
+  ///
+  /// Defaults to [MyTranslations.uploadRetry].
+  final String? retryText;
 
   /// Text shown when [status] is [MyUploadFileStatus.error].
-  final String errorText;
+  ///
+  /// Defaults to [MyTranslations.uploadError].
+  final String? errorText;
 
   /// The upload state shown over the thumbnail.
   final MyUploadFileStatus status;
@@ -117,9 +124,8 @@ class MyUploadFile {
   /// list changes.
   Key get key {
     return switch (source) {
-      final File file => Key(file.path),
       final MyPickedFile file => Key(file.path),
-      final Object value => Key(value.toString()),
+      final Object value => Key(ioFilePath(value) ?? value.toString()),
       null => const Key(''),
     };
   }
@@ -265,7 +271,7 @@ class MyUpload extends StatefulWidget {
   /// always images. Without it, the add button hides after one file.
   final bool multiple;
 
-  /// Currently never called.
+  /// Called when the user dismisses the picker without picking anything.
   final VoidCallback? onCancel;
 
   /// Called when picking throws, for example when access is denied.
@@ -374,6 +380,11 @@ class _MyUploadState extends State<MyUpload> {
         }
 
         if (media != null) medias = [media];
+      }
+
+      if (medias.isEmpty) {
+        widget.onCancel?.call();
+        return [];
       }
 
       if (widget.max > 0 &&
@@ -599,11 +610,11 @@ class _MyUploadState extends State<MyUpload> {
       case MyUploadFileStatus.loading:
         displayText = file.progress != null
             ? '${file.progress!}%'
-            : file.loadingText;
+            : file.loadingText ?? MyTranslations.of(context).loading;
       case MyUploadFileStatus.retry:
-        displayText = file.retryText;
+        displayText = file.retryText ?? MyTranslations.of(context).uploadRetry;
       case MyUploadFileStatus.error:
-        displayText = file.errorText;
+        displayText = file.errorText ?? MyTranslations.of(context).uploadError;
       case MyUploadFileStatus.success:
         break;
     }

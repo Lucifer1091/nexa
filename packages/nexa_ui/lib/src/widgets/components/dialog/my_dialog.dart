@@ -1,6 +1,7 @@
 import 'dart:math';
 
 import 'package:material_ui/material_ui.dart';
+import 'package:nexa_theme/nexa_theme.dart';
 
 import '../../custom/dismiss_keyboard.dart';
 import './my_draggable_dialog.dart';
@@ -44,7 +45,7 @@ class MyDialog {
 
     return showGeneralDialog<T>(
       context: context,
-      barrierLabel: 'Dismiss',
+      barrierLabel: MyTranslations.of(context).dismiss,
       fullscreenDialog: fullscreen,
       barrierDismissible: barrierDismissible,
       barrierColor: const Color.fromRGBO(0, 0, 0, 0.8),
@@ -138,7 +139,7 @@ class MyDialog {
       case MyDialogAnimation.slideLeftRight:
         return SlideTransition(
           position: Tween(
-            begin: Offset(1, 0),
+            begin: Offset(-1, 0),
             end: Offset.zero,
           ).chain(CurveTween(curve: curve)).animate(animation),
           child: Opacity(
@@ -151,7 +152,7 @@ class MyDialog {
       case MyDialogAnimation.slideRightLeft:
         return SlideTransition(
           position: Tween(
-            begin: Offset(-1, 0),
+            begin: Offset(1, 0),
             end: Offset.zero,
           ).chain(CurveTween(curve: curve)).animate(animation),
           child: Opacity(
@@ -189,10 +190,10 @@ enum MyDialogAnimation {
   /// Slides up from the bottom edge while fading in.
   slideBottomTop,
 
-  /// Slides in from the right edge while fading in.
+  /// Slides in from the left edge, moving to the right, while fading in.
   slideLeftRight,
 
-  /// Slides in from the left edge while fading in.
+  /// Slides in from the right edge, moving to the left, while fading in.
   slideRightLeft,
 }
 

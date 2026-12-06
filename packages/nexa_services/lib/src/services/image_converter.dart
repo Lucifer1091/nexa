@@ -1,14 +1,17 @@
 import 'dart:convert';
-import 'dart:io';
 import 'dart:math';
 import 'dart:typed_data';
 import 'dart:ui' as ui;
 
-import 'package:flutter/foundation.dart' show kIsWeb;
+import 'package:flutter/foundation.dart'
+    show TargetPlatform, defaultTargetPlatform, kIsWeb;
 import 'package:flutter/rendering.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:nexa_core/nexa_core.dart';
+
+import '../utilities/_io_file_stub.dart'
+    if (dart.library.io) '../utilities/_io_file.dart';
 
 /// Conversions between images, bytes and Base64 strings.
 class ImageConverter {
@@ -16,20 +19,21 @@ class ImageConverter {
 
   /// Returns [object] encoded as a Base64 string.
   ///
-  /// [object] can be a [MyPickedFile], a [File], a [Uint8List] or a
+  /// [object] can be a [MyPickedFile], a `dart:io` `File`, a [Uint8List] or a
   /// `List<int>`. Any other type yields an empty string.
   static Future<String> toBase64String(Object object) async {
     switch (object) {
       case final MyPickedFile file:
-        return base64Encode(await file.readAsBytes());
-      case final File file:
         return base64Encode(await file.readAsBytes());
       case final Uint8List bytes:
         return base64Encode(bytes);
       case final List<int> bytes:
         return base64Encode(bytes);
       default:
-        return '';
+        // A dart:io File (only on IO platforms).
+        final path = ioFilePath(object);
+        if (path == null) return '';
+        return base64Encode(await MyPickedFile.fromPath(path).readAsBytes());
     }
   }
 
@@ -152,9 +156,11 @@ class ImageConverter {
     return null;
   }
 
-  /// Whether the app runs on iOS or macOS, always `false` on the web.
+  /// Whether the app runs on iOS or macOS (per [defaultTargetPlatform], so
+  /// `debugDefaultTargetPlatformOverride` applies), always `false` on the web.
   static bool get isCupertino {
     if (kIsWeb) return false;
-    return Platform.isIOS || Platform.isMacOS;
+    return defaultTargetPlatform == TargetPlatform.iOS ||
+        defaultTargetPlatform == TargetPlatform.macOS;
   }
 }

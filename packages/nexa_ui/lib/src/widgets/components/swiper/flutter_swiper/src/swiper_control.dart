@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
+import 'package:nexa_theme/nexa_theme.dart';
 
 import '../flutter_swiper.dart';
 
@@ -49,8 +50,10 @@ class MySwiperControl extends SwiperPlugin {
   /// Builds one tappable arrow button.
   ///
   /// Tapping calls [IndexController.previous] when [previous] is true and
-  /// [IndexController.next] otherwise. [quarterTurns] rotates the icon.
+  /// [IndexController.next] otherwise. [quarterTurns] rotates the icon. The
+  /// icon's semantic label is [MyTranslations.previous] or [MyTranslations.next].
   Widget buildButton(
+    BuildContext context,
     SwiperPluginConfig config,
     Color color,
     IconData iconDaga,
@@ -72,7 +75,9 @@ class MySwiperControl extends SwiperPlugin {
           quarterTurns: quarterTurns,
           child: Icon(
             iconDaga,
-            semanticLabel: previous ? 'Previous' : 'Next',
+            semanticLabel: previous
+                ? MyTranslations.of(context).previous
+                : MyTranslations.of(context).next,
             size: size,
             color: color,
           ),
@@ -105,8 +110,8 @@ class MySwiperControl extends SwiperPlugin {
         key: key,
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: <Widget>[
-          buildButton(config, prevColor, iconPrevious, 0, true),
-          buildButton(config, nextColor, iconNext, 0, false),
+          buildButton(context, config, prevColor, iconPrevious, 0, true),
+          buildButton(context, config, nextColor, iconNext, 0, false),
         ],
       );
     } else {
@@ -114,8 +119,8 @@ class MySwiperControl extends SwiperPlugin {
         key: key,
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: <Widget>[
-          buildButton(config, prevColor, iconPrevious, -3, true),
-          buildButton(config, nextColor, iconNext, -3, false),
+          buildButton(context, config, prevColor, iconPrevious, -3, true),
+          buildButton(context, config, nextColor, iconNext, -3, false),
         ],
       );
     }

@@ -80,7 +80,7 @@ class MyRadioPageState extends State<MyRadioPage> {
       descriptionWidget: MyRadioGroup(
         selectId: '0',
         direction: Axis.horizontal,
-        directionalTdRadios: const [
+        radios: const [
           MyRadio(id: '0', title: 'Single choice Title0', showDivider: false),
           MyRadio(id: '1', title: 'Single choice Title1', showDivider: false),
         ],
@@ -92,7 +92,7 @@ class MyRadioPageState extends State<MyRadioPage> {
     return MyRadioGroup(
       selectId: 'index:1',
       direction: Axis.horizontal,
-      directionalTdRadios: const [
+      radios: const [
         MyRadio(
           id: '0',
           title: 'Single-choice Title',
@@ -207,7 +207,7 @@ class MyRadioPageState extends State<MyRadioPage> {
       selectId: 'index:1',
       cardMode: true,
       direction: Axis.vertical,
-      directionalTdRadios: [
+      radios: [
         MyRadio(
           id: 'index:0',
           title: 'Single choice',
@@ -254,7 +254,7 @@ class MyRadioPageState extends State<MyRadioPage> {
       cardMode: true,
       direction: Axis.horizontal,
       rowCount: 2,
-      directionalTdRadios: [
+      radios: [
         MyRadio(
           id: 'index:0',
           title: 'Single choice',

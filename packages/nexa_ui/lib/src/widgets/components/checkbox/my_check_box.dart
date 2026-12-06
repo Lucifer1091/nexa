@@ -205,7 +205,10 @@ class MyCheckbox extends StatefulWidget {
   /// Defaults to the builder of the enclosing [MyCheckboxGroup].
   final ContentBuilder? customContentBuilder;
 
-  /// Currently unused.
+  /// How long the default indicator takes to animate its fill and border
+  /// colors when the value changes.
+  ///
+  /// Defaults to no animation. Not used by a [customIconBuilder].
   final Duration? duration;
 
   /// The background color of the checkbox; defaults to the theme's background.
@@ -251,6 +254,7 @@ class MyCheckbox extends StatefulWidget {
       shape: shape,
       fillColor: selectedColor,
       checkColor: checkColor,
+      duration: duration,
     );
   }
 }

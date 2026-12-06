@@ -403,7 +403,7 @@ class _MyPhoneInputState extends State<MyPhoneInput> {
         searchPlaceholder: widget.searchPlaceholder,
         trailing: const SizedBox.shrink(),
         selectedOptionBuilder: _buildSelectedCountry,
-        placeholder: const Text('Country'),
+        placeholder: Text(MyTranslations.of(context).country),
         itemsBuilder: (context, searchQuery) {
           final countries = _effectiveCountries
               .where((country) => _matchesCountry(country, searchQuery))

@@ -34,19 +34,23 @@ class MyFavoriteButton extends StatefulWidget {
   final bool enabled;
 
   /// Whether the item is in favorites.
+  ///
+  /// Tapping the button toggles its state and reports it to [onChanged].
+  /// When the parent rebuilds with a different value, the button shows the
+  /// new value.
   final bool selected;
 
-  /// The icon shown while the item is in favorites.
+  /// The icon shown while the item is not in favorites.
   ///
-  /// Defaults to [Icons.favorite_rounded].
+  /// Defaults to [Icons.favorite_border_rounded].
   final IconData? icon;
 
   /// Color of icon when the item is not in favorites.
   final Color iconColor;
 
-  /// The icon shown while the item is not in favorites.
+  /// The icon shown while the item is in favorites.
   ///
-  /// Defaults to [Icons.favorite_border_rounded].
+  /// Defaults to [Icons.favorite_rounded].
   final IconData? selectedIcon;
 
   /// Color of icon when the item in favorites.
@@ -95,6 +99,14 @@ class _MyFavoriteButtonState extends State<MyFavoriteButton> {
     isInFavorite = widget.selected;
   }
 
+  @override
+  void didUpdateWidget(covariant MyFavoriteButton oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.selected != widget.selected) {
+      isInFavorite = widget.selected;
+    }
+  }
+
   void _onChange() {
     setState(() {
       isInFavorite = !isInFavorite;
@@ -121,13 +133,13 @@ class _MyFavoriteButtonState extends State<MyFavoriteButton> {
         },
         child: isInFavorite
             ? Icon(
-                widget.icon ?? Icons.favorite_rounded,
+                widget.selectedIcon ?? Icons.favorite_rounded,
                 color: widget.selectedIconColor,
                 key: const ValueKey('icon1'),
                 size: widget.iconSize ?? _getSize(),
               )
             : Icon(
-                widget.selectedIcon ?? Icons.favorite_border_rounded,
+                widget.icon ?? Icons.favorite_border_rounded,
                 color: widget.iconColor,
                 key: const ValueKey('icon2'),
                 size: widget.iconSize ?? _getSize(),

@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:nexa_theme/nexa_theme.dart';
 
 /// Custom [PageRoute] that creates an overlay dialog (popup effect).
 ///
@@ -48,6 +49,12 @@ class HeroDialogRoute<T> extends PageRoute<T> {
     return _builder(context);
   }
 
+  /// The semantic label of the barrier, [MyTranslations.dismiss].
   @override
-  String get barrierLabel => 'Popup dialog open';
+  String get barrierLabel {
+    final context = navigator?.context;
+    return context == null
+        ? const MyEnglishTranslations().dismiss
+        : MyTranslations.of(context).dismiss;
+  }
 }

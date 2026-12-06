@@ -10,8 +10,8 @@ import './my_dialog_widget.dart';
 /// Button styles support plain and text
 /// A dialog with a title, a body and a single button.
 ///
-/// The button is labeled "OK" by default and pops the dialog unless [action]
-/// is given.
+/// The button is labeled [MyTranslations.ok] by default and pops the dialog
+/// unless [action] is given.
 class MyInfoDialog extends StatelessWidget {
   /// Creates a [MyInfoDialog]. At least one of [title], [content] or
   /// [contentWidget] is required.
@@ -67,7 +67,7 @@ class MyInfoDialog extends StatelessWidget {
   /// When `0` (the default), 60% of the available height is used.
   final double contentMaxHeight;
 
-  /// The label of the button, defaults to "OK".
+  /// The label of the button, defaults to [MyTranslations.ok].
   final String? buttonText;
 
   /// The color of the button label, defaults to the theme primary foreground.
@@ -145,7 +145,7 @@ class MyInfoDialog extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.fromLTRB(24, 0, 24, 24),
       child: MyDialogButton(
-        buttonText: buttonText ?? 'OK',
+        buttonText: buttonText ?? MyTranslations.of(context).ok,
         buttonTextColor:
             buttonTextColor ?? context.colorScheme.primaryForeground,
         onPressed: () {

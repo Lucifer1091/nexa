@@ -1,14 +1,16 @@
 import 'dart:convert';
-import 'dart:io';
 import 'dart:typed_data';
 import 'dart:ui' as ui;
 
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:flutter/foundation.dart' show SynchronousFuture;
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:nexa_core/nexa_core.dart';
 
 import '../../../themes/my_ui_layer.dart';
+import '../../../utilities/_io_file_stub.dart'
+    if (dart.library.io) '../../../utilities/_io_file.dart';
 import '../../../utilities/my_platform.dart';
 import '../../builders/hover_builder.dart';
 
@@ -307,23 +309,9 @@ class MyImageProvider extends StatelessWidget {
       );
     }
 
-    final bool isFile = !_isNetwork;
-    final bool isNetwork = _isNetwork || (isFile && MyPlatform.isWeb);
-
-    String url = imageUri;
-    File? file;
-
-    if (isFile) {
-      if (source is String) {
-        file = File(source! as String);
-      } else if (source is MyPickedFile) {
-        file = File((source! as MyPickedFile).path);
-      } else {
-        file = source! as File;
-      }
-
-      if (MyPlatform.isWeb) url = file.path;
-    }
+    final bool isNetwork = _isNetwork || (MyPlatform.isWeb && source is String);
+    // On the web a non-network path (a blob URL) is loaded as a URL.
+    final String url = imageUri;
 
     if (isNetwork) {
       if (!cache) {
@@ -379,34 +367,42 @@ class MyImageProvider extends StatelessWidget {
       );
     }
 
-    if (file != null) {
-      return Image.file(
-        file,
-        key: key,
-        fit: fit,
-        scale: scale,
-        color: color,
-        width: width,
-        height: height,
-        alignment: alignment,
-        filterQuality: filterQuality,
-        colorBlendMode: colorBlendMode,
-        isAntiAlias: isAntiAlias,
-        repeat: repeat,
-        centerSlice: centerSlice,
-        semanticLabel: semanticLabel,
-        excludeFromSemantics: excludeFromSemantics,
-        matchTextDirection: matchTextDirection,
-        gaplessPlayback: gaplessPlayback,
-        cacheWidth: cacheWidth,
-        cacheHeight: cacheHeight,
-        frameBuilder: frameBuilder,
-        errorBuilder: error,
-        opacity: opacity,
-      );
-    }
+    // A local file: a MyPickedFile, a `dart:io` File or a file path. Read it
+    // through the MyPickedFile API, so files created with
+    // MyPickedFile.fromData (no real path) work too, and so this library
+    // doesn't need `dart:io` (which would drop web support).
+    final ImageProvider? fileImage = switch (source) {
+      final MyPickedFile picked => _PickedFileImage(picked, scale: scale),
+      final String path => _PickedFileImage.fromPath(path, scale: scale),
+      final Object other => switch (ioFilePath(other)) {
+        final String path => _PickedFileImage.fromPath(path, scale: scale),
+        null => null,
+      },
+      null => null,
+    };
+    if (fileImage == null) return null;
 
-    return null;
+    return Image(
+      image: ResizeImage.resizeIfNeeded(cacheWidth, cacheHeight, fileImage),
+      key: key,
+      fit: fit,
+      color: color,
+      width: width,
+      height: height,
+      alignment: alignment,
+      filterQuality: filterQuality,
+      colorBlendMode: colorBlendMode,
+      isAntiAlias: isAntiAlias,
+      repeat: repeat,
+      centerSlice: centerSlice,
+      semanticLabel: semanticLabel,
+      excludeFromSemantics: excludeFromSemantics,
+      matchTextDirection: matchTextDirection,
+      gaplessPlayback: gaplessPlayback,
+      frameBuilder: frameBuilder,
+      errorBuilder: error,
+      opacity: opacity,
+    );
   }
 
   ///
@@ -515,7 +511,7 @@ class MyImageProvider extends StatelessWidget {
       } else {
         image = _createOtherImage();
       }
-    } else if (source is MyPickedFile || source is File) {
+    } else if (source is MyPickedFile || ioFilePath(source) != null) {
       image = _createOtherImage();
     } else if (source is IconData) {
       image = _createIconImage();
@@ -723,4 +719,68 @@ final class _SvgPathLoader extends SvgLoader<String> {
   @override
   bool operator ==(Object other) =>
       other is _SvgPathLoader && other.path == path;
+}
+
+/// Decodes the bytes of a [MyPickedFile], read with [MyPickedFile.readAsBytes].
+///
+/// A provider made with [_PickedFileImage.fromPath] is keyed by its path (like
+/// [FileImage]), so rebuilding with the same path reuses the cached image; one
+/// made from a [MyPickedFile] object is keyed by that object.
+@immutable
+final class _PickedFileImage extends ImageProvider<_PickedFileImage> {
+  const _PickedFileImage(this.file, {this.scale = 1.0}) : _path = null;
+
+  _PickedFileImage.fromPath(String path, {this.scale = 1.0})
+    : file = MyPickedFile.fromPath(path),
+      _path = path;
+
+  final MyPickedFile file;
+  final double scale;
+
+  // The path this provider was created from, which keys it; null when it was
+  // created from a MyPickedFile object.
+  final String? _path;
+
+  @override
+  Future<_PickedFileImage> obtainKey(ImageConfiguration configuration) =>
+      SynchronousFuture<_PickedFileImage>(this);
+
+  @override
+  ImageStreamCompleter loadImage(
+    _PickedFileImage key,
+    ImageDecoderCallback decode,
+  ) {
+    return MultiFrameImageStreamCompleter(
+      codec: _loadAsync(key, decode),
+      scale: key.scale,
+      debugLabel: key.file.name,
+      informationCollector: () => <DiagnosticsNode>[
+        ErrorDescription('File: ${key.file.name} (${key.file.path})'),
+      ],
+    );
+  }
+
+  Future<ui.Codec> _loadAsync(
+    _PickedFileImage key,
+    ImageDecoderCallback decode,
+  ) async {
+    final bytes = await key.file.readAsBytes();
+    if (bytes.isEmpty) {
+      // The file is empty and cannot be loaded as an image.
+      PaintingBinding.instance.imageCache.evict(key);
+      throw StateError('${key.file.name} is empty and cannot be loaded.');
+    }
+    return decode(await ui.ImmutableBuffer.fromUint8List(bytes));
+  }
+
+  @override
+  bool operator ==(Object other) =>
+      other is _PickedFileImage &&
+      (_path != null
+          ? other._path == _path
+          : other._path == null && identical(other.file, file)) &&
+      other.scale == scale;
+
+  @override
+  int get hashCode => Object.hash(_path ?? identityHashCode(file), scale);
 }

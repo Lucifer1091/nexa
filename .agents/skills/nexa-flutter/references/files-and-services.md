@@ -231,7 +231,7 @@ Conversions between images, bytes and Base64 strings.
 
 ### Setup and platform
 
-No conditional platform restriction is declared for this family under `packages/*/lib/`.
+- io
 
 ### Minimal supported import
 
@@ -429,9 +429,9 @@ import 'package:nexa_network/nexa_network.dart';
 Decodes JWT payloads and reads their expiry claims.
 
 Owned public members:
-- `static DateTime getExpirationDate (String token)`
-- `static Duration getRemainingTime (String token)`
-- `static Duration getTokenTime (String token)`
+- `static DateTime? getExpirationDate (String token)`
+- `static Duration? getRemainingTime (String token)`
+- `static Duration? getTokenTime (String token)`
 - `static Map<String, dynamic>? decode (String token)`
 - `static Map<String, dynamic>? tryDecode (String token)`
 - `static bool isExpired (String token)`

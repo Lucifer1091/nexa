@@ -49,6 +49,14 @@ abstract class _MyPopupBaseState<T extends _MyPopupBasePanel> extends State<T>
   static const _dragHandleHeight = 24.0;
   static const _headerHeight = 58.0;
 
+  /// The height of the drag handle: [_dragHandleHeight] when the panel is
+  /// draggable (and the handle is shown), else 0.
+  double get _shownDragHandleHeight => widget.draggable ? _dragHandleHeight : 0;
+
+  /// The height of the header below the drag handle, so that the handle and
+  /// the header together are [_headerHeight] tall.
+  double get _headerBoxHeight => _headerHeight - _shownDragHandleHeight;
+
   late AnimationController _controller;
   double _maxHeight = 0;
   double _minHeight = 0;
@@ -56,6 +64,9 @@ abstract class _MyPopupBaseState<T extends _MyPopupBasePanel> extends State<T>
   bool _isFullscreen = false;
   bool _isAnimating = false;
   bool _isDragging = false;
+  // The sizes seen by the last _measureChildHeight, to measure only on change.
+  double? _measuredChildHeight;
+  double? _measuredScreenHeight;
 
   @override
   void initState() {
@@ -68,6 +79,17 @@ abstract class _MyPopupBaseState<T extends _MyPopupBasePanel> extends State<T>
   }
 
   @override
+  void didUpdateWidget(T oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.maxHeightRatio != widget.maxHeightRatio ||
+        oldWidget.minHeightRatio != widget.minHeightRatio ||
+        oldWidget.draggable != widget.draggable) {
+      // Force the next measurement to recompute the bounds.
+      _measuredChildHeight = null;
+    }
+  }
+
+  @override
   void dispose() {
     _controller
       ..removeListener(_updateHeight)
@@ -75,13 +97,16 @@ abstract class _MyPopupBaseState<T extends _MyPopupBasePanel> extends State<T>
     super.dispose();
   }
 
-  /// Measure the subcomponent height and update the popup layout parameters
-  /// 1. Get the subcomponent's rendered size
-  /// 2. Calculate the actual required base height
-  /// 3. Dynamically calculate the maximum and minimum height ratios
-  /// 4. Update the animation controller state
+  /// Measures the content and, when its height or the screen height changed
+  /// since the last measurement, updates the height bounds and resets the
+  /// panel to the content height.
+  ///
+  /// The bounds are [_MyPopupBasePanel.minHeightRatio] and
+  /// [_MyPopupBasePanel.maxHeightRatio] of the screen height, with the upper
+  /// bound capped by the content height. Measuring again with unchanged sizes
+  /// does nothing, so a height set by dragging, snapping or toggling full
+  /// screen is kept until the content (or the screen) actually changes size.
   void _measureChildHeight() {
-    // Get the subcomponent rendering object
     final context = _childKey.currentContext;
     if (context == null) return;
     final renderBox = context.findRenderObject() as RenderBox?;
@@ -89,26 +114,29 @@ abstract class _MyPopupBaseState<T extends _MyPopupBasePanel> extends State<T>
 
     final screenHeight = MediaQuery.of(context).size.height;
     final childHeight = renderBox.size.height;
-    final headerHeight = widget.draggable ? _headerHeight : _headerHeight;
-    final baseHeight = _dragHandleHeight + headerHeight + childHeight;
+    if (childHeight == _measuredChildHeight &&
+        screenHeight == _measuredScreenHeight) {
+      return;
+    }
+    _measuredChildHeight = childHeight;
+    _measuredScreenHeight = screenHeight;
 
-    // Dynamically calculate the maximum and minimum heights
-    final maxHeightByRatio = screenHeight * widget.maxHeightRatio;
-    final minHeightByRatio = screenHeight * widget.minHeightRatio;
+    // The drag handle and the header box together are _headerHeight tall;
+    // the handle takes its share only when it is shown.
+    final baseHeight = _shownDragHandleHeight + _headerBoxHeight + childHeight;
 
-    // Content height and proportion constraints
-    _maxHeight = min(baseHeight, maxHeightByRatio);
-    _minHeight = max(baseHeight * 0.5, minHeightByRatio);
+    // Content height and proportion constraints.
+    _maxHeight = min(baseHeight, screenHeight * widget.maxHeightRatio);
+    _minHeight = max(baseHeight * 0.5, screenHeight * widget.minHeightRatio);
     if (_minHeight > _maxHeight) {
       _minHeight = _maxHeight;
     }
+    _isFullscreen = false;
 
-    // Initialize current height
     final previousHeight = _currentHeight;
     _currentHeight = baseHeight.clamp(_minHeight, _maxHeight);
-    // Synchronized animation controllers. Setting the value always notifies
-    // (and rebuilds, which measures again after the frame), so only set it
-    // when it changes; otherwise the panel schedules frames forever.
+    // Keep the animation controller in sync. Setting its value notifies (and
+    // rebuilds), so only set it when it changes.
     final value =
         ((_currentHeight - _minHeight) / max(_maxHeight - _minHeight, 0.1))
             .clamp(0.0, 1.0);
@@ -184,9 +212,9 @@ abstract class _MyPopupBaseState<T extends _MyPopupBasePanel> extends State<T>
   @override
   Widget build(BuildContext context) {
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      // Measure the height of the child content at each build to ensure that
-      // the height is adaptive when the content changes (not measured when dragging)
-      if (!_isDragging) {
+      // Follow content size changes (this does nothing while the measured
+      // sizes are unchanged, so a dragged height sticks). Not while dragging.
+      if (mounted && !_isDragging) {
         _measureChildHeight();
       }
     });
@@ -273,6 +301,13 @@ abstract class _MyPopupBaseState<T extends _MyPopupBasePanel> extends State<T>
 }
 
 /// Bottom floating panel with closed in the upper right corner
+///
+/// The panel is as tall as its content, capped by `maxHeightRatio` of the
+/// screen height. When `draggable` is true it can be dragged between
+/// `minHeightRatio` of the screen height (or half the content height, if
+/// larger) and that cap, and double-tapped to expand to full screen. A dragged
+/// height is kept until the content or the screen changes size, which resets
+/// the panel to the content height.
 class MyPopupBottomDisplayPanel extends _MyPopupBasePanel {
   /// Creates a [MyPopupBottomDisplayPanel] showing [child] under a header.
   ///
@@ -363,13 +398,7 @@ class _MyPopupBottomDisplayPanelState
       );
     }
 
-    return SizedBox(
-      height: widget.draggable
-          ? _MyPopupBaseState._headerHeight -
-                _MyPopupBaseState._dragHandleHeight
-          : _MyPopupBaseState._headerHeight,
-      child: header,
-    );
+    return SizedBox(height: _headerBoxHeight, child: header);
   }
 
   @override
@@ -393,8 +422,11 @@ class _MyPopupBottomDisplayPanelState
 /// right and a title in between.
 ///
 /// The panel is as tall as its content, capped by `maxHeightRatio` of the
-/// screen height. When `draggable` is true it can be dragged or double-tapped
-/// to expand to full screen.
+/// screen height. When `draggable` is true it can be dragged between
+/// `minHeightRatio` of the screen height (or half the content height, if
+/// larger) and that cap, and double-tapped to expand to full screen. A dragged
+/// height is kept until the content or the screen changes size, which resets
+/// the panel to the content height.
 class MyPopupBottomConfirmPanel extends _MyPopupBasePanel {
   /// Creates a [MyPopupBottomConfirmPanel] showing [child] under a header.
   const MyPopupBottomConfirmPanel({
@@ -421,7 +453,7 @@ class MyPopupBottomConfirmPanel extends _MyPopupBasePanel {
   /// Font size of the title; falls back to the theme's `titleLarge` size.
   final double? titleFontSize;
 
-  /// Label of the left button; defaults to `Cancel`.
+  /// Label of the left button; defaults to [MyTranslations.cancel].
   final String? leftText;
 
   /// Font size of the left button label; defaults to the `bodyLarge` size.
@@ -435,7 +467,7 @@ class MyPopupBottomConfirmPanel extends _MyPopupBasePanel {
   /// The panel does not pop itself, so this callback must close the popup.
   final PopupClick? leftClick;
 
-  /// Label of the right button; defaults to `Confirm`.
+  /// Label of the right button; defaults to [MyTranslations.confirm].
   final String? rightText;
 
   /// Font size of the right button label; defaults to the `titleMedium` size.
@@ -459,15 +491,12 @@ class _MyPopupBottomConfirmPanelState
   @override
   Widget buildHeader(BuildContext context) {
     return SizedBox(
-      height: widget.draggable
-          ? _MyPopupBaseState._headerHeight -
-                _MyPopupBaseState._dragHandleHeight
-          : _MyPopupBaseState._headerHeight,
+      height: _headerBoxHeight,
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           _buildActionButton(
-            text: widget.leftText ?? 'Cancel',
+            text: widget.leftText ?? MyTranslations.of(context).cancel,
             color: widget.leftTextColor ?? ThemeColors.neutral.shade800,
             onTap: widget.leftClick,
             left: true,
@@ -487,7 +516,7 @@ class _MyPopupBottomConfirmPanelState
             ),
           ),
           _buildActionButton(
-            text: widget.rightText ?? 'Confirm',
+            text: widget.rightText ?? MyTranslations.of(context).confirm,
             color: widget.rightTextColor ?? ThemeColors.blue.shade600,
             onTap: widget.rightClick,
             left: false,

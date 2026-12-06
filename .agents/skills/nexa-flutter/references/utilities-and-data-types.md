@@ -1002,7 +1002,7 @@ import 'package:nexa_network/nexa_network.dart';
 
 ### Related public symbols
 
-`AuthRefreshStrategy`, `CacheMode`, `CachePolicy`, `CacheScope`, `CacheStore`, `CancelledNetworkException`, `ConnectionNetworkException`, `ConnectivityProbe`, `DioCancelToken`, `DioDownloadDelegate`, `DioNetworkClient`, `DownloadArtifact`, `DownloadRequest`, `DownloadResult`, `ForbiddenNetworkException`, `LogLevel`, `MemoryCacheStore`, `NetworkCacheEntry`, `NetworkCancelToken`, `NetworkClient`, `NetworkConfig`, `NetworkException`, `NetworkInterceptor`, `NetworkLogSink`, `NetworkLoggerConfig`, `NetworkRequest`, `NetworkResponse`, `NotFoundNetworkException`, `ParsingNetworkException`, `PreparedDownload`, `ProgressCallback`, `RateLimitedNetworkException`, `RequestMethod`, `RequestMethodX`, `ResponseDecoder`, `RetryPolicy`, `ServerNetworkException`, `StorageNetworkException`, `TimeoutNetworkException`, `TokenProvider`, `UnauthorizedNetworkException`, `UnknownNetworkException`, `ValidationNetworkException`, `createDioDownloadDelegate`
+`AuthRefreshStrategy`, `CacheMode`, `CachePolicy`, `CacheScope`, `CacheStore`, `CancelledNetworkException`, `ConnectionNetworkException`, `ConnectivityProbe`, `DioCancelToken`, `DioDownloadDelegate`, `DioNetworkClient`, `DownloadArtifact`, `DownloadRequest`, `DownloadResult`, `ForbiddenNetworkException`, `LogLevel`, `MemoryCacheStore`, `NetworkCacheEntry`, `NetworkCancelToken`, `NetworkClient`, `NetworkConfig`, `NetworkException`, `NetworkInterceptor`, `NetworkLogSink`, `NetworkLoggerConfig`, `NetworkRequest`, `NetworkResponse`, `NetworkResponseDecoder`, `NotFoundNetworkException`, `ParsingNetworkException`, `PreparedDownload`, `ProgressCallback`, `RateLimitedNetworkException`, `RequestMethod`, `RequestMethodX`, `RetryPolicy`, `ServerNetworkException`, `StorageNetworkException`, `TimeoutNetworkException`, `TokenProvider`, `UnauthorizedNetworkException`, `UnknownNetworkException`, `ValidationNetworkException`, `createDioDownloadDelegate`
 
 ### `AuthRefreshStrategy`
 
@@ -1156,7 +1156,7 @@ Owned public members:
 - `Dio get dio`
 - `DioNetworkClient ({required NetworkConfig config, Dio? dio, DioDownloadDelegate? downloadDelegate})`
 - `Future<DownloadResult> download (DownloadRequest request)`
-- `Future<NetworkResponse<T>> send <T> (NetworkRequest request, {required ResponseDecoder<T> decoder})`
+- `Future<NetworkResponse<T>> send <T> (NetworkRequest request, {required NetworkResponseDecoder<T> decoder})`
 - `Future<void> clearCache ()`
 
 ### `DownloadArtifact`
@@ -1303,7 +1303,7 @@ Public contract implemented by concrete network transports.
 
 Owned public members:
 - `Future<DownloadResult> download (DownloadRequest request)`
-- `Future<NetworkResponse<T>> send <T> (NetworkRequest request, {required ResponseDecoder<T> decoder})`
+- `Future<NetworkResponse<T>> send <T> (NetworkRequest request, {required NetworkResponseDecoder<T> decoder})`
 - `Future<void> clearCache ()`
 
 ### `NetworkConfig`
@@ -1451,6 +1451,15 @@ Owned public members:
 - `final bool isFromCache;`
 - `final int statusCode;`
 
+### `NetworkResponseDecoder`
+
+- Kind: typedef
+- Import: `package:nexa_network/nexa_network.dart`
+- Source: `packages/nexa_network/lib/src/core/network_response_decoder.dart`
+- Signature: `typedef NetworkResponseDecoder<T> = FutureOr<T> Function(Object? rawData);`
+
+Converts raw transport payloads into typed models.
+
 ### `NotFoundNetworkException`
 
 - Kind: class
@@ -1540,15 +1549,6 @@ Convenience helpers for [RequestMethod].
 Owned public members:
 - `String get value`
 - `bool get isIdempotent`
-
-### `ResponseDecoder`
-
-- Kind: typedef
-- Import: `package:nexa_network/nexa_network.dart`
-- Source: `packages/nexa_network/lib/src/core/response_decoder.dart`
-- Signature: `typedef ResponseDecoder<T> = FutureOr<T> Function(Object? rawData);`
-
-Converts raw transport payloads into typed models.
 
 ### `RetryPolicy`
 
@@ -3462,8 +3462,11 @@ Owned public members:
 
 Runs an action at most once per [duration].
 
-Calls made while a previous call is still throttled are ignored and the
-future they return never completes.
+The first call opens a throttle window of [duration]. With
+[immediateFirstRun] its action runs at the start of the window (leading
+edge); without it the action runs when the window ends (trailing edge).
+Calls made while a window is open are ignored and the future they return
+never completes.
 
 Owned public members:
 - `Future<R> call <R> (FutureOrCallback<R> action)`

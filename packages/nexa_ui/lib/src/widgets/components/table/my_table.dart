@@ -111,7 +111,10 @@ class MyTableColumn {
   /// Whether the header shows sort arrows that sort the table data by this
   /// column.
   ///
-  /// Sorting reorders the [MyTable.data] list in place.
+  /// Tapping the arrows cycles through ascending, descending and the original
+  /// order. Only the displayed order changes: the [MyTable.data] list is not
+  /// modified, and row indices passed to callbacks and builders stay indices
+  /// into it.
   bool? sortable;
 
   /// Whether the row at an index can be selected.
@@ -189,7 +192,9 @@ class MyTable extends StatefulWidget {
 
   /// The rows of the table.
   ///
-  /// The list is reordered in place when a sortable column is used.
+  /// The table never modifies this list: sorting by a sortable column only
+  /// changes the displayed order. Row indices passed to callbacks and builders
+  /// are indices into this list.
   final List<Json>? data;
 
   /// The widget shown when [data] is null or empty.
@@ -233,10 +238,10 @@ class MyTable extends StatefulWidget {
   /// Defaults to the width of the screen.
   final double? width;
 
-  /// The field of the column whose ascending sort arrow is initially
-  /// highlighted.
+  /// The field of the column the rows are initially sorted by, ascending.
   ///
-  /// The data is not sorted automatically.
+  /// The column's ascending sort arrow is highlighted and the rows are shown
+  /// in ascending order of that field; [data] itself is not modified.
   final String? defaultSort;
 
   /// Called with the row index, row data and column when a data cell is tapped.
@@ -265,6 +270,9 @@ class MyTableState extends State<MyTable> {
   bool _checkAll = false;
   late MyTableColumn _selectableColumn;
   late List<bool> _checkedList;
+
+  /// The indices into [MyTable.data] in display order.
+  List<int> _order = const <int>[];
   final _scrollController = ScrollController();
 
   @override
@@ -354,7 +362,8 @@ class MyTableState extends State<MyTable> {
 
     final headerCol = [...fixedLeftCol, ...fixedNonCol, ...fixedRightCol];
 
-    for (var i = 0; i < widget.data!.length; i++) {
+    for (var position = 0; position < _order.length; position++) {
+      final i = _order[position];
       final data = widget.data![i];
       final row = <Widget>[];
       for (var j = 0; j < headerCol.length; j++) {
@@ -375,7 +384,7 @@ class MyTableState extends State<MyTable> {
 
       cells.add(
         ColoredBox(
-          color: (widget.stripe ?? false) && i.isEven
+          color: (widget.stripe ?? false) && position.isEven
               ? context.colorScheme.secondary.scaleAlpha(0.5)
               : context.colorScheme.background,
           child: Row(children: row),
@@ -597,20 +606,7 @@ class MyTableState extends State<MyTable> {
                       }
                     }
                     _sortKey = column.field;
-                    widget.data?.sort((a, b) {
-                      final aValue = a[column.field];
-                      final bValue = b[column.field];
-                      if (_sortable == false) {
-                        if (bValue is Comparable && aValue is Comparable) {
-                          return bValue.compareTo(aValue);
-                        }
-                        return 0;
-                      }
-                      if (aValue is Comparable && bValue is Comparable) {
-                        return aValue.compareTo(bValue);
-                      }
-                      return 0;
-                    });
+                    _sortRows(column.field);
                   });
                 },
                 child: CustomPaint(
@@ -647,6 +643,29 @@ class MyTableState extends State<MyTable> {
     return width;
   }
 
+  /// Rebuilds [_order] for the current sort state of [field]: ascending
+  /// when [_sortable] is true, descending when false, and the original order
+  /// when null. Rows whose values do not compare keep their relative order.
+  void _sortRows(String? field) {
+    final data = widget.data ?? const <Json>[];
+    final order = List<int>.generate(data.length, (i) => i);
+    final ascending = _sortable;
+    if (ascending != null && field != null) {
+      order.sort((a, b) {
+        final aValue = data[a][field];
+        final bValue = data[b][field];
+        var result = 0;
+        if (aValue is Comparable && bValue is Comparable) {
+          result = ascending
+              ? aValue.compareTo(bValue)
+              : bValue.compareTo(aValue);
+        }
+        return result != 0 ? result : a.compareTo(b);
+      });
+    }
+    _order = order;
+  }
+
   bool _notEmptyData() {
     return widget.data != null && widget.data!.isNotEmpty;
   }
@@ -670,6 +689,9 @@ class MyTableState extends State<MyTable> {
         oldWidget.data?.length != _checkedList.length ||
         oldWidget.columns.length != widget.columns.length) {
       _initColumns();
+    } else {
+      // The same list may have been changed in place: sort it again.
+      _sortRows(_sortKey);
     }
   }
 
@@ -677,6 +699,8 @@ class MyTableState extends State<MyTable> {
     _totalSelectable = 0;
     _hasChecked = 0;
     _checkedList = List.generate(widget.data?.length ?? 0, (index) => false);
+    // Keep the active sort (or defaultSort) applied to the new data.
+    _sortRows(_sortKey);
     final columns = widget.columns.where((col) => col.selection ?? false);
 
     if (columns.length > 1) {
@@ -824,9 +848,9 @@ class MyTableState extends State<MyTable> {
         final cell = _getCell(
           col,
           j == 0,
-          j == 0 ? '' : widget.data?[j - 1],
-          // Row index of the data cell (j - 1); the header row uses 0.
-          j == 0 ? 0 : j - 1,
+          j == 0 ? '' : widget.data?[_order[j - 1]],
+          // Data index of the row shown at position j - 1; the header uses 0.
+          j == 0 ? 0 : _order[j - 1],
           i == titles.length - 1,
         );
         cells.add(SizedBox(width: col.width ?? cellWidth, child: cell));
@@ -842,7 +866,7 @@ class MyTableState extends State<MyTable> {
       final titles = <String>[column.title ?? ''];
       if (widget.loading == false) {
         final dataList = <String>[];
-        for (var i = 0; i < (widget.data?.length ?? 0); i++) {
+        for (final i in _order) {
           final data = widget.data![i];
           dataList.add((data as Map?)?[column.field]?.toString() ?? '');
         }

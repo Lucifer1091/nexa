@@ -1,9 +1,11 @@
+import 'dart:math' as math;
+
 import 'package:material_ui/material_ui.dart';
 
 /// Positions a toast on the screen at an alignment, inside the safe area.
 ///
 /// The toast width is limited to [newMaxWidth] (320 by default) and its
-/// height to 40% of the screen height.
+/// height to [newMaxHeight] (40% of the screen height by default).
 class ToastPositionWidget extends StatelessWidget {
   /// Creates a [ToastPositionWidget] that aligns [child] using [alignment]
   /// and [padding].
@@ -27,9 +29,9 @@ class ToastPositionWidget extends StatelessWidget {
   /// Defaults to 320.
   final double? newMaxWidth;
 
-  /// The requested maximum height of the toast.
+  /// The maximum height of the toast in logical pixels.
   ///
-  /// Currently not applied, the height is limited to 40% of the screen height.
+  /// Defaults to 40% of the screen height.
   final double? newMaxHeight;
 
   /// The toast to position.
@@ -40,8 +42,8 @@ class ToastPositionWidget extends StatelessWidget {
     // Defining the constraints for the toast
     final size = MediaQuery.sizeOf(context);
 
-    const double minHeight = 20;
-    final double maxHeight = size.height * .4;
+    final double maxHeight = newMaxHeight ?? size.height * .4;
+    final double minHeight = math.min(20, maxHeight);
 
     final width = newMaxWidth ?? 320;
 

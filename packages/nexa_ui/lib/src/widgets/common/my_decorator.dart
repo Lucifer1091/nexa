@@ -34,9 +34,10 @@ class MyDecorator extends StatelessWidget {
   /// Whether the secondary (outward) border is painted, defaults to true.
   final bool enabled;
 
-  /// The width of the border around the child.
+  /// The width of the default focus border, defaults to 2.
   ///
-  /// Currently not used when painting.
+  /// A width set on the secondary focused border of [decoration] takes
+  /// precedence.
   final double? borderWidth;
 
   /// The gap between the child and the default focus border, defaults to 3.5.
@@ -56,7 +57,7 @@ class MyDecorator extends StatelessWidget {
     final effectiveDecoration = MyDecoration(
       secondaryFocusedBorder: MyBorder.all(
         color: context.colorScheme.primary,
-        width: 2,
+        width: borderWidth ?? 2,
         offset: offset ?? 3.5,
         radius: radius != null ? radius! * 1.5 : MyBorderRadius.large,
       ),

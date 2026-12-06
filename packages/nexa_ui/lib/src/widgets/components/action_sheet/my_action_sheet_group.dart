@@ -16,7 +16,7 @@ class MyActionSheetGroup extends StatelessWidget {
     required this.items,
     super.key,
     this.align = MyActionSheetAlign.left,
-    this.cancelText = 'Cancel',
+    this.cancelText,
     this.showCancel = true,
     this.onCancel,
     this.onSelected,
@@ -33,7 +33,9 @@ class MyActionSheetGroup extends StatelessWidget {
   final MyActionSheetAlign align;
 
   /// The label of the cancel button.
-  final String cancelText;
+  ///
+  /// Defaults to [MyTranslations.cancel].
+  final String? cancelText;
 
   /// Whether a cancel button is shown below the groups.
   final bool showCancel;

@@ -64,7 +64,7 @@ class _MyTimeRangeDialogState extends State<MyTimeRangeDialog>
   Widget build(BuildContext context) {
     return MyDialogScaffold(
       body: MyDialogInfoWidget(
-        title: 'Select Time Range',
+        title: MyTranslations.of(context).selectTimeRange,
         titleAlignment: Alignment.centerLeft,
         contentWidget: Column(
           children: [
@@ -72,8 +72,8 @@ class _MyTimeRangeDialogState extends State<MyTimeRangeDialog>
               indicator: MyTabIndicator(context),
               controller: _tabController,
               tabs: [
-                MyTab(text: 'From'),
-                MyTab(text: 'To'),
+                MyTab(text: MyTranslations.of(context).from),
+                MyTab(text: MyTranslations.of(context).to),
               ],
             ).preferredSize,
             MyTabView(
@@ -118,13 +118,13 @@ class _MyTimeRangeDialogState extends State<MyTimeRangeDialog>
 
   Widget _startTimePicker() {
     final left = MyDialogButtonOptions(
-      title: 'Cancel',
+      title: MyTranslations.of(context).cancel,
       type: MyButtonType.outline,
       action: _handleCancel,
     );
 
     final right = MyDialogButtonOptions(
-      title: 'Next',
+      title: MyTranslations.of(context).next,
       titleColor: context.colorScheme.primaryForeground,
       action: _handleNext,
     );
@@ -152,13 +152,13 @@ class _MyTimeRangeDialogState extends State<MyTimeRangeDialog>
 
   Widget _endTimePicker() {
     final left = MyDialogButtonOptions(
-      title: 'Back',
+      title: MyTranslations.of(context).back,
       type: MyButtonType.outline,
       action: _handleBack,
     );
 
     final right = MyDialogButtonOptions(
-      title: 'OK',
+      title: MyTranslations.of(context).ok,
       titleColor: context.colorScheme.primaryForeground,
       action: _handleOk,
     );

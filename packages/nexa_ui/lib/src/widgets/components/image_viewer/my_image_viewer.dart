@@ -19,14 +19,17 @@ enum MyThumbnailAlignment {
   bottom,
 }
 
-/// The shape of the thumbnails of an image viewer.
-///
-/// Currently not used by [MyImageViewer].
+/// The shape of the thumbnails of a [MyImageViewer], set with
+/// [MyImageViewer.thumbnailShape].
 enum MyThumbnailShape {
-  /// Thumbnails are circular.
+  /// Thumbnails, and the border of the selected one, are circular.
+  ///
+  /// [MyImageViewer.borderRadius] and [MyImageViewer.thumbnailBorderRadius]
+  /// are ignored.
   circle,
 
-  /// Thumbnails use a custom shape.
+  /// Thumbnails are rounded rectangles shaped by
+  /// [MyImageViewer.borderRadius] and [MyImageViewer.thumbnailBorderRadius].
   custom,
 }
 
@@ -67,6 +70,7 @@ class MyImageViewer extends StatefulWidget {
     this.thumbnailBorderRadius,
     this.thumbnailBorderWidth = 2,
     this.thumbnailBorderColor,
+    this.thumbnailShape = MyThumbnailShape.custom,
     this.style = MyThumbnailStyle.nextToSlider,
     this.minZoom = .5,
     this.maxZoom = 10,
@@ -109,6 +113,9 @@ class MyImageViewer extends StatefulWidget {
   ///
   /// They default to the small and the medium theme radius respectively.
   final BorderRadius? borderRadius, thumbnailBorderRadius;
+
+  /// The shape of the thumbnails, defaults to [MyThumbnailShape.custom].
+  final MyThumbnailShape thumbnailShape;
 
   /// Whether the thumbnails are drawn over or next to the slider.
   ///
@@ -340,6 +347,7 @@ class _MyImageViewerState extends State<MyImageViewer> {
                       widget.thumbnailBorderColor ??
                       context.colorScheme.primary,
                   borderWidth: widget.thumbnailBorderWidth,
+                  circle: widget.thumbnailShape == MyThumbnailShape.circle,
                   paddingOfBorder: _paddingOfBorder,
                   boxFit: widget.thumbnailFit ?? BoxFit.cover,
                 );
@@ -369,6 +377,7 @@ class _ThumbnailItem extends StatelessWidget {
     required this.borderColor,
     required this.borderWidth,
     required this.paddingOfBorder,
+    required this.circle,
     this.boxFit,
   });
 
@@ -382,6 +391,7 @@ class _ThumbnailItem extends StatelessWidget {
   final Color borderColor;
   final double borderWidth;
   final double paddingOfBorder;
+  final bool circle;
   final BoxFit? boxFit;
 
   @override
@@ -392,7 +402,8 @@ class _ThumbnailItem extends StatelessWidget {
         height: height + paddingOfBorder,
         width: width + paddingOfBorder,
         decoration: BoxDecoration(
-          borderRadius: thumbnailBorderRadius,
+          shape: circle ? BoxShape.circle : BoxShape.rectangle,
+          borderRadius: circle ? null : thumbnailBorderRadius,
           border: Border.all(
             width: borderWidth,
             color: isSelected ? borderColor : Colors.transparent,
@@ -403,6 +414,7 @@ class _ThumbnailItem extends StatelessWidget {
           child: MyImage(
             source: imageUrl,
             fit: boxFit,
+            type: circle ? MyImageType.circle : MyImageType.squircle,
             borderRadius: borderRadius,
           ),
         ),

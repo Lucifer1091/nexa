@@ -501,7 +501,7 @@ class _AnimatedValueDemoState extends State<_AnimatedValueDemo> {
             },
             rowCount: 3,
             margin: EdgeInsets.zero,
-            directionalTdRadios: [
+            radios: [
               for (var index = 0; index < _metrics.length; index++)
                 MyRadio(
                   id: 'index:$index',

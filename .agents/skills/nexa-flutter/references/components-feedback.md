@@ -395,8 +395,8 @@ A popup control with only one button
 Button styles support plain and text
 A dialog with a title, a body and a single button.
 
-The button is labeled "OK" by default and pops the dialog unless [action]
-is given.
+The button is labeled [MyTranslations.ok] by default and pops the dialog
+unless [action] is given.
 
 Owned public members:
 - `Widget build (BuildContext context)`
@@ -509,11 +509,11 @@ MyError.noInternet(onAction: () => reload())
 Owned public members:
 - `Widget build (BuildContext context)`
 - `const MyError ({this.type = MyErrorType.generic, this.icon, this.iconSize, this.iconColor, this.title, this.subtitle, this.titleStyle, this.subtitleStyle, this.action, this.onAction, this.buttonText, this.buttonType, super.key})`
-- `const MyError.empty ({this.icon, this.iconSize, this.iconColor, this.title = 'No Records Found !!', this.subtitle = 'If using a custom view, try adjusting the filters.\n' 'Otherwise, create some data !', this.titleStyle, this.subtitleStyle, this.action, this.onAction, this.buttonText, this.buttonType, super.key})`
-- `const MyError.generic ({this.icon, this.iconSize, this.iconColor, this.title = 'Something Went Wrong !!', this.subtitle = 'The application has encountered an unknown error.\nPlease try again later.', this.titleStyle, this.subtitleStyle, this.action, this.onAction, this.buttonText, this.buttonType, super.key})`
-- `const MyError.noInternet ({this.icon, this.iconSize, this.iconColor, this.title = 'No Internet Connection !!', this.subtitle = 'Please check your internet connection and try again.', this.titleStyle, this.subtitleStyle, this.action, this.onAction, this.buttonText, this.buttonType, super.key})`
-- `const MyError.pageNotFound ({this.icon, this.iconSize, this.iconColor, this.title = '404, Page Not Found !!', this.subtitle = "The page you are looking for doesn't seem to exist.", this.titleStyle, this.subtitleStyle, this.action, this.onAction, this.buttonText, this.buttonType, super.key})`
-- `const MyError.restricted ({this.icon, this.iconSize, this.iconColor, this.title = 'Restricted Access !!', this.subtitle = 'Please refer to your system administrator.', this.titleStyle, this.subtitleStyle, this.action, this.onAction, this.buttonText, this.buttonType, super.key})`
+- `const MyError.empty ({this.icon, this.iconSize, this.iconColor, this.title, this.subtitle, this.titleStyle, this.subtitleStyle, this.action, this.onAction, this.buttonText, this.buttonType, super.key})`
+- `const MyError.generic ({this.icon, this.iconSize, this.iconColor, this.title, this.subtitle, this.titleStyle, this.subtitleStyle, this.action, this.onAction, this.buttonText, this.buttonType, super.key})`
+- `const MyError.noInternet ({this.icon, this.iconSize, this.iconColor, this.title, this.subtitle, this.titleStyle, this.subtitleStyle, this.action, this.onAction, this.buttonText, this.buttonType, super.key})`
+- `const MyError.pageNotFound ({this.icon, this.iconSize, this.iconColor, this.title, this.subtitle, this.titleStyle, this.subtitleStyle, this.action, this.onAction, this.buttonText, this.buttonType, super.key})`
+- `const MyError.restricted ({this.icon, this.iconSize, this.iconColor, this.title, this.subtitle, this.titleStyle, this.subtitleStyle, this.action, this.onAction, this.buttonText, this.buttonType, super.key})`
 - `final Color? iconColor;`
 - `final MyButtonType? buttonType;`
 - `final MyErrorType type;`
@@ -1173,8 +1173,11 @@ A bottom panel with a cancel action on the left, a confirm action on the
 right and a title in between.
 
 The panel is as tall as its content, capped by `maxHeightRatio` of the
-screen height. When `draggable` is true it can be dragged or double-tapped
-to expand to full screen.
+screen height. When `draggable` is true it can be dragged between
+`minHeightRatio` of the screen height (or half the content height, if
+larger) and that cap, and double-tapped to expand to full screen. A dragged
+height is kept until the content or the screen changes size, which resets
+the panel to the content height.
 
 Owned public members:
 - `State<MyPopupBottomConfirmPanel> createState ()`
@@ -1197,6 +1200,13 @@ Owned public members:
 - Signature: `class MyPopupBottomDisplayPanel extends _MyPopupBasePanel`
 
 Bottom floating panel with closed in the upper right corner
+
+The panel is as tall as its content, capped by `maxHeightRatio` of the
+screen height. When `draggable` is true it can be dragged between
+`minHeightRatio` of the screen height (or half the content height, if
+larger) and that cap, and double-tapped to expand to full screen. A dragged
+height is kept until the content or the screen changes size, which resets
+the panel to the content height.
 
 Owned public members:
 - `State<MyPopupBottomDisplayPanel> createState ()`
@@ -1562,6 +1572,12 @@ This widget is a [StatefulWidget] that manages the animation state and
 allows for smooth transitions between two widgets. It is useful for
 scenarios where you want to visually transition between two different
 UI elements with a fade effect.
+
+When [child] is replaced by a widget with a different runtime type or key
+(see [Widget.canUpdate]), the old and new children are cross-faded with
+[lerp] over [duration]. Otherwise, as with unkeyed children of the same
+type, the new child replaces the old one in place without a fade: give the
+children distinct keys to animate between them.
 
 Owned public members:
 - `State<CrossFadedTransition> createState ()`

@@ -666,6 +666,7 @@ MySlidePopupRoute	packages/nexa_ui/lib/src/widgets/components/popup/my_popup_rou
 MySlider	packages/nexa_ui/lib/src/widgets/components/slider/my_slider.dart
 MySliderState	packages/nexa_ui/lib/src/widgets/components/slider/my_slider.dart
 MySliderThemeData	packages/nexa_ui/lib/src/widgets/components/slider/my_slider_theme.dart
+MySliderThumb	packages/nexa_ui/lib/src/widgets/components/slider/my_slider.dart
 MySpinLoader	packages/nexa_ui/lib/src/widgets/components/loading/indicators/my_loader_icon.dart
 MySquareLoader	packages/nexa_ui/lib/src/widgets/components/loading/indicators/my_loader_icon.dart
 MyStartAngleAlignment	packages/nexa_ui/lib/src/widgets/components/text/my_circular_text.dart
@@ -811,6 +812,7 @@ NetworkLogSink	packages/nexa_network/lib/src/core/network_logger_config.dart
 NetworkLoggerConfig	packages/nexa_network/lib/src/core/network_logger_config.dart
 NetworkRequest	packages/nexa_network/lib/src/core/network_request.dart
 NetworkResponse	packages/nexa_network/lib/src/core/network_response.dart
+NetworkResponseDecoder	packages/nexa_network/lib/src/core/network_response_decoder.dart
 NexaLogLevel	packages/nexa_core/lib/src/utilities/logger.dart
 NexaLogger	packages/nexa_core/lib/src/utilities/logger.dart
 NlMessages	packages/nexa_core/lib/src/utilities/timeago/messages/nl_messages.dart
@@ -860,7 +862,6 @@ PlatformInfoLayoutBuilder	packages/nexa_ui/lib/src/widgets/layout/adaptive_ui.da
 PlatformServices	packages/nexa_services/lib/src/services/platform_services.dart
 PlatformSizeInfo	packages/nexa_ui/lib/src/widgets/layout/adaptive_ui.dart
 PopupClick	packages/nexa_ui/lib/src/widgets/components/popup/my_popup_panel.dart
-Position	packages/nexa_ui/lib/src/widgets/components/slider/my_slider.dart
 Predicate	packages/nexa_core/lib/src/constants/types.dart
 PreparedDownload	packages/nexa_network/lib/src/dio/dio_download_delegate.dart
 ProgressCallback	packages/nexa_network/lib/src/core/network_request.dart
@@ -883,7 +884,6 @@ ReorderableSliverGridView	packages/nexa_ui/lib/src/widgets/lists/reorderable_gri
 RepeatedAnimationBuilder	packages/nexa_ui/lib/src/widgets/animations/repeated_animation_builder.dart
 RequestMethod	packages/nexa_network/lib/src/core/network_method.dart
 RequestMethodX	packages/nexa_network/lib/src/core/network_method.dart
-ResponseDecoder	packages/nexa_network/lib/src/core/response_decoder.dart
 Responsive	packages/nexa_ui/lib/src/widgets/layout/responsive.dart
 ResponsiveVisibility	packages/nexa_ui/lib/src/widgets/layout/responsive_visibility.dart
 RetryPolicy	packages/nexa_network/lib/src/core/retry_policy.dart

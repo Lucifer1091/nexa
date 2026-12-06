@@ -267,7 +267,7 @@ void main() {
     });
 
     testWidgets('onTap reports the nearest thumb and value', (tester) async {
-      final taps = <(Position, double)>[];
+      final taps = <(MySliderThumb, double)>[];
       await _pumpSlider(
         tester,
         (context) => MyRangeSlider(
@@ -287,8 +287,8 @@ void main() {
       await tester.tapAt(rect.centerLeft + Offset(rect.width * 0.95, 0));
       await tester.pumpAndSettle();
       expect(taps, hasLength(2));
-      expect(taps[0].$1, Position.start);
-      expect(taps[1].$1, Position.end);
+      expect(taps[0].$1, MySliderThumb.start);
+      expect(taps[1].$1, MySliderThumb.end);
       expect(taps[0].$2, lessThan(taps[1].$2));
       await disposeApp(tester);
     });

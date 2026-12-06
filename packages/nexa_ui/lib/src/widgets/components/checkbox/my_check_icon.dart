@@ -7,12 +7,14 @@ class _MyCheckboxIcon extends StatelessWidget {
     this.value,
     this.fillColor,
     this.checkColor,
+    this.duration,
   });
 
   final bool? value;
   final double size;
   final MyCheckboxShape shape;
   final Color? fillColor, checkColor;
+  final Duration? duration;
 
   @override
   Widget build(BuildContext context) {
@@ -33,7 +35,8 @@ class _MyCheckboxIcon extends StatelessWidget {
         ? null
         : MyBorderRadius.small;
 
-    return Container(
+    return AnimatedContainer(
+      duration: duration ?? Duration.zero,
       height: size,
       width: size,
       decoration: BoxDecoration(

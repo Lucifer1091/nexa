@@ -21,18 +21,12 @@ void main() {
       expect(start.to(start).toList(), [start]);
     });
 
-    test(
-      'exclusive range also drops the start, as documented',
-      () {
-        expect(start.to(end, inclusive: false).toList(), [
-          DateTime(2024, 3, 2),
-          DateTime(2024, 3, 3),
-        ]);
-      },
-      skip:
-          'Bug: to(inclusive: false) is documented to exclude both start and '
-          'end but always yields the start',
-    );
+    test('exclusive range also drops the start, as documented', () {
+      expect(start.to(end, inclusive: false).toList(), [
+        DateTime(2024, 3, 2),
+        DateTime(2024, 3, 3),
+      ]);
+    });
 
     test('custom step and forceIncludeLast', () {
       final every2 = start.to(end, by: const Duration(days: 2)).toList();

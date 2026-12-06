@@ -42,8 +42,7 @@ class SlidingToastSetting {
 
   /// The maximum height of the toast in logical pixels.
   ///
-  /// Currently the toast height is limited to 40% of the screen height and this
-  /// value is not applied.
+  /// Defaults to 40% of the screen height when null.
   final double? maxHeight;
 
   /// The curve of the sliding animation.

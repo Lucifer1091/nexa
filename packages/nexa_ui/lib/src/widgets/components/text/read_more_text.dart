@@ -1,5 +1,6 @@
 import 'package:flutter/gestures.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:nexa_theme/nexa_theme.dart';
 
 /// How [MyReadMoreText] decides where to cut the collapsed text.
 enum TrimMode {
@@ -24,8 +25,8 @@ class MyReadMoreText extends StatefulWidget {
   const MyReadMoreText(
     this.data, {
     super.key,
-    this.trimExpandedText = ' read less',
-    this.trimCollapsedText = ' ...read more',
+    this.trimExpandedText,
+    this.trimCollapsedText,
     this.colorClickableText,
     this.trimLength = 240,
     this.trimLines = 2,
@@ -43,13 +44,13 @@ class MyReadMoreText extends StatefulWidget {
 
   /// The link text shown after the expanded text.
   ///
-  /// Defaults to `' read less'`.
-  final String trimExpandedText;
+  /// Defaults to [MyTranslations.readLess] after a space.
+  final String? trimExpandedText;
 
   /// The link text shown after the collapsed text.
   ///
-  /// Defaults to `' ...read more'`.
-  final String trimCollapsedText;
+  /// Defaults to [MyTranslations.readMore] after ` ...`.
+  final String? trimCollapsedText;
 
   /// The color of the link.
   ///
@@ -139,7 +140,11 @@ class MyReadMoreTextState extends State<MyReadMoreText> {
         widget.colorClickableText ?? Theme.of(context).colorScheme.secondary;
 
     final TextSpan link = TextSpan(
-      text: _readMore ? widget.trimCollapsedText : widget.trimExpandedText,
+      text: _readMore
+          ? widget.trimCollapsedText ??
+                ' ...${MyTranslations.of(context).readMore}'
+          : widget.trimExpandedText ??
+                ' ${MyTranslations.of(context).readLess}',
       style: effectiveTextStyle!.copyWith(color: colorClickableText),
       recognizer: _linkRecognizer,
     );

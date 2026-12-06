@@ -117,7 +117,7 @@ Files under `packages/*/lib/src/` are implementation details. Navigate them when
 | `packages/nexa_network/lib/src/core/network_method.dart` | internal implementation | core / general | 2 | no |
 | `packages/nexa_network/lib/src/core/network_request.dart` | internal implementation | core / general | 2 | no |
 | `packages/nexa_network/lib/src/core/network_response.dart` | internal implementation | core / general | 1 | no |
-| `packages/nexa_network/lib/src/core/response_decoder.dart` | internal implementation | core / general | 1 | no |
+| `packages/nexa_network/lib/src/core/network_response_decoder.dart` | internal implementation | core / general | 1 | no |
 | `packages/nexa_network/lib/src/core/retry_policy.dart` | internal implementation | core / general | 1 | no |
 | `packages/nexa_network/lib/src/core/token_provider.dart` | internal implementation | core / general | 1 | no |
 | `packages/nexa_network/lib/src/dio/dio_cancel_token.dart` | internal implementation | core / general | 1 | no |
@@ -133,9 +133,11 @@ Files under `packages/*/lib/src/` are implementation details. Navigate them when
 | `packages/nexa_services/lib/nexa_services.dart` | public facade | core / general | 0 | yes |
 | `packages/nexa_services/lib/src/services/biometric.dart` | internal implementation | files-services / biometric | 8 | no |
 | `packages/nexa_services/lib/src/services/file_service.dart` | internal implementation | files-services / file_service | 1 | no |
-| `packages/nexa_services/lib/src/services/image_converter.dart` | internal implementation | files-services / image_converter | 1 | no |
+| `packages/nexa_services/lib/src/services/image_converter.dart` | conditional platform implementation | files-services / image_converter | 1 | no |
 | `packages/nexa_services/lib/src/services/platform_services.dart` | internal implementation | files-services / platform_services | 1 | no |
 | `packages/nexa_services/lib/src/services/x_file_adapter.dart` | internal implementation | files-services / x_file_adapter | 2 | no |
+| `packages/nexa_services/lib/src/utilities/_io_file.dart` | conditional platform implementation | utilities / utilities | 0 | no |
+| `packages/nexa_services/lib/src/utilities/_io_file_stub.dart` | internal implementation | utilities / utilities | 0 | no |
 | `packages/nexa_services/lib/src/utilities/url_launcher/_url_launcher_file_io.dart` | internal implementation | utilities / utilities | 0 | no |
 | `packages/nexa_services/lib/src/utilities/url_launcher/_url_launcher_file_stub.dart` | internal implementation | utilities / utilities | 0 | no |
 | `packages/nexa_services/lib/src/utilities/url_launcher/url_launcher.dart` | conditional platform implementation | utilities / utilities | 4 | no |
@@ -231,6 +233,8 @@ Files under `packages/*/lib/src/` are implementation details. Navigate them when
 | `packages/nexa_ui/lib/src/themes/index.dart` | internal export index | theme / index | 0 | no |
 | `packages/nexa_ui/lib/src/themes/my_theme_picker.dart` | internal implementation | theme / my_theme_picker | 3 | no |
 | `packages/nexa_ui/lib/src/themes/my_ui_layer.dart` | internal implementation | theme / my_ui_layer | 3 | no |
+| `packages/nexa_ui/lib/src/utilities/_io_file.dart` | conditional platform implementation | utilities / utilities | 0 | no |
+| `packages/nexa_ui/lib/src/utilities/_io_file_stub.dart` | internal implementation | utilities / utilities | 0 | no |
 | `packages/nexa_ui/lib/src/utilities/clipboard.dart` | internal implementation | utilities / utilities | 1 | no |
 | `packages/nexa_ui/lib/src/utilities/common.dart` | internal implementation | utilities / utilities | 1 | no |
 | `packages/nexa_ui/lib/src/utilities/index.dart` | internal export index | utilities / utilities | 0 | no |
@@ -354,7 +358,7 @@ Files under `packages/*/lib/src/` are implementation details. Navigate them when
 | `packages/nexa_ui/lib/src/widgets/components/hover_card/my_tooltip.dart` | internal implementation | components / hover_card | 1 | no |
 | `packages/nexa_ui/lib/src/widgets/components/image/index.dart` | internal export index | components / image | 0 | no |
 | `packages/nexa_ui/lib/src/widgets/components/image/my_image.dart` | internal implementation | components / image | 2 | no |
-| `packages/nexa_ui/lib/src/widgets/components/image/my_image_provider.dart` | internal implementation | components / image | 3 | no |
+| `packages/nexa_ui/lib/src/widgets/components/image/my_image_provider.dart` | conditional platform implementation | components / image | 3 | no |
 | `packages/nexa_ui/lib/src/widgets/components/image_viewer/index.dart` | internal export index | components / image_viewer | 0 | no |
 | `packages/nexa_ui/lib/src/widgets/components/image_viewer/my_gallery_view_wrapper.dart` | internal implementation | components / image_viewer | 1 | no |
 | `packages/nexa_ui/lib/src/widgets/components/image_viewer/my_image_grid.dart` | internal implementation | components / image_viewer | 1 | no |
@@ -529,7 +533,7 @@ Files under `packages/*/lib/src/` are implementation details. Navigate them when
 | `packages/nexa_ui/lib/src/widgets/components/tree/index.dart` | internal export index | components / tree | 0 | no |
 | `packages/nexa_ui/lib/src/widgets/components/tree/my_tree.dart` | internal implementation | components / tree | 21 | no |
 | `packages/nexa_ui/lib/src/widgets/components/upload/index.dart` | internal export index | components / upload | 0 | no |
-| `packages/nexa_ui/lib/src/widgets/components/upload/my_upload.dart` | internal implementation | components / upload | 11 | no |
+| `packages/nexa_ui/lib/src/widgets/components/upload/my_upload.dart` | conditional platform implementation | components / upload | 11 | no |
 | `packages/nexa_ui/lib/src/widgets/custom/dismiss_keyboard.dart` | internal implementation | widgets / custom | 2 | no |
 | `packages/nexa_ui/lib/src/widgets/custom/double_press_back_widget.dart` | internal implementation | widgets / custom | 1 | no |
 | `packages/nexa_ui/lib/src/widgets/custom/index.dart` | internal export index | widgets / custom | 0 | no |

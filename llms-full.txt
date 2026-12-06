@@ -1938,13 +1938,13 @@ MyActionSheet.showListActionSheet(
 ```
 
 Owned public members:
-- `MyActionSheet (this.context, {required this.items, this.align = MyActionSheetAlign.center, this.cancelText = 'Cancel', this.count = 8, this.rows = 2, this.itemHeight = 96.0, this.itemMinWidth = 80.0, this.description, this.showCancel = true, this.showPagination = false, this.scrollable = false, this.theme = MyActionSheetTheme.list, this.visible = false, this.onCancel, this.onClose, this.onSelected, this.showOverlay = true, this.closeOnOverlayClick = true, this.useSafeArea = true})`
+- `MyActionSheet (this.context, {required this.items, this.align = MyActionSheetAlign.center, this.cancelText, this.count = 8, this.rows = 2, this.itemHeight = 96.0, this.itemMinWidth = 80.0, this.description, this.showCancel = true, this.showPagination = false, this.scrollable = false, this.theme = MyActionSheetTheme.list, this.visible = false, this.onCancel, this.onClose, this.onSelected, this.showOverlay = true, this.closeOnOverlayClick = true, this.useSafeArea = true})`
 - `final BuildContext context;`
 - `final List<ActionSheetItem> items;`
 - `final MyActionSheetAlign align;`
 - `final MyActionSheetItemCallback? onSelected;`
 - `final MyActionSheetTheme theme;`
-- `final String cancelText;`
+- `final String? cancelText;`
 - `final String? description;`
 - `final VoidCallback? onCancel;`
 - `final VoidCallback? onClose;`
@@ -1959,9 +1959,9 @@ Owned public members:
 - `final double itemMinWidth;`
 - `final int count;`
 - `final int rows;`
-- `static void showGridActionSheet (BuildContext context, {required List<ActionSheetItem> items, MyActionSheetAlign align = MyActionSheetAlign.center, String cancelText = 'Cancel', bool showCancel = true, MyActionSheetItemCallback? onSelected, bool showOverlay = true, bool closeOnOverlayClick = true, int count = 8, int rows = 2, double itemHeight = 96.0, double itemMinWidth = 80.0, bool scrollable = false, bool showPagination = false, VoidCallback? onCancel, String? description, VoidCallback? onClose, bool useSafeArea = true})`
-- `static void showGroupActionSheet (BuildContext context, {required List<ActionSheetItem> items, MyActionSheetAlign align = MyActionSheetAlign.left, String cancelText = 'Cancel', bool showCancel = true, MyActionSheetItemCallback? onSelected, bool showOverlay = true, bool closeOnOverlayClick = true, double itemHeight = 96.0, double itemMinWidth = 80.0, VoidCallback? onCancel, VoidCallback? onClose, bool useSafeArea = true})`
-- `static void showListActionSheet (BuildContext context, {required List<ActionSheetItem> items, MyActionSheetAlign align = MyActionSheetAlign.center, String cancelText = 'Cancel', bool showCancel = true, VoidCallback? onCancel, MyActionSheetItemCallback? onSelected, bool showOverlay = true, bool closeOnOverlayClick = true, VoidCallback? onClose, bool useSafeArea = true})`
+- `static void showGridActionSheet (BuildContext context, {required List<ActionSheetItem> items, MyActionSheetAlign align = MyActionSheetAlign.center, String? cancelText, bool showCancel = true, MyActionSheetItemCallback? onSelected, bool showOverlay = true, bool closeOnOverlayClick = true, int count = 8, int rows = 2, double itemHeight = 96.0, double itemMinWidth = 80.0, bool scrollable = false, bool showPagination = false, VoidCallback? onCancel, String? description, VoidCallback? onClose, bool useSafeArea = true})`
+- `static void showGroupActionSheet (BuildContext context, {required List<ActionSheetItem> items, MyActionSheetAlign align = MyActionSheetAlign.left, String? cancelText, bool showCancel = true, MyActionSheetItemCallback? onSelected, bool showOverlay = true, bool closeOnOverlayClick = true, double itemHeight = 96.0, double itemMinWidth = 80.0, VoidCallback? onCancel, VoidCallback? onClose, bool useSafeArea = true})`
+- `static void showListActionSheet (BuildContext context, {required List<ActionSheetItem> items, MyActionSheetAlign align = MyActionSheetAlign.center, String? cancelText, bool showCancel = true, VoidCallback? onCancel, MyActionSheetItemCallback? onSelected, bool showOverlay = true, bool closeOnOverlayClick = true, VoidCallback? onClose, bool useSafeArea = true})`
 - `void close ()`
 - `void open ()`
 - `void show ()`
@@ -1995,11 +1995,11 @@ true.
 
 Owned public members:
 - `State<MyActionSheetGrid> createState ()`
-- `const MyActionSheetGrid ({required this.items, super.key, this.description, this.align = MyActionSheetAlign.center, this.count = 8, this.rows = 2, this.cancelText = 'Cancel', this.showCancel = true, this.showPagination = false, this.scrollable = false, this.onCancel, this.onSelected, this.itemHeight = 96.0, this.itemMinWidth = 80.0, this.useSafeArea = true})`
+- `const MyActionSheetGrid ({required this.items, super.key, this.description, this.align = MyActionSheetAlign.center, this.count = 8, this.rows = 2, this.cancelText, this.showCancel = true, this.showPagination = false, this.scrollable = false, this.onCancel, this.onSelected, this.itemHeight = 96.0, this.itemMinWidth = 80.0, this.useSafeArea = true})`
 - `final List<ActionSheetItem> items;`
 - `final MyActionSheetAlign align;`
 - `final MyActionSheetItemCallback? onSelected;`
-- `final String cancelText;`
+- `final String? cancelText;`
 - `final String? description;`
 - `final VoidCallback? onCancel;`
 - `final bool scrollable;`
@@ -2024,11 +2024,11 @@ Items whose [ActionSheetItem.group] is null are not shown.
 
 Owned public members:
 - `Widget build (BuildContext context)`
-- `const MyActionSheetGroup ({required this.items, super.key, this.align = MyActionSheetAlign.left, this.cancelText = 'Cancel', this.showCancel = true, this.onCancel, this.onSelected, this.itemHeight = 96.0, this.itemMinWidth = 80.0, this.radius = 32.0, this.useSafeArea = true})`
+- `const MyActionSheetGroup ({required this.items, super.key, this.align = MyActionSheetAlign.left, this.cancelText, this.showCancel = true, this.onCancel, this.onSelected, this.itemHeight = 96.0, this.itemMinWidth = 80.0, this.radius = 32.0, this.useSafeArea = true})`
 - `final List<ActionSheetItem> items;`
 - `final MyActionSheetAlign align;`
 - `final MyActionSheetItemCallback? onSelected;`
-- `final String cancelText;`
+- `final String? cancelText;`
 - `final VoidCallback? onCancel;`
 - `final bool showCancel;`
 - `final bool useSafeArea;`
@@ -2077,11 +2077,11 @@ The list layout of a [MyActionSheet]: one tappable row per item.
 
 Owned public members:
 - `Widget build (BuildContext context)`
-- `const MyActionSheetList ({required this.items, super.key, this.align = MyActionSheetAlign.center, this.cancelText = 'Cancel', this.description, this.showCancel = true, this.onCancel, this.onSelected, this.useSafeArea = true, this.radius = 32})`
+- `const MyActionSheetList ({required this.items, super.key, this.align = MyActionSheetAlign.center, this.cancelText, this.description, this.showCancel = true, this.onCancel, this.onSelected, this.useSafeArea = true, this.radius = 32})`
 - `final List<ActionSheetItem> items;`
 - `final MyActionSheetAlign align;`
 - `final MyActionSheetItemCallback? onSelected;`
-- `final String cancelText;`
+- `final String? cancelText;`
 - `final String? description;`
 - `final VoidCallback? onCancel;`
 - `final bool showCancel;`
@@ -2107,12 +2107,13 @@ Owned public members:
 - Kind: function
 - Import: `package:nexa_ui/components/actions.dart`
 - Source: `packages/nexa_ui/lib/src/widgets/components/action_sheet/my_action_sheet_item_widget.dart`
-- Signature: `Widget buildCancelButton(BuildContext context, bool showPagination, String cancelText, VoidCallback? onCancel)`
+- Signature: `Widget buildCancelButton(BuildContext context, bool showPagination, String? cancelText, VoidCallback? onCancel)`
 
 Builds the cancel button shown below the grid and group layouts.
 
 The top padding is larger when [showPagination] is true. Tapping the button
-calls [onCancel] and then pops the enclosing route.
+calls [onCancel] and then pops the enclosing route. [cancelText] defaults
+to [MyTranslations.cancel].
 
 ### `getMainAxisAlignment`
 
@@ -2564,6 +2565,10 @@ Owned public members:
 
 Clickable menu row with optional leading, trailing, and submenu content.
 
+In a vertical group the content fills the row, so [trailing] widgets line
+up at the end. In a horizontal group the row takes its natural
+width.
+
 Owned public members:
 - `State<MyMenuButton> createState ()`
 - `bool get hasLeading`
@@ -2676,6 +2681,9 @@ Owned public members:
 - Signature: `class MyMenuLabel extends StatelessWidget implements MyMenuItem`
 
 Non-interactive menu heading or informational row.
+
+Like [MyMenuButton], it fills the row in a vertical group and takes its
+natural width in a horizontal one.
 
 Owned public members:
 - `MyPopoverController? get submenuController`
@@ -4935,8 +4943,8 @@ Owned public members:
 Helpers that show picker sheets.
 
 Owned public members:
-- `static Future<T?> showMultiPicker <T> (BuildContext context, {required MultiPickerCallback? onConfirm, required List<List<String>> data, String? title, MultiPickerCallback? onCancel, List<int>? initialIndexes, Duration duration = const Duration(milliseconds: 100), Color? barrierColor, double pickerHeight = 200, String? rightText, String? leftText, TextStyle? centerTextStyle, Color? titleDividerColor, double? topPadding, int pickerItemCount = 5, Widget? customSelectWidget, MyPickerItemBuilder? itemBuilder})`
-- `static Future<void> showMultiLinkedPicker (BuildContext context, {required MultiPickerCallback? onConfirm, required Map data, required int columnNum, required List initialData, String? title, MultiPickerCallback? onCancel, Duration duration = const Duration(milliseconds: 100), Color? barrierColor, String? rightText, String? leftText, TextStyle? centerTextStyle, double pickerHeight = 200, Color? titleDividerColor, Widget? customSelectWidget, double? topPadding, int pickerItemCount = 5})`
+- `static Future<T?> showMultiPicker <T> (BuildContext context, {required MultiPickerCallback? onConfirm, required List<List<String>> data, String? title, MultiPickerCallback? onCancel, List<int>? initialIndexes, Duration? duration, Color? barrierColor, double pickerHeight = 200, String? rightText, String? leftText, TextStyle? centerTextStyle, Color? titleDividerColor, double? topPadding, int pickerItemCount = 5, Widget? customSelectWidget, MyPickerItemBuilder? itemBuilder})`
+- `static Future<void> showMultiLinkedPicker (BuildContext context, {required MultiPickerCallback? onConfirm, required Map data, required int columnNum, required List initialData, String? title, MultiPickerCallback? onCancel, Duration? duration, Color? barrierColor, String? rightText, String? leftText, TextStyle? centerTextStyle, double pickerHeight = 200, Color? titleDividerColor, Widget? customSelectWidget, double? topPadding, int pickerItemCount = 5})`
 
 ### `MyPickerItem`
 
@@ -5053,15 +5061,15 @@ A group of [MyRadio] buttons of which at most one is selected.
 
 Inherited from [MyCheckboxGroup]; fields common with it have the same
 meaning. Provide the radios either as an arbitrary `child` subtree, or as
-`directionalTdRadios` laid out along `direction` (the two are mutually
+`radios` laid out along `direction` (the two are mutually
 exclusive: with a `direction` the `child` is ignored).
 
-With `cardMode`, every [MyRadio] in `directionalTdRadios` must also set its
+With `cardMode`, every [MyRadio] in `radios` must also set its
 own `cardMode` to true. Violations of these rules throw a [FlutterError]
 in debug builds.
 
 Owned public members:
-- `MyRadioGroup ({super.key, Widget? child, Axis? direction, List<MyRadio>? directionalTdRadios, String? selectId, bool? passThrough, bool cardMode = false, EdgeInsets? margin, this.strictMode = false, this.radioCheckStyle, super.titleMaxLine, super.customIconBuilder, super.customContentBuilder, super.spacing, this.rowCount = 1, super.contentDirection, OnRadioGroupChange? onRadioGroupChange, this.showDivider = false, this.divider})`
+- `MyRadioGroup ({super.key, Widget? child, Axis? direction, List<MyRadio>? radios, String? selectId, bool? passThrough, bool cardMode = false, EdgeInsets? margin, this.strictMode = false, this.radioCheckStyle, super.titleMaxLine, super.customIconBuilder, super.customContentBuilder, super.spacing, this.rowCount = 1, super.contentDirection, OnRadioGroupChange? onRadioGroupChange, this.showDivider = false, this.divider})`
 - `State<StatefulWidget> createState ()`
 - `final MyRadioStyle? radioCheckStyle;`
 - `final Widget? divider;`
@@ -5618,7 +5626,7 @@ import 'package:nexa_ui/components/forms.dart';
 
 ### Related public symbols
 
-`MyCapsuleRangeSliderThumbShape`, `MyCapsuleRangeSliderTickMarkShape`, `MyCapsuleRectRangeSliderTrackShape`, `MyCapsuleRectSliderTrackShape`, `MyCapsuleSliderThumbShape`, `MyCapsuleSliderTickMarkShape`, `MyNoOverlayShape`, `MyRangeSlider`, `MyRoundRangeSliderThumbShape`, `MyRoundRangeSliderTickMarkShape`, `MyRoundSliderThumbShape`, `MyRoundSliderTickMarkShape`, `MyRoundedRectRangeSliderTrackShape`, `MyRoundedRectSliderTrackShape`, `MyScaleFormatter`, `MySlider`, `MySliderState`, `MySliderThemeData`, `OnSliderThemeDataUpdate`, `Position`, `SliderMeasureData`
+`MyCapsuleRangeSliderThumbShape`, `MyCapsuleRangeSliderTickMarkShape`, `MyCapsuleRectRangeSliderTrackShape`, `MyCapsuleRectSliderTrackShape`, `MyCapsuleSliderThumbShape`, `MyCapsuleSliderTickMarkShape`, `MyNoOverlayShape`, `MyRangeSlider`, `MyRoundRangeSliderThumbShape`, `MyRoundRangeSliderTickMarkShape`, `MyRoundSliderThumbShape`, `MyRoundSliderTickMarkShape`, `MyRoundedRectRangeSliderTrackShape`, `MyRoundedRectSliderTrackShape`, `MyScaleFormatter`, `MySlider`, `MySliderState`, `MySliderThemeData`, `MySliderThumb`, `OnSliderThemeDataUpdate`, `SliderMeasureData`
 
 ### `MyCapsuleRangeSliderThumbShape`
 
@@ -5832,8 +5840,8 @@ Owned public members:
 - `final ValueChanged<RangeValues>? onChangeEnd;`
 - `final ValueChanged<RangeValues>? onChangeStart;`
 - `final ValueChanged<RangeValues>? onChanged;`
-- `final void Function(Position position, Offset offset, double value)? onTap;`
-- `final void Function(Position position, Offset offset, double value)? onThumbTextTap;`
+- `final void Function(MySliderThumb position, Offset offset, double value)? onTap;`
+- `final void Function(MySliderThumb position, Offset offset, double value)? onThumbTextTap;`
 
 ### `MyRoundRangeSliderThumbShape`
 
@@ -6083,9 +6091,9 @@ The default constructor draws a thin round track; use
 shapes record where they paint in [sliderMeasureData].
 
 Owned public members:
-- `MySliderThemeData ({required this.context, this.showScaleValue = false, this.showThumbValue = false, this.divisions, TextStyle? scaleTextStyle, TextStyle? disabledScaleTextStyle, TextStyle? thumbTextStyle, TextStyle? disabledThumbTextStyle, this.min = 0.0, this.max = 1.0, this.scaleFormatter, this.activeTrackColor, this.inactiveTrackColor, this._sliderThemeData})`
-- `MySliderThemeData copyWith ({SliderThemeData? themeData, bool? showScaleValue, bool? showThumbValue, TextStyle? disabledScaleTextStyle, TextStyle? disabledThumbTextStyle, TextStyle? scaleTextStyle, TextStyle? thumbTextStyle, int? divisions, double? min, double? max, MyScaleFormatter? scaleFormatter, Color? activeTrackColor, Color? inactiveTrackColor})`
-- `MySliderThemeData.capsule ({required this.context, this.showScaleValue = false, this.showThumbValue = false, this.divisions, TextStyle? scaleTextStyle, TextStyle? disabledScaleTextStyle, TextStyle? thumbTextStyle, TextStyle? disabledThumbTextStyle, this.min = 0.0, this.max = 1.0, this.scaleFormatter, this.activeTrackColor, this.inactiveTrackColor, this._sliderThemeData})`
+- `MySliderThemeData ({required this.context, this.showScaleValue = false, this.showThumbValue = false, this.divisions, TextStyle? scaleTextStyle, TextStyle? disabledScaleTextStyle, TextStyle? thumbTextStyle, TextStyle? disabledThumbTextStyle, this.min = 0.0, this.max = 1.0, this.scaleFormatter, this.activeTrackColor, this.inactiveTrackColor, SliderThemeData? sliderThemeData})`
+- `MySliderThemeData copyWith ({SliderThemeData? sliderThemeData, bool? showScaleValue, bool? showThumbValue, TextStyle? disabledScaleTextStyle, TextStyle? disabledThumbTextStyle, TextStyle? scaleTextStyle, TextStyle? thumbTextStyle, int? divisions, double? min, double? max, MyScaleFormatter? scaleFormatter, Color? activeTrackColor, Color? inactiveTrackColor})`
+- `MySliderThemeData.capsule ({required this.context, this.showScaleValue = false, this.showThumbValue = false, this.divisions, TextStyle? scaleTextStyle, TextStyle? disabledScaleTextStyle, TextStyle? thumbTextStyle, TextStyle? disabledThumbTextStyle, this.min = 0.0, this.max = 1.0, this.scaleFormatter, this.activeTrackColor, this.inactiveTrackColor, SliderThemeData? sliderThemeData})`
 - `SliderThemeData capsule ()`
 - `SliderThemeData get sliderThemeData`
 - `SliderThemeData normal ()`
@@ -6105,6 +6113,19 @@ Owned public members:
 - `final int? divisions;`
 - `void updateSliderThemeData (OnSliderThemeDataUpdate onSliderThemeDataUpdate)`
 
+### `MySliderThumb`
+
+- Kind: enum
+- Import: `package:nexa_ui/components/forms.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/slider/my_slider.dart`
+- Signature: `enum MySliderThumb`
+
+Identifies one of the two thumbs of a [MyRangeSlider].
+
+Owned public members:
+- `end`
+- `start`
+
 ### `OnSliderThemeDataUpdate`
 
 - Kind: typedef
@@ -6114,19 +6135,6 @@ Owned public members:
 
 Signature of a function that returns a modified copy of a
 [SliderThemeData].
-
-### `Position`
-
-- Kind: enum
-- Import: `package:nexa_ui/components/forms.dart`
-- Source: `packages/nexa_ui/lib/src/widgets/components/slider/my_slider.dart`
-- Signature: `enum Position`
-
-Identifies one of the two thumbs of a [MyRangeSlider].
-
-Owned public members:
-- `end`
-- `start`
 
 ### `SliderMeasureData`
 
@@ -6688,7 +6696,7 @@ A row of thumbnails with an add button for picking images or videos.
 
 ### Setup and platform
 
-No conditional platform restriction is declared for this family under `packages/*/lib/`.
+- io
 
 ### Minimal supported import
 
@@ -6817,12 +6825,12 @@ Owned public members:
 - `Key get key`
 - `MyUploadFile copyWith ({int? id, Object? source, int? progress, MyUploadFileStatus? status, String? loadingText, String? retryText, String? errorText, bool? canDelete})`
 - `bool operator == (Object other)`
-- `const MyUploadFile ({required this.id, this.source, this.progress, this.status = MyUploadFileStatus.success, this.loadingText = 'Loading...', this.retryText = 'Re-Upload', this.errorText = 'Error', this.canDelete = true})`
+- `const MyUploadFile ({required this.id, this.source, this.progress, this.status = MyUploadFileStatus.success, this.loadingText, this.retryText, this.errorText, this.canDelete = true})`
 - `final MyUploadFileStatus status;`
 - `final Object? source;`
-- `final String errorText;`
-- `final String loadingText;`
-- `final String retryText;`
+- `final String? errorText;`
+- `final String? loadingText;`
+- `final String? retryText;`
 - `final bool canDelete;`
 - `final int id;`
 - `final int? progress;`
@@ -7301,8 +7309,8 @@ A popup control with only one button
 Button styles support plain and text
 A dialog with a title, a body and a single button.
 
-The button is labeled "OK" by default and pops the dialog unless [action]
-is given.
+The button is labeled [MyTranslations.ok] by default and pops the dialog
+unless [action] is given.
 
 Owned public members:
 - `Widget build (BuildContext context)`
@@ -7415,11 +7423,11 @@ MyError.noInternet(onAction: () => reload())
 Owned public members:
 - `Widget build (BuildContext context)`
 - `const MyError ({this.type = MyErrorType.generic, this.icon, this.iconSize, this.iconColor, this.title, this.subtitle, this.titleStyle, this.subtitleStyle, this.action, this.onAction, this.buttonText, this.buttonType, super.key})`
-- `const MyError.empty ({this.icon, this.iconSize, this.iconColor, this.title = 'No Records Found !!', this.subtitle = 'If using a custom view, try adjusting the filters.\n' 'Otherwise, create some data !', this.titleStyle, this.subtitleStyle, this.action, this.onAction, this.buttonText, this.buttonType, super.key})`
-- `const MyError.generic ({this.icon, this.iconSize, this.iconColor, this.title = 'Something Went Wrong !!', this.subtitle = 'The application has encountered an unknown error.\nPlease try again later.', this.titleStyle, this.subtitleStyle, this.action, this.onAction, this.buttonText, this.buttonType, super.key})`
-- `const MyError.noInternet ({this.icon, this.iconSize, this.iconColor, this.title = 'No Internet Connection !!', this.subtitle = 'Please check your internet connection and try again.', this.titleStyle, this.subtitleStyle, this.action, this.onAction, this.buttonText, this.buttonType, super.key})`
-- `const MyError.pageNotFound ({this.icon, this.iconSize, this.iconColor, this.title = '404, Page Not Found !!', this.subtitle = "The page you are looking for doesn't seem to exist.", this.titleStyle, this.subtitleStyle, this.action, this.onAction, this.buttonText, this.buttonType, super.key})`
-- `const MyError.restricted ({this.icon, this.iconSize, this.iconColor, this.title = 'Restricted Access !!', this.subtitle = 'Please refer to your system administrator.', this.titleStyle, this.subtitleStyle, this.action, this.onAction, this.buttonText, this.buttonType, super.key})`
+- `const MyError.empty ({this.icon, this.iconSize, this.iconColor, this.title, this.subtitle, this.titleStyle, this.subtitleStyle, this.action, this.onAction, this.buttonText, this.buttonType, super.key})`
+- `const MyError.generic ({this.icon, this.iconSize, this.iconColor, this.title, this.subtitle, this.titleStyle, this.subtitleStyle, this.action, this.onAction, this.buttonText, this.buttonType, super.key})`
+- `const MyError.noInternet ({this.icon, this.iconSize, this.iconColor, this.title, this.subtitle, this.titleStyle, this.subtitleStyle, this.action, this.onAction, this.buttonText, this.buttonType, super.key})`
+- `const MyError.pageNotFound ({this.icon, this.iconSize, this.iconColor, this.title, this.subtitle, this.titleStyle, this.subtitleStyle, this.action, this.onAction, this.buttonText, this.buttonType, super.key})`
+- `const MyError.restricted ({this.icon, this.iconSize, this.iconColor, this.title, this.subtitle, this.titleStyle, this.subtitleStyle, this.action, this.onAction, this.buttonText, this.buttonType, super.key})`
 - `final Color? iconColor;`
 - `final MyButtonType? buttonType;`
 - `final MyErrorType type;`
@@ -8079,8 +8087,11 @@ A bottom panel with a cancel action on the left, a confirm action on the
 right and a title in between.
 
 The panel is as tall as its content, capped by `maxHeightRatio` of the
-screen height. When `draggable` is true it can be dragged or double-tapped
-to expand to full screen.
+screen height. When `draggable` is true it can be dragged between
+`minHeightRatio` of the screen height (or half the content height, if
+larger) and that cap, and double-tapped to expand to full screen. A dragged
+height is kept until the content or the screen changes size, which resets
+the panel to the content height.
 
 Owned public members:
 - `State<MyPopupBottomConfirmPanel> createState ()`
@@ -8103,6 +8114,13 @@ Owned public members:
 - Signature: `class MyPopupBottomDisplayPanel extends _MyPopupBasePanel`
 
 Bottom floating panel with closed in the upper right corner
+
+The panel is as tall as its content, capped by `maxHeightRatio` of the
+screen height. When `draggable` is true it can be dragged between
+`minHeightRatio` of the screen height (or half the content height, if
+larger) and that cap, and double-tapped to expand to full screen. A dragged
+height is kept until the content or the screen changes size, which resets
+the panel to the content height.
 
 Owned public members:
 - `State<MyPopupBottomDisplayPanel> createState ()`
@@ -8468,6 +8486,12 @@ This widget is a [StatefulWidget] that manages the animation state and
 allows for smooth transitions between two widgets. It is useful for
 scenarios where you want to visually transition between two different
 UI elements with a fade effect.
+
+When [child] is replaced by a widget with a different runtime type or key
+(see [Widget.canUpdate]), the old and new children are cross-faded with
+[lerp] over [duration]. Otherwise, as with unkeyed children of the same
+type, the new child replaces the old one in place without a fade: give the
+children distinct keys to animate between them.
 
 Owned public members:
 - `State<CrossFadedTransition> createState ()`
@@ -9503,6 +9527,9 @@ A small badge for counts, short messages or status dots.
 
 [type] selects the shape. The displayed value is [message] when it is not
 blank, otherwise [count], capped as `maxCount+` once it exceeds [maxCount].
+When there is no value (no [message] and no [count]) the message, bubble
+and square types show a plain dot, like [MyBadgeType.redPoint], and the
+subscript type shows its ribbon without text.
 Use [MyBadgeWrapper] to attach a badge to another widget.
 
 ```dart
@@ -10143,14 +10170,18 @@ Owned public members:
 - Source: `packages/nexa_ui/lib/src/widgets/components/chat/chat.dart`
 - Signature: `class MyChatCollapsible extends StatelessWidget`
 
-A wrapper intended to collapse its [child] in a chat.
+A wrapper that collapses its [child] to zero height in a chat, for
+example to fold away a long message or a group of messages.
 
-The current implementation always builds [child] and does not use
-[collapsed].
+Changing [collapsed] animates the height over [duration]. While
+collapsed, the child keeps its state but is hidden from hit testing and
+semantics.
 
 Owned public members:
 - `Widget build (BuildContext context)`
-- `const MyChatCollapsible ({super.key, required this.collapsed, required this.child})`
+- `const MyChatCollapsible ({super.key, required this.collapsed, required this.child, this.duration = const Duration(milliseconds: 200), this.curve = Curves.easeInOut})`
+- `final Curve curve;`
+- `final Duration duration;`
 - `final Widget child;`
 - `final bool collapsed;`
 
@@ -11439,13 +11470,13 @@ MyReadMoreText(longText, trimMode: TrimMode.Line, trimLines: 3)
 
 Owned public members:
 - `MyReadMoreTextState createState ()`
-- `const MyReadMoreText (this.data, {super.key, this.trimExpandedText = ' read less', this.trimCollapsedText = ' ...read more', this.colorClickableText, this.trimLength = 240, this.trimLines = 2, this.trimMode = TrimMode.Length, this.style, this.textAlign, this.textDirection, this.locale, this.textScaleFactor, this.semanticsLabel})`
+- `const MyReadMoreText (this.data, {super.key, this.trimExpandedText, this.trimCollapsedText, this.colorClickableText, this.trimLength = 240, this.trimLines = 2, this.trimMode = TrimMode.Length, this.style, this.textAlign, this.textDirection, this.locale, this.textScaleFactor, this.semanticsLabel})`
 - `final Color? colorClickableText;`
 - `final Locale? locale;`
 - `final String data;`
-- `final String trimCollapsedText;`
-- `final String trimExpandedText;`
 - `final String? semanticsLabel;`
+- `final String? trimCollapsedText;`
+- `final String? trimExpandedText;`
 - `final TextAlign? textAlign;`
 - `final TextDirection? textDirection;`
 - `final TextScaler? textScaleFactor;`
@@ -12766,7 +12797,7 @@ Owned public members:
 - `bool get hasMorePreviousPages`
 - `bool get hasNext`
 - `bool get hasPrevious`
-- `const MyPagination ({required this.page, required this.totalPages, required this.onPageChanged, super.key, this.maxPages = 3, this.showSkipToFirstPage = true, this.showSkipToLastPage = true, this.hidePreviousOnFirstPage = false, this.hideNextOnLastPage = false, this.showLabel = true, this.gap = 4, this.alignment = WrapAlignment.center, this.buttonSize = MyButtonSize.small, this.activeButtonType = MyButtonType.outline, this.inactiveButtonType = MyButtonType.ghost, this.navigationButtonType = MyButtonType.ghost, this.previousLabel = 'Previous', this.nextLabel = 'Next', this.ellipsis, this.previousIcon = LucideIcons.chevronLeft, this.nextIcon = LucideIcons.chevronRight, this.firstIcon = LucideIcons.chevronsLeft, this.lastIcon = LucideIcons.chevronsRight})`
+- `const MyPagination ({required this.page, required this.totalPages, required this.onPageChanged, super.key, this.maxPages = 3, this.showSkipToFirstPage = true, this.showSkipToLastPage = true, this.hidePreviousOnFirstPage = false, this.hideNextOnLastPage = false, this.showLabel = true, this.gap = 4, this.alignment = WrapAlignment.center, this.buttonSize = MyButtonSize.small, this.activeButtonType = MyButtonType.outline, this.inactiveButtonType = MyButtonType.ghost, this.navigationButtonType = MyButtonType.ghost, this.previousLabel, this.nextLabel, this.ellipsis, this.previousIcon = LucideIcons.chevronLeft, this.nextIcon = LucideIcons.chevronRight, this.firstIcon = LucideIcons.chevronsLeft, this.lastIcon = LucideIcons.chevronsRight})`
 - `final IconData firstIcon;`
 - `final IconData lastIcon;`
 - `final IconData nextIcon;`
@@ -12775,8 +12806,8 @@ Owned public members:
 - `final MyButtonType activeButtonType;`
 - `final MyButtonType inactiveButtonType;`
 - `final MyButtonType navigationButtonType;`
-- `final String nextLabel;`
-- `final String previousLabel;`
+- `final String? nextLabel;`
+- `final String? previousLabel;`
 - `final ValueChanged<int> onPageChanged;`
 - `final Widget? ellipsis;`
 - `final WrapAlignment alignment;`
@@ -13210,7 +13241,8 @@ const MyTab(text: 'Home', iconData: Icons.home)
 
 Owned public members:
 - `Widget build (BuildContext context)`
-- `const MyTab ({super.key, super.text, super.icon, this.iconData, super.child, this.badge, super.height, this.textMargin, this.enabled = true, this.size = MyTabSize.small, super.iconMargin = const EdgeInsets.only(bottom: 4, right: 8)})`
+- `Widget? get icon`
+- `const MyTab ({super.key, super.text, Widget? icon, this.iconData, super.child, this.badge, super.height, this.textMargin, this.enabled = true, this.size = MyTabSize.small, super.iconMargin = const EdgeInsets.only(bottom: 4, right: 8)})`
 - `final EdgeInsetsGeometry? textMargin;`
 - `final IconData? iconData;`
 - `final MyBadgeConfig? badge;`
@@ -13387,7 +13419,7 @@ Helpers to read a base64 image string.
 
 ### Setup and platform
 
-No conditional platform restriction is declared for this family under `packages/*/lib/`.
+- io
 
 ### Minimal supported import
 
@@ -13732,12 +13764,13 @@ MyImageViewer(
 
 Owned public members:
 - `State<MyImageViewer> createState ()`
-- `const MyImageViewer ({required this.images, super.key, this.initialIndex = 0, this.aspectRatio = 16 / 9, this.fit, this.borderRadius, this.thumbnailFit, this.thumbnailWidth = 55, this.thumbnailHeight = 55, this.thumbnailAlignment = MyThumbnailAlignment.bottom, this.thumbnailBorderRadius, this.thumbnailBorderWidth = 2, this.thumbnailBorderColor, this.style = MyThumbnailStyle.nextToSlider, this.minZoom = .5, this.maxZoom = 10, this.reverse = false, this.showThumbnails = true, this.builder})`
+- `const MyImageViewer ({required this.images, super.key, this.initialIndex = 0, this.aspectRatio = 16 / 9, this.fit, this.borderRadius, this.thumbnailFit, this.thumbnailWidth = 55, this.thumbnailHeight = 55, this.thumbnailAlignment = MyThumbnailAlignment.bottom, this.thumbnailBorderRadius, this.thumbnailBorderWidth = 2, this.thumbnailBorderColor, this.thumbnailShape = MyThumbnailShape.custom, this.style = MyThumbnailStyle.nextToSlider, this.minZoom = .5, this.maxZoom = 10, this.reverse = false, this.showThumbnails = true, this.builder})`
 - `final BorderRadius? borderRadius, thumbnailBorderRadius;`
 - `final BoxFit? fit, thumbnailFit;`
 - `final Color? thumbnailBorderColor;`
 - `final List<Object?> images;`
 - `final MyThumbnailAlignment thumbnailAlignment;`
+- `final MyThumbnailShape thumbnailShape;`
 - `final MyThumbnailStyle style;`
 - `final Widget Function(BuildContext context, Widget viewer, Widget thumbnails)? builder;`
 - `final bool reverse;`
@@ -13771,9 +13804,8 @@ Owned public members:
 - Source: `packages/nexa_ui/lib/src/widgets/components/image_viewer/my_image_viewer.dart`
 - Signature: `enum MyThumbnailShape`
 
-The shape of the thumbnails of an image viewer.
-
-Currently not used by [MyImageViewer].
+The shape of the thumbnails of a [MyImageViewer], set with
+[MyImageViewer.thumbnailShape].
 
 Owned public members:
 - `circle`
@@ -13926,7 +13958,7 @@ A pagination that shows the active slide and the total as text, such as
 
 Owned public members:
 - `Widget build (BuildContext context, SwiperPluginConfig config)`
-- `const MyFractionPagination ({this.width, this.height, this.borderRadius, this.backgroundColor, this.color = Colors.white, this.textStyle = const TextStyle(fontSize: 12, color: Colors.white, fontFamily: MyTypography.kDefaultFontFamily), this.activeTextStyle = const TextStyle(fontSize: 12, color: Colors.white, fontFamily: MyTypography.kDefaultFontFamily), this.key, this.activeColor = Colors.white})`
+- `const MyFractionPagination ({this.width, this.height, this.borderRadius, this.backgroundColor, this.color, this.textStyle, this.activeTextStyle, this.key, this.activeColor})`
 - `final Color? activeColor;`
 - `final Color? backgroundColor;`
 - `final Color? color;`
@@ -13981,8 +14013,8 @@ MySwiper(
 Owned public members:
 - `State<StatefulWidget> createState ()`
 - `const MySwiper ({required this.itemBuilder, required this.itemCount, this.indicatorLayout = PageIndicatorLayout.NONE, this.transformer, this.autoplay = false, this.layout = SwiperLayout.DEFAULT, this.autoplayDelay = kDefaultAutoplayDelayMs, this.autoplayDisableOnInteraction = true, this.duration = kDefaultAutoplayTransactionDuration, this.onIndexChanged, this.index, this.onTap, this.control, this.loop = true, this.curve = Curves.ease, this.scrollDirection = Axis.horizontal, this.pagination, this.plugins, this.physics, super.key, this.controller, this.customLayoutOption, this.containerHeight, this.containerWidth, this.viewportFraction = 1.0, this.itemHeight = double.infinity, this.itemWidth = double.infinity, this.outer = false, this.scale, this.fade})`
-- `factory MySwiper.children ({required List<Widget> children, bool autoplay = false, PageTransformer? transformer, int autoplayDelay = kDefaultAutoplayDelayMs, bool autoplayDisableOnInteraction = true, int duration = kDefaultAutoplayTransactionDuration, ValueChanged<int>? onIndexChanged, int index = 0, SwiperOnTap? onTap, bool loop = true, Curve curve = Curves.ease, Axis scrollDirection = Axis.horizontal, SwiperPlugin? pagination, SwiperPlugin? control, List<SwiperPlugin>? plugins, MySwiperController? controller, Key? key, CustomLayoutOption? customLayoutOption, ScrollPhysics? physics, double? containerHeight, double? containerWidth, double viewportFraction = 1.0, double itemHeight = double.infinity, double itemWidth = double.infinity, bool outer = false, double scale = 1.0})`
-- `factory MySwiper.list ({required List<dynamic> list, required SwiperDataBuilder<dynamic> builder, PageTransformer? transformer, CustomLayoutOption? customLayoutOption, bool autoplay = false, int autoplayDelay = kDefaultAutoplayDelayMs, bool autoplayDisableOnInteraction = true, int duration = kDefaultAutoplayTransactionDuration, ValueChanged<int>? onIndexChanged, int index = 0, SwiperOnTap? onTap, bool loop = true, Curve curve = Curves.ease, Axis scrollDirection = Axis.horizontal, SwiperPlugin? pagination, SwiperPlugin? control, List<SwiperPlugin>? plugins, MySwiperController? controller, Key? key, ScrollPhysics? physics, double? containerHeight, double? containerWidth, double viewportFraction = 1.0, double itemHeight = double.infinity, double itemWidth = double.infinity, bool outer = false, double scale = 1.0})`
+- `factory MySwiper.children ({required List<Widget> children, bool autoplay = false, PageTransformer? transformer, int autoplayDelay = kDefaultAutoplayDelayMs, bool autoplayDisableOnInteraction = true, int duration = kDefaultAutoplayTransactionDuration, ValueChanged<int>? onIndexChanged, int index = 0, SwiperOnTap? onTap, bool loop = true, Curve curve = Curves.ease, Axis scrollDirection = Axis.horizontal, SwiperPlugin? pagination, SwiperPlugin? control, List<SwiperPlugin>? plugins, MySwiperController? controller, Key? key, CustomLayoutOption? customLayoutOption, ScrollPhysics? physics, double? containerHeight, double? containerWidth, double viewportFraction = 1.0, double itemHeight = double.infinity, double itemWidth = double.infinity, bool outer = false, double? scale, double? fade})`
+- `factory MySwiper.list ({required List<dynamic> list, required SwiperDataBuilder<dynamic> builder, PageTransformer? transformer, CustomLayoutOption? customLayoutOption, bool autoplay = false, int autoplayDelay = kDefaultAutoplayDelayMs, bool autoplayDisableOnInteraction = true, int duration = kDefaultAutoplayTransactionDuration, ValueChanged<int>? onIndexChanged, int index = 0, SwiperOnTap? onTap, bool loop = true, Curve curve = Curves.ease, Axis scrollDirection = Axis.horizontal, SwiperPlugin? pagination, SwiperPlugin? control, List<SwiperPlugin>? plugins, MySwiperController? controller, Key? key, ScrollPhysics? physics, double? containerHeight, double? containerWidth, double viewportFraction = 1.0, double itemHeight = double.infinity, double itemWidth = double.infinity, bool outer = false, double? scale, double? fade})`
 - `final Axis scrollDirection;`
 - `final Curve curve;`
 - `final CustomLayoutOption? customLayoutOption;`
@@ -14022,7 +14054,10 @@ Owned public members:
 
 A pagination that shows previous and next arrow buttons.
 
-The buttons call `previous` and `next` on the swiper controller.
+The buttons call `previous` and `next` on the swiper controller. When the
+swiper does not loop, the previous button is hidden (or disabled, see
+[autoHideWhenAtBoundary]) on the first slide and the next button on the
+last slide.
 
 Owned public members:
 - `Widget build (BuildContext context, SwiperPluginConfig config)`
@@ -14030,7 +14065,7 @@ Owned public members:
 - `final Color? backgroundColor;`
 - `final Widget? backArrow;`
 - `final Widget? forwardArrow;`
-- `final bool? autoHideWhenAtBoundary;`
+- `final bool autoHideWhenAtBoundary;`
 - `final double? radius;`
 
 ### `MySwiperControl`
@@ -14047,7 +14082,7 @@ When the swiper does not loop, the arrow that cannot be used is drawn in
 
 Owned public members:
 - `Widget build (BuildContext context, SwiperPluginConfig config)`
-- `Widget buildButton (SwiperPluginConfig config, Color color, IconData iconDaga, int quarterTurns, bool previous)`
+- `Widget buildButton (BuildContext context, SwiperPluginConfig config, Color color, IconData iconDaga, int quarterTurns, bool previous)`
 - `const MySwiperControl ({this.iconPrevious = Icons.arrow_back_ios, this.iconNext = Icons.arrow_forward_ios, this.color, this.disableColor, this.key, this.size = 30.0, this.padding = const EdgeInsets.all(5)})`
 - `final Color? color;`
 - `final Color? disableColor;`
@@ -14159,16 +14194,16 @@ Dots that show the progress of a [PageController] using an animated
 
 Owned public members:
 - `State<StatefulWidget> createState ()`
-- `const PageIndicator ({super.key, this.size = 20.0, this.space = 5.0, this.count = 0, this.activeSize = 20.0, this.controller, this.color = Colors.white30, this.layout = PageIndicatorLayout.SLIDE, this.activeColor = Colors.white, this.scale = 0.6, this.dropHeight = 20.0})`
+- `const PageIndicator ({super.key, this.size = 20.0, this.space = 5.0, this.count = 0, this.activeSize, this.controller, this.color = Colors.white30, this.layout = PageIndicatorLayout.SLIDE, this.activeColor = Colors.white, this.scale = 0.6, this.dropHeight = 20.0})`
 - `final Color activeColor;`
 - `final Color color;`
 - `final PageController? controller;`
 - `final PageIndicatorLayout? layout;`
-- `final double activeSize;`
 - `final double dropHeight;`
 - `final double scale;`
 - `final double size;`
 - `final double space;`
+- `final double? activeSize;`
 - `final int count;`
 
 ### `PageIndicatorLayout`
@@ -21111,7 +21146,7 @@ Conversions between images, bytes and Base64 strings.
 
 ### Setup and platform
 
-No conditional platform restriction is declared for this family under `packages/*/lib/`.
+- io
 
 ### Minimal supported import
 
@@ -21309,9 +21344,9 @@ import 'package:nexa_network/nexa_network.dart';
 Decodes JWT payloads and reads their expiry claims.
 
 Owned public members:
-- `static DateTime getExpirationDate (String token)`
-- `static Duration getRemainingTime (String token)`
-- `static Duration getTokenTime (String token)`
+- `static DateTime? getExpirationDate (String token)`
+- `static Duration? getRemainingTime (String token)`
+- `static Duration? getTokenTime (String token)`
 - `static Map<String, dynamic>? decode (String token)`
 - `static Map<String, dynamic>? tryDecode (String token)`
 - `static bool isExpired (String token)`
@@ -22438,7 +22473,7 @@ import 'package:nexa_network/nexa_network.dart';
 
 ### Related public symbols
 
-`AuthRefreshStrategy`, `CacheMode`, `CachePolicy`, `CacheScope`, `CacheStore`, `CancelledNetworkException`, `ConnectionNetworkException`, `ConnectivityProbe`, `DioCancelToken`, `DioDownloadDelegate`, `DioNetworkClient`, `DownloadArtifact`, `DownloadRequest`, `DownloadResult`, `ForbiddenNetworkException`, `LogLevel`, `MemoryCacheStore`, `NetworkCacheEntry`, `NetworkCancelToken`, `NetworkClient`, `NetworkConfig`, `NetworkException`, `NetworkInterceptor`, `NetworkLogSink`, `NetworkLoggerConfig`, `NetworkRequest`, `NetworkResponse`, `NotFoundNetworkException`, `ParsingNetworkException`, `PreparedDownload`, `ProgressCallback`, `RateLimitedNetworkException`, `RequestMethod`, `RequestMethodX`, `ResponseDecoder`, `RetryPolicy`, `ServerNetworkException`, `StorageNetworkException`, `TimeoutNetworkException`, `TokenProvider`, `UnauthorizedNetworkException`, `UnknownNetworkException`, `ValidationNetworkException`, `createDioDownloadDelegate`
+`AuthRefreshStrategy`, `CacheMode`, `CachePolicy`, `CacheScope`, `CacheStore`, `CancelledNetworkException`, `ConnectionNetworkException`, `ConnectivityProbe`, `DioCancelToken`, `DioDownloadDelegate`, `DioNetworkClient`, `DownloadArtifact`, `DownloadRequest`, `DownloadResult`, `ForbiddenNetworkException`, `LogLevel`, `MemoryCacheStore`, `NetworkCacheEntry`, `NetworkCancelToken`, `NetworkClient`, `NetworkConfig`, `NetworkException`, `NetworkInterceptor`, `NetworkLogSink`, `NetworkLoggerConfig`, `NetworkRequest`, `NetworkResponse`, `NetworkResponseDecoder`, `NotFoundNetworkException`, `ParsingNetworkException`, `PreparedDownload`, `ProgressCallback`, `RateLimitedNetworkException`, `RequestMethod`, `RequestMethodX`, `RetryPolicy`, `ServerNetworkException`, `StorageNetworkException`, `TimeoutNetworkException`, `TokenProvider`, `UnauthorizedNetworkException`, `UnknownNetworkException`, `ValidationNetworkException`, `createDioDownloadDelegate`
 
 ### `AuthRefreshStrategy`
 
@@ -22592,7 +22627,7 @@ Owned public members:
 - `Dio get dio`
 - `DioNetworkClient ({required NetworkConfig config, Dio? dio, DioDownloadDelegate? downloadDelegate})`
 - `Future<DownloadResult> download (DownloadRequest request)`
-- `Future<NetworkResponse<T>> send <T> (NetworkRequest request, {required ResponseDecoder<T> decoder})`
+- `Future<NetworkResponse<T>> send <T> (NetworkRequest request, {required NetworkResponseDecoder<T> decoder})`
 - `Future<void> clearCache ()`
 
 ### `DownloadArtifact`
@@ -22739,7 +22774,7 @@ Public contract implemented by concrete network transports.
 
 Owned public members:
 - `Future<DownloadResult> download (DownloadRequest request)`
-- `Future<NetworkResponse<T>> send <T> (NetworkRequest request, {required ResponseDecoder<T> decoder})`
+- `Future<NetworkResponse<T>> send <T> (NetworkRequest request, {required NetworkResponseDecoder<T> decoder})`
 - `Future<void> clearCache ()`
 
 ### `NetworkConfig`
@@ -22887,6 +22922,15 @@ Owned public members:
 - `final bool isFromCache;`
 - `final int statusCode;`
 
+### `NetworkResponseDecoder`
+
+- Kind: typedef
+- Import: `package:nexa_network/nexa_network.dart`
+- Source: `packages/nexa_network/lib/src/core/network_response_decoder.dart`
+- Signature: `typedef NetworkResponseDecoder<T> = FutureOr<T> Function(Object? rawData);`
+
+Converts raw transport payloads into typed models.
+
 ### `NotFoundNetworkException`
 
 - Kind: class
@@ -22976,15 +23020,6 @@ Convenience helpers for [RequestMethod].
 Owned public members:
 - `String get value`
 - `bool get isIdempotent`
-
-### `ResponseDecoder`
-
-- Kind: typedef
-- Import: `package:nexa_network/nexa_network.dart`
-- Source: `packages/nexa_network/lib/src/core/response_decoder.dart`
-- Signature: `typedef ResponseDecoder<T> = FutureOr<T> Function(Object? rawData);`
-
-Converts raw transport payloads into typed models.
 
 ### `RetryPolicy`
 
@@ -24898,8 +24933,11 @@ Owned public members:
 
 Runs an action at most once per [duration].
 
-Calls made while a previous call is still throttled are ignored and the
-future they return never completes.
+The first call opens a throttle window of [duration]. With
+[immediateFirstRun] its action runs at the start of the window (leading
+edge); without it the action runs when the window ends (trailing edge).
+Calls made while a window is open are ignored and the future they return
+never completes.
 
 Owned public members:
 - `Future<R> call <R> (FutureOrCallback<R> action)`
@@ -25226,24 +25264,115 @@ Owned public members:
 
 Visible strings used by the design system.
 
-Applications can subclass this type or return a customized instance from
-[MyLocalizationsDelegate.resolver].
+Every text that nexa_ui and nexa_services show by default comes from here,
+so an application can translate them in one place. Applications can
+subclass this type or return a customized instance from
+[MyLocalizationsDelegate.resolver]. Strings that contain a placeholder in
+braces, such as `{count}`, have it replaced before they are shown.
 
 Owned public members:
-- `const MyTranslations ({this.loading = 'Loading…', this.retry = 'Retry', this.error = 'Something went wrong.', this.filePickFailed = 'Could not pick the file.', this.invalidFileFormat = 'Unsupported file format.', this.linkLaunchFailed = 'Could not open link. Please try again later.', this.dismiss = 'Dismiss', this.uploadImage = 'Upload image', this.uploadImagePrompt = 'How would you like to add the image?', this.captureFromCamera = 'Capture from camera', this.uploadFromGallery = 'Choose from gallery', this.cancel = 'Cancel', this.biometricReason = 'Confirm it’s you to continue.'})`
+- `const MyTranslations ({this.loading = 'Loading…', this.retry = 'Retry', this.error = 'Something went wrong.', this.filePickFailed = 'Could not pick the file.', this.invalidFileFormat = 'Unsupported file format.', this.linkLaunchFailed = 'Could not open link. Please try again later.', this.dismiss = 'Dismiss', this.uploadImage = 'Upload image', this.uploadImagePrompt = 'How would you like to add the image?', this.captureFromCamera = 'Capture from camera', this.uploadFromGallery = 'Choose from gallery', this.cancel = 'Cancel', this.biometricReason = 'Confirm it’s you to continue.', this.confirm = 'Confirm', this.ok = 'OK', this.next = 'Next', this.previous = 'Previous', this.back = 'Back', this.save = 'Save', this.apply = 'Apply', this.clear = 'Clear', this.top = 'Top', this.tryAgain = 'Try Again', this.firstPage = 'First page', this.lastPage = 'Last page', this.pageIndicatorLabel = 'Indicator {index} of {count}', this.switchOn = 'Open', this.switchOff = 'Close', this.noData = 'No dat...`
+- `final String accentColor;`
+- `final String accentColorDescription;`
+- `final String accentColorLabel;`
+- `final String apply;`
+- `final String back;`
+- `final String base;`
+- `final String baseColor;`
+- `final String baseColorDescription;`
+- `final String baseColorLabel;`
 - `final String biometricReason;`
 - `final String cancel;`
 - `final String captureFromCamera;`
+- `final String clear;`
+- `final String closeThemePicker;`
+- `final String confirm;`
+- `final String country;`
+- `final String daysSymbol;`
 - `final String dismiss;`
+- `final String emptySubtitle;`
+- `final String emptyTitle;`
 - `final String error;`
+- `final String errorSubtitle;`
+- `final String errorTitle;`
+- `final String errorWithMessage;`
 - `final String filePickFailed;`
+- `final String firstPage;`
+- `final String foundationLabel;`
+- `final String from;`
+- `final String gallery;`
+- `final String hoursSymbol;`
+- `final String hoursUnit;`
 - `final String invalidFileFormat;`
+- `final String keyAlt;`
+- `final String keyControl;`
+- `final String keyMeta;`
+- `final String keyShift;`
+- `final String lastDays;`
+- `final String lastMonth;`
+- `final String lastMonths;`
+- `final String lastPage;`
+- `final String lastYear;`
 - `final String linkLaunchFailed;`
 - `final String loading;`
+- `final String millisecondsUnit;`
+- `final String minutesSymbol;`
+- `final String minutesUnit;`
+- `final String next;`
+- `final String noData;`
+- `final String noInternetSubtitle;`
+- `final String noInternetTitle;`
+- `final String noOptions;`
+- `final String ok;`
+- `final String pageIndicatorLabel;`
+- `final String pageNotFoundSubtitle;`
+- `final String pageNotFoundTitle;`
+- `final String pressBackAgainToExit;`
+- `final String previous;`
+- `final String pullToRefresh;`
+- `final String readLess;`
+- `final String readMore;`
+- `final String refreshComplete;`
+- `final String refreshing;`
+- `final String releaseToRefresh;`
+- `final String restrictedSubtitle;`
+- `final String restrictedTitle;`
 - `final String retry;`
+- `final String sameAsBase;`
+- `final String sameAsBaseAccentLabel;`
+- `final String save;`
+- `final String secondsSymbol;`
+- `final String secondsUnit;`
+- `final String selectColor;`
+- `final String selectDate;`
+- `final String selectDateRange;`
+- `final String selectDuration;`
+- `final String selectMonth;`
+- `final String selectTime;`
+- `final String selectTimeRange;`
+- `final String selectYear;`
+- `final String switchOff;`
+- `final String switchOn;`
+- `final String themeMode;`
+- `final String themeModeDark;`
+- `final String themeModeDarkDescription;`
+- `final String themeModeLabel;`
+- `final String themeModeLight;`
+- `final String themeModeLightDescription;`
+- `final String themeModeSystem;`
+- `final String themeModeSystemDescription;`
+- `final String themePickerDescription;`
+- `final String themePickerTitle;`
+- `final String thisMonth;`
+- `final String thisYear;`
+- `final String to;`
+- `final String top;`
+- `final String tryAgain;`
+- `final String uploadError;`
 - `final String uploadFromGallery;`
 - `final String uploadImage;`
 - `final String uploadImagePrompt;`
+- `final String uploadRetry;`
 - `static MyTranslations of (BuildContext context)`
 
 ### `MyTranslationsResolver`
@@ -25378,7 +25507,7 @@ Files under `packages/*/lib/src/` are implementation details. Navigate them when
 | `packages/nexa_network/lib/src/core/network_method.dart` | internal implementation | core / general | 2 | no |
 | `packages/nexa_network/lib/src/core/network_request.dart` | internal implementation | core / general | 2 | no |
 | `packages/nexa_network/lib/src/core/network_response.dart` | internal implementation | core / general | 1 | no |
-| `packages/nexa_network/lib/src/core/response_decoder.dart` | internal implementation | core / general | 1 | no |
+| `packages/nexa_network/lib/src/core/network_response_decoder.dart` | internal implementation | core / general | 1 | no |
 | `packages/nexa_network/lib/src/core/retry_policy.dart` | internal implementation | core / general | 1 | no |
 | `packages/nexa_network/lib/src/core/token_provider.dart` | internal implementation | core / general | 1 | no |
 | `packages/nexa_network/lib/src/dio/dio_cancel_token.dart` | internal implementation | core / general | 1 | no |
@@ -25394,9 +25523,11 @@ Files under `packages/*/lib/src/` are implementation details. Navigate them when
 | `packages/nexa_services/lib/nexa_services.dart` | public facade | core / general | 0 | yes |
 | `packages/nexa_services/lib/src/services/biometric.dart` | internal implementation | files-services / biometric | 8 | no |
 | `packages/nexa_services/lib/src/services/file_service.dart` | internal implementation | files-services / file_service | 1 | no |
-| `packages/nexa_services/lib/src/services/image_converter.dart` | internal implementation | files-services / image_converter | 1 | no |
+| `packages/nexa_services/lib/src/services/image_converter.dart` | conditional platform implementation | files-services / image_converter | 1 | no |
 | `packages/nexa_services/lib/src/services/platform_services.dart` | internal implementation | files-services / platform_services | 1 | no |
 | `packages/nexa_services/lib/src/services/x_file_adapter.dart` | internal implementation | files-services / x_file_adapter | 2 | no |
+| `packages/nexa_services/lib/src/utilities/_io_file.dart` | conditional platform implementation | utilities / utilities | 0 | no |
+| `packages/nexa_services/lib/src/utilities/_io_file_stub.dart` | internal implementation | utilities / utilities | 0 | no |
 | `packages/nexa_services/lib/src/utilities/url_launcher/_url_launcher_file_io.dart` | internal implementation | utilities / utilities | 0 | no |
 | `packages/nexa_services/lib/src/utilities/url_launcher/_url_launcher_file_stub.dart` | internal implementation | utilities / utilities | 0 | no |
 | `packages/nexa_services/lib/src/utilities/url_launcher/url_launcher.dart` | conditional platform implementation | utilities / utilities | 4 | no |
@@ -25492,6 +25623,8 @@ Files under `packages/*/lib/src/` are implementation details. Navigate them when
 | `packages/nexa_ui/lib/src/themes/index.dart` | internal export index | theme / index | 0 | no |
 | `packages/nexa_ui/lib/src/themes/my_theme_picker.dart` | internal implementation | theme / my_theme_picker | 3 | no |
 | `packages/nexa_ui/lib/src/themes/my_ui_layer.dart` | internal implementation | theme / my_ui_layer | 3 | no |
+| `packages/nexa_ui/lib/src/utilities/_io_file.dart` | conditional platform implementation | utilities / utilities | 0 | no |
+| `packages/nexa_ui/lib/src/utilities/_io_file_stub.dart` | internal implementation | utilities / utilities | 0 | no |
 | `packages/nexa_ui/lib/src/utilities/clipboard.dart` | internal implementation | utilities / utilities | 1 | no |
 | `packages/nexa_ui/lib/src/utilities/common.dart` | internal implementation | utilities / utilities | 1 | no |
 | `packages/nexa_ui/lib/src/utilities/index.dart` | internal export index | utilities / utilities | 0 | no |
@@ -25615,7 +25748,7 @@ Files under `packages/*/lib/src/` are implementation details. Navigate them when
 | `packages/nexa_ui/lib/src/widgets/components/hover_card/my_tooltip.dart` | internal implementation | components / hover_card | 1 | no |
 | `packages/nexa_ui/lib/src/widgets/components/image/index.dart` | internal export index | components / image | 0 | no |
 | `packages/nexa_ui/lib/src/widgets/components/image/my_image.dart` | internal implementation | components / image | 2 | no |
-| `packages/nexa_ui/lib/src/widgets/components/image/my_image_provider.dart` | internal implementation | components / image | 3 | no |
+| `packages/nexa_ui/lib/src/widgets/components/image/my_image_provider.dart` | conditional platform implementation | components / image | 3 | no |
 | `packages/nexa_ui/lib/src/widgets/components/image_viewer/index.dart` | internal export index | components / image_viewer | 0 | no |
 | `packages/nexa_ui/lib/src/widgets/components/image_viewer/my_gallery_view_wrapper.dart` | internal implementation | components / image_viewer | 1 | no |
 | `packages/nexa_ui/lib/src/widgets/components/image_viewer/my_image_grid.dart` | internal implementation | components / image_viewer | 1 | no |
@@ -25790,7 +25923,7 @@ Files under `packages/*/lib/src/` are implementation details. Navigate them when
 | `packages/nexa_ui/lib/src/widgets/components/tree/index.dart` | internal export index | components / tree | 0 | no |
 | `packages/nexa_ui/lib/src/widgets/components/tree/my_tree.dart` | internal implementation | components / tree | 21 | no |
 | `packages/nexa_ui/lib/src/widgets/components/upload/index.dart` | internal export index | components / upload | 0 | no |
-| `packages/nexa_ui/lib/src/widgets/components/upload/my_upload.dart` | internal implementation | components / upload | 11 | no |
+| `packages/nexa_ui/lib/src/widgets/components/upload/my_upload.dart` | conditional platform implementation | components / upload | 11 | no |
 | `packages/nexa_ui/lib/src/widgets/custom/dismiss_keyboard.dart` | internal implementation | widgets / custom | 2 | no |
 | `packages/nexa_ui/lib/src/widgets/custom/double_press_back_widget.dart` | internal implementation | widgets / custom | 1 | no |
 | `packages/nexa_ui/lib/src/widgets/custom/index.dart` | internal export index | widgets / custom | 0 | no |

@@ -79,7 +79,7 @@ void main() {
 
       expect(JwtDecoder.isExpired(token), isFalse);
       expect(
-        JwtDecoder.getExpirationDate(token).millisecondsSinceEpoch,
+        JwtDecoder.getExpirationDate(token)!.millisecondsSinceEpoch,
         _epochSeconds(exp) * 1000,
       );
       expect(
@@ -95,7 +95,7 @@ void main() {
     test('a token that expired in the past is expired', () {
       final String token = _token({'exp': _epochSeconds(DateTime.now()) - 60});
       expect(JwtDecoder.isExpired(token), isTrue);
-      expect(JwtDecoder.getRemainingTime(token).isNegative, isTrue);
+      expect(JwtDecoder.getRemainingTime(token)!.isNegative, isTrue);
     });
 
     test('accepts exp as a numeric string', () {
@@ -108,7 +108,7 @@ void main() {
       final String token = _token({'exp': exp});
       expect(JwtDecoder.isExpired(token), isFalse);
       expect(
-        JwtDecoder.getExpirationDate(token).millisecondsSinceEpoch,
+        JwtDecoder.getExpirationDate(token)!.millisecondsSinceEpoch,
         exp.toInt() * 1000,
       );
     });
@@ -116,7 +116,7 @@ void main() {
     test('getTokenTime is the time since iat', () {
       final String token = _token({'iat': _epochSeconds(DateTime.now()) - 120});
       expect(
-        JwtDecoder.getTokenTime(token).inSeconds,
+        JwtDecoder.getTokenTime(token)!.inSeconds,
         inInclusiveRange(119, 122),
       );
     });

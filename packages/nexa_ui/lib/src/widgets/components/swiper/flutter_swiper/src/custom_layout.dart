@@ -311,15 +311,13 @@ class ScaleTransformBuilder extends TransformBuilder<double> {
     this.alignment = Alignment.center,
   });
 
-  /// The alignment of the scale.
-  ///
-  /// Currently not applied by [build].
+  /// The point the items are scaled around; defaults to [Alignment.center].
   final Alignment alignment;
 
   @override
   Widget build(int i, double animationValue, Widget widget) {
     final double s = _getValue(values, animationValue, i);
-    return Transform.scale(scale: s, child: widget);
+    return Transform.scale(scale: s, alignment: alignment, child: widget);
   }
 }
 
@@ -390,9 +388,8 @@ class CustomLayoutOption {
     return this;
   }
 
-  /// Adds a scale transform with the given [values] and returns this.
-  ///
-  /// The [alignment] is stored but not currently applied.
+  /// Adds a scale transform with the given [values] around [alignment] and
+  /// returns this.
   CustomLayoutOption addScale(List<double> values, Alignment alignment) {
     builders.add(ScaleTransformBuilder(values: values, alignment: alignment));
     return this;

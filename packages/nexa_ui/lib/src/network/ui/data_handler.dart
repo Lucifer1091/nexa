@@ -1,6 +1,7 @@
 // ignore_for_file: use_setters_to_change_properties
 
 import 'package:material_ui/material_ui.dart';
+import 'package:nexa_theme/nexa_theme.dart';
 
 /// Enum to represent different data states in the application
 ///
@@ -229,12 +230,12 @@ class DataHandler<T> extends ChangeNotifier {
 
   /// Sets the state to empty with an optional message
   ///
-  /// [message] - Optional message to display in empty state.
-  /// Defaults to 'No data available'
+  /// [message] - Optional message to display in empty state. When omitted,
+  /// the default empty widget shows [MyTranslations.noData].
   ///
   /// This method clears any existing data and is optimized to only notify
   /// listeners if the state or message actually changes.
-  void onEmpty([String message = 'No data available']) {
+  void onEmpty([String message = '']) {
     if (_state != DataState.empty || _errorMessage != message) {
       _state = DataState.empty;
       _data = null;
@@ -271,6 +272,7 @@ class DataHandler<T> extends ChangeNotifier {
     return AnimatedBuilder(
       animation: this,
       builder: (BuildContext context, Widget? _) => _buildStateWidget(
+        context,
         onSuccess: onSuccess,
         onLoading: onLoading,
         onError: onError,
@@ -284,7 +286,8 @@ class DataHandler<T> extends ChangeNotifier {
   ///
   /// This method handles the logic for determining which widget to show
   /// based on the current state and available widget builders.
-  Widget _buildStateWidget({
+  Widget _buildStateWidget(
+    BuildContext context, {
     required Widget Function(T data) onSuccess,
     Widget Function()? onLoading,
     Widget Function(String error)? onError,
@@ -299,10 +302,10 @@ class DataHandler<T> extends ChangeNotifier {
         return _data != null ? onSuccess(_data as T) : const SizedBox.shrink();
 
       case DataState.error:
-        return _getErrorWidget(onError, useGlobalWidgets);
+        return _getErrorWidget(context, onError, useGlobalWidgets);
 
       case DataState.empty:
-        return _getEmptyWidget(onEmpty, useGlobalWidgets);
+        return _getEmptyWidget(context, onEmpty, useGlobalWidgets);
     }
   }
 
@@ -326,6 +329,7 @@ class DataHandler<T> extends ChangeNotifier {
   ///
   /// Priority order: local widget -> global widget -> default Text widget
   Widget _getErrorWidget(
+    BuildContext context,
     Widget Function(String error)? onError,
     bool useGlobalWidgets,
   ) {
@@ -335,27 +339,34 @@ class DataHandler<T> extends ChangeNotifier {
     if (useGlobalWidgets && _config.globalErrorWidget != null) {
       return _config.globalErrorWidget!(_errorMessage);
     }
-    return Center(child: Text('Error: $_errorMessage'));
+    final t = MyTranslations.of(context);
+    return Center(
+      child: Text(
+        _errorMessage.isEmpty
+            ? t.error
+            : t.errorWithMessage.replaceAll('{message}', _errorMessage),
+      ),
+    );
   }
 
   /// Helper method to resolve empty widget (local or global fallback)
   ///
   /// Priority order: local widget -> global widget -> default Text widget
   Widget _getEmptyWidget(
+    BuildContext context,
     Widget Function(String message)? onEmpty,
     bool useGlobalWidgets,
   ) {
+    final message = _errorMessage.isEmpty
+        ? MyTranslations.of(context).noData
+        : _errorMessage;
     if (onEmpty != null) {
-      return onEmpty(_errorMessage);
+      return onEmpty(message);
     }
     if (useGlobalWidgets && _config.globalEmptyWidget != null) {
-      return _config.globalEmptyWidget!(
-        _errorMessage.isEmpty ? 'No data available' : _errorMessage,
-      );
+      return _config.globalEmptyWidget!(message);
     }
-    return Center(
-      child: Text(_errorMessage.isEmpty ? 'No data available' : _errorMessage),
-    );
+    return Center(child: Text(message));
   }
 
   /// Builds a SliverList widget based on the current data state
@@ -415,12 +426,12 @@ class DataHandler<T> extends ChangeNotifier {
 
           case DataState.error:
             return SliverToBoxAdapter(
-              child: _getErrorWidget(onError, useGlobalWidgets),
+              child: _getErrorWidget(context, onError, useGlobalWidgets),
             );
 
           case DataState.empty:
             return SliverToBoxAdapter(
-              child: _getEmptyWidget(onEmpty, useGlobalWidgets),
+              child: _getEmptyWidget(context, onEmpty, useGlobalWidgets),
             );
         }
       },

@@ -11,7 +11,7 @@ class MySliderPage extends StatefulWidget {
 }
 
 class DisplayRangeData {
-  final Position currentPosition;
+  final MySliderThumb currentPosition;
   final double currentTapValue;
   final Offset? tapOffset;
 
@@ -274,7 +274,7 @@ class _MySliderPageState extends State<MySliderPage> {
   Widget _buildOnTapDoubleHandle(BuildContext context) {
     final displayRangeDataNotifier = ValueNotifier<DisplayRangeData>(
       DisplayRangeData(
-        currentPosition: Position.start,
+        currentPosition: MySliderThumb.start,
         currentTapValue: 40.0,
         tapOffset: null,
       ),
@@ -374,7 +374,7 @@ class _MySliderPageState extends State<MySliderPage> {
   Widget _buildOnThumbTextTapDoubleHandle(BuildContext context) {
     final displayRangeDataNotifier = ValueNotifier<DisplayRangeData>(
       DisplayRangeData(
-        currentPosition: Position.start,
+        currentPosition: MySliderThumb.start,
         currentTapValue: 40.0,
         tapOffset: null,
       ),

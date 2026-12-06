@@ -65,9 +65,8 @@ class MyImageGrid extends StatelessWidget {
   /// The corner radius of the thumbnails, defaults to the medium theme radius.
   final BorderRadius? radius;
 
-  /// Whether the grid scrolls in reverse.
-  ///
-  /// Currently not applied by this widget.
+  /// Whether the grid runs in reverse: the cells, and the "+N" cell, are laid
+  /// out from the end of the scroll axis, as with [ScrollView.reverse].
   final bool reverse;
 
   /// Called with all [images] and the index of the tapped cell.
@@ -89,6 +88,7 @@ class MyImageGrid extends StatelessWidget {
         : GridView.builder(
             primary: false,
             shrinkWrap: true,
+            reverse: reverse,
             itemCount: count,
             padding: padding,
             gridDelegate:

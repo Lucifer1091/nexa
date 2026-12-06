@@ -1437,7 +1437,7 @@ class MySelectState<T> extends State<MySelect<T>> {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 24),
       child: Text(
-        'No options found',
+        MyTranslations.of(context).noOptions,
         textAlign: TextAlign.center,
         style: context.bodyMedium.copyWith(
           color: context.colorScheme.popoverForeground,

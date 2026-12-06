@@ -4,6 +4,7 @@ import 'package:nexa_theme/nexa_theme.dart';
 
 import '../../common/portal.dart';
 import '../button/my_button.dart';
+import '../button/my_button_style.dart';
 import '../popover/popover.dart';
 import '../text/my_text.dart';
 
@@ -175,14 +176,16 @@ class MyBreadcrumbLink extends StatefulWidget {
   /// Whether the link responds to taps.
   final bool enabled;
 
-  /// The color of the link in its normal state.
+  /// The color of the text (and of icons in [child]) in its normal state.
   ///
-  /// Currently not applied by [MyBreadcrumbLink].
+  /// Defaults to the color of the button [type]. It takes precedence over a
+  /// color set in [textStyle].
   final Color? normalColor;
 
-  /// The color of the link while hovered.
+  /// The color of the text (and of icons in [child]) while the pointer
+  /// hovers the link.
   ///
-  /// Currently not applied by [MyBreadcrumbLink].
+  /// Defaults to [normalColor], or to the hover color of the button [type].
   final Color? hoverColor;
 
   /// The text style of [text].
@@ -196,18 +199,65 @@ class MyBreadcrumbLink extends StatefulWidget {
 }
 
 class _MyBreadcrumbLinkState extends State<MyBreadcrumbLink> {
+  bool _hovered = false;
+
+  MyButtonStyle _baseStyle(Set<WidgetState> states) {
+    return switch (widget.type) {
+      MyButtonType.primary => MyButtonStyle.primary(context, states),
+      MyButtonType.secondary => MyButtonStyle.secondary(context, states),
+      MyButtonType.destructive => MyButtonStyle.destructive(context, states),
+      MyButtonType.outline => MyButtonStyle.outline(context, states),
+      MyButtonType.ghost => MyButtonStyle.ghost(context, states),
+      MyButtonType.text => MyButtonStyle.text(context, states),
+      MyButtonType.link => MyButtonStyle.link(context, states),
+    };
+  }
+
   @override
   Widget build(BuildContext context) {
-    return MyButton(
+    final Color? color;
+    if (!widget.enabled) {
+      color = null;
+    } else if (_hovered) {
+      color = widget.hoverColor ?? widget.normalColor;
+    } else {
+      color = widget.normalColor;
+    }
+
+    Widget? child = widget.child;
+    if (child != null && color != null) {
+      child = IconTheme.merge(
+        data: IconThemeData(color: color),
+        child: DefaultTextStyle.merge(
+          style: TextStyle(color: color),
+          child: child,
+        ),
+      );
+    }
+
+    final button = MyButton(
       height: 16,
       enabled: widget.enabled,
       type: widget.type,
       padding: EdgeInsets.zero,
       size: MyButtonSize.extraSmall,
-      textStyle: widget.textStyle,
+      style: color == null
+          ? null
+          : (states) => _baseStyle(states)..textColor = color,
+      textStyle: color == null
+          ? widget.textStyle
+          : widget.textStyle?.copyWith(color: color, decorationColor: color),
       onTap: widget.onTap,
       text: widget.text,
-      child: widget.child,
+      child: child,
+    );
+
+    if (widget.normalColor == null && widget.hoverColor == null) return button;
+
+    return MouseRegion(
+      onEnter: (_) => setState(() => _hovered = true),
+      onExit: (_) => setState(() => _hovered = false),
+      child: button,
     );
   }
 }

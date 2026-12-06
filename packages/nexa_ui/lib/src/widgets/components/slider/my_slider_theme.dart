@@ -30,8 +30,8 @@ class MySliderThemeData {
   ///
   /// The text styles default to the theme's `bodyMedium` at size 14, in the
   /// foreground color (enabled) or the muted foreground color (disabled). The
-  /// value range defaults to 0 to 1. When the optional `SliderThemeData`
-  /// argument is given it is used as is instead of the generated style.
+  /// value range defaults to 0 to 1. When `sliderThemeData` is given it is
+  /// used as is instead of the generated style (see [sliderThemeData]).
   MySliderThemeData({
     required this.context,
     this.showScaleValue = false,
@@ -46,8 +46,9 @@ class MySliderThemeData {
     this.scaleFormatter,
     this.activeTrackColor,
     this.inactiveTrackColor,
-    this._sliderThemeData,
-  }) : scaleTextStyle =
+    SliderThemeData? sliderThemeData,
+  }) : _baseSliderThemeData = sliderThemeData,
+       scaleTextStyle =
            scaleTextStyle ??
            context.bodyMedium.copyWith(
              fontSize: 14,
@@ -90,8 +91,9 @@ class MySliderThemeData {
     this.scaleFormatter,
     this.activeTrackColor,
     this.inactiveTrackColor,
-    this._sliderThemeData,
-  }) : scaleTextStyle =
+    SliderThemeData? sliderThemeData,
+  }) : _baseSliderThemeData = sliderThemeData,
+       scaleTextStyle =
            scaleTextStyle ??
            context.bodyMedium.copyWith(
              fontSize: 14,
@@ -158,6 +160,14 @@ class MySliderThemeData {
   ///
   /// Used to detect taps on the thumb value text.
   final SliderMeasureData sliderMeasureData = SliderMeasureData();
+
+  /// The slider theme passed to the constructor, if any.
+  final SliderThemeData? _baseSliderThemeData;
+
+  /// The updates applied by [updateSliderThemeData], in order.
+  final List<OnSliderThemeDataUpdate> _updates = [];
+
+  /// The resolved [sliderThemeData], created on first access.
   SliderThemeData? _sliderThemeData;
 
   /// The build context used to resolve the theme colors and text styles.
@@ -173,15 +183,25 @@ class MySliderThemeData {
   final Color? inactiveTrackColor;
 
   /// The Flutter slider theme used by the slider, created on first access.
+  ///
+  /// It is the `sliderThemeData` passed to the constructor or, when none was
+  /// passed, the generated [capsule] or [normal] style, with every
+  /// [updateSliderThemeData] update applied.
   SliderThemeData get sliderThemeData {
-    _sliderThemeData ??= _capsule ? capsule() : normal();
-    return _sliderThemeData!;
+    return _sliderThemeData ??= _updates.fold<SliderThemeData>(
+      _baseSliderThemeData ?? (_capsule ? capsule() : normal()),
+      (data, update) => update(data),
+    );
   }
 
   /// Replaces [sliderThemeData] with the result of
   /// [onSliderThemeDataUpdate], which receives the current value.
+  ///
+  /// The update is also applied to copies made by [copyWith].
   void updateSliderThemeData(OnSliderThemeDataUpdate onSliderThemeDataUpdate) {
-    _sliderThemeData = onSliderThemeDataUpdate(sliderThemeData);
+    final current = sliderThemeData;
+    _updates.add(onSliderThemeDataUpdate);
+    _sliderThemeData = onSliderThemeDataUpdate(current);
   }
 
   /// Returns the round track style.
@@ -256,10 +276,14 @@ class MySliderThemeData {
 
   /// Returns a copy with the given fields replaced.
   ///
-  /// The copy is always created with the default constructor, so the capsule
-  /// style is not preserved, and [themeData] is ignored.
+  /// The copy keeps the track style (round or [MySliderThemeData.capsule]).
+  /// When [sliderThemeData] is given the copy uses it as is; otherwise the
+  /// copy keeps the `sliderThemeData` passed to the constructor, or generates
+  /// its own style, and repeats every [updateSliderThemeData] update. The
+  /// generated shapes record their measurements in the copy's
+  /// [sliderMeasureData].
   MySliderThemeData copyWith({
-    SliderThemeData? themeData,
+    SliderThemeData? sliderThemeData,
     bool? showScaleValue,
     bool? showThumbValue,
     TextStyle? disabledScaleTextStyle,
@@ -273,8 +297,10 @@ class MySliderThemeData {
     Color? activeTrackColor,
     Color? inactiveTrackColor,
   }) {
-    return MySliderThemeData(
+    final create = _capsule ? MySliderThemeData.capsule : MySliderThemeData.new;
+    final copy = create(
       context: context,
+      sliderThemeData: sliderThemeData ?? _baseSliderThemeData,
       showScaleValue: showScaleValue ?? this.showScaleValue,
       showThumbValue: showThumbValue ?? this.showThumbValue,
       disabledScaleTextStyle:
@@ -290,6 +316,8 @@ class MySliderThemeData {
       activeTrackColor: activeTrackColor ?? this.activeTrackColor,
       inactiveTrackColor: inactiveTrackColor ?? this.inactiveTrackColor,
     );
+    if (sliderThemeData == null) copy._updates.addAll(_updates);
+    return copy;
   }
 }
 

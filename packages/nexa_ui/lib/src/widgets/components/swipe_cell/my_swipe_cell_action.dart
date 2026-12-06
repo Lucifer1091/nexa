@@ -53,16 +53,19 @@ class MySwipeCellAction extends StatelessWidget {
 
   /// The color of the icon.
   ///
-  /// Currently not applied: the icon is white unless [labelStyle] sets a color.
+  /// Defaults to the color of [labelStyle], or white.
   final Color? iconColor;
 
   /// The size of the icon; defaults to 18.
   final double? iconSize;
 
-  /// The space between the icon and the label; defaults to 2.
+  /// The space between the icon and the label along [direction]; defaults
+  /// to 2.
   final double? spacing;
 
-  /// The text shown on the action; drawn in white, ellipsized to one line.
+  /// The text shown on the action, ellipsized to one line.
+  ///
+  /// Drawn in the color of [labelStyle], or white.
   final String? label;
 
   /// The text style of the label; defaults to the theme's `labelMedium` style.
@@ -91,16 +94,20 @@ class MySwipeCellAction extends StatelessWidget {
         Icon(
           icon,
           size: iconSize ?? 18,
-          color: labelStyle?.color ?? Colors.white,
+          color: iconColor ?? labelStyle?.color ?? Colors.white,
         ),
 
-      if (icon != null && label != null) SizedBox(width: spacing ?? 2),
+      if (icon != null && label != null)
+        if (direction == Axis.vertical)
+          SizedBox(height: spacing ?? 2)
+        else
+          SizedBox(width: spacing ?? 2),
 
       if (label != null)
         Flexible(
           child: MyText(
             label,
-            textColor: Colors.white,
+            textColor: labelStyle?.color ?? Colors.white,
             style: labelStyle ?? style,
             overflow: TextOverflow.ellipsis,
             maxLines: 1,

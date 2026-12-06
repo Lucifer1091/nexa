@@ -147,7 +147,9 @@ class MyPageIndicator extends StatelessWidget {
     return Semantics(
       button: true,
       selected: isSelected,
-      label: 'Indicator ${index + 1} of $length',
+      label: MyTranslations.of(context).pageIndicatorLabel
+          .replaceAll('{index}', '${index + 1}')
+          .replaceAll('{count}', '$length'),
       child: MyGestureDetector(
         behavior: HitTestBehavior.opaque,
         onTap: () => tapHandler(index),

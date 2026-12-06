@@ -69,7 +69,7 @@ void main() {
           MyRadioGroup(
             selectId: '0',
             direction: Axis.horizontal,
-            directionalTdRadios: const [
+            radios: const [
               MyRadio(id: '0', title: 'H0', showDivider: false),
               MyRadio(
                 id: '1',
@@ -84,7 +84,7 @@ void main() {
             direction: Axis.vertical,
             showDivider: true,
             onRadioGroupChange: changes.add,
-            directionalTdRadios: const [
+            radios: const [
               MyRadio(id: 'v0', title: 'V0'),
               MyRadio(id: 'v1', title: 'V1'),
             ],
@@ -94,7 +94,7 @@ void main() {
             cardMode: true,
             direction: Axis.horizontal,
             rowCount: 2,
-            directionalTdRadios: const [
+            radios: const [
               MyRadio(id: 'c0', title: 'C0', cardMode: true),
               MyRadio(id: 'c1', title: 'C1', cardMode: true),
             ],

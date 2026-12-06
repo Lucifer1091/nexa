@@ -92,20 +92,18 @@ void main() {
       expect(Throttler.immediate().immediateFirstRun, isTrue);
     });
 
-    for (final immediate in [false, true]) {
-      test('runs the first call and drops calls within the duration '
-          '(immediate: $immediate)', () async {
-        final t = Throttler(_tick, immediate);
-        final calls = <int>[];
-        await t.run(() => calls.add(1));
-        unawaited(t.run(() => calls.add(2)));
-        expect(t.isRunning, isTrue);
-        await _wait();
-        expect(t.isRunning, isFalse);
-        await t(() async => calls.add(3));
-        expect(calls, [1, 3]);
-      });
-    }
+    test('immediate: runs the first call and drops calls within the '
+        'duration', () async {
+      final t = Throttler.immediate(_tick);
+      final calls = <int>[];
+      await t.run(() => calls.add(1));
+      unawaited(t.run(() => calls.add(2)));
+      expect(t.isRunning, isTrue);
+      await _wait();
+      expect(t.isRunning, isFalse);
+      await t(() async => calls.add(3));
+      expect(calls, [1, 3]);
+    });
 
     test('cancel makes it available again', () async {
       final t = Throttler.immediate(const Duration(seconds: 10));

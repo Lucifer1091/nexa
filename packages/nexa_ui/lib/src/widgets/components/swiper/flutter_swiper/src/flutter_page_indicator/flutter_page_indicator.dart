@@ -1,32 +1,39 @@
+import 'dart:math' as math;
+
 import 'package:material_ui/material_ui.dart';
 
 class _WarmPainter extends _BasePainter {
   _WarmPainter(super.widget, super.page, super.index, super._paint);
 
   @override
-  void draw(Canvas canvas, double space, double size, double radius) {
+  void draw(Canvas canvas, _Metrics m) {
     final double progress = page - index;
-    final double distance = size + space;
-    final double start = index * (size + space);
+    final double distance = m.size + m.space;
+    final double center = m.centerX(index);
+    final double top = m.centerY - m.activeRadius;
+    final double bottom = m.centerY + m.activeRadius;
 
+    final double left;
+    final double right;
     if (progress > 0.5) {
-      final double right = start + size + distance;
-      // progress => 0.5-1.0
-      // left : 0.0 => distance
-
-      final double left = index * distance + distance * (progress - 0.5) * 2;
-      canvas.drawRRect(
-        RRect.fromLTRBR(left, 0, right, size, Radius.circular(radius)),
-        _paint,
-      );
+      // progress 0.5 => 1.0: the tail follows the head to the next dot.
+      left = center - m.activeRadius + distance * (progress - 0.5) * 2;
+      right = center + m.activeRadius + distance;
     } else {
-      final double right = start + size + distance * progress * 2;
-
-      canvas.drawRRect(
-        RRect.fromLTRBR(start, 0, right, size, Radius.circular(radius)),
-        _paint,
-      );
+      // progress 0.0 => 0.5: the head stretches towards the next dot.
+      left = center - m.activeRadius;
+      right = center + m.activeRadius + distance * progress * 2;
     }
+    canvas.drawRRect(
+      RRect.fromLTRBR(
+        left,
+        top,
+        right,
+        bottom,
+        Radius.circular(m.activeRadius),
+      ),
+      _paint,
+    );
   }
 }
 
@@ -34,20 +41,18 @@ class _DropPainter extends _BasePainter {
   _DropPainter(super.widget, super.page, super.index, super._paint);
 
   @override
-  void draw(Canvas canvas, double space, double size, double radius) {
+  void draw(Canvas canvas, _Metrics m) {
     final double progress = page - index;
     final double dropHeight = widget.dropHeight;
     final double rate = (0.5 - progress).abs() * 2;
     final double scale = widget.scale;
 
-    // lerp(begin, end, progress)
-
     canvas.drawCircle(
       Offset(
-        radius + (page * (size + space)),
-        radius - dropHeight * (1 - rate),
+        m.radius + (page * (m.size + m.space)),
+        m.centerY - dropHeight * (1 - rate),
       ),
-      radius * (scale + rate * (1.0 - scale)),
+      m.activeRadius * (scale + rate * (1.0 - scale)),
       _paint,
     );
   }
@@ -57,21 +62,16 @@ class _NonePainter extends _BasePainter {
   _NonePainter(super.widget, super.page, super.index, super._paint);
 
   @override
-  void draw(Canvas canvas, double space, double size, double radius) {
+  void draw(Canvas canvas, _Metrics m) {
     final double progress = page - index;
-    final double secondOffset = index == widget.count - 1
-        ? radius
-        : radius + ((index + 1) * (size + space));
-
-    if (progress > 0.5) {
-      canvas.drawCircle(Offset(secondOffset, radius), radius, _paint);
-    } else {
-      canvas.drawCircle(
-        Offset(radius + (index * (size + space)), radius),
-        radius,
-        _paint,
-      );
-    }
+    final int active = progress > 0.5
+        ? (index == widget.count - 1 ? 0 : index + 1)
+        : index;
+    canvas.drawCircle(
+      Offset(m.centerX(active), m.centerY),
+      m.activeRadius,
+      _paint,
+    );
   }
 }
 
@@ -79,10 +79,10 @@ class _SlidePainter extends _BasePainter {
   _SlidePainter(super.widget, super.page, super.index, super._paint);
 
   @override
-  void draw(Canvas canvas, double space, double size, double radius) {
+  void draw(Canvas canvas, _Metrics m) {
     canvas.drawCircle(
-      Offset(radius + (page * (size + space)), radius),
-      radius,
+      Offset(m.radius + (page * (m.size + m.space)), m.centerY),
+      m.activeRadius,
       _paint,
     );
   }
@@ -100,45 +100,24 @@ class _ScalePainter extends _BasePainter {
   }
 
   @override
-  void paint(Canvas canvas, Size size) {
-    _paint.color = widget.color;
-    final double space = widget.space;
-    final double size = widget.size;
-    final double radius = size / 2;
-
-    for (int i = 0, c = widget.count; i < c; ++i) {
-      if (_shouldSkip(i)) continue;
-
-      canvas.drawCircle(
-        Offset(i * (size + space) + radius, radius),
-        radius * widget.scale,
-        _paint,
-      );
-    }
-
-    _paint.color = widget.activeColor;
-    draw(canvas, space, size, radius);
-  }
+  double _inactiveRadius(_Metrics m) => m.radius * widget.scale;
 
   @override
-  void draw(Canvas canvas, double space, double size, double radius) {
-    final double secondOffset = index == widget.count - 1
-        ? radius
-        : radius + ((index + 1) * (size + space));
-
+  void draw(Canvas canvas, _Metrics m) {
+    final int next = index == widget.count - 1 ? 0 : index + 1;
     final double progress = page - index;
+    final double small = m.radius * widget.scale;
+
     _paint.color = Color.lerp(widget.activeColor, widget.color, progress)!;
-    // last
     canvas.drawCircle(
-      Offset(radius + (index * (size + space)), radius),
-      lerp(radius, radius * widget.scale, progress),
+      Offset(m.centerX(index), m.centerY),
+      lerp(m.activeRadius, small, progress),
       _paint,
     );
-    // first
     _paint.color = Color.lerp(widget.color, widget.activeColor, progress)!;
     canvas.drawCircle(
-      Offset(secondOffset, radius),
-      lerp(radius * widget.scale, radius, progress),
+      Offset(m.centerX(next), m.centerY),
+      lerp(small, m.activeRadius, progress),
       _paint,
     );
   }
@@ -155,23 +134,51 @@ class _ColorPainter extends _BasePainter {
   }
 
   @override
-  void draw(Canvas canvas, double space, double size, double radius) {
+  void draw(Canvas canvas, _Metrics m) {
+    final int next = index == widget.count - 1 ? 0 : index + 1;
     final double progress = page - index;
-    final double secondOffset = index == widget.count - 1
-        ? radius
-        : radius + ((index + 1) * (size + space));
 
     _paint.color = Color.lerp(widget.activeColor, widget.color, progress)!;
-    // left
     canvas.drawCircle(
-      Offset(radius + (index * (size + space)), radius),
-      radius,
+      Offset(m.centerX(index), m.centerY),
+      lerp(m.activeRadius, m.radius, progress),
       _paint,
     );
-    // right
     _paint.color = Color.lerp(widget.color, widget.activeColor, progress)!;
-    canvas.drawCircle(Offset(secondOffset, radius), radius, _paint);
+    canvas.drawCircle(
+      Offset(m.centerX(next), m.centerY),
+      lerp(m.radius, m.activeRadius, progress),
+      _paint,
+    );
   }
+}
+
+/// The geometry shared by the painters of a [PageIndicator].
+class _Metrics {
+  _Metrics(PageIndicator widget)
+    : size = widget.size,
+      space = widget.space,
+      radius = widget.size / 2,
+      activeRadius = (widget.activeSize ?? widget.size) / 2,
+      centerY = math.max(widget.size, widget.activeSize ?? widget.size) / 2;
+
+  /// The diameter of an inactive dot.
+  final double size;
+
+  /// The space between two dots.
+  final double space;
+
+  /// The radius of an inactive dot.
+  final double radius;
+
+  /// The radius of the active dot.
+  final double activeRadius;
+
+  /// The vertical center of the dots.
+  final double centerY;
+
+  /// The horizontal center of dot [i].
+  double centerX(int i) => radius + i * (size + space);
 }
 
 abstract class _BasePainter extends CustomPainter {
@@ -185,38 +192,38 @@ abstract class _BasePainter extends CustomPainter {
     return begin + (end - begin) * progress;
   }
 
-  void draw(Canvas canvas, double space, double size, double radius);
+  void draw(Canvas canvas, _Metrics m);
 
   bool _shouldSkip(int index) => false;
 
-  //double secondOffset = index == widget.count-1 ? radius : radius + ((index + 1) * (size + space));
+  double _inactiveRadius(_Metrics m) => m.radius;
 
   @override
   void paint(Canvas canvas, Size size) {
+    final m = _Metrics(widget);
+    // A larger active dot may extend beyond the first and last dot.
+    canvas.translate(math.max(0, m.activeRadius - m.radius), 0);
+
     _paint.color = widget.color;
-    final double space = widget.space;
-    final double size = widget.size;
-    final double radius = size / 2;
     for (int i = 0, c = widget.count; i < c; ++i) {
       if (_shouldSkip(i)) continue;
 
       canvas.drawCircle(
-        Offset(i * (size + space) + radius, radius),
-        radius,
+        Offset(m.centerX(i), m.centerY),
+        _inactiveRadius(m),
         _paint,
       );
     }
 
-    double page = this.page;
-    if (page < index) page = 0.0;
-
     _paint.color = widget.activeColor;
-    draw(canvas, space, size, radius);
+    draw(canvas, m);
   }
 
   @override
   bool shouldRepaint(_BasePainter oldDelegate) {
-    return oldDelegate.page != page;
+    return oldDelegate.page != page ||
+        oldDelegate.index != index ||
+        oldDelegate.widget != widget;
   }
 }
 
@@ -275,9 +282,14 @@ class _PageIndicatorState extends State<PageIndicator> {
 
   @override
   Widget build(BuildContext context) {
+    final double activeSize = widget.activeSize ?? widget.size;
+    final double overflow = math.max(0, activeSize - widget.size);
     Widget child = SizedBox(
-      width: widget.count * widget.size + (widget.count - 1) * widget.space,
-      height: widget.size,
+      width:
+          widget.count * widget.size +
+          (widget.count - 1) * widget.space +
+          overflow,
+      height: math.max(widget.size, activeSize),
       child: CustomPaint(painter: _createPainer()),
     );
 
@@ -351,7 +363,7 @@ class PageIndicator extends StatefulWidget {
     this.size = 20.0,
     this.space = 5.0,
     this.count = 0,
-    this.activeSize = 20.0,
+    this.activeSize,
     this.controller,
     this.color = Colors.white30,
     this.layout = PageIndicatorLayout.SLIDE,
@@ -391,10 +403,11 @@ class PageIndicator extends StatefulWidget {
   /// The page controller whose page the indicator follows.
   final PageController? controller;
 
-  /// The size of the active dot.
+  /// The diameter of the active dot in logical pixels.
   ///
-  /// Currently not used by the painters.
-  final double activeSize;
+  /// Defaults to [size]. A larger active dot makes the indicator taller and
+  /// wider by the difference.
+  final double? activeSize;
 
   @override
   State<StatefulWidget> createState() {

@@ -73,10 +73,10 @@ class MyMultiPicker extends StatelessWidget {
   /// If null, a rounded highlight bar is used.
   final Widget? customSelectWidget;
 
-  /// The text of the confirm button. Defaults to 'Confirm'.
+  /// The text of the confirm button. Defaults to [MyTranslations.confirm].
   final String? rightText;
 
-  /// The text of the cancel button. Defaults to 'Cancel'.
+  /// The text of the cancel button. Defaults to [MyTranslations.cancel].
   final String? leftText;
 
   /// The text style of the [title], or null for the theme's medium title style.
@@ -246,7 +246,7 @@ class MyMultiPicker extends StatelessWidget {
         children: [
           MyButton(
             type: MyButtonType.ghost,
-            text: leftText ?? 'Cancel',
+            text: leftText ?? MyTranslations.of(context).cancel,
             onTap: () {
               if (onCancel != null) {
                 onCancel!([
@@ -270,7 +270,7 @@ class MyMultiPicker extends StatelessWidget {
           ),
           MyButton(
             type: MyButtonType.ghost,
-            text: rightText ?? 'Confirm',
+            text: rightText ?? MyTranslations.of(context).confirm,
             textStyle: context.titleSmall.copyWith(
               color: context.colorScheme.primary,
             ),
@@ -402,10 +402,10 @@ class MyMultiLinkedPicker extends StatefulWidget {
   /// If null, a rounded highlight bar is used.
   final Widget? customSelectWidget;
 
-  /// The text of the confirm button. Defaults to 'Confirm'.
+  /// The text of the confirm button. Defaults to [MyTranslations.confirm].
   final String? rightText;
 
-  /// The text of the cancel button. Defaults to 'Cancel'.
+  /// The text of the cancel button. Defaults to [MyTranslations.cancel].
   final String? leftText;
 
   /// The text style of the [title], or null for the theme's medium title style.
@@ -634,7 +634,7 @@ class _MyMultiLinkedPickerState extends State<MyMultiLinkedPicker> {
         children: [
           MyButton(
             type: MyButtonType.ghost,
-            text: widget.leftText ?? 'Cancel',
+            text: widget.leftText ?? MyTranslations.of(context).cancel,
             onTap: () {
               if (widget.onCancel != null) {
                 widget.onCancel!(model.selectedData);
@@ -655,7 +655,7 @@ class _MyMultiLinkedPickerState extends State<MyMultiLinkedPicker> {
           ),
           MyButton(
             type: MyButtonType.ghost,
-            text: widget.rightText ?? 'Confirm',
+            text: widget.rightText ?? MyTranslations.of(context).confirm,
             textStyle: context.titleSmall.copyWith(
               color: context.colorScheme.primary,
             ),

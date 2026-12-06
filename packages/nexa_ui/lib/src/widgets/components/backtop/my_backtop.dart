@@ -102,7 +102,7 @@ class MyBackTop extends StatelessWidget {
             Visibility(
               visible: showText,
               child: MyText(
-                'Top',
+                MyTranslations.of(context).top,
                 maxLines: 1,
                 overflow: TextOverflow.visible,
                 style: TextStyle(
@@ -150,7 +150,7 @@ class MyBackTop extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     MyText(
-                      'Back',
+                      MyTranslations.of(context).back,
                       style: TextStyle(
                         height: 1.2,
                         fontSize: 10,
@@ -159,7 +159,7 @@ class MyBackTop extends StatelessWidget {
                       ),
                     ),
                     MyText(
-                      'Top',
+                      MyTranslations.of(context).top,
                       style: TextStyle(
                         height: 1.2,
                         fontSize: 10,

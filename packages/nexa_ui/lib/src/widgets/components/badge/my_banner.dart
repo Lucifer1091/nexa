@@ -46,9 +46,9 @@ class MyBanner extends StatelessWidget {
   /// The color of the label; defaults to white.
   final Color? labelColor;
 
-  /// The requested width of the ribbon; must be at least 100.
-  ///
-  /// Currently the ribbon is always drawn 100 logical pixels wide.
+  /// The width (and height) of the square area the diagonal ribbon is drawn
+  /// in; must be at least 100. A larger value gives a longer, more inset
+  /// ribbon.
   final double bannerWidth;
 
   /// The corner of [child] that carries the ribbon.
@@ -111,8 +111,8 @@ class MyBanner extends StatelessWidget {
       children: [
         Container(
           color: bg,
-          height: 100,
-          width: 100,
+          height: bannerWidth,
+          width: bannerWidth,
           child: Transform.rotate(
             angle: position == MyBannerPosition.topRight ? 0.72 : -0.72,
             child: Align(

@@ -241,13 +241,13 @@ class _CalendarRangePickerDialog extends StatelessWidget {
     );
 
     final left = MyDialogButtonOptions(
-      title: 'Cancel',
+      title: MyTranslations.of(context).cancel,
       type: MyButtonType.outline,
       action: onCancel,
     );
 
     final right = MyDialogButtonOptions(
-      title: 'OK',
+      title: MyTranslations.of(context).ok,
       titleColor: context.colorScheme.primaryForeground,
       action: onConfirm,
     );
@@ -258,7 +258,7 @@ class _CalendarRangePickerDialog extends StatelessWidget {
           child: MyDialogInfoWidget(
             fullscreen: true,
             titleAlignment: Alignment.centerLeft,
-            title: 'Select Range',
+            title: MyTranslations.of(context).selectDateRange,
             contentWidget: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
@@ -333,52 +333,52 @@ class _QuickSelectorWidget extends StatelessWidget {
 
   // A getter, not a static final: the presets are relative to today and
   // must not freeze at the first time a picker was opened.
-  static List<MyQuickDateRange> get _ranges => [
-    const MyQuickDateRange(label: 'Clear', range: null),
+  static List<MyQuickDateRange> _ranges(MyTranslations t) => [
+    MyQuickDateRange(label: t.clear, range: null),
     MyQuickDateRange(
-      label: 'Last 3 days',
+      label: t.lastDays.replaceAll('{count}', '3'),
       range: DateTimeRange(
         start: MyDate.now().subtractDays(3).truncateTime(),
         end: MyDate.yesterday().truncateTime(),
       ),
     ),
     MyQuickDateRange(
-      label: 'Last 7 days',
+      label: t.lastDays.replaceAll('{count}', '7'),
       range: DateTimeRange(
         start: MyDate.now().subtractDays(7).truncateTime(),
         end: MyDate.yesterday().truncateTime(),
       ),
     ),
     MyQuickDateRange(
-      label: 'Last 15 days',
+      label: t.lastDays.replaceAll('{count}', '15'),
       range: DateTimeRange(
         start: MyDate.now().subtractDays(15).truncateTime(),
         end: MyDate.yesterday().truncateTime(),
       ),
     ),
     MyQuickDateRange(
-      label: 'Last 30 days',
+      label: t.lastDays.replaceAll('{count}', '30'),
       range: DateTimeRange(
         start: MyDate.now().subtractDays(30).truncateTime(),
         end: MyDate.yesterday().truncateTime(),
       ),
     ),
     MyQuickDateRange(
-      label: 'This Month',
+      label: t.thisMonth,
       range: DateTimeRange(
         start: MyDate.now().startOfMonth.truncateTime(),
         end: MyDate.now().truncateTime(),
       ),
     ),
     MyQuickDateRange(
-      label: 'Last Month',
+      label: t.lastMonth,
       range: DateTimeRange(
         start: MyDate.now().previousMonth.startOfMonth.truncateTime(),
         end: MyDate.now().startOfMonth.subtractDays(1).truncateTime(),
       ),
     ),
     MyQuickDateRange(
-      label: 'Last 3 Months',
+      label: t.lastMonths.replaceAll('{count}', '3'),
       range: DateTimeRange(
         start: MyDate.now().subtractMonths(3).startOfMonth.truncateTime(),
         end: MyDate.now().startOfMonth
@@ -387,21 +387,21 @@ class _QuickSelectorWidget extends StatelessWidget {
       ),
     ),
     MyQuickDateRange(
-      label: 'Last 6 Months',
+      label: t.lastMonths.replaceAll('{count}', '6'),
       range: DateTimeRange(
         start: MyDate.now().subtractMonths(6).startOfMonth.truncateTime(),
         end: MyDate.now().startOfMonth.subtractDays(1).truncateTime(),
       ),
     ),
     MyQuickDateRange(
-      label: 'This Year',
+      label: t.thisYear,
       range: DateTimeRange(
         start: MyDate.now().startOfYear.truncateTime(),
         end: MyDate.now().truncateTime(),
       ),
     ),
     MyQuickDateRange(
-      label: 'Last Year',
+      label: t.lastYear,
       range: DateTimeRange(
         start: MyDate.now().previousYear.startOfYear.truncateTime(),
         end: MyDate.now().previousYear.endOfYear.truncateTime(),
@@ -409,7 +409,7 @@ class _QuickSelectorWidget extends StatelessWidget {
     ),
   ];
 
-  List<MyQuickDateRange> get _filteredRanges {
+  List<MyQuickDateRange> _filteredRanges(BuildContext context) {
     final DateTime min = DateUtils.dateOnly(firstDate);
     final DateTime max = DateUtils.dateOnly(lastDate);
 
@@ -420,7 +420,7 @@ class _QuickSelectorWidget extends StatelessWidget {
       return !start.isBefore(min) && !end.isAfter(max);
     }
 
-    return _ranges
+    return _ranges(MyTranslations.of(context))
         .where((q) {
           if (q.range == null) return true; // "Clear" is always allowed
           return inBounds(q.range!);
@@ -455,7 +455,7 @@ class _QuickSelectorWidget extends StatelessWidget {
             padding: const EdgeInsets.only(right: 16),
             child: MyQuickSelectorWidget(
               selected: selected,
-              ranges: _filteredRanges,
+              ranges: _filteredRanges(context),
               onChanged: onChanged,
             ),
           ),
@@ -471,7 +471,7 @@ class _QuickSelectorWidget extends StatelessWidget {
     );
   }
 
-  Column buildMobile() {
+  Column buildMobile(BuildContext context) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
@@ -481,7 +481,7 @@ class _QuickSelectorWidget extends StatelessWidget {
             padding: const EdgeInsets.all(12).except(bottom: 4),
             child: MyQuickSelectorWidget(
               selected: selected,
-              ranges: _filteredRanges,
+              ranges: _filteredRanges(context),
               onChanged: onChanged,
               showChips: true,
             ),

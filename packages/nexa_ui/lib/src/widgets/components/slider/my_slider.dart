@@ -7,7 +7,7 @@ import '../text/my_text.dart';
 import './my_slider_theme.dart';
 
 /// Identifies one of the two thumbs of a [MyRangeSlider].
-enum Position {
+enum MySliderThumb {
   /// The thumb at the lower end of the range.
   start,
 
@@ -291,17 +291,18 @@ class MyRangeSlider extends StatefulWidget {
 
   /// Called when the slider is touched while enabled.
   ///
-  /// Receives the nearer thumb ([Position.start] or [Position.end]), the
+  /// Receives the nearer thumb ([MySliderThumb.start] or [MySliderThumb.end]), the
   /// touch position relative to the slider, and that thumb's value (or, when
   /// the touch is not on a thumb, the value at the touch position).
-  final void Function(Position position, Offset offset, double value)? onTap;
+  final void Function(MySliderThumb position, Offset offset, double value)?
+  onTap;
 
   /// Called when the value text above a thumb is touched.
   ///
   /// Only used when [MySliderThemeData.showThumbValue] of [sliderThemeData] is
   /// true. Receives the thumb, the touch position relative to the slider and
   /// the value of that thumb.
-  final void Function(Position position, Offset offset, double value)?
+  final void Function(MySliderThumb position, Offset offset, double value)?
   onThumbTextTap;
 
   @override
@@ -375,14 +376,14 @@ class _MyRangeSliderState extends State<MyRangeSlider> {
 
         if (startTextRect?.contains(localOffset) ?? false) {
           widget.onThumbTextTap?.call(
-            Position.start,
+            MySliderThumb.start,
             localOffset,
             rangeValues.start,
           );
         }
         if (endTextRect?.contains(localOffset) ?? false) {
           widget.onThumbTextTap?.call(
-            Position.end,
+            MySliderThumb.end,
             localOffset,
             rangeValues.end,
           );
@@ -453,14 +454,14 @@ class _MyRangeSliderState extends State<MyRangeSlider> {
                       (tapOffset.dx - endCenterX).abs() <= thumbRadius &&
                       (tapOffset.dy - verticalCenter).abs() <= thumbRadius;
 
-                  Position position;
+                  MySliderThumb position;
                   double tappedValue;
 
                   if (isStartTap) {
-                    position = Position.start;
+                    position = MySliderThumb.start;
                     tappedValue = rangeValues.start;
                   } else if (isEndTap) {
-                    position = Position.end;
+                    position = MySliderThumb.end;
                     tappedValue = rangeValues.end;
                   } else {
                     tappedValue =
@@ -469,8 +470,8 @@ class _MyRangeSliderState extends State<MyRangeSlider> {
                         .abs();
                     final endDistance = (tappedValue - rangeValues.end).abs();
                     position = startDistance < endDistance
-                        ? Position.start
-                        : Position.end;
+                        ? MySliderThumb.start
+                        : MySliderThumb.end;
                   }
                   widget.onTap?.call(position, tapOffset, tappedValue);
                 },

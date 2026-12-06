@@ -131,15 +131,21 @@ void main() {
     await disposeApp(tester);
   });
 
-  testWidgets(
-    'an icon-only tab can be built from iconData',
-    (tester) async {
-      await pumpApp(tester, _tabs(tabs: [MyTab(iconData: Icons.star)]));
-      expect(find.byIcon(Icons.star), findsOneWidget);
-      await disposeApp(tester);
-    },
-    skip: true, // Bug: MyTab(iconData: x) trips Tab's "text, child or icon" assert.
-  );
+  testWidgets('an icon-only tab can be built from iconData', (tester) async {
+    await pumpApp(tester, _tabs(tabs: [MyTab(iconData: Icons.star)]));
+    expect(find.byIcon(Icons.star), findsOneWidget);
+    // iconData counts as an icon for the preferred height too.
+    expect(
+      const MyTab(iconData: Icons.star).preferredSize,
+      const Tab(icon: Icon(Icons.star)).preferredSize,
+    );
+    expect(
+      const MyTab(text: 'A', iconData: Icons.star).preferredSize,
+      const Tab(text: 'A', icon: Icon(Icons.star)).preferredSize,
+    );
+    expect(const MyTab(iconData: Icons.star).icon, isA<Icon>());
+    await disposeApp(tester);
+  });
 
   final indicators = <String, MyTabIndicator Function(BuildContext)>{
     'line normal gradient': (c) => MyTabIndicator(

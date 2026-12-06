@@ -24,7 +24,8 @@ class MyBottomSheet {
   /// [title], and a divider below them ([showDivider]). Its background is
   /// [color], its size is limited to [maxHeight] and [maxWidth] (both 500 when
   /// null) and [isScrollControlled] and [isDismissible] behave as in
-  /// [showModalBottomSheet]. [duration] is currently not used.
+  /// [showModalBottomSheet]. [duration] sets how long the sheet takes to
+  /// slide in and out; when null the Material bottom sheet default is used.
   static Future<T?> show<T>(
     BuildContext context, {
     required Widget bottomSheet,
@@ -44,6 +45,9 @@ class MyBottomSheet {
       context: context,
       isScrollControlled: isScrollControlled,
       backgroundColor: color,
+      sheetAnimationStyle: duration == null
+          ? null
+          : AnimationStyle(duration: duration, reverseDuration: duration),
       constraints: BoxConstraints(
         maxHeight: maxHeight ?? 500,
         maxWidth: maxWidth ?? 500,

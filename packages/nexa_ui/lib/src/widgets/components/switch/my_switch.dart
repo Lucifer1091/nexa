@@ -116,12 +116,14 @@ class MySwitch extends StatefulWidget {
   /// See [OnSwitchChanged] for the meaning of the return value.
   final OnSwitchChanged? onChanged;
 
-  /// The thumb text shown when on; defaults to `Open`.
+  /// The thumb text shown when on; defaults to
+  /// [MyTranslations.switchOn].
   ///
   /// Only used by [MySwitchType.text].
   final String? openText;
 
-  /// The thumb text shown when off; defaults to `Close`.
+  /// The thumb text shown when off; defaults to
+  /// [MyTranslations.switchOff].
   ///
   /// Only used by [MySwitchType.text].
   final String? closeText;
@@ -236,8 +238,9 @@ class MySwitchState extends State<MySwitch> {
               width: 16,
               child: MyText(
                 isOn
-                    ? (widget.openText ?? 'Open')
-                    : (widget.closeText ?? 'Close'),
+                    ? (widget.openText ?? MyTranslations.of(context).switchOn)
+                    : (widget.closeText ??
+                          MyTranslations.of(context).switchOff),
                 textColor: isOn ? thumbContentOnColor : thumbContentOffColor,
                 maxLines: 1,
                 style: isOn ? thumbContentOnFont : thumbContentOffFont,

@@ -188,6 +188,9 @@ A small badge for counts, short messages or status dots.
 
 [type] selects the shape. The displayed value is [message] when it is not
 blank, otherwise [count], capped as `maxCount+` once it exceeds [maxCount].
+When there is no value (no [message] and no [count]) the message, bubble
+and square types show a plain dot, like [MyBadgeType.redPoint], and the
+subscript type shows its ribbon without text.
 Use [MyBadgeWrapper] to attach a badge to another widget.
 
 ```dart
@@ -828,14 +831,18 @@ Owned public members:
 - Source: `packages/nexa_ui/lib/src/widgets/components/chat/chat.dart`
 - Signature: `class MyChatCollapsible extends StatelessWidget`
 
-A wrapper intended to collapse its [child] in a chat.
+A wrapper that collapses its [child] to zero height in a chat, for
+example to fold away a long message or a group of messages.
 
-The current implementation always builds [child] and does not use
-[collapsed].
+Changing [collapsed] animates the height over [duration]. While
+collapsed, the child keeps its state but is hidden from hit testing and
+semantics.
 
 Owned public members:
 - `Widget build (BuildContext context)`
-- `const MyChatCollapsible ({super.key, required this.collapsed, required this.child})`
+- `const MyChatCollapsible ({super.key, required this.collapsed, required this.child, this.duration = const Duration(milliseconds: 200), this.curve = Curves.easeInOut})`
+- `final Curve curve;`
+- `final Duration duration;`
 - `final Widget child;`
 - `final bool collapsed;`
 
@@ -2124,13 +2131,13 @@ MyReadMoreText(longText, trimMode: TrimMode.Line, trimLines: 3)
 
 Owned public members:
 - `MyReadMoreTextState createState ()`
-- `const MyReadMoreText (this.data, {super.key, this.trimExpandedText = ' read less', this.trimCollapsedText = ' ...read more', this.colorClickableText, this.trimLength = 240, this.trimLines = 2, this.trimMode = TrimMode.Length, this.style, this.textAlign, this.textDirection, this.locale, this.textScaleFactor, this.semanticsLabel})`
+- `const MyReadMoreText (this.data, {super.key, this.trimExpandedText, this.trimCollapsedText, this.colorClickableText, this.trimLength = 240, this.trimLines = 2, this.trimMode = TrimMode.Length, this.style, this.textAlign, this.textDirection, this.locale, this.textScaleFactor, this.semanticsLabel})`
 - `final Color? colorClickableText;`
 - `final Locale? locale;`
 - `final String data;`
-- `final String trimCollapsedText;`
-- `final String trimExpandedText;`
 - `final String? semanticsLabel;`
+- `final String? trimCollapsedText;`
+- `final String? trimExpandedText;`
 - `final TextAlign? textAlign;`
 - `final TextDirection? textDirection;`
 - `final TextScaler? textScaleFactor;`

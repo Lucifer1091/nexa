@@ -1621,13 +1621,13 @@ class _MyTimePickerDialogState extends State<MyTimePickerDialog>
     assert(debugCheckHasMediaQuery(context), '');
 
     final left = MyDialogButtonOptions(
-      title: 'Cancel',
+      title: MyTranslations.of(context).cancel,
       type: MyButtonType.outline,
       action: _handleCancel,
     );
 
     final right = MyDialogButtonOptions(
-      title: 'OK',
+      title: MyTranslations.of(context).ok,
       titleColor: context.colorScheme.primaryForeground,
       action: _handleOk,
     );
@@ -1639,7 +1639,7 @@ class _MyTimePickerDialogState extends State<MyTimePickerDialog>
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
           MyDialogInfoWidget(
-            title: 'Select Time',
+            title: MyTranslations.of(context).selectTime,
             titleAlignment: Alignment.centerLeft,
             contentWidget: _TimePicker(
               time: widget.initialTime,

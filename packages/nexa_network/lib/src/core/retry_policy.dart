@@ -6,6 +6,10 @@ import 'network_method.dart';
 /// Configures automatic retries for transient failures.
 class RetryPolicy {
   /// Creates a retry policy.
+  ///
+  /// [maxAttempts] must be at least 1 (checked by an assert). In release
+  /// builds, where asserts are off, a value below 1 behaves as 1: the request
+  /// is sent once and never retried.
   const RetryPolicy({
     this.maxAttempts = 1,
     this.baseDelay = const Duration(milliseconds: 250),
@@ -21,7 +25,7 @@ class RetryPolicy {
     this.retryableStatusCodes = const <int>{408, 429, 500, 502, 503, 504},
     this.retryConnectionErrors = true,
     this.retryTimeouts = true,
-  });
+  }) : assert(maxAttempts >= 1, 'maxAttempts must be at least 1');
 
   /// Disables retries.
   static const RetryPolicy none = RetryPolicy();
@@ -29,7 +33,10 @@ class RetryPolicy {
   /// Sensible default policy for idempotent requests.
   static const RetryPolicy standard = RetryPolicy(maxAttempts: 3);
 
-  /// Total number of attempts including the first try.
+  /// Total number of attempts including the first try, so `1` means no
+  /// retries. Must be at least 1.
+  ///
+  /// A retry after a successful token refresh does not count as an attempt.
   final int maxAttempts;
 
   /// Delay used for the first retry.

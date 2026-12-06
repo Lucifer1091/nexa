@@ -563,7 +563,7 @@ Owned public members:
 - `bool get hasMorePreviousPages`
 - `bool get hasNext`
 - `bool get hasPrevious`
-- `const MyPagination ({required this.page, required this.totalPages, required this.onPageChanged, super.key, this.maxPages = 3, this.showSkipToFirstPage = true, this.showSkipToLastPage = true, this.hidePreviousOnFirstPage = false, this.hideNextOnLastPage = false, this.showLabel = true, this.gap = 4, this.alignment = WrapAlignment.center, this.buttonSize = MyButtonSize.small, this.activeButtonType = MyButtonType.outline, this.inactiveButtonType = MyButtonType.ghost, this.navigationButtonType = MyButtonType.ghost, this.previousLabel = 'Previous', this.nextLabel = 'Next', this.ellipsis, this.previousIcon = LucideIcons.chevronLeft, this.nextIcon = LucideIcons.chevronRight, this.firstIcon = LucideIcons.chevronsLeft, this.lastIcon = LucideIcons.chevronsRight})`
+- `const MyPagination ({required this.page, required this.totalPages, required this.onPageChanged, super.key, this.maxPages = 3, this.showSkipToFirstPage = true, this.showSkipToLastPage = true, this.hidePreviousOnFirstPage = false, this.hideNextOnLastPage = false, this.showLabel = true, this.gap = 4, this.alignment = WrapAlignment.center, this.buttonSize = MyButtonSize.small, this.activeButtonType = MyButtonType.outline, this.inactiveButtonType = MyButtonType.ghost, this.navigationButtonType = MyButtonType.ghost, this.previousLabel, this.nextLabel, this.ellipsis, this.previousIcon = LucideIcons.chevronLeft, this.nextIcon = LucideIcons.chevronRight, this.firstIcon = LucideIcons.chevronsLeft, this.lastIcon = LucideIcons.chevronsRight})`
 - `final IconData firstIcon;`
 - `final IconData lastIcon;`
 - `final IconData nextIcon;`
@@ -572,8 +572,8 @@ Owned public members:
 - `final MyButtonType activeButtonType;`
 - `final MyButtonType inactiveButtonType;`
 - `final MyButtonType navigationButtonType;`
-- `final String nextLabel;`
-- `final String previousLabel;`
+- `final String? nextLabel;`
+- `final String? previousLabel;`
 - `final ValueChanged<int> onPageChanged;`
 - `final Widget? ellipsis;`
 - `final WrapAlignment alignment;`
@@ -1007,7 +1007,8 @@ const MyTab(text: 'Home', iconData: Icons.home)
 
 Owned public members:
 - `Widget build (BuildContext context)`
-- `const MyTab ({super.key, super.text, super.icon, this.iconData, super.child, this.badge, super.height, this.textMargin, this.enabled = true, this.size = MyTabSize.small, super.iconMargin = const EdgeInsets.only(bottom: 4, right: 8)})`
+- `Widget? get icon`
+- `const MyTab ({super.key, super.text, Widget? icon, this.iconData, super.child, this.badge, super.height, this.textMargin, this.enabled = true, this.size = MyTabSize.small, super.iconMargin = const EdgeInsets.only(bottom: 4, right: 8)})`
 - `final EdgeInsetsGeometry? textMargin;`
 - `final IconData? iconData;`
 - `final MyBadgeConfig? badge;`

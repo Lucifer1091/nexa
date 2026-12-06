@@ -164,23 +164,19 @@ void main() {
       await _dispose(tester);
     });
 
-    testWidgets(
-      'shows an in-memory MyPickedFile',
-      skip: true, // Bug: MyImageProvider reads MyPickedFile via File(path).
-      (tester) async {
-        await pumpApp(
-          tester,
-          MyImage(
-            source: MyPickedFile.fromData(_png, name: 'a.png'),
-            error: const Text('broken'),
-          ),
-        );
-        await tester.runAsync(() => Future<void>.delayed(_ioDelay));
-        await tester.pump();
-        expect(find.text('broken'), findsNothing);
-        await _dispose(tester);
-      },
-    );
+    testWidgets('shows an in-memory MyPickedFile', (tester) async {
+      await pumpApp(
+        tester,
+        MyImage(
+          source: MyPickedFile.fromData(_png, name: 'a.png'),
+          error: const Text('broken'),
+        ),
+      );
+      await tester.runAsync(() => Future<void>.delayed(_ioDelay));
+      await tester.pump();
+      expect(find.text('broken'), findsNothing);
+      await _dispose(tester);
+    });
   });
 
   test('base64Image detects the image format', () {

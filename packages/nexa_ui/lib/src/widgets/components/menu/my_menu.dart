@@ -257,6 +257,10 @@ class MyMenuPanel extends StatelessWidget {
 }
 
 /// Clickable menu row with optional leading, trailing, and submenu content.
+///
+/// In a vertical group the content fills the row, so [trailing] widgets line
+/// up at the end. In a horizontal group the row takes its natural
+/// width.
 class MyMenuButton extends StatefulWidget implements MyMenuItem {
   /// Creates a menu row.
   ///
@@ -555,7 +559,9 @@ class _MyMenuButtonState extends State<MyMenuButton> {
                       color: foreground,
                     ),
                     child: Row(
-                      mainAxisSize: .max,
+                      mainAxisSize: group.direction == Axis.vertical
+                          ? .max
+                          : .min,
                       children: [
                         if (group.hasLeading) ...[
                           SizedBox.square(
@@ -566,9 +572,9 @@ class _MyMenuButtonState extends State<MyMenuButton> {
                           ),
                           const SizedBox(width: 8),
                         ],
-                        Expanded(
-                          child:
-                              widget.child ??
+                        _flexibleInGroup(
+                          group,
+                          widget.child ??
                               MyText(widget.text!, textAlign: .left),
                         ),
                         if (widget.trailing != null) ...[
@@ -654,6 +660,9 @@ class _MyMenuButtonState extends State<MyMenuButton> {
 }
 
 /// Non-interactive menu heading or informational row.
+///
+/// Like [MyMenuButton], it fills the row in a vertical group and takes its
+/// natural width in a horizontal one.
 class MyMenuLabel extends StatelessWidget implements MyMenuItem {
   /// Creates a heading row that shows [child] or [text].
   const MyMenuLabel({
@@ -706,6 +715,7 @@ class MyMenuLabel extends StatelessWidget implements MyMenuItem {
           fontWeight: FontWeight.w600,
         ),
         child: Row(
+          mainAxisSize: group.direction == Axis.vertical ? .max : .min,
           crossAxisAlignment: .start,
           children: [
             if (group.hasLeading) ...[
@@ -715,7 +725,7 @@ class MyMenuLabel extends StatelessWidget implements MyMenuItem {
               ),
               const SizedBox(width: 8),
             ],
-            Expanded(child: child ?? MyText(text!, textAlign: .start)),
+            _flexibleInGroup(group, child ?? MyText(text!, textAlign: .start)),
             if (trailing != null) ...[const SizedBox(width: 16), trailing!],
           ],
         ),
@@ -723,6 +733,12 @@ class MyMenuLabel extends StatelessWidget implements MyMenuItem {
     );
   }
 }
+
+/// Lets [label] fill the rest of an item's row in a vertical group. In a
+/// horizontal group the row is laid out with an unbounded width, where an
+/// [Expanded] child would throw, so [label] keeps its natural width there.
+Widget _flexibleInGroup(_MyMenuGroupData group, Widget label) =>
+    group.direction == Axis.vertical ? Expanded(child: label) : label;
 
 /// Divider that follows the containing menu's direction.
 class MyMenuDivider extends StatelessWidget implements MyMenuItem {
@@ -950,7 +966,8 @@ class MyMenuShortcut extends StatelessWidget {
 
   /// The shortcut to display.
   ///
-  /// A [SingleActivator] is shown as its modifiers and key; other activators
+  /// A [SingleActivator] is shown as its modifiers (named by
+  /// [MyTranslations.keyControl] and its siblings) and key; other activators
   /// use their `toString`.
   final ShortcutActivator activator;
 
@@ -963,7 +980,7 @@ class MyMenuShortcut extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MyText(
-      _labels().join(combiner),
+      _labels(MyTranslations.of(context)).join(combiner),
       style: (style ?? context.bodySmall).copyWith(
         color:
             DefaultTextStyle.of(context).style.color ??
@@ -972,13 +989,13 @@ class MyMenuShortcut extends StatelessWidget {
     );
   }
 
-  List<String> _labels() {
+  List<String> _labels(MyTranslations t) {
     if (activator case final SingleActivator value) {
       return <String>[
-        if (value.control) 'Ctrl',
-        if (value.alt) 'Alt',
-        if (value.shift) 'Shift',
-        if (value.meta) 'Meta',
+        if (value.control) t.keyControl,
+        if (value.alt) t.keyAlt,
+        if (value.shift) t.keyShift,
+        if (value.meta) t.keyMeta,
         value.trigger.keyLabel.isEmpty
             ? value.trigger.debugName ?? value.trigger.toString()
             : value.trigger.keyLabel.toUpperCase(),

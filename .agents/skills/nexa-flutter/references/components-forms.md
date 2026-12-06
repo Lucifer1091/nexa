@@ -2172,8 +2172,8 @@ Owned public members:
 Helpers that show picker sheets.
 
 Owned public members:
-- `static Future<T?> showMultiPicker <T> (BuildContext context, {required MultiPickerCallback? onConfirm, required List<List<String>> data, String? title, MultiPickerCallback? onCancel, List<int>? initialIndexes, Duration duration = const Duration(milliseconds: 100), Color? barrierColor, double pickerHeight = 200, String? rightText, String? leftText, TextStyle? centerTextStyle, Color? titleDividerColor, double? topPadding, int pickerItemCount = 5, Widget? customSelectWidget, MyPickerItemBuilder? itemBuilder})`
-- `static Future<void> showMultiLinkedPicker (BuildContext context, {required MultiPickerCallback? onConfirm, required Map data, required int columnNum, required List initialData, String? title, MultiPickerCallback? onCancel, Duration duration = const Duration(milliseconds: 100), Color? barrierColor, String? rightText, String? leftText, TextStyle? centerTextStyle, double pickerHeight = 200, Color? titleDividerColor, Widget? customSelectWidget, double? topPadding, int pickerItemCount = 5})`
+- `static Future<T?> showMultiPicker <T> (BuildContext context, {required MultiPickerCallback? onConfirm, required List<List<String>> data, String? title, MultiPickerCallback? onCancel, List<int>? initialIndexes, Duration? duration, Color? barrierColor, double pickerHeight = 200, String? rightText, String? leftText, TextStyle? centerTextStyle, Color? titleDividerColor, double? topPadding, int pickerItemCount = 5, Widget? customSelectWidget, MyPickerItemBuilder? itemBuilder})`
+- `static Future<void> showMultiLinkedPicker (BuildContext context, {required MultiPickerCallback? onConfirm, required Map data, required int columnNum, required List initialData, String? title, MultiPickerCallback? onCancel, Duration? duration, Color? barrierColor, String? rightText, String? leftText, TextStyle? centerTextStyle, double pickerHeight = 200, Color? titleDividerColor, Widget? customSelectWidget, double? topPadding, int pickerItemCount = 5})`
 
 ### `MyPickerItem`
 
@@ -2290,15 +2290,15 @@ A group of [MyRadio] buttons of which at most one is selected.
 
 Inherited from [MyCheckboxGroup]; fields common with it have the same
 meaning. Provide the radios either as an arbitrary `child` subtree, or as
-`directionalTdRadios` laid out along `direction` (the two are mutually
+`radios` laid out along `direction` (the two are mutually
 exclusive: with a `direction` the `child` is ignored).
 
-With `cardMode`, every [MyRadio] in `directionalTdRadios` must also set its
+With `cardMode`, every [MyRadio] in `radios` must also set its
 own `cardMode` to true. Violations of these rules throw a [FlutterError]
 in debug builds.
 
 Owned public members:
-- `MyRadioGroup ({super.key, Widget? child, Axis? direction, List<MyRadio>? directionalTdRadios, String? selectId, bool? passThrough, bool cardMode = false, EdgeInsets? margin, this.strictMode = false, this.radioCheckStyle, super.titleMaxLine, super.customIconBuilder, super.customContentBuilder, super.spacing, this.rowCount = 1, super.contentDirection, OnRadioGroupChange? onRadioGroupChange, this.showDivider = false, this.divider})`
+- `MyRadioGroup ({super.key, Widget? child, Axis? direction, List<MyRadio>? radios, String? selectId, bool? passThrough, bool cardMode = false, EdgeInsets? margin, this.strictMode = false, this.radioCheckStyle, super.titleMaxLine, super.customIconBuilder, super.customContentBuilder, super.spacing, this.rowCount = 1, super.contentDirection, OnRadioGroupChange? onRadioGroupChange, this.showDivider = false, this.divider})`
 - `State<StatefulWidget> createState ()`
 - `final MyRadioStyle? radioCheckStyle;`
 - `final Widget? divider;`
@@ -2855,7 +2855,7 @@ import 'package:nexa_ui/components/forms.dart';
 
 ### Related public symbols
 
-`MyCapsuleRangeSliderThumbShape`, `MyCapsuleRangeSliderTickMarkShape`, `MyCapsuleRectRangeSliderTrackShape`, `MyCapsuleRectSliderTrackShape`, `MyCapsuleSliderThumbShape`, `MyCapsuleSliderTickMarkShape`, `MyNoOverlayShape`, `MyRangeSlider`, `MyRoundRangeSliderThumbShape`, `MyRoundRangeSliderTickMarkShape`, `MyRoundSliderThumbShape`, `MyRoundSliderTickMarkShape`, `MyRoundedRectRangeSliderTrackShape`, `MyRoundedRectSliderTrackShape`, `MyScaleFormatter`, `MySlider`, `MySliderState`, `MySliderThemeData`, `OnSliderThemeDataUpdate`, `Position`, `SliderMeasureData`
+`MyCapsuleRangeSliderThumbShape`, `MyCapsuleRangeSliderTickMarkShape`, `MyCapsuleRectRangeSliderTrackShape`, `MyCapsuleRectSliderTrackShape`, `MyCapsuleSliderThumbShape`, `MyCapsuleSliderTickMarkShape`, `MyNoOverlayShape`, `MyRangeSlider`, `MyRoundRangeSliderThumbShape`, `MyRoundRangeSliderTickMarkShape`, `MyRoundSliderThumbShape`, `MyRoundSliderTickMarkShape`, `MyRoundedRectRangeSliderTrackShape`, `MyRoundedRectSliderTrackShape`, `MyScaleFormatter`, `MySlider`, `MySliderState`, `MySliderThemeData`, `MySliderThumb`, `OnSliderThemeDataUpdate`, `SliderMeasureData`
 
 ### `MyCapsuleRangeSliderThumbShape`
 
@@ -3069,8 +3069,8 @@ Owned public members:
 - `final ValueChanged<RangeValues>? onChangeEnd;`
 - `final ValueChanged<RangeValues>? onChangeStart;`
 - `final ValueChanged<RangeValues>? onChanged;`
-- `final void Function(Position position, Offset offset, double value)? onTap;`
-- `final void Function(Position position, Offset offset, double value)? onThumbTextTap;`
+- `final void Function(MySliderThumb position, Offset offset, double value)? onTap;`
+- `final void Function(MySliderThumb position, Offset offset, double value)? onThumbTextTap;`
 
 ### `MyRoundRangeSliderThumbShape`
 
@@ -3320,9 +3320,9 @@ The default constructor draws a thin round track; use
 shapes record where they paint in [sliderMeasureData].
 
 Owned public members:
-- `MySliderThemeData ({required this.context, this.showScaleValue = false, this.showThumbValue = false, this.divisions, TextStyle? scaleTextStyle, TextStyle? disabledScaleTextStyle, TextStyle? thumbTextStyle, TextStyle? disabledThumbTextStyle, this.min = 0.0, this.max = 1.0, this.scaleFormatter, this.activeTrackColor, this.inactiveTrackColor, this._sliderThemeData})`
-- `MySliderThemeData copyWith ({SliderThemeData? themeData, bool? showScaleValue, bool? showThumbValue, TextStyle? disabledScaleTextStyle, TextStyle? disabledThumbTextStyle, TextStyle? scaleTextStyle, TextStyle? thumbTextStyle, int? divisions, double? min, double? max, MyScaleFormatter? scaleFormatter, Color? activeTrackColor, Color? inactiveTrackColor})`
-- `MySliderThemeData.capsule ({required this.context, this.showScaleValue = false, this.showThumbValue = false, this.divisions, TextStyle? scaleTextStyle, TextStyle? disabledScaleTextStyle, TextStyle? thumbTextStyle, TextStyle? disabledThumbTextStyle, this.min = 0.0, this.max = 1.0, this.scaleFormatter, this.activeTrackColor, this.inactiveTrackColor, this._sliderThemeData})`
+- `MySliderThemeData ({required this.context, this.showScaleValue = false, this.showThumbValue = false, this.divisions, TextStyle? scaleTextStyle, TextStyle? disabledScaleTextStyle, TextStyle? thumbTextStyle, TextStyle? disabledThumbTextStyle, this.min = 0.0, this.max = 1.0, this.scaleFormatter, this.activeTrackColor, this.inactiveTrackColor, SliderThemeData? sliderThemeData})`
+- `MySliderThemeData copyWith ({SliderThemeData? sliderThemeData, bool? showScaleValue, bool? showThumbValue, TextStyle? disabledScaleTextStyle, TextStyle? disabledThumbTextStyle, TextStyle? scaleTextStyle, TextStyle? thumbTextStyle, int? divisions, double? min, double? max, MyScaleFormatter? scaleFormatter, Color? activeTrackColor, Color? inactiveTrackColor})`
+- `MySliderThemeData.capsule ({required this.context, this.showScaleValue = false, this.showThumbValue = false, this.divisions, TextStyle? scaleTextStyle, TextStyle? disabledScaleTextStyle, TextStyle? thumbTextStyle, TextStyle? disabledThumbTextStyle, this.min = 0.0, this.max = 1.0, this.scaleFormatter, this.activeTrackColor, this.inactiveTrackColor, SliderThemeData? sliderThemeData})`
 - `SliderThemeData capsule ()`
 - `SliderThemeData get sliderThemeData`
 - `SliderThemeData normal ()`
@@ -3342,6 +3342,19 @@ Owned public members:
 - `final int? divisions;`
 - `void updateSliderThemeData (OnSliderThemeDataUpdate onSliderThemeDataUpdate)`
 
+### `MySliderThumb`
+
+- Kind: enum
+- Import: `package:nexa_ui/components/forms.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/slider/my_slider.dart`
+- Signature: `enum MySliderThumb`
+
+Identifies one of the two thumbs of a [MyRangeSlider].
+
+Owned public members:
+- `end`
+- `start`
+
 ### `OnSliderThemeDataUpdate`
 
 - Kind: typedef
@@ -3351,19 +3364,6 @@ Owned public members:
 
 Signature of a function that returns a modified copy of a
 [SliderThemeData].
-
-### `Position`
-
-- Kind: enum
-- Import: `package:nexa_ui/components/forms.dart`
-- Source: `packages/nexa_ui/lib/src/widgets/components/slider/my_slider.dart`
-- Signature: `enum Position`
-
-Identifies one of the two thumbs of a [MyRangeSlider].
-
-Owned public members:
-- `end`
-- `start`
 
 ### `SliderMeasureData`
 
@@ -3925,7 +3925,7 @@ A row of thumbnails with an add button for picking images or videos.
 
 ### Setup and platform
 
-No conditional platform restriction is declared for this family under `packages/*/lib/`.
+- io
 
 ### Minimal supported import
 
@@ -4054,12 +4054,12 @@ Owned public members:
 - `Key get key`
 - `MyUploadFile copyWith ({int? id, Object? source, int? progress, MyUploadFileStatus? status, String? loadingText, String? retryText, String? errorText, bool? canDelete})`
 - `bool operator == (Object other)`
-- `const MyUploadFile ({required this.id, this.source, this.progress, this.status = MyUploadFileStatus.success, this.loadingText = 'Loading...', this.retryText = 'Re-Upload', this.errorText = 'Error', this.canDelete = true})`
+- `const MyUploadFile ({required this.id, this.source, this.progress, this.status = MyUploadFileStatus.success, this.loadingText, this.retryText, this.errorText, this.canDelete = true})`
 - `final MyUploadFileStatus status;`
 - `final Object? source;`
-- `final String errorText;`
-- `final String loadingText;`
-- `final String retryText;`
+- `final String? errorText;`
+- `final String? loadingText;`
+- `final String? retryText;`
 - `final bool canDelete;`
 - `final int id;`
 - `final int? progress;`

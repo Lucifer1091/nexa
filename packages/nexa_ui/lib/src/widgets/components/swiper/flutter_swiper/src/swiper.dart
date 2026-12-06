@@ -132,7 +132,8 @@ class MySwiper extends StatefulWidget {
     double itemHeight = double.infinity,
     double itemWidth = double.infinity,
     bool outer = false,
-    double scale = 1.0,
+    double? scale,
+    double? fade,
   }) {
     return MySwiper(
       transformer: transformer,
@@ -144,6 +145,7 @@ class MySwiper extends StatefulWidget {
       itemWidth: itemWidth,
       outer: outer,
       scale: scale,
+      fade: fade,
       autoplay: autoplay,
       autoplayDelay: autoplayDelay,
       autoplayDisableOnInteraction: autoplayDisableOnInteraction,
@@ -196,7 +198,8 @@ class MySwiper extends StatefulWidget {
     double itemHeight = double.infinity,
     double itemWidth = double.infinity,
     bool outer = false,
-    double scale = 1.0,
+    double? scale,
+    double? fade,
   }) {
     return MySwiper(
       transformer: transformer,
@@ -208,6 +211,7 @@ class MySwiper extends StatefulWidget {
       itemWidth: itemWidth,
       outer: outer,
       scale: scale,
+      fade: fade,
       autoplay: autoplay,
       autoplayDelay: autoplayDelay,
       autoplayDisableOnInteraction: autoplayDisableOnInteraction,
@@ -262,7 +266,7 @@ class MySwiper extends StatefulWidget {
 
   /// Transforms the slides while they scroll, like a page transformer.
   ///
-  /// Overridden when [scale] or [fade] is not null.
+  /// When set, it is used as is and [scale] and [fade] are ignored.
   final PageTransformer? transformer;
 
   /// The number of slides.
@@ -331,12 +335,13 @@ class MySwiper extends StatefulWidget {
 
   /// The scale of slides that are not centered.
   ///
-  /// When not null, a [ScaleAndFadeTransformer] replaces [transformer].
+  /// When [scale] or [fade] is not null and no [transformer] is given, the
+  /// slides are transformed by a [ScaleAndFadeTransformer].
   final double? scale;
 
   /// The opacity of slides that are not centered.
   ///
-  /// When not null, a [ScaleAndFadeTransformer] replaces [transformer].
+  /// Only used when no [transformer] is given; see [scale].
   final double? fade;
 
   /// The animation of the dot indicator in the default layout.
@@ -553,7 +558,8 @@ class _MySwiperState extends _SwiperTimerMixin {
       );
     } else if (_isPageViewLayout()) {
       PageTransformer? transformer = widget.transformer;
-      if (widget.scale != null || widget.fade != null) {
+      if (transformer == null &&
+          (widget.scale != null || widget.fade != null)) {
         transformer = ScaleAndFadeTransformer(
           scale: widget.scale,
           fade: widget.fade,

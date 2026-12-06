@@ -74,10 +74,10 @@ class MyImageDialog extends StatelessWidget {
   /// The color of the [content].
   final Color? contentColor;
 
-  /// The left button, an outlined "Cancel" button by default.
+  /// The left button, an outlined [MyTranslations.cancel] button by default.
   final MyDialogButtonOptions? leftBtn;
 
-  /// The right button, a strong "Confirm" button by default.
+  /// The right button, a strong [MyTranslations.confirm] button by default.
   final MyDialogButtonOptions? rightBtn;
 
   /// The image shown in the dialog, covering a 160 pixel tall area.
@@ -216,7 +216,7 @@ class MyImageDialog extends StatelessWidget {
     final left =
         leftBtn ??
         MyDialogButtonOptions(
-          title: 'Cancel',
+          title: MyTranslations.of(context).cancel,
           type: MyButtonType.outline,
           action: leftBtnAction,
         );
@@ -224,7 +224,7 @@ class MyImageDialog extends StatelessWidget {
     final right =
         rightBtn ??
         MyDialogButtonOptions(
-          title: 'Confirm',
+          title: MyTranslations.of(context).confirm,
           titleColor: context.colorScheme.primaryForeground,
           action: rightBtnAction,
         );

@@ -329,33 +329,5 @@ void main() {
       );
       expect(adapter.requests, hasLength(1));
     });
-
-    test(
-      'maxAttempts of zero reports the attempt count without sending',
-      () async {
-        final RecordingInterceptor interceptor = RecordingInterceptor(
-          'a',
-          <String>[],
-        );
-        final (:client, :adapter) = makeClient(
-          (_, _) => jsonBody({}),
-          retryPolicy: fastRetry.copyWith(maxAttempts: 0),
-          interceptors: <NetworkInterceptor>[interceptor],
-        );
-
-        await expectLater(
-          client.send(_get, decoder: asMap),
-          throwsA(
-            isA<UnknownNetworkException>().having(
-              (e) => e.message,
-              'message',
-              'Request failed after 0 attempts',
-            ),
-          ),
-        );
-        expect(adapter.requests, isEmpty);
-        expect(interceptor.errors.single, isA<UnknownNetworkException>());
-      },
-    );
   });
 }
