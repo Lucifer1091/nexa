@@ -185,7 +185,7 @@ class MyThemePicker extends StatelessWidget {
               Expanded(
                 child: Text(
                   t.themePickerTitle,
-                  style: context.titleLarge.copyWith(
+                  style: context.textTheme.titleLarge.copyWith(
                     fontSize: 20,
                     color: colors.popoverForeground,
                   ),
@@ -198,7 +198,9 @@ class MyThemePicker extends StatelessWidget {
           const Gap(8),
           Text(
             t.themePickerDescription,
-            style: context.bodyMedium.copyWith(color: colors.mutedForeground),
+            style: context.textTheme.bodyMedium.copyWith(
+              color: colors.mutedForeground,
+            ),
           ),
           const Gap(12),
           _ThemePreview(
@@ -461,7 +463,7 @@ class _ModeOption extends StatelessWidget {
               Flexible(
                 child: Text(
                   _modeLabel(MyTranslations.of(context), mode),
-                  style: context.titleSmall.copyWith(
+                  style: context.textTheme.titleSmall.copyWith(
                     color: foreground,
                     fontWeight: FontWeight.w600,
                   ),
@@ -588,7 +590,7 @@ class _ThemePreview extends StatelessWidget {
                   child: Text(
                     MyTranslations.of(context).foundationLabel
                         .replaceAll('{name}', baseLabel),
-                    style: context.titleMedium.copyWith(
+                    style: context.textTheme.titleMedium.copyWith(
                       color: scheme.foreground,
                       fontWeight: FontWeight.w700,
                     ),
@@ -607,7 +609,7 @@ class _ThemePreview extends StatelessWidget {
                     ),
                     child: Text(
                       accentLabel,
-                      style: context.labelMedium.copyWith(
+                      style: context.textTheme.labelMedium.copyWith(
                         color: scheme.primaryForeground,
                         fontWeight: FontWeight.w700,
                       ),
@@ -699,7 +701,7 @@ class _SectionTitle extends StatelessWidget {
       children: [
         Text(
           title,
-          style: context.titleMedium.copyWith(
+          style: context.textTheme.titleMedium.copyWith(
             color: colors.popoverForeground,
             fontWeight: FontWeight.w700,
           ),
@@ -707,7 +709,9 @@ class _SectionTitle extends StatelessWidget {
         const Gap(4),
         Text(
           caption,
-          style: context.bodySmall.copyWith(color: colors.mutedForeground),
+          style: context.textTheme.bodySmall.copyWith(
+            color: colors.mutedForeground,
+          ),
         ),
       ],
     );

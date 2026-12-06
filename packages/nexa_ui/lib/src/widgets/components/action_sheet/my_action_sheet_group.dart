@@ -95,7 +95,7 @@ class MyActionSheetGroup extends StatelessWidget {
                     children: [
                       MyText(
                         k,
-                        fontSize: context.bodyMedium.fontSize,
+                        fontSize: context.textTheme.bodyMedium.fontSize,
                         textColor: context.colorScheme.mutedForeground,
                       ),
                     ],

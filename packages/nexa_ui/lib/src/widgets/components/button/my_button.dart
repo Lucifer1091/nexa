@@ -456,11 +456,11 @@ class _MyButtonState extends State<MyButton> {
 
   TextStyle _getTextStyle(MyButtonStyle style) {
     return switch (widget.size) {
-      MyButtonSize.extraLarge => context.bodyLarge,
-      MyButtonSize.large => context.bodyLarge,
-      MyButtonSize.medium => context.bodyMedium,
-      MyButtonSize.small => context.bodyMedium,
-      MyButtonSize.extraSmall => context.bodySmall,
+      MyButtonSize.extraLarge => context.textTheme.bodyLarge,
+      MyButtonSize.large => context.textTheme.bodyLarge,
+      MyButtonSize.medium => context.textTheme.bodyMedium,
+      MyButtonSize.small => context.textTheme.bodyMedium,
+      MyButtonSize.extraSmall => context.textTheme.bodySmall,
     }.copyWith(
       color: style.textColor ?? context.colorScheme.foreground,
       decoration: style.decoration,

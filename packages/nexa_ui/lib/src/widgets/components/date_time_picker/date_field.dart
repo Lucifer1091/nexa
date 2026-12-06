@@ -295,7 +295,7 @@ class _MyDateFieldState extends State<MyDateField> {
 
     final effectiveButtonTextStyle =
         widget.textStyle ??
-        context.bodyMedium.copyWith(
+        context.textTheme.bodyMedium.copyWith(
           color: widget.enabled
               ? context.colorScheme.foreground
               : context.colorScheme.mutedForeground,
@@ -307,7 +307,7 @@ class _MyDateFieldState extends State<MyDateField> {
             _ => dateFormat(selected!),
           }, style: effectiveButtonTextStyle)
         : DefaultTextStyle(
-            style: context.bodyMedium.fallback(
+            style: context.textTheme.bodyMedium.fallback(
               color: context.colorScheme.mutedForeground,
             ),
             child: Text(widget.placeholder ?? ''),

@@ -54,7 +54,7 @@ class MyChatPage extends StatelessWidget {
       children: [
         MyChatGroup(
           color: context.colorScheme.primary,
-          textStyle: context.bodyMedium.copyWith(
+          textStyle: context.textTheme.bodyMedium.copyWith(
             color: context.colorScheme.primaryForeground,
           ),
           type: MyChatBubbleType.tail.copyWith(
@@ -72,7 +72,7 @@ class MyChatPage extends StatelessWidget {
         ),
         MyChatGroup(
           color: context.colorScheme.secondary,
-          textStyle: context.bodyMedium.copyWith(
+          textStyle: context.textTheme.bodyMedium.copyWith(
             color: context.colorScheme.secondaryForeground,
           ),
           avatarPrefix: const MyAvatar(
@@ -92,7 +92,7 @@ class MyChatPage extends StatelessWidget {
         ),
         MyChatBubble(
           color: context.colorScheme.primary,
-          textStyle: context.bodyMedium.copyWith(
+          textStyle: context.textTheme.bodyMedium.copyWith(
             color: context.colorScheme.primaryForeground,
           ),
           alignment: AxisAlignmentDirectional.end,
@@ -103,7 +103,7 @@ class MyChatPage extends StatelessWidget {
         ),
         MyChatGroup(
           color: context.colorScheme.secondary,
-          textStyle: context.bodyMedium.copyWith(
+          textStyle: context.textTheme.bodyMedium.copyWith(
             color: context.colorScheme.secondaryForeground,
           ),
           avatarPrefix: const MyAvatar(
@@ -131,7 +131,7 @@ class MyChatPage extends StatelessWidget {
       children: [
         MyChatGroup(
           color: context.colorScheme.primary,
-          textStyle: context.bodyMedium.copyWith(
+          textStyle: context.textTheme.bodyMedium.copyWith(
             color: context.colorScheme.primaryForeground,
           ),
           type: MyChatBubbleType.tail.copyWith(
@@ -149,7 +149,7 @@ class MyChatPage extends StatelessWidget {
         ),
         MyChatGroup(
           color: context.colorScheme.secondary,
-          textStyle: context.bodyMedium.copyWith(
+          textStyle: context.textTheme.bodyMedium.copyWith(
             color: context.colorScheme.secondaryForeground,
           ),
           avatarPrefix: const MyAvatar(
@@ -178,7 +178,7 @@ class MyChatPage extends StatelessWidget {
           ),
           child: MyChatBubble(
             color: context.colorScheme.primary,
-            textStyle: context.bodyMedium.copyWith(
+            textStyle: context.textTheme.bodyMedium.copyWith(
               color: context.colorScheme.primaryForeground,
             ),
             alignment: AxisAlignmentDirectional.end,
@@ -190,7 +190,7 @@ class MyChatPage extends StatelessWidget {
         ),
         MyChatGroup(
           color: context.colorScheme.secondary,
-          textStyle: context.bodyMedium.copyWith(
+          textStyle: context.textTheme.bodyMedium.copyWith(
             color: context.colorScheme.secondaryForeground,
           ),
           avatarPrefix: const MyAvatar(
@@ -321,10 +321,10 @@ class _ChatPlaygroundExampleState extends State<_ChatPlaygroundExample> {
 
   @override
   Widget build(BuildContext context) {
-    final selfTextStyle = context.bodyMedium.copyWith(
+    final selfTextStyle = context.textTheme.bodyMedium.copyWith(
       color: context.colorScheme.primaryForeground,
     );
-    final otherTextStyle = context.bodyMedium.copyWith(
+    final otherTextStyle = context.textTheme.bodyMedium.copyWith(
       color: context.colorScheme.secondaryForeground,
     );
 

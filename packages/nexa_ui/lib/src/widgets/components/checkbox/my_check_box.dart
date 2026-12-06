@@ -408,7 +408,7 @@ class MyCheckboxState extends State<MyCheckbox> {
                             widget.subtitle ?? '',
                             maxLines: widget.subtitleMaxLine,
                             overflow: TextOverflow.ellipsis,
-                            style: context.bodyMedium.copyWith(
+                            style: context.textTheme.bodyMedium.copyWith(
                               color:
                                   widget.subtitleColor ??
                                   context.colorScheme.mutedForeground,
@@ -469,12 +469,14 @@ class MyCheckboxState extends State<MyCheckbox> {
                             widget.subtitle ?? '',
                             maxLines: widget.subtitleMaxLine,
                             overflow: TextOverflow.ellipsis,
-                            style: (widget.subtitleStyle ?? context.bodyMedium)
-                                .copyWith(
-                                  color:
-                                      widget.subtitleColor ??
-                                      context.colorScheme.mutedForeground,
-                                ),
+                            style:
+                                (widget.subtitleStyle ??
+                                        context.textTheme.bodyMedium)
+                                    .copyWith(
+                                      color:
+                                          widget.subtitleColor ??
+                                          context.colorScheme.mutedForeground,
+                                    ),
                           ),
                         ),
                       ),
@@ -585,7 +587,7 @@ class MyCheckboxState extends State<MyCheckbox> {
           title,
           maxLines: widget.titleMaxLine ?? groupState?.widget.titleMaxLine,
           overflow: TextOverflow.ellipsis,
-          style: (widget.titleStyle ?? context.bodyLarge).copyWith(
+          style: (widget.titleStyle ?? context.textTheme.bodyLarge).copyWith(
             color: widget.enabled
                 ? (widget.titleColor ?? context.colorScheme.foreground)
                 : context.colorScheme.mutedForeground,

@@ -990,7 +990,7 @@ class _DayHeaders extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final TextStyle textStyle = context.titleSmall.copyWith(
+    final TextStyle textStyle = context.textTheme.titleSmall.copyWith(
       color: context.colorScheme.foreground,
     );
     final MaterialLocalizations localizations = MaterialLocalizations.of(
@@ -1370,7 +1370,7 @@ class _MonthItemState extends State<_MonthItem> {
               child: ExcludeSemantics(
                 child: MyText(
                   localizations.formatMonthYear(widget.displayedMonth),
-                  style: context.bodyMedium.apply(
+                  style: context.textTheme.bodyMedium.apply(
                     color: context.colorScheme.foreground,
                   ),
                 ),

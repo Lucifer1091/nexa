@@ -111,5 +111,7 @@ class MyNoticeBarStyle {
   /// The text style to use, which is [textStyle] or the default.
   TextStyle get getTextStyle =>
       textStyle ??
-      context.bodyMedium.copyWith(color: context.colorScheme.foreground);
+      context.textTheme.bodyMedium.copyWith(
+        color: context.colorScheme.foreground,
+      );
 }

@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../my_color_scheme.dart';
+import '../color_scheme.dart';
 import 'status_colors.dart';
 
 /// Color scheme with a emerald accent as primary color, available in a light

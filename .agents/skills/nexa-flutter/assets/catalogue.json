@@ -2488,7 +2488,7 @@
       "name": "ContextTypographyExtension",
       "kind": "extension",
       "signature": "extension ContextTypographyExtension on BuildContext",
-      "documentation": "Typography shortcuts for [BuildContext].\n\nExposes [MyTypography] tokens directly from the active [MyTheme].\n\nExample:\n```dart\nText(\n  'Section Title',\n  style: context.titleLarge,\n);\n```",
+      "documentation": "Typography shortcuts for [BuildContext].\n\nExposes [MyTypography] tokens directly from the active [MyTheme].\n\nExample:\n```dart\nText(\n  'Section Title',\n  style: context.textTheme.titleLarge,\n);\n```",
       "members": [
         "DefaultTextStyle get defaultTextStyle",
         "MyTypography get textTheme",

@@ -201,7 +201,7 @@ class MyText extends StatelessWidget {
   }
 
   TextStyle _getTextStyle(BuildContext context) {
-    final defaults = context.bodyMedium;
+    final defaults = context.textTheme.bodyMedium;
     final baseStyle = defaults.copyWith(color: context.colorScheme.foreground);
     final inheritedStyle = DefaultTextStyle.of(context).style;
     final parameterStyle = TextStyle(
@@ -264,7 +264,8 @@ class MyTextSpan extends TextSpan {
     bool isTextThrough,
     Color? lineThroughColor,
   ) {
-    final defaults = context?.bodyMedium ?? MyTypography.geist().bodyMedium;
+    final defaults =
+        context?.textTheme.bodyMedium ?? MyTypography.geist().bodyMedium;
     final baseStyle = defaults.copyWith(color: context?.colorScheme.foreground);
     final inheritedStyle = context == null
         ? null

@@ -281,7 +281,7 @@ class MyDivider extends StatelessWidget {
           text,
           style:
               textStyle ??
-              context.bodySmall.copyWith(
+              context.textTheme.bodySmall.copyWith(
                 color: context.colorScheme.mutedForeground,
               ),
         );

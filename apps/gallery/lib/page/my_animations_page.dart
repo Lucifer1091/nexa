@@ -172,7 +172,7 @@ class _MyAnimationsPageState extends State<MyAnimationsPage> {
       padding: const EdgeInsets.symmetric(horizontal: 16),
       child: _SurfaceCard(
         child: DefaultTextStyle(
-          style: context.titleMedium.copyWith(
+          style: context.textTheme.titleMedium.copyWith(
             color: context.colorScheme.secondaryForeground,
             fontWeight: FontWeight.w600,
           ),
@@ -197,7 +197,7 @@ class _MyAnimationsPageState extends State<MyAnimationsPage> {
       padding: const EdgeInsets.symmetric(horizontal: 16),
       child: _SurfaceCard(
         child: DefaultTextStyle(
-          style: context.titleMedium
+          style: context.textTheme.titleMedium
               .merge(MyTypography.geistMonoStyle)
               .copyWith(
                 color: context.colorScheme.secondaryForeground,
@@ -749,7 +749,7 @@ class _OnTapScalerDemoState extends State<_OnTapScalerDemo> {
                   children: [
                     Text(
                       'Tap scaler card',
-                      style: context.bodyMedium.copyWith(
+                      style: context.textTheme.bodyMedium.copyWith(
                         fontWeight: FontWeight.w700,
                         color: context.colorScheme.secondaryForeground,
                       ),
@@ -757,7 +757,7 @@ class _OnTapScalerDemoState extends State<_OnTapScalerDemo> {
                     const SizedBox(height: 4),
                     Text(
                       'Recorded taps: $_tapCount',
-                      style: context.bodyMedium.copyWith(
+                      style: context.textTheme.bodyMedium.copyWith(
                         color: context.colorScheme.secondaryForeground,
                       ),
                     ),
@@ -827,7 +827,7 @@ class _FeatureCard extends StatelessWidget {
           const SizedBox(height: 18),
           Text(
             card.title,
-            style: context.bodyMedium.copyWith(
+            style: context.textTheme.bodyMedium.copyWith(
               fontWeight: FontWeight.w700,
               color: context.colorScheme.secondaryForeground,
             ),
@@ -835,7 +835,7 @@ class _FeatureCard extends StatelessWidget {
           const SizedBox(height: 4),
           Text(
             card.subtitle,
-            style: context.bodyMedium.copyWith(
+            style: context.textTheme.bodyMedium.copyWith(
               color: context.colorScheme.secondaryForeground,
             ),
           ),
@@ -876,7 +876,7 @@ class _ShakeDemoIcon extends StatelessWidget {
                 item.title,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: context.bodySmall.copyWith(
+                style: context.textTheme.bodySmall.copyWith(
                   color: context.colorScheme.foreground,
                 ),
               ),
@@ -943,7 +943,7 @@ class _RoutePreviewPage extends StatelessWidget {
                 const SizedBox(height: 16),
                 Text(
                   option.label,
-                  style: context.headlineSmall.copyWith(
+                  style: context.textTheme.headlineSmall.copyWith(
                     fontWeight: FontWeight.w700,
                     color: foreground,
                   ),
@@ -951,7 +951,9 @@ class _RoutePreviewPage extends StatelessWidget {
                 const SizedBox(height: 10),
                 Text(
                   'This preview page uses the selected route animation to enter the stack.',
-                  style: context.bodyMedium.copyWith(color: foreground),
+                  style: context.textTheme.bodyMedium.copyWith(
+                    color: foreground,
+                  ),
                 ),
                 const SizedBox(height: 20),
                 MyButton(

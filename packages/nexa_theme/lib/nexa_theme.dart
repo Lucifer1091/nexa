@@ -7,8 +7,8 @@
 /// Part of the [nexa](https://github.com/Lucifer1091/nexa) package family.
 library;
 
-import 'src/themes/my_color_scheme.dart';
-import 'src/themes/my_theme.dart';
+import 'src/themes/color_scheme.dart';
+import 'src/themes/theme.dart';
 
 export 'color.dart';
 export 'constants.dart';

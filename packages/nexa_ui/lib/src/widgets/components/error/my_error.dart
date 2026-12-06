@@ -224,7 +224,7 @@ class MyError extends StatelessWidget {
         if (title != null) ...[
           MyText(
             title,
-            style: titleStyle ?? context.titleMedium,
+            style: titleStyle ?? context.textTheme.titleMedium,
             textAlign: TextAlign.center,
           ),
           const Gap(4),
@@ -232,7 +232,7 @@ class MyError extends StatelessWidget {
         if (subtitle != null) ...[
           MyText(
             subtitle,
-            style: subtitleStyle ?? context.bodyMedium,
+            style: subtitleStyle ?? context.textTheme.bodyMedium,
             textAlign: TextAlign.center,
           ),
         ],

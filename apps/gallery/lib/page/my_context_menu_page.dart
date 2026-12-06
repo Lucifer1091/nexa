@@ -179,7 +179,7 @@ class _MyContextMenuPageState extends State<MyContextMenuPage> {
           ),
           child: MyText(
             'Delete',
-            style: context.bodyMedium.copyWith(
+            style: context.textTheme.bodyMedium.copyWith(
               color: context.colorScheme.destructive,
             ),
           ),
@@ -219,7 +219,7 @@ class _MyContextMenuPageState extends State<MyContextMenuPage> {
         const SizedBox(height: 8),
         MyText(
           _controlledOpen ? 'Open state: true' : 'Open state: false',
-          style: context.bodySmall.copyWith(
+          style: context.textTheme.bodySmall.copyWith(
             color: context.colorScheme.mutedForeground,
           ),
         ),
@@ -255,7 +255,7 @@ class _ContextTarget extends StatelessWidget {
               const SizedBox(height: 4),
               MyText(
                 'Right-click or long-press',
-                style: context.bodySmall.copyWith(
+                style: context.textTheme.bodySmall.copyWith(
                   color: context.colorScheme.mutedForeground,
                 ),
               ),

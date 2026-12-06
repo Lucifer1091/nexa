@@ -32,15 +32,14 @@ class _TabStyle extends AnimatedWidget {
     // To enabled TextStyle.lerp(style1, style2, value), both styles must have
     // the same value of inherit. Force that to be inherit=true here.
     final defaultStyle =
-        (labelStyle ?? tabBarTheme.labelStyle ?? context.bodyMedium).copyWith(
-          inherit: true,
-        );
+        (labelStyle ?? tabBarTheme.labelStyle ?? context.textTheme.bodyMedium)
+            .copyWith(inherit: true);
 
     final defaultUnselectedStyle =
         (unselectedLabelStyle ??
                 tabBarTheme.unselectedLabelStyle ??
                 labelStyle ??
-                context.bodyMedium)
+                context.textTheme.bodyMedium)
             .copyWith(inherit: true);
 
     final textStyle = selected

@@ -104,7 +104,7 @@ class MyBottomSheet {
             ),
           header ?? const SizedBox(),
           if (title != null)
-            Text(title, style: context.titleLarge)
+            Text(title, style: context.textTheme.titleLarge)
           else
             const SizedBox(),
           if (showDivider) ...[

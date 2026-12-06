@@ -107,13 +107,13 @@ class MyHoverCardPage extends StatelessWidget {
   Widget _richInfoWidget(BuildContext context) {
     return MyTooltip(
       richMessage: TextSpan(
-        style: context.bodySmall.copyWith(
+        style: context.textTheme.bodySmall.copyWith(
           color: context.colorScheme.popoverForeground,
         ),
         children: [
           TextSpan(
             text: 'Status: ',
-            style: context.bodySmall.copyWith(
+            style: context.textTheme.bodySmall.copyWith(
               color: context.colorScheme.popoverForeground,
               fontWeight: FontWeight.w700,
             ),
@@ -157,7 +157,7 @@ class MyHoverCardPage extends StatelessWidget {
           ),
         ],
       ),
-      textStyle: context.bodySmall.copyWith(
+      textStyle: context.textTheme.bodySmall.copyWith(
         color: context.colorScheme.primaryForeground,
       ),
       child: MyButton(
@@ -207,7 +207,7 @@ class _ProfileCard extends StatelessWidget {
                   children: [
                     MyText(
                       title,
-                      style: context.bodyMedium.copyWith(
+                      style: context.textTheme.bodyMedium.copyWith(
                         fontWeight: FontWeight.w600,
                         color: context.colorScheme.popoverForeground,
                       ),
@@ -216,7 +216,7 @@ class _ProfileCard extends StatelessWidget {
                     MyText(
                       content,
                       textAlign: .left,
-                      style: context.bodyMedium.copyWith(
+                      style: context.textTheme.bodyMedium.copyWith(
                         color: context.colorScheme.mutedForeground,
                       ),
                     ),

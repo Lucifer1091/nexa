@@ -84,7 +84,7 @@ class MyBulletList extends StatelessWidget {
       return const SizedBox.shrink();
     }
 
-    final symbolStyle = context.bodyMedium.copyWith(
+    final symbolStyle = context.textTheme.bodyMedium.copyWith(
       color: symbolColor ?? context.colorScheme.primary,
     );
     final crossAxisAlignment =
@@ -92,7 +92,7 @@ class MyBulletList extends StatelessWidget {
 
     final childTextStyle = textColor == null
         ? null
-        : context.bodyMedium.copyWith(color: textColor);
+        : context.textTheme.bodyMedium.copyWith(color: textColor);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,

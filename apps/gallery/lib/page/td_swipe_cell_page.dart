@@ -73,7 +73,7 @@ class TDSwipeCellPage extends StatelessWidget {
                 },
                 children: [
                   MySwipeCellAction(
-                    backgroundColor: ThemeColors.error.shade500,
+                    backgroundColor: MyColors.error.shade500,
                     label: '删除',
                     onPressed: (context) {
                       debugPrint('点击action');
@@ -107,7 +107,7 @@ class TDSwipeCellPage extends StatelessWidget {
           ),
           MySwipeCellAction(
             flex: 60,
-            backgroundColor: ThemeColors.error.shade500,
+            backgroundColor: MyColors.error.shade500,
             label: '删除',
           ),
         ],
@@ -126,7 +126,7 @@ class TDSwipeCellPage extends StatelessWidget {
         children: [
           MySwipeCellAction(
             flex: 60,
-            backgroundColor: ThemeColors.blue.shade600,
+            backgroundColor: MyColors.blue.shade600,
             label: '保存',
           ),
           MySwipeCellAction(
@@ -136,7 +136,7 @@ class TDSwipeCellPage extends StatelessWidget {
           ),
           MySwipeCellAction(
             flex: 60,
-            backgroundColor: ThemeColors.error.shade500,
+            backgroundColor: MyColors.error.shade500,
             label: '删除',
           ),
         ],
@@ -154,7 +154,7 @@ class TDSwipeCellPage extends StatelessWidget {
         extentRatio: 60 / screenWidth,
         children: [
           MySwipeCellAction(
-            backgroundColor: ThemeColors.blue.shade600,
+            backgroundColor: MyColors.blue.shade600,
             label: '选择',
           ),
         ],
@@ -172,7 +172,7 @@ class TDSwipeCellPage extends StatelessWidget {
         extentRatio: 60 / screenWidth,
         children: [
           MySwipeCellAction(
-            backgroundColor: ThemeColors.blue.shade600,
+            backgroundColor: MyColors.blue.shade600,
             label: '选择',
           ),
         ],
@@ -187,7 +187,7 @@ class TDSwipeCellPage extends StatelessWidget {
           ),
           MySwipeCellAction(
             flex: 60,
-            backgroundColor: ThemeColors.error.shade500,
+            backgroundColor: MyColors.error.shade500,
             label: '删除',
           ),
         ],
@@ -218,7 +218,7 @@ class TDSwipeCellPage extends StatelessWidget {
                 ),
                 MySwipeCellAction(
                   flex: 80,
-                  backgroundColor: ThemeColors.error.shade500,
+                  backgroundColor: MyColors.error.shade500,
                   icon: Icons.delete,
                   label: '删除',
                 ),
@@ -239,7 +239,7 @@ class TDSwipeCellPage extends StatelessWidget {
                 ),
                 MySwipeCellAction(
                   flex: 60,
-                  backgroundColor: ThemeColors.error.shade500,
+                  backgroundColor: MyColors.error.shade500,
                   icon: Icons.delete,
                 ),
               ],
@@ -261,7 +261,7 @@ class TDSwipeCellPage extends StatelessWidget {
                 ),
                 MySwipeCellAction(
                   flex: 60,
-                  backgroundColor: ThemeColors.error.shade500,
+                  backgroundColor: MyColors.error.shade500,
                   direction: Axis.vertical,
                   icon: Icons.delete,
                   label: '删除',
@@ -297,13 +297,13 @@ class TDSwipeCellPage extends StatelessWidget {
           ),
           MySwipeCellAction(
             flex: 60,
-            backgroundColor: ThemeColors.error.shade500,
+            backgroundColor: MyColors.error.shade500,
             label: '删除',
           ),
         ],
         confirms: [
           MySwipeCellAction(
-            backgroundColor: ThemeColors.error.shade500,
+            backgroundColor: MyColors.error.shade500,
             label: '确认删除',
             confirmIndex: const [1],
           ),

@@ -153,7 +153,7 @@ class MyTablePage extends StatelessWidget {
               children: [
                 MyButton(
                   text: 'Revise',
-                  textStyle: context.bodyMedium.copyWith(
+                  textStyle: context.textTheme.bodyMedium.copyWith(
                     color: context.colorScheme.primary,
                   ),
                   type: MyButtonType.text,
@@ -162,7 +162,7 @@ class MyTablePage extends StatelessWidget {
                 ),
                 MyButton(
                   text: 'Pass',
-                  textStyle: context.bodyMedium.copyWith(
+                  textStyle: context.textTheme.bodyMedium.copyWith(
                     color: context.colorScheme.primary,
                   ),
                   type: MyButtonType.text,
@@ -265,7 +265,7 @@ class MyTablePage extends StatelessWidget {
               children: [
                 MyButton(
                   text: 'Revise',
-                  textStyle: context.bodyMedium.copyWith(
+                  textStyle: context.textTheme.bodyMedium.copyWith(
                     color: context.colorScheme.primary,
                   ),
                   type: MyButtonType.text,
@@ -274,7 +274,7 @@ class MyTablePage extends StatelessWidget {
                 ),
                 MyButton(
                   text: 'Pass',
-                  textStyle: context.bodyMedium.copyWith(
+                  textStyle: context.textTheme.bodyMedium.copyWith(
                     color: context.colorScheme.primary,
                   ),
                   type: MyButtonType.text,

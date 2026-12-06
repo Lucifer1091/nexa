@@ -96,13 +96,13 @@ class MyCellStyle {
     hoverColor = context.colorScheme.muted.scaleAlpha(0.8);
     leftIconColor = context.colorScheme.primary;
     rightIconColor = context.colorScheme.primary;
-    titleStyle = context.bodyLarge.copyWith(
+    titleStyle = context.textTheme.bodyLarge.copyWith(
       color: context.colorScheme.foreground,
     );
     requiredStyle = titleStyle?.copyWith(
       color: context.colorScheme.destructive,
     );
-    descriptionStyle = context.bodyMedium.copyWith(
+    descriptionStyle = context.textTheme.bodyMedium.copyWith(
       color: context.colorScheme.mutedForeground,
     );
     noteStyle = titleStyle!.copyWith(
@@ -111,7 +111,7 @@ class MyCellStyle {
     arrowColor = context.colorScheme.mutedForeground;
     groupBorderedColor = context.colorScheme.border;
     borderedColor = context.colorScheme.border;
-    groupTitleStyle = context.titleLarge.copyWith(
+    groupTitleStyle = context.textTheme.titleLarge.copyWith(
       color: context.colorScheme.foreground,
       fontWeight: FontWeight.w600,
     );

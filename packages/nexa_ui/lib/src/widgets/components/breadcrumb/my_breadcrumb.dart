@@ -96,10 +96,14 @@ class MyBreadcrumb extends StatelessWidget {
 
     final effectiveTextStyle =
         textStyle ??
-        context.bodySmall.copyWith(color: context.colorScheme.mutedForeground);
+        context.textTheme.bodySmall.copyWith(
+          color: context.colorScheme.mutedForeground,
+        );
     final effectiveCurrentTextStyle =
         currentTextStyle ??
-        context.bodySmall.copyWith(color: context.colorScheme.foreground);
+        context.textTheme.bodySmall.copyWith(
+          color: context.colorScheme.foreground,
+        );
     final effectiveSeparatorColor =
         separatorColor ?? context.colorScheme.mutedForeground;
     final effectiveSeparator = separator ?? arrowSeparator;
@@ -299,7 +303,7 @@ class MyBreadcrumbSeparator extends StatelessWidget {
     if (slash != null) {
       return MyText(
         slash!,
-        style: context.bodySmall.copyWith(color: effectiveColor),
+        style: context.textTheme.bodySmall.copyWith(color: effectiveColor),
       );
     }
 
@@ -510,7 +514,7 @@ class MyBreadcrumbMenuItem extends StatelessWidget {
         child: DefaultTextStyle.merge(
           style:
               textStyle ??
-              context.bodySmall.copyWith(
+              context.textTheme.bodySmall.copyWith(
                 color: context.colorScheme.popoverForeground,
               ),
           child: child ?? MyText(text!),

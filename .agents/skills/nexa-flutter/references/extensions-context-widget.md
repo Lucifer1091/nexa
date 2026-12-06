@@ -160,7 +160,7 @@ Example:
 ```dart
 Text(
   'Section Title',
-  style: context.titleLarge,
+  style: context.textTheme.titleLarge,
 );
 ```
 

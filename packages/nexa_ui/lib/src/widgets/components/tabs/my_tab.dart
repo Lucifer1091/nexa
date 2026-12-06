@@ -136,14 +136,17 @@ class MyTab extends Tab {
 
   Widget _buildLabelText(BuildContext context) {
     if (child != null) {
-      return DefaultTextStyle.merge(style: context.titleSmall, child: child!);
+      return DefaultTextStyle.merge(
+        style: context.textTheme.titleSmall,
+        child: child!,
+      );
     }
 
     return Text(
       text!,
       softWrap: false,
       overflow: TextOverflow.fade,
-      style: context.bodyMedium.copyWith(fontSize: _getFontSize),
+      style: context.textTheme.bodyMedium.copyWith(fontSize: _getFontSize),
     );
   }
 

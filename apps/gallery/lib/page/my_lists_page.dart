@@ -123,7 +123,7 @@ class MyListsPage extends StatelessWidget {
                     ),
                     child: Text(
                       label,
-                      style: context.bodyMedium.copyWith(
+                      style: context.textTheme.bodyMedium.copyWith(
                         color: context.colorScheme.foreground,
                         fontWeight: FontWeight.w600,
                       ),
@@ -146,7 +146,7 @@ class MyListsPage extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
       child: Text(
         'Pipeline',
-        style: context.titleMedium.copyWith(
+        style: context.textTheme.titleMedium.copyWith(
           fontWeight: FontWeight.w800,
           color: context.colorScheme.foreground,
         ),
@@ -157,7 +157,7 @@ class MyListsPage extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
       child: Text(
         'Footer slot: helpful for totals, captions, or next actions.',
-        style: context.bodySmall.copyWith(
+        style: context.textTheme.bodySmall.copyWith(
           color: context.colorScheme.secondaryForeground,
         ),
       ),
@@ -202,14 +202,14 @@ class MyListsPage extends StatelessWidget {
               ),
               title: Text(
                 item,
-                style: context.titleSmall.copyWith(
+                style: context.textTheme.titleSmall.copyWith(
                   fontWeight: FontWeight.w700,
                   color: context.colorScheme.foreground,
                 ),
               ),
               subtitle: Text(
                 'Typed item builder receives index and value together.',
-                style: context.bodySmall.copyWith(
+                style: context.textTheme.bodySmall.copyWith(
                   color: context.colorScheme.secondaryForeground,
                 ),
               ),
@@ -227,7 +227,7 @@ class MyListsPage extends StatelessWidget {
       padding: const EdgeInsets.only(bottom: 12),
       child: Text(
         'Board snapshot',
-        style: context.titleMedium.copyWith(
+        style: context.textTheme.titleMedium.copyWith(
           fontWeight: FontWeight.w800,
           color: context.colorScheme.foreground,
         ),
@@ -249,7 +249,7 @@ class MyListsPage extends StatelessWidget {
       padding: const EdgeInsets.only(top: 12),
       child: Text(
         'Header, loading state, and footer stay full-width while items remain in a true sliver grid.',
-        style: context.bodySmall.copyWith(
+        style: context.textTheme.bodySmall.copyWith(
           color: context.colorScheme.secondaryForeground,
         ),
       ),
@@ -298,7 +298,7 @@ class MyListsPage extends StatelessWidget {
                       alignment: Alignment.center,
                       child: Text(
                         '${index + 1}',
-                        style: context.titleSmall.copyWith(
+                        style: context.textTheme.titleSmall.copyWith(
                           fontWeight: FontWeight.w800,
                           color: color,
                         ),
@@ -307,7 +307,7 @@ class MyListsPage extends StatelessWidget {
                     const Spacer(),
                     Text(
                       item,
-                      style: context.titleSmall.copyWith(
+                      style: context.textTheme.titleSmall.copyWith(
                         fontWeight: FontWeight.w800,
                         color: context.colorScheme.foreground,
                       ),
@@ -315,7 +315,7 @@ class MyListsPage extends StatelessWidget {
                     const SizedBox(height: 4),
                     Text(
                       'Grid builder receives the typed value and index together.',
-                      style: context.bodySmall.copyWith(
+                      style: context.textTheme.bodySmall.copyWith(
                         color: context.colorScheme.secondaryForeground,
                       ),
                     ),
@@ -412,7 +412,7 @@ class _ReorderableGridViewDemoState extends State<_ReorderableGridViewDemo> {
                   const Spacer(),
                   Text(
                     _items[index],
-                    style: context.titleSmall.copyWith(
+                    style: context.textTheme.titleSmall.copyWith(
                       fontWeight: FontWeight.w800,
                       color: context.colorScheme.foreground,
                     ),
@@ -420,7 +420,7 @@ class _ReorderableGridViewDemoState extends State<_ReorderableGridViewDemo> {
                   const SizedBox(height: 6),
                   Text(
                     'Hold and move',
-                    style: context.bodySmall.copyWith(
+                    style: context.textTheme.bodySmall.copyWith(
                       color: context.colorScheme.secondaryForeground,
                     ),
                   ),
@@ -744,7 +744,7 @@ MyStoryBuilder _storySlide({
           const Spacer(),
           Text(
             title,
-            style: context.headlineMedium.copyWith(
+            style: context.textTheme.headlineMedium.copyWith(
               color: Colors.white,
               fontWeight: FontWeight.w800,
             ),
@@ -752,7 +752,7 @@ MyStoryBuilder _storySlide({
           const SizedBox(height: 10),
           Text(
             message,
-            style: context.bodyLarge.copyWith(
+            style: context.textTheme.bodyLarge.copyWith(
               color: Colors.white.withValues(alpha: 0.92),
             ),
           ),
@@ -787,7 +787,7 @@ class _StatusChip extends StatelessWidget {
       ),
       child: Text(
         label,
-        style: context.bodySmall.copyWith(
+        style: context.textTheme.bodySmall.copyWith(
           fontWeight: FontWeight.w600,
           color: color ?? context.colorScheme.foreground,
         ),
@@ -827,7 +827,7 @@ class _PagerCard extends StatelessWidget {
           const Spacer(),
           Text(
             title,
-            style: context.headlineSmall.copyWith(
+            style: context.textTheme.headlineSmall.copyWith(
               color: Colors.white,
               fontWeight: FontWeight.w800,
             ),
@@ -835,7 +835,7 @@ class _PagerCard extends StatelessWidget {
           const SizedBox(height: 8),
           Text(
             message,
-            style: context.bodyMedium.copyWith(
+            style: context.textTheme.bodyMedium.copyWith(
               color: Colors.white.withValues(alpha: 0.92),
             ),
           ),
@@ -890,7 +890,7 @@ class _OverflowableStackDemo extends StatelessWidget {
                             ),
                             child: Text(
                               'Stack bounds',
-                              style: context.bodyMedium.copyWith(
+                              style: context.textTheme.bodyMedium.copyWith(
                                 color: context.colorScheme.secondaryForeground,
                                 fontWeight: FontWeight.w700,
                               ),
@@ -913,7 +913,7 @@ class _OverflowableStackDemo extends StatelessWidget {
                 ),
                 Text(
                   'Outside taps: $count',
-                  style: context.bodyMedium.copyWith(
+                  style: context.textTheme.bodyMedium.copyWith(
                     color: context.colorScheme.secondaryForeground,
                     fontWeight: FontWeight.w700,
                   ),

@@ -535,7 +535,9 @@ class _MyMenuBarTriggerState extends State<_MyMenuBarTrigger> {
                 child: IconTheme.merge(
                   data: IconThemeData(color: foreground, size: 16),
                   child: DefaultTextStyle.merge(
-                    style: context.bodyMedium.copyWith(color: foreground),
+                    style: context.textTheme.bodyMedium.copyWith(
+                      color: foreground,
+                    ),
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
@@ -549,7 +551,7 @@ class _MyMenuBarTriggerState extends State<_MyMenuBarTrigger> {
                           IconTheme.merge(
                             data: IconThemeData(color: secondaryForeground),
                             child: DefaultTextStyle.merge(
-                              style: context.bodySmall.copyWith(
+                              style: context.textTheme.bodySmall.copyWith(
                                 color: secondaryForeground,
                               ),
                               child: widget.item.trailing!,

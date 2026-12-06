@@ -461,7 +461,7 @@ class _MyOtpSlotState extends State<MyOtpSlot> {
 
     final defaultStyle =
         widget.style ??
-        context.bodyMedium
+        context.textTheme.bodyMedium
             .merge(MyTypography.geistMonoStyle)
             .copyWith(color: theme.colorScheme.foreground);
 

@@ -119,7 +119,7 @@ class MySliderState extends State<MySlider> {
   bool get enabled => widget.onChanged != null;
 
   /// The text style of the left and right labels.
-  TextStyle get labelTextStyle => context.bodyMedium.copyWith(
+  TextStyle get labelTextStyle => context.textTheme.bodyMedium.copyWith(
     fontSize: 16,
     color: enabled
         ? context.colorScheme.foreground
@@ -329,7 +329,7 @@ class _MyRangeSliderState extends State<MyRangeSlider> {
 
   bool get enabled => widget.onChanged != null;
 
-  TextStyle get labelTextStyle => context.bodyMedium.copyWith(
+  TextStyle get labelTextStyle => context.textTheme.bodyMedium.copyWith(
     fontSize: 16,
     color: enabled
         ? context.colorScheme.foreground

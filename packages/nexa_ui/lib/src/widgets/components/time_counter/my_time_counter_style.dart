@@ -72,12 +72,12 @@ class MyTimeCounterStyle {
       case MyTimeCounterSize.small:
         if (theme == MyTimeCounterTheme.defaultTheme) {
           width = height = null;
-          font = context.bodyMedium;
+          font = context.textTheme.bodyMedium;
           fontSize = splitFontSize = font.fontSize ?? 14;
           fontHeight = splitFontHeight = font.height ?? (22 / fontSize!);
         } else {
           width = height = 20;
-          font = context.bodySmall;
+          font = context.textTheme.bodySmall;
           fontSize = splitFontSize = font.fontSize ?? 12;
           fontHeight = splitFontHeight = null;
         }
@@ -85,12 +85,12 @@ class MyTimeCounterStyle {
       case MyTimeCounterSize.medium:
         if (theme == MyTimeCounterTheme.defaultTheme) {
           width = height = null;
-          font = context.bodyLarge;
+          font = context.textTheme.bodyLarge;
           fontSize = splitFontSize = font.fontSize ?? 16;
           fontHeight = splitFontHeight = font.height ?? (24 / fontSize!);
         } else {
           width = height = 24;
-          font = context.bodyMedium;
+          font = context.textTheme.bodyMedium;
           fontSize = splitFontSize = font.fontSize ?? 14;
           fontHeight = splitFontHeight = null;
         }
@@ -98,12 +98,12 @@ class MyTimeCounterStyle {
       case MyTimeCounterSize.large:
         if (theme == MyTimeCounterTheme.defaultTheme) {
           width = height = null;
-          font = context.titleSmall;
+          font = context.textTheme.titleSmall;
           fontSize = splitFontSize = font.fontSize ?? 18;
           fontHeight = splitFontHeight = font.height ?? (26 / fontSize!);
         } else {
           width = height = 28;
-          font = context.bodyLarge;
+          font = context.textTheme.bodyLarge;
           fontSize = splitFontSize = font.fontSize ?? 16;
           fontHeight = splitFontHeight = null;
         }

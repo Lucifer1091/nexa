@@ -120,7 +120,7 @@ class MyBanner extends StatelessWidget {
                 padding: const EdgeInsets.only(bottom: 6),
                 child: Text(
                   label!,
-                  style: context.bodySmall.copyWith(color: fg),
+                  style: context.textTheme.bodySmall.copyWith(color: fg),
                   overflow: TextOverflow.ellipsis,
                   maxLines: 1,
                 ),

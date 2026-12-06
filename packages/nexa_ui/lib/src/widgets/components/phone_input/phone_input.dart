@@ -368,7 +368,7 @@ class _MyPhoneInputState extends State<MyPhoneInput> {
           const SizedBox(width: 16),
           Text(
             country.dialCode,
-            style: context.bodyMedium.copyWith(
+            style: context.textTheme.bodyMedium.copyWith(
               color: context.colorScheme.mutedForeground,
             ),
           ),

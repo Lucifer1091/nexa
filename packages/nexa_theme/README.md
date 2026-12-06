@@ -38,7 +38,7 @@ MyTheme(
 
 // Anywhere below:
 context.theme.colorScheme.primary;
-context.titleLarge; // Geist text styles
+context.textTheme.titleLarge; // Geist text styles
 ```
 
 - **Typography:** `MyTypography.geist()` (default), `MyTypography.custom(...)`

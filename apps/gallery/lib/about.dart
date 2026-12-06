@@ -38,7 +38,7 @@ class _AboutPageState extends State<AboutPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: ThemeColors.neutral.shade50,
+      backgroundColor: MyColors.neutral.shade50,
       appBar: AppBar(
         title: MyText('关于我们', textColor: context.colorScheme.primaryForeground),
       ),
@@ -64,8 +64,8 @@ class _AboutPageState extends State<AboutPage> {
   }) {
     Widget current = Row(
       children: [
-        Expanded(child: MyText(title, textColor: ThemeColors.neutral.shade900)),
-        MyText(desc ?? '', textColor: ThemeColors.neutral.shade500),
+        Expanded(child: MyText(title, textColor: MyColors.neutral.shade900)),
+        MyText(desc ?? '', textColor: MyColors.neutral.shade500),
       ],
     );
     current = Container(

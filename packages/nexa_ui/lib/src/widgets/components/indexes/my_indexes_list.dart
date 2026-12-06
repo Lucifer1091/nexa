@@ -124,7 +124,7 @@ class _MyIndexesListState extends State<MyIndexesList> {
                                 child: Center(
                                   child: MyText(
                                     e,
-                                    style: context.displaySmall,
+                                    style: context.textTheme.displaySmall,
                                     textColor:
                                         context.colorScheme.secondaryForeground,
                                   ),
@@ -148,8 +148,8 @@ class _MyIndexesListState extends State<MyIndexesList> {
                                 child: MyText(
                                   e,
                                   style: isActive
-                                      ? context.bodySmall
-                                      : context.labelSmall,
+                                      ? context.textTheme.bodySmall
+                                      : context.textTheme.labelSmall,
                                   textColor: isActive
                                       ? context.colorScheme.primaryForeground
                                       : context.colorScheme.foreground,

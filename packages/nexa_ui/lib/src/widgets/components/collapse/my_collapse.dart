@@ -320,7 +320,7 @@ class _MyCollapseState extends State<MyCollapse> {
           MyText(
             child.expandIconTextBuilder!(context, _isChildExpanded(index)),
             textAlign: TextAlign.right,
-            style: context.bodySmall.copyWith(
+            style: context.textTheme.bodySmall.copyWith(
               color: context.colorScheme.mutedForeground,
             ),
           ),

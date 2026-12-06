@@ -106,7 +106,7 @@ class _MyelectPageState extends State<MyelectPage> {
             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
             child: Text(
               'Fruits',
-              style: context.bodyMedium.copyWith(
+              style: context.textTheme.bodyMedium.copyWith(
                 fontWeight: FontWeight.w600,
                 color: context.colorScheme.popoverForeground,
               ),
@@ -294,7 +294,7 @@ class _MyelectPageState extends State<MyelectPage> {
           padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
           child: Text(
             'Fruits',
-            style: context.bodyMedium.copyWith(
+            style: context.textTheme.bodyMedium.copyWith(
               fontWeight: FontWeight.w600,
               color: context.colorScheme.popoverForeground,
             ),
@@ -324,7 +324,7 @@ class _MyelectPageState extends State<MyelectPage> {
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
               child: Text(
                 'Built lazily',
-                style: context.bodyMedium.copyWith(
+                style: context.textTheme.bodyMedium.copyWith(
                   fontWeight: FontWeight.w600,
                   color: context.colorScheme.popoverForeground,
                 ),
@@ -353,7 +353,7 @@ class _MyelectPageState extends State<MyelectPage> {
             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
             child: Text(
               'Release channels',
-              style: context.bodyMedium.copyWith(
+              style: context.textTheme.bodyMedium.copyWith(
                 fontWeight: FontWeight.w600,
                 color: context.colorScheme.popoverForeground,
               ),
@@ -411,7 +411,7 @@ class _MyelectPageState extends State<MyelectPage> {
         child: Text(
           'Results update as you type',
           textAlign: TextAlign.start,
-          style: context.bodyMedium.copyWith(
+          style: context.textTheme.bodyMedium.copyWith(
             fontWeight: FontWeight.w600,
             color: context.colorScheme.popoverForeground,
           ),
@@ -422,7 +422,7 @@ class _MyelectPageState extends State<MyelectPage> {
         child: Text(
           'Tip: search by region name like Asia or by abbreviations like PST.',
           textAlign: TextAlign.start,
-          style: context.bodySmall.copyWith(
+          style: context.textTheme.bodySmall.copyWith(
             color: context.colorScheme.popoverForeground.withValues(alpha: .7),
           ),
         ),
@@ -445,7 +445,7 @@ class _MyelectPageState extends State<MyelectPage> {
     BuildContext context,
     String? searchQuery,
   ) async {
-    final headerStyle = context.bodyMedium.copyWith(
+    final headerStyle = context.textTheme.bodyMedium.copyWith(
       fontWeight: FontWeight.w600,
       color: context.colorScheme.popoverForeground,
     );

@@ -80,7 +80,9 @@ class MyQuickSelectorWidget extends StatelessWidget {
               range.label,
               style:
                   style ??
-                  context.bodySmall.copyWith(fontWeight: FontWeight.w400),
+                  context.textTheme.bodySmall.copyWith(
+                    fontWeight: FontWeight.w400,
+                  ),
             ),
             pressElevation: 0,
             selected: selected == range.range,

@@ -69,7 +69,7 @@ class _TextLoaderState extends State<_TextLoader>
             'L',
             style:
                 widget.style ??
-                context.bodyMedium.copyWith(
+                context.textTheme.bodyMedium.copyWith(
                   fontSize: size,
                   fontWeight: FontWeight.w600,
                   color: main,
@@ -93,7 +93,7 @@ class _TextLoaderState extends State<_TextLoader>
             'ADING',
             style:
                 widget.style ??
-                context.bodyMedium.copyWith(
+                context.textTheme.bodyMedium.copyWith(
                   fontSize: size,
                   fontWeight: FontWeight.w600,
                   color: main,

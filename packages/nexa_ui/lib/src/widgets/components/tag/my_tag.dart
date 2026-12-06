@@ -227,14 +227,14 @@ class MyTag extends StatelessWidget {
   TextStyle? _getFont(BuildContext context) {
     switch (size) {
       case MyTagSize.extraLarge:
-        return context.bodyMedium;
+        return context.textTheme.bodyMedium;
       case MyTagSize.large:
-        return context.bodyMedium;
+        return context.textTheme.bodyMedium;
       case MyTagSize.small:
-        return context.labelMedium;
+        return context.textTheme.labelMedium;
       case MyTagSize.medium:
       case MyTagSize.custom:
-        return context.bodySmall;
+        return context.textTheme.bodySmall;
     }
   }
 

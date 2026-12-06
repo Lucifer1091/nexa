@@ -95,7 +95,7 @@ class MyActionSheetList extends StatelessWidget {
         children: [
           MyText(
             description,
-            fontSize: context.bodyMedium.fontSize,
+            fontSize: context.textTheme.bodyMedium.fontSize,
             textColor: context.colorScheme.mutedForeground,
           ),
         ],
@@ -154,7 +154,7 @@ class MyActionSheetList extends StatelessWidget {
                   ],
                   MyText(
                     item.label,
-                    fontSize: context.bodyLarge.fontSize,
+                    fontSize: context.textTheme.bodyLarge.fontSize,
                     textColor: item.disabled
                         ? context.colorScheme.mutedForeground.scaleAlpha(0.8)
                         : (item.textStyle?.color ??
@@ -186,7 +186,7 @@ class MyActionSheetList extends StatelessWidget {
             child: Center(
               child: MyText(
                 cancelText ?? MyTranslations.of(context).cancel,
-                fontSize: context.bodyLarge.fontSize,
+                fontSize: context.textTheme.bodyLarge.fontSize,
                 textColor: context.colorScheme.foreground,
               ),
             ),

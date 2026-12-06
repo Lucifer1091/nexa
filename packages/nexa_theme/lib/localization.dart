@@ -3,4 +3,4 @@
 /// A narrower import than `package:nexa_theme/nexa_theme.dart`.
 library;
 
-export 'src/localization/my_translations.dart';
+export 'src/localization/translations.dart';

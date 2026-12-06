@@ -176,20 +176,6 @@ void main() {
     });
   });
 
-  test('palette constants are complete material swatches', () {
-    for (final swatch in [
-      ...MyColors.values,
-      ThemeColors.blue,
-      ThemeColors.green,
-      ThemeColors.red,
-      ThemeColors.brown,
-    ]) {
-      for (final shade in [50, 100, 200, 300, 400, 500, 600, 700, 800, 900]) {
-        expect(swatch[shade], isNotNull, reason: '$swatch[$shade]');
-      }
-    }
-  });
-
   group('widgets', () {
     Widget themed(Widget child, {MyThemeData? data}) => MaterialApp(
       home: MyTheme(
@@ -217,10 +203,10 @@ void main() {
       );
 
       expect(context.textTheme, typography);
-      expect(context.displayLarge, typography.displayLarge);
-      expect(context.titleMedium, typography.titleMedium);
-      expect(context.bodySmall, typography.bodySmall);
-      expect(context.labelLarge, typography.labelLarge);
+      expect(context.textTheme.displayLarge, typography.displayLarge);
+      expect(context.textTheme.titleMedium, typography.titleMedium);
+      expect(context.textTheme.bodySmall, typography.bodySmall);
+      expect(context.textTheme.labelLarge, typography.labelLarge);
     });
 
     testWidgets('MyThemeAnimation animates between color schemes', (

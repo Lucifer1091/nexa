@@ -264,14 +264,14 @@ class MyMultiPicker extends StatelessWidget {
                 : Center(
                     child: MyText(
                       title,
-                      style: centerTextStyle ?? context.titleMedium,
+                      style: centerTextStyle ?? context.textTheme.titleMedium,
                     ),
                   ),
           ),
           MyButton(
             type: MyButtonType.ghost,
             text: rightText ?? MyTranslations.of(context).confirm,
-            textStyle: context.titleSmall.copyWith(
+            textStyle: context.textTheme.titleSmall.copyWith(
               color: context.colorScheme.primary,
             ),
             onTap: () {
@@ -649,14 +649,16 @@ class _MyMultiLinkedPickerState extends State<MyMultiLinkedPicker> {
                 : Center(
                     child: MyText(
                       widget.title,
-                      style: widget.centerTextStyle ?? context.titleMedium,
+                      style:
+                          widget.centerTextStyle ??
+                          context.textTheme.titleMedium,
                     ),
                   ),
           ),
           MyButton(
             type: MyButtonType.ghost,
             text: widget.rightText ?? MyTranslations.of(context).confirm,
-            textStyle: context.titleSmall.copyWith(
+            textStyle: context.textTheme.titleSmall.copyWith(
               color: context.colorScheme.primary,
             ),
             onTap: () {

@@ -61,7 +61,7 @@ class _MyTextPageState extends State<MyTextPage> {
   Widget _buildGeneralProp(BuildContext context) {
     return MyText(
       exampleTxt,
-      fontSize: context.headlineLarge.fontSize,
+      fontSize: context.textTheme.headlineLarge.fontSize,
       textColor: context.colorScheme.primary,
       backgroundColor: context.colorScheme.secondary,
     );
@@ -86,7 +86,7 @@ class _MyTextPageState extends State<MyTextPage> {
           const WidgetSpan(child: Icon(LucideIcons.settings, size: 24)),
         ],
       ),
-      fontSize: context.bodyLarge.fontSize,
+      fontSize: context.textTheme.bodyLarge.fontSize,
       textColor: context.colorScheme.primary,
       style: TextStyle(color: context.colorScheme.destructive, fontSize: 32),
     );
@@ -217,7 +217,7 @@ class _MyTextPageState extends State<MyTextPage> {
         children: [
           Text(
             'TrimMode.Length',
-            style: context.titleSmall.copyWith(
+            style: context.textTheme.titleSmall.copyWith(
               fontWeight: FontWeight.w700,
               color: context.colorScheme.secondaryForeground,
             ),
@@ -229,7 +229,7 @@ class _MyTextPageState extends State<MyTextPage> {
               _readMoreCopy,
               trimMode: TrimMode.Length,
               trimLength: 120,
-              style: context.bodyMedium.copyWith(
+              style: context.textTheme.bodyMedium.copyWith(
                 color: context.colorScheme.secondaryForeground,
               ),
               colorClickableText: context.colorScheme.primary,
@@ -238,7 +238,7 @@ class _MyTextPageState extends State<MyTextPage> {
           const SizedBox(height: 16),
           Text(
             'TrimMode.Line',
-            style: context.titleSmall.copyWith(
+            style: context.textTheme.titleSmall.copyWith(
               fontWeight: FontWeight.w700,
               color: context.colorScheme.secondaryForeground,
             ),
@@ -250,7 +250,7 @@ class _MyTextPageState extends State<MyTextPage> {
               _readMoreCopy,
               trimMode: TrimMode.Line,
               trimLines: 2,
-              style: context.bodyMedium.copyWith(
+              style: context.textTheme.bodyMedium.copyWith(
                 color: context.colorScheme.secondaryForeground,
               ),
               colorClickableText: context.colorScheme.primary,

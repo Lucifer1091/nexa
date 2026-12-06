@@ -58,7 +58,7 @@ class _SignUpPageState extends State<SignUpPage> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             spacing: 16,
             children: [
-              Text('Create an account', style: context.titleLarge),
+              Text('Create an account', style: context.textTheme.titleLarge),
               MyInput(
                 placeholder: 'Email',
                 keyboardType: TextInputType.emailAddress,

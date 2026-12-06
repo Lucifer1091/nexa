@@ -135,9 +135,10 @@ class _MyActionSheetGridState extends State<MyActionSheetGrid> {
         children: [
           MyText(
             widget.description,
-            fontSize: context.bodyMedium.fontSize,
+            fontSize: context.textTheme.bodyMedium.fontSize,
             textColor:
-                context.bodyMedium.color ?? context.colorScheme.mutedForeground,
+                context.textTheme.bodyMedium.color ??
+                context.colorScheme.mutedForeground,
           ),
         ],
       ),

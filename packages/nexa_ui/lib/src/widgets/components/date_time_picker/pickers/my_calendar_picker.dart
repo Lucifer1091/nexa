@@ -591,7 +591,7 @@ class _DatePickerDialogState extends State<_DatePickerDialog> {
                 type: MyButtonType.ghost,
                 onTap: _promoteView,
                 text: _headerLabel(_view, _viewType),
-                textStyle: context.bodyLarge,
+                textStyle: context.textTheme.bodyLarge,
               ),
             ),
             const Gap(16),

@@ -141,7 +141,7 @@ class _ExamplePageState extends State<ExamplePage> {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          MyText(widget.title, style: context.titleLarge),
+          MyText(widget.title, style: context.textTheme.titleLarge),
           Container(
             margin: const EdgeInsets.only(top: 4),
             child: MyText(widget.desc),

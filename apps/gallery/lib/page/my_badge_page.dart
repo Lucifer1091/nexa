@@ -502,7 +502,7 @@ class _BannerPreviewCard extends StatelessWidget {
         children: [
           Text(
             title,
-            style: context.titleSmall.copyWith(
+            style: context.textTheme.titleSmall.copyWith(
               fontWeight: FontWeight.w700,
               color: context.colorScheme.foreground,
             ),
@@ -510,7 +510,7 @@ class _BannerPreviewCard extends StatelessWidget {
           const SizedBox(height: 6),
           Text(
             subtitle,
-            style: context.bodySmall.copyWith(
+            style: context.textTheme.bodySmall.copyWith(
               color: context.colorScheme.mutedForeground,
             ),
           ),

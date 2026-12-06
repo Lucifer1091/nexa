@@ -282,7 +282,7 @@ class StateBadge extends StatelessWidget {
       ),
       child: Text(
         label,
-        style: context.bodySmall.copyWith(
+        style: context.textTheme.bodySmall.copyWith(
           fontWeight: FontWeight.w600,
           color: context.colorScheme.foreground,
         ),
@@ -392,7 +392,7 @@ class MessagePanel extends StatelessWidget {
                   children: [
                     Text(
                       title,
-                      style: context.titleMedium.copyWith(
+                      style: context.textTheme.titleMedium.copyWith(
                         fontWeight: FontWeight.w700,
                         color: context.colorScheme.foreground,
                       ),
@@ -400,7 +400,7 @@ class MessagePanel extends StatelessWidget {
                     const SizedBox(height: 6),
                     Text(
                       message,
-                      style: context.bodyMedium.copyWith(
+                      style: context.textTheme.bodyMedium.copyWith(
                         color: context.colorScheme.secondaryForeground,
                       ),
                     ),
@@ -448,7 +448,7 @@ class _AutoRefreshBuilderDemoState extends State<AutoRefreshBuilderDemo> {
                   children: [
                     Text(
                       'Heartbeat ticker',
-                      style: context.titleMedium.copyWith(
+                      style: context.textTheme.titleMedium.copyWith(
                         fontWeight: FontWeight.w700,
                         color: context.colorScheme.secondaryForeground,
                       ),
@@ -456,7 +456,7 @@ class _AutoRefreshBuilderDemoState extends State<AutoRefreshBuilderDemo> {
                     const SizedBox(height: 8),
                     Text(
                       '$tick',
-                      style: context.headlineLarge.copyWith(
+                      style: context.textTheme.headlineLarge.copyWith(
                         color: context.colorScheme.secondaryForeground,
                         fontWeight: FontWeight.w800,
                       ),
@@ -893,7 +893,7 @@ class HoverBuilderDemo extends StatelessWidget {
                 const SizedBox(height: 16),
                 Text(
                   hovering ? 'Pointer detected' : 'Hover over this panel',
-                  style: context.titleMedium.copyWith(
+                  style: context.textTheme.titleMedium.copyWith(
                     fontWeight: FontWeight.w700,
                     color: context.colorScheme.secondaryForeground,
                   ),
@@ -901,7 +901,7 @@ class HoverBuilderDemo extends StatelessWidget {
                 const SizedBox(height: 6),
                 Text(
                   'HoverBuilder keeps the interaction model down to one boolean.',
-                  style: context.bodyMedium.copyWith(
+                  style: context.textTheme.bodyMedium.copyWith(
                     color: context.colorScheme.secondaryForeground,
                   ),
                 ),
@@ -982,7 +982,7 @@ class _FocusableControlBuilderDemoState
                         Expanded(
                           child: Text(
                             'Focusable control surface',
-                            style: context.titleMedium.copyWith(
+                            style: context.textTheme.titleMedium.copyWith(
                               fontWeight: FontWeight.w700,
                               color: context.colorScheme.secondaryForeground,
                             ),
@@ -1015,7 +1015,7 @@ class _FocusableControlBuilderDemoState
                     const SizedBox(height: 14),
                     Text(
                       'Activate it with mouse, Enter, or Space.',
-                      style: context.bodyMedium.copyWith(
+                      style: context.textTheme.bodyMedium.copyWith(
                         color: context.colorScheme.secondaryForeground,
                       ),
                     ),
@@ -1054,7 +1054,7 @@ class KeepAliveWrapperDemo extends StatelessWidget {
             children: [
               Text(
                 'Switch tabs and keep each tab state alive.',
-                style: context.bodyMedium.copyWith(
+                style: context.textTheme.bodyMedium.copyWith(
                   color: context.colorScheme.secondaryForeground,
                 ),
               ),
@@ -1116,7 +1116,7 @@ class _KeepAliveTabState extends State<_KeepAliveTab> {
       children: [
         Text(
           '${widget.label} tab',
-          style: context.titleMedium.copyWith(
+          style: context.textTheme.titleMedium.copyWith(
             fontWeight: FontWeight.w700,
             color: context.colorScheme.secondaryForeground,
           ),
@@ -1176,7 +1176,7 @@ class _LifecycleEventHandlerDemoState extends State<LifecycleEventHandlerDemo>
           children: [
             Text(
               'Background the app and come back to trigger new lifecycle entries.',
-              style: context.bodyMedium.copyWith(
+              style: context.textTheme.bodyMedium.copyWith(
                 color: context.colorScheme.secondaryForeground,
               ),
             ),
@@ -1200,7 +1200,7 @@ class _LifecycleEventHandlerDemoState extends State<LifecycleEventHandlerDemo>
             const SizedBox(height: 16),
             Text(
               'Recent events',
-              style: context.titleMedium.copyWith(
+              style: context.textTheme.titleMedium.copyWith(
                 fontWeight: FontWeight.w700,
                 color: context.colorScheme.secondaryForeground,
               ),
@@ -1272,7 +1272,7 @@ class _ListenablesBuilderDemoState extends State<ListenablesBuilderDemo> {
                   children: [
                     Text(
                       'Combined listenable state',
-                      style: context.titleMedium.copyWith(
+                      style: context.textTheme.titleMedium.copyWith(
                         fontWeight: FontWeight.w700,
                         color: context.colorScheme.secondaryForeground,
                       ),
@@ -1280,7 +1280,7 @@ class _ListenablesBuilderDemoState extends State<ListenablesBuilderDemo> {
                     const SizedBox(height: 8),
                     Text(
                       '${_count.value} cards selected',
-                      style: context.headlineSmall.copyWith(
+                      style: context.textTheme.headlineSmall.copyWith(
                         color: context.colorScheme.secondaryForeground,
                         fontWeight: FontWeight.w800,
                       ),
@@ -1425,7 +1425,7 @@ class _ScrollControllerBuilderDemoState
                             ),
                             child: Text(
                               'Scrollable row ${index + 1}',
-                              style: context.bodyMedium.copyWith(
+                              style: context.textTheme.bodyMedium.copyWith(
                                 color: context.colorScheme.secondaryForeground,
                               ),
                             ),
@@ -1467,7 +1467,7 @@ class _ValueLayoutBuilderDemoState extends State<ValueLayoutBuilderDemo> {
               children: [
                 Text(
                   'This host injects a custom value into box constraints during layout.',
-                  style: context.bodyMedium.copyWith(
+                  style: context.textTheme.bodyMedium.copyWith(
                     color: context.colorScheme.secondaryForeground,
                   ),
                 ),
@@ -1527,7 +1527,7 @@ class _ValueLayoutBuilderDemoState extends State<ValueLayoutBuilderDemo> {
                                 top: 0,
                                 child: Text(
                                   'width ${constraints.maxWidth.toStringAsFixed(0)}\nvalue ${constraints.value.toStringAsFixed(2)}',
-                                  style: context.bodySmall.copyWith(
+                                  style: context.textTheme.bodySmall.copyWith(
                                     color:
                                         context.colorScheme.secondaryForeground,
                                   ),
@@ -1546,7 +1546,7 @@ class _ValueLayoutBuilderDemoState extends State<ValueLayoutBuilderDemo> {
           const Gap(16),
           Text(
             'Injected value ${(100 * _progress).round()}%',
-            style: context.bodyMedium.copyWith(
+            style: context.textTheme.bodyMedium.copyWith(
               fontWeight: FontWeight.w600,
               color: context.colorScheme.foreground,
             ),
@@ -1629,7 +1629,7 @@ class _ValueBuilderDemo extends StatelessWidget {
                 Expanded(
                   child: Text(
                     'Local value: $count',
-                    style: context.titleSmall.copyWith(
+                    style: context.textTheme.titleSmall.copyWith(
                       color: context.colorScheme.secondaryForeground,
                       fontWeight: FontWeight.w800,
                     ),
@@ -1716,7 +1716,7 @@ class _DelayedBuilderDemoState extends State<_DelayedBuilderDemo> {
                   const SizedBox(width: 12),
                   Text(
                     'Preparing content...',
-                    style: context.bodyMedium.copyWith(
+                    style: context.textTheme.bodyMedium.copyWith(
                       color: context.colorScheme.secondaryForeground,
                     ),
                   ),
@@ -1733,7 +1733,7 @@ class _DelayedBuilderDemoState extends State<_DelayedBuilderDemo> {
                     const SizedBox(width: 12),
                     Text(
                       'Content is ready',
-                      style: context.titleSmall.copyWith(
+                      style: context.textTheme.titleSmall.copyWith(
                         color: context.colorScheme.secondaryForeground,
                         fontWeight: FontWeight.w700,
                       ),

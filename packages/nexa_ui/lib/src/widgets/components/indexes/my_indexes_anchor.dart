@@ -76,7 +76,9 @@ class MyIndexesAnchor extends StatelessWidget {
                 textColor: isPinned
                     ? context.colorScheme.primaryForeground
                     : null,
-                style: (isPinned ? context.labelMedium : context.titleSmall),
+                style: (isPinned
+                    ? context.textTheme.labelMedium
+                    : context.textTheme.titleSmall),
               ),
             );
       },

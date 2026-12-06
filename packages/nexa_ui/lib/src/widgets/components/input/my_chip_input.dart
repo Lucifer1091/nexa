@@ -1146,7 +1146,10 @@ class _MyChipInputState<T> extends State<MyChipInput<T>> {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          DefaultTextStyle.merge(style: context.bodySmall, child: child),
+          DefaultTextStyle.merge(
+            style: context.textTheme.bodySmall,
+            child: child,
+          ),
           if (widget.removable) ...[
             const SizedBox(width: 4),
             MyButton(

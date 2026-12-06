@@ -370,7 +370,7 @@ class _MyStepperState extends State<MyStepper> {
                     controller: _textController,
                     enabled: !widget.disabled && !widget.disableInput,
                     focusNode: _focusNode,
-                    style: context.bodyMedium.copyWith(
+                    style: context.textTheme.bodyMedium.copyWith(
                       fontSize: _getFontSize(),
                       color: widget.disabled
                           ? context.colorScheme.mutedForeground

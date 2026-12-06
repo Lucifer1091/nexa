@@ -87,7 +87,7 @@ class MySwipeCellAction extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final style = context.labelMedium;
+    final style = context.textTheme.labelMedium;
 
     final children = <Widget>[
       if (icon != null)

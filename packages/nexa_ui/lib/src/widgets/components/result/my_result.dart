@@ -89,14 +89,14 @@ class MyResult extends StatelessWidget {
         const Gap(16),
         MyText(
           title,
-          style: titleStyle ?? context.titleLarge,
+          style: titleStyle ?? context.textTheme.titleLarge,
           textAlign: TextAlign.center,
         ),
         const Gap(4),
         if (subtitle != null) ...[
           MyText(
             subtitle,
-            style: subtitleStyle ?? context.bodyMedium,
+            style: subtitleStyle ?? context.textTheme.bodyMedium,
             textAlign: TextAlign.center,
           ),
         ],

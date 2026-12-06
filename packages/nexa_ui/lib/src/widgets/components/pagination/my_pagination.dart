@@ -242,7 +242,7 @@ class MyPagination extends StatelessWidget {
       size: buttonSize,
       width: _buttonExtent,
       padding: EdgeInsets.zero,
-      textStyle: context.bodySmall,
+      textStyle: context.textTheme.bodySmall,
       onTap: selected ? null : () => _selectPage(currentPage),
       text: '$currentPage',
     );

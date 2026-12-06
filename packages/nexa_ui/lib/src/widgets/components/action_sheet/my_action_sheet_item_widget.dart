@@ -96,7 +96,7 @@ class _MyActionSheetItemWidgetState extends State<MyActionSheetItemWidget> {
           ],
           MyText(
             item!.label,
-            fontSize: context.bodySmall.fontSize,
+            fontSize: context.textTheme.bodySmall.fontSize,
             textColor: context.colorScheme.foreground,
             style: item!.textStyle,
           ),
@@ -164,7 +164,7 @@ Widget buildCancelButton(
         child: Center(
           child: MyText(
             cancelText ?? MyTranslations.of(context).cancel,
-            fontSize: context.bodyLarge.fontSize,
+            fontSize: context.textTheme.bodyLarge.fontSize,
             textColor: context.colorScheme.foreground,
           ),
         ),

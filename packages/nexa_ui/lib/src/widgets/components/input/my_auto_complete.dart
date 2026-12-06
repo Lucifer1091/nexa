@@ -508,7 +508,7 @@ class _MyAutoCompleteState extends State<MyAutoComplete> {
       child: Text(
         suggestion,
         textAlign: .start,
-        style: context.bodyMedium.copyWith(
+        style: context.textTheme.bodyMedium.copyWith(
           color: context.colorScheme.popoverForeground,
         ),
       ),

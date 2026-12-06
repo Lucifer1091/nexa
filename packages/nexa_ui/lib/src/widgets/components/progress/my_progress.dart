@@ -453,7 +453,7 @@ class _ProgressIndicatorState extends State<ProgressIndicator>
       case MyProgressStatus.danger:
         return context.colorScheme.destructive;
       case MyProgressStatus.success:
-        return ThemeColors.success.shade600;
+        return MyColors.success;
     }
   }
 
@@ -668,7 +668,7 @@ class _ProgressIndicatorState extends State<ProgressIndicator>
     return IconTheme(
       data: IconThemeData(color: _effectiveColor, size: iconSize),
       child: DefaultTextStyle(
-        style: context.bodyMedium.copyWith(
+        style: context.textTheme.bodyMedium.copyWith(
           color: labelColor,
           fontSize: fontSize,
           fontWeight: fontWeight,

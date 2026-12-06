@@ -214,14 +214,14 @@ class _PaginationExampleLayout extends StatelessWidget {
           if (label != null)
             MyText(
               label!,
-              style: context.bodySmall.copyWith(
+              style: context.textTheme.bodySmall.copyWith(
                 color: context.colorScheme.mutedForeground,
               ),
             ),
           child,
           MyText(
             'Page $page of $totalPages',
-            style: context.bodySmall.copyWith(
+            style: context.textTheme.bodySmall.copyWith(
               color: context.colorScheme.mutedForeground,
             ),
           ),

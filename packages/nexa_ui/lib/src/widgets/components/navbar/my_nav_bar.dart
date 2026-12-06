@@ -161,14 +161,15 @@ class MyNavBar extends StatelessWidget {
                                           right: itemPadding.right / 2,
                                         ),
                                   child: DefaultTextStyle.merge(
-                                    style: context.bodyMedium.copyWith(
-                                      color: Color.lerp(
-                                        selectedColor.withValues(alpha: 0),
-                                        selectedColor,
-                                        t,
-                                      ),
-                                      fontWeight: FontWeight.w600,
-                                    ),
+                                    style: context.textTheme.bodyMedium
+                                        .copyWith(
+                                          color: Color.lerp(
+                                            selectedColor.withValues(alpha: 0),
+                                            selectedColor,
+                                            t,
+                                          ),
+                                          fontWeight: FontWeight.w600,
+                                        ),
                                     child: item.title,
                                   ),
                                 ),

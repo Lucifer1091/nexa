@@ -122,11 +122,11 @@ class MyLoader extends StatelessWidget {
   TextStyle _getStyle(BuildContext context) {
     return style ??
         switch (size) {
-          MyLoaderSize.extraLarge => context.titleLarge,
-          MyLoaderSize.large => context.bodyLarge,
-          MyLoaderSize.medium => context.bodyMedium,
-          MyLoaderSize.small => context.bodySmall,
-          MyLoaderSize.extraSmall => context.labelSmall,
+          MyLoaderSize.extraLarge => context.textTheme.titleLarge,
+          MyLoaderSize.large => context.textTheme.bodyLarge,
+          MyLoaderSize.medium => context.textTheme.bodyMedium,
+          MyLoaderSize.small => context.textTheme.bodySmall,
+          MyLoaderSize.extraSmall => context.textTheme.labelSmall,
         };
   }
 

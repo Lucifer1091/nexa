@@ -103,7 +103,7 @@ class MyDropCapText extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final TextStyle bodyLarge = context.bodyLarge;
+    final TextStyle bodyLarge = context.textTheme.bodyLarge;
 
     TextStyle textStyle = TextStyle(
       color: bodyLarge.color ?? context.colorScheme.foreground,

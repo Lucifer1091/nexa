@@ -2,7 +2,7 @@ import 'dart:ui';
 
 import 'package:material_ui/material_ui.dart';
 
-import '../constants/my_radius.dart';
+import '../constants/radius.dart';
 import '../extensions/context/theme.dart';
 
 /// A themed [Scrollbar] with a thin, rounded thumb in the border color.

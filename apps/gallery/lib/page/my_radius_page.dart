@@ -155,7 +155,7 @@ class _RadiusTile extends StatelessWidget {
           const SizedBox(height: 10),
           Text(
             '${spec.name.capitalize}',
-            style: context.titleSmall.copyWith(
+            style: context.textTheme.titleSmall.copyWith(
               color: colors.foreground,
               fontWeight: FontWeight.w700,
             ),

@@ -53,13 +53,13 @@ class _TDPopoverPage extends State<MyPopoverPage> {
           children: [
             Text(
               'Dimensions',
-              style: context.headlineSmall.copyWith(
+              style: context.textTheme.headlineSmall.copyWith(
                 fontWeight: FontWeight.w600,
               ),
             ),
             Text(
               'Set the dimensions for the layer.',
-              style: context.bodyMedium,
+              style: context.textTheme.bodyMedium,
             ),
             const Gap(8),
             ...layer.map(

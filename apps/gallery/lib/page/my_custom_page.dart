@@ -56,7 +56,7 @@ class MyCustomPage extends StatelessWidget {
       ),
       child: Text(
         'Signal Boost',
-        style: context.headlineLarge.copyWith(
+        style: context.textTheme.headlineLarge.copyWith(
           color: Colors.white,
           fontWeight: FontWeight.w800,
         ),
@@ -87,7 +87,7 @@ class MyCustomPage extends StatelessWidget {
             const SizedBox(width: 10),
             Text(
               'Gradient Border',
-              style: context.titleSmall.copyWith(
+              style: context.textTheme.titleSmall.copyWith(
                 fontWeight: FontWeight.w700,
                 color: context.colorScheme.foreground,
               ),
@@ -117,7 +117,7 @@ class MyCustomPage extends StatelessWidget {
           Expanded(
             child: Text(
               MyFaker.generateLoremIpsumWords(20),
-              style: context.bodyMedium.copyWith(
+              style: context.textTheme.bodyMedium.copyWith(
                 color: context.colorScheme.secondaryForeground,
               ),
             ),
@@ -150,7 +150,7 @@ class MyCustomPage extends StatelessWidget {
           children: [
             Text(
               'ClipShadow',
-              style: context.titleSmall.copyWith(
+              style: context.textTheme.titleSmall.copyWith(
                 fontWeight: FontWeight.w800,
                 color: const Color(0xFF14532D),
               ),
@@ -158,7 +158,7 @@ class MyCustomPage extends StatelessWidget {
             const SizedBox(height: 6),
             Text(
               'The shadow follows the custom ticket-style path.',
-              style: context.bodyMedium.copyWith(
+              style: context.textTheme.bodyMedium.copyWith(
                 color: const Color(0xFF166534),
               ),
             ),
@@ -195,7 +195,7 @@ class MyCustomPage extends StatelessWidget {
             Expanded(
               child: Text(
                 'Border beam keeps a moving accent around the panel.',
-                style: context.bodyMedium.copyWith(
+                style: context.textTheme.bodyMedium.copyWith(
                   color: context.colorScheme.secondaryForeground,
                 ),
               ),
@@ -223,7 +223,7 @@ class MyCustomPage extends StatelessWidget {
             children: [
               Text(
                 'Glass panel',
-                style: context.titleSmall.copyWith(
+                style: context.textTheme.titleSmall.copyWith(
                   color: Colors.white,
                   fontWeight: FontWeight.w700,
                 ),
@@ -231,7 +231,7 @@ class MyCustomPage extends StatelessWidget {
               const SizedBox(height: 8),
               Text(
                 'BackdropFilter only applies inside this card.',
-                style: context.bodySmall.copyWith(
+                style: context.textTheme.bodySmall.copyWith(
                   color: Colors.white.withValues(alpha: 0.9),
                 ),
               ),
@@ -301,7 +301,7 @@ class _DoublePressBackDemoPage extends StatelessWidget {
                         children: [
                           Text(
                             'This whole route is wrapped with DoublePressBackWidget.',
-                            style: context.titleMedium.copyWith(
+                            style: context.textTheme.titleMedium.copyWith(
                               fontWeight: FontWeight.w700,
                               color: context.colorScheme.secondaryForeground,
                             ),
@@ -309,7 +309,7 @@ class _DoublePressBackDemoPage extends StatelessWidget {
                           const SizedBox(height: 10),
                           Text(
                             'First back press shows a SnackBar. The next one within two seconds allows the route to close.',
-                            style: context.bodyMedium.copyWith(
+                            style: context.textTheme.bodyMedium.copyWith(
                               color: context.colorScheme.secondaryForeground,
                             ),
                           ),
@@ -353,7 +353,7 @@ class _LimitTextScaleDemo extends StatelessWidget {
             children: [
               Text(
                 title,
-                style: context.titleSmall.copyWith(
+                style: context.textTheme.titleSmall.copyWith(
                   fontWeight: FontWeight.w700,
                   color: context.colorScheme.secondaryForeground,
                 ),
@@ -378,7 +378,7 @@ class _LimitTextScaleDemo extends StatelessWidget {
               title: 'Uncapped - 1.8x',
               child: Text(
                 'This copy uses the full inherited text scale factor.',
-                style: context.bodyMedium.copyWith(
+                style: context.textTheme.bodyMedium.copyWith(
                   color: context.colorScheme.foreground,
                 ),
               ),
@@ -391,7 +391,7 @@ class _LimitTextScaleDemo extends StatelessWidget {
                 maxTextScaleFactor: 1.2,
                 child: Text(
                   'This copy is clamped by LimitTextScaleWidget.',
-                  style: context.bodyMedium.copyWith(
+                  style: context.textTheme.bodyMedium.copyWith(
                     color: context.colorScheme.foreground,
                   ),
                 ),
@@ -448,7 +448,7 @@ class _BackdropFrame extends StatelessWidget {
                   ),
                   child: Text(
                     label,
-                    style: context.bodySmall.copyWith(
+                    style: context.textTheme.bodySmall.copyWith(
                       color: Colors.white,
                       fontWeight: FontWeight.w600,
                     ),

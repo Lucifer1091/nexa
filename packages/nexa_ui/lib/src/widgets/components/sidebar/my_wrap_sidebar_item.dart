@@ -211,7 +211,9 @@ class MyWrapSideBarItem extends StatelessWidget {
       right: badge?.type == MyBadgeType.redPoint ? 4 : -4,
       child: MyText(
         label,
-        style: selected ? (selectedTextStyle ?? context.bodyLarge) : textStyle,
+        style: selected
+            ? (selectedTextStyle ?? context.textTheme.bodyLarge)
+            : textStyle,
         fontWeight: selected && enabled ? FontWeight.w600 : FontWeight.w400,
         softWrap: true,
         textColor: !enabled

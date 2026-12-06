@@ -83,18 +83,18 @@ class _MyStepsItems extends StatelessWidget {
   };
 
   TextStyle indexStyle(BuildContext context) => switch (size) {
-    MyStepSize.large => context.bodyLarge,
-    MyStepSize.medium => context.bodyLarge,
-    MyStepSize.small => context.bodyMedium.copyWith(fontSize: 15),
-    MyStepSize.extraSmall => context.bodyMedium,
+    MyStepSize.large => context.textTheme.bodyLarge,
+    MyStepSize.medium => context.textTheme.bodyLarge,
+    MyStepSize.small => context.textTheme.bodyMedium.copyWith(fontSize: 15),
+    MyStepSize.extraSmall => context.textTheme.bodyMedium,
   };
 
   TextStyle titleStyle(BuildContext context, Color color) =>
       switch (size) {
-        MyStepSize.large => context.bodyLarge,
-        MyStepSize.medium => context.bodyLarge,
-        MyStepSize.small => context.bodyMedium.copyWith(fontSize: 15),
-        MyStepSize.extraSmall => context.bodyMedium,
+        MyStepSize.large => context.textTheme.bodyLarge,
+        MyStepSize.medium => context.textTheme.bodyLarge,
+        MyStepSize.small => context.textTheme.bodyMedium.copyWith(fontSize: 15),
+        MyStepSize.extraSmall => context.textTheme.bodyMedium,
       }.copyWith(
         fontWeight: type == MyStepType.steps || type == MyStepType.timeline
             ? FontWeight.w600
@@ -105,10 +105,10 @@ class _MyStepsItems extends StatelessWidget {
       );
 
   TextStyle contentStyle(BuildContext context, Color color) => switch (size) {
-    MyStepSize.large => context.bodySmall.copyWith(fontSize: 13),
-    MyStepSize.medium => context.bodySmall.copyWith(fontSize: 13),
-    MyStepSize.small => context.bodySmall,
-    MyStepSize.extraSmall => context.bodySmall,
+    MyStepSize.large => context.textTheme.bodySmall.copyWith(fontSize: 13),
+    MyStepSize.medium => context.textTheme.bodySmall.copyWith(fontSize: 13),
+    MyStepSize.small => context.textTheme.bodySmall,
+    MyStepSize.extraSmall => context.textTheme.bodySmall,
   }.copyWith(color: color);
 
   double get minHeight => switch (size) {

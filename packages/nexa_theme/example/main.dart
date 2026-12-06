@@ -36,10 +36,10 @@ class _ThemeExampleState extends State<ThemeExample> {
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Text('nexa_theme', style: context.displayLarge),
+                  Text('nexa_theme', style: context.textTheme.displayLarge),
                   Text(
                     'Geist, with the zinc + blue scheme.',
-                    style: context.bodyMedium.copyWith(
+                    style: context.textTheme.bodyMedium.copyWith(
                       color: context.theme.colorScheme.mutedForeground,
                     ),
                   ),

@@ -201,7 +201,7 @@ abstract class _MyPopupBaseState<T extends _MyPopupBasePanel> extends State<T>
           width: 48,
           height: 4,
           decoration: BoxDecoration(
-            color: ThemeColors.neutral.shade200,
+            color: MyColors.neutral.shade200,
             borderRadius: BorderRadius.circular(2),
           ),
         ),
@@ -364,8 +364,10 @@ class _MyPopupBottomDisplayPanelState
       padding: const EdgeInsets.symmetric(horizontal: 16),
       child: MyText(
         widget.title ?? '',
-        textColor: widget.titleColor ?? ThemeColors.neutral.shade900,
-        style: context.titleLarge.copyWith(fontSize: widget.titleFontSize),
+        textColor: widget.titleColor ?? MyColors.neutral.shade900,
+        style: context.textTheme.titleLarge.copyWith(
+          fontSize: widget.titleFontSize,
+        ),
         fontWeight: FontWeight.w700,
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
@@ -497,7 +499,7 @@ class _MyPopupBottomConfirmPanelState
         children: [
           _buildActionButton(
             text: widget.leftText ?? MyTranslations.of(context).cancel,
-            color: widget.leftTextColor ?? ThemeColors.neutral.shade800,
+            color: widget.leftTextColor ?? MyColors.neutral.shade800,
             onTap: widget.leftClick,
             left: true,
           ),
@@ -505,8 +507,8 @@ class _MyPopupBottomConfirmPanelState
             child: Center(
               child: MyText(
                 widget.title ?? '',
-                textColor: widget.titleColor ?? ThemeColors.neutral.shade900,
-                style: context.titleLarge.copyWith(
+                textColor: widget.titleColor ?? MyColors.neutral.shade900,
+                style: context.textTheme.titleLarge.copyWith(
                   fontSize: widget.titleFontSize,
                 ),
                 fontWeight: FontWeight.w700,
@@ -517,7 +519,7 @@ class _MyPopupBottomConfirmPanelState
           ),
           _buildActionButton(
             text: widget.rightText ?? MyTranslations.of(context).confirm,
-            color: widget.rightTextColor ?? ThemeColors.blue.shade600,
+            color: widget.rightTextColor ?? MyColors.blue.shade600,
             onTap: widget.rightClick,
             left: false,
           ),
@@ -538,12 +540,16 @@ class _MyPopupBottomConfirmPanelState
       child: MyText(
         text,
         textColor: color,
-        style: (left ? context.bodyLarge : context.titleMedium).copyWith(
-          color: color,
-          fontSize: left
-              ? widget.leftTextFontSize ?? context.bodyLarge.fontSize
-              : widget.rightTextFontSize ?? context.titleMedium.fontSize,
-        ),
+        style:
+            (left ? context.textTheme.bodyLarge : context.textTheme.titleMedium)
+                .copyWith(
+                  color: color,
+                  fontSize: left
+                      ? widget.leftTextFontSize ??
+                            context.textTheme.bodyLarge.fontSize
+                      : widget.rightTextFontSize ??
+                            context.textTheme.titleMedium.fontSize,
+                ),
         fontWeight: left ? FontWeight.w400 : FontWeight.w600,
       ),
     ),

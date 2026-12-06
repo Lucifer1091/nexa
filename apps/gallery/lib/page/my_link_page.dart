@@ -192,10 +192,10 @@ class MyLinkPage extends StatelessWidget {
       'Read the docs at https://example.com/docs?source=display-demo or send feedback to https://example.com/feedback.',
       shouldTrimParams: true,
       maxLines: 4,
-      textStyle: context.bodyMedium.copyWith(
+      textStyle: context.textTheme.bodyMedium.copyWith(
         color: context.colorScheme.secondaryForeground,
       ),
-      linkStyle: context.bodyMedium.copyWith(
+      linkStyle: context.textTheme.bodyMedium.copyWith(
         color: context.colorScheme.primary,
         fontWeight: FontWeight.w700,
         decoration: TextDecoration.underline,

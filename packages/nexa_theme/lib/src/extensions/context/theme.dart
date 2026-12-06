@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../../themes/my_color_scheme.dart';
-import '../../themes/my_theme.dart';
+import '../../themes/color_scheme.dart';
+import '../../themes/theme.dart';
 
 /// Theme-oriented shortcuts for [BuildContext].
 ///

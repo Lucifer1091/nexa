@@ -375,7 +375,7 @@ class _MyTextareaState extends State<MyTextarea> {
 
   @override
   Widget build(BuildContext context) {
-    final effectiveTextStyle = context.bodyMedium
+    final effectiveTextStyle = context.textTheme.bodyMedium
         .copyWith(color: context.colorScheme.foreground)
         .merge(widget.style);
 
@@ -383,7 +383,7 @@ class _MyTextareaState extends State<MyTextarea> {
 
     final effectiveDecoration = (const MyDecoration()).merge(widget.decoration);
 
-    final effectivePlaceholderStyle = context.bodyMedium.merge(
+    final effectivePlaceholderStyle = context.textTheme.bodyMedium.merge(
       widget.placeholderStyle,
     );
 

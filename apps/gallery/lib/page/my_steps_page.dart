@@ -502,7 +502,7 @@ class _MyStepsPageState extends State<MyStepsPage> {
                 softWrap: true,
                 maxLines: 2,
                 overflow: TextOverflow.visible,
-                style: context.bodyMedium,
+                style: context.textTheme.bodyMedium,
               ),
             ),
           ),
@@ -587,7 +587,7 @@ class _MyStepsPageState extends State<MyStepsPage> {
           MyStepItem(
             customTitle: MyText(
               'Create a project',
-              style: context.titleMedium.copyWith(
+              style: context.textTheme.titleMedium.copyWith(
                 fontWeight: FontWeight.w600,
                 fontSize: 18,
               ),
@@ -603,7 +603,7 @@ class _MyStepsPageState extends State<MyStepsPage> {
           MyStepItem(
             customTitle: MyText(
               'Add dependencies',
-              style: context.titleMedium.copyWith(
+              style: context.textTheme.titleMedium.copyWith(
                 fontWeight: FontWeight.w600,
                 fontSize: 18,
               ),
@@ -618,7 +618,7 @@ class _MyStepsPageState extends State<MyStepsPage> {
           MyStepItem(
             customTitle: MyText(
               'Run the project',
-              style: context.titleMedium.copyWith(
+              style: context.textTheme.titleMedium.copyWith(
                 fontWeight: FontWeight.w600,
                 fontSize: 18,
               ),

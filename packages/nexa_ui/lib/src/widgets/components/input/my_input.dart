@@ -1130,7 +1130,7 @@ class MyInputState extends State<MyInput>
       widget.style,
       _statesController.value,
     );
-    final TextStyle style = _getInputStyleForState(context.bodyMedium)
+    final TextStyle style = _getInputStyleForState(context.textTheme.bodyMedium)
         .merge(providedStyle);
     final Brightness keyboardAppearance = context.colorScheme.brightness;
     final TextEditingController controller = _effectiveController;

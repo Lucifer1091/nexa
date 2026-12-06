@@ -66,7 +66,7 @@ class MyCollapsePageState extends State<MyCollapsePage> {
             return MyText(item.headerValue);
           },
           isExpanded: item.isExpanded,
-          body: MyText(randomString, style: context.bodyMedium),
+          body: MyText(randomString, style: context.textTheme.bodyMedium),
         );
       }).toList(),
     );
@@ -86,7 +86,7 @@ class MyCollapsePageState extends State<MyCollapsePage> {
             return MyText(item.headerValue);
           },
           isExpanded: item.isExpanded,
-          body: MyText(randomString, style: context.bodyMedium),
+          body: MyText(randomString, style: context.textTheme.bodyMedium),
         );
       }).toList(),
     );
@@ -107,7 +107,7 @@ class MyCollapsePageState extends State<MyCollapsePage> {
             return MyText(item.headerValue);
           },
           isExpanded: item.isExpanded,
-          body: MyText(randomString, style: context.bodyMedium),
+          body: MyText(randomString, style: context.textTheme.bodyMedium),
         );
       }).toList(),
     );
@@ -130,7 +130,7 @@ class MyCollapsePageState extends State<MyCollapsePage> {
             return isExpanded ? 'Collapse' : 'Expand';
           },
           isExpanded: item.isExpanded,
-          body: MyText(randomString, style: context.bodyMedium),
+          body: MyText(randomString, style: context.textTheme.bodyMedium),
         );
       }).toList(),
     );
@@ -152,7 +152,7 @@ class MyCollapsePageState extends State<MyCollapsePage> {
           },
           isExpanded: item.isExpanded,
           value: item.expandedValue,
-          body: MyText(randomString, style: context.bodyMedium),
+          body: MyText(randomString, style: context.textTheme.bodyMedium),
         );
       }).toList(),
     );

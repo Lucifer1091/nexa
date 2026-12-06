@@ -133,8 +133,10 @@ class MyBadge extends StatelessWidget {
     final foreground = textColor ?? context.colorScheme.destructiveForeground;
 
     return switch (size) {
-      MyBadgeSize.large => context.labelMedium,
-      MyBadgeSize.small => context.labelSmall.copyWith(fontSize: 10.5),
+      MyBadgeSize.large => context.textTheme.labelMedium,
+      MyBadgeSize.small => context.textTheme.labelSmall.copyWith(
+        fontSize: 10.5,
+      ),
     }.copyWith(color: foreground, fontWeight: FontWeight.w500).merge(style);
   }
 

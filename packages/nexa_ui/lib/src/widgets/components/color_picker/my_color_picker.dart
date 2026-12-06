@@ -736,7 +736,7 @@ class _MyColorPickerState extends State<MyColorPicker> {
                             crossAxisAlignment: CrossAxisAlignment.stretch,
                             children: [
                               DefaultTextStyle(
-                                style: context.titleMedium,
+                                style: context.textTheme.titleMedium,
                                 child:
                                     widget.dialogTitle ??
                                     Text(

@@ -1439,7 +1439,7 @@ class MySelectState<T> extends State<MySelect<T>> {
       child: Text(
         MyTranslations.of(context).noOptions,
         textAlign: TextAlign.center,
-        style: context.bodyMedium.copyWith(
+        style: context.textTheme.bodyMedium.copyWith(
           color: context.colorScheme.popoverForeground,
         ),
       ),
@@ -1456,7 +1456,7 @@ class MySelectState<T> extends State<MySelect<T>> {
       child: Text(
         error.toString(),
         textAlign: TextAlign.center,
-        style: context.bodyMedium.copyWith(
+        style: context.textTheme.bodyMedium.copyWith(
           color: context.colorScheme.destructive,
         ),
       ),
@@ -1607,7 +1607,7 @@ class MySelectState<T> extends State<MySelect<T>> {
         final TextStyle resultDefaultTextStyle;
 
         if (controller.value.isNotEmpty) {
-          resultDefaultTextStyle = context.bodyMedium.copyWith(
+          resultDefaultTextStyle = context.textTheme.bodyMedium.copyWith(
             color: theme.colorScheme.foreground,
           );
           switch (isMultiSelect) {
@@ -1631,7 +1631,9 @@ class MySelectState<T> extends State<MySelect<T>> {
           );
           resultDefaultTextStyle =
               widget.placeholderStyle ??
-              context.bodyMedium.copyWith(color: theme.colorScheme.foreground);
+              context.textTheme.bodyMedium.copyWith(
+                color: theme.colorScheme.foreground,
+              );
           result = widget.placeholder!;
         }
         return DefaultTextStyle(style: resultDefaultTextStyle, child: result);
@@ -1995,11 +1997,15 @@ class _MyOptionState<T> extends State<MyOption<T>> {
 
     final effectiveTextStyle =
         widget.textStyle ??
-        context.bodyMedium.copyWith(color: theme.colorScheme.popoverForeground);
+        context.textTheme.bodyMedium.copyWith(
+          color: theme.colorScheme.popoverForeground,
+        );
 
     final effectiveSelectedTextStyle =
         widget.selectedTextStyle ??
-        context.bodyMedium.copyWith(color: theme.colorScheme.popoverForeground);
+        context.textTheme.bodyMedium.copyWith(
+          color: theme.colorScheme.popoverForeground,
+        );
 
     final effectiveSelectedBackgroundColor = widget.selectedBackgroundColor;
 

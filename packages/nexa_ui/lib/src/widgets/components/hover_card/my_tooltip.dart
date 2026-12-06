@@ -115,7 +115,7 @@ class MyTooltip extends StatelessWidget {
           ),
       textStyle:
           textStyle ??
-          context.bodySmall.copyWith(
+          context.textTheme.bodySmall.copyWith(
             color: context.colorScheme.popoverForeground,
           ),
       textAlign: textAlign,

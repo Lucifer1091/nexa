@@ -576,8 +576,8 @@ class MyTableState extends State<MyTable> {
       maxLines: 1,
       overflow: overflow,
       style: isHeader
-          ? context.bodyMedium.copyWith(fontWeight: FontWeight.w600)
-          : context.bodyMedium,
+          ? context.textTheme.bodyMedium.copyWith(fontWeight: FontWeight.w600)
+          : context.textTheme.bodyMedium,
     );
 
     if (isHeader) {

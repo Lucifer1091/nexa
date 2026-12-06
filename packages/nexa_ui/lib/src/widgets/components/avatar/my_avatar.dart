@@ -181,9 +181,9 @@ class MyAvatar extends StatelessWidget {
   TextStyle? _getTextStyle(BuildContext context, {Color? color}) {
     return style ??
         switch (size) {
-          MyAvatarSize.large => context.titleLarge,
-          MyAvatarSize.medium => context.titleMedium,
-          MyAvatarSize.small => context.titleSmall,
+          MyAvatarSize.large => context.textTheme.titleLarge,
+          MyAvatarSize.medium => context.textTheme.titleMedium,
+          MyAvatarSize.small => context.textTheme.titleSmall,
         }.copyWith(
           color: color ?? textColor ?? context.colorScheme.primaryForeground,
         );

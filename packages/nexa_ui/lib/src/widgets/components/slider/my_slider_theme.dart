@@ -50,25 +50,25 @@ class MySliderThemeData {
   }) : _baseSliderThemeData = sliderThemeData,
        scaleTextStyle =
            scaleTextStyle ??
-           context.bodyMedium.copyWith(
+           context.textTheme.bodyMedium.copyWith(
              fontSize: 14,
              color: context.colorScheme.foreground,
            ),
        disabledScaleTextStyle =
            disabledScaleTextStyle ??
-           context.bodyMedium.copyWith(
+           context.textTheme.bodyMedium.copyWith(
              fontSize: 14,
              color: context.colorScheme.mutedForeground,
            ),
        thumbTextStyle =
            thumbTextStyle ??
-           context.bodyMedium.copyWith(
+           context.textTheme.bodyMedium.copyWith(
              fontSize: 14,
              color: context.colorScheme.foreground,
            ),
        disabledThumbTextStyle =
            disabledThumbTextStyle ??
-           context.bodyMedium.copyWith(
+           context.textTheme.bodyMedium.copyWith(
              fontSize: 14,
              color: context.colorScheme.mutedForeground,
            ),
@@ -95,25 +95,25 @@ class MySliderThemeData {
   }) : _baseSliderThemeData = sliderThemeData,
        scaleTextStyle =
            scaleTextStyle ??
-           context.bodyMedium.copyWith(
+           context.textTheme.bodyMedium.copyWith(
              fontSize: 14,
              color: context.colorScheme.foreground,
            ),
        disabledScaleTextStyle =
            disabledScaleTextStyle ??
-           context.bodyMedium.copyWith(
+           context.textTheme.bodyMedium.copyWith(
              fontSize: 14,
              color: context.colorScheme.mutedForeground,
            ),
        thumbTextStyle =
            thumbTextStyle ??
-           context.bodyMedium.copyWith(
+           context.textTheme.bodyMedium.copyWith(
              fontSize: 14,
              color: context.colorScheme.foreground,
            ),
        disabledThumbTextStyle =
            disabledThumbTextStyle ??
-           context.bodyMedium.copyWith(
+           context.textTheme.bodyMedium.copyWith(
              fontSize: 14,
              color: context.colorScheme.mutedForeground,
            ),

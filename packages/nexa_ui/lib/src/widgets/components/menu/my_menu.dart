@@ -555,9 +555,8 @@ class _MyMenuButtonState extends State<MyMenuButton> {
                 child: IconTheme.merge(
                   data: IconThemeData(color: foreground, size: 16),
                   child: DefaultTextStyle.merge(
-                    style: (widget.textStyle ?? context.bodyMedium).copyWith(
-                      color: foreground,
-                    ),
+                    style: (widget.textStyle ?? context.textTheme.bodyMedium)
+                        .copyWith(color: foreground),
                     child: Row(
                       mainAxisSize: group.direction == Axis.vertical
                           ? .max
@@ -582,7 +581,7 @@ class _MyMenuButtonState extends State<MyMenuButton> {
                           IconTheme.merge(
                             data: IconThemeData(color: secondaryForeground),
                             child: DefaultTextStyle.merge(
-                              style: context.bodyMedium.copyWith(
+                              style: context.textTheme.bodyMedium.copyWith(
                                 color: secondaryForeground,
                               ),
                               child: widget.trailing!,
@@ -710,7 +709,7 @@ class MyMenuLabel extends StatelessWidget implements MyMenuItem {
           (padding ?? const EdgeInsets.symmetric(horizontal: 8, vertical: 6))
               .add(group.itemPadding),
       child: DefaultTextStyle.merge(
-        style: (textStyle ?? context.bodyMedium).copyWith(
+        style: (textStyle ?? context.textTheme.bodyMedium).copyWith(
           color: context.colorScheme.mutedForeground,
           fontWeight: FontWeight.w600,
         ),
@@ -981,7 +980,7 @@ class MyMenuShortcut extends StatelessWidget {
   Widget build(BuildContext context) {
     return MyText(
       _labels(MyTranslations.of(context)).join(combiner),
-      style: (style ?? context.bodySmall).copyWith(
+      style: (style ?? context.textTheme.bodySmall).copyWith(
         color:
             DefaultTextStyle.of(context).style.color ??
             context.colorScheme.mutedForeground,

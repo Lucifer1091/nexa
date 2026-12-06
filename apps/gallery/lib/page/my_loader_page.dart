@@ -139,7 +139,7 @@ class _MyLoaderPageState extends State<MyLoaderPage> {
           refreshWidget: MyGestureDetector(
             child: MyText(
               'Refresh',
-              fontSize: context.bodyMedium.fontSize,
+              fontSize: context.textTheme.bodyMedium.fontSize,
               textColor: context.colorScheme.primary,
               textAlign: TextAlign.center,
             ),
@@ -174,7 +174,7 @@ class _MyLoaderPageState extends State<MyLoaderPage> {
           refreshWidget: MyGestureDetector(
             child: MyText(
               'Refresh',
-              fontSize: context.bodyMedium.fontSize,
+              fontSize: context.textTheme.bodyMedium.fontSize,
               textColor: context.colorScheme.primary,
               textAlign: TextAlign.center,
             ),

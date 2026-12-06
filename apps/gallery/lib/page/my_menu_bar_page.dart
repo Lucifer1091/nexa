@@ -281,7 +281,7 @@ class _MyMenuBarPageState extends State<MyMenuBarPage> {
         const SizedBox(height: 8),
         MyText(
           _controlledOpen ? 'Open state: true' : 'Open state: false',
-          style: context.bodySmall.copyWith(
+          style: context.textTheme.bodySmall.copyWith(
             color: context.colorScheme.mutedForeground,
           ),
         ),

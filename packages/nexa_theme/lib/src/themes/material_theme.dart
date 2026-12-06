@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
-import 'my_color_scheme.dart';
-import 'my_typography.dart';
+import 'color_scheme.dart';
+import 'typography.dart';
 
 /// Converts a [MyTypography] to Material types.
 extension MyTypographyMaterialExtension on MyTypography {

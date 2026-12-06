@@ -169,6 +169,6 @@ class ItemDistanceCalculator {
   ///
   /// The default is the theme's large body size, independent of [distance].
   double calculateFont(BuildContext context, double distance) {
-    return context.bodyLarge.fontSize ?? 14;
+    return context.textTheme.bodyLarge.fontSize ?? 14;
   }
 }

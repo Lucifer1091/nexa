@@ -1725,7 +1725,7 @@ class _MyTreeItemState extends State<MyTreeItem> {
     return ExcludeFocus(
       excluding: !data.parentExpanded,
       child: DefaultTextStyle.merge(
-        style: context.bodyMedium,
+        style: context.textTheme.bodyMedium,
         overflow: TextOverflow.ellipsis,
         maxLines: 1,
         child: AnimatedSwitcher(
