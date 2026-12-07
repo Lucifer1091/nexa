@@ -307,8 +307,10 @@ class MyToast {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          if (title != null) MyText(title, style: context?.titleSmall),
-          if (subtitle != null) MyText(subtitle, style: context?.bodySmall),
+          if (title != null)
+            MyText(title, style: context?.textTheme.titleSmall),
+          if (subtitle != null)
+            MyText(subtitle, style: context?.textTheme.bodySmall),
         ],
       ),
       trailing: action,
