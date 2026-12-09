@@ -676,7 +676,7 @@ Owned public members:
 
 ### Purpose
 
-A LIFO stack with a hard maximum capacity.
+Converts [Either] values into [Future]s.
 
 ### Setup and platform
 
@@ -696,7 +696,7 @@ import 'package:nexa_core/nexa_core.dart';
 
 - No public controller type is declared in this family.
 - No callback-bearing public type was detected.
-- Async-bearing types: `Either`, `Left`, `Right`.
+- Async-bearing types: `AsFutureEitherExtension`, `Either`, `FutureEither`.
 
 ### Common mistakes
 
@@ -705,14 +705,26 @@ import 'package:nexa_core/nexa_core.dart';
 
 ### Related public symbols
 
-`BoundedStack`, `Either`, `ErrorMapper`, `Lazy`, `Left`, `Right`, `StackOperationException`, `TimeRange`, `UnboundedStack`, `left`, `right`
+`AsFutureEitherExtension`, `BoundedStack`, `Either`, `ErrorMapper`, `FutureEither`, `Left`, `LifoStack`, `Right`, `StackOperationException`, `TimeRange`, `UnboundedStack`
+
+### `AsFutureEitherExtension`
+
+- Kind: extension
+- Import: `package:nexa_core/nexa_core.dart`
+- Source: `packages/nexa_core/lib/src/data_types/either.dart`
+- Signature: `extension AsFutureEitherExtension<L extends Object, R> on Either<L, R>`
+
+Converts [Either] values into [Future]s.
+
+Owned public members:
+- `Future<R> toFuture ()`
 
 ### `BoundedStack`
 
 - Kind: class
 - Import: `package:nexa_core/nexa_core.dart`
 - Source: `packages/nexa_core/lib/src/data_types/stack.dart`
-- Signature: `class BoundedStack<T>`
+- Signature: `final class BoundedStack<T> extends LifoStack<T>`
 
 A LIFO stack with a hard maximum capacity.
 
@@ -732,22 +744,10 @@ print(stack.length); // 2
 
 Owned public members:
 - `BoundedStack ({required this.maxSize, Iterable<T> values = const []})`
-- `Iterable<T> get iterate`
-- `Iterable<T> get reversed`
-- `List<T> toList ({bool growable = true})`
-- `String toString ()`
-- `T? get peek`
-- `T? pop ()`
-- `bool contains (T value)`
-- `bool get isEmpty`
 - `bool get isFull`
-- `bool get isNotEmpty`
 - `bool tryPush (T value)`
 - `final int maxSize;`
-- `int get length`
 - `int get remaining`
-- `void clear ()`
-- `void clearAndPush (T value)`
 - `void push (T value)`
 - `void pushAll (Iterable<T> values)`
 
@@ -765,46 +765,38 @@ By convention:
 - [Left] is used for failures/errors.
 - [Right] is used for successes/values.
 
+[Either] is sealed, so a `switch` can match on it exhaustively:
+```dart
+final message = switch (result) {
+  Left(:final value) => 'failed: $value',
+  Right(:final value) => 'got $value',
+};
+```
+
 Owned public members:
-- `C when <C> (C Function(Left<L, R> left) ifLeft, C Function(Right<L, R> right) ifRight)`
-- `Either<C, D> redeemWith <C, D> ({required Either<C, D> Function(L value) leftOperation, required Either<C, D> Function(R value) rightOperation})`
-- `Either<C, R> handleErrorWith <C> (Either<C, R> Function(L value) f)`
-- `Either<L, C> redeem <C> ({required C Function(L value) leftOperation, required C Function(R value) rightOperation})`
-- `Either<L, R> alt (covariant Either<L, R> Function() orElse)`
-- `Either<L, R> handleError (R Function(L value) f)`
 - `Either<L, TR> map <TR> (TR Function(R right) fnR)`
 - `Either<L, TR> then <TR> (Either<L, TR> Function(R right) fnR)`
-- `Either<L, Z> extend <Z> (Z Function(Either<L, R> t) f)`
-- `Either<L1, R> orElse <L1> (Either<L1, R> Function(L l) onLeft)`
 - `Either<R, L> swap ()`
 - `Either<TL, R> mapLeft <TL> (TL Function(L left) fnL)`
 - `Either<TL, R> thenLeft <TL> (Either<TL, R> Function(L left) fnL)`
-- `Either<TL, TR> either <TL, TR> (TL Function(L left) fnL, TR Function(R right) fnR)`
+- `Either<TL, TR> bimap <TL, TR> (TL Function(L left) fnL, TR Function(R right) fnR)`
 - `Future<Either<L, TR>> mapAsync <TR> (FutureOr<TR> Function(R right) fnR)`
 - `Future<Either<L, TR>> thenAsync <TR> (FutureOr<Either<L, TR>> Function(R right) fnR)`
 - `Future<Either<TL, R>> mapLeftAsync <TL> (FutureOr<TL> Function(L left) fnL)`
 - `Future<Either<TL, R>> thenLeftAsync <TL> (FutureOr<Either<TL, R>> Function(L left) fnL)`
 - `L get left`
 - `R get right`
-- `R getOrElse (R Function() defaultValue)`
-- `R getOrHandle (R Function(L value) defaultValue)`
+- `R getOrElse (R Function(L left) orElse)`
 - `R? orNull ()`
 - `T fold <T> (T Function(L left) fnL, T Function(R right) fnR)`
-- `bool all (bool Function(R value) predicate)`
 - `bool exists (bool Function(R value) predicate)`
 - `bool get isLeft`
 - `bool get isRight`
-- `bool operator == (Object other)`
 - `const Either ()`
 - `const factory Either.left (L left)`
 - `const factory Either.right (R right)`
 - `factory Either.catchError (ErrorMapper<L> error, R Function() block)`
 - `factory Either.fromPredicate (R r, bool Function(R r) predicate, L Function(R r) onFalse)`
-- `factory Either.of (R r)`
-- `int get hashCode`
-- `static Either<Err, R> tryExcept <Err extends Object, R> (R Function() fnR)`
-- `static Either<L, R> condition <L, R> (bool test, L leftValue, R rightValue)`
-- `static Either<L, R> conditionLazy <L, R> (bool test, Lazy<L> leftValue, Lazy<R> rightValue)`
 - `static Either<L, R> fromNullable <L, R extends Object> (R? value, {required L Function() onNull})`
 - `static Either<L, R> tryCatch <L, R, Err extends Object> (L Function(Err err) onError, R Function() fnR)`
 
@@ -817,66 +809,95 @@ Owned public members:
 
 Map [error] and [stackTrace] to a [T] value.
 
-### `Lazy`
+### `FutureEither`
 
-- Kind: typedef
+- Kind: extension
 - Import: `package:nexa_core/nexa_core.dart`
 - Source: `packages/nexa_core/lib/src/data_types/either.dart`
-- Signature: `typedef Lazy<T> = T Function();`
+- Signature: `extension FutureEither<L, R> on Future<Either<L, R>>`
 
-Deferred value factory.
+Async combinators for [Future] values that resolve to [Either].
+
+These methods let you work with `Future<Either<L, R>>` without repeatedly
+writing nested `then(... fold(...))` chains.
+
+Owned public members:
+- `Future<Either<L, TR>> mapRight <TR> (FutureOr<TR> Function(R right) fnR)`
+- `Future<Either<L, TR>> thenRight <TR> (FutureOr<Either<L, TR>> Function(R right) fnR)`
+- `Future<Either<R, L>> swap ()`
+- `Future<Either<TL, R>> mapLeft <TL> (FutureOr<TL> Function(L left) fnL)`
+- `Future<Either<TL, R>> thenLeft <TL> (FutureOr<Either<TL, R>> Function(L left) fnL)`
+- `Future<Either<TL, TR>> bimap <TL, TR> (TL Function(L left) fnL, TR Function(R right) fnR)`
+- `Future<T> fold <T> (FutureOr<T> Function(L left) fnL, FutureOr<T> Function(R right) fnR)`
+- `Future<bool> get isLeft`
+- `Future<bool> get isRight`
 
 ### `Left`
 
 - Kind: class
 - Import: `package:nexa_core/nexa_core.dart`
 - Source: `packages/nexa_core/lib/src/data_types/either.dart`
-- Signature: `class Left<L, R> extends Either<L, R>`
+- Signature: `final class Left<L, R> extends Either<L, R>`
 
 The failure branch of [Either].
 
 Owned public members:
-- `Either<L, R> alt (covariant Either<L, R> Function() orElse)`
-- `Either<L, TR> map <TR> (TR Function(R right) fnR)`
-- `Either<L, TR> then <TR> (Either<L, TR> Function(R right) fnR)`
-- `Either<L, Z> extend <Z> (Z Function(Either<L, R> t) f)`
-- `Either<L1, R> orElse <L1> (Either<L1, R> Function(L l) onLeft)`
-- `Either<TL, R> mapLeft <TL> (TL Function(L left) fnL)`
-- `Either<TL, R> thenLeft <TL> (Either<TL, R> Function(L left) fnL)`
-- `Either<TL, TR> either <TL, TR> (TL Function(L left) fnL, TR Function(R right) fnR)`
-- `Future<Either<L, TR>> mapAsync <TR> (FutureOr<TR> Function(R right) fnR)`
-- `Future<Either<L, TR>> thenAsync <TR> (FutureOr<Either<L, TR>> Function(R right) fnR)`
-- `Future<Either<TL, R>> mapLeftAsync <TL> (FutureOr<TL> Function(L left) fnL)`
-- `Future<Either<TL, R>> thenLeftAsync <TL> (FutureOr<Either<TL, R>> Function(L left) fnL)`
-- `T fold <T> (T Function(L left) fnL, T Function(R right) fnR)`
+- `String toString ()`
+- `bool operator == (Object other)`
 - `const Left (this.value)`
 - `final L value;`
+- `int get hashCode`
+
+### `LifoStack`
+
+- Kind: class
+- Import: `package:nexa_core/nexa_core.dart`
+- Source: `packages/nexa_core/lib/src/data_types/stack.dart`
+- Signature: `sealed class LifoStack<T>`
+
+A last-in, first-out stack: either an [UnboundedStack] or a [BoundedStack].
+
+Accept a [LifoStack] when either kind will do. It is named `LifoStack` so
+it does not clash with Flutter's `Stack` widget.
+
+[pop] and [peek] throw a [StateError] when the stack is empty, like
+[List.removeLast] and [List.last]. [popOrNull] and [peekOrNull] return
+`null` instead; when `T` is nullable, that `null` can also be a stored
+value, so check [isEmpty] first or use the throwing versions.
+
+Owned public members:
+- `Iterable<T> get reversed`
+- `Iterable<T> get values`
+- `List<T> toList ({bool growable = true})`
+- `String toString ()`
+- `T get peek`
+- `T pop ()`
+- `T? get peekOrNull`
+- `T? popOrNull ()`
+- `bool contains (T value)`
+- `bool get isEmpty`
+- `bool get isNotEmpty`
+- `int get length`
+- `void clear ()`
+- `void clearAndPush (T value)`
+- `void push (T value)`
+- `void pushAll (Iterable<T> values)`
 
 ### `Right`
 
 - Kind: class
 - Import: `package:nexa_core/nexa_core.dart`
 - Source: `packages/nexa_core/lib/src/data_types/either.dart`
-- Signature: `class Right<L, R> extends Either<L, R>`
+- Signature: `final class Right<L, R> extends Either<L, R>`
 
 The success branch of [Either].
 
 Owned public members:
-- `Either<L, R> alt (covariant Either<L, R> Function() orElse)`
-- `Either<L, TR> map <TR> (TR Function(R right) fnR)`
-- `Either<L, TR> then <TR> (Either<L, TR> Function(R right) fnR)`
-- `Either<L, Z> extend <Z> (Z Function(Either<L, R> t) f)`
-- `Either<L1, R> orElse <L1> (Either<L1, R> Function(L l) onLeft)`
-- `Either<TL, R> mapLeft <TL> (TL Function(L left) fnL)`
-- `Either<TL, R> thenLeft <TL> (Either<TL, R> Function(L left) fnL)`
-- `Either<TL, TR> either <TL, TR> (TL Function(L left) fnL, TR Function(R right) fnR)`
-- `Future<Either<L, TR>> mapAsync <TR> (FutureOr<TR> Function(R right) fnR)`
-- `Future<Either<L, TR>> thenAsync <TR> (FutureOr<Either<L, TR>> Function(R right) fnR)`
-- `Future<Either<TL, R>> mapLeftAsync <TL> (FutureOr<TL> Function(L left) fnL)`
-- `Future<Either<TL, R>> thenLeftAsync <TL> (FutureOr<Either<TL, R>> Function(L left) fnL)`
-- `T fold <T> (T Function(L left) fnL, T Function(R right) fnR)`
+- `String toString ()`
+- `bool operator == (Object other)`
 - `const Right (this.value)`
 - `final R value;`
+- `int get hashCode`
 
 ### `StackOperationException`
 
@@ -888,8 +909,8 @@ Owned public members:
 A domain exception used by stack operations.
 
 Owned public members:
-- `StackOperationException (this.message)`
 - `String toString ()`
+- `const StackOperationException (this.message)`
 - `final String message;`
 
 ### `TimeRange`
@@ -936,15 +957,12 @@ Owned public members:
 - Kind: class
 - Import: `package:nexa_core/nexa_core.dart`
 - Source: `packages/nexa_core/lib/src/data_types/stack.dart`
-- Signature: `class UnboundedStack<T>`
+- Signature: `final class UnboundedStack<T> extends LifoStack<T>`
 
 A lightweight LIFO stack backed by a growable [List].
 
 This is the default stack type in the package and does not enforce a
 capacity limit.
-
-Both [pop] and [peek] are nullable and return `null` when the stack is
-empty.
 
 Example:
 ```dart
@@ -957,43 +975,7 @@ print(stack.toList()); // [1, 2]
 ```
 
 Owned public members:
-- `Iterable<T> get iterate`
-- `Iterable<T> get reversed`
-- `List<T> toList ({bool growable = true})`
-- `String toString ()`
-- `T? get peek`
-- `T? pop ()`
-- `UnboundedStack ([Iterable<T> values = const []])`
-- `bool contains (T value)`
-- `bool get isEmpty`
-- `bool get isNotEmpty`
-- `int get length`
-- `void clear ()`
-- `void clearAndPush (T value)`
-- `void push (T value)`
-- `void pushAll (Iterable<T> values)`
-
-### `left`
-
-- Kind: function
-- Import: `package:nexa_core/nexa_core.dart`
-- Source: `packages/nexa_core/lib/src/data_types/either.dart`
-- Signature: `Either<L, R> left<L, R>(L l)`
-
-Returns a `Left(l)`.
-
-Shortcut for `Either.left(l)`.
-
-### `right`
-
-- Kind: function
-- Import: `package:nexa_core/nexa_core.dart`
-- Source: `packages/nexa_core/lib/src/data_types/either.dart`
-- Signature: `Either<L, R> right<L, R>(R r)`
-
-Returns a `Right(r)`.
-
-Shortcut for `Either.of(r)`.
+- `UnboundedStack ([super.values = const []])`
 
 ## General
 

@@ -135,6 +135,45 @@ To depend on less, map each old entrypoint to its new library:
     was never JSON-shaped).
   - `FuturePredicate<T>` takes a `T`, like `Predicate<T>`, instead of a
     `T?`. Use `FuturePredicate<String?>` if the predicate must accept null.
+  - `Either`: `left` / `right` on the wrong side throw a `StateError` (was a
+    plain `Exception`), so `on Exception` no longer catches them. `Left` and
+    `Right` are `final` classes, print as `Left(x)` / `Right(x)`, and
+    `Left(x)` and `Right(x)` no longer share a `hashCode`. `mapAsync`,
+    `thenAsync`, `mapLeftAsync` and `thenLeftAsync` report a throwing
+    callback through the returned `Future` instead of throwing at the call.
+  - `Either` has one name per operation. Removed or renamed:
+
+    | common_tools | nexa_core |
+    |---|---|
+    | `either(fnL, fnR)` (also on `Future<Either>`) | `bimap(fnL, fnR)` |
+    | `orElse(f)`, `handleErrorWith(f)` | `thenLeft(f)` |
+    | `redeemWith(leftOperation:, rightOperation:)` | `fold(fnL, fnR)` |
+    | `redeem(leftOperation:, rightOperation:)` | `Right(fold(fnL, fnR))` |
+    | `alt(() => other)` | `thenLeft((_) => other)` |
+    | `extend(f)` | `map((_) => f(either))` |
+    | top-level `left<L, R>(l)` / `right<L, R>(r)` | `Left<L, R>(l)` / `Right<L, R>(r)` |
+    | `value.left<R>()` / `value.right<L>()` (on any object) | `Left<T, R>(value)` / `Right<L, T>(value)` |
+    | `Either.of(r)` | `Right(r)` / `Either.right(r)` |
+    | `Either.condition(test, l, r)` / `conditionLazy(...)` | `test ? Right(r) : Left(l)` |
+    | `Either.tryExcept<Err, R>(fn)` | `Either.tryCatch<Err, R, Err>((e) => e, fn)` |
+    | `when(ifLeft, ifRight)` | `switch (e) { Left(:final value) => …, Right(:final value) => … }` |
+    | `getOrHandle(f)` | `getOrElse(f)` |
+    | `getOrElse(() => x)` | `getOrElse((_) => x)` (it now receives the left value) |
+    | `handleError(f)` | `Right(getOrElse(f))` |
+    | `all(p)` | `isLeft \|\| p(right)` |
+    | `typedef Lazy<T>` | `T Function()` |
+
+    The top-level functions clashed with dartz / fpdart, and the extension
+    added `left()` / `right()` to every object.
+  - Stacks: `UnboundedStack.iterate` / `BoundedStack.iterate` are now
+    `values`, and both stacks extend the new sealed `LifoStack`.
+    **`pop()` and `peek` now throw a `StateError` on an empty stack** (they
+    returned `null`), like `List.removeLast` / `List.last`. Code such as
+    `stack.pop() ?? fallback` still compiles but throws when empty; use the
+    new `popOrNull()` / `peekOrNull` for the old behaviour.
+    `BoundedStack(maxSize: 1)` is allowed (the minimum was 2), `pushAll`
+    accepts a view of the same stack, and `StackOperationException` has a
+    `const` constructor.
   - `DateTime.timeAgo` is now a method, `timeAgo({locale, clock})`, and is a
     shorthand for `MyTimeAgo.format`. Its English wording follows
     `MyTimeAgo` ("about 3 hours ago", "a moment ago" instead of "3 hours

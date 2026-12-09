@@ -6,10 +6,7 @@ void main() {
   const Either<String, int> l = Left('boom');
 
   group('constructors', () {
-    test('top-level helpers and factories', () {
-      expect(right<String, int>(1), const Right<String, int>(1));
-      expect(left<String, int>('x'), const Left<String, int>('x'));
-      expect(Either<String, int>.of(3), const Right<String, int>(3));
+    test('factories', () {
       expect(const Either<String, int>.left('a').isLeft, isTrue);
       expect(const Either<String, int>.right(1).isRight, isTrue);
     });
@@ -69,39 +66,12 @@ void main() {
       );
     });
 
-    test('tryExcept turns the error into the left value', () {
-      final failed = Either.tryExcept<FormatException, int>(
+    test('tryCatch can keep the error itself as the left value', () {
+      final failed = Either.tryCatch<FormatException, int, FormatException>(
+        (e) => e,
         () => int.parse('x'),
       );
-      expect(failed.isLeft, isTrue);
       expect(failed.left, isA<FormatException>());
-      expect(
-        Either.tryExcept<FormatException, int>(() => 1),
-        const Right<FormatException, int>(1),
-      );
-    });
-
-    test('condition and conditionLazy', () {
-      expect(Either.condition(true, 'l', 1), const Right<String, int>(1));
-      expect(Either.condition(false, 'l', 1), const Left<String, int>('l'));
-
-      var leftCalls = 0;
-      var rightCalls = 0;
-      final lazyRight = Either.conditionLazy<String, int>(
-        true,
-        () => '${++leftCalls}',
-        () => ++rightCalls,
-      );
-      expect(lazyRight, const Right<String, int>(1));
-      expect(leftCalls, 0);
-
-      final lazyLeft = Either.conditionLazy<String, int>(
-        false,
-        () => 'l${++leftCalls}',
-        () => ++rightCalls,
-      );
-      expect(lazyLeft, const Left<String, int>('l1'));
-      expect(rightCalls, 1);
     });
   });
 
@@ -110,28 +80,23 @@ void main() {
       expect(r.isRight, isTrue);
       expect(r.isLeft, isFalse);
       expect(r.right, 12);
-      expect(() => r.left, throwsException);
+      expect(() => r.left, throwsStateError);
       expect(l.isLeft, isTrue);
       expect(l.left, 'boom');
-      expect(() => l.right, throwsException);
+      expect(() => l.right, throwsStateError);
     });
 
-    test('orNull, getOrElse, getOrHandle', () {
+    test('orNull and getOrElse', () {
       expect(r.orNull(), 12);
       expect(l.orNull(), isNull);
-      expect(r.getOrElse(() => 17), 12);
-      expect(l.getOrElse(() => 17), 17);
-      expect(r.getOrHandle((v) => v.length), 12);
-      expect(l.getOrHandle((v) => v.length), 4);
+      expect(r.getOrElse((left) => left.length), 12);
+      expect(l.getOrElse((left) => left.length), 4);
     });
 
-    test('exists and all', () {
+    test('exists', () {
       expect(r.exists((v) => v > 10), isTrue);
       expect(r.exists((v) => v < 10), isFalse);
       expect(l.exists((v) => true), isFalse);
-      expect(r.all((v) => v > 10), isTrue);
-      expect(r.all((v) => v < 10), isFalse);
-      expect(l.all((v) => false), isTrue);
     });
 
     test('equality and hashCode', () {
@@ -143,20 +108,51 @@ void main() {
         const Left<String, int>('a').hashCode,
         const Left<String, int>('a').hashCode,
       );
-      expect(const Right<String, int>(5).hashCode, 5.hashCode);
+      expect(
+        const Left<int, int>(1).hashCode,
+        isNot(const Right<int, int>(1).hashCode),
+      );
+    });
+
+    test('toString shows the side and value', () {
+      expect(const Left<String, int>('bad').toString(), 'Left(bad)');
+      expect(const Right<String, int>(10).toString(), 'Right(10)');
+    });
+
+    test('switch matches exhaustively on Left and Right', () {
+      String describe(Either<String, int> e) => switch (e) {
+        Left(:final value) => 'L$value',
+        Right(:final value) => 'R$value',
+      };
+      expect(describe(r), 'R12');
+      expect(describe(l), 'Lboom');
+    });
+  });
+
+  group('async methods fail the Future instead of throwing', () {
+    Never boom(Object _) => throw StateError('boom');
+
+    test('mapAsync, thenAsync, mapLeftAsync, thenLeftAsync', () async {
+      // Calling must not throw; the error arrives through the Future.
+      final futures = [
+        r.mapAsync<int>(boom),
+        r.thenAsync<int>(boom),
+        l.mapLeftAsync<int>(boom),
+        l.thenLeftAsync<int>(boom),
+      ];
+      for (final future in futures) {
+        await expectLater(future, throwsStateError);
+      }
     });
   });
 
   group('transformations', () {
-    test('either maps the present side', () {
+    test('bimap maps the present side', () {
       expect(
-        r.either((a) => a.length, (b) => '$b'),
+        r.bimap((a) => a.length, (b) => '$b'),
         const Right<int, String>('12'),
       );
-      expect(
-        l.either((a) => a.length, (b) => '$b'),
-        const Left<int, String>(4),
-      );
+      expect(l.bimap((a) => a.length, (b) => '$b'), const Left<int, String>(4));
     });
 
     test('then / thenLeft', () {
@@ -225,117 +221,72 @@ void main() {
       expect(r.swap(), const Left<int, String>(12));
       expect(l.swap(), const Right<int, String>('boom'));
     });
+  });
 
-    test('alt, extend, orElse', () {
-      expect(r.alt(() => const Right(0)), r);
-      expect(l.alt(() => const Right(0)), const Right<String, int>(0));
-      expect(r.extend((e) => e.isRight), const Right<String, bool>(true));
-      expect(l.extend((e) => e.isRight), const Left<String, bool>('boom'));
-      expect(
-        r.orElse((v) => Left<int, int>(v.length)),
-        const Right<int, int>(12),
-      );
-      expect(
-        l.orElse((v) => Left<int, int>(v.length)),
-        const Left<int, int>(4),
-      );
+  group('AsFutureEitherExtension.toFuture', () {
+    test('Right completes with value', () async {
+      expect(await Either<String, int>.right(10).toFuture(), 10);
     });
 
-    test('when passes the branch itself', () {
-      expect(r.when((left) => left.value, (right) => '${right.value}'), '12');
-      expect(l.when((left) => left.value, (right) => '${right.value}'), 'boom');
-    });
-
-    test('handleErrorWith / handleError', () {
-      const Either<int, int> r12 = Right(12);
-      const Either<int, int> l12 = Left(12);
-      expect(
-        r12.handleErrorWith((v) => (v + 1).right<String>()),
-        const Right<String, int>(12),
-      );
-      expect(
-        l12.handleErrorWith((v) => (v + 1).right<String>()),
-        const Right<String, int>(13),
-      );
-      expect(
-        l12.handleErrorWith((v) => (v + 1).toString().left<int>()),
-        const Left<String, int>('13'),
-      );
-      expect(l12.handleError((v) => v * 2), const Right<int, int>(24));
-      expect(r12.handleError((v) => v * 2), r12);
-    });
-
-    test('redeem / redeemWith', () {
-      expect(
-        l.redeem(leftOperation: (v) => v.length, rightOperation: (v) => v * 2),
-        const Right<String, int>(4),
-      );
-      expect(
-        r.redeem(leftOperation: (v) => v.length, rightOperation: (v) => v * 2),
-        const Right<String, int>(24),
-      );
-      expect(
-        l.redeemWith<bool, int>(
-          leftOperation: (v) => const Left(false),
-          rightOperation: (v) => Right(v),
-        ),
-        const Left<bool, int>(false),
-      );
-      expect(
-        r.redeemWith<bool, int>(
-          leftOperation: (v) => const Left(false),
-          rightOperation: (v) => Right(v + 1),
-        ),
-        const Right<bool, int>(13),
+    test('Left completes with error', () async {
+      await expectLater(
+        Either<String, int>.left('boom').toFuture(),
+        throwsA('boom'),
       );
     });
   });
 
-  group('extensions', () {
-    test('left() / right() on any value', () {
-      expect(1.left<String>(), const Left<int, String>(1));
-      expect('a'.right<int>(), const Right<int, String>('a'));
+  group('FutureEither', () {
+    Future<Either<String, int>> right(int v) async => Right(v);
+    Future<Either<String, int>> left(String v) async => Left(v);
+
+    test('isLeft / isRight', () async {
+      expect(await right(1).isRight, isTrue);
+      expect(await right(1).isLeft, isFalse);
+      expect(await left('e').isLeft, isTrue);
+      expect(await left('e').isRight, isFalse);
     });
 
-    test('toFuture', () async {
-      expect(await const Right<String, int>(10).toFuture(), 10);
-      await expectLater(
-        const Left<String, int>('err').toFuture(),
-        throwsA('err'),
-      );
+    test('bimap maps both sides', () async {
+      final r = await right(2).bimap((l) => l.length, (r) => r * 10);
+      expect(r.fold((l) => null, (r) => r), 20);
+      final l = await left('abc').bimap((l) => l.length, (r) => r * 10);
+      expect(l.fold((l) => l, (r) => null), 3);
     });
 
-    test('Future<Either> combinators', () async {
-      Future<Either<String, int>> fr() async => r;
-      Future<Either<String, int>> fl() async => l;
+    test('mapRight / mapLeft', () async {
+      final r = await right(2).mapRight((v) async => '$v!');
+      expect(r.fold((l) => null, (r) => r), '2!');
+      final untouched = await left('e').mapRight((v) => v + 1);
+      expect(untouched.fold((l) => l, (r) => null), 'e');
 
-      expect(await fr().isRight, isTrue);
-      expect(await fl().isLeft, isTrue);
+      final l = await left('e').mapLeft((v) => v.toUpperCase());
+      expect(l.fold((l) => l, (r) => null), 'E');
+      final untouchedR = await right(5).mapLeft((v) => v.length);
+      expect(untouchedR.fold((l) => null, (r) => r), 5);
+    });
+
+    test('thenRight / thenLeft', () async {
+      final r = await right(2)
+          .thenRight((v) async => Right<String, int>(v * 3));
+      expect(r.fold((l) => null, (r) => r), 6);
+      final failed = await right(2).thenRight((v) => Left<String, int>('nope'));
+      expect(failed.fold((l) => l, (r) => null), 'nope');
+
+      final recovered = await left('e')
+          .thenLeft((v) => Right<int, int>(v.length));
+      expect(recovered.fold((l) => null, (r) => r), 1);
+    });
+
+    test('fold and swap', () async {
+      expect(await right(7).fold((l) => 'error: $l', (r) => 'ok: $r'), 'ok: 7');
       expect(
-        await fr().either((a) => a.length, (b) => b + 1),
-        const Right<int, int>(13),
+        await left('x').fold((l) => 'error: $l', (r) => 'ok: $r'),
+        'error: x',
       );
-      expect(
-        await fr().mapRight((v) async => v * 2),
-        const Right<String, int>(24),
-      );
-      expect(
-        await fl().mapLeft((v) async => v.length),
-        const Left<int, int>(4),
-      );
-      expect(
-        await fr().thenRight((v) async => Left<String, int>('$v')),
-        const Left<String, int>('12'),
-      );
-      expect(
-        await fl().thenLeft((v) async => Right<int, int>(v.length)),
-        const Right<int, int>(4),
-      );
-      expect(
-        await fl().fold((a) => 'error: $a', (b) => 'ok: $b'),
-        'error: boom',
-      );
-      expect(await fr().swap(), const Left<int, String>(12));
+      final swapped = await right(7).swap();
+      expect(swapped.isLeft, isTrue);
+      expect(swapped.fold((l) => l, (r) => null), 7);
     });
   });
 }

@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "source": "packages/*/lib/**/*.dart",
   "generatedBy": "dart run tool/generate_catalog.dart",
-  "fileCount": 589,
-  "publicSymbolCount": 1026,
+  "fileCount": 588,
+  "publicSymbolCount": 1023,
   "entrypointCount": 33,
   "entrypoints": [
     "package:nexa/nexa.dart",
@@ -746,10 +746,10 @@
       ],
       "deprecation": "",
       "platforms": [],
-      "source": "packages/nexa_core/lib/src/extensions/generic/either.dart",
-      "domain": "extensions",
-      "family": "generic",
-      "reference": "references/extensions-values.md",
+      "source": "packages/nexa_core/lib/src/data_types/either.dart",
+      "domain": "data-types",
+      "family": "data_types",
+      "reference": "references/utilities-and-data-types.md",
       "imports": [
         "package:nexa_core/nexa_core.dart",
         "package:nexa_ui/nexa_ui.dart",
@@ -1548,26 +1548,14 @@
     {
       "name": "BoundedStack",
       "kind": "class",
-      "signature": "class BoundedStack<T>",
+      "signature": "final class BoundedStack<T> extends LifoStack<T>",
       "documentation": "A LIFO stack with a hard maximum capacity.\n\n[push] and [pushAll] throw [StackOperationException] when an operation\nwould exceed [maxSize]. [tryPush] returns `false` instead of throwing.\n\nExample:\n```dart\nfinal stack = BoundedStack<String>(maxSize: 2);\nstack.push('a');\nstack.push('b');\n\nfinal ok = stack.tryPush('c'); // false, already full\nprint(ok);\nprint(stack.length); // 2\n```",
       "members": [
         "BoundedStack ({required this.maxSize, Iterable<T> values = const []})",
-        "Iterable<T> get iterate",
-        "Iterable<T> get reversed",
-        "List<T> toList ({bool growable = true})",
-        "String toString ()",
-        "T? get peek",
-        "T? pop ()",
-        "bool contains (T value)",
-        "bool get isEmpty",
         "bool get isFull",
-        "bool get isNotEmpty",
         "bool tryPush (T value)",
         "final int maxSize;",
-        "int get length",
         "int get remaining",
-        "void clear ()",
-        "void clearAndPush (T value)",
         "void push (T value)",
         "void pushAll (Iterable<T> values)"
       ],
@@ -4017,47 +4005,31 @@
       "name": "Either",
       "kind": "class",
       "signature": "sealed class Either<L, R>",
-      "documentation": "Represents a value of one of two possible types.\nInstances of [Either] are either an instance of [Left] or [Right].\n\nBy convention:\n- [Left] is used for failures/errors.\n- [Right] is used for successes/values.",
+      "documentation": "Represents a value of one of two possible types.\nInstances of [Either] are either an instance of [Left] or [Right].\n\nBy convention:\n- [Left] is used for failures/errors.\n- [Right] is used for successes/values.\n\n[Either] is sealed, so a `switch` can match on it exhaustively:\n```dart\nfinal message = switch (result) {\n  Left(:final value) => 'failed: $value',\n  Right(:final value) => 'got $value',\n};\n```",
       "members": [
-        "C when <C> (C Function(Left<L, R> left) ifLeft, C Function(Right<L, R> right) ifRight)",
-        "Either<C, D> redeemWith <C, D> ({required Either<C, D> Function(L value) leftOperation, required Either<C, D> Function(R value) rightOperation})",
-        "Either<C, R> handleErrorWith <C> (Either<C, R> Function(L value) f)",
-        "Either<L, C> redeem <C> ({required C Function(L value) leftOperation, required C Function(R value) rightOperation})",
-        "Either<L, R> alt (covariant Either<L, R> Function() orElse)",
-        "Either<L, R> handleError (R Function(L value) f)",
         "Either<L, TR> map <TR> (TR Function(R right) fnR)",
         "Either<L, TR> then <TR> (Either<L, TR> Function(R right) fnR)",
-        "Either<L, Z> extend <Z> (Z Function(Either<L, R> t) f)",
-        "Either<L1, R> orElse <L1> (Either<L1, R> Function(L l) onLeft)",
         "Either<R, L> swap ()",
         "Either<TL, R> mapLeft <TL> (TL Function(L left) fnL)",
         "Either<TL, R> thenLeft <TL> (Either<TL, R> Function(L left) fnL)",
-        "Either<TL, TR> either <TL, TR> (TL Function(L left) fnL, TR Function(R right) fnR)",
+        "Either<TL, TR> bimap <TL, TR> (TL Function(L left) fnL, TR Function(R right) fnR)",
         "Future<Either<L, TR>> mapAsync <TR> (FutureOr<TR> Function(R right) fnR)",
         "Future<Either<L, TR>> thenAsync <TR> (FutureOr<Either<L, TR>> Function(R right) fnR)",
         "Future<Either<TL, R>> mapLeftAsync <TL> (FutureOr<TL> Function(L left) fnL)",
         "Future<Either<TL, R>> thenLeftAsync <TL> (FutureOr<Either<TL, R>> Function(L left) fnL)",
         "L get left",
         "R get right",
-        "R getOrElse (R Function() defaultValue)",
-        "R getOrHandle (R Function(L value) defaultValue)",
+        "R getOrElse (R Function(L left) orElse)",
         "R? orNull ()",
         "T fold <T> (T Function(L left) fnL, T Function(R right) fnR)",
-        "bool all (bool Function(R value) predicate)",
         "bool exists (bool Function(R value) predicate)",
         "bool get isLeft",
         "bool get isRight",
-        "bool operator == (Object other)",
         "const Either ()",
         "const factory Either.left (L left)",
         "const factory Either.right (R right)",
         "factory Either.catchError (ErrorMapper<L> error, R Function() block)",
         "factory Either.fromPredicate (R r, bool Function(R r) predicate, L Function(R r) onFalse)",
-        "factory Either.of (R r)",
-        "int get hashCode",
-        "static Either<Err, R> tryExcept <Err extends Object, R> (R Function() fnR)",
-        "static Either<L, R> condition <L, R> (bool test, L leftValue, R rightValue)",
-        "static Either<L, R> conditionLazy <L, R> (bool test, Lazy<L> leftValue, Lazy<R> rightValue)",
         "static Either<L, R> fromNullable <L, R extends Object> (R? value, {required L Function() onNull})",
         "static Either<L, R> tryCatch <L, R, Err extends Object> (L Function(Err err) onError, R Function() fnR)"
       ],
@@ -4706,17 +4678,17 @@
         "Future<Either<R, L>> swap ()",
         "Future<Either<TL, R>> mapLeft <TL> (FutureOr<TL> Function(L left) fnL)",
         "Future<Either<TL, R>> thenLeft <TL> (FutureOr<Either<TL, R>> Function(L left) fnL)",
-        "Future<Either<TL, TR>> either <TL, TR> (TL Function(L left) fnL, TR Function(R right) fnR)",
+        "Future<Either<TL, TR>> bimap <TL, TR> (TL Function(L left) fnL, TR Function(R right) fnR)",
         "Future<T> fold <T> (FutureOr<T> Function(L left) fnL, FutureOr<T> Function(R right) fnR)",
         "Future<bool> get isLeft",
         "Future<bool> get isRight"
       ],
       "deprecation": "",
       "platforms": [],
-      "source": "packages/nexa_core/lib/src/extensions/generic/either.dart",
-      "domain": "extensions",
-      "family": "generic",
-      "reference": "references/extensions-values.md",
+      "source": "packages/nexa_core/lib/src/data_types/either.dart",
+      "domain": "data-types",
+      "family": "data_types",
+      "reference": "references/utilities-and-data-types.md",
       "imports": [
         "package:nexa_core/nexa_core.dart",
         "package:nexa_ui/nexa_ui.dart",
@@ -7190,70 +7162,16 @@
       "directImportAllowed": true
     },
     {
-      "name": "Lazy",
-      "kind": "typedef",
-      "signature": "typedef Lazy<T> = T Function();",
-      "documentation": "Deferred value factory.",
-      "members": [],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_core/lib/src/data_types/either.dart",
-      "domain": "data-types",
-      "family": "data_types",
-      "reference": "references/utilities-and-data-types.md",
-      "imports": [
-        "package:nexa_core/nexa_core.dart",
-        "package:nexa_ui/nexa_ui.dart",
-        "package:nexa_ui/utilities.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_core/nexa_core.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "left",
-      "kind": "function",
-      "signature": "Either<L, R> left<L, R>(L l)",
-      "documentation": "Returns a `Left(l)`.\n\nShortcut for `Either.left(l)`.",
-      "members": [],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_core/lib/src/data_types/either.dart",
-      "domain": "data-types",
-      "family": "data_types",
-      "reference": "references/utilities-and-data-types.md",
-      "imports": [
-        "package:nexa_core/nexa_core.dart",
-        "package:nexa_ui/nexa_ui.dart",
-        "package:nexa_ui/utilities.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_core/nexa_core.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
       "name": "Left",
       "kind": "class",
-      "signature": "class Left<L, R> extends Either<L, R>",
+      "signature": "final class Left<L, R> extends Either<L, R>",
       "documentation": "The failure branch of [Either].",
       "members": [
-        "Either<L, R> alt (covariant Either<L, R> Function() orElse)",
-        "Either<L, TR> map <TR> (TR Function(R right) fnR)",
-        "Either<L, TR> then <TR> (Either<L, TR> Function(R right) fnR)",
-        "Either<L, Z> extend <Z> (Z Function(Either<L, R> t) f)",
-        "Either<L1, R> orElse <L1> (Either<L1, R> Function(L l) onLeft)",
-        "Either<TL, R> mapLeft <TL> (TL Function(L left) fnL)",
-        "Either<TL, R> thenLeft <TL> (Either<TL, R> Function(L left) fnL)",
-        "Either<TL, TR> either <TL, TR> (TL Function(L left) fnL, TR Function(R right) fnR)",
-        "Future<Either<L, TR>> mapAsync <TR> (FutureOr<TR> Function(R right) fnR)",
-        "Future<Either<L, TR>> thenAsync <TR> (FutureOr<Either<L, TR>> Function(R right) fnR)",
-        "Future<Either<TL, R>> mapLeftAsync <TL> (FutureOr<TL> Function(L left) fnL)",
-        "Future<Either<TL, R>> thenLeftAsync <TL> (FutureOr<Either<TL, R>> Function(L left) fnL)",
-        "T fold <T> (T Function(L left) fnL, T Function(R right) fnR)",
+        "String toString ()",
+        "bool operator == (Object other)",
         "const Left (this.value)",
-        "final L value;"
+        "final L value;",
+        "int get hashCode"
       ],
       "deprecation": "",
       "platforms": [],
@@ -7374,6 +7292,45 @@
         "package:nexa/nexa.dart"
       ],
       "recommendedImport": "package:nexa_ui/components.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
+      "name": "LifoStack",
+      "kind": "class",
+      "signature": "sealed class LifoStack<T>",
+      "documentation": "A last-in, first-out stack: either an [UnboundedStack] or a [BoundedStack].\n\nAccept a [LifoStack] when either kind will do. It is named `LifoStack` so\nit does not clash with Flutter's `Stack` widget.\n\n[pop] and [peek] throw a [StateError] when the stack is empty, like\n[List.removeLast] and [List.last]. [popOrNull] and [peekOrNull] return\n`null` instead; when `T` is nullable, that `null` can also be a stored\nvalue, so check [isEmpty] first or use the throwing versions.",
+      "members": [
+        "Iterable<T> get reversed",
+        "Iterable<T> get values",
+        "List<T> toList ({bool growable = true})",
+        "String toString ()",
+        "T get peek",
+        "T pop ()",
+        "T? get peekOrNull",
+        "T? popOrNull ()",
+        "bool contains (T value)",
+        "bool get isEmpty",
+        "bool get isNotEmpty",
+        "int get length",
+        "void clear ()",
+        "void clearAndPush (T value)",
+        "void push (T value)",
+        "void pushAll (Iterable<T> values)"
+      ],
+      "deprecation": "",
+      "platforms": [],
+      "source": "packages/nexa_core/lib/src/data_types/stack.dart",
+      "domain": "data-types",
+      "family": "data_types",
+      "reference": "references/utilities-and-data-types.md",
+      "imports": [
+        "package:nexa_core/nexa_core.dart",
+        "package:nexa_ui/nexa_ui.dart",
+        "package:nexa_ui/utilities.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_core/nexa_core.dart",
       "internal": false,
       "directImportAllowed": true
     },
@@ -27692,48 +27649,16 @@
       "directImportAllowed": true
     },
     {
-      "name": "right",
-      "kind": "function",
-      "signature": "Either<L, R> right<L, R>(R r)",
-      "documentation": "Returns a `Right(r)`.\n\nShortcut for `Either.of(r)`.",
-      "members": [],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_core/lib/src/data_types/either.dart",
-      "domain": "data-types",
-      "family": "data_types",
-      "reference": "references/utilities-and-data-types.md",
-      "imports": [
-        "package:nexa_core/nexa_core.dart",
-        "package:nexa_ui/nexa_ui.dart",
-        "package:nexa_ui/utilities.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_core/nexa_core.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
       "name": "Right",
       "kind": "class",
-      "signature": "class Right<L, R> extends Either<L, R>",
+      "signature": "final class Right<L, R> extends Either<L, R>",
       "documentation": "The success branch of [Either].",
       "members": [
-        "Either<L, R> alt (covariant Either<L, R> Function() orElse)",
-        "Either<L, TR> map <TR> (TR Function(R right) fnR)",
-        "Either<L, TR> then <TR> (Either<L, TR> Function(R right) fnR)",
-        "Either<L, Z> extend <Z> (Z Function(Either<L, R> t) f)",
-        "Either<L1, R> orElse <L1> (Either<L1, R> Function(L l) onLeft)",
-        "Either<TL, R> mapLeft <TL> (TL Function(L left) fnL)",
-        "Either<TL, R> thenLeft <TL> (Either<TL, R> Function(L left) fnL)",
-        "Either<TL, TR> either <TL, TR> (TL Function(L left) fnL, TR Function(R right) fnR)",
-        "Future<Either<L, TR>> mapAsync <TR> (FutureOr<TR> Function(R right) fnR)",
-        "Future<Either<L, TR>> thenAsync <TR> (FutureOr<Either<L, TR>> Function(R right) fnR)",
-        "Future<Either<TL, R>> mapLeftAsync <TL> (FutureOr<TL> Function(L left) fnL)",
-        "Future<Either<TL, R>> thenLeftAsync <TL> (FutureOr<Either<TL, R>> Function(L left) fnL)",
-        "T fold <T> (T Function(L left) fnL, T Function(R right) fnR)",
+        "String toString ()",
+        "bool operator == (Object other)",
         "const Right (this.value)",
-        "final R value;"
+        "final R value;",
+        "int get hashCode"
       ],
       "deprecation": "",
       "platforms": [],
@@ -28710,8 +28635,8 @@
       "signature": "class StackOperationException implements Exception",
       "documentation": "A domain exception used by stack operations.",
       "members": [
-        "StackOperationException (this.message)",
         "String toString ()",
+        "const StackOperationException (this.message)",
         "final String message;"
       ],
       "deprecation": "",
@@ -30136,31 +30061,6 @@
       "directImportAllowed": true
     },
     {
-      "name": "ToEitherObjectExtension",
-      "kind": "extension",
-      "signature": "extension ToEitherObjectExtension<T> on T",
-      "documentation": "Adds [left] and [right] helpers to any value.",
-      "members": [
-        "Either<L, T> right <L> ()",
-        "Either<T, R> left <R> ()"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_core/lib/src/extensions/generic/either.dart",
-      "domain": "extensions",
-      "family": "generic",
-      "reference": "references/extensions-values.md",
-      "imports": [
-        "package:nexa_core/nexa_core.dart",
-        "package:nexa_ui/nexa_ui.dart",
-        "package:nexa_ui/utilities.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_core/nexa_core.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
       "name": "TokenProvider",
       "kind": "class",
       "signature": "abstract interface class TokenProvider",
@@ -30543,24 +30443,10 @@
     {
       "name": "UnboundedStack",
       "kind": "class",
-      "signature": "class UnboundedStack<T>",
-      "documentation": "A lightweight LIFO stack backed by a growable [List].\n\nThis is the default stack type in the package and does not enforce a\ncapacity limit.\n\nBoth [pop] and [peek] are nullable and return `null` when the stack is\nempty.\n\nExample:\n```dart\nfinal stack = UnboundedStack<int>([1, 2]);\nstack.push(3);\n\nprint(stack.peek); // 3\nprint(stack.pop()); // 3\nprint(stack.toList()); // [1, 2]\n```",
+      "signature": "final class UnboundedStack<T> extends LifoStack<T>",
+      "documentation": "A lightweight LIFO stack backed by a growable [List].\n\nThis is the default stack type in the package and does not enforce a\ncapacity limit.\n\nExample:\n```dart\nfinal stack = UnboundedStack<int>([1, 2]);\nstack.push(3);\n\nprint(stack.peek); // 3\nprint(stack.pop()); // 3\nprint(stack.toList()); // [1, 2]\n```",
       "members": [
-        "Iterable<T> get iterate",
-        "Iterable<T> get reversed",
-        "List<T> toList ({bool growable = true})",
-        "String toString ()",
-        "T? get peek",
-        "T? pop ()",
-        "UnboundedStack ([Iterable<T> values = const []])",
-        "bool contains (T value)",
-        "bool get isEmpty",
-        "bool get isNotEmpty",
-        "int get length",
-        "void clear ()",
-        "void clearAndPush (T value)",
-        "void push (T value)",
-        "void pushAll (Iterable<T> values)"
+        "UnboundedStack ([super.values = const []])"
       ],
       "deprecation": "",
       "platforms": [],
@@ -31310,22 +31196,20 @@
       "internal": true,
       "directImportAllowed": false,
       "declarations": [
+        "AsFutureEitherExtension",
         "Either",
         "ErrorMapper",
-        "Lazy",
+        "FutureEither",
         "Left",
-        "Right",
-        "left",
-        "right"
+        "Right"
       ],
       "exportedDeclarations": [
+        "AsFutureEitherExtension",
         "Either",
         "ErrorMapper",
-        "Lazy",
+        "FutureEither",
         "Left",
-        "Right",
-        "left",
-        "right"
+        "Right"
       ],
       "exposedBy": [
         "package:nexa_core/nexa_core.dart",
@@ -31336,7 +31220,7 @@
       "relatedFiles": [
         "packages/nexa_core/lib/src/data_types/stack.dart"
       ],
-      "privateDeclarationCount": 2,
+      "privateDeclarationCount": 0,
       "platforms": []
     },
     {
@@ -31348,11 +31232,13 @@
       "directImportAllowed": false,
       "declarations": [
         "BoundedStack",
+        "LifoStack",
         "StackOperationException",
         "UnboundedStack"
       ],
       "exportedDeclarations": [
         "BoundedStack",
+        "LifoStack",
         "StackOperationException",
         "UnboundedStack"
       ],
@@ -31594,37 +31480,6 @@
       "platforms": []
     },
     {
-      "path": "packages/nexa_core/lib/src/extensions/generic/either.dart",
-      "role": "internal implementation",
-      "domain": "extensions",
-      "family": "generic",
-      "internal": true,
-      "directImportAllowed": false,
-      "declarations": [
-        "AsFutureEitherExtension",
-        "FutureEither",
-        "ToEitherObjectExtension"
-      ],
-      "exportedDeclarations": [
-        "AsFutureEitherExtension",
-        "FutureEither",
-        "ToEitherObjectExtension"
-      ],
-      "exposedBy": [
-        "package:nexa_core/nexa_core.dart",
-        "package:nexa_ui/nexa_ui.dart",
-        "package:nexa_ui/utilities.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "relatedFiles": [
-        "packages/nexa_core/lib/src/extensions/generic/index.dart",
-        "packages/nexa_core/lib/src/extensions/generic/predicate_functions.dart",
-        "packages/nexa_core/lib/src/extensions/generic/scope_functions.dart"
-      ],
-      "privateDeclarationCount": 0,
-      "platforms": []
-    },
-    {
       "path": "packages/nexa_core/lib/src/extensions/generic/index.dart",
       "role": "internal export index",
       "domain": "extensions",
@@ -31635,7 +31490,6 @@
       "exportedDeclarations": [],
       "exposedBy": [],
       "relatedFiles": [
-        "packages/nexa_core/lib/src/extensions/generic/either.dart",
         "packages/nexa_core/lib/src/extensions/generic/predicate_functions.dart",
         "packages/nexa_core/lib/src/extensions/generic/scope_functions.dart"
       ],
@@ -31664,7 +31518,6 @@
         "package:nexa/nexa.dart"
       ],
       "relatedFiles": [
-        "packages/nexa_core/lib/src/extensions/generic/either.dart",
         "packages/nexa_core/lib/src/extensions/generic/index.dart",
         "packages/nexa_core/lib/src/extensions/generic/scope_functions.dart"
       ],
@@ -31699,7 +31552,6 @@
         "package:nexa/nexa.dart"
       ],
       "relatedFiles": [
-        "packages/nexa_core/lib/src/extensions/generic/either.dart",
         "packages/nexa_core/lib/src/extensions/generic/index.dart",
         "packages/nexa_core/lib/src/extensions/generic/predicate_functions.dart"
       ],

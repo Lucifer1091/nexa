@@ -520,7 +520,7 @@ Owned public members:
 
 ### Purpose
 
-Converts [Either] values into [Future]s.
+Provides utility functions for composing and modifying boolean predicates that take no parameters.
 
 ### Setup and platform
 
@@ -539,7 +539,7 @@ import 'package:nexa_core/nexa_core.dart';
 
 - No public controller type is declared in this family.
 - Callback-bearing types: `ScopeFunction`.
-- Async-bearing types: `AsFutureEitherExtension`, `FutureEither`.
+- No public `Future` or `Stream` signature was detected.
 
 ### Common mistakes
 
@@ -548,19 +548,7 @@ import 'package:nexa_core/nexa_core.dart';
 
 ### Related public symbols
 
-`AsFutureEitherExtension`, `BooleanPredicateExtensions`, `FutureEither`, `ScopeFunction`, `ToEitherObjectExtension`, `UnaryBooleanPredicateExtensions`, `runCaching`, `throwIf`, `throwIfNot`, `tryJsonDecode`
-
-### `AsFutureEitherExtension`
-
-- Kind: extension
-- Import: `package:nexa_core/nexa_core.dart`
-- Source: `packages/nexa_core/lib/src/extensions/generic/either.dart`
-- Signature: `extension AsFutureEitherExtension<L extends Object, R> on Either<L, R>`
-
-Converts [Either] values into [Future]s.
-
-Owned public members:
-- `Future<R> toFuture ()`
+`BooleanPredicateExtensions`, `ScopeFunction`, `UnaryBooleanPredicateExtensions`, `runCaching`, `throwIf`, `throwIfNot`, `tryJsonDecode`
 
 ### `BooleanPredicateExtensions`
 
@@ -593,29 +581,6 @@ Owned public members:
 - `bool Function() or (bool Function() predicate)`
 - `bool Function() xor (bool Function() predicate)`
 
-### `FutureEither`
-
-- Kind: extension
-- Import: `package:nexa_core/nexa_core.dart`
-- Source: `packages/nexa_core/lib/src/extensions/generic/either.dart`
-- Signature: `extension FutureEither<L, R> on Future<Either<L, R>>`
-
-Async combinators for [Future] values that resolve to [Either].
-
-These methods let you work with `Future<Either<L, R>>` without repeatedly
-writing nested `then(... fold(...))` chains.
-
-Owned public members:
-- `Future<Either<L, TR>> mapRight <TR> (FutureOr<TR> Function(R right) fnR)`
-- `Future<Either<L, TR>> thenRight <TR> (FutureOr<Either<L, TR>> Function(R right) fnR)`
-- `Future<Either<R, L>> swap ()`
-- `Future<Either<TL, R>> mapLeft <TL> (FutureOr<TL> Function(L left) fnL)`
-- `Future<Either<TL, R>> thenLeft <TL> (FutureOr<Either<TL, R>> Function(L left) fnL)`
-- `Future<Either<TL, TR>> either <TL, TR> (TL Function(L left) fnL, TR Function(R right) fnR)`
-- `Future<T> fold <T> (FutureOr<T> Function(L left) fnL, FutureOr<T> Function(R right) fnR)`
-- `Future<bool> get isLeft`
-- `Future<bool> get isRight`
-
 ### `ScopeFunction`
 
 - Kind: extension
@@ -636,19 +601,6 @@ Owned public members:
 - `T? takeUnless (bool Function(T it) test)`
 - `bool get isFalsy`
 - `bool get isTruthy`
-
-### `ToEitherObjectExtension`
-
-- Kind: extension
-- Import: `package:nexa_core/nexa_core.dart`
-- Source: `packages/nexa_core/lib/src/extensions/generic/either.dart`
-- Signature: `extension ToEitherObjectExtension<T> on T`
-
-Adds [left] and [right] helpers to any value.
-
-Owned public members:
-- `Either<L, T> right <L> ()`
-- `Either<T, R> left <R> ()`
 
 ### `UnaryBooleanPredicateExtensions`
 

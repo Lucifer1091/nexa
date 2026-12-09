@@ -1,25 +1,16 @@
 import 'dart:collection';
 
-/// A lightweight LIFO stack backed by a growable [List].
+/// A last-in, first-out stack: either an [UnboundedStack] or a [BoundedStack].
 ///
-/// This is the default stack type in the package and does not enforce a
-/// capacity limit.
+/// Accept a [LifoStack] when either kind will do. It is named `LifoStack` so
+/// it does not clash with Flutter's `Stack` widget.
 ///
-/// Both [pop] and [peek] are nullable and return `null` when the stack is
-/// empty.
-///
-/// Example:
-/// ```dart
-/// final stack = UnboundedStack<int>([1, 2]);
-/// stack.push(3);
-///
-/// print(stack.peek); // 3
-/// print(stack.pop()); // 3
-/// print(stack.toList()); // [1, 2]
-/// ```
-class UnboundedStack<T> {
-  /// Creates a stack optionally seeded with [values], from bottom to top.
-  UnboundedStack([Iterable<T> values = const []]) : _items = List<T>.of(values);
+/// [pop] and [peek] throw a [StateError] when the stack is empty, like
+/// [List.removeLast] and [List.last]. [popOrNull] and [peekOrNull] return
+/// `null` instead; when `T` is nullable, that `null` can also be a stored
+/// value, so check [isEmpty] first or use the throwing versions.
+sealed class LifoStack<T> {
+  LifoStack._(Iterable<T> values) : _items = List<T>.of(values);
 
   final List<T> _items;
 
@@ -28,8 +19,10 @@ class UnboundedStack<T> {
 
   /// Pushes every element from [values] preserving iteration order.
   ///
-  /// The last element in [values] becomes the new top of the stack.
-  void pushAll(Iterable<T> values) => _items.addAll(values);
+  /// The last element in [values] becomes the new top of the stack. [values]
+  /// is copied first, so it may be a view of this stack such as [values] or
+  /// [reversed].
+  void pushAll(Iterable<T> values) => _items.addAll(List<T>.of(values));
 
   /// Clears the stack and then pushes [value].
   void clearAndPush(T value) {
@@ -38,11 +31,29 @@ class UnboundedStack<T> {
       ..add(value);
   }
 
+  /// Removes and returns the top element.
+  ///
+  /// Throws a [StateError] when the stack is empty. Use [popOrNull] to get
+  /// `null` instead.
+  T pop() {
+    if (_items.isEmpty) throw StateError('Cannot pop: the stack is empty.');
+    return _items.removeLast();
+  }
+
   /// Removes and returns the top element, or `null` when the stack is empty.
-  T? pop() => _items.isEmpty ? null : _items.removeLast();
+  T? popOrNull() => _items.isEmpty ? null : _items.removeLast();
+
+  /// Returns the top element without removing it.
+  ///
+  /// Throws a [StateError] when the stack is empty. Use [peekOrNull] to get
+  /// `null` instead.
+  T get peek {
+    if (_items.isEmpty) throw StateError('Cannot peek: the stack is empty.');
+    return _items.last;
+  }
 
   /// Returns the top element without removing it, or `null` when empty.
-  T? get peek => _items.isEmpty ? null : _items.last;
+  T? get peekOrNull => _items.isEmpty ? null : _items.last;
 
   /// Returns a snapshot copy from bottom to top.
   ///
@@ -56,10 +67,17 @@ class UnboundedStack<T> {
   /// Removes all elements.
   void clear() => _items.clear();
 
-  /// Read-only iteration from bottom to top.
-  Iterable<T> get iterate => UnmodifiableListView<T>(_items);
+  /// A read-only live view of the elements from bottom to top.
+  ///
+  /// The view reflects later pushes and pops. Changing the stack while
+  /// iterating it throws a [ConcurrentModificationError]; use [toList] for a
+  /// snapshot.
+  Iterable<T> get values => UnmodifiableListView<T>(_items);
 
-  /// Read-only iteration from top to bottom.
+  /// A read-only live view of the elements from top to bottom.
+  ///
+  /// Like [values], it reflects later changes and must not be iterated while
+  /// the stack changes.
   Iterable<T> get reversed => _items.reversed;
 
   /// Current number of elements in the stack.
@@ -73,6 +91,25 @@ class UnboundedStack<T> {
 
   @override
   String toString() => _items.toString();
+}
+
+/// A lightweight LIFO stack backed by a growable [List].
+///
+/// This is the default stack type in the package and does not enforce a
+/// capacity limit.
+///
+/// Example:
+/// ```dart
+/// final stack = UnboundedStack<int>([1, 2]);
+/// stack.push(3);
+///
+/// print(stack.peek); // 3
+/// print(stack.pop()); // 3
+/// print(stack.toList()); // [1, 2]
+/// ```
+final class UnboundedStack<T> extends LifoStack<T> {
+  /// Creates a stack optionally seeded with [values], from bottom to top.
+  UnboundedStack([super.values = const []]) : super._();
 }
 
 /// A LIFO stack with a hard maximum capacity.
@@ -90,24 +127,18 @@ class UnboundedStack<T> {
 /// print(ok);
 /// print(stack.length); // 2
 /// ```
-class BoundedStack<T> {
+final class BoundedStack<T> extends LifoStack<T> {
   /// Creates a bounded stack with required [maxSize].
   ///
-  /// The [maxSize] must be greater than `1`.
-  ///
-  /// Throws [ArgumentError] if [maxSize] is too small.
+  /// Throws [ArgumentError] if [maxSize] is less than `1`.
   /// Throws [StackOperationException] if initial [values] exceed [maxSize].
   BoundedStack({required this.maxSize, Iterable<T> values = const []})
-    : _stack = UnboundedStack<T>(values) {
-    if (maxSize < 2) {
-      throw ArgumentError.value(
-        maxSize,
-        'maxSize',
-        'maxSize must be greater than 1.',
-      );
+    : super._(values) {
+    if (maxSize < 1) {
+      throw ArgumentError.value(maxSize, 'maxSize', 'must be at least 1');
     }
 
-    if (_stack.length > maxSize) {
+    if (length > maxSize) {
       throw StackOperationException(
         'Initial values exceed maxSize ($maxSize).',
       );
@@ -116,17 +147,6 @@ class BoundedStack<T> {
 
   /// Maximum number of elements this stack can hold.
   final int maxSize;
-
-  final UnboundedStack<T> _stack;
-
-  /// Current number of elements in the stack.
-  int get length => _stack.length;
-
-  /// Whether the stack has no elements.
-  bool get isEmpty => _stack.isEmpty;
-
-  /// Whether the stack has at least one element.
-  bool get isNotEmpty => _stack.isNotEmpty;
 
   /// Whether the stack reached [maxSize].
   bool get isFull => length >= maxSize;
@@ -137,6 +157,7 @@ class BoundedStack<T> {
   /// Pushes [value] onto the top of the stack.
   ///
   /// Throws [StackOperationException] if the stack is full.
+  @override
   void push(T value) {
     if (isFull) {
       throw StackOperationException(
@@ -144,7 +165,7 @@ class BoundedStack<T> {
       );
     }
 
-    _stack.push(value);
+    super.push(value);
   }
 
   /// Attempts to push [value].
@@ -153,15 +174,16 @@ class BoundedStack<T> {
   bool tryPush(T value) {
     if (isFull) return false;
 
-    _stack.push(value);
+    super.push(value);
     return true;
   }
 
   /// Pushes all [values] as one atomic operation.
   ///
   /// Throws [StackOperationException] when there is not enough capacity.
+  @override
   void pushAll(Iterable<T> values) {
-    final items = values.toList(growable: false);
+    final items = List<T>.of(values, growable: false);
     if (items.length > remaining) {
       throw StackOperationException(
         'Cannot push ${items.length} item(s): '
@@ -169,49 +191,14 @@ class BoundedStack<T> {
       );
     }
 
-    _stack.pushAll(items);
+    _items.addAll(items);
   }
-
-  /// Clears the stack and pushes [value].
-  ///
-  /// This operation always succeeds because the stack is empty before push.
-  void clearAndPush(T value) {
-    _stack
-      ..clear()
-      ..push(value);
-  }
-
-  /// Removes and returns the top element, or `null` when the stack is empty.
-  T? pop() => _stack.pop();
-
-  /// Returns the top element without removing it, or `null` when empty.
-  T? get peek => _stack.peek;
-
-  /// Returns whether [value] exists in the stack.
-  bool contains(T value) => _stack.contains(value);
-
-  /// Removes all elements.
-  void clear() => _stack.clear();
-
-  /// Read-only iteration from bottom to top.
-  Iterable<T> get iterate => _stack.iterate;
-
-  /// Read-only iteration from top to bottom.
-  Iterable<T> get reversed => _stack.reversed;
-
-  /// Returns a snapshot copy from bottom to top.
-  ///
-  /// The returned list is growable when [growable] is `true`.
-  List<T> toList({bool growable = true}) => _stack.toList(growable: growable);
-
-  @override
-  String toString() => _stack.toString();
 }
 
 /// A domain exception used by stack operations.
 class StackOperationException implements Exception {
   /// Creates a stack operation exception with a human-readable [message].
-  StackOperationException(this.message);
+  const StackOperationException(this.message);
 
   /// The error message describing the failed stack operation.
   final String message;

@@ -23,7 +23,7 @@ AnimatedValueBuilder	packages/nexa_ui/lib/src/widgets/animations/animated_value_
 AppLifecycleStateExt	packages/nexa_ui/lib/src/widgets/builders/lifecycle_event_handler.dart
 ArMessages	packages/nexa_core/lib/src/utilities/timeago/messages/ar_messages.dart
 ArShortMessages	packages/nexa_core/lib/src/utilities/timeago/messages/ar_messages.dart
-AsFutureEitherExtension	packages/nexa_core/lib/src/extensions/generic/either.dart
+AsFutureEitherExtension	packages/nexa_core/lib/src/data_types/either.dart
 AuthRefreshStrategy	packages/nexa_network/lib/src/core/auth_refresh_strategy.dart
 AutoRefreshBuilder	packages/nexa_ui/lib/src/widgets/builders/auto_refresh_builder.dart
 AxisAlignment	packages/nexa_ui/lib/src/widgets/components/chat/axis_direction.dart
@@ -155,7 +155,7 @@ Formatters	packages/nexa_ui/lib/src/constants/input_format.dart
 FrMessages	packages/nexa_core/lib/src/utilities/timeago/messages/fr_messages.dart
 FrShortMessages	packages/nexa_core/lib/src/utilities/timeago/messages/fr_messages.dart
 FractionPaginationBuilder	packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/swiper_pagination.dart
-FutureEither	packages/nexa_core/lib/src/extensions/generic/either.dart
+FutureEither	packages/nexa_core/lib/src/data_types/either.dart
 FutureLookupMessages	packages/nexa_core/lib/src/utilities/timeago/messages/lookupmessages.dart
 FutureOrBuilder	packages/nexa_ui/lib/src/widgets/builders/future_builder.dart
 FutureOrCallback	packages/nexa_core/lib/src/constants/types.dart
@@ -229,11 +229,11 @@ KoShortMessages	packages/nexa_core/lib/src/utilities/timeago/messages/ko_message
 KuMessages	packages/nexa_core/lib/src/utilities/timeago/messages/ku_messages.dart
 KuShortMessages	packages/nexa_core/lib/src/utilities/timeago/messages/ku_messages.dart
 LRUCache	packages/nexa_core/lib/src/extensions/string/string_similarity.dart
-Lazy	packages/nexa_core/lib/src/data_types/either.dart
 Left	packages/nexa_core/lib/src/data_types/either.dart
 LerpedAnimatable	packages/nexa_ui/lib/src/widgets/animations/animated_value_builder.dart
 LifecycleEventHandler	packages/nexa_ui/lib/src/widgets/builders/lifecycle_event_handler.dart
 LifecycleMixin	packages/nexa_ui/lib/src/widgets/builders/lifecycle_event_handler.dart
+LifoStack	packages/nexa_core/lib/src/data_types/stack.dart
 LimitTextScaleWidget	packages/nexa_ui/lib/src/widgets/custom/limit_text_scale_widget.dart
 ListExt	packages/nexa_core/lib/src/extensions/iterable/operators.dart
 ListExtension2	packages/nexa_core/lib/src/extensions/iterable/sanitizers.dart
@@ -963,7 +963,6 @@ TimeConversions	packages/nexa_ui/lib/src/extensions/date/time.dart
 TimeRange	packages/nexa_ui/lib/src/data_types/time_range.dart
 TimeRangeViewType	packages/nexa_ui/lib/src/widgets/components/date_time_picker/pickers/my_time_range_picker.dart
 TimeoutNetworkException	packages/nexa_network/lib/src/core/network_exception.dart
-ToEitherObjectExtension	packages/nexa_core/lib/src/extensions/generic/either.dart
 ToastController	packages/nexa_ui/lib/src/widgets/components/toast/models/toast_controller.dart
 ToastPosition	packages/nexa_ui/lib/src/widgets/components/toast/enums/toast_position.dart
 ToastStyle	packages/nexa_ui/lib/src/widgets/components/toast/models/toast_style.dart
@@ -1016,11 +1015,9 @@ kDefaultSelectMinWidth	packages/nexa_ui/lib/src/widgets/components/select/select
 kInvisibleCharCode	packages/nexa_ui/lib/src/widgets/components/otp/otp_field.dart
 kMaxValue	packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/swiper.dart
 kMiddleValue	packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/swiper.dart
-left	packages/nexa_core/lib/src/data_types/either.dart
 lerpValue	packages/nexa_ui/lib/src/widgets/animations/animated_value_builder.dart
 logger	packages/nexa_core/lib/src/utilities/logger.dart
 randomBool	packages/nexa_core/lib/src/extensions/misc/bool.dart
-right	packages/nexa_core/lib/src/data_types/either.dart
 runCaching	packages/nexa_core/lib/src/extensions/generic/scope_functions.dart
 slideTransitionFromToAlignment	packages/nexa_ui/lib/src/widgets/components/popup/my_popup_route.dart
 throwIf	packages/nexa_core/lib/src/extensions/generic/scope_functions.dart

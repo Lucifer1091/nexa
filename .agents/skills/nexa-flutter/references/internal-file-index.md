@@ -14,8 +14,8 @@ Files under `packages/*/lib/src/` are implementation details. Navigate them when
 | `packages/nexa_core/lib/number.dart` | public facade | core / general | 0 | yes |
 | `packages/nexa_core/lib/src/constants/regex.dart` | internal implementation | data-types / constants | 3 | no |
 | `packages/nexa_core/lib/src/constants/types.dart` | internal implementation | data-types / constants | 18 | no |
-| `packages/nexa_core/lib/src/data_types/either.dart` | internal implementation | data-types / data_types | 7 | no |
-| `packages/nexa_core/lib/src/data_types/stack.dart` | internal implementation | data-types / data_types | 3 | no |
+| `packages/nexa_core/lib/src/data_types/either.dart` | internal implementation | data-types / data_types | 6 | no |
+| `packages/nexa_core/lib/src/data_types/stack.dart` | internal implementation | data-types / data_types | 4 | no |
 | `packages/nexa_core/lib/src/extensions/date/converters.dart` | internal implementation | extensions / date | 4 | no |
 | `packages/nexa_core/lib/src/extensions/date/index.dart` | internal export index | extensions / date | 0 | no |
 | `packages/nexa_core/lib/src/extensions/date/iterable.dart` | internal implementation | extensions / date | 1 | no |
@@ -23,7 +23,6 @@ Files under `packages/*/lib/src/` are implementation details. Navigate them when
 | `packages/nexa_core/lib/src/extensions/date/operators.dart` | internal implementation | extensions / date | 2 | no |
 | `packages/nexa_core/lib/src/extensions/date/sanitizers.dart` | internal implementation | extensions / date | 2 | no |
 | `packages/nexa_core/lib/src/extensions/date/validators.dart` | internal implementation | extensions / date | 1 | no |
-| `packages/nexa_core/lib/src/extensions/generic/either.dart` | internal implementation | extensions / generic | 3 | no |
 | `packages/nexa_core/lib/src/extensions/generic/index.dart` | internal export index | extensions / generic | 0 | no |
 | `packages/nexa_core/lib/src/extensions/generic/predicate_functions.dart` | internal implementation | extensions / generic | 2 | no |
 | `packages/nexa_core/lib/src/extensions/generic/scope_functions.dart` | internal implementation | extensions / generic | 5 | no |
