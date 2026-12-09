@@ -3,7 +3,7 @@
 
 Use only the public imports shown below. Search exact APIs with `scripts/query_catalog.dart`.
 
-## My Translations
+## Translations
 
 ### Purpose
 
@@ -41,7 +41,7 @@ import 'package:nexa_theme/localization.dart';
 
 - Kind: class
 - Import: `package:nexa_theme/localization.dart`
-- Source: `packages/nexa_theme/lib/src/localization/my_translations.dart`
+- Source: `packages/nexa_theme/lib/src/localization/translations.dart`
 - Signature: `class MyEnglishTranslations extends MyTranslations`
 
 Built-in English fallback.
@@ -53,7 +53,7 @@ Owned public members:
 
 - Kind: class
 - Import: `package:nexa_theme/localization.dart`
-- Source: `packages/nexa_theme/lib/src/localization/my_translations.dart`
+- Source: `packages/nexa_theme/lib/src/localization/translations.dart`
 - Signature: `class MyLocalizationsDelegate extends LocalizationsDelegate<MyTranslations>`
 
 Loads host-provided translations and falls back to English.
@@ -69,7 +69,7 @@ Owned public members:
 
 - Kind: class
 - Import: `package:nexa_theme/localization.dart`
-- Source: `packages/nexa_theme/lib/src/localization/my_translations.dart`
+- Source: `packages/nexa_theme/lib/src/localization/translations.dart`
 - Signature: `@immutable class MyTranslations`
 
 Visible strings used by the design system.
@@ -189,7 +189,7 @@ Owned public members:
 
 - Kind: typedef
 - Import: `package:nexa_theme/localization.dart`
-- Source: `packages/nexa_theme/lib/src/localization/my_translations.dart`
+- Source: `packages/nexa_theme/lib/src/localization/translations.dart`
 - Signature: `typedef MyTranslationsResolver = FutureOr<MyTranslations?> Function(Locale locale);`
 
 Resolves the [MyTranslations] for a [locale].

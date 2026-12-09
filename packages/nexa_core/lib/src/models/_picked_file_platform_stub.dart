@@ -1,6 +1,6 @@
 import 'dart:typed_data';
 
-import 'my_picked_file.dart';
+import 'picked_file.dart';
 
 /// Fallback for platforms with neither `dart:io` nor `dart:js_interop`.
 MyPickedFile createPathFile(

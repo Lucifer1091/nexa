@@ -1,7 +1,7 @@
 import 'package:nexa_core/nexa_core.dart';
 import 'package:test/test.dart';
 
-/// Every locale key registered in TimeAgo.
+/// Every locale key registered in MyTimeAgo.
 const _locales = [
   'en', 'es', 'ar', 'az', 'ca', 'cs', 'da', 'de', 'dv', 'fa', 'fr', 'gr', //
   'he', 'hi', 'id', 'it', 'ja', 'km', 'ko', 'ku', 'pl', 'nl', 'ro', 'ru',
@@ -12,7 +12,7 @@ void main() {
   final clock = DateTime(2024, 3, 15, 12);
   DateTime ago(Duration d) => clock.subtract(d);
 
-  group('TimeAgo.format in English', () {
+  group('MyTimeAgo.format in English', () {
     final cases = <Duration, String>{
       Duration.zero: 'a moment ago',
       const Duration(seconds: 30): 'a moment ago',
@@ -33,13 +33,13 @@ void main() {
     };
     cases.forEach((elapsed, expected) {
       test('$elapsed -> $expected', () {
-        expect(TimeAgo.format(ago(elapsed), clock: clock), expected);
+        expect(MyTimeAgo.format(ago(elapsed), clock: clock), expected);
       });
     });
 
     test('future dates with allowFromNow', () {
       expect(
-        TimeAgo.format(
+        MyTimeAgo.format(
           clock.add(const Duration(minutes: 5)),
           clock: clock,
           allowFromNow: true,
@@ -47,7 +47,7 @@ void main() {
         'about 5 minutes from now',
       );
       expect(
-        TimeAgo.format(
+        MyTimeAgo.format(
           clock.add(const Duration(days: 2)),
           clock: clock,
           allowFromNow: true,
@@ -58,14 +58,14 @@ void main() {
 
     test('defaults to now when no clock is given', () {
       expect(
-        TimeAgo.format(DateTime.now().subtract(const Duration(hours: 3))),
+        MyTimeAgo.format(DateTime.now().subtract(const Duration(hours: 3))),
         'about 3 hours ago',
       );
     });
 
     test('short messages and unknown locales', () {
       expect(
-        TimeAgo.format(
+        MyTimeAgo.format(
           ago(const Duration(minutes: 5)),
           clock: clock,
           locale: 'en_short',
@@ -73,7 +73,7 @@ void main() {
         isNot(contains('about')),
       );
       expect(
-        TimeAgo.format(
+        MyTimeAgo.format(
           ago(const Duration(minutes: 5)),
           clock: clock,
           locale: 'xx',
@@ -83,13 +83,17 @@ void main() {
     });
   });
 
-  test('TimeAgo.format in Spanish uses a prefix', () {
+  test('MyTimeAgo.format in Spanish uses a prefix', () {
     expect(
-      TimeAgo.format(ago(const Duration(hours: 1)), clock: clock, locale: 'es'),
+      MyTimeAgo.format(
+        ago(const Duration(hours: 1)),
+        clock: clock,
+        locale: 'es',
+      ),
       'hace una hora',
     );
     expect(
-      TimeAgo.format(
+      MyTimeAgo.format(
         clock.add(const Duration(minutes: 1)),
         clock: clock,
         locale: 'es',
@@ -99,15 +103,15 @@ void main() {
     );
   });
 
-  test('TimeAgo.toUnitString', () {
-    expect(TimeAgo.toUnitString(3, unit: 'year'), 'about 3 years');
-    expect(TimeAgo.toUnitString(1, unit: 'month'), 'a month');
-    expect(TimeAgo.toUnitString(12, unit: 'day'), '12 days');
-    expect(TimeAgo.toUnitString(1, unit: 'hour'), 'an hour');
-    expect(TimeAgo.toUnitString(2, unit: 'minute'), 'about 2 minutes');
-    expect(TimeAgo.toUnitString(2), 'about 2 minutes');
-    expect(TimeAgo.toUnitString(1, unit: 'day', langCode: 'es'), 'un día');
-    expect(TimeAgo.toUnitString(1, unit: 'day', langCode: 'xx'), 'a day');
+  test('MyTimeAgo.toUnitString', () {
+    expect(MyTimeAgo.toUnitString(3, unit: 'year'), 'about 3 years');
+    expect(MyTimeAgo.toUnitString(1, unit: 'month'), 'a month');
+    expect(MyTimeAgo.toUnitString(12, unit: 'day'), '12 days');
+    expect(MyTimeAgo.toUnitString(1, unit: 'hour'), 'an hour');
+    expect(MyTimeAgo.toUnitString(2, unit: 'minute'), 'about 2 minutes');
+    expect(MyTimeAgo.toUnitString(2), 'about 2 minutes');
+    expect(MyTimeAgo.toUnitString(1, unit: 'day', langCode: 'es'), 'un día');
+    expect(MyTimeAgo.toUnitString(1, unit: 'day', langCode: 'xx'), 'a day');
   });
 
   group('every locale', () {
@@ -140,8 +144,8 @@ void main() {
       for (final locale in [base, '${base}_short']) {
         test(locale, () {
           for (final d in elapsed) {
-            final past = TimeAgo.format(ago(d), clock: clock, locale: locale);
-            final future = TimeAgo.format(
+            final past = MyTimeAgo.format(ago(d), clock: clock, locale: locale);
+            final future = MyTimeAgo.format(
               clock.add(d),
               clock: clock,
               locale: locale,
@@ -154,7 +158,7 @@ void main() {
           for (final unit in units) {
             for (final v in values) {
               expect(
-                TimeAgo.toUnitString(v, unit: unit, langCode: locale),
+                MyTimeAgo.toUnitString(v, unit: unit, langCode: locale),
                 isNotEmpty,
                 reason: '$locale $unit $v',
               );

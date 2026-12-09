@@ -2327,7 +2327,7 @@ Owned public members:
 
 Validators that detect the kind of file a path, URL or MIME type refers to.
 
-They are backed by the patterns in [Regex].
+They are backed by the patterns in [MyRegex].
 
 Owned public members:
 - `bool get isArchive`

@@ -11,7 +11,7 @@ Never import `package:nexa_*/src/...`.
 
 ## Public entrypoints
 
-- `package:nexa/nexa.dart` — 1026 symbols
+- `package:nexa/nexa.dart` — 1025 symbols
 - `package:nexa_core/date.dart` — 12 symbols
 - `package:nexa_core/duration.dart` — 1 symbols
 - `package:nexa_core/iterable.dart` — 22 symbols
@@ -26,8 +26,8 @@ Never import `package:nexa_*/src/...`.
 - `package:nexa_theme/constants.dart` — 5 symbols
 - `package:nexa_theme/context.dart` — 2 symbols
 - `package:nexa_theme/localization.dart` — 4 symbols
-- `package:nexa_theme/nexa_theme.dart` — 56 symbols
-- `package:nexa_theme/themes.dart` — 43 symbols
+- `package:nexa_theme/nexa_theme.dart` — 55 symbols
+- `package:nexa_theme/themes.dart` — 42 symbols
 - `package:nexa_ui/components.dart` — 663 symbols
 - `package:nexa_ui/components/actions.dart` — 33 symbols
 - `package:nexa_ui/components/data_display.dart` — 108 symbols
@@ -41,6 +41,6 @@ Never import `package:nexa_*/src/...`.
 - `package:nexa_ui/extensions/widget.dart` — 4 symbols
 - `package:nexa_ui/files.dart` — 1 symbols
 - `package:nexa_ui/layout.dart` — 19 symbols
-- `package:nexa_ui/nexa_ui.dart` — 952 symbols
-- `package:nexa_ui/theme.dart` — 49 symbols
+- `package:nexa_ui/nexa_ui.dart` — 951 symbols
+- `package:nexa_ui/theme.dart` — 48 symbols
 - `package:nexa_ui/utilities.dart` — 216 symbols

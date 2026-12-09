@@ -11,13 +11,13 @@ final _rnd = Random();
 /// useful when making requests over network.
 /// If you don't need to continue retry - you can cancel retry.
 /// In such case last result will be returned.
-class CancelableRetry<T> {
-  /// Creates a [CancelableRetry] for [request].
+class MyCancelableRetry<T> {
+  /// Creates a [MyCancelableRetry] for [request].
   ///
   /// [request] is called again while [retryIf] returns `true` for its result,
   /// at most [maxAttempts] times. Between attempts it waits an exponentially
   /// growing delay, see [delayFactor], [maxDelay] and [randomizationFactor].
-  CancelableRetry(
+  MyCancelableRetry(
     this.request, {
     required this.retryIf,
     this.delayFactor = const Duration(milliseconds: 200),
@@ -49,7 +49,7 @@ class CancelableRetry<T> {
   /// For example `0.25` varies the delay by up to 25% in either direction.
   final double randomizationFactor;
 
-  CancelableOperation<dynamic>? _delay;
+  MyCancelableOperation<dynamic>? _delay;
   bool _running = false;
   bool _canceled = false;
 
@@ -78,7 +78,7 @@ class CancelableRetry<T> {
         res = await request();
         attempts++;
         if (!_canceled && attempts < maxAttempts && await retryIf(res)) {
-          final delay = _delay = CancelableOperation<void>.fromFuture(
+          final delay = _delay = MyCancelableOperation<void>.fromFuture(
             Future<void>.delayed(_getDelay(attempts)),
           );
           await delay.valueOrCancellation();
@@ -119,10 +119,10 @@ class CancelableRetry<T> {
 /// The value of this operation is exposed as [value]. When this operation is
 /// cancelled, [value] won't complete either successfully or with an error. If
 /// [value] has already completed, cancelling the operation does nothing.
-class CancelableOperation<T> {
-  CancelableOperation._(this._completer);
+class MyCancelableOperation<T> {
+  MyCancelableOperation._(this._completer);
 
-  /// Creates a [CancelableOperation] with the same result as the [result]
+  /// Creates a [MyCancelableOperation] with the same result as the [result]
   /// future.
   ///
   /// When this operation is canceled, [onCancel] will be called and any value
@@ -133,39 +133,42 @@ class CancelableOperation<T> {
   /// when the new operation is canceled, and will be called at most once.
   ///
   /// Calling this constructor is equivalent to creating a
-  /// [CancelableCompleter] and completing it with [result].
-  factory CancelableOperation.fromFuture(
+  /// [MyCancelableCompleter] and completing it with [result].
+  factory MyCancelableOperation.fromFuture(
     Future<T> result, {
     FutureOr<T> Function()? onCancel,
-  }) =>
-      (CancelableCompleter<T>(onCancel: onCancel)..complete(result)).operation;
+  }) => (MyCancelableCompleter<T>(
+    onCancel: onCancel,
+  )..complete(result)).operation;
 
-  /// Creates a [CancelableOperation] which completes to [value].
+  /// Creates a [MyCancelableOperation] which completes to [value].
   ///
   /// Canceling this operation does nothing.
   ///
   /// Calling this constructor is equivalent to creating a
-  /// [CancelableCompleter] and completing it with [value].
-  factory CancelableOperation.fromValue(T value) =>
-      (CancelableCompleter<T>()..complete(value)).operation;
+  /// [MyCancelableCompleter] and completing it with [value].
+  factory MyCancelableOperation.fromValue(T value) =>
+      (MyCancelableCompleter<T>()..complete(value)).operation;
 
   /// The completer that produced this operation.
   ///
   /// That completer is canceled when [cancel] is called.
-  CancelableCompleter<T> _completer;
+  MyCancelableCompleter<T> _completer;
 
-  /// Creates a [CancelableOperation] wrapping [subscription].
+  /// Creates a [MyCancelableOperation] wrapping [subscription].
   ///
   /// This overrides [StreamSubscription.onDone] and
   /// [StreamSubscription.onError] so that the returned operation will complete
   /// when the subscription completes or emits an error.
   /// When this operation is canceled or when it emits an error, the
   /// subscription will be canceled (unlike
-  /// `CancelableOperation.fromFuture(subscription.asFuture())`).
-  static CancelableOperation<void> fromSubscription(
+  /// `MyCancelableOperation.fromFuture(subscription.asFuture())`).
+  static MyCancelableOperation<void> fromSubscription(
     StreamSubscription<void> subscription,
   ) {
-    final completer = CancelableCompleter<void>(onCancel: subscription.cancel);
+    final completer = MyCancelableCompleter<void>(
+      onCancel: subscription.cancel,
+    );
     subscription
       ..onDone(completer.complete)
       ..onError((Object error, StackTrace stackTrace) {
@@ -178,15 +181,15 @@ class CancelableOperation<T> {
     return completer.operation;
   }
 
-  /// Creates a [CancelableOperation] that completes with the value of the first
+  /// Creates a [MyCancelableOperation] that completes with the value of the first
   /// of [operations] to complete.
   ///
   /// Once any of [operations] completes, its result is forwarded to the
-  /// new [CancelableOperation] and the rest are cancelled. If the
+  /// new [MyCancelableOperation] and the rest are cancelled. If the
   /// new operation is cancelled, all the [operations] are cancelled as
   /// well.
-  static CancelableOperation<T> race<T>(
-    Iterable<CancelableOperation<T>> operations,
+  static MyCancelableOperation<T> race<T>(
+    Iterable<MyCancelableOperation<T>> operations,
   ) {
     operations = operations.toList();
     if (operations.isEmpty) {
@@ -204,7 +207,7 @@ class CancelableOperation<T> {
       ]);
     }
 
-    final completer = CancelableCompleter<T>(onCancel: cancelAll);
+    final completer = MyCancelableCompleter<T>(onCancel: cancelAll);
     for (final operation in operations) {
       operation.then(
         (value) {
@@ -309,7 +312,7 @@ class CancelableOperation<T> {
   /// operation is canceled as well. Pass `false` if there are multiple
   /// listeners on this operation and canceling the [onValue], [onError], and
   /// [onCancel] callbacks should not cancel the other listeners.
-  CancelableOperation<R> then<R>(
+  MyCancelableOperation<R> then<R>(
     FutureOr<R> Function(T) onValue, {
     FutureOr<R> Function(Object, StackTrace)? onError,
     FutureOr<R> Function()? onCancel,
@@ -335,19 +338,19 @@ class CancelableOperation<T> {
   /// completes normally or as an error, or is cancelled.
   ///
   /// If this operation completes normally the value is passed to [onValue]
-  /// with a [CancelableCompleter] controlling the returned operation.
+  /// with a [MyCancelableCompleter] controlling the returned operation.
   ///
   /// If this operation completes as an error, and no [onError] callback is
   /// provided, the returned operation is completed with the same error and
   /// stack trace.
   /// If this operation completes as an error, and an [onError] callback is
   /// provided, the error and stack trace are passed to [onError] with a
-  /// [CancelableCompleter] controlling the returned operation.
+  /// [MyCancelableCompleter] controlling the returned operation.
   ///
   /// If this operation is canceled, and no [onCancel] callback is provided,
   /// the returned operation is canceled.
   /// If this operation is canceled, and an [onCancel] callback is provided,
-  /// the [onCancel] callback is called with a [CancelableCompleter] controlling
+  /// the [onCancel] callback is called with a [MyCancelableCompleter] controlling
   /// the returned operation.
   ///
   /// At most one of [onValue], [onError], or [onCancel] will be called.
@@ -361,14 +364,14 @@ class CancelableOperation<T> {
   /// operation is canceled as well. Pass `false` if there are multiple
   /// listeners on this operation and canceling the [onValue], [onError], and
   /// [onCancel] callbacks should not cancel the other listeners.
-  CancelableOperation<R> thenOperation<R>(
-    FutureOr<void> Function(T, CancelableCompleter<R>) onValue, {
-    FutureOr<void> Function(Object, StackTrace, CancelableCompleter<R>)?
+  MyCancelableOperation<R> thenOperation<R>(
+    FutureOr<void> Function(T, MyCancelableCompleter<R>) onValue, {
+    FutureOr<void> Function(Object, StackTrace, MyCancelableCompleter<R>)?
     onError,
-    FutureOr<void> Function(CancelableCompleter<R>)? onCancel,
+    FutureOr<void> Function(MyCancelableCompleter<R>)? onCancel,
     bool propagateCancel = true,
   }) {
-    final completer = CancelableCompleter<R>(
+    final completer = MyCancelableCompleter<R>(
       onCancel: propagateCancel ? _cancelIfNotCanceled : null,
     );
 
@@ -442,21 +445,21 @@ class CancelableOperation<T> {
   bool get isCompleted => _completer._isCompleted;
 }
 
-/// A completer for a [CancelableOperation].
-class CancelableCompleter<T> {
-  /// Creates a new completer for a [CancelableOperation].
+/// A completer for a [MyCancelableOperation].
+class MyCancelableCompleter<T> {
+  /// Creates a new completer for a [MyCancelableOperation].
   ///
   /// The cancelable [operation] can be completed using
   /// [complete] or [completeError].
   ///
   /// The [_onCancel] function is called if the [operation] is canceled,
-  /// by calling [CancelableOperation.cancel]
+  /// by calling [MyCancelableOperation.cancel]
   /// before the operation has completed.
   /// If [_onCancel] returns a [Future],
-  /// that future is also returned by [CancelableOperation.cancel].
+  /// that future is also returned by [MyCancelableOperation.cancel].
   ///
   /// The [_onCancel] function will be called at most once.
-  CancelableCompleter({this._onCancel});
+  MyCancelableCompleter({this._onCancel});
   // The cancelable completer is in one of the following states:
   // * Initial:
   //      _inner != null
@@ -526,7 +529,7 @@ class CancelableCompleter<T> {
   bool _mayComplete = true;
 
   /// The operation controlled by this completer.
-  late final operation = CancelableOperation<T>._(this);
+  late final operation = MyCancelableOperation<T>._(this);
 
   /// Whether the [_inner] completer has been completed.
   ///
@@ -590,14 +593,14 @@ class CancelableCompleter<T> {
     );
   }
 
-  /// Makes this [CancelableCompleter.operation] complete with the same result
+  /// Makes this [MyCancelableCompleter.operation] complete with the same result
   /// as [result].
   ///
   /// If [propagateCancel] is `true` (the default), and the [operation] of this
   /// completer is canceled before [result] completes, then [result] is also
   /// canceled.
   void completeOperation(
-    CancelableOperation<T> result, {
+    MyCancelableOperation<T> result, {
     bool propagateCancel = true,
   }) {
     if (!_mayComplete) throw StateError('Already completed');
@@ -692,8 +695,8 @@ class CancelableCompleter<T> {
 
 class _CancelForwarder<T> {
   _CancelForwarder(this.completer, this.onCancel);
-  final CancelableCompleter<T> completer;
-  final FutureOr<void> Function(CancelableCompleter<T>)? onCancel;
+  final MyCancelableCompleter<T> completer;
+  final FutureOr<void> Function(MyCancelableCompleter<T>)? onCancel;
 
   Future<void>? _forward() {
     if (completer.isCanceled) return null;
@@ -715,8 +718,8 @@ class _CancelForwarder<T> {
 Future<void>? _forward(_CancelForwarder<Object?> forwarder) =>
     forwarder._forward();
 
-/// Extra helpers for [CancelableCompleter].
-extension CancelableCompleterX<T> on CancelableCompleter<T> {
+/// Extra helpers for [MyCancelableCompleter].
+extension CancelableCompleterX<T> on MyCancelableCompleter<T> {
   /// Completes this completer with [error] and [stackTrace] unless it is
   /// already completed.
   void completeErrorIfPending(Object error, StackTrace stackTrace) {

@@ -434,45 +434,45 @@ void main() {
     });
   });
 
-  group('RegexMatcher', () {
+  group('MyRegexMatcher', () {
     test('matchMultiple returns true when any pattern matches', () {
       expect(
-        RegexMatcher.matchMultiple('abc', [RegExp(r'\d'), RegExp('b')]),
+        MyRegexMatcher.matchMultiple('abc', [RegExp(r'\d'), RegExp('b')]),
         isTrue,
       );
-      expect(RegexMatcher.matchMultiple('abc', [RegExp(r'\d')]), isFalse);
-      expect(RegexMatcher.matchMultiple('', [RegExp('.*')]), isFalse);
+      expect(MyRegexMatcher.matchMultiple('abc', [RegExp(r'\d')]), isFalse);
+      expect(MyRegexMatcher.matchMultiple('', [RegExp('.*')]), isFalse);
     });
 
     test('matchFile checks extensions and mime types', () {
-      final cases = <RegexFileType, List<String>>{
-        RegexFileType.image: ['a.png', 'image/jpeg'],
-        RegexFileType.svg: ['a.svg', 'image/svg+xml'],
-        RegexFileType.audio: ['a.wav', 'audio/mpeg'],
-        RegexFileType.video: ['a.mkv', 'video/mp4'],
-        RegexFileType.txt: ['a.rtf', 'text/plain'],
-        RegexFileType.doc: ['a.doc', 'application/msword'],
-        RegexFileType.csv: ['a.csv', 'text/csv'],
-        RegexFileType.excel: ['a.xls', 'application/vnd.ms-excel'],
-        RegexFileType.ppt: ['a.ppt', 'application/vnd.ms-powerpoint'],
-        RegexFileType.pdf: ['a.pdf', 'application/pdf'],
-        RegexFileType.json: ['a.json', 'application/json'],
-        RegexFileType.archive: ['a.zip', 'application/zip'],
-        RegexFileType.xml: ['a.xml', 'text/xml'],
+      final cases = <MyFileType, List<String>>{
+        MyFileType.image: ['a.png', 'image/jpeg'],
+        MyFileType.svg: ['a.svg', 'image/svg+xml'],
+        MyFileType.audio: ['a.wav', 'audio/mpeg'],
+        MyFileType.video: ['a.mkv', 'video/mp4'],
+        MyFileType.txt: ['a.rtf', 'text/plain'],
+        MyFileType.doc: ['a.doc', 'application/msword'],
+        MyFileType.csv: ['a.csv', 'text/csv'],
+        MyFileType.excel: ['a.xls', 'application/vnd.ms-excel'],
+        MyFileType.ppt: ['a.ppt', 'application/vnd.ms-powerpoint'],
+        MyFileType.pdf: ['a.pdf', 'application/pdf'],
+        MyFileType.json: ['a.json', 'application/json'],
+        MyFileType.archive: ['a.zip', 'application/zip'],
+        MyFileType.xml: ['a.xml', 'text/xml'],
       };
       cases.forEach((type, inputs) {
         for (final input in inputs) {
-          expect(RegexMatcher.matchFile(input, type), isTrue, reason: input);
+          expect(MyRegexMatcher.matchFile(input, type), isTrue, reason: input);
         }
-        expect(RegexMatcher.matchFile('a.unknown', type), isFalse);
+        expect(MyRegexMatcher.matchFile('a.unknown', type), isFalse);
       });
     });
 
     test('date regex accepts dd/mm/yyyy dates incl. leap days', () {
-      expect(Regex.date.hasMatch('15/03/2024'), isTrue);
-      expect(Regex.date.hasMatch('29-02-2024'), isTrue);
-      expect(Regex.date.hasMatch('29.02.2023'), isFalse);
-      expect(Regex.date.hasMatch('31/04/2024'), isFalse);
+      expect(MyRegex.date.hasMatch('15/03/2024'), isTrue);
+      expect(MyRegex.date.hasMatch('29-02-2024'), isTrue);
+      expect(MyRegex.date.hasMatch('29.02.2023'), isFalse);
+      expect(MyRegex.date.hasMatch('31/04/2024'), isFalse);
     });
   });
 }

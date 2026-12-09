@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "source": "packages/*/lib/**/*.dart",
   "generatedBy": "dart run tool/generate_catalog.dart",
-  "fileCount": 590,
-  "publicSymbolCount": 1026,
+  "fileCount": 589,
+  "publicSymbolCount": 1025,
   "entrypointCount": 33,
   "entrypoints": [
     "package:nexa/nexa.dart",
@@ -1969,110 +1969,12 @@
       "directImportAllowed": true
     },
     {
-      "name": "CancelableCompleter",
-      "kind": "class",
-      "signature": "class CancelableCompleter<T>",
-      "documentation": "A completer for a [CancelableOperation].",
-      "members": [
-        "CancelableCompleter ({this._onCancel})",
-        "bool get isCanceled",
-        "bool get isCompleted",
-        "late final operation;",
-        "void complete ([FutureOr<T>? value])",
-        "void completeError (Object error, [StackTrace? stackTrace])",
-        "void completeOperation (CancelableOperation<T> result, {bool propagateCancel = true})"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_core/lib/src/utilities/cancelable_retry.dart",
-      "domain": "utilities",
-      "family": "utilities",
-      "reference": "references/utilities-and-data-types.md",
-      "imports": [
-        "package:nexa_core/nexa_core.dart",
-        "package:nexa_ui/nexa_ui.dart",
-        "package:nexa_ui/utilities.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_core/nexa_core.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
       "name": "CancelableCompleterX",
       "kind": "extension",
-      "signature": "extension CancelableCompleterX<T> on CancelableCompleter<T>",
-      "documentation": "Extra helpers for [CancelableCompleter].",
+      "signature": "extension CancelableCompleterX<T> on MyCancelableCompleter<T>",
+      "documentation": "Extra helpers for [MyCancelableCompleter].",
       "members": [
         "void completeErrorIfPending (Object error, StackTrace stackTrace)"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_core/lib/src/utilities/cancelable_retry.dart",
-      "domain": "utilities",
-      "family": "utilities",
-      "reference": "references/utilities-and-data-types.md",
-      "imports": [
-        "package:nexa_core/nexa_core.dart",
-        "package:nexa_ui/nexa_ui.dart",
-        "package:nexa_ui/utilities.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_core/nexa_core.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "CancelableOperation",
-      "kind": "class",
-      "signature": "class CancelableOperation<T>",
-      "documentation": "An asynchronous operation that can be cancelled.\n\nThe value of this operation is exposed as [value]. When this operation is\ncancelled, [value] won't complete either successfully or with an error. If\n[value] has already completed, cancelling the operation does nothing.",
-      "members": [
-        "CancelableOperation<R> then <R> (FutureOr<R> Function(T) onValue, {FutureOr<R> Function(Object, StackTrace)? onError, FutureOr<R> Function()? onCancel, bool propagateCancel = true})",
-        "CancelableOperation<R> thenOperation <R> (FutureOr<void> Function(T, CancelableCompleter<R>) onValue, {FutureOr<void> Function(Object, StackTrace, CancelableCompleter<R>)? onError, FutureOr<void> Function(CancelableCompleter<R>)? onCancel, bool propagateCancel = true})",
-        "Future<T> get value",
-        "Future<T?> valueOrCancellation ([T? cancellationValue])",
-        "Future<void> cancel ()",
-        "Stream<T> asStream ()",
-        "bool get isCanceled",
-        "bool get isCompleted",
-        "factory CancelableOperation.fromFuture (Future<T> result, {FutureOr<T> Function()? onCancel})",
-        "factory CancelableOperation.fromValue (T value)",
-        "static CancelableOperation<T> race <T> (Iterable<CancelableOperation<T>> operations)",
-        "static CancelableOperation<void> fromSubscription (StreamSubscription<void> subscription)"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_core/lib/src/utilities/cancelable_retry.dart",
-      "domain": "utilities",
-      "family": "utilities",
-      "reference": "references/utilities-and-data-types.md",
-      "imports": [
-        "package:nexa_core/nexa_core.dart",
-        "package:nexa_ui/nexa_ui.dart",
-        "package:nexa_ui/utilities.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_core/nexa_core.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "CancelableRetry",
-      "kind": "class",
-      "signature": "class CancelableRetry<T>",
-      "documentation": "Utility for wrapping an asynchronous function\nin automatic retry logic with ability to cancel it.\n\nAllows to automatically retry request on some condition.\nRetry logic implemented with exponential back-off,\nuseful when making requests over network.\nIf you don't need to continue retry - you can cancel retry.\nIn such case last result will be returned.",
-      "members": [
-        "CancelableRetry (this.request, {required this.retryIf, this.delayFactor = const Duration(milliseconds: 200), this.maxDelay = const Duration(seconds: 30), this.maxAttempts = 8, this.randomizationFactor = 0.25})",
-        "Future<T> run ()",
-        "Future<void> cancel ()",
-        "bool get isRunning",
-        "final Duration delayFactor;",
-        "final Duration maxDelay;",
-        "final FutureOr<T> Function() request;",
-        "final FutureOr<bool> Function(T) retryIf;",
-        "final double randomizationFactor;",
-        "final int maxAttempts;"
       ],
       "deprecation": "",
       "platforms": [],
@@ -2491,22 +2393,7 @@
       "documentation": "Typography shortcuts for [BuildContext].\n\nExposes [MyTypography] tokens directly from the active [MyTheme].\n\nExample:\n```dart\nText(\n  'Section Title',\n  style: context.textTheme.titleLarge,\n);\n```",
       "members": [
         "DefaultTextStyle get defaultTextStyle",
-        "MyTypography get textTheme",
-        "TextStyle get bodyLarge",
-        "TextStyle get bodyMedium",
-        "TextStyle get bodySmall",
-        "TextStyle get displayLarge",
-        "TextStyle get displayMedium",
-        "TextStyle get displaySmall",
-        "TextStyle get headlineLarge",
-        "TextStyle get headlineMedium",
-        "TextStyle get headlineSmall",
-        "TextStyle get labelLarge",
-        "TextStyle get labelMedium",
-        "TextStyle get labelSmall",
-        "TextStyle get titleLarge",
-        "TextStyle get titleMedium",
-        "TextStyle get titleSmall"
+        "MyTypography get textTheme"
       ],
       "deprecation": "",
       "platforms": [],
@@ -3456,37 +3343,6 @@
       "directImportAllowed": true
     },
     {
-      "name": "Debouncer",
-      "kind": "class",
-      "signature": "final class Debouncer",
-      "documentation": "de-bounces [run] method calls and runs it only once in given [duration].\nIt will ignore any calls to [run] until [duration] has passed since the\nlast call to [run].\nIt can be used to de-bounce any method calls like search, filter, etc.",
-      "members": [
-        "Debouncer ([Duration? duration])",
-        "Debouncer.immediate ([Duration? duration])",
-        "Future<R> call <R> (FutureOrCallback<R> action)",
-        "Future<R> run <R> (FutureOrCallback<R> action, {bool? immediateFirstRun})",
-        "bool get isRunning",
-        "final Duration duration;",
-        "final bool immediateFirstRun;",
-        "void cancel ()"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_core/lib/src/utilities/debouncer.dart",
-      "domain": "utilities",
-      "family": "utilities",
-      "reference": "references/utilities-and-data-types.md",
-      "imports": [
-        "package:nexa_core/nexa_core.dart",
-        "package:nexa_ui/nexa_ui.dart",
-        "package:nexa_ui/utilities.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_core/nexa_core.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
       "name": "DefaultRefreshIndicator",
       "kind": "class",
       "signature": "class DefaultRefreshIndicator extends StatefulWidget",
@@ -3733,9 +3589,9 @@
       ],
       "deprecation": "",
       "platforms": [],
-      "source": "packages/nexa_theme/lib/src/themes/my_scroll_wrapper.dart",
+      "source": "packages/nexa_theme/lib/src/themes/scroll_wrapper.dart",
       "domain": "theme",
-      "family": "my_scroll_wrapper",
+      "family": "scroll_wrapper",
       "reference": "references/themes-and-styling.md",
       "imports": [
         "package:nexa_theme/nexa_theme.dart",
@@ -5251,32 +5107,6 @@
       "directImportAllowed": true
     },
     {
-      "name": "Guid",
-      "kind": "class",
-      "signature": "abstract final class Guid",
-      "documentation": "Generates unique identifiers: UUIDs, ULIDs and random IDs.\n\n```dart\nGuid.uuid(); // 'f47ac10b-58cc-4372-a567-0e02b2c3d479'\nGuid.ulid(); // '01JEB8Z3M5Q7R9T1V3X5Z7B9D1'\nGuid.randomId(12); // 'aZ3kP9qL2mX7'\n```",
-      "members": [
-        "static String randomId ([int length = 36])",
-        "static String ulid ()",
-        "static String uuid ()"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_core/lib/src/utilities/guid.dart",
-      "domain": "utilities",
-      "family": "utilities",
-      "reference": "references/utilities-and-data-types.md",
-      "imports": [
-        "package:nexa_core/nexa_core.dart",
-        "package:nexa_ui/nexa_ui.dart",
-        "package:nexa_ui/utilities.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_core/nexa_core.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
       "name": "handleJSONResponse",
       "kind": "function",
       "signature": "Map<String, Object> handleJSONResponse({bool status = false, String value = ''})",
@@ -5935,32 +5765,6 @@
       "source": "packages/nexa_core/lib/src/constants/types.dart",
       "domain": "data-types",
       "family": "constants",
-      "reference": "references/utilities-and-data-types.md",
-      "imports": [
-        "package:nexa_core/nexa_core.dart",
-        "package:nexa_ui/nexa_ui.dart",
-        "package:nexa_ui/utilities.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_core/nexa_core.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "InMemoryCache",
-      "kind": "class",
-      "signature": "class InMemoryCache<T>",
-      "documentation": "Provides an inmemory cache used to avoid repeating an async callback within a\ncertain [duration]",
-      "members": [
-        "Future<T> fetch (Future<T> Function() callback, {String? key})",
-        "InMemoryCache (this.duration)",
-        "final Duration duration;"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_core/lib/src/utilities/in_memory_cache.dart",
-      "domain": "utilities",
-      "family": "utilities",
       "reference": "references/utilities-and-data-types.md",
       "imports": [
         "package:nexa_core/nexa_core.dart",
@@ -8450,9 +8254,9 @@
       ],
       "deprecation": "",
       "platforms": [],
-      "source": "packages/nexa_theme/lib/src/themes/my_color_scheme.dart",
+      "source": "packages/nexa_theme/lib/src/themes/color_scheme.dart",
       "domain": "theme",
-      "family": "my_color_scheme",
+      "family": "color_scheme",
       "reference": "references/themes-and-styling.md",
       "imports": [
         "package:nexa_theme/nexa_theme.dart",
@@ -9605,9 +9409,9 @@
       ],
       "deprecation": "",
       "platforms": [],
-      "source": "packages/nexa_theme/lib/src/themes/my_color_scheme.dart",
+      "source": "packages/nexa_theme/lib/src/themes/color_scheme.dart",
       "domain": "theme",
-      "family": "my_color_scheme",
+      "family": "color_scheme",
       "reference": "references/themes-and-styling.md",
       "imports": [
         "package:nexa_theme/nexa_theme.dart",
@@ -9768,7 +9572,7 @@
       ],
       "deprecation": "",
       "platforms": [],
-      "source": "packages/nexa_theme/lib/src/constants/my_radius.dart",
+      "source": "packages/nexa_theme/lib/src/constants/radius.dart",
       "domain": "data-types",
       "family": "constants",
       "reference": "references/utilities-and-data-types.md",
@@ -10398,6 +10202,32 @@
       "directImportAllowed": true
     },
     {
+      "name": "MyCache",
+      "kind": "class",
+      "signature": "class MyCache<T>",
+      "documentation": "Provides an inmemory cache used to avoid repeating an async callback within a\ncertain [duration]",
+      "members": [
+        "Future<T> fetch (Future<T> Function() callback, {String? key})",
+        "MyCache (this.duration)",
+        "final Duration duration;"
+      ],
+      "deprecation": "",
+      "platforms": [],
+      "source": "packages/nexa_core/lib/src/utilities/cache.dart",
+      "domain": "utilities",
+      "family": "utilities",
+      "reference": "references/utilities-and-data-types.md",
+      "imports": [
+        "package:nexa_core/nexa_core.dart",
+        "package:nexa_ui/nexa_ui.dart",
+        "package:nexa_ui/utilities.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_core/nexa_core.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
       "name": "MyCalendarPickerDialog",
       "kind": "class",
       "signature": "class MyCalendarPickerDialog extends StatefulWidget",
@@ -10480,6 +10310,104 @@
         "package:nexa/nexa.dart"
       ],
       "recommendedImport": "package:nexa_ui/components/forms.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
+      "name": "MyCancelableCompleter",
+      "kind": "class",
+      "signature": "class MyCancelableCompleter<T>",
+      "documentation": "A completer for a [MyCancelableOperation].",
+      "members": [
+        "MyCancelableCompleter ({this._onCancel})",
+        "bool get isCanceled",
+        "bool get isCompleted",
+        "late final operation;",
+        "void complete ([FutureOr<T>? value])",
+        "void completeError (Object error, [StackTrace? stackTrace])",
+        "void completeOperation (MyCancelableOperation<T> result, {bool propagateCancel = true})"
+      ],
+      "deprecation": "",
+      "platforms": [],
+      "source": "packages/nexa_core/lib/src/utilities/cancelable_retry.dart",
+      "domain": "utilities",
+      "family": "utilities",
+      "reference": "references/utilities-and-data-types.md",
+      "imports": [
+        "package:nexa_core/nexa_core.dart",
+        "package:nexa_ui/nexa_ui.dart",
+        "package:nexa_ui/utilities.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_core/nexa_core.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
+      "name": "MyCancelableOperation",
+      "kind": "class",
+      "signature": "class MyCancelableOperation<T>",
+      "documentation": "An asynchronous operation that can be cancelled.\n\nThe value of this operation is exposed as [value]. When this operation is\ncancelled, [value] won't complete either successfully or with an error. If\n[value] has already completed, cancelling the operation does nothing.",
+      "members": [
+        "Future<T> get value",
+        "Future<T?> valueOrCancellation ([T? cancellationValue])",
+        "Future<void> cancel ()",
+        "MyCancelableOperation<R> then <R> (FutureOr<R> Function(T) onValue, {FutureOr<R> Function(Object, StackTrace)? onError, FutureOr<R> Function()? onCancel, bool propagateCancel = true})",
+        "MyCancelableOperation<R> thenOperation <R> (FutureOr<void> Function(T, MyCancelableCompleter<R>) onValue, {FutureOr<void> Function(Object, StackTrace, MyCancelableCompleter<R>)? onError, FutureOr<void> Function(MyCancelableCompleter<R>)? onCancel, bool propagateCancel = true})",
+        "Stream<T> asStream ()",
+        "bool get isCanceled",
+        "bool get isCompleted",
+        "factory MyCancelableOperation.fromFuture (Future<T> result, {FutureOr<T> Function()? onCancel})",
+        "factory MyCancelableOperation.fromValue (T value)",
+        "static MyCancelableOperation<T> race <T> (Iterable<MyCancelableOperation<T>> operations)",
+        "static MyCancelableOperation<void> fromSubscription (StreamSubscription<void> subscription)"
+      ],
+      "deprecation": "",
+      "platforms": [],
+      "source": "packages/nexa_core/lib/src/utilities/cancelable_retry.dart",
+      "domain": "utilities",
+      "family": "utilities",
+      "reference": "references/utilities-and-data-types.md",
+      "imports": [
+        "package:nexa_core/nexa_core.dart",
+        "package:nexa_ui/nexa_ui.dart",
+        "package:nexa_ui/utilities.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_core/nexa_core.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
+      "name": "MyCancelableRetry",
+      "kind": "class",
+      "signature": "class MyCancelableRetry<T>",
+      "documentation": "Utility for wrapping an asynchronous function\nin automatic retry logic with ability to cancel it.\n\nAllows to automatically retry request on some condition.\nRetry logic implemented with exponential back-off,\nuseful when making requests over network.\nIf you don't need to continue retry - you can cancel retry.\nIn such case last result will be returned.",
+      "members": [
+        "Future<T> run ()",
+        "Future<void> cancel ()",
+        "MyCancelableRetry (this.request, {required this.retryIf, this.delayFactor = const Duration(milliseconds: 200), this.maxDelay = const Duration(seconds: 30), this.maxAttempts = 8, this.randomizationFactor = 0.25})",
+        "bool get isRunning",
+        "final Duration delayFactor;",
+        "final Duration maxDelay;",
+        "final FutureOr<T> Function() request;",
+        "final FutureOr<bool> Function(T) retryIf;",
+        "final double randomizationFactor;",
+        "final int maxAttempts;"
+      ],
+      "deprecation": "",
+      "platforms": [],
+      "source": "packages/nexa_core/lib/src/utilities/cancelable_retry.dart",
+      "domain": "utilities",
+      "family": "utilities",
+      "reference": "references/utilities-and-data-types.md",
+      "imports": [
+        "package:nexa_core/nexa_core.dart",
+        "package:nexa_ui/nexa_ui.dart",
+        "package:nexa_ui/utilities.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_core/nexa_core.dart",
       "internal": false,
       "directImportAllowed": true
     },
@@ -12360,18 +12288,18 @@
       ],
       "deprecation": "",
       "platforms": [],
-      "source": "packages/nexa_theme/lib/src/themes/my_colors.dart",
-      "domain": "theme",
-      "family": "my_colors",
-      "reference": "references/themes-and-styling.md",
+      "source": "packages/nexa_theme/lib/src/constants/colors.dart",
+      "domain": "data-types",
+      "family": "constants",
+      "reference": "references/utilities-and-data-types.md",
       "imports": [
+        "package:nexa_theme/constants.dart",
         "package:nexa_theme/nexa_theme.dart",
-        "package:nexa_theme/themes.dart",
         "package:nexa_ui/nexa_ui.dart",
-        "package:nexa_ui/theme.dart",
+        "package:nexa_ui/utilities.dart",
         "package:nexa/nexa.dart"
       ],
-      "recommendedImport": "package:nexa_theme/nexa_theme.dart",
+      "recommendedImport": "package:nexa_theme/constants.dart",
       "internal": false,
       "directImportAllowed": true
     },
@@ -12429,9 +12357,9 @@
       ],
       "deprecation": "",
       "platforms": [],
-      "source": "packages/nexa_theme/lib/src/themes/my_color_scheme.dart",
+      "source": "packages/nexa_theme/lib/src/themes/color_scheme.dart",
       "domain": "theme",
-      "family": "my_color_scheme",
+      "family": "color_scheme",
       "reference": "references/themes-and-styling.md",
       "imports": [
         "package:nexa_theme/nexa_theme.dart",
@@ -12455,9 +12383,9 @@
       ],
       "deprecation": "",
       "platforms": [],
-      "source": "packages/nexa_theme/lib/src/themes/my_material_theme.dart",
+      "source": "packages/nexa_theme/lib/src/themes/material_theme.dart",
       "domain": "theme",
-      "family": "my_material_theme",
+      "family": "material_theme",
       "reference": "references/themes-and-styling.md",
       "imports": [
         "package:nexa_theme/nexa_theme.dart",
@@ -12894,6 +12822,37 @@
         "package:nexa/nexa.dart"
       ],
       "recommendedImport": "package:nexa_ui/components/forms.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
+      "name": "MyDebouncer",
+      "kind": "class",
+      "signature": "final class MyDebouncer",
+      "documentation": "de-bounces [run] method calls and runs it only once in given [duration].\nIt will ignore any calls to [run] until [duration] has passed since the\nlast call to [run].\nIt can be used to de-bounce any method calls like search, filter, etc.",
+      "members": [
+        "Future<R> call <R> (FutureOrCallback<R> action)",
+        "Future<R> run <R> (FutureOrCallback<R> action, {bool? immediateFirstRun})",
+        "MyDebouncer ([Duration? duration])",
+        "MyDebouncer.immediate ([Duration? duration])",
+        "bool get isRunning",
+        "final Duration duration;",
+        "final bool immediateFirstRun;",
+        "void cancel ()"
+      ],
+      "deprecation": "",
+      "platforms": [],
+      "source": "packages/nexa_core/lib/src/utilities/debouncer.dart",
+      "domain": "utilities",
+      "family": "utilities",
+      "reference": "references/utilities-and-data-types.md",
+      "imports": [
+        "package:nexa_core/nexa_core.dart",
+        "package:nexa_ui/nexa_ui.dart",
+        "package:nexa_ui/utilities.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_core/nexa_core.dart",
       "internal": false,
       "directImportAllowed": true
     },
@@ -14017,9 +13976,9 @@
       ],
       "deprecation": "",
       "platforms": [],
-      "source": "packages/nexa_theme/lib/src/localization/my_translations.dart",
+      "source": "packages/nexa_theme/lib/src/localization/translations.dart",
       "domain": "localization",
-      "family": "my_translations",
+      "family": "translations",
       "reference": "references/localization.md",
       "imports": [
         "package:nexa_theme/localization.dart",
@@ -14271,6 +14230,42 @@
         "package:nexa/nexa.dart"
       ],
       "recommendedImport": "package:nexa_ui/components/actions.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
+      "name": "MyFileType",
+      "kind": "enum",
+      "signature": "enum MyFileType",
+      "documentation": "The kinds of files [MyRegexMatcher.matchFile] can recognise.",
+      "members": [
+        "archive",
+        "audio",
+        "csv",
+        "doc",
+        "excel",
+        "image",
+        "json",
+        "pdf",
+        "ppt",
+        "svg",
+        "txt",
+        "video",
+        "xml"
+      ],
+      "deprecation": "",
+      "platforms": [],
+      "source": "packages/nexa_core/lib/src/constants/regex.dart",
+      "domain": "data-types",
+      "family": "constants",
+      "reference": "references/utilities-and-data-types.md",
+      "imports": [
+        "package:nexa_core/nexa_core.dart",
+        "package:nexa_ui/nexa_ui.dart",
+        "package:nexa_ui/utilities.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_core/nexa_core.dart",
       "internal": false,
       "directImportAllowed": true
     },
@@ -14874,6 +14869,32 @@
         "package:nexa/nexa.dart"
       ],
       "recommendedImport": "package:nexa_ui/components/navigation.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
+      "name": "MyGuid",
+      "kind": "class",
+      "signature": "abstract final class MyGuid",
+      "documentation": "Generates unique identifiers: UUIDs, ULIDs and random IDs.\n\n```dart\nMyGuid.uuid(); // 'f47ac10b-58cc-4372-a567-0e02b2c3d479'\nMyGuid.ulid(); // '01JEB8Z3M5Q7R9T1V3X5Z7B9D1'\nMyGuid.randomId(12); // 'aZ3kP9qL2mX7'\n```",
+      "members": [
+        "static String randomId ([int length = 36])",
+        "static String ulid ()",
+        "static String uuid ()"
+      ],
+      "deprecation": "",
+      "platforms": [],
+      "source": "packages/nexa_core/lib/src/utilities/guid.dart",
+      "domain": "utilities",
+      "family": "utilities",
+      "reference": "references/utilities-and-data-types.md",
+      "imports": [
+        "package:nexa_core/nexa_core.dart",
+        "package:nexa_ui/nexa_ui.dart",
+        "package:nexa_ui/utilities.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_core/nexa_core.dart",
       "internal": false,
       "directImportAllowed": true
     },
@@ -16343,9 +16364,9 @@
       ],
       "deprecation": "",
       "platforms": [],
-      "source": "packages/nexa_theme/lib/src/localization/my_translations.dart",
+      "source": "packages/nexa_theme/lib/src/localization/translations.dart",
       "domain": "localization",
-      "family": "my_translations",
+      "family": "translations",
       "reference": "references/localization.md",
       "imports": [
         "package:nexa_theme/localization.dart",
@@ -16353,6 +16374,66 @@
         "package:nexa/nexa.dart"
       ],
       "recommendedImport": "package:nexa_theme/localization.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
+      "name": "MyLogger",
+      "kind": "class",
+      "signature": "final class MyLogger",
+      "documentation": "A minimal debug-only console logger; use the shared [logger] instance.\n\nIt has no dependencies, so it works on every platform, Wasm included.",
+      "members": [
+        "static const int detailFrames;",
+        "void debug (Object? message, {bool showDetails = false})",
+        "void error (Object? message, {StackTrace? stackTrace, bool showDetails = false})",
+        "void fatal (Object? message, {StackTrace? stackTrace, bool showDetails = false})",
+        "void info (Object? message, {bool showDetails = false})",
+        "void log (MyLogLevel level, Object? message, {StackTrace? stackTrace, bool showDetails = false})",
+        "void trace (Object? message, {bool showDetails = false})",
+        "void warn (Object? message, {bool showDetails = false})"
+      ],
+      "deprecation": "",
+      "platforms": [],
+      "source": "packages/nexa_core/lib/src/utilities/logger.dart",
+      "domain": "utilities",
+      "family": "utilities",
+      "reference": "references/utilities-and-data-types.md",
+      "imports": [
+        "package:nexa_core/nexa_core.dart",
+        "package:nexa_ui/nexa_ui.dart",
+        "package:nexa_ui/utilities.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_core/nexa_core.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
+      "name": "MyLogLevel",
+      "kind": "enum",
+      "signature": "enum MyLogLevel",
+      "documentation": "The severity of a [MyLogger] message, from least to most severe.",
+      "members": [
+        "debug",
+        "error",
+        "fatal",
+        "info",
+        "trace",
+        "warn"
+      ],
+      "deprecation": "",
+      "platforms": [],
+      "source": "packages/nexa_core/lib/src/utilities/logger.dart",
+      "domain": "utilities",
+      "family": "utilities",
+      "reference": "references/utilities-and-data-types.md",
+      "imports": [
+        "package:nexa_core/nexa_core.dart",
+        "package:nexa_ui/nexa_ui.dart",
+        "package:nexa_ui/utilities.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_core/nexa_core.dart",
       "internal": false,
       "directImportAllowed": true
     },
@@ -17972,7 +18053,7 @@
         "io",
         "js_interop"
       ],
-      "source": "packages/nexa_core/lib/src/models/my_picked_file.dart",
+      "source": "packages/nexa_core/lib/src/models/picked_file.dart",
       "domain": "data-types",
       "family": "models",
       "reference": "references/utilities-and-data-types.md",
@@ -18737,7 +18818,7 @@
       ],
       "deprecation": "",
       "platforms": [],
-      "source": "packages/nexa_theme/lib/src/constants/my_radius.dart",
+      "source": "packages/nexa_theme/lib/src/constants/radius.dart",
       "domain": "data-types",
       "family": "constants",
       "reference": "references/utilities-and-data-types.md",
@@ -18896,7 +18977,7 @@
       ],
       "deprecation": "",
       "platforms": [],
-      "source": "packages/nexa_theme/lib/src/constants/my_radius.dart",
+      "source": "packages/nexa_theme/lib/src/constants/radius.dart",
       "domain": "data-types",
       "family": "constants",
       "reference": "references/utilities-and-data-types.md",
@@ -19193,6 +19274,105 @@
         "package:nexa/nexa.dart"
       ],
       "recommendedImport": "package:nexa_ui/components.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
+      "name": "MyRegex",
+      "kind": "class",
+      "signature": "class MyRegex",
+      "documentation": "Collection of commonly used regular expressions.\n\nThe patterns are static fields and cannot be instantiated. Use them directly\nwith [RegExp.hasMatch], or through [MyRegexMatcher] for null-safe matching.",
+      "members": [
+        "static Map<String, RegExp> uuid;",
+        "static RegExp alpha;",
+        "static RegExp alphanumeric;",
+        "static RegExp archive;",
+        "static RegExp ascii;",
+        "static RegExp audio;",
+        "static RegExp base64;",
+        "static RegExp creditCard;",
+        "static RegExp csv;",
+        "static RegExp date;",
+        "static RegExp doc;",
+        "static RegExp email;",
+        "static RegExp escapedChar;",
+        "static RegExp excel;",
+        "static RegExp guid;",
+        "static RegExp hexColor;",
+        "static RegExp hexadecimal;",
+        "static RegExp image;",
+        "static RegExp imageUrl;",
+        "static RegExp ipv4Maybe;",
+        "static RegExp ipv6;",
+        "static RegExp isbn10Maybe;",
+        "static RegExp isbn13Maybe;",
+        "static RegExp json;",
+        "static RegExp macAddress;",
+        "static RegExp mimeTypeArchive;",
+        "static RegExp mimeTypeAudio;",
+        "static RegExp mimeTypeCsv;",
+        "static RegExp mimeTypeDoc;",
+        "static RegExp mimeTypeExcel;",
+        "static RegExp mimeTypeImage;",
+        "static RegExp mimeTypeJson;",
+        "static RegExp mimeTypePdf;",
+        "static RegExp mimeTypePpt;",
+        "static RegExp mimeTypeSvg;",
+        "static RegExp mimeTypeTxt;",
+        "static RegExp mimeTypeVideo;",
+        "static RegExp mimeTypeXml;",
+        "static RegExp multibyte;",
+        "static RegExp password;",
+        "static RegExp pdf;",
+        "static RegExp phone;",
+        "static RegExp ppt;",
+        "static RegExp sha1;",
+        "static RegExp sha256;",
+        "static RegExp svg;",
+        "static RegExp txt;",
+        "static RegExp video;",
+        "static RegExp whiteSpaces;",
+        "static RegExp xml;"
+      ],
+      "deprecation": "",
+      "platforms": [],
+      "source": "packages/nexa_core/lib/src/constants/regex.dart",
+      "domain": "data-types",
+      "family": "constants",
+      "reference": "references/utilities-and-data-types.md",
+      "imports": [
+        "package:nexa_core/nexa_core.dart",
+        "package:nexa_ui/nexa_ui.dart",
+        "package:nexa_ui/utilities.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_core/nexa_core.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
+      "name": "MyRegexMatcher",
+      "kind": "class",
+      "signature": "abstract class MyRegexMatcher",
+      "documentation": "Helpers that test strings against [RegExp]s or patterns without throwing on\nnull or blank input.",
+      "members": [
+        "static bool match (String? input, {RegExp? regex, String? pattern, bool multiLine = false, bool caseSensitive = true, bool unicode = false, bool dotAll = false})",
+        "static bool matchFile (String input, MyFileType type)",
+        "static bool matchMultiple (String? input, List<RegExp> patterns)"
+      ],
+      "deprecation": "",
+      "platforms": [],
+      "source": "packages/nexa_core/lib/src/constants/regex.dart",
+      "domain": "data-types",
+      "family": "constants",
+      "reference": "references/utilities-and-data-types.md",
+      "imports": [
+        "package:nexa_core/nexa_core.dart",
+        "package:nexa_ui/nexa_ui.dart",
+        "package:nexa_ui/utilities.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_core/nexa_core.dart",
       "internal": false,
       "directImportAllowed": true
     },
@@ -19596,9 +19776,9 @@
       ],
       "deprecation": "",
       "platforms": [],
-      "source": "packages/nexa_theme/lib/src/themes/my_scroll_wrapper.dart",
+      "source": "packages/nexa_theme/lib/src/themes/scroll_wrapper.dart",
       "domain": "theme",
-      "family": "my_scroll_wrapper",
+      "family": "scroll_wrapper",
       "reference": "references/themes-and-styling.md",
       "imports": [
         "package:nexa_theme/nexa_theme.dart",
@@ -19624,9 +19804,9 @@
       ],
       "deprecation": "",
       "platforms": [],
-      "source": "packages/nexa_theme/lib/src/themes/my_scroll_wrapper.dart",
+      "source": "packages/nexa_theme/lib/src/themes/scroll_wrapper.dart",
       "domain": "theme",
-      "family": "my_scroll_wrapper",
+      "family": "scroll_wrapper",
       "reference": "references/themes-and-styling.md",
       "imports": [
         "package:nexa_theme/nexa_theme.dart",
@@ -19652,9 +19832,9 @@
       ],
       "deprecation": "",
       "platforms": [],
-      "source": "packages/nexa_theme/lib/src/themes/my_scroll_wrapper.dart",
+      "source": "packages/nexa_theme/lib/src/themes/scroll_wrapper.dart",
       "domain": "theme",
-      "family": "my_scroll_wrapper",
+      "family": "scroll_wrapper",
       "reference": "references/themes-and-styling.md",
       "imports": [
         "package:nexa_theme/nexa_theme.dart",
@@ -23017,9 +23197,9 @@
       ],
       "deprecation": "",
       "platforms": [],
-      "source": "packages/nexa_theme/lib/src/themes/my_theme.dart",
+      "source": "packages/nexa_theme/lib/src/themes/theme.dart",
       "domain": "theme",
-      "family": "my_theme",
+      "family": "theme",
       "reference": "references/themes-and-styling.md",
       "imports": [
         "package:nexa_theme/nexa_theme.dart",
@@ -23045,9 +23225,9 @@
       ],
       "deprecation": "",
       "platforms": [],
-      "source": "packages/nexa_theme/lib/src/themes/my_theme.dart",
+      "source": "packages/nexa_theme/lib/src/themes/theme.dart",
       "domain": "theme",
-      "family": "my_theme",
+      "family": "theme",
       "reference": "references/themes-and-styling.md",
       "imports": [
         "package:nexa_theme/nexa_theme.dart",
@@ -23071,9 +23251,9 @@
       ],
       "deprecation": "",
       "platforms": [],
-      "source": "packages/nexa_theme/lib/src/themes/my_theme.dart",
+      "source": "packages/nexa_theme/lib/src/themes/theme.dart",
       "domain": "theme",
-      "family": "my_theme",
+      "family": "theme",
       "reference": "references/themes-and-styling.md",
       "imports": [
         "package:nexa_theme/nexa_theme.dart",
@@ -23106,9 +23286,9 @@
       ],
       "deprecation": "",
       "platforms": [],
-      "source": "packages/nexa_theme/lib/src/themes/my_theme.dart",
+      "source": "packages/nexa_theme/lib/src/themes/theme.dart",
       "domain": "theme",
-      "family": "my_theme",
+      "family": "theme",
       "reference": "references/themes-and-styling.md",
       "imports": [
         "package:nexa_theme/nexa_theme.dart",
@@ -23132,9 +23312,9 @@
       ],
       "deprecation": "",
       "platforms": [],
-      "source": "packages/nexa_theme/lib/src/themes/my_theme.dart",
+      "source": "packages/nexa_theme/lib/src/themes/theme.dart",
       "domain": "theme",
-      "family": "my_theme",
+      "family": "theme",
       "reference": "references/themes-and-styling.md",
       "imports": [
         "package:nexa_theme/nexa_theme.dart",
@@ -23239,6 +23419,37 @@
       "directImportAllowed": true
     },
     {
+      "name": "MyThrottler",
+      "kind": "class",
+      "signature": "final class MyThrottler",
+      "documentation": "Runs an action at most once per [duration].\n\nThe first call opens a throttle window of [duration]. With\n[immediateFirstRun] its action runs at the start of the window (leading\nedge); without it the action runs when the window ends (trailing edge).\nCalls made while a window is open are ignored and the future they return\nnever completes.",
+      "members": [
+        "Future<R> call <R> (FutureOrCallback<R> action)",
+        "Future<R> run <R> (FutureOrCallback<R> action, {bool? immediateFirstRun})",
+        "MyThrottler ([Duration? duration, this.immediateFirstRun = false])",
+        "MyThrottler.immediate ([Duration? duration])",
+        "bool get isRunning",
+        "final Duration duration;",
+        "final bool immediateFirstRun;",
+        "void cancel ()"
+      ],
+      "deprecation": "",
+      "platforms": [],
+      "source": "packages/nexa_core/lib/src/utilities/debouncer.dart",
+      "domain": "utilities",
+      "family": "utilities",
+      "reference": "references/utilities-and-data-types.md",
+      "imports": [
+        "package:nexa_core/nexa_core.dart",
+        "package:nexa_ui/nexa_ui.dart",
+        "package:nexa_ui/utilities.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_core/nexa_core.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
       "name": "MyThumbnailAlignment",
       "kind": "enum",
       "signature": "enum MyThumbnailAlignment",
@@ -23311,6 +23522,31 @@
         "package:nexa/nexa.dart"
       ],
       "recommendedImport": "package:nexa_ui/components/media.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
+      "name": "MyTimeAgo",
+      "kind": "class",
+      "signature": "class MyTimeAgo",
+      "documentation": "Formats dates as relative text such as \"5 minutes ago\".\n\nTexts come from the language registered under the locale code, falling back\nto English.",
+      "members": [
+        "static String format (DateTime date, {String? locale, DateTime? clock, bool? allowFromNow})",
+        "static String toUnitString (int value, {String? unit, String? langCode})"
+      ],
+      "deprecation": "",
+      "platforms": [],
+      "source": "packages/nexa_core/lib/src/utilities/timeago/timeago.dart",
+      "domain": "utilities",
+      "family": "utilities",
+      "reference": "references/utilities-and-data-types.md",
+      "imports": [
+        "package:nexa_core/nexa_core.dart",
+        "package:nexa_ui/nexa_ui.dart",
+        "package:nexa_ui/utilities.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_core/nexa_core.dart",
       "internal": false,
       "directImportAllowed": true
     },
@@ -23549,6 +23785,35 @@
         "package:nexa/nexa.dart"
       ],
       "recommendedImport": "package:nexa_ui/components/forms.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
+      "name": "MyTimer",
+      "kind": "class",
+      "signature": "abstract class MyTimer",
+      "documentation": "A utility class that provides helper methods for working with time.",
+      "members": [
+        "static Function throttle (void Function() func, Duration interval)",
+        "static Future<(Duration, Duration)> compareExecutionTimes ({required FutureOr<void> Function() taskA, required FutureOr<void> Function() taskB})",
+        "static Future<Duration> executionDuration (FutureOr<void> Function() task)",
+        "static Future<List<Duration>> executionDurations (List<FutureOr<void> Function()> tasks)",
+        "static Future<T> runWithTimeout <T> ({required FutureOr<T> Function() task, required Duration timeout})",
+        "static Timer runPeriodically ({required Duration interval, required void Function(Timer timer, int count) onExecute})"
+      ],
+      "deprecation": "",
+      "platforms": [],
+      "source": "packages/nexa_core/lib/src/utilities/timer.dart",
+      "domain": "utilities",
+      "family": "utilities",
+      "reference": "references/utilities-and-data-types.md",
+      "imports": [
+        "package:nexa_core/nexa_core.dart",
+        "package:nexa_ui/nexa_ui.dart",
+        "package:nexa_ui/utilities.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_core/nexa_core.dart",
       "internal": false,
       "directImportAllowed": true
     },
@@ -23832,9 +24097,9 @@
       ],
       "deprecation": "",
       "platforms": [],
-      "source": "packages/nexa_theme/lib/src/localization/my_translations.dart",
+      "source": "packages/nexa_theme/lib/src/localization/translations.dart",
       "domain": "localization",
-      "family": "my_translations",
+      "family": "translations",
       "reference": "references/localization.md",
       "imports": [
         "package:nexa_theme/localization.dart",
@@ -23853,9 +24118,9 @@
       "members": [],
       "deprecation": "",
       "platforms": [],
-      "source": "packages/nexa_theme/lib/src/localization/my_translations.dart",
+      "source": "packages/nexa_theme/lib/src/localization/translations.dart",
       "domain": "localization",
-      "family": "my_translations",
+      "family": "translations",
       "reference": "references/localization.md",
       "imports": [
         "package:nexa_theme/localization.dart",
@@ -24480,9 +24745,9 @@
       ],
       "deprecation": "",
       "platforms": [],
-      "source": "packages/nexa_theme/lib/src/themes/my_typography.dart",
+      "source": "packages/nexa_theme/lib/src/themes/typography.dart",
       "domain": "theme",
-      "family": "my_typography",
+      "family": "typography",
       "reference": "references/themes-and-styling.md",
       "imports": [
         "package:nexa_theme/nexa_theme.dart",
@@ -24505,9 +24770,9 @@
       ],
       "deprecation": "",
       "platforms": [],
-      "source": "packages/nexa_theme/lib/src/themes/my_material_theme.dart",
+      "source": "packages/nexa_theme/lib/src/themes/material_theme.dart",
       "domain": "theme",
-      "family": "my_material_theme",
+      "family": "material_theme",
       "reference": "references/themes-and-styling.md",
       "imports": [
         "package:nexa_theme/nexa_theme.dart",
@@ -25398,66 +25663,6 @@
       "directImportAllowed": true
     },
     {
-      "name": "NexaLogger",
-      "kind": "class",
-      "signature": "final class NexaLogger",
-      "documentation": "A minimal debug-only console logger; use the shared [logger] instance.\n\nIt has no dependencies, so it works on every platform, Wasm included.",
-      "members": [
-        "static const int detailFrames;",
-        "void debug (Object? message, {bool showDetails = false})",
-        "void error (Object? message, {StackTrace? stackTrace, bool showDetails = false})",
-        "void fatal (Object? message, {StackTrace? stackTrace, bool showDetails = false})",
-        "void info (Object? message, {bool showDetails = false})",
-        "void log (NexaLogLevel level, Object? message, {StackTrace? stackTrace, bool showDetails = false})",
-        "void trace (Object? message, {bool showDetails = false})",
-        "void warn (Object? message, {bool showDetails = false})"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_core/lib/src/utilities/logger.dart",
-      "domain": "utilities",
-      "family": "utilities",
-      "reference": "references/utilities-and-data-types.md",
-      "imports": [
-        "package:nexa_core/nexa_core.dart",
-        "package:nexa_ui/nexa_ui.dart",
-        "package:nexa_ui/utilities.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_core/nexa_core.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "NexaLogLevel",
-      "kind": "enum",
-      "signature": "enum NexaLogLevel",
-      "documentation": "The severity of a [NexaLogger] message, from least to most severe.",
-      "members": [
-        "debug",
-        "error",
-        "fatal",
-        "info",
-        "trace",
-        "warn"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_core/lib/src/utilities/logger.dart",
-      "domain": "utilities",
-      "family": "utilities",
-      "reference": "references/utilities-and-data-types.md",
-      "imports": [
-        "package:nexa_core/nexa_core.dart",
-        "package:nexa_ui/nexa_ui.dart",
-        "package:nexa_ui/utilities.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_core/nexa_core.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
       "name": "NlMessages",
       "kind": "class",
       "signature": "class NlMessages implements LookupMessages",
@@ -25604,9 +25809,9 @@
       ],
       "deprecation": "",
       "platforms": [],
-      "source": "packages/nexa_theme/lib/src/themes/my_scroll_wrapper.dart",
+      "source": "packages/nexa_theme/lib/src/themes/scroll_wrapper.dart",
       "domain": "theme",
-      "family": "my_scroll_wrapper",
+      "family": "scroll_wrapper",
       "reference": "references/themes-and-styling.md",
       "imports": [
         "package:nexa_theme/nexa_theme.dart",
@@ -27147,141 +27352,6 @@
       "directImportAllowed": true
     },
     {
-      "name": "Regex",
-      "kind": "class",
-      "signature": "class Regex",
-      "documentation": "Collection of commonly used regular expressions.\n\nThe patterns are static fields and cannot be instantiated. Use them directly\nwith [RegExp.hasMatch], or through [RegexMatcher] for null-safe matching.",
-      "members": [
-        "static Map<String, RegExp> uuid;",
-        "static RegExp alpha;",
-        "static RegExp alphanumeric;",
-        "static RegExp archive;",
-        "static RegExp ascii;",
-        "static RegExp audio;",
-        "static RegExp base64;",
-        "static RegExp creditCard;",
-        "static RegExp csv;",
-        "static RegExp date;",
-        "static RegExp doc;",
-        "static RegExp email;",
-        "static RegExp escapedChar;",
-        "static RegExp excel;",
-        "static RegExp guid;",
-        "static RegExp hexColor;",
-        "static RegExp hexadecimal;",
-        "static RegExp image;",
-        "static RegExp imageUrl;",
-        "static RegExp ipv4Maybe;",
-        "static RegExp ipv6;",
-        "static RegExp isbn10Maybe;",
-        "static RegExp isbn13Maybe;",
-        "static RegExp json;",
-        "static RegExp macAddress;",
-        "static RegExp mimeTypeArchive;",
-        "static RegExp mimeTypeAudio;",
-        "static RegExp mimeTypeCsv;",
-        "static RegExp mimeTypeDoc;",
-        "static RegExp mimeTypeExcel;",
-        "static RegExp mimeTypeImage;",
-        "static RegExp mimeTypeJson;",
-        "static RegExp mimeTypePdf;",
-        "static RegExp mimeTypePpt;",
-        "static RegExp mimeTypeSvg;",
-        "static RegExp mimeTypeTxt;",
-        "static RegExp mimeTypeVideo;",
-        "static RegExp mimeTypeXml;",
-        "static RegExp multibyte;",
-        "static RegExp password;",
-        "static RegExp pdf;",
-        "static RegExp phone;",
-        "static RegExp ppt;",
-        "static RegExp sha1;",
-        "static RegExp sha256;",
-        "static RegExp svg;",
-        "static RegExp txt;",
-        "static RegExp video;",
-        "static RegExp whiteSpaces;",
-        "static RegExp xml;"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_core/lib/src/constants/regex.dart",
-      "domain": "data-types",
-      "family": "constants",
-      "reference": "references/utilities-and-data-types.md",
-      "imports": [
-        "package:nexa_core/nexa_core.dart",
-        "package:nexa_ui/nexa_ui.dart",
-        "package:nexa_ui/utilities.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_core/nexa_core.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "RegexFileType",
-      "kind": "enum",
-      "signature": "enum RegexFileType",
-      "documentation": "The kinds of files [RegexMatcher.matchFile] can recognise.",
-      "members": [
-        "archive",
-        "audio",
-        "csv",
-        "doc",
-        "excel",
-        "image",
-        "json",
-        "pdf",
-        "ppt",
-        "svg",
-        "txt",
-        "video",
-        "xml"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_core/lib/src/constants/regex.dart",
-      "domain": "data-types",
-      "family": "constants",
-      "reference": "references/utilities-and-data-types.md",
-      "imports": [
-        "package:nexa_core/nexa_core.dart",
-        "package:nexa_ui/nexa_ui.dart",
-        "package:nexa_ui/utilities.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_core/nexa_core.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "RegexMatcher",
-      "kind": "class",
-      "signature": "abstract class RegexMatcher",
-      "documentation": "Helpers that test strings against [RegExp]s or patterns without throwing on\nnull or blank input.",
-      "members": [
-        "static bool match (String? input, {RegExp? regex, String? pattern, bool multiLine = false, bool caseSensitive = true, bool unicode = false, bool dotAll = false})",
-        "static bool matchFile (String input, RegexFileType type)",
-        "static bool matchMultiple (String? input, List<RegExp> patterns)"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_core/lib/src/constants/regex.dart",
-      "domain": "data-types",
-      "family": "constants",
-      "reference": "references/utilities-and-data-types.md",
-      "imports": [
-        "package:nexa_core/nexa_core.dart",
-        "package:nexa_ui/nexa_ui.dart",
-        "package:nexa_ui/utilities.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_core/nexa_core.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
       "name": "ReorderableGridView",
       "kind": "class",
       "signature": "class ReorderableGridView extends StatelessWidget",
@@ -27574,28 +27644,6 @@
       "directImportAllowed": true
     },
     {
-      "name": "right",
-      "kind": "function",
-      "signature": "Either<L, R> right<L, R>(R r)",
-      "documentation": "Returns a `Right(r)`.\n\nShortcut for `Either.of(r)`.",
-      "members": [],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_core/lib/src/data_types/either.dart",
-      "domain": "data-types",
-      "family": "data_types",
-      "reference": "references/utilities-and-data-types.md",
-      "imports": [
-        "package:nexa_core/nexa_core.dart",
-        "package:nexa_ui/nexa_ui.dart",
-        "package:nexa_ui/utilities.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_core/nexa_core.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
       "name": "Right",
       "kind": "class",
       "signature": "class Right<L, R> extends Either<L, R>",
@@ -27617,6 +27665,28 @@
         "const Right (this.value)",
         "final R value;"
       ],
+      "deprecation": "",
+      "platforms": [],
+      "source": "packages/nexa_core/lib/src/data_types/either.dart",
+      "domain": "data-types",
+      "family": "data_types",
+      "reference": "references/utilities-and-data-types.md",
+      "imports": [
+        "package:nexa_core/nexa_core.dart",
+        "package:nexa_ui/nexa_ui.dart",
+        "package:nexa_ui/utilities.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_core/nexa_core.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
+      "name": "right",
+      "kind": "function",
+      "signature": "Either<L, R> right<L, R>(R r)",
+      "documentation": "Returns a `Right(r)`.\n\nShortcut for `Either.of(r)`.",
+      "members": [],
       "deprecation": "",
       "platforms": [],
       "source": "packages/nexa_core/lib/src/data_types/either.dart",
@@ -27867,7 +27937,7 @@
       "name": "RuShortMessages",
       "kind": "class",
       "signature": "class RuShortMessages implements LookupMessages",
-      "documentation": "Short Russian messages for [TimeAgo].",
+      "documentation": "Short Russian messages for [MyTimeAgo].",
       "members": [
         "String days (int days)",
         "String hours (int hours)",
@@ -29059,7 +29129,7 @@
       "name": "StringToFileValidators",
       "kind": "extension",
       "signature": "extension StringToFileValidators on String?",
-      "documentation": "Validators that detect the kind of file a path, URL or MIME type refers to.\n\nThey are backed by the patterns in [Regex].",
+      "documentation": "Validators that detect the kind of file a path, URL or MIME type refers to.\n\nThey are backed by the patterns in [MyRegex].",
       "members": [
         "bool get isArchive",
         "bool get isAudio",
@@ -29699,51 +29769,6 @@
       "directImportAllowed": true
     },
     {
-      "name": "ThemeColors",
-      "kind": "class",
-      "signature": "class ThemeColors",
-      "documentation": "Static color palettes (swatches) and semantic color aliases.",
-      "members": [
-        "static MaterialColor fromColor (Color color)",
-        "static MaterialColor fromInt (int color)",
-        "static const blue;",
-        "static const brown;",
-        "static const error;",
-        "static const green;",
-        "static const grey;",
-        "static const indigo;",
-        "static const lime;",
-        "static const neutral;",
-        "static const orange;",
-        "static const pink;",
-        "static const purple;",
-        "static const red;",
-        "static const sky;",
-        "static const success;",
-        "static const warning;",
-        "static const yellow;",
-        "static const zinc;",
-        "static final List<Color> picker;",
-        "static final List<MaterialColor> colors;"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_theme/lib/src/constants/theme_colors.dart",
-      "domain": "data-types",
-      "family": "constants",
-      "reference": "references/utilities-and-data-types.md",
-      "imports": [
-        "package:nexa_theme/constants.dart",
-        "package:nexa_theme/nexa_theme.dart",
-        "package:nexa_ui/nexa_ui.dart",
-        "package:nexa_ui/utilities.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_theme/constants.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
       "name": "ThMessages",
       "kind": "class",
       "signature": "class ThMessages implements LookupMessages",
@@ -29764,37 +29789,6 @@
       "deprecation": "",
       "platforms": [],
       "source": "packages/nexa_core/lib/src/utilities/timeago/messages/th_messages.dart",
-      "domain": "utilities",
-      "family": "utilities",
-      "reference": "references/utilities-and-data-types.md",
-      "imports": [
-        "package:nexa_core/nexa_core.dart",
-        "package:nexa_ui/nexa_ui.dart",
-        "package:nexa_ui/utilities.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_core/nexa_core.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "Throttler",
-      "kind": "class",
-      "signature": "final class Throttler",
-      "documentation": "Runs an action at most once per [duration].\n\nThe first call opens a throttle window of [duration]. With\n[immediateFirstRun] its action runs at the start of the window (leading\nedge); without it the action runs when the window ends (trailing edge).\nCalls made while a window is open are ignored and the future they return\nnever completes.",
-      "members": [
-        "Future<R> call <R> (FutureOrCallback<R> action)",
-        "Future<R> run <R> (FutureOrCallback<R> action, {bool? immediateFirstRun})",
-        "Throttler ([Duration? duration, this.immediateFirstRun = false])",
-        "Throttler.immediate ([Duration? duration])",
-        "bool get isRunning",
-        "final Duration duration;",
-        "final bool immediateFirstRun;",
-        "void cancel ()"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_core/lib/src/utilities/debouncer.dart",
       "domain": "utilities",
       "family": "utilities",
       "reference": "references/utilities-and-data-types.md",
@@ -29873,31 +29867,6 @@
       "deprecation": "",
       "platforms": [],
       "source": "packages/nexa_core/lib/src/utilities/timeago/messages/th_messages.dart",
-      "domain": "utilities",
-      "family": "utilities",
-      "reference": "references/utilities-and-data-types.md",
-      "imports": [
-        "package:nexa_core/nexa_core.dart",
-        "package:nexa_ui/nexa_ui.dart",
-        "package:nexa_ui/utilities.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_core/nexa_core.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "TimeAgo",
-      "kind": "class",
-      "signature": "class TimeAgo",
-      "documentation": "Formats dates as relative text such as \"5 minutes ago\".\n\nTexts come from the language registered under the locale code, falling back\nto English.",
-      "members": [
-        "static String format (DateTime date, {String? locale, DateTime? clock, bool? allowFromNow})",
-        "static String toUnitString (int value, {String? unit, String? langCode})"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_core/lib/src/utilities/timeago/timeago.dart",
       "domain": "utilities",
       "family": "utilities",
       "reference": "references/utilities-and-data-types.md",
@@ -30013,35 +29982,6 @@
         "package:nexa/nexa.dart"
       ],
       "recommendedImport": "package:nexa_ui/components/forms.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "TimeUtils",
-      "kind": "class",
-      "signature": "abstract class TimeUtils",
-      "documentation": "A utility class that provides helper methods for working with time.",
-      "members": [
-        "static Function throttle (void Function() func, Duration interval)",
-        "static Future<(Duration, Duration)> compareExecutionTimes ({required FutureOr<void> Function() taskA, required FutureOr<void> Function() taskB})",
-        "static Future<Duration> executionDuration (FutureOr<void> Function() task)",
-        "static Future<List<Duration>> executionDurations (List<FutureOr<void> Function()> tasks)",
-        "static Future<T> runWithTimeout <T> ({required FutureOr<T> Function() task, required Duration timeout})",
-        "static Timer runPeriodically ({required Duration interval, required void Function(Timer timer, int count) onExecute})"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_core/lib/src/utilities/time_utils.dart",
-      "domain": "utilities",
-      "family": "utilities",
-      "reference": "references/utilities-and-data-types.md",
-      "imports": [
-        "package:nexa_core/nexa_core.dart",
-        "package:nexa_ui/nexa_ui.dart",
-        "package:nexa_ui/utilities.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_core/nexa_core.dart",
       "internal": false,
       "directImportAllowed": true
     },
@@ -31228,14 +31168,14 @@
       "internal": true,
       "directImportAllowed": false,
       "declarations": [
-        "Regex",
-        "RegexFileType",
-        "RegexMatcher"
+        "MyFileType",
+        "MyRegex",
+        "MyRegexMatcher"
       ],
       "exportedDeclarations": [
-        "Regex",
-        "RegexFileType",
-        "RegexMatcher"
+        "MyFileType",
+        "MyRegex",
+        "MyRegexMatcher"
       ],
       "exposedBy": [
         "package:nexa_core/nexa_core.dart",
@@ -32532,7 +32472,7 @@
       "relatedFiles": [
         "packages/nexa_core/lib/src/models/_picked_file_platform_stub.dart",
         "packages/nexa_core/lib/src/models/_picked_file_platform_web.dart",
-        "packages/nexa_core/lib/src/models/my_picked_file.dart"
+        "packages/nexa_core/lib/src/models/picked_file.dart"
       ],
       "privateDeclarationCount": 1,
       "platforms": []
@@ -32553,7 +32493,7 @@
       "relatedFiles": [
         "packages/nexa_core/lib/src/models/_picked_file_platform_io.dart",
         "packages/nexa_core/lib/src/models/_picked_file_platform_web.dart",
-        "packages/nexa_core/lib/src/models/my_picked_file.dart"
+        "packages/nexa_core/lib/src/models/picked_file.dart"
       ],
       "privateDeclarationCount": 0,
       "platforms": []
@@ -32574,13 +32514,13 @@
       "relatedFiles": [
         "packages/nexa_core/lib/src/models/_picked_file_platform_io.dart",
         "packages/nexa_core/lib/src/models/_picked_file_platform_stub.dart",
-        "packages/nexa_core/lib/src/models/my_picked_file.dart"
+        "packages/nexa_core/lib/src/models/picked_file.dart"
       ],
       "privateDeclarationCount": 2,
       "platforms": []
     },
     {
-      "path": "packages/nexa_core/lib/src/models/my_picked_file.dart",
+      "path": "packages/nexa_core/lib/src/models/picked_file.dart",
       "role": "conditional platform implementation",
       "domain": "data-types",
       "family": "models",
@@ -32613,23 +32553,17 @@
       ]
     },
     {
-      "path": "packages/nexa_core/lib/src/utilities/cancelable_retry.dart",
+      "path": "packages/nexa_core/lib/src/utilities/cache.dart",
       "role": "internal implementation",
       "domain": "utilities",
       "family": "utilities",
       "internal": true,
       "directImportAllowed": false,
       "declarations": [
-        "CancelableCompleter",
-        "CancelableCompleterX",
-        "CancelableOperation",
-        "CancelableRetry"
+        "MyCache"
       ],
       "exportedDeclarations": [
-        "CancelableCompleter",
-        "CancelableCompleterX",
-        "CancelableOperation",
-        "CancelableRetry"
+        "MyCache"
       ],
       "exposedBy": [
         "package:nexa_core/nexa_core.dart",
@@ -32638,12 +32572,48 @@
         "package:nexa/nexa.dart"
       ],
       "relatedFiles": [
+        "packages/nexa_core/lib/src/utilities/cancelable_retry.dart",
         "packages/nexa_core/lib/src/utilities/debouncer.dart",
         "packages/nexa_core/lib/src/utilities/faker.dart",
         "packages/nexa_core/lib/src/utilities/guid.dart",
-        "packages/nexa_core/lib/src/utilities/in_memory_cache.dart",
         "packages/nexa_core/lib/src/utilities/logger.dart",
-        "packages/nexa_core/lib/src/utilities/time_utils.dart"
+        "packages/nexa_core/lib/src/utilities/timer.dart"
+      ],
+      "privateDeclarationCount": 1,
+      "platforms": []
+    },
+    {
+      "path": "packages/nexa_core/lib/src/utilities/cancelable_retry.dart",
+      "role": "internal implementation",
+      "domain": "utilities",
+      "family": "utilities",
+      "internal": true,
+      "directImportAllowed": false,
+      "declarations": [
+        "CancelableCompleterX",
+        "MyCancelableCompleter",
+        "MyCancelableOperation",
+        "MyCancelableRetry"
+      ],
+      "exportedDeclarations": [
+        "CancelableCompleterX",
+        "MyCancelableCompleter",
+        "MyCancelableOperation",
+        "MyCancelableRetry"
+      ],
+      "exposedBy": [
+        "package:nexa_core/nexa_core.dart",
+        "package:nexa_ui/nexa_ui.dart",
+        "package:nexa_ui/utilities.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "relatedFiles": [
+        "packages/nexa_core/lib/src/utilities/cache.dart",
+        "packages/nexa_core/lib/src/utilities/debouncer.dart",
+        "packages/nexa_core/lib/src/utilities/faker.dart",
+        "packages/nexa_core/lib/src/utilities/guid.dart",
+        "packages/nexa_core/lib/src/utilities/logger.dart",
+        "packages/nexa_core/lib/src/utilities/timer.dart"
       ],
       "privateDeclarationCount": 3,
       "platforms": []
@@ -32656,12 +32626,12 @@
       "internal": true,
       "directImportAllowed": false,
       "declarations": [
-        "Debouncer",
-        "Throttler"
+        "MyDebouncer",
+        "MyThrottler"
       ],
       "exportedDeclarations": [
-        "Debouncer",
-        "Throttler"
+        "MyDebouncer",
+        "MyThrottler"
       ],
       "exposedBy": [
         "package:nexa_core/nexa_core.dart",
@@ -32670,12 +32640,12 @@
         "package:nexa/nexa.dart"
       ],
       "relatedFiles": [
+        "packages/nexa_core/lib/src/utilities/cache.dart",
         "packages/nexa_core/lib/src/utilities/cancelable_retry.dart",
         "packages/nexa_core/lib/src/utilities/faker.dart",
         "packages/nexa_core/lib/src/utilities/guid.dart",
-        "packages/nexa_core/lib/src/utilities/in_memory_cache.dart",
         "packages/nexa_core/lib/src/utilities/logger.dart",
-        "packages/nexa_core/lib/src/utilities/time_utils.dart"
+        "packages/nexa_core/lib/src/utilities/timer.dart"
       ],
       "privateDeclarationCount": 0,
       "platforms": []
@@ -32700,12 +32670,12 @@
         "package:nexa/nexa.dart"
       ],
       "relatedFiles": [
+        "packages/nexa_core/lib/src/utilities/cache.dart",
         "packages/nexa_core/lib/src/utilities/cancelable_retry.dart",
         "packages/nexa_core/lib/src/utilities/debouncer.dart",
         "packages/nexa_core/lib/src/utilities/guid.dart",
-        "packages/nexa_core/lib/src/utilities/in_memory_cache.dart",
         "packages/nexa_core/lib/src/utilities/logger.dart",
-        "packages/nexa_core/lib/src/utilities/time_utils.dart"
+        "packages/nexa_core/lib/src/utilities/timer.dart"
       ],
       "privateDeclarationCount": 0,
       "platforms": []
@@ -32718,10 +32688,10 @@
       "internal": true,
       "directImportAllowed": false,
       "declarations": [
-        "Guid"
+        "MyGuid"
       ],
       "exportedDeclarations": [
-        "Guid"
+        "MyGuid"
       ],
       "exposedBy": [
         "package:nexa_core/nexa_core.dart",
@@ -32730,44 +32700,14 @@
         "package:nexa/nexa.dart"
       ],
       "relatedFiles": [
+        "packages/nexa_core/lib/src/utilities/cache.dart",
         "packages/nexa_core/lib/src/utilities/cancelable_retry.dart",
         "packages/nexa_core/lib/src/utilities/debouncer.dart",
         "packages/nexa_core/lib/src/utilities/faker.dart",
-        "packages/nexa_core/lib/src/utilities/in_memory_cache.dart",
         "packages/nexa_core/lib/src/utilities/logger.dart",
-        "packages/nexa_core/lib/src/utilities/time_utils.dart"
+        "packages/nexa_core/lib/src/utilities/timer.dart"
       ],
       "privateDeclarationCount": 0,
-      "platforms": []
-    },
-    {
-      "path": "packages/nexa_core/lib/src/utilities/in_memory_cache.dart",
-      "role": "internal implementation",
-      "domain": "utilities",
-      "family": "utilities",
-      "internal": true,
-      "directImportAllowed": false,
-      "declarations": [
-        "InMemoryCache"
-      ],
-      "exportedDeclarations": [
-        "InMemoryCache"
-      ],
-      "exposedBy": [
-        "package:nexa_core/nexa_core.dart",
-        "package:nexa_ui/nexa_ui.dart",
-        "package:nexa_ui/utilities.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "relatedFiles": [
-        "packages/nexa_core/lib/src/utilities/cancelable_retry.dart",
-        "packages/nexa_core/lib/src/utilities/debouncer.dart",
-        "packages/nexa_core/lib/src/utilities/faker.dart",
-        "packages/nexa_core/lib/src/utilities/guid.dart",
-        "packages/nexa_core/lib/src/utilities/logger.dart",
-        "packages/nexa_core/lib/src/utilities/time_utils.dart"
-      ],
-      "privateDeclarationCount": 1,
       "platforms": []
     },
     {
@@ -32778,13 +32718,13 @@
       "internal": true,
       "directImportAllowed": false,
       "declarations": [
-        "NexaLogLevel",
-        "NexaLogger",
+        "MyLogLevel",
+        "MyLogger",
         "logger"
       ],
       "exportedDeclarations": [
-        "NexaLogLevel",
-        "NexaLogger",
+        "MyLogLevel",
+        "MyLogger",
         "logger"
       ],
       "exposedBy": [
@@ -32794,42 +32734,12 @@
         "package:nexa/nexa.dart"
       ],
       "relatedFiles": [
+        "packages/nexa_core/lib/src/utilities/cache.dart",
         "packages/nexa_core/lib/src/utilities/cancelable_retry.dart",
         "packages/nexa_core/lib/src/utilities/debouncer.dart",
         "packages/nexa_core/lib/src/utilities/faker.dart",
         "packages/nexa_core/lib/src/utilities/guid.dart",
-        "packages/nexa_core/lib/src/utilities/in_memory_cache.dart",
-        "packages/nexa_core/lib/src/utilities/time_utils.dart"
-      ],
-      "privateDeclarationCount": 0,
-      "platforms": []
-    },
-    {
-      "path": "packages/nexa_core/lib/src/utilities/time_utils.dart",
-      "role": "internal implementation",
-      "domain": "utilities",
-      "family": "utilities",
-      "internal": true,
-      "directImportAllowed": false,
-      "declarations": [
-        "TimeUtils"
-      ],
-      "exportedDeclarations": [
-        "TimeUtils"
-      ],
-      "exposedBy": [
-        "package:nexa_core/nexa_core.dart",
-        "package:nexa_ui/nexa_ui.dart",
-        "package:nexa_ui/utilities.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "relatedFiles": [
-        "packages/nexa_core/lib/src/utilities/cancelable_retry.dart",
-        "packages/nexa_core/lib/src/utilities/debouncer.dart",
-        "packages/nexa_core/lib/src/utilities/faker.dart",
-        "packages/nexa_core/lib/src/utilities/guid.dart",
-        "packages/nexa_core/lib/src/utilities/in_memory_cache.dart",
-        "packages/nexa_core/lib/src/utilities/logger.dart"
+        "packages/nexa_core/lib/src/utilities/timer.dart"
       ],
       "privateDeclarationCount": 0,
       "platforms": []
@@ -34759,10 +34669,10 @@
       "internal": true,
       "directImportAllowed": false,
       "declarations": [
-        "TimeAgo"
+        "MyTimeAgo"
       ],
       "exportedDeclarations": [
-        "TimeAgo"
+        "MyTimeAgo"
       ],
       "exposedBy": [
         "package:nexa_core/nexa_core.dart",
@@ -34774,6 +34684,36 @@
         "packages/nexa_core/lib/src/utilities/timeago/index.dart"
       ],
       "privateDeclarationCount": 2,
+      "platforms": []
+    },
+    {
+      "path": "packages/nexa_core/lib/src/utilities/timer.dart",
+      "role": "internal implementation",
+      "domain": "utilities",
+      "family": "utilities",
+      "internal": true,
+      "directImportAllowed": false,
+      "declarations": [
+        "MyTimer"
+      ],
+      "exportedDeclarations": [
+        "MyTimer"
+      ],
+      "exposedBy": [
+        "package:nexa_core/nexa_core.dart",
+        "package:nexa_ui/nexa_ui.dart",
+        "package:nexa_ui/utilities.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "relatedFiles": [
+        "packages/nexa_core/lib/src/utilities/cache.dart",
+        "packages/nexa_core/lib/src/utilities/cancelable_retry.dart",
+        "packages/nexa_core/lib/src/utilities/debouncer.dart",
+        "packages/nexa_core/lib/src/utilities/faker.dart",
+        "packages/nexa_core/lib/src/utilities/guid.dart",
+        "packages/nexa_core/lib/src/utilities/logger.dart"
+      ],
+      "privateDeclarationCount": 0,
       "platforms": []
     },
     {
@@ -36330,7 +36270,34 @@
       "platforms": []
     },
     {
-      "path": "packages/nexa_theme/lib/src/constants/my_radius.dart",
+      "path": "packages/nexa_theme/lib/src/constants/colors.dart",
+      "role": "internal implementation",
+      "domain": "data-types",
+      "family": "constants",
+      "internal": true,
+      "directImportAllowed": false,
+      "declarations": [
+        "MyColors"
+      ],
+      "exportedDeclarations": [
+        "MyColors"
+      ],
+      "exposedBy": [
+        "package:nexa_theme/constants.dart",
+        "package:nexa_theme/nexa_theme.dart",
+        "package:nexa_ui/nexa_ui.dart",
+        "package:nexa_ui/utilities.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "relatedFiles": [
+        "packages/nexa_theme/lib/src/constants/radius.dart",
+        "packages/nexa_theme/lib/src/constants/shadows.dart"
+      ],
+      "privateDeclarationCount": 0,
+      "platforms": []
+    },
+    {
+      "path": "packages/nexa_theme/lib/src/constants/radius.dart",
       "role": "internal implementation",
       "domain": "data-types",
       "family": "constants",
@@ -36354,8 +36321,8 @@
         "package:nexa/nexa.dart"
       ],
       "relatedFiles": [
-        "packages/nexa_theme/lib/src/constants/shadows.dart",
-        "packages/nexa_theme/lib/src/constants/theme_colors.dart"
+        "packages/nexa_theme/lib/src/constants/colors.dart",
+        "packages/nexa_theme/lib/src/constants/shadows.dart"
       ],
       "privateDeclarationCount": 0,
       "platforms": []
@@ -36381,35 +36348,8 @@
         "package:nexa/nexa.dart"
       ],
       "relatedFiles": [
-        "packages/nexa_theme/lib/src/constants/my_radius.dart",
-        "packages/nexa_theme/lib/src/constants/theme_colors.dart"
-      ],
-      "privateDeclarationCount": 0,
-      "platforms": []
-    },
-    {
-      "path": "packages/nexa_theme/lib/src/constants/theme_colors.dart",
-      "role": "internal implementation",
-      "domain": "data-types",
-      "family": "constants",
-      "internal": true,
-      "directImportAllowed": false,
-      "declarations": [
-        "ThemeColors"
-      ],
-      "exportedDeclarations": [
-        "ThemeColors"
-      ],
-      "exposedBy": [
-        "package:nexa_theme/constants.dart",
-        "package:nexa_theme/nexa_theme.dart",
-        "package:nexa_ui/nexa_ui.dart",
-        "package:nexa_ui/utilities.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "relatedFiles": [
-        "packages/nexa_theme/lib/src/constants/my_radius.dart",
-        "packages/nexa_theme/lib/src/constants/shadows.dart"
+        "packages/nexa_theme/lib/src/constants/colors.dart",
+        "packages/nexa_theme/lib/src/constants/radius.dart"
       ],
       "privateDeclarationCount": 0,
       "platforms": []
@@ -36491,10 +36431,10 @@
       "platforms": []
     },
     {
-      "path": "packages/nexa_theme/lib/src/localization/my_translations.dart",
+      "path": "packages/nexa_theme/lib/src/localization/translations.dart",
       "role": "internal implementation",
       "domain": "localization",
-      "family": "my_translations",
+      "family": "translations",
       "internal": true,
       "directImportAllowed": false,
       "declarations": [
@@ -36516,6 +36456,40 @@
       ],
       "relatedFiles": [],
       "privateDeclarationCount": 0,
+      "platforms": []
+    },
+    {
+      "path": "packages/nexa_theme/lib/src/themes/color_scheme.dart",
+      "role": "internal implementation",
+      "domain": "theme",
+      "family": "color_scheme",
+      "internal": true,
+      "directImportAllowed": false,
+      "declarations": [
+        "MyAccentColor",
+        "MyBaseColor",
+        "MyColorScheme"
+      ],
+      "exportedDeclarations": [
+        "MyAccentColor",
+        "MyBaseColor",
+        "MyColorScheme"
+      ],
+      "exposedBy": [
+        "package:nexa_theme/nexa_theme.dart",
+        "package:nexa_theme/themes.dart",
+        "package:nexa_ui/nexa_ui.dart",
+        "package:nexa_ui/theme.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "relatedFiles": [
+        "packages/nexa_theme/lib/src/themes/index.dart",
+        "packages/nexa_theme/lib/src/themes/material_theme.dart",
+        "packages/nexa_theme/lib/src/themes/scroll_wrapper.dart",
+        "packages/nexa_theme/lib/src/themes/theme.dart",
+        "packages/nexa_theme/lib/src/themes/typography.dart"
+      ],
+      "privateDeclarationCount": 3,
       "platforms": []
     },
     {
@@ -37967,87 +37941,20 @@
       "exportedDeclarations": [],
       "exposedBy": [],
       "relatedFiles": [
-        "packages/nexa_theme/lib/src/themes/my_color_scheme.dart",
-        "packages/nexa_theme/lib/src/themes/my_colors.dart",
-        "packages/nexa_theme/lib/src/themes/my_material_theme.dart",
-        "packages/nexa_theme/lib/src/themes/my_scroll_wrapper.dart",
-        "packages/nexa_theme/lib/src/themes/my_theme.dart",
-        "packages/nexa_theme/lib/src/themes/my_typography.dart"
+        "packages/nexa_theme/lib/src/themes/color_scheme.dart",
+        "packages/nexa_theme/lib/src/themes/material_theme.dart",
+        "packages/nexa_theme/lib/src/themes/scroll_wrapper.dart",
+        "packages/nexa_theme/lib/src/themes/theme.dart",
+        "packages/nexa_theme/lib/src/themes/typography.dart"
       ],
       "privateDeclarationCount": 0,
       "platforms": []
     },
     {
-      "path": "packages/nexa_theme/lib/src/themes/my_color_scheme.dart",
+      "path": "packages/nexa_theme/lib/src/themes/material_theme.dart",
       "role": "internal implementation",
       "domain": "theme",
-      "family": "my_color_scheme",
-      "internal": true,
-      "directImportAllowed": false,
-      "declarations": [
-        "MyAccentColor",
-        "MyBaseColor",
-        "MyColorScheme"
-      ],
-      "exportedDeclarations": [
-        "MyAccentColor",
-        "MyBaseColor",
-        "MyColorScheme"
-      ],
-      "exposedBy": [
-        "package:nexa_theme/nexa_theme.dart",
-        "package:nexa_theme/themes.dart",
-        "package:nexa_ui/nexa_ui.dart",
-        "package:nexa_ui/theme.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "relatedFiles": [
-        "packages/nexa_theme/lib/src/themes/index.dart",
-        "packages/nexa_theme/lib/src/themes/my_colors.dart",
-        "packages/nexa_theme/lib/src/themes/my_material_theme.dart",
-        "packages/nexa_theme/lib/src/themes/my_scroll_wrapper.dart",
-        "packages/nexa_theme/lib/src/themes/my_theme.dart",
-        "packages/nexa_theme/lib/src/themes/my_typography.dart"
-      ],
-      "privateDeclarationCount": 3,
-      "platforms": []
-    },
-    {
-      "path": "packages/nexa_theme/lib/src/themes/my_colors.dart",
-      "role": "internal implementation",
-      "domain": "theme",
-      "family": "my_colors",
-      "internal": true,
-      "directImportAllowed": false,
-      "declarations": [
-        "MyColors"
-      ],
-      "exportedDeclarations": [
-        "MyColors"
-      ],
-      "exposedBy": [
-        "package:nexa_theme/nexa_theme.dart",
-        "package:nexa_theme/themes.dart",
-        "package:nexa_ui/nexa_ui.dart",
-        "package:nexa_ui/theme.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "relatedFiles": [
-        "packages/nexa_theme/lib/src/themes/index.dart",
-        "packages/nexa_theme/lib/src/themes/my_color_scheme.dart",
-        "packages/nexa_theme/lib/src/themes/my_material_theme.dart",
-        "packages/nexa_theme/lib/src/themes/my_scroll_wrapper.dart",
-        "packages/nexa_theme/lib/src/themes/my_theme.dart",
-        "packages/nexa_theme/lib/src/themes/my_typography.dart"
-      ],
-      "privateDeclarationCount": 0,
-      "platforms": []
-    },
-    {
-      "path": "packages/nexa_theme/lib/src/themes/my_material_theme.dart",
-      "role": "internal implementation",
-      "domain": "theme",
-      "family": "my_material_theme",
+      "family": "material_theme",
       "internal": true,
       "directImportAllowed": false,
       "declarations": [
@@ -38066,21 +37973,20 @@
         "package:nexa/nexa.dart"
       ],
       "relatedFiles": [
+        "packages/nexa_theme/lib/src/themes/color_scheme.dart",
         "packages/nexa_theme/lib/src/themes/index.dart",
-        "packages/nexa_theme/lib/src/themes/my_color_scheme.dart",
-        "packages/nexa_theme/lib/src/themes/my_colors.dart",
-        "packages/nexa_theme/lib/src/themes/my_scroll_wrapper.dart",
-        "packages/nexa_theme/lib/src/themes/my_theme.dart",
-        "packages/nexa_theme/lib/src/themes/my_typography.dart"
+        "packages/nexa_theme/lib/src/themes/scroll_wrapper.dart",
+        "packages/nexa_theme/lib/src/themes/theme.dart",
+        "packages/nexa_theme/lib/src/themes/typography.dart"
       ],
       "privateDeclarationCount": 0,
       "platforms": []
     },
     {
-      "path": "packages/nexa_theme/lib/src/themes/my_scroll_wrapper.dart",
+      "path": "packages/nexa_theme/lib/src/themes/scroll_wrapper.dart",
       "role": "internal implementation",
       "domain": "theme",
-      "family": "my_scroll_wrapper",
+      "family": "scroll_wrapper",
       "internal": true,
       "directImportAllowed": false,
       "declarations": [
@@ -38105,21 +38011,20 @@
         "package:nexa/nexa.dart"
       ],
       "relatedFiles": [
+        "packages/nexa_theme/lib/src/themes/color_scheme.dart",
         "packages/nexa_theme/lib/src/themes/index.dart",
-        "packages/nexa_theme/lib/src/themes/my_color_scheme.dart",
-        "packages/nexa_theme/lib/src/themes/my_colors.dart",
-        "packages/nexa_theme/lib/src/themes/my_material_theme.dart",
-        "packages/nexa_theme/lib/src/themes/my_theme.dart",
-        "packages/nexa_theme/lib/src/themes/my_typography.dart"
+        "packages/nexa_theme/lib/src/themes/material_theme.dart",
+        "packages/nexa_theme/lib/src/themes/theme.dart",
+        "packages/nexa_theme/lib/src/themes/typography.dart"
       ],
       "privateDeclarationCount": 0,
       "platforms": []
     },
     {
-      "path": "packages/nexa_theme/lib/src/themes/my_theme.dart",
+      "path": "packages/nexa_theme/lib/src/themes/theme.dart",
       "role": "internal implementation",
       "domain": "theme",
-      "family": "my_theme",
+      "family": "theme",
       "internal": true,
       "directImportAllowed": false,
       "declarations": [
@@ -38144,21 +38049,20 @@
         "package:nexa/nexa.dart"
       ],
       "relatedFiles": [
+        "packages/nexa_theme/lib/src/themes/color_scheme.dart",
         "packages/nexa_theme/lib/src/themes/index.dart",
-        "packages/nexa_theme/lib/src/themes/my_color_scheme.dart",
-        "packages/nexa_theme/lib/src/themes/my_colors.dart",
-        "packages/nexa_theme/lib/src/themes/my_material_theme.dart",
-        "packages/nexa_theme/lib/src/themes/my_scroll_wrapper.dart",
-        "packages/nexa_theme/lib/src/themes/my_typography.dart"
+        "packages/nexa_theme/lib/src/themes/material_theme.dart",
+        "packages/nexa_theme/lib/src/themes/scroll_wrapper.dart",
+        "packages/nexa_theme/lib/src/themes/typography.dart"
       ],
       "privateDeclarationCount": 0,
       "platforms": []
     },
     {
-      "path": "packages/nexa_theme/lib/src/themes/my_typography.dart",
+      "path": "packages/nexa_theme/lib/src/themes/typography.dart",
       "role": "internal implementation",
       "domain": "theme",
-      "family": "my_typography",
+      "family": "typography",
       "internal": true,
       "directImportAllowed": false,
       "declarations": [
@@ -38175,12 +38079,11 @@
         "package:nexa/nexa.dart"
       ],
       "relatedFiles": [
+        "packages/nexa_theme/lib/src/themes/color_scheme.dart",
         "packages/nexa_theme/lib/src/themes/index.dart",
-        "packages/nexa_theme/lib/src/themes/my_color_scheme.dart",
-        "packages/nexa_theme/lib/src/themes/my_colors.dart",
-        "packages/nexa_theme/lib/src/themes/my_material_theme.dart",
-        "packages/nexa_theme/lib/src/themes/my_scroll_wrapper.dart",
-        "packages/nexa_theme/lib/src/themes/my_theme.dart"
+        "packages/nexa_theme/lib/src/themes/material_theme.dart",
+        "packages/nexa_theme/lib/src/themes/scroll_wrapper.dart",
+        "packages/nexa_theme/lib/src/themes/theme.dart"
       ],
       "privateDeclarationCount": 0,
       "platforms": []

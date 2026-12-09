@@ -45,7 +45,7 @@ import 'package:nexa_core/nexa_core.dart';
 
 ### Related public symbols
 
-`BinaryOperator`, `BoolCallback`, `BottomSheetBuilder`, `ContextCallback`, `ContextValueChanged`, `DoubleCallback`, `DynamicJson`, `Formatters`, `FutureOrCallback`, `FuturePredicate`, `IndexedPredicate`, `InputFormat`, `IntCallback`, `IpAddressInputFormatter`, `IsEqual`, `Json`, `LowerCaseTextInputFormatter`, `MapIndexedValue`, `MyBorderRadius`, `MyBoxShadows`, `MyRadi`, `MyRadius`, `NoLeadingSpaceFormatter`, `NoSpaceFormatter`, `NumCallback`, `Predicate`, `Regex`, `RegexFileType`, `RegexMatcher`, `SearchPredicate`, `StringCallback`, `StringMap`, `ThemeColors`, `Transformer`, `UnaryOperator`, `UpperCaseTextInputFormatter`
+`BinaryOperator`, `BoolCallback`, `BottomSheetBuilder`, `ContextCallback`, `ContextValueChanged`, `DoubleCallback`, `DynamicJson`, `Formatters`, `FutureOrCallback`, `FuturePredicate`, `IndexedPredicate`, `InputFormat`, `IntCallback`, `IpAddressInputFormatter`, `IsEqual`, `Json`, `LowerCaseTextInputFormatter`, `MapIndexedValue`, `MyBorderRadius`, `MyBoxShadows`, `MyColors`, `MyFileType`, `MyRadi`, `MyRadius`, `MyRegex`, `MyRegexMatcher`, `NoLeadingSpaceFormatter`, `NoSpaceFormatter`, `NumCallback`, `Predicate`, `SearchPredicate`, `StringCallback`, `StringMap`, `Transformer`, `UnaryOperator`, `UpperCaseTextInputFormatter`
 
 ### `BinaryOperator`
 
@@ -305,7 +305,7 @@ final MapIndexedValue<String, String> label =
 
 - Kind: class
 - Import: `package:nexa_theme/constants.dart`
-- Source: `packages/nexa_theme/lib/src/constants/my_radius.dart`
+- Source: `packages/nexa_theme/lib/src/constants/radius.dart`
 - Signature: `class MyBorderRadius`
 
 The [MyRadius] scale as uniform [BorderRadius] values.
@@ -339,11 +339,90 @@ Owned public members:
 - `static const xl2;`
 - `static const xl;`
 
+### `MyColors`
+
+- Kind: class
+- Import: `package:nexa_theme/constants.dart`
+- Source: `packages/nexa_theme/lib/src/constants/colors.dart`
+- Signature: `class MyColors`
+
+Static color constants and color palettes (swatches) of the design system,
+with helpers to look them up.
+
+Owned public members:
+- `Map<String, MaterialColor> names;`
+- `static MaterialColor fromColor (Color color)`
+- `static MaterialColor fromHex (String hex)`
+- `static MaterialColor get (int index)`
+- `static MaterialColor pick (int selected)`
+- `static MaterialColor random ([math.Random? random, int? seed])`
+- `static MaterialColor? getOrNull (int index)`
+- `static MaterialColor? pickOrNull (int selected)`
+- `static const List<MaterialColor> values;`
+- `static const amber;`
+- `static const black;`
+- `static const blue;`
+- `static const cyan;`
+- `static const darkScrim;`
+- `static const emerald;`
+- `static const error;`
+- `static const fuchsia;`
+- `static const gray;`
+- `static const green;`
+- `static const indigo;`
+- `static const lightScrim;`
+- `static const lime;`
+- `static const mauve;`
+- `static const mist;`
+- `static const neutral;`
+- `static const olive;`
+- `static const orange;`
+- `static const pink;`
+- `static const purple;`
+- `static const red;`
+- `static const rose;`
+- `static const sky;`
+- `static const slate;`
+- `static const stone;`
+- `static const success;`
+- `static const taupe;`
+- `static const teal;`
+- `static const transparent;`
+- `static const violet;`
+- `static const warning;`
+- `static const white;`
+- `static const yellow;`
+- `static const zinc;`
+
+### `MyFileType`
+
+- Kind: enum
+- Import: `package:nexa_core/nexa_core.dart`
+- Source: `packages/nexa_core/lib/src/constants/regex.dart`
+- Signature: `enum MyFileType`
+
+The kinds of files [MyRegexMatcher.matchFile] can recognise.
+
+Owned public members:
+- `archive`
+- `audio`
+- `csv`
+- `doc`
+- `excel`
+- `image`
+- `json`
+- `pdf`
+- `ppt`
+- `svg`
+- `txt`
+- `video`
+- `xml`
+
 ### `MyRadi`
 
 - Kind: class
 - Import: `package:nexa_theme/constants.dart`
-- Source: `packages/nexa_theme/lib/src/constants/my_radius.dart`
+- Source: `packages/nexa_theme/lib/src/constants/radius.dart`
 - Signature: `class MyRadi`
 
 The [MyRadius] scale as circular [Radius] values.
@@ -359,7 +438,7 @@ Owned public members:
 
 - Kind: class
 - Import: `package:nexa_theme/constants.dart`
-- Source: `packages/nexa_theme/lib/src/constants/my_radius.dart`
+- Source: `packages/nexa_theme/lib/src/constants/radius.dart`
 - Signature: `class MyRadius`
 
 Corner radius scale of the design system, in logical pixels.
@@ -373,6 +452,85 @@ Owned public members:
 - `static const double medium;`
 - `static const double round;`
 - `static const double small;`
+
+### `MyRegex`
+
+- Kind: class
+- Import: `package:nexa_core/nexa_core.dart`
+- Source: `packages/nexa_core/lib/src/constants/regex.dart`
+- Signature: `class MyRegex`
+
+Collection of commonly used regular expressions.
+
+The patterns are static fields and cannot be instantiated. Use them directly
+with [RegExp.hasMatch], or through [MyRegexMatcher] for null-safe matching.
+
+Owned public members:
+- `static Map<String, RegExp> uuid;`
+- `static RegExp alpha;`
+- `static RegExp alphanumeric;`
+- `static RegExp archive;`
+- `static RegExp ascii;`
+- `static RegExp audio;`
+- `static RegExp base64;`
+- `static RegExp creditCard;`
+- `static RegExp csv;`
+- `static RegExp date;`
+- `static RegExp doc;`
+- `static RegExp email;`
+- `static RegExp escapedChar;`
+- `static RegExp excel;`
+- `static RegExp guid;`
+- `static RegExp hexColor;`
+- `static RegExp hexadecimal;`
+- `static RegExp image;`
+- `static RegExp imageUrl;`
+- `static RegExp ipv4Maybe;`
+- `static RegExp ipv6;`
+- `static RegExp isbn10Maybe;`
+- `static RegExp isbn13Maybe;`
+- `static RegExp json;`
+- `static RegExp macAddress;`
+- `static RegExp mimeTypeArchive;`
+- `static RegExp mimeTypeAudio;`
+- `static RegExp mimeTypeCsv;`
+- `static RegExp mimeTypeDoc;`
+- `static RegExp mimeTypeExcel;`
+- `static RegExp mimeTypeImage;`
+- `static RegExp mimeTypeJson;`
+- `static RegExp mimeTypePdf;`
+- `static RegExp mimeTypePpt;`
+- `static RegExp mimeTypeSvg;`
+- `static RegExp mimeTypeTxt;`
+- `static RegExp mimeTypeVideo;`
+- `static RegExp mimeTypeXml;`
+- `static RegExp multibyte;`
+- `static RegExp password;`
+- `static RegExp pdf;`
+- `static RegExp phone;`
+- `static RegExp ppt;`
+- `static RegExp sha1;`
+- `static RegExp sha256;`
+- `static RegExp svg;`
+- `static RegExp txt;`
+- `static RegExp video;`
+- `static RegExp whiteSpaces;`
+- `static RegExp xml;`
+
+### `MyRegexMatcher`
+
+- Kind: class
+- Import: `package:nexa_core/nexa_core.dart`
+- Source: `packages/nexa_core/lib/src/constants/regex.dart`
+- Signature: `abstract class MyRegexMatcher`
+
+Helpers that test strings against [RegExp]s or patterns without throwing on
+null or blank input.
+
+Owned public members:
+- `static bool match (String? input, {RegExp? regex, String? pattern, bool multiLine = false, bool caseSensitive = true, bool unicode = false, bool dotAll = false})`
+- `static bool matchFile (String input, MyFileType type)`
+- `static bool matchMultiple (String? input, List<RegExp> patterns)`
 
 ### `NoLeadingSpaceFormatter`
 
@@ -433,109 +591,6 @@ Example:
 final Predicate<int> isEven = (value) => value % 2 == 0;
 ```
 
-### `Regex`
-
-- Kind: class
-- Import: `package:nexa_core/nexa_core.dart`
-- Source: `packages/nexa_core/lib/src/constants/regex.dart`
-- Signature: `class Regex`
-
-Collection of commonly used regular expressions.
-
-The patterns are static fields and cannot be instantiated. Use them directly
-with [RegExp.hasMatch], or through [RegexMatcher] for null-safe matching.
-
-Owned public members:
-- `static Map<String, RegExp> uuid;`
-- `static RegExp alpha;`
-- `static RegExp alphanumeric;`
-- `static RegExp archive;`
-- `static RegExp ascii;`
-- `static RegExp audio;`
-- `static RegExp base64;`
-- `static RegExp creditCard;`
-- `static RegExp csv;`
-- `static RegExp date;`
-- `static RegExp doc;`
-- `static RegExp email;`
-- `static RegExp escapedChar;`
-- `static RegExp excel;`
-- `static RegExp guid;`
-- `static RegExp hexColor;`
-- `static RegExp hexadecimal;`
-- `static RegExp image;`
-- `static RegExp imageUrl;`
-- `static RegExp ipv4Maybe;`
-- `static RegExp ipv6;`
-- `static RegExp isbn10Maybe;`
-- `static RegExp isbn13Maybe;`
-- `static RegExp json;`
-- `static RegExp macAddress;`
-- `static RegExp mimeTypeArchive;`
-- `static RegExp mimeTypeAudio;`
-- `static RegExp mimeTypeCsv;`
-- `static RegExp mimeTypeDoc;`
-- `static RegExp mimeTypeExcel;`
-- `static RegExp mimeTypeImage;`
-- `static RegExp mimeTypeJson;`
-- `static RegExp mimeTypePdf;`
-- `static RegExp mimeTypePpt;`
-- `static RegExp mimeTypeSvg;`
-- `static RegExp mimeTypeTxt;`
-- `static RegExp mimeTypeVideo;`
-- `static RegExp mimeTypeXml;`
-- `static RegExp multibyte;`
-- `static RegExp password;`
-- `static RegExp pdf;`
-- `static RegExp phone;`
-- `static RegExp ppt;`
-- `static RegExp sha1;`
-- `static RegExp sha256;`
-- `static RegExp svg;`
-- `static RegExp txt;`
-- `static RegExp video;`
-- `static RegExp whiteSpaces;`
-- `static RegExp xml;`
-
-### `RegexFileType`
-
-- Kind: enum
-- Import: `package:nexa_core/nexa_core.dart`
-- Source: `packages/nexa_core/lib/src/constants/regex.dart`
-- Signature: `enum RegexFileType`
-
-The kinds of files [RegexMatcher.matchFile] can recognise.
-
-Owned public members:
-- `archive`
-- `audio`
-- `csv`
-- `doc`
-- `excel`
-- `image`
-- `json`
-- `pdf`
-- `ppt`
-- `svg`
-- `txt`
-- `video`
-- `xml`
-
-### `RegexMatcher`
-
-- Kind: class
-- Import: `package:nexa_core/nexa_core.dart`
-- Source: `packages/nexa_core/lib/src/constants/regex.dart`
-- Signature: `abstract class RegexMatcher`
-
-Helpers that test strings against [RegExp]s or patterns without throwing on
-null or blank input.
-
-Owned public members:
-- `static bool match (String? input, {RegExp? regex, String? pattern, bool multiLine = false, bool caseSensitive = true, bool unicode = false, bool dotAll = false})`
-- `static bool matchFile (String input, RegexFileType type)`
-- `static bool matchMultiple (String? input, List<RegExp> patterns)`
-
 ### `SearchPredicate`
 
 - Kind: typedef
@@ -571,38 +626,6 @@ Callback that emits a [String] value.
 A map with [String] keys and [String] values.
 
 Useful for query parameters, headers, and key-value form data.
-
-### `ThemeColors`
-
-- Kind: class
-- Import: `package:nexa_theme/constants.dart`
-- Source: `packages/nexa_theme/lib/src/constants/theme_colors.dart`
-- Signature: `class ThemeColors`
-
-Static color palettes (swatches) and semantic color aliases.
-
-Owned public members:
-- `static MaterialColor fromColor (Color color)`
-- `static MaterialColor fromInt (int color)`
-- `static const blue;`
-- `static const brown;`
-- `static const error;`
-- `static const green;`
-- `static const grey;`
-- `static const indigo;`
-- `static const lime;`
-- `static const neutral;`
-- `static const orange;`
-- `static const pink;`
-- `static const purple;`
-- `static const red;`
-- `static const sky;`
-- `static const success;`
-- `static const warning;`
-- `static const yellow;`
-- `static const zinc;`
-- `static final List<Color> picker;`
-- `static final List<MaterialColor> colors;`
 
 ### `Transformer`
 
@@ -1709,7 +1732,7 @@ import 'package:nexa_ui/components/media.dart';
 
 - Kind: class
 - Import: `package:nexa_ui/components/media.dart`
-- Source: `packages/nexa_core/lib/src/models/my_picked_file.dart`
+- Source: `packages/nexa_core/lib/src/models/picked_file.dart`
 - Signature: `abstract interface class MyPickedFile`
 
 A cross-platform file selected by a picker or produced by a download.
@@ -1760,8 +1783,8 @@ import 'package:nexa_core/nexa_core.dart';
 ### State, callbacks, and async
 
 - No public controller type is declared in this family.
-- Callback-bearing types: `Clipboard`, `CommonUtils`, `Debouncer`, `Throttler`, `TimeUtils`.
-- Async-bearing types: `CancelableOperation`, `CancelableRetry`, `Clipboard`, `Debouncer`, `InMemoryCache`, `System`, `Throttler`, `TimeUtils`, `UrlLauncher`, `Vibration`.
+- Callback-bearing types: `Clipboard`, `CommonUtils`, `MyDebouncer`, `MyThrottler`, `MyTimer`.
+- Async-bearing types: `Clipboard`, `MyCache`, `MyCancelableOperation`, `MyCancelableRetry`, `MyDebouncer`, `MyThrottler`, `MyTimer`, `System`, `UrlLauncher`, `Vibration`.
 
 ### Common mistakes
 
@@ -1770,7 +1793,7 @@ import 'package:nexa_core/nexa_core.dart';
 
 ### Related public symbols
 
-`ArMessages`, `ArShortMessages`, `AzMessages`, `AzShortMessages`, `CaMessages`, `CaShortMessages`, `CancelableCompleter`, `CancelableCompleterX`, `CancelableOperation`, `CancelableRetry`, `Clipboard`, `CommonUtils`, `CsMessages`, `CsShortMessages`, `DaMessages`, `DaShortMessages`, `DeMessages`, `DeShortMessages`, `Debouncer`, `DvMessages`, `DvShortMessages`, `EnMessages`, `EnShortMessages`, `EsMessages`, `EsShortMessages`, `FaMessages`, `FaShortMessages`, `FrMessages`, `FrShortMessages`, `GrMessages`, `GrShortMessages`, `Guid`, `HeMessages`, `HeShortMessages`, `HiMessages`, `HiShortMessages`, `HuMessages`, `HuShortMessages`, `IdMessages`, `IdShortMessages`, `ImageBg`, `ImageColor`, `ImageSet`, `ImageType`, `InMemoryCache`, `ItMessages`, `ItShortMessages`, `JaMessages`, `JaShortMessages`, `KmMessages`, `KmShortMessages`, `KoMessages`, `KoShortMessages`, `KuMessages`, `KuShortMessages`, `LookupMessages`, `MyBrowserConfiguration`, `MyFaker`, `MyLaunchMode`, `MyPlatform`, `MyRandomImage`, `MyWebViewConfiguration`, `NexaLogLevel`, `NexaLogger`, `NlMessages`, `NlShortMessages`, `PlMessages`, `PlShortMessages`, `RoMessages`, `RoShortMessages`, `RuMessages`, `RuShortMessages`, `SvMessages`, `SvShortMessages`, `System`, `TaMessages`, `TaShortMessages`, `ThMessages`, `ThShortMessages`, `Throttler`, `TimeAgo`, `TimeUtils`, `TrMessages`, `TrShortMessages`, `UrlLauncher`, `ViMessages`, `ViShortMessages`, `Vibration`, `ZhMessages`, `ZhShortMessages`, `logger`
+`ArMessages`, `ArShortMessages`, `AzMessages`, `AzShortMessages`, `CaMessages`, `CaShortMessages`, `CancelableCompleterX`, `Clipboard`, `CommonUtils`, `CsMessages`, `CsShortMessages`, `DaMessages`, `DaShortMessages`, `DeMessages`, `DeShortMessages`, `DvMessages`, `DvShortMessages`, `EnMessages`, `EnShortMessages`, `EsMessages`, `EsShortMessages`, `FaMessages`, `FaShortMessages`, `FrMessages`, `FrShortMessages`, `GrMessages`, `GrShortMessages`, `HeMessages`, `HeShortMessages`, `HiMessages`, `HiShortMessages`, `HuMessages`, `HuShortMessages`, `IdMessages`, `IdShortMessages`, `ImageBg`, `ImageColor`, `ImageSet`, `ImageType`, `ItMessages`, `ItShortMessages`, `JaMessages`, `JaShortMessages`, `KmMessages`, `KmShortMessages`, `KoMessages`, `KoShortMessages`, `KuMessages`, `KuShortMessages`, `LookupMessages`, `MyBrowserConfiguration`, `MyCache`, `MyCancelableCompleter`, `MyCancelableOperation`, `MyCancelableRetry`, `MyDebouncer`, `MyFaker`, `MyGuid`, `MyLaunchMode`, `MyLogLevel`, `MyLogger`, `MyPlatform`, `MyRandomImage`, `MyThrottler`, `MyTimeAgo`, `MyTimer`, `MyWebViewConfiguration`, `NlMessages`, `NlShortMessages`, `PlMessages`, `PlShortMessages`, `RoMessages`, `RoShortMessages`, `RuMessages`, `RuShortMessages`, `SvMessages`, `SvShortMessages`, `System`, `TaMessages`, `TaShortMessages`, `ThMessages`, `ThShortMessages`, `TrMessages`, `TrShortMessages`, `UrlLauncher`, `ViMessages`, `ViShortMessages`, `Vibration`, `ZhMessages`, `ZhShortMessages`, `logger`
 
 ### `ArMessages`
 
@@ -1904,90 +1927,17 @@ Owned public members:
 - `String wordSeparator ()`
 - `String years (int years)`
 
-### `CancelableCompleter`
-
-- Kind: class
-- Import: `package:nexa_core/nexa_core.dart`
-- Source: `packages/nexa_core/lib/src/utilities/cancelable_retry.dart`
-- Signature: `class CancelableCompleter<T>`
-
-A completer for a [CancelableOperation].
-
-Owned public members:
-- `CancelableCompleter ({this._onCancel})`
-- `bool get isCanceled`
-- `bool get isCompleted`
-- `late final operation;`
-- `void complete ([FutureOr<T>? value])`
-- `void completeError (Object error, [StackTrace? stackTrace])`
-- `void completeOperation (CancelableOperation<T> result, {bool propagateCancel = true})`
-
 ### `CancelableCompleterX`
 
 - Kind: extension
 - Import: `package:nexa_core/nexa_core.dart`
 - Source: `packages/nexa_core/lib/src/utilities/cancelable_retry.dart`
-- Signature: `extension CancelableCompleterX<T> on CancelableCompleter<T>`
+- Signature: `extension CancelableCompleterX<T> on MyCancelableCompleter<T>`
 
-Extra helpers for [CancelableCompleter].
+Extra helpers for [MyCancelableCompleter].
 
 Owned public members:
 - `void completeErrorIfPending (Object error, StackTrace stackTrace)`
-
-### `CancelableOperation`
-
-- Kind: class
-- Import: `package:nexa_core/nexa_core.dart`
-- Source: `packages/nexa_core/lib/src/utilities/cancelable_retry.dart`
-- Signature: `class CancelableOperation<T>`
-
-An asynchronous operation that can be cancelled.
-
-The value of this operation is exposed as [value]. When this operation is
-cancelled, [value] won't complete either successfully or with an error. If
-[value] has already completed, cancelling the operation does nothing.
-
-Owned public members:
-- `CancelableOperation<R> then <R> (FutureOr<R> Function(T) onValue, {FutureOr<R> Function(Object, StackTrace)? onError, FutureOr<R> Function()? onCancel, bool propagateCancel = true})`
-- `CancelableOperation<R> thenOperation <R> (FutureOr<void> Function(T, CancelableCompleter<R>) onValue, {FutureOr<void> Function(Object, StackTrace, CancelableCompleter<R>)? onError, FutureOr<void> Function(CancelableCompleter<R>)? onCancel, bool propagateCancel = true})`
-- `Future<T> get value`
-- `Future<T?> valueOrCancellation ([T? cancellationValue])`
-- `Future<void> cancel ()`
-- `Stream<T> asStream ()`
-- `bool get isCanceled`
-- `bool get isCompleted`
-- `factory CancelableOperation.fromFuture (Future<T> result, {FutureOr<T> Function()? onCancel})`
-- `factory CancelableOperation.fromValue (T value)`
-- `static CancelableOperation<T> race <T> (Iterable<CancelableOperation<T>> operations)`
-- `static CancelableOperation<void> fromSubscription (StreamSubscription<void> subscription)`
-
-### `CancelableRetry`
-
-- Kind: class
-- Import: `package:nexa_core/nexa_core.dart`
-- Source: `packages/nexa_core/lib/src/utilities/cancelable_retry.dart`
-- Signature: `class CancelableRetry<T>`
-
-Utility for wrapping an asynchronous function
-in automatic retry logic with ability to cancel it.
-
-Allows to automatically retry request on some condition.
-Retry logic implemented with exponential back-off,
-useful when making requests over network.
-If you don't need to continue retry - you can cancel retry.
-In such case last result will be returned.
-
-Owned public members:
-- `CancelableRetry (this.request, {required this.retryIf, this.delayFactor = const Duration(milliseconds: 200), this.maxDelay = const Duration(seconds: 30), this.maxAttempts = 8, this.randomizationFactor = 0.25})`
-- `Future<T> run ()`
-- `Future<void> cancel ()`
-- `bool get isRunning`
-- `final Duration delayFactor;`
-- `final Duration maxDelay;`
-- `final FutureOr<T> Function() request;`
-- `final FutureOr<bool> Function(T) retryIf;`
-- `final double randomizationFactor;`
-- `final int maxAttempts;`
 
 ### `Clipboard`
 
@@ -2169,28 +2119,6 @@ Owned public members:
 - `String suffixFromNow ()`
 - `String wordSeparator ()`
 - `String years (int years)`
-
-### `Debouncer`
-
-- Kind: class
-- Import: `package:nexa_core/nexa_core.dart`
-- Source: `packages/nexa_core/lib/src/utilities/debouncer.dart`
-- Signature: `final class Debouncer`
-
-de-bounces [run] method calls and runs it only once in given [duration].
-It will ignore any calls to [run] until [duration] has passed since the
-last call to [run].
-It can be used to de-bounce any method calls like search, filter, etc.
-
-Owned public members:
-- `Debouncer ([Duration? duration])`
-- `Debouncer.immediate ([Duration? duration])`
-- `Future<R> call <R> (FutureOrCallback<R> action)`
-- `Future<R> run <R> (FutureOrCallback<R> action, {bool? immediateFirstRun})`
-- `bool get isRunning`
-- `final Duration duration;`
-- `final bool immediateFirstRun;`
-- `void cancel ()`
 
 ### `DvMessages`
 
@@ -2456,26 +2384,6 @@ Owned public members:
 - `String wordSeparator ()`
 - `String years (int years)`
 
-### `Guid`
-
-- Kind: class
-- Import: `package:nexa_core/nexa_core.dart`
-- Source: `packages/nexa_core/lib/src/utilities/guid.dart`
-- Signature: `abstract final class Guid`
-
-Generates unique identifiers: UUIDs, ULIDs and random IDs.
-
-```dart
-Guid.uuid(); // 'f47ac10b-58cc-4372-a567-0e02b2c3d479'
-Guid.ulid(); // '01JEB8Z3M5Q7R9T1V3X5Z7B9D1'
-Guid.randomId(12); // 'aZ3kP9qL2mX7'
-```
-
-Owned public members:
-- `static String randomId ([int length = 36])`
-- `static String ulid ()`
-- `static String uuid ()`
-
 ### `HeMessages`
 
 - Kind: class
@@ -2721,21 +2629,6 @@ Owned public members:
 - `jpg`
 - `png`
 - `ppm`
-
-### `InMemoryCache`
-
-- Kind: class
-- Import: `package:nexa_core/nexa_core.dart`
-- Source: `packages/nexa_core/lib/src/utilities/in_memory_cache.dart`
-- Signature: `class InMemoryCache<T>`
-
-Provides an inmemory cache used to avoid repeating an async callback within a
-certain [duration]
-
-Owned public members:
-- `Future<T> fetch (Future<T> Function() callback, {String? key})`
-- `InMemoryCache (this.duration)`
-- `final Duration duration;`
 
 ### `ItMessages`
 
@@ -2992,6 +2885,116 @@ Owned public members:
 - `const MyBrowserConfiguration ({this.showTitle = false})`
 - `final bool showTitle;`
 
+### `MyCache`
+
+- Kind: class
+- Import: `package:nexa_core/nexa_core.dart`
+- Source: `packages/nexa_core/lib/src/utilities/cache.dart`
+- Signature: `class MyCache<T>`
+
+Provides an inmemory cache used to avoid repeating an async callback within a
+certain [duration]
+
+Owned public members:
+- `Future<T> fetch (Future<T> Function() callback, {String? key})`
+- `MyCache (this.duration)`
+- `final Duration duration;`
+
+### `MyCancelableCompleter`
+
+- Kind: class
+- Import: `package:nexa_core/nexa_core.dart`
+- Source: `packages/nexa_core/lib/src/utilities/cancelable_retry.dart`
+- Signature: `class MyCancelableCompleter<T>`
+
+A completer for a [MyCancelableOperation].
+
+Owned public members:
+- `MyCancelableCompleter ({this._onCancel})`
+- `bool get isCanceled`
+- `bool get isCompleted`
+- `late final operation;`
+- `void complete ([FutureOr<T>? value])`
+- `void completeError (Object error, [StackTrace? stackTrace])`
+- `void completeOperation (MyCancelableOperation<T> result, {bool propagateCancel = true})`
+
+### `MyCancelableOperation`
+
+- Kind: class
+- Import: `package:nexa_core/nexa_core.dart`
+- Source: `packages/nexa_core/lib/src/utilities/cancelable_retry.dart`
+- Signature: `class MyCancelableOperation<T>`
+
+An asynchronous operation that can be cancelled.
+
+The value of this operation is exposed as [value]. When this operation is
+cancelled, [value] won't complete either successfully or with an error. If
+[value] has already completed, cancelling the operation does nothing.
+
+Owned public members:
+- `Future<T> get value`
+- `Future<T?> valueOrCancellation ([T? cancellationValue])`
+- `Future<void> cancel ()`
+- `MyCancelableOperation<R> then <R> (FutureOr<R> Function(T) onValue, {FutureOr<R> Function(Object, StackTrace)? onError, FutureOr<R> Function()? onCancel, bool propagateCancel = true})`
+- `MyCancelableOperation<R> thenOperation <R> (FutureOr<void> Function(T, MyCancelableCompleter<R>) onValue, {FutureOr<void> Function(Object, StackTrace, MyCancelableCompleter<R>)? onError, FutureOr<void> Function(MyCancelableCompleter<R>)? onCancel, bool propagateCancel = true})`
+- `Stream<T> asStream ()`
+- `bool get isCanceled`
+- `bool get isCompleted`
+- `factory MyCancelableOperation.fromFuture (Future<T> result, {FutureOr<T> Function()? onCancel})`
+- `factory MyCancelableOperation.fromValue (T value)`
+- `static MyCancelableOperation<T> race <T> (Iterable<MyCancelableOperation<T>> operations)`
+- `static MyCancelableOperation<void> fromSubscription (StreamSubscription<void> subscription)`
+
+### `MyCancelableRetry`
+
+- Kind: class
+- Import: `package:nexa_core/nexa_core.dart`
+- Source: `packages/nexa_core/lib/src/utilities/cancelable_retry.dart`
+- Signature: `class MyCancelableRetry<T>`
+
+Utility for wrapping an asynchronous function
+in automatic retry logic with ability to cancel it.
+
+Allows to automatically retry request on some condition.
+Retry logic implemented with exponential back-off,
+useful when making requests over network.
+If you don't need to continue retry - you can cancel retry.
+In such case last result will be returned.
+
+Owned public members:
+- `Future<T> run ()`
+- `Future<void> cancel ()`
+- `MyCancelableRetry (this.request, {required this.retryIf, this.delayFactor = const Duration(milliseconds: 200), this.maxDelay = const Duration(seconds: 30), this.maxAttempts = 8, this.randomizationFactor = 0.25})`
+- `bool get isRunning`
+- `final Duration delayFactor;`
+- `final Duration maxDelay;`
+- `final FutureOr<T> Function() request;`
+- `final FutureOr<bool> Function(T) retryIf;`
+- `final double randomizationFactor;`
+- `final int maxAttempts;`
+
+### `MyDebouncer`
+
+- Kind: class
+- Import: `package:nexa_core/nexa_core.dart`
+- Source: `packages/nexa_core/lib/src/utilities/debouncer.dart`
+- Signature: `final class MyDebouncer`
+
+de-bounces [run] method calls and runs it only once in given [duration].
+It will ignore any calls to [run] until [duration] has passed since the
+last call to [run].
+It can be used to de-bounce any method calls like search, filter, etc.
+
+Owned public members:
+- `Future<R> call <R> (FutureOrCallback<R> action)`
+- `Future<R> run <R> (FutureOrCallback<R> action, {bool? immediateFirstRun})`
+- `MyDebouncer ([Duration? duration])`
+- `MyDebouncer.immediate ([Duration? duration])`
+- `bool get isRunning`
+- `final Duration duration;`
+- `final bool immediateFirstRun;`
+- `void cancel ()`
+
 ### `MyFaker`
 
 - Kind: class
@@ -3010,6 +3013,26 @@ Owned public members:
 - `static String generateName ()`
 - `static String generatePhoneNumber ()`
 
+### `MyGuid`
+
+- Kind: class
+- Import: `package:nexa_core/nexa_core.dart`
+- Source: `packages/nexa_core/lib/src/utilities/guid.dart`
+- Signature: `abstract final class MyGuid`
+
+Generates unique identifiers: UUIDs, ULIDs and random IDs.
+
+```dart
+MyGuid.uuid(); // 'f47ac10b-58cc-4372-a567-0e02b2c3d479'
+MyGuid.ulid(); // '01JEB8Z3M5Q7R9T1V3X5Z7B9D1'
+MyGuid.randomId(12); // 'aZ3kP9qL2mX7'
+```
+
+Owned public members:
+- `static String randomId ([int length = 36])`
+- `static String ulid ()`
+- `static String uuid ()`
+
 ### `MyLaunchMode`
 
 - Kind: enum
@@ -3027,6 +3050,44 @@ Owned public members:
 - `inAppBrowserView`
 - `inAppWebView`
 - `platformDefault`
+
+### `MyLogLevel`
+
+- Kind: enum
+- Import: `package:nexa_core/nexa_core.dart`
+- Source: `packages/nexa_core/lib/src/utilities/logger.dart`
+- Signature: `enum MyLogLevel`
+
+The severity of a [MyLogger] message, from least to most severe.
+
+Owned public members:
+- `debug`
+- `error`
+- `fatal`
+- `info`
+- `trace`
+- `warn`
+
+### `MyLogger`
+
+- Kind: class
+- Import: `package:nexa_core/nexa_core.dart`
+- Source: `packages/nexa_core/lib/src/utilities/logger.dart`
+- Signature: `final class MyLogger`
+
+A minimal debug-only console logger; use the shared [logger] instance.
+
+It has no dependencies, so it works on every platform, Wasm included.
+
+Owned public members:
+- `static const int detailFrames;`
+- `void debug (Object? message, {bool showDetails = false})`
+- `void error (Object? message, {StackTrace? stackTrace, bool showDetails = false})`
+- `void fatal (Object? message, {StackTrace? stackTrace, bool showDetails = false})`
+- `void info (Object? message, {bool showDetails = false})`
+- `void log (MyLogLevel level, Object? message, {StackTrace? stackTrace, bool showDetails = false})`
+- `void trace (Object? message, {bool showDetails = false})`
+- `void warn (Object? message, {bool showDetails = false})`
 
 ### `MyPlatform`
 
@@ -3067,6 +3128,64 @@ Owned public members:
 - `static String picsumImage ([int width = 200, int height = 200])`
 - `static String randomImage ({String slug = 'my', Size size = const Size(300, 300), ImageSet set = ImageSet.any, ImageBg bg = ImageBg.any, ImageType imageType = ImageType.png, String category = 'photo', ImageColor? color})`
 
+### `MyThrottler`
+
+- Kind: class
+- Import: `package:nexa_core/nexa_core.dart`
+- Source: `packages/nexa_core/lib/src/utilities/debouncer.dart`
+- Signature: `final class MyThrottler`
+
+Runs an action at most once per [duration].
+
+The first call opens a throttle window of [duration]. With
+[immediateFirstRun] its action runs at the start of the window (leading
+edge); without it the action runs when the window ends (trailing edge).
+Calls made while a window is open are ignored and the future they return
+never completes.
+
+Owned public members:
+- `Future<R> call <R> (FutureOrCallback<R> action)`
+- `Future<R> run <R> (FutureOrCallback<R> action, {bool? immediateFirstRun})`
+- `MyThrottler ([Duration? duration, this.immediateFirstRun = false])`
+- `MyThrottler.immediate ([Duration? duration])`
+- `bool get isRunning`
+- `final Duration duration;`
+- `final bool immediateFirstRun;`
+- `void cancel ()`
+
+### `MyTimeAgo`
+
+- Kind: class
+- Import: `package:nexa_core/nexa_core.dart`
+- Source: `packages/nexa_core/lib/src/utilities/timeago/timeago.dart`
+- Signature: `class MyTimeAgo`
+
+Formats dates as relative text such as "5 minutes ago".
+
+Texts come from the language registered under the locale code, falling back
+to English.
+
+Owned public members:
+- `static String format (DateTime date, {String? locale, DateTime? clock, bool? allowFromNow})`
+- `static String toUnitString (int value, {String? unit, String? langCode})`
+
+### `MyTimer`
+
+- Kind: class
+- Import: `package:nexa_core/nexa_core.dart`
+- Source: `packages/nexa_core/lib/src/utilities/timer.dart`
+- Signature: `abstract class MyTimer`
+
+A utility class that provides helper methods for working with time.
+
+Owned public members:
+- `static Function throttle (void Function() func, Duration interval)`
+- `static Future<(Duration, Duration)> compareExecutionTimes ({required FutureOr<void> Function() taskA, required FutureOr<void> Function() taskB})`
+- `static Future<Duration> executionDuration (FutureOr<void> Function() task)`
+- `static Future<List<Duration>> executionDurations (List<FutureOr<void> Function()> tasks)`
+- `static Future<T> runWithTimeout <T> ({required FutureOr<T> Function() task, required Duration timeout})`
+- `static Timer runPeriodically ({required Duration interval, required void Function(Timer timer, int count) onExecute})`
+
 ### `MyWebViewConfiguration`
 
 - Kind: class
@@ -3081,44 +3200,6 @@ Owned public members:
 - `final Map<String, String> headers;`
 - `final bool enableDomStorage;`
 - `final bool enableJavaScript;`
-
-### `NexaLogLevel`
-
-- Kind: enum
-- Import: `package:nexa_core/nexa_core.dart`
-- Source: `packages/nexa_core/lib/src/utilities/logger.dart`
-- Signature: `enum NexaLogLevel`
-
-The severity of a [NexaLogger] message, from least to most severe.
-
-Owned public members:
-- `debug`
-- `error`
-- `fatal`
-- `info`
-- `trace`
-- `warn`
-
-### `NexaLogger`
-
-- Kind: class
-- Import: `package:nexa_core/nexa_core.dart`
-- Source: `packages/nexa_core/lib/src/utilities/logger.dart`
-- Signature: `final class NexaLogger`
-
-A minimal debug-only console logger; use the shared [logger] instance.
-
-It has no dependencies, so it works on every platform, Wasm included.
-
-Owned public members:
-- `static const int detailFrames;`
-- `void debug (Object? message, {bool showDetails = false})`
-- `void error (Object? message, {StackTrace? stackTrace, bool showDetails = false})`
-- `void fatal (Object? message, {StackTrace? stackTrace, bool showDetails = false})`
-- `void info (Object? message, {bool showDetails = false})`
-- `void log (NexaLogLevel level, Object? message, {StackTrace? stackTrace, bool showDetails = false})`
-- `void trace (Object? message, {bool showDetails = false})`
-- `void warn (Object? message, {bool showDetails = false})`
 
 ### `NlMessages`
 
@@ -3281,7 +3362,7 @@ Owned public members:
 - Source: `packages/nexa_core/lib/src/utilities/timeago/messages/ru_messages.dart`
 - Signature: `class RuShortMessages implements LookupMessages`
 
-Short Russian messages for [TimeAgo].
+Short Russian messages for [MyTimeAgo].
 
 Owned public members:
 - `String days (int days)`
@@ -3452,64 +3533,6 @@ Owned public members:
 - `String suffixFromNow ()`
 - `String wordSeparator ()`
 - `String years (int years)`
-
-### `Throttler`
-
-- Kind: class
-- Import: `package:nexa_core/nexa_core.dart`
-- Source: `packages/nexa_core/lib/src/utilities/debouncer.dart`
-- Signature: `final class Throttler`
-
-Runs an action at most once per [duration].
-
-The first call opens a throttle window of [duration]. With
-[immediateFirstRun] its action runs at the start of the window (leading
-edge); without it the action runs when the window ends (trailing edge).
-Calls made while a window is open are ignored and the future they return
-never completes.
-
-Owned public members:
-- `Future<R> call <R> (FutureOrCallback<R> action)`
-- `Future<R> run <R> (FutureOrCallback<R> action, {bool? immediateFirstRun})`
-- `Throttler ([Duration? duration, this.immediateFirstRun = false])`
-- `Throttler.immediate ([Duration? duration])`
-- `bool get isRunning`
-- `final Duration duration;`
-- `final bool immediateFirstRun;`
-- `void cancel ()`
-
-### `TimeAgo`
-
-- Kind: class
-- Import: `package:nexa_core/nexa_core.dart`
-- Source: `packages/nexa_core/lib/src/utilities/timeago/timeago.dart`
-- Signature: `class TimeAgo`
-
-Formats dates as relative text such as "5 minutes ago".
-
-Texts come from the language registered under the locale code, falling back
-to English.
-
-Owned public members:
-- `static String format (DateTime date, {String? locale, DateTime? clock, bool? allowFromNow})`
-- `static String toUnitString (int value, {String? unit, String? langCode})`
-
-### `TimeUtils`
-
-- Kind: class
-- Import: `package:nexa_core/nexa_core.dart`
-- Source: `packages/nexa_core/lib/src/utilities/time_utils.dart`
-- Signature: `abstract class TimeUtils`
-
-A utility class that provides helper methods for working with time.
-
-Owned public members:
-- `static Function throttle (void Function() func, Duration interval)`
-- `static Future<(Duration, Duration)> compareExecutionTimes ({required FutureOr<void> Function() taskA, required FutureOr<void> Function() taskB})`
-- `static Future<Duration> executionDuration (FutureOr<void> Function() task)`
-- `static Future<List<Duration>> executionDurations (List<FutureOr<void> Function()> tasks)`
-- `static Future<T> runWithTimeout <T> ({required FutureOr<T> Function() task, required Duration timeout})`
-- `static Timer runPeriodically ({required Duration interval, required void Function(Timer timer, int count) onExecute})`
 
 ### `TrMessages`
 

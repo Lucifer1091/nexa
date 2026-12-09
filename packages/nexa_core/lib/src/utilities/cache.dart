@@ -2,9 +2,9 @@ import 'dart:async';
 
 /// Provides an inmemory cache used to avoid repeating an async callback within a
 /// certain [duration]
-class InMemoryCache<T> {
-  /// Creates an [InMemoryCache] whose entries stay valid for [duration].
-  InMemoryCache(this.duration);
+class MyCache<T> {
+  /// Creates a [MyCache] whose entries stay valid for [duration].
+  MyCache(this.duration);
 
   /// How long a cached value is reused before [fetch] runs its callback again.
   final Duration duration;

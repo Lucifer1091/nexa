@@ -9,15 +9,15 @@ Future<void> _wait([Duration d = const Duration(milliseconds: 40)]) =>
     Future<void>.delayed(d);
 
 void main() {
-  group('Debouncer', () {
+  group('MyDebouncer', () {
     test('defaults', () {
-      expect(Debouncer().duration, const Duration(milliseconds: 300));
-      expect(Debouncer().immediateFirstRun, isFalse);
-      expect(Debouncer.immediate().immediateFirstRun, isTrue);
+      expect(MyDebouncer().duration, const Duration(milliseconds: 300));
+      expect(MyDebouncer().immediateFirstRun, isFalse);
+      expect(MyDebouncer.immediate().immediateFirstRun, isTrue);
     });
 
     test('runs only the last call after the duration', () async {
-      final d = Debouncer(_tick);
+      final d = MyDebouncer(_tick);
       final calls = <int>[];
       unawaited(d.run(() => calls.add(1)));
       unawaited(d.run(() => calls.add(2)));
@@ -33,12 +33,12 @@ void main() {
     });
 
     test('call() is an alias of run and supports async actions', () async {
-      final d = Debouncer(_tick);
+      final d = MyDebouncer(_tick);
       expect(await d(() async => 42), 42);
     });
 
     test('immediate runs the first call at once, then debounces', () async {
-      final d = Debouncer.immediate(_tick);
+      final d = MyDebouncer.immediate(_tick);
       final calls = <int>[];
       final first = d.run(() => calls.add(1));
       expect(calls, [1]);
@@ -51,7 +51,7 @@ void main() {
     });
 
     test('per-call immediateFirstRun overrides the instance setting', () {
-      final d = Debouncer(_tick);
+      final d = MyDebouncer(_tick);
       var ran = false;
       unawaited(d.run(() => ran = true, immediateFirstRun: true));
       expect(ran, isTrue);
@@ -59,7 +59,7 @@ void main() {
     });
 
     test('cancel prevents the scheduled call', () async {
-      final d = Debouncer(_tick);
+      final d = MyDebouncer(_tick);
       var ran = false;
       unawaited(d.run(() => ran = true));
       d.cancel();
@@ -69,7 +69,7 @@ void main() {
     });
 
     test('errors complete the returned future with the error', () async {
-      final d = Debouncer(_tick);
+      final d = MyDebouncer(_tick);
       await expectLater(
         d.run<int>(() async => throw StateError('async')),
         throwsStateError,
@@ -79,22 +79,22 @@ void main() {
         throwsStateError,
       );
       await expectLater(
-        Debouncer.immediate(_tick).run<int>(() => throw StateError('now')),
+        MyDebouncer.immediate(_tick).run<int>(() => throw StateError('now')),
         throwsStateError,
       );
     });
   });
 
-  group('Throttler', () {
+  group('MyThrottler', () {
     test('defaults', () {
-      expect(Throttler().duration, const Duration(milliseconds: 300));
-      expect(Throttler().immediateFirstRun, isFalse);
-      expect(Throttler.immediate().immediateFirstRun, isTrue);
+      expect(MyThrottler().duration, const Duration(milliseconds: 300));
+      expect(MyThrottler().immediateFirstRun, isFalse);
+      expect(MyThrottler.immediate().immediateFirstRun, isTrue);
     });
 
     test('immediate: runs the first call and drops calls within the '
         'duration', () async {
-      final t = Throttler.immediate(_tick);
+      final t = MyThrottler.immediate(_tick);
       final calls = <int>[];
       await t.run(() => calls.add(1));
       unawaited(t.run(() => calls.add(2)));
@@ -106,7 +106,7 @@ void main() {
     });
 
     test('cancel makes it available again', () async {
-      final t = Throttler.immediate(const Duration(seconds: 10));
+      final t = MyThrottler.immediate(const Duration(seconds: 10));
       expect(await t.run(() => 1), 1);
       t.cancel();
       expect(await t.run(() => 2), 2);
@@ -114,7 +114,7 @@ void main() {
     });
 
     test('errors complete the returned future with the error', () async {
-      final t = Throttler(_tick);
+      final t = MyThrottler(_tick);
       await expectLater(
         t.run<int>(() => throw StateError('x')),
         throwsStateError,
@@ -122,28 +122,28 @@ void main() {
     });
   });
 
-  group('Guid', () {
+  group('MyGuid', () {
     test('uuid is an RFC 4122 version 4 UUID', () {
       final v4 = RegExp(
         r'^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$',
       );
       for (var i = 0; i < 100; i++) {
-        expect(Guid.uuid(), matches(v4));
+        expect(MyGuid.uuid(), matches(v4));
       }
-      expect(Guid.uuid(), isNot(Guid.uuid()));
+      expect(MyGuid.uuid(), isNot(MyGuid.uuid()));
     });
 
     test('randomId has the requested length and alphabet', () {
-      expect(Guid.randomId(), matches(RegExp(r'^[A-Za-z0-9]{36}$')));
-      expect(Guid.randomId(8), hasLength(8));
-      expect(Guid.randomId(0), isEmpty);
-      expect(Guid.randomId(), isNot(Guid.randomId()));
+      expect(MyGuid.randomId(), matches(RegExp(r'^[A-Za-z0-9]{36}$')));
+      expect(MyGuid.randomId(8), hasLength(8));
+      expect(MyGuid.randomId(0), isEmpty);
+      expect(MyGuid.randomId(), isNot(MyGuid.randomId()));
     });
 
     test('ulid is 26 Crockford base32 chars encoding the current time', () {
       const alphabet = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
       final before = DateTime.now().millisecondsSinceEpoch;
-      final id = Guid.ulid();
+      final id = MyGuid.ulid();
       final after = DateTime.now().millisecondsSinceEpoch;
 
       expect(id, matches(RegExp('^[$alphabet]{26}\$')));
@@ -155,16 +155,16 @@ void main() {
     });
 
     test('ulids from later times sort after earlier ones', () async {
-      final a = Guid.ulid();
+      final a = MyGuid.ulid();
       await _wait(const Duration(milliseconds: 5));
-      final b = Guid.ulid();
+      final b = MyGuid.ulid();
       expect(a.compareTo(b), lessThan(0));
     });
   });
 
-  group('InMemoryCache', () {
+  group('MyCache', () {
     test('returns the cached value within the duration per key', () async {
-      final cache = InMemoryCache<int>(const Duration(seconds: 10));
+      final cache = MyCache<int>(const Duration(seconds: 10));
       var calls = 0;
       Future<int> load() async => ++calls;
 
@@ -175,7 +175,7 @@ void main() {
     });
 
     test('uses the callback itself as key when none is given', () async {
-      final cache = InMemoryCache<int>(const Duration(seconds: 10));
+      final cache = MyCache<int>(const Duration(seconds: 10));
       var calls = 0;
       Future<int> load() async => ++calls;
 
@@ -185,7 +185,7 @@ void main() {
     });
 
     test('refreshes after the duration expires', () async {
-      final cache = InMemoryCache<int>(const Duration(milliseconds: 5));
+      final cache = MyCache<int>(const Duration(milliseconds: 5));
       var calls = 0;
       Future<int> load() async => ++calls;
 
@@ -195,7 +195,7 @@ void main() {
     });
 
     test('does not cache failures', () async {
-      final cache = InMemoryCache<int>(const Duration(seconds: 10));
+      final cache = MyCache<int>(const Duration(seconds: 10));
       await expectLater(
         cache.fetch(() async => throw StateError('x'), key: 'k'),
         throwsStateError,
@@ -323,7 +323,7 @@ void main() {
       final details = printed[1].split('\n');
       expect(details.first, '[nexa] INFO details');
       expect(details.length, greaterThan(1));
-      expect(details[1], isNot(contains('NexaLogger')));
+      expect(details[1], isNot(contains('MyLogger')));
       expect(printed[2], '[nexa] ERROR failed\n#0 here');
     });
   });

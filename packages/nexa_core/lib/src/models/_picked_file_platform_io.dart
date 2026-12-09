@@ -4,7 +4,7 @@ import 'dart:typed_data';
 
 import 'package:path/path.dart' as p;
 
-import 'my_picked_file.dart';
+import 'picked_file.dart';
 
 /// Creates a [MyPickedFile] backed by a `dart:io` [File].
 MyPickedFile createPathFile(

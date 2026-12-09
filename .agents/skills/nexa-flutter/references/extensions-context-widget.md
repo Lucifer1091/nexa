@@ -167,21 +167,6 @@ Text(
 Owned public members:
 - `DefaultTextStyle get defaultTextStyle`
 - `MyTypography get textTheme`
-- `TextStyle get bodyLarge`
-- `TextStyle get bodyMedium`
-- `TextStyle get bodySmall`
-- `TextStyle get displayLarge`
-- `TextStyle get displayMedium`
-- `TextStyle get displaySmall`
-- `TextStyle get headlineLarge`
-- `TextStyle get headlineMedium`
-- `TextStyle get headlineSmall`
-- `TextStyle get labelLarge`
-- `TextStyle get labelMedium`
-- `TextStyle get labelSmall`
-- `TextStyle get titleLarge`
-- `TextStyle get titleMedium`
-- `TextStyle get titleSmall`
 
 ## Widget
 

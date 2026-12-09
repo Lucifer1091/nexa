@@ -23,7 +23,7 @@ Future<void> main() async {
   // Relative time, in 31 locales.
   final posted = DateTime(2026, 12, 5, 9);
   print(
-    TimeAgo.format(posted, clock: DateTime(2026, 12, 5, 12)),
+    MyTimeAgo.format(posted, clock: DateTime(2026, 12, 5, 12)),
   ); // about 3 hours ago
 
   // Either: a value or an error, without exceptions.
@@ -34,8 +34,8 @@ Future<void> main() async {
 
   print(parse('42').fold((error) => error, (value) => 'got $value'));
 
-  // Debouncer: run an action once input settles.
-  final debouncer = Debouncer(const Duration(milliseconds: 50));
+  // MyDebouncer: run an action once input settles.
+  final debouncer = MyDebouncer(const Duration(milliseconds: 50));
   for (final query in ['n', 'ne', 'nex', 'nexa']) {
     unawaitedSearch(debouncer, query);
   }
@@ -49,10 +49,10 @@ Future<void> main() async {
   );
   print('${file.name}: ${await file.readAsString()}'); // hello.txt: hello
 
-  print(Guid.uuid()); // a random RFC 4122 v4 UUID
+  print(MyGuid.uuid()); // a random RFC 4122 v4 UUID
 }
 
-void unawaitedSearch(Debouncer debouncer, String query) {
+void unawaitedSearch(MyDebouncer debouncer, String query) {
   // Only the last call within 50 ms runs.
   debouncer.run(() => print('search "$query"')).ignore();
 }

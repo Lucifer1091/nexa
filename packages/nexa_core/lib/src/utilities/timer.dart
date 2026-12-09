@@ -1,8 +1,8 @@
 import 'dart:async';
 
 /// A utility class that provides helper methods for working with time.
-abstract class TimeUtils {
-  TimeUtils._();
+abstract class MyTimer {
+  MyTimer._();
 
   /// Calculates the execution duration of a task, accommodating both synchronous
   /// and asynchronous operations.
@@ -15,14 +15,14 @@ abstract class TimeUtils {
   ///
   /// ```dart
   /// // Measuring a synchronous task
-  /// Duration syncDuration = await TimeUtils.executionDuration(() {
+  /// Duration syncDuration = await MyTimer.executionDuration(() {
   ///   // Perform some synchronous work here
   ///   for (var i = 0; i < 1000000; i++) {}
   /// });
   /// print('Synchronous task took $syncDuration');
   ///
   /// // Measuring an asynchronous task
-  /// Duration asyncDuration = await TimeUtils.executionDuration(() async {
+  /// Duration asyncDuration = await MyTimer.executionDuration(() async {
   ///   // Perform some asynchronous work here (e.g., network request)
   ///   await Future.delayed(Duration(seconds: 2));
   /// });
@@ -59,7 +59,7 @@ abstract class TimeUtils {
   /// **Examples:**
   ///
   /// ```dart
-  /// var result = await TimeUtils.compareExecutionTimes(
+  /// var result = await MyTimer.compareExecutionTimes(
   ///   () {
   ///     // Task 1
   ///     for (var i = 0; i < 1000000; i++) {}
@@ -106,7 +106,7 @@ abstract class TimeUtils {
   /// **Example:**
   ///
   /// ```dart
-  /// Timer timer = TimeUtils.runPeriodically(
+  /// Timer timer = MyTimer.runPeriodically(
   ///   interval: Duration(seconds: 1),
   ///   onExecute: (timer, count) {
   ///     print('Executed $count times');

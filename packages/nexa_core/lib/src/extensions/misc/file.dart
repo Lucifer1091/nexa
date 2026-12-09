@@ -4,7 +4,7 @@ import 'package:mime/mime.dart';
 import 'package:path/path.dart' as p;
 
 import '../../constants/regex.dart';
-import '../../models/my_picked_file.dart';
+import '../../models/picked_file.dart';
 import '../num/converters.dart';
 
 /// Extra metadata and file-type helpers for [MyPickedFile].
@@ -21,66 +21,58 @@ extension FileExtensionX on MyPickedFile {
   String? get detectedMimeType => lookupMimeType(path) ?? mimeType;
 
   /// Returns `true` when this file is an image.
-  bool get isImage => RegexMatcher.matchFile(
-    detectedMimeType ?? extension,
-    RegexFileType.image,
-  );
+  bool get isImage =>
+      MyRegexMatcher.matchFile(detectedMimeType ?? extension, MyFileType.image);
 
   /// Returns `true` when this file is a PDF.
   bool get isPdf =>
-      RegexMatcher.matchFile(detectedMimeType ?? extension, RegexFileType.pdf);
+      MyRegexMatcher.matchFile(detectedMimeType ?? extension, MyFileType.pdf);
 
   /// Returns `true` when this file is an audio file.
-  bool get isAudio => RegexMatcher.matchFile(
-    detectedMimeType ?? extension,
-    RegexFileType.audio,
-  );
+  bool get isAudio =>
+      MyRegexMatcher.matchFile(detectedMimeType ?? extension, MyFileType.audio);
 
   /// Returns `true` when this file is a video file.
-  bool get isVideo => RegexMatcher.matchFile(
-    detectedMimeType ?? extension,
-    RegexFileType.video,
-  );
+  bool get isVideo =>
+      MyRegexMatcher.matchFile(detectedMimeType ?? extension, MyFileType.video);
 
   /// Returns `true` when this file is a Word document.
   bool get isDoc =>
-      RegexMatcher.matchFile(detectedMimeType ?? extension, RegexFileType.doc);
+      MyRegexMatcher.matchFile(detectedMimeType ?? extension, MyFileType.doc);
 
   /// Returns `true` when this file is a PowerPoint document.
   bool get isPPT =>
-      RegexMatcher.matchFile(detectedMimeType ?? extension, RegexFileType.ppt);
+      MyRegexMatcher.matchFile(detectedMimeType ?? extension, MyFileType.ppt);
 
   /// Returns `true` when this file is a spreadsheet.
-  bool get isExcel => RegexMatcher.matchFile(
-    detectedMimeType ?? extension,
-    RegexFileType.excel,
-  );
+  bool get isExcel =>
+      MyRegexMatcher.matchFile(detectedMimeType ?? extension, MyFileType.excel);
 
   /// Returns `true` when this file is a text document.
   bool get isTxt =>
-      RegexMatcher.matchFile(detectedMimeType ?? extension, RegexFileType.txt);
+      MyRegexMatcher.matchFile(detectedMimeType ?? extension, MyFileType.txt);
 
   /// Returns `true` when this file is XML.
   bool get isXml =>
-      RegexMatcher.matchFile(detectedMimeType ?? extension, RegexFileType.xml);
+      MyRegexMatcher.matchFile(detectedMimeType ?? extension, MyFileType.xml);
 
   /// Returns `true` when this file is SVG.
   bool get isSvg =>
-      RegexMatcher.matchFile(detectedMimeType ?? extension, RegexFileType.svg);
+      MyRegexMatcher.matchFile(detectedMimeType ?? extension, MyFileType.svg);
 
   /// Returns `true` when this file is CSV.
   bool get isCsv =>
-      RegexMatcher.matchFile(detectedMimeType ?? extension, RegexFileType.csv);
+      MyRegexMatcher.matchFile(detectedMimeType ?? extension, MyFileType.csv);
 
   /// Returns `true` when this file is an archive (zip/rar/...).
-  bool get isArchive => RegexMatcher.matchFile(
+  bool get isArchive => MyRegexMatcher.matchFile(
     detectedMimeType ?? extension,
-    RegexFileType.archive,
+    MyFileType.archive,
   );
 
   /// Returns `true` when this file is JSON.
   bool get isJson =>
-      RegexMatcher.matchFile(detectedMimeType ?? extension, RegexFileType.json);
+      MyRegexMatcher.matchFile(detectedMimeType ?? extension, MyFileType.json);
 
   /// Returns `true` when this file matches any supported known type.
   ///

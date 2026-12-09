@@ -18,7 +18,7 @@ Never import `package:nexa_*/src/...`.
 
 ## Public entrypoints
 
-- `package:nexa/nexa.dart` — 1026 symbols
+- `package:nexa/nexa.dart` — 1025 symbols
 - `package:nexa_core/date.dart` — 12 symbols
 - `package:nexa_core/duration.dart` — 1 symbols
 - `package:nexa_core/iterable.dart` — 22 symbols
@@ -33,8 +33,8 @@ Never import `package:nexa_*/src/...`.
 - `package:nexa_theme/constants.dart` — 5 symbols
 - `package:nexa_theme/context.dart` — 2 symbols
 - `package:nexa_theme/localization.dart` — 4 symbols
-- `package:nexa_theme/nexa_theme.dart` — 56 symbols
-- `package:nexa_theme/themes.dart` — 43 symbols
+- `package:nexa_theme/nexa_theme.dart` — 55 symbols
+- `package:nexa_theme/themes.dart` — 42 symbols
 - `package:nexa_ui/components.dart` — 663 symbols
 - `package:nexa_ui/components/actions.dart` — 33 symbols
 - `package:nexa_ui/components/data_display.dart` — 108 symbols
@@ -48,8 +48,8 @@ Never import `package:nexa_*/src/...`.
 - `package:nexa_ui/extensions/widget.dart` — 4 symbols
 - `package:nexa_ui/files.dart` — 1 symbols
 - `package:nexa_ui/layout.dart` — 19 symbols
-- `package:nexa_ui/nexa_ui.dart` — 952 symbols
-- `package:nexa_ui/theme.dart` — 49 symbols
+- `package:nexa_ui/nexa_ui.dart` — 951 symbols
+- `package:nexa_ui/theme.dart` — 48 symbols
 - `package:nexa_ui/utilities.dart` — 216 symbols
 
 ---
@@ -60,15 +60,166 @@ Use only the public imports shown below. Search exact APIs with `scripts/query_c
 
 ## Contents
 
+- [Color Scheme](#color-scheme)
 - [Color Schemes](#color-schemes)
-- [My Color Scheme](#my-color-scheme)
-- [My Colors](#my-colors)
-- [My Material Theme](#my-material-theme)
-- [My Scroll Wrapper](#my-scroll-wrapper)
-- [My Theme](#my-theme)
+- [Material Theme](#material-theme)
 - [My Theme Picker](#my-theme-picker)
-- [My Typography](#my-typography)
 - [My Ui Layer](#my-ui-layer)
+- [Scroll Wrapper](#scroll-wrapper)
+- [Theme](#theme)
+- [Typography](#typography)
+
+## Color Scheme
+
+### Purpose
+
+The accent palettes that can be combined with a [MyBaseColor], see [MyColorScheme.fromParts].
+
+### Setup and platform
+
+No conditional platform restriction is declared for this family under `packages/*/lib/`.
+
+### Minimal supported import
+
+Preferred imports:
+- `package:nexa_theme/nexa_theme.dart`
+
+```dart
+import 'package:nexa_theme/nexa_theme.dart';
+```
+
+### State, callbacks, and async
+
+- No public controller type is declared in this family.
+- No callback-bearing public type was detected.
+- No public `Future` or `Stream` signature was detected.
+
+### Common mistakes
+
+- Do not import the defining `lib/src/` file.
+- Do not infer parameters or defaults beyond the signatures below.
+
+### Related public symbols
+
+`MyAccentColor`, `MyBaseColor`, `MyColorScheme`
+
+### `MyAccentColor`
+
+- Kind: enum
+- Import: `package:nexa_theme/nexa_theme.dart`
+- Source: `packages/nexa_theme/lib/src/themes/color_scheme.dart`
+- Signature: `enum MyAccentColor`
+
+The accent palettes that can be combined with a [MyBaseColor], see
+[MyColorScheme.fromParts].
+
+Owned public members:
+- `amber`
+- `blue`
+- `brown`
+- `cyan`
+- `emerald`
+- `fuchsia`
+- `gold`
+- `green`
+- `indigo`
+- `lime`
+- `mauve`
+- `mist`
+- `neutral`
+- `olive`
+- `orange`
+- `pink`
+- `purple`
+- `red`
+- `rose`
+- `sky`
+- `stone`
+- `taupe`
+- `teal`
+- `violet`
+- `yellow`
+- `zinc`
+
+### `MyBaseColor`
+
+- Kind: enum
+- Import: `package:nexa_theme/nexa_theme.dart`
+- Source: `packages/nexa_theme/lib/src/themes/color_scheme.dart`
+- Signature: `enum MyBaseColor`
+
+The neutral palettes that can be used as the base of a [MyColorScheme], see
+[MyColorScheme.fromParts].
+
+Owned public members:
+- `mauve`
+- `mist`
+- `neutral`
+- `olive`
+- `stone`
+- `taupe`
+- `zinc`
+
+### `MyColorScheme`
+
+- Kind: class
+- Import: `package:nexa_theme/nexa_theme.dart`
+- Source: `packages/nexa_theme/lib/src/themes/color_scheme.dart`
+- Signature: `class MyColorScheme`
+
+A set of color tokens that defines the look of a design system theme.
+
+The tokens follow the shadcn/ui naming: surfaces come with a matching
+`*Foreground` color used for content drawn on top of them. Built-in schemes
+are available through [MyColorScheme.fromName] and
+[MyColorScheme.fromParts].
+
+Owned public members:
+- `Map<String, Color> toColorMap ()`
+- `Map<String, String> toJson ()`
+- `MyColorScheme copyWith ({Brightness? brightness, Color? background, Color? foreground, Color? card, Color? cardForeground, Color? popover, Color? popoverForeground, Color? primary, Color? primaryForeground, Color? secondary, Color? secondaryForeground, Color? muted, Color? mutedForeground, Color? accent, Color? accentForeground, Color? destructive, Color? destructiveForeground, Color? warning, Color? warningForeground, Color? success, Color? successForeground, Color? border, Color? input, Color? ring, Color? selection, Color? chart1, Color? chart2, Color? chart3, Color? chart4, Color? chart5})`
+- `MyColorScheme.fromColors ({required Map<String, Color> colors, required Brightness brightness})`
+- `MyColorScheme.fromJson (Map<String, dynamic> json)`
+- `String toString ()`
+- `bool operator == (Object other)`
+- `const MyColorScheme ({required this.brightness, required this.background, required this.foreground, required this.card, required this.cardForeground, required this.popover, required this.popoverForeground, required this.primary, required this.primaryForeground, required this.secondary, required this.secondaryForeground, required this.muted, required this.mutedForeground, required this.accent, required this.accentForeground, required this.destructive, required this.destructiveForeground, required this.warning, required this.warningForeground, required this.success, required this.successForeground, required this.border, required this.input, required this.ring, required this.selection, required this.chart1, required this.chart2, required this.chart3, required this.chart4, required this.chart5})`
+- `factory MyColorScheme.fromName (String name, {Brightness brightness = Brightness.light})`
+- `factory MyColorScheme.fromParts ({required MyBaseColor base, MyAccentColor? accent, Brightness brightness = Brightness.light})`
+- `final Brightness brightness;`
+- `final Color accent;`
+- `final Color accentForeground;`
+- `final Color background;`
+- `final Color border;`
+- `final Color card;`
+- `final Color cardForeground;`
+- `final Color chart1;`
+- `final Color chart2;`
+- `final Color chart3;`
+- `final Color chart4;`
+- `final Color chart5;`
+- `final Color destructive;`
+- `final Color destructiveForeground;`
+- `final Color foreground;`
+- `final Color input;`
+- `final Color muted;`
+- `final Color mutedForeground;`
+- `final Color popover;`
+- `final Color popoverForeground;`
+- `final Color primary;`
+- `final Color primaryForeground;`
+- `final Color ring;`
+- `final Color secondary;`
+- `final Color secondaryForeground;`
+- `final Color selection;`
+- `final Color success;`
+- `final Color successForeground;`
+- `final Color warning;`
+- `final Color warningForeground;`
+- `int get hashCode`
+- `static MyColorScheme lerp (MyColorScheme a, MyColorScheme b, double t)`
+- `static const List<MyAccentColor> accentColors;`
+- `static const List<MyBaseColor> baseColors;`
+- `static const List<String> schemes;`
 
 ## Color Schemes
 
@@ -494,248 +645,7 @@ Owned public members:
 - `const MyZincColorScheme.dark ({super.brightness = Brightness.dark, super.background = const Color(0xff09090b), super.foreground = const Color(0xfffafafa), super.card = const Color(0xff18181b), super.cardForeground = const Color(0xfffafafa), super.popover = const Color(0xff18181b), super.popoverForeground = const Color(0xfffafafa), super.primary = const Color(0xffe4e4e7), super.primaryForeground = const Color(0xff18181b), super.secondary = const Color(0xff27272a), super.secondaryForeground = const Color(0xfffafafa), super.muted = const Color(0xff27272a), super.mutedForeground = const Color(0xff9f9fa9), super.accent = const Color(0xff27272a), super.accentForeground = const Color(0xfffafafa), super.destructive = const Color(0xffff6467), super.destructiveForeground = const Color(0xff000000), super.warning = MyStatusColorDefaults.warningDark, super.warningForeground = MyStatusColorDefaults.warningForegroundDark, super.success = MyStatusColorDefaults.successDark, super.successForeground =...`
 - `const MyZincColorScheme.light ({super.brightness = Brightness.light, super.background = const Color(0xffffffff), super.foreground = const Color(0xff09090b), super.card = const Color(0xffffffff), super.cardForeground = const Color(0xff09090b), super.popover = const Color(0xffffffff), super.popoverForeground = const Color(0xff09090b), super.primary = const Color(0xff18181b), super.primaryForeground = const Color(0xfffafafa), super.secondary = const Color(0xfff4f4f5), super.secondaryForeground = const Color(0xff18181b), super.muted = const Color(0xfff4f4f5), super.mutedForeground = const Color(0xff71717b), super.accent = const Color(0xfff4f4f5), super.accentForeground = const Color(0xff18181b), super.destructive = const Color(0xffe7000b), super.destructiveForeground = const Color(0xffffffff), super.warning = MyStatusColorDefaults.warningLight, super.warningForeground = MyStatusColorDefaults.warningForegroundLight, super.success = MyStatusColorDefaults.successLight, super.successForegro...`
 
-## My Color Scheme
-
-### Purpose
-
-The accent palettes that can be combined with a [MyBaseColor], see [MyColorScheme.fromParts].
-
-### Setup and platform
-
-No conditional platform restriction is declared for this family under `packages/*/lib/`.
-
-### Minimal supported import
-
-Preferred imports:
-- `package:nexa_theme/nexa_theme.dart`
-
-```dart
-import 'package:nexa_theme/nexa_theme.dart';
-```
-
-### State, callbacks, and async
-
-- No public controller type is declared in this family.
-- No callback-bearing public type was detected.
-- No public `Future` or `Stream` signature was detected.
-
-### Common mistakes
-
-- Do not import the defining `lib/src/` file.
-- Do not infer parameters or defaults beyond the signatures below.
-
-### Related public symbols
-
-`MyAccentColor`, `MyBaseColor`, `MyColorScheme`
-
-### `MyAccentColor`
-
-- Kind: enum
-- Import: `package:nexa_theme/nexa_theme.dart`
-- Source: `packages/nexa_theme/lib/src/themes/my_color_scheme.dart`
-- Signature: `enum MyAccentColor`
-
-The accent palettes that can be combined with a [MyBaseColor], see
-[MyColorScheme.fromParts].
-
-Owned public members:
-- `amber`
-- `blue`
-- `brown`
-- `cyan`
-- `emerald`
-- `fuchsia`
-- `gold`
-- `green`
-- `indigo`
-- `lime`
-- `mauve`
-- `mist`
-- `neutral`
-- `olive`
-- `orange`
-- `pink`
-- `purple`
-- `red`
-- `rose`
-- `sky`
-- `stone`
-- `taupe`
-- `teal`
-- `violet`
-- `yellow`
-- `zinc`
-
-### `MyBaseColor`
-
-- Kind: enum
-- Import: `package:nexa_theme/nexa_theme.dart`
-- Source: `packages/nexa_theme/lib/src/themes/my_color_scheme.dart`
-- Signature: `enum MyBaseColor`
-
-The neutral palettes that can be used as the base of a [MyColorScheme], see
-[MyColorScheme.fromParts].
-
-Owned public members:
-- `mauve`
-- `mist`
-- `neutral`
-- `olive`
-- `stone`
-- `taupe`
-- `zinc`
-
-### `MyColorScheme`
-
-- Kind: class
-- Import: `package:nexa_theme/nexa_theme.dart`
-- Source: `packages/nexa_theme/lib/src/themes/my_color_scheme.dart`
-- Signature: `class MyColorScheme`
-
-A set of color tokens that defines the look of a design system theme.
-
-The tokens follow the shadcn/ui naming: surfaces come with a matching
-`*Foreground` color used for content drawn on top of them. Built-in schemes
-are available through [MyColorScheme.fromName] and
-[MyColorScheme.fromParts].
-
-Owned public members:
-- `Map<String, Color> toColorMap ()`
-- `Map<String, String> toJson ()`
-- `MyColorScheme copyWith ({Brightness? brightness, Color? background, Color? foreground, Color? card, Color? cardForeground, Color? popover, Color? popoverForeground, Color? primary, Color? primaryForeground, Color? secondary, Color? secondaryForeground, Color? muted, Color? mutedForeground, Color? accent, Color? accentForeground, Color? destructive, Color? destructiveForeground, Color? warning, Color? warningForeground, Color? success, Color? successForeground, Color? border, Color? input, Color? ring, Color? selection, Color? chart1, Color? chart2, Color? chart3, Color? chart4, Color? chart5})`
-- `MyColorScheme.fromColors ({required Map<String, Color> colors, required Brightness brightness})`
-- `MyColorScheme.fromJson (Map<String, dynamic> json)`
-- `String toString ()`
-- `bool operator == (Object other)`
-- `const MyColorScheme ({required this.brightness, required this.background, required this.foreground, required this.card, required this.cardForeground, required this.popover, required this.popoverForeground, required this.primary, required this.primaryForeground, required this.secondary, required this.secondaryForeground, required this.muted, required this.mutedForeground, required this.accent, required this.accentForeground, required this.destructive, required this.destructiveForeground, required this.warning, required this.warningForeground, required this.success, required this.successForeground, required this.border, required this.input, required this.ring, required this.selection, required this.chart1, required this.chart2, required this.chart3, required this.chart4, required this.chart5})`
-- `factory MyColorScheme.fromName (String name, {Brightness brightness = Brightness.light})`
-- `factory MyColorScheme.fromParts ({required MyBaseColor base, MyAccentColor? accent, Brightness brightness = Brightness.light})`
-- `final Brightness brightness;`
-- `final Color accent;`
-- `final Color accentForeground;`
-- `final Color background;`
-- `final Color border;`
-- `final Color card;`
-- `final Color cardForeground;`
-- `final Color chart1;`
-- `final Color chart2;`
-- `final Color chart3;`
-- `final Color chart4;`
-- `final Color chart5;`
-- `final Color destructive;`
-- `final Color destructiveForeground;`
-- `final Color foreground;`
-- `final Color input;`
-- `final Color muted;`
-- `final Color mutedForeground;`
-- `final Color popover;`
-- `final Color popoverForeground;`
-- `final Color primary;`
-- `final Color primaryForeground;`
-- `final Color ring;`
-- `final Color secondary;`
-- `final Color secondaryForeground;`
-- `final Color selection;`
-- `final Color success;`
-- `final Color successForeground;`
-- `final Color warning;`
-- `final Color warningForeground;`
-- `int get hashCode`
-- `static MyColorScheme lerp (MyColorScheme a, MyColorScheme b, double t)`
-- `static const List<MyAccentColor> accentColors;`
-- `static const List<MyBaseColor> baseColors;`
-- `static const List<String> schemes;`
-
-## My Colors
-
-### Purpose
-
-Static color constants and color palettes (swatches) of the design system, with helpers to look them up.
-
-### Setup and platform
-
-No conditional platform restriction is declared for this family under `packages/*/lib/`.
-
-### Minimal supported import
-
-Preferred imports:
-- `package:nexa_theme/nexa_theme.dart`
-
-```dart
-import 'package:nexa_theme/nexa_theme.dart';
-```
-
-### State, callbacks, and async
-
-- No public controller type is declared in this family.
-- No callback-bearing public type was detected.
-- No public `Future` or `Stream` signature was detected.
-
-### Common mistakes
-
-- Do not import the defining `lib/src/` file.
-- Do not infer parameters or defaults beyond the signatures below.
-
-### Related public symbols
-
-`MyColors`
-
-### `MyColors`
-
-- Kind: class
-- Import: `package:nexa_theme/nexa_theme.dart`
-- Source: `packages/nexa_theme/lib/src/themes/my_colors.dart`
-- Signature: `class MyColors`
-
-Static color constants and color palettes (swatches) of the design system,
-with helpers to look them up.
-
-Owned public members:
-- `Map<String, MaterialColor> names;`
-- `static MaterialColor fromColor (Color color)`
-- `static MaterialColor fromHex (String hex)`
-- `static MaterialColor get (int index)`
-- `static MaterialColor pick (int selected)`
-- `static MaterialColor random ([math.Random? random, int? seed])`
-- `static MaterialColor? getOrNull (int index)`
-- `static MaterialColor? pickOrNull (int selected)`
-- `static const List<MaterialColor> values;`
-- `static const amber;`
-- `static const black;`
-- `static const blue;`
-- `static const cyan;`
-- `static const darkScrim;`
-- `static const emerald;`
-- `static const error;`
-- `static const fuchsia;`
-- `static const gray;`
-- `static const green;`
-- `static const indigo;`
-- `static const lightScrim;`
-- `static const lime;`
-- `static const mauve;`
-- `static const mist;`
-- `static const neutral;`
-- `static const olive;`
-- `static const orange;`
-- `static const pink;`
-- `static const purple;`
-- `static const red;`
-- `static const rose;`
-- `static const sky;`
-- `static const slate;`
-- `static const stone;`
-- `static const success;`
-- `static const taupe;`
-- `static const teal;`
-- `static const transparent;`
-- `static const violet;`
-- `static const warning;`
-- `static const white;`
-- `static const yellow;`
-- `static const zinc;`
-
-## My Material Theme
+## Material Theme
 
 ### Purpose
 
@@ -773,7 +683,7 @@ import 'package:nexa_theme/nexa_theme.dart';
 
 - Kind: extension
 - Import: `package:nexa_theme/nexa_theme.dart`
-- Source: `packages/nexa_theme/lib/src/themes/my_material_theme.dart`
+- Source: `packages/nexa_theme/lib/src/themes/material_theme.dart`
 - Signature: `extension MyColorSchemeMaterialExtension on MyColorScheme`
 
 Converts a [MyColorScheme] to Material types.
@@ -786,244 +696,13 @@ Owned public members:
 
 - Kind: extension
 - Import: `package:nexa_theme/nexa_theme.dart`
-- Source: `packages/nexa_theme/lib/src/themes/my_material_theme.dart`
+- Source: `packages/nexa_theme/lib/src/themes/material_theme.dart`
 - Signature: `extension MyTypographyMaterialExtension on MyTypography`
 
 Converts a [MyTypography] to Material types.
 
 Owned public members:
 - `TextTheme toMaterialTextTheme ({Color? color})`
-
-## My Scroll Wrapper
-
-### Purpose
-
-Hides scrollbars and allows dragging with every pointer device for the scrollables below it.
-
-### Setup and platform
-
-No conditional platform restriction is declared for this family under `packages/*/lib/`.
-
-### Minimal supported import
-
-Preferred imports:
-- `package:nexa_theme/nexa_theme.dart`
-
-```dart
-import 'package:nexa_theme/nexa_theme.dart';
-```
-
-### State, callbacks, and async
-
-- No public controller type is declared in this family.
-- No callback-bearing public type was detected.
-- No public `Future` or `Stream` signature was detected.
-
-### Common mistakes
-
-- Do not import the defining `lib/src/` file.
-- Do not infer parameters or defaults beyond the signatures below.
-
-### Related public symbols
-
-`DisableScrollbar`, `MyScrollBehavior`, `MyScrollWrapper`, `MyScrollbar`, `NoThumbScrollBehavior`
-
-### `DisableScrollbar`
-
-- Kind: class
-- Import: `package:nexa_theme/nexa_theme.dart`
-- Source: `packages/nexa_theme/lib/src/themes/my_scroll_wrapper.dart`
-- Signature: `class DisableScrollbar extends StatelessWidget`
-
-Hides scrollbars and allows dragging with every pointer device for the
-scrollables below it.
-
-Owned public members:
-- `Widget build (BuildContext context)`
-- `const DisableScrollbar ({required this.child, super.key})`
-- `final Widget child;`
-
-### `MyScrollBehavior`
-
-- Kind: class
-- Import: `package:nexa_theme/nexa_theme.dart`
-- Source: `packages/nexa_theme/lib/src/themes/my_scroll_wrapper.dart`
-- Signature: `class MyScrollBehavior extends ScrollBehavior`
-
-Scroll behavior with bouncing physics everywhere.
-
-A [MyScrollbar] is shown for vertical scrolling on desktop platforms, and
-Android uses a stretching overscroll indicator.
-
-Owned public members:
-- `ScrollPhysics getScrollPhysics (BuildContext context)`
-- `Widget buildOverscrollIndicator (BuildContext context, Widget child, ScrollableDetails details)`
-- `Widget buildScrollbar (BuildContext context, Widget child, ScrollableDetails details)`
-- `const MyScrollBehavior ()`
-
-### `MyScrollWrapper`
-
-- Kind: class
-- Import: `package:nexa_theme/nexa_theme.dart`
-- Source: `packages/nexa_theme/lib/src/themes/my_scroll_wrapper.dart`
-- Signature: `class MyScrollWrapper extends StatelessWidget`
-
-Applies [MyScrollBehavior] to the scrollables below it.
-
-Owned public members:
-- `Widget build (BuildContext context)`
-- `const MyScrollWrapper ({required this.child, super.key, this.dragWithMouse = true, this.overscroll = true, this.scrollbars = true})`
-- `final Widget child;`
-- `final bool dragWithMouse, overscroll, scrollbars;`
-
-### `MyScrollbar`
-
-- Kind: class
-- Import: `package:nexa_theme/nexa_theme.dart`
-- Source: `packages/nexa_theme/lib/src/themes/my_scroll_wrapper.dart`
-- Signature: `class MyScrollbar extends StatelessWidget`
-
-A themed [Scrollbar] with a thin, rounded thumb in the border color.
-
-Owned public members:
-- `Widget build (BuildContext context)`
-- `const MyScrollbar ({required this.child, this.controller, super.key, this.theme})`
-- `final ScrollController? controller;`
-- `final ScrollbarThemeData? theme;`
-- `final Widget child;`
-
-### `NoThumbScrollBehavior`
-
-- Kind: class
-- Import: `package:nexa_theme/nexa_theme.dart`
-- Source: `packages/nexa_theme/lib/src/themes/my_scroll_wrapper.dart`
-- Signature: `class NoThumbScrollBehavior extends ScrollBehavior`
-
-Scroll behavior without scrollbars that can be dragged with touch, mouse,
-stylus and trackpad.
-
-Owned public members:
-- `Set<PointerDeviceKind> get dragDevices`
-- `Widget buildScrollbar (BuildContext context, Widget child, ScrollableDetails details)`
-
-## My Theme
-
-### Purpose
-
-Provides a [MyThemeData] to its descendants.
-
-### Setup and platform
-
-No conditional platform restriction is declared for this family under `packages/*/lib/`.
-
-### Minimal supported import
-
-Preferred imports:
-- `package:nexa_theme/nexa_theme.dart`
-
-```dart
-import 'package:nexa_theme/nexa_theme.dart';
-```
-
-### State, callbacks, and async
-
-- No public controller type is declared in this family.
-- No callback-bearing public type was detected.
-- No public `Future` or `Stream` signature was detected.
-
-### Common mistakes
-
-- Do not import the defining `lib/src/` file.
-- Do not infer parameters or defaults beyond the signatures below.
-
-### Related public symbols
-
-`MyTheme`, `MyThemeAnimation`, `MyThemeAnimationState`, `MyThemeData`, `MyThemeDataTween`
-
-### `MyTheme`
-
-- Kind: class
-- Import: `package:nexa_theme/nexa_theme.dart`
-- Source: `packages/nexa_theme/lib/src/themes/my_theme.dart`
-- Signature: `class MyTheme extends InheritedTheme`
-
-Provides a [MyThemeData] to its descendants.
-
-Use [MyTheme.of] to read it.
-
-Owned public members:
-- `Widget wrap (BuildContext context, Widget child)`
-- `bool updateShouldNotify (covariant MyTheme oldWidget)`
-- `const MyTheme ({required this.data, required super.child, super.key})`
-- `final MyThemeData data;`
-- `static MyThemeData of (BuildContext context)`
-- `void debugFillProperties (DiagnosticPropertiesBuilder properties)`
-
-### `MyThemeAnimation`
-
-- Kind: class
-- Import: `package:nexa_theme/nexa_theme.dart`
-- Source: `packages/nexa_theme/lib/src/themes/my_theme.dart`
-- Signature: `class MyThemeAnimation extends ImplicitlyAnimatedWidget`
-
-Animates changes of [data] by implicitly interpolating the [MyTheme] it
-provides.
-
-Owned public members:
-- `MyThemeAnimationState createState ()`
-- `const MyThemeAnimation ({required this.data, required super.duration, required this.child, super.key, super.curve})`
-- `final MyThemeData data;`
-- `final Widget child;`
-
-### `MyThemeAnimationState`
-
-- Kind: class
-- Import: `package:nexa_theme/nexa_theme.dart`
-- Source: `packages/nexa_theme/lib/src/themes/my_theme.dart`
-- Signature: `class MyThemeAnimationState extends AnimatedWidgetBaseState<MyThemeAnimation>`
-
-State of [MyThemeAnimation] that holds the theme tween.
-
-Owned public members:
-- `Widget build (BuildContext context)`
-- `void forEachTween (TweenVisitor<dynamic> visitor)`
-
-### `MyThemeData`
-
-- Kind: class
-- Import: `package:nexa_theme/nexa_theme.dart`
-- Source: `packages/nexa_theme/lib/src/themes/my_theme.dart`
-- Signature: `class MyThemeData`
-
-The colors, typography and focus behavior of a design system theme.
-
-Provide it to the widget tree with [MyTheme].
-
-Owned public members:
-- `Brightness get brightness`
-- `MyThemeData ({required this.colorScheme, this.typography = const MyTypography.geist(), this.enableFocusOutline = true})`
-- `MyThemeData copyWith ({MyColorScheme? colorScheme, MyTypography? typography, bool? enableFocusOutline})`
-- `MyThemeData.defaults ()`
-- `String toString ()`
-- `bool operator == (Object other)`
-- `final MyColorScheme colorScheme;`
-- `final MyTypography typography;`
-- `final bool enableFocusOutline;`
-- `int get hashCode`
-- `static MyThemeData lerp (MyThemeData a, MyThemeData b, double t)`
-
-### `MyThemeDataTween`
-
-- Kind: class
-- Import: `package:nexa_theme/nexa_theme.dart`
-- Source: `packages/nexa_theme/lib/src/themes/my_theme.dart`
-- Signature: `class MyThemeDataTween extends Tween<MyThemeData>`
-
-A [Tween] that interpolates between two [MyThemeData]s.
-
-Owned public members:
-- `MyThemeData lerp (double t)`
-- `MyThemeDataTween ({required MyThemeData super.begin, required super.end})`
 
 ## My Theme Picker
 
@@ -1122,79 +801,6 @@ Owned public members:
 - `final ThemeMode mode;`
 - `int get hashCode`
 
-## My Typography
-
-### Purpose
-
-A set of text styles that matches the Material text theme slots.
-
-### Setup and platform
-
-No conditional platform restriction is declared for this family under `packages/*/lib/`.
-
-### Minimal supported import
-
-Preferred imports:
-- `package:nexa_theme/nexa_theme.dart`
-
-```dart
-import 'package:nexa_theme/nexa_theme.dart';
-```
-
-### State, callbacks, and async
-
-- No public controller type is declared in this family.
-- No callback-bearing public type was detected.
-- No public `Future` or `Stream` signature was detected.
-
-### Common mistakes
-
-- Do not import the defining `lib/src/` file.
-- Do not infer parameters or defaults beyond the signatures below.
-
-### Related public symbols
-
-`MyTypography`
-
-### `MyTypography`
-
-- Kind: class
-- Import: `package:nexa_theme/nexa_theme.dart`
-- Source: `packages/nexa_theme/lib/src/themes/my_typography.dart`
-- Signature: `class MyTypography`
-
-A set of text styles that matches the Material text theme slots.
-
-Use [MyTypography.geist] for the default Geist styles.
-
-Owned public members:
-- `MyTypography copyWith ({TextStyle? displayLarge, TextStyle? displayMedium, TextStyle? displaySmall, TextStyle? headlineLarge, TextStyle? headlineMedium, TextStyle? headlineSmall, TextStyle? titleLarge, TextStyle? titleMedium, TextStyle? titleSmall, TextStyle? bodyLarge, TextStyle? bodyMedium, TextStyle? bodySmall, TextStyle? labelLarge, TextStyle? labelMedium, TextStyle? labelSmall})`
-- `MyTypography scale (double factor)`
-- `const MyTypography ({required this.displayLarge, required this.displayMedium, required this.displaySmall, required this.headlineLarge, required this.headlineMedium, required this.headlineSmall, required this.titleLarge, required this.titleMedium, required this.titleSmall, required this.bodyLarge, required this.bodyMedium, required this.bodySmall, required this.labelLarge, required this.labelMedium, required this.labelSmall})`
-- `const MyTypography.geist ({this.displayLarge = const TextStyle(fontSize: 57, height: 64 / 57, fontWeight: FontWeight.w400, fontFamily: _sans, package: fontPackage), this.displayMedium = const TextStyle(fontSize: 45, height: 52 / 45, fontWeight: FontWeight.w400, fontFamily: _sans, package: fontPackage), this.displaySmall = const TextStyle(fontSize: 36, height: 44 / 36, fontWeight: FontWeight.w400, fontFamily: _sans, package: fontPackage), this.headlineLarge = const TextStyle(fontSize: 32, height: 40 / 32, fontWeight: FontWeight.w400, fontFamily: _sans, package: fontPackage), this.headlineMedium = const TextStyle(fontSize: 28, height: 36 / 28, fontWeight: FontWeight.w400, fontFamily: _sans, package: fontPackage), this.headlineSmall = const TextStyle(fontSize: 24, height: 32 / 24, fontWeight: FontWeight.w400, fontFamily: _sans, package: fontPackage), this.titleLarge = const TextStyle(fontSize: 22, height: 28 / 22, fontWeight: FontWeight.w500, fontFamily: _sans, package: fontPackage), t...`
-- `factory MyTypography.custom (String fontFamily, {String? package})`
-- `final TextStyle bodyLarge;`
-- `final TextStyle bodyMedium;`
-- `final TextStyle bodySmall;`
-- `final TextStyle displayLarge;`
-- `final TextStyle displayMedium;`
-- `final TextStyle displaySmall;`
-- `final TextStyle headlineLarge;`
-- `final TextStyle headlineMedium;`
-- `final TextStyle headlineSmall;`
-- `final TextStyle labelLarge;`
-- `final TextStyle labelMedium;`
-- `final TextStyle labelSmall;`
-- `final TextStyle titleLarge;`
-- `final TextStyle titleMedium;`
-- `final TextStyle titleSmall;`
-- `static MyTypography lerp (MyTypography a, MyTypography b, double t)`
-- `static const String fontPackage;`
-- `static const String kDefaultFontFamily;`
-- `static const String kDefaultFontFamilyMono;`
-- `static const TextStyle geistMonoStyle;`
-- `static const TextStyle geistSansStyle;`
-
 ## My Ui Layer
 
 ### Purpose
@@ -1285,6 +891,310 @@ Owned public members:
 - Signature: `const kDefaultDuration;`
 
 The default duration of theme change animations.
+
+## Scroll Wrapper
+
+### Purpose
+
+Hides scrollbars and allows dragging with every pointer device for the scrollables below it.
+
+### Setup and platform
+
+No conditional platform restriction is declared for this family under `packages/*/lib/`.
+
+### Minimal supported import
+
+Preferred imports:
+- `package:nexa_theme/nexa_theme.dart`
+
+```dart
+import 'package:nexa_theme/nexa_theme.dart';
+```
+
+### State, callbacks, and async
+
+- No public controller type is declared in this family.
+- No callback-bearing public type was detected.
+- No public `Future` or `Stream` signature was detected.
+
+### Common mistakes
+
+- Do not import the defining `lib/src/` file.
+- Do not infer parameters or defaults beyond the signatures below.
+
+### Related public symbols
+
+`DisableScrollbar`, `MyScrollBehavior`, `MyScrollWrapper`, `MyScrollbar`, `NoThumbScrollBehavior`
+
+### `DisableScrollbar`
+
+- Kind: class
+- Import: `package:nexa_theme/nexa_theme.dart`
+- Source: `packages/nexa_theme/lib/src/themes/scroll_wrapper.dart`
+- Signature: `class DisableScrollbar extends StatelessWidget`
+
+Hides scrollbars and allows dragging with every pointer device for the
+scrollables below it.
+
+Owned public members:
+- `Widget build (BuildContext context)`
+- `const DisableScrollbar ({required this.child, super.key})`
+- `final Widget child;`
+
+### `MyScrollBehavior`
+
+- Kind: class
+- Import: `package:nexa_theme/nexa_theme.dart`
+- Source: `packages/nexa_theme/lib/src/themes/scroll_wrapper.dart`
+- Signature: `class MyScrollBehavior extends ScrollBehavior`
+
+Scroll behavior with bouncing physics everywhere.
+
+A [MyScrollbar] is shown for vertical scrolling on desktop platforms, and
+Android uses a stretching overscroll indicator.
+
+Owned public members:
+- `ScrollPhysics getScrollPhysics (BuildContext context)`
+- `Widget buildOverscrollIndicator (BuildContext context, Widget child, ScrollableDetails details)`
+- `Widget buildScrollbar (BuildContext context, Widget child, ScrollableDetails details)`
+- `const MyScrollBehavior ()`
+
+### `MyScrollWrapper`
+
+- Kind: class
+- Import: `package:nexa_theme/nexa_theme.dart`
+- Source: `packages/nexa_theme/lib/src/themes/scroll_wrapper.dart`
+- Signature: `class MyScrollWrapper extends StatelessWidget`
+
+Applies [MyScrollBehavior] to the scrollables below it.
+
+Owned public members:
+- `Widget build (BuildContext context)`
+- `const MyScrollWrapper ({required this.child, super.key, this.dragWithMouse = true, this.overscroll = true, this.scrollbars = true})`
+- `final Widget child;`
+- `final bool dragWithMouse, overscroll, scrollbars;`
+
+### `MyScrollbar`
+
+- Kind: class
+- Import: `package:nexa_theme/nexa_theme.dart`
+- Source: `packages/nexa_theme/lib/src/themes/scroll_wrapper.dart`
+- Signature: `class MyScrollbar extends StatelessWidget`
+
+A themed [Scrollbar] with a thin, rounded thumb in the border color.
+
+Owned public members:
+- `Widget build (BuildContext context)`
+- `const MyScrollbar ({required this.child, this.controller, super.key, this.theme})`
+- `final ScrollController? controller;`
+- `final ScrollbarThemeData? theme;`
+- `final Widget child;`
+
+### `NoThumbScrollBehavior`
+
+- Kind: class
+- Import: `package:nexa_theme/nexa_theme.dart`
+- Source: `packages/nexa_theme/lib/src/themes/scroll_wrapper.dart`
+- Signature: `class NoThumbScrollBehavior extends ScrollBehavior`
+
+Scroll behavior without scrollbars that can be dragged with touch, mouse,
+stylus and trackpad.
+
+Owned public members:
+- `Set<PointerDeviceKind> get dragDevices`
+- `Widget buildScrollbar (BuildContext context, Widget child, ScrollableDetails details)`
+
+## Theme
+
+### Purpose
+
+Provides a [MyThemeData] to its descendants.
+
+### Setup and platform
+
+No conditional platform restriction is declared for this family under `packages/*/lib/`.
+
+### Minimal supported import
+
+Preferred imports:
+- `package:nexa_theme/nexa_theme.dart`
+
+```dart
+import 'package:nexa_theme/nexa_theme.dart';
+```
+
+### State, callbacks, and async
+
+- No public controller type is declared in this family.
+- No callback-bearing public type was detected.
+- No public `Future` or `Stream` signature was detected.
+
+### Common mistakes
+
+- Do not import the defining `lib/src/` file.
+- Do not infer parameters or defaults beyond the signatures below.
+
+### Related public symbols
+
+`MyTheme`, `MyThemeAnimation`, `MyThemeAnimationState`, `MyThemeData`, `MyThemeDataTween`
+
+### `MyTheme`
+
+- Kind: class
+- Import: `package:nexa_theme/nexa_theme.dart`
+- Source: `packages/nexa_theme/lib/src/themes/theme.dart`
+- Signature: `class MyTheme extends InheritedTheme`
+
+Provides a [MyThemeData] to its descendants.
+
+Use [MyTheme.of] to read it.
+
+Owned public members:
+- `Widget wrap (BuildContext context, Widget child)`
+- `bool updateShouldNotify (covariant MyTheme oldWidget)`
+- `const MyTheme ({required this.data, required super.child, super.key})`
+- `final MyThemeData data;`
+- `static MyThemeData of (BuildContext context)`
+- `void debugFillProperties (DiagnosticPropertiesBuilder properties)`
+
+### `MyThemeAnimation`
+
+- Kind: class
+- Import: `package:nexa_theme/nexa_theme.dart`
+- Source: `packages/nexa_theme/lib/src/themes/theme.dart`
+- Signature: `class MyThemeAnimation extends ImplicitlyAnimatedWidget`
+
+Animates changes of [data] by implicitly interpolating the [MyTheme] it
+provides.
+
+Owned public members:
+- `MyThemeAnimationState createState ()`
+- `const MyThemeAnimation ({required this.data, required super.duration, required this.child, super.key, super.curve})`
+- `final MyThemeData data;`
+- `final Widget child;`
+
+### `MyThemeAnimationState`
+
+- Kind: class
+- Import: `package:nexa_theme/nexa_theme.dart`
+- Source: `packages/nexa_theme/lib/src/themes/theme.dart`
+- Signature: `class MyThemeAnimationState extends AnimatedWidgetBaseState<MyThemeAnimation>`
+
+State of [MyThemeAnimation] that holds the theme tween.
+
+Owned public members:
+- `Widget build (BuildContext context)`
+- `void forEachTween (TweenVisitor<dynamic> visitor)`
+
+### `MyThemeData`
+
+- Kind: class
+- Import: `package:nexa_theme/nexa_theme.dart`
+- Source: `packages/nexa_theme/lib/src/themes/theme.dart`
+- Signature: `class MyThemeData`
+
+The colors, typography and focus behavior of a design system theme.
+
+Provide it to the widget tree with [MyTheme].
+
+Owned public members:
+- `Brightness get brightness`
+- `MyThemeData ({required this.colorScheme, this.typography = const MyTypography.geist(), this.enableFocusOutline = true})`
+- `MyThemeData copyWith ({MyColorScheme? colorScheme, MyTypography? typography, bool? enableFocusOutline})`
+- `MyThemeData.defaults ()`
+- `String toString ()`
+- `bool operator == (Object other)`
+- `final MyColorScheme colorScheme;`
+- `final MyTypography typography;`
+- `final bool enableFocusOutline;`
+- `int get hashCode`
+- `static MyThemeData lerp (MyThemeData a, MyThemeData b, double t)`
+
+### `MyThemeDataTween`
+
+- Kind: class
+- Import: `package:nexa_theme/nexa_theme.dart`
+- Source: `packages/nexa_theme/lib/src/themes/theme.dart`
+- Signature: `class MyThemeDataTween extends Tween<MyThemeData>`
+
+A [Tween] that interpolates between two [MyThemeData]s.
+
+Owned public members:
+- `MyThemeData lerp (double t)`
+- `MyThemeDataTween ({required MyThemeData super.begin, required super.end})`
+
+## Typography
+
+### Purpose
+
+A set of text styles that matches the Material text theme slots.
+
+### Setup and platform
+
+No conditional platform restriction is declared for this family under `packages/*/lib/`.
+
+### Minimal supported import
+
+Preferred imports:
+- `package:nexa_theme/nexa_theme.dart`
+
+```dart
+import 'package:nexa_theme/nexa_theme.dart';
+```
+
+### State, callbacks, and async
+
+- No public controller type is declared in this family.
+- No callback-bearing public type was detected.
+- No public `Future` or `Stream` signature was detected.
+
+### Common mistakes
+
+- Do not import the defining `lib/src/` file.
+- Do not infer parameters or defaults beyond the signatures below.
+
+### Related public symbols
+
+`MyTypography`
+
+### `MyTypography`
+
+- Kind: class
+- Import: `package:nexa_theme/nexa_theme.dart`
+- Source: `packages/nexa_theme/lib/src/themes/typography.dart`
+- Signature: `class MyTypography`
+
+A set of text styles that matches the Material text theme slots.
+
+Use [MyTypography.geist] for the default Geist styles.
+
+Owned public members:
+- `MyTypography copyWith ({TextStyle? displayLarge, TextStyle? displayMedium, TextStyle? displaySmall, TextStyle? headlineLarge, TextStyle? headlineMedium, TextStyle? headlineSmall, TextStyle? titleLarge, TextStyle? titleMedium, TextStyle? titleSmall, TextStyle? bodyLarge, TextStyle? bodyMedium, TextStyle? bodySmall, TextStyle? labelLarge, TextStyle? labelMedium, TextStyle? labelSmall})`
+- `MyTypography scale (double factor)`
+- `const MyTypography ({required this.displayLarge, required this.displayMedium, required this.displaySmall, required this.headlineLarge, required this.headlineMedium, required this.headlineSmall, required this.titleLarge, required this.titleMedium, required this.titleSmall, required this.bodyLarge, required this.bodyMedium, required this.bodySmall, required this.labelLarge, required this.labelMedium, required this.labelSmall})`
+- `const MyTypography.geist ({this.displayLarge = const TextStyle(fontSize: 57, height: 64 / 57, fontWeight: FontWeight.w400, fontFamily: _sans, package: fontPackage), this.displayMedium = const TextStyle(fontSize: 45, height: 52 / 45, fontWeight: FontWeight.w400, fontFamily: _sans, package: fontPackage), this.displaySmall = const TextStyle(fontSize: 36, height: 44 / 36, fontWeight: FontWeight.w400, fontFamily: _sans, package: fontPackage), this.headlineLarge = const TextStyle(fontSize: 32, height: 40 / 32, fontWeight: FontWeight.w400, fontFamily: _sans, package: fontPackage), this.headlineMedium = const TextStyle(fontSize: 28, height: 36 / 28, fontWeight: FontWeight.w400, fontFamily: _sans, package: fontPackage), this.headlineSmall = const TextStyle(fontSize: 24, height: 32 / 24, fontWeight: FontWeight.w400, fontFamily: _sans, package: fontPackage), this.titleLarge = const TextStyle(fontSize: 22, height: 28 / 22, fontWeight: FontWeight.w500, fontFamily: _sans, package: fontPackage), t...`
+- `factory MyTypography.custom (String fontFamily, {String? package})`
+- `final TextStyle bodyLarge;`
+- `final TextStyle bodyMedium;`
+- `final TextStyle bodySmall;`
+- `final TextStyle displayLarge;`
+- `final TextStyle displayMedium;`
+- `final TextStyle displaySmall;`
+- `final TextStyle headlineLarge;`
+- `final TextStyle headlineMedium;`
+- `final TextStyle headlineSmall;`
+- `final TextStyle labelLarge;`
+- `final TextStyle labelMedium;`
+- `final TextStyle labelSmall;`
+- `final TextStyle titleLarge;`
+- `final TextStyle titleMedium;`
+- `final TextStyle titleSmall;`
+- `static MyTypography lerp (MyTypography a, MyTypography b, double t)`
+- `static const String fontPackage;`
+- `static const String kDefaultFontFamily;`
+- `static const String kDefaultFontFamilyMono;`
+- `static const TextStyle geistMonoStyle;`
+- `static const TextStyle geistSansStyle;`
 
 
 ---
@@ -18371,21 +18281,6 @@ Text(
 Owned public members:
 - `DefaultTextStyle get defaultTextStyle`
 - `MyTypography get textTheme`
-- `TextStyle get bodyLarge`
-- `TextStyle get bodyMedium`
-- `TextStyle get bodySmall`
-- `TextStyle get displayLarge`
-- `TextStyle get displayMedium`
-- `TextStyle get displaySmall`
-- `TextStyle get headlineLarge`
-- `TextStyle get headlineMedium`
-- `TextStyle get headlineSmall`
-- `TextStyle get labelLarge`
-- `TextStyle get labelMedium`
-- `TextStyle get labelSmall`
-- `TextStyle get titleLarge`
-- `TextStyle get titleMedium`
-- `TextStyle get titleSmall`
 
 ## Widget
 
@@ -20825,7 +20720,7 @@ Owned public members:
 
 Validators that detect the kind of file a path, URL or MIME type refers to.
 
-They are backed by the patterns in [Regex].
+They are backed by the patterns in [MyRegex].
 
 Owned public members:
 - `bool get isArchive`
@@ -21516,7 +21411,7 @@ import 'package:nexa_core/nexa_core.dart';
 
 ### Related public symbols
 
-`BinaryOperator`, `BoolCallback`, `BottomSheetBuilder`, `ContextCallback`, `ContextValueChanged`, `DoubleCallback`, `DynamicJson`, `Formatters`, `FutureOrCallback`, `FuturePredicate`, `IndexedPredicate`, `InputFormat`, `IntCallback`, `IpAddressInputFormatter`, `IsEqual`, `Json`, `LowerCaseTextInputFormatter`, `MapIndexedValue`, `MyBorderRadius`, `MyBoxShadows`, `MyRadi`, `MyRadius`, `NoLeadingSpaceFormatter`, `NoSpaceFormatter`, `NumCallback`, `Predicate`, `Regex`, `RegexFileType`, `RegexMatcher`, `SearchPredicate`, `StringCallback`, `StringMap`, `ThemeColors`, `Transformer`, `UnaryOperator`, `UpperCaseTextInputFormatter`
+`BinaryOperator`, `BoolCallback`, `BottomSheetBuilder`, `ContextCallback`, `ContextValueChanged`, `DoubleCallback`, `DynamicJson`, `Formatters`, `FutureOrCallback`, `FuturePredicate`, `IndexedPredicate`, `InputFormat`, `IntCallback`, `IpAddressInputFormatter`, `IsEqual`, `Json`, `LowerCaseTextInputFormatter`, `MapIndexedValue`, `MyBorderRadius`, `MyBoxShadows`, `MyColors`, `MyFileType`, `MyRadi`, `MyRadius`, `MyRegex`, `MyRegexMatcher`, `NoLeadingSpaceFormatter`, `NoSpaceFormatter`, `NumCallback`, `Predicate`, `SearchPredicate`, `StringCallback`, `StringMap`, `Transformer`, `UnaryOperator`, `UpperCaseTextInputFormatter`
 
 ### `BinaryOperator`
 
@@ -21776,7 +21671,7 @@ final MapIndexedValue<String, String> label =
 
 - Kind: class
 - Import: `package:nexa_theme/constants.dart`
-- Source: `packages/nexa_theme/lib/src/constants/my_radius.dart`
+- Source: `packages/nexa_theme/lib/src/constants/radius.dart`
 - Signature: `class MyBorderRadius`
 
 The [MyRadius] scale as uniform [BorderRadius] values.
@@ -21810,11 +21705,90 @@ Owned public members:
 - `static const xl2;`
 - `static const xl;`
 
+### `MyColors`
+
+- Kind: class
+- Import: `package:nexa_theme/constants.dart`
+- Source: `packages/nexa_theme/lib/src/constants/colors.dart`
+- Signature: `class MyColors`
+
+Static color constants and color palettes (swatches) of the design system,
+with helpers to look them up.
+
+Owned public members:
+- `Map<String, MaterialColor> names;`
+- `static MaterialColor fromColor (Color color)`
+- `static MaterialColor fromHex (String hex)`
+- `static MaterialColor get (int index)`
+- `static MaterialColor pick (int selected)`
+- `static MaterialColor random ([math.Random? random, int? seed])`
+- `static MaterialColor? getOrNull (int index)`
+- `static MaterialColor? pickOrNull (int selected)`
+- `static const List<MaterialColor> values;`
+- `static const amber;`
+- `static const black;`
+- `static const blue;`
+- `static const cyan;`
+- `static const darkScrim;`
+- `static const emerald;`
+- `static const error;`
+- `static const fuchsia;`
+- `static const gray;`
+- `static const green;`
+- `static const indigo;`
+- `static const lightScrim;`
+- `static const lime;`
+- `static const mauve;`
+- `static const mist;`
+- `static const neutral;`
+- `static const olive;`
+- `static const orange;`
+- `static const pink;`
+- `static const purple;`
+- `static const red;`
+- `static const rose;`
+- `static const sky;`
+- `static const slate;`
+- `static const stone;`
+- `static const success;`
+- `static const taupe;`
+- `static const teal;`
+- `static const transparent;`
+- `static const violet;`
+- `static const warning;`
+- `static const white;`
+- `static const yellow;`
+- `static const zinc;`
+
+### `MyFileType`
+
+- Kind: enum
+- Import: `package:nexa_core/nexa_core.dart`
+- Source: `packages/nexa_core/lib/src/constants/regex.dart`
+- Signature: `enum MyFileType`
+
+The kinds of files [MyRegexMatcher.matchFile] can recognise.
+
+Owned public members:
+- `archive`
+- `audio`
+- `csv`
+- `doc`
+- `excel`
+- `image`
+- `json`
+- `pdf`
+- `ppt`
+- `svg`
+- `txt`
+- `video`
+- `xml`
+
 ### `MyRadi`
 
 - Kind: class
 - Import: `package:nexa_theme/constants.dart`
-- Source: `packages/nexa_theme/lib/src/constants/my_radius.dart`
+- Source: `packages/nexa_theme/lib/src/constants/radius.dart`
 - Signature: `class MyRadi`
 
 The [MyRadius] scale as circular [Radius] values.
@@ -21830,7 +21804,7 @@ Owned public members:
 
 - Kind: class
 - Import: `package:nexa_theme/constants.dart`
-- Source: `packages/nexa_theme/lib/src/constants/my_radius.dart`
+- Source: `packages/nexa_theme/lib/src/constants/radius.dart`
 - Signature: `class MyRadius`
 
 Corner radius scale of the design system, in logical pixels.
@@ -21844,6 +21818,85 @@ Owned public members:
 - `static const double medium;`
 - `static const double round;`
 - `static const double small;`
+
+### `MyRegex`
+
+- Kind: class
+- Import: `package:nexa_core/nexa_core.dart`
+- Source: `packages/nexa_core/lib/src/constants/regex.dart`
+- Signature: `class MyRegex`
+
+Collection of commonly used regular expressions.
+
+The patterns are static fields and cannot be instantiated. Use them directly
+with [RegExp.hasMatch], or through [MyRegexMatcher] for null-safe matching.
+
+Owned public members:
+- `static Map<String, RegExp> uuid;`
+- `static RegExp alpha;`
+- `static RegExp alphanumeric;`
+- `static RegExp archive;`
+- `static RegExp ascii;`
+- `static RegExp audio;`
+- `static RegExp base64;`
+- `static RegExp creditCard;`
+- `static RegExp csv;`
+- `static RegExp date;`
+- `static RegExp doc;`
+- `static RegExp email;`
+- `static RegExp escapedChar;`
+- `static RegExp excel;`
+- `static RegExp guid;`
+- `static RegExp hexColor;`
+- `static RegExp hexadecimal;`
+- `static RegExp image;`
+- `static RegExp imageUrl;`
+- `static RegExp ipv4Maybe;`
+- `static RegExp ipv6;`
+- `static RegExp isbn10Maybe;`
+- `static RegExp isbn13Maybe;`
+- `static RegExp json;`
+- `static RegExp macAddress;`
+- `static RegExp mimeTypeArchive;`
+- `static RegExp mimeTypeAudio;`
+- `static RegExp mimeTypeCsv;`
+- `static RegExp mimeTypeDoc;`
+- `static RegExp mimeTypeExcel;`
+- `static RegExp mimeTypeImage;`
+- `static RegExp mimeTypeJson;`
+- `static RegExp mimeTypePdf;`
+- `static RegExp mimeTypePpt;`
+- `static RegExp mimeTypeSvg;`
+- `static RegExp mimeTypeTxt;`
+- `static RegExp mimeTypeVideo;`
+- `static RegExp mimeTypeXml;`
+- `static RegExp multibyte;`
+- `static RegExp password;`
+- `static RegExp pdf;`
+- `static RegExp phone;`
+- `static RegExp ppt;`
+- `static RegExp sha1;`
+- `static RegExp sha256;`
+- `static RegExp svg;`
+- `static RegExp txt;`
+- `static RegExp video;`
+- `static RegExp whiteSpaces;`
+- `static RegExp xml;`
+
+### `MyRegexMatcher`
+
+- Kind: class
+- Import: `package:nexa_core/nexa_core.dart`
+- Source: `packages/nexa_core/lib/src/constants/regex.dart`
+- Signature: `abstract class MyRegexMatcher`
+
+Helpers that test strings against [RegExp]s or patterns without throwing on
+null or blank input.
+
+Owned public members:
+- `static bool match (String? input, {RegExp? regex, String? pattern, bool multiLine = false, bool caseSensitive = true, bool unicode = false, bool dotAll = false})`
+- `static bool matchFile (String input, MyFileType type)`
+- `static bool matchMultiple (String? input, List<RegExp> patterns)`
 
 ### `NoLeadingSpaceFormatter`
 
@@ -21904,109 +21957,6 @@ Example:
 final Predicate<int> isEven = (value) => value % 2 == 0;
 ```
 
-### `Regex`
-
-- Kind: class
-- Import: `package:nexa_core/nexa_core.dart`
-- Source: `packages/nexa_core/lib/src/constants/regex.dart`
-- Signature: `class Regex`
-
-Collection of commonly used regular expressions.
-
-The patterns are static fields and cannot be instantiated. Use them directly
-with [RegExp.hasMatch], or through [RegexMatcher] for null-safe matching.
-
-Owned public members:
-- `static Map<String, RegExp> uuid;`
-- `static RegExp alpha;`
-- `static RegExp alphanumeric;`
-- `static RegExp archive;`
-- `static RegExp ascii;`
-- `static RegExp audio;`
-- `static RegExp base64;`
-- `static RegExp creditCard;`
-- `static RegExp csv;`
-- `static RegExp date;`
-- `static RegExp doc;`
-- `static RegExp email;`
-- `static RegExp escapedChar;`
-- `static RegExp excel;`
-- `static RegExp guid;`
-- `static RegExp hexColor;`
-- `static RegExp hexadecimal;`
-- `static RegExp image;`
-- `static RegExp imageUrl;`
-- `static RegExp ipv4Maybe;`
-- `static RegExp ipv6;`
-- `static RegExp isbn10Maybe;`
-- `static RegExp isbn13Maybe;`
-- `static RegExp json;`
-- `static RegExp macAddress;`
-- `static RegExp mimeTypeArchive;`
-- `static RegExp mimeTypeAudio;`
-- `static RegExp mimeTypeCsv;`
-- `static RegExp mimeTypeDoc;`
-- `static RegExp mimeTypeExcel;`
-- `static RegExp mimeTypeImage;`
-- `static RegExp mimeTypeJson;`
-- `static RegExp mimeTypePdf;`
-- `static RegExp mimeTypePpt;`
-- `static RegExp mimeTypeSvg;`
-- `static RegExp mimeTypeTxt;`
-- `static RegExp mimeTypeVideo;`
-- `static RegExp mimeTypeXml;`
-- `static RegExp multibyte;`
-- `static RegExp password;`
-- `static RegExp pdf;`
-- `static RegExp phone;`
-- `static RegExp ppt;`
-- `static RegExp sha1;`
-- `static RegExp sha256;`
-- `static RegExp svg;`
-- `static RegExp txt;`
-- `static RegExp video;`
-- `static RegExp whiteSpaces;`
-- `static RegExp xml;`
-
-### `RegexFileType`
-
-- Kind: enum
-- Import: `package:nexa_core/nexa_core.dart`
-- Source: `packages/nexa_core/lib/src/constants/regex.dart`
-- Signature: `enum RegexFileType`
-
-The kinds of files [RegexMatcher.matchFile] can recognise.
-
-Owned public members:
-- `archive`
-- `audio`
-- `csv`
-- `doc`
-- `excel`
-- `image`
-- `json`
-- `pdf`
-- `ppt`
-- `svg`
-- `txt`
-- `video`
-- `xml`
-
-### `RegexMatcher`
-
-- Kind: class
-- Import: `package:nexa_core/nexa_core.dart`
-- Source: `packages/nexa_core/lib/src/constants/regex.dart`
-- Signature: `abstract class RegexMatcher`
-
-Helpers that test strings against [RegExp]s or patterns without throwing on
-null or blank input.
-
-Owned public members:
-- `static bool match (String? input, {RegExp? regex, String? pattern, bool multiLine = false, bool caseSensitive = true, bool unicode = false, bool dotAll = false})`
-- `static bool matchFile (String input, RegexFileType type)`
-- `static bool matchMultiple (String? input, List<RegExp> patterns)`
-
 ### `SearchPredicate`
 
 - Kind: typedef
@@ -22042,38 +21992,6 @@ Callback that emits a [String] value.
 A map with [String] keys and [String] values.
 
 Useful for query parameters, headers, and key-value form data.
-
-### `ThemeColors`
-
-- Kind: class
-- Import: `package:nexa_theme/constants.dart`
-- Source: `packages/nexa_theme/lib/src/constants/theme_colors.dart`
-- Signature: `class ThemeColors`
-
-Static color palettes (swatches) and semantic color aliases.
-
-Owned public members:
-- `static MaterialColor fromColor (Color color)`
-- `static MaterialColor fromInt (int color)`
-- `static const blue;`
-- `static const brown;`
-- `static const error;`
-- `static const green;`
-- `static const grey;`
-- `static const indigo;`
-- `static const lime;`
-- `static const neutral;`
-- `static const orange;`
-- `static const pink;`
-- `static const purple;`
-- `static const red;`
-- `static const sky;`
-- `static const success;`
-- `static const warning;`
-- `static const yellow;`
-- `static const zinc;`
-- `static final List<Color> picker;`
-- `static final List<MaterialColor> colors;`
 
 ### `Transformer`
 
@@ -23180,7 +23098,7 @@ import 'package:nexa_ui/components/media.dart';
 
 - Kind: class
 - Import: `package:nexa_ui/components/media.dart`
-- Source: `packages/nexa_core/lib/src/models/my_picked_file.dart`
+- Source: `packages/nexa_core/lib/src/models/picked_file.dart`
 - Signature: `abstract interface class MyPickedFile`
 
 A cross-platform file selected by a picker or produced by a download.
@@ -23231,8 +23149,8 @@ import 'package:nexa_core/nexa_core.dart';
 ### State, callbacks, and async
 
 - No public controller type is declared in this family.
-- Callback-bearing types: `Clipboard`, `CommonUtils`, `Debouncer`, `Throttler`, `TimeUtils`.
-- Async-bearing types: `CancelableOperation`, `CancelableRetry`, `Clipboard`, `Debouncer`, `InMemoryCache`, `System`, `Throttler`, `TimeUtils`, `UrlLauncher`, `Vibration`.
+- Callback-bearing types: `Clipboard`, `CommonUtils`, `MyDebouncer`, `MyThrottler`, `MyTimer`.
+- Async-bearing types: `Clipboard`, `MyCache`, `MyCancelableOperation`, `MyCancelableRetry`, `MyDebouncer`, `MyThrottler`, `MyTimer`, `System`, `UrlLauncher`, `Vibration`.
 
 ### Common mistakes
 
@@ -23241,7 +23159,7 @@ import 'package:nexa_core/nexa_core.dart';
 
 ### Related public symbols
 
-`ArMessages`, `ArShortMessages`, `AzMessages`, `AzShortMessages`, `CaMessages`, `CaShortMessages`, `CancelableCompleter`, `CancelableCompleterX`, `CancelableOperation`, `CancelableRetry`, `Clipboard`, `CommonUtils`, `CsMessages`, `CsShortMessages`, `DaMessages`, `DaShortMessages`, `DeMessages`, `DeShortMessages`, `Debouncer`, `DvMessages`, `DvShortMessages`, `EnMessages`, `EnShortMessages`, `EsMessages`, `EsShortMessages`, `FaMessages`, `FaShortMessages`, `FrMessages`, `FrShortMessages`, `GrMessages`, `GrShortMessages`, `Guid`, `HeMessages`, `HeShortMessages`, `HiMessages`, `HiShortMessages`, `HuMessages`, `HuShortMessages`, `IdMessages`, `IdShortMessages`, `ImageBg`, `ImageColor`, `ImageSet`, `ImageType`, `InMemoryCache`, `ItMessages`, `ItShortMessages`, `JaMessages`, `JaShortMessages`, `KmMessages`, `KmShortMessages`, `KoMessages`, `KoShortMessages`, `KuMessages`, `KuShortMessages`, `LookupMessages`, `MyBrowserConfiguration`, `MyFaker`, `MyLaunchMode`, `MyPlatform`, `MyRandomImage`, `MyWebViewConfiguration`, `NexaLogLevel`, `NexaLogger`, `NlMessages`, `NlShortMessages`, `PlMessages`, `PlShortMessages`, `RoMessages`, `RoShortMessages`, `RuMessages`, `RuShortMessages`, `SvMessages`, `SvShortMessages`, `System`, `TaMessages`, `TaShortMessages`, `ThMessages`, `ThShortMessages`, `Throttler`, `TimeAgo`, `TimeUtils`, `TrMessages`, `TrShortMessages`, `UrlLauncher`, `ViMessages`, `ViShortMessages`, `Vibration`, `ZhMessages`, `ZhShortMessages`, `logger`
+`ArMessages`, `ArShortMessages`, `AzMessages`, `AzShortMessages`, `CaMessages`, `CaShortMessages`, `CancelableCompleterX`, `Clipboard`, `CommonUtils`, `CsMessages`, `CsShortMessages`, `DaMessages`, `DaShortMessages`, `DeMessages`, `DeShortMessages`, `DvMessages`, `DvShortMessages`, `EnMessages`, `EnShortMessages`, `EsMessages`, `EsShortMessages`, `FaMessages`, `FaShortMessages`, `FrMessages`, `FrShortMessages`, `GrMessages`, `GrShortMessages`, `HeMessages`, `HeShortMessages`, `HiMessages`, `HiShortMessages`, `HuMessages`, `HuShortMessages`, `IdMessages`, `IdShortMessages`, `ImageBg`, `ImageColor`, `ImageSet`, `ImageType`, `ItMessages`, `ItShortMessages`, `JaMessages`, `JaShortMessages`, `KmMessages`, `KmShortMessages`, `KoMessages`, `KoShortMessages`, `KuMessages`, `KuShortMessages`, `LookupMessages`, `MyBrowserConfiguration`, `MyCache`, `MyCancelableCompleter`, `MyCancelableOperation`, `MyCancelableRetry`, `MyDebouncer`, `MyFaker`, `MyGuid`, `MyLaunchMode`, `MyLogLevel`, `MyLogger`, `MyPlatform`, `MyRandomImage`, `MyThrottler`, `MyTimeAgo`, `MyTimer`, `MyWebViewConfiguration`, `NlMessages`, `NlShortMessages`, `PlMessages`, `PlShortMessages`, `RoMessages`, `RoShortMessages`, `RuMessages`, `RuShortMessages`, `SvMessages`, `SvShortMessages`, `System`, `TaMessages`, `TaShortMessages`, `ThMessages`, `ThShortMessages`, `TrMessages`, `TrShortMessages`, `UrlLauncher`, `ViMessages`, `ViShortMessages`, `Vibration`, `ZhMessages`, `ZhShortMessages`, `logger`
 
 ### `ArMessages`
 
@@ -23375,90 +23293,17 @@ Owned public members:
 - `String wordSeparator ()`
 - `String years (int years)`
 
-### `CancelableCompleter`
-
-- Kind: class
-- Import: `package:nexa_core/nexa_core.dart`
-- Source: `packages/nexa_core/lib/src/utilities/cancelable_retry.dart`
-- Signature: `class CancelableCompleter<T>`
-
-A completer for a [CancelableOperation].
-
-Owned public members:
-- `CancelableCompleter ({this._onCancel})`
-- `bool get isCanceled`
-- `bool get isCompleted`
-- `late final operation;`
-- `void complete ([FutureOr<T>? value])`
-- `void completeError (Object error, [StackTrace? stackTrace])`
-- `void completeOperation (CancelableOperation<T> result, {bool propagateCancel = true})`
-
 ### `CancelableCompleterX`
 
 - Kind: extension
 - Import: `package:nexa_core/nexa_core.dart`
 - Source: `packages/nexa_core/lib/src/utilities/cancelable_retry.dart`
-- Signature: `extension CancelableCompleterX<T> on CancelableCompleter<T>`
+- Signature: `extension CancelableCompleterX<T> on MyCancelableCompleter<T>`
 
-Extra helpers for [CancelableCompleter].
+Extra helpers for [MyCancelableCompleter].
 
 Owned public members:
 - `void completeErrorIfPending (Object error, StackTrace stackTrace)`
-
-### `CancelableOperation`
-
-- Kind: class
-- Import: `package:nexa_core/nexa_core.dart`
-- Source: `packages/nexa_core/lib/src/utilities/cancelable_retry.dart`
-- Signature: `class CancelableOperation<T>`
-
-An asynchronous operation that can be cancelled.
-
-The value of this operation is exposed as [value]. When this operation is
-cancelled, [value] won't complete either successfully or with an error. If
-[value] has already completed, cancelling the operation does nothing.
-
-Owned public members:
-- `CancelableOperation<R> then <R> (FutureOr<R> Function(T) onValue, {FutureOr<R> Function(Object, StackTrace)? onError, FutureOr<R> Function()? onCancel, bool propagateCancel = true})`
-- `CancelableOperation<R> thenOperation <R> (FutureOr<void> Function(T, CancelableCompleter<R>) onValue, {FutureOr<void> Function(Object, StackTrace, CancelableCompleter<R>)? onError, FutureOr<void> Function(CancelableCompleter<R>)? onCancel, bool propagateCancel = true})`
-- `Future<T> get value`
-- `Future<T?> valueOrCancellation ([T? cancellationValue])`
-- `Future<void> cancel ()`
-- `Stream<T> asStream ()`
-- `bool get isCanceled`
-- `bool get isCompleted`
-- `factory CancelableOperation.fromFuture (Future<T> result, {FutureOr<T> Function()? onCancel})`
-- `factory CancelableOperation.fromValue (T value)`
-- `static CancelableOperation<T> race <T> (Iterable<CancelableOperation<T>> operations)`
-- `static CancelableOperation<void> fromSubscription (StreamSubscription<void> subscription)`
-
-### `CancelableRetry`
-
-- Kind: class
-- Import: `package:nexa_core/nexa_core.dart`
-- Source: `packages/nexa_core/lib/src/utilities/cancelable_retry.dart`
-- Signature: `class CancelableRetry<T>`
-
-Utility for wrapping an asynchronous function
-in automatic retry logic with ability to cancel it.
-
-Allows to automatically retry request on some condition.
-Retry logic implemented with exponential back-off,
-useful when making requests over network.
-If you don't need to continue retry - you can cancel retry.
-In such case last result will be returned.
-
-Owned public members:
-- `CancelableRetry (this.request, {required this.retryIf, this.delayFactor = const Duration(milliseconds: 200), this.maxDelay = const Duration(seconds: 30), this.maxAttempts = 8, this.randomizationFactor = 0.25})`
-- `Future<T> run ()`
-- `Future<void> cancel ()`
-- `bool get isRunning`
-- `final Duration delayFactor;`
-- `final Duration maxDelay;`
-- `final FutureOr<T> Function() request;`
-- `final FutureOr<bool> Function(T) retryIf;`
-- `final double randomizationFactor;`
-- `final int maxAttempts;`
 
 ### `Clipboard`
 
@@ -23640,28 +23485,6 @@ Owned public members:
 - `String suffixFromNow ()`
 - `String wordSeparator ()`
 - `String years (int years)`
-
-### `Debouncer`
-
-- Kind: class
-- Import: `package:nexa_core/nexa_core.dart`
-- Source: `packages/nexa_core/lib/src/utilities/debouncer.dart`
-- Signature: `final class Debouncer`
-
-de-bounces [run] method calls and runs it only once in given [duration].
-It will ignore any calls to [run] until [duration] has passed since the
-last call to [run].
-It can be used to de-bounce any method calls like search, filter, etc.
-
-Owned public members:
-- `Debouncer ([Duration? duration])`
-- `Debouncer.immediate ([Duration? duration])`
-- `Future<R> call <R> (FutureOrCallback<R> action)`
-- `Future<R> run <R> (FutureOrCallback<R> action, {bool? immediateFirstRun})`
-- `bool get isRunning`
-- `final Duration duration;`
-- `final bool immediateFirstRun;`
-- `void cancel ()`
 
 ### `DvMessages`
 
@@ -23927,26 +23750,6 @@ Owned public members:
 - `String wordSeparator ()`
 - `String years (int years)`
 
-### `Guid`
-
-- Kind: class
-- Import: `package:nexa_core/nexa_core.dart`
-- Source: `packages/nexa_core/lib/src/utilities/guid.dart`
-- Signature: `abstract final class Guid`
-
-Generates unique identifiers: UUIDs, ULIDs and random IDs.
-
-```dart
-Guid.uuid(); // 'f47ac10b-58cc-4372-a567-0e02b2c3d479'
-Guid.ulid(); // '01JEB8Z3M5Q7R9T1V3X5Z7B9D1'
-Guid.randomId(12); // 'aZ3kP9qL2mX7'
-```
-
-Owned public members:
-- `static String randomId ([int length = 36])`
-- `static String ulid ()`
-- `static String uuid ()`
-
 ### `HeMessages`
 
 - Kind: class
@@ -24192,21 +23995,6 @@ Owned public members:
 - `jpg`
 - `png`
 - `ppm`
-
-### `InMemoryCache`
-
-- Kind: class
-- Import: `package:nexa_core/nexa_core.dart`
-- Source: `packages/nexa_core/lib/src/utilities/in_memory_cache.dart`
-- Signature: `class InMemoryCache<T>`
-
-Provides an inmemory cache used to avoid repeating an async callback within a
-certain [duration]
-
-Owned public members:
-- `Future<T> fetch (Future<T> Function() callback, {String? key})`
-- `InMemoryCache (this.duration)`
-- `final Duration duration;`
 
 ### `ItMessages`
 
@@ -24463,6 +24251,116 @@ Owned public members:
 - `const MyBrowserConfiguration ({this.showTitle = false})`
 - `final bool showTitle;`
 
+### `MyCache`
+
+- Kind: class
+- Import: `package:nexa_core/nexa_core.dart`
+- Source: `packages/nexa_core/lib/src/utilities/cache.dart`
+- Signature: `class MyCache<T>`
+
+Provides an inmemory cache used to avoid repeating an async callback within a
+certain [duration]
+
+Owned public members:
+- `Future<T> fetch (Future<T> Function() callback, {String? key})`
+- `MyCache (this.duration)`
+- `final Duration duration;`
+
+### `MyCancelableCompleter`
+
+- Kind: class
+- Import: `package:nexa_core/nexa_core.dart`
+- Source: `packages/nexa_core/lib/src/utilities/cancelable_retry.dart`
+- Signature: `class MyCancelableCompleter<T>`
+
+A completer for a [MyCancelableOperation].
+
+Owned public members:
+- `MyCancelableCompleter ({this._onCancel})`
+- `bool get isCanceled`
+- `bool get isCompleted`
+- `late final operation;`
+- `void complete ([FutureOr<T>? value])`
+- `void completeError (Object error, [StackTrace? stackTrace])`
+- `void completeOperation (MyCancelableOperation<T> result, {bool propagateCancel = true})`
+
+### `MyCancelableOperation`
+
+- Kind: class
+- Import: `package:nexa_core/nexa_core.dart`
+- Source: `packages/nexa_core/lib/src/utilities/cancelable_retry.dart`
+- Signature: `class MyCancelableOperation<T>`
+
+An asynchronous operation that can be cancelled.
+
+The value of this operation is exposed as [value]. When this operation is
+cancelled, [value] won't complete either successfully or with an error. If
+[value] has already completed, cancelling the operation does nothing.
+
+Owned public members:
+- `Future<T> get value`
+- `Future<T?> valueOrCancellation ([T? cancellationValue])`
+- `Future<void> cancel ()`
+- `MyCancelableOperation<R> then <R> (FutureOr<R> Function(T) onValue, {FutureOr<R> Function(Object, StackTrace)? onError, FutureOr<R> Function()? onCancel, bool propagateCancel = true})`
+- `MyCancelableOperation<R> thenOperation <R> (FutureOr<void> Function(T, MyCancelableCompleter<R>) onValue, {FutureOr<void> Function(Object, StackTrace, MyCancelableCompleter<R>)? onError, FutureOr<void> Function(MyCancelableCompleter<R>)? onCancel, bool propagateCancel = true})`
+- `Stream<T> asStream ()`
+- `bool get isCanceled`
+- `bool get isCompleted`
+- `factory MyCancelableOperation.fromFuture (Future<T> result, {FutureOr<T> Function()? onCancel})`
+- `factory MyCancelableOperation.fromValue (T value)`
+- `static MyCancelableOperation<T> race <T> (Iterable<MyCancelableOperation<T>> operations)`
+- `static MyCancelableOperation<void> fromSubscription (StreamSubscription<void> subscription)`
+
+### `MyCancelableRetry`
+
+- Kind: class
+- Import: `package:nexa_core/nexa_core.dart`
+- Source: `packages/nexa_core/lib/src/utilities/cancelable_retry.dart`
+- Signature: `class MyCancelableRetry<T>`
+
+Utility for wrapping an asynchronous function
+in automatic retry logic with ability to cancel it.
+
+Allows to automatically retry request on some condition.
+Retry logic implemented with exponential back-off,
+useful when making requests over network.
+If you don't need to continue retry - you can cancel retry.
+In such case last result will be returned.
+
+Owned public members:
+- `Future<T> run ()`
+- `Future<void> cancel ()`
+- `MyCancelableRetry (this.request, {required this.retryIf, this.delayFactor = const Duration(milliseconds: 200), this.maxDelay = const Duration(seconds: 30), this.maxAttempts = 8, this.randomizationFactor = 0.25})`
+- `bool get isRunning`
+- `final Duration delayFactor;`
+- `final Duration maxDelay;`
+- `final FutureOr<T> Function() request;`
+- `final FutureOr<bool> Function(T) retryIf;`
+- `final double randomizationFactor;`
+- `final int maxAttempts;`
+
+### `MyDebouncer`
+
+- Kind: class
+- Import: `package:nexa_core/nexa_core.dart`
+- Source: `packages/nexa_core/lib/src/utilities/debouncer.dart`
+- Signature: `final class MyDebouncer`
+
+de-bounces [run] method calls and runs it only once in given [duration].
+It will ignore any calls to [run] until [duration] has passed since the
+last call to [run].
+It can be used to de-bounce any method calls like search, filter, etc.
+
+Owned public members:
+- `Future<R> call <R> (FutureOrCallback<R> action)`
+- `Future<R> run <R> (FutureOrCallback<R> action, {bool? immediateFirstRun})`
+- `MyDebouncer ([Duration? duration])`
+- `MyDebouncer.immediate ([Duration? duration])`
+- `bool get isRunning`
+- `final Duration duration;`
+- `final bool immediateFirstRun;`
+- `void cancel ()`
+
 ### `MyFaker`
 
 - Kind: class
@@ -24481,6 +24379,26 @@ Owned public members:
 - `static String generateName ()`
 - `static String generatePhoneNumber ()`
 
+### `MyGuid`
+
+- Kind: class
+- Import: `package:nexa_core/nexa_core.dart`
+- Source: `packages/nexa_core/lib/src/utilities/guid.dart`
+- Signature: `abstract final class MyGuid`
+
+Generates unique identifiers: UUIDs, ULIDs and random IDs.
+
+```dart
+MyGuid.uuid(); // 'f47ac10b-58cc-4372-a567-0e02b2c3d479'
+MyGuid.ulid(); // '01JEB8Z3M5Q7R9T1V3X5Z7B9D1'
+MyGuid.randomId(12); // 'aZ3kP9qL2mX7'
+```
+
+Owned public members:
+- `static String randomId ([int length = 36])`
+- `static String ulid ()`
+- `static String uuid ()`
+
 ### `MyLaunchMode`
 
 - Kind: enum
@@ -24498,6 +24416,44 @@ Owned public members:
 - `inAppBrowserView`
 - `inAppWebView`
 - `platformDefault`
+
+### `MyLogLevel`
+
+- Kind: enum
+- Import: `package:nexa_core/nexa_core.dart`
+- Source: `packages/nexa_core/lib/src/utilities/logger.dart`
+- Signature: `enum MyLogLevel`
+
+The severity of a [MyLogger] message, from least to most severe.
+
+Owned public members:
+- `debug`
+- `error`
+- `fatal`
+- `info`
+- `trace`
+- `warn`
+
+### `MyLogger`
+
+- Kind: class
+- Import: `package:nexa_core/nexa_core.dart`
+- Source: `packages/nexa_core/lib/src/utilities/logger.dart`
+- Signature: `final class MyLogger`
+
+A minimal debug-only console logger; use the shared [logger] instance.
+
+It has no dependencies, so it works on every platform, Wasm included.
+
+Owned public members:
+- `static const int detailFrames;`
+- `void debug (Object? message, {bool showDetails = false})`
+- `void error (Object? message, {StackTrace? stackTrace, bool showDetails = false})`
+- `void fatal (Object? message, {StackTrace? stackTrace, bool showDetails = false})`
+- `void info (Object? message, {bool showDetails = false})`
+- `void log (MyLogLevel level, Object? message, {StackTrace? stackTrace, bool showDetails = false})`
+- `void trace (Object? message, {bool showDetails = false})`
+- `void warn (Object? message, {bool showDetails = false})`
 
 ### `MyPlatform`
 
@@ -24538,6 +24494,64 @@ Owned public members:
 - `static String picsumImage ([int width = 200, int height = 200])`
 - `static String randomImage ({String slug = 'my', Size size = const Size(300, 300), ImageSet set = ImageSet.any, ImageBg bg = ImageBg.any, ImageType imageType = ImageType.png, String category = 'photo', ImageColor? color})`
 
+### `MyThrottler`
+
+- Kind: class
+- Import: `package:nexa_core/nexa_core.dart`
+- Source: `packages/nexa_core/lib/src/utilities/debouncer.dart`
+- Signature: `final class MyThrottler`
+
+Runs an action at most once per [duration].
+
+The first call opens a throttle window of [duration]. With
+[immediateFirstRun] its action runs at the start of the window (leading
+edge); without it the action runs when the window ends (trailing edge).
+Calls made while a window is open are ignored and the future they return
+never completes.
+
+Owned public members:
+- `Future<R> call <R> (FutureOrCallback<R> action)`
+- `Future<R> run <R> (FutureOrCallback<R> action, {bool? immediateFirstRun})`
+- `MyThrottler ([Duration? duration, this.immediateFirstRun = false])`
+- `MyThrottler.immediate ([Duration? duration])`
+- `bool get isRunning`
+- `final Duration duration;`
+- `final bool immediateFirstRun;`
+- `void cancel ()`
+
+### `MyTimeAgo`
+
+- Kind: class
+- Import: `package:nexa_core/nexa_core.dart`
+- Source: `packages/nexa_core/lib/src/utilities/timeago/timeago.dart`
+- Signature: `class MyTimeAgo`
+
+Formats dates as relative text such as "5 minutes ago".
+
+Texts come from the language registered under the locale code, falling back
+to English.
+
+Owned public members:
+- `static String format (DateTime date, {String? locale, DateTime? clock, bool? allowFromNow})`
+- `static String toUnitString (int value, {String? unit, String? langCode})`
+
+### `MyTimer`
+
+- Kind: class
+- Import: `package:nexa_core/nexa_core.dart`
+- Source: `packages/nexa_core/lib/src/utilities/timer.dart`
+- Signature: `abstract class MyTimer`
+
+A utility class that provides helper methods for working with time.
+
+Owned public members:
+- `static Function throttle (void Function() func, Duration interval)`
+- `static Future<(Duration, Duration)> compareExecutionTimes ({required FutureOr<void> Function() taskA, required FutureOr<void> Function() taskB})`
+- `static Future<Duration> executionDuration (FutureOr<void> Function() task)`
+- `static Future<List<Duration>> executionDurations (List<FutureOr<void> Function()> tasks)`
+- `static Future<T> runWithTimeout <T> ({required FutureOr<T> Function() task, required Duration timeout})`
+- `static Timer runPeriodically ({required Duration interval, required void Function(Timer timer, int count) onExecute})`
+
 ### `MyWebViewConfiguration`
 
 - Kind: class
@@ -24552,44 +24566,6 @@ Owned public members:
 - `final Map<String, String> headers;`
 - `final bool enableDomStorage;`
 - `final bool enableJavaScript;`
-
-### `NexaLogLevel`
-
-- Kind: enum
-- Import: `package:nexa_core/nexa_core.dart`
-- Source: `packages/nexa_core/lib/src/utilities/logger.dart`
-- Signature: `enum NexaLogLevel`
-
-The severity of a [NexaLogger] message, from least to most severe.
-
-Owned public members:
-- `debug`
-- `error`
-- `fatal`
-- `info`
-- `trace`
-- `warn`
-
-### `NexaLogger`
-
-- Kind: class
-- Import: `package:nexa_core/nexa_core.dart`
-- Source: `packages/nexa_core/lib/src/utilities/logger.dart`
-- Signature: `final class NexaLogger`
-
-A minimal debug-only console logger; use the shared [logger] instance.
-
-It has no dependencies, so it works on every platform, Wasm included.
-
-Owned public members:
-- `static const int detailFrames;`
-- `void debug (Object? message, {bool showDetails = false})`
-- `void error (Object? message, {StackTrace? stackTrace, bool showDetails = false})`
-- `void fatal (Object? message, {StackTrace? stackTrace, bool showDetails = false})`
-- `void info (Object? message, {bool showDetails = false})`
-- `void log (NexaLogLevel level, Object? message, {StackTrace? stackTrace, bool showDetails = false})`
-- `void trace (Object? message, {bool showDetails = false})`
-- `void warn (Object? message, {bool showDetails = false})`
 
 ### `NlMessages`
 
@@ -24752,7 +24728,7 @@ Owned public members:
 - Source: `packages/nexa_core/lib/src/utilities/timeago/messages/ru_messages.dart`
 - Signature: `class RuShortMessages implements LookupMessages`
 
-Short Russian messages for [TimeAgo].
+Short Russian messages for [MyTimeAgo].
 
 Owned public members:
 - `String days (int days)`
@@ -24923,64 +24899,6 @@ Owned public members:
 - `String suffixFromNow ()`
 - `String wordSeparator ()`
 - `String years (int years)`
-
-### `Throttler`
-
-- Kind: class
-- Import: `package:nexa_core/nexa_core.dart`
-- Source: `packages/nexa_core/lib/src/utilities/debouncer.dart`
-- Signature: `final class Throttler`
-
-Runs an action at most once per [duration].
-
-The first call opens a throttle window of [duration]. With
-[immediateFirstRun] its action runs at the start of the window (leading
-edge); without it the action runs when the window ends (trailing edge).
-Calls made while a window is open are ignored and the future they return
-never completes.
-
-Owned public members:
-- `Future<R> call <R> (FutureOrCallback<R> action)`
-- `Future<R> run <R> (FutureOrCallback<R> action, {bool? immediateFirstRun})`
-- `Throttler ([Duration? duration, this.immediateFirstRun = false])`
-- `Throttler.immediate ([Duration? duration])`
-- `bool get isRunning`
-- `final Duration duration;`
-- `final bool immediateFirstRun;`
-- `void cancel ()`
-
-### `TimeAgo`
-
-- Kind: class
-- Import: `package:nexa_core/nexa_core.dart`
-- Source: `packages/nexa_core/lib/src/utilities/timeago/timeago.dart`
-- Signature: `class TimeAgo`
-
-Formats dates as relative text such as "5 minutes ago".
-
-Texts come from the language registered under the locale code, falling back
-to English.
-
-Owned public members:
-- `static String format (DateTime date, {String? locale, DateTime? clock, bool? allowFromNow})`
-- `static String toUnitString (int value, {String? unit, String? langCode})`
-
-### `TimeUtils`
-
-- Kind: class
-- Import: `package:nexa_core/nexa_core.dart`
-- Source: `packages/nexa_core/lib/src/utilities/time_utils.dart`
-- Signature: `abstract class TimeUtils`
-
-A utility class that provides helper methods for working with time.
-
-Owned public members:
-- `static Function throttle (void Function() func, Duration interval)`
-- `static Future<(Duration, Duration)> compareExecutionTimes ({required FutureOr<void> Function() taskA, required FutureOr<void> Function() taskB})`
-- `static Future<Duration> executionDuration (FutureOr<void> Function() task)`
-- `static Future<List<Duration>> executionDurations (List<FutureOr<void> Function()> tasks)`
-- `static Future<T> runWithTimeout <T> ({required FutureOr<T> Function() task, required Duration timeout})`
-- `static Timer runPeriodically ({required Duration interval, required void Function(Timer timer, int count) onExecute})`
 
 ### `TrMessages`
 
@@ -25193,7 +25111,7 @@ so release builds stay silent.
 
 Use only the public imports shown below. Search exact APIs with `scripts/query_catalog.dart`.
 
-## My Translations
+## Translations
 
 ### Purpose
 
@@ -25231,7 +25149,7 @@ import 'package:nexa_theme/localization.dart';
 
 - Kind: class
 - Import: `package:nexa_theme/localization.dart`
-- Source: `packages/nexa_theme/lib/src/localization/my_translations.dart`
+- Source: `packages/nexa_theme/lib/src/localization/translations.dart`
 - Signature: `class MyEnglishTranslations extends MyTranslations`
 
 Built-in English fallback.
@@ -25243,7 +25161,7 @@ Owned public members:
 
 - Kind: class
 - Import: `package:nexa_theme/localization.dart`
-- Source: `packages/nexa_theme/lib/src/localization/my_translations.dart`
+- Source: `packages/nexa_theme/lib/src/localization/translations.dart`
 - Signature: `class MyLocalizationsDelegate extends LocalizationsDelegate<MyTranslations>`
 
 Loads host-provided translations and falls back to English.
@@ -25259,7 +25177,7 @@ Owned public members:
 
 - Kind: class
 - Import: `package:nexa_theme/localization.dart`
-- Source: `packages/nexa_theme/lib/src/localization/my_translations.dart`
+- Source: `packages/nexa_theme/lib/src/localization/translations.dart`
 - Signature: `@immutable class MyTranslations`
 
 Visible strings used by the design system.
@@ -25379,7 +25297,7 @@ Owned public members:
 
 - Kind: typedef
 - Import: `package:nexa_theme/localization.dart`
-- Source: `packages/nexa_theme/lib/src/localization/my_translations.dart`
+- Source: `packages/nexa_theme/lib/src/localization/translations.dart`
 - Signature: `typedef MyTranslationsResolver = FutureOr<MyTranslations?> Function(Locale locale);`
 
 Resolves the [MyTranslations] for a [locale].
@@ -25445,14 +25363,13 @@ Files under `packages/*/lib/src/` are implementation details. Navigate them when
 | `packages/nexa_core/lib/src/models/_picked_file_platform_io.dart` | internal implementation | data-types / models | 0 | no |
 | `packages/nexa_core/lib/src/models/_picked_file_platform_stub.dart` | internal implementation | data-types / models | 0 | no |
 | `packages/nexa_core/lib/src/models/_picked_file_platform_web.dart` | internal implementation | data-types / models | 0 | no |
-| `packages/nexa_core/lib/src/models/my_picked_file.dart` | conditional platform implementation | data-types / models | 1 | no |
+| `packages/nexa_core/lib/src/models/picked_file.dart` | conditional platform implementation | data-types / models | 1 | no |
+| `packages/nexa_core/lib/src/utilities/cache.dart` | internal implementation | utilities / utilities | 1 | no |
 | `packages/nexa_core/lib/src/utilities/cancelable_retry.dart` | internal implementation | utilities / utilities | 4 | no |
 | `packages/nexa_core/lib/src/utilities/debouncer.dart` | internal implementation | utilities / utilities | 2 | no |
 | `packages/nexa_core/lib/src/utilities/faker.dart` | internal implementation | utilities / utilities | 1 | no |
 | `packages/nexa_core/lib/src/utilities/guid.dart` | internal implementation | utilities / utilities | 1 | no |
-| `packages/nexa_core/lib/src/utilities/in_memory_cache.dart` | internal implementation | utilities / utilities | 1 | no |
 | `packages/nexa_core/lib/src/utilities/logger.dart` | internal implementation | utilities / utilities | 3 | no |
-| `packages/nexa_core/lib/src/utilities/time_utils.dart` | internal implementation | utilities / utilities | 1 | no |
 | `packages/nexa_core/lib/src/utilities/timeago/index.dart` | internal export index | utilities / utilities | 0 | no |
 | `packages/nexa_core/lib/src/utilities/timeago/messages/ar_messages.dart` | internal implementation | utilities / utilities | 2 | no |
 | `packages/nexa_core/lib/src/utilities/timeago/messages/az_messages.dart` | internal implementation | utilities / utilities | 2 | no |
@@ -25488,6 +25405,7 @@ Files under `packages/*/lib/src/` are implementation details. Navigate them when
 | `packages/nexa_core/lib/src/utilities/timeago/messages/vi_messages.dart` | internal implementation | utilities / utilities | 2 | no |
 | `packages/nexa_core/lib/src/utilities/timeago/messages/zh_messages.dart` | internal implementation | utilities / utilities | 2 | no |
 | `packages/nexa_core/lib/src/utilities/timeago/timeago.dart` | internal implementation | utilities / utilities | 1 | no |
+| `packages/nexa_core/lib/src/utilities/timer.dart` | internal implementation | utilities / utilities | 1 | no |
 | `packages/nexa_core/lib/string.dart` | public facade | core / general | 0 | yes |
 | `packages/nexa_network/lib/nexa_network.dart` | public facade | core / general | 0 | yes |
 | `packages/nexa_network/lib/src/core/auth_refresh_strategy.dart` | internal implementation | core / general | 1 | no |
@@ -25537,13 +25455,14 @@ Files under `packages/*/lib/src/` are implementation details. Navigate them when
 | `packages/nexa_theme/lib/context.dart` | public facade | core / general | 0 | yes |
 | `packages/nexa_theme/lib/localization.dart` | public facade | localization / general | 0 | yes |
 | `packages/nexa_theme/lib/nexa_theme.dart` | public facade | core / general | 0 | yes |
-| `packages/nexa_theme/lib/src/constants/my_radius.dart` | internal implementation | data-types / constants | 3 | no |
+| `packages/nexa_theme/lib/src/constants/colors.dart` | internal implementation | data-types / constants | 1 | no |
+| `packages/nexa_theme/lib/src/constants/radius.dart` | internal implementation | data-types / constants | 3 | no |
 | `packages/nexa_theme/lib/src/constants/shadows.dart` | internal implementation | data-types / constants | 1 | no |
-| `packages/nexa_theme/lib/src/constants/theme_colors.dart` | internal implementation | data-types / constants | 1 | no |
 | `packages/nexa_theme/lib/src/extensions/context/theme.dart` | internal implementation | extensions / context | 1 | no |
 | `packages/nexa_theme/lib/src/extensions/context/typography.dart` | internal implementation | extensions / context | 1 | no |
 | `packages/nexa_theme/lib/src/extensions/misc/color.dart` | internal implementation | extensions / misc | 2 | no |
-| `packages/nexa_theme/lib/src/localization/my_translations.dart` | internal implementation | localization / my_translations | 4 | no |
+| `packages/nexa_theme/lib/src/localization/translations.dart` | internal implementation | localization / translations | 4 | no |
+| `packages/nexa_theme/lib/src/themes/color_scheme.dart` | internal implementation | theme / color_scheme | 3 | no |
 | `packages/nexa_theme/lib/src/themes/color_schemes/amber.dart` | internal implementation | theme / color_schemes | 1 | no |
 | `packages/nexa_theme/lib/src/themes/color_schemes/blue.dart` | internal implementation | theme / color_schemes | 1 | no |
 | `packages/nexa_theme/lib/src/themes/color_schemes/brown.dart` | internal implementation | theme / color_schemes | 1 | no |
@@ -25573,12 +25492,10 @@ Files under `packages/*/lib/src/` are implementation details. Navigate them when
 | `packages/nexa_theme/lib/src/themes/color_schemes/yellow.dart` | internal implementation | theme / color_schemes | 1 | no |
 | `packages/nexa_theme/lib/src/themes/color_schemes/zinc.dart` | internal implementation | theme / color_schemes | 1 | no |
 | `packages/nexa_theme/lib/src/themes/index.dart` | internal export index | theme / index | 0 | no |
-| `packages/nexa_theme/lib/src/themes/my_color_scheme.dart` | internal implementation | theme / my_color_scheme | 3 | no |
-| `packages/nexa_theme/lib/src/themes/my_colors.dart` | internal implementation | theme / my_colors | 1 | no |
-| `packages/nexa_theme/lib/src/themes/my_material_theme.dart` | internal implementation | theme / my_material_theme | 2 | no |
-| `packages/nexa_theme/lib/src/themes/my_scroll_wrapper.dart` | internal implementation | theme / my_scroll_wrapper | 5 | no |
-| `packages/nexa_theme/lib/src/themes/my_theme.dart` | internal implementation | theme / my_theme | 5 | no |
-| `packages/nexa_theme/lib/src/themes/my_typography.dart` | internal implementation | theme / my_typography | 1 | no |
+| `packages/nexa_theme/lib/src/themes/material_theme.dart` | internal implementation | theme / material_theme | 2 | no |
+| `packages/nexa_theme/lib/src/themes/scroll_wrapper.dart` | internal implementation | theme / scroll_wrapper | 5 | no |
+| `packages/nexa_theme/lib/src/themes/theme.dart` | internal implementation | theme / theme | 5 | no |
+| `packages/nexa_theme/lib/src/themes/typography.dart` | internal implementation | theme / typography | 1 | no |
 | `packages/nexa_theme/lib/themes.dart` | public facade | core / general | 0 | yes |
 | `packages/nexa_ui/lib/components.dart` | public facade | core / general | 0 | yes |
 | `packages/nexa_ui/lib/components/actions.dart` | public facade | components / actions | 0 | yes |

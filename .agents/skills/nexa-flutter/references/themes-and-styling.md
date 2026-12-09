@@ -5,15 +5,166 @@ Use only the public imports shown below. Search exact APIs with `scripts/query_c
 
 ## Contents
 
+- [Color Scheme](#color-scheme)
 - [Color Schemes](#color-schemes)
-- [My Color Scheme](#my-color-scheme)
-- [My Colors](#my-colors)
-- [My Material Theme](#my-material-theme)
-- [My Scroll Wrapper](#my-scroll-wrapper)
-- [My Theme](#my-theme)
+- [Material Theme](#material-theme)
 - [My Theme Picker](#my-theme-picker)
-- [My Typography](#my-typography)
 - [My Ui Layer](#my-ui-layer)
+- [Scroll Wrapper](#scroll-wrapper)
+- [Theme](#theme)
+- [Typography](#typography)
+
+## Color Scheme
+
+### Purpose
+
+The accent palettes that can be combined with a [MyBaseColor], see [MyColorScheme.fromParts].
+
+### Setup and platform
+
+No conditional platform restriction is declared for this family under `packages/*/lib/`.
+
+### Minimal supported import
+
+Preferred imports:
+- `package:nexa_theme/nexa_theme.dart`
+
+```dart
+import 'package:nexa_theme/nexa_theme.dart';
+```
+
+### State, callbacks, and async
+
+- No public controller type is declared in this family.
+- No callback-bearing public type was detected.
+- No public `Future` or `Stream` signature was detected.
+
+### Common mistakes
+
+- Do not import the defining `lib/src/` file.
+- Do not infer parameters or defaults beyond the signatures below.
+
+### Related public symbols
+
+`MyAccentColor`, `MyBaseColor`, `MyColorScheme`
+
+### `MyAccentColor`
+
+- Kind: enum
+- Import: `package:nexa_theme/nexa_theme.dart`
+- Source: `packages/nexa_theme/lib/src/themes/color_scheme.dart`
+- Signature: `enum MyAccentColor`
+
+The accent palettes that can be combined with a [MyBaseColor], see
+[MyColorScheme.fromParts].
+
+Owned public members:
+- `amber`
+- `blue`
+- `brown`
+- `cyan`
+- `emerald`
+- `fuchsia`
+- `gold`
+- `green`
+- `indigo`
+- `lime`
+- `mauve`
+- `mist`
+- `neutral`
+- `olive`
+- `orange`
+- `pink`
+- `purple`
+- `red`
+- `rose`
+- `sky`
+- `stone`
+- `taupe`
+- `teal`
+- `violet`
+- `yellow`
+- `zinc`
+
+### `MyBaseColor`
+
+- Kind: enum
+- Import: `package:nexa_theme/nexa_theme.dart`
+- Source: `packages/nexa_theme/lib/src/themes/color_scheme.dart`
+- Signature: `enum MyBaseColor`
+
+The neutral palettes that can be used as the base of a [MyColorScheme], see
+[MyColorScheme.fromParts].
+
+Owned public members:
+- `mauve`
+- `mist`
+- `neutral`
+- `olive`
+- `stone`
+- `taupe`
+- `zinc`
+
+### `MyColorScheme`
+
+- Kind: class
+- Import: `package:nexa_theme/nexa_theme.dart`
+- Source: `packages/nexa_theme/lib/src/themes/color_scheme.dart`
+- Signature: `class MyColorScheme`
+
+A set of color tokens that defines the look of a design system theme.
+
+The tokens follow the shadcn/ui naming: surfaces come with a matching
+`*Foreground` color used for content drawn on top of them. Built-in schemes
+are available through [MyColorScheme.fromName] and
+[MyColorScheme.fromParts].
+
+Owned public members:
+- `Map<String, Color> toColorMap ()`
+- `Map<String, String> toJson ()`
+- `MyColorScheme copyWith ({Brightness? brightness, Color? background, Color? foreground, Color? card, Color? cardForeground, Color? popover, Color? popoverForeground, Color? primary, Color? primaryForeground, Color? secondary, Color? secondaryForeground, Color? muted, Color? mutedForeground, Color? accent, Color? accentForeground, Color? destructive, Color? destructiveForeground, Color? warning, Color? warningForeground, Color? success, Color? successForeground, Color? border, Color? input, Color? ring, Color? selection, Color? chart1, Color? chart2, Color? chart3, Color? chart4, Color? chart5})`
+- `MyColorScheme.fromColors ({required Map<String, Color> colors, required Brightness brightness})`
+- `MyColorScheme.fromJson (Map<String, dynamic> json)`
+- `String toString ()`
+- `bool operator == (Object other)`
+- `const MyColorScheme ({required this.brightness, required this.background, required this.foreground, required this.card, required this.cardForeground, required this.popover, required this.popoverForeground, required this.primary, required this.primaryForeground, required this.secondary, required this.secondaryForeground, required this.muted, required this.mutedForeground, required this.accent, required this.accentForeground, required this.destructive, required this.destructiveForeground, required this.warning, required this.warningForeground, required this.success, required this.successForeground, required this.border, required this.input, required this.ring, required this.selection, required this.chart1, required this.chart2, required this.chart3, required this.chart4, required this.chart5})`
+- `factory MyColorScheme.fromName (String name, {Brightness brightness = Brightness.light})`
+- `factory MyColorScheme.fromParts ({required MyBaseColor base, MyAccentColor? accent, Brightness brightness = Brightness.light})`
+- `final Brightness brightness;`
+- `final Color accent;`
+- `final Color accentForeground;`
+- `final Color background;`
+- `final Color border;`
+- `final Color card;`
+- `final Color cardForeground;`
+- `final Color chart1;`
+- `final Color chart2;`
+- `final Color chart3;`
+- `final Color chart4;`
+- `final Color chart5;`
+- `final Color destructive;`
+- `final Color destructiveForeground;`
+- `final Color foreground;`
+- `final Color input;`
+- `final Color muted;`
+- `final Color mutedForeground;`
+- `final Color popover;`
+- `final Color popoverForeground;`
+- `final Color primary;`
+- `final Color primaryForeground;`
+- `final Color ring;`
+- `final Color secondary;`
+- `final Color secondaryForeground;`
+- `final Color selection;`
+- `final Color success;`
+- `final Color successForeground;`
+- `final Color warning;`
+- `final Color warningForeground;`
+- `int get hashCode`
+- `static MyColorScheme lerp (MyColorScheme a, MyColorScheme b, double t)`
+- `static const List<MyAccentColor> accentColors;`
+- `static const List<MyBaseColor> baseColors;`
+- `static const List<String> schemes;`
 
 ## Color Schemes
 
@@ -439,248 +590,7 @@ Owned public members:
 - `const MyZincColorScheme.dark ({super.brightness = Brightness.dark, super.background = const Color(0xff09090b), super.foreground = const Color(0xfffafafa), super.card = const Color(0xff18181b), super.cardForeground = const Color(0xfffafafa), super.popover = const Color(0xff18181b), super.popoverForeground = const Color(0xfffafafa), super.primary = const Color(0xffe4e4e7), super.primaryForeground = const Color(0xff18181b), super.secondary = const Color(0xff27272a), super.secondaryForeground = const Color(0xfffafafa), super.muted = const Color(0xff27272a), super.mutedForeground = const Color(0xff9f9fa9), super.accent = const Color(0xff27272a), super.accentForeground = const Color(0xfffafafa), super.destructive = const Color(0xffff6467), super.destructiveForeground = const Color(0xff000000), super.warning = MyStatusColorDefaults.warningDark, super.warningForeground = MyStatusColorDefaults.warningForegroundDark, super.success = MyStatusColorDefaults.successDark, super.successForeground =...`
 - `const MyZincColorScheme.light ({super.brightness = Brightness.light, super.background = const Color(0xffffffff), super.foreground = const Color(0xff09090b), super.card = const Color(0xffffffff), super.cardForeground = const Color(0xff09090b), super.popover = const Color(0xffffffff), super.popoverForeground = const Color(0xff09090b), super.primary = const Color(0xff18181b), super.primaryForeground = const Color(0xfffafafa), super.secondary = const Color(0xfff4f4f5), super.secondaryForeground = const Color(0xff18181b), super.muted = const Color(0xfff4f4f5), super.mutedForeground = const Color(0xff71717b), super.accent = const Color(0xfff4f4f5), super.accentForeground = const Color(0xff18181b), super.destructive = const Color(0xffe7000b), super.destructiveForeground = const Color(0xffffffff), super.warning = MyStatusColorDefaults.warningLight, super.warningForeground = MyStatusColorDefaults.warningForegroundLight, super.success = MyStatusColorDefaults.successLight, super.successForegro...`
 
-## My Color Scheme
-
-### Purpose
-
-The accent palettes that can be combined with a [MyBaseColor], see [MyColorScheme.fromParts].
-
-### Setup and platform
-
-No conditional platform restriction is declared for this family under `packages/*/lib/`.
-
-### Minimal supported import
-
-Preferred imports:
-- `package:nexa_theme/nexa_theme.dart`
-
-```dart
-import 'package:nexa_theme/nexa_theme.dart';
-```
-
-### State, callbacks, and async
-
-- No public controller type is declared in this family.
-- No callback-bearing public type was detected.
-- No public `Future` or `Stream` signature was detected.
-
-### Common mistakes
-
-- Do not import the defining `lib/src/` file.
-- Do not infer parameters or defaults beyond the signatures below.
-
-### Related public symbols
-
-`MyAccentColor`, `MyBaseColor`, `MyColorScheme`
-
-### `MyAccentColor`
-
-- Kind: enum
-- Import: `package:nexa_theme/nexa_theme.dart`
-- Source: `packages/nexa_theme/lib/src/themes/my_color_scheme.dart`
-- Signature: `enum MyAccentColor`
-
-The accent palettes that can be combined with a [MyBaseColor], see
-[MyColorScheme.fromParts].
-
-Owned public members:
-- `amber`
-- `blue`
-- `brown`
-- `cyan`
-- `emerald`
-- `fuchsia`
-- `gold`
-- `green`
-- `indigo`
-- `lime`
-- `mauve`
-- `mist`
-- `neutral`
-- `olive`
-- `orange`
-- `pink`
-- `purple`
-- `red`
-- `rose`
-- `sky`
-- `stone`
-- `taupe`
-- `teal`
-- `violet`
-- `yellow`
-- `zinc`
-
-### `MyBaseColor`
-
-- Kind: enum
-- Import: `package:nexa_theme/nexa_theme.dart`
-- Source: `packages/nexa_theme/lib/src/themes/my_color_scheme.dart`
-- Signature: `enum MyBaseColor`
-
-The neutral palettes that can be used as the base of a [MyColorScheme], see
-[MyColorScheme.fromParts].
-
-Owned public members:
-- `mauve`
-- `mist`
-- `neutral`
-- `olive`
-- `stone`
-- `taupe`
-- `zinc`
-
-### `MyColorScheme`
-
-- Kind: class
-- Import: `package:nexa_theme/nexa_theme.dart`
-- Source: `packages/nexa_theme/lib/src/themes/my_color_scheme.dart`
-- Signature: `class MyColorScheme`
-
-A set of color tokens that defines the look of a design system theme.
-
-The tokens follow the shadcn/ui naming: surfaces come with a matching
-`*Foreground` color used for content drawn on top of them. Built-in schemes
-are available through [MyColorScheme.fromName] and
-[MyColorScheme.fromParts].
-
-Owned public members:
-- `Map<String, Color> toColorMap ()`
-- `Map<String, String> toJson ()`
-- `MyColorScheme copyWith ({Brightness? brightness, Color? background, Color? foreground, Color? card, Color? cardForeground, Color? popover, Color? popoverForeground, Color? primary, Color? primaryForeground, Color? secondary, Color? secondaryForeground, Color? muted, Color? mutedForeground, Color? accent, Color? accentForeground, Color? destructive, Color? destructiveForeground, Color? warning, Color? warningForeground, Color? success, Color? successForeground, Color? border, Color? input, Color? ring, Color? selection, Color? chart1, Color? chart2, Color? chart3, Color? chart4, Color? chart5})`
-- `MyColorScheme.fromColors ({required Map<String, Color> colors, required Brightness brightness})`
-- `MyColorScheme.fromJson (Map<String, dynamic> json)`
-- `String toString ()`
-- `bool operator == (Object other)`
-- `const MyColorScheme ({required this.brightness, required this.background, required this.foreground, required this.card, required this.cardForeground, required this.popover, required this.popoverForeground, required this.primary, required this.primaryForeground, required this.secondary, required this.secondaryForeground, required this.muted, required this.mutedForeground, required this.accent, required this.accentForeground, required this.destructive, required this.destructiveForeground, required this.warning, required this.warningForeground, required this.success, required this.successForeground, required this.border, required this.input, required this.ring, required this.selection, required this.chart1, required this.chart2, required this.chart3, required this.chart4, required this.chart5})`
-- `factory MyColorScheme.fromName (String name, {Brightness brightness = Brightness.light})`
-- `factory MyColorScheme.fromParts ({required MyBaseColor base, MyAccentColor? accent, Brightness brightness = Brightness.light})`
-- `final Brightness brightness;`
-- `final Color accent;`
-- `final Color accentForeground;`
-- `final Color background;`
-- `final Color border;`
-- `final Color card;`
-- `final Color cardForeground;`
-- `final Color chart1;`
-- `final Color chart2;`
-- `final Color chart3;`
-- `final Color chart4;`
-- `final Color chart5;`
-- `final Color destructive;`
-- `final Color destructiveForeground;`
-- `final Color foreground;`
-- `final Color input;`
-- `final Color muted;`
-- `final Color mutedForeground;`
-- `final Color popover;`
-- `final Color popoverForeground;`
-- `final Color primary;`
-- `final Color primaryForeground;`
-- `final Color ring;`
-- `final Color secondary;`
-- `final Color secondaryForeground;`
-- `final Color selection;`
-- `final Color success;`
-- `final Color successForeground;`
-- `final Color warning;`
-- `final Color warningForeground;`
-- `int get hashCode`
-- `static MyColorScheme lerp (MyColorScheme a, MyColorScheme b, double t)`
-- `static const List<MyAccentColor> accentColors;`
-- `static const List<MyBaseColor> baseColors;`
-- `static const List<String> schemes;`
-
-## My Colors
-
-### Purpose
-
-Static color constants and color palettes (swatches) of the design system, with helpers to look them up.
-
-### Setup and platform
-
-No conditional platform restriction is declared for this family under `packages/*/lib/`.
-
-### Minimal supported import
-
-Preferred imports:
-- `package:nexa_theme/nexa_theme.dart`
-
-```dart
-import 'package:nexa_theme/nexa_theme.dart';
-```
-
-### State, callbacks, and async
-
-- No public controller type is declared in this family.
-- No callback-bearing public type was detected.
-- No public `Future` or `Stream` signature was detected.
-
-### Common mistakes
-
-- Do not import the defining `lib/src/` file.
-- Do not infer parameters or defaults beyond the signatures below.
-
-### Related public symbols
-
-`MyColors`
-
-### `MyColors`
-
-- Kind: class
-- Import: `package:nexa_theme/nexa_theme.dart`
-- Source: `packages/nexa_theme/lib/src/themes/my_colors.dart`
-- Signature: `class MyColors`
-
-Static color constants and color palettes (swatches) of the design system,
-with helpers to look them up.
-
-Owned public members:
-- `Map<String, MaterialColor> names;`
-- `static MaterialColor fromColor (Color color)`
-- `static MaterialColor fromHex (String hex)`
-- `static MaterialColor get (int index)`
-- `static MaterialColor pick (int selected)`
-- `static MaterialColor random ([math.Random? random, int? seed])`
-- `static MaterialColor? getOrNull (int index)`
-- `static MaterialColor? pickOrNull (int selected)`
-- `static const List<MaterialColor> values;`
-- `static const amber;`
-- `static const black;`
-- `static const blue;`
-- `static const cyan;`
-- `static const darkScrim;`
-- `static const emerald;`
-- `static const error;`
-- `static const fuchsia;`
-- `static const gray;`
-- `static const green;`
-- `static const indigo;`
-- `static const lightScrim;`
-- `static const lime;`
-- `static const mauve;`
-- `static const mist;`
-- `static const neutral;`
-- `static const olive;`
-- `static const orange;`
-- `static const pink;`
-- `static const purple;`
-- `static const red;`
-- `static const rose;`
-- `static const sky;`
-- `static const slate;`
-- `static const stone;`
-- `static const success;`
-- `static const taupe;`
-- `static const teal;`
-- `static const transparent;`
-- `static const violet;`
-- `static const warning;`
-- `static const white;`
-- `static const yellow;`
-- `static const zinc;`
-
-## My Material Theme
+## Material Theme
 
 ### Purpose
 
@@ -718,7 +628,7 @@ import 'package:nexa_theme/nexa_theme.dart';
 
 - Kind: extension
 - Import: `package:nexa_theme/nexa_theme.dart`
-- Source: `packages/nexa_theme/lib/src/themes/my_material_theme.dart`
+- Source: `packages/nexa_theme/lib/src/themes/material_theme.dart`
 - Signature: `extension MyColorSchemeMaterialExtension on MyColorScheme`
 
 Converts a [MyColorScheme] to Material types.
@@ -731,244 +641,13 @@ Owned public members:
 
 - Kind: extension
 - Import: `package:nexa_theme/nexa_theme.dart`
-- Source: `packages/nexa_theme/lib/src/themes/my_material_theme.dart`
+- Source: `packages/nexa_theme/lib/src/themes/material_theme.dart`
 - Signature: `extension MyTypographyMaterialExtension on MyTypography`
 
 Converts a [MyTypography] to Material types.
 
 Owned public members:
 - `TextTheme toMaterialTextTheme ({Color? color})`
-
-## My Scroll Wrapper
-
-### Purpose
-
-Hides scrollbars and allows dragging with every pointer device for the scrollables below it.
-
-### Setup and platform
-
-No conditional platform restriction is declared for this family under `packages/*/lib/`.
-
-### Minimal supported import
-
-Preferred imports:
-- `package:nexa_theme/nexa_theme.dart`
-
-```dart
-import 'package:nexa_theme/nexa_theme.dart';
-```
-
-### State, callbacks, and async
-
-- No public controller type is declared in this family.
-- No callback-bearing public type was detected.
-- No public `Future` or `Stream` signature was detected.
-
-### Common mistakes
-
-- Do not import the defining `lib/src/` file.
-- Do not infer parameters or defaults beyond the signatures below.
-
-### Related public symbols
-
-`DisableScrollbar`, `MyScrollBehavior`, `MyScrollWrapper`, `MyScrollbar`, `NoThumbScrollBehavior`
-
-### `DisableScrollbar`
-
-- Kind: class
-- Import: `package:nexa_theme/nexa_theme.dart`
-- Source: `packages/nexa_theme/lib/src/themes/my_scroll_wrapper.dart`
-- Signature: `class DisableScrollbar extends StatelessWidget`
-
-Hides scrollbars and allows dragging with every pointer device for the
-scrollables below it.
-
-Owned public members:
-- `Widget build (BuildContext context)`
-- `const DisableScrollbar ({required this.child, super.key})`
-- `final Widget child;`
-
-### `MyScrollBehavior`
-
-- Kind: class
-- Import: `package:nexa_theme/nexa_theme.dart`
-- Source: `packages/nexa_theme/lib/src/themes/my_scroll_wrapper.dart`
-- Signature: `class MyScrollBehavior extends ScrollBehavior`
-
-Scroll behavior with bouncing physics everywhere.
-
-A [MyScrollbar] is shown for vertical scrolling on desktop platforms, and
-Android uses a stretching overscroll indicator.
-
-Owned public members:
-- `ScrollPhysics getScrollPhysics (BuildContext context)`
-- `Widget buildOverscrollIndicator (BuildContext context, Widget child, ScrollableDetails details)`
-- `Widget buildScrollbar (BuildContext context, Widget child, ScrollableDetails details)`
-- `const MyScrollBehavior ()`
-
-### `MyScrollWrapper`
-
-- Kind: class
-- Import: `package:nexa_theme/nexa_theme.dart`
-- Source: `packages/nexa_theme/lib/src/themes/my_scroll_wrapper.dart`
-- Signature: `class MyScrollWrapper extends StatelessWidget`
-
-Applies [MyScrollBehavior] to the scrollables below it.
-
-Owned public members:
-- `Widget build (BuildContext context)`
-- `const MyScrollWrapper ({required this.child, super.key, this.dragWithMouse = true, this.overscroll = true, this.scrollbars = true})`
-- `final Widget child;`
-- `final bool dragWithMouse, overscroll, scrollbars;`
-
-### `MyScrollbar`
-
-- Kind: class
-- Import: `package:nexa_theme/nexa_theme.dart`
-- Source: `packages/nexa_theme/lib/src/themes/my_scroll_wrapper.dart`
-- Signature: `class MyScrollbar extends StatelessWidget`
-
-A themed [Scrollbar] with a thin, rounded thumb in the border color.
-
-Owned public members:
-- `Widget build (BuildContext context)`
-- `const MyScrollbar ({required this.child, this.controller, super.key, this.theme})`
-- `final ScrollController? controller;`
-- `final ScrollbarThemeData? theme;`
-- `final Widget child;`
-
-### `NoThumbScrollBehavior`
-
-- Kind: class
-- Import: `package:nexa_theme/nexa_theme.dart`
-- Source: `packages/nexa_theme/lib/src/themes/my_scroll_wrapper.dart`
-- Signature: `class NoThumbScrollBehavior extends ScrollBehavior`
-
-Scroll behavior without scrollbars that can be dragged with touch, mouse,
-stylus and trackpad.
-
-Owned public members:
-- `Set<PointerDeviceKind> get dragDevices`
-- `Widget buildScrollbar (BuildContext context, Widget child, ScrollableDetails details)`
-
-## My Theme
-
-### Purpose
-
-Provides a [MyThemeData] to its descendants.
-
-### Setup and platform
-
-No conditional platform restriction is declared for this family under `packages/*/lib/`.
-
-### Minimal supported import
-
-Preferred imports:
-- `package:nexa_theme/nexa_theme.dart`
-
-```dart
-import 'package:nexa_theme/nexa_theme.dart';
-```
-
-### State, callbacks, and async
-
-- No public controller type is declared in this family.
-- No callback-bearing public type was detected.
-- No public `Future` or `Stream` signature was detected.
-
-### Common mistakes
-
-- Do not import the defining `lib/src/` file.
-- Do not infer parameters or defaults beyond the signatures below.
-
-### Related public symbols
-
-`MyTheme`, `MyThemeAnimation`, `MyThemeAnimationState`, `MyThemeData`, `MyThemeDataTween`
-
-### `MyTheme`
-
-- Kind: class
-- Import: `package:nexa_theme/nexa_theme.dart`
-- Source: `packages/nexa_theme/lib/src/themes/my_theme.dart`
-- Signature: `class MyTheme extends InheritedTheme`
-
-Provides a [MyThemeData] to its descendants.
-
-Use [MyTheme.of] to read it.
-
-Owned public members:
-- `Widget wrap (BuildContext context, Widget child)`
-- `bool updateShouldNotify (covariant MyTheme oldWidget)`
-- `const MyTheme ({required this.data, required super.child, super.key})`
-- `final MyThemeData data;`
-- `static MyThemeData of (BuildContext context)`
-- `void debugFillProperties (DiagnosticPropertiesBuilder properties)`
-
-### `MyThemeAnimation`
-
-- Kind: class
-- Import: `package:nexa_theme/nexa_theme.dart`
-- Source: `packages/nexa_theme/lib/src/themes/my_theme.dart`
-- Signature: `class MyThemeAnimation extends ImplicitlyAnimatedWidget`
-
-Animates changes of [data] by implicitly interpolating the [MyTheme] it
-provides.
-
-Owned public members:
-- `MyThemeAnimationState createState ()`
-- `const MyThemeAnimation ({required this.data, required super.duration, required this.child, super.key, super.curve})`
-- `final MyThemeData data;`
-- `final Widget child;`
-
-### `MyThemeAnimationState`
-
-- Kind: class
-- Import: `package:nexa_theme/nexa_theme.dart`
-- Source: `packages/nexa_theme/lib/src/themes/my_theme.dart`
-- Signature: `class MyThemeAnimationState extends AnimatedWidgetBaseState<MyThemeAnimation>`
-
-State of [MyThemeAnimation] that holds the theme tween.
-
-Owned public members:
-- `Widget build (BuildContext context)`
-- `void forEachTween (TweenVisitor<dynamic> visitor)`
-
-### `MyThemeData`
-
-- Kind: class
-- Import: `package:nexa_theme/nexa_theme.dart`
-- Source: `packages/nexa_theme/lib/src/themes/my_theme.dart`
-- Signature: `class MyThemeData`
-
-The colors, typography and focus behavior of a design system theme.
-
-Provide it to the widget tree with [MyTheme].
-
-Owned public members:
-- `Brightness get brightness`
-- `MyThemeData ({required this.colorScheme, this.typography = const MyTypography.geist(), this.enableFocusOutline = true})`
-- `MyThemeData copyWith ({MyColorScheme? colorScheme, MyTypography? typography, bool? enableFocusOutline})`
-- `MyThemeData.defaults ()`
-- `String toString ()`
-- `bool operator == (Object other)`
-- `final MyColorScheme colorScheme;`
-- `final MyTypography typography;`
-- `final bool enableFocusOutline;`
-- `int get hashCode`
-- `static MyThemeData lerp (MyThemeData a, MyThemeData b, double t)`
-
-### `MyThemeDataTween`
-
-- Kind: class
-- Import: `package:nexa_theme/nexa_theme.dart`
-- Source: `packages/nexa_theme/lib/src/themes/my_theme.dart`
-- Signature: `class MyThemeDataTween extends Tween<MyThemeData>`
-
-A [Tween] that interpolates between two [MyThemeData]s.
-
-Owned public members:
-- `MyThemeData lerp (double t)`
-- `MyThemeDataTween ({required MyThemeData super.begin, required super.end})`
 
 ## My Theme Picker
 
@@ -1067,79 +746,6 @@ Owned public members:
 - `final ThemeMode mode;`
 - `int get hashCode`
 
-## My Typography
-
-### Purpose
-
-A set of text styles that matches the Material text theme slots.
-
-### Setup and platform
-
-No conditional platform restriction is declared for this family under `packages/*/lib/`.
-
-### Minimal supported import
-
-Preferred imports:
-- `package:nexa_theme/nexa_theme.dart`
-
-```dart
-import 'package:nexa_theme/nexa_theme.dart';
-```
-
-### State, callbacks, and async
-
-- No public controller type is declared in this family.
-- No callback-bearing public type was detected.
-- No public `Future` or `Stream` signature was detected.
-
-### Common mistakes
-
-- Do not import the defining `lib/src/` file.
-- Do not infer parameters or defaults beyond the signatures below.
-
-### Related public symbols
-
-`MyTypography`
-
-### `MyTypography`
-
-- Kind: class
-- Import: `package:nexa_theme/nexa_theme.dart`
-- Source: `packages/nexa_theme/lib/src/themes/my_typography.dart`
-- Signature: `class MyTypography`
-
-A set of text styles that matches the Material text theme slots.
-
-Use [MyTypography.geist] for the default Geist styles.
-
-Owned public members:
-- `MyTypography copyWith ({TextStyle? displayLarge, TextStyle? displayMedium, TextStyle? displaySmall, TextStyle? headlineLarge, TextStyle? headlineMedium, TextStyle? headlineSmall, TextStyle? titleLarge, TextStyle? titleMedium, TextStyle? titleSmall, TextStyle? bodyLarge, TextStyle? bodyMedium, TextStyle? bodySmall, TextStyle? labelLarge, TextStyle? labelMedium, TextStyle? labelSmall})`
-- `MyTypography scale (double factor)`
-- `const MyTypography ({required this.displayLarge, required this.displayMedium, required this.displaySmall, required this.headlineLarge, required this.headlineMedium, required this.headlineSmall, required this.titleLarge, required this.titleMedium, required this.titleSmall, required this.bodyLarge, required this.bodyMedium, required this.bodySmall, required this.labelLarge, required this.labelMedium, required this.labelSmall})`
-- `const MyTypography.geist ({this.displayLarge = const TextStyle(fontSize: 57, height: 64 / 57, fontWeight: FontWeight.w400, fontFamily: _sans, package: fontPackage), this.displayMedium = const TextStyle(fontSize: 45, height: 52 / 45, fontWeight: FontWeight.w400, fontFamily: _sans, package: fontPackage), this.displaySmall = const TextStyle(fontSize: 36, height: 44 / 36, fontWeight: FontWeight.w400, fontFamily: _sans, package: fontPackage), this.headlineLarge = const TextStyle(fontSize: 32, height: 40 / 32, fontWeight: FontWeight.w400, fontFamily: _sans, package: fontPackage), this.headlineMedium = const TextStyle(fontSize: 28, height: 36 / 28, fontWeight: FontWeight.w400, fontFamily: _sans, package: fontPackage), this.headlineSmall = const TextStyle(fontSize: 24, height: 32 / 24, fontWeight: FontWeight.w400, fontFamily: _sans, package: fontPackage), this.titleLarge = const TextStyle(fontSize: 22, height: 28 / 22, fontWeight: FontWeight.w500, fontFamily: _sans, package: fontPackage), t...`
-- `factory MyTypography.custom (String fontFamily, {String? package})`
-- `final TextStyle bodyLarge;`
-- `final TextStyle bodyMedium;`
-- `final TextStyle bodySmall;`
-- `final TextStyle displayLarge;`
-- `final TextStyle displayMedium;`
-- `final TextStyle displaySmall;`
-- `final TextStyle headlineLarge;`
-- `final TextStyle headlineMedium;`
-- `final TextStyle headlineSmall;`
-- `final TextStyle labelLarge;`
-- `final TextStyle labelMedium;`
-- `final TextStyle labelSmall;`
-- `final TextStyle titleLarge;`
-- `final TextStyle titleMedium;`
-- `final TextStyle titleSmall;`
-- `static MyTypography lerp (MyTypography a, MyTypography b, double t)`
-- `static const String fontPackage;`
-- `static const String kDefaultFontFamily;`
-- `static const String kDefaultFontFamilyMono;`
-- `static const TextStyle geistMonoStyle;`
-- `static const TextStyle geistSansStyle;`
-
 ## My Ui Layer
 
 ### Purpose
@@ -1230,4 +836,308 @@ Owned public members:
 - Signature: `const kDefaultDuration;`
 
 The default duration of theme change animations.
+
+## Scroll Wrapper
+
+### Purpose
+
+Hides scrollbars and allows dragging with every pointer device for the scrollables below it.
+
+### Setup and platform
+
+No conditional platform restriction is declared for this family under `packages/*/lib/`.
+
+### Minimal supported import
+
+Preferred imports:
+- `package:nexa_theme/nexa_theme.dart`
+
+```dart
+import 'package:nexa_theme/nexa_theme.dart';
+```
+
+### State, callbacks, and async
+
+- No public controller type is declared in this family.
+- No callback-bearing public type was detected.
+- No public `Future` or `Stream` signature was detected.
+
+### Common mistakes
+
+- Do not import the defining `lib/src/` file.
+- Do not infer parameters or defaults beyond the signatures below.
+
+### Related public symbols
+
+`DisableScrollbar`, `MyScrollBehavior`, `MyScrollWrapper`, `MyScrollbar`, `NoThumbScrollBehavior`
+
+### `DisableScrollbar`
+
+- Kind: class
+- Import: `package:nexa_theme/nexa_theme.dart`
+- Source: `packages/nexa_theme/lib/src/themes/scroll_wrapper.dart`
+- Signature: `class DisableScrollbar extends StatelessWidget`
+
+Hides scrollbars and allows dragging with every pointer device for the
+scrollables below it.
+
+Owned public members:
+- `Widget build (BuildContext context)`
+- `const DisableScrollbar ({required this.child, super.key})`
+- `final Widget child;`
+
+### `MyScrollBehavior`
+
+- Kind: class
+- Import: `package:nexa_theme/nexa_theme.dart`
+- Source: `packages/nexa_theme/lib/src/themes/scroll_wrapper.dart`
+- Signature: `class MyScrollBehavior extends ScrollBehavior`
+
+Scroll behavior with bouncing physics everywhere.
+
+A [MyScrollbar] is shown for vertical scrolling on desktop platforms, and
+Android uses a stretching overscroll indicator.
+
+Owned public members:
+- `ScrollPhysics getScrollPhysics (BuildContext context)`
+- `Widget buildOverscrollIndicator (BuildContext context, Widget child, ScrollableDetails details)`
+- `Widget buildScrollbar (BuildContext context, Widget child, ScrollableDetails details)`
+- `const MyScrollBehavior ()`
+
+### `MyScrollWrapper`
+
+- Kind: class
+- Import: `package:nexa_theme/nexa_theme.dart`
+- Source: `packages/nexa_theme/lib/src/themes/scroll_wrapper.dart`
+- Signature: `class MyScrollWrapper extends StatelessWidget`
+
+Applies [MyScrollBehavior] to the scrollables below it.
+
+Owned public members:
+- `Widget build (BuildContext context)`
+- `const MyScrollWrapper ({required this.child, super.key, this.dragWithMouse = true, this.overscroll = true, this.scrollbars = true})`
+- `final Widget child;`
+- `final bool dragWithMouse, overscroll, scrollbars;`
+
+### `MyScrollbar`
+
+- Kind: class
+- Import: `package:nexa_theme/nexa_theme.dart`
+- Source: `packages/nexa_theme/lib/src/themes/scroll_wrapper.dart`
+- Signature: `class MyScrollbar extends StatelessWidget`
+
+A themed [Scrollbar] with a thin, rounded thumb in the border color.
+
+Owned public members:
+- `Widget build (BuildContext context)`
+- `const MyScrollbar ({required this.child, this.controller, super.key, this.theme})`
+- `final ScrollController? controller;`
+- `final ScrollbarThemeData? theme;`
+- `final Widget child;`
+
+### `NoThumbScrollBehavior`
+
+- Kind: class
+- Import: `package:nexa_theme/nexa_theme.dart`
+- Source: `packages/nexa_theme/lib/src/themes/scroll_wrapper.dart`
+- Signature: `class NoThumbScrollBehavior extends ScrollBehavior`
+
+Scroll behavior without scrollbars that can be dragged with touch, mouse,
+stylus and trackpad.
+
+Owned public members:
+- `Set<PointerDeviceKind> get dragDevices`
+- `Widget buildScrollbar (BuildContext context, Widget child, ScrollableDetails details)`
+
+## Theme
+
+### Purpose
+
+Provides a [MyThemeData] to its descendants.
+
+### Setup and platform
+
+No conditional platform restriction is declared for this family under `packages/*/lib/`.
+
+### Minimal supported import
+
+Preferred imports:
+- `package:nexa_theme/nexa_theme.dart`
+
+```dart
+import 'package:nexa_theme/nexa_theme.dart';
+```
+
+### State, callbacks, and async
+
+- No public controller type is declared in this family.
+- No callback-bearing public type was detected.
+- No public `Future` or `Stream` signature was detected.
+
+### Common mistakes
+
+- Do not import the defining `lib/src/` file.
+- Do not infer parameters or defaults beyond the signatures below.
+
+### Related public symbols
+
+`MyTheme`, `MyThemeAnimation`, `MyThemeAnimationState`, `MyThemeData`, `MyThemeDataTween`
+
+### `MyTheme`
+
+- Kind: class
+- Import: `package:nexa_theme/nexa_theme.dart`
+- Source: `packages/nexa_theme/lib/src/themes/theme.dart`
+- Signature: `class MyTheme extends InheritedTheme`
+
+Provides a [MyThemeData] to its descendants.
+
+Use [MyTheme.of] to read it.
+
+Owned public members:
+- `Widget wrap (BuildContext context, Widget child)`
+- `bool updateShouldNotify (covariant MyTheme oldWidget)`
+- `const MyTheme ({required this.data, required super.child, super.key})`
+- `final MyThemeData data;`
+- `static MyThemeData of (BuildContext context)`
+- `void debugFillProperties (DiagnosticPropertiesBuilder properties)`
+
+### `MyThemeAnimation`
+
+- Kind: class
+- Import: `package:nexa_theme/nexa_theme.dart`
+- Source: `packages/nexa_theme/lib/src/themes/theme.dart`
+- Signature: `class MyThemeAnimation extends ImplicitlyAnimatedWidget`
+
+Animates changes of [data] by implicitly interpolating the [MyTheme] it
+provides.
+
+Owned public members:
+- `MyThemeAnimationState createState ()`
+- `const MyThemeAnimation ({required this.data, required super.duration, required this.child, super.key, super.curve})`
+- `final MyThemeData data;`
+- `final Widget child;`
+
+### `MyThemeAnimationState`
+
+- Kind: class
+- Import: `package:nexa_theme/nexa_theme.dart`
+- Source: `packages/nexa_theme/lib/src/themes/theme.dart`
+- Signature: `class MyThemeAnimationState extends AnimatedWidgetBaseState<MyThemeAnimation>`
+
+State of [MyThemeAnimation] that holds the theme tween.
+
+Owned public members:
+- `Widget build (BuildContext context)`
+- `void forEachTween (TweenVisitor<dynamic> visitor)`
+
+### `MyThemeData`
+
+- Kind: class
+- Import: `package:nexa_theme/nexa_theme.dart`
+- Source: `packages/nexa_theme/lib/src/themes/theme.dart`
+- Signature: `class MyThemeData`
+
+The colors, typography and focus behavior of a design system theme.
+
+Provide it to the widget tree with [MyTheme].
+
+Owned public members:
+- `Brightness get brightness`
+- `MyThemeData ({required this.colorScheme, this.typography = const MyTypography.geist(), this.enableFocusOutline = true})`
+- `MyThemeData copyWith ({MyColorScheme? colorScheme, MyTypography? typography, bool? enableFocusOutline})`
+- `MyThemeData.defaults ()`
+- `String toString ()`
+- `bool operator == (Object other)`
+- `final MyColorScheme colorScheme;`
+- `final MyTypography typography;`
+- `final bool enableFocusOutline;`
+- `int get hashCode`
+- `static MyThemeData lerp (MyThemeData a, MyThemeData b, double t)`
+
+### `MyThemeDataTween`
+
+- Kind: class
+- Import: `package:nexa_theme/nexa_theme.dart`
+- Source: `packages/nexa_theme/lib/src/themes/theme.dart`
+- Signature: `class MyThemeDataTween extends Tween<MyThemeData>`
+
+A [Tween] that interpolates between two [MyThemeData]s.
+
+Owned public members:
+- `MyThemeData lerp (double t)`
+- `MyThemeDataTween ({required MyThemeData super.begin, required super.end})`
+
+## Typography
+
+### Purpose
+
+A set of text styles that matches the Material text theme slots.
+
+### Setup and platform
+
+No conditional platform restriction is declared for this family under `packages/*/lib/`.
+
+### Minimal supported import
+
+Preferred imports:
+- `package:nexa_theme/nexa_theme.dart`
+
+```dart
+import 'package:nexa_theme/nexa_theme.dart';
+```
+
+### State, callbacks, and async
+
+- No public controller type is declared in this family.
+- No callback-bearing public type was detected.
+- No public `Future` or `Stream` signature was detected.
+
+### Common mistakes
+
+- Do not import the defining `lib/src/` file.
+- Do not infer parameters or defaults beyond the signatures below.
+
+### Related public symbols
+
+`MyTypography`
+
+### `MyTypography`
+
+- Kind: class
+- Import: `package:nexa_theme/nexa_theme.dart`
+- Source: `packages/nexa_theme/lib/src/themes/typography.dart`
+- Signature: `class MyTypography`
+
+A set of text styles that matches the Material text theme slots.
+
+Use [MyTypography.geist] for the default Geist styles.
+
+Owned public members:
+- `MyTypography copyWith ({TextStyle? displayLarge, TextStyle? displayMedium, TextStyle? displaySmall, TextStyle? headlineLarge, TextStyle? headlineMedium, TextStyle? headlineSmall, TextStyle? titleLarge, TextStyle? titleMedium, TextStyle? titleSmall, TextStyle? bodyLarge, TextStyle? bodyMedium, TextStyle? bodySmall, TextStyle? labelLarge, TextStyle? labelMedium, TextStyle? labelSmall})`
+- `MyTypography scale (double factor)`
+- `const MyTypography ({required this.displayLarge, required this.displayMedium, required this.displaySmall, required this.headlineLarge, required this.headlineMedium, required this.headlineSmall, required this.titleLarge, required this.titleMedium, required this.titleSmall, required this.bodyLarge, required this.bodyMedium, required this.bodySmall, required this.labelLarge, required this.labelMedium, required this.labelSmall})`
+- `const MyTypography.geist ({this.displayLarge = const TextStyle(fontSize: 57, height: 64 / 57, fontWeight: FontWeight.w400, fontFamily: _sans, package: fontPackage), this.displayMedium = const TextStyle(fontSize: 45, height: 52 / 45, fontWeight: FontWeight.w400, fontFamily: _sans, package: fontPackage), this.displaySmall = const TextStyle(fontSize: 36, height: 44 / 36, fontWeight: FontWeight.w400, fontFamily: _sans, package: fontPackage), this.headlineLarge = const TextStyle(fontSize: 32, height: 40 / 32, fontWeight: FontWeight.w400, fontFamily: _sans, package: fontPackage), this.headlineMedium = const TextStyle(fontSize: 28, height: 36 / 28, fontWeight: FontWeight.w400, fontFamily: _sans, package: fontPackage), this.headlineSmall = const TextStyle(fontSize: 24, height: 32 / 24, fontWeight: FontWeight.w400, fontFamily: _sans, package: fontPackage), this.titleLarge = const TextStyle(fontSize: 22, height: 28 / 22, fontWeight: FontWeight.w500, fontFamily: _sans, package: fontPackage), t...`
+- `factory MyTypography.custom (String fontFamily, {String? package})`
+- `final TextStyle bodyLarge;`
+- `final TextStyle bodyMedium;`
+- `final TextStyle bodySmall;`
+- `final TextStyle displayLarge;`
+- `final TextStyle displayMedium;`
+- `final TextStyle displaySmall;`
+- `final TextStyle headlineLarge;`
+- `final TextStyle headlineMedium;`
+- `final TextStyle headlineSmall;`
+- `final TextStyle labelLarge;`
+- `final TextStyle labelMedium;`
+- `final TextStyle labelSmall;`
+- `final TextStyle titleLarge;`
+- `final TextStyle titleMedium;`
+- `final TextStyle titleSmall;`
+- `static MyTypography lerp (MyTypography a, MyTypography b, double t)`
+- `static const String fontPackage;`
+- `static const String kDefaultFontFamily;`
+- `static const String kDefaultFontFamilyMono;`
+- `static const TextStyle geistMonoStyle;`
+- `static const TextStyle geistSansStyle;`
 

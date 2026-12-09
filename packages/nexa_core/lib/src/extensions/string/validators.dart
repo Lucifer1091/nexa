@@ -40,7 +40,7 @@ extension StringValidators on String? {
   bool get isNotBlank => !isBlank;
 
   /// Returns `true` when this value matches email format.
-  bool get isEmail => isNotBlank && lowercase.matches(regex: Regex.email);
+  bool get isEmail => isNotBlank && lowercase.matches(regex: MyRegex.email);
 
   /// Returns `true` when this value looks like a valid phone number.
   ///
@@ -50,14 +50,14 @@ extension StringValidators on String? {
 
     if (this!.length > 16 || this!.length < 9) return false;
 
-    return RegexMatcher.match(this, regex: Regex.phone);
+    return MyRegexMatcher.match(this, regex: MyRegex.phone);
   }
 
   /// Returns `true` when this value is an absolute URL.
   bool get isUrl => isNotBlank && (Uri.tryParse(this!)?.isAbsolute ?? false);
 
   /// Returns `true` when this value contains only Latin letters.
-  bool get isAlpha => matches(regex: Regex.alpha);
+  bool get isAlpha => matches(regex: MyRegex.alpha);
 
   /// Checks if the `String` has only Latin characters.
   /// ### Example
@@ -90,7 +90,7 @@ extension StringValidators on String? {
   }
 
   /// Returns `true` when this value is alphanumeric.
-  bool get isAlphanumeric => matches(regex: Regex.alphanumeric);
+  bool get isAlphanumeric => matches(regex: MyRegex.alphanumeric);
 
   /// Returns `true` when this value can be parsed as [num].
   bool get isNum => toNumOrNull() != null;
@@ -102,13 +102,13 @@ extension StringValidators on String? {
   bool get isDouble => toDoubleOrNull() != null;
 
   /// Returns `true` when this value matches base64 format.
-  bool get isBase64 => matches(regex: Regex.base64);
+  bool get isBase64 => matches(regex: MyRegex.base64);
 
   /// Returns `true` when this value is hexadecimal.
-  bool get isHexadecimal => matches(regex: Regex.hexadecimal);
+  bool get isHexadecimal => matches(regex: MyRegex.hexadecimal);
 
   /// Returns `true` when this value is a hex color.
-  bool get isHexColor => matches(regex: Regex.hexColor);
+  bool get isHexColor => matches(regex: MyRegex.hexColor);
 
   /// Returns `true` when all letters are lowercase.
   bool get isLowerCase => isNotBlank && this == lowercase;
@@ -181,7 +181,7 @@ extension StringValidators on String? {
       version = version.toString();
     }
 
-    final RegExp? pattern = Regex.uuid[version];
+    final RegExp? pattern = MyRegex.uuid[version];
 
     return uppercase.matches(regex: pattern);
   }
@@ -197,13 +197,13 @@ extension StringValidators on String? {
   /// String foo = '887b7923-6d64-4396-8547-1ec1b86e081e';
   /// bool isGuid = foo.isGuid; // returns true
   /// ```
-  bool get isGuid => matches(regex: Regex.guid);
+  bool get isGuid => matches(regex: MyRegex.guid);
 
   /// Returns `true` when this value matches SHA-1 hash format.
-  bool get isSha1 => matches(regex: Regex.sha1);
+  bool get isSha1 => matches(regex: MyRegex.sha1);
 
   /// Returns `true` when this value matches SHA-256 hash format.
-  bool get isSha256 => matches(regex: Regex.sha256);
+  bool get isSha256 => matches(regex: MyRegex.sha256);
 
   /// Checks if the `String` provided is a valid credit card number using Luhn Algorithm.
   ///
@@ -218,7 +218,7 @@ extension StringValidators on String? {
 
     final String sanitized = this!.replaceAll(RegExp('[^0-9]+'), '');
 
-    if (!sanitized.matches(regex: Regex.creditCard)) return false;
+    if (!sanitized.matches(regex: MyRegex.creditCard)) return false;
 
     // Luhn algorithm
     int sum = 0;
@@ -257,7 +257,7 @@ extension StringValidators on String? {
     int checksum = 0;
 
     if (version == '10') {
-      if (!sanitized.matches(regex: Regex.isbn10Maybe)) return false;
+      if (!sanitized.matches(regex: MyRegex.isbn10Maybe)) return false;
 
       for (int i = 0; i < 9; i++) {
         checksum += (i + 1) * int.parse(sanitized[i]);
@@ -269,7 +269,7 @@ extension StringValidators on String? {
       }
       return (checksum % 11 == 0);
     } else if (version == '13') {
-      if (!sanitized.matches(regex: Regex.isbn13Maybe)) return false;
+      if (!sanitized.matches(regex: MyRegex.isbn13Maybe)) return false;
 
       final factor = [1, 3];
       for (int i = 0; i < 12; i++) {
@@ -297,20 +297,20 @@ extension StringValidators on String? {
     if (version == 'null') {
       return isIP(4) || isIP(6);
     } else if (version == '4') {
-      if (!matches(regex: Regex.ipv4Maybe)) return false;
+      if (!matches(regex: MyRegex.ipv4Maybe)) return false;
 
       final parts = this!.split('.')
         ..sort((a, b) => int.parse(a) - int.parse(b));
       return int.parse(parts[3]) <= 255;
     }
-    return version == '6' && matches(regex: Regex.ipv6);
+    return version == '6' && matches(regex: MyRegex.ipv6);
   }
 
   /// Returns `true` when this value matches MAC address format.
   bool get isMacAddress {
     if (isBlank) return false;
 
-    return matches(regex: Regex.macAddress);
+    return matches(regex: MyRegex.macAddress);
   }
 
   /// Checks if the `String` is a valid `json` format.
@@ -343,7 +343,7 @@ extension StringValidators on String? {
   /// String text = "Hello, こんにちは!";
   /// bool hasMultibyte = text.hasMultibyteCharacters(); // true
   /// ```
-  bool get isMultibyte => matches(regex: Regex.multibyte);
+  bool get isMultibyte => matches(regex: MyRegex.multibyte);
 
   /// Checks whether the `String` is a valid ASCII string.
   ///
@@ -358,7 +358,7 @@ extension StringValidators on String? {
   /// String foo = 'œ∑´®†¥¨ˆøπ';
   /// bool isAscii = foo.isAscii; // returns false;
   /// ```
-  bool get isAscii => matches(regex: Regex.ascii);
+  bool get isAscii => matches(regex: MyRegex.ascii);
 
   /// Checks whether the `String` complies to below rules :
   ///  * At least 1 uppercase
@@ -377,7 +377,7 @@ extension StringValidators on String? {
   bool get isStrongPassword {
     if (isBlank) return false;
 
-    return Regex.password.hasMatch(this!);
+    return MyRegex.password.hasMatch(this!);
   }
 
   /// Checks whether the `String` is an anagram of the provided `String`.
@@ -438,7 +438,7 @@ extension StringValidators on String? {
   bool get hasEscapedChars {
     if (isBlank) return false;
 
-    return this!.contains(Regex.escapedChar);
+    return this!.contains(MyRegex.escapedChar);
   }
 
   /// Checks whether the `String` has any whitespace characters.
@@ -457,7 +457,7 @@ extension StringValidators on String? {
   bool get hasWhitespace {
     if (isBlank) return false;
 
-    return this!.contains(Regex.whiteSpaces);
+    return this!.contains(MyRegex.whiteSpaces);
   }
 
   /// Returns `true` if this value contains any non-alphanumeric non-space char.
@@ -513,7 +513,7 @@ extension StringValidators on String? {
     bool unicode = false,
     bool dotAll = false,
   }) {
-    return RegexMatcher.match(
+    return MyRegexMatcher.match(
       this,
       regex: regex,
       pattern: pattern,
@@ -647,50 +647,50 @@ extension StringValidators on String? {
 
 /// Validators that detect the kind of file a path, URL or MIME type refers to.
 ///
-/// They are backed by the patterns in [Regex].
+/// They are backed by the patterns in [MyRegex].
 extension StringToFileValidators on String? {
   /// Returns `true` when this value is an image path/url/data URI.
   bool get isImage =>
       isNotBlank &&
-      (matches(regex: Regex.image) ||
-          matches(regex: Regex.imageUrl) ||
+      (matches(regex: MyRegex.image) ||
+          matches(regex: MyRegex.imageUrl) ||
           this!.startsWith('data:image'));
 
   /// Returns `true` when this value is an audio file path/url.
-  bool get isAudio => matches(regex: Regex.audio);
+  bool get isAudio => matches(regex: MyRegex.audio);
 
   /// Returns `true` when this value is a video file path/url.
-  bool get isVideo => matches(regex: Regex.video);
+  bool get isVideo => matches(regex: MyRegex.video);
 
   /// Returns `true` when this value is a text file path/url.
-  bool get isTxt => matches(regex: Regex.txt);
+  bool get isTxt => matches(regex: MyRegex.txt);
 
   /// Returns `true` when this value is a Word document path/url.
-  bool get isDoc => matches(regex: Regex.doc);
+  bool get isDoc => matches(regex: MyRegex.doc);
 
   /// Returns `true` when this value is an Excel file path/url.
-  bool get isExcel => matches(regex: Regex.excel);
+  bool get isExcel => matches(regex: MyRegex.excel);
 
   /// Returns `true` when this value is a PowerPoint file path/url.
-  bool get isPPT => matches(regex: Regex.ppt);
+  bool get isPPT => matches(regex: MyRegex.ppt);
 
   /// Returns `true` when this value is a PDF file path/url.
-  bool get isPdf => matches(regex: Regex.pdf);
+  bool get isPdf => matches(regex: MyRegex.pdf);
 
   /// Returns `true` when this value is an SVG path/url.
-  bool get isSvg => matches(regex: Regex.svg);
+  bool get isSvg => matches(regex: MyRegex.svg);
 
   /// Returns `true` when this value is a CSV path/url.
-  bool get isCsv => matches(regex: Regex.csv);
+  bool get isCsv => matches(regex: MyRegex.csv);
 
   /// Returns `true` when this value is an XML path/url.
-  bool get isXml => matches(regex: Regex.xml);
+  bool get isXml => matches(regex: MyRegex.xml);
 
   /// Returns `true` when this value is an archive path/url.
-  bool get isArchive => matches(regex: Regex.archive);
+  bool get isArchive => matches(regex: MyRegex.archive);
 
   /// Returns `true` when this value is a JSON file path/url.
-  bool get isJsonFile => matches(regex: Regex.json);
+  bool get isJsonFile => matches(regex: MyRegex.json);
 
   /// Returns `true` when this value matches any supported file type.
   bool get isFile =>

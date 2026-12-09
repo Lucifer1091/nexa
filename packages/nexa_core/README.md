@@ -23,13 +23,13 @@ import 'package:nexa_core/nexa_core.dart';
 orders.sumBy((o) => o.total);
 orders.groupBy((o) => o.customer, transform: (o) => o.total);
 
-TimeAgo.format(postedAt); // about 3 hours ago (31 locales)
+MyTimeAgo.format(postedAt); // about 3 hours ago (31 locales)
 
-final debouncer = Debouncer(const Duration(milliseconds: 300));
+final debouncer = MyDebouncer(const Duration(milliseconds: 300));
 debouncer.run(() => search(query)); // only the last call within 300 ms runs
 
-Guid.uuid(); // RFC 4122 version 4 UUID
-Guid.ulid(); // sortable 26-character ID
+MyGuid.uuid(); // RFC 4122 version 4 UUID
+MyGuid.ulid(); // sortable 26-character ID
 ```
 
 Smaller libraries are available when you only need one area:
@@ -44,8 +44,8 @@ Smaller libraries are available when you only need one area:
   style collection helpers (`sumBy`, `groupBy`, `distinctBy`, `chunks`,
   `joinToString`, …).
 - **`Either<L, R>`** for results without exceptions.
-- **Utilities:** `Debouncer`, `Throttler`, `CancelableRetry`,
-  `InMemoryCache`, `TimeUtils.runWithTimeout`, `Guid`, `TimeAgo`, `MyFaker` for test
+- **Utilities:** `MyDebouncer`, `MyThrottler`, `MyCancelableRetry`,
+  `MyCache`, `MyTimer.runWithTimeout`, `MyGuid`, `MyTimeAgo`, `MyFaker` for test
   data, and a `logger`.
 - **`MyPickedFile`**: one file interface for `dart:io` paths, web `blob:`
   URLs and bytes in memory.

@@ -6,16 +6,16 @@ import '../constants/types.dart';
 /// It will ignore any calls to [run] until [duration] has passed since the
 /// last call to [run].
 /// It can be used to de-bounce any method calls like search, filter, etc.
-final class Debouncer {
+final class MyDebouncer {
   /// Allows to create an instance with optional [Duration] with
   /// immediateFirstRun set to false. See [immediateFirstRun] for more details.
-  Debouncer([Duration? duration])
+  MyDebouncer([Duration? duration])
     : duration = duration ?? const Duration(milliseconds: 300),
       immediateFirstRun = false;
 
   /// Allows to create an instance with optional [Duration] with
   /// immediateFirstRun set to true. See [immediateFirstRun] for more details.
-  Debouncer.immediate([Duration? duration])
+  MyDebouncer.immediate([Duration? duration])
     : duration = duration ?? const Duration(milliseconds: 300),
       immediateFirstRun = true;
 
@@ -128,20 +128,20 @@ final class Debouncer {
 /// edge); without it the action runs when the window ends (trailing edge).
 /// Calls made while a window is open are ignored and the future they return
 /// never completes.
-final class Throttler {
-  /// Creates a [Throttler] with a throttle window of [duration].
+final class MyThrottler {
+  /// Creates a [MyThrottler] with a throttle window of [duration].
   ///
   /// [duration] defaults to 300 milliseconds. If [immediateFirstRun] is `true`,
   /// the call that opens a window runs immediately; otherwise it runs when
   /// the window ends.
-  Throttler([Duration? duration, this.immediateFirstRun = false])
+  MyThrottler([Duration? duration, this.immediateFirstRun = false])
     : duration = duration ?? const Duration(milliseconds: 300);
 
-  /// Creates a [Throttler] whose calls run immediately when they open a
+  /// Creates a [MyThrottler] whose calls run immediately when they open a
   /// window.
   ///
   /// [duration] defaults to 300 milliseconds.
-  Throttler.immediate([Duration? duration])
+  MyThrottler.immediate([Duration? duration])
     : duration = duration ?? const Duration(milliseconds: 300),
       immediateFirstRun = true;
 
@@ -207,7 +207,7 @@ final class Throttler {
   ///
   /// e.g.
   /// ```dart
-  /// final throttler = Throttler();
+  /// final throttler = MyThrottler();
   /// throttler(() async {
   ///   // your action here
   ///   print('throttled action');

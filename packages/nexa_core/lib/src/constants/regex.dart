@@ -3,9 +3,9 @@ import '../extensions/string/validators.dart';
 /// Collection of commonly used regular expressions.
 ///
 /// The patterns are static fields and cannot be instantiated. Use them directly
-/// with [RegExp.hasMatch], or through [RegexMatcher] for null-safe matching.
-class Regex {
-  Regex._();
+/// with [RegExp.hasMatch], or through [MyRegexMatcher] for null-safe matching.
+class MyRegex {
+  MyRegex._();
 
   /// Matches an email address.
   static RegExp email = RegExp(
@@ -243,8 +243,8 @@ class Regex {
 
 /// Helpers that test strings against [RegExp]s or patterns without throwing on
 /// null or blank input.
-abstract class RegexMatcher {
-  const RegexMatcher._();
+abstract class MyRegexMatcher {
+  const MyRegexMatcher._();
 
   /// Matches the input with the given pattern
   static bool match(
@@ -280,45 +280,66 @@ abstract class RegexMatcher {
   }
 
   /// Matches the input with the given pattern for the given file type
-  static bool matchFile(String input, RegexFileType type) {
+  static bool matchFile(String input, MyFileType type) {
     return switch (type) {
-      RegexFileType.image => matchMultiple(input, [
-        Regex.image,
-        Regex.mimeTypeImage,
+      MyFileType.image => matchMultiple(input, [
+        MyRegex.image,
+        MyRegex.mimeTypeImage,
       ]),
-      RegexFileType.svg => matchMultiple(input, [Regex.svg, Regex.mimeTypeSvg]),
-      RegexFileType.audio => matchMultiple(input, [
-        Regex.audio,
-        Regex.mimeTypeAudio,
+      MyFileType.svg => matchMultiple(input, [
+        MyRegex.svg,
+        MyRegex.mimeTypeSvg,
       ]),
-      RegexFileType.video => matchMultiple(input, [
-        Regex.video,
-        Regex.mimeTypeVideo,
+      MyFileType.audio => matchMultiple(input, [
+        MyRegex.audio,
+        MyRegex.mimeTypeAudio,
       ]),
-      RegexFileType.txt => matchMultiple(input, [Regex.txt, Regex.mimeTypeTxt]),
-      RegexFileType.doc => matchMultiple(input, [Regex.doc, Regex.mimeTypeDoc]),
-      RegexFileType.csv => matchMultiple(input, [Regex.csv, Regex.mimeTypeCsv]),
-      RegexFileType.excel => matchMultiple(input, [
-        Regex.excel,
-        Regex.mimeTypeExcel,
+      MyFileType.video => matchMultiple(input, [
+        MyRegex.video,
+        MyRegex.mimeTypeVideo,
       ]),
-      RegexFileType.ppt => matchMultiple(input, [Regex.ppt, Regex.mimeTypePpt]),
-      RegexFileType.pdf => matchMultiple(input, [Regex.pdf, Regex.mimeTypePdf]),
-      RegexFileType.json => matchMultiple(input, [
-        Regex.json,
-        Regex.mimeTypeJson,
+      MyFileType.txt => matchMultiple(input, [
+        MyRegex.txt,
+        MyRegex.mimeTypeTxt,
       ]),
-      RegexFileType.archive => matchMultiple(input, [
-        Regex.archive,
-        Regex.mimeTypeArchive,
+      MyFileType.doc => matchMultiple(input, [
+        MyRegex.doc,
+        MyRegex.mimeTypeDoc,
       ]),
-      RegexFileType.xml => matchMultiple(input, [Regex.xml, Regex.mimeTypeXml]),
+      MyFileType.csv => matchMultiple(input, [
+        MyRegex.csv,
+        MyRegex.mimeTypeCsv,
+      ]),
+      MyFileType.excel => matchMultiple(input, [
+        MyRegex.excel,
+        MyRegex.mimeTypeExcel,
+      ]),
+      MyFileType.ppt => matchMultiple(input, [
+        MyRegex.ppt,
+        MyRegex.mimeTypePpt,
+      ]),
+      MyFileType.pdf => matchMultiple(input, [
+        MyRegex.pdf,
+        MyRegex.mimeTypePdf,
+      ]),
+      MyFileType.json => matchMultiple(input, [
+        MyRegex.json,
+        MyRegex.mimeTypeJson,
+      ]),
+      MyFileType.archive => matchMultiple(input, [
+        MyRegex.archive,
+        MyRegex.mimeTypeArchive,
+      ]),
+      MyFileType.xml => matchMultiple(input, [
+        MyRegex.xml,
+        MyRegex.mimeTypeXml,
+      ]),
     };
   }
 }
 
-/// The kinds of files [RegexMatcher.matchFile] can recognise.
-enum RegexFileType {
+/// The kinds of files [MyRegexMatcher.matchFile] can recognise.
+enum MyFileType {
   /// A file name or MIME type of an image.
   image,
 

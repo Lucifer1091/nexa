@@ -96,11 +96,11 @@ extension SanitizerExtensions on String? {
     return this!.replaceAll(regex, '');
   }
 
-  /// Removes escaped control characters matched by [Regex.escapedChar].
+  /// Removes escaped control characters matched by [MyRegex.escapedChar].
   String? get removeEscapedChars {
     if (isBlank) return this;
 
-    return this!.replaceAll(Regex.escapedChar, '');
+    return this!.replaceAll(MyRegex.escapedChar, '');
   }
 
   /// Removes all whitespace characters.
@@ -112,7 +112,7 @@ extension SanitizerExtensions on String? {
   String? get removeWhiteSpace {
     if (isBlank) return this;
 
-    return this!.replaceAll(Regex.whiteSpaces, '');
+    return this!.replaceAll(MyRegex.whiteSpaces, '');
   }
 
   /// Removes punctuation characters (keeps letters, numbers, underscore, spaces).

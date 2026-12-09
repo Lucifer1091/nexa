@@ -3,11 +3,11 @@ import 'dart:math';
 /// Generates unique identifiers: UUIDs, ULIDs and random IDs.
 ///
 /// ```dart
-/// Guid.uuid(); // 'f47ac10b-58cc-4372-a567-0e02b2c3d479'
-/// Guid.ulid(); // '01JEB8Z3M5Q7R9T1V3X5Z7B9D1'
-/// Guid.randomId(12); // 'aZ3kP9qL2mX7'
+/// MyGuid.uuid(); // 'f47ac10b-58cc-4372-a567-0e02b2c3d479'
+/// MyGuid.ulid(); // '01JEB8Z3M5Q7R9T1V3X5Z7B9D1'
+/// MyGuid.randomId(12); // 'aZ3kP9qL2mX7'
 /// ```
-abstract final class Guid {
+abstract final class MyGuid {
   static final Random _secure = Random.secure();
 
   /// Returns a random version 4 UUID as defined by RFC 4122, such as

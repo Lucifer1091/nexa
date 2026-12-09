@@ -10,9 +10,9 @@ Future<void> _wait([Duration d = const Duration(milliseconds: 40)]) =>
     Future<void>.delayed(d);
 
 void main() {
-  group('Throttler.immediateFirstRun', () {
+  group('MyThrottler.immediateFirstRun', () {
     test('false: the first call runs when the window ends', () async {
-      final t = Throttler(_tick);
+      final t = MyThrottler(_tick);
       final calls = <int>[];
       final first = t.run(() {
         calls.add(1);
@@ -32,7 +32,7 @@ void main() {
     });
 
     test('true: the first call runs immediately', () async {
-      final t = Throttler.immediate(_tick);
+      final t = MyThrottler.immediate(_tick);
       final calls = <int>[];
       unawaited(t.run(() => calls.add(1)));
       unawaited(t.run(() => calls.add(2)));
@@ -44,7 +44,7 @@ void main() {
     });
 
     test('the per-call argument overrides the instance setting', () async {
-      final t = Throttler(_tick);
+      final t = MyThrottler(_tick);
       final calls = <int>[];
       unawaited(t.run(() => calls.add(1), immediateFirstRun: true));
       await Future<void>.delayed(Duration.zero);
@@ -53,7 +53,7 @@ void main() {
     });
 
     test('cancel drops a pending trailing call', () async {
-      final t = Throttler(_tick);
+      final t = MyThrottler(_tick);
       final calls = <int>[];
       unawaited(t.run(() => calls.add(1)));
       t.cancel();
@@ -63,9 +63,9 @@ void main() {
     });
   });
 
-  group('InMemoryCache concurrent fetches', () {
+  group('MyCache concurrent fetches', () {
     test('concurrent callers for one key share a single fetch', () async {
-      final cache = InMemoryCache<int>(const Duration(seconds: 10));
+      final cache = MyCache<int>(const Duration(seconds: 10));
       var calls = 0;
       final gate = Completer<void>();
       Future<int> load() async {
@@ -86,7 +86,7 @@ void main() {
     });
 
     test('different keys are fetched independently', () async {
-      final cache = InMemoryCache<String>(const Duration(seconds: 10));
+      final cache = MyCache<String>(const Duration(seconds: 10));
       final results = await Future.wait([
         cache.fetch(() async => 'a', key: 'a'),
         cache.fetch(() async => 'b', key: 'b'),
@@ -95,7 +95,7 @@ void main() {
     });
 
     test('a failed fetch is shared, not cached, and retried', () async {
-      final cache = InMemoryCache<int>(const Duration(seconds: 10));
+      final cache = MyCache<int>(const Duration(seconds: 10));
       var calls = 0;
       final gate = Completer<void>();
       Future<int> failing() async {
@@ -115,7 +115,7 @@ void main() {
     });
 
     test('a callback that throws synchronously is not cached', () async {
-      final cache = InMemoryCache<int>(const Duration(seconds: 10));
+      final cache = MyCache<int>(const Duration(seconds: 10));
       await expectLater(
         cache.fetch(() => throw StateError('sync'), key: 'k'),
         throwsStateError,

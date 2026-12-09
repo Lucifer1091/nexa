@@ -39,7 +39,7 @@ class HomePage extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           spacing: 16,
           children: [
-            MyText('Signed in ${TimeAgo.format(DateTime.now())}'),
+            MyText('Signed in ${MyTimeAgo.format(DateTime.now())}'),
             const MyLinkText('Docs: https://pub.dev/packages/nexa'),
             MyButton(
               text: 'Say hello',

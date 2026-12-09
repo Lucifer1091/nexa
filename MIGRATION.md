@@ -87,6 +87,25 @@ To depend on less, map each old entrypoint to its new library:
   | `MyRadioGroup(directionalTdRadios:)` | `MyRadioGroup(radios:)` |
   | `Position` (range slider thumb) | `MySliderThumb` |
 
+- **`nexa_core` utilities take the `My` prefix.** Rename:
+
+  | common_tools | nexa_core |
+  |---|---|
+  | `Regex` | `MyRegex` |
+  | `RegexFileType` | `MyFileType` |
+  | `RegexMatcher` | `MyRegexMatcher` |
+  | `Guid` | `MyGuid` |
+  | `TimeUtils` | `MyTimer` |
+  | `TimeAgo` | `MyTimeAgo` |
+  | `Debouncer` | `MyDebouncer` |
+  | `Throttler` | `MyThrottler` |
+  | `InMemoryCache` | `MyCache` |
+  | `CancelableRetry` | `MyCancelableRetry` |
+  | `CancelableOperation` | `MyCancelableOperation` |
+  | `CancelableCompleter` | `MyCancelableCompleter` |
+
+  `MyPickedFile` and the `logger` instance keep their names.
+
 - **Internals are no longer exported:** `TDPopupBasePanel`, the slider's
   `TDCapsule*` track shapes, `TDLoadingPainter` (unused, removed), the page
   indicator painters, `DelayTween` (unused, removed), the reorderable grid's
@@ -99,9 +118,9 @@ To depend on less, map each old entrypoint to its new library:
   reading it always threw) is removed.
 - **`MyMultiTapDetector.tapCount`** defaults to 2 (the old default of 1 failed
   its own assert).
-- **`Guid.uuid()`** returns a real RFC 4122 version 4 UUID
+- **`MyGuid.uuid()`** returns a real RFC 4122 version 4 UUID
   (`f47ac10b-58cc-4372-a567-0e02b2c3d479`) and no longer takes a length. For
-  the old random letters-and-digits string use `Guid.randomId([length])`. All
+  the old random letters-and-digits string use `MyGuid.randomId([length])`. All
   IDs now come from `Random.secure()`.
 - **`logger`** no longer uses `package:logger` (it imported `dart:io`,
   which made every nexa package incompatible with Wasm). It has the same
@@ -163,9 +182,9 @@ To depend on less, map each old entrypoint to its new library:
     exactly `exp`. A non-numeric `exp` / `iat` throws `FormatException`.
   - `RetryPolicy(maxAttempts:)` below 1 fails an assert (release builds
     send once).
-  - `Throttler()` (default `immediateFirstRun: false`) runs the action when
-    the window ends; use `Throttler.immediate()` to run it at once.
-  - `InMemoryCache.fetch` runs the callback once for concurrent calls on a
+  - `MyThrottler()` (default `immediateFirstRun: false`) runs the action when
+    the window ends; use `MyThrottler.immediate()` to run it at once.
+  - `MyCache.fetch` runs the callback once for concurrent calls on a
     key, and doesn't cache failures.
   - `start.to(end, inclusive: false)` excludes `start` as well as `end`.
 - **All default UI text comes from `MyTranslations`** (`nexa_theme`), so
@@ -200,7 +219,7 @@ To depend on less, map each old entrypoint to its new library:
   - `DateTime.isNight` ends at 04:59, not 05:59. `isSameDate`, `isToday`
     and the month-boundary checks no longer slip a day near midnight outside
     UTC. `isSameWeek` also compares the year.
-  - `CancelableRetry.maxAttempts` counts the first call (the default of 8
+  - `MyCancelableRetry.maxAttempts` counts the first call (the default of 8
     used to allow 9 calls). A request that throws no longer leaves it stuck
     "running".
   - `runWithTimeout` now throws `TimeoutException` when the task is slow.

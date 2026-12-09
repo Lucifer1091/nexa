@@ -102,8 +102,8 @@ Map<String, LookupMessages> _lookupMessagesMap = {
 ///
 /// Texts come from the language registered under the locale code, falling back
 /// to English.
-class TimeAgo {
-  const TimeAgo._();
+class MyTimeAgo {
+  const MyTimeAgo._();
 
   /// Returns [value] formatted as a duration in [unit] in the given [langCode].
   ///

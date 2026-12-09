@@ -2,10 +2,10 @@
 ///
 /// Messages are printed only in debug builds (when assertions are enabled),
 /// so release builds stay silent.
-const logger = NexaLogger._();
+const logger = MyLogger._();
 
-/// The severity of a [NexaLogger] message, from least to most severe.
-enum NexaLogLevel {
+/// The severity of a [MyLogger] message, from least to most severe.
+enum MyLogLevel {
   /// Fine-grained tracing output.
   trace,
 
@@ -28,50 +28,50 @@ enum NexaLogLevel {
 /// A minimal debug-only console logger; use the shared [logger] instance.
 ///
 /// It has no dependencies, so it works on every platform, Wasm included.
-final class NexaLogger {
-  const NexaLogger._();
+final class MyLogger {
+  const MyLogger._();
 
   /// The number of stack frames printed when `showDetails` is `true` and no
   /// stack trace is given.
   static const int detailFrames = 12;
 
-  /// Logs [message] at [NexaLogLevel.trace].
+  /// Logs [message] at [MyLogLevel.trace].
   void trace(Object? message, {bool showDetails = false}) =>
-      log(NexaLogLevel.trace, message, showDetails: showDetails);
+      log(MyLogLevel.trace, message, showDetails: showDetails);
 
-  /// Logs [message] at [NexaLogLevel.debug].
+  /// Logs [message] at [MyLogLevel.debug].
   void debug(Object? message, {bool showDetails = false}) =>
-      log(NexaLogLevel.debug, message, showDetails: showDetails);
+      log(MyLogLevel.debug, message, showDetails: showDetails);
 
-  /// Logs [message] at [NexaLogLevel.info].
+  /// Logs [message] at [MyLogLevel.info].
   void info(Object? message, {bool showDetails = false}) =>
-      log(NexaLogLevel.info, message, showDetails: showDetails);
+      log(MyLogLevel.info, message, showDetails: showDetails);
 
-  /// Logs [message] at [NexaLogLevel.warn].
+  /// Logs [message] at [MyLogLevel.warn].
   void warn(Object? message, {bool showDetails = false}) =>
-      log(NexaLogLevel.warn, message, showDetails: showDetails);
+      log(MyLogLevel.warn, message, showDetails: showDetails);
 
-  /// Logs [message] at [NexaLogLevel.error], followed by [stackTrace] if
+  /// Logs [message] at [MyLogLevel.error], followed by [stackTrace] if
   /// given.
   void error(
     Object? message, {
     StackTrace? stackTrace,
     bool showDetails = false,
   }) => log(
-    NexaLogLevel.error,
+    MyLogLevel.error,
     message,
     stackTrace: stackTrace,
     showDetails: showDetails,
   );
 
-  /// Logs [message] at [NexaLogLevel.fatal], followed by [stackTrace] if
+  /// Logs [message] at [MyLogLevel.fatal], followed by [stackTrace] if
   /// given.
   void fatal(
     Object? message, {
     StackTrace? stackTrace,
     bool showDetails = false,
   }) => log(
-    NexaLogLevel.fatal,
+    MyLogLevel.fatal,
     message,
     stackTrace: stackTrace,
     showDetails: showDetails,
@@ -83,7 +83,7 @@ final class NexaLogger {
   /// [stackTrace], the first [detailFrames] frames of the caller's stack are
   /// printed instead.
   void log(
-    NexaLogLevel level,
+    MyLogLevel level,
     Object? message, {
     StackTrace? stackTrace,
     bool showDetails = false,
@@ -111,7 +111,7 @@ final class NexaLogger {
           (line) =>
               line.trim().isEmpty ||
               line.trim() == 'Error' ||
-              line.contains('NexaLogger') ||
+              line.contains('MyLogger') ||
               line.contains('utilities/logger.dart'),
         )
         .take(detailFrames)

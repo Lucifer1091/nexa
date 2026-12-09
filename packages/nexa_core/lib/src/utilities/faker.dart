@@ -103,7 +103,7 @@ class MyFaker {
     final random = Random();
 
     return {
-      'id': Guid.ulid(),
+      'id': MyGuid.ulid(),
       'name': name,
       'image': 'https://picsum.photos/300/300',
       // Generates random age between 18 and 60

@@ -5,7 +5,7 @@ import 'dart:typed_data';
 
 import 'package:web/web.dart' as web;
 
-import 'my_picked_file.dart';
+import 'picked_file.dart';
 
 /// Creates a [MyPickedFile] whose contents are fetched from the URL [path]
 /// (for example a `blob:` URL).

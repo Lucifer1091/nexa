@@ -397,11 +397,11 @@ extension DateConversions on DateTime {
 extension ParseDateTime on String? {
   /// Checks whether this string can be interpreted as a date/time value.
   ///
-  /// This first checks [Regex.date], then falls back to [DateTime.parse].
+  /// This first checks [MyRegex.date], then falls back to [DateTime.parse].
   bool get isDate {
     if (isBlank) return false;
 
-    if (matches(regex: Regex.date)) return true;
+    if (matches(regex: MyRegex.date)) return true;
 
     try {
       DateTime.parse(this!);

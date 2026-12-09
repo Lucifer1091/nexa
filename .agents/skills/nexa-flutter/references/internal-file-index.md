@@ -55,14 +55,13 @@ Files under `packages/*/lib/src/` are implementation details. Navigate them when
 | `packages/nexa_core/lib/src/models/_picked_file_platform_io.dart` | internal implementation | data-types / models | 0 | no |
 | `packages/nexa_core/lib/src/models/_picked_file_platform_stub.dart` | internal implementation | data-types / models | 0 | no |
 | `packages/nexa_core/lib/src/models/_picked_file_platform_web.dart` | internal implementation | data-types / models | 0 | no |
-| `packages/nexa_core/lib/src/models/my_picked_file.dart` | conditional platform implementation | data-types / models | 1 | no |
+| `packages/nexa_core/lib/src/models/picked_file.dart` | conditional platform implementation | data-types / models | 1 | no |
+| `packages/nexa_core/lib/src/utilities/cache.dart` | internal implementation | utilities / utilities | 1 | no |
 | `packages/nexa_core/lib/src/utilities/cancelable_retry.dart` | internal implementation | utilities / utilities | 4 | no |
 | `packages/nexa_core/lib/src/utilities/debouncer.dart` | internal implementation | utilities / utilities | 2 | no |
 | `packages/nexa_core/lib/src/utilities/faker.dart` | internal implementation | utilities / utilities | 1 | no |
 | `packages/nexa_core/lib/src/utilities/guid.dart` | internal implementation | utilities / utilities | 1 | no |
-| `packages/nexa_core/lib/src/utilities/in_memory_cache.dart` | internal implementation | utilities / utilities | 1 | no |
 | `packages/nexa_core/lib/src/utilities/logger.dart` | internal implementation | utilities / utilities | 3 | no |
-| `packages/nexa_core/lib/src/utilities/time_utils.dart` | internal implementation | utilities / utilities | 1 | no |
 | `packages/nexa_core/lib/src/utilities/timeago/index.dart` | internal export index | utilities / utilities | 0 | no |
 | `packages/nexa_core/lib/src/utilities/timeago/messages/ar_messages.dart` | internal implementation | utilities / utilities | 2 | no |
 | `packages/nexa_core/lib/src/utilities/timeago/messages/az_messages.dart` | internal implementation | utilities / utilities | 2 | no |
@@ -98,6 +97,7 @@ Files under `packages/*/lib/src/` are implementation details. Navigate them when
 | `packages/nexa_core/lib/src/utilities/timeago/messages/vi_messages.dart` | internal implementation | utilities / utilities | 2 | no |
 | `packages/nexa_core/lib/src/utilities/timeago/messages/zh_messages.dart` | internal implementation | utilities / utilities | 2 | no |
 | `packages/nexa_core/lib/src/utilities/timeago/timeago.dart` | internal implementation | utilities / utilities | 1 | no |
+| `packages/nexa_core/lib/src/utilities/timer.dart` | internal implementation | utilities / utilities | 1 | no |
 | `packages/nexa_core/lib/string.dart` | public facade | core / general | 0 | yes |
 | `packages/nexa_network/lib/nexa_network.dart` | public facade | core / general | 0 | yes |
 | `packages/nexa_network/lib/src/core/auth_refresh_strategy.dart` | internal implementation | core / general | 1 | no |
@@ -147,13 +147,14 @@ Files under `packages/*/lib/src/` are implementation details. Navigate them when
 | `packages/nexa_theme/lib/context.dart` | public facade | core / general | 0 | yes |
 | `packages/nexa_theme/lib/localization.dart` | public facade | localization / general | 0 | yes |
 | `packages/nexa_theme/lib/nexa_theme.dart` | public facade | core / general | 0 | yes |
-| `packages/nexa_theme/lib/src/constants/my_radius.dart` | internal implementation | data-types / constants | 3 | no |
+| `packages/nexa_theme/lib/src/constants/colors.dart` | internal implementation | data-types / constants | 1 | no |
+| `packages/nexa_theme/lib/src/constants/radius.dart` | internal implementation | data-types / constants | 3 | no |
 | `packages/nexa_theme/lib/src/constants/shadows.dart` | internal implementation | data-types / constants | 1 | no |
-| `packages/nexa_theme/lib/src/constants/theme_colors.dart` | internal implementation | data-types / constants | 1 | no |
 | `packages/nexa_theme/lib/src/extensions/context/theme.dart` | internal implementation | extensions / context | 1 | no |
 | `packages/nexa_theme/lib/src/extensions/context/typography.dart` | internal implementation | extensions / context | 1 | no |
 | `packages/nexa_theme/lib/src/extensions/misc/color.dart` | internal implementation | extensions / misc | 2 | no |
-| `packages/nexa_theme/lib/src/localization/my_translations.dart` | internal implementation | localization / my_translations | 4 | no |
+| `packages/nexa_theme/lib/src/localization/translations.dart` | internal implementation | localization / translations | 4 | no |
+| `packages/nexa_theme/lib/src/themes/color_scheme.dart` | internal implementation | theme / color_scheme | 3 | no |
 | `packages/nexa_theme/lib/src/themes/color_schemes/amber.dart` | internal implementation | theme / color_schemes | 1 | no |
 | `packages/nexa_theme/lib/src/themes/color_schemes/blue.dart` | internal implementation | theme / color_schemes | 1 | no |
 | `packages/nexa_theme/lib/src/themes/color_schemes/brown.dart` | internal implementation | theme / color_schemes | 1 | no |
@@ -183,12 +184,10 @@ Files under `packages/*/lib/src/` are implementation details. Navigate them when
 | `packages/nexa_theme/lib/src/themes/color_schemes/yellow.dart` | internal implementation | theme / color_schemes | 1 | no |
 | `packages/nexa_theme/lib/src/themes/color_schemes/zinc.dart` | internal implementation | theme / color_schemes | 1 | no |
 | `packages/nexa_theme/lib/src/themes/index.dart` | internal export index | theme / index | 0 | no |
-| `packages/nexa_theme/lib/src/themes/my_color_scheme.dart` | internal implementation | theme / my_color_scheme | 3 | no |
-| `packages/nexa_theme/lib/src/themes/my_colors.dart` | internal implementation | theme / my_colors | 1 | no |
-| `packages/nexa_theme/lib/src/themes/my_material_theme.dart` | internal implementation | theme / my_material_theme | 2 | no |
-| `packages/nexa_theme/lib/src/themes/my_scroll_wrapper.dart` | internal implementation | theme / my_scroll_wrapper | 5 | no |
-| `packages/nexa_theme/lib/src/themes/my_theme.dart` | internal implementation | theme / my_theme | 5 | no |
-| `packages/nexa_theme/lib/src/themes/my_typography.dart` | internal implementation | theme / my_typography | 1 | no |
+| `packages/nexa_theme/lib/src/themes/material_theme.dart` | internal implementation | theme / material_theme | 2 | no |
+| `packages/nexa_theme/lib/src/themes/scroll_wrapper.dart` | internal implementation | theme / scroll_wrapper | 5 | no |
+| `packages/nexa_theme/lib/src/themes/theme.dart` | internal implementation | theme / theme | 5 | no |
+| `packages/nexa_theme/lib/src/themes/typography.dart` | internal implementation | theme / typography | 1 | no |
 | `packages/nexa_theme/lib/themes.dart` | public facade | core / general | 0 | yes |
 | `packages/nexa_ui/lib/components.dart` | public facade | core / general | 0 | yes |
 | `packages/nexa_ui/lib/components/actions.dart` | public facade | components / actions | 0 | yes |

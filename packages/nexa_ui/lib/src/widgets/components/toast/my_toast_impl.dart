@@ -193,7 +193,7 @@ class _MyToastImpl {
           )
         : null;
 
-    final String toastId = Guid.uuid();
+    final String toastId = MyGuid.uuid();
     late final OverlayEntry overlayEntry;
     var closed = false;
 
