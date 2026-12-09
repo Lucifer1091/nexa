@@ -104,7 +104,9 @@ void main() {
     '#fff': true,
     '#A1B2C3': true,
     'a1b2c3': true,
-    '#abcd': false,
+    '#abcd': true,
+    '#A1B2C3D4': true,
+    '#abcde': false,
     '#ggg': false,
   });
   _table('isLowerCase', (s) => s.isLowerCase, {
@@ -473,6 +475,156 @@ void main() {
       expect(MyRegex.date.hasMatch('29-02-2024'), isTrue);
       expect(MyRegex.date.hasMatch('29.02.2023'), isFalse);
       expect(MyRegex.date.hasMatch('31/04/2024'), isFalse);
+    });
+  });
+
+  group('MyRegex', () {
+    void check(RegExp regex, Map<String, bool> cases) {
+      cases.forEach((input, expected) {
+        expect(regex.hasMatch(input), expected, reason: input);
+      });
+    }
+
+    test('phone accepts real formats and rejects junk', () {
+      check(MyRegex.phone, {
+        '+1 (555) 123-4567': true,
+        '(210) 123-4567': true,
+        '(555)123-4567': true,
+        '+30 6912345678': true,
+        '555.123.4567': true,
+        '++++1': false,
+        '1-----': false,
+        '555)123': false,
+        '12': false,
+        '1234567890123456': false,
+      });
+    });
+
+    test('creditCard accepts Mastercard 2-series and UnionPay', () {
+      check(MyRegex.creditCard, {
+        '2221000000000009': true,
+        '2720990000000007': true,
+        '6200000000000005': true,
+        '2220000000000000': false,
+        '2721000000000000': false,
+      });
+    });
+
+    test('uuid and email ignore case', () {
+      const v4 = '9b2f8a1e-3c4d-4e5f-8a6b-7c8d9e0f1a2b';
+      expect(MyRegex.uuid['4']!.hasMatch(v4), isTrue);
+      expect(MyRegex.uuid['all']!.hasMatch(v4.toUpperCase()), isTrue);
+      expect(MyRegex.email.hasMatch('John@Example.COM'), isTrue);
+    });
+
+    test('uuid map cannot be modified', () {
+      expect(() => MyRegex.uuid['7'] = RegExp(''), throwsUnsupportedError);
+    });
+
+    test('mime types ignore case and parameters', () {
+      check(MyRegex.mimeTypeJson, {
+        'application/json; charset=utf-8': true,
+        'Application/JSON': true,
+        'application/jsonx': false,
+      });
+      check(MyRegex.mimeTypeTxt, {
+        'text/plain;charset=UTF-8': true,
+        'text/rtf': true,
+      });
+      check(MyRegex.mimeTypeExcel, {'application/vndXms-excel': false});
+      check(MyRegex.mimeTypePpt, {'application/vndXms-powerpoint': false});
+    });
+
+    test('archive detects 7z, rar, gzip and bzip2', () {
+      for (final input in [
+        'application/x-7z-compressed',
+        'application/x-rar-compressed',
+        'application/vnd.rar',
+        'application/gzip',
+        'application/x-bzip2',
+        'a.bz2',
+        'a.tgz',
+      ]) {
+        expect(
+          MyRegexMatcher.matchFile(input, MyFileType.archive),
+          isTrue,
+          reason: input,
+        );
+      }
+    });
+
+    test('svg is never an image', () {
+      expect(
+        MyRegexMatcher.matchFile('image/svg+xml', MyFileType.image),
+        isFalse,
+      );
+      expect(MyRegexMatcher.matchFile('a.svg', MyFileType.image), isFalse);
+      expect(MyRegexMatcher.matchFile('image/svg+xml', MyFileType.svg), isTrue);
+    });
+
+    test('newer image and audio extensions', () {
+      check(MyRegex.image, {'a.HEIC': true, 'a.avif': true, 'a.ico': true});
+      check(MyRegex.audio, {'a.m4a': true, 'a.opus': true});
+    });
+
+    test('imageUrl matches whole image URLs', () {
+      check(MyRegex.imageUrl, {
+        'https://x.com/A.JPG': true,
+        'https://x.com:8080/a.jpg': true,
+        'https://x.com/a%20b.png': true,
+        'https://x.com/~u/a.png?w=1#top': true,
+        'http:a.png': false,
+        'https://x.com/a.png.html': false,
+        'ftp://x.com/a.png': false,
+      });
+    });
+
+    test('password accepts any special character', () {
+      check(MyRegex.password, {
+        'Abcdef1%': true,
+        'Abcdef1_': true,
+        'Abcdef12': false,
+        'Abcdef1 ': false,
+      });
+    });
+
+    test('ipv6 accepts embedded IPv4', () {
+      check(MyRegex.ipv6, {
+        '::ffff:192.168.1.1': true,
+        '::192.168.1.1': true,
+        '64:ff9b::192.0.2.33': true,
+        '1:2:3:4:5:6:1.2.3.4': true,
+        '::ffff:256.1.1.1': false,
+        '::1': true,
+      });
+    });
+
+    test('sha256 matches its documented example', () {
+      expect(
+        MyRegex.sha256.hasMatch(
+          'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855',
+        ),
+        isTrue,
+      );
+    });
+  });
+
+  group('MyRegexMatcher.match', () {
+    test('an empty pattern never matches', () {
+      expect(MyRegexMatcher.match('a', pattern: ''), isFalse);
+      expect(MyRegexMatcher.match('a'), isFalse);
+    });
+
+    test('flags apply to pattern', () {
+      expect(MyRegexMatcher.match('ABC', pattern: 'abc'), isFalse);
+      expect(
+        MyRegexMatcher.match('ABC', pattern: 'abc', caseSensitive: false),
+        isTrue,
+      );
+    });
+
+    test('matchFile handles null input', () {
+      expect(MyRegexMatcher.matchFile(null, MyFileType.pdf), isFalse);
     });
   });
 }

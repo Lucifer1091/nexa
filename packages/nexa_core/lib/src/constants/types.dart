@@ -1,19 +1,19 @@
 import 'dart:async';
 
-/// A map with [String] keys and [String] values.
-///
-/// Useful for query parameters, headers, and key-value form data.
-typedef StringMap = Map<String, String>;
-
 /// A JSON-like map with [String] keys and dynamic values.
 ///
 /// This is the most common shape used for serialized API payloads.
 typedef Json = Map<String, dynamic>;
 
+/// A map with [String] keys and [String] values.
+///
+/// Useful for query parameters, headers, and key-value form data.
+typedef StringMap = Map<String, String>;
+
 /// A dynamic key/value map for loosely typed payloads.
 ///
 /// Prefer [Json] when possible to keep keys strongly typed.
-typedef DynamicJson = Map<dynamic, dynamic>;
+typedef DynamicMap = Map<dynamic, dynamic>;
 
 /// A synchronous boolean condition for a given value.
 ///
@@ -23,13 +23,17 @@ typedef DynamicJson = Map<dynamic, dynamic>;
 /// ```
 typedef Predicate<T> = bool Function(T value);
 
-/// An async/sync boolean condition for an optional value.
+/// A boolean condition for a given value that may be computed synchronously or
+/// asynchronously.
+///
+/// Use a nullable type argument, such as `FuturePredicate<String?>`, when the
+/// value can be null.
 ///
 /// Example:
 /// ```dart
-/// final FuturePredicate<String> hasText = (value) async => value != null && value.isNotEmpty;
+/// final FuturePredicate<String> isTaken = (name) async => await api.exists(name);
 /// ```
-typedef FuturePredicate<T> = FutureOr<bool> Function(T? value);
+typedef FuturePredicate<T> = FutureOr<bool> Function(T value);
 
 /// A scoring function used for search and ranking.
 ///

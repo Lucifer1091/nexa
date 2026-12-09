@@ -132,7 +132,7 @@ DragWidgetBuilder	packages/nexa_ui/lib/src/widgets/lists/reorderable_grid_view/r
 DurationTimeExtension	packages/nexa_core/lib/src/extensions/misc/duration.dart
 DvMessages	packages/nexa_core/lib/src/utilities/timeago/messages/dv_messages.dart
 DvShortMessages	packages/nexa_core/lib/src/utilities/timeago/messages/dv_messages.dart
-DynamicJson	packages/nexa_core/lib/src/constants/types.dart
+DynamicMap	packages/nexa_core/lib/src/constants/types.dart
 EdgeInsetsX	packages/nexa_ui/lib/src/extensions/widget.dart
 Either	packages/nexa_core/lib/src/data_types/either.dart
 EnMessages	packages/nexa_core/lib/src/utilities/timeago/messages/en_messages.dart

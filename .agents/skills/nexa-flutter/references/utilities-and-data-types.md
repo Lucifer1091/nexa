@@ -45,7 +45,7 @@ import 'package:nexa_core/nexa_core.dart';
 
 ### Related public symbols
 
-`BinaryOperator`, `BoolCallback`, `BottomSheetBuilder`, `ContextCallback`, `ContextValueChanged`, `DoubleCallback`, `DynamicJson`, `Formatters`, `FutureOrCallback`, `FuturePredicate`, `IndexedPredicate`, `InputFormat`, `IntCallback`, `IpAddressInputFormatter`, `IsEqual`, `Json`, `LowerCaseTextInputFormatter`, `MapIndexedValue`, `MyBorderRadius`, `MyBoxShadows`, `MyColors`, `MyFileType`, `MyRadi`, `MyRadius`, `MyRegex`, `MyRegexMatcher`, `NoLeadingSpaceFormatter`, `NoSpaceFormatter`, `NumCallback`, `Predicate`, `SearchPredicate`, `StringCallback`, `StringMap`, `Transformer`, `UnaryOperator`, `UpperCaseTextInputFormatter`
+`BinaryOperator`, `BoolCallback`, `BottomSheetBuilder`, `ContextCallback`, `ContextValueChanged`, `DoubleCallback`, `DynamicMap`, `Formatters`, `FutureOrCallback`, `FuturePredicate`, `IndexedPredicate`, `InputFormat`, `IntCallback`, `IpAddressInputFormatter`, `IsEqual`, `Json`, `LowerCaseTextInputFormatter`, `MapIndexedValue`, `MyBorderRadius`, `MyBoxShadows`, `MyColors`, `MyFileType`, `MyRadi`, `MyRadius`, `MyRegex`, `MyRegexMatcher`, `NoLeadingSpaceFormatter`, `NoSpaceFormatter`, `NumCallback`, `Predicate`, `SearchPredicate`, `StringCallback`, `StringMap`, `Transformer`, `UnaryOperator`, `UpperCaseTextInputFormatter`
 
 ### `BinaryOperator`
 
@@ -118,12 +118,12 @@ Useful in widgets where both context and payload are required.
 
 Callback that emits a [double] value.
 
-### `DynamicJson`
+### `DynamicMap`
 
 - Kind: typedef
 - Import: `package:nexa_core/nexa_core.dart`
 - Source: `packages/nexa_core/lib/src/constants/types.dart`
-- Signature: `typedef DynamicJson = Map<dynamic, dynamic>;`
+- Signature: `typedef DynamicMap = Map<dynamic, dynamic>;`
 
 A dynamic key/value map for loosely typed payloads.
 
@@ -152,13 +152,17 @@ A callback that returns either a value immediately or asynchronously.
 - Kind: typedef
 - Import: `package:nexa_core/nexa_core.dart`
 - Source: `packages/nexa_core/lib/src/constants/types.dart`
-- Signature: `typedef FuturePredicate<T> = FutureOr<bool> Function(T? value);`
+- Signature: `typedef FuturePredicate<T> = FutureOr<bool> Function(T value);`
 
-An async/sync boolean condition for an optional value.
+A boolean condition for a given value that may be computed synchronously or
+asynchronously.
+
+Use a nullable type argument, such as `FuturePredicate<String?>`, when the
+value can be null.
 
 Example:
 ```dart
-final FuturePredicate<String> hasText = (value) async => value != null && value.isNotEmpty;
+final FuturePredicate<String> isTaken = (name) async => await api.exists(name);
 ```
 
 ### `IndexedPredicate`
@@ -458,7 +462,7 @@ Owned public members:
 - Kind: class
 - Import: `package:nexa_core/nexa_core.dart`
 - Source: `packages/nexa_core/lib/src/constants/regex.dart`
-- Signature: `class MyRegex`
+- Signature: `abstract final class MyRegex`
 
 Collection of commonly used regular expressions.
 
@@ -466,71 +470,71 @@ The patterns are static fields and cannot be instantiated. Use them directly
 with [RegExp.hasMatch], or through [MyRegexMatcher] for null-safe matching.
 
 Owned public members:
-- `static Map<String, RegExp> uuid;`
-- `static RegExp alpha;`
-- `static RegExp alphanumeric;`
-- `static RegExp archive;`
-- `static RegExp ascii;`
-- `static RegExp audio;`
-- `static RegExp base64;`
-- `static RegExp creditCard;`
-- `static RegExp csv;`
-- `static RegExp date;`
-- `static RegExp doc;`
-- `static RegExp email;`
-- `static RegExp escapedChar;`
-- `static RegExp excel;`
-- `static RegExp guid;`
-- `static RegExp hexColor;`
-- `static RegExp hexadecimal;`
-- `static RegExp image;`
-- `static RegExp imageUrl;`
-- `static RegExp ipv4Maybe;`
-- `static RegExp ipv6;`
-- `static RegExp isbn10Maybe;`
-- `static RegExp isbn13Maybe;`
-- `static RegExp json;`
-- `static RegExp macAddress;`
-- `static RegExp mimeTypeArchive;`
-- `static RegExp mimeTypeAudio;`
-- `static RegExp mimeTypeCsv;`
-- `static RegExp mimeTypeDoc;`
-- `static RegExp mimeTypeExcel;`
-- `static RegExp mimeTypeImage;`
-- `static RegExp mimeTypeJson;`
-- `static RegExp mimeTypePdf;`
-- `static RegExp mimeTypePpt;`
-- `static RegExp mimeTypeSvg;`
-- `static RegExp mimeTypeTxt;`
-- `static RegExp mimeTypeVideo;`
-- `static RegExp mimeTypeXml;`
-- `static RegExp multibyte;`
-- `static RegExp password;`
-- `static RegExp pdf;`
-- `static RegExp phone;`
-- `static RegExp ppt;`
-- `static RegExp sha1;`
-- `static RegExp sha256;`
-- `static RegExp svg;`
-- `static RegExp txt;`
-- `static RegExp video;`
-- `static RegExp whiteSpaces;`
-- `static RegExp xml;`
+- `static final Map<String, RegExp> uuid;`
+- `static final RegExp alpha;`
+- `static final RegExp alphanumeric;`
+- `static final RegExp archive;`
+- `static final RegExp ascii;`
+- `static final RegExp audio;`
+- `static final RegExp base64;`
+- `static final RegExp creditCard;`
+- `static final RegExp csv;`
+- `static final RegExp date;`
+- `static final RegExp doc;`
+- `static final RegExp email;`
+- `static final RegExp escapedChar;`
+- `static final RegExp excel;`
+- `static final RegExp guid;`
+- `static final RegExp hexColor;`
+- `static final RegExp hexadecimal;`
+- `static final RegExp image;`
+- `static final RegExp imageUrl;`
+- `static final RegExp ipv4Maybe;`
+- `static final RegExp ipv6;`
+- `static final RegExp isbn10Maybe;`
+- `static final RegExp isbn13Maybe;`
+- `static final RegExp json;`
+- `static final RegExp macAddress;`
+- `static final RegExp mimeTypeArchive;`
+- `static final RegExp mimeTypeAudio;`
+- `static final RegExp mimeTypeCsv;`
+- `static final RegExp mimeTypeDoc;`
+- `static final RegExp mimeTypeExcel;`
+- `static final RegExp mimeTypeImage;`
+- `static final RegExp mimeTypeJson;`
+- `static final RegExp mimeTypePdf;`
+- `static final RegExp mimeTypePpt;`
+- `static final RegExp mimeTypeSvg;`
+- `static final RegExp mimeTypeTxt;`
+- `static final RegExp mimeTypeVideo;`
+- `static final RegExp mimeTypeXml;`
+- `static final RegExp multibyte;`
+- `static final RegExp password;`
+- `static final RegExp pdf;`
+- `static final RegExp phone;`
+- `static final RegExp ppt;`
+- `static final RegExp sha1;`
+- `static final RegExp sha256;`
+- `static final RegExp svg;`
+- `static final RegExp txt;`
+- `static final RegExp video;`
+- `static final RegExp whiteSpaces;`
+- `static final RegExp xml;`
 
 ### `MyRegexMatcher`
 
 - Kind: class
 - Import: `package:nexa_core/nexa_core.dart`
 - Source: `packages/nexa_core/lib/src/constants/regex.dart`
-- Signature: `abstract class MyRegexMatcher`
+- Signature: `abstract final class MyRegexMatcher`
 
 Helpers that test strings against [RegExp]s or patterns without throwing on
 null or blank input.
 
 Owned public members:
 - `static bool match (String? input, {RegExp? regex, String? pattern, bool multiLine = false, bool caseSensitive = true, bool unicode = false, bool dotAll = false})`
-- `static bool matchFile (String input, MyFileType type)`
-- `static bool matchMultiple (String? input, List<RegExp> patterns)`
+- `static bool matchFile (String? input, MyFileType type)`
+- `static bool matchMultiple (String? input, Iterable<RegExp> patterns)`
 
 ### `NoLeadingSpaceFormatter`
 

@@ -130,6 +130,11 @@ To depend on less, map each old entrypoint to its new library:
   that relied on nexa for `package:logger` must depend on it themselves.
 - **Renamed and retyped before 0.1.0:**
   - `DateTime.timeStamp` is now `DateTime.timestamp` (still Unix seconds).
+  - The `DynamicJson` typedef is now `DynamicMap` (still
+    `Map<dynamic, dynamic>`; JSON object keys are always strings, so it
+    was never JSON-shaped).
+  - `FuturePredicate<T>` takes a `T`, like `Predicate<T>`, instead of a
+    `T?`. Use `FuturePredicate<String?>` if the predicate must accept null.
   - `DateTime.timeAgo` is now a method, `timeAgo({locale, clock})`, and is a
     shorthand for `MyTimeAgo.format`. Its English wording follows
     `MyTimeAgo` ("about 3 hours ago", "a moment ago" instead of "3 hours
@@ -163,6 +168,31 @@ To depend on less, map each old entrypoint to its new library:
     "1 heure" / "1 an" (were "une heure" / "un an").
   - `num.timeAgo()` (seconds to "1 minute ago") is removed. Use
     `DateTime.timeAgo()` or `MyTimeAgo.format` for a moment in the past.
+  - `MyRegex` and `MyRegexMatcher` are `abstract final` classes, every
+    `MyRegex` pattern is `final` and `MyRegex.uuid` is unmodifiable, so
+    assigning a pattern no longer compiles. `MyRegexMatcher.matchFile`
+    accepts a `String?` and `matchMultiple` any `Iterable<RegExp>`.
+  - `MyRegex` patterns are corrected, so some inputs match differently:
+    - `email` and `uuid` ignore case (lowercase UUIDs used to fail).
+    - `phone` accepts `+1 (555) 123-4567` and rejects junk like `++++1`,
+      `1-----` and `555)123`; it needs 3 to 15 digits.
+    - `creditCard` accepts MasterCard 2221-2720 and UnionPay `62…`.
+    - `password` counts any non-alphanumeric, non-space character as
+      special (was only `!@#$&*`).
+    - `hexColor` also accepts 4 and 8 digit colors with alpha.
+    - `ipv6` accepts embedded IPv4 (`::ffff:1.2.3.4`).
+    - `imageUrl` must match the whole URL, ignores case, allows ports,
+      `%` and `~`, and needs `//` after the scheme.
+    - MIME patterns ignore case and parameters
+      (`application/json; charset=utf-8`), and the Excel / PowerPoint dots
+      are escaped. `mimeTypeTxt` adds `text/rtf`.
+    - Archives include 7z / rar / gzip MIME types and `.tgz` / `.bz2`, so
+      `isArchive` works for `.7z` and `.rar` files.
+    - SVG is never an image: `mimeTypeImage` and `MyFileType.image` no
+      longer match `image/svg+xml` (use `MyFileType.svg`).
+    - `image` adds heic, heif, avif and ico; `audio` adds m4a, oga and opus.
+    - `MyRegexMatcher.match` returns `false` for an empty `pattern` (it
+      matched everything).
   - `ResponseDecoder` is now `NetworkResponseDecoder` (the old name clashed
     with dio's, so importing both needed `hide`).
   - `JwtDecoder.getExpirationDate` returns `DateTime?`, `getRemainingTime`
