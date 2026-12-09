@@ -156,6 +156,7 @@ FrMessages	packages/nexa_core/lib/src/utilities/timeago/messages/fr_messages.dar
 FrShortMessages	packages/nexa_core/lib/src/utilities/timeago/messages/fr_messages.dart
 FractionPaginationBuilder	packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/swiper_pagination.dart
 FutureEither	packages/nexa_core/lib/src/extensions/generic/either.dart
+FutureLookupMessages	packages/nexa_core/lib/src/utilities/timeago/messages/lookupmessages.dart
 FutureOrBuilder	packages/nexa_ui/lib/src/widgets/builders/future_builder.dart
 FutureOrCallback	packages/nexa_core/lib/src/constants/types.dart
 FuturePredicate	packages/nexa_core/lib/src/constants/types.dart

@@ -5,7 +5,7 @@ import 'package:test/test.dart';
 const _locales = [
   'en', 'es', 'ar', 'az', 'ca', 'cs', 'da', 'de', 'dv', 'fa', 'fr', 'gr', //
   'he', 'hi', 'id', 'it', 'ja', 'km', 'ko', 'ku', 'pl', 'nl', 'ro', 'ru',
-  'sv', 'ta', 'th', 'tr', 'vi', 'zh', 'hu',
+  'sv', 'ta', 'th', 'tr', 'vi', 'zh', 'hu', 'el',
 ];
 
 void main() {
@@ -37,22 +37,26 @@ void main() {
       });
     });
 
-    test('future dates with allowFromNow', () {
+    test('future dates read "from now"', () {
       expect(
-        MyTimeAgo.format(
-          clock.add(const Duration(minutes: 5)),
-          clock: clock,
-          allowFromNow: true,
-        ),
+        MyTimeAgo.format(clock.add(const Duration(minutes: 5)), clock: clock),
         'about 5 minutes from now',
       );
       expect(
-        MyTimeAgo.format(
-          clock.add(const Duration(days: 2)),
-          clock: clock,
-          allowFromNow: true,
-        ),
+        MyTimeAgo.format(clock.add(const Duration(days: 2)), clock: clock),
         'about 2 days from now',
+      );
+      // Regression: future dates used to read "a moment ago".
+      expect(
+        MyTimeAgo.format(clock.add(const Duration(seconds: 10)), clock: clock),
+        'a moment from now',
+      );
+      expect(
+        MyTimeAgo.format(
+          clock.add(const Duration(days: 365 * 3)),
+          clock: clock,
+        ),
+        'about 3 years from now',
       );
     });
 
@@ -97,7 +101,6 @@ void main() {
         clock.add(const Duration(minutes: 1)),
         clock: clock,
         locale: 'es',
-        allowFromNow: true,
       ),
       'dentro de un minuto',
     );
@@ -149,7 +152,6 @@ void main() {
               clock.add(d),
               clock: clock,
               locale: locale,
-              allowFromNow: true,
             );
             expect(past.trim(), isNotEmpty, reason: '$locale $d');
             expect(future.trim(), isNotEmpty, reason: '$locale $d');
@@ -175,5 +177,205 @@ void main() {
     expect(de.wordSeparator(), ' ');
     final LookupMessages fr = FrMessages();
     expect(fr.minutes(1), isNotEmpty);
+  });
+  group('rounding', () {
+    // Regression: amounts used to round up past the unit ("24 hours ago").
+    final cases = <Duration, String>{
+      const Duration(seconds: 44, milliseconds: 600): 'a minute ago',
+      const Duration(minutes: 44, seconds: 40): 'an hour ago',
+      const Duration(hours: 23, minutes: 40): 'a day ago',
+      const Duration(days: 29, hours: 13): 'a month ago',
+      const Duration(days: 364): 'a year ago',
+    };
+    cases.forEach((elapsed, expected) {
+      test('$elapsed -> $expected', () {
+        expect(MyTimeAgo.format(ago(elapsed), clock: clock), expected);
+      });
+    });
+  });
+
+  group('locale codes', () {
+    String threeHours(String locale) => MyTimeAgo.format(
+      ago(const Duration(hours: 3)),
+      clock: clock,
+      locale: locale,
+    );
+
+    test('region, separator and case are ignored', () {
+      for (final code in ['de_DE', 'de-DE', 'DE', 'de_at']) {
+        expect(threeHours(code), 'vor etwa 3 Stunden', reason: code);
+      }
+      expect(threeHours('de_DE_short'), threeHours('de_short'));
+      expect(threeHours('zh_Hant'), threeHours('zh'));
+    });
+
+    test('Greek is available as el and gr', () {
+      expect(threeHours('el'), '3 ώρες πριν');
+      expect(threeHours('gr'), threeHours('el'));
+    });
+  });
+
+  group('setLocaleMessages and setDefaultLocale', () {
+    tearDown(() => MyTimeAgo.setDefaultLocale('en'));
+
+    test('registers a language under a loosely matched code', () {
+      MyTimeAgo.setLocaleMessages('xx_TEST', EnShortMessages());
+      expect(
+        MyTimeAgo.format(
+          ago(const Duration(hours: 2)),
+          clock: clock,
+          locale: 'xx-test',
+        ),
+        '~2 hrs',
+      );
+    });
+
+    test('the default locale is used when none or an unknown one is given', () {
+      MyTimeAgo.setDefaultLocale('de');
+      final date = ago(const Duration(hours: 2));
+      expect(MyTimeAgo.format(date, clock: clock), 'vor etwa 2 Stunden');
+      expect(
+        MyTimeAgo.format(date, clock: clock, locale: 'unknown'),
+        'vor etwa 2 Stunden',
+      );
+      expect(MyTimeAgo.toUnitString(2, unit: 'hour'), 'etwa 2 Stunden');
+    });
+  });
+
+  group('translations', () {
+    String past(Duration d, String locale) =>
+        MyTimeAgo.format(ago(d), clock: clock, locale: locale);
+    String future(Duration d, String locale) =>
+        MyTimeAgo.format(clock.add(d), clock: clock, locale: locale);
+    const seconds = Duration(seconds: 5);
+    const oneHour = Duration(hours: 1);
+    const twoHours = Duration(hours: 2);
+
+    test('one of a unit is singular', () {
+      final cases = {
+        'fr': 'il y a une heure',
+        'it': "un'ora fa",
+        'nl': '1 uur geleden',
+        'sv': 'för 1 timme sedan',
+        'ro': 'acum o oră',
+        'pl': 'godzinę temu',
+        'el': 'μία ώρα πριν',
+        'he': 'לפני שעה',
+        'ta': '1 மணி நேரம் முன்னர்',
+        'hi': '1 घंटा पूर्व',
+      };
+      cases.forEach((locale, expected) {
+        expect(past(oneHour, locale), expected, reason: locale);
+      });
+    });
+
+    test('plural and dual forms', () {
+      expect(past(twoHours, 'he'), 'לפני שעתיים');
+      expect(past(const Duration(days: 365 * 21), 'ro'), 'acum 21 de ani');
+      expect(past(const Duration(days: 365 * 19), 'ro'), 'acum 19 ani');
+      expect(past(const Duration(days: 31), 'zh'), '約1個月前');
+    });
+
+    test('"ago" appears once', () {
+      expect(past(seconds, 'hi'), 'एक क्षण पूर्व');
+      expect(past(const Duration(days: 800), 'hi'), '2 वर्ष पूर्व');
+      expect(past(seconds, 'pl'), 'chwilę temu');
+      expect(past(seconds, 'th'), 'เมื่อ ไม่กี่วินาที ที่แล้ว');
+      expect(past(twoHours, 'ku'), '2 کاژێر لەمەوپێش');
+    });
+
+    test('future dates use the future wording', () {
+      expect(future(twoHours, 'pl'), 'za 2 godziny');
+      expect(future(twoHours, 'ku'), '2 کاژێر لە ئێستاوە');
+      expect(future(twoHours, 'zh'), '約2小時後');
+    });
+
+    test('Czech future dates use "za" and the accusative', () {
+      // Regression: these read "2 hodinami od teď".
+      final cases = <Duration, String>{
+        seconds: 'za chvíli',
+        const Duration(minutes: 1): 'za minutu',
+        const Duration(minutes: 3): 'za 3 minuty',
+        const Duration(minutes: 25): 'za 25 minut',
+        oneHour: 'za hodinu',
+        twoHours: 'za 2 hodiny',
+        const Duration(hours: 5): 'za 5 hodin',
+        const Duration(days: 3): 'za 3 dny',
+        const Duration(days: 22): 'za 22 dní',
+        const Duration(days: 31): 'za měsíc',
+        const Duration(days: 95): 'za 3 měsíce',
+        const Duration(days: 400): 'za rok',
+        const Duration(days: 365 * 7): 'za 7 let',
+      };
+      cases.forEach((d, expected) {
+        expect(future(d, 'cs'), expected, reason: '$d');
+      });
+      // Past dates are unchanged.
+      expect(past(twoHours, 'cs'), 'před 2 hodinami');
+    });
+
+    test('Czech years from 5 use lety / let', () {
+      const threeYears = Duration(days: 365 * 3);
+      const sevenYears = Duration(days: 365 * 7);
+      expect(past(threeYears, 'cs'), 'před 3 roky');
+      expect(past(sevenYears, 'cs'), 'před 7 lety');
+      expect(past(threeYears, 'cs_short'), '3 roky');
+      expect(past(sevenYears, 'cs_short'), '7 let');
+    });
+
+    test('Arabic past dates say "ago" once', () {
+      // Regression: past had no "ago"; future read "seconds ago from now".
+      expect(past(seconds, 'ar'), 'منذ ثوانٍ');
+      expect(past(oneHour, 'ar'), 'منذ ساعة واحدة');
+      expect(future(seconds, 'ar'), 'ثوانٍ من الآن');
+    });
+
+    test('Hungarian future uses "múlva"', () {
+      // Regression: these read "2 órával mostantól".
+      expect(future(seconds, 'hu'), 'egy pillanat múlva');
+      expect(future(twoHours, 'hu'), '2 óra múlva');
+      expect(future(const Duration(days: 365 * 5), 'hu'), '5 év múlva');
+      expect(past(twoHours, 'hu'), '2 órával ezelőtt');
+    });
+
+    test('Korean and Russian less than a minute', () {
+      expect(future(seconds, 'ko'), '잠시 후');
+      expect(past(seconds, 'ko'), '방금 전');
+      expect(past(seconds, 'ru'), 'меньше минуты назад');
+      expect(future(seconds, 'ru'), 'через мгновение');
+      expect(future(twoHours, 'ru'), 'через 2 часа');
+    });
+
+    test('Turkish and Danish future wording', () {
+      expect(future(twoHours, 'tr'), '2 saat sonra');
+      expect(future(twoHours, 'da'), 'om 2 timer');
+      expect(future(seconds, 'da'), 'om et øjeblik');
+    });
+
+    test('short units are distinct and in the right language', () {
+      const oneMonth = Duration(days: 31);
+      const fiveYears = Duration(days: 365 * 5);
+      expect(past(oneMonth, 'en_short'), '1 mo');
+      expect(past(const Duration(minutes: 1), 'en_short'), '1 m');
+      expect(past(oneMonth, 'es_short'), '1 mes');
+      expect(past(fiveYears, 'es_short'), '~5 a');
+      expect(past(oneMonth, 'hu_short'), '1 hónapja');
+      expect(past(fiveYears, 'hu_short'), '5 éve');
+      expect(past(oneHour, 'zh_short'), '1小时');
+      expect(past(oneHour, 'fr_short'), 'il y a 1 heure');
+      expect(past(const Duration(days: 400), 'fr_short'), 'il y a 1 an');
+    });
+
+    test('less than a minute', () {
+      expect(past(seconds, 'vi'), 'vài giây trước');
+      expect(past(seconds, 'zh'), '少於一分鐘前');
+    });
+
+    test('short messages are not in English', () {
+      expect(past(twoHours, 'pl_short'), '2 godz.');
+      expect(past(twoHours, 'fa_short'), '2 ساعت');
+      expect(past(twoHours, 'id_short'), '2 jam');
+      expect(past(seconds, 'id_short'), 'baru saja');
+    });
   });
 }

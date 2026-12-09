@@ -14,19 +14,19 @@ class ItMessages implements LookupMessages {
   String lessThanOneMinute(int seconds) => 'meno di un minuto';
 
   @override
-  String minutes(int minutes) => '$minutes minuti';
+  String minutes(int minutes) => minutes == 1 ? 'un minuto' : '$minutes minuti';
 
   @override
-  String hours(int hours) => '$hours ore';
+  String hours(int hours) => hours == 1 ? "un'ora" : '$hours ore';
 
   @override
-  String days(int days) => '$days giorni';
+  String days(int days) => days == 1 ? 'un giorno' : '$days giorni';
 
   @override
-  String months(int months) => '$months mesi';
+  String months(int months) => months == 1 ? 'un mese' : '$months mesi';
 
   @override
-  String years(int years) => '$years anni';
+  String years(int years) => years == 1 ? 'un anno' : '$years anni';
 
   @override
   String wordSeparator() => ' ';

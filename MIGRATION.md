@@ -129,6 +129,40 @@ To depend on less, map each old entrypoint to its new library:
   stack is printed only for `showDetails: true` or a given `stackTrace`. Apps
   that relied on nexa for `package:logger` must depend on it themselves.
 - **Renamed and retyped before 0.1.0:**
+  - `DateTime.timeStamp` is now `DateTime.timestamp` (still Unix seconds).
+  - `DateTime.timeAgo` is now a method, `timeAgo({locale, clock})`, and is a
+    shorthand for `MyTimeAgo.format`. Its English wording follows
+    `MyTimeAgo` ("about 3 hours ago", "a moment ago" instead of "3 hours
+    ago", "45 seconds ago"), and future dates read "about 3 hours from now"
+    instead of a formatted date.
+  - `MyTimeAgo.format` always uses the "from now" wording for future dates
+    (they used to read "a moment ago"), and its `allowFromNow` parameter is
+    removed.
+  - `MyTimeAgo.format` no longer rounds past a unit: 23 h 40 min is "a day
+    ago" (was "24 hours ago"), 364 days "a year ago" (was "12 months ago").
+  - `MyTimeAgo` locale codes match loosely: `de_DE`, `de-DE` and `DE` use
+    German instead of falling back to English. Greek is also available as
+    `el` (`gr` still works). New `MyTimeAgo.setLocaleMessages` and
+    `MyTimeAgo.setDefaultLocale` add a language or change the default.
+  - `MyTimeAgo` texts are corrected in several languages, so their output
+    changes: singular forms for one unit (fr, it, nl, sv, ro, pl, el, he, ta,
+    hi), Hebrew dual forms, Romanian "de" from 20, Polish future ("za 2
+    godziny"), Czech future ("za 2 hodiny", was "2 hodinami od teď"; new
+    `FutureLookupMessages` lets a language give future-only forms) and
+    years from 5 ("před 7 lety", "7 let"), no
+    doubled "ago" (hi, pl, th, ku), Vietnamese "less than a
+    minute" (said "a month"), Chinese months (個月) and spacing, and the
+    `pl_short`, `fa_short` and `id_short` units (were English). Also:
+    Arabic past dates say "منذ" (they had no "ago"), Hungarian future ("2
+    óra múlva", was "2 órával mostantól"), Korean "잠시 후" and Russian
+    "через мгновение" / "меньше минуты назад" for less than a minute,
+    Turkish "2 saat sonra" (was "kaldı"), Danish "om 2 timer" (was "fra
+    nu"), `en_short` / `es_short` months ("1 mo", "1 mes", were "1 m" like
+    minutes), `es_short` years ("a", was "y"), `hu_short` months and years
+    (were Arabic), the space in `zh_short` ("1 小时"), and `fr_short`
+    "1 heure" / "1 an" (were "une heure" / "un an").
+  - `num.timeAgo()` (seconds to "1 minute ago") is removed. Use
+    `DateTime.timeAgo()` or `MyTimeAgo.format` for a moment in the past.
   - `ResponseDecoder` is now `NetworkResponseDecoder` (the old name clashed
     with dio's, so importing both needed `hide`).
   - `JwtDecoder.getExpirationDate` returns `DateTime?`, `getRemainingTime`

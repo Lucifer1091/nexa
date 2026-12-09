@@ -23,13 +23,13 @@ class ZhMessages implements LookupMessages {
   String days(int days) => '約$days日';
 
   @override
-  String months(int months) => '約$months月';
+  String months(int months) => '約$months個月';
 
   @override
   String years(int years) => '約$years年';
 
   @override
-  String wordSeparator() => ' ';
+  String wordSeparator() => '';
 }
 
 /// Chinese short Messages
@@ -58,7 +58,7 @@ class ZhShortMessages implements LookupMessages {
   @override
   String hours(int hours) {
     if (hours == 1) {
-      return '1 小时';
+      return '1小时';
     } else if (hours > 1 && hours < 11) {
       return '~$hours小时';
     } else {

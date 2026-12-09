@@ -33,7 +33,7 @@ import 'messages/zh_messages.dart';
 
 String _default = 'en';
 
-Map<String, LookupMessages> _lookupMessagesMap = {
+final Map<String, LookupMessages> _lookupMessagesMap = {
   'en': EnMessages(),
   'en_short': EnShortMessages(),
   'es': EsMessages(),
@@ -56,6 +56,8 @@ Map<String, LookupMessages> _lookupMessagesMap = {
   'fa_short': FaShortMessages(),
   'fr': FrMessages(),
   'fr_short': FrShortMessages(),
+  'el': GrMessages(),
+  'el_short': GrShortMessages(),
   'gr': GrMessages(),
   'gr_short': GrShortMessages(),
   'he': HeMessages(),
@@ -98,20 +100,63 @@ Map<String, LookupMessages> _lookupMessagesMap = {
   'hu_short': HuShortMessages(),
 };
 
-/// Formats dates as relative text such as "5 minutes ago".
+/// Normalises a locale code to a lookup key: lower case, `_` separators.
+String _normalize(String locale) => locale.replaceAll('-', '_').toLowerCase();
+
+/// Returns the messages for [locale].
 ///
-/// Texts come from the language registered under the locale code, falling back
-/// to English.
+/// Tries the full code (`pt_br`), then its language (`pt`), then the default
+/// locale, then English. A `_short` suffix is kept at every step, so
+/// `de_DE_short` finds `de_short`.
+LookupMessages _messagesFor(String? locale) {
+  var code = _normalize(locale ?? _default);
+  const shortSuffix = '_short';
+  final isShort = code.endsWith(shortSuffix);
+  if (isShort) code = code.substring(0, code.length - shortSuffix.length);
+  final suffix = isShort ? shortSuffix : '';
+  final language = code.split('_').first;
+
+  return _lookupMessagesMap['$code$suffix'] ??
+      _lookupMessagesMap['$language$suffix'] ??
+      _lookupMessagesMap['$_default$suffix'] ??
+      _lookupMessagesMap[_default] ??
+      EnMessages();
+}
+
+/// Formats dates as relative text such as "5 minutes ago" or
+/// "5 minutes from now".
+///
+/// 31 languages are built in, each also as a `_short` variant (`en_short`).
+/// Locale codes are matched loosely: `de`, `de_DE`, `de-DE` and `DE` all use
+/// German. Unknown codes fall back to the default locale (see
+/// [setDefaultLocale]), then English. Add or replace a language with
+/// [setLocaleMessages].
 class MyTimeAgo {
   const MyTimeAgo._();
+
+  /// Registers [messages] for [locale], replacing any built-in language with
+  /// the same code.
+  ///
+  /// ```dart
+  /// MyTimeAgo.setLocaleMessages('pt_BR', MyPortugueseMessages());
+  /// MyTimeAgo.format(posted, locale: 'pt-BR');
+  /// ```
+  static void setLocaleMessages(String locale, LookupMessages messages) {
+    _lookupMessagesMap[_normalize(locale)] = messages;
+  }
+
+  /// Sets the locale used when no `locale` is passed, or when the one passed
+  /// isn't registered. Defaults to `en`.
+  static void setDefaultLocale(String locale) {
+    _default = _normalize(locale);
+  }
 
   /// Returns [value] formatted as a duration in [unit] in the given [langCode].
   ///
   /// [unit] is one of `year`, `month`, `day`, `hour` or `minute`, anything else
-  /// is treated as `minute`. [langCode] defaults to `en`.
+  /// is treated as `minute`. [langCode] defaults to the default locale.
   static String toUnitString(int value, {String? unit, String? langCode}) {
-    final langCodeVal = langCode ?? _default;
-    final messages = _lookupMessagesMap[langCodeVal] ?? EnMessages();
+    final messages = _messagesFor(langCode);
 
     switch (unit) {
       case 'year':
@@ -128,29 +173,23 @@ class MyTimeAgo {
     }
   }
 
-  /// Returns how long ago [date] was relative to [clock], in the language of
-  /// [locale].
+  /// Returns how far [date] is from [clock], in the language of [locale].
   ///
-  /// [clock] defaults to [DateTime.now] and [locale] to `en`. If [allowFromNow]
-  /// is `true`, dates in the future are formatted with the "from now" wording
-  /// instead of "ago".
-  static String format(
-    DateTime date, {
-    String? locale,
-    DateTime? clock,
-    bool? allowFromNow,
-  }) {
-    final localeVal = locale ?? _default;
-    final allowNow = allowFromNow ?? false;
-    final messages = _lookupMessagesMap[localeVal] ?? EnMessages();
+  /// Past dates read "3 hours ago" and future dates "3 hours from now".
+  /// [clock] defaults to [DateTime.now] and [locale] to the default locale.
+  ///
+  /// Each amount is rounded, and an amount that rounds up to a whole larger
+  /// unit is shown in that unit: 23 h 40 min is "a day", 364 days "a year".
+  static String format(DateTime date, {String? locale, DateTime? clock}) {
+    final messages = _messagesFor(locale);
     final clockTime = clock ?? DateTime.now();
     var elapsed =
         clockTime.millisecondsSinceEpoch - date.millisecondsSinceEpoch;
 
-    String prefix, suffix;
-
-    if (allowNow && elapsed < 0) {
-      elapsed = date.isBefore(clockTime) ? elapsed : elapsed.abs();
+    final isFuture = elapsed < 0;
+    final String prefix, suffix;
+    if (isFuture) {
+      elapsed = -elapsed;
       prefix = messages.prefixFromNow();
       suffix = messages.suffixFromNow();
     } else {
@@ -158,36 +197,33 @@ class MyTimeAgo {
       suffix = messages.suffixAgo();
     }
 
-    final num seconds = elapsed / 1000;
-    final num minutes = seconds / 60;
-    final num hours = minutes / 60;
-    final num days = hours / 24;
-    final num months = days / 30;
-    final num years = days / 365;
+    final seconds = elapsed / 1000;
+    final minutes = (seconds / 60).round();
+    final hours = (seconds / 3600).round();
+    final days = (seconds / 86400).round();
+    final months = (days / 30).round();
 
-    String result;
-    if (seconds < 45) {
-      result = messages.lessThanOneMinute(seconds.round());
-    } else if (seconds < 90) {
-      result = messages.minutes(minutes.round());
+    final future = isFuture && messages is FutureLookupMessages
+        ? messages
+        : null;
+
+    final String result;
+    if (seconds.round() < 45) {
+      result =
+          future?.lessThanOneMinuteFromNow(seconds.round()) ??
+          messages.lessThanOneMinute(seconds.round());
     } else if (minutes < 45) {
-      result = messages.minutes(minutes.round());
-    } else if (minutes < 90) {
-      result = messages.hours(hours.round());
+      result = future?.minutesFromNow(minutes) ?? messages.minutes(minutes);
     } else if (hours < 24) {
-      result = messages.hours(hours.round());
-    } else if (hours < 48) {
-      result = messages.days(days.round());
+      result = future?.hoursFromNow(hours) ?? messages.hours(hours);
     } else if (days < 30) {
-      result = messages.days(days.round());
-    } else if (days < 60) {
-      result = messages.months(months.round());
-    } else if (days < 365) {
-      result = messages.months(months.round());
-    } else if (years < 2) {
-      result = messages.years(years.round());
+      result = future?.daysFromNow(days) ?? messages.days(days);
+    } else if (months < 12) {
+      result = future?.monthsFromNow(months) ?? messages.months(months);
     } else {
-      result = messages.years(years.round());
+      var years = (days / 365).round();
+      if (years < 1) years = 1;
+      result = future?.yearsFromNow(years) ?? messages.years(years);
     }
 
     return [

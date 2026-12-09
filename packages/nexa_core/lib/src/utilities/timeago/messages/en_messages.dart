@@ -119,7 +119,7 @@ class EnShortMessages implements LookupMessages {
   @override
   String months(int months) {
     if (months == 1) {
-      return '1 m';
+      return '1 mo';
     } else if (months > 1 && months < 11) {
       return '~$months mos';
     } else {

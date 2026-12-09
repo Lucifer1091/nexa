@@ -14,19 +14,19 @@ class NlMessages implements LookupMessages {
   String lessThanOneMinute(int seconds) => 'een moment';
 
   @override
-  String minutes(int minutes) => '$minutes minuten';
+  String minutes(int minutes) => minutes == 1 ? '1 minuut' : '$minutes minuten';
 
   @override
-  String hours(int hours) => '$hours uren';
+  String hours(int hours) => '$hours uur';
 
   @override
-  String days(int days) => '$days dagen';
+  String days(int days) => days == 1 ? '1 dag' : '$days dagen';
 
   @override
-  String months(int months) => '$months maanden';
+  String months(int months) => months == 1 ? '1 maand' : '$months maanden';
 
   @override
-  String years(int years) => '$years jaren';
+  String years(int years) => '$years jaar';
 
   @override
   String wordSeparator() => ' ';

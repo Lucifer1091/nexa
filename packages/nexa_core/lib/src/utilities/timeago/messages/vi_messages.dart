@@ -11,7 +11,7 @@ class ViMessages implements LookupMessages {
   @override
   String suffixFromNow() => 'nữa';
   @override
-  String lessThanOneMinute(int seconds) => 'một tháng';
+  String lessThanOneMinute(int seconds) => 'vài giây';
 
   @override
   String minutes(int minutes) => '$minutes phút';

@@ -90,9 +90,9 @@ void main() {
       });
     });
 
-    test('timeStamp is seconds since epoch', () {
-      expect(DateTime.utc(2024).timeStamp, 1704067200);
-      expect(DateTime.utc(1970, 1, 1, 0, 0, 1, 999).timeStamp, 1);
+    test('timestamp is seconds since epoch', () {
+      expect(DateTime.utc(2024).timestamp, 1704067200);
+      expect(DateTime.utc(1970, 1, 1, 0, 0, 1, 999).timestamp, 1);
     });
 
     test('daysInMonth', () {
@@ -152,18 +152,36 @@ void main() {
       expect(friday.asUtc, DateTime.utc(2024, 3, 15, 14, 5, 7));
     });
 
-    test('fromNow, toAge and timeAgo are relative to now', () {
+    test('fromNow and toAge are relative to now', () {
       expect(DateTime(2000).fromNow().isNegative, isTrue);
       expect(DateTime(3000).fromNow().isNegative, isFalse);
 
       final now = DateTime.now();
       expect(now.subtract(const Duration(days: 365 * 20 + 10)).toAge, 20);
       expect(now.subtract(const Duration(days: 300)).toAge, 0);
+    });
 
-      expect(now.subtract(const Duration(days: 2)).timeAgo, '2 days ago');
-      expect(now.subtract(const Duration(hours: 3)).timeAgo, '3 hours ago');
-      final future = DateTime(3000, 1, 2);
-      expect(future.timeAgo, 'Jan 02, 3000');
+    test('timeAgo matches MyTimeAgo.format', () {
+      final clock = DateTime(2026, 12, 5, 12);
+      final threeHoursAgo = DateTime(2026, 12, 5, 9);
+
+      expect(threeHoursAgo.timeAgo(clock: clock), 'about 3 hours ago');
+      expect(
+        DateTime(2026, 12, 3, 12).timeAgo(clock: clock),
+        'about 2 days ago',
+      );
+      expect(
+        threeHoursAgo.timeAgo(clock: clock, locale: 'de'),
+        'vor etwa 3 Stunden',
+      );
+      expect(
+        DateTime(2026, 12, 5, 15).timeAgo(clock: clock),
+        'about 3 hours from now',
+      );
+      expect(
+        threeHoursAgo.timeAgo(clock: clock, locale: 'fr'),
+        MyTimeAgo.format(threeHoursAgo, clock: clock, locale: 'fr'),
+      );
     });
 
     test('toHuman describes nearby days', () {

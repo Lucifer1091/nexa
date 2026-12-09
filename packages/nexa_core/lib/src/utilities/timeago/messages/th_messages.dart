@@ -11,7 +11,7 @@ class ThMessages implements LookupMessages {
   @override
   String suffixFromNow() => 'จากนี้';
   @override
-  String lessThanOneMinute(int seconds) => 'เมื่อครู่นี้';
+  String lessThanOneMinute(int seconds) => 'ไม่กี่วินาที';
 
   @override
   String minutes(int minutes) => '$minutes นาที';

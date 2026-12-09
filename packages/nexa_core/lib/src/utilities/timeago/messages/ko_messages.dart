@@ -1,7 +1,7 @@
 import 'lookupmessages.dart';
 
 /// Korean messages
-class KoMessages implements LookupMessages {
+class KoMessages implements FutureLookupMessages {
   @override
   String prefixAgo() => '';
   @override
@@ -30,6 +30,20 @@ class KoMessages implements LookupMessages {
 
   @override
   String wordSeparator() => ' ';
+
+  // 방금 means "just now", so it can't take 후 (later).
+  @override
+  String lessThanOneMinuteFromNow(int seconds) => '잠시';
+  @override
+  String minutesFromNow(int minutes) => this.minutes(minutes);
+  @override
+  String hoursFromNow(int hours) => this.hours(hours);
+  @override
+  String daysFromNow(int days) => this.days(days);
+  @override
+  String monthsFromNow(int months) => this.months(months);
+  @override
+  String yearsFromNow(int years) => this.years(years);
 }
 
 /// Korean short Messages

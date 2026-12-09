@@ -14,19 +14,19 @@ class GrMessages implements LookupMessages {
   String lessThanOneMinute(int seconds) => 'μια στιγμή';
 
   @override
-  String minutes(int minutes) => '$minutes λεπτά';
+  String minutes(int minutes) => minutes == 1 ? 'ένα λεπτό' : '$minutes λεπτά';
 
   @override
-  String hours(int hours) => '$hours ώρες';
+  String hours(int hours) => hours == 1 ? 'μία ώρα' : '$hours ώρες';
 
   @override
-  String days(int days) => '$days μέρες';
+  String days(int days) => days == 1 ? 'μία μέρα' : '$days μέρες';
 
   @override
-  String months(int months) => '$months μήνες';
+  String months(int months) => months == 1 ? 'έναν μήνα' : '$months μήνες';
 
   @override
-  String years(int years) => '$years χρόνια';
+  String years(int years) => years == 1 ? 'έναν χρόνο' : '$years χρόνια';
 
   @override
   String wordSeparator() => ' ';
@@ -49,7 +49,7 @@ class GrShortMessages implements LookupMessages {
   String minutes(int minutes) => '$minutes λπτ';
 
   @override
-  String hours(int hours) => '$hours ώρες';
+  String hours(int hours) => hours == 1 ? 'μία ώρα' : '$hours ώρες';
 
   @override
   String days(int days) => '$days μρς';

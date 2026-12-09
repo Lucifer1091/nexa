@@ -1,7 +1,7 @@
 import 'lookupmessages.dart';
 
 /// Hungarian Messages
-class HuMessages implements LookupMessages {
+class HuMessages implements FutureLookupMessages {
   @override
   String prefixAgo() => '';
   @override
@@ -9,7 +9,7 @@ class HuMessages implements LookupMessages {
   @override
   String suffixAgo() => 'ezelőtt';
   @override
-  String suffixFromNow() => 'mostantól';
+  String suffixFromNow() => 'múlva';
   @override
   String lessThanOneMinute(int seconds) => 'egy pillanattal';
 
@@ -29,9 +29,24 @@ class HuMessages implements LookupMessages {
   String years(int years) => '$years évvel';
   @override
   String wordSeparator() => ' ';
+
+  // Future dates take the plain noun before "múlva": "2 óra múlva".
+  @override
+  String lessThanOneMinuteFromNow(int seconds) => 'egy pillanat';
+  @override
+  String minutesFromNow(int minutes) => '$minutes perc';
+  @override
+  String hoursFromNow(int hours) => '$hours óra';
+  @override
+  String daysFromNow(int days) => '$days nap';
+  @override
+  String monthsFromNow(int months) => '$months hónap';
+  @override
+  String yearsFromNow(int years) => '$years év';
 }
 
 /// Hungarian short Messages
+
 class HuShortMessages implements LookupMessages {
   @override
   String prefixAgo() => '';
@@ -54,26 +69,10 @@ class HuShortMessages implements LookupMessages {
   String days(int days) => '$days napja';
 
   @override
-  String months(int months) {
-    if (months == 1) {
-      return '1 م';
-    } else if (months > 1 && months < 11) {
-      return '~$months م';
-    } else {
-      return '$months م';
-    }
-  }
+  String months(int months) => '$months hónapja';
 
   @override
-  String years(int years) {
-    if (years == 1) {
-      return '1 سنه';
-    } else if (years > 1 && years < 11) {
-      return '~$years سنوات';
-    } else {
-      return '$years سنوات';
-    }
-  }
+  String years(int years) => '$years éve';
 
   @override
   String wordSeparator() => ' ';

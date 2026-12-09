@@ -5,28 +5,32 @@ class PlMessages implements LookupMessages {
   @override
   String prefixAgo() => '';
   @override
-  String prefixFromNow() => '';
+  String prefixFromNow() => 'za';
   @override
   String suffixAgo() => 'temu';
   @override
-  String suffixFromNow() => 'od tego momentu';
+  String suffixFromNow() => '';
   @override
-  String lessThanOneMinute(int seconds) => 'przed chwilą';
+  String lessThanOneMinute(int seconds) => 'chwilę';
 
   @override
-  String minutes(int minutes) => _pluralize(minutes, 'minuty', 'minut');
+  String minutes(int minutes) =>
+      minutes == 1 ? 'minutę' : _pluralize(minutes, 'minuty', 'minut');
 
   @override
-  String hours(int hours) => _pluralize(hours, 'godziny', 'godzin');
+  String hours(int hours) =>
+      hours == 1 ? 'godzinę' : _pluralize(hours, 'godziny', 'godzin');
 
   @override
-  String days(int days) => '$days dni';
+  String days(int days) => days == 1 ? 'dzień' : '$days dni';
 
   @override
-  String months(int months) => _pluralize(months, 'miesiące', 'miesięcy');
+  String months(int months) =>
+      months == 1 ? 'miesiąc' : _pluralize(months, 'miesiące', 'miesięcy');
 
   @override
-  String years(int years) => _pluralize(years, 'lata', 'lat');
+  String years(int years) =>
+      years == 1 ? 'rok' : _pluralize(years, 'lata', 'lat');
   @override
   String wordSeparator() => ' ';
 
@@ -53,59 +57,19 @@ class PlShortMessages implements LookupMessages {
   @override
   String lessThanOneMinute(int seconds) => 'przed chwilą';
   @override
-  String minutes(int minutes) {
-    if (minutes == 1) {
-      return '1 m';
-    } else if (minutes > 1 && minutes < 11) {
-      return '~$minutes mins';
-    } else {
-      return '$minutes mins';
-    }
-  }
+  String minutes(int minutes) => '$minutes min';
 
   @override
-  String hours(int hours) {
-    if (hours == 1) {
-      return '1 h';
-    } else if (hours > 1 && hours < 11) {
-      return '~$hours hrs';
-    } else {
-      return '$hours hrs';
-    }
-  }
+  String hours(int hours) => '$hours godz.';
 
   @override
-  String days(int days) {
-    if (days == 1) {
-      return '1 d';
-    } else if (days > 1 && days < 11) {
-      return '~$days days';
-    } else {
-      return '$days days';
-    }
-  }
+  String days(int days) => '$days dn.';
 
   @override
-  String months(int months) {
-    if (months == 1) {
-      return '1 m';
-    } else if (months > 1 && months < 11) {
-      return '~$months mos';
-    } else {
-      return '$months mos';
-    }
-  }
+  String months(int months) => '$months mies.';
 
   @override
-  String years(int years) {
-    if (years == 1) {
-      return '1 y';
-    } else if (years > 1 && years < 11) {
-      return '~$years yrs';
-    } else {
-      return '$years yrs';
-    }
-  }
+  String years(int years) => '$years r.';
 
   @override
   String wordSeparator() => ' ';

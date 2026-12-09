@@ -11,22 +11,22 @@ class HiMessages implements LookupMessages {
   @override
   String suffixFromNow() => 'अब से';
   @override
-  String lessThanOneMinute(int seconds) => 'एक क्षण पहले';
+  String lessThanOneMinute(int seconds) => 'एक क्षण';
 
   @override
   String minutes(int minutes) => '$minutes मिनट';
 
   @override
-  String hours(int hours) => '$hours घंटे';
+  String hours(int hours) => hours == 1 ? '1 घंटा' : '$hours घंटे';
 
   @override
   String days(int days) => '$days दिन';
 
   @override
-  String months(int months) => '$months महीने';
+  String months(int months) => months == 1 ? '1 महीना' : '$months महीने';
 
   @override
-  String years(int years) => '$years वर्षों पहले';
+  String years(int years) => '$years वर्ष';
 
   @override
   String wordSeparator() => ' ';

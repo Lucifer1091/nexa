@@ -9,7 +9,7 @@ class TrMessages implements LookupMessages {
   @override
   String suffixAgo() => 'önce';
   @override
-  String suffixFromNow() => 'kaldı';
+  String suffixFromNow() => 'sonra';
   @override
   String lessThanOneMinute(int seconds) => 'biraz';
 

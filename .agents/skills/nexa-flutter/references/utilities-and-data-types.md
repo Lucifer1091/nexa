@@ -1793,7 +1793,7 @@ import 'package:nexa_core/nexa_core.dart';
 
 ### Related public symbols
 
-`ArMessages`, `ArShortMessages`, `AzMessages`, `AzShortMessages`, `CaMessages`, `CaShortMessages`, `CancelableCompleterX`, `Clipboard`, `CommonUtils`, `CsMessages`, `CsShortMessages`, `DaMessages`, `DaShortMessages`, `DeMessages`, `DeShortMessages`, `DvMessages`, `DvShortMessages`, `EnMessages`, `EnShortMessages`, `EsMessages`, `EsShortMessages`, `FaMessages`, `FaShortMessages`, `FrMessages`, `FrShortMessages`, `GrMessages`, `GrShortMessages`, `HeMessages`, `HeShortMessages`, `HiMessages`, `HiShortMessages`, `HuMessages`, `HuShortMessages`, `IdMessages`, `IdShortMessages`, `ImageBg`, `ImageColor`, `ImageSet`, `ImageType`, `ItMessages`, `ItShortMessages`, `JaMessages`, `JaShortMessages`, `KmMessages`, `KmShortMessages`, `KoMessages`, `KoShortMessages`, `KuMessages`, `KuShortMessages`, `LookupMessages`, `MyBrowserConfiguration`, `MyCache`, `MyCancelableCompleter`, `MyCancelableOperation`, `MyCancelableRetry`, `MyDebouncer`, `MyFaker`, `MyGuid`, `MyLaunchMode`, `MyLogLevel`, `MyLogger`, `MyPlatform`, `MyRandomImage`, `MyThrottler`, `MyTimeAgo`, `MyTimer`, `MyWebViewConfiguration`, `NlMessages`, `NlShortMessages`, `PlMessages`, `PlShortMessages`, `RoMessages`, `RoShortMessages`, `RuMessages`, `RuShortMessages`, `SvMessages`, `SvShortMessages`, `System`, `TaMessages`, `TaShortMessages`, `ThMessages`, `ThShortMessages`, `TrMessages`, `TrShortMessages`, `UrlLauncher`, `ViMessages`, `ViShortMessages`, `Vibration`, `ZhMessages`, `ZhShortMessages`, `logger`
+`ArMessages`, `ArShortMessages`, `AzMessages`, `AzShortMessages`, `CaMessages`, `CaShortMessages`, `CancelableCompleterX`, `Clipboard`, `CommonUtils`, `CsMessages`, `CsShortMessages`, `DaMessages`, `DaShortMessages`, `DeMessages`, `DeShortMessages`, `DvMessages`, `DvShortMessages`, `EnMessages`, `EnShortMessages`, `EsMessages`, `EsShortMessages`, `FaMessages`, `FaShortMessages`, `FrMessages`, `FrShortMessages`, `FutureLookupMessages`, `GrMessages`, `GrShortMessages`, `HeMessages`, `HeShortMessages`, `HiMessages`, `HiShortMessages`, `HuMessages`, `HuShortMessages`, `IdMessages`, `IdShortMessages`, `ImageBg`, `ImageColor`, `ImageSet`, `ImageType`, `ItMessages`, `ItShortMessages`, `JaMessages`, `JaShortMessages`, `KmMessages`, `KmShortMessages`, `KoMessages`, `KoShortMessages`, `KuMessages`, `KuShortMessages`, `LookupMessages`, `MyBrowserConfiguration`, `MyCache`, `MyCancelableCompleter`, `MyCancelableOperation`, `MyCancelableRetry`, `MyDebouncer`, `MyFaker`, `MyGuid`, `MyLaunchMode`, `MyLogLevel`, `MyLogger`, `MyPlatform`, `MyRandomImage`, `MyThrottler`, `MyTimeAgo`, `MyTimer`, `MyWebViewConfiguration`, `NlMessages`, `NlShortMessages`, `PlMessages`, `PlShortMessages`, `RoMessages`, `RoShortMessages`, `RuMessages`, `RuShortMessages`, `SvMessages`, `SvShortMessages`, `System`, `TaMessages`, `TaShortMessages`, `ThMessages`, `ThShortMessages`, `TrMessages`, `TrShortMessages`, `UrlLauncher`, `ViMessages`, `ViShortMessages`, `Vibration`, `ZhMessages`, `ZhShortMessages`, `logger`
 
 ### `ArMessages`
 
@@ -1993,22 +1993,28 @@ Owned public members:
 - Kind: class
 - Import: `package:nexa_core/nexa_core.dart`
 - Source: `packages/nexa_core/lib/src/utilities/timeago/messages/cs_messages.dart`
-- Signature: `class CsMessages implements LookupMessages`
+- Signature: `class CsMessages implements FutureLookupMessages`
 
 Czech Messages
 
 Owned public members:
 - `String days (int days)`
+- `String daysFromNow (int days)`
 - `String hours (int hours)`
+- `String hoursFromNow (int hours)`
 - `String lessThanOneMinute (int seconds)`
+- `String lessThanOneMinuteFromNow (int seconds)`
 - `String minutes (int minutes)`
+- `String minutesFromNow (int minutes)`
 - `String months (int months)`
+- `String monthsFromNow (int months)`
 - `String prefixAgo ()`
 - `String prefixFromNow ()`
 - `String suffixAgo ()`
 - `String suffixFromNow ()`
 - `String wordSeparator ()`
 - `String years (int years)`
+- `String yearsFromNow (int years)`
 
 ### `CsShortMessages`
 
@@ -2340,6 +2346,27 @@ Owned public members:
 - `String wordSeparator ()`
 - `String years (int years)`
 
+### `FutureLookupMessages`
+
+- Kind: class
+- Import: `package:nexa_core/nexa_core.dart`
+- Source: `packages/nexa_core/lib/src/utilities/timeago/messages/lookupmessages.dart`
+- Signature: `abstract interface class FutureLookupMessages implements LookupMessages`
+
+Extra texts for languages whose words change form for future dates.
+
+`MyTimeAgo.format` uses these instead of the [LookupMessages] units when
+the date is in the future. Czech, for example, says "před 2 hodinami"
+(2 hours ago) but "za 2 hodiny" (in 2 hours).
+
+Owned public members:
+- `String daysFromNow (int days)`
+- `String hoursFromNow (int hours)`
+- `String lessThanOneMinuteFromNow (int seconds)`
+- `String minutesFromNow (int minutes)`
+- `String monthsFromNow (int months)`
+- `String yearsFromNow (int years)`
+
 ### `GrMessages`
 
 - Kind: class
@@ -2477,22 +2504,28 @@ Owned public members:
 - Kind: class
 - Import: `package:nexa_core/nexa_core.dart`
 - Source: `packages/nexa_core/lib/src/utilities/timeago/messages/hu_messages.dart`
-- Signature: `class HuMessages implements LookupMessages`
+- Signature: `class HuMessages implements FutureLookupMessages`
 
 Hungarian Messages
 
 Owned public members:
 - `String days (int days)`
+- `String daysFromNow (int days)`
 - `String hours (int hours)`
+- `String hoursFromNow (int hours)`
 - `String lessThanOneMinute (int seconds)`
+- `String lessThanOneMinuteFromNow (int seconds)`
 - `String minutes (int minutes)`
+- `String minutesFromNow (int minutes)`
 - `String months (int months)`
+- `String monthsFromNow (int months)`
 - `String prefixAgo ()`
 - `String prefixFromNow ()`
 - `String suffixAgo ()`
 - `String suffixFromNow ()`
 - `String wordSeparator ()`
 - `String years (int years)`
+- `String yearsFromNow (int years)`
 
 ### `HuShortMessages`
 
@@ -2767,22 +2800,28 @@ Owned public members:
 - Kind: class
 - Import: `package:nexa_core/nexa_core.dart`
 - Source: `packages/nexa_core/lib/src/utilities/timeago/messages/ko_messages.dart`
-- Signature: `class KoMessages implements LookupMessages`
+- Signature: `class KoMessages implements FutureLookupMessages`
 
 Korean messages
 
 Owned public members:
 - `String days (int days)`
+- `String daysFromNow (int days)`
 - `String hours (int hours)`
+- `String hoursFromNow (int hours)`
 - `String lessThanOneMinute (int seconds)`
+- `String lessThanOneMinuteFromNow (int seconds)`
 - `String minutes (int minutes)`
+- `String minutesFromNow (int minutes)`
 - `String months (int months)`
+- `String monthsFromNow (int months)`
 - `String prefixAgo ()`
 - `String prefixFromNow ()`
 - `String suffixAgo ()`
 - `String suffixFromNow ()`
 - `String wordSeparator ()`
 - `String years (int years)`
+- `String yearsFromNow (int years)`
 
 ### `KoShortMessages`
 
@@ -3160,14 +3199,20 @@ Owned public members:
 - Source: `packages/nexa_core/lib/src/utilities/timeago/timeago.dart`
 - Signature: `class MyTimeAgo`
 
-Formats dates as relative text such as "5 minutes ago".
+Formats dates as relative text such as "5 minutes ago" or
+"5 minutes from now".
 
-Texts come from the language registered under the locale code, falling back
-to English.
+31 languages are built in, each also as a `_short` variant (`en_short`).
+Locale codes are matched loosely: `de`, `de_DE`, `de-DE` and `DE` all use
+German. Unknown codes fall back to the default locale (see
+[setDefaultLocale]), then English. Add or replace a language with
+[setLocaleMessages].
 
 Owned public members:
-- `static String format (DateTime date, {String? locale, DateTime? clock, bool? allowFromNow})`
+- `static String format (DateTime date, {String? locale, DateTime? clock})`
 - `static String toUnitString (int value, {String? unit, String? langCode})`
+- `static void setDefaultLocale (String locale)`
+- `static void setLocaleMessages (String locale, LookupMessages messages)`
 
 ### `MyTimer`
 
@@ -3338,22 +3383,28 @@ Owned public members:
 - Kind: class
 - Import: `package:nexa_core/nexa_core.dart`
 - Source: `packages/nexa_core/lib/src/utilities/timeago/messages/ru_messages.dart`
-- Signature: `class RuMessages implements LookupMessages`
+- Signature: `class RuMessages implements FutureLookupMessages`
 
 Russian messages
 
 Owned public members:
 - `String days (int days)`
+- `String daysFromNow (int days)`
 - `String hours (int hours)`
+- `String hoursFromNow (int hours)`
 - `String lessThanOneMinute (int seconds)`
+- `String lessThanOneMinuteFromNow (int seconds)`
 - `String minutes (int minutes)`
+- `String minutesFromNow (int minutes)`
 - `String months (int months)`
+- `String monthsFromNow (int months)`
 - `String prefixAgo ()`
 - `String prefixFromNow ()`
 - `String suffixAgo ()`
 - `String suffixFromNow ()`
 - `String wordSeparator ()`
 - `String years (int years)`
+- `String yearsFromNow (int years)`
 
 ### `RuShortMessages`
 

@@ -14,19 +14,20 @@ class TaMessages implements LookupMessages {
   String lessThanOneMinute(int seconds) => 'சில நொடிகள்';
 
   @override
-  String minutes(int minutes) => '$minutes நிமிடங்கள்';
+  String minutes(int minutes) =>
+      minutes == 1 ? '1 நிமிடம்' : '$minutes நிமிடங்கள்';
 
   @override
-  String hours(int hours) => '$hours மணி நேரங்கள்';
+  String hours(int hours) => hours == 1 ? '1 மணி நேரம்' : '$hours மணி நேரங்கள்';
 
   @override
-  String days(int days) => '$days நாட்கள்';
+  String days(int days) => days == 1 ? '1 நாள்' : '$days நாட்கள்';
 
   @override
-  String months(int months) => '$months மாதங்கள்';
+  String months(int months) => months == 1 ? '1 மாதம்' : '$months மாதங்கள்';
 
   @override
-  String years(int years) => '$years ஆண்டுகள்';
+  String years(int years) => years == 1 ? '1 ஆண்டு' : '$years ஆண்டுகள்';
 
   @override
   String wordSeparator() => ' ';

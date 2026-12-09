@@ -1,7 +1,7 @@
 import 'lookupmessages.dart';
 
 /// Russian messages
-class RuMessages implements LookupMessages {
+class RuMessages implements FutureLookupMessages {
   @override
   String prefixAgo() => '';
   @override
@@ -11,7 +11,7 @@ class RuMessages implements LookupMessages {
   @override
   String suffixFromNow() => '';
   @override
-  String lessThanOneMinute(int seconds) => 'минуту';
+  String lessThanOneMinute(int seconds) => 'меньше минуты';
 
   @override
   String minutes(int minutes) => '$minutes ${_convert(minutes, 'minutes')}';
@@ -29,6 +29,20 @@ class RuMessages implements LookupMessages {
   String years(int years) => '$years ${_convert(years, 'years')}';
   @override
   String wordSeparator() => ' ';
+
+  // "через меньше минуты" is not Russian; "через мгновение" (in an instant) is.
+  @override
+  String lessThanOneMinuteFromNow(int seconds) => 'мгновение';
+  @override
+  String minutesFromNow(int minutes) => this.minutes(minutes);
+  @override
+  String hoursFromNow(int hours) => this.hours(hours);
+  @override
+  String daysFromNow(int days) => this.days(days);
+  @override
+  String monthsFromNow(int months) => this.months(months);
+  @override
+  String yearsFromNow(int years) => this.years(years);
 
   String _convert(int number, String type) {
     final mod = number % 10;

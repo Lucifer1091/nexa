@@ -75,9 +75,9 @@ Owned public members:
 - `DateTime? get asUtc`
 - `Duration fromNow ()`
 - `String format ({String pattern = MyDateFormats.dateTime, String locale = 'en_US'})`
-- `String get timeAgo`
 - `String get toHuman`
 - `String greeting ()`
+- `String timeAgo ({String? locale, DateTime? clock})`
 - `String timeZoneFormatted ([bool separateWithColon = true])`
 - `String toMonth ({Abbreviation style = Abbreviation.none})`
 - `String toUtcString ({bool utc = false})`
@@ -86,7 +86,7 @@ Owned public members:
 - `int get daysInMonth`
 - `int get hour12`
 - `int get quarter`
-- `int get timeStamp`
+- `int get timestamp`
 - `int get toAge`
 - `int get totalMinutes`
 - `int get weekNumber`
@@ -1766,7 +1766,7 @@ Owned public members:
 
 Time and duration helpers for nullable numeric values.
 
-Values are interpreted in seconds for [timeAgo] and [toClockFormat].
+Values are interpreted in seconds for [toClockFormat].
 
 Owned public members:
 - `DateTime get daysAfter`
@@ -1786,7 +1786,6 @@ Owned public members:
 - `Duration get seconds`
 - `Duration get weeks`
 - `Duration get years`
-- `String timeAgo ({bool addAgo = true})`
 - `String toClockFormat ({bool showSeconds = false})`
 - `String toDay ({Abbreviation style = Abbreviation.none})`
 - `String toMonth ({Abbreviation style = Abbreviation.none})`

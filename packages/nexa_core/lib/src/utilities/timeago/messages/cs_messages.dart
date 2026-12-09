@@ -1,15 +1,15 @@
 import 'lookupmessages.dart';
 
 /// Czech Messages
-class CsMessages implements LookupMessages {
+class CsMessages implements FutureLookupMessages {
   @override
   String prefixAgo() => 'před';
   @override
-  String prefixFromNow() => '';
+  String prefixFromNow() => 'za';
   @override
   String suffixAgo() => '';
   @override
-  String suffixFromNow() => 'od teď';
+  String suffixFromNow() => '';
   @override
   String lessThanOneMinute(int seconds) => 'chvílí';
   @override
@@ -59,11 +59,34 @@ class CsMessages implements LookupMessages {
     } else if (years > 1 && years < 5) {
       return '$years roky';
     }
-    return '$years roky';
+    return '$years lety';
   }
 
   @override
   String wordSeparator() => ' ';
+
+  // Future dates take the accusative after "za": "za 2 hodiny", "za 5 hodin".
+  @override
+  String lessThanOneMinuteFromNow(int seconds) => 'chvíli';
+  @override
+  String minutesFromNow(int minutes) =>
+      _count(minutes, 'minutu', 'minuty', 'minut');
+  @override
+  String hoursFromNow(int hours) => _count(hours, 'hodinu', 'hodiny', 'hodin');
+  @override
+  String daysFromNow(int days) => _count(days, 'den', 'dny', 'dní');
+  @override
+  String monthsFromNow(int months) =>
+      _count(months, 'měsíc', 'měsíce', 'měsíců');
+  @override
+  String yearsFromNow(int years) => _count(years, 'rok', 'roky', 'let');
+
+  /// Czech uses one form for 1, another for 2 to 4, and a third from 5.
+  String _count(int n, String one, String few, String many) {
+    if (n == 1) return one;
+    if (n >= 2 && n <= 4) return '$n $few';
+    return '$n $many';
+  }
 }
 
 /// Czech short Messages
@@ -125,7 +148,7 @@ class CsShortMessages implements LookupMessages {
     } else if (years > 1 && years < 5) {
       return '$years roky';
     }
-    return '$years roků';
+    return '$years let';
   }
 
   @override

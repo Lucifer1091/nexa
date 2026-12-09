@@ -424,42 +424,8 @@ extension NumConverters on num? {
 
 /// Time and duration helpers for nullable numeric values.
 ///
-/// Values are interpreted in seconds for [timeAgo] and [toClockFormat].
+/// Values are interpreted in seconds for [toClockFormat].
 extension NumTimeConverters on num? {
-  /// Returns a relative-duration label from a seconds value.
-  ///
-  /// Example:
-  /// ```dart
-  /// 90.timeAgo(); // 1 minute ago
-  /// 90.timeAgo(addAgo: false); // 1 minute
-  /// ```
-  String timeAgo({bool addAgo = true}) {
-    if (isNull) return '';
-
-    final String ago = addAgo ? ' ago' : '';
-
-    final diff = Duration(seconds: toInt());
-    final sec = diff.inSeconds;
-
-    if (diff.inDays > 365) {
-      return "${(diff.inDays / 365).floor()} ${(diff.inDays / 365).floor() == 1 ? "year" : "years"}$ago";
-    }
-    if (diff.inDays > 30) {
-      return "${(diff.inDays / 30).floor()} ${(diff.inDays / 30).floor() == 1 ? "month" : "months"}$ago";
-    }
-    if (diff.inDays > 7) {
-      return "${(diff.inDays / 7).floor()} ${(diff.inDays / 7).floor() == 1 ? "week" : "weeks"}$ago";
-    } else if (diff.inDays > 0) {
-      return "${diff.inDays} ${diff.inDays == 1 ? "day" : "days"}$ago";
-    } else if (diff.inHours > 0) {
-      return "${diff.inHours} ${diff.inHours == 1 ? "hour" : "hours"}$ago";
-    } else if (diff.inMinutes > 0) {
-      return "${diff.inMinutes} ${diff.inMinutes == 1 ? "minute" : "minutes"}$ago";
-    } else {
-      return "$sec ${sec == 1 ? "second" : "seconds"}$ago";
-    }
-  }
-
   /// Converts month number (`1..12`) to a month name.
   ///
   /// - [Abbreviation.none] => full month (`January`)

@@ -119,22 +119,22 @@ class EsShortMessages implements LookupMessages {
   @override
   String months(int months) {
     if (months == 1) {
-      return '1 m';
+      return '1 mes';
     } else if (months > 1 && months < 11) {
-      return '~$months m';
+      return '~$months meses';
     } else {
-      return '$months m';
+      return '$months meses';
     }
   }
 
   @override
   String years(int years) {
     if (years == 1) {
-      return '1 y';
+      return '1 a';
     } else if (years > 1 && years < 11) {
-      return '~$years y';
+      return '~$years a';
     } else {
-      return '$years y';
+      return '$years a';
     }
   }
 

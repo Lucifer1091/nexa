@@ -3,7 +3,7 @@
   "source": "packages/*/lib/**/*.dart",
   "generatedBy": "dart run tool/generate_catalog.dart",
   "fileCount": 589,
-  "publicSymbolCount": 1025,
+  "publicSymbolCount": 1026,
   "entrypointCount": 33,
   "entrypoints": [
     "package:nexa/nexa.dart",
@@ -2548,20 +2548,26 @@
     {
       "name": "CsMessages",
       "kind": "class",
-      "signature": "class CsMessages implements LookupMessages",
+      "signature": "class CsMessages implements FutureLookupMessages",
       "documentation": "Czech Messages",
       "members": [
         "String days (int days)",
+        "String daysFromNow (int days)",
         "String hours (int hours)",
+        "String hoursFromNow (int hours)",
         "String lessThanOneMinute (int seconds)",
+        "String lessThanOneMinuteFromNow (int seconds)",
         "String minutes (int minutes)",
+        "String minutesFromNow (int minutes)",
         "String months (int months)",
+        "String monthsFromNow (int months)",
         "String prefixAgo ()",
         "String prefixFromNow ()",
         "String suffixAgo ()",
         "String suffixFromNow ()",
         "String wordSeparator ()",
-        "String years (int years)"
+        "String years (int years)",
+        "String yearsFromNow (int years)"
       ],
       "deprecation": "",
       "platforms": [],
@@ -2846,9 +2852,9 @@
         "DateTime? get asUtc",
         "Duration fromNow ()",
         "String format ({String pattern = MyDateFormats.dateTime, String locale = 'en_US'})",
-        "String get timeAgo",
         "String get toHuman",
         "String greeting ()",
+        "String timeAgo ({String? locale, DateTime? clock})",
         "String timeZoneFormatted ([bool separateWithColon = true])",
         "String toMonth ({Abbreviation style = Abbreviation.none})",
         "String toUtcString ({bool utc = false})",
@@ -2857,7 +2863,7 @@
         "int get daysInMonth",
         "int get hour12",
         "int get quarter",
-        "int get timeStamp",
+        "int get timestamp",
         "int get toAge",
         "int get totalMinutes",
         "int get weekNumber"
@@ -4722,6 +4728,35 @@
       "directImportAllowed": true
     },
     {
+      "name": "FutureLookupMessages",
+      "kind": "class",
+      "signature": "abstract interface class FutureLookupMessages implements LookupMessages",
+      "documentation": "Extra texts for languages whose words change form for future dates.\n\n`MyTimeAgo.format` uses these instead of the [LookupMessages] units when\nthe date is in the future. Czech, for example, says \"před 2 hodinami\"\n(2 hours ago) but \"za 2 hodiny\" (in 2 hours).",
+      "members": [
+        "String daysFromNow (int days)",
+        "String hoursFromNow (int hours)",
+        "String lessThanOneMinuteFromNow (int seconds)",
+        "String minutesFromNow (int minutes)",
+        "String monthsFromNow (int months)",
+        "String yearsFromNow (int years)"
+      ],
+      "deprecation": "",
+      "platforms": [],
+      "source": "packages/nexa_core/lib/src/utilities/timeago/messages/lookupmessages.dart",
+      "domain": "utilities",
+      "family": "utilities",
+      "reference": "references/utilities-and-data-types.md",
+      "imports": [
+        "package:nexa_core/nexa_core.dart",
+        "package:nexa_ui/nexa_ui.dart",
+        "package:nexa_ui/utilities.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_core/nexa_core.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
       "name": "FutureOrBuilder",
       "kind": "class",
       "signature": "class FutureOrBuilder<T> extends StatelessWidget",
@@ -5401,20 +5436,26 @@
     {
       "name": "HuMessages",
       "kind": "class",
-      "signature": "class HuMessages implements LookupMessages",
+      "signature": "class HuMessages implements FutureLookupMessages",
       "documentation": "Hungarian Messages",
       "members": [
         "String days (int days)",
+        "String daysFromNow (int days)",
         "String hours (int hours)",
+        "String hoursFromNow (int hours)",
         "String lessThanOneMinute (int seconds)",
+        "String lessThanOneMinuteFromNow (int seconds)",
         "String minutes (int minutes)",
+        "String minutesFromNow (int minutes)",
         "String months (int months)",
+        "String monthsFromNow (int months)",
         "String prefixAgo ()",
         "String prefixFromNow ()",
         "String suffixAgo ()",
         "String suffixFromNow ()",
         "String wordSeparator ()",
-        "String years (int years)"
+        "String years (int years)",
+        "String yearsFromNow (int years)"
       ],
       "deprecation": "",
       "platforms": [],
@@ -7009,20 +7050,26 @@
     {
       "name": "KoMessages",
       "kind": "class",
-      "signature": "class KoMessages implements LookupMessages",
+      "signature": "class KoMessages implements FutureLookupMessages",
       "documentation": "Korean messages",
       "members": [
         "String days (int days)",
+        "String daysFromNow (int days)",
         "String hours (int hours)",
+        "String hoursFromNow (int hours)",
         "String lessThanOneMinute (int seconds)",
+        "String lessThanOneMinuteFromNow (int seconds)",
         "String minutes (int minutes)",
+        "String minutesFromNow (int minutes)",
         "String months (int months)",
+        "String monthsFromNow (int months)",
         "String prefixAgo ()",
         "String prefixFromNow ()",
         "String suffixAgo ()",
         "String suffixFromNow ()",
         "String wordSeparator ()",
-        "String years (int years)"
+        "String years (int years)",
+        "String yearsFromNow (int years)"
       ],
       "deprecation": "",
       "platforms": [],
@@ -23529,10 +23576,12 @@
       "name": "MyTimeAgo",
       "kind": "class",
       "signature": "class MyTimeAgo",
-      "documentation": "Formats dates as relative text such as \"5 minutes ago\".\n\nTexts come from the language registered under the locale code, falling back\nto English.",
+      "documentation": "Formats dates as relative text such as \"5 minutes ago\" or\n\"5 minutes from now\".\n\n31 languages are built in, each also as a `_short` variant (`en_short`).\nLocale codes are matched loosely: `de`, `de_DE`, `de-DE` and `DE` all use\nGerman. Unknown codes fall back to the default locale (see\n[setDefaultLocale]), then English. Add or replace a language with\n[setLocaleMessages].",
       "members": [
-        "static String format (DateTime date, {String? locale, DateTime? clock, bool? allowFromNow})",
-        "static String toUnitString (int value, {String? unit, String? langCode})"
+        "static String format (DateTime date, {String? locale, DateTime? clock})",
+        "static String toUnitString (int value, {String? unit, String? langCode})",
+        "static void setDefaultLocale (String locale)",
+        "static void setLocaleMessages (String locale, LookupMessages messages)"
       ],
       "deprecation": "",
       "platforms": [],
@@ -26179,7 +26228,7 @@
       "name": "NumTimeConverters",
       "kind": "extension",
       "signature": "extension NumTimeConverters on num?",
-      "documentation": "Time and duration helpers for nullable numeric values.\n\nValues are interpreted in seconds for [timeAgo] and [toClockFormat].",
+      "documentation": "Time and duration helpers for nullable numeric values.\n\nValues are interpreted in seconds for [toClockFormat].",
       "members": [
         "DateTime get daysAfter",
         "DateTime get daysAgo",
@@ -26198,7 +26247,6 @@
         "Duration get seconds",
         "Duration get weeks",
         "Duration get years",
-        "String timeAgo ({bool addAgo = true})",
         "String toClockFormat ({bool showSeconds = false})",
         "String toDay ({Abbreviation style = Abbreviation.none})",
         "String toMonth ({Abbreviation style = Abbreviation.none})"
@@ -27644,6 +27692,28 @@
       "directImportAllowed": true
     },
     {
+      "name": "right",
+      "kind": "function",
+      "signature": "Either<L, R> right<L, R>(R r)",
+      "documentation": "Returns a `Right(r)`.\n\nShortcut for `Either.of(r)`.",
+      "members": [],
+      "deprecation": "",
+      "platforms": [],
+      "source": "packages/nexa_core/lib/src/data_types/either.dart",
+      "domain": "data-types",
+      "family": "data_types",
+      "reference": "references/utilities-and-data-types.md",
+      "imports": [
+        "package:nexa_core/nexa_core.dart",
+        "package:nexa_ui/nexa_ui.dart",
+        "package:nexa_ui/utilities.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_core/nexa_core.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
       "name": "Right",
       "kind": "class",
       "signature": "class Right<L, R> extends Either<L, R>",
@@ -27665,28 +27735,6 @@
         "const Right (this.value)",
         "final R value;"
       ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_core/lib/src/data_types/either.dart",
-      "domain": "data-types",
-      "family": "data_types",
-      "reference": "references/utilities-and-data-types.md",
-      "imports": [
-        "package:nexa_core/nexa_core.dart",
-        "package:nexa_ui/nexa_ui.dart",
-        "package:nexa_ui/utilities.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_core/nexa_core.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "right",
-      "kind": "function",
-      "signature": "Either<L, R> right<L, R>(R r)",
-      "documentation": "Returns a `Right(r)`.\n\nShortcut for `Either.of(r)`.",
-      "members": [],
       "deprecation": "",
       "platforms": [],
       "source": "packages/nexa_core/lib/src/data_types/either.dart",
@@ -27880,20 +27928,26 @@
     {
       "name": "RuMessages",
       "kind": "class",
-      "signature": "class RuMessages implements LookupMessages",
+      "signature": "class RuMessages implements FutureLookupMessages",
       "documentation": "Russian messages",
       "members": [
         "String days (int days)",
+        "String daysFromNow (int days)",
         "String hours (int hours)",
+        "String hoursFromNow (int hours)",
         "String lessThanOneMinute (int seconds)",
+        "String lessThanOneMinuteFromNow (int seconds)",
         "String minutes (int minutes)",
+        "String minutesFromNow (int minutes)",
         "String months (int months)",
+        "String monthsFromNow (int months)",
         "String prefixAgo ()",
         "String prefixFromNow ()",
         "String suffixAgo ()",
         "String suffixFromNow ()",
         "String wordSeparator ()",
-        "String years (int years)"
+        "String years (int years)",
+        "String yearsFromNow (int years)"
       ],
       "deprecation": "",
       "platforms": [],
@@ -33511,7 +33565,7 @@
         "packages/nexa_core/lib/src/utilities/timeago/messages/vi_messages.dart",
         "packages/nexa_core/lib/src/utilities/timeago/messages/zh_messages.dart"
       ],
-      "privateDeclarationCount": 0,
+      "privateDeclarationCount": 1,
       "platforms": []
     },
     {
@@ -34033,9 +34087,11 @@
       "internal": true,
       "directImportAllowed": false,
       "declarations": [
+        "FutureLookupMessages",
         "LookupMessages"
       ],
       "exportedDeclarations": [
+        "FutureLookupMessages",
         "LookupMessages"
       ],
       "exposedBy": [
@@ -34683,7 +34739,7 @@
       "relatedFiles": [
         "packages/nexa_core/lib/src/utilities/timeago/index.dart"
       ],
-      "privateDeclarationCount": 2,
+      "privateDeclarationCount": 4,
       "platforms": []
     },
     {

@@ -3,7 +3,7 @@ import 'lookupmessages.dart';
 /// Arabic Messages
 class ArMessages implements LookupMessages {
   @override
-  String prefixAgo() => '';
+  String prefixAgo() => 'منذ';
   @override
   String prefixFromNow() => '';
   @override
@@ -11,7 +11,7 @@ class ArMessages implements LookupMessages {
   @override
   String suffixFromNow() => 'من الآن';
   @override
-  String lessThanOneMinute(int seconds) => 'قبل ثواني';
+  String lessThanOneMinute(int seconds) => 'ثوانٍ';
   @override
   String minutes(int minutes) {
     if (minutes == 1) {

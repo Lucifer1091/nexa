@@ -231,33 +231,6 @@ void main() {
   });
 
   group('NumTimeConverters', () {
-    test('timeAgo', () {
-      const day = 86400;
-      final cases = <num, String>{
-        0: '0 seconds ago',
-        1: '1 second ago',
-        59: '59 seconds ago',
-        60: '1 minute ago',
-        90: '1 minute ago',
-        7200: '2 hours ago',
-        3600: '1 hour ago',
-        day: '1 day ago',
-        3 * day: '3 days ago',
-        8 * day: '1 week ago',
-        15 * day: '2 weeks ago',
-        31 * day: '1 month ago',
-        65 * day: '2 months ago',
-        366 * day: '1 year ago',
-        800 * day: '2 years ago',
-      };
-      cases.forEach((seconds, expected) {
-        expect(n(seconds).timeAgo(), expected, reason: '$seconds');
-      });
-      expect(n(90).timeAgo(addAgo: false), '1 minute');
-      expect(n(800 * day).timeAgo(addAgo: false), '2 years');
-      expect(n(null).timeAgo(), '');
-    });
-
     test('toMonth', () {
       expect(n(1).toMonth(), 'January');
       expect(n(12).toMonth(), 'December');

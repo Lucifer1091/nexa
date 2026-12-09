@@ -1,6 +1,7 @@
 import 'package:intl/intl.dart';
 
 import '../../constants/regex.dart';
+import '../../utilities/timeago/timeago.dart';
 import '../num/converters.dart';
 import '../string/validators.dart';
 import './validators.dart';
@@ -198,19 +199,20 @@ extension DateConversions on DateTime {
   /// Returns the total minutes.
   int get totalMinutes => hour * 60 + minute;
 
-  /// Returns a string representing the time ago from this [DateTime] to now.
+  /// Returns how far this date is from now, such as "about 3 hours ago" or,
+  /// for a future date, "about 3 hours from now".
   ///
-  /// Returns the formatted time ago string.
-  /// Example: "3 days ago", "1 year ago", etc.
-  String get timeAgo {
-    final now = DateTime.now();
-    final diff = now.difference(this);
-    final sec = diff.inSeconds;
-
-    if (sec < 0) return format(pattern: MyDateFormats.date);
-
-    return sec.timeAgo();
-  }
+  /// Shorthand for [MyTimeAgo.format]: [locale] picks the language (default
+  /// `en`) and [clock] is the time to compare against (default
+  /// [DateTime.now]).
+  ///
+  /// ```dart
+  /// posted.timeAgo(); // about 3 hours ago
+  /// posted.timeAgo(locale: 'de'); // vor etwa 3 Stunden
+  /// meeting.timeAgo(); // about 2 days from now
+  /// ```
+  String timeAgo({String? locale, DateTime? clock}) =>
+      MyTimeAgo.format(this, locale: locale, clock: clock);
 
   /// Converts the date into a human-readable representation of the time.
   ///
@@ -277,7 +279,7 @@ extension DateConversions on DateTime {
   /// Gets the Unix timestamp of this [DateTime].
   ///
   /// Returns the Unix timestamp in seconds as an integer.
-  int get timeStamp => millisecondsSinceEpoch ~/ 1000;
+  int get timestamp => millisecondsSinceEpoch ~/ 1000;
 
   /// Gets the number of days in the month of this [DateTime].
   ///

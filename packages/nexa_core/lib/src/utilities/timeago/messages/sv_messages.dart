@@ -14,16 +14,16 @@ class SvMessages implements LookupMessages {
   String lessThanOneMinute(int seconds) => 'en stund';
 
   @override
-  String minutes(int minutes) => '$minutes minuter';
+  String minutes(int minutes) => minutes == 1 ? '1 minut' : '$minutes minuter';
 
   @override
-  String hours(int hours) => '$hours timmar';
+  String hours(int hours) => hours == 1 ? '1 timme' : '$hours timmar';
 
   @override
-  String days(int days) => '$days dagar';
+  String days(int days) => days == 1 ? '1 dag' : '$days dagar';
 
   @override
-  String months(int months) => '$months månader';
+  String months(int months) => months == 1 ? '1 månad' : '$months månader';
 
   @override
   String years(int years) => '$years år';

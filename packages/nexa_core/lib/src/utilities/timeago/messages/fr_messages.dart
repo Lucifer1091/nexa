@@ -14,19 +14,20 @@ class FrMessages implements LookupMessages {
   String lessThanOneMinute(int seconds) => "moins d'une minute";
 
   @override
-  String minutes(int minutes) => 'environ $minutes minutes';
+  String minutes(int minutes) =>
+      minutes == 1 ? 'une minute' : 'environ $minutes minutes';
 
   @override
-  String hours(int hours) => '$hours heures';
+  String hours(int hours) => hours == 1 ? 'une heure' : '$hours heures';
 
   @override
-  String days(int days) => 'environ $days jours';
+  String days(int days) => days == 1 ? 'un jour' : 'environ $days jours';
 
   @override
-  String months(int months) => 'environ $months mois';
+  String months(int months) => months == 1 ? 'un mois' : 'environ $months mois';
 
   @override
-  String years(int years) => '$years ans';
+  String years(int years) => years == 1 ? 'un an' : '$years ans';
 
   @override
   String wordSeparator() => ' ';
@@ -46,19 +47,19 @@ class FrShortMessages implements LookupMessages {
   String lessThanOneMinute(int seconds) => "moins d'une minute";
 
   @override
-  String minutes(int minutes) => '$minutes minutes';
+  String minutes(int minutes) => minutes == 1 ? '1 minute' : '$minutes minutes';
 
   @override
-  String hours(int hours) => '$hours heures';
+  String hours(int hours) => hours == 1 ? '1 heure' : '$hours heures';
 
   @override
-  String days(int days) => '$days jours';
+  String days(int days) => days == 1 ? '1 jour' : '$days jours';
 
   @override
   String months(int months) => '$months mois';
 
   @override
-  String years(int years) => '$years ans';
+  String years(int years) => years == 1 ? '1 an' : '$years ans';
 
   @override
   String wordSeparator() => ' ';

@@ -5,11 +5,11 @@ class DaMessages implements LookupMessages {
   @override
   String prefixAgo() => '';
   @override
-  String prefixFromNow() => '';
+  String prefixFromNow() => 'om';
   @override
   String suffixAgo() => 'siden';
   @override
-  String suffixFromNow() => 'fra nu';
+  String suffixFromNow() => '';
   @override
   String lessThanOneMinute(int seconds) => 'et øjeblik';
   @override

@@ -7,50 +7,50 @@ class KuMessages implements LookupMessages {
   @override
   String prefixFromNow() => '';
   @override
-  String suffixAgo() => '';
+  String suffixAgo() => 'لەمەوپێش';
   @override
   String suffixFromNow() => 'لە ئێستاوە';
   @override
-  String lessThanOneMinute(int seconds) => 'چەند چرکەیەک لەمەوپێش';
+  String lessThanOneMinute(int seconds) => 'چەند چرکەیەک';
 
   @override
   String minutes(int minutes) {
     if (minutes == 1) {
-      return 'خولەکێک لەمەوپێش';
+      return 'خولەکێک';
     }
-    return '$minutes خولەک لەمەوپێش';
+    return '$minutes خولەک';
   }
 
   @override
   String hours(int hours) {
     if (hours == 1) {
-      return 'کاژێرێک لەمەوپێش';
+      return 'کاژێرێک';
     }
-    return '$hours کاژێر لەمەوپێش';
+    return '$hours کاژێر';
   }
 
   @override
   String days(int days) {
     if (days == 1) {
-      return 'ڕۆژێک لەمەوپێش';
+      return 'ڕۆژێک';
     }
-    return '$days ڕۆژ لەمەوپێش';
+    return '$days ڕۆژ';
   }
 
   @override
   String months(int months) {
     if (months == 1) {
-      return 'مانگێک لەمەوپێش';
+      return 'مانگێک';
     }
-    return '$months مانگ لەمەوپێش';
+    return '$months مانگ';
   }
 
   @override
   String years(int years) {
     if (years == 1) {
-      return 'ساڵێک لەمەوپێش';
+      return 'ساڵێک';
     }
-    return '$years ساڵ لەمەوپێش';
+    return '$years ساڵ';
   }
 
   @override
@@ -83,7 +83,7 @@ class KuShortMessages implements LookupMessages {
   String months(int months) => 'مانگ $months';
 
   @override
-  String years(int years) => 'ساڵ $years ';
+  String years(int years) => 'ساڵ $years';
 
   @override
   String wordSeparator() => ' ';

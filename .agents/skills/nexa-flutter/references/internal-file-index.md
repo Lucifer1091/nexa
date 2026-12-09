@@ -85,7 +85,7 @@ Files under `packages/*/lib/src/` are implementation details. Navigate them when
 | `packages/nexa_core/lib/src/utilities/timeago/messages/km_messages.dart` | internal implementation | utilities / utilities | 2 | no |
 | `packages/nexa_core/lib/src/utilities/timeago/messages/ko_messages.dart` | internal implementation | utilities / utilities | 2 | no |
 | `packages/nexa_core/lib/src/utilities/timeago/messages/ku_messages.dart` | internal implementation | utilities / utilities | 2 | no |
-| `packages/nexa_core/lib/src/utilities/timeago/messages/lookupmessages.dart` | internal implementation | utilities / utilities | 1 | no |
+| `packages/nexa_core/lib/src/utilities/timeago/messages/lookupmessages.dart` | internal implementation | utilities / utilities | 2 | no |
 | `packages/nexa_core/lib/src/utilities/timeago/messages/nl_messages.dart` | internal implementation | utilities / utilities | 2 | no |
 | `packages/nexa_core/lib/src/utilities/timeago/messages/pl_messages.dart` | internal implementation | utilities / utilities | 2 | no |
 | `packages/nexa_core/lib/src/utilities/timeago/messages/ro_messages.dart` | internal implementation | utilities / utilities | 2 | no |
