@@ -205,6 +205,84 @@ To depend on less, map each old entrypoint to its new library:
     minutes), `es_short` years ("a", was "y"), `hu_short` months and years
     (were Arabic), the space in `zh_short` ("1 小时"), and `fr_short`
     "1 heure" / "1 an" (were "une heure" / "un an").
+  - `DateTime` extensions: removed duplicates, use the replacements:
+
+    | common_tools | nexa_core |
+    |---|---|
+    | `copyWith(...)` (nexa's own) | `copyWith(...)` from `dart:core` (same fields, plus `isUtc`) |
+    | `setYear(y, ...)` … `setMicrosecond(us)` | `copyWith(year: y, ...)` |
+    | `only(...)` | `DateTime(...)` / `DateTime.utc(...)` |
+    | `clone` | the value itself (`DateTime` is immutable) |
+    | `utc` / `local` | `toUtc()` / `toLocal()` |
+    | `truncateTime()` / `truncateMinutes()` | `startOfDay` / `startOfHour` |
+    | `MyDate.now()` | `DateTime.now()` |
+    | `MyDate.nowWithTimezone(isUtc)` | `isUtc ? DateTime.now().toUtc() : DateTime.now()` |
+    | `MyDate.withTimezone(isUtc, ...)` / `dateWithTimezone(...)` | `DateTime.utc(...)` or `DateTime(...)` |
+    | `MyDate.compareAsc` / `compareDesc` | `a.compareTo(b)` / `b.compareTo(a)` |
+    | `dates.closestTo(target)` (on `Iterable<DateTime>`) | `target.closestTo(dates)` (returns `null` when empty) |
+    | `IsTimeZero` | `isTimeZero` |
+    | `dates.spanInDays` | `dates.span.inDays` |
+    | `dates.weekdaysOnly` / `weekendsOnly` | `dates.where((d) => d.isWorkday)` / `.where((d) => d.isWeekend)` |
+    | `dates.sortAscending()` / `sortDescending()` | `[...dates]..sort()` / `[...dates]..sort((a, b) => b.compareTo(a))` |
+    | `dates.median()` / `dates.mode()` | removed, no replacement |
+    | `truncateMicros()` / `truncateMillis()` | `copyWith(microsecond: 0)` / `copyWith(millisecond: 0, microsecond: 0)` |
+    | `isMonday` … `isSunday` | `weekday == DateTime.monday` … `DateTime.sunday` |
+    | `isInJanuary` … `isInDecember` | `month == DateTime.january` … `DateTime.december` |
+    | `isNull` / `isNotNull` on `DateTime?` | `date == null` / `date != null` |
+    | `isUTC` | `isUtc` (from `dart:core`; on a nullable value, `date?.isUtc ?? false`) |
+    | `startOfLastWeek` / `endOfNextWeek` | `previousWeek.startOfWeek` / `nextWeek.endOfWeek` |
+    | `nearestQuarter()` / `nearestHalfHour()` | `roundToMinutes(15)` / `roundToMinutes(30)` |
+    | `date.toUtcString()` / `toUtcString(utc: true)` | `date.format(pattern: MyDateFormats.defaultDateTime)` / `date.toUtc().format(...)` |
+    | `text.toUtcString(...)` (on `String`) | `text.toDateTime(...)?.format(pattern: MyDateFormats.defaultDateTime)` |
+    | `ParseDateTime.parse(value, ...)` | `value.toDateTime(...)` (strings only; non-string objects are no longer accepted) |
+    | `date.toHuman` (getter) | `date.toHuman()`, which also takes `locale` and `clock` |
+    | `n.toDay(...)` (weekday number to name, on `num`) | `n.toWeekday(...)`, matching `DateTime.toWeekday` |
+    | `Abbreviation.none` / `.semi` / `.full` | `MyDateNameStyle.full` / `.short` / `.narrow` (for months, the old `.full` gave `Jan`: use `.short`) |
+    | `MyDateFormats.months` / `shortMonths` | `m.toMonth()` / `m.toMonth(style: MyDateNameStyle.short)` |
+    | `MyDateFormats.days` / `shortDays` / `veryShortDays` | `d.toWeekday()` / `.short` / `.narrow` (Monday = 1) |
+
+  - `DateTime` calendar fixes that change results:
+    - Month and year steps clamp to the end of the month instead of
+      overflowing: `addMonths`, `subtractMonths`, `addQuarters`, `addYears`,
+      `subtractYears`, `nextMonth`, `previousMonth`, `nextYear`,
+      `previousYear`. Jan 31 + 1 month is Feb 29 (was Mar 2), Feb 29 + 1
+      year is Feb 28 (was Mar 1).
+    - Day steps use calendar days, so they keep the day and time of day
+      across daylight saving changes: `subtractDays`, `previousWeek`,
+      `startOfWeek`, `endOfWeek`, `nextWeekday`, `lastWeekday`,
+      `addWorkingDays`, `subtractWorkingDays`, `roundToMinutes`,
+      `isYesterday`, `isTomorrow` and `to()` with whole-day steps.
+    - `addWorkingDays` with a negative count moves backwards (it returned
+      the date unchanged).
+    - `toAge` counts whole years by calendar (it was `inDays ~/ 365`, a year
+      too high just before a birthday).
+    - `format()` without `locale` uses `Intl.defaultLocale` (it always used
+      `en_US`), and so does the weekday in `toHuman`.
+    - `toHuman()` names the weekday for anything 2 to 6 days ahead
+      (`Thursday at …`) and back (`Last Thursday at …`); dates later this
+      week used to show the full date. Dates a week or more away leave out
+      the year when it is the current year (`Mon, Mar 18 4:30 PM`).
+    - Month and weekday names come from intl and follow the locale:
+      `toMonth`, `toWeekday` (on `DateTime`) and `toMonth`, `toWeekday` (on
+      `num`) take an optional `locale` and otherwise use
+      `Intl.defaultLocale`; they were always English. English output is
+      unchanged. Other locales need their date data loaded
+      (`initializeDateFormatting`, or Flutter's `flutter_localizations`).
+    - `asUtc` is non-nullable and keeps milliseconds and microseconds.
+    - `null.isWorkday` is `false` (was `true`).
+    - `isSameMonth` compares year and month fields, so a UTC and a local
+      value in the same month match.
+    - Checks against the current date convert the value to local time
+      first: `isToday`, `isYesterday`, `isTomorrow`, `isInPreviousMonth`,
+      `isInNextMonth`, `isInPreviousYear` and `isInNextYear`. A UTC server
+      timestamp now counts for the local day it falls on (23:30 in New York
+      is today, not tomorrow). `toHuman()` also shows UTC values in local
+      time. A date-only value stored as UTC midnight can land on the day
+      before outside UTC, so create those in local time.
+    - String parsing: `toDateTime` reads day-first
+      dates such as `31/12/2024` (everything `isDate` accepts), and fall
+      back to ISO 8601 when an explicit `format` does not match, so
+      `'2024-01-01T10:00:00Z'.toUtcString()` works.
   - `num.timeAgo()` (seconds to "1 minute ago") is removed. Use
     `DateTime.timeAgo()` or `MyTimeAgo.format` for a moment in the past.
   - `MyRegex` and `MyRegexMatcher` are `abstract final` classes, every
@@ -339,6 +417,13 @@ To depend on less, map each old entrypoint to its new library:
     popups) closes it immediately and calls `barrierClick`; it used to wait
     for the double-tap timeout, or never call it.
   - `MyIndexes` no longer disposes a `scrollController` you pass in.
+  - The calendar date picker (`MyDatePicker.date` / `dates`,
+    `MyCalendarPickerDialog`) follows the app's locale like the range picker
+    does: the month header, month names and weekday row are translated, and
+    the week starts on the locale's first day (Monday in most of Europe)
+    instead of always Sunday. English apps look the same. The faded days of
+    the next and previous month no longer slip a day around daylight saving
+    changes.
 
 The sections below are the history of `common_tools` itself.
 

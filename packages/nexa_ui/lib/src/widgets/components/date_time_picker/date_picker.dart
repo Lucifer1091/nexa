@@ -1,5 +1,4 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:nexa_core/nexa_core.dart';
 
 import '../../../data_types/time_range.dart';
 import '../../../extensions/date/date_flutter.dart';
@@ -233,7 +232,7 @@ class MyDatePicker {
     firstDate = DateUtils.dateOnly(firstDate);
     lastDate = DateUtils.dateOnly(lastDate);
 
-    currentDate = DateUtils.dateOnly(currentDate ?? MyDate.now());
+    currentDate = DateUtils.dateOnly(currentDate ?? DateTime.now());
 
     SelectableDayForRangePredicate? combinedSelectable;
 

@@ -1,3 +1,4 @@
+import 'package:intl/intl.dart';
 import 'package:nexa_core/nexa_core.dart';
 import 'package:test/test.dart';
 
@@ -22,27 +23,26 @@ void main() {
     });
 
     test('toMonth', () {
+      const english = [
+        'January', 'February', 'March', 'April', 'May', 'June', //
+        'July', 'August', 'September', 'October', 'November', 'December',
+      ];
       for (var m = 1; m <= 12; m++) {
         final d = DateTime(2024, m, 1);
-        expect(d.toMonth(), MyDateFormats.months[m - 1]);
+        expect(d.toMonth(), english[m - 1]);
         expect(
-          d.toMonth(style: Abbreviation.semi),
-          MyDateFormats.shortMonths[m - 1],
+          d.toMonth(style: MyDateNameStyle.short),
+          english[m - 1].substring(0, 3),
         );
-        expect(
-          d.toMonth(style: Abbreviation.full),
-          MyDateFormats.shortMonths[m - 1],
-        );
+        expect(d.toMonth(style: MyDateNameStyle.narrow), english[m - 1][0]);
       }
-      expect(DateTime(2024, 6, 23).toMonth(), 'June');
-      expect(DateTime(2024, 6, 23).toMonth(style: Abbreviation.full), 'Jun');
     });
 
     test('toWeekday', () {
       final thursday = DateTime(2024, 6, 20);
       expect(thursday.toWeekday(), 'Thursday');
-      expect(thursday.toWeekday(style: Abbreviation.semi), 'Thu');
-      expect(thursday.toWeekday(style: Abbreviation.full), 'T');
+      expect(thursday.toWeekday(style: MyDateNameStyle.short), 'Thu');
+      expect(thursday.toWeekday(style: MyDateNameStyle.narrow), 'T');
       expect(DateTime(2024, 6, 23).toWeekday(), 'Sunday');
       expect(DateTime(2024, 6, 17).toWeekday(), 'Monday');
     });
@@ -141,15 +141,12 @@ void main() {
       expect(friday.timeZoneFormatted(), matches(RegExp(r'^[+-]\d{2}:\d{2}$')));
     });
 
-    test('toUtcString drops fractional seconds', () {
-      expect(friday.toUtcString(), '2024-03-15 14:05:07');
-      final utc = DateTime.utc(2024, 3, 15, 14, 5, 7, 123);
-      expect(utc.toUtcString(utc: true), '2024-03-15 14:05:07');
-      expect(utc.local.toUtcString(utc: true), '2024-03-15 14:05:07');
-    });
-
     test('asUtc keeps the clock fields', () {
-      expect(friday.asUtc, DateTime.utc(2024, 3, 15, 14, 5, 7));
+      expect(friday.asUtc, DateTime.utc(2024, 3, 15, 14, 5, 7, 123));
+      expect(
+        DateTime(2024, 1, 2, 3, 4, 5, 6, 7).asUtc,
+        DateTime.utc(2024, 1, 2, 3, 4, 5, 6, 7),
+      );
     });
 
     test('fromNow and toAge are relative to now', () {
@@ -184,23 +181,52 @@ void main() {
       );
     });
 
-    test('toHuman describes nearby days', () {
+    test('toHuman describes days around the clock', () {
+      final monday = DateTime(2024, 3, 11, 9); // a Monday
+      String human(DateTime d) => d.toHuman(clock: monday);
+      String at(DateTime d) => DateFormat.jm().format(d);
+      final cases = <DateTime, String>{
+        DateTime(2024, 3, 11, 16, 30): 'Today at',
+        DateTime(2024, 3, 12, 16, 30): 'Tomorrow at',
+        DateTime(2024, 3, 10, 16, 30): 'Yesterday at',
+        // Later this week used to fall through to the full date.
+        DateTime(2024, 3, 13, 16, 30): 'Wednesday at',
+        DateTime(2024, 3, 17, 16, 30): 'Sunday at',
+        DateTime(2024, 3, 8, 16, 30): 'Last Friday at',
+        DateTime(2024, 3, 5, 16, 30): 'Last Tuesday at',
+        // A week or more away: the date, without the year this year.
+        DateTime(2024, 3, 18, 16, 30): 'Mon, Mar 18',
+        DateTime(2024, 3, 4, 16, 30): 'Mon, Mar 4',
+        DateTime(2023, 12, 25, 16, 30): 'Mon, Dec 25, 2023',
+      };
+      cases.forEach((date, prefix) {
+        expect(human(date), '$prefix ${at(date)}', reason: '$date');
+      });
+    });
+
+    test('toHuman defaults to now', () {
       final now = DateTime.now();
-      expect(now.toHuman, startsWith('Today at '));
-      expect(now.addDays(1).toHuman, startsWith('Tomorrow at '));
-      expect(now.addDays(-1).toHuman, startsWith('Yesterday at '));
+      expect(now.toHuman(), startsWith('Today at '));
+      expect(now.addDays(1).toHuman(), startsWith('Tomorrow at '));
+    });
 
-      final nextWednesday = now.startOfWeek.addDays(9).setHour(10);
-      if (!nextWednesday.isTomorrow) {
-        expect(nextWednesday.toHuman, startsWith('Wednesday at '));
-      }
-      final lastWednesday = now.startOfWeek.addDays(-5).setHour(10);
-      if (!lastWednesday.isYesterday) {
-        expect(lastWednesday.toHuman, startsWith('Last Wednesday at '));
-      }
-
-      final old = DateTime(2000, 1, 3, 9, 30);
-      expect(old.toHuman, startsWith('Mon, Jan 3, 2000 9:30'));
+    test('dayPeriod', () {
+      final cases = <int, MyDayPeriod>{
+        0: MyDayPeriod.night,
+        4: MyDayPeriod.night,
+        5: MyDayPeriod.morning,
+        11: MyDayPeriod.morning,
+        12: MyDayPeriod.afternoon,
+        16: MyDayPeriod.afternoon,
+        17: MyDayPeriod.evening,
+        20: MyDayPeriod.evening,
+        21: MyDayPeriod.night,
+        23: MyDayPeriod.night,
+      };
+      cases.forEach((hour, period) {
+        expect(DateTime(2024, 3, 15, hour, 59).dayPeriod, period);
+        expect(MyDayPeriod.fromHour(hour), period);
+      });
     });
   });
 
@@ -255,36 +281,10 @@ void main() {
       expect((null as String?).toDateTime(), isNull);
       expect('not a date'.toDateTime(), isNull);
       expect('not a date'.toDateTime(format: 'dd/MM/yyyy'), isNull);
-      expect(ParseDateTime.parse(null), isNull);
-    });
-
-    test('parse accepts non-string objects', () {
-      expect(
-        ParseDateTime.parse(DateTime(2024, 3, 15, 10)),
-        DateTime(2024, 3, 15, 10),
-      );
-    });
-
-    test('String.toUtcString normalises parsed text', () {
-      expect('Mar 15, 2024 2:05 PM'.toUtcString(), '2024-03-15 14:05:00');
-      expect(
-        'Mar 15, 2024 2:05 PM'.toUtcString(utc: true),
-        '2024-03-15 14:05:00',
-      );
-      expect(
-        '15-03-2024'.toUtcString(format: 'dd-MM-yyyy'),
-        '2024-03-15 00:00:00',
-      );
-      expect('garbage'.toUtcString(), isNull);
     });
   });
 
-  test('MyDateFormats lists are consistent', () {
-    expect(MyDateFormats.months, hasLength(12));
-    expect(MyDateFormats.shortMonths, hasLength(12));
-    expect(MyDateFormats.days, hasLength(7));
-    expect(MyDateFormats.shortDays, hasLength(7));
-    expect(MyDateFormats.veryShortDays, hasLength(7));
+  test('MyDateFormats patterns', () {
     expect(MyDateFormats.date, 'MMM dd, yyyy');
   });
 }

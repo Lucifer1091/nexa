@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+import 'package:intl/intl.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:nexa_core/nexa_core.dart';
@@ -44,6 +45,31 @@ enum MyDateState {
 
 /// Returns whether a given [DateTime] is enabled or disabled in a calendar.
 typedef MyDateStateBuilder = MyDateState Function(DateTime date);
+
+/// The app's [MaterialLocalizations], or the English defaults when the app
+/// has none.
+MaterialLocalizations _materialLocalizations(BuildContext context) =>
+    Localizations.of<MaterialLocalizations>(context, MaterialLocalizations) ??
+    const DefaultMaterialLocalizations();
+
+/// The locale for intl's month and weekday names: the app's locale when its
+/// date data is loaded (Flutter's `flutter_localizations` loads it), and
+/// `en_US` otherwise, so the picker never throws for a missing locale.
+String _dateLocale(BuildContext context) {
+  final Locale? locale = Localizations.maybeLocaleOf(context);
+  if (locale == null) return 'en_US';
+  try {
+    return Intl.verifiedLocale(
+          locale.toString(),
+          DateFormat.localeExists,
+          onFailure: (_) => 'en_US',
+        ) ??
+        'en_US';
+  } on Exception {
+    // intl throws when no date data was loaded at all.
+    return 'en_US';
+  }
+}
 
 /// A dialog that lets the user pick a year.
 ///
@@ -483,7 +509,9 @@ class _DatePickerDialogState extends State<_DatePickerDialog> {
   }
 
   String _headerLabel(_CalendarView v, MyCalendarViewType t) => switch (t) {
-    MyCalendarViewType.date => '${v.month.toMonth()} ${v.year}',
+    MyCalendarViewType.date => _materialLocalizations(
+      context,
+    ).formatMonthYear(v.asDate()),
     MyCalendarViewType.month => '${v.year}',
     MyCalendarViewType.year => '',
   };
@@ -946,30 +974,25 @@ class _Calendar extends StatefulWidget {
 }
 
 class _CalendarState extends State<_Calendar> {
-  late _CalendarGridData _gridData;
+  _CalendarGridData? _gridData;
 
-  @override
-  void initState() {
-    super.initState();
-    _gridData = _CalendarGridData(
+  /// The grid for the month on show, rebuilt only when the month, the
+  /// outside-days setting or the locale's first day of the week changes.
+  _CalendarGridData _grid(int firstDayOfWeek) {
+    final _CalendarGridData? cached = _gridData;
+    if (cached != null &&
+        cached.month == widget.view.month &&
+        cached.year == widget.view.year &&
+        cached.showOutsideDays == widget.showOutsideDays &&
+        cached.firstDayOfWeek == firstDayOfWeek) {
+      return cached;
+    }
+    return _gridData = _CalendarGridData(
       month: widget.view.month,
       year: widget.view.year,
       showOutsideDays: widget.showOutsideDays,
+      firstDayOfWeek: firstDayOfWeek,
     );
-  }
-
-  @override
-  void didUpdateWidget(covariant _Calendar oldWidget) {
-    super.didUpdateWidget(oldWidget);
-    if (oldWidget.view.year != widget.view.year ||
-        oldWidget.view.month != widget.view.month ||
-        oldWidget.showOutsideDays != widget.showOutsideDays) {
-      _gridData = _CalendarGridData(
-        month: widget.view.month,
-        year: widget.view.year,
-        showOutsideDays: widget.showOutsideDays,
-      );
-    }
   }
 
   bool _withinBounds(DateTime d) {
@@ -1064,7 +1087,7 @@ class _CalendarState extends State<_Calendar> {
   @override
   Widget build(BuildContext context) {
     return _CalendarGrid(
-      data: _gridData,
+      data: _grid(_materialLocalizations(context).firstDayOfWeekIndex),
       itemBuilder: (item) {
         final date = item.date;
 
@@ -1188,7 +1211,10 @@ class _MonthCalendar extends StatelessWidget {
                 }
               : null,
           state: enabled ? MyDateState.enabled : MyDateState.disabled,
-          text: i.toMonth(style: Abbreviation.semi),
+          text: i.toMonth(
+            style: MyDateNameStyle.short,
+            locale: _dateLocale(context),
+          ),
         ),
       );
     }
@@ -1338,37 +1364,33 @@ class _CalendarGridData {
     required int month,
     required int year,
     required bool showOutsideDays,
+    required int firstDayOfWeek,
   }) {
     final firstDayOfMonth = DateTime(year, month);
-    final daysInMonth = DateTime(year, month == 12 ? 1 : month + 1, 0).day;
+    final daysInMonth = firstDayOfMonth.daysInMonth;
 
-    final leading = firstDayOfMonth.weekday;
-    final prevMonthLastDay = firstDayOfMonth.subtract(Duration(days: leading));
+    // Days of the previous month before the 1st. [firstDayOfWeek] counts
+    // from Sunday = 0, like MaterialLocalizations.firstDayOfWeekIndex, and
+    // `weekday % 7` turns DateTime's Sunday = 7 into 0.
+    final leading = (firstDayOfMonth.weekday % 7 - firstDayOfWeek) % 7;
 
     final items = <_CalendarGridItem>[];
     var itemCount = 0;
 
-    if (showOutsideDays) {
-      if (leading < 7) {
-        for (int i = 0; i < leading; i++) {
-          final idx = itemCount++;
-          items.add(
-            _CalendarGridItem(
-              prevMonthLastDay.add(Duration(days: i)),
-              idx % 7,
-              true,
-              idx ~/ 7,
-            ),
-          );
-        }
-      }
-    } else {
-      if (leading < 7) {
-        for (int i = 0; i < leading; i++) {
-          final idx = itemCount++;
-          items.add(_CalendarGridItem.placeholder(idx % 7, idx ~/ 7));
-        }
-      }
+    for (int i = 0; i < leading; i++) {
+      final idx = itemCount++;
+      items.add(
+        showOutsideDays
+            // Calendar days, not 24-hour steps, so a DST change can't move
+            // a day to 23:00 of the day before.
+            ? _CalendarGridItem(
+                firstDayOfMonth.addDays(i - leading),
+                idx % 7,
+                true,
+                idx ~/ 7,
+              )
+            : _CalendarGridItem.placeholder(idx % 7, idx ~/ 7),
+      );
     }
 
     for (int i = 0; i < daysInMonth; i++) {
@@ -1386,7 +1408,7 @@ class _CalendarGridData {
           final idx = itemCount++;
           items.add(
             _CalendarGridItem(
-              nextMonthFirstDay.add(Duration(days: i)),
+              nextMonthFirstDay.addDays(i),
               idx % 7,
               true,
               idx ~/ 7,
@@ -1403,13 +1425,29 @@ class _CalendarGridData {
       }
     }
 
-    return _CalendarGridData._(month, year, items);
+    return _CalendarGridData._(
+      month,
+      year,
+      showOutsideDays,
+      firstDayOfWeek,
+      items,
+    );
   }
 
-  _CalendarGridData._(this.month, this.year, this.items);
+  _CalendarGridData._(
+    this.month,
+    this.year,
+    this.showOutsideDays,
+    this.firstDayOfWeek,
+    this.items,
+  );
 
   final int month;
   final int year;
+  final bool showOutsideDays;
+
+  /// First column of the week, from Sunday = 0 to Saturday = 6.
+  final int firstDayOfWeek;
   final List<_CalendarGridItem> items;
 
   @override
@@ -1483,15 +1521,19 @@ class _CalendarGrid extends StatelessWidget {
     final rows = <Widget>[];
     final weekDays = <Widget>[];
 
+    final String locale = _dateLocale(context);
     for (int i = 0; i < 7; i++) {
-      final weekday = ((i - 1) % 7) + 1;
+      // Column i shows day (firstDayOfWeek + i), counted from Sunday = 0;
+      // DateTime numbers Sunday as 7.
+      final int fromSunday = (data.firstDayOfWeek + i) % 7;
+      final int weekday = fromSunday == 0 ? DateTime.sunday : fromSunday;
       weekDays.add(
         MyButton(
           enabled: false,
           shape: MyButtonShape.square,
           type: MyButtonType.ghost,
           padding: EdgeInsets.zero,
-          text: weekday.toDay(style: Abbreviation.semi),
+          text: weekday.toWeekday(style: MyDateNameStyle.short, locale: locale),
         ),
       );
     }

@@ -14,8 +14,9 @@ extension DateTimeIterables on DateTime {
   /// [end] is yielded as the final value (also when [inclusive] is `false`).
   ///
   /// When `this` is after [end] the dates are yielded in descending order.
-  /// Steps are exact durations ([DateTime.add]), so a daylight-saving change
-  /// can shift the wall-clock time of local dates.
+  /// A step of whole days (the default) moves by calendar days, so local dates
+  /// keep their time of day across daylight saving changes. Any other step is
+  /// an exact duration ([DateTime.add]).
   ///
   /// Throws an [ArgumentError] if [by] is not positive.
   ///
@@ -44,6 +45,15 @@ extension DateTimeIterables on DateTime {
       throw ArgumentError.value(by, 'by', 'Step duration must be positive');
     }
 
+    // Whole-day steps use calendar days so daylight saving changes do not
+    // shift the time of day.
+    final int? days = by.inMicroseconds % Duration.microsecondsPerDay == 0
+        ? by.inDays
+        : null;
+    DateTime forward(DateTime d) => days != null ? d.addDays(days) : d.add(by);
+    DateTime backward(DateTime d) =>
+        days != null ? d.addDays(-days) : d.subtract(by);
+
     DateTime current = this;
     DateTime? last;
 
@@ -53,20 +63,20 @@ extension DateTimeIterables on DateTime {
 
     if (!inclusive) {
       // Exclusive ranges skip the start as well as the end.
-      current = ascending ? current.add(by) : current.subtract(by);
+      current = ascending ? forward(current) : backward(current);
     }
 
     if (ascending) {
       while (current.isBefore(end) ||
           (inclusive && current.isAtSameMomentAs(end))) {
         yield last = current;
-        current = current.add(by);
+        current = forward(current);
       }
     } else {
       while (current.isAfter(end) ||
           (inclusive && current.isAtSameMomentAs(end))) {
         yield last = current;
-        current = current.subtract(by);
+        current = backward(current);
       }
     }
 
@@ -133,15 +143,16 @@ extension DateTimeIterables on DateTime {
   int? closestIndexTo(Iterable<DateTime> datesArray) {
     if (datesArray.isEmpty) return null;
 
-    var index = 0;
-    var minDifference = datesArray.first.difference(this).abs();
-
-    for (var i = 1; i < datesArray.length; i++) {
-      final difference = datesArray.elementAt(i).difference(this).abs();
-      if (difference < minDifference) {
+    int? index;
+    Duration? minDifference;
+    int i = 0;
+    for (final DateTime date in datesArray) {
+      final Duration difference = date.difference(this).abs();
+      if (minDifference == null || difference < minDifference) {
         minDifference = difference;
         index = i;
       }
+      i++;
     }
 
     return index;
@@ -159,116 +170,35 @@ extension DateTimeIterables on DateTime {
   DateTime? closestTo(Iterable<DateTime> datesArray) {
     if (datesArray.isEmpty) return null;
 
-    final index = closestIndexTo(datesArray);
-    return index != null ? datesArray.elementAt(index) : null;
+    DateTime? closest;
+    Duration? minDifference;
+    for (final DateTime date in datesArray) {
+      final Duration difference = date.difference(this).abs();
+      if (minDifference == null || difference < minDifference) {
+        minDifference = difference;
+        closest = date;
+      }
+    }
+    return closest;
   }
 }
 
-/// Static helpers for constructing and comparing [DateTime] values.
+/// Static helpers for common [DateTime] values.
 extension MyDate on DateTime {
   /// Current date/time (same as [DateTime.now]).
   static DateTime now() => DateTime.now();
 
   /// Tomorrow at the same hour/minute/second as now.
-  static DateTime tomorrow() => now().nextDay;
+  static DateTime tomorrow() => DateTime.now().nextDay;
 
   /// Yesterday at the same hour/minute/second as now.
-  static DateTime yesterday() => now().previousDay;
-
-  /// Returns the current time in UTC when [isUtc] is `true`,
-  /// otherwise returns local time.
-  static DateTime nowWithTimezone(bool isUtc) {
-    if (isUtc) return now().toUtc();
-
-    return now();
-  }
-
-  /// Creates a [DateTime] with explicit timezone mode.
-  ///
-  /// Uses [DateTime.utc] when [isUtc] is `true`, otherwise [DateTime.new].
-  ///
-  /// Example:
-  /// ```dart
-  /// final local = Date.withTimezone(false, 2026, 3, 8, 12);
-  /// final utc = Date.withTimezone(true, 2026, 3, 8, 12);
-  /// ```
-  static DateTime withTimezone(
-    bool isUtc,
-    int year, [
-    int month = 1,
-    int day = 1,
-    int hour = 0,
-    int minute = 0,
-    int second = 0,
-    int millisecond = 0,
-    int microsecond = 0,
-  ]) {
-    if (isUtc) {
-      return DateTime.utc(
-        year,
-        month,
-        day,
-        hour,
-        minute,
-        second,
-        millisecond,
-        microsecond,
-      );
-    }
-    return DateTime(
-      year,
-      month,
-      day,
-      hour,
-      minute,
-      second,
-      millisecond,
-      microsecond,
-    );
-  }
-
-  /// Creates a date-only [DateTime] with explicit timezone mode.
-  ///
-  /// Example:
-  /// ```dart
-  /// final d = Date.dateWithTimezone(2026, 3, 8, true);
-  /// ```
-  static DateTime dateWithTimezone(
-    int year, [
-    int month = 1,
-    int day = 1,
-    bool isUtc = false,
-  ]) {
-    if (isUtc) return DateTime.utc(year, month, day);
-
-    return DateTime(year, month, day);
-  }
+  static DateTime yesterday() => DateTime.now().previousDay;
 
   /// Returns the earlier of [left] and [right].
   static DateTime min(DateTime left, DateTime right) =>
-      (left < right) ? left : right;
+      left.isAfter(right) ? right : left;
 
   /// Returns the later of [left] and [right].
   static DateTime max(DateTime left, DateTime right) =>
-      (left < right) ? right : left;
-
-  /// Compares [left] with [right] in ascending order.
-  ///
-  /// Returns:
-  /// - `1` if [left] is after [right]
-  /// - `-1` if [left] is before [right]
-  /// - `0` if both represent the same moment
-  static int compareAsc(DateTime left, DateTime right) {
-    if (left.isAfter(right)) {
-      return 1;
-    } else if (left.isBefore(right)) {
-      return -1;
-    } else {
-      return 0;
-    }
-  }
-
-  /// Compares [left] with [right] in descending order.
-  static int compareDesc(DateTime left, DateTime right) =>
-      (-1) * compareAsc(left, right);
+      left.isBefore(right) ? right : left;
 }

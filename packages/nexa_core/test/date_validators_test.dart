@@ -8,12 +8,9 @@ void main() {
 
   group('null handling', () {
     test('every check is false for null', () {
-      expect(none.isNull, isTrue);
-      expect(none.isNotNull, isFalse);
-      expect(friday.isNull, isFalse);
-      expect(friday.isNotNull, isTrue);
       for (final value in [
-        none.IsTimeZero,
+        none.isTimeZero,
+        none.isWorkday,
         none.isLeapYear,
         none.isWeekend,
         none.isAm,
@@ -41,10 +38,8 @@ void main() {
         DateValidators(friday).isBefore(null),
         friday.isBetween(null, friday),
         friday.isSameMonth(null),
-        none.isMonday,
         none.isFirstDayOfMonth,
         none.isLastDayOfMonth,
-        none.isUTC,
         none.isToday,
         none.isNextWeek,
         none.isLastWeek,
@@ -54,20 +49,17 @@ void main() {
         none.isInNextMonth,
         none.isInPreviousYear,
         none.isInNextYear,
-        none.isInJanuary,
         none.hasDurationPassed(Duration.zero),
       ]) {
         expect(value, isFalse);
       }
-      // isWorkday is documented as "not a weekend", so null is not a weekend.
-      expect(none.isWorkday, isTrue);
     });
   });
 
-  test('IsTimeZero', () {
-    expect(DateTime(2024, 3, 15).IsTimeZero, isTrue);
-    expect(DateTime(2024, 3, 15, 0, 0, 0, 0, 1).IsTimeZero, isFalse);
-    expect(friday.IsTimeZero, isFalse);
+  test('isTimeZero', () {
+    expect(DateTime(2024, 3, 15).isTimeZero, isTrue);
+    expect(DateTime(2024, 3, 15, 0, 0, 0, 0, 1).isTimeZero, isFalse);
+    expect(friday.isTimeZero, isFalse);
   });
 
   test('isLeapYear', () {
@@ -81,27 +73,6 @@ void main() {
     cases.forEach((year, expected) {
       expect(DateTime(year).isLeapYear, expected, reason: '$year');
     });
-  });
-
-  test('weekday checks', () {
-    // 11..17 March 2024 is Monday..Sunday.
-    final getters = <bool Function(DateTime)>[
-      (d) => d.isMonday,
-      (d) => d.isTuesday,
-      (d) => d.isWednesday,
-      (d) => d.isThursday,
-      (d) => d.isFriday,
-      (d) => d.isSaturday,
-      (d) => d.isSunday,
-    ];
-    for (var day = 0; day < 7; day++) {
-      final date = DateTime(2024, 3, 11 + day);
-      for (var g = 0; g < 7; g++) {
-        expect(getters[g](date), g == day, reason: '$date getter $g');
-      }
-      expect(date.isWeekend, day >= 5, reason: '$date');
-      expect(date.isWorkday, day < 5, reason: '$date');
-    }
   });
 
   test('time of day windows', () {
@@ -217,34 +188,6 @@ void main() {
     expect(DateTime(2024, 2, 29, 10).isLastDayOfMonth, isTrue);
     expect(DateTime(2023, 2, 28, 23).isLastDayOfMonth, isTrue);
     expect(DateTime(2024, 2, 28).isLastDayOfMonth, isFalse);
-  });
-
-  test('isUTC', () {
-    expect(DateTime.utc(2024).isUTC, isTrue);
-    expect(DateTime(2024).isUTC, isFalse);
-  });
-
-  test('month checks', () {
-    final getters = <bool Function(DateTime)>[
-      (d) => d.isInJanuary,
-      (d) => d.isInFebruary,
-      (d) => d.isInMarch,
-      (d) => d.isInApril,
-      (d) => d.isInMay,
-      (d) => d.isInJune,
-      (d) => d.isInJuly,
-      (d) => d.isInAugust,
-      (d) => d.isInSeptember,
-      (d) => d.isInOctober,
-      (d) => d.isInNovember,
-      (d) => d.isInDecember,
-    ];
-    for (var month = 1; month <= 12; month++) {
-      final date = DateTime(2024, month, 10);
-      for (var g = 0; g < 12; g++) {
-        expect(getters[g](date), g + 1 == month, reason: '$date getter $g');
-      }
-    }
   });
 
   group('relative to now', () {

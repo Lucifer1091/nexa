@@ -1,8 +1,11 @@
 import 'dart:async';
 import 'dart:math' as math;
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:intl/date_symbol_data_local.dart';
+import 'package:intl/intl.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:nexa_ui/nexa_ui.dart';
@@ -87,9 +90,9 @@ Future<void> _tapIcon(WidgetTester tester, IconData icon) async {
   await tester.pumpAndSettle();
 }
 
-/// Taps the day [day] of the month on show, skipping the faded days that
+/// Finds the day [day] of the month on show, skipping the faded days that
 /// belong to the previous or next month.
-Future<void> _tapDay(WidgetTester tester, int day) async {
+Finder _inMonthDay(int day) {
   final inMonth = find.text('$day').evaluate().where((element) {
     var outside = false;
     element.visitAncestorElements((ancestor) {
@@ -103,9 +106,88 @@ Future<void> _tapDay(WidgetTester tester, int day) async {
     return !outside;
   });
   expect(inMonth, hasLength(1), reason: 'day $day');
-  await tester.tap(find.byElementPredicate((e) => e == inMonth.single));
+  return find.byElementPredicate((e) => e == inMonth.single);
+}
+
+/// Taps the day [day] of the month on show.
+Future<void> _tapDay(WidgetTester tester, int day) async {
+  await tester.tap(_inMonthDay(day));
   await tester.pumpAndSettle();
 }
+
+/// Material localizations that start the week on Monday and name months in
+/// German, like flutter_localizations does for `de`.
+class _GermanMaterialLocalizations extends DefaultMaterialLocalizations {
+  const _GermanMaterialLocalizations();
+
+  @override
+  int get firstDayOfWeekIndex => 1;
+
+  @override
+  String formatMonthYear(DateTime date) => DateFormat.yMMMM('de').format(date);
+}
+
+/// Provides [localizations] for any locale.
+class _FixedDelegate<T> extends LocalizationsDelegate<T> {
+  const _FixedDelegate(this.localizations);
+
+  final T localizations;
+
+  @override
+  bool isSupported(Locale locale) => true;
+
+  @override
+  Future<T> load(Locale locale) => SynchronousFuture(localizations);
+
+  @override
+  bool shouldReload(_FixedDelegate<T> old) => false;
+}
+
+/// Opens the date picker on 10 March 2024 in an app running in [locale].
+Future<void> _pumpLocalizedPicker(
+  WidgetTester tester,
+  Locale locale,
+  MaterialLocalizations localizations,
+) async {
+  setSurface(tester, _surface);
+  await tester.pumpWidget(
+    MaterialApp(
+      // The app stays English (WidgetsApp would warn about delegates for a
+      // locale it can't fully support); the override below switches the
+      // locale and Material localizations for everything under it.
+      builder: (context, navigator) => Localizations.override(
+        context: context,
+        locale: locale,
+        delegates: [_FixedDelegate<MaterialLocalizations>(localizations)],
+        child: MyUILayer(
+          theme: MyColorScheme.fromName('blue'),
+          child: navigator!,
+        ),
+      ),
+      home: Scaffold(
+        body: Builder(
+          builder: (context) => Center(
+            child: TextButton(
+              onPressed: () => unawaited(
+                MyDatePicker.date(
+                  context: context,
+                  initial: DateTime(2024, 3, 10),
+                ),
+              ),
+              child: const Text('open'),
+            ),
+          ),
+        ),
+      ),
+    ),
+  );
+  await tester.pump();
+  await tester.tap(find.text('open'));
+  await tester.pumpAndSettle();
+}
+
+/// Horizontal centre of the widget [finder] finds.
+double _x(WidgetTester tester, Finder finder) => tester.getCenter(finder).dx;
 
 Finder _byTypeName(String name) =>
     find.byWidgetPredicate((widget) => widget.runtimeType.toString() == name);
@@ -1053,6 +1135,74 @@ void main() {
       await _tapText(tester, 'OK');
       expect(result.value, const Duration(minutes: 15));
       await disposeApp(tester);
+    });
+  });
+
+  group('MyDatePicker.date localisation', () {
+    setUpAll(() => initializeDateFormatting('de'));
+
+    testWidgets('English starts the week on Sunday', (tester) async {
+      await _pumpLauncher(
+        tester,
+        (context) =>
+            MyDatePicker.date(context: context, initial: DateTime(2024, 3, 10)),
+      );
+      const header = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+      for (var i = 1; i < header.length; i++) {
+        expect(
+          _x(tester, find.text(header[i - 1])),
+          lessThan(_x(tester, find.text(header[i]))),
+          reason: header[i],
+        );
+      }
+      // 1 March 2024 was a Friday.
+      expect(
+        _x(tester, _inMonthDay(1)),
+        moreOrLessEquals(_x(tester, find.text('Fri')), epsilon: 1),
+      );
+    });
+
+    testWidgets('German names, Monday first', (tester) async {
+      await _pumpLocalizedPicker(
+        tester,
+        const Locale('de'),
+        const _GermanMaterialLocalizations(),
+      );
+      expect(find.text('März 2024'), findsOneWidget);
+      const header = ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'];
+      for (var i = 1; i < header.length; i++) {
+        expect(
+          _x(tester, find.text(header[i - 1])),
+          lessThan(_x(tester, find.text(header[i]))),
+          reason: header[i],
+        );
+      }
+      expect(
+        _x(tester, _inMonthDay(1)),
+        moreOrLessEquals(_x(tester, find.text('Fr')), epsilon: 1),
+      );
+      // Sunday the 31st ends the last row instead of starting a new one.
+      expect(
+        _x(tester, _inMonthDay(31)),
+        moreOrLessEquals(_x(tester, find.text('So')), epsilon: 1),
+      );
+
+      await _tapText(tester, 'März 2024');
+      expect(find.text('Mär'), findsOneWidget);
+      expect(find.text('Dez'), findsOneWidget);
+    });
+
+    testWidgets('a locale without date data falls back to English names', (
+      tester,
+    ) async {
+      await _pumpLocalizedPicker(
+        tester,
+        const Locale('xx'),
+        const DefaultMaterialLocalizations(),
+      );
+      expect(find.text('March 2024'), findsOneWidget);
+      expect(find.text('Sun'), findsOneWidget);
+      expect(tester.takeException(), isNull);
     });
   });
 }

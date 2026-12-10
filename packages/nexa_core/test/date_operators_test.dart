@@ -28,13 +28,29 @@ void main() {
   group('DateTimeOperations', () {
     final cases = <String, (DateTime, DateTime)>{
       'addYears': (DateTime(2020, 12, 31).addYears(2), DateTime(2022, 12, 31)),
-      'addYears from leap day': (
+      'addYears from leap day clamps to Feb 28': (
         DateTime(2020, 2, 29).addYears(1),
-        DateTime(2021, 3, 1),
+        DateTime(2021, 2, 28),
       ),
-      'addMonths overflow': (
+      'addMonths clamps to the end of a shorter month': (
         DateTime(2020, 12, 31).addMonths(2),
-        DateTime(2021, 3, 3),
+        DateTime(2021, 2, 28),
+      ),
+      'addMonths into a leap February': (
+        DateTime(2024, 1, 31).addMonths(1),
+        DateTime(2024, 2, 29),
+      ),
+      'addMonths keeps the time and crosses years backwards': (
+        DateTime(2024, 3, 31, 8, 30).addMonths(-13),
+        DateTime(2023, 2, 28, 8, 30),
+      ),
+      'subtractMonths clamps': (
+        DateTime(2024, 3, 31).subtractMonths(1),
+        DateTime(2024, 2, 29),
+      ),
+      'subtractYears from leap day': (
+        DateTime(2024, 2, 29).subtractYears(1),
+        DateTime(2023, 2, 28),
       ),
       'addMonths': (DateTime(2020, 12, 31).addMonths(1), DateTime(2021, 1, 31)),
       'addMonths negative': (
@@ -47,7 +63,7 @@ void main() {
       ),
       'addQuarters 2': (
         DateTime(2020, 12, 31).addQuarters(2),
-        DateTime(2021, 7, 1),
+        DateTime(2021, 6, 30),
       ),
       'addWeeks 1': (DateTime(2020, 12, 31).addWeeks(1), DateTime(2021, 1, 7)),
       'addWeeks 14': (

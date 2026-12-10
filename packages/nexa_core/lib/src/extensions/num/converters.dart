@@ -426,48 +426,75 @@ extension NumConverters on num? {
 ///
 /// Values are interpreted in seconds for [toClockFormat].
 extension NumTimeConverters on num? {
-  /// Converts month number (`1..12`) to a month name.
+  /// Returns the name of month number `1..12` in [locale], such as
+  /// `January`, or `''` when this is `null`.
   ///
-  /// - [Abbreviation.none] => full month (`January`)
-  /// - [Abbreviation.semi]/[Abbreviation.full] => short month (`Jan`)
-  String toMonth({Abbreviation style = Abbreviation.none}) {
+  /// [style] picks the full, short (`Jan`) or narrow (`J`) name. The names
+  /// come from intl's `DateFormat` in their standalone form, which is the
+  /// right one for a label on its own. Without a [locale],
+  /// `Intl.defaultLocale` is used. Locales other than `en_US` need their
+  /// data loaded first, with `initializeDateFormatting` or Flutter's
+  /// `flutter_localizations`.
+  ///
+  /// Throws [ArgumentError] when this is outside `1..12`.
+  ///
+  /// Example:
+  /// ```dart
+  /// print(1.toMonth()); // January
+  /// print(1.toMonth(style: MyDateNameStyle.short)); // Jan
+  /// print(3.toMonth(locale: 'de')); // März
+  /// ```
+  String toMonth({
+    MyDateNameStyle style = MyDateNameStyle.full,
+    String? locale,
+  }) {
     if (isNull) return '';
     final month = toInt();
     if (month < 1 || month > 12) {
       throw ArgumentError.value(month, 'month', 'must be between 1 and 12');
     }
 
-    return style == Abbreviation.full || style == Abbreviation.semi
-        ? MyDateFormats.shortMonths[month - 1]
-        : MyDateFormats.months[month - 1];
+    final String pattern = switch (style) {
+      MyDateNameStyle.full => 'LLLL',
+      MyDateNameStyle.short => 'LLL',
+      MyDateNameStyle.narrow => 'LLLLL',
+    };
+    return DateFormat(pattern, locale).format(DateTime.utc(2000, month));
   }
 
-  /// Converts weekday number (`1..7`, Monday..Sunday) to a day name.
+  /// Returns the name of weekday number `1..7` (Monday to Sunday) in
+  /// [locale], such as `Monday`, or `''` when this is `null`.
   ///
-  /// - [Abbreviation.none] => full day (`Monday`)
-  /// - [Abbreviation.semi] => short day (`Mon`)
-  /// - [Abbreviation.full] => very short day (`M`)
+  /// The numbers match [DateTime.monday] … [DateTime.sunday]. [style] picks
+  /// the full, short (`Mon`) or narrow (`M`) name. Locales work as in
+  /// [toMonth].
+  ///
+  /// Throws [ArgumentError] when this is outside `1..7`.
   ///
   /// Example:
   /// ```dart
-  /// print(1.toDay()); // Output: Monday
-  /// print(1.toDay(style: Abbreviation.semi)); // Output: Mon
-  /// print(1.toDay(style: Abbreviation.full)); // Output: M
+  /// print(1.toWeekday()); // Monday
+  /// print(1.toWeekday(style: MyDateNameStyle.short)); // Mon
+  /// print(1.toWeekday(style: MyDateNameStyle.narrow)); // M
+  /// print(1.toWeekday(locale: 'de')); // Montag
   /// ```
-  String toDay({Abbreviation style = Abbreviation.none}) {
+  String toWeekday({
+    MyDateNameStyle style = MyDateNameStyle.full,
+    String? locale,
+  }) {
     if (isNull) return '';
     final day = toInt();
     if (day < 1 || day > 7) {
       throw ArgumentError.value(day, 'day', 'must be between 1 and 7');
     }
 
-    if (style == Abbreviation.full) {
-      return MyDateFormats.veryShortDays[day - 1];
-    } else {
-      return style == Abbreviation.semi
-          ? MyDateFormats.shortDays[day - 1]
-          : MyDateFormats.days[day - 1];
-    }
+    final String pattern = switch (style) {
+      MyDateNameStyle.full => 'cccc',
+      MyDateNameStyle.short => 'ccc',
+      MyDateNameStyle.narrow => 'ccccc',
+    };
+    // 1 January 2024 was a Monday, so day N of that month is weekday N.
+    return DateFormat(pattern, locale).format(DateTime.utc(2024, 1, day));
   }
 
   /// Formats a seconds value as `HH:mm` or `HH:mm:ss`.

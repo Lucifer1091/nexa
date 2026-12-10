@@ -234,21 +234,21 @@ void main() {
     test('toMonth', () {
       expect(n(1).toMonth(), 'January');
       expect(n(12).toMonth(), 'December');
-      expect(n(1).toMonth(style: Abbreviation.semi), 'Jan');
-      expect(n(2).toMonth(style: Abbreviation.full), 'Feb');
+      expect(n(1).toMonth(style: MyDateNameStyle.short), 'Jan');
+      expect(n(2).toMonth(style: MyDateNameStyle.narrow), 'F');
       expect(n(null).toMonth(), '');
       expect(() => n(0).toMonth(), throwsArgumentError);
       expect(() => n(13).toMonth(), throwsArgumentError);
     });
 
-    test('toDay', () {
-      expect(n(1).toDay(), 'Monday');
-      expect(n(7).toDay(), 'Sunday');
-      expect(n(1).toDay(style: Abbreviation.semi), 'Mon');
-      expect(n(1).toDay(style: Abbreviation.full), 'M');
-      expect(n(null).toDay(), '');
-      expect(() => n(0).toDay(), throwsArgumentError);
-      expect(() => n(8).toDay(), throwsArgumentError);
+    test('toWeekday', () {
+      expect(n(1).toWeekday(), 'Monday');
+      expect(n(7).toWeekday(), 'Sunday');
+      expect(n(1).toWeekday(style: MyDateNameStyle.short), 'Mon');
+      expect(n(1).toWeekday(style: MyDateNameStyle.narrow), 'M');
+      expect(n(null).toWeekday(), '');
+      expect(() => n(0).toWeekday(), throwsArgumentError);
+      expect(() => n(8).toWeekday(), throwsArgumentError);
     });
 
     test('toClockFormat', () {

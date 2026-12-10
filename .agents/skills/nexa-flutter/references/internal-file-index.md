@@ -16,7 +16,7 @@ Files under `packages/*/lib/src/` are implementation details. Navigate them when
 | `packages/nexa_core/lib/src/constants/types.dart` | internal implementation | data-types / constants | 18 | no |
 | `packages/nexa_core/lib/src/data_types/either.dart` | internal implementation | data-types / data_types | 6 | no |
 | `packages/nexa_core/lib/src/data_types/stack.dart` | internal implementation | data-types / data_types | 4 | no |
-| `packages/nexa_core/lib/src/extensions/date/converters.dart` | internal implementation | extensions / date | 4 | no |
+| `packages/nexa_core/lib/src/extensions/date/converters.dart` | internal implementation | extensions / date | 5 | no |
 | `packages/nexa_core/lib/src/extensions/date/index.dart` | internal export index | extensions / date | 0 | no |
 | `packages/nexa_core/lib/src/extensions/date/iterable.dart` | internal implementation | extensions / date | 1 | no |
 | `packages/nexa_core/lib/src/extensions/date/misc.dart` | internal implementation | extensions / date | 2 | no |

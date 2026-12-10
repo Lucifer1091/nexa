@@ -2,7 +2,6 @@
 # Review changes to this file as public API changes.
 $String	packages/nexa_ui/lib/src/widgets/components/image/my_image_provider.dart
 $Uint8List	packages/nexa_ui/lib/src/widgets/components/image/my_image_provider.dart
-Abbreviation	packages/nexa_core/lib/src/extensions/date/converters.dart
 ActionSheetItem	packages/nexa_ui/lib/src/widgets/components/action_sheet/my_action_sheet_item.dart
 AdaptiveWidget	packages/nexa_ui/lib/src/widgets/layout/adaptive_widget.dart
 AnimatedBlur	packages/nexa_ui/lib/src/widgets/animations/animated_blur.dart
@@ -407,11 +406,13 @@ MyDate	packages/nexa_core/lib/src/extensions/date/misc.dart
 MyDateField	packages/nexa_ui/lib/src/widgets/components/date_time_picker/date_field.dart
 MyDateFormField	packages/nexa_ui/lib/src/widgets/components/date_time_picker/date_form_field.dart
 MyDateFormats	packages/nexa_core/lib/src/extensions/date/converters.dart
+MyDateNameStyle	packages/nexa_core/lib/src/extensions/date/converters.dart
 MyDatePicker	packages/nexa_ui/lib/src/widgets/components/date_time_picker/date_picker.dart
 MyDateRangeFormField	packages/nexa_ui/lib/src/widgets/components/date_time_picker/date_range_form_field.dart
 MyDateRangePickerDialog	packages/nexa_ui/lib/src/widgets/components/date_time_picker/pickers/my_date_range_picker.dart
 MyDateState	packages/nexa_ui/lib/src/widgets/components/date_time_picker/pickers/my_calendar_picker.dart
 MyDateStateBuilder	packages/nexa_ui/lib/src/widgets/components/date_time_picker/pickers/my_calendar_picker.dart
+MyDayPeriod	packages/nexa_core/lib/src/extensions/date/converters.dart
 MyDebouncer	packages/nexa_core/lib/src/utilities/debouncer.dart
 MyDecoratedChipClipboardHandler	packages/nexa_ui/lib/src/widgets/components/input/my_chip_input.dart
 MyDecoration	packages/nexa_ui/lib/src/widgets/common/my_decoration.dart

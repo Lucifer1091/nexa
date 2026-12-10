@@ -2,13 +2,10 @@ import 'operators.dart';
 
 /// Read-only derived values for [DateTime], such as period boundaries
 /// and next/previous units.
+///
+/// Day, week, month and year steps use calendar fields, so they keep the time
+/// of day across daylight saving changes.
 extension DateTimeGetters on DateTime {
-  /// Creates a new [DateTime] instance that is a copy of this instance.
-  ///
-  /// Returns a new [DateTime] instance.
-  DateTime get clone =>
-      DateTime.fromMicrosecondsSinceEpoch(microsecondsSinceEpoch, isUtc: isUtc);
-
   /// Returns the starting [DateTime] of the current year.
   ///
   /// Returns a new [DateTime] instance set to the start of the year (January 1st, 00:00:00).
@@ -23,25 +20,24 @@ extension DateTimeGetters on DateTime {
   /// Returns the starting [DateTime] of the current week.
   ///
   /// Returns a new [DateTime] instance set to the start of the week (Monday, 00:00:00).
-  DateTime get startOfWeek => subtract(Duration(days: weekday - 1)).startOfDay;
-
-  /// Returns the starting [DateTime] of the previous week.
-  ///
-  /// Returns a new [DateTime] instance set to the start of the previous week (Monday, 00:00:00).
-  DateTime get startOfLastWeek => startOfDay.subtractDays(7).startOfWeek;
+  DateTime get startOfWeek => addDays(1 - weekday).startOfDay;
 
   /// Returns the starting [DateTime] of the current day.
   ///
   /// Returns a new [DateTime] instance set to the start of the day (00:00:00).
-  DateTime get startOfDay => clone.setHour(0, 0, 0, 0, 0);
+  DateTime get startOfDay =>
+      copyWith(hour: 0, minute: 0, second: 0, millisecond: 0, microsecond: 0);
 
   /// Returns the starting [DateTime] of the current hour.
   ///
   /// Returns a new [DateTime] instance set to the start of the hour (HH:00:00).
-  DateTime get startOfHour => clone.setMinute(0, 0, 0, 0);
+  DateTime get startOfHour =>
+      copyWith(minute: 0, second: 0, millisecond: 0, microsecond: 0);
 
-  /// Returns the end of the year for this date.
-  DateTime get endOfYear => clone.setYear(year, DateTime.december).endOfMonth;
+  /// Returns the end of the year for this date (December 31st,
+  /// `23:59:59.999999`).
+  DateTime get endOfYear =>
+      copyWith(month: DateTime.december, day: 31).endOfDay;
 
   /// Returns the ending [DateTime] of the current month.
   ///
@@ -51,378 +47,114 @@ extension DateTimeGetters on DateTime {
 
   /// Returns the ending [DateTime] of the current week.
   ///
-  /// Returns a new [DateTime] instance set to the end of the week.
-  DateTime get endOfWeek =>
-      add(Duration(days: DateTime.daysPerWeek - weekday)).endOfDay;
-
-  /// Returns the end of the next week from the current date.
-  DateTime get endOfNextWeek => startOfWeek.addDays(7).endOfWeek;
+  /// Returns a new [DateTime] instance set to the end of the week (Sunday,
+  /// `23:59:59.999999`).
+  DateTime get endOfWeek => addDays(DateTime.daysPerWeek - weekday).endOfDay;
 
   /// Returns the end of this day (`23:59:59.999999`).
-  DateTime get endOfDay => clone.setHour(23, 59, 59, 999, 999);
+  DateTime get endOfDay => copyWith(
+    hour: 23,
+    minute: 59,
+    second: 59,
+    millisecond: 999,
+    microsecond: 999,
+  );
 
   /// Returns the end of this hour (`mm:ss.SSSuuu = 59:59.999999`).
-  DateTime get endOfHour => clone.setMinute(59, 59, 999, 999);
+  DateTime get endOfHour =>
+      copyWith(minute: 59, second: 59, millisecond: 999, microsecond: 999);
 
-  /// One calendar year after this [DateTime].
-  DateTime get nextYear => clone.setYear(year + 1);
+  /// One calendar year after this [DateTime], see [DateTimeOperations.addYears].
+  DateTime get nextYear => addYears(1);
 
-  /// One calendar year before this [DateTime].
-  DateTime get previousYear => clone.setYear(year - 1);
+  /// One calendar year before this [DateTime], see
+  /// [DateTimeOperations.addYears].
+  DateTime get previousYear => addYears(-1);
 
-  /// One calendar month after this [DateTime].
-  DateTime get nextMonth => clone.setMonth(month + 1);
+  /// One calendar month after this [DateTime], see
+  /// [DateTimeOperations.addMonths].
+  DateTime get nextMonth => addMonths(1);
 
-  /// One calendar month before this [DateTime].
-  DateTime get previousMonth => clone.setMonth(month - 1);
+  /// One calendar month before this [DateTime], see
+  /// [DateTimeOperations.addMonths].
+  DateTime get previousMonth => addMonths(-1);
 
-  /// Seven days after this [DateTime].
+  /// Seven calendar days after this [DateTime].
   DateTime get nextWeek => addDays(7);
 
-  /// Seven days before this [DateTime].
-  DateTime get previousWeek => subtractDays(7);
+  /// Seven calendar days before this [DateTime].
+  DateTime get previousWeek => addDays(-7);
 
   /// The next calendar day preserving local/UTC mode.
   DateTime get nextDay => addDays(1);
 
   /// The previous calendar day.
   DateTime get previousDay => addDays(-1);
-
-  /// Returns this moment represented as a UTC [DateTime].
-  DateTime get utc =>
-      DateTime.fromMicrosecondsSinceEpoch(microsecondsSinceEpoch, isUtc: true);
-
-  /// Returns this moment represented as a local [DateTime].
-  DateTime get local =>
-      DateTime.fromMicrosecondsSinceEpoch(microsecondsSinceEpoch);
 }
 
-/// Mutation-like setters that return new [DateTime] instances.
-///
-/// Each method is immutable and preserves the UTC/local mode of the source.
+/// Helpers that move or round a [DateTime].
 extension DateTimeSetters on DateTime {
-  /// Creates a new [DateTime] instance with the provided fields replaced.
-  ///
-  /// Returns a new [DateTime] with the updated values.
-  DateTime copyWith({
-    int? year,
-    int? month,
-    int? day,
-    int? hour,
-    int? minute,
-    int? second,
-    int? millisecond,
-    int? microsecond,
-  }) => isUtc
-      ? DateTime.utc(
-          year ?? this.year,
-          month ?? this.month,
-          day ?? this.day,
-          hour ?? this.hour,
-          minute ?? this.minute,
-          second ?? this.second,
-          millisecond ?? this.millisecond,
-          microsecond ?? this.microsecond,
-        )
-      : DateTime(
-          year ?? this.year,
-          month ?? this.month,
-          day ?? this.day,
-          hour ?? this.hour,
-          minute ?? this.minute,
-          second ?? this.second,
-          millisecond ?? this.millisecond,
-          microsecond ?? this.microsecond,
-        );
-
-  /// Returns [DateTime] with only information that is passed to the method.
-  /// In contrast to [copyWith] method, this method does not copy
-  /// unspecified fields from the original [DateTime].
-  DateTime only({
-    int? year,
-    int month = 1,
-    int day = 1,
-    int hour = 0,
-    int minute = 0,
-    int second = 0,
-    int millisecond = 0,
-    int microsecond = 0,
-  }) {
-    return (isUtc ? DateTime.utc : DateTime.new)(
-      year ?? this.year,
-      month,
-      day,
-      hour,
-      minute,
-      second,
-      millisecond,
-      microsecond,
-    );
-  }
-
-  /// Returns a copy with [year] replaced.
-  ///
-  /// Optional parameters override corresponding date/time parts.
-  DateTime setYear(
-    int year, [
-    int? month,
-    int? day,
-    int? hour,
-    int? minute,
-    int? second,
-    int? millisecond,
-    int? microsecond,
-  ]) => (isUtc ? DateTime.utc : DateTime.new)(
-    year,
-    month ?? this.month,
-    day ?? this.day,
-    hour ?? this.hour,
-    minute ?? this.minute,
-    second ?? this.second,
-    millisecond ?? this.millisecond,
-    microsecond ?? this.microsecond,
-  );
-
-  /// Returns a copy with [month] replaced.
-  ///
-  /// Optional parameters override corresponding date/time parts.
-  DateTime setMonth(
-    int month, [
-    int? day,
-    int? hour,
-    int? minute,
-    int? second,
-    int? millisecond,
-    int? microsecond,
-  ]) => (isUtc ? DateTime.utc : DateTime.new)(
-    year,
-    month,
-    day ?? this.day,
-    hour ?? this.hour,
-    minute ?? this.minute,
-    second ?? this.second,
-    millisecond ?? this.millisecond,
-    microsecond ?? this.microsecond,
-  );
-
-  /// Returns a copy with [day] replaced.
-  ///
-  /// Optional parameters override corresponding time parts.
-  DateTime setDay(
-    int day, [
-    int? hour,
-    int? minute,
-    int? second,
-    int? millisecond,
-    int? microsecond,
-  ]) => (isUtc ? DateTime.utc : DateTime.new)(
-    year,
-    month,
-    day,
-    hour ?? this.hour,
-    minute ?? this.minute,
-    second ?? this.second,
-    millisecond ?? this.millisecond,
-    microsecond ?? this.microsecond,
-  );
-
-  /// Sets the hour, minute, second, millisecond, and microsecond of this [DateTime].
-  ///
-  /// Returns a new [DateTime] with the updated values.
-  DateTime setHour(
-    int hour, [
-    int? minute,
-    int? second,
-    int? millisecond,
-    int? microsecond,
-  ]) => (isUtc ? DateTime.utc : DateTime.new)(
-    year,
-    month,
-    day,
-    hour,
-    minute ?? this.minute,
-    second ?? this.second,
-    millisecond ?? this.millisecond,
-    microsecond ?? this.microsecond,
-  );
-
-  /// Returns a copy with [minute] replaced.
-  ///
-  /// Optional parameters override second, millisecond, and microsecond.
-  DateTime setMinute(
-    int minute, [
-    int? second,
-    int? millisecond,
-    int? microsecond,
-  ]) => (isUtc ? DateTime.utc : DateTime.new)(
-    year,
-    month,
-    day,
-    hour,
-    minute,
-    second ?? this.second,
-    millisecond ?? this.millisecond,
-    microsecond ?? this.microsecond,
-  );
-
-  /// Returns a copy with [second] replaced.
-  ///
-  /// Optional parameters override millisecond and microsecond.
-  DateTime setSecond(int second, [int? millisecond, int? microsecond]) =>
-      (isUtc ? DateTime.utc : DateTime.new)(
-        year,
-        month,
-        day,
-        hour,
-        minute,
-        second,
-        millisecond ?? this.millisecond,
-        microsecond ?? this.microsecond,
-      );
-
-  /// Returns a copy with [millisecond] replaced.
-  ///
-  /// Optionally overrides [microsecond].
-  DateTime setMillisecond(int millisecond, [int? microsecond]) =>
-      (isUtc ? DateTime.utc : DateTime.new)(
-        year,
-        month,
-        day,
-        hour,
-        minute,
-        second,
-        millisecond,
-        microsecond ?? this.microsecond,
-      );
-
-  /// Returns a copy with [microsecond] replaced.
-  DateTime setMicrosecond(int microsecond) =>
-      (isUtc ? DateTime.utc : DateTime.new)(
-        year,
-        month,
-        day,
-        hour,
-        minute,
-        second,
-        millisecond,
-        microsecond,
-      );
-
-  /// Returns the next occurrence of [weekday] after this date.
+  /// Returns the next occurrence of [weekday] after this date, keeping the
+  /// time of day.
   ///
   /// If this date already falls on [weekday], returns the same weekday in the
-  /// following week.
-  ///
-  /// In debug mode, assertions allow `0..7`; practical weekday values are
-  /// [DateTime.monday]..[DateTime.sunday] (`1..7`).
+  /// next week. [weekday] must be [DateTime.monday]..[DateTime.sunday]
+  /// (`1..7`).
   DateTime nextWeekday(int weekday) {
     assert(
-      weekday > -1 && weekday < 8,
-      '[moment_dart] Weekday must be in range `0<=n<=7`',
+      weekday >= DateTime.monday && weekday <= DateTime.sunday,
+      'weekday must be between 1 (Monday) and 7 (Sunday), was $weekday',
     );
 
     final int requiredDelta = (weekday - this.weekday) % 7;
 
-    return this + Duration(days: requiredDelta == 0 ? 7 : requiredDelta);
+    return addDays(requiredDelta == 0 ? 7 : requiredDelta);
   }
 
-  /// Returns the previous occurrence of [weekday] before this date.
+  /// Returns the previous occurrence of [weekday] before this date, keeping
+  /// the time of day.
   ///
   /// If this date already falls on [weekday], returns the same weekday in the
-  /// previous week.
-  ///
-  /// In debug mode, assertions allow `0..7`; practical weekday values are
-  /// [DateTime.monday]..[DateTime.sunday] (`1..7`).
+  /// previous week. [weekday] must be [DateTime.monday]..[DateTime.sunday]
+  /// (`1..7`).
   DateTime lastWeekday(int weekday) {
     assert(
-      weekday > -1 && weekday < 8,
-      '[Moment Dart] Weekday must be in range `0<=n<=7`',
+      weekday >= DateTime.monday && weekday <= DateTime.sunday,
+      'weekday must be between 1 (Monday) and 7 (Sunday), was $weekday',
     );
 
     final int requiredDelta = (this.weekday - weekday) % 7;
 
-    return this - Duration(days: requiredDelta == 0 ? 7 : requiredDelta);
+    return addDays(-(requiredDelta == 0 ? 7 : requiredDelta));
   }
-
-  /// Truncates the time portion of the [DateTime] object.
-  ///
-  /// Returns a new [DateTime] instance with the same year, month, and day,
-  /// but the time set to midnight (00:00:00).
-  DateTime truncateTime() =>
-      (isUtc ? DateTime.utc : DateTime.new)(year, month, day);
-
-  /// Removes microseconds while preserving milliseconds.
-  ///
-  /// Returned instance has `microsecond == 0`.
-  DateTime truncateMicros() => (isUtc ? DateTime.utc : DateTime.new)(
-    year,
-    month,
-    day,
-    hour,
-    minute,
-    second,
-    millisecond,
-  );
-
-  /// Removes any information that is equal to or smaller than milliseconds.
-  /// Returned instance will have 0 milliseconds and microseconds.
-  DateTime truncateMillis() => (isUtc ? DateTime.utc : DateTime.new)(
-    year,
-    month,
-    day,
-    hour,
-    minute,
-    second,
-  );
 
   /// Removes any information that is equal to or smaller than seconds.
   /// Returned instance will have 0 seconds, milliseconds and microseconds.
   DateTime truncateSeconds() =>
-      (isUtc ? DateTime.utc : DateTime.new)(year, month, day, hour, minute);
+      copyWith(second: 0, millisecond: 0, microsecond: 0);
 
-  /// Removes any information that is equal to or smaller than minutes.
-  /// Returned instance will have 0 minutes, seconds,
-  /// milliseconds and microseconds.
-  DateTime truncateMinutes() =>
-      (isUtc ? DateTime.utc : DateTime.new)(year, month, day, hour);
-
-  /// Rounds this [DateTime] to the nearest quarter hour.
+  /// Rounds the time of day to the nearest multiple of [step] minutes, and
+  /// clears the seconds and smaller fields.
+  ///
+  /// Built from calendar fields, so a daylight saving change on the same day
+  /// does not shift the result by an hour. [step] must be positive.
   ///
   /// Example:
   /// ```dart
   /// final dateTime = DateTime(2024, 6, 23, 14, 38);
-  /// final roundedDateTime = dateTime.nearestQuarter();
-  /// print(roundedDateTime); // 2024-06-23 14:45:00.000
+  /// print(dateTime.roundToMinutes(15)); // 2024-06-23 14:45:00.000
+  /// print(dateTime.roundToMinutes(30)); // 2024-06-23 14:30:00.000
   /// ```
-  ///
-  /// Returns a new [DateTime] instance rounded to the nearest quarter hour.
-  DateTime nearestQuarter() {
-    final int totalMinutes = (hour * 60) + minute;
-    final int roundedTotalMinutes = ((totalMinutes / 15).round()) * 15;
-    return (isUtc ? DateTime.utc : DateTime.new)(
-      year,
-      month,
-      day,
-    ).add(Duration(minutes: roundedTotalMinutes));
-  }
-
-  /// Rounds this [DateTime] to the nearest half hour.
-  ///
-  /// Example:
-  /// ```dart
-  /// final dateTime = DateTime(2024, 6, 23, 14, 38);
-  /// final roundedDateTime = dateTime.nearestHalfHour();
-  /// print(roundedDateTime); // 2024-06-23 14:30:00.000
-  /// ```
-  ///
-  /// Returns a new [DateTime] instance rounded to the nearest half hour.
-  DateTime nearestHalfHour() {
-    final int totalMinutes = (hour * 60) + minute;
-    final int roundedTotalMinutes = ((totalMinutes / 30).round()) * 30;
-    return (isUtc ? DateTime.utc : DateTime.new)(
-      year,
-      month,
-      day,
-    ).add(Duration(minutes: roundedTotalMinutes));
+  DateTime roundToMinutes(int step) {
+    assert(step > 0, 'step must be positive, got $step.');
+    final int totalMinutes = hour * 60 + minute;
+    final int rounded = (totalMinutes / step).round() * step;
+    return copyWith(
+      hour: 0,
+      minute: rounded,
+      second: 0,
+      millisecond: 0,
+      microsecond: 0,
+    );
   }
 }

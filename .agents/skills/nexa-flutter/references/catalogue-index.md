@@ -3,7 +3,7 @@
 
 - Source boundary: `packages/*/lib/**/*.dart`
 - Inventoried Dart files: 588
-- Supported public symbols: 1023
+- Supported public symbols: 1024
 
 ## Domains
 
@@ -20,7 +20,7 @@
 - [Form foundations and validation](forms-and-validation.md) — 14 symbols
 - [Overlay foundations](overlays-and-feedback.md) — 5 symbols
 - [Context and widget extensions](extensions-context-widget.md) — 8 symbols
-- [Value extensions](extensions-values.md) — 91 symbols
+- [Value extensions](extensions-values.md) — 92 symbols
 - [Networking](networking.md) — 0 symbols
 - [Files and services](files-and-services.md) — 20 symbols
 - [Utilities and data types](utilities-and-data-types.md) — 184 symbols

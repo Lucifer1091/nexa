@@ -1,4 +1,3 @@
-import 'sanitizers.dart';
 import 'validators.dart';
 
 /// Operator overloads for concise [DateTime] comparisons and arithmetic.
@@ -67,34 +66,50 @@ extension DateTimeOperators on DateTime {
 }
 
 /// Calendar-style add/subtract helpers for [DateTime].
+///
+/// Day, week, month, quarter and year steps change calendar fields and keep
+/// the time of day, also across daylight saving changes. Hour and minute steps
+/// add exact durations.
 extension DateTimeOperations on DateTime {
   /// Returns the [DateTime] resulting from adding the given number
   /// of years to this [DateTime].
   ///
-  /// Uses Dart [DateTime] normalization rules for invalid calendar dates.
+  /// When the day does not exist in the target year it is clamped to the
+  /// last day of the month.
   ///
   /// For example:
   /// (2020, 12, 31) -> add 2 years -> (2022, 12, 31).
-  /// (2020, 02, 29) -> add 1 year -> (2021, 03, 01).
-  DateTime addYears(int years) => clone.setYear(year + years);
+  /// (2020, 02, 29) -> add 1 year -> (2021, 02, 28).
+  DateTime addYears(int years) => addMonths(years * 12);
 
   /// Returns the [DateTime] resulting from adding the given number
   /// of months to this [DateTime].
   ///
-  /// Uses Dart [DateTime] normalization rules for invalid calendar dates.
+  /// When the day does not exist in the target month it is clamped to the
+  /// last day of that month.
   ///
   /// For example:
-  /// (2020, 12, 31) -> add 2 months -> (2021, 3, 3).
+  /// (2020, 12, 31) -> add 2 months -> (2021, 2, 28).
   /// (2020, 12, 31) -> add 1 month -> (2021, 1, 31).
-  DateTime addMonths(int months) => clone.setMonth(month + months);
+  DateTime addMonths(int months) {
+    final int total = year * 12 + month - 1 + months;
+    final int targetYear = (total - total % 12) ~/ 12;
+    final int targetMonth = total % 12 + 1;
+    final int lastDay = DateTime.utc(targetYear, targetMonth + 1, 0).day;
+    return copyWith(
+      year: targetYear,
+      month: targetMonth,
+      day: day > lastDay ? lastDay : day,
+    );
+  }
 
   /// Add a certain amount of quarters to this date.
   ///
-  /// Each quarter is equivalent to 3 months.
+  /// Each quarter is equivalent to 3 months, see [addMonths].
   ///
   /// For example:
   /// (2020, 12, 31) -> add 1 quarter -> (2021, 3, 31).
-  /// (2020, 12, 31) -> add 2 quarters -> (2021, 7, 1).
+  /// (2020, 12, 31) -> add 2 quarters -> (2021, 6, 30).
   DateTime addQuarters(int quarters) => addMonths(quarters * 3);
 
   /// Returns the [DateTime] resulting from adding the given number
@@ -121,18 +136,20 @@ extension DateTimeOperations on DateTime {
 
   /// Adds a specified number of business days to this [DateTime].
   ///
-  /// Business days are considered as Monday to Friday.
+  /// Business days are considered as Monday to Friday. A negative [days]
+  /// moves backwards, like [subtractWorkingDays].
   ///
   /// For example:
   /// (2024-05-01) -> add 10 business days -> (2024-05-15).
   DateTime addWorkingDays(int days) {
-    int totalDays = days;
+    final int step = days < 0 ? -1 : 1;
+    int remaining = days.abs();
     DateTime result = this;
-    while (totalDays > 0) {
-      result = result.add(const Duration(days: 1));
+    while (remaining > 0) {
+      result = result.addDays(step);
       if (result.weekday != DateTime.saturday &&
           result.weekday != DateTime.sunday) {
-        totalDays--;
+        remaining--;
       }
     }
     return result;
@@ -155,24 +172,20 @@ extension DateTimeOperations on DateTime {
   DateTime addMinutes(int minutes) => add(Duration(minutes: minutes));
 
   /// Returns the [DateTime] resulting from subtracting the given number
-  /// of years from this [DateTime].
-  ///
-  /// Uses Dart [DateTime] normalization rules for invalid calendar dates.
+  /// of years from this [DateTime], see [addYears].
   ///
   /// For example:
   /// (2022, 12, 31) -> subtract 2 years -> (2020, 12, 31).
-  /// (2021, 02, 28) -> subtract 1 year -> (2020, 02, 28).
-  DateTime subtractYears(int years) => clone.setYear(year - years);
+  /// (2024, 02, 29) -> subtract 1 year -> (2023, 02, 28).
+  DateTime subtractYears(int years) => addYears(-years);
 
   /// Returns the [DateTime] resulting from subtracting the given number
-  /// of months from this [DateTime].
-  ///
-  /// Uses Dart [DateTime] normalization rules for invalid calendar dates.
+  /// of months from this [DateTime], see [addMonths].
   ///
   /// For example:
   /// (2021, 2, 28) -> subtract 2 months -> (2020, 12, 28).
-  /// (2021, 1, 31) -> subtract 1 month -> (2020, 12, 31).
-  DateTime subtractMonths(int months) => clone.setMonth(month - months);
+  /// (2021, 3, 31) -> subtract 1 month -> (2021, 2, 28).
+  DateTime subtractMonths(int months) => addMonths(-months);
 
   /// Subtracts a specified number of quarters from this [DateTime].
   ///
@@ -183,12 +196,12 @@ extension DateTimeOperations on DateTime {
   /// (2021-06-30) -> subtract 2 quarters -> (2020-12-30).
   DateTime subtractQuarters(int quarters) => addMonths(-quarters * 3);
 
-  /// Subtracts a specified number of days from this [DateTime].
+  /// Subtracts a specified number of calendar days from this [DateTime].
   ///
   /// For example:
   /// (2021-01-02) -> subtract 2 days -> (2020-12-31).
   /// (2021-01-15) -> subtract 14 days -> (2021-01-01).
-  DateTime subtractDays(int days) => subtract(Duration(days: days));
+  DateTime subtractDays(int days) => addDays(-days);
 
   /// Subtracts a specified number of business days from this [DateTime].
   ///
@@ -196,20 +209,7 @@ extension DateTimeOperations on DateTime {
   ///
   /// For example:
   /// (2024-05-31) -> subtract 10 business days -> (2024-05-17).
-  DateTime subtractWorkingDays(int days) {
-    int totalDays = days;
-    DateTime result = this;
-
-    while (totalDays > 0) {
-      result = result.subtract(const Duration(days: 1));
-      if (result.weekday != DateTime.saturday &&
-          result.weekday != DateTime.sunday) {
-        totalDays--;
-      }
-    }
-
-    return result;
-  }
+  DateTime subtractWorkingDays(int days) => addWorkingDays(-days);
 
   /// Subtracts a specified number of hours from this [DateTime].
   ///

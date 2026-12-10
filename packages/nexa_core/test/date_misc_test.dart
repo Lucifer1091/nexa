@@ -109,47 +109,18 @@ void main() {
   });
 
   group('MyDate', () {
-    test('now, tomorrow, yesterday', () {
-      final before = DateTime.now();
-      final now = MyDate.now();
-      expect(now.isBefore(before), isFalse);
+    test('tomorrow and yesterday', () {
       expect(MyDate.tomorrow().isTomorrow, isTrue);
       expect(MyDate.yesterday().isYesterday, isTrue);
-      expect(MyDate.nowWithTimezone(true).isUtc, isTrue);
-      expect(MyDate.nowWithTimezone(false).isUtc, isFalse);
     });
 
-    test('withTimezone and dateWithTimezone', () {
-      expect(
-        MyDate.withTimezone(false, 2026, 3, 8, 12),
-        DateTime(2026, 3, 8, 12),
-      );
-      expect(
-        MyDate.withTimezone(true, 2026, 3, 8, 12, 1, 2, 3, 4),
-        DateTime.utc(2026, 3, 8, 12, 1, 2, 3, 4),
-      );
-      expect(MyDate.withTimezone(false, 2026), DateTime(2026));
-      expect(MyDate.dateWithTimezone(2026, 3, 8), DateTime(2026, 3, 8));
-      expect(
-        MyDate.dateWithTimezone(2026, 3, 8, true),
-        DateTime.utc(2026, 3, 8),
-      );
-    });
-
-    test('min, max and comparators', () {
+    test('min and max', () {
       final a = DateTime(2024, 1, 1);
       final b = DateTime(2024, 1, 2);
       expect(MyDate.min(a, b), a);
       expect(MyDate.min(b, a), a);
       expect(MyDate.max(a, b), b);
       expect(MyDate.max(b, a), b);
-      expect(MyDate.compareAsc(a, b), -1);
-      expect(MyDate.compareAsc(b, a), 1);
-      expect(MyDate.compareAsc(a, a.toUtc()), 0);
-      expect(MyDate.compareDesc(a, b), 1);
-      expect(MyDate.compareDesc(b, a), -1);
-      expect(([b, a]..sort(MyDate.compareAsc)), [a, b]);
-      expect(([a, b]..sort(MyDate.compareDesc)), [b, a]);
     });
   });
 
@@ -160,11 +131,10 @@ void main() {
       DateTime(2023, 1, 5),
     ];
 
-    test('max, min, span, spanInDays', () {
+    test('max, min, span', () {
       expect(IterableDateTimeHelper(dates).max(), DateTime(2023, 1, 10));
       expect(IterableDateTimeHelper(dates).min(), DateTime(2023, 1, 1));
       expect(dates.span, const Duration(days: 9));
-      expect(dates.spanInDays, 9);
       expect([DateTime(2023)].span, Duration.zero);
     });
 
@@ -173,86 +143,6 @@ void main() {
       expect(() => IterableDateTimeHelper(empty).max(), throwsStateError);
       expect(() => IterableDateTimeHelper(empty).min(), throwsStateError);
       expect(() => empty.span, throwsStateError);
-      expect(() => empty.closestTo(DateTime(2023)), throwsStateError);
-      expect(empty.median, throwsStateError);
-      expect(empty.mode, throwsStateError);
-    });
-
-    test('closestTo', () {
-      final list = [
-        DateTime(2023, 1, 1),
-        DateTime(2023, 1, 10),
-        DateTime(2023, 1, 20),
-      ];
-      expect(list.closestTo(DateTime(2023, 1, 12)), DateTime(2023, 1, 10));
-      expect(list.closestTo(DateTime(2023, 1, 19)), DateTime(2023, 1, 20));
-    });
-
-    test('weekdaysOnly and weekendsOnly', () {
-      final week = [
-        DateTime(2023, 6, 12), // Monday
-        DateTime(2023, 6, 13), // Tuesday
-        DateTime(2023, 6, 17), // Saturday
-        DateTime(2023, 6, 18), // Sunday
-      ];
-      expect(week.weekdaysOnly, [DateTime(2023, 6, 12), DateTime(2023, 6, 13)]);
-      expect(week.weekendsOnly, [DateTime(2023, 6, 17), DateTime(2023, 6, 18)]);
-    });
-
-    test('sortAscending and sortDescending return new lists', () {
-      final unsorted = [
-        DateTime(2023, 6, 15),
-        DateTime(2023, 6, 10),
-        DateTime(2023, 6, 20),
-      ];
-      expect(unsorted.sortAscending(), [
-        DateTime(2023, 6, 10),
-        DateTime(2023, 6, 15),
-        DateTime(2023, 6, 20),
-      ]);
-      expect(unsorted.sortDescending(), [
-        DateTime(2023, 6, 20),
-        DateTime(2023, 6, 15),
-        DateTime(2023, 6, 10),
-      ]);
-      expect(unsorted.first, DateTime(2023, 6, 15));
-    });
-
-    test('median', () {
-      expect(dates.median(), DateTime(2023, 1, 5));
-      expect(
-        [
-          DateTime(2023, 1, 15),
-          DateTime(2023, 1, 1),
-          DateTime(2023, 1, 10),
-          DateTime(2023, 1, 5),
-        ].median(),
-        DateTime(2023, 1, 5),
-      );
-      expect([DateTime(2023)].median(), DateTime(2023));
-    });
-
-    test('mode', () {
-      expect(
-        [
-          DateTime(2023, 1, 5),
-          DateTime(2023, 1, 1),
-          DateTime(2023, 1, 10),
-          DateTime(2023, 1, 10),
-        ].mode(),
-        DateTime(2023, 1, 10),
-      );
-      // Ties resolve to the earliest date.
-      expect(dates.mode(), DateTime(2023, 1, 1));
-      expect(
-        [
-          DateTime(2023, 1, 9),
-          DateTime(2023, 1, 9),
-          DateTime(2023, 1, 2),
-          DateTime(2023, 1, 2),
-        ].mode(),
-        DateTime(2023, 1, 2),
-      );
     });
   });
 }

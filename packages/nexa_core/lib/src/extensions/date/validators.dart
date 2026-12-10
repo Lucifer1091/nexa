@@ -1,3 +1,4 @@
+import 'converters.dart';
 import 'operators.dart';
 import 'sanitizers.dart';
 
@@ -6,11 +7,10 @@ import 'sanitizers.dart';
 /// These helpers are null-safe and return `false` for most checks when the
 /// receiver is `null`.
 extension DateValidators on DateTime? {
-  /// Checks if the [DateTime] value is null.
-  bool get isNull => this == null;
-
-  /// Checks if the [DateTime] value is not null.
-  bool get isNotNull => !isNull;
+  /// This value in local time, for checks against today's local date. A UTC
+  /// value late in the day can already be tomorrow (or still yesterday) in
+  /// UTC, so comparing its UTC fields with the local date would be wrong.
+  DateTime? get _local => this?.toLocal();
 
   DateTime? _utcDateOnly(DateTime? value) {
     if (value == null) return null;
@@ -20,7 +20,7 @@ extension DateValidators on DateTime? {
   /// Whether the time of the date is zero/empty.
   ///
   /// Returns `true` when hour/minute/second/millisecond/microsecond are all `0`.
-  bool get IsTimeZero =>
+  bool get isTimeZero =>
       this != null &&
       this!.hour == 0 &&
       this!.minute == 0 &&
@@ -67,7 +67,9 @@ extension DateValidators on DateTime? {
   /// DateTime? sunday = DateTime(2023, 1, 8); // A Sunday
   /// print(sunday.isWorkday); // Outputs: false
   /// ```
-  bool get isWorkday => !isWeekend;
+  ///
+  /// Returns `false` for `null`.
+  bool get isWorkday => this != null && !isWeekend;
 
   /// Returns whether the [hour] is before noon (ante meridiem) in the current timezone.
   ///
@@ -94,16 +96,16 @@ extension DateValidators on DateTime? {
   bool get isPm => this != null && this!.hour >= 12;
 
   /// Returns `true` if this time is in the morning (`05:00` to `11:59`).
-  bool get isMorning => this != null && this!.hour >= 5 && this!.hour < 12;
+  bool get isMorning => this?.dayPeriod == MyDayPeriod.morning;
 
   /// Returns `true` if this time is in the afternoon (`12:00` to `16:59`).
-  bool get isAfternoon => this != null && this!.hour >= 12 && this!.hour < 17;
+  bool get isAfternoon => this?.dayPeriod == MyDayPeriod.afternoon;
 
   /// Returns `true` if this time is in the evening (`17:00` to `20:59`).
-  bool get isEvening => this != null && this!.hour >= 17 && this!.hour < 21;
+  bool get isEvening => this?.dayPeriod == MyDayPeriod.evening;
 
   /// Returns `true` if this time is in the night window (`21:00` to `04:59`).
-  bool get isNight => this != null && (this!.hour >= 21 || this!.hour < 5);
+  bool get isNight => this?.dayPeriod == MyDayPeriod.night;
 
   /// Checks if this [DateTime] is greater than [other].
   ///
@@ -241,8 +243,14 @@ extension DateValidators on DateTime? {
   }
 
   /// Returns `true` if this date and [other] are in the same month and year.
+  ///
+  /// Like [isSameDate], it compares the calendar fields of each value as they
+  /// are, so a UTC and a local value can match.
   bool isSameMonth(DateTime? other) =>
-      this != null && this!.startOfMonth == other?.startOfMonth;
+      this != null &&
+      other != null &&
+      this!.year == other.year &&
+      this!.month == other.month;
 
   /// Returns `true` if this date and [other] are in the same calendar year.
   bool isSameYear(DateTime? other) =>
@@ -255,81 +263,34 @@ extension DateValidators on DateTime? {
     return this!.isAtSameMomentAs(other);
   }
 
-  /// Returns `true` if this date is Monday.
-  bool get isMonday => this != null && this!.weekday == DateTime.monday;
-
-  /// Returns `true` if this date is Tuesday.
-  bool get isTuesday => this != null && this!.weekday == DateTime.tuesday;
-
-  /// Returns `true` if this date is Wednesday.
-  bool get isWednesday => this != null && this!.weekday == DateTime.wednesday;
-
-  /// Returns `true` if this date is Thursday.
-  bool get isThursday => this != null && this!.weekday == DateTime.thursday;
-
-  /// Returns `true` if this date is Friday.
-  bool get isFriday => this != null && this!.weekday == DateTime.friday;
-
-  /// Returns `true` if this date is Saturday.
-  bool get isSaturday => this != null && this!.weekday == DateTime.saturday;
-
-  /// Returns `true` if this date is Sunday.
-  bool get isSunday => this != null && this!.weekday == DateTime.sunday;
-
   /// Is the given date the first day of a month?
   bool get isFirstDayOfMonth => this != null && isSameDate(this!.startOfMonth);
 
   /// Is the given date the last day of a month?
   bool get isLastDayOfMonth => this != null && isSameDate(this!.endOfMonth);
 
-  /// Returns `true` if this [DateTime] is in UTC mode.
-  bool get isUTC => this != null && this!.isUtc;
-
-  /// Checks if the DateTime instance represents today's date.
+  /// Returns `true` if this date is today on the local calendar.
   ///
-  /// This function compares the year, month, and day of the DateTime instance
-  /// with the current date. If all these components match, it returns true.
-  ///
-  /// Example:
-  /// ```dart
-  /// DateTime date = DateTime.now();
-  /// bool result = date.isToday; // result will be true
-  /// ```
-  ///
-  /// Returns `true` if the date is today, otherwise `false`.
-  bool get isToday => isSameDate(DateTime.now());
-
-  /// Checks if the DateTime instance represents yesterday's date.
-  ///
-  /// This function subtracts one day from the current date and compares
-  /// the year, month, and day of the DateTime instance with the resulting date.
-  /// If all these components match, it returns true.
+  /// The value is converted to local time first, so a UTC timestamp counts
+  /// for the local day it falls on: 23:30 local is today even when it is
+  /// already tomorrow in UTC. A date-only value stored as UTC midnight is a
+  /// moment like any other, so outside UTC it can land on the day before;
+  /// create date-only values in local time (`DateTime(2024, 3, 15)`).
   ///
   /// Example:
   /// ```dart
-  /// DateTime date = DateTime.now().subtract(Duration(days: 1));
-  /// bool result = date.isYesterday; // result will be true
+  /// DateTime.now().isToday; // true
+  /// DateTime.now().toUtc().isToday; // true
   /// ```
-  ///
-  /// Returns `true` if the date is yesterday, otherwise `false`.
-  bool get isYesterday =>
-      isSameDate(DateTime.now().subtract(const Duration(days: 1)));
+  bool get isToday => _local.isSameDate(DateTime.now());
 
-  /// Checks if the DateTime instance represents tomorrow's date.
-  ///
-  /// This function adds one day to the current date and compares
-  /// the year, month, and day of the DateTime instance with the resulting date.
-  /// If all these components match, it returns true.
-  ///
-  /// Example:
-  /// ```dart
-  /// DateTime date = DateTime.now().add(Duration(days: 1));
-  /// bool result = date.isTomorrow; // result will be true
-  /// ```
-  ///
-  /// Returns `true` if the date is tomorrow, otherwise `false`.
-  bool get isTomorrow =>
-      isSameDate(DateTime.now().add(const Duration(days: 1)));
+  /// Returns `true` if this date is yesterday on the local calendar. Converts
+  /// to local time first, like [isToday].
+  bool get isYesterday => _local.isSameDate(DateTime.now().previousDay);
+
+  /// Returns `true` if this date is tomorrow on the local calendar. Converts
+  /// to local time first, like [isToday].
+  bool get isTomorrow => _local.isSameDate(DateTime.now().nextDay);
 
   /// Returns `true` if this date falls within the next calendar week.
   ///
@@ -399,70 +360,25 @@ extension DateValidators on DateTime? {
   /// ```
   bool get isFuture => isAfter(DateTime.now());
 
-  /// Returns `true` if this date occurs in the previous calendar month.
-  bool get isInPreviousMonth {
-    if (this == null) return false;
+  /// Returns `true` if this date is in the previous calendar month, in local
+  /// time. Converts to local time first, like [isToday].
+  bool get isInPreviousMonth =>
+      _local.isSameMonth(DateTime.now().startOfMonth.addMonths(-1));
 
-    final now = DateTime.now();
-    final previousMonth = now.startOfMonth.addMonths(-1);
+  /// Returns `true` if this date is in the next calendar month, in local
+  /// time. Converts to local time first, like [isToday].
+  bool get isInNextMonth =>
+      _local.isSameMonth(DateTime.now().startOfMonth.addMonths(1));
 
-    return this!.month == previousMonth.month &&
-        this!.year == previousMonth.year;
-  }
-
-  /// Returns `true` if this date occurs in the next calendar month.
-  bool get isInNextMonth {
-    if (this == null) return false;
-
-    final now = DateTime.now();
-    final nextMonth = now.startOfMonth.addMonths(1);
-
-    return this!.month == nextMonth.month && this!.year == nextMonth.year;
-  }
-
-  /// Returns `true` if this date occurs in the previous calendar year.
+  /// Returns `true` if this date is in the previous calendar year, in local
+  /// time. Converts to local time first, like [isToday].
   bool get isInPreviousYear =>
-      this != null && this!.year == DateTime.now().year - 1;
+      this != null && _local!.year == DateTime.now().year - 1;
 
-  /// Returns `true` if this date occurs in the next calendar year.
+  /// Returns `true` if this date is in the next calendar year, in local
+  /// time. Converts to local time first, like [isToday].
   bool get isInNextYear =>
-      this != null && this!.year == DateTime.now().year + 1;
-
-  /// Returns `true` if this date is in January.
-  bool get isInJanuary => this != null && this!.month == DateTime.january;
-
-  /// Returns `true` if this date is in February.
-  bool get isInFebruary => this != null && this!.month == DateTime.february;
-
-  /// Returns `true` if this date is in March.
-  bool get isInMarch => this != null && this!.month == DateTime.march;
-
-  /// Returns `true` if this date is in April.
-  bool get isInApril => this != null && this!.month == DateTime.april;
-
-  /// Returns `true` if this date is in May.
-  bool get isInMay => this != null && this!.month == DateTime.may;
-
-  /// Returns `true` if this date is in June.
-  bool get isInJune => this != null && this!.month == DateTime.june;
-
-  /// Returns `true` if this date is in July.
-  bool get isInJuly => this != null && this!.month == DateTime.july;
-
-  /// Returns `true` if this date is in August.
-  bool get isInAugust => this != null && this!.month == DateTime.august;
-
-  /// Returns `true` if this date is in September.
-  bool get isInSeptember => this != null && this!.month == DateTime.september;
-
-  /// Returns `true` if this date is in October.
-  bool get isInOctober => this != null && this!.month == DateTime.october;
-
-  /// Returns `true` if this date is in November.
-  bool get isInNovember => this != null && this!.month == DateTime.november;
-
-  /// Returns `true` if this date is in December.
-  bool get isInDecember => this != null && this!.month == DateTime.december;
+      this != null && _local!.year == DateTime.now().year + 1;
 
   /// Checks if the datetime has passed a specified duration.
   ///

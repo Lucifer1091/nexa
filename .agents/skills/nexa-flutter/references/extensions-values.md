@@ -18,7 +18,7 @@ Use only the public imports shown below. Search exact APIs with `scripts/query_c
 
 ### Purpose
 
-Controls how month/day text should be abbreviated when formatting.
+Conversion helpers on [DateTime] for formatting, ranges, and calendar math.
 
 ### Setup and platform
 
@@ -46,21 +46,7 @@ import 'package:nexa_ui/extensions/date.dart';
 
 ### Related public symbols
 
-`Abbreviation`, `DateConversions`, `DateRange`, `DateRangeConversions`, `DateRangeOperators`, `DateRangeValidators`, `DateTimeFlutterConversions`, `DateTimeGetters`, `DateTimeIterables`, `DateTimeOperations`, `DateTimeOperators`, `DateTimeSetters`, `DateTimeWithinRange`, `DateValidators`, `IterableDateTimeHelper`, `MyDate`, `MyDateFormats`, `ParseDateTime`, `ParseTimeOfDay`, `RTimeOfDay`, `TimeConversions`
-
-### `Abbreviation`
-
-- Kind: enum
-- Import: `package:nexa_ui/extensions/date.dart`
-- Source: `packages/nexa_core/lib/src/extensions/date/converters.dart`
-- Signature: `enum Abbreviation`
-
-Controls how month/day text should be abbreviated when formatting.
-
-Owned public members:
-- `full`
-- `none`
-- `semi`
+`DateConversions`, `DateRange`, `DateRangeConversions`, `DateRangeOperators`, `DateRangeValidators`, `DateTimeFlutterConversions`, `DateTimeGetters`, `DateTimeIterables`, `DateTimeOperations`, `DateTimeOperators`, `DateTimeSetters`, `DateTimeWithinRange`, `DateValidators`, `IterableDateTimeHelper`, `MyDate`, `MyDateFormats`, `MyDateNameStyle`, `MyDayPeriod`, `ParseDateTime`, `ParseTimeOfDay`, `RTimeOfDay`, `TimeConversions`
 
 ### `DateConversions`
 
@@ -72,16 +58,16 @@ Owned public members:
 Conversion helpers on [DateTime] for formatting, ranges, and calendar math.
 
 Owned public members:
-- `DateTime? get asUtc`
+- `DateTime get asUtc`
 - `Duration fromNow ()`
-- `String format ({String pattern = MyDateFormats.dateTime, String locale = 'en_US'})`
-- `String get toHuman`
+- `MyDayPeriod get dayPeriod`
+- `String format ({String pattern = MyDateFormats.dateTime, String? locale})`
 - `String greeting ()`
 - `String timeAgo ({String? locale, DateTime? clock})`
 - `String timeZoneFormatted ([bool separateWithColon = true])`
-- `String toMonth ({Abbreviation style = Abbreviation.none})`
-- `String toUtcString ({bool utc = false})`
-- `String toWeekday ({Abbreviation style = Abbreviation.none})`
+- `String toHuman ({String? locale, DateTime? clock})`
+- `String toMonth ({MyDateNameStyle style = MyDateNameStyle.full, String? locale})`
+- `String toWeekday ({MyDateNameStyle style = MyDateNameStyle.full, String? locale})`
 - `int get dayOfYear`
 - `int get daysInMonth`
 - `int get hour12`
@@ -181,15 +167,15 @@ Owned public members:
 Read-only derived values for [DateTime], such as period boundaries
 and next/previous units.
 
+Day, week, month and year steps use calendar fields, so they keep the time
+of day across daylight saving changes.
+
 Owned public members:
-- `DateTime get clone`
 - `DateTime get endOfDay`
 - `DateTime get endOfHour`
 - `DateTime get endOfMonth`
-- `DateTime get endOfNextWeek`
 - `DateTime get endOfWeek`
 - `DateTime get endOfYear`
-- `DateTime get local`
 - `DateTime get nextDay`
 - `DateTime get nextMonth`
 - `DateTime get nextWeek`
@@ -200,11 +186,9 @@ Owned public members:
 - `DateTime get previousYear`
 - `DateTime get startOfDay`
 - `DateTime get startOfHour`
-- `DateTime get startOfLastWeek`
 - `DateTime get startOfMonth`
 - `DateTime get startOfWeek`
 - `DateTime get startOfYear`
-- `DateTime get utc`
 
 ### `DateTimeIterables`
 
@@ -229,6 +213,10 @@ Owned public members:
 - Signature: `extension DateTimeOperations on DateTime`
 
 Calendar-style add/subtract helpers for [DateTime].
+
+Day, week, month, quarter and year steps change calendar fields and keep
+the time of day, also across daylight saving changes. Hour and minute steps
+add exact durations.
 
 Owned public members:
 - `DateTime addDays (int days)`
@@ -271,30 +259,13 @@ Owned public members:
 - Source: `packages/nexa_core/lib/src/extensions/date/sanitizers.dart`
 - Signature: `extension DateTimeSetters on DateTime`
 
-Mutation-like setters that return new [DateTime] instances.
-
-Each method is immutable and preserves the UTC/local mode of the source.
+Helpers that move or round a [DateTime].
 
 Owned public members:
-- `DateTime copyWith ({int? year, int? month, int? day, int? hour, int? minute, int? second, int? millisecond, int? microsecond})`
 - `DateTime lastWeekday (int weekday)`
-- `DateTime nearestHalfHour ()`
-- `DateTime nearestQuarter ()`
 - `DateTime nextWeekday (int weekday)`
-- `DateTime only ({int? year, int month = 1, int day = 1, int hour = 0, int minute = 0, int second = 0, int millisecond = 0, int microsecond = 0})`
-- `DateTime setDay (int day, [int? hour, int? minute, int? second, int? millisecond, int? microsecond])`
-- `DateTime setHour (int hour, [int? minute, int? second, int? millisecond, int? microsecond])`
-- `DateTime setMicrosecond (int microsecond)`
-- `DateTime setMillisecond (int millisecond, [int? microsecond])`
-- `DateTime setMinute (int minute, [int? second, int? millisecond, int? microsecond])`
-- `DateTime setMonth (int month, [int? day, int? hour, int? minute, int? second, int? millisecond, int? microsecond])`
-- `DateTime setSecond (int second, [int? millisecond, int? microsecond])`
-- `DateTime setYear (int year, [int? month, int? day, int? hour, int? minute, int? second, int? millisecond, int? microsecond])`
-- `DateTime truncateMicros ()`
-- `DateTime truncateMillis ()`
-- `DateTime truncateMinutes ()`
+- `DateTime roundToMinutes (int step)`
 - `DateTime truncateSeconds ()`
-- `DateTime truncateTime ()`
 
 ### `DateTimeWithinRange`
 
@@ -322,48 +293,26 @@ receiver is `null`.
 
 Owned public members:
 - `bool equals (DateTime? other)`
-- `bool get IsTimeZero`
 - `bool get isAfternoon`
 - `bool get isAm`
 - `bool get isEvening`
 - `bool get isFirstDayOfMonth`
-- `bool get isFriday`
 - `bool get isFuture`
-- `bool get isInApril`
-- `bool get isInAugust`
-- `bool get isInDecember`
-- `bool get isInFebruary`
-- `bool get isInJanuary`
-- `bool get isInJuly`
-- `bool get isInJune`
-- `bool get isInMarch`
-- `bool get isInMay`
 - `bool get isInNextMonth`
 - `bool get isInNextYear`
-- `bool get isInNovember`
-- `bool get isInOctober`
 - `bool get isInPreviousMonth`
 - `bool get isInPreviousYear`
-- `bool get isInSeptember`
 - `bool get isLastDayOfMonth`
 - `bool get isLastWeek`
 - `bool get isLeapYear`
-- `bool get isMonday`
 - `bool get isMorning`
 - `bool get isNextWeek`
 - `bool get isNight`
-- `bool get isNotNull`
-- `bool get isNull`
 - `bool get isPast`
 - `bool get isPm`
-- `bool get isSaturday`
-- `bool get isSunday`
-- `bool get isThursday`
+- `bool get isTimeZero`
 - `bool get isToday`
 - `bool get isTomorrow`
-- `bool get isTuesday`
-- `bool get isUTC`
-- `bool get isWednesday`
 - `bool get isWeekend`
 - `bool get isWorkday`
 - `bool get isYesterday`
@@ -392,17 +341,9 @@ Owned public members:
 Aggregate and utility helpers for [Iterable<DateTime>].
 
 Owned public members:
-- `DateTime closestTo (DateTime target)`
 - `DateTime max ()`
-- `DateTime median ()`
 - `DateTime min ()`
-- `DateTime mode ()`
 - `Duration get span`
-- `Iterable<DateTime> get weekdaysOnly`
-- `Iterable<DateTime> get weekendsOnly`
-- `List<DateTime> sortAscending ()`
-- `List<DateTime> sortDescending ()`
-- `int get spanInDays`
 
 ### `MyDate`
 
@@ -411,19 +352,13 @@ Owned public members:
 - Source: `packages/nexa_core/lib/src/extensions/date/misc.dart`
 - Signature: `extension MyDate on DateTime`
 
-Static helpers for constructing and comparing [DateTime] values.
+Static helpers for common [DateTime] values.
 
 Owned public members:
-- `static DateTime dateWithTimezone (int year, [int month = 1, int day = 1, bool isUtc = false])`
 - `static DateTime max (DateTime left, DateTime right)`
 - `static DateTime min (DateTime left, DateTime right)`
-- `static DateTime now ()`
-- `static DateTime nowWithTimezone (bool isUtc)`
 - `static DateTime tomorrow ()`
-- `static DateTime withTimezone (bool isUtc, int year, [int month = 1, int day = 1, int hour = 0, int minute = 0, int second = 0, int millisecond = 0, int microsecond = 0])`
 - `static DateTime yesterday ()`
-- `static int compareAsc (DateTime left, DateTime right)`
-- `static int compareDesc (DateTime left, DateTime right)`
 
 ### `MyDateFormats`
 
@@ -435,11 +370,6 @@ Owned public members:
 Common date/time format patterns used across the package.
 
 Owned public members:
-- `static const List<String> days;`
-- `static const List<String> months;`
-- `static const List<String> shortDays;`
-- `static const List<String> shortMonths;`
-- `static const List<String> veryShortDays;`
 - `static const date;`
 - `static const dateTime;`
 - `static const day;`
@@ -455,6 +385,44 @@ Owned public members:
 - `static const time;`
 - `static const year;`
 
+### `MyDateNameStyle`
+
+- Kind: enum
+- Import: `package:nexa_ui/extensions/date.dart`
+- Source: `packages/nexa_core/lib/src/extensions/date/converters.dart`
+- Signature: `enum MyDateNameStyle`
+
+How long a month or weekday name is, as used by `toMonth` and
+`toWeekday`.
+
+The names come from intl's `DateFormat`, so they follow the locale. The
+examples are English.
+
+Owned public members:
+- `full`
+- `narrow`
+- `short`
+
+### `MyDayPeriod`
+
+- Kind: enum
+- Import: `package:nexa_ui/extensions/date.dart`
+- Source: `packages/nexa_core/lib/src/extensions/date/converters.dart`
+- Signature: `enum MyDayPeriod`
+
+The part of the day a time falls in, as returned by
+[DateConversions.dayPeriod].
+
+Map it to your own translated text when [DateConversions.greeting]'s
+English is not enough.
+
+Owned public members:
+- `afternoon`
+- `evening`
+- `morning`
+- `night`
+- `static MyDayPeriod fromHour (int hour)`
+
 ### `ParseDateTime`
 
 - Kind: extension
@@ -468,9 +436,7 @@ These helpers support both explicit patterns and best-effort parsing.
 
 Owned public members:
 - `DateTime? toDateTime ({bool utc = false, String? format})`
-- `String? toUtcString ({bool utc = false, String format = 'MMM dd, yyyy h:mm a'})`
 - `bool get isDate`
-- `static DateTime? parse (Object? date, {bool utc = false, String? format})`
 
 ### `ParseTimeOfDay`
 
@@ -1739,8 +1705,8 @@ Owned public members:
 - `Duration get weeks`
 - `Duration get years`
 - `String toClockFormat ({bool showSeconds = false})`
-- `String toDay ({Abbreviation style = Abbreviation.none})`
-- `String toMonth ({Abbreviation style = Abbreviation.none})`
+- `String toMonth ({MyDateNameStyle style = MyDateNameStyle.full, String? locale})`
+- `String toWeekday ({MyDateNameStyle style = MyDateNameStyle.full, String? locale})`
 
 ### `NumValidators`
 

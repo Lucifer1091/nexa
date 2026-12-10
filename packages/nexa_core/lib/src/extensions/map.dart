@@ -363,7 +363,7 @@ extension JsonGetters<K, V> on Map<K, V> {
     if (data is T) return data;
 
     if (T == DateTime && data is String) {
-      return ParseDateTime.parse(data) as T?;
+      return data.toDateTime() as T?;
     }
     if (T == num) return _asNum(data) as T?;
     if (T == int) return _asInt(data) as T?;
@@ -441,7 +441,7 @@ extension JsonGetters<K, V> on Map<K, V> {
 
     final data = this[key];
     if (data is DateTime) return data;
-    if (data is String) return ParseDateTime.parse(data);
+    if (data is String) return data.toDateTime();
     return null;
   }
 

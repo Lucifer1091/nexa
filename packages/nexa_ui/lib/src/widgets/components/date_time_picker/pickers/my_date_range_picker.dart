@@ -225,7 +225,7 @@ class _CalendarRangePickerDialog extends StatelessWidget {
       localizations,
       selectedStartDate,
       selectedEndDate,
-      MyDate.now(),
+      DateTime.now(),
     );
 
     final TextStyle startDateStyle = headlineStyle.apply(
@@ -338,73 +338,71 @@ class _QuickSelectorWidget extends StatelessWidget {
     MyQuickDateRange(
       label: t.lastDays.replaceAll('{count}', '3'),
       range: DateTimeRange(
-        start: MyDate.now().subtractDays(3).truncateTime(),
-        end: MyDate.yesterday().truncateTime(),
+        start: DateTime.now().subtractDays(3).startOfDay,
+        end: MyDate.yesterday().startOfDay,
       ),
     ),
     MyQuickDateRange(
       label: t.lastDays.replaceAll('{count}', '7'),
       range: DateTimeRange(
-        start: MyDate.now().subtractDays(7).truncateTime(),
-        end: MyDate.yesterday().truncateTime(),
+        start: DateTime.now().subtractDays(7).startOfDay,
+        end: MyDate.yesterday().startOfDay,
       ),
     ),
     MyQuickDateRange(
       label: t.lastDays.replaceAll('{count}', '15'),
       range: DateTimeRange(
-        start: MyDate.now().subtractDays(15).truncateTime(),
-        end: MyDate.yesterday().truncateTime(),
+        start: DateTime.now().subtractDays(15).startOfDay,
+        end: MyDate.yesterday().startOfDay,
       ),
     ),
     MyQuickDateRange(
       label: t.lastDays.replaceAll('{count}', '30'),
       range: DateTimeRange(
-        start: MyDate.now().subtractDays(30).truncateTime(),
-        end: MyDate.yesterday().truncateTime(),
+        start: DateTime.now().subtractDays(30).startOfDay,
+        end: MyDate.yesterday().startOfDay,
       ),
     ),
     MyQuickDateRange(
       label: t.thisMonth,
       range: DateTimeRange(
-        start: MyDate.now().startOfMonth.truncateTime(),
-        end: MyDate.now().truncateTime(),
+        start: DateTime.now().startOfMonth.startOfDay,
+        end: DateTime.now().startOfDay,
       ),
     ),
     MyQuickDateRange(
       label: t.lastMonth,
       range: DateTimeRange(
-        start: MyDate.now().previousMonth.startOfMonth.truncateTime(),
-        end: MyDate.now().startOfMonth.subtractDays(1).truncateTime(),
+        start: DateTime.now().previousMonth.startOfMonth.startOfDay,
+        end: DateTime.now().startOfMonth.subtractDays(1).startOfDay,
       ),
     ),
     MyQuickDateRange(
       label: t.lastMonths.replaceAll('{count}', '3'),
       range: DateTimeRange(
-        start: MyDate.now().subtractMonths(3).startOfMonth.truncateTime(),
-        end: MyDate.now().startOfMonth
-            .subtract(const Duration(days: 1))
-            .truncateTime(),
+        start: DateTime.now().subtractMonths(3).startOfMonth.startOfDay,
+        end: DateTime.now().startOfMonth.subtractDays(1).startOfDay,
       ),
     ),
     MyQuickDateRange(
       label: t.lastMonths.replaceAll('{count}', '6'),
       range: DateTimeRange(
-        start: MyDate.now().subtractMonths(6).startOfMonth.truncateTime(),
-        end: MyDate.now().startOfMonth.subtractDays(1).truncateTime(),
+        start: DateTime.now().subtractMonths(6).startOfMonth.startOfDay,
+        end: DateTime.now().startOfMonth.subtractDays(1).startOfDay,
       ),
     ),
     MyQuickDateRange(
       label: t.thisYear,
       range: DateTimeRange(
-        start: MyDate.now().startOfYear.truncateTime(),
-        end: MyDate.now().truncateTime(),
+        start: DateTime.now().startOfYear.startOfDay,
+        end: DateTime.now().startOfDay,
       ),
     ),
     MyQuickDateRange(
       label: t.lastYear,
       range: DateTimeRange(
-        start: MyDate.now().previousYear.startOfYear.truncateTime(),
-        end: MyDate.now().previousYear.endOfYear.truncateTime(),
+        start: DateTime.now().previousYear.startOfYear.startOfDay,
+        end: DateTime.now().previousYear.endOfYear.startOfDay,
       ),
     ),
   ];
@@ -523,7 +521,7 @@ class _CalendarDateRangePicker extends StatefulWidget {
            : null,
        firstDate = DateUtils.dateOnly(firstDate),
        lastDate = DateUtils.dateOnly(lastDate),
-       currentDate = DateUtils.dateOnly(currentDate ?? MyDate.now()) {
+       currentDate = DateUtils.dateOnly(currentDate ?? DateTime.now()) {
     assert(
       this.initialStartDate == null ||
           this.initialEndDate == null ||

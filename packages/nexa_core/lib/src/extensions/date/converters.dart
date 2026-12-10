@@ -4,24 +4,49 @@ import '../../constants/regex.dart';
 import '../../utilities/timeago/timeago.dart';
 import '../num/converters.dart';
 import '../string/validators.dart';
-import './validators.dart';
 
-/// Controls how month/day text should be abbreviated when formatting.
-enum Abbreviation {
-  /// Full form.
-  ///
-  /// Example: `January`, `Monday`.
-  none,
-
-  /// Semi-abbreviated form.
-  ///
-  /// Example: `Jan`, `Mon`.
-  semi,
-
-  /// Abbreviated form.
-  ///
-  /// Example: `J`, `M` (for weekday helpers) or `Jan` (for month helpers).
+/// How long a month or weekday name is, as used by `toMonth` and
+/// `toWeekday`.
+///
+/// The names come from intl's `DateFormat`, so they follow the locale. The
+/// examples are English.
+enum MyDateNameStyle {
+  /// The full name, such as `January` or `Monday`.
   full,
+
+  /// The abbreviated name, such as `Jan` or `Mon`.
+  short,
+
+  /// The narrowest name, usually one letter, such as `J` or `M`. Different
+  /// months or weekdays can share the same letter.
+  narrow,
+}
+
+/// The part of the day a time falls in, as returned by
+/// [DateConversions.dayPeriod].
+///
+/// Map it to your own translated text when [DateConversions.greeting]'s
+/// English is not enough.
+enum MyDayPeriod {
+  /// `05:00` to `11:59`.
+  morning,
+
+  /// `12:00` to `16:59`.
+  afternoon,
+
+  /// `17:00` to `20:59`.
+  evening,
+
+  /// `21:00` to `04:59`.
+  night;
+
+  /// The period that [hour] (`0..23`) falls in.
+  static MyDayPeriod fromHour(int hour) => switch (hour) {
+    >= 5 && < 12 => morning,
+    >= 12 && < 17 => afternoon,
+    >= 17 && < 21 => evening,
+    _ => night,
+  };
 }
 
 /// Common date/time format patterns used across the package.
@@ -70,129 +95,79 @@ class MyDateFormats {
   /// Abbreviated weekday, month, day and year pattern, for example `Tue Dec 31,
   /// 2024`.
   static const fullDate = 'EEE MMM dd, yyyy';
-
-  /// English month names, from January to December.
-  static const List<String> months = [
-    'January',
-    'February',
-    'March',
-    'April',
-    'May',
-    'June',
-    'July',
-    'August',
-    'September',
-    'October',
-    'November',
-    'December',
-  ];
-
-  /// Abbreviated English month names, from `Jan` to `Dec`.
-  static const List<String> shortMonths = [
-    'Jan',
-    'Feb',
-    'Mar',
-    'Apr',
-    'May',
-    'Jun',
-    'Jul',
-    'Aug',
-    'Sep',
-    'Oct',
-    'Nov',
-    'Dec',
-  ];
-
-  /// English weekday names, from Monday to Sunday.
-  static const List<String> days = [
-    'Monday',
-    'Tuesday',
-    'Wednesday',
-    'Thursday',
-    'Friday',
-    'Saturday',
-    'Sunday',
-  ];
-
-  /// Abbreviated English weekday names, from `Mon` to `Sun`.
-  static const List<String> shortDays = [
-    'Mon',
-    'Tue',
-    'Wed',
-    'Thu',
-    'Fri',
-    'Sat',
-    'Sun',
-  ];
-
-  /// Single-letter English weekday names, from Monday to Sunday.
-  static const List<String> veryShortDays = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
 }
 
 /// Conversion helpers on [DateTime] for formatting, ranges, and calendar math.
 extension DateConversions on DateTime {
   /// Formats the [DateTime] value to a string using the specified [pattern] and [locale].
   ///
+  /// When [locale] is `null`, [Intl.defaultLocale] is used. Locales other than
+  /// English need their date symbols loaded first, for example with
+  /// `initializeDateFormatting` from `package:intl/date_symbol_data_local.dart`
+  /// (Flutter's localization delegates do this for you).
+  ///
   /// Returns the formatted string.
-  String format({
-    String pattern = MyDateFormats.dateTime,
-    String locale = 'en_US',
-  }) => DateFormat(pattern, locale).format(this);
+  String format({String pattern = MyDateFormats.dateTime, String? locale}) =>
+      DateFormat(pattern, locale).format(this);
 
-  /// Converts the month of the [DateTime] to a string representing the month's name.
+  /// Returns the name of this date's month in [locale], such as `June`.
   ///
-  /// [Abbreviation.none] returns full month text (for example, `June`).
-  /// [Abbreviation.semi] and [Abbreviation.full] return abbreviated month text
-  /// (for example, `Jun`).
-  ///
-  /// Returns the full or abbreviated month name as a string.
+  /// [style] picks the full, short (`Jun`) or narrow (`J`) name. Without a
+  /// [locale], `Intl.defaultLocale` is used. See [NumTimeConverters.toMonth].
   ///
   /// Example:
   /// ```dart
-  /// DateTime date = DateTime(2024, 6, 23);
-  /// print(date.toMonth()); // Output: June
-  /// print(date.toMonth(style: Abbreviation.full)); // Output: Jun
+  /// final date = DateTime(2024, 6, 23);
+  /// print(date.toMonth()); // June
+  /// print(date.toMonth(style: MyDateNameStyle.short)); // Jun
+  /// print(date.toMonth(locale: 'de')); // Juni
   /// ```
-  String toMonth({Abbreviation style = Abbreviation.none}) =>
-      month.toMonth(style: style);
+  String toMonth({
+    MyDateNameStyle style = MyDateNameStyle.full,
+    String? locale,
+  }) => month.toMonth(style: style, locale: locale);
 
-  /// Converts the weekday of the [DateTime] to a string representing the day's name.
+  /// Returns the name of this date's weekday in [locale], such as
+  /// `Thursday`.
   ///
-  /// If [Abbreviation] is [Abbreviation.none], returns the normal form of the day's name (e.g., Monday).
-  ///
-  /// If [Abbreviation] is [Abbreviation.semi], returns the abbreviated form of the day's name (e.g., "Mon" for Monday).
-  ///
-  /// If [Abbreviation] is [Abbreviation.full], returns a very short form of the day's name (e.g., "M" for Monday).
-  ///
-  /// Returns the full, abbreviated, or very short day name as a string.
+  /// [style] picks the full, short (`Thu`) or narrow (`T`) name. Without a
+  /// [locale], `Intl.defaultLocale` is used. See [NumTimeConverters.toWeekday].
   ///
   /// Example:
   /// ```dart
-  /// DateTime date = DateTime(2024, 6, 20);
-  /// print(date.toWeekday()); // Output: Thursday
-  /// print(date.toWeekday(style: Abbreviation.semi)); // Output: Thu
-  /// print(date.toWeekday(style: Abbreviation.full)); // Output: T
+  /// final date = DateTime(2024, 6, 20);
+  /// print(date.toWeekday()); // Thursday
+  /// print(date.toWeekday(style: MyDateNameStyle.short)); // Thu
+  /// print(date.toWeekday(locale: 'de')); // Donnerstag
   /// ```
-  String toWeekday({Abbreviation style = Abbreviation.none}) =>
-      weekday.toDay(style: style);
+  String toWeekday({
+    MyDateNameStyle style = MyDateNameStyle.full,
+    String? locale,
+  }) => weekday.toWeekday(style: style, locale: locale);
 
-  /// Returns a greeting based on the current time of day.
+  /// The part of the day this time falls in, from its own [hour].
   ///
-  /// Returns "Good Morning" if the hour is between 5:00 and 11:59 AM,
-  /// "Good Afternoon" if the hour is between 12:00 and 4:59 PM,
-  /// "Good Evening" if the hour is between 5:00 and 8:59 PM,
-  /// and "Good Night" for all other times.
-  String greeting() {
-    if (isMorning) {
-      return 'Good Morning';
-    } else if (isAfternoon) {
-      return 'Good Afternoon';
-    } else if (isEvening) {
-      return 'Good Evening';
-    } else {
-      return 'Good Night';
-    }
-  }
+  /// Use it to pick your own translated greeting:
+  /// ```dart
+  /// final text = switch (DateTime.now().dayPeriod) {
+  ///   MyDayPeriod.morning => l10n.goodMorning,
+  ///   MyDayPeriod.afternoon => l10n.goodAfternoon,
+  ///   MyDayPeriod.evening => l10n.goodEvening,
+  ///   MyDayPeriod.night => l10n.goodNight,
+  /// };
+  /// ```
+  MyDayPeriod get dayPeriod => MyDayPeriod.fromHour(hour);
+
+  /// Returns an English greeting for this time's [dayPeriod]: "Good
+  /// Morning", "Good Afternoon", "Good Evening" or "Good Night".
+  ///
+  /// For other languages, switch on [dayPeriod] instead.
+  String greeting() => switch (dayPeriod) {
+    MyDayPeriod.morning => 'Good Morning',
+    MyDayPeriod.afternoon => 'Good Afternoon',
+    MyDayPeriod.evening => 'Good Evening',
+    MyDayPeriod.night => 'Good Night',
+  };
 
   /// Calculates the total minutes represented by the time of day of the [DateTime] value.
   ///
@@ -214,67 +189,87 @@ extension DateConversions on DateTime {
   String timeAgo({String? locale, DateTime? clock}) =>
       MyTimeAgo.format(this, locale: locale, clock: clock);
 
-  /// Converts the date into a human-readable representation of the time.
+  /// Describes this date relative to [clock] (default [DateTime.now]), such
+  /// as "Today at 4:30 PM".
   ///
-  /// For example, if a [DateTime] is today at 4:30 PM, it returns "Today at 4:30 PM".
-  /// It also accounts for dates that are tomorrow, yesterday, or within the past or next week.
+  /// By calendar day, in local time:
+  /// - the same day: `Today at 4:30 PM`;
+  /// - the next or previous day: `Tomorrow at …` / `Yesterday at …`;
+  /// - 2 to 6 days ahead: the weekday, `Thursday at …`;
+  /// - 2 to 6 days back: `Last Thursday at …`;
+  /// - anything further: the date, `Thu, Mar 14 4:30 PM`, with the year
+  ///   added when it is not the current year.
+  ///
+  /// A UTC value is converted to local time first, for both the day and the
+  /// time shown. [locale] (default `Intl.defaultLocale`) formats the weekday,
+  /// date and time; the words "Today", "Tomorrow", "Yesterday", "Last" and
+  /// "at" are English.
   ///
   /// Example:
   /// ```dart
-  /// DateTime date = DateTime.now();
-  /// print(date.toHuman); // Outputs: "Today at 4:30 PM" (depending on the current time)
+  /// final monday = DateTime(2024, 3, 11, 9);
+  /// DateTime(2024, 3, 11, 16, 30).toHuman(clock: monday); // Today at 4:30 PM
+  /// DateTime(2024, 3, 14, 16, 30).toHuman(clock: monday); // Thursday at 4:30 PM
+  /// DateTime(2024, 3, 8, 16, 30).toHuman(clock: monday); // Last Friday at 4:30 PM
   /// ```
-  String get toHuman {
-    final String time = DateFormat.jm().format(this);
-    final String day = format(pattern: MyDateFormats.fullDay);
-    final String fullDate = DateFormat.yMMMEd().format(this);
-    final String fullTime = DateFormat.jm().format(this);
-    final String fullDateTime = '$fullDate $fullTime';
+  String toHuman({String? locale, DateTime? clock}) {
+    final DateTime local = toLocal();
+    final DateTime now = (clock ?? DateTime.now()).toLocal();
+    // Whole calendar days from today to this date, counted on UTC dates so
+    // a daylight saving change can't make a day 23 or 25 hours long.
+    final int days = DateTime.utc(
+      local.year,
+      local.month,
+      local.day,
+    ).difference(DateTime.utc(now.year, now.month, now.day)).inDays;
 
-    if (isToday) {
-      return 'Today at $time';
-    } else if (isTomorrow) {
-      return 'Tomorrow at $time';
-    } else if (isNextWeek) {
-      return '$day at $time';
-    } else if (isYesterday) {
-      return 'Yesterday at $time';
-    } else if (isLastWeek) {
-      return 'Last $day at $time';
-    } else {
-      return fullDateTime;
-    }
+    final String time = DateFormat.jm(locale).format(local);
+    final String weekday = DateFormat.EEEE(locale).format(local);
+    return switch (days) {
+      0 => 'Today at $time',
+      1 => 'Tomorrow at $time',
+      -1 => 'Yesterday at $time',
+      >= 2 && <= 6 => '$weekday at $time',
+      >= -6 && <= -2 => 'Last $weekday at $time',
+      _ when local.year == now.year =>
+        '${DateFormat.MMMEd(locale).format(local)} $time',
+      _ => '${DateFormat.yMMMEd(locale).format(local)} $time',
+    };
   }
 
-  /// Calculates number of ISO weeks for [year].
+  /// Returns the ISO 8601 week number, from 1 to 53.
   ///
-  /// Reference:
-  /// https://en.wikipedia.org/wiki/ISO_week_date#Weeks_per_year
-  int _numOfWeeks(int year) {
-    final DateTime dec28 = DateTime(year, 12, 28);
-    final int dayOfDec28 = int.parse(DateFormat('D').format(dec28));
-    return ((dayOfDec28 - dec28.weekday + 10) / 7).floor();
-  }
-
-  /// Returns the ISO week number for the current [DateTime].
+  /// Weeks start on Monday, and week 1 is the week with the year's first
+  /// Thursday, so the first days of January can belong to the previous
+  /// year's last week and the last days of December to week 1.
   ///
   /// Reference:
   /// https://en.wikipedia.org/wiki/ISO_week_date#Calculation
   int get weekNumber {
-    final int dayOfYear = int.parse(DateFormat('D').format(this));
-    int woy = ((dayOfYear - weekday + 10) / 7).floor();
-    if (woy < 1) {
-      woy = _numOfWeeks(year - 1);
-    } else if (woy > _numOfWeeks(year)) {
-      woy = 1;
-    }
-    return woy;
+    final int week = (dayOfYear - weekday + 10) ~/ 7;
+    if (week < 1) return _isoWeeksIn(year - 1);
+    if (week > _isoWeeksIn(year)) return 1;
+    return week;
   }
 
-  /// Calculates approximate age in years from this date until now.
+  /// Number of ISO weeks in [year], 52 or 53. December 28th always falls in
+  /// the year's last week.
+  static int _isoWeeksIn(int year) {
+    final DateTime dec28 = DateTime.utc(year, 12, 28);
+    return (dec28.dayOfYear - dec28.weekday + 10) ~/ 7;
+  }
+
+  /// Returns the number of whole years from this date (a birth date) until
+  /// today.
   ///
-  /// This uses a simple `inDays ~/ 365` calculation.
-  int get toAge => (DateTime.now().difference(this).inDays) ~/ 365;
+  /// The age goes up on the birthday itself. Someone born on February 29th
+  /// turns a year older on March 1st in years without that day.
+  int get toAge {
+    final DateTime now = DateTime.now();
+    final bool beforeBirthday =
+        now.month < month || (now.month == month && now.day < day);
+    return now.year - year - (beforeBirthday ? 1 : 0);
+  }
 
   /// Gets the Unix timestamp of this [DateTime].
   ///
@@ -293,26 +288,7 @@ extension DateConversions on DateTime {
   /// DateTime date = DateTime(2024, 2);
   /// int daysInFebruary = date.daysInMonth; // 29
   /// ```
-  int get daysInMonth {
-    const List<int> monthLength = [
-      31, // January
-      28, // February
-      31, // March
-      30, // April
-      31, // May
-      30, // June
-      31, // July
-      31, // August
-      30, // September
-      31, // October
-      30, // November
-      31, // December
-    ];
-
-    if (month == 2 && isLeapYear) return 29;
-
-    return monthLength[month - 1];
-  }
+  int get daysInMonth => DateTime.utc(year, month + 1, 0).day;
 
   /// Calculates the day of the year (1-based index) for the current date.
   ///
@@ -367,22 +343,11 @@ extension DateConversions on DateTime {
         minutes.toString().padLeft(2, '0');
   }
 
-  /// Converts the [DateTime] object to a string representation.
+  /// Returns a UTC [DateTime] with the same date and clock fields, down to
+  /// the microsecond.
   ///
-  /// If [utc] is `true`, converts this value to UTC before formatting.
-  ///
-  /// The returned value drops fractional seconds by splitting at `.`.
-  String toUtcString({bool utc = false}) {
-    if (utc) {
-      return toUtc().toString().split('.')[0];
-    }
-
-    return toString().split('.')[0];
-  }
-
-  /// Converts the DateTime object to the UTC timezone.
-  ///
-  /// Returns a [DateTime] in UTC with the same date and clock components.
+  /// Unlike [DateTime.toUtc], the moment changes: 10:00 local becomes 10:00
+  /// UTC.
   ///
   /// Example:
   /// ```dart
@@ -390,7 +355,16 @@ extension DateConversions on DateTime {
   /// final utcDateTime = dateTime.asUtc;
   /// print('UTC DateTime: $utcDateTime');
   /// ```
-  DateTime? get asUtc => DateTime.utc(year, month, day, hour, minute, second);
+  DateTime get asUtc => DateTime.utc(
+    year,
+    month,
+    day,
+    hour,
+    minute,
+    second,
+    millisecond,
+    microsecond,
+  );
 }
 
 /// Parsing helpers for nullable date/time strings.
@@ -400,6 +374,7 @@ extension ParseDateTime on String? {
   /// Checks whether this string can be interpreted as a date/time value.
   ///
   /// This first checks [MyRegex.date], then falls back to [DateTime.parse].
+  /// Every string it accepts can be read by [toDateTime].
   bool get isDate {
     if (isBlank) return false;
 
@@ -413,10 +388,17 @@ extension ParseDateTime on String? {
     }
   }
 
-  /// Parses this string into [DateTime] using an optional [format].
+  /// Parses this string into a [DateTime], or returns `null` when it is blank
+  /// or cannot be parsed.
   ///
-  /// When [utc] is `true`, parsing is normalized to UTC.
-  /// Returns `null` for blank or invalid input.
+  /// Tried in order:
+  /// 1. [format], when given and the text matches it.
+  /// 2. [DateTime.tryParse] (ISO 8601 and `yyyy-MM-dd HH:mm:ss`).
+  /// 3. A day-first date matching [MyRegex.date], such as `31/12/2024`.
+  ///    Two-digit years are placed within 80 years before and 20 years after
+  ///    the current year.
+  ///
+  /// The result is local time, or UTC when [utc] is `true`.
   ///
   /// Example:
   /// ```dart
@@ -425,75 +407,35 @@ extension ParseDateTime on String? {
   /// );
   /// final utc = '2024-01-10T12:00:00Z'.toDateTime(utc: true);
   /// ```
-  DateTime? toDateTime({bool utc = false, String? format}) =>
-      parse(this, utc: utc, format: format);
+  DateTime? toDateTime({bool utc = false, String? format}) {
+    final String? dt = this?.trim();
+    if (dt == null || dt.isEmpty) return null;
 
-  /// Parses this string and returns a normalized date-time string without
-  /// fractional seconds.
-  ///
-  /// The [format] is used only for parsing input text.
-  /// When [utc] is `true`, output is converted to UTC; otherwise local time is used.
-  /// Returns `null` if parsing fails.
-  String? toUtcString({
-    bool utc = false,
-    String format = 'MMM dd, yyyy h:mm a',
-  }) {
-    final DateTime? parsed = parse(this, format: format, utc: utc);
-    if (parsed == null) return null;
+    if (format != null) {
+      final DateTime? formatted = DateFormat(format).tryParse(dt, utc);
+      if (formatted != null) return formatted;
+    }
 
-    final DateTime normalized = utc ? parsed.toUtc() : parsed.toLocal();
-    return normalized.toString().split('.')[0];
+    final DateTime? parsed = DateTime.tryParse(dt);
+    if (parsed != null) return utc ? parsed.toUtc() : parsed.toLocal();
+
+    return _parseDayFirst(dt, utc: utc);
   }
 
-  /// Parses [date] into a [DateTime] using a best-effort strategy.
-  ///
-  /// Resolution order:
-  /// 1. Returns `null` for blank values.
-  /// 2. Uses explicit [format] when provided.
-  /// 3. Tries [DateTime.tryParse].
-  /// 4. Falls back to `yyyy-MM-dd HH:mm:ss` parsing.
-  /// 5. If parsing throws, tries `yyyy-MM-dd'T'HH:mm:ss.SSS`.
-  ///
-  /// The resulting value is normalized based on [utc].
-  ///
-  /// Example:
-  /// ```dart
-  /// final a = ParseDateTime.parse('2024-01-10T12:00:00Z');
-  /// final b = ParseDateTime.parse(
-  ///   '15/01/2024 18:45',
-  ///   format: 'dd/MM/yyyy HH:mm',
-  ///   utc: false,
-  /// );
-  /// ```
-  static DateTime? parse(Object? date, {bool utc = false, String? format}) {
-    final String? dt = date?.toString().trim();
+  /// Parses a [MyRegex.date] value such as `31/12/2024` or `1.1.24`.
+  static DateTime? _parseDayFirst(String value, {required bool utc}) {
+    if (!MyRegex.date.hasMatch(value)) return null;
 
-    DateTime? normalize(DateTime? value) {
-      if (value == null) return null;
-      return utc ? value.toUtc() : value.toLocal();
+    final List<String> parts = value.split(RegExp(r'[/.-]'));
+    final int day = int.parse(parts[0]);
+    final int month = int.parse(parts[1]);
+    int year = int.parse(parts[2]);
+    if (parts[2].length <= 2) {
+      final int now = DateTime.now().year;
+      year += now - now % 100;
+      if (year > now + 20) year -= 100;
     }
 
-    try {
-      if (dt == null || dt.isEmpty) return null;
-
-      if (format != null) {
-        return DateFormat(format).parse(dt, utc);
-      }
-
-      final DateTime? parsed = DateTime.tryParse(dt);
-      if (parsed != null) return normalize(parsed);
-
-      return DateFormat('yyyy-MM-dd HH:mm:ss').tryParse(dt, utc);
-    } catch (e) {
-      try {
-        // Fallback for values like 2024-04-17T07:20:57.573
-        final DateFormat format = DateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS");
-        final DateTime dateTime = format.parse(dt!, utc);
-
-        return dateTime;
-      } catch (e) {
-        return null;
-      }
-    }
+    return utc ? DateTime.utc(year, month, day) : DateTime(year, month, day);
   }
 }
