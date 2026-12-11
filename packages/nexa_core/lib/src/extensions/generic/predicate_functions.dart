@@ -1,169 +1,71 @@
-/// Provides utility functions for composing and modifying boolean predicates
-/// that take no parameters.
+/// Combines predicates that take no arguments.
 ///
-/// This extension adds logical operations such as `negate`, `and`, `or`, and `xor`
-/// for functions that return a boolean value.
+/// Each method returns a new function; nothing runs until it is called.
+/// `and` and `or` short-circuit like `&&` and `||`.
 ///
-/// ## Example:
 /// ```dart
-/// bool alwaysTrue() => true;
-/// final alwaysFalse = alwaysTrue.negate;
+/// bool isSunny() => true;
+/// bool isWeekend() => false;
 ///
-/// final isSunny = () => true;
-/// final isWeekend = () => false;
 /// final isGoodDay = isSunny.and(isWeekend);
-///
-/// print(isGoodDay()); // false
+/// isGoodDay(); // false
 /// ```
-extension BooleanPredicateExtensions on bool Function() {
-  /// Returns a function that negates the result of this function.
-  ///
-  /// Example:
-  /// ```dart
-  /// bool alwaysTrue() => true;
-  /// final alwaysFalse = alwaysTrue.negate;
-  ///
-  /// print(alwaysFalse()); // false
-  /// ```
+extension MyPredicate on bool Function() {
+  /// A function returning the opposite of this one.
   bool Function() get negate =>
       () => !this();
 
-  /// Returns a function that performs a logical AND (`&&`) operation between
-  /// this function and the given [predicate].
-  ///
-  /// Example:
-  /// ```dart
-  /// final isSunny = () => true;
-  /// final isWeekend = () => false;
-  /// final isGoodDay = isSunny.and(isWeekend);
-  ///
-  /// print(isGoodDay()); // false
-  /// ```
-  bool Function() and(bool Function() predicate) =>
-      () => this() && predicate();
+  /// A function returning `true` when both this and [other] do.
+  bool Function() and(bool Function() other) =>
+      () => this() && other();
 
-  /// Returns a function that performs a logical OR (`||`) operation between
-  /// this function and the given [predicate].
-  ///
-  /// Example:
-  /// ```dart
-  /// final isSunny = () => true;
-  /// final isWeekend = () => false;
-  /// final isGoodDay = isSunny.or(isWeekend);
-  ///
-  /// print(isGoodDay()); // true
-  /// ```
-  bool Function() or(bool Function() predicate) =>
-      () => this() || predicate();
+  /// A function returning `true` when this or [other] does.
+  bool Function() or(bool Function() other) =>
+      () => this() || other();
 
-  /// Returns a function that performs a logical XOR (`^`) operation between
-  /// this function and the given [predicate].
-  ///
-  /// Example:
-  /// ```dart
-  /// final isSunny = () => true;
-  /// final isWeekend = () => true;
-  /// final isGoodDay = isSunny.xor(isWeekend);
-  ///
-  /// print(isGoodDay()); // false
-  /// ```
-  bool Function() xor(bool Function() predicate) => () {
-    final thisPredicate = this();
-    final otherPredicate = predicate();
-    return thisPredicate ^ otherPredicate;
-  };
+  /// A function returning `true` when exactly one of this and [other] does.
+  bool Function() xor(bool Function() other) =>
+      () => this() ^ other();
 }
 
-/// Provides utility functions for composing and modifying boolean predicates
-/// that take a **single parameter**.
+/// Combines predicates that take one argument.
 ///
-/// This extension allows operations like `negate`, `and`, `or`, and `xor`
-/// for functions that take a parameter and return a boolean.
+/// Each method returns a new function; nothing runs until it is called.
+/// `and` and `or` short-circuit like `&&` and `||`.
 ///
-/// ## Example:
 /// ```dart
-/// bool isEven(int n) => n % 2 == 0;
-/// final isOdd = isEven.negate;
+/// bool isEven(int n) => n.isEven;
+/// bool isPositive(int n) => n > 0;
 ///
-/// final isPositive = (int n) => n > 0;
 /// final isPositiveEven = isEven.and(isPositive);
-///
-/// print(isOdd(3)); // true
-/// print(isPositiveEven(4)); // true
-/// print(isPositiveEven(-4)); // false
+/// isPositiveEven(4); // true
+/// isPositiveEven(-4); // false
+/// isEven.negate(3); // true
 /// ```
-extension UnaryBooleanPredicateExtensions<P> on bool Function(P) {
-  /// Returns a function that negates the result of this function.
-  ///
-  /// Example:
-  /// ```dart
-  /// bool isEven(int n) => n % 2 == 0;
-  /// final isOdd = isEven.negate;
-  ///
-  /// print(isOdd(3)); // true
-  /// ```
+extension MyUnaryPredicate<P> on bool Function(P) {
+  /// A function returning the opposite of this one.
   bool Function(P) get negate =>
       (p) => !this(p);
 
-  /// Returns a function that performs a logical AND (`&&`) operation between
-  /// this function and the given [predicate].
-  ///
-  /// Example:
-  /// ```dart
-  /// final isEven = (int n) => n % 2 == 0;
-  /// final isPositive = (int n) => n > 0;
-  /// final isPositiveEven = isEven.and(isPositive);
-  ///
-  /// print(isPositiveEven(4));  // true
-  /// print(isPositiveEven(-4)); // false
-  /// ```
-  bool Function(P) and(bool Function(P p) predicate) =>
-      (p) => this(p) && predicate(p);
+  /// A function returning `true` when both this and [other] do.
+  bool Function(P) and(bool Function(P) other) =>
+      (p) => this(p) && other(p);
 
-  /// Returns a function that performs a logical OR (`||`) operation between
-  /// this function and the given [predicate].
-  ///
-  /// Example:
-  /// ```dart
-  /// final isEven = (int n) => n % 2 == 0;
-  /// final isNegative = (int n) => n < 0;
-  /// final isEvenOrNegative = isEven.or(isNegative);
-  ///
-  /// print(isEvenOrNegative(4));  // true
-  /// print(isEvenOrNegative(-3)); // true
-  /// print(isEvenOrNegative(3));  // false
-  /// ```
-  bool Function(P) or(bool Function(P) predicate) =>
-      (p) => this(p) || predicate(p);
+  /// A function returning `true` when this or [other] does.
+  bool Function(P) or(bool Function(P) other) =>
+      (p) => this(p) || other(p);
 
-  /// Returns a function that performs a logical XOR (`^`) operation between
-  /// this function and the given [predicate].
-  ///
-  /// Example:
-  /// ```dart
-  /// final isEven = (int n) => n % 2 == 0;
-  /// final isNegative = (int n) => n < 0;
-  /// final isEvenXorNegative = isEven.xor(isNegative);
-  ///
-  /// print(isEvenXorNegative(4));  // true
-  /// print(isEvenXorNegative(-3)); // true
-  /// print(isEvenXorNegative(-4)); // false
-  /// ```
-  bool Function(P) xor(bool Function(P) predicate) =>
-      (p) => this(p) ^ predicate(p);
+  /// A function returning `true` when exactly one of this and [other] does.
+  bool Function(P) xor(bool Function(P) other) =>
+      (p) => this(p) ^ other(p);
 
-  /// Applies a mapping function [map] to transform an input of type `A`
-  /// into a value of type `P`, then applies this function.
+  /// Reuses this predicate on another type by first converting the argument
+  /// with [map].
   ///
-  /// This is useful when you want to reuse an existing predicate on a different type.
-  ///
-  /// Example:
   /// ```dart
-  /// bool isEven(int n) => n % 2 == 0;
-  /// final isEvenLength = isEven.contramap<String>((a) => a.length);
-  ///
-  /// print(isEvenLength("hello"));  // false
-  /// print(isEvenLength("world!")); // true
+  /// bool isEven(int n) => n.isEven;
+  /// final hasEvenLength = isEven.contramap<String>((s) => s.length);
+  /// hasEvenLength('hello'); // false
   /// ```
   bool Function(A) contramap<A>(P Function(A a) map) =>
       (a) => this(map(a));

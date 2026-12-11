@@ -500,7 +500,7 @@ Owned public members:
 
 ### Purpose
 
-Provides utility functions for composing and modifying boolean predicates that take no parameters.
+Combines predicates that take no arguments.
 
 ### Setup and platform
 
@@ -518,7 +518,7 @@ import 'package:nexa_core/nexa_core.dart';
 ### State, callbacks, and async
 
 - No public controller type is declared in this family.
-- Callback-bearing types: `ScopeFunction`.
+- Callback-bearing types: `MyScopeFunctions`.
 - No public `Future` or `Stream` signature was detected.
 
 ### Common mistakes
@@ -528,162 +528,86 @@ import 'package:nexa_core/nexa_core.dart';
 
 ### Related public symbols
 
-`BooleanPredicateExtensions`, `ScopeFunction`, `UnaryBooleanPredicateExtensions`, `runCaching`, `throwIf`, `throwIfNot`, `tryJsonDecode`
+`MyPredicate`, `MyScopeFunctions`, `MyUnaryPredicate`
 
-### `BooleanPredicateExtensions`
+### `MyPredicate`
 
 - Kind: extension
 - Import: `package:nexa_core/nexa_core.dart`
 - Source: `packages/nexa_core/lib/src/extensions/generic/predicate_functions.dart`
-- Signature: `extension BooleanPredicateExtensions on bool Function()`
+- Signature: `extension MyPredicate on bool Function()`
 
-Provides utility functions for composing and modifying boolean predicates
-that take no parameters.
+Combines predicates that take no arguments.
 
-This extension adds logical operations such as `negate`, `and`, `or`, and `xor`
-for functions that return a boolean value.
+Each method returns a new function; nothing runs until it is called.
+`and` and `or` short-circuit like `&&` and `||`.
 
-## Example:
 ```dart
-bool alwaysTrue() => true;
-final alwaysFalse = alwaysTrue.negate;
+bool isSunny() => true;
+bool isWeekend() => false;
 
-final isSunny = () => true;
-final isWeekend = () => false;
 final isGoodDay = isSunny.and(isWeekend);
-
-print(isGoodDay()); // false
+isGoodDay(); // false
 ```
 
 Owned public members:
-- `bool Function() and (bool Function() predicate)`
+- `bool Function() and (bool Function() other)`
 - `bool Function() get negate`
-- `bool Function() or (bool Function() predicate)`
-- `bool Function() xor (bool Function() predicate)`
+- `bool Function() or (bool Function() other)`
+- `bool Function() xor (bool Function() other)`
 
-### `ScopeFunction`
+### `MyScopeFunctions`
 
 - Kind: extension
 - Import: `package:nexa_core/nexa_core.dart`
 - Source: `packages/nexa_core/lib/src/extensions/generic/scope_functions.dart`
-- Signature: `extension ScopeFunction<T> on T?`
+- Signature: `extension MyScopeFunctions<T extends Object> on T`
 
-Extension on nullable types providing scope functions similar to Kotlin.
+Kotlin-style scope functions on any non-null value.
+
+They are defined on non-null types, so results keep their types:
+`5.let((it) => it * 2)` is an `int`. On a nullable value, use `?.`, which
+skips the call and gives `null` when the value is `null`.
+
+```dart
+String? name;
+final length = name?.let((it) => it.length); // null
+```
 
 Owned public members:
-- `R? cast <R> ()`
-- `R? let <R> (R Function(T it) callback)`
-- `R? run <R> (R Function(T it) op)`
-- `T orDefault (T fallback)`
-- `T? also (void Function(T it) callback)`
-- `T? apply (void Function(T it) op)`
+- `R let <R> (R Function(T it) transform)`
+- `T also (void Function(T it) action)`
 - `T? takeIf (bool Function(T it) test)`
 - `T? takeUnless (bool Function(T it) test)`
-- `bool get isFalsy`
-- `bool get isTruthy`
 
-### `UnaryBooleanPredicateExtensions`
+### `MyUnaryPredicate`
 
 - Kind: extension
 - Import: `package:nexa_core/nexa_core.dart`
 - Source: `packages/nexa_core/lib/src/extensions/generic/predicate_functions.dart`
-- Signature: `extension UnaryBooleanPredicateExtensions<P> on bool Function(P)`
+- Signature: `extension MyUnaryPredicate<P> on bool Function(P)`
 
-Provides utility functions for composing and modifying boolean predicates
-that take a **single parameter**.
+Combines predicates that take one argument.
 
-This extension allows operations like `negate`, `and`, `or`, and `xor`
-for functions that take a parameter and return a boolean.
+Each method returns a new function; nothing runs until it is called.
+`and` and `or` short-circuit like `&&` and `||`.
 
-## Example:
 ```dart
-bool isEven(int n) => n % 2 == 0;
-final isOdd = isEven.negate;
+bool isEven(int n) => n.isEven;
+bool isPositive(int n) => n > 0;
 
-final isPositive = (int n) => n > 0;
 final isPositiveEven = isEven.and(isPositive);
-
-print(isOdd(3)); // true
-print(isPositiveEven(4)); // true
-print(isPositiveEven(-4)); // false
+isPositiveEven(4); // true
+isPositiveEven(-4); // false
+isEven.negate(3); // true
 ```
 
 Owned public members:
 - `bool Function(A) contramap <A> (P Function(A a) map)`
-- `bool Function(P) and (bool Function(P p) predicate)`
+- `bool Function(P) and (bool Function(P) other)`
 - `bool Function(P) get negate`
-- `bool Function(P) or (bool Function(P) predicate)`
-- `bool Function(P) xor (bool Function(P) predicate)`
-
-### `runCaching`
-
-- Kind: function
-- Import: `package:nexa_core/nexa_core.dart`
-- Source: `packages/nexa_core/lib/src/extensions/generic/scope_functions.dart`
-- Signature: `FutureOr<T?> runCaching<T>(FutureOr<T?> Function() action, {FutureOr<T?> Function(Object error, StackTrace stackTrace)? onError})`
-
-Executes a provided action and handles potential errors.
-
-If an exception occurs, the optional [onError] callback is invoked.
-If [onError] is not provided or returns `null`, the error is swallowed and
-`null` is returned.
-
-Example:
-```dart
-var result = runCaching(() => int.parse('123'));
-print(result); // 123
-
-var errorResult = runCaching(() => int.parse('abc'), onError: (e, s) => 0);
-print(errorResult); // 0
-```
-
-### `throwIf`
-
-- Kind: function
-- Import: `package:nexa_core/nexa_core.dart`
-- Source: `packages/nexa_core/lib/src/extensions/generic/scope_functions.dart`
-- Signature: `void throwIf(bool test, Object Function() errorFactoryFunc)`
-
-Throws the object returned by [errorFactoryFunc] if [test] evaluates to `true`.
-
-Example:
-```dart
-final n = 0;
-throwIf(n < 1, () => ArgumentError('n must be greater than 0'));
-```
-
-### `throwIfNot`
-
-- Kind: function
-- Import: `package:nexa_core/nexa_core.dart`
-- Source: `packages/nexa_core/lib/src/extensions/generic/scope_functions.dart`
-- Signature: `void throwIfNot(bool test, Object Function() errorFactoryFunc)`
-
-Throws the object returned by [errorFactoryFunc] if [test] evaluates to `false`.
-
-Example:
-```dart
-final n = 1;
-throwIfNot(n > 1, () => ArgumentError('n must be greater than 1'));
-```
-
-### `tryJsonDecode`
-
-- Kind: function
-- Import: `package:nexa_core/nexa_core.dart`
-- Source: `packages/nexa_core/lib/src/extensions/generic/scope_functions.dart`
-- Signature: `dynamic tryJsonDecode(String value, {Object? Function(Object? key, Object? value)? reviver})`
-
-A safe JSON decoding function that returns `null` if decoding fails.
-
-Example:
-```dart
-var jsonData = tryJsonDecode('{"name": "John"}');
-print(jsonData?['name']); // John
-
-var invalidJson = tryJsonDecode('invalid json');
-print(invalidJson); // null
-```
+- `bool Function(P) or (bool Function(P) other)`
+- `bool Function(P) xor (bool Function(P) other)`
 
 ## Iterable
 
@@ -1205,7 +1129,7 @@ import 'package:nexa_core/map.dart';
 
 ### Related public symbols
 
-`JsonGetters`, `MapBasics`, `MapExt`, `MapGetOrElse`, `MapScrewdriver`, `MapUtils`
+`JsonGetters`, `MapBasics`, `MapExt`, `MapGetOrElse`, `MapScrewdriver`, `MapUtils`, `tryJsonDecode`
 
 ### `JsonGetters`
 
@@ -1333,6 +1257,23 @@ Owned public members:
 - `bool contains (Object key, Object? value)`
 - `bool removeExact ({required K key, required V? value})`
 - `void printDebug ({String label = 'Map', String separator = ': ', String indent = ' '})`
+
+### `tryJsonDecode`
+
+- Kind: function
+- Import: `package:nexa_core/map.dart`
+- Source: `packages/nexa_core/lib/src/extensions/map.dart`
+- Signature: `dynamic tryJsonDecode(String source, {Object? Function(Object? key, Object? value)? reviver})`
+
+Decodes [source] as JSON, or returns `null` when it isn't valid JSON.
+
+Only a [FormatException] is caught, so an error thrown by [reviver] still
+reaches the caller.
+
+```dart
+final data = tryJsonDecode('{"name": "John"}'); // {name: John}
+tryJsonDecode('not json'); // null
+```
 
 ## Misc
 

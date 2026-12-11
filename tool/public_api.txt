@@ -47,7 +47,6 @@ BiometricUnavailable	packages/nexa_services/lib/src/services/biometric.dart
 BoolCallback	packages/nexa_core/lib/src/constants/types.dart
 BoolWidgetBuilder	packages/nexa_ui/lib/src/widgets/builders/hover_builder.dart
 BooleanExtensions	packages/nexa_core/lib/src/extensions/misc/bool.dart
-BooleanPredicateExtensions	packages/nexa_core/lib/src/extensions/generic/predicate_functions.dart
 BottomCenter	packages/nexa_ui/lib/src/widgets/layout/alignments.dart
 BottomLeft	packages/nexa_ui/lib/src/widgets/layout/alignments.dart
 BottomRight	packages/nexa_ui/lib/src/widgets/layout/alignments.dart
@@ -592,6 +591,7 @@ MyPopupBottomDisplayPanel	packages/nexa_ui/lib/src/widgets/components/popup/my_p
 MyPopupCenterPanel	packages/nexa_ui/lib/src/widgets/components/popup/my_popup_panel.dart
 MyPortal	packages/nexa_ui/lib/src/widgets/common/portal.dart
 MyPositionDelegate	packages/nexa_ui/lib/src/widgets/common/portal.dart
+MyPredicate	packages/nexa_core/lib/src/extensions/generic/predicate_functions.dart
 MyProgress	packages/nexa_ui/lib/src/widgets/components/progress/my_progress.dart
 MyProgressCircular	packages/nexa_ui/lib/src/widgets/components/progress/my_progress_circular.dart
 MyProgressLabelPosition	packages/nexa_ui/lib/src/widgets/components/progress/my_progress.dart
@@ -633,6 +633,7 @@ MyRoundedRectSliderTrackShape	packages/nexa_ui/lib/src/widgets/components/slider
 MyRoundedSuperellipseBorder	packages/nexa_ui/lib/src/widgets/common/my_border.dart
 MyRoundedSuperellipseBorderExt	packages/nexa_ui/lib/src/widgets/common/my_border.dart
 MyScaleFormatter	packages/nexa_ui/lib/src/widgets/components/slider/my_slider_theme.dart
+MyScopeFunctions	packages/nexa_core/lib/src/extensions/generic/scope_functions.dart
 MyScrollBehavior	packages/nexa_theme/lib/src/themes/scroll_wrapper.dart
 MyScrollWrapper	packages/nexa_theme/lib/src/themes/scroll_wrapper.dart
 MyScrollbar	packages/nexa_theme/lib/src/themes/scroll_wrapper.dart
@@ -795,6 +796,7 @@ MyTriangleLoader	packages/nexa_ui/lib/src/widgets/components/loading/indicators/
 MyTypography	packages/nexa_theme/lib/src/themes/typography.dart
 MyTypographyMaterialExtension	packages/nexa_theme/lib/src/themes/material_theme.dart
 MyUILayer	packages/nexa_ui/lib/src/themes/my_ui_layer.dart
+MyUnaryPredicate	packages/nexa_core/lib/src/extensions/generic/predicate_functions.dart
 MyUpload	packages/nexa_ui/lib/src/widgets/components/upload/my_upload.dart
 MyUploadBoxType	packages/nexa_ui/lib/src/widgets/components/upload/my_upload.dart
 MyUploadClickEvent	packages/nexa_ui/lib/src/widgets/components/upload/my_upload.dart
@@ -903,7 +905,6 @@ RuShortMessages	packages/nexa_core/lib/src/utilities/timeago/messages/ru_message
 SanitizerExtensions	packages/nexa_core/lib/src/extensions/string/sanitizers.dart
 ScaleAndFadeTransformer	packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/swiper.dart
 ScaleTransformBuilder	packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/custom_layout.dart
-ScopeFunction	packages/nexa_core/lib/src/extensions/generic/scope_functions.dart
 ScrollControllerBuilder	packages/nexa_ui/lib/src/widgets/builders/scroll_controller_builder.dart
 ScrollSpeedController	packages/nexa_ui/lib/src/widgets/lists/reorderable_grid_view/reorderable_grid_view.dart
 SearchPredicate	packages/nexa_core/lib/src/constants/types.dart
@@ -978,7 +979,6 @@ Transformer	packages/nexa_core/lib/src/constants/types.dart
 TranslateTransformBuilder	packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/custom_layout.dart
 TriggerStage	packages/nexa_ui/lib/src/widgets/components/refresh/my_refresh_trigger.dart
 TrimMode	packages/nexa_ui/lib/src/widgets/components/text/read_more_text.dart
-UnaryBooleanPredicateExtensions	packages/nexa_core/lib/src/extensions/generic/predicate_functions.dart
 UnaryOperator	packages/nexa_core/lib/src/constants/types.dart
 UnauthorizedNetworkException	packages/nexa_network/lib/src/core/network_exception.dart
 UnboundedStack	packages/nexa_core/lib/src/data_types/stack.dart
@@ -1019,8 +1019,7 @@ kMiddleValue	packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/s
 lerpValue	packages/nexa_ui/lib/src/widgets/animations/animated_value_builder.dart
 logger	packages/nexa_core/lib/src/utilities/logger.dart
 randomBool	packages/nexa_core/lib/src/extensions/misc/bool.dart
-runCaching	packages/nexa_core/lib/src/extensions/generic/scope_functions.dart
+runCatching	packages/nexa_core/lib/src/utilities/run_catching.dart
+runCatchingAsync	packages/nexa_core/lib/src/utilities/run_catching.dart
 slideTransitionFromToAlignment	packages/nexa_ui/lib/src/widgets/components/popup/my_popup_route.dart
-throwIf	packages/nexa_core/lib/src/extensions/generic/scope_functions.dart
-throwIfNot	packages/nexa_core/lib/src/extensions/generic/scope_functions.dart
-tryJsonDecode	packages/nexa_core/lib/src/extensions/generic/scope_functions.dart
+tryJsonDecode	packages/nexa_core/lib/src/extensions/map.dart

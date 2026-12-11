@@ -301,6 +301,26 @@ To depend on less, map each old entrypoint to its new library:
       `'2024-01-01T10:00:00Z'.toUtcString()` works.
   - `num.timeAgo()` (seconds to "1 minute ago") is removed. Use
     `DateTime.timeAgo()` or `MyTimeAgo.format` for a moment in the past.
+  - Generic helpers (scope functions, predicates, `runCaching`):
+
+    | common_tools | nexa_core |
+    |---|---|
+    | `ScopeFunction` on `T?` | `MyScopeFunctions` on non-null `T`: results keep their type (`5.let(...)` is no longer nullable); on a nullable value use `x?.let(...)` |
+    | `x.run(f)` | `x.let(f)` |
+    | `x.apply(f)` | `x.also(f)` |
+    | `x.orDefault(y)` | `x ?? y` |
+    | `x.isTruthy` / `isFalsy` | an explicit check, such as `x != null && x.isNotEmpty` |
+    | `x.cast<R>()` | `x is R ? x : null` |
+    | `throwIf(c, () => e)` / `throwIfNot(c, () => e)` | `if (c) throw e;` / `if (!c) throw e;` |
+    | `runCaching(f)` (sync) | `runCatching(f)`, which returns `T?` |
+    | `runCaching(f)` (async) | `runCatchingAsync(f)`, which returns `Future<T?>` |
+    | `BooleanPredicateExtensions` / `UnaryBooleanPredicateExtensions` | `MyPredicate` / `MyUnaryPredicate` |
+
+    `runCatching` and `runCatchingAsync` catch only `Exception`s: an `Error`
+    such as a `StateError`, or anything `onError` throws, reaches the caller
+    (`runCaching` returned `null` for both). `onError` receives an
+    `Exception`. `tryJsonDecode` now catches only `FormatException`, so an
+    error from `reviver` is no longer turned into `null`.
   - `MyRegex` and `MyRegexMatcher` are `abstract final` classes, every
     `MyRegex` pattern is `final` and `MyRegex.uuid` is unmodifiable, so
     assigning a pattern no longer compiles. `MyRegexMatcher.matchFile`

@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "source": "packages/*/lib/**/*.dart",
   "generatedBy": "dart run tool/generate_catalog.dart",
-  "fileCount": 588,
-  "publicSymbolCount": 1024,
+  "fileCount": 589,
+  "publicSymbolCount": 1023,
   "entrypointCount": 33,
   "entrypoints": [
     "package:nexa/nexa.dart",
@@ -1317,33 +1317,6 @@
       "source": "packages/nexa_core/lib/src/extensions/misc/bool.dart",
       "domain": "extensions",
       "family": "misc",
-      "reference": "references/extensions-values.md",
-      "imports": [
-        "package:nexa_core/nexa_core.dart",
-        "package:nexa_ui/nexa_ui.dart",
-        "package:nexa_ui/utilities.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_core/nexa_core.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "BooleanPredicateExtensions",
-      "kind": "extension",
-      "signature": "extension BooleanPredicateExtensions on bool Function()",
-      "documentation": "Provides utility functions for composing and modifying boolean predicates\nthat take no parameters.\n\nThis extension adds logical operations such as `negate`, `and`, `or`, and `xor`\nfor functions that return a boolean value.\n\n## Example:\n```dart\nbool alwaysTrue() => true;\nfinal alwaysFalse = alwaysTrue.negate;\n\nfinal isSunny = () => true;\nfinal isWeekend = () => false;\nfinal isGoodDay = isSunny.and(isWeekend);\n\nprint(isGoodDay()); // false\n```",
-      "members": [
-        "bool Function() and (bool Function() predicate)",
-        "bool Function() get negate",
-        "bool Function() or (bool Function() predicate)",
-        "bool Function() xor (bool Function() predicate)"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_core/lib/src/extensions/generic/predicate_functions.dart",
-      "domain": "extensions",
-      "family": "generic",
       "reference": "references/extensions-values.md",
       "imports": [
         "package:nexa_core/nexa_core.dart",
@@ -18540,6 +18513,33 @@
       "directImportAllowed": true
     },
     {
+      "name": "MyPredicate",
+      "kind": "extension",
+      "signature": "extension MyPredicate on bool Function()",
+      "documentation": "Combines predicates that take no arguments.\n\nEach method returns a new function; nothing runs until it is called.\n`and` and `or` short-circuit like `&&` and `||`.\n\n```dart\nbool isSunny() => true;\nbool isWeekend() => false;\n\nfinal isGoodDay = isSunny.and(isWeekend);\nisGoodDay(); // false\n```",
+      "members": [
+        "bool Function() and (bool Function() other)",
+        "bool Function() get negate",
+        "bool Function() or (bool Function() other)",
+        "bool Function() xor (bool Function() other)"
+      ],
+      "deprecation": "",
+      "platforms": [],
+      "source": "packages/nexa_core/lib/src/extensions/generic/predicate_functions.dart",
+      "domain": "extensions",
+      "family": "generic",
+      "reference": "references/extensions-values.md",
+      "imports": [
+        "package:nexa_core/nexa_core.dart",
+        "package:nexa_ui/nexa_ui.dart",
+        "package:nexa_ui/utilities.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_core/nexa_core.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
       "name": "MyProgress",
       "kind": "class",
       "signature": "class MyProgress extends StatelessWidget",
@@ -19759,6 +19759,33 @@
         "package:nexa/nexa.dart"
       ],
       "recommendedImport": "package:nexa_ui/components/forms.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
+      "name": "MyScopeFunctions",
+      "kind": "extension",
+      "signature": "extension MyScopeFunctions<T extends Object> on T",
+      "documentation": "Kotlin-style scope functions on any non-null value.\n\nThey are defined on non-null types, so results keep their types:\n`5.let((it) => it * 2)` is an `int`. On a nullable value, use `?.`, which\nskips the call and gives `null` when the value is `null`.\n\n```dart\nString? name;\nfinal length = name?.let((it) => it.length); // null\n```",
+      "members": [
+        "R let <R> (R Function(T it) transform)",
+        "T also (void Function(T it) action)",
+        "T? takeIf (bool Function(T it) test)",
+        "T? takeUnless (bool Function(T it) test)"
+      ],
+      "deprecation": "",
+      "platforms": [],
+      "source": "packages/nexa_core/lib/src/extensions/generic/scope_functions.dart",
+      "domain": "extensions",
+      "family": "generic",
+      "reference": "references/extensions-values.md",
+      "imports": [
+        "package:nexa_core/nexa_core.dart",
+        "package:nexa_ui/nexa_ui.dart",
+        "package:nexa_ui/utilities.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_core/nexa_core.dart",
       "internal": false,
       "directImportAllowed": true
     },
@@ -24823,6 +24850,34 @@
       "directImportAllowed": true
     },
     {
+      "name": "MyUnaryPredicate",
+      "kind": "extension",
+      "signature": "extension MyUnaryPredicate<P> on bool Function(P)",
+      "documentation": "Combines predicates that take one argument.\n\nEach method returns a new function; nothing runs until it is called.\n`and` and `or` short-circuit like `&&` and `||`.\n\n```dart\nbool isEven(int n) => n.isEven;\nbool isPositive(int n) => n > 0;\n\nfinal isPositiveEven = isEven.and(isPositive);\nisPositiveEven(4); // true\nisPositiveEven(-4); // false\nisEven.negate(3); // true\n```",
+      "members": [
+        "bool Function(A) contramap <A> (P Function(A a) map)",
+        "bool Function(P) and (bool Function(P) other)",
+        "bool Function(P) get negate",
+        "bool Function(P) or (bool Function(P) other)",
+        "bool Function(P) xor (bool Function(P) other)"
+      ],
+      "deprecation": "",
+      "platforms": [],
+      "source": "packages/nexa_core/lib/src/extensions/generic/predicate_functions.dart",
+      "domain": "extensions",
+      "family": "generic",
+      "reference": "references/extensions-values.md",
+      "imports": [
+        "package:nexa_core/nexa_core.dart",
+        "package:nexa_ui/nexa_ui.dart",
+        "package:nexa_ui/utilities.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_core/nexa_core.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
       "name": "MyUpload",
       "kind": "class",
       "signature": "class MyUpload extends StatefulWidget",
@@ -27858,17 +27913,39 @@
       "directImportAllowed": true
     },
     {
-      "name": "runCaching",
+      "name": "runCatching",
       "kind": "function",
-      "signature": "FutureOr<T?> runCaching<T>(FutureOr<T?> Function() action, {FutureOr<T?> Function(Object error, StackTrace stackTrace)? onError})",
-      "documentation": "Executes a provided action and handles potential errors.\n\nIf an exception occurs, the optional [onError] callback is invoked.\nIf [onError] is not provided or returns `null`, the error is swallowed and\n`null` is returned.\n\nExample:\n```dart\nvar result = runCaching(() => int.parse('123'));\nprint(result); // 123\n\nvar errorResult = runCaching(() => int.parse('abc'), onError: (e, s) => 0);\nprint(errorResult); // 0\n```",
+      "signature": "T? runCatching<T>(T Function() action, {T? Function(Exception error, StackTrace stackTrace)? onError})",
+      "documentation": "Runs [action] and returns its result, or `null` when it throws an\n[Exception].\n\nGive [onError] to return a fallback instead of `null`. Only [Exception]s\nare caught: errors that point to a bug, such as a [TypeError] or\n[StateError], still reach the caller, and so does anything [onError]\nthrows. Use [runCatchingAsync] for asynchronous work.\n\n```dart\nrunCatching(() => int.parse('123')); // 123\nrunCatching(() => int.parse('abc')); // null\nrunCatching(() => int.parse('abc'), onError: (e, s) => 0); // 0\n```",
       "members": [],
       "deprecation": "",
       "platforms": [],
-      "source": "packages/nexa_core/lib/src/extensions/generic/scope_functions.dart",
-      "domain": "extensions",
-      "family": "generic",
-      "reference": "references/extensions-values.md",
+      "source": "packages/nexa_core/lib/src/utilities/run_catching.dart",
+      "domain": "utilities",
+      "family": "utilities",
+      "reference": "references/utilities-and-data-types.md",
+      "imports": [
+        "package:nexa_core/nexa_core.dart",
+        "package:nexa_ui/nexa_ui.dart",
+        "package:nexa_ui/utilities.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_core/nexa_core.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
+      "name": "runCatchingAsync",
+      "kind": "function",
+      "signature": "Future<T?> runCatchingAsync<T>(FutureOr<T> Function() action, {FutureOr<T?> Function(Exception error, StackTrace stackTrace)? onError}) async",
+      "documentation": "Awaits [action] and returns its result, or `null` when it throws an\n[Exception].\n\nWorks like [runCatching]: [onError] can return a fallback, and errors that\naren't [Exception]s, as well as anything [onError] throws, reach the\ncaller.\n\n```dart\nfinal user = await runCatchingAsync(() => api.fetchUser(id));\nfinal count = await runCatchingAsync(\n  () => api.count(),\n  onError: (e, s) => 0,\n);\n```",
+      "members": [],
+      "deprecation": "",
+      "platforms": [],
+      "source": "packages/nexa_core/lib/src/utilities/run_catching.dart",
+      "domain": "utilities",
+      "family": "utilities",
+      "reference": "references/utilities-and-data-types.md",
       "imports": [
         "package:nexa_core/nexa_core.dart",
         "package:nexa_ui/nexa_ui.dart",
@@ -28007,39 +28084,6 @@
         "package:nexa/nexa.dart"
       ],
       "recommendedImport": "package:nexa_ui/components/navigation.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "ScopeFunction",
-      "kind": "extension",
-      "signature": "extension ScopeFunction<T> on T?",
-      "documentation": "Extension on nullable types providing scope functions similar to Kotlin.",
-      "members": [
-        "R? cast <R> ()",
-        "R? let <R> (R Function(T it) callback)",
-        "R? run <R> (R Function(T it) op)",
-        "T orDefault (T fallback)",
-        "T? also (void Function(T it) callback)",
-        "T? apply (void Function(T it) op)",
-        "T? takeIf (bool Function(T it) test)",
-        "T? takeUnless (bool Function(T it) test)",
-        "bool get isFalsy",
-        "bool get isTruthy"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_core/lib/src/extensions/generic/scope_functions.dart",
-      "domain": "extensions",
-      "family": "generic",
-      "reference": "references/extensions-values.md",
-      "imports": [
-        "package:nexa_core/nexa_core.dart",
-        "package:nexa_ui/nexa_ui.dart",
-        "package:nexa_ui/utilities.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_core/nexa_core.dart",
       "internal": false,
       "directImportAllowed": true
     },
@@ -29749,50 +29793,6 @@
       "directImportAllowed": true
     },
     {
-      "name": "throwIf",
-      "kind": "function",
-      "signature": "void throwIf(bool test, Object Function() errorFactoryFunc)",
-      "documentation": "Throws the object returned by [errorFactoryFunc] if [test] evaluates to `true`.\n\nExample:\n```dart\nfinal n = 0;\nthrowIf(n < 1, () => ArgumentError('n must be greater than 0'));\n```",
-      "members": [],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_core/lib/src/extensions/generic/scope_functions.dart",
-      "domain": "extensions",
-      "family": "generic",
-      "reference": "references/extensions-values.md",
-      "imports": [
-        "package:nexa_core/nexa_core.dart",
-        "package:nexa_ui/nexa_ui.dart",
-        "package:nexa_ui/utilities.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_core/nexa_core.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "throwIfNot",
-      "kind": "function",
-      "signature": "void throwIfNot(bool test, Object Function() errorFactoryFunc)",
-      "documentation": "Throws the object returned by [errorFactoryFunc] if [test] evaluates to `false`.\n\nExample:\n```dart\nfinal n = 1;\nthrowIfNot(n > 1, () => ArgumentError('n must be greater than 1'));\n```",
-      "members": [],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_core/lib/src/extensions/generic/scope_functions.dart",
-      "domain": "extensions",
-      "family": "generic",
-      "reference": "references/extensions-values.md",
-      "imports": [
-        "package:nexa_core/nexa_core.dart",
-        "package:nexa_ui/nexa_ui.dart",
-        "package:nexa_ui/utilities.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_core/nexa_core.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
       "name": "ThShortMessages",
       "kind": "class",
       "signature": "class ThShortMessages implements LookupMessages",
@@ -30316,50 +30316,23 @@
     {
       "name": "tryJsonDecode",
       "kind": "function",
-      "signature": "dynamic tryJsonDecode(String value, {Object? Function(Object? key, Object? value)? reviver})",
-      "documentation": "A safe JSON decoding function that returns `null` if decoding fails.\n\nExample:\n```dart\nvar jsonData = tryJsonDecode('{\"name\": \"John\"}');\nprint(jsonData?['name']); // John\n\nvar invalidJson = tryJsonDecode('invalid json');\nprint(invalidJson); // null\n```",
+      "signature": "dynamic tryJsonDecode(String source, {Object? Function(Object? key, Object? value)? reviver})",
+      "documentation": "Decodes [source] as JSON, or returns `null` when it isn't valid JSON.\n\nOnly a [FormatException] is caught, so an error thrown by [reviver] still\nreaches the caller.\n\n```dart\nfinal data = tryJsonDecode('{\"name\": \"John\"}'); // {name: John}\ntryJsonDecode('not json'); // null\n```",
       "members": [],
       "deprecation": "",
       "platforms": [],
-      "source": "packages/nexa_core/lib/src/extensions/generic/scope_functions.dart",
+      "source": "packages/nexa_core/lib/src/extensions/map.dart",
       "domain": "extensions",
-      "family": "generic",
+      "family": "map",
       "reference": "references/extensions-values.md",
       "imports": [
+        "package:nexa_core/map.dart",
         "package:nexa_core/nexa_core.dart",
         "package:nexa_ui/nexa_ui.dart",
         "package:nexa_ui/utilities.dart",
         "package:nexa/nexa.dart"
       ],
-      "recommendedImport": "package:nexa_core/nexa_core.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "UnaryBooleanPredicateExtensions",
-      "kind": "extension",
-      "signature": "extension UnaryBooleanPredicateExtensions<P> on bool Function(P)",
-      "documentation": "Provides utility functions for composing and modifying boolean predicates\nthat take a **single parameter**.\n\nThis extension allows operations like `negate`, `and`, `or`, and `xor`\nfor functions that take a parameter and return a boolean.\n\n## Example:\n```dart\nbool isEven(int n) => n % 2 == 0;\nfinal isOdd = isEven.negate;\n\nfinal isPositive = (int n) => n > 0;\nfinal isPositiveEven = isEven.and(isPositive);\n\nprint(isOdd(3)); // true\nprint(isPositiveEven(4)); // true\nprint(isPositiveEven(-4)); // false\n```",
-      "members": [
-        "bool Function(A) contramap <A> (P Function(A a) map)",
-        "bool Function(P) and (bool Function(P p) predicate)",
-        "bool Function(P) get negate",
-        "bool Function(P) or (bool Function(P) predicate)",
-        "bool Function(P) xor (bool Function(P) predicate)"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_core/lib/src/extensions/generic/predicate_functions.dart",
-      "domain": "extensions",
-      "family": "generic",
-      "reference": "references/extensions-values.md",
-      "imports": [
-        "package:nexa_core/nexa_core.dart",
-        "package:nexa_ui/nexa_ui.dart",
-        "package:nexa_ui/utilities.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_core/nexa_core.dart",
+      "recommendedImport": "package:nexa_core/map.dart",
       "internal": false,
       "directImportAllowed": true
     },
@@ -31473,12 +31446,12 @@
       "internal": true,
       "directImportAllowed": false,
       "declarations": [
-        "BooleanPredicateExtensions",
-        "UnaryBooleanPredicateExtensions"
+        "MyPredicate",
+        "MyUnaryPredicate"
       ],
       "exportedDeclarations": [
-        "BooleanPredicateExtensions",
-        "UnaryBooleanPredicateExtensions"
+        "MyPredicate",
+        "MyUnaryPredicate"
       ],
       "exposedBy": [
         "package:nexa_core/nexa_core.dart",
@@ -31501,18 +31474,10 @@
       "internal": true,
       "directImportAllowed": false,
       "declarations": [
-        "ScopeFunction",
-        "runCaching",
-        "throwIf",
-        "throwIfNot",
-        "tryJsonDecode"
+        "MyScopeFunctions"
       ],
       "exportedDeclarations": [
-        "ScopeFunction",
-        "runCaching",
-        "throwIf",
-        "throwIfNot",
-        "tryJsonDecode"
+        "MyScopeFunctions"
       ],
       "exposedBy": [
         "package:nexa_core/nexa_core.dart",
@@ -31785,7 +31750,8 @@
         "MapExt",
         "MapGetOrElse",
         "MapScrewdriver",
-        "MapUtils"
+        "MapUtils",
+        "tryJsonDecode"
       ],
       "exportedDeclarations": [
         "JsonGetters",
@@ -31793,7 +31759,8 @@
         "MapExt",
         "MapGetOrElse",
         "MapScrewdriver",
-        "MapUtils"
+        "MapUtils",
+        "tryJsonDecode"
       ],
       "exposedBy": [
         "package:nexa_core/map.dart",
@@ -32452,6 +32419,7 @@
         "packages/nexa_core/lib/src/utilities/faker.dart",
         "packages/nexa_core/lib/src/utilities/guid.dart",
         "packages/nexa_core/lib/src/utilities/logger.dart",
+        "packages/nexa_core/lib/src/utilities/run_catching.dart",
         "packages/nexa_core/lib/src/utilities/timer.dart"
       ],
       "privateDeclarationCount": 1,
@@ -32488,6 +32456,7 @@
         "packages/nexa_core/lib/src/utilities/faker.dart",
         "packages/nexa_core/lib/src/utilities/guid.dart",
         "packages/nexa_core/lib/src/utilities/logger.dart",
+        "packages/nexa_core/lib/src/utilities/run_catching.dart",
         "packages/nexa_core/lib/src/utilities/timer.dart"
       ],
       "privateDeclarationCount": 3,
@@ -32520,6 +32489,7 @@
         "packages/nexa_core/lib/src/utilities/faker.dart",
         "packages/nexa_core/lib/src/utilities/guid.dart",
         "packages/nexa_core/lib/src/utilities/logger.dart",
+        "packages/nexa_core/lib/src/utilities/run_catching.dart",
         "packages/nexa_core/lib/src/utilities/timer.dart"
       ],
       "privateDeclarationCount": 0,
@@ -32550,6 +32520,7 @@
         "packages/nexa_core/lib/src/utilities/debouncer.dart",
         "packages/nexa_core/lib/src/utilities/guid.dart",
         "packages/nexa_core/lib/src/utilities/logger.dart",
+        "packages/nexa_core/lib/src/utilities/run_catching.dart",
         "packages/nexa_core/lib/src/utilities/timer.dart"
       ],
       "privateDeclarationCount": 0,
@@ -32580,6 +32551,7 @@
         "packages/nexa_core/lib/src/utilities/debouncer.dart",
         "packages/nexa_core/lib/src/utilities/faker.dart",
         "packages/nexa_core/lib/src/utilities/logger.dart",
+        "packages/nexa_core/lib/src/utilities/run_catching.dart",
         "packages/nexa_core/lib/src/utilities/timer.dart"
       ],
       "privateDeclarationCount": 0,
@@ -32614,6 +32586,40 @@
         "packages/nexa_core/lib/src/utilities/debouncer.dart",
         "packages/nexa_core/lib/src/utilities/faker.dart",
         "packages/nexa_core/lib/src/utilities/guid.dart",
+        "packages/nexa_core/lib/src/utilities/run_catching.dart",
+        "packages/nexa_core/lib/src/utilities/timer.dart"
+      ],
+      "privateDeclarationCount": 0,
+      "platforms": []
+    },
+    {
+      "path": "packages/nexa_core/lib/src/utilities/run_catching.dart",
+      "role": "internal implementation",
+      "domain": "utilities",
+      "family": "utilities",
+      "internal": true,
+      "directImportAllowed": false,
+      "declarations": [
+        "runCatching",
+        "runCatchingAsync"
+      ],
+      "exportedDeclarations": [
+        "runCatching",
+        "runCatchingAsync"
+      ],
+      "exposedBy": [
+        "package:nexa_core/nexa_core.dart",
+        "package:nexa_ui/nexa_ui.dart",
+        "package:nexa_ui/utilities.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "relatedFiles": [
+        "packages/nexa_core/lib/src/utilities/cache.dart",
+        "packages/nexa_core/lib/src/utilities/cancelable_retry.dart",
+        "packages/nexa_core/lib/src/utilities/debouncer.dart",
+        "packages/nexa_core/lib/src/utilities/faker.dart",
+        "packages/nexa_core/lib/src/utilities/guid.dart",
+        "packages/nexa_core/lib/src/utilities/logger.dart",
         "packages/nexa_core/lib/src/utilities/timer.dart"
       ],
       "privateDeclarationCount": 0,
@@ -34588,7 +34594,8 @@
         "packages/nexa_core/lib/src/utilities/debouncer.dart",
         "packages/nexa_core/lib/src/utilities/faker.dart",
         "packages/nexa_core/lib/src/utilities/guid.dart",
-        "packages/nexa_core/lib/src/utilities/logger.dart"
+        "packages/nexa_core/lib/src/utilities/logger.dart",
+        "packages/nexa_core/lib/src/utilities/run_catching.dart"
       ],
       "privateDeclarationCount": 0,
       "platforms": []
@@ -41660,7 +41667,7 @@
       "relatedFiles": [
         "packages/nexa_ui/lib/src/widgets/components/color_picker/index.dart"
       ],
-      "privateDeclarationCount": 37,
+      "privateDeclarationCount": 36,
       "platforms": []
     },
     {

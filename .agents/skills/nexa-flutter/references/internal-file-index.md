@@ -25,7 +25,7 @@ Files under `packages/*/lib/src/` are implementation details. Navigate them when
 | `packages/nexa_core/lib/src/extensions/date/validators.dart` | internal implementation | extensions / date | 1 | no |
 | `packages/nexa_core/lib/src/extensions/generic/index.dart` | internal export index | extensions / generic | 0 | no |
 | `packages/nexa_core/lib/src/extensions/generic/predicate_functions.dart` | internal implementation | extensions / generic | 2 | no |
-| `packages/nexa_core/lib/src/extensions/generic/scope_functions.dart` | internal implementation | extensions / generic | 5 | no |
+| `packages/nexa_core/lib/src/extensions/generic/scope_functions.dart` | internal implementation | extensions / generic | 1 | no |
 | `packages/nexa_core/lib/src/extensions/iterable/converters.dart` | internal implementation | extensions / iterable | 5 | no |
 | `packages/nexa_core/lib/src/extensions/iterable/index.dart` | internal export index | extensions / iterable | 0 | no |
 | `packages/nexa_core/lib/src/extensions/iterable/misc.dart` | internal implementation | extensions / iterable | 1 | no |
@@ -33,7 +33,7 @@ Files under `packages/*/lib/src/` are implementation details. Navigate them when
 | `packages/nexa_core/lib/src/extensions/iterable/sanitizers.dart` | internal implementation | extensions / iterable | 7 | no |
 | `packages/nexa_core/lib/src/extensions/iterable/sets.dart` | internal implementation | extensions / iterable | 1 | no |
 | `packages/nexa_core/lib/src/extensions/iterable/validators.dart` | internal implementation | extensions / iterable | 1 | no |
-| `packages/nexa_core/lib/src/extensions/map.dart` | internal implementation | extensions / map | 6 | no |
+| `packages/nexa_core/lib/src/extensions/map.dart` | internal implementation | extensions / map | 7 | no |
 | `packages/nexa_core/lib/src/extensions/misc/bool.dart` | internal implementation | extensions / misc | 2 | no |
 | `packages/nexa_core/lib/src/extensions/misc/duration.dart` | internal implementation | extensions / misc | 1 | no |
 | `packages/nexa_core/lib/src/extensions/misc/file.dart` | internal implementation | extensions / misc | 1 | no |
@@ -61,6 +61,7 @@ Files under `packages/*/lib/src/` are implementation details. Navigate them when
 | `packages/nexa_core/lib/src/utilities/faker.dart` | internal implementation | utilities / utilities | 1 | no |
 | `packages/nexa_core/lib/src/utilities/guid.dart` | internal implementation | utilities / utilities | 1 | no |
 | `packages/nexa_core/lib/src/utilities/logger.dart` | internal implementation | utilities / utilities | 3 | no |
+| `packages/nexa_core/lib/src/utilities/run_catching.dart` | internal implementation | utilities / utilities | 2 | no |
 | `packages/nexa_core/lib/src/utilities/timeago/index.dart` | internal export index | utilities / utilities | 0 | no |
 | `packages/nexa_core/lib/src/utilities/timeago/messages/ar_messages.dart` | internal implementation | utilities / utilities | 2 | no |
 | `packages/nexa_core/lib/src/utilities/timeago/messages/az_messages.dart` | internal implementation | utilities / utilities | 2 | no |

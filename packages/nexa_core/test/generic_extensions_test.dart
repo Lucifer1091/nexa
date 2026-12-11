@@ -1,9 +1,7 @@
-import 'dart:async';
-
 import 'package:nexa_core/nexa_core.dart';
 import 'package:test/test.dart';
 
-/// Hides the static type so the nullable scope functions are used.
+/// Hides the static type so the value is nullable.
 T? nullable<T>(T? value) => value;
 
 void main() {
@@ -48,53 +46,32 @@ void main() {
     });
   });
 
-  group('ScopeFunction', () {
-    test('isTruthy / isFalsy', () {
-      final cases = <Object?, bool>{
-        true: true,
-        false: false,
-        0: false,
-        1: true,
-        -0.5: true,
-        '': false,
-        'a': true,
-        const <int>[]: false,
-        const [1]: true,
-        const <int, int>{}: false,
-        const {1: 2}: true,
-        null: false,
-      };
-      cases.forEach((value, expected) {
-        expect(value.isTruthy, expected, reason: '$value');
-        expect(value.isFalsy, !expected, reason: '$value');
-      });
-      expect(<int>{1}.isTruthy, isTrue);
-      expect(Object().isTruthy, isFalse);
+  group('MyScopeFunctions', () {
+    test('let keeps a non-null result type', () {
+      final int doubled = 5.let((it) => it * 2);
+      expect(doubled, 10);
+      expect(5.let((it) => 'Number is $it'), 'Number is 5');
     });
 
-    test('orDefault', () {
-      expect(nullable<String>(null).orDefault('guest'), 'guest');
-      expect(nullable('bob').orDefault('guest'), 'bob');
-    });
-
-    test('let / run', () {
-      expect(nullable(5).let((it) => 'Number is $it'), 'Number is 5');
-      expect(nullable<int>(null).let((it) => 'x'), isNull);
-      expect(nullable('Hello').run((it) => '$it World'), 'Hello World');
-      expect(nullable<String>(null).run((it) => 'x'), isNull);
-    });
-
-    test('also / apply return the receiver', () {
-      final list = <int>[1, 2, 3];
-      expect(list.also((it) => it.add(4)), same(list));
-      expect(list, [1, 2, 3, 4]);
-      expect(list.apply((it) => it.add(5)), same(list));
-      expect(list, [1, 2, 3, 4, 5]);
-
+    test('?. skips the call on null', () {
       var called = false;
-      expect(nullable<int>(null).also((_) => called = true), isNull);
-      expect(nullable<int>(null).apply((_) => called = true), isNull);
+      expect(
+        nullable<int>(null)?.let((it) {
+          called = true;
+          return it;
+        }),
+        isNull,
+      );
+      expect(nullable<int>(null)?.also((_) => called = true), isNull);
       expect(called, isFalse);
+      expect(nullable('Hi')?.let((it) => it.length), 2);
+    });
+
+    test('also returns the receiver', () {
+      final list = <int>[1, 2, 3];
+      final List<int> same0 = list.also((it) => it.add(4));
+      expect(same0, same(list));
+      expect(list, [1, 2, 3, 4]);
     });
 
     test('takeIf / takeUnless', () {
@@ -102,67 +79,75 @@ void main() {
       expect(5.takeIf((it) => it > 6), isNull);
       expect(5.takeUnless((it) => it > 6), 5);
       expect(5.takeUnless((it) => it > 3), isNull);
-      expect(nullable<int>(null).takeIf((_) => true), isNull);
-      expect(nullable<int>(null).takeUnless((_) => false), isNull);
-    });
-
-    test('cast', () {
-      expect('Hello'.cast<int>(), isNull);
-      expect(42.cast<num>(), 42);
-      expect(nullable<int>(null).cast<int>(), isNull);
+      expect(nullable<int>(null)?.takeIf((_) => true), isNull);
     });
   });
 
-  group('throwIf / throwIfNot', () {
-    test('throwIf', () {
-      expect(() => throwIf(true, () => StateError('x')), throwsStateError);
-      throwIf(false, () => StateError('x'));
+  group('runCatching', () {
+    test('returns the result or null on an Exception', () {
+      final int? ok = runCatching(() => int.parse('123'));
+      expect(ok, 123);
+      expect(runCatching(() => int.parse('abc')), isNull);
+      expect(runCatching(() => int.parse('abc'), onError: (e, s) => 0), 0);
     });
 
-    test('throwIfNot', () {
-      expect(() => throwIfNot(false, () => StateError('x')), throwsStateError);
-      throwIfNot(true, () => StateError('x'));
-    });
-  });
-
-  group('runCaching', () {
-    test('sync success and failure', () {
-      expect(runCaching(() => int.parse('123')), 123);
-      expect(runCaching(() => int.parse('abc')), isNull);
-      expect(runCaching(() => int.parse('abc'), onError: (e, s) => 0), 0);
-    });
-
-    test('onError that throws is swallowed', () {
-      expect(
-        runCaching<int>(
-          () => throw StateError('a'),
-          onError: (e, s) => throw StateError('b'),
-        ),
-        isNull,
-      );
-    });
-
-    test('onError receives the error', () async {
-      Object? seen;
-      await runCaching<int>(
-        () => throw StateError('a'),
+    test('onError receives the exception', () {
+      Exception? seen;
+      runCatching<int>(
+        () => int.parse('abc'),
         onError: (e, s) {
           seen = e;
           return null;
         },
       );
-      expect(seen, isA<StateError>());
+      expect(seen, isA<FormatException>());
     });
 
-    test('async success and failure', () async {
-      expect(await runCaching(() async => 5), 5);
-      expect(await runCaching<int>(() async => throw StateError('x')), isNull);
+    test('errors and onError failures reach the caller', () {
       expect(
-        await runCaching<int>(
-          () async => throw StateError('x'),
-          onError: (e, s) => -1,
+        () => runCatching<int>(() => throw StateError('bug')),
+        throwsStateError,
+      );
+      expect(
+        () => runCatching<int>(
+          () => int.parse('abc'),
+          onError: (e, s) => throw ArgumentError('b'),
+        ),
+        throwsArgumentError,
+      );
+    });
+  });
+
+  group('runCatchingAsync', () {
+    test('returns the result or null on an Exception', () async {
+      expect(await runCatchingAsync(() async => 5), 5);
+      expect(await runCatchingAsync(() => 5), 5);
+      expect(
+        await runCatchingAsync<int>(
+          () async => throw const FormatException('x'),
+        ),
+        isNull,
+      );
+      expect(
+        await runCatchingAsync<int>(
+          () async => throw const FormatException('x'),
+          onError: (e, s) async => -1,
         ),
         -1,
+      );
+    });
+
+    test('errors and onError failures reach the caller', () async {
+      await expectLater(
+        runCatchingAsync<int>(() async => throw StateError('bug')),
+        throwsStateError,
+      );
+      await expectLater(
+        runCatchingAsync<int>(
+          () async => throw const FormatException('x'),
+          onError: (e, s) async => throw ArgumentError('b'),
+        ),
+        throwsArgumentError,
       );
     });
   });
@@ -182,10 +167,13 @@ void main() {
       );
       expect(data, {'a': 2});
     });
-  });
 
-  test('FutureOr is usable with runCaching result type', () {
-    final FutureOr<int?> result = runCaching(() => 1);
-    expect(result, 1);
+    test('a reviver error reaches the caller', () {
+      expect(
+        () =>
+            tryJsonDecode('{"a": 1}', reviver: (k, v) => throw StateError('r')),
+        throwsStateError,
+      );
+    });
   });
 }

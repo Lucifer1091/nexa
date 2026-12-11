@@ -1770,7 +1770,7 @@ import 'package:nexa_core/nexa_core.dart';
 
 - No public controller type is declared in this family.
 - Callback-bearing types: `Clipboard`, `CommonUtils`, `MyDebouncer`, `MyThrottler`, `MyTimer`.
-- Async-bearing types: `Clipboard`, `MyCache`, `MyCancelableOperation`, `MyCancelableRetry`, `MyDebouncer`, `MyThrottler`, `MyTimer`, `System`, `UrlLauncher`, `Vibration`.
+- Async-bearing types: `Clipboard`, `MyCache`, `MyCancelableOperation`, `MyCancelableRetry`, `MyDebouncer`, `MyThrottler`, `MyTimer`, `System`, `UrlLauncher`, `Vibration`, `runCatchingAsync`.
 
 ### Common mistakes
 
@@ -1779,7 +1779,7 @@ import 'package:nexa_core/nexa_core.dart';
 
 ### Related public symbols
 
-`ArMessages`, `ArShortMessages`, `AzMessages`, `AzShortMessages`, `CaMessages`, `CaShortMessages`, `CancelableCompleterX`, `Clipboard`, `CommonUtils`, `CsMessages`, `CsShortMessages`, `DaMessages`, `DaShortMessages`, `DeMessages`, `DeShortMessages`, `DvMessages`, `DvShortMessages`, `EnMessages`, `EnShortMessages`, `EsMessages`, `EsShortMessages`, `FaMessages`, `FaShortMessages`, `FrMessages`, `FrShortMessages`, `FutureLookupMessages`, `GrMessages`, `GrShortMessages`, `HeMessages`, `HeShortMessages`, `HiMessages`, `HiShortMessages`, `HuMessages`, `HuShortMessages`, `IdMessages`, `IdShortMessages`, `ImageBg`, `ImageColor`, `ImageSet`, `ImageType`, `ItMessages`, `ItShortMessages`, `JaMessages`, `JaShortMessages`, `KmMessages`, `KmShortMessages`, `KoMessages`, `KoShortMessages`, `KuMessages`, `KuShortMessages`, `LookupMessages`, `MyBrowserConfiguration`, `MyCache`, `MyCancelableCompleter`, `MyCancelableOperation`, `MyCancelableRetry`, `MyDebouncer`, `MyFaker`, `MyGuid`, `MyLaunchMode`, `MyLogLevel`, `MyLogger`, `MyPlatform`, `MyRandomImage`, `MyThrottler`, `MyTimeAgo`, `MyTimer`, `MyWebViewConfiguration`, `NlMessages`, `NlShortMessages`, `PlMessages`, `PlShortMessages`, `RoMessages`, `RoShortMessages`, `RuMessages`, `RuShortMessages`, `SvMessages`, `SvShortMessages`, `System`, `TaMessages`, `TaShortMessages`, `ThMessages`, `ThShortMessages`, `TrMessages`, `TrShortMessages`, `UrlLauncher`, `ViMessages`, `ViShortMessages`, `Vibration`, `ZhMessages`, `ZhShortMessages`, `logger`
+`ArMessages`, `ArShortMessages`, `AzMessages`, `AzShortMessages`, `CaMessages`, `CaShortMessages`, `CancelableCompleterX`, `Clipboard`, `CommonUtils`, `CsMessages`, `CsShortMessages`, `DaMessages`, `DaShortMessages`, `DeMessages`, `DeShortMessages`, `DvMessages`, `DvShortMessages`, `EnMessages`, `EnShortMessages`, `EsMessages`, `EsShortMessages`, `FaMessages`, `FaShortMessages`, `FrMessages`, `FrShortMessages`, `FutureLookupMessages`, `GrMessages`, `GrShortMessages`, `HeMessages`, `HeShortMessages`, `HiMessages`, `HiShortMessages`, `HuMessages`, `HuShortMessages`, `IdMessages`, `IdShortMessages`, `ImageBg`, `ImageColor`, `ImageSet`, `ImageType`, `ItMessages`, `ItShortMessages`, `JaMessages`, `JaShortMessages`, `KmMessages`, `KmShortMessages`, `KoMessages`, `KoShortMessages`, `KuMessages`, `KuShortMessages`, `LookupMessages`, `MyBrowserConfiguration`, `MyCache`, `MyCancelableCompleter`, `MyCancelableOperation`, `MyCancelableRetry`, `MyDebouncer`, `MyFaker`, `MyGuid`, `MyLaunchMode`, `MyLogLevel`, `MyLogger`, `MyPlatform`, `MyRandomImage`, `MyThrottler`, `MyTimeAgo`, `MyTimer`, `MyWebViewConfiguration`, `NlMessages`, `NlShortMessages`, `PlMessages`, `PlShortMessages`, `RoMessages`, `RoShortMessages`, `RuMessages`, `RuShortMessages`, `SvMessages`, `SvShortMessages`, `System`, `TaMessages`, `TaShortMessages`, `ThMessages`, `ThShortMessages`, `TrMessages`, `TrShortMessages`, `UrlLauncher`, `ViMessages`, `ViShortMessages`, `Vibration`, `ZhMessages`, `ZhShortMessages`, `logger`, `runCatching`, `runCatchingAsync`
 
 ### `ArMessages`
 
@@ -3774,4 +3774,47 @@ Shared console logger used across the nexa packages.
 
 Messages are printed only in debug builds (when assertions are enabled),
 so release builds stay silent.
+
+### `runCatching`
+
+- Kind: function
+- Import: `package:nexa_core/nexa_core.dart`
+- Source: `packages/nexa_core/lib/src/utilities/run_catching.dart`
+- Signature: `T? runCatching<T>(T Function() action, {T? Function(Exception error, StackTrace stackTrace)? onError})`
+
+Runs [action] and returns its result, or `null` when it throws an
+[Exception].
+
+Give [onError] to return a fallback instead of `null`. Only [Exception]s
+are caught: errors that point to a bug, such as a [TypeError] or
+[StateError], still reach the caller, and so does anything [onError]
+throws. Use [runCatchingAsync] for asynchronous work.
+
+```dart
+runCatching(() => int.parse('123')); // 123
+runCatching(() => int.parse('abc')); // null
+runCatching(() => int.parse('abc'), onError: (e, s) => 0); // 0
+```
+
+### `runCatchingAsync`
+
+- Kind: function
+- Import: `package:nexa_core/nexa_core.dart`
+- Source: `packages/nexa_core/lib/src/utilities/run_catching.dart`
+- Signature: `Future<T?> runCatchingAsync<T>(FutureOr<T> Function() action, {FutureOr<T?> Function(Exception error, StackTrace stackTrace)? onError}) async`
+
+Awaits [action] and returns its result, or `null` when it throws an
+[Exception].
+
+Works like [runCatching]: [onError] can return a fallback, and errors that
+aren't [Exception]s, as well as anything [onError] throws, reach the
+caller.
+
+```dart
+final user = await runCatchingAsync(() => api.fetchUser(id));
+final count = await runCatchingAsync(
+  () => api.count(),
+  onError: (e, s) => 0,
+);
+```
 

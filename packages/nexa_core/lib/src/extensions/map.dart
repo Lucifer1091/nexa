@@ -4,6 +4,26 @@ import '../utilities/logger.dart';
 import './string/converters.dart';
 import 'date/converters.dart';
 
+/// Decodes [source] as JSON, or returns `null` when it isn't valid JSON.
+///
+/// Only a [FormatException] is caught, so an error thrown by [reviver] still
+/// reaches the caller.
+///
+/// ```dart
+/// final data = tryJsonDecode('{"name": "John"}'); // {name: John}
+/// tryJsonDecode('not json'); // null
+/// ```
+dynamic tryJsonDecode(
+  String source, {
+  Object? Function(Object? key, Object? value)? reviver,
+}) {
+  try {
+    return jsonDecode(source, reviver: reviver);
+  } on FormatException {
+    return null;
+  }
+}
+
 /// Utility transforms and filters for maps.
 extension MapUtils<K, V> on Map<K, V> {
   /// Returns true when the map contains [key] and its value equals [value].

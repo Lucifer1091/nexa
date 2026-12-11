@@ -6,6 +6,7 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:nexa_core/nexa_core.dart' show MyScopeFunctions;
 import 'package:nexa_theme/nexa_theme.dart';
 
 import '../../common/portal.dart';
@@ -2254,10 +2255,6 @@ Alignment _planeAlignment(Color color, MyColorPickerMode mode) {
 
 Color _withPreviousAlpha(Color next, Color previous, bool showAlpha) {
   return showAlpha ? next : next.withValues(alpha: previous.a);
-}
-
-extension _Let<T> on T {
-  R let<R>(R Function(T value) transform) => transform(this);
 }
 
 extension _SqrtFloor on int {
