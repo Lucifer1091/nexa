@@ -205,6 +205,22 @@ To depend on less, map each old entrypoint to its new library:
     minutes), `es_short` years ("a", was "y"), `hu_short` months and years
     (were Arabic), the space in `zh_short` ("1 小时"), and `fr_short`
     "1 heure" / "1 an" (were "une heure" / "un an").
+  - Date extensions are renamed with the `My` prefix. This only matters
+    where an extension is named explicitly, such as
+    `MyDateValidators(a).isAfter(b)` or in `show` / `hide`:
+
+    | common_tools | nexa_core |
+    |---|---|
+    | `DateConversions` | `MyDateConverters` |
+    | `ParseDateTime` | `MyDateParsing` |
+    | `DateValidators` | `MyDateValidators` |
+    | `DateTimeOperators` | `MyDateOperators` |
+    | `DateTimeOperations` | `MyDateArithmetic` |
+    | `DateTimeGetters` | `MyDatePeriods` |
+    | `DateTimeSetters` | `MyDateAdjusters` |
+    | `DateTimeIterables` | `MyDateRanges` |
+    | `IterableDateTimeHelper` | `MyDateIterable` |
+
   - `DateTime` extensions: removed duplicates, use the replacements:
 
     | common_tools | nexa_core |
@@ -215,11 +231,11 @@ To depend on less, map each old entrypoint to its new library:
     | `clone` | the value itself (`DateTime` is immutable) |
     | `utc` / `local` | `toUtc()` / `toLocal()` |
     | `truncateTime()` / `truncateMinutes()` | `startOfDay` / `startOfHour` |
-    | `MyDate.now()` | `DateTime.now()` |
     | `MyDate.nowWithTimezone(isUtc)` | `isUtc ? DateTime.now().toUtc() : DateTime.now()` |
     | `MyDate.withTimezone(isUtc, ...)` / `dateWithTimezone(...)` | `DateTime.utc(...)` or `DateTime(...)` |
     | `MyDate.compareAsc` / `compareDesc` | `a.compareTo(b)` / `b.compareTo(a)` |
     | `dates.closestTo(target)` (on `Iterable<DateTime>`) | `target.closestTo(dates)` (returns `null` when empty) |
+    | `date.closestIndexTo(dates)` | `dates.indexOf(date.closestTo(dates)!)` on a `List` |
     | `IsTimeZero` | `isTimeZero` |
     | `dates.spanInDays` | `dates.span.inDays` |
     | `dates.weekdaysOnly` / `weekendsOnly` | `dates.where((d) => d.isWorkday)` / `.where((d) => d.isWeekend)` |

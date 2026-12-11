@@ -1,96 +1,69 @@
 import 'validators.dart';
 
-/// Operator overloads for concise [DateTime] comparisons and arithmetic.
-extension DateTimeOperators on DateTime {
-  /// Returns true if this occurs strictly before [other], accounting for time
-  /// zones.
-  ///
-  /// Alias for [DateTime.isBefore].
-  ///
-  /// Note that attempting to use this operator with [DateTime.==] will likely
-  /// give undesirable results. This operator compares moments (i.e. with time
-  /// zone taken into account), while [DateTime.==] compares field values (i.e.
-  /// two [DateTime]s representing the same moment in different time zones will
-  /// be treated as not equal). To check moment equality with time zone taken
-  /// into account, use [DateTime.isAtSameMomentAs] rather than [DateTime.==].
+/// Comparison and arithmetic operators for [DateTime].
+///
+/// The comparison operators compare moments, like [DateTime.isBefore], so a
+/// UTC and a local value for the same instant pass both `<=` and `>=`.
+/// [DateTime.==] is stricter: it also needs the same time zone. To test
+/// equality alongside these operators, use [DateTime.isAtSameMomentAs].
+extension MyDateOperators on DateTime {
+  /// Whether this is strictly before [other]. Same as [DateTime.isBefore].
   bool operator <(DateTime other) => isBefore(other);
 
-  /// Returns true if this occurs strictly after [other], accounting for time
-  /// zones.
-  ///
-  /// Alias for [DateTime.isAfter].
-  ///
-  /// Note that attempting to use this operator with [DateTime.==] will likely
-  /// give undesirable results. This operator compares moments (i.e. with time
-  /// zone taken into account), while [DateTime.==] compares field values (i.e.
-  /// two [DateTime]s representing the same moment in different time zones will
-  /// be treated as not equal). To check moment equality with time zone taken
-  /// into account, use [DateTime.isAtSameMomentAs] rather than [DateTime.==].
+  /// Whether this is strictly after [other]. Same as [DateTime.isAfter].
   bool operator >(DateTime other) => isAfter(other);
 
-  /// Returns true if this occurs at or before [other], accounting for time
-  /// zones.
-  ///
-  /// Alias for [isBeforeOrEqualTo].
-  ///
-  /// Note that attempting to use this operator with [DateTime.==] will likely
-  /// give undesirable results. This operator compares moments (i.e. with time
-  /// zone taken into account), while [DateTime.==] compares field values (i.e.
-  /// two [DateTime]s representing the same moment in different time zones will
-  /// be treated as not equal). To check moment equality with time zone taken
-  /// into account, use [DateTime.isAtSameMomentAs] rather than [DateTime.==].
+  /// Whether this is before [other] or at the same moment.
   bool operator <=(DateTime other) => isBeforeOrEqualTo(other);
 
-  /// Returns true if this occurs at or after [other], accounting for time
-  /// zones.
-  ///
-  /// Alias for [isAfterOrEqualTo].
-  ///
-  /// Note that attempting to use this operator with [DateTime.==] will likely
-  /// give undesirable results. This operator compares moments (i.e. with time
-  /// zone taken into account), while [DateTime.==] compares field values (i.e.
-  /// two [DateTime]s representing the same moment in different time zones will
-  /// be treated as not equal). To check moment equality with time zone taken
-  /// into account, use [DateTime.isAtSameMomentAs] rather than [DateTime.==].
+  /// Whether this is after [other] or at the same moment.
   bool operator >=(DateTime other) => isAfterOrEqualTo(other);
 
-  /// Returns a new [DateTime] instance with [duration] added to this.
+  /// Adds [duration]. Same as [DateTime.add].
   ///
-  /// Alias for [DateTime.add].
+  /// This is an exact duration, so across a daylight saving change
+  /// `date + Duration(days: 1)` can land at a different time of day. Use
+  /// [MyDateArithmetic.addDays] for calendar days.
   DateTime operator +(Duration duration) => add(duration);
 
-  /// Subtracts a [Duration] from this [DateTime] and returns the resulting [DateTime].
+  /// Subtracts [duration]. Same as [DateTime.subtract].
   ///
-  /// This operator allows for concise subtraction of durations from dates.
+  /// Like `+`, this is an exact duration; use [MyDateArithmetic.addDays] with
+  /// a negative number for calendar days.
   DateTime operator -(Duration duration) => subtract(duration);
 }
 
-/// Calendar-style add/subtract helpers for [DateTime].
+/// Calendar-style add and subtract helpers for [DateTime].
 ///
 /// Day, week, month, quarter and year steps change calendar fields and keep
 /// the time of day, also across daylight saving changes. Hour and minute steps
-/// add exact durations.
-extension DateTimeOperations on DateTime {
-  /// Returns the [DateTime] resulting from adding the given number
-  /// of years to this [DateTime].
+/// add exact durations. Every result keeps this value's UTC or local mode, and
+/// a negative number moves the other way.
+extension MyDateArithmetic on DateTime {
+  /// Returns this date moved by [years] calendar years, keeping the time of
+  /// day.
   ///
-  /// When the day does not exist in the target year it is clamped to the
-  /// last day of the month.
+  /// When the day doesn't exist in the target year (February 29th), it is
+  /// clamped to the last day of the month.
   ///
-  /// For example:
-  /// (2020, 12, 31) -> add 2 years -> (2022, 12, 31).
-  /// (2020, 02, 29) -> add 1 year -> (2021, 02, 28).
+  /// Example:
+  /// ```dart
+  /// DateTime(2020, 12, 31).addYears(2); // 2022-12-31
+  /// DateTime(2020, 2, 29).addYears(1); // 2021-02-28
+  /// ```
   DateTime addYears(int years) => addMonths(years * 12);
 
-  /// Returns the [DateTime] resulting from adding the given number
-  /// of months to this [DateTime].
+  /// Returns this date moved by [months] calendar months, keeping the time of
+  /// day.
   ///
-  /// When the day does not exist in the target month it is clamped to the
-  /// last day of that month.
+  /// When the day doesn't exist in the target month, it is clamped to that
+  /// month's last day.
   ///
-  /// For example:
-  /// (2020, 12, 31) -> add 2 months -> (2021, 2, 28).
-  /// (2020, 12, 31) -> add 1 month -> (2021, 1, 31).
+  /// Example:
+  /// ```dart
+  /// DateTime(2020, 12, 31).addMonths(1); // 2021-01-31
+  /// DateTime(2020, 12, 31).addMonths(2); // 2021-02-28
+  /// ```
   DateTime addMonths(int months) {
     final int total = year * 12 + month - 1 + months;
     final int targetYear = (total - total % 12) ~/ 12;
@@ -103,44 +76,50 @@ extension DateTimeOperations on DateTime {
     );
   }
 
-  /// Add a certain amount of quarters to this date.
+  /// Returns this date moved by [quarters] quarters of three months each, see
+  /// [addMonths].
   ///
-  /// Each quarter is equivalent to 3 months, see [addMonths].
-  ///
-  /// For example:
-  /// (2020, 12, 31) -> add 1 quarter -> (2021, 3, 31).
-  /// (2020, 12, 31) -> add 2 quarters -> (2021, 6, 30).
+  /// Example:
+  /// ```dart
+  /// DateTime(2020, 12, 31).addQuarters(1); // 2021-03-31
+  /// DateTime(2020, 12, 31).addQuarters(2); // 2021-06-30
+  /// ```
   DateTime addQuarters(int quarters) => addMonths(quarters * 3);
 
-  /// Returns the [DateTime] resulting from adding the given number
-  /// of weeks to this [DateTime].
+  /// Returns this date moved by [weeks] weeks of seven calendar days, keeping
+  /// the time of day.
   ///
-  /// The result is computed by incrementing the day parts of this
-  /// [DateTime] by [weeks] weeks.
-  ///
-  /// For example:
-  /// (2020, 12, 31) -> add 1 week -> (2021, 1, 7).
-  /// (2020, 12, 31) -> add 14 weeks -> (2021, 4, 8).
+  /// Example:
+  /// ```dart
+  /// DateTime(2020, 12, 31).addWeeks(1); // 2021-01-07
+  /// DateTime(2020, 12, 31).addWeeks(14); // 2021-04-08
+  /// ```
   DateTime addWeeks(int weeks) => addDays(DateTime.daysPerWeek * weeks);
 
-  /// Returns the [DateTime] resulting from adding the given number
-  /// of days to this [DateTime].
+  /// Returns this date moved by [days] calendar days, keeping the time of day.
   ///
-  /// The result is computed by incrementing the day parts of this
-  /// [DateTime] by [days] days.
+  /// Unlike `add(Duration(days: days))`, the time of day stays the same across
+  /// a daylight saving change.
   ///
-  /// For example:
-  /// (2020, 12, 31) -> add 2 days -> (2021, 1, 2).
-  /// (2020, 12, 31) -> add 14 days -> (2021, 1, 14).
+  /// Example:
+  /// ```dart
+  /// DateTime(2020, 12, 31).addDays(2); // 2021-01-02
+  /// DateTime(2020, 12, 31).addDays(14); // 2021-01-14
+  /// ```
   DateTime addDays(int days) => copyWith(day: day + days);
 
-  /// Adds a specified number of business days to this [DateTime].
+  /// Returns this date moved by [days] working days (Monday to Friday),
+  /// keeping the time of day.
   ///
-  /// Business days are considered as Monday to Friday. A negative [days]
-  /// moves backwards, like [subtractWorkingDays].
+  /// Saturdays and Sundays are skipped. From a weekend, the first working day
+  /// counts as one, so Saturday plus one working day is Monday. Zero returns
+  /// this date unchanged, even on a weekend.
   ///
-  /// For example:
-  /// (2024-05-01) -> add 10 business days -> (2024-05-15).
+  /// Example:
+  /// ```dart
+  /// DateTime(2024, 5, 1).addWorkingDays(10); // 2024-05-15
+  /// DateTime(2024, 5, 4).addWorkingDays(1); // Saturday -> 2024-05-06
+  /// ```
   DateTime addWorkingDays(int days) {
     final int step = days < 0 ? -1 : 1;
     int remaining = days.abs();
@@ -155,73 +134,92 @@ extension DateTimeOperations on DateTime {
     return result;
   }
 
-  /// Returns the [DateTime] resulting from adding the given number
-  /// of hours to this [DateTime].
+  /// Adds [hours] exact hours. Same as `add(Duration(hours: hours))`.
   ///
-  /// For example:
-  /// (2020-12-31 12:00:00) -> add 2 hours -> (2020-12-31 14:00:00).
-  /// (2020-12-31 23:00:00) -> add 5 hours -> (2021-01-01 04:00:00).
+  /// Across a daylight saving change the clock time shifts too; use [addDays]
+  /// for calendar days.
+  ///
+  /// Example:
+  /// ```dart
+  /// DateTime(2020, 12, 31, 12).addHours(2); // 2020-12-31 14:00
+  /// DateTime(2020, 12, 31, 23).addHours(5); // 2021-01-01 04:00
+  /// ```
   DateTime addHours(int hours) => add(Duration(hours: hours));
 
-  /// Returns the [DateTime] resulting from adding the given number
-  /// of minutes to this [DateTime].
+  /// Adds [minutes] exact minutes. Same as `add(Duration(minutes: minutes))`.
   ///
-  /// For example:
-  /// (2020-12-31 12:00:00) -> add 30 minutes -> (2020-12-31 12:30:00).
-  /// (2020-12-31 23:45:00) -> add 15 minutes -> (2021-01-01 00:00:00).
+  /// Example:
+  /// ```dart
+  /// DateTime(2020, 12, 31, 12).addMinutes(30); // 2020-12-31 12:30
+  /// DateTime(2020, 12, 31, 23, 45).addMinutes(15); // 2021-01-01 00:00
+  /// ```
   DateTime addMinutes(int minutes) => add(Duration(minutes: minutes));
 
-  /// Returns the [DateTime] resulting from subtracting the given number
-  /// of years from this [DateTime], see [addYears].
+  /// Returns this date moved back by [years] calendar years. Same as
+  /// `addYears(-years)`.
   ///
-  /// For example:
-  /// (2022, 12, 31) -> subtract 2 years -> (2020, 12, 31).
-  /// (2024, 02, 29) -> subtract 1 year -> (2023, 02, 28).
+  /// Example:
+  /// ```dart
+  /// DateTime(2022, 12, 31).subtractYears(2); // 2020-12-31
+  /// DateTime(2024, 2, 29).subtractYears(1); // 2023-02-28
+  /// ```
   DateTime subtractYears(int years) => addYears(-years);
 
-  /// Returns the [DateTime] resulting from subtracting the given number
-  /// of months from this [DateTime], see [addMonths].
+  /// Returns this date moved back by [months] calendar months. Same as
+  /// `addMonths(-months)`.
   ///
-  /// For example:
-  /// (2021, 2, 28) -> subtract 2 months -> (2020, 12, 28).
-  /// (2021, 3, 31) -> subtract 1 month -> (2021, 2, 28).
+  /// Example:
+  /// ```dart
+  /// DateTime(2021, 2, 28).subtractMonths(2); // 2020-12-28
+  /// DateTime(2021, 3, 31).subtractMonths(1); // 2021-02-28
+  /// ```
   DateTime subtractMonths(int months) => addMonths(-months);
 
-  /// Subtracts a specified number of quarters from this [DateTime].
+  /// Returns this date moved back by [quarters] quarters. Same as
+  /// `addQuarters(-quarters)`.
   ///
-  /// Each quarter is equivalent to 3 months.
-  ///
-  /// For example:
-  /// (2021-03-31) -> subtract 1 quarter -> (2020-12-31).
-  /// (2021-06-30) -> subtract 2 quarters -> (2020-12-30).
+  /// Example:
+  /// ```dart
+  /// DateTime(2021, 3, 31).subtractQuarters(1); // 2020-12-31
+  /// DateTime(2021, 6, 30).subtractQuarters(2); // 2020-12-30
+  /// ```
   DateTime subtractQuarters(int quarters) => addMonths(-quarters * 3);
 
-  /// Subtracts a specified number of calendar days from this [DateTime].
+  /// Returns this date moved back by [days] calendar days. Same as
+  /// `addDays(-days)`.
   ///
-  /// For example:
-  /// (2021-01-02) -> subtract 2 days -> (2020-12-31).
-  /// (2021-01-15) -> subtract 14 days -> (2021-01-01).
+  /// Example:
+  /// ```dart
+  /// DateTime(2021, 1, 2).subtractDays(2); // 2020-12-31
+  /// DateTime(2021, 1, 15).subtractDays(14); // 2021-01-01
+  /// ```
   DateTime subtractDays(int days) => addDays(-days);
 
-  /// Subtracts a specified number of business days from this [DateTime].
+  /// Returns this date moved back by [days] working days. Same as
+  /// `addWorkingDays(-days)`.
   ///
-  /// Business days are considered as Monday to Friday.
-  ///
-  /// For example:
-  /// (2024-05-31) -> subtract 10 business days -> (2024-05-17).
+  /// Example:
+  /// ```dart
+  /// DateTime(2024, 5, 31).subtractWorkingDays(10); // 2024-05-17
+  /// ```
   DateTime subtractWorkingDays(int days) => addWorkingDays(-days);
 
-  /// Subtracts a specified number of hours from this [DateTime].
+  /// Subtracts [hours] exact hours. Same as `subtract(Duration(hours: hours))`.
   ///
-  /// For example:
-  /// (2020-12-31 14:00:00) -> subtract 2 hours -> (2020-12-31 12:00:00).
-  /// (2021-01-01 04:00:00) -> subtract 5 hours -> (2020-12-31 23:00:00).
+  /// Example:
+  /// ```dart
+  /// DateTime(2020, 12, 31, 14).subtractHours(2); // 2020-12-31 12:00
+  /// DateTime(2021, 1, 1, 4).subtractHours(5); // 2020-12-31 23:00
+  /// ```
   DateTime subtractHours(int hours) => subtract(Duration(hours: hours));
 
-  /// Subtracts a specified number of minutes from this [DateTime].
+  /// Subtracts [minutes] exact minutes. Same as
+  /// `subtract(Duration(minutes: minutes))`.
   ///
-  /// For example:
-  /// (2020-12-31 12:30:00) -> subtract 30 minutes -> (2020-12-31 12:00:00).
-  /// (2020-12-31 23:59:00) -> subtract 15 minutes -> (2020-12-31 23:44:00).
+  /// Example:
+  /// ```dart
+  /// DateTime(2020, 12, 31, 12, 30).subtractMinutes(30); // 2020-12-31 12:00
+  /// DateTime(2020, 12, 31, 23, 59).subtractMinutes(15); // 2020-12-31 23:44
+  /// ```
   DateTime subtractMinutes(int minutes) => subtract(Duration(minutes: minutes));
 }

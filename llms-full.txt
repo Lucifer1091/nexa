@@ -18411,7 +18411,7 @@ Use only the public imports shown below. Search exact APIs with `scripts/query_c
 
 ### Purpose
 
-Conversion helpers on [DateTime] for formatting, ranges, and calendar math.
+Factory and mutation-like helpers for [DateTimeRange].
 
 ### Setup and platform
 
@@ -18439,36 +18439,7 @@ import 'package:nexa_ui/extensions/date.dart';
 
 ### Related public symbols
 
-`DateConversions`, `DateRange`, `DateRangeConversions`, `DateRangeOperators`, `DateRangeValidators`, `DateTimeFlutterConversions`, `DateTimeGetters`, `DateTimeIterables`, `DateTimeOperations`, `DateTimeOperators`, `DateTimeSetters`, `DateTimeWithinRange`, `DateValidators`, `IterableDateTimeHelper`, `MyDate`, `MyDateFormats`, `MyDateNameStyle`, `MyDayPeriod`, `ParseDateTime`, `ParseTimeOfDay`, `RTimeOfDay`, `TimeConversions`
-
-### `DateConversions`
-
-- Kind: extension
-- Import: `package:nexa_ui/extensions/date.dart`
-- Source: `packages/nexa_core/lib/src/extensions/date/converters.dart`
-- Signature: `extension DateConversions on DateTime`
-
-Conversion helpers on [DateTime] for formatting, ranges, and calendar math.
-
-Owned public members:
-- `DateTime get asUtc`
-- `Duration fromNow ()`
-- `MyDayPeriod get dayPeriod`
-- `String format ({String pattern = MyDateFormats.dateTime, String? locale})`
-- `String greeting ()`
-- `String timeAgo ({String? locale, DateTime? clock})`
-- `String timeZoneFormatted ([bool separateWithColon = true])`
-- `String toHuman ({String? locale, DateTime? clock})`
-- `String toMonth ({MyDateNameStyle style = MyDateNameStyle.full, String? locale})`
-- `String toWeekday ({MyDateNameStyle style = MyDateNameStyle.full, String? locale})`
-- `int get dayOfYear`
-- `int get daysInMonth`
-- `int get hour12`
-- `int get quarter`
-- `int get timestamp`
-- `int get toAge`
-- `int get totalMinutes`
-- `int get weekNumber`
+`DateRange`, `DateRangeConversions`, `DateRangeOperators`, `DateRangeValidators`, `DateTimeFlutterConversions`, `DateTimeWithinRange`, `MyDate`, `MyDateAdjusters`, `MyDateArithmetic`, `MyDateConverters`, `MyDateFormats`, `MyDateIterable`, `MyDateNameStyle`, `MyDateOperators`, `MyDateParsing`, `MyDatePeriods`, `MyDateRanges`, `MyDateValidators`, `MyDayPeriod`, `ParseTimeOfDay`, `RTimeOfDay`, `TimeConversions`
 
 ### `DateRange`
 
@@ -18550,18 +18521,223 @@ Owned public members:
 - `DateTimeRange toRange (DateTime other)`
 - `TimeOfDay get timeOfDay`
 
-### `DateTimeGetters`
+### `DateTimeWithinRange`
+
+- Kind: extension
+- Import: `package:nexa_ui/extensions/date.dart`
+- Source: `packages/nexa_ui/lib/src/extensions/date/date_flutter.dart`
+- Signature: `extension DateTimeWithinRange on DateTime?`
+
+[DateTimeRange] checks for nullable [DateTime] values.
+
+Owned public members:
+- `bool isWithinRange (DateTimeRange range)`
+
+### `MyDate`
+
+- Kind: extension
+- Import: `package:nexa_ui/extensions/date.dart`
+- Source: `packages/nexa_core/lib/src/extensions/date/misc.dart`
+- Signature: `extension MyDate on DateTime`
+
+Static helpers for common [DateTime] values, called on the extension name,
+such as `MyDate.tomorrow()`.
+
+Owned public members:
+- `static DateTime max (DateTime left, DateTime right)`
+- `static DateTime min (DateTime left, DateTime right)`
+- `static DateTime now ()`
+- `static DateTime tomorrow ()`
+- `static DateTime yesterday ()`
+
+### `MyDateAdjusters`
 
 - Kind: extension
 - Import: `package:nexa_ui/extensions/date.dart`
 - Source: `packages/nexa_core/lib/src/extensions/date/sanitizers.dart`
-- Signature: `extension DateTimeGetters on DateTime`
+- Signature: `extension MyDateAdjusters on DateTime`
 
-Read-only derived values for [DateTime], such as period boundaries
-and next/previous units.
+Helpers that move a [DateTime] to a weekday or round its time.
 
-Day, week, month and year steps use calendar fields, so they keep the time
-of day across daylight saving changes.
+Owned public members:
+- `DateTime lastWeekday (int weekday)`
+- `DateTime nextWeekday (int weekday)`
+- `DateTime roundToMinutes (int step)`
+- `DateTime truncateSeconds ()`
+
+### `MyDateArithmetic`
+
+- Kind: extension
+- Import: `package:nexa_ui/extensions/date.dart`
+- Source: `packages/nexa_core/lib/src/extensions/date/operators.dart`
+- Signature: `extension MyDateArithmetic on DateTime`
+
+Calendar-style add and subtract helpers for [DateTime].
+
+Day, week, month, quarter and year steps change calendar fields and keep
+the time of day, also across daylight saving changes. Hour and minute steps
+add exact durations. Every result keeps this value's UTC or local mode, and
+a negative number moves the other way.
+
+Owned public members:
+- `DateTime addDays (int days)`
+- `DateTime addHours (int hours)`
+- `DateTime addMinutes (int minutes)`
+- `DateTime addMonths (int months)`
+- `DateTime addQuarters (int quarters)`
+- `DateTime addWeeks (int weeks)`
+- `DateTime addWorkingDays (int days)`
+- `DateTime addYears (int years)`
+- `DateTime subtractDays (int days)`
+- `DateTime subtractHours (int hours)`
+- `DateTime subtractMinutes (int minutes)`
+- `DateTime subtractMonths (int months)`
+- `DateTime subtractQuarters (int quarters)`
+- `DateTime subtractWorkingDays (int days)`
+- `DateTime subtractYears (int years)`
+
+### `MyDateConverters`
+
+- Kind: extension
+- Import: `package:nexa_ui/extensions/date.dart`
+- Source: `packages/nexa_core/lib/src/extensions/date/converters.dart`
+- Signature: `extension MyDateConverters on DateTime`
+
+Formatting, names and calendar values for [DateTime].
+
+Owned public members:
+- `DateTime get asUtc`
+- `Duration fromNow ()`
+- `MyDayPeriod get dayPeriod`
+- `String format ({String pattern = MyDateFormats.dateTime, String? locale})`
+- `String greeting ()`
+- `String timeAgo ({String? locale, DateTime? clock})`
+- `String timeZoneFormatted ([bool separateWithColon = true])`
+- `String toHuman ({String? locale, DateTime? clock})`
+- `String toMonth ({MyDateNameStyle style = MyDateNameStyle.full, String? locale})`
+- `String toWeekday ({MyDateNameStyle style = MyDateNameStyle.full, String? locale})`
+- `int get dayOfYear`
+- `int get daysInMonth`
+- `int get hour12`
+- `int get quarter`
+- `int get timestamp`
+- `int get toAge`
+- `int get totalMinutes`
+- `int get weekNumber`
+
+### `MyDateFormats`
+
+- Kind: class
+- Import: `package:nexa_ui/extensions/date.dart`
+- Source: `packages/nexa_core/lib/src/extensions/date/converters.dart`
+- Signature: `class MyDateFormats`
+
+Ready-made patterns for [MyDateConverters.format].
+
+Month and weekday names follow the locale, but the order of the parts is
+fixed. For a locale's own date order, use intl's named formats such as
+`DateFormat.yMMMd(locale)`.
+
+Owned public members:
+- `static const date;`
+- `static const dateTime;`
+- `static const day;`
+- `static const defaultDate;`
+- `static const defaultDateTime;`
+- `static const fullDate;`
+- `static const fullDay;`
+- `static const month;`
+- `static const monthDay;`
+- `static const monthYear;`
+- `static const shortDay;`
+- `static const time24;`
+- `static const time;`
+- `static const year;`
+
+### `MyDateIterable`
+
+- Kind: extension
+- Import: `package:nexa_ui/extensions/date.dart`
+- Source: `packages/nexa_core/lib/src/extensions/date/iterable.dart`
+- Signature: `extension MyDateIterable on Iterable<DateTime>`
+
+Aggregate helpers for a collection of [DateTime]s.
+
+Dates are compared as moments, so UTC and local values can be mixed.
+
+Owned public members:
+- `DateTime max ()`
+- `DateTime min ()`
+- `Duration get span`
+
+### `MyDateNameStyle`
+
+- Kind: enum
+- Import: `package:nexa_ui/extensions/date.dart`
+- Source: `packages/nexa_core/lib/src/extensions/date/converters.dart`
+- Signature: `enum MyDateNameStyle`
+
+How long a month or weekday name is, as used by `toMonth` and
+`toWeekday`.
+
+The names come from intl's `DateFormat`, so they follow the locale. The
+examples are English.
+
+Owned public members:
+- `full`
+- `narrow`
+- `short`
+
+### `MyDateOperators`
+
+- Kind: extension
+- Import: `package:nexa_ui/extensions/date.dart`
+- Source: `packages/nexa_core/lib/src/extensions/date/operators.dart`
+- Signature: `extension MyDateOperators on DateTime`
+
+Comparison and arithmetic operators for [DateTime].
+
+The comparison operators compare moments, like [DateTime.isBefore], so a
+UTC and a local value for the same instant pass both `<=` and `>=`.
+[DateTime.==] is stricter: it also needs the same time zone. To test
+equality alongside these operators, use [DateTime.isAtSameMomentAs].
+
+Owned public members:
+- `DateTime operator + (Duration duration)`
+- `DateTime operator - (Duration duration)`
+- `bool operator < (DateTime other)`
+- `bool operator <= (DateTime other)`
+- `bool operator > (DateTime other)`
+- `bool operator >= (DateTime other)`
+
+### `MyDateParsing`
+
+- Kind: extension
+- Import: `package:nexa_ui/extensions/date.dart`
+- Source: `packages/nexa_core/lib/src/extensions/date/converters.dart`
+- Signature: `extension MyDateParsing on String?`
+
+Date parsing for nullable strings.
+
+`null` and blank strings are never dates.
+
+Owned public members:
+- `DateTime? toDateTime ({bool utc = false, String? format})`
+- `bool get isDate`
+
+### `MyDatePeriods`
+
+- Kind: extension
+- Import: `package:nexa_ui/extensions/date.dart`
+- Source: `packages/nexa_core/lib/src/extensions/date/sanitizers.dart`
+- Signature: `extension MyDatePeriods on DateTime`
+
+Period boundaries and next/previous values for [DateTime].
+
+Every result keeps this value's UTC or local mode. Day, week, month and
+year steps use calendar fields, so they keep the time of day across
+daylight saving changes. Weeks run Monday to Sunday (ISO 8601), whatever
+the locale.
 
 Owned public members:
 - `DateTime get endOfDay`
@@ -18583,106 +18759,31 @@ Owned public members:
 - `DateTime get startOfWeek`
 - `DateTime get startOfYear`
 
-### `DateTimeIterables`
+### `MyDateRanges`
 
 - Kind: extension
 - Import: `package:nexa_ui/extensions/date.dart`
 - Source: `packages/nexa_core/lib/src/extensions/date/misc.dart`
-- Signature: `extension DateTimeIterables on DateTime`
+- Signature: `extension MyDateRanges on DateTime`
 
-Sequence and comparison helpers for [DateTime].
+Range and nearest-date helpers for [DateTime].
 
 Owned public members:
 - `DateTime clamp ({DateTime? min, DateTime? max})`
-- `DateTime? closestTo (Iterable<DateTime> datesArray)`
+- `DateTime? closestTo (Iterable<DateTime> dates)`
 - `Iterable<DateTime> to (DateTime end, {Duration by = const Duration(days: 1), bool inclusive = true, bool forceIncludeLast = false})`
-- `int? closestIndexTo (Iterable<DateTime> datesArray)`
 
-### `DateTimeOperations`
-
-- Kind: extension
-- Import: `package:nexa_ui/extensions/date.dart`
-- Source: `packages/nexa_core/lib/src/extensions/date/operators.dart`
-- Signature: `extension DateTimeOperations on DateTime`
-
-Calendar-style add/subtract helpers for [DateTime].
-
-Day, week, month, quarter and year steps change calendar fields and keep
-the time of day, also across daylight saving changes. Hour and minute steps
-add exact durations.
-
-Owned public members:
-- `DateTime addDays (int days)`
-- `DateTime addHours (int hours)`
-- `DateTime addMinutes (int minutes)`
-- `DateTime addMonths (int months)`
-- `DateTime addQuarters (int quarters)`
-- `DateTime addWeeks (int weeks)`
-- `DateTime addWorkingDays (int days)`
-- `DateTime addYears (int years)`
-- `DateTime subtractDays (int days)`
-- `DateTime subtractHours (int hours)`
-- `DateTime subtractMinutes (int minutes)`
-- `DateTime subtractMonths (int months)`
-- `DateTime subtractQuarters (int quarters)`
-- `DateTime subtractWorkingDays (int days)`
-- `DateTime subtractYears (int years)`
-
-### `DateTimeOperators`
-
-- Kind: extension
-- Import: `package:nexa_ui/extensions/date.dart`
-- Source: `packages/nexa_core/lib/src/extensions/date/operators.dart`
-- Signature: `extension DateTimeOperators on DateTime`
-
-Operator overloads for concise [DateTime] comparisons and arithmetic.
-
-Owned public members:
-- `DateTime operator + (Duration duration)`
-- `DateTime operator - (Duration duration)`
-- `bool operator < (DateTime other)`
-- `bool operator <= (DateTime other)`
-- `bool operator > (DateTime other)`
-- `bool operator >= (DateTime other)`
-
-### `DateTimeSetters`
-
-- Kind: extension
-- Import: `package:nexa_ui/extensions/date.dart`
-- Source: `packages/nexa_core/lib/src/extensions/date/sanitizers.dart`
-- Signature: `extension DateTimeSetters on DateTime`
-
-Helpers that move or round a [DateTime].
-
-Owned public members:
-- `DateTime lastWeekday (int weekday)`
-- `DateTime nextWeekday (int weekday)`
-- `DateTime roundToMinutes (int step)`
-- `DateTime truncateSeconds ()`
-
-### `DateTimeWithinRange`
-
-- Kind: extension
-- Import: `package:nexa_ui/extensions/date.dart`
-- Source: `packages/nexa_ui/lib/src/extensions/date/date_flutter.dart`
-- Signature: `extension DateTimeWithinRange on DateTime?`
-
-[DateTimeRange] checks for nullable [DateTime] values.
-
-Owned public members:
-- `bool isWithinRange (DateTimeRange range)`
-
-### `DateValidators`
+### `MyDateValidators`
 
 - Kind: extension
 - Import: `package:nexa_ui/extensions/date.dart`
 - Source: `packages/nexa_core/lib/src/extensions/date/validators.dart`
-- Signature: `extension DateValidators on DateTime?`
+- Signature: `extension MyDateValidators on DateTime?`
 
-Validation and boolean checks for nullable [DateTime] values.
+Checks on a nullable [DateTime].
 
-These helpers are null-safe and return `false` for most checks when the
-receiver is `null`.
+Every check returns `false` when this value, or a date it is compared
+with, is `null`.
 
 Owned public members:
 - `bool equals (DateTime? other)`
@@ -18724,78 +18825,6 @@ Owned public members:
 - `bool isSameWeek (DateTime? other)`
 - `bool isSameYear (DateTime? other)`
 
-### `IterableDateTimeHelper`
-
-- Kind: extension
-- Import: `package:nexa_ui/extensions/date.dart`
-- Source: `packages/nexa_core/lib/src/extensions/date/iterable.dart`
-- Signature: `extension IterableDateTimeHelper on Iterable<DateTime>`
-
-Aggregate and utility helpers for [Iterable<DateTime>].
-
-Owned public members:
-- `DateTime max ()`
-- `DateTime min ()`
-- `Duration get span`
-
-### `MyDate`
-
-- Kind: extension
-- Import: `package:nexa_ui/extensions/date.dart`
-- Source: `packages/nexa_core/lib/src/extensions/date/misc.dart`
-- Signature: `extension MyDate on DateTime`
-
-Static helpers for common [DateTime] values.
-
-Owned public members:
-- `static DateTime max (DateTime left, DateTime right)`
-- `static DateTime min (DateTime left, DateTime right)`
-- `static DateTime tomorrow ()`
-- `static DateTime yesterday ()`
-
-### `MyDateFormats`
-
-- Kind: class
-- Import: `package:nexa_ui/extensions/date.dart`
-- Source: `packages/nexa_core/lib/src/extensions/date/converters.dart`
-- Signature: `class MyDateFormats`
-
-Common date/time format patterns used across the package.
-
-Owned public members:
-- `static const date;`
-- `static const dateTime;`
-- `static const day;`
-- `static const defaultDate;`
-- `static const defaultDateTime;`
-- `static const fullDate;`
-- `static const fullDay;`
-- `static const month;`
-- `static const monthDay;`
-- `static const monthYear;`
-- `static const shortDay;`
-- `static const time24;`
-- `static const time;`
-- `static const year;`
-
-### `MyDateNameStyle`
-
-- Kind: enum
-- Import: `package:nexa_ui/extensions/date.dart`
-- Source: `packages/nexa_core/lib/src/extensions/date/converters.dart`
-- Signature: `enum MyDateNameStyle`
-
-How long a month or weekday name is, as used by `toMonth` and
-`toWeekday`.
-
-The names come from intl's `DateFormat`, so they follow the locale. The
-examples are English.
-
-Owned public members:
-- `full`
-- `narrow`
-- `short`
-
 ### `MyDayPeriod`
 
 - Kind: enum
@@ -18804,9 +18833,9 @@ Owned public members:
 - Signature: `enum MyDayPeriod`
 
 The part of the day a time falls in, as returned by
-[DateConversions.dayPeriod].
+[MyDateConverters.dayPeriod].
 
-Map it to your own translated text when [DateConversions.greeting]'s
+Map it to your own translated text when [MyDateConverters.greeting]'s
 English is not enough.
 
 Owned public members:
@@ -18815,21 +18844,6 @@ Owned public members:
 - `morning`
 - `night`
 - `static MyDayPeriod fromHour (int hour)`
-
-### `ParseDateTime`
-
-- Kind: extension
-- Import: `package:nexa_ui/extensions/date.dart`
-- Source: `packages/nexa_core/lib/src/extensions/date/converters.dart`
-- Signature: `extension ParseDateTime on String?`
-
-Parsing helpers for nullable date/time strings.
-
-These helpers support both explicit patterns and best-effort parsing.
-
-Owned public members:
-- `DateTime? toDateTime ({bool utc = false, String? format})`
-- `bool get isDate`
 
 ### `ParseTimeOfDay`
 

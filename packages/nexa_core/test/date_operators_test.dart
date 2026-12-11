@@ -2,7 +2,7 @@ import 'package:nexa_core/nexa_core.dart';
 import 'package:test/test.dart';
 
 void main() {
-  group('DateTimeOperators', () {
+  group('MyDateOperators', () {
     final a = DateTime(2024, 3, 15, 10);
     final b = DateTime(2024, 3, 15, 12);
 
@@ -25,7 +25,7 @@ void main() {
     });
   });
 
-  group('DateTimeOperations', () {
+  group('MyDateArithmetic', () {
     final cases = <String, (DateTime, DateTime)>{
       'addYears': (DateTime(2020, 12, 31).addYears(2), DateTime(2022, 12, 31)),
       'addYears from leap day clamps to Feb 28': (

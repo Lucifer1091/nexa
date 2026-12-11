@@ -34,8 +34,8 @@ void main() {
         none.isSameYear(friday),
         none.equals(friday),
         friday.equals(null),
-        DateValidators(friday).isAfter(null),
-        DateValidators(friday).isBefore(null),
+        MyDateValidators(friday).isAfter(null),
+        MyDateValidators(friday).isBefore(null),
         friday.isBetween(null, friday),
         friday.isSameMonth(null),
         none.isFirstDayOfMonth,
@@ -104,10 +104,10 @@ void main() {
     final later = DateTime(2024, 3, 15, 12);
 
     test('isAfter / isBefore / OrEqualTo', () {
-      expect(DateValidators(later).isAfter(earlier), isTrue);
-      expect(DateValidators(earlier).isAfter(later), isFalse);
-      expect(DateValidators(earlier).isBefore(later), isTrue);
-      expect(DateValidators(later).isBefore(earlier), isFalse);
+      expect(MyDateValidators(later).isAfter(earlier), isTrue);
+      expect(MyDateValidators(earlier).isAfter(later), isFalse);
+      expect(MyDateValidators(earlier).isBefore(later), isTrue);
+      expect(MyDateValidators(later).isBefore(earlier), isFalse);
       expect(earlier.isAfterOrEqualTo(earlier), isTrue);
       expect(later.isAfterOrEqualTo(earlier), isTrue);
       expect(earlier.isAfterOrEqualTo(later), isFalse);

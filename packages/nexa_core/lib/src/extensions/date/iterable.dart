@@ -1,18 +1,30 @@
-/// Aggregate and utility helpers for [Iterable<DateTime>].
-extension IterableDateTimeHelper on Iterable<DateTime> {
-  /// Get the maximum date in the iterable.
+/// Aggregate helpers for a collection of [DateTime]s.
+///
+/// Dates are compared as moments, so UTC and local values can be mixed.
+extension MyDateIterable on Iterable<DateTime> {
+  /// Returns the latest date.
   ///
-  /// Throws [StateError] if the iterable is empty.
+  /// Throws a [StateError] if the iterable is empty.
+  ///
+  /// Example:
+  /// ```dart
+  /// [DateTime(2024, 1, 5), DateTime(2024, 3, 1)].max(); // 2024-03-01
+  /// ```
   DateTime max() => reduce((a, b) => a.isAfter(b) ? a : b);
 
-  /// Get the minimum date in the iterable.
+  /// Returns the earliest date.
   ///
-  /// Throws [StateError] if the iterable is empty.
+  /// Throws a [StateError] if the iterable is empty.
+  ///
+  /// Example:
+  /// ```dart
+  /// [DateTime(2024, 1, 5), DateTime(2024, 3, 1)].min(); // 2024-01-05
+  /// ```
   DateTime min() => reduce((a, b) => a.isBefore(b) ? a : b);
 
-  /// Get the span between the earliest and latest dates.
+  /// Returns the time between the earliest and the latest date.
   ///
-  /// Throws [StateError] if the iterable is empty.
+  /// Throws a [StateError] if the iterable is empty.
   ///
   /// Example:
   /// ```dart
@@ -21,7 +33,7 @@ extension IterableDateTimeHelper on Iterable<DateTime> {
   ///   DateTime(2023, 1, 10),
   ///   DateTime(2023, 1, 5),
   /// ];
-  /// print(dates.span); // Duration(days: 9)
+  /// print(dates.span.inDays); // 9
   /// ```
   Duration get span => max().difference(min());
 }

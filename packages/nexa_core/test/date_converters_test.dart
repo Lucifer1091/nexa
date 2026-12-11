@@ -5,7 +5,7 @@ import 'package:test/test.dart';
 void main() {
   final friday = DateTime(2024, 3, 15, 14, 5, 7, 123);
 
-  group('DateConversions', () {
+  group('MyDateConverters', () {
     test('format with default and custom patterns', () {
       expect(friday.format(), 'Mar 15, 2024 02:05 PM');
       expect(
@@ -230,7 +230,7 @@ void main() {
     });
   });
 
-  group('ParseDateTime', () {
+  group('MyDateParsing', () {
     test('isDate', () {
       expect('2024-03-15'.isDate, isTrue);
       expect('15/03/2024'.isDate, isTrue);

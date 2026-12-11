@@ -2,7 +2,7 @@ import 'package:nexa_core/nexa_core.dart';
 import 'package:test/test.dart';
 
 void main() {
-  group('DateTimeIterables.to', () {
+  group('MyDateRanges.to', () {
     final start = DateTime(2024, 3, 1);
     final end = DateTime(2024, 3, 4);
 
@@ -87,7 +87,7 @@ void main() {
     });
   });
 
-  group('closestTo / closestIndexTo', () {
+  group('closestTo', () {
     final dates = [
       DateTime(2024, 1, 1),
       DateTime(2024, 6, 15),
@@ -95,15 +95,21 @@ void main() {
     ];
 
     test('finds the nearest date', () {
-      final target = DateTime(2024, 3, 10);
-      expect(target.closestIndexTo(dates), 2);
-      expect(target.closestTo(dates), DateTime(2024, 3, 1));
-      expect(DateTime(2023).closestIndexTo(dates), 0);
+      expect(DateTime(2024, 3, 10).closestTo(dates), DateTime(2024, 3, 1));
+      expect(DateTime(2023).closestTo(dates), DateTime(2024, 1, 1));
       expect(DateTime(2025).closestTo(dates), DateTime(2024, 6, 15));
     });
 
-    test('empty input returns null', () {
-      expect(DateTime(2024).closestIndexTo(const []), isNull);
+    test('first date wins a tie', () {
+      final tie = [DateTime(2024, 1, 1), DateTime(2024, 1, 3)];
+      expect(DateTime(2024, 1, 2).closestTo(tie), DateTime(2024, 1, 1));
+    });
+
+    test('works with lazy iterables and empty input', () {
+      expect(
+        DateTime(2024, 6, 1).closestTo(dates.where((d) => d.month > 2)),
+        DateTime(2024, 6, 15),
+      );
       expect(DateTime(2024).closestTo(const []), isNull);
     });
   });
@@ -124,7 +130,7 @@ void main() {
     });
   });
 
-  group('IterableDateTimeHelper', () {
+  group('MyDateIterable', () {
     final dates = [
       DateTime(2023, 1, 1),
       DateTime(2023, 1, 10),
@@ -132,16 +138,16 @@ void main() {
     ];
 
     test('max, min, span', () {
-      expect(IterableDateTimeHelper(dates).max(), DateTime(2023, 1, 10));
-      expect(IterableDateTimeHelper(dates).min(), DateTime(2023, 1, 1));
+      expect(MyDateIterable(dates).max(), DateTime(2023, 1, 10));
+      expect(MyDateIterable(dates).min(), DateTime(2023, 1, 1));
       expect(dates.span, const Duration(days: 9));
       expect([DateTime(2023)].span, Duration.zero);
     });
 
     test('empty iterables throw StateError', () {
       final empty = <DateTime>[];
-      expect(() => IterableDateTimeHelper(empty).max(), throwsStateError);
-      expect(() => IterableDateTimeHelper(empty).min(), throwsStateError);
+      expect(() => MyDateIterable(empty).max(), throwsStateError);
+      expect(() => MyDateIterable(empty).min(), throwsStateError);
       expect(() => empty.span, throwsStateError);
     });
   });

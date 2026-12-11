@@ -5,7 +5,7 @@ void main() {
   // Friday, 15 March 2024, 14:38:27.123456 (local time).
   final friday = DateTime(2024, 3, 15, 14, 38, 27, 123, 456);
 
-  group('DateTimeGetters', () {
+  group('MyDatePeriods', () {
     final cases = <String, (DateTime, DateTime)>{
       'startOfYear': (friday.startOfYear, DateTime(2024)),
       'startOfMonth': (friday.startOfMonth, DateTime(2024, 3)),
@@ -104,7 +104,7 @@ void main() {
     });
   });
 
-  group('DateTimeSetters', () {
+  group('MyDateAdjusters', () {
     final setterCases = <String, (DateTime, DateTime)>{
       'truncateSeconds': (
         friday.truncateSeconds(),

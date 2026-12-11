@@ -23,9 +23,9 @@ enum MyDateNameStyle {
 }
 
 /// The part of the day a time falls in, as returned by
-/// [DateConversions.dayPeriod].
+/// [MyDateConverters.dayPeriod].
 ///
-/// Map it to your own translated text when [DateConversions.greeting]'s
+/// Map it to your own translated text when [MyDateConverters.greeting]'s
 /// English is not enough.
 enum MyDayPeriod {
   /// `05:00` to `11:59`.
@@ -49,7 +49,11 @@ enum MyDayPeriod {
   };
 }
 
-/// Common date/time format patterns used across the package.
+/// Ready-made patterns for [MyDateConverters.format].
+///
+/// Month and weekday names follow the locale, but the order of the parts is
+/// fixed. For a locale's own date order, use intl's named formats such as
+/// `DateFormat.yMMMd(locale)`.
 class MyDateFormats {
   MyDateFormats._();
 
@@ -97,16 +101,23 @@ class MyDateFormats {
   static const fullDate = 'EEE MMM dd, yyyy';
 }
 
-/// Conversion helpers on [DateTime] for formatting, ranges, and calendar math.
-extension DateConversions on DateTime {
-  /// Formats the [DateTime] value to a string using the specified [pattern] and [locale].
+/// Formatting, names and calendar values for [DateTime].
+extension MyDateConverters on DateTime {
+  /// Formats this date with an intl [pattern], by default
+  /// [MyDateFormats.dateTime].
   ///
   /// When [locale] is `null`, [Intl.defaultLocale] is used. Locales other than
   /// English need their date symbols loaded first, for example with
   /// `initializeDateFormatting` from `package:intl/date_symbol_data_local.dart`
   /// (Flutter's localization delegates do this for you).
   ///
-  /// Returns the formatted string.
+  /// Example:
+  /// ```dart
+  /// final date = DateTime(2024, 12, 31, 23, 59);
+  /// date.format(); // Dec 31, 2024 11:59 PM
+  /// date.format(pattern: MyDateFormats.defaultDate); // 2024-12-31
+  /// date.format(pattern: 'EEEE', locale: 'de'); // Dienstag
+  /// ```
   String format({String pattern = MyDateFormats.dateTime, String? locale}) =>
       DateFormat(pattern, locale).format(this);
 
@@ -169,9 +180,13 @@ extension DateConversions on DateTime {
     MyDayPeriod.night => 'Good Night',
   };
 
-  /// Calculates the total minutes represented by the time of day of the [DateTime] value.
+  /// Minutes since midnight, from this date's hour and minute. Seconds are
+  /// ignored.
   ///
-  /// Returns the total minutes.
+  /// Example:
+  /// ```dart
+  /// DateTime(2024, 1, 1, 14, 30).totalMinutes; // 870
+  /// ```
   int get totalMinutes => hour * 60 + minute;
 
   /// Returns how far this date is from now, such as "about 3 hours ago" or,
@@ -264,6 +279,13 @@ extension DateConversions on DateTime {
   ///
   /// The age goes up on the birthday itself. Someone born on February 29th
   /// turns a year older on March 1st in years without that day.
+  ///
+  /// Example:
+  /// ```dart
+  /// // On 2024-06-15:
+  /// DateTime(2000, 6, 15).toAge; // 24
+  /// DateTime(2000, 6, 16).toAge; // 23
+  /// ```
   int get toAge {
     final DateTime now = DateTime.now();
     final bool beforeBirthday =
@@ -271,30 +293,32 @@ extension DateConversions on DateTime {
     return now.year - year - (beforeBirthday ? 1 : 0);
   }
 
-  /// Gets the Unix timestamp of this [DateTime].
-  ///
-  /// Returns the Unix timestamp in seconds as an integer.
-  int get timestamp => millisecondsSinceEpoch ~/ 1000;
-
-  /// Gets the number of days in the month of this [DateTime].
-  ///
-  /// This method calculates the number of days in the current month of the
-  /// [DateTime] instance, accounting for leap years.
-  ///
-  /// Returns the number of days in the month as an integer.
+  /// This moment as Unix time: whole seconds since 1970-01-01 UTC, with the
+  /// milliseconds dropped.
   ///
   /// Example:
   /// ```dart
-  /// DateTime date = DateTime(2024, 2);
-  /// int daysInFebruary = date.daysInMonth; // 29
+  /// DateTime.utc(2024, 1, 1).timestamp; // 1704067200
+  /// ```
+  int get timestamp => millisecondsSinceEpoch ~/ 1000;
+
+  /// The number of days in this date's month, from 28 to 31, counting leap
+  /// years.
+  ///
+  /// Example:
+  /// ```dart
+  /// DateTime(2024, 2).daysInMonth; // 29
+  /// DateTime(2023, 2).daysInMonth; // 28
   /// ```
   int get daysInMonth => DateTime.utc(year, month + 1, 0).day;
 
-  /// Calculates the day of the year (1-based index) for the current date.
+  /// The day of the year, from 1 (January 1st) to 365, or 366 in a leap year.
   ///
-  /// The day of the year is calculated as the 1-based index of the current date
-  /// within its year. For example, January 1st returns 1, February 1st returns 32,
-  /// and December 31st returns 365 (or 366 in a leap year).
+  /// Example:
+  /// ```dart
+  /// DateTime(2024, 2, 1).dayOfYear; // 32
+  /// DateTime(2024, 12, 31).dayOfYear; // 366
+  /// ```
   int get dayOfYear {
     // Compare calendar dates in UTC so DST shifts and the time of day cannot
     // shorten the difference by a day.
@@ -304,33 +328,34 @@ extension DateConversions on DateTime {
     return DateTime.utc(year, month, day).difference(jan1st).inDays + 1;
   }
 
-  /// Returns the duration difference between this value and current time.
+  /// How far this date is from now: positive when it is in the future,
+  /// negative when it is in the past. Same as `difference(DateTime.now())`.
   Duration fromNow() => difference(DateTime.now());
 
-  /// Returns the hour in 12-hour format.
+  /// The hour on a 12-hour clock, from 1 to 12. Midnight and noon are both 12.
   ///
-  /// Useful for formatting times with AM/PM. Returns 12 for midnight and noon.
+  /// Example:
+  /// ```dart
+  /// DateTime(2024, 1, 1, 0).hour12; // 12
+  /// DateTime(2024, 1, 1, 15).hour12; // 3
+  /// ```
   int get hour12 {
     if (hour == 0 || hour == 12) return 12;
 
     return hour % 12;
   }
 
-  /// Returns the quarter of the year.
-  ///
-  /// - Q1: January, February, March
-  /// - Q2: April, May, June
-  /// - Q3: July, August, September
-  /// - Q4: October, November, December
+  /// The quarter of the year this date falls in, from 1 to 4:
+  /// - 1: January to March;
+  /// - 2: April to June;
+  /// - 3: July to September;
+  /// - 4: October to December.
   int get quarter => (month - 1) ~/ 3 + 1;
 
-  /// Returns the timezone offset in a formatted string.
+  /// This value's time zone offset as text, such as `+05:30`. A UTC value
+  /// gives `+00:00`.
   ///
-  /// The output format is `+/-HH:mm` by default.
-  ///
-  /// Set [separateWithColon] to `false` for compact output (`+/-HHmm`).
-  ///
-  /// Example: `+05:30` or `+0530`.
+  /// Pass `false` to leave out the colon, as in `+0530`.
   String timeZoneFormatted([bool separateWithColon = true]) {
     final int inMinutes = timeZoneOffset.abs().inMinutes;
 
@@ -343,17 +368,15 @@ extension DateConversions on DateTime {
         minutes.toString().padLeft(2, '0');
   }
 
-  /// Returns a UTC [DateTime] with the same date and clock fields, down to
-  /// the microsecond.
+  /// A UTC [DateTime] with the same date and clock fields, down to the
+  /// microsecond.
   ///
   /// Unlike [DateTime.toUtc], the moment changes: 10:00 local becomes 10:00
-  /// UTC.
+  /// UTC. Use it when a local value really meant UTC.
   ///
   /// Example:
   /// ```dart
-  /// final dateTime = DateTime.now();
-  /// final utcDateTime = dateTime.asUtc;
-  /// print('UTC DateTime: $utcDateTime');
+  /// DateTime(2024, 1, 1, 10).asUtc; // 2024-01-01 10:00:00.000Z
   /// ```
   DateTime get asUtc => DateTime.utc(
     year,
@@ -367,14 +390,22 @@ extension DateConversions on DateTime {
   );
 }
 
-/// Parsing helpers for nullable date/time strings.
+/// Date parsing for nullable strings.
 ///
-/// These helpers support both explicit patterns and best-effort parsing.
-extension ParseDateTime on String? {
-  /// Checks whether this string can be interpreted as a date/time value.
+/// `null` and blank strings are never dates.
+extension MyDateParsing on String? {
+  /// Whether this string is a date: either a day-first date matching
+  /// [MyRegex.date], such as `31/12/2024`, or anything [DateTime.parse]
+  /// accepts, such as `2024-12-31T10:00:00Z`.
   ///
-  /// This first checks [MyRegex.date], then falls back to [DateTime.parse].
   /// Every string it accepts can be read by [toDateTime].
+  ///
+  /// Example:
+  /// ```dart
+  /// '31/12/2024'.isDate; // true
+  /// '2024-12-31 10:00'.isDate; // true
+  /// 'tomorrow'.isDate; // false
+  /// ```
   bool get isDate {
     if (isBlank) return false;
 

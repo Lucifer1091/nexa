@@ -1,39 +1,37 @@
 import 'operators.dart';
 import 'sanitizers.dart';
 
-/// Sequence and comparison helpers for [DateTime].
-extension DateTimeIterables on DateTime {
-  /// Generates the dates from `this` towards [end], stepping by [by].
+/// Range and nearest-date helpers for [DateTime].
+extension MyDateRanges on DateTime {
+  /// Returns the dates from this one to [end], one [by] step apart.
   ///
-  /// When [inclusive] is `true` (the default) both `this` and [end] (if a
-  /// step lands on it) are yielded. When [inclusive] is `false` both
-  /// boundaries are excluded: the sequence starts one step after `this` and
-  /// stops before [end].
+  /// When [inclusive] is `true` (the default), the sequence starts with this
+  /// date and includes [end] if a step lands exactly on it. When [inclusive] is
+  /// `false`, both ends are left out: the sequence starts one step after this
+  /// date and stops before [end].
   ///
-  /// If [forceIncludeLast] is `true` and the last step overshoots [end],
-  /// [end] is yielded as the final value (also when [inclusive] is `false`).
+  /// If [forceIncludeLast] is `true` and the last step overshoots [end], [end]
+  /// is added as the final value, also when [inclusive] is `false`.
   ///
-  /// When `this` is after [end] the dates are yielded in descending order.
-  /// A step of whole days (the default) moves by calendar days, so local dates
-  /// keep their time of day across daylight saving changes. Any other step is
-  /// an exact duration ([DateTime.add]).
+  /// When this date is after [end], the dates count down. A whole-day step
+  /// (the default is one day) moves by calendar days, so local dates keep their
+  /// time of day across daylight saving changes; any other step adds an exact
+  /// duration.
   ///
   /// Throws an [ArgumentError] if [by] is not positive.
   ///
+  /// The sequence is lazy, so it is only computed as you iterate it.
+  ///
   /// Example:
   /// ```dart
-  /// final startDate = DateTime(2024, 6, 1);
-  /// final endDate = startDate.endOfMonth;
-  ///
-  /// final dates = startDate.to(
-  ///   endDate,
-  ///   inclusive: false,
-  ///   by: const Duration(days: 5),
-  /// );
-  ///
-  /// for (final date in dates) {
-  ///   print(date.toIso8601String());
-  /// }
+  /// final start = DateTime(2024, 6, 1);
+  /// start.to(DateTime(2024, 6, 4)); // Jun 1, 2, 3, 4
+  /// start.to(DateTime(2024, 6, 4), inclusive: false); // Jun 2, 3
+  /// start.to(
+  ///   DateTime(2024, 6, 10),
+  ///   by: const Duration(days: 4),
+  ///   forceIncludeLast: true,
+  /// ); // Jun 1, 5, 9, 10
   /// ```
   Iterable<DateTime> to(
     DateTime end, {
@@ -93,27 +91,21 @@ extension DateTimeIterables on DateTime {
     }
   }
 
-  /// Returns this [DateTime] clamped to be in the range [min]-[max].
+  /// Returns this date limited to the range from [min] to [max].
   ///
-  /// The comparison is done using [compareTo].
-  ///
-  /// The arguments [min] and [max] must form a valid range where
-  /// `min.compareTo(max) <= 0`.
+  /// Returns [min] when this date is before it, [max] when this date is after
+  /// it, and this date otherwise. Either bound can be left out. Dates are
+  /// compared as moments, and [min] must not be after [max] (checked by an
+  /// assert).
   ///
   /// Example:
   /// ```dart
-  /// var result = DateTime(2022, DateTime.october, 15).clamp(
-  ///   min: DateTime(2022, DateTime.september, 1),
-  ///   max: DateTime(2022, DateTime.september, 30),
-  /// ); // DateTime(2022, DateTime.september, 30);
-  /// result = DateTime(2022, DateTime.august, 21).clamp(
-  ///   min: DateTime(2022, DateTime.september, 15),
-  ///   max: DateTime(2022, DateTime.september, 30),
-  /// ); // DateTime(2022, DateTime.september, 15);
-  /// result = DateTime(2022, DateTime.september, 1).clamp(
-  ///   min: DateTime(2022, DateTime.august, 1),
-  ///   max: DateTime(2022, DateTime.september, 30),
-  /// ); // DateTime(2022, DateTime.september, 1);
+  /// final min = DateTime(2022, 9, 1);
+  /// final max = DateTime(2022, 9, 30);
+  /// DateTime(2022, 10, 15).clamp(min: min, max: max); // 2022-09-30
+  /// DateTime(2022, 8, 21).clamp(min: min, max: max); // 2022-09-01
+  /// DateTime(2022, 9, 10).clamp(min: min, max: max); // 2022-09-10
+  /// DateTime(2022, 8, 21).clamp(max: max); // 2022-08-21
   /// ```
   DateTime clamp({DateTime? min, DateTime? max}) {
     assert(
@@ -131,74 +123,46 @@ extension DateTimeIterables on DateTime {
     return this;
   }
 
-  /// Returns the index of the closest date to the current [DateTime]
-  /// from the given [Iterable] of dates. Returns `null` if the iterable is empty.
+  /// Returns the date in [dates] nearest to this one, or `null` if [dates]
+  /// is empty. When two dates are equally close, the first one wins.
   ///
   /// Example:
   /// ```dart
-  /// final today = DateTime.now();
   /// final dates = [DateTime(2024, 1, 1), DateTime(2024, 6, 15)];
-  /// final closestIndex = today.closestIndexTo(dates);
+  /// DateTime(2024, 5, 1).closestTo(dates); // 2024-06-15
   /// ```
-  int? closestIndexTo(Iterable<DateTime> datesArray) {
-    if (datesArray.isEmpty) return null;
-
-    int? index;
-    Duration? minDifference;
-    int i = 0;
-    for (final DateTime date in datesArray) {
-      final Duration difference = date.difference(this).abs();
-      if (minDifference == null || difference < minDifference) {
-        minDifference = difference;
-        index = i;
-      }
-      i++;
-    }
-
-    return index;
-  }
-
-  /// Returns the closest date to the current [DateTime] from the given
-  /// [Iterable] of dates. Returns `null` if the iterable is empty.
-  ///
-  /// Example:
-  /// ```dart
-  /// final today = DateTime.now();
-  /// final dates = [DateTime(2024, 1, 1), DateTime(2024, 6, 15)];
-  /// final closestDate = today.closestTo(dates);
-  /// ```
-  DateTime? closestTo(Iterable<DateTime> datesArray) {
-    if (datesArray.isEmpty) return null;
-
+  DateTime? closestTo(Iterable<DateTime> dates) {
     DateTime? closest;
-    Duration? minDifference;
-    for (final DateTime date in datesArray) {
-      final Duration difference = date.difference(this).abs();
-      if (minDifference == null || difference < minDifference) {
-        minDifference = difference;
-        closest = date;
-      }
+    Duration? best;
+    for (final DateTime date in dates) {
+      final Duration gap = date.difference(this).abs();
+      if (best == null || gap < best) (closest, best) = (date, gap);
     }
     return closest;
   }
 }
 
-/// Static helpers for common [DateTime] values.
+/// Static helpers for common [DateTime] values, called on the extension name,
+/// such as `MyDate.tomorrow()`.
 extension MyDate on DateTime {
-  /// Current date/time (same as [DateTime.now]).
+  /// The current date and time. Same as [DateTime.now].
   static DateTime now() => DateTime.now();
 
-  /// Tomorrow at the same hour/minute/second as now.
+  /// Tomorrow at the current time of day, one calendar day after
+  /// [DateTime.now].
   static DateTime tomorrow() => DateTime.now().nextDay;
 
-  /// Yesterday at the same hour/minute/second as now.
+  /// Yesterday at the current time of day, one calendar day before
+  /// [DateTime.now].
   static DateTime yesterday() => DateTime.now().previousDay;
 
-  /// Returns the earlier of [left] and [right].
+  /// Returns the earlier of [left] and [right], or [left] when they are the
+  /// same moment.
   static DateTime min(DateTime left, DateTime right) =>
       left.isAfter(right) ? right : left;
 
-  /// Returns the later of [left] and [right].
+  /// Returns the later of [left] and [right], or [left] when they are the
+  /// same moment.
   static DateTime max(DateTime left, DateTime right) =>
       left.isBefore(right) ? right : left;
 }

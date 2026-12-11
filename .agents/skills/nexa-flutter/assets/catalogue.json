@@ -2804,49 +2804,6 @@
       "directImportAllowed": true
     },
     {
-      "name": "DateConversions",
-      "kind": "extension",
-      "signature": "extension DateConversions on DateTime",
-      "documentation": "Conversion helpers on [DateTime] for formatting, ranges, and calendar math.",
-      "members": [
-        "DateTime get asUtc",
-        "Duration fromNow ()",
-        "MyDayPeriod get dayPeriod",
-        "String format ({String pattern = MyDateFormats.dateTime, String? locale})",
-        "String greeting ()",
-        "String timeAgo ({String? locale, DateTime? clock})",
-        "String timeZoneFormatted ([bool separateWithColon = true])",
-        "String toHuman ({String? locale, DateTime? clock})",
-        "String toMonth ({MyDateNameStyle style = MyDateNameStyle.full, String? locale})",
-        "String toWeekday ({MyDateNameStyle style = MyDateNameStyle.full, String? locale})",
-        "int get dayOfYear",
-        "int get daysInMonth",
-        "int get hour12",
-        "int get quarter",
-        "int get timestamp",
-        "int get toAge",
-        "int get totalMinutes",
-        "int get weekNumber"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_core/lib/src/extensions/date/converters.dart",
-      "domain": "extensions",
-      "family": "date",
-      "reference": "references/extensions-values.md",
-      "imports": [
-        "package:nexa_ui/extensions/date.dart",
-        "package:nexa_core/date.dart",
-        "package:nexa_core/nexa_core.dart",
-        "package:nexa_ui/nexa_ui.dart",
-        "package:nexa_ui/utilities.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_ui/extensions/date.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
       "name": "DateRange",
       "kind": "extension",
       "signature": "extension DateRange on DateTimeRange",
@@ -3009,178 +2966,6 @@
       "directImportAllowed": true
     },
     {
-      "name": "DateTimeGetters",
-      "kind": "extension",
-      "signature": "extension DateTimeGetters on DateTime",
-      "documentation": "Read-only derived values for [DateTime], such as period boundaries\nand next/previous units.\n\nDay, week, month and year steps use calendar fields, so they keep the time\nof day across daylight saving changes.",
-      "members": [
-        "DateTime get endOfDay",
-        "DateTime get endOfHour",
-        "DateTime get endOfMonth",
-        "DateTime get endOfWeek",
-        "DateTime get endOfYear",
-        "DateTime get nextDay",
-        "DateTime get nextMonth",
-        "DateTime get nextWeek",
-        "DateTime get nextYear",
-        "DateTime get previousDay",
-        "DateTime get previousMonth",
-        "DateTime get previousWeek",
-        "DateTime get previousYear",
-        "DateTime get startOfDay",
-        "DateTime get startOfHour",
-        "DateTime get startOfMonth",
-        "DateTime get startOfWeek",
-        "DateTime get startOfYear"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_core/lib/src/extensions/date/sanitizers.dart",
-      "domain": "extensions",
-      "family": "date",
-      "reference": "references/extensions-values.md",
-      "imports": [
-        "package:nexa_ui/extensions/date.dart",
-        "package:nexa_core/date.dart",
-        "package:nexa_core/nexa_core.dart",
-        "package:nexa_ui/nexa_ui.dart",
-        "package:nexa_ui/utilities.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_ui/extensions/date.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "DateTimeIterables",
-      "kind": "extension",
-      "signature": "extension DateTimeIterables on DateTime",
-      "documentation": "Sequence and comparison helpers for [DateTime].",
-      "members": [
-        "DateTime clamp ({DateTime? min, DateTime? max})",
-        "DateTime? closestTo (Iterable<DateTime> datesArray)",
-        "Iterable<DateTime> to (DateTime end, {Duration by = const Duration(days: 1), bool inclusive = true, bool forceIncludeLast = false})",
-        "int? closestIndexTo (Iterable<DateTime> datesArray)"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_core/lib/src/extensions/date/misc.dart",
-      "domain": "extensions",
-      "family": "date",
-      "reference": "references/extensions-values.md",
-      "imports": [
-        "package:nexa_ui/extensions/date.dart",
-        "package:nexa_core/date.dart",
-        "package:nexa_core/nexa_core.dart",
-        "package:nexa_ui/nexa_ui.dart",
-        "package:nexa_ui/utilities.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_ui/extensions/date.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "DateTimeOperations",
-      "kind": "extension",
-      "signature": "extension DateTimeOperations on DateTime",
-      "documentation": "Calendar-style add/subtract helpers for [DateTime].\n\nDay, week, month, quarter and year steps change calendar fields and keep\nthe time of day, also across daylight saving changes. Hour and minute steps\nadd exact durations.",
-      "members": [
-        "DateTime addDays (int days)",
-        "DateTime addHours (int hours)",
-        "DateTime addMinutes (int minutes)",
-        "DateTime addMonths (int months)",
-        "DateTime addQuarters (int quarters)",
-        "DateTime addWeeks (int weeks)",
-        "DateTime addWorkingDays (int days)",
-        "DateTime addYears (int years)",
-        "DateTime subtractDays (int days)",
-        "DateTime subtractHours (int hours)",
-        "DateTime subtractMinutes (int minutes)",
-        "DateTime subtractMonths (int months)",
-        "DateTime subtractQuarters (int quarters)",
-        "DateTime subtractWorkingDays (int days)",
-        "DateTime subtractYears (int years)"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_core/lib/src/extensions/date/operators.dart",
-      "domain": "extensions",
-      "family": "date",
-      "reference": "references/extensions-values.md",
-      "imports": [
-        "package:nexa_ui/extensions/date.dart",
-        "package:nexa_core/date.dart",
-        "package:nexa_core/nexa_core.dart",
-        "package:nexa_ui/nexa_ui.dart",
-        "package:nexa_ui/utilities.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_ui/extensions/date.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "DateTimeOperators",
-      "kind": "extension",
-      "signature": "extension DateTimeOperators on DateTime",
-      "documentation": "Operator overloads for concise [DateTime] comparisons and arithmetic.",
-      "members": [
-        "DateTime operator + (Duration duration)",
-        "DateTime operator - (Duration duration)",
-        "bool operator < (DateTime other)",
-        "bool operator <= (DateTime other)",
-        "bool operator > (DateTime other)",
-        "bool operator >= (DateTime other)"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_core/lib/src/extensions/date/operators.dart",
-      "domain": "extensions",
-      "family": "date",
-      "reference": "references/extensions-values.md",
-      "imports": [
-        "package:nexa_ui/extensions/date.dart",
-        "package:nexa_core/date.dart",
-        "package:nexa_core/nexa_core.dart",
-        "package:nexa_ui/nexa_ui.dart",
-        "package:nexa_ui/utilities.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_ui/extensions/date.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "DateTimeSetters",
-      "kind": "extension",
-      "signature": "extension DateTimeSetters on DateTime",
-      "documentation": "Helpers that move or round a [DateTime].",
-      "members": [
-        "DateTime lastWeekday (int weekday)",
-        "DateTime nextWeekday (int weekday)",
-        "DateTime roundToMinutes (int step)",
-        "DateTime truncateSeconds ()"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_core/lib/src/extensions/date/sanitizers.dart",
-      "domain": "extensions",
-      "family": "date",
-      "reference": "references/extensions-values.md",
-      "imports": [
-        "package:nexa_ui/extensions/date.dart",
-        "package:nexa_core/date.dart",
-        "package:nexa_core/nexa_core.dart",
-        "package:nexa_ui/nexa_ui.dart",
-        "package:nexa_ui/utilities.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_ui/extensions/date.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
       "name": "DateTimeWithinRange",
       "kind": "extension",
       "signature": "extension DateTimeWithinRange on DateTime?",
@@ -3197,69 +2982,6 @@
       "imports": [
         "package:nexa_ui/extensions/date.dart",
         "package:nexa_ui/nexa_ui.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_ui/extensions/date.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "DateValidators",
-      "kind": "extension",
-      "signature": "extension DateValidators on DateTime?",
-      "documentation": "Validation and boolean checks for nullable [DateTime] values.\n\nThese helpers are null-safe and return `false` for most checks when the\nreceiver is `null`.",
-      "members": [
-        "bool equals (DateTime? other)",
-        "bool get isAfternoon",
-        "bool get isAm",
-        "bool get isEvening",
-        "bool get isFirstDayOfMonth",
-        "bool get isFuture",
-        "bool get isInNextMonth",
-        "bool get isInNextYear",
-        "bool get isInPreviousMonth",
-        "bool get isInPreviousYear",
-        "bool get isLastDayOfMonth",
-        "bool get isLastWeek",
-        "bool get isLeapYear",
-        "bool get isMorning",
-        "bool get isNextWeek",
-        "bool get isNight",
-        "bool get isPast",
-        "bool get isPm",
-        "bool get isTimeZero",
-        "bool get isToday",
-        "bool get isTomorrow",
-        "bool get isWeekend",
-        "bool get isWorkday",
-        "bool get isYesterday",
-        "bool hasDurationPassed (Duration duration)",
-        "bool isAfter (DateTime? other)",
-        "bool isAfterDate (DateTime? other)",
-        "bool isAfterOrEqualTo (DateTime? other)",
-        "bool isBefore (DateTime? other)",
-        "bool isBeforeDate (DateTime? other)",
-        "bool isBeforeOrEqualTo (DateTime? other)",
-        "bool isBetween (DateTime? date1, DateTime? date2, {bool inclusive = true})",
-        "bool isSameDate (DateTime? other)",
-        "bool isSameDateAndTime (DateTime? other)",
-        "bool isSameMonth (DateTime? other)",
-        "bool isSameTime (DateTime? other)",
-        "bool isSameWeek (DateTime? other)",
-        "bool isSameYear (DateTime? other)"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_core/lib/src/extensions/date/validators.dart",
-      "domain": "extensions",
-      "family": "date",
-      "reference": "references/extensions-values.md",
-      "imports": [
-        "package:nexa_ui/extensions/date.dart",
-        "package:nexa_core/date.dart",
-        "package:nexa_core/nexa_core.dart",
-        "package:nexa_ui/nexa_ui.dart",
-        "package:nexa_ui/utilities.dart",
         "package:nexa/nexa.dart"
       ],
       "recommendedImport": "package:nexa_ui/extensions/date.dart",
@@ -5964,34 +5686,6 @@
         "package:nexa/nexa.dart"
       ],
       "recommendedImport": "package:nexa_ui/components/forms.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "IterableDateTimeHelper",
-      "kind": "extension",
-      "signature": "extension IterableDateTimeHelper on Iterable<DateTime>",
-      "documentation": "Aggregate and utility helpers for [Iterable<DateTime>].",
-      "members": [
-        "DateTime max ()",
-        "DateTime min ()",
-        "Duration get span"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_core/lib/src/extensions/date/iterable.dart",
-      "domain": "extensions",
-      "family": "date",
-      "reference": "references/extensions-values.md",
-      "imports": [
-        "package:nexa_ui/extensions/date.dart",
-        "package:nexa_core/date.dart",
-        "package:nexa_core/nexa_core.dart",
-        "package:nexa_ui/nexa_ui.dart",
-        "package:nexa_ui/utilities.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_ui/extensions/date.dart",
       "internal": false,
       "directImportAllowed": true
     },
@@ -12454,16 +12148,129 @@
       "name": "MyDate",
       "kind": "extension",
       "signature": "extension MyDate on DateTime",
-      "documentation": "Static helpers for common [DateTime] values.",
+      "documentation": "Static helpers for common [DateTime] values, called on the extension name,\nsuch as `MyDate.tomorrow()`.",
       "members": [
         "static DateTime max (DateTime left, DateTime right)",
         "static DateTime min (DateTime left, DateTime right)",
+        "static DateTime now ()",
         "static DateTime tomorrow ()",
         "static DateTime yesterday ()"
       ],
       "deprecation": "",
       "platforms": [],
       "source": "packages/nexa_core/lib/src/extensions/date/misc.dart",
+      "domain": "extensions",
+      "family": "date",
+      "reference": "references/extensions-values.md",
+      "imports": [
+        "package:nexa_ui/extensions/date.dart",
+        "package:nexa_core/date.dart",
+        "package:nexa_core/nexa_core.dart",
+        "package:nexa_ui/nexa_ui.dart",
+        "package:nexa_ui/utilities.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_ui/extensions/date.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
+      "name": "MyDateAdjusters",
+      "kind": "extension",
+      "signature": "extension MyDateAdjusters on DateTime",
+      "documentation": "Helpers that move a [DateTime] to a weekday or round its time.",
+      "members": [
+        "DateTime lastWeekday (int weekday)",
+        "DateTime nextWeekday (int weekday)",
+        "DateTime roundToMinutes (int step)",
+        "DateTime truncateSeconds ()"
+      ],
+      "deprecation": "",
+      "platforms": [],
+      "source": "packages/nexa_core/lib/src/extensions/date/sanitizers.dart",
+      "domain": "extensions",
+      "family": "date",
+      "reference": "references/extensions-values.md",
+      "imports": [
+        "package:nexa_ui/extensions/date.dart",
+        "package:nexa_core/date.dart",
+        "package:nexa_core/nexa_core.dart",
+        "package:nexa_ui/nexa_ui.dart",
+        "package:nexa_ui/utilities.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_ui/extensions/date.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
+      "name": "MyDateArithmetic",
+      "kind": "extension",
+      "signature": "extension MyDateArithmetic on DateTime",
+      "documentation": "Calendar-style add and subtract helpers for [DateTime].\n\nDay, week, month, quarter and year steps change calendar fields and keep\nthe time of day, also across daylight saving changes. Hour and minute steps\nadd exact durations. Every result keeps this value's UTC or local mode, and\na negative number moves the other way.",
+      "members": [
+        "DateTime addDays (int days)",
+        "DateTime addHours (int hours)",
+        "DateTime addMinutes (int minutes)",
+        "DateTime addMonths (int months)",
+        "DateTime addQuarters (int quarters)",
+        "DateTime addWeeks (int weeks)",
+        "DateTime addWorkingDays (int days)",
+        "DateTime addYears (int years)",
+        "DateTime subtractDays (int days)",
+        "DateTime subtractHours (int hours)",
+        "DateTime subtractMinutes (int minutes)",
+        "DateTime subtractMonths (int months)",
+        "DateTime subtractQuarters (int quarters)",
+        "DateTime subtractWorkingDays (int days)",
+        "DateTime subtractYears (int years)"
+      ],
+      "deprecation": "",
+      "platforms": [],
+      "source": "packages/nexa_core/lib/src/extensions/date/operators.dart",
+      "domain": "extensions",
+      "family": "date",
+      "reference": "references/extensions-values.md",
+      "imports": [
+        "package:nexa_ui/extensions/date.dart",
+        "package:nexa_core/date.dart",
+        "package:nexa_core/nexa_core.dart",
+        "package:nexa_ui/nexa_ui.dart",
+        "package:nexa_ui/utilities.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_ui/extensions/date.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
+      "name": "MyDateConverters",
+      "kind": "extension",
+      "signature": "extension MyDateConverters on DateTime",
+      "documentation": "Formatting, names and calendar values for [DateTime].",
+      "members": [
+        "DateTime get asUtc",
+        "Duration fromNow ()",
+        "MyDayPeriod get dayPeriod",
+        "String format ({String pattern = MyDateFormats.dateTime, String? locale})",
+        "String greeting ()",
+        "String timeAgo ({String? locale, DateTime? clock})",
+        "String timeZoneFormatted ([bool separateWithColon = true])",
+        "String toHuman ({String? locale, DateTime? clock})",
+        "String toMonth ({MyDateNameStyle style = MyDateNameStyle.full, String? locale})",
+        "String toWeekday ({MyDateNameStyle style = MyDateNameStyle.full, String? locale})",
+        "int get dayOfYear",
+        "int get daysInMonth",
+        "int get hour12",
+        "int get quarter",
+        "int get timestamp",
+        "int get toAge",
+        "int get totalMinutes",
+        "int get weekNumber"
+      ],
+      "deprecation": "",
+      "platforms": [],
+      "source": "packages/nexa_core/lib/src/extensions/date/converters.dart",
       "domain": "extensions",
       "family": "date",
       "reference": "references/extensions-values.md",
@@ -12544,7 +12351,7 @@
       "name": "MyDateFormats",
       "kind": "class",
       "signature": "class MyDateFormats",
-      "documentation": "Common date/time format patterns used across the package.",
+      "documentation": "Ready-made patterns for [MyDateConverters.format].\n\nMonth and weekday names follow the locale, but the order of the parts is\nfixed. For a locale's own date order, use intl's named formats such as\n`DateFormat.yMMMd(locale)`.",
       "members": [
         "static const date;",
         "static const dateTime;",
@@ -12605,6 +12412,34 @@
       "directImportAllowed": true
     },
     {
+      "name": "MyDateIterable",
+      "kind": "extension",
+      "signature": "extension MyDateIterable on Iterable<DateTime>",
+      "documentation": "Aggregate helpers for a collection of [DateTime]s.\n\nDates are compared as moments, so UTC and local values can be mixed.",
+      "members": [
+        "DateTime max ()",
+        "DateTime min ()",
+        "Duration get span"
+      ],
+      "deprecation": "",
+      "platforms": [],
+      "source": "packages/nexa_core/lib/src/extensions/date/iterable.dart",
+      "domain": "extensions",
+      "family": "date",
+      "reference": "references/extensions-values.md",
+      "imports": [
+        "package:nexa_ui/extensions/date.dart",
+        "package:nexa_core/date.dart",
+        "package:nexa_core/nexa_core.dart",
+        "package:nexa_ui/nexa_ui.dart",
+        "package:nexa_ui/utilities.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_ui/extensions/date.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
       "name": "MyDateNameStyle",
       "kind": "enum",
       "signature": "enum MyDateNameStyle",
@@ -12617,6 +12452,107 @@
       "deprecation": "",
       "platforms": [],
       "source": "packages/nexa_core/lib/src/extensions/date/converters.dart",
+      "domain": "extensions",
+      "family": "date",
+      "reference": "references/extensions-values.md",
+      "imports": [
+        "package:nexa_ui/extensions/date.dart",
+        "package:nexa_core/date.dart",
+        "package:nexa_core/nexa_core.dart",
+        "package:nexa_ui/nexa_ui.dart",
+        "package:nexa_ui/utilities.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_ui/extensions/date.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
+      "name": "MyDateOperators",
+      "kind": "extension",
+      "signature": "extension MyDateOperators on DateTime",
+      "documentation": "Comparison and arithmetic operators for [DateTime].\n\nThe comparison operators compare moments, like [DateTime.isBefore], so a\nUTC and a local value for the same instant pass both `<=` and `>=`.\n[DateTime.==] is stricter: it also needs the same time zone. To test\nequality alongside these operators, use [DateTime.isAtSameMomentAs].",
+      "members": [
+        "DateTime operator + (Duration duration)",
+        "DateTime operator - (Duration duration)",
+        "bool operator < (DateTime other)",
+        "bool operator <= (DateTime other)",
+        "bool operator > (DateTime other)",
+        "bool operator >= (DateTime other)"
+      ],
+      "deprecation": "",
+      "platforms": [],
+      "source": "packages/nexa_core/lib/src/extensions/date/operators.dart",
+      "domain": "extensions",
+      "family": "date",
+      "reference": "references/extensions-values.md",
+      "imports": [
+        "package:nexa_ui/extensions/date.dart",
+        "package:nexa_core/date.dart",
+        "package:nexa_core/nexa_core.dart",
+        "package:nexa_ui/nexa_ui.dart",
+        "package:nexa_ui/utilities.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_ui/extensions/date.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
+      "name": "MyDateParsing",
+      "kind": "extension",
+      "signature": "extension MyDateParsing on String?",
+      "documentation": "Date parsing for nullable strings.\n\n`null` and blank strings are never dates.",
+      "members": [
+        "DateTime? toDateTime ({bool utc = false, String? format})",
+        "bool get isDate"
+      ],
+      "deprecation": "",
+      "platforms": [],
+      "source": "packages/nexa_core/lib/src/extensions/date/converters.dart",
+      "domain": "extensions",
+      "family": "date",
+      "reference": "references/extensions-values.md",
+      "imports": [
+        "package:nexa_ui/extensions/date.dart",
+        "package:nexa_core/date.dart",
+        "package:nexa_core/nexa_core.dart",
+        "package:nexa_ui/nexa_ui.dart",
+        "package:nexa_ui/utilities.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_ui/extensions/date.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
+      "name": "MyDatePeriods",
+      "kind": "extension",
+      "signature": "extension MyDatePeriods on DateTime",
+      "documentation": "Period boundaries and next/previous values for [DateTime].\n\nEvery result keeps this value's UTC or local mode. Day, week, month and\nyear steps use calendar fields, so they keep the time of day across\ndaylight saving changes. Weeks run Monday to Sunday (ISO 8601), whatever\nthe locale.",
+      "members": [
+        "DateTime get endOfDay",
+        "DateTime get endOfHour",
+        "DateTime get endOfMonth",
+        "DateTime get endOfWeek",
+        "DateTime get endOfYear",
+        "DateTime get nextDay",
+        "DateTime get nextMonth",
+        "DateTime get nextWeek",
+        "DateTime get nextYear",
+        "DateTime get previousDay",
+        "DateTime get previousMonth",
+        "DateTime get previousWeek",
+        "DateTime get previousYear",
+        "DateTime get startOfDay",
+        "DateTime get startOfHour",
+        "DateTime get startOfMonth",
+        "DateTime get startOfWeek",
+        "DateTime get startOfYear"
+      ],
+      "deprecation": "",
+      "platforms": [],
+      "source": "packages/nexa_core/lib/src/extensions/date/sanitizers.dart",
       "domain": "extensions",
       "family": "date",
       "reference": "references/extensions-values.md",
@@ -12722,6 +12658,34 @@
       "directImportAllowed": true
     },
     {
+      "name": "MyDateRanges",
+      "kind": "extension",
+      "signature": "extension MyDateRanges on DateTime",
+      "documentation": "Range and nearest-date helpers for [DateTime].",
+      "members": [
+        "DateTime clamp ({DateTime? min, DateTime? max})",
+        "DateTime? closestTo (Iterable<DateTime> dates)",
+        "Iterable<DateTime> to (DateTime end, {Duration by = const Duration(days: 1), bool inclusive = true, bool forceIncludeLast = false})"
+      ],
+      "deprecation": "",
+      "platforms": [],
+      "source": "packages/nexa_core/lib/src/extensions/date/misc.dart",
+      "domain": "extensions",
+      "family": "date",
+      "reference": "references/extensions-values.md",
+      "imports": [
+        "package:nexa_ui/extensions/date.dart",
+        "package:nexa_core/date.dart",
+        "package:nexa_core/nexa_core.dart",
+        "package:nexa_ui/nexa_ui.dart",
+        "package:nexa_ui/utilities.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_ui/extensions/date.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
       "name": "MyDateState",
       "kind": "enum",
       "signature": "enum MyDateState",
@@ -12769,10 +12733,73 @@
       "directImportAllowed": true
     },
     {
+      "name": "MyDateValidators",
+      "kind": "extension",
+      "signature": "extension MyDateValidators on DateTime?",
+      "documentation": "Checks on a nullable [DateTime].\n\nEvery check returns `false` when this value, or a date it is compared\nwith, is `null`.",
+      "members": [
+        "bool equals (DateTime? other)",
+        "bool get isAfternoon",
+        "bool get isAm",
+        "bool get isEvening",
+        "bool get isFirstDayOfMonth",
+        "bool get isFuture",
+        "bool get isInNextMonth",
+        "bool get isInNextYear",
+        "bool get isInPreviousMonth",
+        "bool get isInPreviousYear",
+        "bool get isLastDayOfMonth",
+        "bool get isLastWeek",
+        "bool get isLeapYear",
+        "bool get isMorning",
+        "bool get isNextWeek",
+        "bool get isNight",
+        "bool get isPast",
+        "bool get isPm",
+        "bool get isTimeZero",
+        "bool get isToday",
+        "bool get isTomorrow",
+        "bool get isWeekend",
+        "bool get isWorkday",
+        "bool get isYesterday",
+        "bool hasDurationPassed (Duration duration)",
+        "bool isAfter (DateTime? other)",
+        "bool isAfterDate (DateTime? other)",
+        "bool isAfterOrEqualTo (DateTime? other)",
+        "bool isBefore (DateTime? other)",
+        "bool isBeforeDate (DateTime? other)",
+        "bool isBeforeOrEqualTo (DateTime? other)",
+        "bool isBetween (DateTime? date1, DateTime? date2, {bool inclusive = true})",
+        "bool isSameDate (DateTime? other)",
+        "bool isSameDateAndTime (DateTime? other)",
+        "bool isSameMonth (DateTime? other)",
+        "bool isSameTime (DateTime? other)",
+        "bool isSameWeek (DateTime? other)",
+        "bool isSameYear (DateTime? other)"
+      ],
+      "deprecation": "",
+      "platforms": [],
+      "source": "packages/nexa_core/lib/src/extensions/date/validators.dart",
+      "domain": "extensions",
+      "family": "date",
+      "reference": "references/extensions-values.md",
+      "imports": [
+        "package:nexa_ui/extensions/date.dart",
+        "package:nexa_core/date.dart",
+        "package:nexa_core/nexa_core.dart",
+        "package:nexa_ui/nexa_ui.dart",
+        "package:nexa_ui/utilities.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_ui/extensions/date.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
       "name": "MyDayPeriod",
       "kind": "enum",
       "signature": "enum MyDayPeriod",
-      "documentation": "The part of the day a time falls in, as returned by\n[DateConversions.dayPeriod].\n\nMap it to your own translated text when [DateConversions.greeting]'s\nEnglish is not enough.",
+      "documentation": "The part of the day a time falls in, as returned by\n[MyDateConverters.dayPeriod].\n\nMap it to your own translated text when [MyDateConverters.greeting]'s\nEnglish is not enough.",
       "members": [
         "afternoon",
         "evening",
@@ -26692,33 +26719,6 @@
       "directImportAllowed": true
     },
     {
-      "name": "ParseDateTime",
-      "kind": "extension",
-      "signature": "extension ParseDateTime on String?",
-      "documentation": "Parsing helpers for nullable date/time strings.\n\nThese helpers support both explicit patterns and best-effort parsing.",
-      "members": [
-        "DateTime? toDateTime ({bool utc = false, String? format})",
-        "bool get isDate"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_core/lib/src/extensions/date/converters.dart",
-      "domain": "extensions",
-      "family": "date",
-      "reference": "references/extensions-values.md",
-      "imports": [
-        "package:nexa_ui/extensions/date.dart",
-        "package:nexa_core/date.dart",
-        "package:nexa_core/nexa_core.dart",
-        "package:nexa_ui/nexa_ui.dart",
-        "package:nexa_ui/utilities.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_ui/extensions/date.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
       "name": "ParseTimeOfDay",
       "kind": "extension",
       "signature": "extension ParseTimeOfDay on String?",
@@ -31229,18 +31229,18 @@
       "internal": true,
       "directImportAllowed": false,
       "declarations": [
-        "DateConversions",
+        "MyDateConverters",
         "MyDateFormats",
         "MyDateNameStyle",
-        "MyDayPeriod",
-        "ParseDateTime"
+        "MyDateParsing",
+        "MyDayPeriod"
       ],
       "exportedDeclarations": [
-        "DateConversions",
+        "MyDateConverters",
         "MyDateFormats",
         "MyDateNameStyle",
-        "MyDayPeriod",
-        "ParseDateTime"
+        "MyDateParsing",
+        "MyDayPeriod"
       ],
       "exposedBy": [
         "package:nexa_ui/extensions/date.dart",
@@ -31290,10 +31290,10 @@
       "internal": true,
       "directImportAllowed": false,
       "declarations": [
-        "IterableDateTimeHelper"
+        "MyDateIterable"
       ],
       "exportedDeclarations": [
-        "IterableDateTimeHelper"
+        "MyDateIterable"
       ],
       "exposedBy": [
         "package:nexa_ui/extensions/date.dart",
@@ -31322,12 +31322,12 @@
       "internal": true,
       "directImportAllowed": false,
       "declarations": [
-        "DateTimeIterables",
-        "MyDate"
+        "MyDate",
+        "MyDateRanges"
       ],
       "exportedDeclarations": [
-        "DateTimeIterables",
-        "MyDate"
+        "MyDate",
+        "MyDateRanges"
       ],
       "exposedBy": [
         "package:nexa_ui/extensions/date.dart",
@@ -31356,12 +31356,12 @@
       "internal": true,
       "directImportAllowed": false,
       "declarations": [
-        "DateTimeOperations",
-        "DateTimeOperators"
+        "MyDateArithmetic",
+        "MyDateOperators"
       ],
       "exportedDeclarations": [
-        "DateTimeOperations",
-        "DateTimeOperators"
+        "MyDateArithmetic",
+        "MyDateOperators"
       ],
       "exposedBy": [
         "package:nexa_ui/extensions/date.dart",
@@ -31390,12 +31390,12 @@
       "internal": true,
       "directImportAllowed": false,
       "declarations": [
-        "DateTimeGetters",
-        "DateTimeSetters"
+        "MyDateAdjusters",
+        "MyDatePeriods"
       ],
       "exportedDeclarations": [
-        "DateTimeGetters",
-        "DateTimeSetters"
+        "MyDateAdjusters",
+        "MyDatePeriods"
       ],
       "exposedBy": [
         "package:nexa_ui/extensions/date.dart",
@@ -31424,10 +31424,10 @@
       "internal": true,
       "directImportAllowed": false,
       "declarations": [
-        "DateValidators"
+        "MyDateValidators"
       ],
       "exportedDeclarations": [
-        "DateValidators"
+        "MyDateValidators"
       ],
       "exposedBy": [
         "package:nexa_ui/extensions/date.dart",
