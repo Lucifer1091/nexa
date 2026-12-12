@@ -1,186 +1,179 @@
-import 'dart:math' as math;
-
-import 'converters.dart';
 import 'operators.dart';
 
-/// Predicate helpers for nullable numbers.
-extension NumValidators on num? {
-  /// Returns `true` if this nullable number is `null`.
+/// Checks on nullable numbers. Every check is `false` for `null`.
+extension MyNumValidators on num? {
+  /// `true` when this value is `null`.
   bool get isNull => this == null;
 
-  /// Returns `true` when this value is not `null`.
-  bool get isNotNull => !isNull;
+  /// `true` when this value is not `null`.
+  bool get isNotNull => this != null;
 
-  /// Returns `true` if the number is even, `false` otherwise.
-  bool get isEven => isNotNull && this! % 2 == 0;
+  /// `true` for a whole number divisible by 2. `2.5` is neither even nor odd.
+  bool get isEven => isWhole && this! % 2 == 0;
 
-  /// Returns `true` if the number is odd, `false` otherwise.
-  bool get isOdd => isNotNull && this! % 2 != 0;
+  /// `true` for a whole number not divisible by 2. `2.5` is neither even nor
+  /// odd.
+  bool get isOdd => isWhole && this! % 2 != 0;
 
-  /// Returns `true` if the number is positive, `false` otherwise.
+  /// `true` when this value is greater than zero.
   bool get isPositive => isNotNull && this! > 0;
 
-  /// Returns `true` if the number is negative, `false` otherwise.
+  /// `true` when this value is less than zero.
   bool get isNegative => isNotNull && this! < 0;
 
-  /// Returns `true` when this value has no fractional part.
+  /// `true` when this value has no fractional part, such as `3` or `3.0`.
   ///
-  /// Returns `false` for `null`, infinities, and NaN.
-  bool get isWhole =>
-      isNotNull &&
-      this != double.infinity &&
-      this != double.negativeInfinity &&
-      !this!.isNaN &&
-      this!.truncate() == this;
+  /// `false` for `null`, `NaN` and infinity.
+  bool get isWhole => isNotNull && this!.isFinite && this!.truncate() == this;
 
-  /// Returns `true` if the number is zero, `false` otherwise.
+  /// `true` when this value is zero.
   bool get isZero => isNotNull && this! == 0;
 
-  /// Returns `true` when this value equals its integer truncation.
-  bool get isInteger => this == toInt();
-
-  /// Returns `true` if the number is a double, `false` otherwise.
+  /// `true` when this value is a [double].
+  ///
+  /// On the web every number is a JavaScript number, so `1.isDouble` is also
+  /// `true` there.
   bool get isDouble => this is double;
 
-  /// Returns whether this value is inside `[min, max]`.
+  /// `true` when this value is between [min] and [max].
   ///
-  /// Lower bound is always inclusive.
-  /// Upper bound is inclusive when [inclusive] is `true`, exclusive otherwise.
+  /// Both bounds are included when [inclusive] is `true` and both are left
+  /// out when it is `false`.
+  ///
+  /// ```dart
+  /// 5.between(1, 5); // true
+  /// 5.between(1, 5, inclusive: false); // false
+  /// 1.between(1, 5, inclusive: false); // false
+  /// ```
   bool between(num min, num max, {bool inclusive = true}) {
     assert(
       min <= max,
       'Invalid bounds: $min and $max, min cannot be greater than max',
     );
-
     if (isNull) return false;
     final value = this!;
     return inclusive
-        ? (min <= value && value <= max)
-        : (min <= value && value < max);
+        ? min <= value && value <= max
+        : min < value && value < max;
   }
 
-  /// Returns `true` when this value is outside `[min, max]`.
+  /// `true` when this value is not [between] [min] and [max].
   ///
-  /// Boundary behavior matches [between]:
-  /// - [inclusive] `true`: values equal to bounds are considered inside.
-  /// - [inclusive] `false`: value equal to either bound is considered outside.
-  bool outside(num min, num max, {bool inclusive = true}) {
-    assert(
-      min <= max,
-      'Invalid bounds: $min and $max, min cannot be greater than max',
-    );
+  /// With [inclusive] `true`, the bounds count as inside; with `false`, they
+  /// count as outside.
+  ///
+  /// ```dart
+  /// 0.outside(1, 5); // true
+  /// 1.outside(1, 5); // false
+  /// 1.outside(1, 5, inclusive: false); // true
+  /// ```
+  bool outside(num min, num max, {bool inclusive = true}) =>
+      isNotNull && !between(min, max, inclusive: inclusive);
 
-    if (isNull) return false;
-    final value = this!;
-    return inclusive
-        ? (value < min || value > max)
-        : (value <= min || value >= max);
-  }
-
-  /// Returns `true` if this value's string form starts with [prefix].
-  bool startsWith(num prefix) =>
-      isNotNull && toString().startsWith(prefix.toString());
-
-  /// Returns `true` if this value's string form ends with [suffix].
-  bool endsWith(num suffix) =>
-      isNotNull && toString().endsWith(suffix.toString());
-
-  /// Returns `true` if this value's string form contains [substring].
-  bool contains(num substring) =>
-      isNotNull && toString().contains(substring.toString());
-
-  /// Returns `true` when absolute difference from [other] is within [precision].
+  /// `true` when this value is within [precision] of [other].
   bool isCloseTo(double other, {double precision = 1.0e-8}) =>
       isNotNull && (this! - other).abs() <= precision;
 
-  /// Returns `true` if this integer value represents a leap year.
+  /// `true` when this value, as a year, is a leap year.
+  ///
+  /// ```dart
+  /// 2024.isLeapYear; // true
+  /// 1900.isLeapYear; // false
+  /// ```
   bool get isLeapYear {
-    if (isNull) return false;
-    final int year = toInt();
+    if (!isWhole) return false;
+    final year = this!.toInt();
     if (year <= 0) return false;
-
     return (year % 4 == 0 && year % 100 != 0) || year % 400 == 0;
   }
 
-  /// Returns `true` when divisible by [divider] with no remainder.
+  /// `true` when this value is divisible by [divider].
   ///
-  /// Throws [ArgumentError] when [divider] is `0`.
+  /// Throws an [ArgumentError] when [divider] is `0`.
   bool isDivisibleBy(int divider) {
     if (divider == 0) {
       throw ArgumentError.value(divider, 'divider', 'cannot be zero');
     }
     if (isNull) return false;
-
     return this! % divider == 0;
   }
 
-  /// Returns `true` when divisible by every value in [dividers].
+  /// `true` when this value is divisible by every one of [dividers].
   ///
-  /// Throws [ArgumentError] when [dividers] contains `0`.
+  /// Throws an [ArgumentError] when [dividers] contains `0`.
   bool isDivisibleByAll(List<int> dividers) {
     if (dividers.contains(0)) {
       throw ArgumentError.value(dividers, 'dividers', 'cannot contain zero');
     }
     if (isNull) return false;
-
     return dividers.every((divider) => this! % divider == 0);
   }
 
-  /// Checks if this integer is a prime number.
+  /// `true` for a whole prime number. Fractions such as `7.5` are not prime.
+  ///
+  /// ```dart
+  /// 7.isPrime(); // true
+  /// ```
   bool isPrime() {
-    if (isNull) return false;
-    final value = getOr().toInt();
+    if (!isWhole) return false;
+    final value = this!.toInt();
     if (value <= 1) return false;
-
-    for (var i = 2; i <= math.sqrt(value).toInt(); i++) {
+    for (var i = 2; i * i <= value; i++) {
       if (value % i == 0) return false;
     }
     return true;
   }
 
-  /// Checks if this integer is a perfect square.
-  bool isPerfectSquare() {
-    if (isNull) return false;
-    final value = getOr().toInt();
-    return value >= 0 && NumbersHelper.isPerfectSquare(value);
-  }
-
-  /// Checks if `abs(toInt())` is a perfect cube.
+  /// `true` when this value is the square of a whole number.
   ///
-  /// Negative perfect cubes also return `true` because absolute value is used.
+  /// ```dart
+  /// 49.isPerfectSquare(); // true
+  /// 4.7.isPerfectSquare(); // false
+  /// ```
+  bool isPerfectSquare() => isWhole && MyNumbers.isPerfectSquare(this!.toInt());
+
+  /// `true` when this value is the cube of a whole number, including negative
+  /// cubes such as `-8`.
   bool isPerfectCube() {
-    if (isNull) return false;
-    final n = getOr().abs();
-    var cubeRoot = 0;
-    while (cubeRoot * cubeRoot * cubeRoot < n) {
-      cubeRoot++;
+    if (!isWhole) return false;
+    final n = this!.toInt().abs();
+    var root = 0;
+    while (root * root * root < n) {
+      root++;
     }
-    return cubeRoot * cubeRoot * cubeRoot == n;
+    return root * root * root == n;
   }
 
-  /// Checks if this integer is a Fibonacci number.
+  /// `true` when this value is a Fibonacci number.
+  ///
+  /// ```dart
+  /// 21.isFibonacci(); // true
+  /// ```
   bool isFibonacci() {
-    if (isNull) return false;
-    final value = getOr().toInt();
+    if (!isWhole) return false;
+    final value = this!.toInt();
     if (value < 0) return false;
-
-    final n1 = 5 * value * value + 4;
-    final n2 = 5 * value * value - 4;
-
-    return NumbersHelper.isPerfectSquare(n1) ||
-        NumbersHelper.isPerfectSquare(n2);
+    final square = 5 * value * value;
+    return MyNumbers.isPerfectSquare(square + 4) ||
+        MyNumbers.isPerfectSquare(square - 4);
   }
 
-  /// Checks if this integer is a power of [base].
+  /// `true` when this value is a whole power of [base], including `1`
+  /// (`base⁰`).
+  ///
+  /// Throws an [ArgumentError] when [base] is less than 2.
+  ///
+  /// ```dart
+  /// 8.isPowerOf(2); // true
+  /// 8.5.isPowerOf(2); // false
+  /// ```
   bool isPowerOf(int base) {
     if (base <= 1) {
       throw ArgumentError.value(base, 'base', 'must be greater than 1');
     }
-    if (isNull) return false;
-
-    var n = getOr().toInt();
+    if (!isWhole) return false;
+    var n = this!.toInt();
     if (n <= 0) return false;
-
     while (n % base == 0) {
       n ~/= base;
     }

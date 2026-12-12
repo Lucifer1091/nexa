@@ -19708,7 +19708,7 @@ recognised as long as either one is known.
 
 Owned public members:
 - `Future<String> getSizeWithSuffix ({int decimals = 0})`
-- `Future<double> getSize ({SizeUnit unit = SizeUnit.MB})`
+- `Future<double> getSize ({SizeUnit unit = SizeUnit.mb})`
 - `String get extension`
 - `String get fileName`
 - `String? get detectedMimeType`
@@ -19743,7 +19743,7 @@ Owned public members:
 
 ### Purpose
 
-Currency/percentage formatting helpers for nullable numeric values.
+Conversion and formatting helpers for nullable numbers.
 
 ### Setup and platform
 
@@ -19761,7 +19761,7 @@ import 'package:nexa_core/nexa_core.dart';
 ### State, callbacks, and async
 
 - No public controller type is declared in this family.
-- Callback-bearing types: `NumHelper`.
+- Callback-bearing types: `MyNumHelpers`.
 - No public `Future` or `Stream` signature was detected.
 
 ### Common mistakes
@@ -19771,66 +19771,25 @@ import 'package:nexa_core/nexa_core.dart';
 
 ### Related public symbols
 
-`CurrencyNumX`, `CurrencyStringX`, `HumanReadableWords`, `NumConverters`, `NumHelper`, `NumOperators`, `NumSanitizers`, `NumTimeConverters`, `NumValidators`, `NumbersHelper`, `SizeUnit`
+`MyNumConverters`, `MyNumCurrency`, `MyNumDurations`, `MyNumHelpers`, `MyNumOperators`, `MyNumSanitizers`, `MyNumValidators`, `MyNumWords`, `MyNumbers`, `MyStringCurrency`, `SizeUnit`
 
-### `CurrencyNumX`
-
-- Kind: extension
-- Import: `package:nexa_core/nexa_core.dart`
-- Source: `packages/nexa_core/lib/src/extensions/num/currency.dart`
-- Signature: `extension CurrencyNumX on num?`
-
-Currency/percentage formatting helpers for nullable numeric values.
-
-Owned public members:
-- `String toPercentage ({bool withSymbol = true, int dp = 0})`
-- `String toPrice ({bool withSymbol = false, String unit = r'$', int dp = 2})`
-
-### `CurrencyStringX`
-
-- Kind: extension
-- Import: `package:nexa_core/nexa_core.dart`
-- Source: `packages/nexa_core/lib/src/extensions/num/currency.dart`
-- Signature: `extension CurrencyStringX on String?`
-
-Currency/percentage formatting helpers for nullable numeric strings.
-
-Owned public members:
-- `String toPercentage ({bool withSymbol = true, int dp = 0})`
-- `String toPrice ({bool withSymbol = false, String unit = r'$', int dp = 2})`
-
-### `HumanReadableWords`
+### `MyNumConverters`
 
 - Kind: extension
 - Import: `package:nexa_core/nexa_core.dart`
 - Source: `packages/nexa_core/lib/src/extensions/num/converters.dart`
-- Signature: `extension HumanReadableWords on num?`
-
-Converts numeric values to English words.
-
-Owned public members:
-- `String toWords ({bool useAnd = false})`
-
-### `NumConverters`
-
-- Kind: extension
-- Import: `package:nexa_core/nexa_core.dart`
-- Source: `packages/nexa_core/lib/src/extensions/num/converters.dart`
-- Signature: `extension NumConverters on num?`
+- Signature: `extension MyNumConverters on num?`
 
 Conversion and formatting helpers for nullable numbers.
 
 Owned public members:
 - `List<int> get digits`
-- `List<int> indexesOf (num substring)`
 - `String asFraction ()`
 - `String fileSizeWithSuffix ({int dp = 0})`
 - `String get compact`
 - `String get formatComma`
 - `String get ordinal`
 - `String get roman`
-- `String padLeft (int width, [String padding = '0'])`
-- `String padRight (int width, [String padding = '0'])`
 - `String toBinaryString ()`
 - `String toHexString ()`
 - `String toPrecision ([int precision = 2])`
@@ -19839,59 +19798,86 @@ Owned public members:
 - `bool toBool ()`
 - `bool toBoolOr (bool value)`
 - `bool? toBoolOrNull ()`
-- `double asPercentage ()`
-- `double fileSize ({SizeUnit unit = SizeUnit.MB})`
+- `double fileSize ({SizeUnit unit = SizeUnit.mb})`
 - `double floorWithDigit (int digit)`
-- `double percentageOf (double percentage)`
 - `double roundToPrecision (int nthPosition)`
-- `double roundWithDigit (int digit)`
 - `double toDouble ()`
 - `double toDoubleOr (double value)`
 - `double? degreesToRadians ()`
 - `double? radiansToDegrees ()`
 - `double? toDoubleOrNull ()`
 - `int bitCount ()`
-- `int count (num substring)`
 - `int get numberOfDigits`
-- `int indexOfFirst (num substring)`
-- `int indexOfLast (num substring)`
 - `int lastDigits (int n)`
 - `int toInt ()`
 - `int toIntOr (int value)`
 - `int? toIntOrNull ()`
-- `num coerceAtLeast (num min)`
-- `num coerceAtMost (num max)`
-- `num coerceIn (num min, num max)`
 - `num getOr ([num value = 0])`
 - `num percentage (num total, {bool allowDecimals = true, int dp = 2})`
 
-### `NumHelper`
+### `MyNumCurrency`
+
+- Kind: extension
+- Import: `package:nexa_core/nexa_core.dart`
+- Source: `packages/nexa_core/lib/src/extensions/num/currency.dart`
+- Signature: `extension MyNumCurrency on num?`
+
+Price and percentage formatting for numbers.
+
+Owned public members:
+- `String toPercentage ({bool withSymbol = true, int dp = 0})`
+- `String toPrice ({bool withSymbol = false, String unit = r'$', int dp = 2})`
+
+### `MyNumDurations`
+
+- Kind: extension
+- Import: `package:nexa_core/nexa_core.dart`
+- Source: `packages/nexa_core/lib/src/extensions/num/converters.dart`
+- Signature: `extension MyNumDurations on num?`
+
+Time and duration helpers for nullable numeric values.
+
+Values are interpreted in seconds for [toClockFormat].
+
+Owned public members:
+- `Duration get days`
+- `Duration get hours`
+- `Duration get microseconds`
+- `Duration get milliseconds`
+- `Duration get minutes`
+- `Duration get months`
+- `Duration get seconds`
+- `Duration get weeks`
+- `Duration get years`
+- `String toClockFormat ({bool showSeconds = false})`
+- `String toMonth ({MyDateNameStyle style = MyDateNameStyle.full, String? locale})`
+- `String toWeekday ({MyDateNameStyle style = MyDateNameStyle.full, String? locale})`
+
+### `MyNumHelpers`
 
 - Kind: extension
 - Import: `package:nexa_core/nexa_core.dart`
 - Source: `packages/nexa_core/lib/src/extensions/num/misc.dart`
-- Signature: `extension NumHelper on num?`
+- Signature: `extension MyNumHelpers on num?`
 
-Iterable, looping, and random-text helpers for nullable numbers.
+Ranges, loops and random values from nullable numbers.
 
 Owned public members:
-- `Iterable<int> get range`
 - `Iterable<int> rangeTo (int n)`
-- `Iterable<int> until (int n)`
 - `Iterable<num> to (num end, {num? step})`
-- `List<T> repeat <T> (T Function(int count) func)`
-- `List<num> randomList ({int min = 0, int max = 100})`
+- `List<T> repeat <T> (T Function(int index) generator)`
+- `List<int> randomList ({int min = 0, int max = 100, Random? random})`
 - `String loremIpsum ()`
 - `void times (void Function() action)`
 
-### `NumOperators`
+### `MyNumOperators`
 
 - Kind: extension
 - Import: `package:nexa_core/nexa_core.dart`
 - Source: `packages/nexa_core/lib/src/extensions/num/operators.dart`
-- Signature: `extension NumOperators on num?`
+- Signature: `extension MyNumOperators on num?`
 
-Numeric math operators and helpers for nullable numbers.
+Arithmetic helpers for nullable numbers. `null` counts as `0`.
 
 Owned public members:
 - `List<int> primeFactors ()`
@@ -19904,83 +19890,31 @@ Owned public members:
 - `num roundUpToMultiple (double multiple)`
 - `num scaleBetween (num min, num max)`
 
-### `NumSanitizers`
+### `MyNumSanitizers`
 
 - Kind: extension
 - Import: `package:nexa_core/nexa_core.dart`
 - Source: `packages/nexa_core/lib/src/extensions/num/sanitizers.dart`
-- Signature: `extension NumSanitizers on num?`
+- Signature: `extension MyNumSanitizers on num?`
 
-Sign and digit-slicing helpers for nullable numbers.
-
-Owned public members:
-- `double get absolute`
-- `double get tenth`
-- `num digitsAfterFirst (num substring)`
-- `num digitsAfterLast (num substring)`
-- `num digitsBeforeFirst (num substring)`
-- `num digitsBeforeLast (num substring)`
-- `num digitsBetween (num start, num end)`
-- `num get doubled`
-- `num get fifth`
-- `num get half`
-- `num get quadrupled`
-- `num get quarter`
-- `num get squared`
-- `num get third`
-- `num get tripled`
-- `num sumOfDigits ()`
-- `num swapSign ()`
-
-### `NumTimeConverters`
-
-- Kind: extension
-- Import: `package:nexa_core/nexa_core.dart`
-- Source: `packages/nexa_core/lib/src/extensions/num/converters.dart`
-- Signature: `extension NumTimeConverters on num?`
-
-Time and duration helpers for nullable numeric values.
-
-Values are interpreted in seconds for [toClockFormat].
+Digit helpers for nullable numbers.
 
 Owned public members:
-- `DateTime get daysAfter`
-- `DateTime get daysAgo`
-- `DateTime get hoursAfter`
-- `DateTime get hoursAgo`
-- `DateTime get minutesAfter`
-- `DateTime get minutesAgo`
-- `DateTime get weeksAfter`
-- `DateTime get weeksAgo`
-- `Duration get days`
-- `Duration get hours`
-- `Duration get microseconds`
-- `Duration get milliseconds`
-- `Duration get minutes`
-- `Duration get month`
-- `Duration get seconds`
-- `Duration get weeks`
-- `Duration get years`
-- `String toClockFormat ({bool showSeconds = false})`
-- `String toMonth ({MyDateNameStyle style = MyDateNameStyle.full, String? locale})`
-- `String toWeekday ({MyDateNameStyle style = MyDateNameStyle.full, String? locale})`
+- `int sumOfDigits ()`
 
-### `NumValidators`
+### `MyNumValidators`
 
 - Kind: extension
 - Import: `package:nexa_core/nexa_core.dart`
 - Source: `packages/nexa_core/lib/src/extensions/num/validators.dart`
-- Signature: `extension NumValidators on num?`
+- Signature: `extension MyNumValidators on num?`
 
-Predicate helpers for nullable numbers.
+Checks on nullable numbers. Every check is `false` for `null`.
 
 Owned public members:
 - `bool between (num min, num max, {bool inclusive = true})`
-- `bool contains (num substring)`
-- `bool endsWith (num suffix)`
 - `bool get isDouble`
 - `bool get isEven`
-- `bool get isInteger`
 - `bool get isLeapYear`
 - `bool get isNegative`
 - `bool get isNotNull`
@@ -19998,22 +19932,45 @@ Owned public members:
 - `bool isPowerOf (int base)`
 - `bool isPrime ()`
 - `bool outside (num min, num max, {bool inclusive = true})`
-- `bool startsWith (num prefix)`
 
-### `NumbersHelper`
+### `MyNumWords`
+
+- Kind: extension
+- Import: `package:nexa_core/nexa_core.dart`
+- Source: `packages/nexa_core/lib/src/extensions/num/converters.dart`
+- Signature: `extension MyNumWords on num?`
+
+Converts numeric values to English words.
+
+Owned public members:
+- `String toWords ({bool useAnd = false, int? decimals})`
+
+### `MyNumbers`
 
 - Kind: class
 - Import: `package:nexa_core/nexa_core.dart`
 - Source: `packages/nexa_core/lib/src/extensions/num/operators.dart`
-- Signature: `class NumbersHelper`
+- Signature: `abstract final class MyNumbers`
 
-A utility class for numerical helper methods.
+Numeric helpers that are not tied to a receiver.
 
 Owned public members:
 - `static bool isPerfectSquare (int n)`
 - `static double safeDivide (num a, num b, {num whenBothZero = 0, num whenDivByZero = double.infinity, bool returnNaNOnDivByZero = false})`
-- `static int fromRomanNumeral (String romanNumeral)`
 - `static int gcd (int a, int b)`
+
+### `MyStringCurrency`
+
+- Kind: extension
+- Import: `package:nexa_core/nexa_core.dart`
+- Source: `packages/nexa_core/lib/src/extensions/num/currency.dart`
+- Signature: `extension MyStringCurrency on String?`
+
+Price and percentage formatting for numeric strings.
+
+Owned public members:
+- `String toPercentage ({bool withSymbol = true, int dp = 0})`
+- `String toPrice ({bool withSymbol = false, String unit = r'$', int dp = 2})`
 
 ### `SizeUnit`
 
@@ -20022,16 +19979,16 @@ Owned public members:
 - Source: `packages/nexa_core/lib/src/extensions/num/converters.dart`
 - Signature: `enum SizeUnit`
 
-File-size unit for [NumConverters.fileSize].
+File-size unit for [MyNumConverters.fileSize].
 
 Owned public members:
-- `BYTES(0)`
-- `GB(3)`
-- `KB(1)`
-- `MB(2)`
-- `TB(4)`
-- `const SizeUnit (this.id)`
-- `final int id;`
+- `bytes(0)`
+- `const SizeUnit (this.exponent)`
+- `final int exponent;`
+- `gb(3)`
+- `kb(1)`
+- `mb(2)`
+- `tb(4)`
 
 ## Scaffold Messenger Extension
 

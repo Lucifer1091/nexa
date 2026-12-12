@@ -3,12 +3,11 @@ import 'dart:math';
 import 'package:intl/intl.dart';
 
 import '../date/converters.dart';
-import '../date/operators.dart';
 import './operators.dart';
 import './validators.dart';
 
 /// Conversion and formatting helpers for nullable numbers.
-extension NumConverters on num? {
+extension MyNumConverters on num? {
   /// Returns this value, or [value] when `null`.
   ///
   /// Example:
@@ -27,13 +26,16 @@ extension NumConverters on num? {
   /// Returns this value as [double], or [value] when `null`.
   double toDoubleOr(double value) => toDoubleOrNull() ?? value;
 
-  /// Returns this value as [int], or `0` when `null`.
+  /// Returns this value as [int], or `0` when it is `null`, `NaN` or
+  /// infinite.
   int toInt() => toIntOr(0);
 
-  /// Returns this value as [int], or `null` when `null`.
-  int? toIntOrNull() => this?.toInt();
+  /// Returns this value as [int], or `null` when it is `null`, `NaN` or
+  /// infinite.
+  int? toIntOrNull() => this != null && this!.isFinite ? this!.toInt() : null;
 
-  /// Returns this value as [int], or [value] when `null`.
+  /// Returns this value as [int], or [value] when it is `null`, `NaN` or
+  /// infinite.
   int toIntOr(int value) => toIntOrNull() ?? value;
 
   /// Converts this number to [bool], or `false` when `null`.
@@ -72,7 +74,7 @@ extension NumConverters on num? {
     final fraction = (value - intPart).abs();
     if (fraction == 0) return intPart.toString();
     final sign = value < 0 && intPart == 0 ? '-' : '';
-    final gcd = NumbersHelper.gcd((fraction * 1000000).round(), 1000000);
+    final gcd = MyNumbers.gcd((fraction * 1000000).round(), 1000000);
     return '$sign${intPart != 0 ? '$intPart ' : ''}${(fraction * 1000000 / gcd).round()}/${1000000 ~/ gcd}';
   }
 
@@ -82,19 +84,14 @@ extension NumConverters on num? {
   /// Converts this integer to a hexadecimal string.
   String toHexString() => toInt().toRadixString(16).toUpperCase();
 
-  /// Returns the count of `'1'` digits in [toBinaryString] output.
-  int bitCount() => toInt().toBinaryString().replaceAll('0', '').length;
-
-  /// Converts `50` to `0.5`.
-  double asPercentage() => getOr() / 100.0;
-
-  /// Returns `[percentage]%` of this number.
+  /// The number of `1` bits in the binary form of this value's whole part,
+  /// ignoring the sign.
   ///
-  /// Example:
   /// ```dart
-  /// final tax = 200.percentageOf(15); // 30
+  /// 15.bitCount(); // 4
+  /// (-15).bitCount(); // 4
   /// ```
-  double percentageOf(double percentage) => (getOr() * percentage) / 100.0;
+  int bitCount() => toInt().abs().toRadixString(2).replaceAll('0', '').length;
 
   /// Returns this value as a percentage of [total].
   ///
@@ -117,17 +114,17 @@ extension NumConverters on num? {
     return result.toInt();
   }
 
-  /// Converts a byte value to the requested [unit].
+  /// Converts a byte count to [unit], using powers of 1024.
   ///
   /// Returns `0` for `null` or non-positive values.
   ///
-  /// Example:
   /// ```dart
-  /// final mb = 1048576.fileSize(unit: SizeUnit.MB); // 1.0
+  /// 1048576.fileSize(); // 1.0 (MB)
+  /// 2048.fileSize(unit: SizeUnit.kb); // 2.0
   /// ```
-  double fileSize({SizeUnit unit = SizeUnit.MB}) {
+  double fileSize({SizeUnit unit = SizeUnit.mb}) {
     if (isNull || getOr() <= 0) return 0;
-    return this! / pow(1024, unit.id);
+    return this! / pow(1024, unit.exponent);
   }
 
   /// Converts a byte value to a human-readable size string.
@@ -148,54 +145,64 @@ extension NumConverters on num? {
     return '${(this! / pow(1024, i)).toStringAsFixed(dp)} ${suffixes[i]}';
   }
 
-  /// Formats this value using compact notation (for example `1.2M`).
-  String get compact => NumberFormat.compact().format(this);
+  /// Formats this value in compact form, such as `1.2M`. `null` gives `0`.
+  String get compact => NumberFormat.compact().format(getOr());
 
-  /// Formats this value with locale-aware grouping separators.
-  String get formatComma => NumberFormat().format(this);
+  /// Formats this value with the locale's grouping separators, such as
+  /// `1,234,567`. `null` gives `0`.
+  String get formatComma => NumberFormat().format(getOr());
 
-  /// Formats this number with [digit] significant digits.
+  /// Formats this value with [digit] significant digits, dropping zeros after
+  /// the decimal point.
   ///
-  /// Trailing decimal zeros are removed for non-exponent output.
+  /// Throws an [ArgumentError] when [digit] is less than 1. `null` and `0`
+  /// give `'0'`; very large or small values use exponent notation.
   ///
-  /// Example:
   /// ```dart
-  /// print(3.14159.toSignificantDigits(digit: 3)); // 3.14
-  /// print(1.toSignificantDigits(digit: 2)); // 1
+  /// 3.14159.toSignificantDigits(digit: 3); // 3.14
+  /// 100.toSignificantDigits(digit: 3); // 100
+  /// 0.5.toSignificantDigits(digit: 3); // 0.5
   /// ```
   String toSignificantDigits({int digit = 2}) {
     if (digit < 1) {
       throw ArgumentError.value(digit, 'digit', 'must be greater than zero');
     }
-    if (isNull) return '0';
-
-    final value = this!.toDouble();
-    if (value == 0) return '0';
-
-    final result = value.toStringAsPrecision(digit);
-    if (result.contains('e') || result.contains('E')) return result;
-    return result.replaceFirst(RegExp(r'\.?0+$'), '');
+    if (isNull || this == 0) return '0';
+    final result = this!.toDouble().toStringAsPrecision(digit);
+    if (result.contains('e')) return result;
+    return _trimFractionZeros(result);
   }
 
-  /// Returns this number as an English ordinal string.
+  /// Removes trailing zeros after a decimal point, and the point itself when
+  /// nothing is left after it.
+  static String _trimFractionZeros(String text) {
+    if (!text.contains('.')) return text;
+    return text
+        .replaceFirst(RegExp(r'0+$'), '')
+        .replaceFirst(RegExp(r'\.$'), '');
+  }
+
+  /// This value's whole part with its English ordinal suffix, or `''` for
+  /// `null`.
   ///
-  /// Example: `1st`, `2nd`, `3rd`, `4th`.
+  /// ```dart
+  /// 1.ordinal; // 1st
+  /// 22.ordinal; // 22nd
+  /// 113.ordinal; // 113th
+  /// ```
   String get ordinal {
-    if (isNull) return '0';
-
-    final magnitude = this!.abs();
-    if ([11, 12, 13].contains(magnitude % 100)) return '${this}th';
-
-    switch (magnitude % 10) {
-      case 1:
-        return '${this}st';
-      case 2:
-        return '${this}nd';
-      case 3:
-        return '${this}rd';
-      default:
-        return '${this}th';
-    }
+    if (isNull) return '';
+    final value = toInt();
+    final magnitude = value.abs();
+    final suffix = magnitude % 100 >= 11 && magnitude % 100 <= 13
+        ? 'th'
+        : switch (magnitude % 10) {
+            1 => 'st',
+            2 => 'nd',
+            3 => 'rd',
+            _ => 'th',
+          };
+    return '$value$suffix';
   }
 
   /// Returns the Roman numeral representation for integers in `1..3999`.
@@ -242,12 +249,6 @@ extension NumConverters on num? {
     }
 
     return buffer.toString();
-  }
-
-  /// Rounds this number to [digit] decimal places.
-  double roundWithDigit(int digit) {
-    final digitValue = pow(10, digit);
-    return (getOr() * digitValue).roundToDouble() / digitValue;
   }
 
   /// Rounds this number to [nthPosition] fractional digits.
@@ -307,60 +308,16 @@ extension NumConverters on num? {
     return value % pow(10, n).toInt();
   }
 
-  /// Returns a fixed-decimal string using [precision] digits after the decimal.
+  /// Formats this value with at most [precision] decimals, dropping trailing
+  /// zeros. `null` counts as `0`.
   ///
-  /// A trailing `.00` is removed.
-  String toPrecision([int precision = 2]) {
-    var result = getOr().toStringAsFixed(precision);
-    if (result.endsWith('.00')) {
-      result = result.substring(0, result.length - 3);
-    }
-    return result;
-  }
-
-  /// Returns how many times [substring] appears in this number's string form.
-  int count(num substring) {
-    var count = 0;
-    var index = 0;
-    while (true) {
-      index = toString().indexOf(substring.toString(), index);
-      if (index == -1) break;
-      count++;
-      index++;
-    }
-    return count;
-  }
-
-  /// Returns indexes of all occurrences of [substring] in this number's string form.
-  List<int> indexesOf(num substring) {
-    final indexes = <int>[];
-    var index = 0;
-    while (true) {
-      index = toString().indexOf(substring.toString(), index);
-      if (index == -1) break;
-      indexes.add(index);
-      index++;
-    }
-    return indexes;
-  }
-
-  /// Get the index of the first occurrence of [substring] in the number.
-  int indexOfFirst(num substring) => toString().indexOf(substring.toString());
-
-  /// Get the index of the last occurrence of [substring] in the number.
-  /// Returns the index of the last occurrence of [substring] in the number.
-  int indexOfLast(num substring) =>
-      toString().lastIndexOf(substring.toString());
-
-  /// Transforms `this` into a `String` and pads it on the left if it is shorter
-  /// than the given [width].
-  String padLeft(int width, [String padding = '0']) =>
-      toString().padLeft(width, padding);
-
-  /// Transforms `this` into a `String` and pads it on the right if it is shorter
-  /// than the given [width].
-  String padRight(int width, [String padding = '0']) =>
-      toString().padRight(width, padding);
+  /// ```dart
+  /// 1.005.toPrecision(); // 1
+  /// 1.5.toPrecision(); // 1.5
+  /// 3.14159.toPrecision(3); // 3.142
+  /// ```
+  String toPrecision([int precision = 2]) =>
+      _trimFractionZeros(getOr().toStringAsFixed(precision));
 
   /// Returns all numeric digits from this number as a list.
   ///
@@ -375,59 +332,12 @@ extension NumConverters on num? {
 
   /// Returns [digits].length.
   int get numberOfDigits => digits.length;
-
-  /// Clamps this value to the inclusive range `[min, max]`.
-  ///
-  /// Returns:
-  /// - this value when inside range
-  /// - [min] when below range
-  /// - [max] when above range
-  ///
-  /// ```dart
-  /// print(10.coerceIn(1, 100)); // 10
-  /// print(0.coerceIn(1, 100)); // 1
-  /// print(500.coerceIn(1, 100)); // 100
-  /// 10.coerceIn(100, 0) // will fail with ArgumentError
-  /// ```
-  num coerceIn(num min, num max) {
-    if (min > max) throw ArgumentError('min must be smaller the max');
-
-    final value = getOr();
-    if (value < min) return min;
-    if (value > max) return max;
-
-    return value;
-  }
-
-  /// Returns this value if it is at least [min], otherwise [min].
-  ///
-  /// ```dart
-  /// print(10.coerceAtLeast(5)) // 10
-  /// print(10.coerceAtLeast(20)) // 20
-  /// ```
-  num coerceAtLeast(num min) {
-    final value = getOr();
-
-    return value < min ? min : value;
-  }
-
-  /// Returns this value if it is at most [max], otherwise [max].
-  ///
-  /// ```dart
-  /// print(10.coerceAtMost(5)) // 5
-  /// print(10.coerceAtMost(20)) // 10
-  /// ```
-  num coerceAtMost(num max) {
-    final value = getOr();
-
-    return value > max ? max : value;
-  }
 }
 
 /// Time and duration helpers for nullable numeric values.
 ///
 /// Values are interpreted in seconds for [toClockFormat].
-extension NumTimeConverters on num? {
+extension MyNumDurations on num? {
   /// Returns the name of month number `1..12` in [locale], such as
   /// `January`, or `''` when this is `null`.
   ///
@@ -499,121 +409,102 @@ extension NumTimeConverters on num? {
     return DateFormat(pattern, locale).format(DateTime.utc(2024, 1, day));
   }
 
-  /// Formats a seconds value as `HH:mm` or `HH:mm:ss`.
+  /// Formats this number of seconds as `HH:mm`, or `HH:mm:ss` when
+  /// [showSeconds] is `true`. Fractions of a second are dropped.
   ///
-  /// Example:
+  /// `null` gives `00:00`. Throws an [ArgumentError] for negative values.
+  ///
   /// ```dart
   /// 3661.toClockFormat(); // 01:01
   /// 3661.toClockFormat(showSeconds: true); // 01:01:01
   /// ```
   String toClockFormat({bool showSeconds = false}) {
-    if (isNull) return '00:00';
+    if (isNull) return showSeconds ? '00:00:00' : '00:00';
     if (this! < 0) {
       throw ArgumentError.value(this, 'seconds', 'cannot be negative');
     }
-
-    int h, m, s;
-
-    h = this! ~/ 3600;
-
-    m = (this! - h * 3600) ~/ 60;
-
-    s = this!.toInt() - (h * 3600) - (m * 60);
-
-    final String hourLeft = h.toString().length < 2 ? '0$h' : h.toString();
-
-    final String minuteLeft = m.toString().length < 2 ? '0$m' : m.toString();
-
-    final String secondsLeft = s.toString().length < 2 ? '0$s' : s.toString();
-
-    String result;
-    if (showSeconds) {
-      result = '$hourLeft:$minuteLeft:$secondsLeft';
-    } else {
-      result = '$hourLeft:$minuteLeft';
-    }
-
-    return result;
+    final total = toInt();
+    String two(int n) => n.toString().padLeft(2, '0');
+    final clock = '${two(total ~/ 3600)}:${two(total % 3600 ~/ 60)}';
+    return showSeconds ? '$clock:${two(total % 60)}' : clock;
   }
 
-  /// Returns a [Duration] in microseconds.
-  Duration get microseconds => Duration(microseconds: toInt());
-
-  /// Returns a [Duration] in milliseconds.
+  /// This many microseconds as a [Duration]; fractions are kept to the
+  /// microsecond, and `null` gives [Duration.zero].
+  ///
   /// ```dart
-  /// 5.milliseconds
+  /// 1500.microseconds; // 1.5 ms
   /// ```
-  Duration get milliseconds => Duration(milliseconds: toInt());
+  Duration get microseconds => _duration(1);
 
-  /// Returns a [Duration] in seconds.
+  /// This many milliseconds as a [Duration]; fractions are kept to the
+  /// microsecond, and `null` gives [Duration.zero].
+  ///
   /// ```dart
-  /// 5.seconds
+  /// 1.5.milliseconds; // 1500 µs
   /// ```
-  Duration get seconds => Duration(seconds: toInt());
+  Duration get milliseconds => _duration(Duration.microsecondsPerMillisecond);
 
-  /// Returns a [Duration] in minutes.
+  /// This many seconds as a [Duration]; fractions are kept to the
+  /// microsecond, and `null` gives [Duration.zero].
+  ///
   /// ```dart
-  /// 5.minutes
+  /// 1.5.seconds; // 1500 ms
   /// ```
-  Duration get minutes => Duration(minutes: toInt());
+  Duration get seconds => _duration(Duration.microsecondsPerSecond);
 
-  /// Returns `DateTime.now() - this.minutes`.
-  DateTime get minutesAgo => DateTime.now() - Duration(minutes: toInt());
-
-  /// Returns `DateTime.now() + this.minutes`.
-  DateTime get minutesAfter => DateTime.now() + Duration(minutes: toInt());
-
-  /// Returns a [Duration] in hours.
+  /// This many minutes as a [Duration]; fractions are kept to the
+  /// microsecond, and `null` gives [Duration.zero].
+  ///
   /// ```dart
-  /// 5.hours
+  /// 1.5.minutes; // 90 s
   /// ```
-  Duration get hours => Duration(hours: toInt());
+  Duration get minutes => _duration(Duration.microsecondsPerMinute);
 
-  /// Returns `DateTime.now() - this.hours`.
-  DateTime get hoursAgo => DateTime.now() - Duration(hours: toInt());
-
-  /// Returns `DateTime.now() + this.hours`.
-  DateTime get hoursAfter => DateTime.now() + Duration(hours: toInt());
-
-  /// Returns a [Duration] in days.
+  /// This many hours as a [Duration]; fractions are kept to the
+  /// microsecond, and `null` gives [Duration.zero].
+  ///
   /// ```dart
-  /// 5.days
+  /// 1.5.hours; // 90 min
   /// ```
-  Duration get days => Duration(days: toInt());
+  Duration get hours => _duration(Duration.microsecondsPerHour);
 
-  /// Returns `DateTime.now() - this.days`.
-  DateTime get daysAgo => DateTime.now() - Duration(days: toInt());
-
-  /// Returns `DateTime.now() + this.days`.
-  DateTime get daysAfter => DateTime.now() + Duration(days: toInt());
-
-  /// Returns a [Duration] in weeks.
+  /// This many days as a [Duration]; fractions are kept to the
+  /// microsecond, and `null` gives [Duration.zero].
+  ///
   /// ```dart
-  /// 5.weeks
+  /// 0.5.days; // 12 h
   /// ```
-  Duration get weeks => Duration(days: toInt() * 7);
+  Duration get days => _duration(Duration.microsecondsPerDay);
 
-  /// Returns `DateTime.now() - this.weeks`.
-  DateTime get weeksAgo => DateTime.now() - Duration(days: toInt() * 7);
-
-  /// Returns `DateTime.now() + this.weeks`.
-  DateTime get weeksAfter => DateTime.now() + Duration(days: toInt() * 7);
-
-  /// Returns an approximate month [Duration] (`30` days each).
+  /// This many weeks as a [Duration]; fractions are kept to the
+  /// microsecond, and `null` gives [Duration.zero].
+  ///
   /// ```dart
-  /// 5.month
+  /// 2.weeks; // 14 days
   /// ```
-  Duration get month => Duration(days: toInt() * 30);
+  Duration get weeks => _duration(Duration.microsecondsPerDay * 7);
 
-  /// Returns an approximate year [Duration] (`365` days each).
+  /// This many 30-day months as a [Duration].
+  ///
   /// ```dart
-  /// 5.years
+  /// 2.months; // 60 days
   /// ```
-  Duration get years => Duration(days: toInt() * 365);
+  Duration get months => _duration(Duration.microsecondsPerDay * 30);
+
+  /// This many 365-day years as a [Duration].
+  ///
+  /// ```dart
+  /// 1.years; // 365 days
+  /// ```
+  Duration get years => _duration(Duration.microsecondsPerDay * 365);
+
+  Duration _duration(int microsecondsPerUnit) =>
+      Duration(microseconds: (getOr() * microsecondsPerUnit).round());
 }
 
 /// Converts numeric values to English words.
-extension HumanReadableWords on num? {
+extension MyNumWords on num? {
   static final List<String> _units = [
     'zero',
     'one',
@@ -663,26 +554,42 @@ extension HumanReadableWords on num? {
     'quintillion',
   ];
 
-  /// Converts this value to English words.
+  /// Converts this value to English words. `null` gives `zero`.
   ///
-  /// Example:
+  /// Digits after the decimal point are read one by one. A [double] is read
+  /// from its shortest form, so `0.1 + 0.2` (really `0.30000000000000004`)
+  /// reads every digit; set [decimals] to round first.
+  ///
+  /// Set [useAnd] for British-style "and" after hundreds. Throws an
+  /// [ArgumentError] for `NaN`, infinity and values too large for an `int`.
+  ///
   /// ```dart
-  /// print(13578921.toWords());
+  /// 13578921.toWords();
   /// // thirteen million five hundred seventy-eight thousand nine hundred twenty-one
-  /// print(1234.56.toWords());
-  /// // one thousand two hundred thirty-four point five six
+  /// 1234.56.toWords(); // one thousand two hundred thirty-four point five six
+  /// 1e-7.toWords(); // zero point zero zero zero zero zero zero one
+  /// (0.1 + 0.2).toWords(decimals: 2); // zero point three
   /// ```
-  ///
-  /// Set [useAnd] to include "and" style joining (common in British English).
-  String toWords({bool useAnd = false}) {
-    if (getOr() == 0) return _units[0];
+  String toWords({bool useAnd = false, int? decimals}) {
+    final value = getOr();
+    if (!value.isFinite) {
+      throw ArgumentError.value(value, 'value', 'must be a finite number');
+    }
+    if (value < 0) {
+      return 'minus ${(-value).toWords(useAnd: useAnd, decimals: decimals)}';
+    }
 
-    if (this! < 0) return 'minus ${(-this!).toWords(useAnd: useAnd)}';
+    final text = _plainDecimal(value, decimals);
+    final dot = text.indexOf('.');
+    final whole = int.tryParse(dot == -1 ? text : text.substring(0, dot));
+    if (whole == null) {
+      throw ArgumentError.value(value, 'value', 'is too large');
+    }
+    final fraction = dot == -1 ? '' : text.substring(dot + 1);
 
-    String words = '';
-    int integerPart = this!.truncate();
-    int thousandCounter = 0;
-
+    var words = '';
+    var integerPart = whole;
+    var thousandCounter = 0;
     while (integerPart > 0) {
       if (integerPart % 1000 != 0) {
         words = [
@@ -695,14 +602,38 @@ extension HumanReadableWords on num? {
       thousandCounter++;
     }
 
-    String fractionalWords = '';
-    if (this!.truncate() != this) {
-      final String fractionalPart = toString().split('.').last;
-      fractionalWords =
-          ' point ${fractionalPart.split('').map((digit) => _units[int.parse(digit)]).join(' ')}';
-    }
+    final fractionWords = fraction.isEmpty
+        ? ''
+        : ' point ${fraction.split('').map((d) => _units[int.parse(d)]).join(' ')}';
+    return '${words.isEmpty ? _units[0] : words}$fractionWords';
+  }
 
-    return ((words.isEmpty ? _units[0] : words) + fractionalWords).trim();
+  /// [value] written out without exponent notation or trailing fraction
+  /// zeros, rounded to [decimals] when given.
+  static String _plainDecimal(num value, int? decimals) {
+    if (value is int) return value.toString();
+    var text = decimals != null
+        ? value.toStringAsFixed(decimals)
+        : value.toString();
+    final e = text.indexOf('e');
+    if (e != -1) {
+      final mantissa = text.substring(0, e);
+      final exponent = int.parse(text.substring(e + 1));
+      final point = mantissa.indexOf('.');
+      final digits = mantissa.replaceAll('.', '');
+      final position = (point == -1 ? mantissa.length : point) + exponent;
+      if (position <= 0) {
+        text = '0.${'0' * -position}$digits';
+      } else if (position >= digits.length) {
+        text = digits + '0' * (position - digits.length);
+      } else {
+        text = '${digits.substring(0, position)}.${digits.substring(position)}';
+      }
+    }
+    if (!text.contains('.')) return text;
+    return text
+        .replaceFirst(RegExp(r'0+$'), '')
+        .replaceFirst(RegExp(r'\.$'), '');
   }
 
   String _convertLessThanThousand(int number, bool useAnd) {
@@ -729,25 +660,25 @@ extension HumanReadableWords on num? {
   }
 }
 
-/// File-size unit for [NumConverters.fileSize].
+/// File-size unit for [MyNumConverters.fileSize].
 enum SizeUnit {
   /// Bytes, exponent 0.
-  BYTES(0),
+  bytes(0),
 
   /// Kilobytes (1024 bytes), exponent 1.
-  KB(1),
+  kb(1),
 
   /// Megabytes, exponent 2.
-  MB(2),
+  mb(2),
 
   /// Gigabytes, exponent 3.
-  GB(3),
+  gb(3),
 
   /// Terabytes, exponent 4.
-  TB(4);
+  tb(4);
 
-  const SizeUnit(this.id);
+  const SizeUnit(this.exponent);
 
-  /// Base-1024 exponent used for conversion.
-  final int id;
+  /// The power of 1024 for this unit.
+  final int exponent;
 }

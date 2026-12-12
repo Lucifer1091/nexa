@@ -1,67 +1,56 @@
 import '../string/converters.dart';
-import '../string/validators.dart';
 
-/// Currency/percentage formatting helpers for nullable numeric strings.
-extension CurrencyStringX on String? {
-  /// Formats this numeric string as a fixed-decimal price.
+/// Price and percentage formatting for numeric strings.
+extension MyStringCurrency on String? {
+  /// Formats this numeric string as a price with [dp] decimals.
   ///
-  /// Non-numeric input falls back to zero formatting.
+  /// Text that is not a number counts as `0`. See [MyNumCurrency.toPrice].
   ///
-  /// Example:
   /// ```dart
-  /// '12.5'.toPrice(withSymbol: true); // $ 12.50
-  /// 'x'.toPrice(withSymbol: true); // $ 0.00
+  /// '12.5'.toPrice(withSymbol: true); // $12.50
+  /// 'x'.toPrice(); // 0.00
   /// ```
   String toPrice({bool withSymbol = false, String unit = r'$', int dp = 2}) =>
-      _CurrencyExt.toPrice(this, withSymbol: withSymbol, unit: unit, dp: dp);
+      toNumOrNull().toPrice(withSymbol: withSymbol, unit: unit, dp: dp);
 
-  /// Formats this numeric string as a percentage.
+  /// Formats this numeric string as a percentage with [dp] decimals.
   ///
-  /// Non-numeric input falls back to zero formatting.
+  /// Text that is not a number counts as `0`.
+  ///
+  /// ```dart
+  /// '12'.toPercentage(); // 12%
+  /// ```
   String toPercentage({bool withSymbol = true, int dp = 0}) =>
-      _CurrencyExt.toPercentage(this, withSymbol: withSymbol, dp: dp);
+      toNumOrNull().toPercentage(withSymbol: withSymbol, dp: dp);
 }
 
-/// Currency/percentage formatting helpers for nullable numeric values.
-extension CurrencyNumX on num? {
-  /// Formats this value as a fixed-decimal price.
+/// Price and percentage formatting for numbers.
+extension MyNumCurrency on num? {
+  /// Formats this value as a price with [dp] decimals.
   ///
-  /// `null` falls back to zero formatting.
+  /// When [withSymbol] is `true`, [unit] is put directly in front of the
+  /// amount; include a space in it if you want one, as in `'Rs '`.
+  /// `null`, `NaN` and infinity count as `0`. For grouping separators or a
+  /// locale's currency format, use `NumberFormat.currency` from `intl`.
+  ///
+  /// ```dart
+  /// 12.5.toPrice(withSymbol: true); // $12.50
+  /// 3.toPrice(withSymbol: true, unit: '€', dp: 0); // €3
+  /// ```
   String toPrice({bool withSymbol = false, String unit = r'$', int dp = 2}) =>
-      _CurrencyExt.toPrice(this, withSymbol: withSymbol, unit: unit, dp: dp);
+      '${withSymbol ? unit : ''}${_finiteOrZero.toStringAsFixed(dp)}';
 
-  /// Formats this value as a percentage.
+  /// Formats this value as a percentage with [dp] decimals, followed by `%`
+  /// when [withSymbol] is `true`.
   ///
-  /// `null` falls back to zero formatting.
+  /// `null`, `NaN` and infinity count as `0`.
+  ///
+  /// ```dart
+  /// 12.toPercentage(); // 12%
+  /// 12.345.toPercentage(dp: 1, withSymbol: false); // 12.3
+  /// ```
   String toPercentage({bool withSymbol = true, int dp = 0}) =>
-      _CurrencyExt.toPercentage(this, withSymbol: withSymbol, dp: dp);
-}
+      '${_finiteOrZero.toStringAsFixed(dp)}${withSymbol ? '%' : ''}';
 
-class _CurrencyExt {
-  _CurrencyExt._();
-
-  static String toPrice(
-    Object? value, {
-    bool withSymbol = false,
-    String unit = r'$',
-    int dp = 2,
-  }) {
-    if (value.toString().isNum) {
-      return '${withSymbol ? '$unit ' : ''}${value.toString().toDouble().toStringAsFixed(dp)}';
-    } else {
-      return '${withSymbol ? '$unit ' : ''}0${dp == 0 ? '' : '.'}${'0' * dp}';
-    }
-  }
-
-  static String toPercentage(
-    Object? value, {
-    bool withSymbol = true,
-    int dp = 0,
-  }) {
-    if (value.toString().isNum) {
-      return '${value.toString().toDouble().toStringAsFixed(dp)}${withSymbol ? ' %' : ''}';
-    } else {
-      return '0${dp == 0 ? '' : '.'}${'0' * dp}${withSymbol ? ' %' : ''}';
-    }
-  }
+  num get _finiteOrZero => this != null && this!.isFinite ? this! : 0;
 }

@@ -6,7 +6,7 @@ import 'package:test/test.dart';
 num? n(num? value) => value;
 
 void main() {
-  group('NumValidators', () {
+  group('MyNumValidators', () {
     test('null checks', () {
       expect(n(null).isNull, isTrue);
       expect(n(null).isNotNull, isFalse);
@@ -30,6 +30,10 @@ void main() {
       expect(n(3).isEven, isFalse);
       expect(n(3).isOdd, isTrue);
       expect(n(-3).isOdd, isTrue);
+      expect(n(2.5).isOdd, isFalse, reason: 'fractions are neither');
+      expect(n(2.5).isEven, isFalse);
+      expect(n(4.0).isEven, isTrue);
+      expect(n(double.nan).isOdd, isFalse);
       expect(n(2).isPositive, isTrue);
       expect(n(0).isPositive, isFalse);
       expect(n(-2).isNegative, isTrue);
@@ -38,14 +42,13 @@ void main() {
       expect(n(0.1).isZero, isFalse);
     });
 
-    test('isWhole / isInteger / isDouble', () {
+    test('isWhole / isDouble', () {
       expect(n(3).isWhole, isTrue);
       expect(n(3.5).isWhole, isFalse);
       expect(n(double.infinity).isWhole, isFalse);
       expect(n(double.negativeInfinity).isWhole, isFalse);
       expect(n(double.nan).isWhole, isFalse);
-      expect(n(3).isInteger, isTrue);
-      expect(n(3.5).isInteger, isFalse);
+      expect(n(3.0).isWhole, isTrue);
       expect(n(3.5).isDouble, isTrue);
     });
 
@@ -53,7 +56,8 @@ void main() {
       expect(n(5).between(1, 10), isTrue);
       expect(n(10).between(1, 10), isTrue);
       expect(n(10).between(1, 10, inclusive: false), isFalse);
-      expect(n(1).between(1, 10, inclusive: false), isTrue);
+      expect(n(1).between(1, 10, inclusive: false), isFalse);
+      expect(n(5).between(1, 10, inclusive: false), isTrue);
       expect(n(0).between(1, 10), isFalse);
       expect(n(null).between(1, 10), isFalse);
 
@@ -64,17 +68,6 @@ void main() {
       expect(n(1).outside(1, 10, inclusive: false), isTrue);
       expect(n(5).outside(1, 10, inclusive: false), isFalse);
       expect(n(null).outside(1, 10), isFalse);
-    });
-
-    test('string-form checks', () {
-      expect(n(12345).startsWith(12), isTrue);
-      expect(n(12345).startsWith(23), isFalse);
-      expect(n(12345).endsWith(45), isTrue);
-      expect(n(12345).contains(34), isTrue);
-      expect(n(12345).contains(9), isFalse);
-      expect(n(null).startsWith(1), isFalse);
-      expect(n(null).endsWith(1), isFalse);
-      expect(n(null).contains(1), isFalse);
     });
 
     test('isCloseTo', () {
@@ -120,6 +113,8 @@ void main() {
         expect(n(p).isPrime(), isFalse, reason: '$p');
       }
       expect(n(null).isPrime(), isFalse);
+      expect(n(7.5).isPrime(), isFalse);
+      expect(n(7.0).isPrime(), isTrue);
     });
 
     test('perfect squares and cubes', () {
@@ -128,7 +123,9 @@ void main() {
       expect(n(15).isPerfectSquare(), isFalse);
       expect(n(-4).isPerfectSquare(), isFalse);
       expect(n(null).isPerfectSquare(), isFalse);
-      expect(NumbersHelper.isPerfectSquare(-4), isFalse);
+      expect(n(4.7).isPerfectSquare(), isFalse);
+      expect(MyNumbers.isPerfectSquare(-4), isFalse);
+      expect(MyNumbers.isPerfectSquare(49), isTrue);
 
       expect(n(27).isPerfectCube(), isTrue);
       expect(n(-8).isPerfectCube(), isTrue);
@@ -147,6 +144,7 @@ void main() {
         expect(n(v).isFibonacci(), isFalse, reason: '$v');
       }
       expect(n(null).isFibonacci(), isFalse);
+      expect(n(3.2).isFibonacci(), isFalse);
     });
 
     test('isPowerOf', () {
@@ -157,11 +155,12 @@ void main() {
       expect(n(0).isPowerOf(2), isFalse);
       expect(n(-8).isPowerOf(2), isFalse);
       expect(n(null).isPowerOf(2), isFalse);
+      expect(n(8.5).isPowerOf(2), isFalse);
       expect(() => n(8).isPowerOf(1), throwsArgumentError);
     });
   });
 
-  group('NumOperators', () {
+  group('MyNumOperators', () {
     test('safeDivide', () {
       expect(n(10).safeDivide(2), 5);
       expect(n(0).safeDivide(0), 0);
@@ -193,6 +192,9 @@ void main() {
       expect(n(13).primeFactors(), [13]);
       expect(n(1).primeFactors(), isEmpty);
       expect(n(0).primeFactors(), isEmpty);
+      expect(n(-12).primeFactors(), [2, 2, 3]);
+      expect(n(double.nan).primeFactors(), isEmpty);
+      expect(n(null).primeFactors(), isEmpty);
     });
 
     test('factorial', () {
@@ -202,6 +204,8 @@ void main() {
       expect(n(5).factorial(), 120);
       expect(n(10).factorial(), 3628800);
       expect(() => n(-1).factorial(), throwsArgumentError);
+      expect(n(20).factorial(), 2432902008176640000);
+      expect(() => n(21).factorial(), throwsArgumentError);
     });
 
     test('gcd and lcm', () {
@@ -220,12 +224,17 @@ void main() {
       expect(() => n(5).scaleBetween(1, 1), throwsArgumentError);
     });
 
-    test('NumbersHelper.fromRomanNumeral', () {
-      expect(NumbersHelper.fromRomanNumeral(' xiv '), 14);
-      expect(NumbersHelper.fromRomanNumeral('MMXXIV'), 2024);
-      expect(() => NumbersHelper.fromRomanNumeral(''), throwsArgumentError);
-      expect(() => NumbersHelper.fromRomanNumeral('IIII'), throwsArgumentError);
-      expect(() => NumbersHelper.fromRomanNumeral('ABC'), throwsArgumentError);
+    test('MyNumbers.gcd', () {
+      expect(MyNumbers.gcd(-12, 18), 6);
+      expect(MyNumbers.gcd(0, 0), 0);
+    });
+
+    test('String.fromRomanNumeral', () {
+      expect(' xiv '.fromRomanNumeral, 14);
+      expect('MMXXIV'.fromRomanNumeral, 2024);
+      expect(() => ''.fromRomanNumeral, throwsArgumentError);
+      expect(() => 'IIII'.fromRomanNumeral, throwsArgumentError);
+      expect(() => 'ABC'.fromRomanNumeral, throwsArgumentError);
     });
   });
 }

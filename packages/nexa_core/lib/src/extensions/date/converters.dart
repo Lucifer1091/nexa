@@ -124,7 +124,7 @@ extension MyDateConverters on DateTime {
   /// Returns the name of this date's month in [locale], such as `June`.
   ///
   /// [style] picks the full, short (`Jun`) or narrow (`J`) name. Without a
-  /// [locale], `Intl.defaultLocale` is used. See [NumTimeConverters.toMonth].
+  /// [locale], `Intl.defaultLocale` is used. See [MyNumDurations.toMonth].
   ///
   /// Example:
   /// ```dart
@@ -142,7 +142,7 @@ extension MyDateConverters on DateTime {
   /// `Thursday`.
   ///
   /// [style] picks the full, short (`Thu`) or narrow (`T`) name. Without a
-  /// [locale], `Intl.defaultLocale` is used. See [NumTimeConverters.toWeekday].
+  /// [locale], `Intl.defaultLocale` is used. See [MyNumDurations.toWeekday].
   ///
   /// Example:
   /// ```dart

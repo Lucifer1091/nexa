@@ -2506,58 +2506,6 @@
       "directImportAllowed": true
     },
     {
-      "name": "CurrencyNumX",
-      "kind": "extension",
-      "signature": "extension CurrencyNumX on num?",
-      "documentation": "Currency/percentage formatting helpers for nullable numeric values.",
-      "members": [
-        "String toPercentage ({bool withSymbol = true, int dp = 0})",
-        "String toPrice ({bool withSymbol = false, String unit = r'$', int dp = 2})"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_core/lib/src/extensions/num/currency.dart",
-      "domain": "extensions",
-      "family": "num",
-      "reference": "references/extensions-values.md",
-      "imports": [
-        "package:nexa_core/nexa_core.dart",
-        "package:nexa_core/number.dart",
-        "package:nexa_ui/nexa_ui.dart",
-        "package:nexa_ui/utilities.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_core/nexa_core.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "CurrencyStringX",
-      "kind": "extension",
-      "signature": "extension CurrencyStringX on String?",
-      "documentation": "Currency/percentage formatting helpers for nullable numeric strings.",
-      "members": [
-        "String toPercentage ({bool withSymbol = true, int dp = 0})",
-        "String toPrice ({bool withSymbol = false, String unit = r'$', int dp = 2})"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_core/lib/src/extensions/num/currency.dart",
-      "domain": "extensions",
-      "family": "num",
-      "reference": "references/extensions-values.md",
-      "imports": [
-        "package:nexa_core/nexa_core.dart",
-        "package:nexa_core/number.dart",
-        "package:nexa_ui/nexa_ui.dart",
-        "package:nexa_ui/utilities.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_core/nexa_core.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
       "name": "currentWordRange",
       "kind": "function",
       "signature": "TextRange? currentWordRange(TextEditingValue value)",
@@ -4757,31 +4705,6 @@
         "package:nexa/nexa.dart"
       ],
       "recommendedImport": "package:nexa_ui/components.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "HumanReadableWords",
-      "kind": "extension",
-      "signature": "extension HumanReadableWords on num?",
-      "documentation": "Converts numeric values to English words.",
-      "members": [
-        "String toWords ({bool useAnd = false})"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_core/lib/src/extensions/num/converters.dart",
-      "domain": "extensions",
-      "family": "num",
-      "reference": "references/extensions-values.md",
-      "imports": [
-        "package:nexa_core/nexa_core.dart",
-        "package:nexa_core/number.dart",
-        "package:nexa_ui/nexa_ui.dart",
-        "package:nexa_ui/utilities.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_core/nexa_core.dart",
       "internal": false,
       "directImportAllowed": true
     },
@@ -17309,6 +17232,33 @@
       "directImportAllowed": true
     },
     {
+      "name": "MyNumbers",
+      "kind": "class",
+      "signature": "abstract final class MyNumbers",
+      "documentation": "Numeric helpers that are not tied to a receiver.",
+      "members": [
+        "static bool isPerfectSquare (int n)",
+        "static double safeDivide (num a, num b, {num whenBothZero = 0, num whenDivByZero = double.infinity, bool returnNaNOnDivByZero = false})",
+        "static int gcd (int a, int b)"
+      ],
+      "deprecation": "",
+      "platforms": [],
+      "source": "packages/nexa_core/lib/src/extensions/num/operators.dart",
+      "domain": "extensions",
+      "family": "num",
+      "reference": "references/extensions-values.md",
+      "imports": [
+        "package:nexa_core/nexa_core.dart",
+        "package:nexa_core/number.dart",
+        "package:nexa_ui/nexa_ui.dart",
+        "package:nexa_ui/utilities.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_core/nexa_core.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
       "name": "MyNumberTicker",
       "kind": "class",
       "signature": "class MyNumberTicker extends StatelessWidget",
@@ -17339,6 +17289,153 @@
         "package:nexa/nexa.dart"
       ],
       "recommendedImport": "package:nexa_ui/components/data_display.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
+      "name": "MyNumConverters",
+      "kind": "extension",
+      "signature": "extension MyNumConverters on num?",
+      "documentation": "Conversion and formatting helpers for nullable numbers.",
+      "members": [
+        "List<int> get digits",
+        "String asFraction ()",
+        "String fileSizeWithSuffix ({int dp = 0})",
+        "String get compact",
+        "String get formatComma",
+        "String get ordinal",
+        "String get roman",
+        "String toBinaryString ()",
+        "String toHexString ()",
+        "String toPrecision ([int precision = 2])",
+        "String toSignificantDigits ({int digit = 2})",
+        "String twoDigits ()",
+        "bool toBool ()",
+        "bool toBoolOr (bool value)",
+        "bool? toBoolOrNull ()",
+        "double fileSize ({SizeUnit unit = SizeUnit.mb})",
+        "double floorWithDigit (int digit)",
+        "double roundToPrecision (int nthPosition)",
+        "double toDouble ()",
+        "double toDoubleOr (double value)",
+        "double? degreesToRadians ()",
+        "double? radiansToDegrees ()",
+        "double? toDoubleOrNull ()",
+        "int bitCount ()",
+        "int get numberOfDigits",
+        "int lastDigits (int n)",
+        "int toInt ()",
+        "int toIntOr (int value)",
+        "int? toIntOrNull ()",
+        "num getOr ([num value = 0])",
+        "num percentage (num total, {bool allowDecimals = true, int dp = 2})"
+      ],
+      "deprecation": "",
+      "platforms": [],
+      "source": "packages/nexa_core/lib/src/extensions/num/converters.dart",
+      "domain": "extensions",
+      "family": "num",
+      "reference": "references/extensions-values.md",
+      "imports": [
+        "package:nexa_core/nexa_core.dart",
+        "package:nexa_core/number.dart",
+        "package:nexa_ui/nexa_ui.dart",
+        "package:nexa_ui/utilities.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_core/nexa_core.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
+      "name": "MyNumCurrency",
+      "kind": "extension",
+      "signature": "extension MyNumCurrency on num?",
+      "documentation": "Price and percentage formatting for numbers.",
+      "members": [
+        "String toPercentage ({bool withSymbol = true, int dp = 0})",
+        "String toPrice ({bool withSymbol = false, String unit = r'$', int dp = 2})"
+      ],
+      "deprecation": "",
+      "platforms": [],
+      "source": "packages/nexa_core/lib/src/extensions/num/currency.dart",
+      "domain": "extensions",
+      "family": "num",
+      "reference": "references/extensions-values.md",
+      "imports": [
+        "package:nexa_core/nexa_core.dart",
+        "package:nexa_core/number.dart",
+        "package:nexa_ui/nexa_ui.dart",
+        "package:nexa_ui/utilities.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_core/nexa_core.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
+      "name": "MyNumDurations",
+      "kind": "extension",
+      "signature": "extension MyNumDurations on num?",
+      "documentation": "Time and duration helpers for nullable numeric values.\n\nValues are interpreted in seconds for [toClockFormat].",
+      "members": [
+        "Duration get days",
+        "Duration get hours",
+        "Duration get microseconds",
+        "Duration get milliseconds",
+        "Duration get minutes",
+        "Duration get months",
+        "Duration get seconds",
+        "Duration get weeks",
+        "Duration get years",
+        "String toClockFormat ({bool showSeconds = false})",
+        "String toMonth ({MyDateNameStyle style = MyDateNameStyle.full, String? locale})",
+        "String toWeekday ({MyDateNameStyle style = MyDateNameStyle.full, String? locale})"
+      ],
+      "deprecation": "",
+      "platforms": [],
+      "source": "packages/nexa_core/lib/src/extensions/num/converters.dart",
+      "domain": "extensions",
+      "family": "num",
+      "reference": "references/extensions-values.md",
+      "imports": [
+        "package:nexa_core/nexa_core.dart",
+        "package:nexa_core/number.dart",
+        "package:nexa_ui/nexa_ui.dart",
+        "package:nexa_ui/utilities.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_core/nexa_core.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
+      "name": "MyNumHelpers",
+      "kind": "extension",
+      "signature": "extension MyNumHelpers on num?",
+      "documentation": "Ranges, loops and random values from nullable numbers.",
+      "members": [
+        "Iterable<int> rangeTo (int n)",
+        "Iterable<num> to (num end, {num? step})",
+        "List<T> repeat <T> (T Function(int index) generator)",
+        "List<int> randomList ({int min = 0, int max = 100, Random? random})",
+        "String loremIpsum ()",
+        "void times (void Function() action)"
+      ],
+      "deprecation": "",
+      "platforms": [],
+      "source": "packages/nexa_core/lib/src/extensions/num/misc.dart",
+      "domain": "extensions",
+      "family": "num",
+      "reference": "references/extensions-values.md",
+      "imports": [
+        "package:nexa_core/nexa_core.dart",
+        "package:nexa_core/number.dart",
+        "package:nexa_ui/nexa_ui.dart",
+        "package:nexa_ui/utilities.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_core/nexa_core.dart",
       "internal": false,
       "directImportAllowed": true
     },
@@ -17376,6 +17473,133 @@
         "package:nexa/nexa.dart"
       ],
       "recommendedImport": "package:nexa_ui/extensions/iterable.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
+      "name": "MyNumOperators",
+      "kind": "extension",
+      "signature": "extension MyNumOperators on num?",
+      "documentation": "Arithmetic helpers for nullable numbers. `null` counts as `0`.",
+      "members": [
+        "List<int> primeFactors ()",
+        "double safeDivide (num b, {num whenBothZero = 0, num whenDivByZero = double.infinity, bool returnNaNOnDivByZero = false})",
+        "int factorial ()",
+        "int gcd (int other)",
+        "int lcm (int other)",
+        "num roundDownToMultiple (double multiple)",
+        "num roundToNearestMultiple (double multiple)",
+        "num roundUpToMultiple (double multiple)",
+        "num scaleBetween (num min, num max)"
+      ],
+      "deprecation": "",
+      "platforms": [],
+      "source": "packages/nexa_core/lib/src/extensions/num/operators.dart",
+      "domain": "extensions",
+      "family": "num",
+      "reference": "references/extensions-values.md",
+      "imports": [
+        "package:nexa_core/nexa_core.dart",
+        "package:nexa_core/number.dart",
+        "package:nexa_ui/nexa_ui.dart",
+        "package:nexa_ui/utilities.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_core/nexa_core.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
+      "name": "MyNumSanitizers",
+      "kind": "extension",
+      "signature": "extension MyNumSanitizers on num?",
+      "documentation": "Digit helpers for nullable numbers.",
+      "members": [
+        "int sumOfDigits ()"
+      ],
+      "deprecation": "",
+      "platforms": [],
+      "source": "packages/nexa_core/lib/src/extensions/num/sanitizers.dart",
+      "domain": "extensions",
+      "family": "num",
+      "reference": "references/extensions-values.md",
+      "imports": [
+        "package:nexa_core/nexa_core.dart",
+        "package:nexa_core/number.dart",
+        "package:nexa_ui/nexa_ui.dart",
+        "package:nexa_ui/utilities.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_core/nexa_core.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
+      "name": "MyNumValidators",
+      "kind": "extension",
+      "signature": "extension MyNumValidators on num?",
+      "documentation": "Checks on nullable numbers. Every check is `false` for `null`.",
+      "members": [
+        "bool between (num min, num max, {bool inclusive = true})",
+        "bool get isDouble",
+        "bool get isEven",
+        "bool get isLeapYear",
+        "bool get isNegative",
+        "bool get isNotNull",
+        "bool get isNull",
+        "bool get isOdd",
+        "bool get isPositive",
+        "bool get isWhole",
+        "bool get isZero",
+        "bool isCloseTo (double other, {double precision = 1.0e-8})",
+        "bool isDivisibleBy (int divider)",
+        "bool isDivisibleByAll (List<int> dividers)",
+        "bool isFibonacci ()",
+        "bool isPerfectCube ()",
+        "bool isPerfectSquare ()",
+        "bool isPowerOf (int base)",
+        "bool isPrime ()",
+        "bool outside (num min, num max, {bool inclusive = true})"
+      ],
+      "deprecation": "",
+      "platforms": [],
+      "source": "packages/nexa_core/lib/src/extensions/num/validators.dart",
+      "domain": "extensions",
+      "family": "num",
+      "reference": "references/extensions-values.md",
+      "imports": [
+        "package:nexa_core/nexa_core.dart",
+        "package:nexa_core/number.dart",
+        "package:nexa_ui/nexa_ui.dart",
+        "package:nexa_ui/utilities.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_core/nexa_core.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
+      "name": "MyNumWords",
+      "kind": "extension",
+      "signature": "extension MyNumWords on num?",
+      "documentation": "Converts numeric values to English words.",
+      "members": [
+        "String toWords ({bool useAnd = false, int? decimals})"
+      ],
+      "deprecation": "",
+      "platforms": [],
+      "source": "packages/nexa_core/lib/src/extensions/num/converters.dart",
+      "domain": "extensions",
+      "family": "num",
+      "reference": "references/extensions-values.md",
+      "imports": [
+        "package:nexa_core/nexa_core.dart",
+        "package:nexa_core/number.dart",
+        "package:nexa_ui/nexa_ui.dart",
+        "package:nexa_ui/utilities.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_core/nexa_core.dart",
       "internal": false,
       "directImportAllowed": true
     },
@@ -17955,7 +18179,7 @@
       "documentation": "File-name, file-type and size helpers for [MyPickedFile].\n\nThe type checks match the MIME type or the file extension, so a file is\nrecognised as long as either one is known.",
       "members": [
         "Future<String> getSizeWithSuffix ({int decimals = 0})",
-        "Future<double> getSize ({SizeUnit unit = SizeUnit.MB})",
+        "Future<double> getSize ({SizeUnit unit = SizeUnit.mb})",
         "String get extension",
         "String get fileName",
         "String? get detectedMimeType",
@@ -21703,6 +21927,32 @@
         "package:nexa/nexa.dart"
       ],
       "recommendedImport": "package:nexa_ui/components.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
+      "name": "MyStringCurrency",
+      "kind": "extension",
+      "signature": "extension MyStringCurrency on String?",
+      "documentation": "Price and percentage formatting for numeric strings.",
+      "members": [
+        "String toPercentage ({bool withSymbol = true, int dp = 0})",
+        "String toPrice ({bool withSymbol = false, String unit = r'$', int dp = 2})"
+      ],
+      "deprecation": "",
+      "platforms": [],
+      "source": "packages/nexa_core/lib/src/extensions/num/currency.dart",
+      "domain": "extensions",
+      "family": "num",
+      "reference": "references/extensions-values.md",
+      "imports": [
+        "package:nexa_core/nexa_core.dart",
+        "package:nexa_core/number.dart",
+        "package:nexa_ui/nexa_ui.dart",
+        "package:nexa_ui/utilities.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_core/nexa_core.dart",
       "internal": false,
       "directImportAllowed": true
     },
@@ -25888,34 +26138,6 @@
       "directImportAllowed": true
     },
     {
-      "name": "NumbersHelper",
-      "kind": "class",
-      "signature": "class NumbersHelper",
-      "documentation": "A utility class for numerical helper methods.",
-      "members": [
-        "static bool isPerfectSquare (int n)",
-        "static double safeDivide (num a, num b, {num whenBothZero = 0, num whenDivByZero = double.infinity, bool returnNaNOnDivByZero = false})",
-        "static int fromRomanNumeral (String romanNumeral)",
-        "static int gcd (int a, int b)"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_core/lib/src/extensions/num/operators.dart",
-      "domain": "extensions",
-      "family": "num",
-      "reference": "references/extensions-values.md",
-      "imports": [
-        "package:nexa_core/nexa_core.dart",
-        "package:nexa_core/number.dart",
-        "package:nexa_ui/nexa_ui.dart",
-        "package:nexa_ui/utilities.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_core/nexa_core.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
       "name": "NumberTickerBuilder",
       "kind": "typedef",
       "signature": "typedef NumberTickerBuilder = Widget Function(BuildContext context, num number, Widget? child);",
@@ -25960,73 +26182,6 @@
       "directImportAllowed": true
     },
     {
-      "name": "NumConverters",
-      "kind": "extension",
-      "signature": "extension NumConverters on num?",
-      "documentation": "Conversion and formatting helpers for nullable numbers.",
-      "members": [
-        "List<int> get digits",
-        "List<int> indexesOf (num substring)",
-        "String asFraction ()",
-        "String fileSizeWithSuffix ({int dp = 0})",
-        "String get compact",
-        "String get formatComma",
-        "String get ordinal",
-        "String get roman",
-        "String padLeft (int width, [String padding = '0'])",
-        "String padRight (int width, [String padding = '0'])",
-        "String toBinaryString ()",
-        "String toHexString ()",
-        "String toPrecision ([int precision = 2])",
-        "String toSignificantDigits ({int digit = 2})",
-        "String twoDigits ()",
-        "bool toBool ()",
-        "bool toBoolOr (bool value)",
-        "bool? toBoolOrNull ()",
-        "double asPercentage ()",
-        "double fileSize ({SizeUnit unit = SizeUnit.MB})",
-        "double floorWithDigit (int digit)",
-        "double percentageOf (double percentage)",
-        "double roundToPrecision (int nthPosition)",
-        "double roundWithDigit (int digit)",
-        "double toDouble ()",
-        "double toDoubleOr (double value)",
-        "double? degreesToRadians ()",
-        "double? radiansToDegrees ()",
-        "double? toDoubleOrNull ()",
-        "int bitCount ()",
-        "int count (num substring)",
-        "int get numberOfDigits",
-        "int indexOfFirst (num substring)",
-        "int indexOfLast (num substring)",
-        "int lastDigits (int n)",
-        "int toInt ()",
-        "int toIntOr (int value)",
-        "int? toIntOrNull ()",
-        "num coerceAtLeast (num min)",
-        "num coerceAtMost (num max)",
-        "num coerceIn (num min, num max)",
-        "num getOr ([num value = 0])",
-        "num percentage (num total, {bool allowDecimals = true, int dp = 2})"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_core/lib/src/extensions/num/converters.dart",
-      "domain": "extensions",
-      "family": "num",
-      "reference": "references/extensions-values.md",
-      "imports": [
-        "package:nexa_core/nexa_core.dart",
-        "package:nexa_core/number.dart",
-        "package:nexa_ui/nexa_ui.dart",
-        "package:nexa_ui/utilities.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_core/nexa_core.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
       "name": "NumEditController",
       "kind": "class",
       "signature": "class NumEditController<T extends num> extends TextEditingController",
@@ -26056,204 +26211,6 @@
         "package:nexa/nexa.dart"
       ],
       "recommendedImport": "package:nexa_ui/components/forms.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "NumHelper",
-      "kind": "extension",
-      "signature": "extension NumHelper on num?",
-      "documentation": "Iterable, looping, and random-text helpers for nullable numbers.",
-      "members": [
-        "Iterable<int> get range",
-        "Iterable<int> rangeTo (int n)",
-        "Iterable<int> until (int n)",
-        "Iterable<num> to (num end, {num? step})",
-        "List<T> repeat <T> (T Function(int count) func)",
-        "List<num> randomList ({int min = 0, int max = 100})",
-        "String loremIpsum ()",
-        "void times (void Function() action)"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_core/lib/src/extensions/num/misc.dart",
-      "domain": "extensions",
-      "family": "num",
-      "reference": "references/extensions-values.md",
-      "imports": [
-        "package:nexa_core/nexa_core.dart",
-        "package:nexa_core/number.dart",
-        "package:nexa_ui/nexa_ui.dart",
-        "package:nexa_ui/utilities.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_core/nexa_core.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "NumOperators",
-      "kind": "extension",
-      "signature": "extension NumOperators on num?",
-      "documentation": "Numeric math operators and helpers for nullable numbers.",
-      "members": [
-        "List<int> primeFactors ()",
-        "double safeDivide (num b, {num whenBothZero = 0, num whenDivByZero = double.infinity, bool returnNaNOnDivByZero = false})",
-        "int factorial ()",
-        "int gcd (int other)",
-        "int lcm (int other)",
-        "num roundDownToMultiple (double multiple)",
-        "num roundToNearestMultiple (double multiple)",
-        "num roundUpToMultiple (double multiple)",
-        "num scaleBetween (num min, num max)"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_core/lib/src/extensions/num/operators.dart",
-      "domain": "extensions",
-      "family": "num",
-      "reference": "references/extensions-values.md",
-      "imports": [
-        "package:nexa_core/nexa_core.dart",
-        "package:nexa_core/number.dart",
-        "package:nexa_ui/nexa_ui.dart",
-        "package:nexa_ui/utilities.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_core/nexa_core.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "NumSanitizers",
-      "kind": "extension",
-      "signature": "extension NumSanitizers on num?",
-      "documentation": "Sign and digit-slicing helpers for nullable numbers.",
-      "members": [
-        "double get absolute",
-        "double get tenth",
-        "num digitsAfterFirst (num substring)",
-        "num digitsAfterLast (num substring)",
-        "num digitsBeforeFirst (num substring)",
-        "num digitsBeforeLast (num substring)",
-        "num digitsBetween (num start, num end)",
-        "num get doubled",
-        "num get fifth",
-        "num get half",
-        "num get quadrupled",
-        "num get quarter",
-        "num get squared",
-        "num get third",
-        "num get tripled",
-        "num sumOfDigits ()",
-        "num swapSign ()"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_core/lib/src/extensions/num/sanitizers.dart",
-      "domain": "extensions",
-      "family": "num",
-      "reference": "references/extensions-values.md",
-      "imports": [
-        "package:nexa_core/nexa_core.dart",
-        "package:nexa_core/number.dart",
-        "package:nexa_ui/nexa_ui.dart",
-        "package:nexa_ui/utilities.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_core/nexa_core.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "NumTimeConverters",
-      "kind": "extension",
-      "signature": "extension NumTimeConverters on num?",
-      "documentation": "Time and duration helpers for nullable numeric values.\n\nValues are interpreted in seconds for [toClockFormat].",
-      "members": [
-        "DateTime get daysAfter",
-        "DateTime get daysAgo",
-        "DateTime get hoursAfter",
-        "DateTime get hoursAgo",
-        "DateTime get minutesAfter",
-        "DateTime get minutesAgo",
-        "DateTime get weeksAfter",
-        "DateTime get weeksAgo",
-        "Duration get days",
-        "Duration get hours",
-        "Duration get microseconds",
-        "Duration get milliseconds",
-        "Duration get minutes",
-        "Duration get month",
-        "Duration get seconds",
-        "Duration get weeks",
-        "Duration get years",
-        "String toClockFormat ({bool showSeconds = false})",
-        "String toMonth ({MyDateNameStyle style = MyDateNameStyle.full, String? locale})",
-        "String toWeekday ({MyDateNameStyle style = MyDateNameStyle.full, String? locale})"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_core/lib/src/extensions/num/converters.dart",
-      "domain": "extensions",
-      "family": "num",
-      "reference": "references/extensions-values.md",
-      "imports": [
-        "package:nexa_core/nexa_core.dart",
-        "package:nexa_core/number.dart",
-        "package:nexa_ui/nexa_ui.dart",
-        "package:nexa_ui/utilities.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_core/nexa_core.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "NumValidators",
-      "kind": "extension",
-      "signature": "extension NumValidators on num?",
-      "documentation": "Predicate helpers for nullable numbers.",
-      "members": [
-        "bool between (num min, num max, {bool inclusive = true})",
-        "bool contains (num substring)",
-        "bool endsWith (num suffix)",
-        "bool get isDouble",
-        "bool get isEven",
-        "bool get isInteger",
-        "bool get isLeapYear",
-        "bool get isNegative",
-        "bool get isNotNull",
-        "bool get isNull",
-        "bool get isOdd",
-        "bool get isPositive",
-        "bool get isWhole",
-        "bool get isZero",
-        "bool isCloseTo (double other, {double precision = 1.0e-8})",
-        "bool isDivisibleBy (int divider)",
-        "bool isDivisibleByAll (List<int> dividers)",
-        "bool isFibonacci ()",
-        "bool isPerfectCube ()",
-        "bool isPerfectSquare ()",
-        "bool isPowerOf (int base)",
-        "bool isPrime ()",
-        "bool outside (num min, num max, {bool inclusive = true})",
-        "bool startsWith (num prefix)"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_core/lib/src/extensions/num/validators.dart",
-      "domain": "extensions",
-      "family": "num",
-      "reference": "references/extensions-values.md",
-      "imports": [
-        "package:nexa_core/nexa_core.dart",
-        "package:nexa_core/number.dart",
-        "package:nexa_ui/nexa_ui.dart",
-        "package:nexa_ui/utilities.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_core/nexa_core.dart",
       "internal": false,
       "directImportAllowed": true
     },
@@ -28209,15 +28166,15 @@
       "name": "SizeUnit",
       "kind": "enum",
       "signature": "enum SizeUnit",
-      "documentation": "File-size unit for [NumConverters.fileSize].",
+      "documentation": "File-size unit for [MyNumConverters.fileSize].",
       "members": [
-        "BYTES(0)",
-        "GB(3)",
-        "KB(1)",
-        "MB(2)",
-        "TB(4)",
-        "const SizeUnit (this.id)",
-        "final int id;"
+        "bytes(0)",
+        "const SizeUnit (this.exponent)",
+        "final int exponent;",
+        "gb(3)",
+        "kb(1)",
+        "mb(2)",
+        "tb(4)"
       ],
       "deprecation": "",
       "platforms": [],
@@ -31735,15 +31692,15 @@
       "internal": true,
       "directImportAllowed": false,
       "declarations": [
-        "HumanReadableWords",
-        "NumConverters",
-        "NumTimeConverters",
+        "MyNumConverters",
+        "MyNumDurations",
+        "MyNumWords",
         "SizeUnit"
       ],
       "exportedDeclarations": [
-        "HumanReadableWords",
-        "NumConverters",
-        "NumTimeConverters",
+        "MyNumConverters",
+        "MyNumDurations",
+        "MyNumWords",
         "SizeUnit"
       ],
       "exposedBy": [
@@ -31772,12 +31729,12 @@
       "internal": true,
       "directImportAllowed": false,
       "declarations": [
-        "CurrencyNumX",
-        "CurrencyStringX"
+        "MyNumCurrency",
+        "MyStringCurrency"
       ],
       "exportedDeclarations": [
-        "CurrencyNumX",
-        "CurrencyStringX"
+        "MyNumCurrency",
+        "MyStringCurrency"
       ],
       "exposedBy": [
         "package:nexa_core/nexa_core.dart",
@@ -31794,7 +31751,7 @@
         "packages/nexa_core/lib/src/extensions/num/sanitizers.dart",
         "packages/nexa_core/lib/src/extensions/num/validators.dart"
       ],
-      "privateDeclarationCount": 1,
+      "privateDeclarationCount": 0,
       "platforms": []
     },
     {
@@ -31826,10 +31783,10 @@
       "internal": true,
       "directImportAllowed": false,
       "declarations": [
-        "NumHelper"
+        "MyNumHelpers"
       ],
       "exportedDeclarations": [
-        "NumHelper"
+        "MyNumHelpers"
       ],
       "exposedBy": [
         "package:nexa_core/nexa_core.dart",
@@ -31857,12 +31814,12 @@
       "internal": true,
       "directImportAllowed": false,
       "declarations": [
-        "NumOperators",
-        "NumbersHelper"
+        "MyNumOperators",
+        "MyNumbers"
       ],
       "exportedDeclarations": [
-        "NumOperators",
-        "NumbersHelper"
+        "MyNumOperators",
+        "MyNumbers"
       ],
       "exposedBy": [
         "package:nexa_core/nexa_core.dart",
@@ -31890,10 +31847,10 @@
       "internal": true,
       "directImportAllowed": false,
       "declarations": [
-        "NumSanitizers"
+        "MyNumSanitizers"
       ],
       "exportedDeclarations": [
-        "NumSanitizers"
+        "MyNumSanitizers"
       ],
       "exposedBy": [
         "package:nexa_core/nexa_core.dart",
@@ -31921,10 +31878,10 @@
       "internal": true,
       "directImportAllowed": false,
       "declarations": [
-        "NumValidators"
+        "MyNumValidators"
       ],
       "exportedDeclarations": [
-        "NumValidators"
+        "MyNumValidators"
       ],
       "exposedBy": [
         "package:nexa_core/nexa_core.dart",
@@ -31974,7 +31931,7 @@
         "packages/nexa_core/lib/src/extensions/string/string_similarity.dart",
         "packages/nexa_core/lib/src/extensions/string/validators.dart"
       ],
-      "privateDeclarationCount": 1,
+      "privateDeclarationCount": 4,
       "platforms": []
     },
     {

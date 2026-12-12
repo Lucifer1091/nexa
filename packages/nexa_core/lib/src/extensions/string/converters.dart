@@ -1,6 +1,5 @@
 import 'dart:math';
 
-import '../num/operators.dart';
 import 'validators.dart';
 
 /// Conversion helpers for nullable strings.
@@ -89,8 +88,7 @@ extension StringConversions on String? {
   ///
   /// Returns `null` when this value is `null`.
   /// Throws [ArgumentError] when non-null input is not a valid canonical Roman numeral.
-  int? get fromRomanNumeral =>
-      this == null ? null : NumbersHelper.fromRomanNumeral(this!);
+  int? get fromRomanNumeral => this == null ? null : _parseRomanNumeral(this!);
 
   /// Parses this value to enum [T] by matching enum `name` case-insensitively.
   ///
@@ -405,4 +403,43 @@ class _ReCase {
 
     return words;
   }
+}
+
+const _romanValues = <String, int>{
+  'I': 1,
+  'V': 5,
+  'X': 10,
+  'L': 50,
+  'C': 100,
+  'D': 500,
+  'M': 1000,
+};
+
+final _canonicalRoman = RegExp(
+  r'^M{0,3}(CM|CD|D?C{0,3})(XC|XL|L?X{0,3})(IX|IV|V?I{0,3})$',
+);
+
+/// Parses a canonical Roman numeral (`I` to `MMMCMXCIX`), ignoring case and
+/// surrounding spaces. Throws an [ArgumentError] for anything else.
+int _parseRomanNumeral(String numeral) {
+  final input = numeral.trim().toUpperCase();
+  if (input.isEmpty || !_canonicalRoman.hasMatch(input)) {
+    throw ArgumentError.value(
+      numeral,
+      'numeral',
+      'is not a valid Roman numeral (I to MMMCMXCIX)',
+    );
+  }
+  var result = 0;
+  var previous = 0;
+  for (var i = input.length - 1; i >= 0; i--) {
+    final current = _romanValues[input[i]]!;
+    if (current < previous) {
+      result -= current;
+    } else {
+      result += current;
+      previous = current;
+    }
+  }
+  return result;
 }

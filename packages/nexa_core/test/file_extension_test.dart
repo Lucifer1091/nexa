@@ -88,7 +88,7 @@ void main() {
 
     test('getSize and getSizeWithSuffix', () async {
       expect(
-        await fileAt('/tmp/a.bin', size: 2048).getSize(unit: SizeUnit.KB),
+        await fileAt('/tmp/a.bin', size: 2048).getSize(unit: SizeUnit.kb),
         2,
       );
       expect(await fileAt('/tmp/a.bin', size: 0).getSize(), 0);

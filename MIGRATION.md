@@ -409,6 +409,62 @@ To depend on less, map each old entrypoint to its new library:
     - `MySetHelpers` treats a `null` set as empty on either side, so
       `null.isEqualTo({})` is now `true`, and every comparison accepts a
       `Set<Object?>?`.
+  - Number helpers. The extensions are renamed: `NumConverters` →
+    `MyNumConverters`, `NumTimeConverters` → `MyNumDurations`,
+    `HumanReadableWords` → `MyNumWords`, `CurrencyNumX` / `CurrencyStringX` →
+    `MyNumCurrency` / `MyStringCurrency`, `NumHelper` → `MyNumHelpers`,
+    `NumOperators` → `MyNumOperators`, `NumSanitizers` → `MyNumSanitizers`
+    and `NumValidators` → `MyNumValidators`. `NumbersHelper` is now the
+    `abstract final class MyNumbers`.
+
+    | common_tools | nexa_core |
+    |---|---|
+    | `x.swapSign()` / `half` / `third` / `quarter` / `fifth` / `tenth` | `-x` / `x / 2` / `x / 3` / `x / 4` / `x / 5` / `x / 10` |
+    | `x.doubled` / `tripled` / `quadrupled` / `squared` / `absolute` | `x * 2` / `x * 3` / `x * 4` / `x * x` / `x.abs()` |
+    | `x.asPercentage()` / `x.percentageOf(p)` | `x / 100` / `x * p / 100` |
+    | `x.roundWithDigit(d)` | `x.roundToPrecision(d)` |
+    | `x.coerceIn(a, b)` / `coerceAtLeast(a)` / `coerceAtMost(b)` | `x.clamp(a, b)` / `math.max(x, a)` / `math.min(x, b)` |
+    | `x.count(s)` / `indexesOf` / `indexOfFirst` / `indexOfLast` / `padLeft` / `padRight` / `startsWith` / `endsWith` / `contains` | the same method on `x.toString()` |
+    | `x.digitsBetween(a, b)` / `digitsBeforeFirst` / `digitsAfterFirst` / `digitsBeforeLast` / `digitsAfterLast` | slice `x.toString()` with `indexOf` / `substring`, then `num.tryParse` |
+    | `x.isInteger` | `x.isWhole` |
+    | `n.minutesAgo` / `minutesAfter` (and the `hours`, `days`, `weeks` versions) | `n.minutes.ago` / `n.minutes.fromNow` |
+    | `n.month` | `n.months` |
+    | `n.range` / `a.until(b)` | `0.to(n)` / `a.to(b)` |
+    | `NumbersHelper.fromRomanNumeral(s)` | `s.fromRomanNumeral` |
+    | `SizeUnit.BYTES` / `KB` / `MB` / `GB` / `TB`, `unit.id` | `SizeUnit.bytes` / `kb` / `mb` / `gb` / `tb`, `unit.exponent` |
+
+    Behaviour changes:
+    - `1.5.hours`, `0.5.days` and the other `Duration` getters keep the
+      fraction (they cut it off: `1.5.hours` was 1 hour).
+    - `isPrime`, `isPerfectSquare`, `isPerfectCube`, `isFibonacci`,
+      `isPowerOf` and `isLeapYear` are `false` for fractions (`7.5.isPrime()`
+      was `true`). `isEven` / `isOdd` are both `false` for fractions
+      (`2.5.isOdd` was `true`).
+    - `between(min, max, inclusive: false)` leaves out both bounds (it
+      included `min`).
+    - `toInt()` / `toIntOrNull()` / `toIntOr()` treat `NaN` and infinity like
+      `null` instead of throwing, so `primeFactors` and similar no longer
+      throw on them. `primeFactors` ignores the sign (`-12` gives
+      `[2, 2, 3]`; it threw).
+    - `factorial` throws above `20`, where it used to overflow silently.
+    - `toSignificantDigits` keeps zeros before the decimal point (`100` with
+      3 digits is `100`, was `1`). `toPrecision` drops all trailing zeros
+      (`1.5.toPrecision()` is `1.5`, was `1.50`).
+    - `toWords()` reads values like `1e-7` (it threw), throws an
+      `ArgumentError` for `NaN` / infinity, and takes `decimals` to round
+      first: `(0.1 + 0.2).toWords(decimals: 2)` is `zero point three`.
+    - `to(end, step:)` rounds each value to the decimals of the start and
+      step, so `0.to(1, step: 0.1)` gives `0.3`, not `0.30000000000000004`.
+    - `repeat` passes indexes from `0` like `List.generate` (they started at
+      `1`) and gives an empty list for negative counts (it used the absolute
+      value). `randomList` returns `List<int>` and takes a `Random`.
+    - `ordinal` is `''` for `null` (was `'0'`) and uses the whole part
+      (`21.0` is `21st`, was `21.0st`). `bitCount` ignores the sign.
+      `compact` / `formatComma` give `0` for `null` (they threw).
+      `toClockFormat(showSeconds: true)` gives `00:00:00` for `null`.
+    - `toPrice` / `toPercentage` put no space before or after the symbol
+      (`$12.50`, `12%`; were `$ 12.50`, `12 %`); pass `unit: 'Rs '` if you
+      want one. `NaN` and infinity format as `0`.
   - Bool, `Duration` and `MyPickedFile` helpers. The extensions are renamed:
     `BooleanExtensions` → `MyBoolHelpers`, `DurationTimeExtension` →
     `MyDurationHelpers` and `FileExtensionX` → `MyPickedFileHelpers`.

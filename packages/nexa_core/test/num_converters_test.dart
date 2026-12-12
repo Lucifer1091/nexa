@@ -8,7 +8,7 @@ import 'package:test/test.dart';
 num? n(num? value) => value;
 
 void main() {
-  group('NumConverters basic conversions', () {
+  group('MyNumConverters basic conversions', () {
     test('getOr / toDouble / toInt / toBool', () {
       expect(n(null).getOr(), 0);
       expect(n(null).getOr(10), 10);
@@ -23,6 +23,9 @@ void main() {
       expect(n(null).toIntOrNull(), isNull);
       expect(n(3.9).toInt(), 3);
       expect(n(null).toIntOr(7), 7);
+      expect(n(double.nan).toInt(), 0);
+      expect(n(double.infinity).toIntOrNull(), isNull);
+      expect(n(double.nan).toIntOr(7), 7);
 
       expect(n(1).toBool(), isTrue);
       expect(n(2).toBool(), isFalse);
@@ -59,11 +62,10 @@ void main() {
       expect(n(255).toHexString(), 'FF');
       expect(n(7).bitCount(), 3);
       expect(n(0).bitCount(), 0);
+      expect(n(-15).bitCount(), 4, reason: 'the sign is ignored');
     });
 
     test('percentages', () {
-      expect(n(50).asPercentage(), 0.5);
-      expect(n(200).percentageOf(15), 30);
       expect(n(25).percentage(200), 12.5);
       expect(n(25).percentage(200, allowDecimals: false), 12);
       expect(n(1).percentage(3, dp: 3), 33.333);
@@ -73,8 +75,8 @@ void main() {
 
     test('fileSize and fileSizeWithSuffix', () {
       expect(n(1048576).fileSize(), 1.0);
-      expect(n(2048).fileSize(unit: SizeUnit.KB), 2.0);
-      expect(n(512).fileSize(unit: SizeUnit.BYTES), 512);
+      expect(n(2048).fileSize(unit: SizeUnit.kb), 2.0);
+      expect(n(512).fileSize(unit: SizeUnit.bytes), 512);
       expect(n(0).fileSize(), 0);
       expect(n(null).fileSize(), 0);
       expect(n(-1).fileSize(), 0);
@@ -101,6 +103,8 @@ void main() {
     test('compact and formatComma', () {
       expect(n(1234567).compact, '1.23M');
       expect(n(1234567).formatComma, '1,234,567');
+      expect(n(null).compact, '0');
+      expect(n(null).formatComma, '0');
     });
 
     test('toSignificantDigits', () {
@@ -110,6 +114,9 @@ void main() {
       expect(n(0).toSignificantDigits(), '0');
       expect(n(null).toSignificantDigits(), '0');
       expect(n(0.000123).toSignificantDigits(), '0.00012');
+      expect(n(100).toSignificantDigits(digit: 3), '100');
+      expect(n(10).toSignificantDigits(), '10');
+      expect(n(120).toSignificantDigits(digit: 3), '120');
       expect(() => n(1).toSignificantDigits(digit: 0), throwsArgumentError);
     });
 
@@ -133,7 +140,8 @@ void main() {
       cases.forEach((input, expected) {
         expect(n(input).ordinal, expected, reason: '$input');
       });
-      expect(n(null).ordinal, '0');
+      expect(n(null).ordinal, '');
+      expect(n(21.0).ordinal, '21st');
     });
 
     test('roman', () {
@@ -149,7 +157,7 @@ void main() {
       };
       cases.forEach((input, expected) {
         expect(n(input).roman, expected, reason: '$input');
-        expect(NumbersHelper.fromRomanNumeral(expected), input);
+        expect(expected.fromRomanNumeral, input);
       });
       expect(n(null).roman, '');
       expect(() => n(0).roman, throwsArgumentError);
@@ -157,8 +165,6 @@ void main() {
     });
 
     test('rounding helpers', () {
-      expect(n(2.345).roundWithDigit(1), 2.3);
-      expect(n(2.355).roundWithDigit(2), closeTo(2.36, 1e-9));
       expect(n(2.123456789).roundToPrecision(0), 2.0);
       expect(n(2.123456789).roundToPrecision(1), 2.1);
       expect(n(2.123456789).roundToPrecision(2), 2.12);
@@ -191,25 +197,12 @@ void main() {
     test('toPrecision', () {
       expect(n(3).toPrecision(), '3');
       expect(n(3.14159).toPrecision(), '3.14');
-      expect(n(3.5).toPrecision(), '3.50');
+      expect(n(3.5).toPrecision(), '3.5');
+      expect(n(1).toPrecision(3), '1');
+      expect(n(1.005).toPrecision(), '1');
+      expect(n(2.10).toPrecision(3), '2.1');
       expect(n(3.14159).toPrecision(3), '3.142');
       expect(n(null).toPrecision(), '0');
-    });
-
-    test('count and index lookups', () {
-      expect(n(1211).count(1), 3);
-      expect(n(111).count(11), 2);
-      expect(n(123).count(9), 0);
-      expect(n(1211).indexesOf(1), [0, 2, 3]);
-      expect(n(1211).indexOfFirst(1), 0);
-      expect(n(1211).indexOfLast(1), 3);
-      expect(n(1211).indexOfFirst(9), -1);
-    });
-
-    test('padding', () {
-      expect(n(7).padLeft(3), '007');
-      expect(n(7).padRight(3), '700');
-      expect(n(7).padLeft(3, ' '), '  7');
     });
 
     test('digits and numberOfDigits', () {
@@ -218,20 +211,9 @@ void main() {
       expect(n(null).digits, isEmpty);
       expect(n(98765).numberOfDigits, 5);
     });
-
-    test('coerce helpers', () {
-      expect(n(10).coerceIn(1, 100), 10);
-      expect(n(0).coerceIn(1, 100), 1);
-      expect(n(500).coerceIn(1, 100), 100);
-      expect(() => n(10).coerceIn(100, 0), throwsArgumentError);
-      expect(n(10).coerceAtLeast(5), 10);
-      expect(n(10).coerceAtLeast(20), 20);
-      expect(n(10).coerceAtMost(5), 5);
-      expect(n(10).coerceAtMost(20), 10);
-    });
   });
 
-  group('NumTimeConverters', () {
+  group('MyNumDurations', () {
     test('toMonth', () {
       expect(n(1).toMonth(), 'January');
       expect(n(12).toMonth(), 'December');
@@ -258,6 +240,9 @@ void main() {
       expect(n(0).toClockFormat(showSeconds: true), '00:00:00');
       expect(n(36000 + 59).toClockFormat(showSeconds: true), '10:00:59');
       expect(n(null).toClockFormat(), '00:00');
+      expect(n(null).toClockFormat(showSeconds: true), '00:00:00');
+      expect(n(3661.9).toClockFormat(showSeconds: true), '01:01:01');
+      expect(n(360000).toClockFormat(), '100:00');
       expect(() => n(-1).toClockFormat(), throwsArgumentError);
     });
 
@@ -269,32 +254,20 @@ void main() {
       expect(n(5).hours, const Duration(hours: 5));
       expect(n(5).days, const Duration(days: 5));
       expect(n(2).weeks, const Duration(days: 14));
-      expect(n(2).month, const Duration(days: 60));
+      expect(n(2).months, const Duration(days: 60));
       expect(n(2).years, const Duration(days: 730));
+      expect(n(null).hours, Duration.zero);
     });
 
-    test('relative-to-now getters', () {
-      DateTime check(DateTime Function() get, Duration offset) {
-        final before = DateTime.now();
-        final value = get();
-        final after = DateTime.now();
-        expect(value.isBefore(before.add(offset)), isFalse);
-        expect(value.isAfter(after.add(offset)), isFalse);
-        return value;
-      }
-
-      check(() => n(3).minutesAgo, const Duration(minutes: -3));
-      check(() => n(3).minutesAfter, const Duration(minutes: 3));
-      check(() => n(3).hoursAgo, const Duration(hours: -3));
-      check(() => n(3).hoursAfter, const Duration(hours: 3));
-      check(() => n(3).daysAgo, const Duration(days: -3));
-      check(() => n(3).daysAfter, const Duration(days: 3));
-      check(() => n(1).weeksAgo, const Duration(days: -7));
-      check(() => n(1).weeksAfter, const Duration(days: 7));
+    test('duration getters keep fractions', () {
+      expect(n(1.5).hours, const Duration(minutes: 90));
+      expect(n(0.5).days, const Duration(hours: 12));
+      expect(n(1.5).seconds, const Duration(milliseconds: 1500));
+      expect(n(0.25).minutes, const Duration(seconds: 15));
     });
   });
 
-  group('HumanReadableWords.toWords', () {
+  group('MyNumWords.toWords', () {
     test('integers', () {
       final cases = <num, String>{
         0: 'zero',
@@ -326,6 +299,16 @@ void main() {
       );
       expect(n(0.5).toWords(), 'zero point five');
       expect(n(-0.25).toWords(), 'minus zero point two five');
+      expect(n(2.0).toWords(), 'two');
+      expect(n(1e-7).toWords(), 'zero point zero zero zero zero zero zero one');
+      expect(n(0.1 + 0.2).toWords(decimals: 2), 'zero point three');
+      expect(n(1.25).toWords(decimals: 1), 'one point three');
+      expect(n(1e15).toWords(), 'one quadrillion');
+    });
+
+    test('non-finite values throw', () {
+      expect(() => n(double.nan).toWords(), throwsArgumentError);
+      expect(() => n(double.infinity).toWords(), throwsArgumentError);
     });
 
     test('useAnd', () {
@@ -339,7 +322,7 @@ void main() {
     });
   });
 
-  test('SizeUnit ids are base-1024 exponents', () {
-    expect(SizeUnit.values.map((u) => u.id), [0, 1, 2, 3, 4]);
+  test('SizeUnit exponents are powers of 1024', () {
+    expect(SizeUnit.values.map((u) => u.exponent), [0, 1, 2, 3, 4]);
   });
 }

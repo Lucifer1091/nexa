@@ -2,19 +2,21 @@ import 'dart:math' as math;
 
 import './converters.dart';
 
-/// Numeric math operators and helpers for nullable numbers.
-extension NumOperators on num? {
-  /// Safely divides two numbers with custom handling for division by zero and zero values.
+/// Arithmetic helpers for nullable numbers. `null` counts as `0`.
+extension MyNumOperators on num? {
+  /// Divides this value by [b], with set results for division by zero.
   ///
-  /// - Returns [whenBothZero] if both `this` and `b` are zero.
-  /// - Returns [whenDivByZero] if dividing by zero unless [returnNaNOnDivByZero] is `true`.
-  /// - Otherwise, returns `this / b`.
+  /// See [MyNumbers.safeDivide].
+  ///
+  /// ```dart
+  /// 10.safeDivide(0, whenDivByZero: -1); // -1.0
+  /// ```
   double safeDivide(
     num b, {
     num whenBothZero = 0,
     num whenDivByZero = double.infinity,
     bool returnNaNOnDivByZero = false,
-  }) => NumbersHelper.safeDivide(
+  }) => MyNumbers.safeDivide(
     getOr(),
     b,
     whenDivByZero: whenDivByZero,
@@ -24,44 +26,51 @@ extension NumOperators on num? {
 
   /// Rounds this value to the nearest multiple of [multiple].
   ///
-  /// Throws [ArgumentError] when [multiple] is `0`.
+  /// Throws an [ArgumentError] when [multiple] is `0`.
+  ///
+  /// ```dart
+  /// 17.roundToNearestMultiple(5); // 15
+  /// ```
   num roundToNearestMultiple(double multiple) {
     if (multiple == 0) {
       throw ArgumentError.value(multiple, 'multiple', 'cannot be zero');
     }
-
     return (getOr() / multiple).round() * multiple;
   }
 
-  /// Rounds this value up to the nearest multiple of [multiple].
+  /// Rounds this value up to a multiple of [multiple].
   ///
-  /// Throws [ArgumentError] when [multiple] is `0`.
+  /// Throws an [ArgumentError] when [multiple] is `0`.
   num roundUpToMultiple(double multiple) {
     if (multiple == 0) {
       throw ArgumentError.value(multiple, 'multiple', 'cannot be zero');
     }
-
     return (getOr() / multiple).ceil() * multiple;
   }
 
-  /// Rounds this value down to the nearest multiple of [multiple].
+  /// Rounds this value down to a multiple of [multiple].
   ///
-  /// Throws [ArgumentError] when [multiple] is `0`.
+  /// Throws an [ArgumentError] when [multiple] is `0`.
   num roundDownToMultiple(double multiple) {
     if (multiple == 0) {
       throw ArgumentError.value(multiple, 'multiple', 'cannot be zero');
     }
-
     return (getOr() / multiple).floor() * multiple;
   }
 
-  /// Returns the prime factors of `toInt()`.
+  /// The prime factors of this value's whole part, ignoring the sign, in
+  /// ascending order.
   ///
-  /// For values less than `2`, returns an empty list.
+  /// Returns an empty list for `-1` to `1`, `null`, `NaN` and infinity.
+  ///
+  /// ```dart
+  /// 12.primeFactors(); // [2, 2, 3]
+  /// (-12).primeFactors(); // [2, 2, 3]
+  /// ```
   List<int> primeFactors() {
-    var n = getOr().toInt();
+    var n = toInt().abs();
     final factors = <int>[];
-    for (var i = 2; i <= math.sqrt(n).toInt(); i++) {
+    for (var i = 2; i * i <= n; i++) {
       while (n % i == 0) {
         factors.add(i);
         n ~/= i;
@@ -71,14 +80,19 @@ extension NumOperators on num? {
     return factors;
   }
 
-  /// Returns factorial of `toInt()`.
+  /// The factorial of this value's whole part.
   ///
-  /// `null` is treated as `0` and returns `1`.
-  /// Throws [ArgumentError] for negative values.
+  /// Throws an [ArgumentError] for negative values, and above `20`, whose
+  /// factorial does not fit in an `int`.
+  ///
+  /// ```dart
+  /// 5.factorial(); // 120
+  /// ```
   int factorial() {
-    final value = getOr().toInt();
-
-    if (value < 0) throw ArgumentError('Negative numbers are not allowed.');
+    final value = toInt();
+    if (value < 0 || value > 20) {
+      throw ArgumentError.value(value, 'value', 'must be between 0 and 20');
+    }
     var result = 1;
     for (var i = 2; i <= value; i++) {
       result *= i;
@@ -86,51 +100,54 @@ extension NumOperators on num? {
     return result;
   }
 
-  /// Returns GCD of `toInt()` and [other].
-  int gcd(int other) => NumbersHelper.gcd(getOr().toInt(), other);
-
-  /// Returns LCM of `toInt()` and [other].
+  /// The greatest common divisor of this value's whole part and [other].
   ///
-  /// Returns `0` when either input is `0`.
-  int lcm(int other) {
-    final a = getOr().toInt();
-    if (a == 0 || other == 0) return 0;
+  /// ```dart
+  /// 12.gcd(18); // 6
+  /// ```
+  int gcd(int other) => MyNumbers.gcd(toInt(), other);
 
-    return (a * other).abs() ~/ NumbersHelper.gcd(a, other);
+  /// The least common multiple of this value's whole part and [other], or `0`
+  /// when either is `0`.
+  ///
+  /// ```dart
+  /// 4.lcm(6); // 12
+  /// ```
+  int lcm(int other) {
+    final a = toInt();
+    if (a == 0 || other == 0) return 0;
+    return (a ~/ MyNumbers.gcd(a, other) * other).abs();
   }
 
-  /// Scales this value relative to the range `[min, max]`.
+  /// Where this value sits in the range [min]–[max], as `0` at [min] and `1`
+  /// at [max].
   ///
-  /// Returns `(value - min) / (max - min)`. Values outside the range can
-  /// produce results outside `0..1`.
+  /// Values outside the range give results outside `0`–`1`. Throws an
+  /// [ArgumentError] when [min] equals [max].
+  ///
+  /// ```dart
+  /// 15.scaleBetween(10, 20); // 0.5
+  /// ```
   num scaleBetween(num min, num max) {
     if (min == max) throw ArgumentError('Min and max cannot be the same.');
     return (getOr() - min) / (max - min);
   }
 }
 
-/// A utility class for numerical helper methods.
-class NumbersHelper {
-  NumbersHelper._();
-
-  /// Safely divides two numbers with custom handling for division by zero and zero values.
+/// Numeric helpers that are not tied to a receiver.
+abstract final class MyNumbers {
+  /// Divides [a] by [b], with set results for division by zero.
   ///
-  /// - Returns [whenBothZero] if both `a` and `b` are zero.
-  /// - Returns [whenDivByZero] if dividing by zero unless [returnNaNOnDivByZero] is `true`.
-  /// - Otherwise, returns `a / b`.
+  /// - Returns [whenBothZero] when both are zero.
+  /// - Returns [whenDivByZero] when only [b] is zero, or `NaN` when
+  ///   [returnNaNOnDivByZero] is `true`.
+  /// - Otherwise returns `a / b`.
   ///
-  /// [a] is the numerator, [b] is the denominator.
-  /// [whenBothZero] specifies the return value when both are zero (default: 0).
-  /// [whenDivByZero] specifies the return value when dividing by zero (default: infinity).
-  /// [returnNaNOnDivByZero] sets whether to return NaN on division by zero (default: false).
-  ///
-  /// Example:
   /// ```dart
-  /// print(NumbersHelper.safeDivide(0, 0)); // Output: 0
-  /// print(NumbersHelper.safeDivide(10, 0)); // Output: Infinity
-  /// print(NumbersHelper.safeDivide(10, 0, whenDivByZero: -1)); // Output: -1
-  /// print(NumbersHelper.safeDivide(10, 0, returnNaNOnDivByZero: true)); // Output: NaN
-  /// print(NumbersHelper.safeDivide(10, 2)); // Output: 5
+  /// MyNumbers.safeDivide(0, 0); // 0.0
+  /// MyNumbers.safeDivide(10, 0); // Infinity
+  /// MyNumbers.safeDivide(10, 0, whenDivByZero: -1); // -1.0
+  /// MyNumbers.safeDivide(10, 2); // 5.0
   /// ```
   static double safeDivide(
     num a,
@@ -146,85 +163,28 @@ class NumbersHelper {
     return a / b;
   }
 
-  /// Calculates the greatest common divisor (GCD) of two integers [a] and [b].
+  /// The greatest common divisor of [a] and [b], always zero or positive.
+  ///
+  /// ```dart
+  /// MyNumbers.gcd(-12, 18); // 6
+  /// ```
   static int gcd(int a, int b) {
     var x = a.abs();
     var y = b.abs();
     while (y != 0) {
-      final temp = y;
-      y = x % y;
-      x = temp;
+      (x, y) = (y, x % y);
     }
     return x;
   }
 
-  /// Returns `true` if [n] is a perfect square.
+  /// Whether [n] is the square of a whole number.
+  ///
+  /// ```dart
+  /// MyNumbers.isPerfectSquare(49); // true
+  /// ```
   static bool isPerfectSquare(int n) {
     if (n < 0) return false;
-    final sqrtN = math.sqrt(n).toInt();
-    return sqrtN * sqrtN == n;
-  }
-
-  /// Standard Roman numeral symbol values.
-  static const _romanValues = <String, int>{
-    'I': 1,
-    'V': 5,
-    'X': 10,
-    'L': 50,
-    'C': 100,
-    'D': 500,
-    'M': 1000,
-  };
-
-  /// Converts canonical Roman numeral [romanNumeral] to an integer.
-  ///
-  /// Accepts only canonical numerals in the range `1..3999`.
-  ///
-  /// Example:
-  /// ```dart
-  /// NumbersHelper.fromRomanNumeral('XII'); // 12
-  /// ```
-  static int fromRomanNumeral(String romanNumeral) {
-    final input = romanNumeral.trim().toUpperCase();
-    if (input.isEmpty) {
-      throw ArgumentError.value(
-        romanNumeral,
-        'romanNumeral',
-        'cannot be empty',
-      );
-    }
-    final canonicalRomanPattern = RegExp(
-      r'^M{0,3}(CM|CD|D?C{0,3})(XC|XL|L?X{0,3})(IX|IV|V?I{0,3})$',
-    );
-    if (!canonicalRomanPattern.hasMatch(input)) {
-      throw ArgumentError.value(
-        romanNumeral,
-        'romanNumeral',
-        'is not a valid canonical Roman numeral (1..3999)',
-      );
-    }
-
-    var result = 0;
-    var previous = 0;
-
-    for (var i = input.length - 1; i >= 0; i--) {
-      final current = _romanValues[input[i]];
-      if (current == null) {
-        throw ArgumentError.value(
-          romanNumeral,
-          'romanNumeral',
-          'contains invalid Roman symbols',
-        );
-      }
-
-      if (current < previous) {
-        result -= current;
-      } else {
-        result += current;
-        previous = current;
-      }
-    }
-
-    return result;
+    final root = math.sqrt(n).round();
+    return root * root == n;
   }
 }

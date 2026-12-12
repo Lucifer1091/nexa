@@ -3,127 +3,103 @@ import 'dart:math';
 import 'converters.dart';
 import 'validators.dart';
 
-/// Iterable, looping, and random-text helpers for nullable numbers.
-extension NumHelper on num? {
-  /// Returns values from `0` up to but not including this integer value.
+/// Ranges, loops and random values from nullable numbers.
+extension MyNumHelpers on num? {
+  /// The numbers from this value toward [end], leaving out [end].
   ///
-  /// Example:
+  /// [step] is a size (its sign is ignored); the direction comes from
+  /// whether [end] is above or below this value. Each value is
+  /// `start + i * step`, rounded to the decimals of `start` and `step`, so
+  /// decimal steps don't build up rounding errors. Throws an [ArgumentError]
+  /// when [step] is `0`.
+  ///
   /// ```dart
-  /// 5.range; // (0, 1, 2, 3, 4)
-  /// ```
-  Iterable<int> get range {
-    final count = toInt();
-    if (count <= 0) return const Iterable<int>.empty();
-    return Iterable<int>.generate(count);
-  }
-
-  /// Generates a sequence from this value toward [end] (exclusive).
-  ///
-  /// [step] is treated as magnitude (`abs`), and direction is inferred from
-  /// start/end.
-  ///
-  /// Example:
-  /// ```dart
-  /// print(3.to(6));        // (3, 4, 5)
-  /// print(8.to(3, step: 2));  // (8, 6, 4)
-  /// print(8.to(3, step: -2)); // (8, 6, 4)
-  /// print(1.to(10, step: 3)); // (1, 4, 7)
+  /// 3.to(6); // (3, 4, 5)
+  /// 8.to(3, step: 2); // (8, 6, 4)
+  /// 0.to(1, step: 0.25); // (0, 0.25, 0.5, 0.75)
+  /// 0.to(0.5, step: 0.1); // (0, 0.1, 0.2, 0.3, 0.4)
   /// ```
   Iterable<num> to(num end, {num? step}) sync* {
     if (isNull) return;
-
     final start = this!;
-    if (start == end) return;
+    final size = (step ?? 1).abs();
+    if (size == 0) throw ArgumentError.value(step, 'step', 'cannot be zero');
 
-    final magnitude = (step ?? 1).abs();
-    if (magnitude == 0) {
-      throw ArgumentError('Step size cannot be zero');
-    }
-
-    final num direction = end > start ? 1 : -1;
-    final num stepSize = magnitude * direction;
-    num current = start;
-
-    while ((direction > 0 && current < end) ||
-        (direction < 0 && current > end)) {
-      yield current;
-      current += stepSize;
+    final stepSize = end >= start ? size : -size;
+    final decimals = max(_decimalPlaces(start), _decimalPlaces(size));
+    for (var i = 0; ; i++) {
+      var value = start + i * stepSize;
+      if (decimals > 0) value = double.parse(value.toStringAsFixed(decimals));
+      if (stepSize > 0 ? value >= end : value <= end) return;
+      yield value;
     }
   }
 
-  /// Returns all integer values from this value through [n] (inclusive).
+  /// The number of digits after the decimal point in [value]'s shortest
+  /// form, or `0` for integers and exponent notation.
+  static int _decimalPlaces(num value) {
+    if (value is int) return 0;
+    final text = value.toString();
+    if (text.contains('e')) return 0;
+    final dot = text.indexOf('.');
+    if (dot == -1) return 0;
+    final fraction = text.substring(dot + 1);
+    return fraction == '0' ? 0 : fraction.length;
+  }
+
+  /// The whole numbers from this value to [n], including both ends, counting
+  /// down when [n] is smaller.
   ///
-  /// Example:
   /// ```dart
-  /// 0.rangeTo(5); // [0, 1, 2, 3, 4, 5]
-  /// 3.rangeTo(1); // [3, 2, 1]
+  /// 1.rangeTo(4); // (1, 2, 3, 4)
+  /// 3.rangeTo(1); // (3, 2, 1)
   /// ```
   Iterable<int> rangeTo(int n) {
     final value = toInt();
-
     final count = (n - value).abs() + 1;
     final direction = (n - value).sign;
-    return Iterable.generate(count, (int index) => value + index * direction);
+    return Iterable.generate(count, (index) => value + index * direction);
   }
 
-  /// Returns all integer values from this value until [n] (exclusive).
+  /// Calls [action] this many times. Does nothing for zero, negative values
+  /// and `null`.
   ///
-  /// Example:
   /// ```dart
-  /// 0.until(5); // [0, 1, 2, 3, 4]
-  /// 3.until(1); // [3, 2]
-  /// ```
-  Iterable<int> until(int n) {
-    final value = toInt();
-
-    if (value < n) {
-      return rangeTo(n - 1);
-    } else if (value > n) {
-      return rangeTo(n + 1);
-    } else {
-      return const Iterable.empty();
-    }
-  }
-
-  /// Executes [action] `toInt()` times.
-  ///
-  /// Example:
-  /// ```dart
-  /// 3.times(() => print('Hello'));
+  /// 3.times(() => print('hi'));
   /// ```
   void times(void Function() action) {
-    final count = toInt();
-    if (count <= 0) return;
-
-    for (var i = 0; i < count; i++) {
+    for (var i = 0; i < toInt(); i++) {
       action();
     }
   }
 
-  /// Runs [func] `abs(toInt())` times with 1-based index.
+  /// A list of this many values from [generator], called with each index
+  /// from `0`, like [List.generate]. Empty for zero, negative values and
+  /// `null`.
   ///
-  /// Example:
   /// ```dart
-  /// final values = 3.repeat((i) => i * 2); // [2, 4, 6]
+  /// 3.repeat((i) => i * 10); // [0, 10, 20]
   /// ```
-  List<T> repeat<T>(T Function(int count) func) => [
-    for (var i = 1; i <= toInt().abs(); i++) func(i),
-  ];
+  List<T> repeat<T>(T Function(int index) generator) =>
+      List.generate(max(0, toInt()), generator);
 
-  /// Returns a list of random integers in `[min, max)`.
+  /// A list of this many random whole numbers from [min] up to, but not
+  /// including, [max].
   ///
-  /// The resulting list length is `toInt()`.
-  List<num> randomList({int min = 0, int max = 100}) {
-    if (isNull) return [];
+  /// Pass [random] for repeatable results. Empty for zero, negative values
+  /// and `null`. Throws an [ArgumentError] when [min] is not below [max].
+  ///
+  /// ```dart
+  /// 3.randomList(min: 1, max: 7, random: Random(42)); // three dice rolls
+  /// ```
+  List<int> randomList({int min = 0, int max = 100, Random? random}) {
     if (min >= max) {
       throw ArgumentError.value(max, 'max', 'max must be greater than min');
     }
-
     final count = toInt();
     if (count <= 0) return [];
-
-    final random = Random();
-    return List<num>.generate(count, (_) => random.nextInt(max - min) + min);
+    final generator = random ?? Random();
+    return List.generate(count, (_) => generator.nextInt(max - min) + min);
   }
 
   /// Returns lorem-ipsum text with `toInt()` words.

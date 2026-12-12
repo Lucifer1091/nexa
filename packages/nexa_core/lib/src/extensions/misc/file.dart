@@ -84,8 +84,8 @@ extension MyPickedFileHelpers on MyPickedFile {
   /// The file size in [unit], using powers of 1024.
   ///
   /// ```dart
-  /// await file.getSize(unit: SizeUnit.KB); // 2.0 for a 2048-byte file
+  /// await file.getSize(unit: SizeUnit.kb); // 2.0 for a 2048-byte file
   /// ```
-  Future<double> getSize({SizeUnit unit = SizeUnit.MB}) async =>
+  Future<double> getSize({SizeUnit unit = SizeUnit.mb}) async =>
       (await length()).fileSize(unit: unit);
 }
