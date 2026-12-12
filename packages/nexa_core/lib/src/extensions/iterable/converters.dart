@@ -12,82 +12,74 @@ import './validators.dart';
 /// `num`.
 T _zero<T extends num>() => T == double ? 0.0 as T : 0 as T;
 
+/// The one of type [T]: `1.0` for [double], otherwise `1`.
+T _one<T extends num>() => T == double ? 1.0 as T : 1 as T;
+
 /// Statistical and aggregation helpers for nullable numeric iterables.
 ///
 /// Most methods return fallbacks when the iterable is `null` or empty.
-extension NumListConverter<T extends num> on Iterable<T>? {
-  /// * return list summation
-  /// * return `null` if list is empty
-  num? sumOrNull() => isBlank ? null : this!.fold(_zero(), (a, b) => a! + b);
-
-  /// * return list summation
-  /// * return `value` if list is empty
-  num sumOr(num value) => sumOrNull() ?? value;
-
-  /// * return list summation
-  /// * return `0` if isEmpty
-  num sumOrZero() => sumOrNull() ?? _zero();
-
-  /// * return the average of the list
-  /// * return `null` if isEmpty
-  num? averageOrNull() => isBlank ? null : (sumOrZero() / length);
-
-  /// * return list average
-  /// * return `value` if isEmpty
-  num averageOr(num value) => averageOrNull() ?? value;
-
-  /// * return the average of the list
-  /// * return `0` if isEmpty
-  num averageOrZero() => averageOr(_zero());
-
-  /// * return the maximum value in the list
-  /// * return `null` if isEmpty
-  num? maxOrNull() => isBlank ? null : this!.reduce(math.max);
-
-  /// * return the element with the max value
-  /// * return `0` if isEmpty
-  num maxOrZero() => maxOrNull() ?? _zero();
-
-  /// * return the element with the max value
-  /// * return `value` if isEmpty
-  num maxOr(num value) => maxOrNull() ?? value;
-
-  /// Returns the index where the max number of this list is.
-  int get maxIndex =>
-      isBlank ? _zero() : this!.toList().indexOf(maxOrZero() as T);
-
-  /// * return the minimum value in the list
-  /// * return `null` if isEmpty
-  num? minOrNull() => isBlank ? null : this!.reduce(math.min);
-
-  /// * return the element with the minimum value
-  /// * return `value` if isEmpty
-  num minOr(num value) => minOrNull() ?? value;
-
-  /// * return the element with the minimum value
-  /// * return `0` if isEmpty
-  num minOrZero() => minOrNull() ?? _zero();
-
-  /// Returns the index where the min number of this list is.
-  int get minIndex =>
-      isBlank ? _zero() : this!.toList().indexOf(minOrZero() as T);
-
-  /// Returns the product of all elements in the list.
+extension MyNumIterable<T extends num> on Iterable<T>? {
+  /// The sum of the elements, or `0` when empty.
   ///
-  /// Returns `null` if the list is empty.
+  /// The result keeps the element type, so a `List<int>` gives an `int`.
   ///
-  /// Example:
   /// ```dart
-  /// List<int> numbers = [1, 2, 3];
-  /// print(numbers.prodOrNull()); // Output: 6
+  /// [1, 2, 3].sum(); // 6
+  /// <double>[].sum(); // 0.0
   /// ```
-  num? prodOrNull() => isBlank ? null : this!.fold<num>(1, (a, b) => a * b);
+  T sum() => orEmpty().fold<T>(_zero<T>(), (a, b) => a + b as T);
 
-  /// Returns the product of all elements, or [value] if empty.
-  num prodOr(num value) => prodOrNull() ?? value;
+  /// The product of the elements, or `1` when empty.
+  ///
+  /// ```dart
+  /// [2, 3, 4].prod(); // 24
+  /// ```
+  T prod() => orEmpty().fold<T>(_one<T>(), (a, b) => a * b as T);
 
-  /// Returns the product of all elements, or numeric zero if empty.
-  num prodOrZero() => prodOrNull() ?? _zero();
+  /// The arithmetic mean of the elements, or `null` when empty.
+  ///
+  /// ```dart
+  /// [1, 2, 3, 4].averageOrNull(); // 2.5
+  /// ```
+  double? averageOrNull() => isBlank ? null : sum() / length;
+
+  /// The largest element, or `null` when empty.
+  ///
+  /// ```dart
+  /// [3, 9, 1].maxOrNull(); // 9
+  /// ```
+  T? maxOrNull() => isBlank ? null : this!.reduce(math.max);
+
+  /// The index of the first largest element, or `-1` when empty.
+  ///
+  /// ```dart
+  /// [3, 9, 1, 9].maxIndex; // 1
+  /// ```
+  int get maxIndex => _extremeIndex((a, b) => a > b);
+
+  /// The smallest element, or `null` when empty.
+  ///
+  /// ```dart
+  /// [3, 9, 1].minOrNull(); // 1
+  /// ```
+  T? minOrNull() => isBlank ? null : this!.reduce(math.min);
+
+  /// The index of the first smallest element, or `-1` when empty.
+  ///
+  /// ```dart
+  /// [3, 1, 9, 1].minIndex; // 1
+  /// ```
+  int get minIndex => _extremeIndex((a, b) => a < b);
+
+  int _extremeIndex(bool Function(T a, T b) better) {
+    var index = -1, i = 0;
+    late T best;
+    for (final value in orEmpty()) {
+      if (index == -1 || better(value, best)) (index, best) = (i, value);
+      i++;
+    }
+    return index;
+  }
 
   /// Calculates the median of all elements in the list.
   ///
@@ -127,41 +119,49 @@ extension NumListConverter<T extends num> on Iterable<T>? {
         .toList();
   }
 
-  /// Returns the sum of squares for all values, or `null` if empty.
-  num? sumOfSquares() => this?.map((value) => value * value).sumOrNull();
-
-  /// Computes the variance of the numbers in the iterable.
-  num? variance() {
-    final m = averageOrNull();
-    if (m == null) return null;
-
-    return orEmpty().map((value) => math.pow(value - m, 2)).averageOrNull();
-  }
-
-  /// Calculates the standard deviation of the numbers in the iterable.
-  num? standardDeviation() {
-    final v = variance();
-
-    return v != null ? math.sqrt(v) : null;
-  }
-
-  /// Computes the specified [percentile] of the numbers in the iterable.
+  /// The population variance of the elements (dividing by the count, not
+  /// count − 1), or `null` when empty.
   ///
-  /// The [percentile] should be a value between 0 and 100.
+  /// ```dart
+  /// [2, 4, 4, 4, 5, 5, 7, 9].variance(); // 4.0
+  /// ```
+  double? variance() {
+    final mean = averageOrNull();
+    if (mean == null) return null;
+    return orEmpty().map((value) => math.pow(value - mean, 2)).averageOrNull();
+  }
+
+  /// The population standard deviation (the square root of [variance]), or
+  /// `null` when empty.
+  ///
+  /// ```dart
+  /// [2, 4, 4, 4, 5, 5, 7, 9].standardDeviation(); // 2.0
+  /// ```
+  double? standardDeviation() {
+    final v = variance();
+    return v == null ? null : math.sqrt(v);
+  }
+
+  /// Returns the [percentile] (0–100) of the elements using the
+  /// nearest-rank method, or `null` when empty.
+  ///
+  /// Throws a [RangeError] when [percentile] is outside 0–100.
+  ///
+  /// ```dart
+  /// [1, 2, 3, 4, 5].percentile(50); // 3
+  /// ```
   num? percentile(double percentile) {
-    if (isBlank) return null;
     if (percentile < 0 || percentile > 100) {
       throw RangeError.range(percentile, 0, 100, 'percentile');
     }
-
-    final sorted = List<num>.from(orEmpty())..sort();
-    final index = ((percentile / 100) * (sorted.length - 1)).round();
-    return sorted[index];
+    if (isBlank) return null;
+    final sorted = List<num>.of(this!)..sort();
+    return sorted[((percentile / 100) * (sorted.length - 1)).round()];
   }
 }
 
 /// Common extensions for iterables composed of enums
-extension EnumConverter<T extends Enum> on Iterable<T> {
+extension MyEnumIterable<T extends Enum> on Iterable<T> {
   /// Returns the enum in the iterable with the same name as [name], if found.
   ///
   /// Searches through the iterable to find an enum whose `name` property
@@ -190,71 +190,71 @@ extension EnumConverter<T extends Enum> on Iterable<T> {
   /// Returns the enum value whose `name` equals [name], or [orElse] if there is
   /// none.
   T byNameOr(String name, T orElse) => byNameOrNull(name) ?? orElse;
-
-  /// Returns the first enum value matching [test], or `null` if none matches.
-  T? byValueOrNull(Predicate<T> test) {
-    for (final value in this) {
-      if (test(value)) return value;
-    }
-    return null;
-  }
-
-  /// Returns the first enum value matching [test], or [orElse] if none matches.
-  T byValueOr(Predicate<T> test, T orElse) => byValueOrNull(test) ?? orElse;
 }
 
 /// General-purpose functional helpers for nullable iterables.
-extension IterableScrewDriver<T> on Iterable<T>? {
-  /// Returns the sum of all values produced by [selector] function
-  /// applied to each element in the collection.
-  R? sumBy<R extends num>(Transformer<T, R> selector) =>
-      this?.fold<R>(
-        _zero<R>(),
-        (previous, element) => previous + selector(element) as R,
-      ) ??
-      _zero<R>();
-
-  /// Returns the product of the values produced by [selector] for each element.
+extension MyIterableAggregates<T> on Iterable<T>? {
+  /// Returns the sum of [selector] over the elements; `0` when empty.
   ///
-  /// Returns zero when the iterable is `null` or empty.
-  num prodBy<R extends num>(Transformer<T, R> selector) => isBlank
-      ? _zero()
-      : this!.skip(1).fold<num>(selector(this!.first), (previous, element) {
-          return previous * selector(element);
-        });
-
-  /// Returns the average of all values produced by [selector] function
-  /// applied to each element in the collection.
-  num averageBy<R extends num>(Transformer<T, R> selector) =>
-      isBlank ? _zero() : sumBy(selector)! / length;
-
-  /// Returns the maximum value based on the [comparator] function.
-  /// If collection is empty this returns `null`.
-  ///
-  /// Example:
   /// ```dart
-  /// [90, 10, 20, 30].maxBy((a, b) => a.compareTo(b)); // 90
-  /// persons.maxBy((a, b) => a.age.compareTo(b.age));  // the oldest person
+  /// orders.sumBy((o) => o.total);
   /// ```
-  T? maxBy(Comparator<T> comparator) => isBlank
-      ? null
-      : this!.reduce(
-          (value, element) => comparator(value, element) > 0 ? value : element,
-        );
+  R sumBy<R extends num>(Transformer<T, R> selector) => orEmpty().fold<R>(
+    _zero<R>(),
+    (previous, element) => previous + selector(element) as R,
+  );
 
-  /// Returns the minimal value based on the [comparator] function.
-  /// If collection is empty this returns `null`.
+  /// Returns the product of [selector] over the elements; `1` when empty.
   ///
-  /// Example:
   /// ```dart
-  /// [1, 0, 2].minBy((a, b) => a.compareTo(b));       // 0
-  /// persons.minBy((a, b) => a.age.compareTo(b.age)); // the youngest person
+  /// [2, 3].prodBy((e) => e); // 6
   /// ```
-  T? minBy(Comparator<T> comparator) => isBlank
-      ? null
-      : this!.reduce(
-          (value, element) => comparator(value, element) < 0 ? value : element,
-        );
+  R prodBy<R extends num>(Transformer<T, R> selector) => orEmpty().fold<R>(
+    _one<R>(),
+    (previous, element) => previous * selector(element) as R,
+  );
+
+  /// Returns the average of [selector] over the elements; `0` when empty.
+  ///
+  /// ```dart
+  /// orders.averageBy((o) => o.total);
+  /// ```
+  double averageBy<R extends num>(Transformer<T, R> selector) =>
+      isBlank ? 0 : sumBy(selector) / length;
+
+  /// Returns the element with the largest [key], or `null` when empty.
+  ///
+  /// When several elements share the largest key, the first one wins.
+  ///
+  /// ```dart
+  /// ['bb', 'a', 'ccc'].maxBy((s) => s.length); // 'ccc'
+  /// users.maxBy((u) => u.age); // the oldest user
+  /// ```
+  T? maxBy<K extends Comparable<Object>>(K Function(T element) key) =>
+      _extremeBy(key, (order) => order > 0);
+
+  /// Returns the element with the smallest [key], or `null` when empty.
+  ///
+  /// When several elements share the smallest key, the first one wins.
+  ///
+  /// ```dart
+  /// ['bb', 'a', 'ccc'].minBy((s) => s.length); // 'a'
+  /// users.minBy((u) => u.age); // the youngest user
+  /// ```
+  T? minBy<K extends Comparable<Object>>(K Function(T element) key) =>
+      _extremeBy(key, (order) => order < 0);
+
+  T? _extremeBy<K extends Comparable<Object>>(
+    K Function(T element) key,
+    bool Function(int order) better,
+  ) {
+    (T, K)? best;
+    for (final element in orEmpty()) {
+      final k = key(element);
+      if (best == null || better(k.compareTo(best.$2))) best = (element, k);
+    }
+    return best?.$1;
+  }
 
   /// Returns a map that contains [MapEntry]s provided by a [transform] function.
   ///
@@ -333,42 +333,44 @@ extension IterableScrewDriver<T> on Iterable<T>? {
     return map;
   }
 
-  /// Returns an iterable containing only distinct elements from
-  /// the given iterable.
-  Iterable<T> distinct() => toSet().toList();
+  /// Returns the distinct elements, keeping the first of each, in order.
+  ///
+  /// ```dart
+  /// [1, 2, 1, 3].distinct(); // [1, 2, 3]
+  /// ```
+  Iterable<T> distinct() => {...?this}.toList();
 
-  /// Returns an iterable containing only elements from the given iterable
-  /// having distinct keys returned by the given [selector] function.
-  Iterable<T> distinctBy<K>(Transformer<T, K> selector) =>
-      distinctByTo(<T>[], selector);
-
-  /// Populates and returns the [destination] list with containing only
-  /// elements from the given iterable having distinct keys returned by
-  /// the given [selector] function.
-  Iterable<T> distinctByTo<K>(List<T> destination, Transformer<T, K> selector) {
-    final set = HashSet<K>();
-    if (this == null) return <T>[];
-
-    for (final element in this!) {
-      final key = selector(element);
-      if (set.add(key)) destination.add(element);
-    }
-    return destination;
+  /// Returns the elements with a distinct [selector] key, keeping the first
+  /// element for each key, in order.
+  ///
+  /// ```dart
+  /// ['apple', 'avocado', 'banana'].distinctBy((s) => s[0]); // [apple, banana]
+  /// ```
+  Iterable<T> distinctBy<K>(Transformer<T, K> selector) {
+    final seen = <K>{};
+    return orEmpty().where((element) => seen.add(selector(element))).toList();
   }
 
-  /// Convert iterable to set
-  Set<T> toSet() => Set.from(this ?? []);
+  /// Returns a set of the elements that are also in [other].
+  ///
+  /// ```dart
+  /// [1, 2, 3].intersect([2, 3, 4]); // {2, 3}
+  /// ```
+  Set<T> intersect(Iterable<T> other) => {...?this}..retainAll(other);
 
-  /// Returns a set containing all elements that are contained
-  /// by both this set and the specified collection.
-  Set<T> intersect(Iterable<T> other) => toSet()..retainAll(other);
+  /// Returns a set of the elements that are not in [other].
+  ///
+  /// ```dart
+  /// [1, 2, 3].subtract([2]); // {1, 3}
+  /// ```
+  Set<T> subtract(Iterable<T> other) => {...?this}..removeAll(other);
 
-  /// Returns a set containing all elements that are contained
-  /// by this collection and not contained by the specified collection.
-  Set<T> subtract(Iterable<T> other) => toSet()..removeAll(other);
-
-  /// Returns a set containing all distinct elements from both collections.
-  Set<T> union(Iterable<T> other) => toSet()..addAll(other);
+  /// Returns a set of the elements in this or [other].
+  ///
+  /// ```dart
+  /// [1, 2].union([2, 3]); // {1, 2, 3}
+  /// ```
+  Set<T> union(Iterable<T> other) => {...?this, ...other};
 
   /// Returns the number of elements matching the given [predicate].
   int count([Predicate<T>? predicate]) {
@@ -378,106 +380,31 @@ extension IterableScrewDriver<T> on Iterable<T>? {
     return this!.where(predicate).length;
   }
 
-  /// Returns count of elements that matches the given [predicate].
-  /// Returns `0` if iterable is null.
-  int countWhere(Predicate<T> predicate) {
-    if (isBlank) return 0;
-    return this!.where(predicate).length;
-  }
-
-  /// Performs the given [action] on each element and returns the
-  /// iterable itself afterwards.
+  /// Lazily calls [action] on each element as it is iterated, passing the
+  /// element through unchanged.
+  ///
+  /// ```dart
+  /// final doubled = [1, 2].onEach(print).map((e) => e * 2).toList();
+  /// ```
   Iterable<T> onEach(void Function(T value) action) sync* {
-    if (isBlank) return;
-
-    final it = this!.iterator;
-
-    while (it.moveNext()) {
-      action(it.current);
-      yield it.current;
-    }
-  }
-
-  /// Calls [action] for each element with its index and yields elements unchanged.
-  Iterable<T> onEachIndexed(MapIndexedValue<T, void> action) sync* {
-    if (isBlank) {
-      yield* Iterable.empty();
-      return;
-    }
-
-    final it = this!.iterator;
-    var index = 0;
-
-    while (it.moveNext()) {
-      action(index++, it.current);
-      yield it.current;
-    }
-  }
-
-  /// Returns an iterable containing the items with their respective indices
-  /// in form of records.
-  ///
-  /// One of the use-cases includes iterating over the collection with access
-  /// to the index of each item in a for loop.
-  ///
-  /// e.g.
-  ///
-  /// for (final (index, item) in list.records) {
-  ///   print('$index: $item');
-  /// }
-  ///
-  Iterable<(int, T)> get records sync* {
-    if (orEmpty().isEmpty) return;
-
-    for (int index = 0; index < length; index++) {
-      yield (index, this!.elementAt(index));
+    for (final element in orEmpty()) {
+      action(element);
+      yield element;
     }
   }
 }
 
 /// Read helpers for nullable iterables, including safe index accessors and
 /// utility transformations.
-extension IterableGetters<T> on Iterable<T>? {
+extension MyIterableGetters<T> on Iterable<T>? {
   /// Returns this Iterable if it's not `null` and the empty list otherwise.
   Iterable<T> orEmpty() => this ?? [];
 
   /// Returns this iterable as a list, or an empty list when `null`.
   List<T> asList() => this?.toList() ?? <T>[];
 
-  /// Returns an element at the given [index] or `null` if the [index] is out of
-  /// bounds of this collection.
-  ///
-  /// ```dart
-  /// final list = [1, 2, 3, 4];
-  /// final first = list.getOrNull(0); // 1
-  /// final fifth = list.getOrNull(4); // null
-  /// ```
-  T? getOrNull(int index) {
-    if (isBlank || index < 0) return null;
-
-    final iterator = this!.iterator;
-    var skipCount = index;
-    while (iterator.moveNext()) {
-      if (skipCount == 0) return iterator.current;
-      skipCount--;
-    }
-
-    return null;
-  }
-
-  /// Returns an element at the given [index] or [value] if the [index]
-  /// is out of bounds of this collection.
-  ///
-  /// ```dart
-  /// final list = [1, 2, 3, 4];
-  /// final first = list.getOr(0, -1); // 1
-  /// final fifth = list.getOr(4, -1); // -1
-  /// ```
-  T getOr(int index, T value) => getOrElse(index, (_) => value);
-
-  /// Returns an element at the given [index] or the result of calling the
-  /// [orElse] function if the [index] is out of bounds of this
-  /// collection.
+  /// Returns the element at [index], or the result of [orElse] when [index]
+  /// is out of range.
   ///
   /// ```dart
   /// final list = [1, 2, 3, 4];
@@ -485,24 +412,14 @@ extension IterableGetters<T> on Iterable<T>? {
   /// final fifth = list.getOrElse(4, (_) => -1); // -1
   /// ```
   T getOrElse(int index, Transformer<int, T> orElse) {
-    return getOrNull(index) ?? orElse(index);
+    if (index >= 0) {
+      var i = 0;
+      for (final element in orEmpty()) {
+        if (i++ == index) return element;
+      }
+    }
+    return orElse(index);
   }
-
-  /// First element or `null` if the collection is empty.
-  ///
-  /// ```dart
-  /// final first = [1, 2, 3, 4].firstOrNull; // 1
-  /// final emptyFirst = [].firstOrNull; // null
-  /// ```
-  T? get firstOrNull => isNotBlank ? this!.first : null;
-
-  /// First element or `defaultValue` if the collection is empty.
-  ///
-  /// ```dart
-  /// final first = [1, 2, 3, 4].firstOr(-1); // 1
-  /// final emptyFirst = [].firstOr(-1); // -1
-  /// ```
-  T firstOr(T value) => firstOrNull ?? value;
 
   /// Returns the first element matching the given [predicate], or `null` if no
   /// such element was found.
@@ -521,71 +438,72 @@ extension IterableGetters<T> on Iterable<T>? {
     return null;
   }
 
-  /// Last element or `null` if the collection is empty.
+  /// Returns the last element matching [predicate], or `null` if none does.
   ///
   /// ```dart
-  /// final last = [1, 2, 3, 4].lastOrNull; // 4
-  /// final emptyLast = [].lastOrNull; // null
+  /// [1, 2, 3, 4].lastWhereOrNull((e) => e.isEven); // 4
   /// ```
-  T? get lastOrNull => isNotBlank ? this!.last : null;
-
-  /// * return the last element
-  /// * return `value` if isEmpty
-  T lastOr(T value) => lastOrNull ?? value;
-
-  /// Returns the last element matching the given [predicate], or `null` if no
-  /// such element was found.
   T? lastWhereOrNull(Predicate<T> predicate) {
-    if (isBlank) return null;
-
-    for (final element in this!.reversed) {
-      if (predicate(element)) return element;
+    T? match;
+    for (final element in orEmpty()) {
+      if (predicate(element)) match = element;
     }
-    return null;
+    return match;
   }
 
-  /// Returns the last valid index, or `null` when the iterable is empty.
-  int? get lastIndex => isNotBlank ? length - 1 : null;
-
-  /// Runs [action] sequentially for each item in this iterable.
+  /// Runs [action] for each element one at a time, waiting for each call to
+  /// finish before starting the next.
+  ///
+  /// ```dart
+  /// await ids.forEachAsync(api.delete);
+  /// ```
   Future<void> forEachAsync(FutureOr<void> Function(T e) action) async {
-    if (isBlank) return;
-
-    for (final item in this!) {
+    for (final item in orEmpty()) {
       await action(item);
     }
   }
 
-  /// * async Map
+  /// Maps each element with [action] one at a time, waiting for each call to
+  /// finish before starting the next, and returns the results in order.
+  ///
+  /// To run the calls concurrently, use `Future.wait(items.map(action))`.
+  ///
+  /// ```dart
+  /// final users = await ids.asyncMap(api.fetchUser);
+  /// ```
   Future<List<S>> asyncMap<S>(FutureOr<S> Function(T e) action) async {
-    if (isBlank) return <S>[];
-
-    final list = <S>[];
-    for (final item in this!) {
-      list.add(await action(item));
+    final results = <S>[];
+    for (final item in orEmpty()) {
+      results.add(await action(item));
     }
-    return list;
+    return results;
   }
 
-  /// Returns a random element from [Iterable]. Returns null if no elements
-  /// are present.
-  T? randomOrNull([math.Random? random, int? seed]) {
-    if (isBlank) return null;
+  /// Returns a random element, or `null` when empty.
+  ///
+  /// Pass [random] (for example `Random(42)`) for repeatable results.
+  ///
+  /// ```dart
+  /// [1, 2, 3].randomOrNull(); // 1, 2 or 3
+  /// ```
+  T? randomOrNull([math.Random? random]) =>
+      isBlank ? null : this!.random(random);
 
-    if (length == 1) return firstOrNull;
+  /// Returns a random element, or [value] when empty.
+  ///
+  /// ```dart
+  /// <int>[].randomOr(0); // 0
+  /// ```
+  T randomOr(T value, [math.Random? random]) =>
+      isBlank ? value : this!.random(random);
 
-    return this!.elementAt((random ?? math.Random(seed)).nextInt(length));
-  }
-
-  /// * return a random element from list or the e if list is empty
-  T randomOr(T e, [math.Random? random, int? seed]) =>
-      isBlank ? e : this!.random(random, seed);
-
-  /// Extract random items from the list
-  List<T> randomSublist(int count) {
-    final list = [...orEmpty()]..shuffle();
-    return list.take(count).toList();
-  }
+  /// Returns up to [count] distinct elements in random order.
+  ///
+  /// ```dart
+  /// [1, 2, 3, 4].randomSublist(2); // e.g. [3, 1]
+  /// ```
+  List<T> randomSublist(int count, [math.Random? random]) =>
+      (List<T>.of(orEmpty())..shuffle(random)).take(count).toList();
 
   /// Returns an [Iterable] containing the first [end] elements of [Iterable],
   /// excluding the first [start] elements.
@@ -602,22 +520,6 @@ extension IterableGetters<T> on Iterable<T>? {
 
     RangeError.checkValidRange(start, end, length);
     return this!.skip(start).take(end - start);
-  }
-
-  /// * like `map()` function but now you have the index with the element
-  ///
-  /// Example:
-  /// ```dart
-  /// final labeled = ['a', 'b'].mapWithIndex((index, value) => '$index:$value');
-  /// // ['0:a', '1:b']
-  /// ```
-  Iterable<E> mapWithIndex<E>(MapIndexedValue<T, E> map) sync* {
-    if (isBlank) return;
-
-    var index = 0;
-    for (final value in this!) {
-      yield map(index++, value);
-    }
   }
 
   /// Returns a new lazy [Iterable] of values built from the elements of this
@@ -650,120 +552,76 @@ extension IterableGetters<T> on Iterable<T>? {
     }
   }
 
-  /// Returns a new list containing elements at indices between [start]
-  /// (inclusive) and [end] (inclusive).
+  /// Returns the elements from [start] (inclusive) to [end] (exclusive),
+  /// like JavaScript's `slice`.
   ///
-  /// If [end] is omitted, it is being set to `lastIndex`.
-  List<T> slice(int start, [int end = -1]) {
-    if (isBlank) return [];
-
-    final list = this is List ? this! as List<T> : this!.toList();
-    var start0 = start;
-    var end0 = end;
-
-    if (start0 < 0) start0 = start0 + list.length;
-
-    if (end0 < 0) end0 = end0 + list.length;
-
-    RangeError.checkValidRange(start0, end0, list.length);
-
-    return list.sublist(start0, end0 + 1);
+  /// Negative indices count from the end, and [end] defaults to the length.
+  /// Throws a [RangeError] when the resolved range is invalid.
+  ///
+  /// ```dart
+  /// [1, 2, 3, 4].slice(1); // [2, 3, 4]
+  /// [1, 2, 3, 4].slice(1, 3); // [2, 3]
+  /// [1, 2, 3, 4].slice(-2); // [3, 4]
+  /// [1, 2, 3, 4].slice(0, -1); // [1, 2, 3]
+  /// ```
+  List<T> slice(int start, [int? end]) {
+    final list = this is List<T> ? this! as List<T> : List<T>.of(orEmpty());
+    final from = start < 0 ? start + list.length : start;
+    final to = end == null ? list.length : (end < 0 ? end + list.length : end);
+    return list.sublist(from, to);
   }
 
-  /// Splits this iterable into lazy chunks of [size].
+  /// Splits the elements into lists of [size]; the last one may be shorter.
   ///
-  /// Returns a single empty chunk when this iterable is empty or [size] is not
-  /// positive.
+  /// When [fill] is given, the last list is padded with its results up to
+  /// [size]. An empty iterable gives no chunks. Throws an [ArgumentError]
+  /// when [size] is not positive.
+  ///
   /// ```dart
-  /// [1, 2, 3, 4, 5, 6, 7, 8, 9].chunks(2)
-  /// // => [[1, 2], [3, 4], [5, 6], [7, 8], [9]]
+  /// [1, 2, 3, 4, 5].chunks(2); // [[1, 2], [3, 4], [5]]
+  /// [1, 2, 3].chunks(2, fill: () => 0); // [[1, 2], [3, 0]]
   /// ```
-  Iterable<List<T>> chunks(int size) sync* {
-    if (isBlank || size <= 0) {
-      yield List<T>.empty();
-      return;
-    }
-
-    final len = this!.length;
-
-    for (int i = 0; i < len; i += size) {
-      final start = i > len ? i - len : i;
-      yield this!.skip(start).take(size).toList();
-    }
-  }
-
-  /// Splits the elements into lists of the specified [size].
-  ///
-  /// You can specify an optional [fill] function that produces values
-  /// that fill up the last chunk to match the chunk size.
-  ///
-  /// Example:
-  /// ```dart
-  /// [1, 2, 3, 4, 5, 6].chunksOrFill(2);        // [[1, 2], [3, 4], [5, 6]]
-  /// [1, 2, 3].chunksOrFill(2);                 // [[1, 2], [3]]
-  /// [1, 2, 3].chunksOrFill(2, fill: () => 99); // [[1, 2], [3, 99]]
-  /// ```
-  Iterable<List<T>> chunksOrFill(int size, {T Function()? fill}) sync* {
-    if (isBlank || size <= 0) {
-      yield List<T>.empty();
-      return;
-    }
-
-    final len = this!.length;
-
-    for (int i = 0; i < len; i += size) {
-      final start = i > len ? i - len : i;
-      final chunk = this!.skip(start).take(size).toList();
-
-      if (fill != null) {
-        while (chunk.length < size) {
-          chunk.add(fill());
-        }
+  Iterable<List<T>> chunks(int size, {T Function()? fill}) sync* {
+    if (size <= 0) throw ArgumentError.value(size, 'size', 'must be positive');
+    var chunk = <T>[];
+    for (final element in orEmpty()) {
+      chunk.add(element);
+      if (chunk.length == size) {
+        yield chunk;
+        chunk = <T>[];
       }
-
-      yield chunk;
     }
+    if (chunk.isEmpty) return;
+    if (fill != null) {
+      while (chunk.length < size) {
+        chunk.add(fill());
+      }
+    }
+    yield chunk;
   }
 
-  /// Splits this collection into a lazy [Iterable] of chunks, where chunks are
-  /// created as long as [predicate] is true for a pair of entries.
+  /// Splits the elements into runs, starting a new run whenever [predicate]
+  /// returns `false` for two neighbours. An empty iterable gives no runs.
   ///
-  /// For example, one-by-one increasing subsequences can be chunked as follows:
   /// ```dart
-  /// final list = [1, 2, 4, 9, 10, 11, 12, 15, 16, 19, 20, 21];
-  /// final increasingSubSequences = list.chunkWhile((a, b) => a + 1 == b);
+  /// [1, 2, 4, 5, 7].chunkWhile((a, b) => b == a + 1); // [[1, 2], [4, 5], [7]]
   /// ```
-  ///
-  /// Here, `increasingSubSequences` would consist of `[1, 2]`, `[4]`,
-  /// `[9, 10, 11]`, `[12]`, `[15, 16]` and finally `[19, 20, 21]`.
-  ///
-  /// See also:
-  ///  - [splitWhen], which works similarly but with a reverted [predicate].
   Iterable<List<T>> chunkWhile(bool Function(T, T) predicate) sync* {
-    if (isBlank) {
-      yield List<T>.empty();
-      return;
-    }
-
-    var currentChunk = <T>[];
-    var hasPrevious = false;
-    late T previous;
-
-    for (final element in this!) {
-      if (!hasPrevious || predicate(previous, element)) {
-        // keep element in current chunk
-        currentChunk.add(element);
+    final iterator = orEmpty().iterator;
+    if (!iterator.moveNext()) return;
+    var previous = iterator.current;
+    var chunk = <T>[previous];
+    while (iterator.moveNext()) {
+      final element = iterator.current;
+      if (predicate(previous, element)) {
+        chunk.add(element);
       } else {
-        // start a new chunk containing the new element
-        yield currentChunk;
-        currentChunk = [element];
+        yield chunk;
+        chunk = <T>[element];
       }
-
       previous = element;
-      hasPrevious = true;
     }
-
-    if (currentChunk.isNotEmpty) yield currentChunk;
+    yield chunk;
   }
 
   /// Splits this collection into a lazy [Iterable], where each split will be
@@ -784,13 +642,36 @@ extension IterableGetters<T> on Iterable<T>? {
     return chunkWhile((a, b) => !predicate(a, b));
   }
 
+  /// Splits this collection at every element matching [isSeparator].
+  ///
+  /// The separators are dropped, and so are empty groups between consecutive
+  /// separators.
+  ///
+  /// ```dart
+  /// [1, 2, 0, 3, 4, 0, 5].splitWhere((e) => e == 0); // [[1, 2], [3, 4], [5]]
+  /// ```
+  List<List<T>> splitWhere(Predicate<T> isSeparator) {
+    final groups = <List<T>>[];
+    var current = <T>[];
+    for (final element in orEmpty()) {
+      if (!isSeparator(element)) {
+        current.add(element);
+      } else if (current.isNotEmpty) {
+        groups.add(current);
+        current = <T>[];
+      }
+    }
+    if (current.isNotEmpty) groups.add(current);
+    return groups;
+  }
+
   /// Returns a new lazy [Iterable] of windows of the given [size] sliding along
   /// this collection with the given [step].
   ///
   /// Partial windows are included only when [partialWindows] is `true`.
   ///
   /// Both [size] and [step] must be positive and can be greater than the number
-  /// of elements in this collection.
+  /// of elements in this collection. An empty iterable gives no windows.
   Iterable<List<T>> windowed(
     int size, {
     int step = 1,
@@ -802,10 +683,7 @@ extension IterableGetters<T> on Iterable<T>? {
       );
     }
 
-    if (isBlank) {
-      yield List<T>.empty();
-      return;
-    }
+    if (isBlank) return;
 
     final gap = step - size;
 
@@ -852,30 +730,31 @@ extension IterableGetters<T> on Iterable<T>? {
     }
   }
 
-  /// Performs [action] on each element, passing both index and value.
+  /// Calls [action] with the index and value of each element.
   ///
-  /// Example:
   /// ```dart
-  /// ['ss', 'tt', 'xx'].forEachIndexed((index, element) {
-  ///   print('$element, $index');
-  /// });
+  /// ['a', 'b'].forEachIndexed((i, e) => print('$i: $e'));
   /// ```
   void forEachIndexed(MapIndexedValue<T, void> action) {
-    if (isBlank) return;
-
-    for (var i = 0; i < this!.length; i++) {
-      action(i, this!.elementAt(i));
+    var index = 0;
+    for (final element in orEmpty()) {
+      action(index++, element);
     }
   }
 }
 
 /// Convenience helpers for non-null iterables.
-extension IterableExtensions<T> on Iterable<T> {
-  /// Returns a random element from [Iterable].
-  T random([math.Random? random, int? seed]) {
-    if (length == 1) return first;
-
-    return elementAt((random ?? math.Random(seed)).nextInt(length));
+extension MyIterableRandom<T> on Iterable<T> {
+  /// Returns a random element. Throws a [StateError] when empty.
+  ///
+  /// Pass [random] (for example `Random(42)`) for repeatable results.
+  ///
+  /// ```dart
+  /// [1, 2, 3].random(); // 1, 2 or 3
+  /// ```
+  T random([math.Random? random]) {
+    if (isEmpty) throw StateError('No element');
+    return elementAt((random ?? math.Random()).nextInt(length));
   }
 
   /// Returns a new, randomly shuffled list.

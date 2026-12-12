@@ -6,80 +6,53 @@ import './validators.dart';
 import 'converters.dart';
 
 /// Sorting helpers for non-null iterables.
-extension IterableSanitizers2<T> on Iterable<T> {
-  /// Returns a new iterable sorted ascending by [selector].
-  Iterable<T> sortByAsc<E extends Comparable<E>>(E Function(T) selector) =>
-      toList()..sort((a, b) => selector(a).compareTo(selector(b)));
+extension MyIterableSorting<T> on Iterable<T> {
+  /// Returns a new list sorted by the key [selector] returns, smallest first.
+  ///
+  /// Keys may be any [Comparable] such as `num`, `String` or `DateTime`.
+  /// `null` keys go last.
+  ///
+  /// ```dart
+  /// users.sortByAsc((u) => u.age);
+  /// ```
+  List<T> sortByAsc<K extends Comparable<Object>>(K? Function(T) selector) =>
+      toList()..sort((a, b) => _compareKeys(selector(a), selector(b)));
 
-  /// Returns a new iterable sorted descending by [selector].
-  Iterable<T> sortByDesc<E extends Comparable<E>>(E Function(T) selector) =>
-      toList()..sort((a, b) => selector(b).compareTo(selector(a)));
+  /// Returns a new list sorted by the key [selector] returns, largest first.
+  ///
+  /// `null` keys go last.
+  ///
+  /// ```dart
+  /// users.sortByDesc((u) => u.age);
+  /// ```
+  List<T> sortByDesc<K extends Comparable<Object>>(K? Function(T) selector) =>
+      toList()..sort((a, b) => _compareKeys(selector(b), selector(a), true));
+
+  static int _compareKeys<K extends Comparable<Object>>(
+    K? a,
+    K? b, [
+    bool descending = false,
+  ]) {
+    if (a == null) return b == null ? 0 : (descending ? -1 : 1);
+    if (b == null) return descending ? 1 : -1;
+    return a.compareTo(b);
+  }
 }
 
 /// Collection conversion and slicing helpers for non-null iterables.
-extension CollectionsExtensions<T> on Iterable<T> {
-  /// Convert iterable to set
-  Set<T> toMutableSet() => Set.from(this);
-
-  /// Returns a set containing all elements that are contained
-  /// by both this set and the specified collection.
-  Set<T> intersectSet(Iterable<T> other) {
-    final set = toMutableSet()..retainAll(other);
-    return set;
-  }
-
+extension MyIterableSlices<T> on Iterable<T> {
   /// Returns `floor(length / 2)`.
   int get halfLength => (length / 2).floor();
-
-  /// Returns a list containing first [n] elements.
-  List<T> takeOnly(int n) {
-    if (n <= 0) return [];
-
-    final list = this is List<T> ? this as List<T> : toList();
-    if (n >= list.length) return List<T>.from(list);
-    return list.take(n).toList();
-  }
-
-  /// Returns a list containing all elements except first [n] elements.
-  List<T> drop(int n) {
-    final list = this is List<T> ? this as List<T> : toList();
-    if (n <= 0) return List<T>.from(list);
-    if (n >= list.length) return [];
-    return list.sublist(n);
-  }
-
-  /// Maps each element with [f] and materializes the result as a [List].
-  List<E> mapList<E>(E Function(T e) f) => map(f).toList();
 
   /// Returns the first half of this iterable as a list.
   List<T> firstHalf() => take(halfLength).toList();
 
-  /// Returns the second half of this iterable as a list.
-  List<T> secondHalf() => drop(halfLength).toList();
-
-  /// returns a list with two swapped items
-  /// [i] first item
-  /// [j] second item
-  List<T> swap(int i, int j) {
-    final list = toList();
-    final aux = list[i];
-    list[i] = list[j];
-    list[j] = aux;
-    return list;
-  }
-
-  /// Returns a set containing all elements that are contained by this collection
-  /// and not contained by the specified collection.
-  /// The returned set preserves the element iteration order of the original collection.
+  /// Returns the elements after the first [halfLength].
   ///
-  /// Example:
   /// ```dart
-  /// [1, 2, 3, 4, 5, 6].subtract([4, 5, 6]); // {1, 2, 3}
+  /// [1, 2, 3, 4, 5].secondHalf(); // [3, 4, 5]
   /// ```
-  Set<T> subtract(Iterable<T> other) {
-    final set = toSet()..removeAll(other);
-    return set;
-  }
+  List<T> secondHalf() => skip(halfLength).toList();
 
   /// Converts this iterable into an [UnboundedStack] preserving iteration order.
   ///
@@ -99,39 +72,18 @@ extension CollectionsExtensions<T> on Iterable<T> {
     return this is List<T> ? (this as List<T>).reversed : toList().reversed;
   }
 
-  /// Returns a list containing first [n] elements.
+  /// Returns the last [n] elements as a list, or all of them when there are
+  /// fewer than [n].
+  ///
+  /// Throws a [RangeError] when [n] is negative.
   ///
   /// ```dart
-  /// final numbers = [1, 2, 3, 4, 5];
-  /// print(numbers.takeFirst(3)); // [1, 2, 3]
-  /// ```
-  List<T> takeFirst(int n) {
-    final list = this is List<T> ? this as List<T> : toList();
-    return list.take(n).toList();
-  }
-
-  /// Returns a list containing last [n] elements.
-  ///
-  /// ```dart
-  /// final numbers = [1, 2, 3, 4, 5];
-  /// print(numbers.takeLast(2)); // [4, 5]
+  /// [1, 2, 3, 4, 5].takeLast(2); // [4, 5]
   /// ```
   List<T> takeLast(int n) {
-    final list = this is List<T> ? this as List<T> : toList();
-    return list.reversed.take(n).reversed.toList();
-  }
-
-  /// Returns the leading elements satisfying [predicate].
-  ///
-  /// ```dart
-  /// final numbers = [2, 4, 6, 1, 8];
-  /// print(numbers.firstWhile((e) => e.isEven)); // [2, 4, 6]
-  /// ```
-  Iterable<T> firstWhile(bool Function(T element) predicate) sync* {
-    for (final element in this) {
-      if (!predicate(element)) break;
-      yield element;
-    }
+    RangeError.checkNotNegative(n, 'n');
+    final skipCount = length - n;
+    return skip(skipCount < 0 ? 0 : skipCount).toList();
   }
 
   /// Returns the last elements satisfying the given [predicate].
@@ -151,100 +103,40 @@ extension CollectionsExtensions<T> on Iterable<T> {
 }
 
 /// Predicate-based filtering helpers with optional index awareness.
-extension IterableWhereIndexed<T> on Iterable<T> {
-  /// Returns all elements that satisfy the given [predicate].
+extension MyIterableWhere<T> on Iterable<T> {
+  /// Returns the elements for which [predicate] is `true`, passing each
+  /// element's index as well.
+  ///
+  /// ```dart
+  /// ['a', 'b', 'c'].whereIndexed((i, e) => i.isEven); // (a, c)
+  /// ```
   Iterable<T> whereIndexed(
-    bool Function(T element, int index) predicate,
+    bool Function(int index, T element) predicate,
   ) sync* {
     var index = 0;
     for (final element in this) {
-      if (predicate(element, index++)) {
-        yield element;
-      }
+      if (predicate(index++, element)) yield element;
     }
   }
 
-  /// Appends all elements matching the given [predicate] to the given
-  /// [destination].
-  void whereTo(List<T> destination, bool Function(T element) predicate) {
-    for (final element in this) {
-      if (predicate(element)) {
-        destination.add(element);
-      }
-    }
-  }
-
-  /// Appends all elements matching the given [predicate] to the given
-  /// [destination].
-  void whereIndexedTo(
-    List<T> destination,
-    bool Function(T element, int index) predicate,
-  ) {
-    var index = 0;
-    for (final element in this) {
-      if (predicate(element, index++)) {
-        destination.add(element);
-      }
-    }
-  }
-
-  /// Returns all elements not matching the given [predicate].
-  Iterable<T> whereNot(bool Function(T element) predicate) sync* {
-    for (final element in this) {
-      if (!predicate(element)) {
-        yield element;
-      }
-    }
-  }
-
-  /// Returns all elements not matching the given [predicate].
+  /// Returns the elements for which [predicate] is `false`, passing each
+  /// element's index as well.
+  ///
+  /// ```dart
+  /// ['a', 'b', 'c'].whereNotIndexed((i, e) => i.isEven); // (b)
+  /// ```
   Iterable<T> whereNotIndexed(
-    bool Function(T element, int index) predicate,
+    bool Function(int index, T element) predicate,
   ) sync* {
     var index = 0;
     for (final element in this) {
-      if (!predicate(element, index++)) {
-        yield element;
-      }
+      if (!predicate(index++, element)) yield element;
     }
   }
-
-  /// Appends all elements not matching the given [predicate] to the given
-  /// [destination].
-  void whereNotTo(List<T> destination, bool Function(T element) predicate) {
-    for (final element in this) {
-      if (!predicate(element)) {
-        destination.add(element);
-      }
-    }
-  }
-
-  /// Appends all elements not matching the given [predicate] to the given
-  /// [destination].
-  void whereNotToIndexed(
-    List<T> destination,
-    bool Function(T element, int index) predicate,
-  ) {
-    var index = 0;
-    for (final element in this) {
-      if (!predicate(element, index++)) {
-        destination.add(element);
-      }
-    }
-  }
-}
-
-/// Null-filtering helpers for nullable iterables.
-extension IterableFilterNotNull<T> on Iterable<T?> {
-  /// Returns a new lazy [Iterable] with all elements which are not null.
-  Iterable<T> filterNotNull() => whereNotNull();
-
-  /// Returns a new lazy [Iterable] with all elements which are not null.
-  Iterable<T> whereNotNull() => where((element) => element != null).cast<T>();
 }
 
 /// Mapping and projection helpers for non-null iterables.
-extension IterableMapNotNull<T> on Iterable<T> {
+extension MyIterableMapping<T> on Iterable<T> {
   /// Returns a new lazy [Iterable] containing only the non-null results of
   /// applying the given [transform] function to each element in the original
   /// collection.
@@ -323,43 +215,22 @@ extension IterableMapNotNull<T> on Iterable<T> {
     }
   }
 
-  /// Returns a new lazy [Iterable] containing all elements that are contained
-  /// by both this collection and the [other] collection.
+  /// Lazily returns the elements that are not in [elements], keeping order
+  /// and duplicates.
   ///
-  /// The returned collection preserves the element iteration order of the
-  /// this collection.
-  Iterable<T> intersect(Iterable<T> other) sync* {
-    final second = HashSet<T>.from(other);
-    final output = HashSet<T>();
-    for (final current in this) {
-      if (second.contains(current)) {
-        if (output.add(current)) {
-          yield current;
-        }
-      }
-    }
-  }
-
-  /// Returns a new lazy [Iterable] containing all elements of this collection
-  /// except the elements contained in the given [elements] collection.
+  /// ```dart
+  /// [1, 2, 2, 3].except([2]); // (1, 3)
+  /// ```
   Iterable<T> except(Iterable<T> elements) sync* {
+    final excluded = elements.toSet();
     for (final current in this) {
-      if (!elements.contains(current)) yield current;
+      if (!excluded.contains(current)) yield current;
     }
   }
 }
 
 /// Extra list-only utilities.
-extension ListExtension2<T> on List<T> {
-  /// Index of the first element or -1 if the collection is empty.
-  ///
-  /// ```dart
-  /// [1, 2, 3].firstIndex; // 0
-  ///
-  /// [].firstIndex; // -1
-  /// ```
-  int get firstIndex => isNotEmpty ? 0 : -1;
-
+extension MyListHelpers<T> on List<T> {
   /// Index of the last element or -1 if the collection is empty.
   ///
   /// ```dart
@@ -369,39 +240,16 @@ extension ListExtension2<T> on List<T> {
   /// ```
   int get lastIndex => length - 1;
 
-  /// Iterates all valid indices of the current list in ascending order.
-  Iterable<int> get indices sync* {
-    var index = 0;
-    while (index <= lastIndex) {
-      yield index++;
-    }
-  }
-
-  /// Returns a new list containing all elements except leading elements that
-  /// satisfy the given [predicate].
-  List<T> dropWhile(Predicate<T> predicate) {
-    int? startIndex;
-    for (var i = 0; i < length; i++) {
-      if (!predicate(this[i])) {
-        startIndex = i;
-        break;
-      }
-    }
-    if (startIndex == null) return [];
-    return sublist(startIndex);
-  }
-
-  /// Returns a new list containing all elements except last [n] elements.
+  /// Returns a copy without the last [n] elements.
+  ///
+  /// Throws an [ArgumentError] when [n] is negative.
+  ///
+  /// ```dart
+  /// [1, 2, 3].dropLast(2); // [1]
+  /// ```
   List<T> dropLast(int n) {
-    if (n < 0) {
-      throw ArgumentError('Requested element count $n is less than zero.');
-    }
-    if (n == 0) return toList();
-
-    final resultSize = length - n;
-    if (resultSize <= 0) return [];
-    if (resultSize == 1) return [first];
-    return sublist(0, length - n);
+    if (n < 0) throw ArgumentError.value(n, 'n', 'must not be negative');
+    return n >= length ? <T>[] : sublist(0, length - n);
   }
 
   /// Returns a new list containing all elements except last elements that
@@ -430,55 +278,75 @@ extension ListExtension2<T> on List<T> {
     this[indexB] = temp;
   }
 
-  /// Replaces the first element in the list that matches the [predicate]
-  /// with the [newElement]. If no matching element is found, no replacement occurs.
-  void updateFirstWhere(
-    bool Function(T element) predicate, {
-    T? newElement,
-    T Function(T)? replaceWith,
-  }) {
-    if (newElement == null && replaceWith == null) return;
-
+  /// Replaces the first element matching [predicate] with the result of
+  /// [update], in place. Returns whether an element was replaced.
+  ///
+  /// ```dart
+  /// final list = [1, 2, 3];
+  /// list.updateFirstWhere((e) => e > 1, (e) => e * 10); // list is [1, 20, 3]
+  /// ```
+  bool updateFirstWhere(Predicate<T> predicate, T Function(T element) update) {
     final index = indexWhere(predicate);
+    if (index == -1) return false;
+    this[index] = update(this[index]);
+    return true;
+  }
 
-    if (index != -1) {
-      this[index] = replaceWith?.call(this[index]) ?? newElement!;
+  /// Replaces every element matching [predicate] with the result of
+  /// [update], in place. Returns whether any element was replaced.
+  ///
+  /// ```dart
+  /// final list = [1, 2, 3];
+  /// list.updateWhere((e) => e > 1, (e) => 0); // list is [1, 0, 0]
+  /// ```
+  bool updateWhere(Predicate<T> predicate, T Function(T element) update) {
+    var found = false;
+    for (var i = 0; i < length; i++) {
+      if (predicate(this[i])) {
+        this[i] = update(this[i]);
+        found = true;
+      }
     }
+    return found;
   }
 }
 
 /// Utility methods for nullable iterables returning materialized collections.
-extension IterableSanitizers<T> on Iterable<T>? {
+extension MyIterableSanitizers<T> on Iterable<T>? {
   /// Returns the iterable length, or `0` when the iterable is `null`.
   int get length => this?.length ?? 0;
 
-  /// Adds the [value] to the list if not in the iterable already.
-  Iterable<T> putIfAbsent(T value, {Predicate<T>? compare}) {
-    if (isBlank) return <T>[value];
-
-    if (compare != null ? this!.any(compare) : this!.contains(value)) {
-      return this!;
-    } else {
-      return [...this!, value];
-    }
+  /// Returns a new list with [value] added at the end, unless it is already
+  /// present.
+  ///
+  /// When [compare] is given, [value] is added only if no element matches it.
+  /// The original iterable is never changed.
+  ///
+  /// ```dart
+  /// [1, 2].withIfAbsent(2); // [1, 2]
+  /// [1, 2].withIfAbsent(3); // [1, 2, 3]
+  /// ```
+  List<T> withIfAbsent(T value, {Predicate<T>? compare}) {
+    final list = orEmpty().toList();
+    final present = compare != null ? list.any(compare) : list.contains(value);
+    if (!present) list.add(value);
+    return list;
   }
 
-  /// Adds or removes the [value] based on if the value was already
-  /// in.
-  List<T> toggle(T value) {
-    if (isBlank) return <T>[value];
-
-    if (this!.contains(value)) {
-      final result = this!.toList()..remove(value);
-      return result;
-    } else {
-      final result = this!.toList()..add(value);
-      return result;
-    }
+  /// Returns a new list with the first [value] removed if it is present, or
+  /// with [value] added at the end if it is not.
+  ///
+  /// The original iterable is never changed.
+  ///
+  /// ```dart
+  /// [1, 2].withToggled(2); // [1]
+  /// [1, 2].withToggled(3); // [1, 2, 3]
+  /// ```
+  List<T> withToggled(T value) {
+    final list = orEmpty().toList();
+    if (!list.remove(value)) list.add(value);
+    return list;
   }
-
-  /// Returns a new list. If `b == true` it will be reversed.
-  Iterable<T> reverseIf(bool b) => b ? orEmpty().reversed : orEmpty();
 
   /// Returns the element at position [index] % [length].
   T? loop(int index) {
@@ -488,89 +356,56 @@ extension IterableSanitizers<T> on Iterable<T>? {
     return list[index % list.length];
   }
 
-  /// Transforms an iterable like:
-  /// duplicate(3): `[a, b]` => `[a, b, a, b, a, b]`
-  /// duplicate(2): `[a, b]` => `[a, b, a, b]`
-  /// duplicate(1): `[a, b]` => `[a, b]`
-  /// duplicate(0): `[a, b]` => `[]`
-  List<T> duplicate(int times) {
-    if (isBlank) return <T>[];
-
-    var l = <T>[];
-    for (var i = 0; i < times; ++i) {
-      l = [...l, ...this!];
-    }
-    return l;
+  /// Returns the element after the first occurrence of [value], wrapping
+  /// round to the first element after the last one. Returns `null` when
+  /// [value] is not found.
+  ///
+  /// ```dart
+  /// [1, 2, 3].after(1); // 2
+  /// [1, 2, 3].after(3); // 1
+  /// [1, 2, 3].after(9); // null
+  /// ```
+  T? after(T value) {
+    final list = asList();
+    final index = list.indexOf(value);
+    return index == -1 ? null : list[(index + 1) % list.length];
   }
 
-  /// Returns the item after [value]. If [value] is the last one, it
-  /// will return the first one.
-  T? after(T value) => isBlank ? null : loop(this!.toList().indexOf(value) + 1);
-
-  /// Returns a new list with [separator] between each element.
-  /// If [wrap] is true, it will add a [separator] at the beginning and
-  /// at the end.
-  Iterable<T> separateBy(T separator, {bool wrap = false}) {
+  /// Returns the elements with [separator] between each pair, and also
+  /// before the first element when [start] is `true` and after the last
+  /// one when [end] is `true`. An empty iterable stays empty.
+  ///
+  /// ```dart
+  /// [1, 2, 3].separateBy(0); // [1, 0, 2, 0, 3]
+  /// [1, 2].separateBy(0, start: true, end: true); // [0, 1, 0, 2, 0]
+  /// ```
+  List<T> separateBy(T separator, {bool start = false, bool end = false}) {
     if (isBlank) return <T>[];
-
-    final iterator = this!.iterator;
-    if (!iterator.moveNext()) return <T>[];
-
-    final l = [iterator.current];
-    while (iterator.moveNext()) {
-      l
-        ..add(separator)
-        ..add(iterator.current);
-    }
-    return (wrap ? l.wrapBy(separator) : l);
+    return [
+      if (start) separator,
+      ...this!.expand((element) => [separator, element]).skip(1),
+      if (end) separator,
+    ];
   }
 
   /// Returns a new list with [hugger] at the beginning and at the end.
   Iterable<T> wrapBy(T hugger) => isBlank ? <T>[] : [hugger, ...this!, hugger];
 
-  /// Finds the first element in this iterable that satisfies a given condition,
-  /// optionally restricted to a range of indices.
+  /// Returns the first element matching [test] with an index from [start]
+  /// (inclusive) to [end] (exclusive, defaults to the length), or `null`.
   ///
-  /// This method walks the iterable starting at index `start` and ending at
-  /// index `end` (inclusive),
-  /// applying the `test` function to each element. When the `test` function
-  /// returns `true` for an element, that element is returned.
-  /// If no element satisfies the condition, `null` is returned.
-  ///
-  /// Parameters:
-  /// - [test]: Function used to test whether an element satisfies the condition.
-  /// - [start]: Starting index to search, defaults to 0.
-  /// - [end]: Ending index to search, defaults to the iterable length minus
-  ///   one, meaning the entire iterable is traversed by default.
-  ///
-  /// Example:
+  /// Indices outside the list are clamped to it.
   ///
   /// ```dart
-  /// List<int> numbers = [1, 2, 3, 4, 5];
-  /// int? firstEven = numbers.find((element) => element % 2 == 0);
-  /// print(firstEven); // Output: 2
-  ///
-  /// int? inRangeEven = numbers.find(
-  ///   (element) => element % 2 == 0,
-  ///   start: 1,
-  ///   end: 4,
-  /// );
-  /// print(inRangeEven); // Output: 2, because 2 is the first even number in the range from 1 to 4
+  /// final numbers = [1, 2, 3, 4, 5];
+  /// numbers.find((e) => e.isEven); // 2
+  /// numbers.find((e) => e.isEven, start: 2); // 4
+  /// numbers.find((e) => e.isEven, start: 10); // null
   /// ```
   T? find(bool Function(T) test, {int start = 0, int? end}) {
-    if (isBlank) return null;
-
     final list = asList();
-    final startIndex = start < 0
-        ? 0
-        : (start >= list.length ? list.length - 1 : start);
-    final endValue = end ?? list.length - 1;
-    final endIndex = endValue < 0
-        ? 0
-        : (endValue >= list.length ? list.length - 1 : endValue);
-    if (startIndex > endIndex) return null;
-
-    for (var i = startIndex; i <= endIndex; i++) {
+    final to = (end ?? list.length).clamp(0, list.length);
+    for (var i = start.clamp(0, list.length); i < to; i++) {
       if (test(list[i])) return list[i];
     }
     return null;

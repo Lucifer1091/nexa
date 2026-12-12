@@ -321,6 +321,94 @@ To depend on less, map each old entrypoint to its new library:
     (`runCaching` returned `null` for both). `onError` receives an
     `Exception`. `tryJsonDecode` now catches only `FormatException`, so an
     error from `reviver` is no longer turned into `null`.
+  - Iterable and list helpers. The extensions are renamed, which matters only
+    where code names one explicitly or in `show` / `hide`:
+
+    | common_tools | nexa_core |
+    |---|---|
+    | `IterableValidators` / `SetBasics` / `IterableJoinToString` | `MyIterableValidators` / `MySetHelpers` / `MyIterableJoin` |
+    | `NumListConverter` / `EnumConverter` | `MyNumIterable` / `MyEnumIterable` |
+    | `IterableScrewDriver` / `IterableGetters` / `IterableExtensions` | `MyIterableAggregates` / `MyIterableGetters` / `MyIterableRandom` |
+    | `IterableSanitizers2` / `CollectionsExtensions` / `IterableWhereIndexed` | `MyIterableSorting` / `MyIterableSlices` / `MyIterableWhere` |
+    | `IterableMapNotNull` / `ListExtension2` / `IterableSanitizers` | `MyIterableMapping` / `MyListHelpers` / `MyIterableSanitizers` |
+    | `GenericListExtensions` / `ListExt` / `IterableSC` | `MyIterableOperators` / `MyNullableListHelpers` / `MyIterableReplace` |
+    | `ListUtils` / `ListExtensions1` / `FicIterableExtension` / `IterableMinus` | `MyListUtils` / `MyListMutations` / `MyIterableExtras` / `MyIterableConcat` |
+
+    Removed members and their replacements:
+
+    | common_tools | nexa_core |
+    |---|---|
+    | `x.firstOrNull` / `lastOrNull` on a nullable iterable | `x?.firstOrNull` / `x?.lastOrNull` (Dart SDK) |
+    | `x.getOrNull(i)` | `x.elementAtOrNull(i)` (Dart SDK) |
+    | `x.records` | `x.indexed` (Dart SDK) |
+    | `x.whereNotNull()` / `filterNotNull()` | `x.nonNulls` (Dart SDK) |
+    | `x.withoutFirst()` / `drop(n)` | `x.skip(1)` / `x.skip(n).toList()` |
+    | `x.takeFirst(n)` / `takeOnly(n)` | `x.take(n).toList()` |
+    | `x.firstWhile(f)` | `x.takeWhile(f)` |
+    | `x.toIterable()` / `toMutableSet()` / `toHashSet()` / `toSet()` on a nullable iterable | `x` / `x.toSet()` / `HashSet.of(x)` / `{...?x}` |
+    | `x.intersectSet(o)` | `x.intersect(o)` |
+    | `x.mapWithIndex(f)` | `x.mapIndexed(f)` |
+    | `x.onEachIndexed(f)` | `x.indexed.map(...)` or `forEachIndexed` |
+    | `x.countWhere(f)` | `x.count(f)` |
+    | `x.distinctByTo(list, f)` | `list.addAll(x.distinctBy(f))` |
+    | `x.whereNoDuplicates()` / `(by: f)` / `(removeNulls: true)` | `x.distinct()` / `x.distinctBy(f)` / `x.nonNulls.distinct()` |
+    | `x.chunksOrFill(n, fill: f)` / `list.divideListByRange(n)` | `x.chunks(n, fill: f)` / `list.chunks(n).toList()` |
+    | `list.sortByAscending(f)` / `sortByDescending(f)` | `list.sortByAsc(f)` / `sortByDesc(f)` (keys must be `Comparable`; `bool` keys are no longer supported) |
+    | `list.joinBy(sep, prefix:, suffix:, transform:)` | `list.joinToString(separator: sep, prefix:, postfix:, transform:)` |
+    | `list.separatorEvery(s, start:, end:)` / `x.separateBy(s, wrap: true)` | `x.separateBy(s, start:, end:)` / `x.separateBy(s, start: true, end: true)` |
+    | `x.duplicate(n)` | `x * n` |
+    | `x.exceptElement(e)` / `prependElement(e)` / `appendElement(e)` | `x.except([e])` / `x.prepend([e])` / `x.append([e])` |
+    | `list.takeIf(f)` | `list.where(f).toList()` |
+    | `list.copyWith(e)` / `copyWithAll(l)` | `[...list, e]` / `[...list, ...l]` |
+    | `list.copyWithReplace(a, b)` / `copyWithReplaceWhere(f, b)` | `list.replaceWhere((e) => e == a, b).toList()` / `list.replaceWhere(f, b).toList()` |
+    | `list.copyWithInsertAll(i, l)` | `[...list.take(i), ...l, ...list.skip(i)]` |
+    | `list.replaceWhere(f, v)` (in place, returned `bool`) | `list.updateWhere(f, (_) => v)`; `replaceWhere` is now always lazy |
+    | `list.updateFirstWhere(f, newElement: v)` / `(replaceWith: g)` | `list.updateFirstWhere(f, (_) => v)` / `(f, g)`, which returns whether it replaced |
+    | `list.swap(i, j)` on a non-list iterable (returned a copy) | `x.toList()..swap(i, j)` |
+    | `x.lastIndex` on a nullable iterable / `list.firstIndex` | `list.lastIndex` (`-1` when empty) / `list.isEmpty ? -1 : 0` |
+    | `x.sumOrNull()` / `sumOr(v)` / `sumOrZero()` | `x.sum()` (`0` when empty; `x.isEmpty ? v : x.sum()` for another default) |
+    | `x.prodOrNull()` / `prodOr(v)` / `prodOrZero()` | `x.prod()` (`1` when empty) |
+    | `x.averageOr(v)` / `averageOrZero()` | `x.averageOrNull() ?? v` / `?? 0` |
+    | `x.maxOr(v)` / `maxOrZero()` / `minOr(v)` / `minOrZero()` | `x.maxOrNull() ?? v` / `x.minOrNull() ?? v` |
+    | `x.sumOfSquares()` | `x.map((e) => e * e).sum()` |
+    | `x.random(r, seed)`, `randomOrNull(r, seed)`, `randomOr(e, r, seed)`, `set.takeRandom(seed: s)`, `MyColors.random(r, seed)` | pass `Random(seed)` as the only argument |
+    | `x.union(o)` / `x.intersect(o)` on a non-null iterable (lazy) | now return a `Set` on every receiver |
+    | `x.getOr(i, v)` / `firstOr(v)` / `lastOr(v)` | `x.elementAtOrNull(i) ?? v` / `x.firstOrNull ?? v` / `x.lastOrNull ?? v` |
+    | `x.flatMap(f)` / `x.mapList(f)` / `x.whereNot(f)` | `x.expand(f)` / `x.map(f).toList()` / `x.where((e) => !f(e))` |
+    | `list.dropWhile(f)` / `list.indices` | `list.skipWhile(f).toList()` / `List.generate(list.length, (i) => i)` |
+    | `values.byValueOrNull(f)` / `byValueOr(f, v)` | `values.firstWhereOrNull(f)` / `?? v` |
+    | `list.toMap(k, v)` | `{for (final e in list) k(e): v(e)}` |
+    | `x.reverseIf(b)` | `b ? x.reversed : x` |
+    | `x.putIfAbsent(v)` / `x.toggle(v)` | `x.withIfAbsent(v)` / `x.withToggled(v)`, which always return a new `List` |
+    | `list.divideListByFunction(f)` | `x.splitWhere(f)`, on any iterable |
+    | `list.removeAll(item)` | `list.removeEvery(item)` |
+    | `x.maxBy((a, b) => a.age.compareTo(b.age))` / `minBy(...)` | `x.maxBy((e) => e.age)` / `x.minBy((e) => e.age)`: they take a key, and the first element wins a tie |
+
+    Behaviour changes:
+    - `chunks`, `chunkWhile` and `windowed` give no lists for an empty
+      iterable (they gave `[[]]`); `chunks(0)` throws an `ArgumentError`.
+    - `slice(start, [end])` has an exclusive `end`, like JavaScript's
+      `slice` and `sublist`: `slice(1, 3)` is now two elements.
+    - `find(test, start:, end:)` has an exclusive `end` and returns `null`
+      when `start` is past the end.
+    - `after(value)` returns `null` when `value` is missing (it returned the
+      first element).
+    - `maxIndex` / `minIndex` are `-1` when empty (were `0`), and
+      `prodBy` is `1` when empty (was `0`).
+    - The number helpers keep the element type: on a `List<int>`, `sum()`,
+      `prod()`, `maxOrNull()` and `minOrNull()` give `int`, and `sumBy` /
+      `prodBy` give `R`. `averageOrNull`, `averageBy`, `variance` and
+      `standardDeviation` give `double`.
+    - `sumBy` returns `R` instead of `R?`. `partition` returns a record
+      `(matching, rest)`. `whereIndexed` / `whereNotIndexed` pass
+      `(index, element)` like `mapIndexed`.
+    - `getOrElse` keeps a `null` element instead of using the
+      fallback. `percentile` checks its range even when empty.
+    - `clearAndAddAll(sameList)` keeps the contents (it emptied the list).
+    - `random()` on an empty iterable throws a `StateError`.
+    - `MySetHelpers` treats a `null` set as empty on either side, so
+      `null.isEqualTo({})` is now `true`, and every comparison accepts a
+      `Set<Object?>?`.
   - `MyRegex` and `MyRegexMatcher` are `abstract final` classes, every
     `MyRegex` pattern is `final` and `MyRegex.uuid` is unmodifiable, so
     assigning a pattern no longer compiles. `MyRegexMatcher.matchFile`

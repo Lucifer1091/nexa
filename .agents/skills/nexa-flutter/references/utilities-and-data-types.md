@@ -359,7 +359,7 @@ Owned public members:
 - `static MaterialColor fromHex (String hex)`
 - `static MaterialColor get (int index)`
 - `static MaterialColor pick (int selected)`
-- `static MaterialColor random ([math.Random? random, int? seed])`
+- `static MaterialColor random ([math.Random? random])`
 - `static MaterialColor? getOrNull (int index)`
 - `static MaterialColor? pickOrNull (int selected)`
 - `static const List<MaterialColor> values;`

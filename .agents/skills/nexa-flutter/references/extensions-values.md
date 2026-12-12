@@ -613,7 +613,7 @@ Owned public members:
 
 ### Purpose
 
-Collection conversion and slicing helpers for non-null iterables.
+Common extensions for iterables composed of enums
 
 ### Setup and platform
 
@@ -631,8 +631,8 @@ import 'package:nexa_ui/extensions/iterable.dart';
 ### State, callbacks, and async
 
 - No public controller type is declared in this family.
-- Callback-bearing types: `IterableScrewDriver`.
-- Async-bearing types: `IterableGetters`, `IterableMinus`.
+- Callback-bearing types: `MyIterableAggregates`.
+- Async-bearing types: `MyIterableConcat`, `MyIterableGetters`.
 
 ### Common mistakes
 
@@ -641,113 +641,83 @@ import 'package:nexa_ui/extensions/iterable.dart';
 
 ### Related public symbols
 
-`CollectionsExtensions`, `EnumConverter`, `FicIterableExtension`, `GenericListExtensions`, `IterableExtensions`, `IterableFilterNotNull`, `IterableGetters`, `IterableJoinToString`, `IterableMapNotNull`, `IterableMinus`, `IterableSC`, `IterableSanitizers`, `IterableSanitizers2`, `IterableScrewDriver`, `IterableValidators`, `IterableWhereIndexed`, `ListExt`, `ListExtension2`, `ListExtensions1`, `ListUtils`, `NumListConverter`, `SetBasics`, `WidgetListMapping`
+`MyEnumIterable`, `MyIterableAggregates`, `MyIterableConcat`, `MyIterableExtras`, `MyIterableGetters`, `MyIterableJoin`, `MyIterableMapping`, `MyIterableOperators`, `MyIterableRandom`, `MyIterableReplace`, `MyIterableSanitizers`, `MyIterableSlices`, `MyIterableSorting`, `MyIterableValidators`, `MyIterableWhere`, `MyListHelpers`, `MyListMutations`, `MyListUtils`, `MyNullableListHelpers`, `MyNumIterable`, `MySetHelpers`, `WidgetListMapping`
 
-### `CollectionsExtensions`
-
-- Kind: extension
-- Import: `package:nexa_ui/extensions/iterable.dart`
-- Source: `packages/nexa_core/lib/src/extensions/iterable/sanitizers.dart`
-- Signature: `extension CollectionsExtensions<T> on Iterable<T>`
-
-Collection conversion and slicing helpers for non-null iterables.
-
-Owned public members:
-- `Iterable<T> firstWhile (bool Function(T element) predicate)`
-- `Iterable<T> get reversed`
-- `Iterable<T> lastWhile (bool Function(T element) predicate)`
-- `List<E> mapList <E> (E Function(T e) f)`
-- `List<T> drop (int n)`
-- `List<T> firstHalf ()`
-- `List<T> secondHalf ()`
-- `List<T> swap (int i, int j)`
-- `List<T> takeFirst (int n)`
-- `List<T> takeLast (int n)`
-- `List<T> takeOnly (int n)`
-- `Set<T> intersectSet (Iterable<T> other)`
-- `Set<T> subtract (Iterable<T> other)`
-- `Set<T> toMutableSet ()`
-- `UnboundedStack<T> toStack ()`
-- `int get halfLength`
-
-### `EnumConverter`
+### `MyEnumIterable`
 
 - Kind: extension
 - Import: `package:nexa_ui/extensions/iterable.dart`
 - Source: `packages/nexa_core/lib/src/extensions/iterable/converters.dart`
-- Signature: `extension EnumConverter<T extends Enum> on Iterable<T>`
+- Signature: `extension MyEnumIterable<T extends Enum> on Iterable<T>`
 
 Common extensions for iterables composed of enums
 
 Owned public members:
 - `T byNameOr (String name, T orElse)`
-- `T byValueOr (Predicate<T> test, T orElse)`
 - `T? byNameOrNull (String name)`
-- `T? byValueOrNull (Predicate<T> test)`
 
-### `FicIterableExtension`
+### `MyIterableAggregates`
+
+- Kind: extension
+- Import: `package:nexa_ui/extensions/iterable.dart`
+- Source: `packages/nexa_core/lib/src/extensions/iterable/converters.dart`
+- Signature: `extension MyIterableAggregates<T> on Iterable<T>?`
+
+General-purpose functional helpers for nullable iterables.
+
+Owned public members:
+- `Iterable<T> distinct ()`
+- `Iterable<T> distinctBy <K> (Transformer<T, K> selector)`
+- `Iterable<T> onEach (void Function(T value) action)`
+- `Map<K, List<V>> groupBy <K, V> (Transformer<T, K> selector, {Transformer<T, V>? transform})`
+- `Map<K, T> associateBy <K> (Transformer<T, K> transform)`
+- `Map<K, V> associate <K, V> (Transformer<T, MapEntry<K, V>> transform)`
+- `Map<T, V> associateWith <V> (Transformer<T, V> transform)`
+- `R prodBy <R extends num> (Transformer<T, R> selector)`
+- `R sumBy <R extends num> (Transformer<T, R> selector)`
+- `Set<T> intersect (Iterable<T> other)`
+- `Set<T> subtract (Iterable<T> other)`
+- `Set<T> union (Iterable<T> other)`
+- `T? maxBy <K extends Comparable<Object>> (K Function(T element) key)`
+- `T? minBy <K extends Comparable<Object>> (K Function(T element) key)`
+- `double averageBy <R extends num> (Transformer<T, R> selector)`
+- `int count ([Predicate<T>? predicate])`
+
+### `MyIterableConcat`
 
 - Kind: extension
 - Import: `package:nexa_ui/extensions/iterable.dart`
 - Source: `packages/nexa_core/lib/src/extensions/iterable/operators.dart`
-- Signature: `extension FicIterableExtension<T> on Iterable<T>`
+- Signature: `extension MyIterableConcat<T> on Iterable<T>`
+
+Additional functional helpers for non-null iterables.
+
+Owned public members:
+- `(List<T>, List<T>) partition (bool Function(T element) predicate)`
+- `Iterable<T> append (Iterable<T> elements)`
+- `Iterable<T> prepend (Iterable<T> elements)`
+- `Stream<T> asStream ()`
+
+### `MyIterableExtras`
+
+- Kind: extension
+- Import: `package:nexa_ui/extensions/iterable.dart`
+- Source: `packages/nexa_core/lib/src/extensions/iterable/operators.dart`
+- Signature: `extension MyIterableExtras<T> on Iterable<T>`
 
 Duplicate-handling and identity-based update helpers for iterables.
 
 Owned public members:
-- `Iterable<T> whereNoDuplicates ({dynamic Function(T item)? by, bool removeNulls = false})`
-- `List<T> updateById (Iterable<T> newItems, dynamic Function(T item) id)`
+- `List<T> updateById <K> (Iterable<T> newItems, K Function(T item) id)`
 - `Set<T> findDuplicates ()`
 - `T restrict (T? item, {required T orElse})`
 
-### `GenericListExtensions`
-
-- Kind: extension
-- Import: `package:nexa_ui/extensions/iterable.dart`
-- Source: `packages/nexa_core/lib/src/extensions/iterable/operators.dart`
-- Signature: `extension GenericListExtensions<T> on Iterable<T>`
-
-Arithmetic-like operators for iterables.
-
-Adds `*`, `+`, and `-` semantics for repetition, append, and exclusion.
-
-Owned public members:
-- `List<T> operator * (int data)`
-- `List<T> operator + (Iterable<T> elements)`
-- `List<T> operator - (Iterable<T> elements)`
-
-### `IterableExtensions`
+### `MyIterableGetters`
 
 - Kind: extension
 - Import: `package:nexa_ui/extensions/iterable.dart`
 - Source: `packages/nexa_core/lib/src/extensions/iterable/converters.dart`
-- Signature: `extension IterableExtensions<T> on Iterable<T>`
-
-Convenience helpers for non-null iterables.
-
-Owned public members:
-- `List<T> shuffled ([math.Random? random])`
-- `T random ([math.Random? random, int? seed])`
-
-### `IterableFilterNotNull`
-
-- Kind: extension
-- Import: `package:nexa_ui/extensions/iterable.dart`
-- Source: `packages/nexa_core/lib/src/extensions/iterable/sanitizers.dart`
-- Signature: `extension IterableFilterNotNull<T> on Iterable<T?>`
-
-Null-filtering helpers for nullable iterables.
-
-Owned public members:
-- `Iterable<T> filterNotNull ()`
-- `Iterable<T> whereNotNull ()`
-
-### `IterableGetters`
-
-- Kind: extension
-- Import: `package:nexa_ui/extensions/iterable.dart`
-- Source: `packages/nexa_core/lib/src/extensions/iterable/converters.dart`
-- Signature: `extension IterableGetters<T> on Iterable<T>?`
+- Signature: `extension MyIterableGetters<T> on Iterable<T>?`
 
 Read helpers for nullable iterables, including safe index accessors and
 utility transformations.
@@ -755,38 +725,30 @@ utility transformations.
 Owned public members:
 - `Future<List<S>> asyncMap <S> (FutureOr<S> Function(T e) action)`
 - `Future<void> forEachAsync (FutureOr<void> Function(T e) action)`
-- `Iterable<E> mapWithIndex <E> (MapIndexedValue<T, E> map)`
 - `Iterable<List<T>> chunkWhile (bool Function(T, T) predicate)`
-- `Iterable<List<T>> chunks (int size)`
-- `Iterable<List<T>> chunksOrFill (int size, {T Function()? fill})`
+- `Iterable<List<T>> chunks (int size, {T Function()? fill})`
 - `Iterable<List<T>> splitWhen (bool Function(T, T) predicate)`
 - `Iterable<List<T>> windowed (int size, {int step = 1, bool partialWindows = false})`
 - `Iterable<T> getRange (int start, int end)`
 - `Iterable<T> orEmpty ()`
 - `Iterable<V> zip <R, V> (Iterable<R> other, V Function(T a, R b) transform)`
+- `List<List<T>> splitWhere (Predicate<T> isSeparator)`
 - `List<T> asList ()`
-- `List<T> randomSublist (int count)`
-- `List<T> slice (int start, [int end = -1])`
-- `T firstOr (T value)`
-- `T getOr (int index, T value)`
+- `List<T> randomSublist (int count, [math.Random? random])`
+- `List<T> slice (int start, [int? end])`
 - `T getOrElse (int index, Transformer<int, T> orElse)`
-- `T lastOr (T value)`
-- `T randomOr (T e, [math.Random? random, int? seed])`
+- `T randomOr (T value, [math.Random? random])`
 - `T? firstWhereOrNull (Predicate<T> predicate)`
-- `T? get firstOrNull`
-- `T? get lastOrNull`
-- `T? getOrNull (int index)`
 - `T? lastWhereOrNull (Predicate<T> predicate)`
-- `T? randomOrNull ([math.Random? random, int? seed])`
-- `int? get lastIndex`
+- `T? randomOrNull ([math.Random? random])`
 - `void forEachIndexed (MapIndexedValue<T, void> action)`
 
-### `IterableJoinToString`
+### `MyIterableJoin`
 
 - Kind: extension
 - Import: `package:nexa_ui/extensions/iterable.dart`
 - Source: `packages/nexa_core/lib/src/extensions/iterable/misc.dart`
-- Signature: `extension IterableJoinToString<T> on Iterable<T>`
+- Signature: `extension MyIterableJoin<T> on Iterable<T>`
 
 String-building helpers for iterables.
 
@@ -796,12 +758,12 @@ element transforms, limits, and truncation markers.
 Owned public members:
 - `String joinToString ({String separator = ', ', Transformer<T, String>? transform, String prefix = '', String postfix = '', int? limit, String truncated = '...'})`
 
-### `IterableMapNotNull`
+### `MyIterableMapping`
 
 - Kind: extension
 - Import: `package:nexa_ui/extensions/iterable.dart`
 - Source: `packages/nexa_core/lib/src/extensions/iterable/sanitizers.dart`
-- Signature: `extension IterableMapNotNull<T> on Iterable<T>`
+- Signature: `extension MyIterableMapping<T> on Iterable<T>`
 
 Mapping and projection helpers for non-null iterables.
 
@@ -812,35 +774,42 @@ Owned public members:
 - `Iterable<R> mapNotNull <R> (R? Function(T element) transform)`
 - `Iterable<T> cycle ([int? n])`
 - `Iterable<T> except (Iterable<T> elements)`
-- `Iterable<T> intersect (Iterable<T> other)`
 
-### `IterableMinus`
+### `MyIterableOperators`
 
 - Kind: extension
 - Import: `package:nexa_ui/extensions/iterable.dart`
 - Source: `packages/nexa_core/lib/src/extensions/iterable/operators.dart`
-- Signature: `extension IterableMinus<T> on Iterable<T>`
+- Signature: `extension MyIterableOperators<T> on Iterable<T>`
 
-Additional functional helpers for non-null iterables.
+Arithmetic-like operators for iterables.
+
+Adds `*`, `+`, and `-` semantics for repetition, append, and exclusion.
 
 Owned public members:
-- `HashSet<T> toHashSet ()`
-- `Iterable<T> append (Iterable<T> elements)`
-- `Iterable<T> appendElement (T element)`
-- `Iterable<T> exceptElement (T element)`
-- `Iterable<T> prepend (Iterable<T> elements)`
-- `Iterable<T> prependElement (T element)`
-- `Iterable<T> toIterable ()`
-- `Iterable<T> union (Iterable<T> other)`
-- `List<List<T>> partition (bool Function(T element) predicate)`
-- `Stream<T> asStream ()`
+- `List<T> operator * (int times)`
+- `List<T> operator + (Iterable<T> elements)`
+- `List<T> operator - (Iterable<T> elements)`
 
-### `IterableSC`
+### `MyIterableRandom`
+
+- Kind: extension
+- Import: `package:nexa_ui/extensions/iterable.dart`
+- Source: `packages/nexa_core/lib/src/extensions/iterable/converters.dart`
+- Signature: `extension MyIterableRandom<T> on Iterable<T>`
+
+Convenience helpers for non-null iterables.
+
+Owned public members:
+- `List<T> shuffled ([math.Random? random])`
+- `T random ([math.Random? random])`
+
+### `MyIterableReplace`
 
 - Kind: extension
 - Import: `package:nexa_ui/extensions/iterable.dart`
 - Source: `packages/nexa_core/lib/src/extensions/iterable/operators.dart`
-- Signature: `extension IterableSC<T> on Iterable<T>`
+- Signature: `extension MyIterableReplace<T> on Iterable<T>`
 
 Supercharged extensions on [Iterable] like [List] and [Set].
 
@@ -848,81 +817,64 @@ Owned public members:
 - `Iterable<T> replaceFirstWhere (Predicate<T> comparator, T replacement)`
 - `Iterable<T> replaceLastWhere (Predicate<T> comparator, T replacement)`
 - `Iterable<T> replaceWhere (Predicate<T> comparator, T replacement)`
-- `Iterable<T> withoutFirst ()`
 - `Iterable<T> withoutLast ()`
 
-### `IterableSanitizers`
+### `MyIterableSanitizers`
 
 - Kind: extension
 - Import: `package:nexa_ui/extensions/iterable.dart`
 - Source: `packages/nexa_core/lib/src/extensions/iterable/sanitizers.dart`
-- Signature: `extension IterableSanitizers<T> on Iterable<T>?`
+- Signature: `extension MyIterableSanitizers<T> on Iterable<T>?`
 
 Utility methods for nullable iterables returning materialized collections.
 
 Owned public members:
-- `Iterable<T> putIfAbsent (T value, {Predicate<T>? compare})`
-- `Iterable<T> reverseIf (bool b)`
-- `Iterable<T> separateBy (T separator, {bool wrap = false})`
 - `Iterable<T> wrapBy (T hugger)`
-- `List<T> duplicate (int times)`
-- `List<T> toggle (T value)`
+- `List<T> separateBy (T separator, {bool start = false, bool end = false})`
+- `List<T> withIfAbsent (T value, {Predicate<T>? compare})`
+- `List<T> withToggled (T value)`
 - `T? after (T value)`
 - `T? find (bool Function(T) test, {int start = 0, int? end})`
 - `T? loop (int index)`
 - `int get length`
 
-### `IterableSanitizers2`
+### `MyIterableSlices`
 
 - Kind: extension
 - Import: `package:nexa_ui/extensions/iterable.dart`
 - Source: `packages/nexa_core/lib/src/extensions/iterable/sanitizers.dart`
-- Signature: `extension IterableSanitizers2<T> on Iterable<T>`
+- Signature: `extension MyIterableSlices<T> on Iterable<T>`
+
+Collection conversion and slicing helpers for non-null iterables.
+
+Owned public members:
+- `Iterable<T> get reversed`
+- `Iterable<T> lastWhile (bool Function(T element) predicate)`
+- `List<T> firstHalf ()`
+- `List<T> secondHalf ()`
+- `List<T> takeLast (int n)`
+- `UnboundedStack<T> toStack ()`
+- `int get halfLength`
+
+### `MyIterableSorting`
+
+- Kind: extension
+- Import: `package:nexa_ui/extensions/iterable.dart`
+- Source: `packages/nexa_core/lib/src/extensions/iterable/sanitizers.dart`
+- Signature: `extension MyIterableSorting<T> on Iterable<T>`
 
 Sorting helpers for non-null iterables.
 
 Owned public members:
-- `Iterable<T> sortByAsc <E extends Comparable<E>> (E Function(T) selector)`
-- `Iterable<T> sortByDesc <E extends Comparable<E>> (E Function(T) selector)`
+- `List<T> sortByAsc <K extends Comparable<Object>> (K? Function(T) selector)`
+- `List<T> sortByDesc <K extends Comparable<Object>> (K? Function(T) selector)`
 
-### `IterableScrewDriver`
-
-- Kind: extension
-- Import: `package:nexa_ui/extensions/iterable.dart`
-- Source: `packages/nexa_core/lib/src/extensions/iterable/converters.dart`
-- Signature: `extension IterableScrewDriver<T> on Iterable<T>?`
-
-General-purpose functional helpers for nullable iterables.
-
-Owned public members:
-- `Iterable<(int, T)> get records`
-- `Iterable<T> distinct ()`
-- `Iterable<T> distinctBy <K> (Transformer<T, K> selector)`
-- `Iterable<T> distinctByTo <K> (List<T> destination, Transformer<T, K> selector)`
-- `Iterable<T> onEach (void Function(T value) action)`
-- `Iterable<T> onEachIndexed (MapIndexedValue<T, void> action)`
-- `Map<K, List<V>> groupBy <K, V> (Transformer<T, K> selector, {Transformer<T, V>? transform})`
-- `Map<K, T> associateBy <K> (Transformer<T, K> transform)`
-- `Map<K, V> associate <K, V> (Transformer<T, MapEntry<K, V>> transform)`
-- `Map<T, V> associateWith <V> (Transformer<T, V> transform)`
-- `R? sumBy <R extends num> (Transformer<T, R> selector)`
-- `Set<T> intersect (Iterable<T> other)`
-- `Set<T> subtract (Iterable<T> other)`
-- `Set<T> toSet ()`
-- `Set<T> union (Iterable<T> other)`
-- `T? maxBy (Comparator<T> comparator)`
-- `T? minBy (Comparator<T> comparator)`
-- `int count ([Predicate<T>? predicate])`
-- `int countWhere (Predicate<T> predicate)`
-- `num averageBy <R extends num> (Transformer<T, R> selector)`
-- `num prodBy <R extends num> (Transformer<T, R> selector)`
-
-### `IterableValidators`
+### `MyIterableValidators`
 
 - Kind: extension
 - Import: `package:nexa_ui/extensions/iterable.dart`
 - Source: `packages/nexa_core/lib/src/extensions/iterable/validators.dart`
-- Signature: `extension IterableValidators<T> on Iterable<T>?`
+- Signature: `extension MyIterableValidators<T> on Iterable<T>?`
 
 Common Operations for Iterables with nullable items.
 
@@ -939,102 +891,80 @@ Owned public members:
 - `bool one (Predicate<T> test)`
 - `bool startsWith (Iterable<T> other)`
 
-### `IterableWhereIndexed`
+### `MyIterableWhere`
 
 - Kind: extension
 - Import: `package:nexa_ui/extensions/iterable.dart`
 - Source: `packages/nexa_core/lib/src/extensions/iterable/sanitizers.dart`
-- Signature: `extension IterableWhereIndexed<T> on Iterable<T>`
+- Signature: `extension MyIterableWhere<T> on Iterable<T>`
 
 Predicate-based filtering helpers with optional index awareness.
 
 Owned public members:
-- `Iterable<T> whereIndexed (bool Function(T element, int index) predicate)`
-- `Iterable<T> whereNot (bool Function(T element) predicate)`
-- `Iterable<T> whereNotIndexed (bool Function(T element, int index) predicate)`
-- `void whereIndexedTo (List<T> destination, bool Function(T element, int index) predicate)`
-- `void whereNotTo (List<T> destination, bool Function(T element) predicate)`
-- `void whereNotToIndexed (List<T> destination, bool Function(T element, int index) predicate)`
-- `void whereTo (List<T> destination, bool Function(T element) predicate)`
+- `Iterable<T> whereIndexed (bool Function(int index, T element) predicate)`
+- `Iterable<T> whereNotIndexed (bool Function(int index, T element) predicate)`
 
-### `ListExt`
-
-- Kind: extension
-- Import: `package:nexa_ui/extensions/iterable.dart`
-- Source: `packages/nexa_core/lib/src/extensions/iterable/operators.dart`
-- Signature: `extension ListExt<T> on List<T>?`
-
-Utility mutations and partitioning helpers for nullable lists.
-
-Owned public members:
-- `List<List<T>> divideListByFunction (Predicate<T> condition)`
-- `List<List<T>>? divideListByRange (int rangeSize)`
-- `List<T> separatorEvery (T separator, {bool start = false, bool end = false})`
-- `void removeAll (T item)`
-
-### `ListExtension2`
+### `MyListHelpers`
 
 - Kind: extension
 - Import: `package:nexa_ui/extensions/iterable.dart`
 - Source: `packages/nexa_core/lib/src/extensions/iterable/sanitizers.dart`
-- Signature: `extension ListExtension2<T> on List<T>`
+- Signature: `extension MyListHelpers<T> on List<T>`
 
 Extra list-only utilities.
 
 Owned public members:
-- `Iterable<int> get indices`
 - `List<T> dropLast (int n)`
 - `List<T> dropLastWhile (Predicate<T> predicate)`
-- `List<T> dropWhile (Predicate<T> predicate)`
-- `int get firstIndex`
+- `bool updateFirstWhere (Predicate<T> predicate, T Function(T element) update)`
+- `bool updateWhere (Predicate<T> predicate, T Function(T element) update)`
 - `int get lastIndex`
 - `void swap (int indexA, int indexB)`
-- `void updateFirstWhere (bool Function(T element) predicate, {T? newElement, T Function(T)? replaceWith})`
 
-### `ListExtensions1`
+### `MyListMutations`
 
 - Kind: extension
 - Import: `package:nexa_ui/extensions/iterable.dart`
 - Source: `packages/nexa_core/lib/src/extensions/iterable/operators.dart`
-- Signature: `extension ListExtensions1<T> on List<T>`
+- Signature: `extension MyListMutations<T> on List<T>`
 
 Extension methods for any [List].
 
 Owned public members:
-- `List<T> copyWith (T element)`
-- `List<T> copyWithAll (List<T> elements)`
-- `List<T> copyWithInsertAll (int index, List<T> elements)`
-- `List<T> copyWithReplace (T element, T replacement)`
-- `List<T> copyWithReplaceWhere (Predicate<T> test, T replacement)`
 - `bool addIfNotNull (T? value)`
-- `bool replaceWhere (Predicate<T> test, T replacement)`
 
-### `ListUtils`
+### `MyListUtils`
 
 - Kind: extension
 - Import: `package:nexa_ui/extensions/iterable.dart`
 - Source: `packages/nexa_core/lib/src/extensions/iterable/operators.dart`
-- Signature: `extension ListUtils<T> on List<T>`
+- Signature: `extension MyListUtils<T> on List<T>`
 
 Mutation-like utilities for non-null lists.
 
 Owned public members:
 - `List<T> compact ()`
 - `List<T> mergeWith (List<T> other, {bool unique = false, IsEqual<T>? compare})`
-- `List<T> sortByAscending (dynamic Function(T) selector)`
-- `List<T> sortByDescending (dynamic Function(T) selector)`
-- `List<T> takeIf (Predicate<T> selector)`
-- `List<T> takeWhile (Predicate<T> selector)`
-- `Map<K, V> toMap <K, V> (Transformer<T, K> key, Transformer<T, V> value)`
-- `String joinBy (String separator, {String prefix = '', String suffix = '', Transformer<T, String>? transform})`
-- `void clearAndAddAll (List<T> other)`
+- `void clearAndAddAll (Iterable<T> other)`
 
-### `NumListConverter`
+### `MyNullableListHelpers`
+
+- Kind: extension
+- Import: `package:nexa_ui/extensions/iterable.dart`
+- Source: `packages/nexa_core/lib/src/extensions/iterable/operators.dart`
+- Signature: `extension MyNullableListHelpers<T> on List<T>?`
+
+Utility mutations and partitioning helpers for nullable lists.
+
+Owned public members:
+- `void removeEvery (T item)`
+
+### `MyNumIterable`
 
 - Kind: extension
 - Import: `package:nexa_ui/extensions/iterable.dart`
 - Source: `packages/nexa_core/lib/src/extensions/iterable/converters.dart`
-- Signature: `extension NumListConverter<T extends num> on Iterable<T>?`
+- Signature: `extension MyNumIterable<T extends num> on Iterable<T>?`
 
 Statistical and aggregation helpers for nullable numeric iterables.
 
@@ -1042,48 +972,39 @@ Most methods return fallbacks when the iterable is `null` or empty.
 
 Owned public members:
 - `List<num>? mode ()`
+- `T prod ()`
+- `T sum ()`
+- `T? maxOrNull ()`
+- `T? minOrNull ()`
+- `double? averageOrNull ()`
+- `double? standardDeviation ()`
+- `double? variance ()`
 - `int get maxIndex`
 - `int get minIndex`
-- `num averageOr (num value)`
-- `num averageOrZero ()`
-- `num maxOr (num value)`
-- `num maxOrZero ()`
-- `num minOr (num value)`
-- `num minOrZero ()`
-- `num prodOr (num value)`
-- `num prodOrZero ()`
-- `num sumOr (num value)`
-- `num sumOrZero ()`
-- `num? averageOrNull ()`
-- `num? maxOrNull ()`
 - `num? median ()`
-- `num? minOrNull ()`
 - `num? percentile (double percentile)`
-- `num? prodOrNull ()`
-- `num? standardDeviation ()`
-- `num? sumOfSquares ()`
-- `num? sumOrNull ()`
-- `num? variance ()`
 
-### `SetBasics`
+### `MySetHelpers`
 
 - Kind: extension
 - Import: `package:nexa_ui/extensions/iterable.dart`
 - Source: `packages/nexa_core/lib/src/extensions/iterable/sets.dart`
-- Signature: `extension SetBasics<T> on Set<T>?`
+- Signature: `extension MySetHelpers<T> on Set<T>?`
 
-Utility extension methods for the native [Set] class.
+Comparisons and helpers for sets.
+
+A `null` set, on either side, is treated as an empty set.
 
 Owned public members:
 - `Map<K, Set<T>> classify <K> (Transformer<T, K> classifier)`
-- `T? takeRandom ({int? seed})`
-- `bool isDisjointWith (Set<Object>? other)`
-- `bool isEqualTo (Set<Object>? other)`
-- `bool isIntersectingWith (Set<Object>? other)`
-- `bool isStrictSubsetOf (Set<Object> other)`
-- `bool isStrictSupersetOf (Set<Object> other)`
-- `bool isSubsetOf (Set<Object>? other)`
-- `bool isSupersetOf (Set<Object> other)`
+- `T? takeRandom ([math.Random? random])`
+- `bool isDisjointWith (Set<Object?>? other)`
+- `bool isEqualTo (Set<Object?>? other)`
+- `bool isIntersectingWith (Set<Object?>? other)`
+- `bool isStrictSubsetOf (Set<Object?>? other)`
+- `bool isStrictSupersetOf (Set<Object?>? other)`
+- `bool isSubsetOf (Set<Object?>? other)`
+- `bool isSupersetOf (Set<Object?>? other)`
 
 ### `WidgetListMapping`
 

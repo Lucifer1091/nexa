@@ -1,7 +1,7 @@
 import '../../constants/types.dart';
 
 /// Common Operations for Iterables with nullable items.
-extension IterableValidators<T> on Iterable<T>? {
+extension MyIterableValidators<T> on Iterable<T>? {
   /// Returns `true` if this iterable is `null` or empty.
   bool get isBlank => this?.isEmpty ?? true;
 
@@ -46,25 +46,28 @@ extension IterableValidators<T> on Iterable<T>? {
   /// Returns `true` if the iterable has at least one element of type [S].
   bool anyType<S extends T>() => this?.whereType<S>().isNotEmpty ?? false;
 
-  /// Returns `true` if the collection contains all the elements
-  /// present in [other] collection.
-  bool containsAll(Iterable<T>? other) =>
-      this != null && (other?.every(this!.contains) ?? false);
+  /// Returns `true` if this collection contains every element of [other].
+  ///
+  /// Returns `false` when either side is `null`, and `true` when [other] is
+  /// empty.
+  bool containsAll(Iterable<T>? other) {
+    if (this == null || other == null) return false;
+    final elements = _asSet(this!);
+    return other.every(elements.contains);
+  }
 
-  /// Returns `true` if the collection does not contain any of the elements
-  /// present in [other] collection.
-  bool containsNone(Iterable<T>? other) =>
-      none((element) => other?.contains(element) ?? false);
+  /// Returns `true` if this collection contains none of the elements of
+  /// [other], including when either side is `null` or empty.
+  bool containsNone(Iterable<T>? other) => !containsAny(other);
 
-  /// Checks if any elements in the specified [other] are contained in
-  /// this collection.
+  /// Returns `true` if this collection contains at least one element of
+  /// [other].
+  ///
+  /// Returns `false` when either side is `null` or empty.
   bool containsAny(Iterable<T>? other) {
     if (isBlank || other.isBlank) return false;
-
-    for (final element in other!) {
-      if (this!.contains(element)) return true;
-    }
-    return false;
+    final elements = _asSet(other!);
+    return this!.any(elements.contains);
   }
 
   /// Returns `true` if this collection is structurally equal to the [other]
@@ -78,20 +81,11 @@ extension IterableValidators<T> on Iterable<T>? {
     if (identical(this, other)) return true;
     if (this == null || other == null) return false;
 
+    final equals = compare ?? (T a, T b) => a == b;
     final it1 = this!.iterator, it2 = other.iterator;
-
-    if (compare != null) {
-      while (it1.moveNext()) {
-        if (!it2.moveNext()) return false;
-        if (!compare(it1.current, it2.current)) return false;
-      }
-    } else {
-      while (it1.moveNext()) {
-        if (!it2.moveNext()) return false;
-        if (it1.current != it2.current) return false;
-      }
+    while (it1.moveNext()) {
+      if (!it2.moveNext() || !equals(it1.current, it2.current)) return false;
     }
-
     return !it2.moveNext();
   }
 
@@ -109,19 +103,15 @@ extension IterableValidators<T> on Iterable<T>? {
   /// [1, 2, 3].startsWith([2, 3]); // -> false
   /// ```
   bool startsWith(Iterable<T> other) {
-    if (other.isEmpty) return true;
-    if (this == null) return false;
-
-    final thisIterator = this!.iterator;
-    final otherIterator = other.iterator;
-    if (!otherIterator.moveNext()) return true;
-    do {
-      // this iterator is empty or the current elements are different
-      if (!thisIterator.moveNext() ||
-          otherIterator.current != thisIterator.current) {
+    final thisIterator = (this ?? const []).iterator;
+    for (final element in other) {
+      if (!thisIterator.moveNext() || thisIterator.current != element) {
         return false;
       }
-    } while (otherIterator.moveNext());
+    }
     return true;
   }
 }
+
+/// [items] as a [Set], without copying when it already is one.
+Set<T> _asSet<T>(Iterable<T> items) => items is Set<T> ? items : items.toSet();

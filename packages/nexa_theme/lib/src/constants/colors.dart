@@ -97,11 +97,8 @@ class MyColors {
 
   /// Returns a random swatch from [values].
   ///
-  /// [random] is the source of randomness. If it is null, a generator seeded
-  /// with [seed] is used.
-  static MaterialColor random([math.Random? random, int? seed]) {
-    return values.random(random, seed);
-  }
+  /// Pass [random] (for example `Random(42)`) for repeatable results.
+  static MaterialColor random([math.Random? random]) => values.random(random);
 
   /// Returns the swatch of [values] counted from the end, so `0` is the last
   /// one ([rose]).

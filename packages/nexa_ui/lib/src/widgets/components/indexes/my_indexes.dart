@@ -3,8 +3,6 @@ import 'dart:math';
 
 import 'package:material_ui/material_ui.dart';
 
-import 'package:nexa_core/nexa_core.dart';
-
 import './my_indexes_anchor.dart';
 import './my_indexes_list.dart';
 import './sticky_header/sticky_header_widget.dart';
@@ -111,7 +109,7 @@ class _MyIndexesState extends State<MyIndexes> {
   void initState() {
     super.initState();
     _indexList = widget.indexList ?? _azList();
-    _activeIndex = ValueNotifier(_indexList.getOrNull(0) ?? '');
+    _activeIndex = ValueNotifier(_indexList.elementAtOrNull(0) ?? '');
     _scrollController = widget.scrollController ?? _createScrollController();
   }
 
@@ -123,7 +121,7 @@ class _MyIndexesState extends State<MyIndexes> {
     super.didUpdateWidget(oldWidget);
     if (widget.indexList != oldWidget.indexList) {
       _indexList = widget.indexList ?? _azList();
-      _activeIndex.value = _indexList.getOrNull(0) ?? '';
+      _activeIndex.value = _indexList.elementAtOrNull(0) ?? '';
     }
     if (widget.scrollController != oldWidget.scrollController) {
       // Only dispose the controller this state created, never the caller's.

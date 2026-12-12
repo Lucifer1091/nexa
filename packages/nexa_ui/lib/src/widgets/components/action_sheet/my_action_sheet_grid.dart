@@ -172,6 +172,8 @@ class _MyActionSheetGridState extends State<MyActionSheetGrid> {
   }
 
   Widget _buildScrollGrid(BuildContext context) {
+    if (widget.items.isEmpty) return const SizedBox.shrink();
+
     final chunks = widget.items
         .chunks((widget.items.length / widget.rows).ceil())
         .toList();
@@ -190,7 +192,7 @@ class _MyActionSheetGridState extends State<MyActionSheetGrid> {
                 width: widget.itemMinWidth,
                 height: widget.itemHeight,
                 child: MyActionSheetItemWidget(
-                  item: chunks[row].getOrNull(col),
+                  item: chunks[row].elementAtOrNull(col),
                   index: index,
                   onSelected: widget.onSelected,
                 ),

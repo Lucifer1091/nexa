@@ -2,8 +2,6 @@ import 'dart:ui';
 
 import 'package:flutter/widgets.dart';
 
-import 'package:nexa_core/nexa_core.dart';
-
 import '../../common/my_decoration.dart';
 import '../../common/portal.dart';
 import '../../form/field.dart';

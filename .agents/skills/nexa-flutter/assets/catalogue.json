@@ -3,7 +3,7 @@
   "source": "packages/*/lib/**/*.dart",
   "generatedBy": "dart run tool/generate_catalog.dart",
   "fileCount": 589,
-  "publicSymbolCount": 1023,
+  "publicSymbolCount": 1022,
   "entrypointCount": 33,
   "entrypoints": [
     "package:nexa/nexa.dart",
@@ -2054,47 +2054,6 @@
       "directImportAllowed": true
     },
     {
-      "name": "CollectionsExtensions",
-      "kind": "extension",
-      "signature": "extension CollectionsExtensions<T> on Iterable<T>",
-      "documentation": "Collection conversion and slicing helpers for non-null iterables.",
-      "members": [
-        "Iterable<T> firstWhile (bool Function(T element) predicate)",
-        "Iterable<T> get reversed",
-        "Iterable<T> lastWhile (bool Function(T element) predicate)",
-        "List<E> mapList <E> (E Function(T e) f)",
-        "List<T> drop (int n)",
-        "List<T> firstHalf ()",
-        "List<T> secondHalf ()",
-        "List<T> swap (int i, int j)",
-        "List<T> takeFirst (int n)",
-        "List<T> takeLast (int n)",
-        "List<T> takeOnly (int n)",
-        "Set<T> intersectSet (Iterable<T> other)",
-        "Set<T> subtract (Iterable<T> other)",
-        "Set<T> toMutableSet ()",
-        "UnboundedStack<T> toStack ()",
-        "int get halfLength"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_core/lib/src/extensions/iterable/sanitizers.dart",
-      "domain": "extensions",
-      "family": "iterable",
-      "reference": "references/extensions-values.md",
-      "imports": [
-        "package:nexa_ui/extensions/iterable.dart",
-        "package:nexa_core/iterable.dart",
-        "package:nexa_core/nexa_core.dart",
-        "package:nexa_ui/nexa_ui.dart",
-        "package:nexa_ui/utilities.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_ui/extensions/iterable.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
       "name": "CommonUtils",
       "kind": "class",
       "signature": "class CommonUtils",
@@ -3743,35 +3702,6 @@
       "directImportAllowed": true
     },
     {
-      "name": "EnumConverter",
-      "kind": "extension",
-      "signature": "extension EnumConverter<T extends Enum> on Iterable<T>",
-      "documentation": "Common extensions for iterables composed of enums",
-      "members": [
-        "T byNameOr (String name, T orElse)",
-        "T byValueOr (Predicate<T> test, T orElse)",
-        "T? byNameOrNull (String name)",
-        "T? byValueOrNull (Predicate<T> test)"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_core/lib/src/extensions/iterable/converters.dart",
-      "domain": "extensions",
-      "family": "iterable",
-      "reference": "references/extensions-values.md",
-      "imports": [
-        "package:nexa_ui/extensions/iterable.dart",
-        "package:nexa_core/iterable.dart",
-        "package:nexa_core/nexa_core.dart",
-        "package:nexa_ui/nexa_ui.dart",
-        "package:nexa_ui/utilities.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_ui/extensions/iterable.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
       "name": "ErrorMapper",
       "kind": "typedef",
       "signature": "typedef ErrorMapper<T> = T Function(Object error, StackTrace stackTrace);",
@@ -3957,35 +3887,6 @@
         "package:nexa/nexa.dart"
       ],
       "recommendedImport": "package:nexa_ui/extensions/context.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "FicIterableExtension",
-      "kind": "extension",
-      "signature": "extension FicIterableExtension<T> on Iterable<T>",
-      "documentation": "Duplicate-handling and identity-based update helpers for iterables.",
-      "members": [
-        "Iterable<T> whereNoDuplicates ({dynamic Function(T item)? by, bool removeNulls = false})",
-        "List<T> updateById (Iterable<T> newItems, dynamic Function(T item) id)",
-        "Set<T> findDuplicates ()",
-        "T restrict (T? item, {required T orElse})"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_core/lib/src/extensions/iterable/operators.dart",
-      "domain": "extensions",
-      "family": "iterable",
-      "reference": "references/extensions-values.md",
-      "imports": [
-        "package:nexa_ui/extensions/iterable.dart",
-        "package:nexa_core/iterable.dart",
-        "package:nexa_core/nexa_core.dart",
-        "package:nexa_ui/nexa_ui.dart",
-        "package:nexa_ui/utilities.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_ui/extensions/iterable.dart",
       "internal": false,
       "directImportAllowed": true
     },
@@ -4539,34 +4440,6 @@
         "package:nexa/nexa.dart"
       ],
       "recommendedImport": "package:nexa_ui/components.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "GenericListExtensions",
-      "kind": "extension",
-      "signature": "extension GenericListExtensions<T> on Iterable<T>",
-      "documentation": "Arithmetic-like operators for iterables.\n\nAdds `*`, `+`, and `-` semantics for repetition, append, and exclusion.",
-      "members": [
-        "List<T> operator * (int data)",
-        "List<T> operator + (Iterable<T> elements)",
-        "List<T> operator - (Iterable<T> elements)"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_core/lib/src/extensions/iterable/operators.dart",
-      "domain": "extensions",
-      "family": "iterable",
-      "reference": "references/extensions-values.md",
-      "imports": [
-        "package:nexa_ui/extensions/iterable.dart",
-        "package:nexa_core/iterable.dart",
-        "package:nexa_core/nexa_core.dart",
-        "package:nexa_ui/nexa_ui.dart",
-        "package:nexa_ui/utilities.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_ui/extensions/iterable.dart",
       "internal": false,
       "directImportAllowed": true
     },
@@ -5663,411 +5536,6 @@
       "directImportAllowed": true
     },
     {
-      "name": "IterableExtensions",
-      "kind": "extension",
-      "signature": "extension IterableExtensions<T> on Iterable<T>",
-      "documentation": "Convenience helpers for non-null iterables.",
-      "members": [
-        "List<T> shuffled ([math.Random? random])",
-        "T random ([math.Random? random, int? seed])"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_core/lib/src/extensions/iterable/converters.dart",
-      "domain": "extensions",
-      "family": "iterable",
-      "reference": "references/extensions-values.md",
-      "imports": [
-        "package:nexa_ui/extensions/iterable.dart",
-        "package:nexa_core/iterable.dart",
-        "package:nexa_core/nexa_core.dart",
-        "package:nexa_ui/nexa_ui.dart",
-        "package:nexa_ui/utilities.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_ui/extensions/iterable.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "IterableFilterNotNull",
-      "kind": "extension",
-      "signature": "extension IterableFilterNotNull<T> on Iterable<T?>",
-      "documentation": "Null-filtering helpers for nullable iterables.",
-      "members": [
-        "Iterable<T> filterNotNull ()",
-        "Iterable<T> whereNotNull ()"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_core/lib/src/extensions/iterable/sanitizers.dart",
-      "domain": "extensions",
-      "family": "iterable",
-      "reference": "references/extensions-values.md",
-      "imports": [
-        "package:nexa_ui/extensions/iterable.dart",
-        "package:nexa_core/iterable.dart",
-        "package:nexa_core/nexa_core.dart",
-        "package:nexa_ui/nexa_ui.dart",
-        "package:nexa_ui/utilities.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_ui/extensions/iterable.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "IterableGetters",
-      "kind": "extension",
-      "signature": "extension IterableGetters<T> on Iterable<T>?",
-      "documentation": "Read helpers for nullable iterables, including safe index accessors and\nutility transformations.",
-      "members": [
-        "Future<List<S>> asyncMap <S> (FutureOr<S> Function(T e) action)",
-        "Future<void> forEachAsync (FutureOr<void> Function(T e) action)",
-        "Iterable<E> mapWithIndex <E> (MapIndexedValue<T, E> map)",
-        "Iterable<List<T>> chunkWhile (bool Function(T, T) predicate)",
-        "Iterable<List<T>> chunks (int size)",
-        "Iterable<List<T>> chunksOrFill (int size, {T Function()? fill})",
-        "Iterable<List<T>> splitWhen (bool Function(T, T) predicate)",
-        "Iterable<List<T>> windowed (int size, {int step = 1, bool partialWindows = false})",
-        "Iterable<T> getRange (int start, int end)",
-        "Iterable<T> orEmpty ()",
-        "Iterable<V> zip <R, V> (Iterable<R> other, V Function(T a, R b) transform)",
-        "List<T> asList ()",
-        "List<T> randomSublist (int count)",
-        "List<T> slice (int start, [int end = -1])",
-        "T firstOr (T value)",
-        "T getOr (int index, T value)",
-        "T getOrElse (int index, Transformer<int, T> orElse)",
-        "T lastOr (T value)",
-        "T randomOr (T e, [math.Random? random, int? seed])",
-        "T? firstWhereOrNull (Predicate<T> predicate)",
-        "T? get firstOrNull",
-        "T? get lastOrNull",
-        "T? getOrNull (int index)",
-        "T? lastWhereOrNull (Predicate<T> predicate)",
-        "T? randomOrNull ([math.Random? random, int? seed])",
-        "int? get lastIndex",
-        "void forEachIndexed (MapIndexedValue<T, void> action)"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_core/lib/src/extensions/iterable/converters.dart",
-      "domain": "extensions",
-      "family": "iterable",
-      "reference": "references/extensions-values.md",
-      "imports": [
-        "package:nexa_ui/extensions/iterable.dart",
-        "package:nexa_core/iterable.dart",
-        "package:nexa_core/nexa_core.dart",
-        "package:nexa_ui/nexa_ui.dart",
-        "package:nexa_ui/utilities.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_ui/extensions/iterable.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "IterableJoinToString",
-      "kind": "extension",
-      "signature": "extension IterableJoinToString<T> on Iterable<T>",
-      "documentation": "String-building helpers for iterables.\n\nProvides a configurable alternative to [Iterable.join] with support for\nelement transforms, limits, and truncation markers.",
-      "members": [
-        "String joinToString ({String separator = ', ', Transformer<T, String>? transform, String prefix = '', String postfix = '', int? limit, String truncated = '...'})"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_core/lib/src/extensions/iterable/misc.dart",
-      "domain": "extensions",
-      "family": "iterable",
-      "reference": "references/extensions-values.md",
-      "imports": [
-        "package:nexa_ui/extensions/iterable.dart",
-        "package:nexa_core/iterable.dart",
-        "package:nexa_core/nexa_core.dart",
-        "package:nexa_ui/nexa_ui.dart",
-        "package:nexa_ui/utilities.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_ui/extensions/iterable.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "IterableMapNotNull",
-      "kind": "extension",
-      "signature": "extension IterableMapNotNull<T> on Iterable<T>",
-      "documentation": "Mapping and projection helpers for non-null iterables.",
-      "members": [
-        "Iterable<R> flatMap <R> (Iterable<R> Function(T element) transform)",
-        "Iterable<R> mapIndexed <R> (R Function(int index, T) transform)",
-        "Iterable<R> mapIndexedNotNull <R> (R? Function(int index, T) transform)",
-        "Iterable<R> mapNotNull <R> (R? Function(T element) transform)",
-        "Iterable<T> cycle ([int? n])",
-        "Iterable<T> except (Iterable<T> elements)",
-        "Iterable<T> intersect (Iterable<T> other)"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_core/lib/src/extensions/iterable/sanitizers.dart",
-      "domain": "extensions",
-      "family": "iterable",
-      "reference": "references/extensions-values.md",
-      "imports": [
-        "package:nexa_ui/extensions/iterable.dart",
-        "package:nexa_core/iterable.dart",
-        "package:nexa_core/nexa_core.dart",
-        "package:nexa_ui/nexa_ui.dart",
-        "package:nexa_ui/utilities.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_ui/extensions/iterable.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "IterableMinus",
-      "kind": "extension",
-      "signature": "extension IterableMinus<T> on Iterable<T>",
-      "documentation": "Additional functional helpers for non-null iterables.",
-      "members": [
-        "HashSet<T> toHashSet ()",
-        "Iterable<T> append (Iterable<T> elements)",
-        "Iterable<T> appendElement (T element)",
-        "Iterable<T> exceptElement (T element)",
-        "Iterable<T> prepend (Iterable<T> elements)",
-        "Iterable<T> prependElement (T element)",
-        "Iterable<T> toIterable ()",
-        "Iterable<T> union (Iterable<T> other)",
-        "List<List<T>> partition (bool Function(T element) predicate)",
-        "Stream<T> asStream ()"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_core/lib/src/extensions/iterable/operators.dart",
-      "domain": "extensions",
-      "family": "iterable",
-      "reference": "references/extensions-values.md",
-      "imports": [
-        "package:nexa_ui/extensions/iterable.dart",
-        "package:nexa_core/iterable.dart",
-        "package:nexa_core/nexa_core.dart",
-        "package:nexa_ui/nexa_ui.dart",
-        "package:nexa_ui/utilities.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_ui/extensions/iterable.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "IterableSanitizers",
-      "kind": "extension",
-      "signature": "extension IterableSanitizers<T> on Iterable<T>?",
-      "documentation": "Utility methods for nullable iterables returning materialized collections.",
-      "members": [
-        "Iterable<T> putIfAbsent (T value, {Predicate<T>? compare})",
-        "Iterable<T> reverseIf (bool b)",
-        "Iterable<T> separateBy (T separator, {bool wrap = false})",
-        "Iterable<T> wrapBy (T hugger)",
-        "List<T> duplicate (int times)",
-        "List<T> toggle (T value)",
-        "T? after (T value)",
-        "T? find (bool Function(T) test, {int start = 0, int? end})",
-        "T? loop (int index)",
-        "int get length"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_core/lib/src/extensions/iterable/sanitizers.dart",
-      "domain": "extensions",
-      "family": "iterable",
-      "reference": "references/extensions-values.md",
-      "imports": [
-        "package:nexa_ui/extensions/iterable.dart",
-        "package:nexa_core/iterable.dart",
-        "package:nexa_core/nexa_core.dart",
-        "package:nexa_ui/nexa_ui.dart",
-        "package:nexa_ui/utilities.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_ui/extensions/iterable.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "IterableSanitizers2",
-      "kind": "extension",
-      "signature": "extension IterableSanitizers2<T> on Iterable<T>",
-      "documentation": "Sorting helpers for non-null iterables.",
-      "members": [
-        "Iterable<T> sortByAsc <E extends Comparable<E>> (E Function(T) selector)",
-        "Iterable<T> sortByDesc <E extends Comparable<E>> (E Function(T) selector)"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_core/lib/src/extensions/iterable/sanitizers.dart",
-      "domain": "extensions",
-      "family": "iterable",
-      "reference": "references/extensions-values.md",
-      "imports": [
-        "package:nexa_ui/extensions/iterable.dart",
-        "package:nexa_core/iterable.dart",
-        "package:nexa_core/nexa_core.dart",
-        "package:nexa_ui/nexa_ui.dart",
-        "package:nexa_ui/utilities.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_ui/extensions/iterable.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "IterableSC",
-      "kind": "extension",
-      "signature": "extension IterableSC<T> on Iterable<T>",
-      "documentation": "Supercharged extensions on [Iterable] like [List] and [Set].",
-      "members": [
-        "Iterable<T> replaceFirstWhere (Predicate<T> comparator, T replacement)",
-        "Iterable<T> replaceLastWhere (Predicate<T> comparator, T replacement)",
-        "Iterable<T> replaceWhere (Predicate<T> comparator, T replacement)",
-        "Iterable<T> withoutFirst ()",
-        "Iterable<T> withoutLast ()"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_core/lib/src/extensions/iterable/operators.dart",
-      "domain": "extensions",
-      "family": "iterable",
-      "reference": "references/extensions-values.md",
-      "imports": [
-        "package:nexa_ui/extensions/iterable.dart",
-        "package:nexa_core/iterable.dart",
-        "package:nexa_core/nexa_core.dart",
-        "package:nexa_ui/nexa_ui.dart",
-        "package:nexa_ui/utilities.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_ui/extensions/iterable.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "IterableScrewDriver",
-      "kind": "extension",
-      "signature": "extension IterableScrewDriver<T> on Iterable<T>?",
-      "documentation": "General-purpose functional helpers for nullable iterables.",
-      "members": [
-        "Iterable<(int, T)> get records",
-        "Iterable<T> distinct ()",
-        "Iterable<T> distinctBy <K> (Transformer<T, K> selector)",
-        "Iterable<T> distinctByTo <K> (List<T> destination, Transformer<T, K> selector)",
-        "Iterable<T> onEach (void Function(T value) action)",
-        "Iterable<T> onEachIndexed (MapIndexedValue<T, void> action)",
-        "Map<K, List<V>> groupBy <K, V> (Transformer<T, K> selector, {Transformer<T, V>? transform})",
-        "Map<K, T> associateBy <K> (Transformer<T, K> transform)",
-        "Map<K, V> associate <K, V> (Transformer<T, MapEntry<K, V>> transform)",
-        "Map<T, V> associateWith <V> (Transformer<T, V> transform)",
-        "R? sumBy <R extends num> (Transformer<T, R> selector)",
-        "Set<T> intersect (Iterable<T> other)",
-        "Set<T> subtract (Iterable<T> other)",
-        "Set<T> toSet ()",
-        "Set<T> union (Iterable<T> other)",
-        "T? maxBy (Comparator<T> comparator)",
-        "T? minBy (Comparator<T> comparator)",
-        "int count ([Predicate<T>? predicate])",
-        "int countWhere (Predicate<T> predicate)",
-        "num averageBy <R extends num> (Transformer<T, R> selector)",
-        "num prodBy <R extends num> (Transformer<T, R> selector)"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_core/lib/src/extensions/iterable/converters.dart",
-      "domain": "extensions",
-      "family": "iterable",
-      "reference": "references/extensions-values.md",
-      "imports": [
-        "package:nexa_ui/extensions/iterable.dart",
-        "package:nexa_core/iterable.dart",
-        "package:nexa_core/nexa_core.dart",
-        "package:nexa_ui/nexa_ui.dart",
-        "package:nexa_ui/utilities.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_ui/extensions/iterable.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "IterableValidators",
-      "kind": "extension",
-      "signature": "extension IterableValidators<T> on Iterable<T>?",
-      "documentation": "Common Operations for Iterables with nullable items.",
-      "members": [
-        "bool anyType <S extends T> ()",
-        "bool containsAll (Iterable<T>? other)",
-        "bool containsAny (Iterable<T>? other)",
-        "bool containsNone (Iterable<T>? other)",
-        "bool contentEquals (Iterable<T>? other, [IsEqual<T>? compare])",
-        "bool get isBlank",
-        "bool get isNotBlank",
-        "bool get isSingle",
-        "bool none (Predicate<T> predicate)",
-        "bool one (Predicate<T> test)",
-        "bool startsWith (Iterable<T> other)"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_core/lib/src/extensions/iterable/validators.dart",
-      "domain": "extensions",
-      "family": "iterable",
-      "reference": "references/extensions-values.md",
-      "imports": [
-        "package:nexa_ui/extensions/iterable.dart",
-        "package:nexa_core/iterable.dart",
-        "package:nexa_core/nexa_core.dart",
-        "package:nexa_ui/nexa_ui.dart",
-        "package:nexa_ui/utilities.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_ui/extensions/iterable.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "IterableWhereIndexed",
-      "kind": "extension",
-      "signature": "extension IterableWhereIndexed<T> on Iterable<T>",
-      "documentation": "Predicate-based filtering helpers with optional index awareness.",
-      "members": [
-        "Iterable<T> whereIndexed (bool Function(T element, int index) predicate)",
-        "Iterable<T> whereNot (bool Function(T element) predicate)",
-        "Iterable<T> whereNotIndexed (bool Function(T element, int index) predicate)",
-        "void whereIndexedTo (List<T> destination, bool Function(T element, int index) predicate)",
-        "void whereNotTo (List<T> destination, bool Function(T element) predicate)",
-        "void whereNotToIndexed (List<T> destination, bool Function(T element, int index) predicate)",
-        "void whereTo (List<T> destination, bool Function(T element) predicate)"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_core/lib/src/extensions/iterable/sanitizers.dart",
-      "domain": "extensions",
-      "family": "iterable",
-      "reference": "references/extensions-values.md",
-      "imports": [
-        "package:nexa_ui/extensions/iterable.dart",
-        "package:nexa_core/iterable.dart",
-        "package:nexa_core/nexa_core.dart",
-        "package:nexa_ui/nexa_ui.dart",
-        "package:nexa_ui/utilities.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_ui/extensions/iterable.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
       "name": "ItMessages",
       "kind": "class",
       "signature": "class ItMessages implements LookupMessages",
@@ -6974,134 +6442,6 @@
         "package:nexa/nexa.dart"
       ],
       "recommendedImport": "package:nexa_ui/components.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "ListExt",
-      "kind": "extension",
-      "signature": "extension ListExt<T> on List<T>?",
-      "documentation": "Utility mutations and partitioning helpers for nullable lists.",
-      "members": [
-        "List<List<T>> divideListByFunction (Predicate<T> condition)",
-        "List<List<T>>? divideListByRange (int rangeSize)",
-        "List<T> separatorEvery (T separator, {bool start = false, bool end = false})",
-        "void removeAll (T item)"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_core/lib/src/extensions/iterable/operators.dart",
-      "domain": "extensions",
-      "family": "iterable",
-      "reference": "references/extensions-values.md",
-      "imports": [
-        "package:nexa_ui/extensions/iterable.dart",
-        "package:nexa_core/iterable.dart",
-        "package:nexa_core/nexa_core.dart",
-        "package:nexa_ui/nexa_ui.dart",
-        "package:nexa_ui/utilities.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_ui/extensions/iterable.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "ListExtension2",
-      "kind": "extension",
-      "signature": "extension ListExtension2<T> on List<T>",
-      "documentation": "Extra list-only utilities.",
-      "members": [
-        "Iterable<int> get indices",
-        "List<T> dropLast (int n)",
-        "List<T> dropLastWhile (Predicate<T> predicate)",
-        "List<T> dropWhile (Predicate<T> predicate)",
-        "int get firstIndex",
-        "int get lastIndex",
-        "void swap (int indexA, int indexB)",
-        "void updateFirstWhere (bool Function(T element) predicate, {T? newElement, T Function(T)? replaceWith})"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_core/lib/src/extensions/iterable/sanitizers.dart",
-      "domain": "extensions",
-      "family": "iterable",
-      "reference": "references/extensions-values.md",
-      "imports": [
-        "package:nexa_ui/extensions/iterable.dart",
-        "package:nexa_core/iterable.dart",
-        "package:nexa_core/nexa_core.dart",
-        "package:nexa_ui/nexa_ui.dart",
-        "package:nexa_ui/utilities.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_ui/extensions/iterable.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "ListExtensions1",
-      "kind": "extension",
-      "signature": "extension ListExtensions1<T> on List<T>",
-      "documentation": "Extension methods for any [List].",
-      "members": [
-        "List<T> copyWith (T element)",
-        "List<T> copyWithAll (List<T> elements)",
-        "List<T> copyWithInsertAll (int index, List<T> elements)",
-        "List<T> copyWithReplace (T element, T replacement)",
-        "List<T> copyWithReplaceWhere (Predicate<T> test, T replacement)",
-        "bool addIfNotNull (T? value)",
-        "bool replaceWhere (Predicate<T> test, T replacement)"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_core/lib/src/extensions/iterable/operators.dart",
-      "domain": "extensions",
-      "family": "iterable",
-      "reference": "references/extensions-values.md",
-      "imports": [
-        "package:nexa_ui/extensions/iterable.dart",
-        "package:nexa_core/iterable.dart",
-        "package:nexa_core/nexa_core.dart",
-        "package:nexa_ui/nexa_ui.dart",
-        "package:nexa_ui/utilities.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_ui/extensions/iterable.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "ListUtils",
-      "kind": "extension",
-      "signature": "extension ListUtils<T> on List<T>",
-      "documentation": "Mutation-like utilities for non-null lists.",
-      "members": [
-        "List<T> compact ()",
-        "List<T> mergeWith (List<T> other, {bool unique = false, IsEqual<T>? compare})",
-        "List<T> sortByAscending (dynamic Function(T) selector)",
-        "List<T> sortByDescending (dynamic Function(T) selector)",
-        "List<T> takeIf (Predicate<T> selector)",
-        "List<T> takeWhile (Predicate<T> selector)",
-        "Map<K, V> toMap <K, V> (Transformer<T, K> key, Transformer<T, V> value)",
-        "String joinBy (String separator, {String prefix = '', String suffix = '', Transformer<T, String>? transform})",
-        "void clearAndAddAll (List<T> other)"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_core/lib/src/extensions/iterable/operators.dart",
-      "domain": "extensions",
-      "family": "iterable",
-      "reference": "references/extensions-values.md",
-      "imports": [
-        "package:nexa_ui/extensions/iterable.dart",
-        "package:nexa_core/iterable.dart",
-        "package:nexa_core/nexa_core.dart",
-        "package:nexa_ui/nexa_ui.dart",
-        "package:nexa_ui/utilities.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_ui/extensions/iterable.dart",
       "internal": false,
       "directImportAllowed": true
     },
@@ -11840,7 +11180,7 @@
         "static MaterialColor fromHex (String hex)",
         "static MaterialColor get (int index)",
         "static MaterialColor pick (int selected)",
-        "static MaterialColor random ([math.Random? random, int? seed])",
+        "static MaterialColor random ([math.Random? random])",
         "static MaterialColor? getOrNull (int index)",
         "static MaterialColor? pickOrNull (int selected)",
         "static const List<MaterialColor> values;",
@@ -13963,6 +13303,33 @@
       "directImportAllowed": true
     },
     {
+      "name": "MyEnumIterable",
+      "kind": "extension",
+      "signature": "extension MyEnumIterable<T extends Enum> on Iterable<T>",
+      "documentation": "Common extensions for iterables composed of enums",
+      "members": [
+        "T byNameOr (String name, T orElse)",
+        "T? byNameOrNull (String name)"
+      ],
+      "deprecation": "",
+      "platforms": [],
+      "source": "packages/nexa_core/lib/src/extensions/iterable/converters.dart",
+      "domain": "extensions",
+      "family": "iterable",
+      "reference": "references/extensions-values.md",
+      "imports": [
+        "package:nexa_ui/extensions/iterable.dart",
+        "package:nexa_core/iterable.dart",
+        "package:nexa_core/nexa_core.dart",
+        "package:nexa_ui/nexa_ui.dart",
+        "package:nexa_ui/utilities.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_ui/extensions/iterable.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
       "name": "MyError",
       "kind": "class",
       "signature": "class MyError extends StatelessWidget",
@@ -15801,6 +15168,444 @@
       "directImportAllowed": true
     },
     {
+      "name": "MyIterableAggregates",
+      "kind": "extension",
+      "signature": "extension MyIterableAggregates<T> on Iterable<T>?",
+      "documentation": "General-purpose functional helpers for nullable iterables.",
+      "members": [
+        "Iterable<T> distinct ()",
+        "Iterable<T> distinctBy <K> (Transformer<T, K> selector)",
+        "Iterable<T> onEach (void Function(T value) action)",
+        "Map<K, List<V>> groupBy <K, V> (Transformer<T, K> selector, {Transformer<T, V>? transform})",
+        "Map<K, T> associateBy <K> (Transformer<T, K> transform)",
+        "Map<K, V> associate <K, V> (Transformer<T, MapEntry<K, V>> transform)",
+        "Map<T, V> associateWith <V> (Transformer<T, V> transform)",
+        "R prodBy <R extends num> (Transformer<T, R> selector)",
+        "R sumBy <R extends num> (Transformer<T, R> selector)",
+        "Set<T> intersect (Iterable<T> other)",
+        "Set<T> subtract (Iterable<T> other)",
+        "Set<T> union (Iterable<T> other)",
+        "T? maxBy <K extends Comparable<Object>> (K Function(T element) key)",
+        "T? minBy <K extends Comparable<Object>> (K Function(T element) key)",
+        "double averageBy <R extends num> (Transformer<T, R> selector)",
+        "int count ([Predicate<T>? predicate])"
+      ],
+      "deprecation": "",
+      "platforms": [],
+      "source": "packages/nexa_core/lib/src/extensions/iterable/converters.dart",
+      "domain": "extensions",
+      "family": "iterable",
+      "reference": "references/extensions-values.md",
+      "imports": [
+        "package:nexa_ui/extensions/iterable.dart",
+        "package:nexa_core/iterable.dart",
+        "package:nexa_core/nexa_core.dart",
+        "package:nexa_ui/nexa_ui.dart",
+        "package:nexa_ui/utilities.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_ui/extensions/iterable.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
+      "name": "MyIterableConcat",
+      "kind": "extension",
+      "signature": "extension MyIterableConcat<T> on Iterable<T>",
+      "documentation": "Additional functional helpers for non-null iterables.",
+      "members": [
+        "(List<T>, List<T>) partition (bool Function(T element) predicate)",
+        "Iterable<T> append (Iterable<T> elements)",
+        "Iterable<T> prepend (Iterable<T> elements)",
+        "Stream<T> asStream ()"
+      ],
+      "deprecation": "",
+      "platforms": [],
+      "source": "packages/nexa_core/lib/src/extensions/iterable/operators.dart",
+      "domain": "extensions",
+      "family": "iterable",
+      "reference": "references/extensions-values.md",
+      "imports": [
+        "package:nexa_ui/extensions/iterable.dart",
+        "package:nexa_core/iterable.dart",
+        "package:nexa_core/nexa_core.dart",
+        "package:nexa_ui/nexa_ui.dart",
+        "package:nexa_ui/utilities.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_ui/extensions/iterable.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
+      "name": "MyIterableExtras",
+      "kind": "extension",
+      "signature": "extension MyIterableExtras<T> on Iterable<T>",
+      "documentation": "Duplicate-handling and identity-based update helpers for iterables.",
+      "members": [
+        "List<T> updateById <K> (Iterable<T> newItems, K Function(T item) id)",
+        "Set<T> findDuplicates ()",
+        "T restrict (T? item, {required T orElse})"
+      ],
+      "deprecation": "",
+      "platforms": [],
+      "source": "packages/nexa_core/lib/src/extensions/iterable/operators.dart",
+      "domain": "extensions",
+      "family": "iterable",
+      "reference": "references/extensions-values.md",
+      "imports": [
+        "package:nexa_ui/extensions/iterable.dart",
+        "package:nexa_core/iterable.dart",
+        "package:nexa_core/nexa_core.dart",
+        "package:nexa_ui/nexa_ui.dart",
+        "package:nexa_ui/utilities.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_ui/extensions/iterable.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
+      "name": "MyIterableGetters",
+      "kind": "extension",
+      "signature": "extension MyIterableGetters<T> on Iterable<T>?",
+      "documentation": "Read helpers for nullable iterables, including safe index accessors and\nutility transformations.",
+      "members": [
+        "Future<List<S>> asyncMap <S> (FutureOr<S> Function(T e) action)",
+        "Future<void> forEachAsync (FutureOr<void> Function(T e) action)",
+        "Iterable<List<T>> chunkWhile (bool Function(T, T) predicate)",
+        "Iterable<List<T>> chunks (int size, {T Function()? fill})",
+        "Iterable<List<T>> splitWhen (bool Function(T, T) predicate)",
+        "Iterable<List<T>> windowed (int size, {int step = 1, bool partialWindows = false})",
+        "Iterable<T> getRange (int start, int end)",
+        "Iterable<T> orEmpty ()",
+        "Iterable<V> zip <R, V> (Iterable<R> other, V Function(T a, R b) transform)",
+        "List<List<T>> splitWhere (Predicate<T> isSeparator)",
+        "List<T> asList ()",
+        "List<T> randomSublist (int count, [math.Random? random])",
+        "List<T> slice (int start, [int? end])",
+        "T getOrElse (int index, Transformer<int, T> orElse)",
+        "T randomOr (T value, [math.Random? random])",
+        "T? firstWhereOrNull (Predicate<T> predicate)",
+        "T? lastWhereOrNull (Predicate<T> predicate)",
+        "T? randomOrNull ([math.Random? random])",
+        "void forEachIndexed (MapIndexedValue<T, void> action)"
+      ],
+      "deprecation": "",
+      "platforms": [],
+      "source": "packages/nexa_core/lib/src/extensions/iterable/converters.dart",
+      "domain": "extensions",
+      "family": "iterable",
+      "reference": "references/extensions-values.md",
+      "imports": [
+        "package:nexa_ui/extensions/iterable.dart",
+        "package:nexa_core/iterable.dart",
+        "package:nexa_core/nexa_core.dart",
+        "package:nexa_ui/nexa_ui.dart",
+        "package:nexa_ui/utilities.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_ui/extensions/iterable.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
+      "name": "MyIterableJoin",
+      "kind": "extension",
+      "signature": "extension MyIterableJoin<T> on Iterable<T>",
+      "documentation": "String-building helpers for iterables.\n\nProvides a configurable alternative to [Iterable.join] with support for\nelement transforms, limits, and truncation markers.",
+      "members": [
+        "String joinToString ({String separator = ', ', Transformer<T, String>? transform, String prefix = '', String postfix = '', int? limit, String truncated = '...'})"
+      ],
+      "deprecation": "",
+      "platforms": [],
+      "source": "packages/nexa_core/lib/src/extensions/iterable/misc.dart",
+      "domain": "extensions",
+      "family": "iterable",
+      "reference": "references/extensions-values.md",
+      "imports": [
+        "package:nexa_ui/extensions/iterable.dart",
+        "package:nexa_core/iterable.dart",
+        "package:nexa_core/nexa_core.dart",
+        "package:nexa_ui/nexa_ui.dart",
+        "package:nexa_ui/utilities.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_ui/extensions/iterable.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
+      "name": "MyIterableMapping",
+      "kind": "extension",
+      "signature": "extension MyIterableMapping<T> on Iterable<T>",
+      "documentation": "Mapping and projection helpers for non-null iterables.",
+      "members": [
+        "Iterable<R> flatMap <R> (Iterable<R> Function(T element) transform)",
+        "Iterable<R> mapIndexed <R> (R Function(int index, T) transform)",
+        "Iterable<R> mapIndexedNotNull <R> (R? Function(int index, T) transform)",
+        "Iterable<R> mapNotNull <R> (R? Function(T element) transform)",
+        "Iterable<T> cycle ([int? n])",
+        "Iterable<T> except (Iterable<T> elements)"
+      ],
+      "deprecation": "",
+      "platforms": [],
+      "source": "packages/nexa_core/lib/src/extensions/iterable/sanitizers.dart",
+      "domain": "extensions",
+      "family": "iterable",
+      "reference": "references/extensions-values.md",
+      "imports": [
+        "package:nexa_ui/extensions/iterable.dart",
+        "package:nexa_core/iterable.dart",
+        "package:nexa_core/nexa_core.dart",
+        "package:nexa_ui/nexa_ui.dart",
+        "package:nexa_ui/utilities.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_ui/extensions/iterable.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
+      "name": "MyIterableOperators",
+      "kind": "extension",
+      "signature": "extension MyIterableOperators<T> on Iterable<T>",
+      "documentation": "Arithmetic-like operators for iterables.\n\nAdds `*`, `+`, and `-` semantics for repetition, append, and exclusion.",
+      "members": [
+        "List<T> operator * (int times)",
+        "List<T> operator + (Iterable<T> elements)",
+        "List<T> operator - (Iterable<T> elements)"
+      ],
+      "deprecation": "",
+      "platforms": [],
+      "source": "packages/nexa_core/lib/src/extensions/iterable/operators.dart",
+      "domain": "extensions",
+      "family": "iterable",
+      "reference": "references/extensions-values.md",
+      "imports": [
+        "package:nexa_ui/extensions/iterable.dart",
+        "package:nexa_core/iterable.dart",
+        "package:nexa_core/nexa_core.dart",
+        "package:nexa_ui/nexa_ui.dart",
+        "package:nexa_ui/utilities.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_ui/extensions/iterable.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
+      "name": "MyIterableRandom",
+      "kind": "extension",
+      "signature": "extension MyIterableRandom<T> on Iterable<T>",
+      "documentation": "Convenience helpers for non-null iterables.",
+      "members": [
+        "List<T> shuffled ([math.Random? random])",
+        "T random ([math.Random? random])"
+      ],
+      "deprecation": "",
+      "platforms": [],
+      "source": "packages/nexa_core/lib/src/extensions/iterable/converters.dart",
+      "domain": "extensions",
+      "family": "iterable",
+      "reference": "references/extensions-values.md",
+      "imports": [
+        "package:nexa_ui/extensions/iterable.dart",
+        "package:nexa_core/iterable.dart",
+        "package:nexa_core/nexa_core.dart",
+        "package:nexa_ui/nexa_ui.dart",
+        "package:nexa_ui/utilities.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_ui/extensions/iterable.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
+      "name": "MyIterableReplace",
+      "kind": "extension",
+      "signature": "extension MyIterableReplace<T> on Iterable<T>",
+      "documentation": "Supercharged extensions on [Iterable] like [List] and [Set].",
+      "members": [
+        "Iterable<T> replaceFirstWhere (Predicate<T> comparator, T replacement)",
+        "Iterable<T> replaceLastWhere (Predicate<T> comparator, T replacement)",
+        "Iterable<T> replaceWhere (Predicate<T> comparator, T replacement)",
+        "Iterable<T> withoutLast ()"
+      ],
+      "deprecation": "",
+      "platforms": [],
+      "source": "packages/nexa_core/lib/src/extensions/iterable/operators.dart",
+      "domain": "extensions",
+      "family": "iterable",
+      "reference": "references/extensions-values.md",
+      "imports": [
+        "package:nexa_ui/extensions/iterable.dart",
+        "package:nexa_core/iterable.dart",
+        "package:nexa_core/nexa_core.dart",
+        "package:nexa_ui/nexa_ui.dart",
+        "package:nexa_ui/utilities.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_ui/extensions/iterable.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
+      "name": "MyIterableSanitizers",
+      "kind": "extension",
+      "signature": "extension MyIterableSanitizers<T> on Iterable<T>?",
+      "documentation": "Utility methods for nullable iterables returning materialized collections.",
+      "members": [
+        "Iterable<T> wrapBy (T hugger)",
+        "List<T> separateBy (T separator, {bool start = false, bool end = false})",
+        "List<T> withIfAbsent (T value, {Predicate<T>? compare})",
+        "List<T> withToggled (T value)",
+        "T? after (T value)",
+        "T? find (bool Function(T) test, {int start = 0, int? end})",
+        "T? loop (int index)",
+        "int get length"
+      ],
+      "deprecation": "",
+      "platforms": [],
+      "source": "packages/nexa_core/lib/src/extensions/iterable/sanitizers.dart",
+      "domain": "extensions",
+      "family": "iterable",
+      "reference": "references/extensions-values.md",
+      "imports": [
+        "package:nexa_ui/extensions/iterable.dart",
+        "package:nexa_core/iterable.dart",
+        "package:nexa_core/nexa_core.dart",
+        "package:nexa_ui/nexa_ui.dart",
+        "package:nexa_ui/utilities.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_ui/extensions/iterable.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
+      "name": "MyIterableSlices",
+      "kind": "extension",
+      "signature": "extension MyIterableSlices<T> on Iterable<T>",
+      "documentation": "Collection conversion and slicing helpers for non-null iterables.",
+      "members": [
+        "Iterable<T> get reversed",
+        "Iterable<T> lastWhile (bool Function(T element) predicate)",
+        "List<T> firstHalf ()",
+        "List<T> secondHalf ()",
+        "List<T> takeLast (int n)",
+        "UnboundedStack<T> toStack ()",
+        "int get halfLength"
+      ],
+      "deprecation": "",
+      "platforms": [],
+      "source": "packages/nexa_core/lib/src/extensions/iterable/sanitizers.dart",
+      "domain": "extensions",
+      "family": "iterable",
+      "reference": "references/extensions-values.md",
+      "imports": [
+        "package:nexa_ui/extensions/iterable.dart",
+        "package:nexa_core/iterable.dart",
+        "package:nexa_core/nexa_core.dart",
+        "package:nexa_ui/nexa_ui.dart",
+        "package:nexa_ui/utilities.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_ui/extensions/iterable.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
+      "name": "MyIterableSorting",
+      "kind": "extension",
+      "signature": "extension MyIterableSorting<T> on Iterable<T>",
+      "documentation": "Sorting helpers for non-null iterables.",
+      "members": [
+        "List<T> sortByAsc <K extends Comparable<Object>> (K? Function(T) selector)",
+        "List<T> sortByDesc <K extends Comparable<Object>> (K? Function(T) selector)"
+      ],
+      "deprecation": "",
+      "platforms": [],
+      "source": "packages/nexa_core/lib/src/extensions/iterable/sanitizers.dart",
+      "domain": "extensions",
+      "family": "iterable",
+      "reference": "references/extensions-values.md",
+      "imports": [
+        "package:nexa_ui/extensions/iterable.dart",
+        "package:nexa_core/iterable.dart",
+        "package:nexa_core/nexa_core.dart",
+        "package:nexa_ui/nexa_ui.dart",
+        "package:nexa_ui/utilities.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_ui/extensions/iterable.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
+      "name": "MyIterableValidators",
+      "kind": "extension",
+      "signature": "extension MyIterableValidators<T> on Iterable<T>?",
+      "documentation": "Common Operations for Iterables with nullable items.",
+      "members": [
+        "bool anyType <S extends T> ()",
+        "bool containsAll (Iterable<T>? other)",
+        "bool containsAny (Iterable<T>? other)",
+        "bool containsNone (Iterable<T>? other)",
+        "bool contentEquals (Iterable<T>? other, [IsEqual<T>? compare])",
+        "bool get isBlank",
+        "bool get isNotBlank",
+        "bool get isSingle",
+        "bool none (Predicate<T> predicate)",
+        "bool one (Predicate<T> test)",
+        "bool startsWith (Iterable<T> other)"
+      ],
+      "deprecation": "",
+      "platforms": [],
+      "source": "packages/nexa_core/lib/src/extensions/iterable/validators.dart",
+      "domain": "extensions",
+      "family": "iterable",
+      "reference": "references/extensions-values.md",
+      "imports": [
+        "package:nexa_ui/extensions/iterable.dart",
+        "package:nexa_core/iterable.dart",
+        "package:nexa_core/nexa_core.dart",
+        "package:nexa_ui/nexa_ui.dart",
+        "package:nexa_ui/utilities.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_ui/extensions/iterable.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
+      "name": "MyIterableWhere",
+      "kind": "extension",
+      "signature": "extension MyIterableWhere<T> on Iterable<T>",
+      "documentation": "Predicate-based filtering helpers with optional index awareness.",
+      "members": [
+        "Iterable<T> whereIndexed (bool Function(int index, T element) predicate)",
+        "Iterable<T> whereNotIndexed (bool Function(int index, T element) predicate)"
+      ],
+      "deprecation": "",
+      "platforms": [],
+      "source": "packages/nexa_core/lib/src/extensions/iterable/sanitizers.dart",
+      "domain": "extensions",
+      "family": "iterable",
+      "reference": "references/extensions-values.md",
+      "imports": [
+        "package:nexa_ui/extensions/iterable.dart",
+        "package:nexa_core/iterable.dart",
+        "package:nexa_core/nexa_core.dart",
+        "package:nexa_ui/nexa_ui.dart",
+        "package:nexa_ui/utilities.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_ui/extensions/iterable.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
       "name": "MyKeyboardToolbar",
       "kind": "class",
       "signature": "class MyKeyboardToolbar extends StatefulWidget",
@@ -16082,6 +15887,91 @@
         "package:nexa/nexa.dart"
       ],
       "recommendedImport": "package:nexa_ui/components/actions.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
+      "name": "MyListHelpers",
+      "kind": "extension",
+      "signature": "extension MyListHelpers<T> on List<T>",
+      "documentation": "Extra list-only utilities.",
+      "members": [
+        "List<T> dropLast (int n)",
+        "List<T> dropLastWhile (Predicate<T> predicate)",
+        "bool updateFirstWhere (Predicate<T> predicate, T Function(T element) update)",
+        "bool updateWhere (Predicate<T> predicate, T Function(T element) update)",
+        "int get lastIndex",
+        "void swap (int indexA, int indexB)"
+      ],
+      "deprecation": "",
+      "platforms": [],
+      "source": "packages/nexa_core/lib/src/extensions/iterable/sanitizers.dart",
+      "domain": "extensions",
+      "family": "iterable",
+      "reference": "references/extensions-values.md",
+      "imports": [
+        "package:nexa_ui/extensions/iterable.dart",
+        "package:nexa_core/iterable.dart",
+        "package:nexa_core/nexa_core.dart",
+        "package:nexa_ui/nexa_ui.dart",
+        "package:nexa_ui/utilities.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_ui/extensions/iterable.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
+      "name": "MyListMutations",
+      "kind": "extension",
+      "signature": "extension MyListMutations<T> on List<T>",
+      "documentation": "Extension methods for any [List].",
+      "members": [
+        "bool addIfNotNull (T? value)"
+      ],
+      "deprecation": "",
+      "platforms": [],
+      "source": "packages/nexa_core/lib/src/extensions/iterable/operators.dart",
+      "domain": "extensions",
+      "family": "iterable",
+      "reference": "references/extensions-values.md",
+      "imports": [
+        "package:nexa_ui/extensions/iterable.dart",
+        "package:nexa_core/iterable.dart",
+        "package:nexa_core/nexa_core.dart",
+        "package:nexa_ui/nexa_ui.dart",
+        "package:nexa_ui/utilities.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_ui/extensions/iterable.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
+      "name": "MyListUtils",
+      "kind": "extension",
+      "signature": "extension MyListUtils<T> on List<T>",
+      "documentation": "Mutation-like utilities for non-null lists.",
+      "members": [
+        "List<T> compact ()",
+        "List<T> mergeWith (List<T> other, {bool unique = false, IsEqual<T>? compare})",
+        "void clearAndAddAll (Iterable<T> other)"
+      ],
+      "deprecation": "",
+      "platforms": [],
+      "source": "packages/nexa_core/lib/src/extensions/iterable/operators.dart",
+      "domain": "extensions",
+      "family": "iterable",
+      "reference": "references/extensions-values.md",
+      "imports": [
+        "package:nexa_ui/extensions/iterable.dart",
+        "package:nexa_core/iterable.dart",
+        "package:nexa_core/nexa_core.dart",
+        "package:nexa_ui/nexa_ui.dart",
+        "package:nexa_ui/utilities.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_ui/extensions/iterable.dart",
       "internal": false,
       "directImportAllowed": true
     },
@@ -17441,6 +17331,32 @@
       "directImportAllowed": true
     },
     {
+      "name": "MyNullableListHelpers",
+      "kind": "extension",
+      "signature": "extension MyNullableListHelpers<T> on List<T>?",
+      "documentation": "Utility mutations and partitioning helpers for nullable lists.",
+      "members": [
+        "void removeEvery (T item)"
+      ],
+      "deprecation": "",
+      "platforms": [],
+      "source": "packages/nexa_core/lib/src/extensions/iterable/operators.dart",
+      "domain": "extensions",
+      "family": "iterable",
+      "reference": "references/extensions-values.md",
+      "imports": [
+        "package:nexa_ui/extensions/iterable.dart",
+        "package:nexa_core/iterable.dart",
+        "package:nexa_core/nexa_core.dart",
+        "package:nexa_ui/nexa_ui.dart",
+        "package:nexa_ui/utilities.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_ui/extensions/iterable.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
       "name": "MyNumberTicker",
       "kind": "class",
       "signature": "class MyNumberTicker extends StatelessWidget",
@@ -17471,6 +17387,43 @@
         "package:nexa/nexa.dart"
       ],
       "recommendedImport": "package:nexa_ui/components/data_display.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
+      "name": "MyNumIterable",
+      "kind": "extension",
+      "signature": "extension MyNumIterable<T extends num> on Iterable<T>?",
+      "documentation": "Statistical and aggregation helpers for nullable numeric iterables.\n\nMost methods return fallbacks when the iterable is `null` or empty.",
+      "members": [
+        "List<num>? mode ()",
+        "T prod ()",
+        "T sum ()",
+        "T? maxOrNull ()",
+        "T? minOrNull ()",
+        "double? averageOrNull ()",
+        "double? standardDeviation ()",
+        "double? variance ()",
+        "int get maxIndex",
+        "int get minIndex",
+        "num? median ()",
+        "num? percentile (double percentile)"
+      ],
+      "deprecation": "",
+      "platforms": [],
+      "source": "packages/nexa_core/lib/src/extensions/iterable/converters.dart",
+      "domain": "extensions",
+      "family": "iterable",
+      "reference": "references/extensions-values.md",
+      "imports": [
+        "package:nexa_ui/extensions/iterable.dart",
+        "package:nexa_core/iterable.dart",
+        "package:nexa_core/nexa_core.dart",
+        "package:nexa_ui/nexa_ui.dart",
+        "package:nexa_ui/utilities.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_ui/extensions/iterable.dart",
       "internal": false,
       "directImportAllowed": true
     },
@@ -20395,6 +20348,40 @@
         "package:nexa/nexa.dart"
       ],
       "recommendedImport": "package:nexa_ui/components/forms.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
+      "name": "MySetHelpers",
+      "kind": "extension",
+      "signature": "extension MySetHelpers<T> on Set<T>?",
+      "documentation": "Comparisons and helpers for sets.\n\nA `null` set, on either side, is treated as an empty set.",
+      "members": [
+        "Map<K, Set<T>> classify <K> (Transformer<T, K> classifier)",
+        "T? takeRandom ([math.Random? random])",
+        "bool isDisjointWith (Set<Object?>? other)",
+        "bool isEqualTo (Set<Object?>? other)",
+        "bool isIntersectingWith (Set<Object?>? other)",
+        "bool isStrictSubsetOf (Set<Object?>? other)",
+        "bool isStrictSupersetOf (Set<Object?>? other)",
+        "bool isSubsetOf (Set<Object?>? other)",
+        "bool isSupersetOf (Set<Object?>? other)"
+      ],
+      "deprecation": "",
+      "platforms": [],
+      "source": "packages/nexa_core/lib/src/extensions/iterable/sets.dart",
+      "domain": "extensions",
+      "family": "iterable",
+      "reference": "references/extensions-values.md",
+      "imports": [
+        "package:nexa_ui/extensions/iterable.dart",
+        "package:nexa_core/iterable.dart",
+        "package:nexa_core/nexa_core.dart",
+        "package:nexa_ui/nexa_ui.dart",
+        "package:nexa_ui/utilities.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_ui/extensions/iterable.dart",
       "internal": false,
       "directImportAllowed": true
     },
@@ -26111,54 +26098,6 @@
       "directImportAllowed": true
     },
     {
-      "name": "NumListConverter",
-      "kind": "extension",
-      "signature": "extension NumListConverter<T extends num> on Iterable<T>?",
-      "documentation": "Statistical and aggregation helpers for nullable numeric iterables.\n\nMost methods return fallbacks when the iterable is `null` or empty.",
-      "members": [
-        "List<num>? mode ()",
-        "int get maxIndex",
-        "int get minIndex",
-        "num averageOr (num value)",
-        "num averageOrZero ()",
-        "num maxOr (num value)",
-        "num maxOrZero ()",
-        "num minOr (num value)",
-        "num minOrZero ()",
-        "num prodOr (num value)",
-        "num prodOrZero ()",
-        "num sumOr (num value)",
-        "num sumOrZero ()",
-        "num? averageOrNull ()",
-        "num? maxOrNull ()",
-        "num? median ()",
-        "num? minOrNull ()",
-        "num? percentile (double percentile)",
-        "num? prodOrNull ()",
-        "num? standardDeviation ()",
-        "num? sumOfSquares ()",
-        "num? sumOrNull ()",
-        "num? variance ()"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_core/lib/src/extensions/iterable/converters.dart",
-      "domain": "extensions",
-      "family": "iterable",
-      "reference": "references/extensions-values.md",
-      "imports": [
-        "package:nexa_ui/extensions/iterable.dart",
-        "package:nexa_core/iterable.dart",
-        "package:nexa_core/nexa_core.dart",
-        "package:nexa_ui/nexa_ui.dart",
-        "package:nexa_ui/utilities.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_ui/extensions/iterable.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
       "name": "NumOperators",
       "kind": "extension",
       "signature": "extension NumOperators on num?",
@@ -28198,40 +28137,6 @@
         "package:nexa/nexa.dart"
       ],
       "recommendedImport": "package:nexa_network/nexa_network.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "SetBasics",
-      "kind": "extension",
-      "signature": "extension SetBasics<T> on Set<T>?",
-      "documentation": "Utility extension methods for the native [Set] class.",
-      "members": [
-        "Map<K, Set<T>> classify <K> (Transformer<T, K> classifier)",
-        "T? takeRandom ({int? seed})",
-        "bool isDisjointWith (Set<Object>? other)",
-        "bool isEqualTo (Set<Object>? other)",
-        "bool isIntersectingWith (Set<Object>? other)",
-        "bool isStrictSubsetOf (Set<Object> other)",
-        "bool isStrictSupersetOf (Set<Object> other)",
-        "bool isSubsetOf (Set<Object>? other)",
-        "bool isSupersetOf (Set<Object> other)"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_core/lib/src/extensions/iterable/sets.dart",
-      "domain": "extensions",
-      "family": "iterable",
-      "reference": "references/extensions-values.md",
-      "imports": [
-        "package:nexa_ui/extensions/iterable.dart",
-        "package:nexa_core/iterable.dart",
-        "package:nexa_core/nexa_core.dart",
-        "package:nexa_ui/nexa_ui.dart",
-        "package:nexa_ui/utilities.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_ui/extensions/iterable.dart",
       "internal": false,
       "directImportAllowed": true
     },
@@ -31500,18 +31405,18 @@
       "internal": true,
       "directImportAllowed": false,
       "declarations": [
-        "EnumConverter",
-        "IterableExtensions",
-        "IterableGetters",
-        "IterableScrewDriver",
-        "NumListConverter"
+        "MyEnumIterable",
+        "MyIterableAggregates",
+        "MyIterableGetters",
+        "MyIterableRandom",
+        "MyNumIterable"
       ],
       "exportedDeclarations": [
-        "EnumConverter",
-        "IterableExtensions",
-        "IterableGetters",
-        "IterableScrewDriver",
-        "NumListConverter"
+        "MyEnumIterable",
+        "MyIterableAggregates",
+        "MyIterableGetters",
+        "MyIterableRandom",
+        "MyNumIterable"
       ],
       "exposedBy": [
         "package:nexa_ui/extensions/iterable.dart",
@@ -31529,7 +31434,7 @@
         "packages/nexa_core/lib/src/extensions/iterable/sets.dart",
         "packages/nexa_core/lib/src/extensions/iterable/validators.dart"
       ],
-      "privateDeclarationCount": 1,
+      "privateDeclarationCount": 2,
       "platforms": []
     },
     {
@@ -31561,10 +31466,10 @@
       "internal": true,
       "directImportAllowed": false,
       "declarations": [
-        "IterableJoinToString"
+        "MyIterableJoin"
       ],
       "exportedDeclarations": [
-        "IterableJoinToString"
+        "MyIterableJoin"
       ],
       "exposedBy": [
         "package:nexa_ui/extensions/iterable.dart",
@@ -31593,22 +31498,22 @@
       "internal": true,
       "directImportAllowed": false,
       "declarations": [
-        "FicIterableExtension",
-        "GenericListExtensions",
-        "IterableMinus",
-        "IterableSC",
-        "ListExt",
-        "ListExtensions1",
-        "ListUtils"
+        "MyIterableConcat",
+        "MyIterableExtras",
+        "MyIterableOperators",
+        "MyIterableReplace",
+        "MyListMutations",
+        "MyListUtils",
+        "MyNullableListHelpers"
       ],
       "exportedDeclarations": [
-        "FicIterableExtension",
-        "GenericListExtensions",
-        "IterableMinus",
-        "IterableSC",
-        "ListExt",
-        "ListExtensions1",
-        "ListUtils"
+        "MyIterableConcat",
+        "MyIterableExtras",
+        "MyIterableOperators",
+        "MyIterableReplace",
+        "MyListMutations",
+        "MyListUtils",
+        "MyNullableListHelpers"
       ],
       "exposedBy": [
         "package:nexa_ui/extensions/iterable.dart",
@@ -31637,22 +31542,20 @@
       "internal": true,
       "directImportAllowed": false,
       "declarations": [
-        "CollectionsExtensions",
-        "IterableFilterNotNull",
-        "IterableMapNotNull",
-        "IterableSanitizers",
-        "IterableSanitizers2",
-        "IterableWhereIndexed",
-        "ListExtension2"
+        "MyIterableMapping",
+        "MyIterableSanitizers",
+        "MyIterableSlices",
+        "MyIterableSorting",
+        "MyIterableWhere",
+        "MyListHelpers"
       ],
       "exportedDeclarations": [
-        "CollectionsExtensions",
-        "IterableFilterNotNull",
-        "IterableMapNotNull",
-        "IterableSanitizers",
-        "IterableSanitizers2",
-        "IterableWhereIndexed",
-        "ListExtension2"
+        "MyIterableMapping",
+        "MyIterableSanitizers",
+        "MyIterableSlices",
+        "MyIterableSorting",
+        "MyIterableWhere",
+        "MyListHelpers"
       ],
       "exposedBy": [
         "package:nexa_ui/extensions/iterable.dart",
@@ -31681,10 +31584,10 @@
       "internal": true,
       "directImportAllowed": false,
       "declarations": [
-        "SetBasics"
+        "MySetHelpers"
       ],
       "exportedDeclarations": [
-        "SetBasics"
+        "MySetHelpers"
       ],
       "exposedBy": [
         "package:nexa_ui/extensions/iterable.dart",
@@ -31713,10 +31616,10 @@
       "internal": true,
       "directImportAllowed": false,
       "declarations": [
-        "IterableValidators"
+        "MyIterableValidators"
       ],
       "exportedDeclarations": [
-        "IterableValidators"
+        "MyIterableValidators"
       ],
       "exposedBy": [
         "package:nexa_ui/extensions/iterable.dart",
@@ -31734,7 +31637,7 @@
         "packages/nexa_core/lib/src/extensions/iterable/sanitizers.dart",
         "packages/nexa_core/lib/src/extensions/iterable/sets.dart"
       ],
-      "privateDeclarationCount": 0,
+      "privateDeclarationCount": 1,
       "platforms": []
     },
     {

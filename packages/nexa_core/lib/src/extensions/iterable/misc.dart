@@ -4,7 +4,7 @@ import '../../constants/types.dart';
 ///
 /// Provides a configurable alternative to [Iterable.join] with support for
 /// element transforms, limits, and truncation markers.
-extension IterableJoinToString<T> on Iterable<T> {
+extension MyIterableJoin<T> on Iterable<T> {
   /// Creates a string from all the elements separated using [separator] and
   /// using the given [prefix] and [postfix] if supplied.
   ///

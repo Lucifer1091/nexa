@@ -30,7 +30,7 @@ Files under `packages/*/lib/src/` are implementation details. Navigate them when
 | `packages/nexa_core/lib/src/extensions/iterable/index.dart` | internal export index | extensions / iterable | 0 | no |
 | `packages/nexa_core/lib/src/extensions/iterable/misc.dart` | internal implementation | extensions / iterable | 1 | no |
 | `packages/nexa_core/lib/src/extensions/iterable/operators.dart` | internal implementation | extensions / iterable | 7 | no |
-| `packages/nexa_core/lib/src/extensions/iterable/sanitizers.dart` | internal implementation | extensions / iterable | 7 | no |
+| `packages/nexa_core/lib/src/extensions/iterable/sanitizers.dart` | internal implementation | extensions / iterable | 6 | no |
 | `packages/nexa_core/lib/src/extensions/iterable/sets.dart` | internal implementation | extensions / iterable | 1 | no |
 | `packages/nexa_core/lib/src/extensions/iterable/validators.dart` | internal implementation | extensions / iterable | 1 | no |
 | `packages/nexa_core/lib/src/extensions/map.dart` | internal implementation | extensions / map | 7 | no |
