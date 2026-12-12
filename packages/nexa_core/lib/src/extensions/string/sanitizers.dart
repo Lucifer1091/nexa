@@ -1,239 +1,192 @@
+import 'dart:math';
+
 import '../../constants/regex.dart';
-import './converters.dart';
 import './operators.dart';
 import './validators.dart';
 
-/// Sanitization and masking helpers for nullable strings.
-extension SanitizerExtensions on String? {
-  /// Applies [mask] to this value, replacing each [char] placeholder with
-  /// sequential characters from the source string.
+/// Escapes [chars] for use inside a regex character class, so `-`, `]`, `^`
+/// and `\` are taken literally.
+String _charClass(String chars) =>
+    chars.replaceAllMapped(RegExp(r'[\\\]\[\^\-]'), (m) => '\\${m[0]}');
+
+/// Cleaning, trimming and masking helpers for nullable strings.
+///
+/// Blank input is returned unchanged unless a doc says otherwise.
+extension MyStringSanitizers on String? {
+  /// Fills each [char] placeholder in [mask] with the next character of this
+  /// value. Characters left over when the mask runs out are dropped.
   ///
-  /// Example:
   /// ```dart
-  /// final value = 'esentisgreece';
-  /// final mask = 'Hello ####### you are from ######';
-  /// final output = value.formatWithMask(mask);
-  /// // Hello esentis you are from greece
+  /// '5551234567'.formatWithMask('(###) ###-####'); // (555) 123-4567
   /// ```
   String? formatWithMask(String mask, {String char = '#'}) {
     if (isBlank) return this;
-
-    final maskChars = mask.toArray;
+    final out = StringBuffer();
     var index = 0;
-    var out = '';
-    for (final m in maskChars) {
-      if (m == char) {
-        if (index < this!.length) {
-          out += this![index];
-          index++;
-        }
-      } else {
-        out += m;
+    for (final m in mask.split('')) {
+      if (m != char) {
+        out.write(m);
+      } else if (index < this!.length) {
+        out.write(this![index++]);
       }
     }
-    return out;
+    return out.toString();
   }
 
-  /// Returns an obscured version of this value when [obscure] is `true`.
+  /// Replaces every character with [char].
   ///
-  /// Uses [char] as the replacement character.
-  ///
-  /// Example:
   /// ```dart
-  /// 'secret'.obscure(obscure: true); // ******
+  /// 'secret'.obscure(); // ******
   /// ```
-  String? obscure({bool obscure = false, String char = '*'}) {
-    if (isBlank || !obscure) return this;
+  String? obscure({String char = '*'}) =>
+      isBlank ? this : char * this!.runes.length;
 
-    return char * this!.length;
-  }
+  /// Removes letters of any alphabet.
+  String? get removeLetters =>
+      isBlank ? this : this!.replaceAll(RegExp(r'\p{L}', unicode: true), '');
 
-  /// Removes Latin letters (`a-zA-Z`) from this value.
-  String? get removeLetters {
-    if (isBlank) return this;
+  /// Removes the digits `0`–`9`.
+  String? get removeNumbers =>
+      isBlank ? this : this!.replaceAll(RegExp(r'\d'), '');
 
-    final regex = RegExp('([a-zA-Z]+)');
-    return this!.replaceAll(regex, '');
-  }
+  /// Keeps only the digits `0`–`9`.
+  String? get onlyNumbers =>
+      isBlank ? this : this!.replaceAll(RegExp('[^0-9]'), '');
 
-  /// Removes numeric digits from this value.
-  String? get removeNumbers {
-    if (isBlank) return this;
+  /// Keeps only ASCII letters (`a`–`z`, `A`–`Z`) and whitespace.
+  String? get onlyLatin =>
+      isBlank ? this : this!.replaceAll(RegExp(r'[^a-zA-Z\s]'), '');
 
-    final regex = RegExp(r'(\d+)');
-    return this!.replaceAll(regex, '');
-  }
-
-  /// Keeps only numeric digits from this value.
-  String? get onlyNumbers {
-    if (isBlank) return this;
-
-    final regex = RegExp('([^0-9]+)');
-    return this!.replaceAll(regex, '');
-  }
-
-  /// Keeps only Latin letters and spaces.
-  String? get onlyLatin {
-    if (isBlank) return this;
-
-    final regex = RegExp(r'([^a-zA-Z\s]+)');
-    return this!.replaceAll(regex, '');
-  }
-
-  /// Keeps only letter characters (Greek block + Latin + spaces).
-  String? get onlyLetters {
-    if (isBlank) return this;
-
-    final regex = RegExp(r'([^\u0370-\u03FFA-Za-z\s]+)', unicode: true);
-    return this!.replaceAll(regex, '');
-  }
-
-  /// Removes common special characters from this value.
-  String? get removeSpecial {
-    if (isBlank) return this;
-
-    final regex = RegExp(r'[/!@#$%^\-&*()+",.?":{}|<>~_-`]');
-    return this!.replaceAll(regex, '');
-  }
-
-  /// Removes escaped control characters matched by [MyRegex.escapedChar].
-  String? get removeEscapedChars {
-    if (isBlank) return this;
-
-    return this!.replaceAll(MyRegex.escapedChar, '');
-  }
-
-  /// Removes all whitespace characters.
+  /// Keeps only letters of any alphabet and whitespace.
   ///
-  /// Example:
   /// ```dart
-  /// '   Hel l o W   orld'.removeWhiteSpace; // HelloWorld
+  /// 'Café 42!'.onlyLetters; // Café
   /// ```
-  String? get removeWhiteSpace {
-    if (isBlank) return this;
+  String? get onlyLetters => isBlank
+      ? this
+      : this!.replaceAll(RegExp(r'[^\p{L}\s]', unicode: true), '');
 
-    return this!.replaceAll(MyRegex.whiteSpaces, '');
-  }
-
-  /// Removes punctuation characters (keeps letters, numbers, underscore, spaces).
+  /// Removes every character that is not a letter, a digit or whitespace, in
+  /// any alphabet.
   ///
-  /// Returns this value unchanged when blank.
-  String? get removePunctuation {
-    if (isBlank) return this;
+  /// ```dart
+  /// "a;b[c]=d'é".removeSpecial; // abcdé
+  /// ```
+  String? get removeSpecial => isBlank
+      ? this
+      : this!.replaceAll(RegExp(r'[^\p{L}\p{N}\s]', unicode: true), '');
 
-    return this!.replaceAll(RegExp(r'[^\w\s]'), '');
-  }
+  /// Removes escaped characters such as `\n` and `\t`.
+  String? get removeEscapedChars =>
+      isBlank ? this : this!.replaceAll(MyRegex.escapedChar, '');
 
-  /// Removes leading/trailing characters listed in [chars].
+  /// Removes all whitespace.
+  String? get removeWhiteSpace =>
+      isBlank ? this : this!.replaceAll(MyRegex.whiteSpaces, '');
+
+  /// Removes punctuation marks (Unicode category P), keeping letters of any
+  /// alphabet, digits, symbols and whitespace.
   ///
-  /// If [chars] is omitted, trims surrounding whitespace.
+  /// ```dart
+  /// 'café, "ok"!'.removePunctuation; // café ok
+  /// ```
+  String? get removePunctuation =>
+      isBlank ? this : this!.replaceAll(RegExp(r'\p{P}', unicode: true), '');
+
+  /// Removes [chars] from both ends, or whitespace when [chars] is `null`.
+  ///
+  /// Each character of [chars] is taken literally, including `-`.
+  ///
+  /// ```dart
+  /// '--a-b--'.strip('-'); // a-b
+  /// ```
   String? strip([String? chars]) {
     if (isBlank) return this;
-
-    if (chars != null) {
-      final escaped = RegExp.escape(chars);
-      return this!.replaceAll(RegExp('^[$escaped]+|[$escaped]+\$'), '');
-    } else {
-      return this!.trim();
-    }
+    if (chars == null) return this!.trim();
+    final set = _charClass(chars);
+    return this!.replaceAll(RegExp('^[$set]+|[$set]+\$'), '');
   }
 
-  /// Removes HTML tags from this value.
+  /// Removes HTML tags. This is a simple tag strip, not an HTML sanitizer.
+  String? get stripHtml =>
+      isBlank ? this : this!.replaceAll(RegExp('<[^>]*>'), '');
+
+  /// Cuts this value to [length] characters, adding `...` when [ellipsis] is
+  /// `true` and something was cut.
   ///
-  /// Example:
   /// ```dart
-  /// '<p>Hello</p>'.stripHtml; // Hello
+  /// 'Hello world'.truncate(length: 5, ellipsis: true); // Hello...
   /// ```
-  String? get stripHtml {
-    if (isBlank) return this;
-
-    final regex = RegExp('<[^>]*>');
-    return this!.replaceAll(regex, '');
-  }
-
-  /// Truncates this string to [length] characters.
-  ///
-  /// Appends `...` when [ellipsis] is `true`.
-  /// Returns this value unchanged when blank, when [length] is non-positive,
-  /// or when [length] is greater than or equal to current length.
   String? truncate({int length = 10, bool ellipsis = false}) {
     if (isBlank || length <= 0 || length >= this!.length) return this;
-
     return this!.substring(0, length) + (ellipsis ? '...' : '');
   }
 
-  /// Truncates in the middle with an ellipsis, keeping both ends.
+  /// Keeps [maxChars] characters, split between the start and the end, with
+  /// `...` in between. Shorter values are returned unchanged.
   ///
-  /// Returns this value unchanged when blank, when [maxChars] is non-positive,
-  /// or when [maxChars] is greater than the current length.
-  ///
-  /// Example:
   /// ```dart
-  /// 'congratulations'.truncateMiddle(5); // con...ns
+  /// 'abcdefgh'.truncateMiddle(4); // ab...gh
+  /// 'abcd'.truncateMiddle(4); // abcd
   /// ```
   String? truncateMiddle(int maxChars) {
-    if (isBlank || maxChars <= 0 || maxChars > this!.length) return this;
-
-    final int leftChars = (maxChars / 2).ceil();
-    final int rightChars = maxChars - leftChars;
-
+    if (isBlank || maxChars <= 0 || maxChars >= this!.length) return this;
+    final leftChars = (maxChars / 2).ceil();
+    final rightChars = maxChars - leftChars;
     return '${this!.first(n: leftChars)}...${this!.last(n: rightChars)}';
   }
 
-  /// Returns this string reversed.
+  /// This value with its characters in reverse order. Characters outside the
+  /// Basic Multilingual Plane, such as emoji, stay intact.
   ///
-  /// Example:
   /// ```dart
-  /// 'Hello World'.reverse; // dlroW olleH
+  /// 'abc'.reversed(); // cba
   /// ```
-  String? get reverse {
-    if (isBlank) return this;
+  String? reversed() =>
+      this == null ? null : String.fromCharCodes(this!.runes.toList().reversed);
 
-    final buffer = StringBuffer();
-    for (var i = this!.length - 1; i >= 0; i--) {
-      buffer.write(this![i]);
-    }
-    return buffer.toString();
-  }
+  /// This value with its characters in random order. Pass [random] for
+  /// repeatable results.
+  String? shuffled([Random? random]) => this == null
+      ? null
+      : String.fromCharCodes(this!.runes.toList()..shuffle(random));
 
-  /// Trims outer spaces and collapses repeated inner spaces to one.
-  String? get trimAll {
-    if (isBlank) return this;
-
-    return this!.trim().replaceAll(RegExp(' +'), ' ');
-  }
-
-  /// Trims characters from the left side.
+  /// Trims both ends and collapses every run of whitespace, including tabs
+  /// and newlines, into one space.
   ///
-  /// If [chars] is omitted, trims leading whitespace.
+  /// ```dart
+  /// '  a \t\n b  '.trimAll; // a b
+  /// ```
+  String? get trimAll =>
+      isBlank ? this : this!.trim().replaceAll(RegExp(r'\s+'), ' ');
+
+  /// Removes [chars] from the start, or whitespace when [chars] is `null`.
   String? leftTrim([String? chars]) => this?.replaceAll(
-    chars != null ? RegExp('^[${RegExp.escape(chars)}]+') : RegExp(r'^\s+'),
+    chars != null ? RegExp('^[${_charClass(chars)}]+') : RegExp(r'^\s+'),
     '',
   );
 
-  /// Trims characters from the right side.
-  ///
-  /// If [chars] is omitted, trims trailing whitespace.
+  /// Removes [chars] from the end, or whitespace when [chars] is `null`.
   String? rightTrim([String? chars]) => this?.replaceAll(
-    chars != null ? RegExp('[${RegExp.escape(chars)}]+\$') : RegExp(r'\s+$'),
+    chars != null ? RegExp('[${_charClass(chars)}]+\$') : RegExp(r'\s+$'),
     '',
   );
 
-  /// Keeps only characters listed in [chars].
+  /// Keeps only the characters in [chars].
   String? whitelist(String chars) =>
-      this?.replaceAll(RegExp('[^${RegExp.escape(chars)}]+'), '');
+      this?.replaceAll(RegExp('[^${_charClass(chars)}]+'), '');
 
-  /// Removes all characters listed in [chars].
+  /// Removes every character in [chars].
   String? blacklist(String chars) =>
-      this?.replaceAll(RegExp('[${RegExp.escape(chars)}]+'), '');
+      this?.replaceAll(RegExp('[${_charClass(chars)}]+'), '');
 
-  /// Removes control characters (`< 0x20`) and `DEL` (`0x7F`).
-  ///
-  /// If [keepNewLines] is `true`, preserves `\n` and `\r`.
+  /// Removes ASCII control characters, keeping `\n` and `\r` when
+  /// [keepNewLines] is `true`.
   String? stripLow([bool keepNewLines = false]) {
-    final chars = keepNewLines
-        ? '\x00-\x09\x0B\x0C\x0E-\x1F\x7F'
-        : '\x00-\x1F\x7F';
-    return blacklist(chars);
+    if (this == null) return null;
+    final pattern = keepNewLines
+        ? RegExp('[\x00-\x09\x0B\x0C\x0E-\x1F\x7F]+')
+        : RegExp('[\x00-\x1F\x7F]+');
+    return this!.replaceAll(pattern, '');
   }
 }

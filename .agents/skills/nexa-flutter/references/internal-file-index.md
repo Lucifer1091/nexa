@@ -49,7 +49,7 @@ Files under `packages/*/lib/src/` are implementation details. Navigate them when
 | `packages/nexa_core/lib/src/extensions/string/misc.dart` | internal implementation | extensions / string | 1 | no |
 | `packages/nexa_core/lib/src/extensions/string/operators.dart` | internal implementation | extensions / string | 1 | no |
 | `packages/nexa_core/lib/src/extensions/string/sanitizers.dart` | internal implementation | extensions / string | 1 | no |
-| `packages/nexa_core/lib/src/extensions/string/string_similarity.dart` | internal implementation | extensions / string | 9 | no |
+| `packages/nexa_core/lib/src/extensions/string/string_similarity.dart` | internal implementation | extensions / string | 8 | no |
 | `packages/nexa_core/lib/src/extensions/string/validators.dart` | internal implementation | extensions / string | 2 | no |
 | `packages/nexa_core/lib/src/models/_picked_file_platform_io.dart` | internal implementation | data-types / models | 0 | no |
 | `packages/nexa_core/lib/src/models/_picked_file_platform_stub.dart` | internal implementation | data-types / models | 0 | no |

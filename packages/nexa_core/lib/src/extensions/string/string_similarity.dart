@@ -1,5 +1,4 @@
 // ignore_for_file: avoid_returning_this
-import 'dart:async';
 import 'dart:collection';
 import 'dart:math';
 
@@ -88,9 +87,9 @@ class InvalidConfigurationError extends StringSimilarityError {
 ///
 /// This cache evicts the least recently used entry once the capacity is reached.
 /// Uses [LinkedHashMap] for O(1) access to least recently used entries.
-class LRUCache<K, V> {
-  /// Creates an [LRUCache] with the given maximum [capacity].
-  LRUCache(this.capacity) {
+class _LruCache<K, V> {
+  /// Creates an [_LruCache] with the given maximum [capacity].
+  _LruCache(this.capacity) {
     if (capacity <= 0) {
       throw InvalidConfigurationError('Cache capacity must be greater than 0');
     }
@@ -495,10 +494,10 @@ class StringSimilarity {
   const StringSimilarity._();
 
   // Optional LRU cache for bigrams.
-  static LRUCache<String, Map<String, int>>? _bigramCache;
+  static _LruCache<String, Map<String, int>>? _bigramCache;
 
   // Cache for normalized strings to avoid redundant normalization.
-  static LRUCache<_NormalizationKey, String>? _normalizationCache;
+  static _LruCache<_NormalizationKey, String>? _normalizationCache;
 
   /// Clears all caches used by this class.
   static void clearCache() {
@@ -530,8 +529,8 @@ class StringSimilarity {
       }
 
       // Initialize caches if they don't exist
-      _bigramCache ??= LRUCache(config.bigramCacheCapacity);
-      _normalizationCache ??= LRUCache(config.normalizationCacheCapacity);
+      _bigramCache ??= _LruCache(config.bigramCacheCapacity);
+      _normalizationCache ??= _LruCache(config.normalizationCacheCapacity);
     }
   }
 
@@ -617,7 +616,8 @@ class StringSimilarity {
   /// Basic accent removal implementation using the internal accent map.
   ///
   /// This method provides basic accent removal without external dependencies.
-  /// For more comprehensive accent removal, see [removeDiacriticsWithPackage].
+  /// For fuller accent removal, pass a function such as `removeDiacritics`
+  /// from the `diacritic` package as [StringSimilarityConfig.preProcessor].
   static String _removeAccents(String input) {
     return input.replaceAllMapped(
       RegExp(
@@ -626,32 +626,6 @@ class StringSimilarity {
       ),
       (Match m) => _accentMap[m[0]] ?? m[0]!,
     );
-  }
-
-  /// Removes accents from a string using the diacritic package.
-  ///
-  /// To use this method:
-  /// 1. Add the diacritic package to your pubspec.yaml:
-  ///    ```yaml
-  ///    dependencies:
-  ///      diacritic: ^0.1.3  # Use the latest version
-  ///    ```
-  ///
-  /// 2. Uncomment the implementation below and import the package
-  ///
-  /// 3. Use it as a preprocessor in your StringSimilarityConfig:
-  ///    ```dart
-  ///    final config = StringSimilarityConfig(
-  ///      preProcessor: StringSimilarity.removeDiacriticsWithPackage,
-  ///    );
-  ///    ```
-  static String removeDiacriticsWithPackage(String input) {
-    // Uncomment the following code and add the import at the top of the file:
-    // import 'package:diacritic/diacritic.dart';
-    // return removeDiacritics(input);
-
-    // By default, fall back to internal implementation
-    return _removeAccents(input);
   }
 
   /// Computes the Dice Coefficient between two strings.
@@ -1140,17 +1114,6 @@ class StringSimilarity {
     }
   }
 
-  /// Asynchronous version of [compare] for integration in async workflows.
-  static Future<double> compareAsync(
-    String first,
-    String second,
-    SimilarityAlgorithm algorithm, {
-    StringSimilarityConfig config = const StringSimilarityConfig(),
-  }) async {
-    // For batch heavy operations, consider isolating to a separate isolate.
-    return compare(first, second, algorithm, config: config);
-  }
-
   /// Batch processing: compares a list of string pairs.
   /// Each pair must contain exactly two strings.
   static List<double> compareBatch(
@@ -1304,7 +1267,7 @@ class _NormalizationKey {
 }
 
 /// Extensions on [String] for easy similarity calculations.
-extension StringSimilarityExtensions on String {
+extension MyStringSimilarity on String {
   /// Calculates the Dice coefficient similarity with another string.
   double diceCoefficient(String other, [StringSimilarityConfig? config]) {
     return StringSimilarity.diceCoefficient(

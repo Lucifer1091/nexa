@@ -4,26 +4,6 @@ import 'package:test/test.dart';
 void main() {
   const String? missing = null;
 
-  group('length comparison operators', () {
-    test('compare by length', () {
-      expect('Hello' > 'Hi', isTrue);
-      expect('Hi' > 'Hello', isFalse);
-      expect('Hello' >= 'World', isTrue);
-      expect('Hi' >= 'Hello', isFalse);
-      expect('Hello' < 'Hi', isFalse);
-      expect('Hi' < 'Hello', isTrue);
-      expect('Hello' <= 'World', isTrue);
-      expect('Hello' <= 'Hi', isFalse);
-    });
-
-    test('blank values are never greater or smaller', () {
-      expect('' > '', isFalse);
-      expect('' >= '', isFalse);
-      expect('' < 'a', isFalse);
-      expect('' <= 'a', isFalse);
-    });
-  });
-
   test('minus removes every occurrence', () {
     expect('Hello, world!' - 'world', 'Hello, !');
     expect('banana' - 'a', 'bnn');
@@ -63,17 +43,13 @@ void main() {
     });
   });
 
-  group('replaceFirst / replaceLast', () {
-    // String already declares replaceFirst, so call the extension explicitly.
-    test('replace the first or last occurrence', () {
-      expect(StringOperators('esentis').replaceFirst('s', 'S'), 'eSentis');
-      expect(StringOperators('esentis').replaceLast('s', 'S'), 'esentiS');
+  group('replaceLast', () {
+    test('replaces the last occurrence', () {
+      expect('esentis'.replaceLast('s', 'S'), 'esentiS');
     });
 
-    test('leave the value unchanged when not found', () {
-      expect(StringOperators('abc').replaceFirst('z', 'Z'), 'abc');
-      expect(StringOperators('abc').replaceLast('z', 'Z'), 'abc');
-      expect(missing.replaceFirst('a', 'b'), isNull);
+    test('leaves the value unchanged when not found', () {
+      expect('abc'.replaceLast('z', 'Z'), 'abc');
       expect(missing.replaceLast('a', 'b'), isNull);
     });
   });
@@ -124,23 +100,10 @@ void main() {
     });
   });
 
-  test('repeat', () {
-    expect('foo'.repeat(3), 'foofoofoo');
-    expect('foo'.repeat(0), 'foo');
-    expect(missing.repeat(2), isNull);
-  });
-
   test('squeeze collapses runs of the given character only', () {
     expect('fooofoo'.squeeze('o'), 'fofo');
     expect('aabbaa'.squeeze('b'), 'aabaa');
     expect(''.squeeze('a'), '');
-  });
-
-  test('reverseSlash', () {
-    expect('C:/Documents/user/test'.reverseSlash(0), r'C:\Documents\user\test');
-    expect(r'C:\Documents\user\test'.reverseSlash(1), 'C:/Documents/user/test');
-    expect('a/b'.reverseSlash(2), 'a/b');
-    expect(missing.reverseSlash(0), isNull);
   });
 
   test('charAt', () {
@@ -150,13 +113,8 @@ void main() {
     expect('esentis'.charAt(-20), isNull);
     expect('esentis'.charAt(20), isNull);
     expect(missing.charAt(0), isNull);
-  });
-
-  test('append / prepend', () {
-    expect('hello'.append(' world'), 'hello world');
-    expect(missing.append('x'), 'x');
-    expect('world'.prepend('hello '), 'hello world');
-    expect(''.prepend('x'), 'x');
+    expect('  '.charAt(0), ' ');
+    expect(''.charAt(0), isNull);
   });
 
   test('leftOf / rightOf', () {
@@ -201,13 +159,6 @@ void main() {
       expect('hello'.center(3), 'hello');
       expect(''.center(4), '');
     });
-  });
-
-  test('shuffle keeps the same characters', () {
-    final shuffled = 'esentis'.shuffle!;
-    expect(shuffled.length, 7);
-    expect(shuffled.split('')..sort(), 'esentis'.split('')..sort());
-    expect(missing.shuffle, isNull);
   });
 
   test('compareWith delegates to StringSimilarity', () {

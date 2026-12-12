@@ -41,41 +41,18 @@ void main() {
       expect('3'.toNum(), 3);
       expect('3'.toNum(), isA<int>());
       expect('3.25'.toNumOrNull(), 3.25);
-      expect('x'.toNumOrZero(), 0);
+      expect('x'.toNum(), 0);
+      expect('NaN'.toNumOrNull(), isNull);
+      expect('Infinity'.toNumOrNull(), isNull);
+      expect('-Infinity'.toDoubleOrNull(), isNull);
       expect('x'.toNumOr(9), 9);
       expect(''.toNumOrNull(), isNull);
     });
   });
 
-  group('date parsing', () {
-    test('toDateOrNull parses ISO-8601', () {
-      expect('2024-03-15'.toDateOrNull(), DateTime(2024, 3, 15));
-      expect(
-        '2024-03-15T10:30:00Z'.toDateOrNull(),
-        DateTime.utc(2024, 3, 15, 10, 30),
-      );
-      expect('not a date'.toDateOrNull(), isNull);
-      expect(missing.toDateOrNull(), isNull);
-    });
-
-    test('toDateOr falls back to the given date', () {
-      final fallback = DateTime(2000);
-      expect('nope'.toDateOr(fallback), fallback);
-      expect('2024-03-15'.toDateOr(fallback), DateTime(2024, 3, 15));
-    });
-
-    test('toDateOrNow falls back to the current time', () {
-      final before = DateTime.now();
-      final parsed = 'nope'.toDateOrNow();
-      final after = DateTime.now();
-      expect(parsed.isBefore(before), isFalse);
-      expect(parsed.isAfter(after), isFalse);
-      expect('2024-03-15'.toDateOrNow(), DateTime(2024, 3, 15));
-    });
-  });
-
   group('toBool', () {
     final cases = <String?, bool?>{
+      ' true ': true,
       '1': true,
       'true': true,
       'TRUE': true,
@@ -120,15 +97,18 @@ void main() {
       expect(''.toEnum(values: _Fruit.values), isNull);
     });
 
-    test('throws StateError without orElse', () {
-      expect(() => 'kiwi'.toEnum(values: _Fruit.values), throwsStateError);
+    test('returns null without orElse when nothing matches', () {
+      expect('kiwi'.toEnum(values: _Fruit.values), isNull);
+      expect(' BANANA '.toEnum(values: _Fruit.values), _Fruit.banana);
     });
   });
 
   group('splitting', () {
-    test('toArray', () {
-      expect('abc'.toArray, ['a', 'b', 'c']);
-      expect(''.toArray, isEmpty);
+    test('toCharList', () {
+      expect('abc'.toCharList(), ['a', 'b', 'c']);
+      expect('a👍b'.toCharList(), ['a', '👍', 'b']);
+      expect(''.toCharList(), isEmpty);
+      expect((null as String?).toCharList(), isEmpty);
     });
 
     test('splitLines handles \\n and \\r\\n', () {
@@ -178,6 +158,14 @@ void main() {
         'pascalCase': 'HelloWorld',
       },
       'some-path/value.x': {'snakeCase': 'some_path_value_x'},
+      'HTTPServer': {
+        'snakeCase': 'http_server',
+        'camelCase': 'httpServer',
+        'pascalCase': 'HttpServer',
+      },
+      'parseXMLFile': {'snakeCase': 'parse_xml_file'},
+      'user_id2': {'camelCase': 'userId2'},
+      'version2Update': {'snakeCase': 'version2_update'},
     };
 
     String? convert(String input, String style) => switch (style) {
@@ -205,7 +193,9 @@ void main() {
     test('lowercase / uppercase / capitalize', () {
       expect('HeLLo'.lowercase, 'hello');
       expect('HeLLo'.uppercase, 'HELLO');
-      expect('hAckER'.capitalize, 'Hacker');
+      expect('hAckER'.capitalize, 'HAckER', reason: 'the rest is kept');
+      expect('iPhone'.capitalize, 'IPhone');
+      expect('hello world'.capitalize, 'Hello world');
       expect('a'.capitalize, 'A');
     });
 
@@ -217,7 +207,7 @@ void main() {
     });
 
     test('initials', () {
-      expect('john'.initials, 'JO');
+      expect('john'.initials, 'J');
       expect('j'.initials, 'J');
       expect('john smith'.initials, 'JS');
       expect('john ronald reuel tolkien'.initials, 'JR');

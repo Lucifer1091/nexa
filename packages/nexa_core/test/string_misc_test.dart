@@ -27,6 +27,8 @@ void main() {
   test('wordCount ignores numbers and symbols', () {
     expect('Hello dear friend how are you doing ?'.wordCount, 7);
     expect('  one   two 3 ! '.wordCount, 2);
+    expect('مرحبا بالعالم'.wordCount, 2, reason: 'any alphabet counts');
+    expect('café crème'.wordCount, 2);
     expect(missing.wordCount, 0);
   });
 
@@ -58,20 +60,15 @@ void main() {
 
   group('charOccurrences', () {
     test('counts every character, sorted', () {
-      expect('esentis'.charOccurrences, [
-        {'e': 2},
-        {'i': 1},
-        {'n': 1},
-        {'s': 2},
-        {'t': 1},
-      ]);
-      expect('aab'.charOccurrences, [
-        {'a': 2},
-        {'b': 1},
-      ]);
-      expect('a'.charOccurrences, [
-        {'a': 1},
-      ]);
+      expect('esentis'.charOccurrences, {
+        'e': 2,
+        'i': 1,
+        'n': 1,
+        's': 2,
+        't': 1,
+      });
+      expect('esentis'.charOccurrences.keys, ['e', 'i', 'n', 's', 't']);
+      expect('aab'.charOccurrences, {'a': 2, 'b': 1});
     });
 
     test('returns empty for blank values', () {
@@ -136,39 +133,5 @@ void main() {
     expect('Ab'.uncommonCharacters('aB', caseSensitive: false), isEmpty);
     expect('a b'.uncommonCharacters('ab', includeSpaces: true), {' '});
     expect(''.uncommonCharacters('abc'), isEmpty);
-  });
-
-  group('conditional helpers', () {
-    test('ifEmpty', () {
-      expect(''.ifEmpty(() => 'fallback'), 'fallback');
-      expect('  '.ifEmpty(() => 'fallback'), 'fallback');
-      expect('ok'.ifEmpty(() => 'fallback'), 'ok');
-      expect(missing.ifEmpty(() => 'fallback'), isNull);
-    });
-
-    test('ifNull', () {
-      expect(''.ifNull(() => 'fallback'), 'fallback');
-      expect(missing.ifNull(() => 'fallback'), 'fallback');
-      expect('ok'.ifNull(() => 'fallback'), 'ok');
-    });
-
-    test('emptyIf / nullIf', () {
-      expect('OK'.emptyIf('OK'), '');
-      expect('NO'.emptyIf('YES'), 'NO');
-      expect('OK'.nullIf('OK'), isNull);
-      expect('NO'.nullIf('YES'), 'NO');
-    });
-
-    test('ifBlank / ifNotBlank', () {
-      expect(''.ifBlank('other'), 'other');
-      expect('me'.ifBlank('other'), 'me');
-      expect(''.ifNotBlank('other'), '');
-      expect('me'.ifNotBlank('other'), 'other');
-    });
-
-    test('asIf', () {
-      expect('OK'.asIf((s) => s == 'OK', 'is OK', 'is not OK'), 'is OK');
-      expect('KO'.asIf((s) => s == 'OK', 'is OK', 'is not OK'), 'is not OK');
-    });
   });
 }

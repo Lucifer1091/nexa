@@ -156,10 +156,6 @@ void main() {
       const config = StringSimilarityConfig(removeAccents: true);
       expect('café'.levenshteinDistance('cafe', config), 0);
       expect('café'.levenshteinDistance('cafe'), 1);
-      expect(
-        StringSimilarity.removeDiacriticsWithPackage('crème brûlée straße'),
-        'creme brulee strasse',
-      );
     });
 
     test('removeSpaces and removeSpecialChars', () {
@@ -256,21 +252,6 @@ void main() {
           reason: algorithm.name,
         );
       }
-    });
-
-    test('compareAsync matches compare', () async {
-      expect(
-        await StringSimilarity.compareAsync(
-          'martha',
-          'marhta',
-          SimilarityAlgorithm.jaroWinkler,
-        ),
-        StringSimilarity.compare(
-          'martha',
-          'marhta',
-          SimilarityAlgorithm.jaroWinkler,
-        ),
-      );
     });
   });
 
@@ -484,44 +465,6 @@ void main() {
       final stats = StringSimilarity.getCacheStats();
       expect(stats['bigramCacheSize'], 1);
       expect(stats['normalizationCacheSize'], 1);
-    });
-  });
-
-  group('LRUCache', () {
-    test('evicts the least recently used entry', () {
-      final cache = LRUCache<String, int>(2)
-        ..put('a', 1)
-        ..put('b', 2);
-      expect(cache.get('a'), 1); // 'a' is now most recent
-      cache.put('c', 3);
-      expect(cache.containsKey('b'), isFalse);
-      expect(cache.containsKey('a'), isTrue);
-      expect(cache.get('c'), 3);
-      expect(cache.size, 2);
-    });
-
-    test('put updates existing keys without evicting', () {
-      final cache = LRUCache<String, int>(2)
-        ..put('a', 1)
-        ..put('b', 2)
-        ..put('a', 10);
-      expect(cache.size, 2);
-      expect(cache.get('a'), 10);
-      expect(cache.get('b'), 2);
-    });
-
-    test('get returns null for missing keys and clear empties', () {
-      final cache = LRUCache<String, int>(1)..put('a', 1);
-      expect(cache.get('z'), isNull);
-      cache.clear();
-      expect(cache.size, 0);
-    });
-
-    test('rejects non-positive capacity', () {
-      expect(
-        () => LRUCache<String, int>(0),
-        throwsA(isA<InvalidConfigurationError>()),
-      );
     });
   });
 

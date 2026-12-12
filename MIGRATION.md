@@ -409,6 +409,67 @@ To depend on less, map each old entrypoint to its new library:
     - `MySetHelpers` treats a `null` set as empty on either side, so
       `null.isEqualTo({})` is now `true`, and every comparison accepts a
       `Set<Object?>?`.
+  - String helpers. The extensions are renamed: `StringConversions` →
+    `MyStringConverters`, `StringNormalization` → `MyStringCase`,
+    `StringValidators` → `MyStringValidators`, `StringToFileValidators` →
+    `MyStringFileValidators`, `MiscExtensions` → `MyStringMisc`,
+    `StringOperators` → `MyStringOperators`, `SanitizerExtensions` →
+    `MyStringSanitizers` and `StringSimilarityExtensions` →
+    `MyStringSimilarity`.
+
+    | common_tools | nexa_core |
+    |---|---|
+    | `s.toDateOrNull()` / `toDateOr(d)` / `toDateOrNow()` | `s.toDateTime()` / `s.toDateTime() ?? d` / `?? DateTime.now()` |
+    | `s.toNumOrZero()` | `s.toNum()` |
+    | `s.ifEmpty(f)` / `s.ifNull(f)` / `s.ifBlank(o)` | `s.isBlank ? f() : s` / `s.getOrNull() ?? f()` / `s.getOrNull() ?? o` |
+    | `s.ifNotBlank(o)` / `s.emptyIf(o)` / `s.nullIf(o)` / `s.asIf(test, a, b)` | `s.isNotBlank ? o : s` / `s == o ? '' : s` / `s == o ? null : s` / `test(s) ? a : b` |
+    | `a > b` / `>=` / `<` / `<=` (compared lengths) | `a.length > b.length`, or `a.compareTo(b)` to sort |
+    | `s.replaceFirst(a, b)` on a nullable string | `s?.replaceFirst(a, b)` |
+    | `s.repeat(n)` / `s.append(x)` / `s.prepend(x)` | `s * n` / `s + x` / `x + s` |
+    | `s.reverseSlash(0)` / `reverseSlash(1)` | `s.replaceAll('/', r'\')` / `s.replaceAll(r'\', '/')` |
+    | `s.isLatin` | `s.matches(pattern: r'^[a-zA-Z\s]+$')`, or `s.isLettersOnly` for any alphabet |
+    | `s.toArray` / `s.reverse` / `s.shuffle` | `s.toCharList()` / `s.reversed()` / `s.shuffled([random])` |
+    | `s.obscure(obscure: true)` | `s.obscure()` (it always obscures) |
+    | `s.isDivisibleBy('4')` / `isUuid('4')` / `isIP('4')` / `isISBN('10')` | pass an `int`: `isDivisibleBy(4)`, `isUuid(4)`, `isIP(4)`, `isISBN(10)` |
+    | `s.isIn('text')` / `isIn(value)` | `'text'.contains(s)` / `s.isIn([value])`; `isIn` takes an `Iterable` |
+    | `s.isPPT` / `s.isFile` | `s.isPpt` / `s.isKnownFileType` |
+    | `LRUCache` | removed from the public API (the similarity cache is internal) |
+    | `StringSimilarity.removeDiacriticsWithPackage` / `compareAsync` | pass `removeDiacritics` from the `diacritic` package as `preProcessor` / call `compare` |
+
+    Behaviour changes:
+    - The text `'null'` is an ordinary string: `'null'.isNull` and
+      `'null'.isBlank` are now `false`, so `getOrNull`, `getOrDefault` and
+      every check that skips blank text keep it.
+    - `equalsIgnoreCase` treats two `null`s as equal and `''` as equal to
+      `''`, but no longer treats a blank string as equal to `null`.
+    - `isPhoneNumber` accepts formatted numbers such as `+1 (555) 123-4567`
+      and any 3 to 15 digits (it required 9 to 16 characters).
+    - `isUrl` needs a host (`mailto:` and `a:b` are no longer URLs).
+    - `isNum` / `isDouble` / `toNumOrNull` / `toDoubleOrNull` reject `NaN`
+      and `Infinity`. `toBoolOrNull` ignores surrounding whitespace.
+    - `isLowerCase` / `isUpperCase` need at least one letter (`'123'` is
+      neither). `isLettersOnly` and `onlyLetters` accept every alphabet.
+    - `removeSpecial` and `hasSpecial` treat any letter or digit in any
+      alphabet as normal and every other symbol as special;
+      `removePunctuation` removes Unicode punctuation (including `_`) and
+      keeps accented letters.
+    - `strip`, `leftTrim`, `rightTrim`, `whitelist` and `blacklist` take
+      their characters literally, so `-` is no longer a range.
+    - `toEnum` returns `null` (or `orElse()`) when nothing matches instead
+      of throwing, and ignores surrounding whitespace.
+    - Case conversion keeps acronyms together: `'HTTPServer'.snakeCase` is
+      `http_server` (was `h_t_t_p_server`).
+    - `capitalize` only uppercases the first character (`'iPhone'` →
+      `IPhone`, was `Iphone`), and `initials` gives one letter for a single
+      word (`'John'` → `J`, was `JO`).
+    - `charAt` returns `null` for an out-of-range index on any string, and
+      `charOccurrences` returns a `Map<String, int>`.
+    - `truncateMiddle(n)` returns the value unchanged when it is `n`
+      characters or shorter. `reversed()`, `shuffled()`, `toCharList()` and
+      `obscure()` keep emoji and other non-BMP characters whole.
+    - `wordCount` counts words in any alphabet; `trimAll` also collapses
+      tabs and newlines.
+    - File checks also recognise MIME types (`'image/png'.isImage`).
   - Number helpers. The extensions are renamed: `NumConverters` →
     `MyNumConverters`, `NumTimeConverters` → `MyNumDurations`,
     `HumanReadableWords` → `MyNumWords`, `CurrencyNumX` / `CurrencyStringX` →

@@ -3,7 +3,7 @@ import 'dart:math';
 import 'validators.dart';
 
 /// Conversion helpers for nullable strings.
-extension StringConversions on String? {
+extension MyStringConverters on String? {
   /// Returns this value when non-blank, otherwise [value].
   ///
   /// Example:
@@ -30,29 +30,25 @@ extension StringConversions on String? {
   /// Parses this value as `double`, or `0` on failure.
   double toDouble() => toDoubleOr(0);
 
-  /// Parses this value as `double`, or `null` on failure.
-  double? toDoubleOrNull() => isNotBlank ? double.tryParse(this!) : null;
+  /// Parses this value as a finite [double], or `null` when it is blank, not
+  /// a number, `NaN` or infinite.
+  double? toDoubleOrNull() {
+    final value = isNotBlank ? double.tryParse(this!) : null;
+    return value != null && value.isFinite ? value : null;
+  }
 
   /// Parses this value as `double`, or [value] on failure.
   double toDoubleOr(double value) => toDoubleOrNull() ?? value;
 
-  /// Parses this value as [DateTime], or `null` on failure.
-  DateTime? toDateOrNull() => isNotBlank ? DateTime.tryParse(this!) : null;
+  /// Parses this value as a [num], or `0` when it is not a finite number.
+  num toNum() => toNumOr(0);
 
-  /// Parses this value as [DateTime], or [value] on failure.
-  DateTime toDateOr(DateTime value) => toDateOrNull() ?? value;
-
-  /// Parses this value as [DateTime], or `DateTime.now()` on failure.
-  DateTime toDateOrNow() => toDateOrNull() ?? DateTime.now();
-
-  /// Parses this value as [num], or `0` on failure.
-  num toNum() => toNumOrZero();
-
-  /// Parses this value as [num], or `0` on failure.
-  num toNumOrZero() => toNumOr(0);
-
-  /// Parses this value as [num], or `null` on failure.
-  num? toNumOrNull() => isNotBlank ? num.tryParse(this!) : null;
+  /// Parses this value as a finite [num], or `null` when it is blank, not a
+  /// number, `NaN` or infinite.
+  num? toNumOrNull() {
+    final value = isNotBlank ? num.tryParse(this!) : null;
+    return value != null && value.isFinite ? value : null;
+  }
 
   /// Parses this value as [num], or [value] on failure.
   num toNumOr(num value) => toNumOrNull() ?? value;
@@ -60,25 +56,20 @@ extension StringConversions on String? {
   /// Parses this value as `bool`, or `false` when unrecognized.
   bool toBool() => toBoolOr(false);
 
-  /// Parses this value as `bool`.
+  /// Parses `true`/`false`, `yes`/`no` and `1`/`0`, ignoring case and
+  /// surrounding whitespace. Returns `null` for anything else.
   ///
-  /// Accepted true values: `1`, `true`, `yes` (case-insensitive).
-  /// Accepted false values: `0`, `false`, `no` (case-insensitive).
-  ///
-  /// Example:
   /// ```dart
-  /// 'yes'.toBoolOrNull(); // true
-  /// 'FALSE'.toBoolOrNull(); // false
-  /// 'ok'.toBoolOrNull(); // null
+  /// ' Yes '.toBoolOrNull(); // true
+  /// 'maybe'.toBoolOrNull(); // null
   /// ```
   bool? toBoolOrNull() {
     if (isBlank) return null;
-
-    if (this == '1' || lowercase == 'true' || lowercase == 'yes') return true;
-
-    if (this == '0' || lowercase == 'false' || lowercase == 'no') return false;
-
-    return null;
+    return switch (this!.trim().toLowerCase()) {
+      '1' || 'true' || 'yes' => true,
+      '0' || 'false' || 'no' => false,
+      _ => null,
+    };
   }
 
   /// Parses this value as `bool`, or [value] when unrecognized.
@@ -90,50 +81,37 @@ extension StringConversions on String? {
   /// Throws [ArgumentError] when non-null input is not a valid canonical Roman numeral.
   int? get fromRomanNumeral => this == null ? null : _parseRomanNumeral(this!);
 
-  /// Parses this value to enum [T] by matching enum `name` case-insensitively.
+  /// The value in [values] whose name equals this value, ignoring case and
+  /// surrounding whitespace.
   ///
-  /// If no match is found:
-  /// - returns `orElse()` when provided
-  /// - otherwise throws [StateError]
+  /// When nothing matches, returns the result of [orElse], or `null` when
+  /// [orElse] is not given.
   ///
-  /// Example:
   /// ```dart
-  /// enum Fruit { apple, banana, orange }
-  ///
-  /// String input = "Apple";
-  /// Fruit? fruit = input.toEnum(
-  ///   values: Fruit.values,
-  ///   orElse: () => Fruit.orange,
-  /// );
-  ///
-  /// print(fruit); // Output: Fruit.apple
+  /// 'BANANA'.toEnum(values: Fruit.values); // Fruit.banana
+  /// 'kiwi'.toEnum(values: Fruit.values); // null
   /// ```
   T? toEnum<T extends Enum>({
     required Iterable<T> values,
     T Function()? orElse,
   }) {
-    if (isBlank) return orElse?.call();
-
-    return values.firstWhere(
-      (e) => lowercase == e.name.lowercase,
-      orElse: orElse,
-    );
+    if (isNotBlank) {
+      final name = this!.trim().toLowerCase();
+      for (final value in values) {
+        if (value.name.toLowerCase() == name) return value;
+      }
+    }
+    return orElse?.call();
   }
 
-  /// Returns a list of the `String`'s characters.
+  /// The characters of this value as a list, keeping characters outside the
+  /// Basic Multilingual Plane, such as emoji, whole. Empty for `null`.
   ///
-  /// O(n)
-  ///
-  /// ### Example
   /// ```dart
-  /// String foo = 'abracadabra';
-  /// List<String> fooArray = foo.toArray; // returns '[a,b,r,a,c,a,d,a,b,r,a]'
+  /// 'a👍b'.toCharList(); // [a, 👍, b]
   /// ```
-  List<String> get toArray {
-    if (isBlank) return [];
-
-    return this!.split('');
-  }
+  List<String> toCharList() =>
+      this == null ? [] : this!.runes.map(String.fromCharCode).toList();
 
   /// Splits this string into lines using `\n` or `\r\n`.
   ///
@@ -213,20 +191,22 @@ extension StringConversions on String? {
 }
 
 /// Case and style normalization helpers for nullable strings.
-extension StringNormalization on String? {
+extension MyStringCase on String? {
   /// Lower-cases this value when non-blank.
   String? get lowercase => isNotBlank ? this!.toLowerCase() : this;
 
   /// Upper-cases this value when non-blank.
   String? get uppercase => isNotBlank ? this!.toUpperCase() : this;
 
-  /// Capitalizes the `String` in normal form.
-  /// ### Example
+  /// This value with its first character in uppercase. The rest is left as
+  /// it is.
+  ///
   /// ```dart
-  /// String foo = 'hAckER';
-  /// String cFoo = foo.capitalize; // returns 'Hacker'.
+  /// 'hello World'.capitalize; // Hello World
+  /// 'iPhone'.capitalize; // IPhone
   /// ```
-  String? get capitalize => isNotBlank ? _ReCase(this!).capitalize : this;
+  String? get capitalize =>
+      isNotBlank ? '${this![0].toUpperCase()}${this!.substring(1)}' : this;
 
   /// Converts this value to `camelCase`.
   String? get camelCase => isNotBlank ? _ReCase(this!).camelCase : this;
@@ -258,31 +238,25 @@ extension StringNormalization on String? {
   /// Converts this value to `Title Case`.
   String? get titleCase => isNotBlank ? _ReCase(this!).titleCase : this;
 
-  /// Returns initials from this value.
+  /// The uppercase first letters of the first two words, or of the only
+  /// word.
   ///
-  /// - empty input => empty output
-  /// - one word => first two characters
-  /// - multi-word => first character from first two words
+  /// ```dart
+  /// 'John Ronald Tolkien'.initials; // JR
+  /// 'john'.initials; // J
+  /// ```
   String? get initials => isNotBlank ? _ReCase(this!).initials : this;
 }
 
 /// Internal helper for converting text into multiple case styles.
 class _ReCase {
   _ReCase(String text) {
-    originalText = text;
     _words = _groupIntoWords(text);
   }
 
-  final RegExp _upperAlphaRegex = RegExp('[A-Z]');
+  static const symbolSet = {' ', '.', '/', '_', r'\', '-'};
 
-  final symbolSet = {' ', '.', '/', '_', r'\', '-'};
-
-  late String originalText;
-
-  late List<String> _words;
-
-  /// capitalize first letter
-  String get capitalize => _upperCaseFirstLetter(originalText);
+  late final List<String> _words;
 
   /// camelCase
   String get camelCase => _getCamelCase();
@@ -315,28 +289,8 @@ class _ReCase {
   String get titleCase => _getPascalCase(separator: ' ');
 
   /// Returns initials from grouped words.
-  String get initials {
-    if (_words.isEmpty) return '';
-
-    if (_words.length == 1) {
-      final firstWord = _words.first;
-      if (firstWord.length == 1) {
-        return firstWord[0].uppercase ?? '';
-      }
-
-      return '${firstWord[0].uppercase}${firstWord[1].uppercase}'.trim();
-    }
-
-    if (_words.length > 2) {
-      return _words
-          .getRange(0, 2)
-          .map((word) => word[0].uppercase)
-          .join()
-          .trim();
-    }
-
-    return _words.map((word) => word[0].uppercase).join().trim();
-  }
+  String get initials =>
+      _words.take(2).map((word) => word[0].toUpperCase()).join();
 
   String _getCamelCase({String separator = ''}) {
     final words = _words.map(_upperCaseFirstLetter).toList();
@@ -376,31 +330,39 @@ class _ReCase {
     return '${word.substring(0, 1).uppercase}${word.substring(1).lowercase}';
   }
 
+  /// Splits [text] into words at symbols, at a lowercase or digit followed
+  /// by an uppercase letter, and before the last capital of an acronym
+  /// followed by lowercase (`HTTPServer` → `HTTP`, `Server`).
   List<String> _groupIntoWords(String text) {
-    final sb = StringBuffer();
     final words = <String>[];
+    final sb = StringBuffer();
+    bool isUpper(String c) => c != c.toLowerCase() && c == c.toUpperCase();
+    bool isLower(String c) => c != c.toUpperCase() && c == c.toLowerCase();
+    bool isDigit(String c) => '0123456789'.contains(c);
 
-    final isAllCaps = text.uppercase == text;
+    void flush() {
+      if (sb.isNotEmpty) words.add(sb.toString());
+      sb.clear();
+    }
 
     for (var i = 0; i < text.length; i++) {
       final char = text[i];
-      final nextChar = i + 1 == text.length ? null : text[i + 1];
-
-      if (symbolSet.contains(char)) continue;
-
-      sb.write(char);
-
-      final isEndOfWord =
-          nextChar == null ||
-          (_upperAlphaRegex.hasMatch(nextChar) && !isAllCaps) ||
-          symbolSet.contains(nextChar);
-
-      if (isEndOfWord) {
-        words.add(sb.toString());
-        sb.clear();
+      if (symbolSet.contains(char)) {
+        flush();
+        continue;
       }
+      if (sb.isNotEmpty && isUpper(char)) {
+        final prev = text[i - 1];
+        final next = i + 1 < text.length ? text[i + 1] : null;
+        final startsWord =
+            isLower(prev) ||
+            isDigit(prev) ||
+            (isUpper(prev) && next != null && isLower(next));
+        if (startsWord) flush();
+      }
+      sb.write(char);
     }
-
+    flush();
     return words;
   }
 }

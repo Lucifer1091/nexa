@@ -1,20 +1,18 @@
-import './sanitizers.dart';
 import './validators.dart';
 
-/// Miscellaneous analytics and conditional helpers for nullable strings.
-extension MiscExtensions on String? {
-  /// Returns the average read time duration of the given `String` in seconds.
+final _whitespace = RegExp(r'\s+');
+final _letter = RegExp(r'\p{L}', unicode: true);
+
+/// Counting and character-analysis helpers for nullable strings.
+extension MyStringMisc on String? {
+  /// The estimated reading time in seconds, at [wordsPerMinute].
   ///
-  /// The default calculation is based on 200 words per minute.
+  /// Throws an [ArgumentError] when [wordsPerMinute] is not positive.
   ///
-  /// You can pass the [wordsPerMinute] parameter for different read speeds.
-  /// ### Example
   /// ```dart
-  ///  String foo =  'Hello dear friend how you doing ?';
-  ///  int readTime = foo.readTime(); // returns 3 seconds.
+  /// 'Hello dear friend how you doing ?'.readTime(); // 3
   /// ```
   int readTime({int wordsPerMinute = 200}) {
-    if (isBlank) return 0;
     if (wordsPerMinute <= 0) {
       throw ArgumentError.value(
         wordsPerMinute,
@@ -22,159 +20,81 @@ extension MiscExtensions on String? {
         'must be greater than zero',
       );
     }
-
-    final words = this!.trim().split(RegExp(r'(\s+)'));
-    final minutes = words.length / wordsPerMinute;
-    return (minutes * 60).ceil();
-  }
-
-  /// Returns an approximate word count.
-  ///
-  /// Splits by whitespace and counts only tokens containing Latin letters.
-  ///
-  /// Example:
-  /// ```dart
-  /// final count = 'Hello dear friend how are you doing ?'.wordCount; // 7
-  /// ```
-  int get wordCount {
     if (isBlank) return 0;
-
-    final words = this!.trim().split(RegExp(r'(\s+)'));
-    // We filter out symbols and numbers from the word count
-    final filteredWords = words.where((e) => e.onlyLatin.isNotBlank);
-    return filteredWords.length;
+    final words = this!.trim().split(_whitespace).length;
+    return (words / wordsPerMinute * 60).ceil();
   }
 
-  /// Returns the count of numeric digits in this string.
+  /// The number of words, counting whitespace-separated pieces that contain
+  /// at least one letter in any alphabet. Numbers and symbols alone do not
+  /// count.
   ///
-  /// Example:
   /// ```dart
-  /// 'Hello World'.digitCount; // 0
-  /// 'Hello World 123'.digitCount; // 3
+  /// 'Hello world 42 !'.wordCount; // 2
+  /// 'مرحبا بالعالم'.wordCount; // 2
   /// ```
-  int get digitCount {
-    if (isBlank) return 0;
+  int get wordCount => isBlank
+      ? 0
+      : this!.trim().split(_whitespace).where(_letter.hasMatch).length;
 
-    final RegExp digitsOnly = RegExp(r'\d');
-    return digitsOnly.allMatches(this!).length;
-  }
+  /// The number of digits `0`–`9`.
+  int get digitCount => isBlank ? 0 : RegExp(r'\d').allMatches(this!).length;
 
-  /// Returns line count using `\n` as separator.
-  int get linesCount => isBlank ? 0 : this!.split('\n').length;
+  /// The number of lines, splitting on `\n` or `\r\n`.
+  int get linesCount => isBlank ? 0 : this!.split(RegExp(r'\r?\n')).length;
 
-  /// Counts occurrences of a single-character [char].
+  /// How many times the single character [char] appears.
+  int charCount(String char) =>
+      isBlank ? 0 : this!.split('').where((c) => c == char).length;
+
+  /// How many times [word] appears as a whole word, ignoring case.
   ///
-  /// Example:
   /// ```dart
-  /// 'foo'.charCount('o'); // 2
-  /// ```
-  int charCount(String char) {
-    if (isBlank) return 0;
-
-    return this!
-        .split('')
-        .fold<int>(
-          0,
-          (previousValue, ch) => previousValue + (ch == char ? 1 : 0),
-        );
-  }
-
-  /// Counts whole-word matches of [word], case-insensitively.
-  ///
-  /// Example:
-  /// ```dart
-  /// 'hello world, hello!'.countWords('hello'); // 2
+  /// 'The cat and the hat'.countWords('the'); // 2
   /// ```
   int countWords(String word) {
     if (isBlank || word.isEmpty) return 0;
-
     final pattern = RegExp(
       r'\b' + RegExp.escape(word) + r'\b',
       caseSensitive: false,
     );
-
     return pattern.allMatches(this!).length;
   }
 
-  /// Returns sorted character frequency as a list of single-entry maps.
+  /// How often each character appears, with the characters in sorted order.
   ///
-  /// Example:
   /// ```dart
-  /// 'esentis'.charOccurrences;
-  /// // [{'e': 2}, {'i': 1}, {'n': 1}, {'s': 2}, {'t': 1}]
+  /// 'hello'.charOccurrences; // {e: 1, h: 1, l: 2, o: 1}
   /// ```
-  List<Map<String, int>> get charOccurrences {
-    if (isBlank) return [];
-
-    final List<Map<String, int>> occurrences = [];
-    final letters = this!.split('')..sort();
-    var checkingLetter = letters[0];
-    var count = 0;
-
-    for (var i = 0; i < letters.length; i++) {
-      if (letters[i] == checkingLetter) {
-        count++;
-      } else {
-        occurrences.add({checkingLetter: count});
-        checkingLetter = letters[i];
-        count = 1;
-      }
+  Map<String, int> get charOccurrences {
+    if (isBlank) return {};
+    final counts = <String, int>{};
+    for (final char in this!.split('')..sort()) {
+      counts[char] = (counts[char] ?? 0) + 1;
     }
-    occurrences.add({checkingLetter: count});
-    return occurrences;
+    return counts;
   }
 
-  /// Returns the most frequent character.
+  /// The character that appears most often. On a tie, the one that sorts
+  /// first wins. Spaces are skipped when [ignoreSpaces] is `true`.
   ///
-  /// Returns this value unchanged when blank (`null`/empty/whitespace).
-  ///
-  /// Example:
   /// ```dart
-  /// 'Hello World'.mostFrequent(); // 'l'
+  /// 'hello'.mostFrequent(); // l
   /// ```
   String? mostFrequent({bool ignoreSpaces = false}) {
     if (isBlank) return this;
-
-    if (ignoreSpaces) return this!.replaceAll(' ', '').mostFrequent();
-
-    final occurrences = <String, int>{};
-    final letters = this!.split('')..sort();
-    var checkingLetter = letters[0];
-    var count = 0;
-
-    for (var i = 0, len = letters.length; i < len; i++) {
-      if (letters[i] == checkingLetter) {
-        count++;
-      } else {
-        occurrences[checkingLetter] = count;
-        checkingLetter = letters[i];
-        count = 1;
-      }
-    }
-    occurrences[checkingLetter] = count;
-
-    var mostFrequent = '';
-    var occursCount = -1;
-
-    occurrences.forEach((character, occurs) {
-      if (occurs > occursCount) {
-        mostFrequent = character;
-        occursCount = occurs;
-      }
+    final source = ignoreSpaces ? this!.replaceAll(' ', '') : this!;
+    String? best;
+    var bestCount = 0;
+    source.charOccurrences.forEach((char, count) {
+      if (count > bestCount) (best, bestCount) = (char, count);
     });
-
-    return mostFrequent;
+    return best ?? '';
   }
 
-  /// Returns common characters between this string and [otherString].
+  /// The characters that appear in both this value and [otherString].
   ///
-  /// Case-sensitive and sorted by default.
-  ///
-  /// Example:
-  /// ```dart
-  /// 'Hello World'.commonCharacters('World Hello!');
-  /// // {'H', 'W', 'd', 'e', 'l', 'o', 'r'}
-  /// ```
+  /// With [sort] `true`, the result is in sorted order.
   Set<String> commonCharacters(
     String otherString, {
     bool caseSensitive = true,
@@ -182,130 +102,33 @@ extension MiscExtensions on String? {
     bool includeSpaces = false,
   }) {
     if (isBlank) return {};
-
-    String processString(String input) =>
-        (caseSensitive ? input : input.toLowerCase())
-            .split('')
-            .where((char) => includeSpaces || char != ' ')
-            .join();
-
-    final Set<String> commonLettersSet = {};
-    final Set<String> otherStringSet = processString(otherString)
-        .split('')
-        .toSet();
-
-    for (final letter in processString(this!).split('')) {
-      if (otherStringSet.contains(letter)) {
-        commonLettersSet.add(letter);
-      }
-    }
-
-    if (sort) {
-      final List<String> sortedList = commonLettersSet.toList()..sort();
-      return sortedList.toSet();
-    } else {
-      return commonLettersSet;
-    }
+    final common = _charSet(
+      this!,
+      caseSensitive,
+      includeSpaces,
+    ).intersection(_charSet(otherString, caseSensitive, includeSpaces));
+    return sort ? (common.toList()..sort()).toSet() : common;
   }
 
-  /// Returns symmetric difference of characters between this string and [otherString].
-  ///
-  /// Case-sensitive by default.
-  ///
-  /// Example:
-  /// ```dart
-  /// 'Hello'.uncommonCharacters('World'); // {'H', 'e', 'W', 'r', 'd'}
-  /// ```
+  /// The characters that appear in exactly one of this value and
+  /// [otherString].
   Set<String> uncommonCharacters(
     String otherString, {
     bool caseSensitive = true,
     bool includeSpaces = false,
   }) {
     if (isBlank) return {};
-
-    String processString(String input) =>
-        (caseSensitive ? input : input.toLowerCase())
-            .split('')
-            .where((char) => includeSpaces || char != ' ')
-            .join();
-
-    final Set<String> thisSet = processString(this!).split('').toSet();
-    final Set<String> otherStringSet = processString(otherString)
-        .split('')
-        .toSet();
-
-    final Set<String> uncommonSet = thisSet
-        .union(otherStringSet)
-        .difference(thisSet.intersection(otherStringSet));
-
-    return uncommonSet;
+    final mine = _charSet(this!, caseSensitive, includeSpaces);
+    final theirs = _charSet(otherString, caseSensitive, includeSpaces);
+    return mine.union(theirs).difference(mine.intersection(theirs));
   }
 
-  /// Returns [action] when this value is empty after trim.
-  ///
-  /// Returns `null` when this value is `null`.
-  ///
-  /// Example:
-  /// ```dart
-  /// ''.ifEmpty(() => 'fallback'); // fallback
-  /// ```
-  String? ifEmpty(String? Function() action) {
-    if (isNull) return null;
-
-    return this!.trim().isEmpty ? action() : this;
-  }
-
-  /// Returns [action] when this value is blank.
-  ///
-  /// If this value is non-blank, returns it unchanged.
-  ///
-  /// Example:
-  /// ```dart
-  /// ''.ifNull(() => 'fallback'); // fallback
-  /// 'ok'.ifNull(() => 'fallback'); // ok
-  /// ```
-  String ifNull(String Function() action) {
-    if (isNotBlank) return this!;
-
-    return action();
-  }
-
-  /// Return a empty `String` if this equals [other]. Otherwise return this.
-  ///
-  /// ### Example
-  ///
-  /// ```dart
-  /// String t = 'OK'.emptyIf("OK"); // returns "";
-  /// String f = 'NO'.emptyIf("YES"); // returns "NO";
-  /// ```
-  String? emptyIf(String? other) => asIf((s) => s == other, '', this);
-
-  /// Return null if this equals [other]. Otherwise return this.
-  ///
-  /// ### Example
-  ///
-  /// ```dart
-  /// String t = 'OK'.nullIf("OK"); // returns null;
-  /// String f = 'NO'.nullIf("YES"); // returns "NO";
-  /// ```
-  String? nullIf(String? other) => asIf((s) => s == other, null, this);
-
-  /// Returns this value when non-blank, otherwise [other].
-  String? ifBlank(String? other) => asIf((s) => s.isNotBlank, this, other);
-
-  /// Returns [other] when this value is non-blank, otherwise this value.
-  String? ifNotBlank(String? other) => asIf((s) => s.isNotBlank, other, this);
-
-  /// Returns [trueString] when [comparison] passes, otherwise [falseString].
-  ///
-  /// ### Example
-  ///
-  /// ```dart
-  /// String s = 'OK'.asIf((s) => s == "OK", "is OK", "is not OK"); // returns "is OK";
-  /// ```
-  String? asIf(
-    bool Function(String?) comparison,
-    String? trueString,
-    String? falseString,
-  ) => comparison(this) ? trueString : falseString;
+  static Set<String> _charSet(
+    String input,
+    bool caseSensitive,
+    bool includeSpaces,
+  ) => (caseSensitive ? input : input.toLowerCase())
+      .split('')
+      .where((char) => includeSpaces || char != ' ')
+      .toSet();
 }

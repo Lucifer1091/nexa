@@ -18,14 +18,14 @@ Never import `package:nexa_*/src/...`.
 
 ## Public entrypoints
 
-- `package:nexa/nexa.dart` — 1021 symbols
+- `package:nexa/nexa.dart` — 1020 symbols
 - `package:nexa_core/date.dart` — 13 symbols
 - `package:nexa_core/duration.dart` — 1 symbols
 - `package:nexa_core/iterable.dart` — 21 symbols
 - `package:nexa_core/map.dart` — 7 symbols
-- `package:nexa_core/nexa_core.dart` — 186 symbols
+- `package:nexa_core/nexa_core.dart` — 185 symbols
 - `package:nexa_core/number.dart` — 11 symbols
-- `package:nexa_core/string.dart` — 16 symbols
+- `package:nexa_core/string.dart` — 15 symbols
 - `package:nexa_network/nexa_network.dart` — 52 symbols
 - `package:nexa_services/nexa_services.dart` — 17 symbols
 - `package:nexa_services/url_launcher.dart` — 4 symbols
@@ -48,9 +48,9 @@ Never import `package:nexa_*/src/...`.
 - `package:nexa_ui/extensions/widget.dart` — 4 symbols
 - `package:nexa_ui/files.dart` — 1 symbols
 - `package:nexa_ui/layout.dart` — 19 symbols
-- `package:nexa_ui/nexa_ui.dart` — 947 symbols
+- `package:nexa_ui/nexa_ui.dart` — 946 symbols
 - `package:nexa_ui/theme.dart` — 48 symbols
-- `package:nexa_ui/utilities.dart` — 212 symbols
+- `package:nexa_ui/utilities.dart` — 211 symbols
 
 ---
 
@@ -20067,7 +20067,7 @@ import 'package:nexa_core/nexa_core.dart';
 
 - No public controller type is declared in this family.
 - No callback-bearing public type was detected.
-- Async-bearing types: `StringSimilarity`.
+- No public `Future` or `Stream` signature was detected.
 
 ### Common mistakes
 
@@ -20076,7 +20076,7 @@ import 'package:nexa_core/nexa_core.dart';
 
 ### Related public symbols
 
-`InvalidConfigurationError`, `LRUCache`, `MiscExtensions`, `SanitizerExtensions`, `SimilarityAlgorithm`, `SimilarityResult`, `StringConversions`, `StringNormalization`, `StringOperators`, `StringSimilarity`, `StringSimilarityBuilder`, `StringSimilarityConfig`, `StringSimilarityError`, `StringSimilarityExtensions`, `StringToFileValidators`, `StringValidators`
+`InvalidConfigurationError`, `MyStringCase`, `MyStringConverters`, `MyStringFileValidators`, `MyStringMisc`, `MyStringOperators`, `MyStringSanitizers`, `MyStringSimilarity`, `MyStringValidators`, `SimilarityAlgorithm`, `SimilarityResult`, `StringSimilarity`, `StringSimilarityBuilder`, `StringSimilarityConfig`, `StringSimilarityError`
 
 ### `InvalidConfigurationError`
 
@@ -20090,48 +20090,104 @@ Exception for invalid configuration settings related to string similarity.
 Owned public members:
 - `InvalidConfigurationError (super.message)`
 
-### `LRUCache`
+### `MyStringCase`
 
-- Kind: class
+- Kind: extension
 - Import: `package:nexa_core/nexa_core.dart`
-- Source: `packages/nexa_core/lib/src/extensions/string/string_similarity.dart`
-- Signature: `class LRUCache<K, V>`
+- Source: `packages/nexa_core/lib/src/extensions/string/converters.dart`
+- Signature: `extension MyStringCase on String?`
 
-A generic Least Recently Used (LRU) cache to store computed values (e.g. bigrams).
-
-This cache evicts the least recently used entry once the capacity is reached.
-Uses [LinkedHashMap] for O(1) access to least recently used entries.
+Case and style normalization helpers for nullable strings.
 
 Owned public members:
-- `LRUCache (this.capacity)`
-- `V? get (K key)`
-- `bool containsKey (K key)`
-- `final int capacity;`
-- `int get size`
-- `void clear ()`
-- `void put (K key, V value)`
+- `String? get camelCase`
+- `String? get capitalize`
+- `String? get constantCase`
+- `String? get dotCase`
+- `String? get headerCase`
+- `String? get initials`
+- `String? get lowercase`
+- `String? get paramCase`
+- `String? get pascalCase`
+- `String? get pathCase`
+- `String? get sentenceCase`
+- `String? get snakeCase`
+- `String? get titleCase`
+- `String? get uppercase`
 
-### `MiscExtensions`
+### `MyStringConverters`
+
+- Kind: extension
+- Import: `package:nexa_core/nexa_core.dart`
+- Source: `packages/nexa_core/lib/src/extensions/string/converters.dart`
+- Signature: `extension MyStringConverters on String?`
+
+Conversion helpers for nullable strings.
+
+Owned public members:
+- `Iterable<String> chunks (int size)`
+- `List<String> get splitLines`
+- `List<String> partition (Pattern pattern)`
+- `List<String> toCharList ()`
+- `String getOrDefault (String value)`
+- `String? getOrNull ()`
+- `T? toEnum <T extends Enum> ({required Iterable<T> values, T Function()? orElse})`
+- `bool toBool ()`
+- `bool toBoolOr (bool value)`
+- `bool? toBoolOrNull ()`
+- `double toDouble ()`
+- `double toDoubleOr (double value)`
+- `double? toDoubleOrNull ()`
+- `int toInt ({int radix = 10})`
+- `int toIntOr (int value, {int radix = 10})`
+- `int? get fromRomanNumeral`
+- `int? toIntOrNull ({int radix = 10})`
+- `num toNum ()`
+- `num toNumOr (num value)`
+- `num? toNumOrNull ()`
+
+### `MyStringFileValidators`
+
+- Kind: extension
+- Import: `package:nexa_core/nexa_core.dart`
+- Source: `packages/nexa_core/lib/src/extensions/string/validators.dart`
+- Signature: `extension MyStringFileValidators on String?`
+
+File-type checks for a file name, path, URL or MIME type.
+
+Each check matches the file extension or the MIME type, so both
+`'photo.png'.isImage` and `'image/png'.isImage` are `true`.
+
+Owned public members:
+- `bool get isArchive`
+- `bool get isAudio`
+- `bool get isCsv`
+- `bool get isDoc`
+- `bool get isExcel`
+- `bool get isImage`
+- `bool get isJsonFile`
+- `bool get isKnownFileType`
+- `bool get isPdf`
+- `bool get isPpt`
+- `bool get isSvg`
+- `bool get isTxt`
+- `bool get isVideo`
+- `bool get isXml`
+
+### `MyStringMisc`
 
 - Kind: extension
 - Import: `package:nexa_core/nexa_core.dart`
 - Source: `packages/nexa_core/lib/src/extensions/string/misc.dart`
-- Signature: `extension MiscExtensions on String?`
+- Signature: `extension MyStringMisc on String?`
 
-Miscellaneous analytics and conditional helpers for nullable strings.
+Counting and character-analysis helpers for nullable strings.
 
 Owned public members:
-- `List<Map<String, int>> get charOccurrences`
+- `Map<String, int> get charOccurrences`
 - `Set<String> commonCharacters (String otherString, {bool caseSensitive = true, bool sort = true, bool includeSpaces = false})`
 - `Set<String> uncommonCharacters (String otherString, {bool caseSensitive = true, bool includeSpaces = false})`
-- `String ifNull (String Function() action)`
-- `String? asIf (bool Function(String?) comparison, String? trueString, String? falseString)`
-- `String? emptyIf (String? other)`
-- `String? ifBlank (String? other)`
-- `String? ifEmpty (String? Function() action)`
-- `String? ifNotBlank (String? other)`
 - `String? mostFrequent ({bool ignoreSpaces = false})`
-- `String? nullIf (String? other)`
 - `int charCount (String char)`
 - `int countWords (String word)`
 - `int get digitCount`
@@ -20139,14 +20195,45 @@ Owned public members:
 - `int get wordCount`
 - `int readTime ({int wordsPerMinute = 200})`
 
-### `SanitizerExtensions`
+### `MyStringOperators`
+
+- Kind: extension
+- Import: `package:nexa_core/nexa_core.dart`
+- Source: `packages/nexa_core/lib/src/extensions/string/operators.dart`
+- Signature: `extension MyStringOperators on String?`
+
+Operator-style transformations and slicing helpers for nullable strings.
+
+Owned public members:
+- `List<int> findPattern ({required String pattern})`
+- `String operator - (String? s)`
+- `String? addAfter (String pattern, String addition)`
+- `String? addBefore (String pattern, String addition)`
+- `String? center (int width, [String char = ' '])`
+- `String? charAt (int index)`
+- `String? first ({int n = 1})`
+- `String? insertAt (int index, String value)`
+- `String? last ({int n = 1})`
+- `String? leftOf (String pattern)`
+- `String? replaceAfter (String delimiter, String replacement, [String? defaultValue])`
+- `String? replaceAt ({required int index, required String replacement})`
+- `String? replaceBefore (String delimiter, String replacement, [String? defaultValue])`
+- `String? replaceLast (String pattern, String replacement)`
+- `String? rightOf (String pattern)`
+- `String? squeeze (String char)`
+- `String? wrap (String char)`
+- `double compareWith (String other, SimilarityAlgorithm algorithm, {StringSimilarityConfig config = const StringSimilarityConfig()})`
+
+### `MyStringSanitizers`
 
 - Kind: extension
 - Import: `package:nexa_core/nexa_core.dart`
 - Source: `packages/nexa_core/lib/src/extensions/string/sanitizers.dart`
-- Signature: `extension SanitizerExtensions on String?`
+- Signature: `extension MyStringSanitizers on String?`
 
-Sanitization and masking helpers for nullable strings.
+Cleaning, trimming and masking helpers for nullable strings.
+
+Blank input is returned unchanged unless a doc says otherwise.
 
 Owned public members:
 - `String? blacklist (String chars)`
@@ -20160,17 +20247,100 @@ Owned public members:
 - `String? get removePunctuation`
 - `String? get removeSpecial`
 - `String? get removeWhiteSpace`
-- `String? get reverse`
 - `String? get stripHtml`
 - `String? get trimAll`
 - `String? leftTrim ([String? chars])`
-- `String? obscure ({bool obscure = false, String char = '*'})`
+- `String? obscure ({String char = '*'})`
+- `String? reversed ()`
 - `String? rightTrim ([String? chars])`
+- `String? shuffled ([Random? random])`
 - `String? strip ([String? chars])`
 - `String? stripLow ([bool keepNewLines = false])`
 - `String? truncate ({int length = 10, bool ellipsis = false})`
 - `String? truncateMiddle (int maxChars)`
 - `String? whitelist (String chars)`
+
+### `MyStringSimilarity`
+
+- Kind: extension
+- Import: `package:nexa_core/nexa_core.dart`
+- Source: `packages/nexa_core/lib/src/extensions/string/string_similarity.dart`
+- Signature: `extension MyStringSimilarity on String`
+
+Extensions on [String] for easy similarity calculations.
+
+Owned public members:
+- `List<MapEntry<String, double>> rankByRelevance (List<String> candidates, SimilarityAlgorithm algorithm, {StringSimilarityConfig? config, double threshold = 0.0})`
+- `String soundex ([StringSimilarityConfig? config])`
+- `String? mostSimilarTo (List<String> candidates, SimilarityAlgorithm algorithm, {StringSimilarityConfig? config, double threshold = 0.0})`
+- `double cosine (String other, [StringSimilarityConfig? config])`
+- `double diceCoefficient (String other, [StringSimilarityConfig? config])`
+- `double jaro (String other, [StringSimilarityConfig? config])`
+- `double jaroWinkler (String other, [StringSimilarityConfig? config])`
+- `int levenshteinDistance (String other, [StringSimilarityConfig? config])`
+
+### `MyStringValidators`
+
+- Kind: extension
+- Import: `package:nexa_core/nexa_core.dart`
+- Source: `packages/nexa_core/lib/src/extensions/string/validators.dart`
+- Signature: `extension MyStringValidators on String?`
+
+Checks on nullable strings.
+
+Unless a doc says otherwise, every check is `false` for `null` and for
+blank text.
+
+Owned public members:
+- `bool anyChar (Predicate<String> predicate)`
+- `bool containsAll (List<String?> patterns)`
+- `bool containsAllCharacters (String pattern)`
+- `bool containsAny (List<String?> patterns)`
+- `bool containsIgnoreCase (String other)`
+- `bool equals (Object? comparison)`
+- `bool equalsIgnoreCase (String? other)`
+- `bool get hasEscapedChars`
+- `bool get hasSameCharacters`
+- `bool get hasSpecial`
+- `bool get hasWhitespace`
+- `bool get isAlpha`
+- `bool get isAlphanumeric`
+- `bool get isAscii`
+- `bool get isBase64`
+- `bool get isBlank`
+- `bool get isCreditCard`
+- `bool get isDouble`
+- `bool get isEmail`
+- `bool get isGuid`
+- `bool get isHexColor`
+- `bool get isHexadecimal`
+- `bool get isInt`
+- `bool get isJson`
+- `bool get isLettersOnly`
+- `bool get isLowerCase`
+- `bool get isMacAddress`
+- `bool get isMixedCase`
+- `bool get isMultibyte`
+- `bool get isNotBlank`
+- `bool get isNotNull`
+- `bool get isNull`
+- `bool get isNum`
+- `bool get isPalindrome`
+- `bool get isPhoneNumber`
+- `bool get isSha1`
+- `bool get isSha256`
+- `bool get isStrongPassword`
+- `bool get isUpperCase`
+- `bool get isUrl`
+- `bool isAnagramOf (String other)`
+- `bool isDivisibleBy (int n)`
+- `bool isIP ([int? version])`
+- `bool isISBN ([int? version])`
+- `bool isIn (Iterable<Object?> values)`
+- `bool isLength (int min, [int? max])`
+- `bool isUuid ([int? version])`
+- `bool matches ({RegExp? regex, String? pattern, bool multiLine = false, bool caseSensitive = true, bool unicode = false, bool dotAll = false})`
+- `int compareIgnoreCase (String other)`
 
 ### `SimilarityAlgorithm`
 
@@ -20213,105 +20383,6 @@ Owned public members:
 - `final String secondString;`
 - `final double score;`
 
-### `StringConversions`
-
-- Kind: extension
-- Import: `package:nexa_core/nexa_core.dart`
-- Source: `packages/nexa_core/lib/src/extensions/string/converters.dart`
-- Signature: `extension StringConversions on String?`
-
-Conversion helpers for nullable strings.
-
-Owned public members:
-- `DateTime toDateOr (DateTime value)`
-- `DateTime toDateOrNow ()`
-- `DateTime? toDateOrNull ()`
-- `Iterable<String> chunks (int size)`
-- `List<String> get splitLines`
-- `List<String> get toArray`
-- `List<String> partition (Pattern pattern)`
-- `String getOrDefault (String value)`
-- `String? getOrNull ()`
-- `T? toEnum <T extends Enum> ({required Iterable<T> values, T Function()? orElse})`
-- `bool toBool ()`
-- `bool toBoolOr (bool value)`
-- `bool? toBoolOrNull ()`
-- `double toDouble ()`
-- `double toDoubleOr (double value)`
-- `double? toDoubleOrNull ()`
-- `int toInt ({int radix = 10})`
-- `int toIntOr (int value, {int radix = 10})`
-- `int? get fromRomanNumeral`
-- `int? toIntOrNull ({int radix = 10})`
-- `num toNum ()`
-- `num toNumOr (num value)`
-- `num toNumOrZero ()`
-- `num? toNumOrNull ()`
-
-### `StringNormalization`
-
-- Kind: extension
-- Import: `package:nexa_core/nexa_core.dart`
-- Source: `packages/nexa_core/lib/src/extensions/string/converters.dart`
-- Signature: `extension StringNormalization on String?`
-
-Case and style normalization helpers for nullable strings.
-
-Owned public members:
-- `String? get camelCase`
-- `String? get capitalize`
-- `String? get constantCase`
-- `String? get dotCase`
-- `String? get headerCase`
-- `String? get initials`
-- `String? get lowercase`
-- `String? get paramCase`
-- `String? get pascalCase`
-- `String? get pathCase`
-- `String? get sentenceCase`
-- `String? get snakeCase`
-- `String? get titleCase`
-- `String? get uppercase`
-
-### `StringOperators`
-
-- Kind: extension
-- Import: `package:nexa_core/nexa_core.dart`
-- Source: `packages/nexa_core/lib/src/extensions/string/operators.dart`
-- Signature: `extension StringOperators on String?`
-
-Operator-style transformations and slicing helpers for nullable strings.
-
-Owned public members:
-- `List<int> findPattern ({required String pattern})`
-- `String append (String suffix)`
-- `String operator - (String? s)`
-- `String prepend (String prefix)`
-- `String? addAfter (String pattern, String addition)`
-- `String? addBefore (String pattern, String addition)`
-- `String? center (int width, [String char = ' '])`
-- `String? charAt (int index)`
-- `String? first ({int n = 1})`
-- `String? get shuffle`
-- `String? insertAt (int index, String value)`
-- `String? last ({int n = 1})`
-- `String? leftOf (String pattern)`
-- `String? repeat (int count)`
-- `String? replaceAfter (String delimiter, String replacement, [String? defaultValue])`
-- `String? replaceAt ({required int index, required String replacement})`
-- `String? replaceBefore (String delimiter, String replacement, [String? defaultValue])`
-- `String? replaceFirst (String pattern, String replacement)`
-- `String? replaceLast (String pattern, String replacement)`
-- `String? reverseSlash (int direction)`
-- `String? rightOf (String pattern)`
-- `String? squeeze (String char)`
-- `String? wrap (String char)`
-- `bool operator < (String s)`
-- `bool operator <= (String s)`
-- `bool operator > (String s)`
-- `bool operator >= (String s)`
-- `double compareWith (String other, SimilarityAlgorithm algorithm, {StringSimilarityConfig config = const StringSimilarityConfig()})`
-
 ### `StringSimilarity`
 
 - Kind: class
@@ -20322,7 +20393,6 @@ Owned public members:
 Main utility class for string similarity calculations, reporting, and batch processing.
 
 Owned public members:
-- `static Future<double> compareAsync (String first, String second, SimilarityAlgorithm algorithm, {StringSimilarityConfig config = const StringSimilarityConfig()})`
 - `static List<MapEntry<String, double>> rankByRelevance (String query, List<String> candidates, SimilarityAlgorithm algorithm, {StringSimilarityConfig config = const StringSimilarityConfig(), double threshold = 0.0})`
 - `static List<String> findMatches (String query, List<String> candidates, SimilarityAlgorithm algorithm, {StringSimilarityConfig config = const StringSimilarityConfig(), double threshold = 0.7})`
 - `static List<double> compareBatch (List<List<String>> pairs, SimilarityAlgorithm algorithm, {StringSimilarityConfig config = const StringSimilarityConfig(), bool parallel = false})`
@@ -20330,7 +20400,6 @@ Owned public members:
 - `static MapEntry<String, double>? findBestMatch (String query, List<String> candidates, SimilarityAlgorithm algorithm, {StringSimilarityConfig config = const StringSimilarityConfig(), double threshold = 0.0})`
 - `static SimilarityResult compareWithDetails (String first, String second, SimilarityAlgorithm algorithm, {StringSimilarityConfig config = const StringSimilarityConfig()})`
 - `static String generateReport (String first, String second, SimilarityAlgorithm algorithm, {StringSimilarityConfig config = const StringSimilarityConfig()})`
-- `static String removeDiacriticsWithPackage (String input)`
 - `static String soundex (String input, [StringSimilarityConfig config = const StringSimilarityConfig()])`
 - `static double compare (String first, String second, SimilarityAlgorithm algorithm, {StringSimilarityConfig config = const StringSimilarityConfig()})`
 - `static double cosine (String text1, String text2, [StringSimilarityConfig config = const StringSimilarityConfig()])`
@@ -20429,113 +20498,6 @@ Owned public members:
 - `String toString ()`
 - `StringSimilarityError (this.message)`
 - `final String message;`
-
-### `StringSimilarityExtensions`
-
-- Kind: extension
-- Import: `package:nexa_core/nexa_core.dart`
-- Source: `packages/nexa_core/lib/src/extensions/string/string_similarity.dart`
-- Signature: `extension StringSimilarityExtensions on String`
-
-Extensions on [String] for easy similarity calculations.
-
-Owned public members:
-- `List<MapEntry<String, double>> rankByRelevance (List<String> candidates, SimilarityAlgorithm algorithm, {StringSimilarityConfig? config, double threshold = 0.0})`
-- `String soundex ([StringSimilarityConfig? config])`
-- `String? mostSimilarTo (List<String> candidates, SimilarityAlgorithm algorithm, {StringSimilarityConfig? config, double threshold = 0.0})`
-- `double cosine (String other, [StringSimilarityConfig? config])`
-- `double diceCoefficient (String other, [StringSimilarityConfig? config])`
-- `double jaro (String other, [StringSimilarityConfig? config])`
-- `double jaroWinkler (String other, [StringSimilarityConfig? config])`
-- `int levenshteinDistance (String other, [StringSimilarityConfig? config])`
-
-### `StringToFileValidators`
-
-- Kind: extension
-- Import: `package:nexa_core/nexa_core.dart`
-- Source: `packages/nexa_core/lib/src/extensions/string/validators.dart`
-- Signature: `extension StringToFileValidators on String?`
-
-Validators that detect the kind of file a path, URL or MIME type refers to.
-
-They are backed by the patterns in [MyRegex].
-
-Owned public members:
-- `bool get isArchive`
-- `bool get isAudio`
-- `bool get isCsv`
-- `bool get isDoc`
-- `bool get isExcel`
-- `bool get isFile`
-- `bool get isImage`
-- `bool get isJsonFile`
-- `bool get isPPT`
-- `bool get isPdf`
-- `bool get isSvg`
-- `bool get isTxt`
-- `bool get isVideo`
-- `bool get isXml`
-
-### `StringValidators`
-
-- Kind: extension
-- Import: `package:nexa_core/nexa_core.dart`
-- Source: `packages/nexa_core/lib/src/extensions/string/validators.dart`
-- Signature: `extension StringValidators on String?`
-
-Predicate/validation helpers for nullable strings.
-
-Owned public members:
-- `bool anyChar (Predicate<String> predicate)`
-- `bool containsAll (List<String?> patterns)`
-- `bool containsAllCharacters (String pattern)`
-- `bool containsAny (List<String?> patterns)`
-- `bool containsIgnoreCase (String other)`
-- `bool equals (Object? comparison)`
-- `bool equalsIgnoreCase (String? other)`
-- `bool get hasEscapedChars`
-- `bool get hasSameCharacters`
-- `bool get hasSpecial`
-- `bool get hasWhitespace`
-- `bool get isAlpha`
-- `bool get isAlphanumeric`
-- `bool get isAscii`
-- `bool get isBase64`
-- `bool get isBlank`
-- `bool get isCreditCard`
-- `bool get isDouble`
-- `bool get isEmail`
-- `bool get isGuid`
-- `bool get isHexColor`
-- `bool get isHexadecimal`
-- `bool get isInt`
-- `bool get isJson`
-- `bool get isLatin`
-- `bool get isLettersOnly`
-- `bool get isLowerCase`
-- `bool get isMacAddress`
-- `bool get isMixedCase`
-- `bool get isMultibyte`
-- `bool get isNotBlank`
-- `bool get isNotNull`
-- `bool get isNull`
-- `bool get isNum`
-- `bool get isPalindrome`
-- `bool get isPhoneNumber`
-- `bool get isSha1`
-- `bool get isSha256`
-- `bool get isStrongPassword`
-- `bool get isUpperCase`
-- `bool get isUrl`
-- `bool isAnagramOf (String other)`
-- `bool isDivisibleBy (Object n)`
-- `bool isIP ([Object? version])`
-- `bool isISBN ([Object? version])`
-- `bool isIn (Object? values)`
-- `bool isLength (int min, [int? max])`
-- `bool isUuid ([Object? version])`
-- `bool matches ({RegExp? regex, String? pattern, bool multiLine = false, bool caseSensitive = true, bool unicode = false, bool dotAll = false})`
-- `int compareIgnoreCase (String other)`
 
 
 ---
@@ -25175,7 +25137,7 @@ Files under `packages/*/lib/src/` are implementation details. Navigate them when
 | `packages/nexa_core/lib/src/extensions/string/misc.dart` | internal implementation | extensions / string | 1 | no |
 | `packages/nexa_core/lib/src/extensions/string/operators.dart` | internal implementation | extensions / string | 1 | no |
 | `packages/nexa_core/lib/src/extensions/string/sanitizers.dart` | internal implementation | extensions / string | 1 | no |
-| `packages/nexa_core/lib/src/extensions/string/string_similarity.dart` | internal implementation | extensions / string | 9 | no |
+| `packages/nexa_core/lib/src/extensions/string/string_similarity.dart` | internal implementation | extensions / string | 8 | no |
 | `packages/nexa_core/lib/src/extensions/string/validators.dart` | internal implementation | extensions / string | 2 | no |
 | `packages/nexa_core/lib/src/models/_picked_file_platform_io.dart` | internal implementation | data-types / models | 0 | no |
 | `packages/nexa_core/lib/src/models/_picked_file_platform_stub.dart` | internal implementation | data-types / models | 0 | no |

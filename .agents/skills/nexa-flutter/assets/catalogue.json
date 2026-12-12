@@ -3,7 +3,7 @@
   "source": "packages/*/lib/**/*.dart",
   "generatedBy": "dart run tool/generate_catalog.dart",
   "fileCount": 589,
-  "publicSymbolCount": 1021,
+  "publicSymbolCount": 1020,
   "entrypointCount": 33,
   "entrypoints": [
     "package:nexa/nexa.dart",
@@ -6448,37 +6448,6 @@
       "directImportAllowed": true
     },
     {
-      "name": "LRUCache",
-      "kind": "class",
-      "signature": "class LRUCache<K, V>",
-      "documentation": "A generic Least Recently Used (LRU) cache to store computed values (e.g. bigrams).\n\nThis cache evicts the least recently used entry once the capacity is reached.\nUses [LinkedHashMap] for O(1) access to least recently used entries.",
-      "members": [
-        "LRUCache (this.capacity)",
-        "V? get (K key)",
-        "bool containsKey (K key)",
-        "final int capacity;",
-        "int get size",
-        "void clear ()",
-        "void put (K key, V value)"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_core/lib/src/extensions/string/string_similarity.dart",
-      "domain": "extensions",
-      "family": "string",
-      "reference": "references/extensions-values.md",
-      "imports": [
-        "package:nexa_core/nexa_core.dart",
-        "package:nexa_core/string.dart",
-        "package:nexa_ui/nexa_ui.dart",
-        "package:nexa_ui/utilities.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_core/nexa_core.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
       "name": "MapBasics",
       "kind": "extension",
       "signature": "extension MapBasics<K, V> on Map<K, V>",
@@ -6744,47 +6713,6 @@
         "package:nexa/nexa.dart"
       ],
       "recommendedImport": "package:nexa_ui/components.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "MiscExtensions",
-      "kind": "extension",
-      "signature": "extension MiscExtensions on String?",
-      "documentation": "Miscellaneous analytics and conditional helpers for nullable strings.",
-      "members": [
-        "List<Map<String, int>> get charOccurrences",
-        "Set<String> commonCharacters (String otherString, {bool caseSensitive = true, bool sort = true, bool includeSpaces = false})",
-        "Set<String> uncommonCharacters (String otherString, {bool caseSensitive = true, bool includeSpaces = false})",
-        "String ifNull (String Function() action)",
-        "String? asIf (bool Function(String?) comparison, String? trueString, String? falseString)",
-        "String? emptyIf (String? other)",
-        "String? ifBlank (String? other)",
-        "String? ifEmpty (String? Function() action)",
-        "String? ifNotBlank (String? other)",
-        "String? mostFrequent ({bool ignoreSpaces = false})",
-        "String? nullIf (String? other)",
-        "int charCount (String char)",
-        "int countWords (String word)",
-        "int get digitCount",
-        "int get linesCount",
-        "int get wordCount",
-        "int readTime ({int wordsPerMinute = 200})"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_core/lib/src/extensions/string/misc.dart",
-      "domain": "extensions",
-      "family": "string",
-      "reference": "references/extensions-values.md",
-      "imports": [
-        "package:nexa_core/nexa_core.dart",
-        "package:nexa_core/string.dart",
-        "package:nexa_ui/nexa_ui.dart",
-        "package:nexa_ui/utilities.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_core/nexa_core.dart",
       "internal": false,
       "directImportAllowed": true
     },
@@ -21931,6 +21859,88 @@
       "directImportAllowed": true
     },
     {
+      "name": "MyStringCase",
+      "kind": "extension",
+      "signature": "extension MyStringCase on String?",
+      "documentation": "Case and style normalization helpers for nullable strings.",
+      "members": [
+        "String? get camelCase",
+        "String? get capitalize",
+        "String? get constantCase",
+        "String? get dotCase",
+        "String? get headerCase",
+        "String? get initials",
+        "String? get lowercase",
+        "String? get paramCase",
+        "String? get pascalCase",
+        "String? get pathCase",
+        "String? get sentenceCase",
+        "String? get snakeCase",
+        "String? get titleCase",
+        "String? get uppercase"
+      ],
+      "deprecation": "",
+      "platforms": [],
+      "source": "packages/nexa_core/lib/src/extensions/string/converters.dart",
+      "domain": "extensions",
+      "family": "string",
+      "reference": "references/extensions-values.md",
+      "imports": [
+        "package:nexa_core/nexa_core.dart",
+        "package:nexa_core/string.dart",
+        "package:nexa_ui/nexa_ui.dart",
+        "package:nexa_ui/utilities.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_core/nexa_core.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
+      "name": "MyStringConverters",
+      "kind": "extension",
+      "signature": "extension MyStringConverters on String?",
+      "documentation": "Conversion helpers for nullable strings.",
+      "members": [
+        "Iterable<String> chunks (int size)",
+        "List<String> get splitLines",
+        "List<String> partition (Pattern pattern)",
+        "List<String> toCharList ()",
+        "String getOrDefault (String value)",
+        "String? getOrNull ()",
+        "T? toEnum <T extends Enum> ({required Iterable<T> values, T Function()? orElse})",
+        "bool toBool ()",
+        "bool toBoolOr (bool value)",
+        "bool? toBoolOrNull ()",
+        "double toDouble ()",
+        "double toDoubleOr (double value)",
+        "double? toDoubleOrNull ()",
+        "int toInt ({int radix = 10})",
+        "int toIntOr (int value, {int radix = 10})",
+        "int? get fromRomanNumeral",
+        "int? toIntOrNull ({int radix = 10})",
+        "num toNum ()",
+        "num toNumOr (num value)",
+        "num? toNumOrNull ()"
+      ],
+      "deprecation": "",
+      "platforms": [],
+      "source": "packages/nexa_core/lib/src/extensions/string/converters.dart",
+      "domain": "extensions",
+      "family": "string",
+      "reference": "references/extensions-values.md",
+      "imports": [
+        "package:nexa_core/nexa_core.dart",
+        "package:nexa_core/string.dart",
+        "package:nexa_ui/nexa_ui.dart",
+        "package:nexa_ui/utilities.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_core/nexa_core.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
       "name": "MyStringCurrency",
       "kind": "extension",
       "signature": "extension MyStringCurrency on String?",
@@ -21948,6 +21958,272 @@
       "imports": [
         "package:nexa_core/nexa_core.dart",
         "package:nexa_core/number.dart",
+        "package:nexa_ui/nexa_ui.dart",
+        "package:nexa_ui/utilities.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_core/nexa_core.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
+      "name": "MyStringFileValidators",
+      "kind": "extension",
+      "signature": "extension MyStringFileValidators on String?",
+      "documentation": "File-type checks for a file name, path, URL or MIME type.\n\nEach check matches the file extension or the MIME type, so both\n`'photo.png'.isImage` and `'image/png'.isImage` are `true`.",
+      "members": [
+        "bool get isArchive",
+        "bool get isAudio",
+        "bool get isCsv",
+        "bool get isDoc",
+        "bool get isExcel",
+        "bool get isImage",
+        "bool get isJsonFile",
+        "bool get isKnownFileType",
+        "bool get isPdf",
+        "bool get isPpt",
+        "bool get isSvg",
+        "bool get isTxt",
+        "bool get isVideo",
+        "bool get isXml"
+      ],
+      "deprecation": "",
+      "platforms": [],
+      "source": "packages/nexa_core/lib/src/extensions/string/validators.dart",
+      "domain": "extensions",
+      "family": "string",
+      "reference": "references/extensions-values.md",
+      "imports": [
+        "package:nexa_core/nexa_core.dart",
+        "package:nexa_core/string.dart",
+        "package:nexa_ui/nexa_ui.dart",
+        "package:nexa_ui/utilities.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_core/nexa_core.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
+      "name": "MyStringMisc",
+      "kind": "extension",
+      "signature": "extension MyStringMisc on String?",
+      "documentation": "Counting and character-analysis helpers for nullable strings.",
+      "members": [
+        "Map<String, int> get charOccurrences",
+        "Set<String> commonCharacters (String otherString, {bool caseSensitive = true, bool sort = true, bool includeSpaces = false})",
+        "Set<String> uncommonCharacters (String otherString, {bool caseSensitive = true, bool includeSpaces = false})",
+        "String? mostFrequent ({bool ignoreSpaces = false})",
+        "int charCount (String char)",
+        "int countWords (String word)",
+        "int get digitCount",
+        "int get linesCount",
+        "int get wordCount",
+        "int readTime ({int wordsPerMinute = 200})"
+      ],
+      "deprecation": "",
+      "platforms": [],
+      "source": "packages/nexa_core/lib/src/extensions/string/misc.dart",
+      "domain": "extensions",
+      "family": "string",
+      "reference": "references/extensions-values.md",
+      "imports": [
+        "package:nexa_core/nexa_core.dart",
+        "package:nexa_core/string.dart",
+        "package:nexa_ui/nexa_ui.dart",
+        "package:nexa_ui/utilities.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_core/nexa_core.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
+      "name": "MyStringOperators",
+      "kind": "extension",
+      "signature": "extension MyStringOperators on String?",
+      "documentation": "Operator-style transformations and slicing helpers for nullable strings.",
+      "members": [
+        "List<int> findPattern ({required String pattern})",
+        "String operator - (String? s)",
+        "String? addAfter (String pattern, String addition)",
+        "String? addBefore (String pattern, String addition)",
+        "String? center (int width, [String char = ' '])",
+        "String? charAt (int index)",
+        "String? first ({int n = 1})",
+        "String? insertAt (int index, String value)",
+        "String? last ({int n = 1})",
+        "String? leftOf (String pattern)",
+        "String? replaceAfter (String delimiter, String replacement, [String? defaultValue])",
+        "String? replaceAt ({required int index, required String replacement})",
+        "String? replaceBefore (String delimiter, String replacement, [String? defaultValue])",
+        "String? replaceLast (String pattern, String replacement)",
+        "String? rightOf (String pattern)",
+        "String? squeeze (String char)",
+        "String? wrap (String char)",
+        "double compareWith (String other, SimilarityAlgorithm algorithm, {StringSimilarityConfig config = const StringSimilarityConfig()})"
+      ],
+      "deprecation": "",
+      "platforms": [],
+      "source": "packages/nexa_core/lib/src/extensions/string/operators.dart",
+      "domain": "extensions",
+      "family": "string",
+      "reference": "references/extensions-values.md",
+      "imports": [
+        "package:nexa_core/nexa_core.dart",
+        "package:nexa_core/string.dart",
+        "package:nexa_ui/nexa_ui.dart",
+        "package:nexa_ui/utilities.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_core/nexa_core.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
+      "name": "MyStringSanitizers",
+      "kind": "extension",
+      "signature": "extension MyStringSanitizers on String?",
+      "documentation": "Cleaning, trimming and masking helpers for nullable strings.\n\nBlank input is returned unchanged unless a doc says otherwise.",
+      "members": [
+        "String? blacklist (String chars)",
+        "String? formatWithMask (String mask, {String char = '#'})",
+        "String? get onlyLatin",
+        "String? get onlyLetters",
+        "String? get onlyNumbers",
+        "String? get removeEscapedChars",
+        "String? get removeLetters",
+        "String? get removeNumbers",
+        "String? get removePunctuation",
+        "String? get removeSpecial",
+        "String? get removeWhiteSpace",
+        "String? get stripHtml",
+        "String? get trimAll",
+        "String? leftTrim ([String? chars])",
+        "String? obscure ({String char = '*'})",
+        "String? reversed ()",
+        "String? rightTrim ([String? chars])",
+        "String? shuffled ([Random? random])",
+        "String? strip ([String? chars])",
+        "String? stripLow ([bool keepNewLines = false])",
+        "String? truncate ({int length = 10, bool ellipsis = false})",
+        "String? truncateMiddle (int maxChars)",
+        "String? whitelist (String chars)"
+      ],
+      "deprecation": "",
+      "platforms": [],
+      "source": "packages/nexa_core/lib/src/extensions/string/sanitizers.dart",
+      "domain": "extensions",
+      "family": "string",
+      "reference": "references/extensions-values.md",
+      "imports": [
+        "package:nexa_core/nexa_core.dart",
+        "package:nexa_core/string.dart",
+        "package:nexa_ui/nexa_ui.dart",
+        "package:nexa_ui/utilities.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_core/nexa_core.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
+      "name": "MyStringSimilarity",
+      "kind": "extension",
+      "signature": "extension MyStringSimilarity on String",
+      "documentation": "Extensions on [String] for easy similarity calculations.",
+      "members": [
+        "List<MapEntry<String, double>> rankByRelevance (List<String> candidates, SimilarityAlgorithm algorithm, {StringSimilarityConfig? config, double threshold = 0.0})",
+        "String soundex ([StringSimilarityConfig? config])",
+        "String? mostSimilarTo (List<String> candidates, SimilarityAlgorithm algorithm, {StringSimilarityConfig? config, double threshold = 0.0})",
+        "double cosine (String other, [StringSimilarityConfig? config])",
+        "double diceCoefficient (String other, [StringSimilarityConfig? config])",
+        "double jaro (String other, [StringSimilarityConfig? config])",
+        "double jaroWinkler (String other, [StringSimilarityConfig? config])",
+        "int levenshteinDistance (String other, [StringSimilarityConfig? config])"
+      ],
+      "deprecation": "",
+      "platforms": [],
+      "source": "packages/nexa_core/lib/src/extensions/string/string_similarity.dart",
+      "domain": "extensions",
+      "family": "string",
+      "reference": "references/extensions-values.md",
+      "imports": [
+        "package:nexa_core/nexa_core.dart",
+        "package:nexa_core/string.dart",
+        "package:nexa_ui/nexa_ui.dart",
+        "package:nexa_ui/utilities.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_core/nexa_core.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
+      "name": "MyStringValidators",
+      "kind": "extension",
+      "signature": "extension MyStringValidators on String?",
+      "documentation": "Checks on nullable strings.\n\nUnless a doc says otherwise, every check is `false` for `null` and for\nblank text.",
+      "members": [
+        "bool anyChar (Predicate<String> predicate)",
+        "bool containsAll (List<String?> patterns)",
+        "bool containsAllCharacters (String pattern)",
+        "bool containsAny (List<String?> patterns)",
+        "bool containsIgnoreCase (String other)",
+        "bool equals (Object? comparison)",
+        "bool equalsIgnoreCase (String? other)",
+        "bool get hasEscapedChars",
+        "bool get hasSameCharacters",
+        "bool get hasSpecial",
+        "bool get hasWhitespace",
+        "bool get isAlpha",
+        "bool get isAlphanumeric",
+        "bool get isAscii",
+        "bool get isBase64",
+        "bool get isBlank",
+        "bool get isCreditCard",
+        "bool get isDouble",
+        "bool get isEmail",
+        "bool get isGuid",
+        "bool get isHexColor",
+        "bool get isHexadecimal",
+        "bool get isInt",
+        "bool get isJson",
+        "bool get isLettersOnly",
+        "bool get isLowerCase",
+        "bool get isMacAddress",
+        "bool get isMixedCase",
+        "bool get isMultibyte",
+        "bool get isNotBlank",
+        "bool get isNotNull",
+        "bool get isNull",
+        "bool get isNum",
+        "bool get isPalindrome",
+        "bool get isPhoneNumber",
+        "bool get isSha1",
+        "bool get isSha256",
+        "bool get isStrongPassword",
+        "bool get isUpperCase",
+        "bool get isUrl",
+        "bool isAnagramOf (String other)",
+        "bool isDivisibleBy (int n)",
+        "bool isIP ([int? version])",
+        "bool isISBN ([int? version])",
+        "bool isIn (Iterable<Object?> values)",
+        "bool isLength (int min, [int? max])",
+        "bool isUuid ([int? version])",
+        "bool matches ({RegExp? regex, String? pattern, bool multiLine = false, bool caseSensitive = true, bool unicode = false, bool dotAll = false})",
+        "int compareIgnoreCase (String other)"
+      ],
+      "deprecation": "",
+      "platforms": [],
+      "source": "packages/nexa_core/lib/src/extensions/string/validators.dart",
+      "domain": "extensions",
+      "family": "string",
+      "reference": "references/extensions-values.md",
+      "imports": [
+        "package:nexa_core/nexa_core.dart",
+        "package:nexa_core/string.dart",
         "package:nexa_ui/nexa_ui.dart",
         "package:nexa_ui/utilities.dart",
         "package:nexa/nexa.dart"
@@ -27859,52 +28135,6 @@
       "directImportAllowed": true
     },
     {
-      "name": "SanitizerExtensions",
-      "kind": "extension",
-      "signature": "extension SanitizerExtensions on String?",
-      "documentation": "Sanitization and masking helpers for nullable strings.",
-      "members": [
-        "String? blacklist (String chars)",
-        "String? formatWithMask (String mask, {String char = '#'})",
-        "String? get onlyLatin",
-        "String? get onlyLetters",
-        "String? get onlyNumbers",
-        "String? get removeEscapedChars",
-        "String? get removeLetters",
-        "String? get removeNumbers",
-        "String? get removePunctuation",
-        "String? get removeSpecial",
-        "String? get removeWhiteSpace",
-        "String? get reverse",
-        "String? get stripHtml",
-        "String? get trimAll",
-        "String? leftTrim ([String? chars])",
-        "String? obscure ({bool obscure = false, String char = '*'})",
-        "String? rightTrim ([String? chars])",
-        "String? strip ([String? chars])",
-        "String? stripLow ([bool keepNewLines = false])",
-        "String? truncate ({int length = 10, bool ellipsis = false})",
-        "String? truncateMiddle (int maxChars)",
-        "String? whitelist (String chars)"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_core/lib/src/extensions/string/sanitizers.dart",
-      "domain": "extensions",
-      "family": "string",
-      "reference": "references/extensions-values.md",
-      "imports": [
-        "package:nexa_core/nexa_core.dart",
-        "package:nexa_core/string.dart",
-        "package:nexa_ui/nexa_ui.dart",
-        "package:nexa_ui/utilities.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_core/nexa_core.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
       "name": "ScaleAndFadeTransformer",
       "kind": "class",
       "signature": "class ScaleAndFadeTransformer extends PageTransformer",
@@ -28570,54 +28800,6 @@
       "directImportAllowed": true
     },
     {
-      "name": "StringConversions",
-      "kind": "extension",
-      "signature": "extension StringConversions on String?",
-      "documentation": "Conversion helpers for nullable strings.",
-      "members": [
-        "DateTime toDateOr (DateTime value)",
-        "DateTime toDateOrNow ()",
-        "DateTime? toDateOrNull ()",
-        "Iterable<String> chunks (int size)",
-        "List<String> get splitLines",
-        "List<String> get toArray",
-        "List<String> partition (Pattern pattern)",
-        "String getOrDefault (String value)",
-        "String? getOrNull ()",
-        "T? toEnum <T extends Enum> ({required Iterable<T> values, T Function()? orElse})",
-        "bool toBool ()",
-        "bool toBoolOr (bool value)",
-        "bool? toBoolOrNull ()",
-        "double toDouble ()",
-        "double toDoubleOr (double value)",
-        "double? toDoubleOrNull ()",
-        "int toInt ({int radix = 10})",
-        "int toIntOr (int value, {int radix = 10})",
-        "int? get fromRomanNumeral",
-        "int? toIntOrNull ({int radix = 10})",
-        "num toNum ()",
-        "num toNumOr (num value)",
-        "num toNumOrZero ()",
-        "num? toNumOrNull ()"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_core/lib/src/extensions/string/converters.dart",
-      "domain": "extensions",
-      "family": "string",
-      "reference": "references/extensions-values.md",
-      "imports": [
-        "package:nexa_core/nexa_core.dart",
-        "package:nexa_core/string.dart",
-        "package:nexa_ui/nexa_ui.dart",
-        "package:nexa_ui/utilities.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_core/nexa_core.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
       "name": "StringMap",
       "kind": "typedef",
       "signature": "typedef StringMap = Map<String, String>;",
@@ -28640,102 +28822,11 @@
       "directImportAllowed": true
     },
     {
-      "name": "StringNormalization",
-      "kind": "extension",
-      "signature": "extension StringNormalization on String?",
-      "documentation": "Case and style normalization helpers for nullable strings.",
-      "members": [
-        "String? get camelCase",
-        "String? get capitalize",
-        "String? get constantCase",
-        "String? get dotCase",
-        "String? get headerCase",
-        "String? get initials",
-        "String? get lowercase",
-        "String? get paramCase",
-        "String? get pascalCase",
-        "String? get pathCase",
-        "String? get sentenceCase",
-        "String? get snakeCase",
-        "String? get titleCase",
-        "String? get uppercase"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_core/lib/src/extensions/string/converters.dart",
-      "domain": "extensions",
-      "family": "string",
-      "reference": "references/extensions-values.md",
-      "imports": [
-        "package:nexa_core/nexa_core.dart",
-        "package:nexa_core/string.dart",
-        "package:nexa_ui/nexa_ui.dart",
-        "package:nexa_ui/utilities.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_core/nexa_core.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "StringOperators",
-      "kind": "extension",
-      "signature": "extension StringOperators on String?",
-      "documentation": "Operator-style transformations and slicing helpers for nullable strings.",
-      "members": [
-        "List<int> findPattern ({required String pattern})",
-        "String append (String suffix)",
-        "String operator - (String? s)",
-        "String prepend (String prefix)",
-        "String? addAfter (String pattern, String addition)",
-        "String? addBefore (String pattern, String addition)",
-        "String? center (int width, [String char = ' '])",
-        "String? charAt (int index)",
-        "String? first ({int n = 1})",
-        "String? get shuffle",
-        "String? insertAt (int index, String value)",
-        "String? last ({int n = 1})",
-        "String? leftOf (String pattern)",
-        "String? repeat (int count)",
-        "String? replaceAfter (String delimiter, String replacement, [String? defaultValue])",
-        "String? replaceAt ({required int index, required String replacement})",
-        "String? replaceBefore (String delimiter, String replacement, [String? defaultValue])",
-        "String? replaceFirst (String pattern, String replacement)",
-        "String? replaceLast (String pattern, String replacement)",
-        "String? reverseSlash (int direction)",
-        "String? rightOf (String pattern)",
-        "String? squeeze (String char)",
-        "String? wrap (String char)",
-        "bool operator < (String s)",
-        "bool operator <= (String s)",
-        "bool operator > (String s)",
-        "bool operator >= (String s)",
-        "double compareWith (String other, SimilarityAlgorithm algorithm, {StringSimilarityConfig config = const StringSimilarityConfig()})"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_core/lib/src/extensions/string/operators.dart",
-      "domain": "extensions",
-      "family": "string",
-      "reference": "references/extensions-values.md",
-      "imports": [
-        "package:nexa_core/nexa_core.dart",
-        "package:nexa_core/string.dart",
-        "package:nexa_ui/nexa_ui.dart",
-        "package:nexa_ui/utilities.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_core/nexa_core.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
       "name": "StringSimilarity",
       "kind": "class",
       "signature": "class StringSimilarity",
       "documentation": "Main utility class for string similarity calculations, reporting, and batch processing.",
       "members": [
-        "static Future<double> compareAsync (String first, String second, SimilarityAlgorithm algorithm, {StringSimilarityConfig config = const StringSimilarityConfig()})",
         "static List<MapEntry<String, double>> rankByRelevance (String query, List<String> candidates, SimilarityAlgorithm algorithm, {StringSimilarityConfig config = const StringSimilarityConfig(), double threshold = 0.0})",
         "static List<String> findMatches (String query, List<String> candidates, SimilarityAlgorithm algorithm, {StringSimilarityConfig config = const StringSimilarityConfig(), double threshold = 0.7})",
         "static List<double> compareBatch (List<List<String>> pairs, SimilarityAlgorithm algorithm, {StringSimilarityConfig config = const StringSimilarityConfig(), bool parallel = false})",
@@ -28743,7 +28834,6 @@
         "static MapEntry<String, double>? findBestMatch (String query, List<String> candidates, SimilarityAlgorithm algorithm, {StringSimilarityConfig config = const StringSimilarityConfig(), double threshold = 0.0})",
         "static SimilarityResult compareWithDetails (String first, String second, SimilarityAlgorithm algorithm, {StringSimilarityConfig config = const StringSimilarityConfig()})",
         "static String generateReport (String first, String second, SimilarityAlgorithm algorithm, {StringSimilarityConfig config = const StringSimilarityConfig()})",
-        "static String removeDiacriticsWithPackage (String input)",
         "static String soundex (String input, [StringSimilarityConfig config = const StringSimilarityConfig()])",
         "static double compare (String first, String second, SimilarityAlgorithm algorithm, {StringSimilarityConfig config = const StringSimilarityConfig()})",
         "static double cosine (String text1, String text2, [StringSimilarityConfig config = const StringSimilarityConfig()])",
@@ -28895,38 +28985,6 @@
       "directImportAllowed": true
     },
     {
-      "name": "StringSimilarityExtensions",
-      "kind": "extension",
-      "signature": "extension StringSimilarityExtensions on String",
-      "documentation": "Extensions on [String] for easy similarity calculations.",
-      "members": [
-        "List<MapEntry<String, double>> rankByRelevance (List<String> candidates, SimilarityAlgorithm algorithm, {StringSimilarityConfig? config, double threshold = 0.0})",
-        "String soundex ([StringSimilarityConfig? config])",
-        "String? mostSimilarTo (List<String> candidates, SimilarityAlgorithm algorithm, {StringSimilarityConfig? config, double threshold = 0.0})",
-        "double cosine (String other, [StringSimilarityConfig? config])",
-        "double diceCoefficient (String other, [StringSimilarityConfig? config])",
-        "double jaro (String other, [StringSimilarityConfig? config])",
-        "double jaroWinkler (String other, [StringSimilarityConfig? config])",
-        "int levenshteinDistance (String other, [StringSimilarityConfig? config])"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_core/lib/src/extensions/string/string_similarity.dart",
-      "domain": "extensions",
-      "family": "string",
-      "reference": "references/extensions-values.md",
-      "imports": [
-        "package:nexa_core/nexa_core.dart",
-        "package:nexa_core/string.dart",
-        "package:nexa_ui/nexa_ui.dart",
-        "package:nexa_ui/utilities.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_core/nexa_core.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
       "name": "StringToColor",
       "kind": "extension",
       "signature": "extension StringToColor on String",
@@ -28946,118 +29004,6 @@
         "package:nexa/nexa.dart"
       ],
       "recommendedImport": "package:nexa_theme/color.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "StringToFileValidators",
-      "kind": "extension",
-      "signature": "extension StringToFileValidators on String?",
-      "documentation": "Validators that detect the kind of file a path, URL or MIME type refers to.\n\nThey are backed by the patterns in [MyRegex].",
-      "members": [
-        "bool get isArchive",
-        "bool get isAudio",
-        "bool get isCsv",
-        "bool get isDoc",
-        "bool get isExcel",
-        "bool get isFile",
-        "bool get isImage",
-        "bool get isJsonFile",
-        "bool get isPPT",
-        "bool get isPdf",
-        "bool get isSvg",
-        "bool get isTxt",
-        "bool get isVideo",
-        "bool get isXml"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_core/lib/src/extensions/string/validators.dart",
-      "domain": "extensions",
-      "family": "string",
-      "reference": "references/extensions-values.md",
-      "imports": [
-        "package:nexa_core/nexa_core.dart",
-        "package:nexa_core/string.dart",
-        "package:nexa_ui/nexa_ui.dart",
-        "package:nexa_ui/utilities.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_core/nexa_core.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "StringValidators",
-      "kind": "extension",
-      "signature": "extension StringValidators on String?",
-      "documentation": "Predicate/validation helpers for nullable strings.",
-      "members": [
-        "bool anyChar (Predicate<String> predicate)",
-        "bool containsAll (List<String?> patterns)",
-        "bool containsAllCharacters (String pattern)",
-        "bool containsAny (List<String?> patterns)",
-        "bool containsIgnoreCase (String other)",
-        "bool equals (Object? comparison)",
-        "bool equalsIgnoreCase (String? other)",
-        "bool get hasEscapedChars",
-        "bool get hasSameCharacters",
-        "bool get hasSpecial",
-        "bool get hasWhitespace",
-        "bool get isAlpha",
-        "bool get isAlphanumeric",
-        "bool get isAscii",
-        "bool get isBase64",
-        "bool get isBlank",
-        "bool get isCreditCard",
-        "bool get isDouble",
-        "bool get isEmail",
-        "bool get isGuid",
-        "bool get isHexColor",
-        "bool get isHexadecimal",
-        "bool get isInt",
-        "bool get isJson",
-        "bool get isLatin",
-        "bool get isLettersOnly",
-        "bool get isLowerCase",
-        "bool get isMacAddress",
-        "bool get isMixedCase",
-        "bool get isMultibyte",
-        "bool get isNotBlank",
-        "bool get isNotNull",
-        "bool get isNull",
-        "bool get isNum",
-        "bool get isPalindrome",
-        "bool get isPhoneNumber",
-        "bool get isSha1",
-        "bool get isSha256",
-        "bool get isStrongPassword",
-        "bool get isUpperCase",
-        "bool get isUrl",
-        "bool isAnagramOf (String other)",
-        "bool isDivisibleBy (Object n)",
-        "bool isIP ([Object? version])",
-        "bool isISBN ([Object? version])",
-        "bool isIn (Object? values)",
-        "bool isLength (int min, [int? max])",
-        "bool isUuid ([Object? version])",
-        "bool matches ({RegExp? regex, String? pattern, bool multiLine = false, bool caseSensitive = true, bool unicode = false, bool dotAll = false})",
-        "int compareIgnoreCase (String other)"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_core/lib/src/extensions/string/validators.dart",
-      "domain": "extensions",
-      "family": "string",
-      "reference": "references/extensions-values.md",
-      "imports": [
-        "package:nexa_core/nexa_core.dart",
-        "package:nexa_core/string.dart",
-        "package:nexa_ui/nexa_ui.dart",
-        "package:nexa_ui/utilities.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_core/nexa_core.dart",
       "internal": false,
       "directImportAllowed": true
     },
@@ -31909,12 +31855,12 @@
       "internal": true,
       "directImportAllowed": false,
       "declarations": [
-        "StringConversions",
-        "StringNormalization"
+        "MyStringCase",
+        "MyStringConverters"
       ],
       "exportedDeclarations": [
-        "StringConversions",
-        "StringNormalization"
+        "MyStringCase",
+        "MyStringConverters"
       ],
       "exposedBy": [
         "package:nexa_core/nexa_core.dart",
@@ -31963,10 +31909,10 @@
       "internal": true,
       "directImportAllowed": false,
       "declarations": [
-        "MiscExtensions"
+        "MyStringMisc"
       ],
       "exportedDeclarations": [
-        "MiscExtensions"
+        "MyStringMisc"
       ],
       "exposedBy": [
         "package:nexa_core/nexa_core.dart",
@@ -31983,7 +31929,7 @@
         "packages/nexa_core/lib/src/extensions/string/string_similarity.dart",
         "packages/nexa_core/lib/src/extensions/string/validators.dart"
       ],
-      "privateDeclarationCount": 0,
+      "privateDeclarationCount": 2,
       "platforms": []
     },
     {
@@ -31994,10 +31940,10 @@
       "internal": true,
       "directImportAllowed": false,
       "declarations": [
-        "StringOperators"
+        "MyStringOperators"
       ],
       "exportedDeclarations": [
-        "StringOperators"
+        "MyStringOperators"
       ],
       "exposedBy": [
         "package:nexa_core/nexa_core.dart",
@@ -32025,10 +31971,10 @@
       "internal": true,
       "directImportAllowed": false,
       "declarations": [
-        "SanitizerExtensions"
+        "MyStringSanitizers"
       ],
       "exportedDeclarations": [
-        "SanitizerExtensions"
+        "MyStringSanitizers"
       ],
       "exposedBy": [
         "package:nexa_core/nexa_core.dart",
@@ -32045,7 +31991,7 @@
         "packages/nexa_core/lib/src/extensions/string/string_similarity.dart",
         "packages/nexa_core/lib/src/extensions/string/validators.dart"
       ],
-      "privateDeclarationCount": 0,
+      "privateDeclarationCount": 1,
       "platforms": []
     },
     {
@@ -32057,25 +32003,23 @@
       "directImportAllowed": false,
       "declarations": [
         "InvalidConfigurationError",
-        "LRUCache",
+        "MyStringSimilarity",
         "SimilarityAlgorithm",
         "SimilarityResult",
         "StringSimilarity",
         "StringSimilarityBuilder",
         "StringSimilarityConfig",
-        "StringSimilarityError",
-        "StringSimilarityExtensions"
+        "StringSimilarityError"
       ],
       "exportedDeclarations": [
         "InvalidConfigurationError",
-        "LRUCache",
+        "MyStringSimilarity",
         "SimilarityAlgorithm",
         "SimilarityResult",
         "StringSimilarity",
         "StringSimilarityBuilder",
         "StringSimilarityConfig",
-        "StringSimilarityError",
-        "StringSimilarityExtensions"
+        "StringSimilarityError"
       ],
       "exposedBy": [
         "package:nexa_core/nexa_core.dart",
@@ -32092,7 +32036,7 @@
         "packages/nexa_core/lib/src/extensions/string/sanitizers.dart",
         "packages/nexa_core/lib/src/extensions/string/validators.dart"
       ],
-      "privateDeclarationCount": 1,
+      "privateDeclarationCount": 2,
       "platforms": []
     },
     {
@@ -32103,12 +32047,12 @@
       "internal": true,
       "directImportAllowed": false,
       "declarations": [
-        "StringToFileValidators",
-        "StringValidators"
+        "MyStringFileValidators",
+        "MyStringValidators"
       ],
       "exportedDeclarations": [
-        "StringToFileValidators",
-        "StringValidators"
+        "MyStringFileValidators",
+        "MyStringValidators"
       ],
       "exposedBy": [
         "package:nexa_core/nexa_core.dart",

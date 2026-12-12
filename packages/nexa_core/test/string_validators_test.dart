@@ -19,7 +19,7 @@ void _table<T>(
 void main() {
   _table('isNull', (s) => s.isNull, {
     null: true,
-    'null': true,
+    'null': false,
     '': false,
     'fff': false,
   });
@@ -29,6 +29,7 @@ void main() {
     '': true,
     '  \t\n': true,
     ' a ': false,
+    'null': false,
   });
   _table('isNotBlank', (s) => s.isNotBlank, {'': false, 'a': true});
   _table('isEmail', (s) => s.isEmail, {
@@ -44,7 +45,8 @@ void main() {
   _table('isPhoneNumber', (s) => s.isPhoneNumber, {
     '+30 6912345678': true,
     '(210) 123-4567': true,
-    '12345678': false, // too short
+    '+1 (555) 123-4567': true,
+    '12': false, // too few digits
     '12345678901234567': false, // too long
     'abcdefghij': false,
     null: false,
@@ -54,6 +56,8 @@ void main() {
     'ftp://files.example.com': true,
     'example.com': false,
     '/relative/path': false,
+    'mailto:a@b.com': false,
+    'a:b': false,
     '': false,
   });
   _table('isAlpha', (s) => s.isAlpha, {
@@ -62,9 +66,9 @@ void main() {
     'ab c': false,
     '': false,
   });
-  _table('isLatin', (s) => s.isLatin, {
+  _table('isLettersOnly', (s) => s.isLettersOnly, {
     'this is hello world': true,
-    'this is a τεστ': false,
+    'Café crème τεστ': true,
     'abc1': false,
     ' ': false,
   });
@@ -85,6 +89,8 @@ void main() {
     '-3.5': true,
     '1e3': true,
     'abc': false,
+    'NaN': false,
+    'Infinity': false,
     null: false,
   });
   _table('isInt', (s) => s.isInt, {'42': true, '-7': true, '4.2': false});
@@ -112,6 +118,7 @@ void main() {
   _table('isLowerCase', (s) => s.isLowerCase, {
     'hello world': true,
     'Hello': false,
+    '123': false,
     '': false,
   });
   _table('isUpperCase', (s) => s.isUpperCase, {
@@ -206,14 +213,13 @@ void main() {
   group('isDivisibleBy', () {
     test('accepts int and String divisors', () {
       expect('10'.isDivisibleBy(5), isTrue);
-      expect('10'.isDivisibleBy('2'), isTrue);
+      expect('10'.isDivisibleBy(2), isTrue);
       expect('10'.isDivisibleBy(3), isFalse);
       expect('7.5'.isDivisibleBy(5), isFalse);
     });
 
     test('returns false for zero, invalid input or blank values', () {
       expect('10'.isDivisibleBy(0), isFalse);
-      expect('10'.isDivisibleBy('x'), isFalse);
       expect('abc'.isDivisibleBy(2), isFalse);
       expect(''.isDivisibleBy(2), isFalse);
     });
@@ -242,7 +248,7 @@ void main() {
 
     test('checks a specific version', () {
       expect(v4.isUuid(4), isTrue);
-      expect(v4.isUuid('3'), isFalse);
+      expect(v4.isUuid(3), isFalse);
       expect(v3.isUuid(3), isTrue);
       expect(v5.isUuid(5), isTrue);
       expect(v5.isUuid(4), isFalse);
@@ -257,7 +263,7 @@ void main() {
   group('isISBN', () {
     test('validates ISBN-10 including X check digit', () {
       expect('0-306-40615-2'.isISBN(10), isTrue);
-      expect('080442957X'.isISBN('10'), isTrue);
+      expect('080442957X'.isISBN(10), isTrue);
       expect('0306406153'.isISBN(10), isFalse);
       expect('03064'.isISBN(10), isFalse);
     });
@@ -280,7 +286,7 @@ void main() {
   group('isIP', () {
     test('IPv4', () {
       expect('192.168.1.1'.isIP(4), isTrue);
-      expect('255.255.255.255'.isIP('4'), isTrue);
+      expect('255.255.255.255'.isIP(4), isTrue);
       expect('256.1.1.1'.isIP(4), isFalse);
       expect('1.2.3'.isIP(4), isFalse);
     });
@@ -345,7 +351,9 @@ void main() {
       expect('Hello'.equalsIgnoreCase('hELLO'), isTrue);
       expect('Hello World'.equalsIgnoreCase('hello'), isFalse);
       expect('Hello'.equalsIgnoreCase(null), isFalse);
-      expect(''.equalsIgnoreCase(null), isTrue);
+      expect(''.equalsIgnoreCase(null), isFalse);
+      expect(''.equalsIgnoreCase(''), isTrue);
+      expect((null as String?).equalsIgnoreCase(null), isTrue);
     });
 
     test('containsIgnoreCase', () {
@@ -375,11 +383,11 @@ void main() {
     test('isIn', () {
       expect('b'.isIn(['a', 'b']), isTrue);
       expect('2'.isIn([1, 2, 3]), isTrue);
-      expect('ell'.isIn('hello'), isTrue);
+      expect('ell'.isIn(['hello']), isFalse, reason: 'no substring search');
       expect('z'.isIn(['a', 'b']), isFalse);
-      expect('a'.isIn(42), isFalse);
-      expect('a'.isIn(null), isFalse);
-      expect(''.isIn(['']), isFalse);
+      expect('a'.isIn(const []), isFalse);
+      expect(''.isIn(['']), isTrue);
+      expect((null as String?).isIn([null]), isFalse);
     });
 
     test('containsAny', () {
@@ -412,7 +420,7 @@ void main() {
       'notes.txt': (s) => s.isTxt,
       'letter.docx': (s) => s.isDoc,
       'sheet.xlsx': (s) => s.isExcel,
-      'deck.pptx': (s) => s.isPPT,
+      'deck.pptx': (s) => s.isPpt,
       'Report.PDF': (s) => s.isPdf,
       'icon.svg': (s) => s.isSvg,
       'data.csv': (s) => s.isCsv,
@@ -423,16 +431,23 @@ void main() {
     cases.forEach((input, check) {
       test('$input is detected', () {
         expect(check(input), isTrue);
-        expect(input.isFile, isTrue);
+        expect(input.isKnownFileType, isTrue);
       });
     });
 
     test('rejects other extensions and blank input', () {
       expect('archive.mp3'.isImage, isFalse);
       expect('notes.md'.isTxt, isFalse);
-      expect('program.exe'.isFile, isFalse);
+      expect('program.exe'.isKnownFileType, isFalse);
       const String? missing = null;
-      expect(missing.isFile, isFalse);
+      expect(missing.isKnownFileType, isFalse);
+    });
+
+    test('MIME types are recognised', () {
+      expect('image/png'.isImage, isTrue);
+      expect('application/pdf'.isPdf, isTrue);
+      expect('image/svg+xml'.isImage, isFalse);
+      expect('image/svg+xml'.isSvg, isTrue);
     });
   });
 

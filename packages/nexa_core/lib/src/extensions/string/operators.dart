@@ -1,73 +1,8 @@
 import './string_similarity.dart';
 import './validators.dart';
-import 'converters.dart';
 
 /// Operator-style transformations and slicing helpers for nullable strings.
-extension StringOperators on String? {
-  /// Returns `true` when this string length is greater than [s].length.
-  ///
-  /// Returns `false` for blank values.
-  ///
-  /// ### Example
-  ///
-  /// ```dart
-  /// String foo = 'Hello';
-  /// bool isMore = foo > 'Hi'; // returns true.
-  /// ```
-  bool operator >(String s) {
-    if (isBlank) return false;
-
-    return this!.length > s.length;
-  }
-
-  /// Returns `true` when this string length is greater than or equal to [s].length.
-  ///
-  /// Returns `false` for blank values.
-  ///
-  /// ### Example
-  ///
-  /// ```dart
-  /// String foo = 'Hello';
-  /// bool isMoreOrEqual = foo >= 'Hi'; // returns true.
-  /// ```
-  bool operator >=(String s) {
-    if (isBlank) return false;
-
-    return this!.length >= s.length;
-  }
-
-  /// Returns `true` when this string length is less than [s].length.
-  ///
-  /// Returns `false` for blank values.
-  ///
-  /// ### Example
-  ///
-  /// ```dart
-  /// String foo = 'Hello';
-  /// bool isLess = foo < 'Hi'; // returns false.
-  /// ```
-  bool operator <(String s) {
-    if (isBlank) return false;
-
-    return this!.length < s.length;
-  }
-
-  /// Returns `true` when this string length is less than or equal to [s].length.
-  ///
-  /// Returns `false` for blank values.
-  ///
-  /// ### Example
-  ///
-  /// ```dart
-  /// String foo = 'Hello';
-  /// bool isLessOrEqual = foo <= 'Hi'; // returns false.
-  /// ```
-  bool operator <=(String s) {
-    if (isBlank) return false;
-
-    return this!.length <= s.length;
-  }
-
+extension MyStringOperators on String? {
   /// Removes all occurrences of [s] from this string using the `-` operator.
   ///
   /// Example:
@@ -138,25 +73,6 @@ extension StringOperators on String? {
           ..write(value)
           ..write(this!.substring(index)))
         .toString();
-  }
-
-  /// Replaces the first occurrence of [pattern] with [replacement].
-  ///
-  /// Returns this value when `null` or when [pattern] is not found.
-  ///
-  /// ### Example
-  ///
-  /// ```dart
-  /// String s = "esentis".replaceFirst("s", "S"); // returns "eSentis";
-  /// ```
-  String? replaceFirst(String pattern, String replacement) {
-    if (isNull) return this;
-
-    final int index = this!.indexOf(pattern);
-
-    if (index == -1) return this!;
-
-    return this!.replaceRange(index, index + pattern.length, replacement);
   }
 
   /// Replaces the last occurrence of [pattern] with [replacement].
@@ -252,19 +168,6 @@ extension StringOperators on String? {
     return occurrences;
   }
 
-  /// Repeats this string [count] times.
-  ///
-  /// ### Example
-  /// ```dart
-  /// String foo = 'foo';
-  /// String fooRepeated = foo.repeat(5); // 'foofoofoofoofoo'
-  /// ```
-  String? repeat(int count) {
-    if (isBlank || count <= 0) return this;
-
-    return this! * count;
-  }
-
   /// Squeezes duplicate runs of [char] down to a single [char].
   ///
   /// ### Example
@@ -286,78 +189,16 @@ extension StringOperators on String? {
     return sb;
   }
 
-  /// Converts slash direction based on [direction].
-  ///
-  /// `0 = / -> \\`
-  ///
-  /// `1 = \\-> /`
-  ///
-  /// ### Example
-  /// ```dart
-  /// String foo1 = 'C:/Documents/user/test';
-  /// String revFoo1 = foo1.reverseSlash(0); // returns 'C:\Documents\user\test'
-  ///
-  /// String foo2 = 'C:\\Documents\\user\\test';
-  /// String revFoo2 = foo2.reverseSlash(1); // returns 'C:/Documents/user/test'
-  /// ```
-  String? reverseSlash(int direction) {
-    if (isBlank) return this;
-
-    switch (direction) {
-      case 0:
-        return this!.replaceAll('/', r'\');
-      case 1:
-        return this!.replaceAll(r'\', '/');
-      default:
-        return this;
-    }
-  }
-
-  /// Returns character at [index], or `null` when out of bounds.
-  ///
-  /// ### Example
+  /// The character at [index], or `null` when this value is `null` or
+  /// [index] is out of range.
   ///
   /// ```dart
-  /// String foo1 = 'esentis';
-  /// String char1 = foo1.charAt(0); // returns 'e'
-  /// String char2 = foo1.charAt(3); // returns 'n'
-  /// String? char3 = foo1.charAt(-20); // returns null
-  /// String? char4 = foo1.charAt(20); // returns null
+  /// 'abc'.charAt(1); // b
+  /// 'abc'.charAt(5); // null
   /// ```
   String? charAt(int index) {
-    if (isBlank) return this;
-
-    if (index >= this!.length || index < 0) return null;
-
-    return this!.split('')[index];
-  }
-
-  /// Returns this string with [suffix] appended.
-  ///
-  /// ### Example
-  ///
-  /// ```dart
-  /// String foo = 'hello';
-  /// String newFoo = foo.append(' world'); // hello world
-  /// ```
-  String append(String suffix) {
-    if (isBlank) return suffix;
-
-    return this! + suffix;
-  }
-
-  /// Returns this string with [prefix] prepended.
-  ///
-  /// ### Example
-  ///
-  /// ```dart
-  /// String foo = 'world';
-  /// String newFoo = foo.prepend('hello '); // hello world
-  /// ```
-  String prepend(String prefix) {
-    if (isBlank) return prefix;
-
-    return prefix + this!;
+    if (this == null || index < 0 || index >= this!.length) return null;
+    return this![index];
   }
 
   /// Returns substring to the left of the first [pattern].
@@ -470,21 +311,6 @@ extension StringOperators on String? {
     final int rightPadding = totalPadding - leftPadding;
 
     return char * leftPadding + this! + char * rightPadding;
-  }
-
-  /// Returns this string with characters shuffled randomly.
-  ///
-  /// ### Example
-  /// ```dart
-  /// String foo1 = 'esentis';
-  /// String shuffled = foo.shuffle; // 'tsniees'
-  /// ```
-  String? get shuffle {
-    if (isBlank) return this;
-
-    final stringArray = toArray..shuffle();
-
-    return stringArray.join();
   }
 
   /// Measures similarity to [other] using the selected [algorithm].
