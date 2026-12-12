@@ -28,5 +28,5 @@ export 'src/utilities/faker.dart';
 export 'src/utilities/guid.dart';
 export 'src/utilities/logger.dart';
 export 'src/utilities/run_catching.dart';
+export 'src/utilities/stopwatch.dart';
 export 'src/utilities/timeago/index.dart';
-export 'src/utilities/timer.dart';

@@ -1,15 +1,15 @@
-import 'lookupmessages.dart';
+part of '../timeago.dart';
 
 /// Czech Messages
-class CsMessages implements FutureLookupMessages {
+class _CsMessages extends MyTimeAgoFutureMessages {
   @override
-  String prefixAgo() => 'před';
+  String get prefixAgo => 'před';
   @override
-  String prefixFromNow() => 'za';
+  String get prefixFromNow => 'za';
   @override
-  String suffixAgo() => '';
+  String get suffixAgo => '';
   @override
-  String suffixFromNow() => '';
+  String get suffixFromNow => '';
   @override
   String lessThanOneMinute(int seconds) => 'chvílí';
   @override
@@ -63,7 +63,7 @@ class CsMessages implements FutureLookupMessages {
   }
 
   @override
-  String wordSeparator() => ' ';
+  String get wordSeparator => ' ';
 
   // Future dates take the accusative after "za": "za 2 hodiny", "za 5 hodin".
   @override
@@ -90,15 +90,15 @@ class CsMessages implements FutureLookupMessages {
 }
 
 /// Czech short Messages
-class CsShortMessages implements LookupMessages {
+class _CsShortMessages extends MyTimeAgoMessages {
   @override
-  String prefixAgo() => '';
+  String get prefixAgo => '';
   @override
-  String prefixFromNow() => '';
+  String get prefixFromNow => '';
   @override
-  String suffixAgo() => '';
+  String get suffixAgo => '';
   @override
-  String suffixFromNow() => '';
+  String get suffixFromNow => '';
   @override
   String lessThanOneMinute(int seconds) => 'teď';
   @override
@@ -152,5 +152,5 @@ class CsShortMessages implements LookupMessages {
   }
 
   @override
-  String wordSeparator() => ' ';
+  String get wordSeparator => ' ';
 }

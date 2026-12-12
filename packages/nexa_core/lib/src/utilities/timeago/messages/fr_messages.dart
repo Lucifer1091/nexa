@@ -1,15 +1,15 @@
-import 'lookupmessages.dart';
+part of '../timeago.dart';
 
 /// French messages
-class FrMessages implements LookupMessages {
+class _FrMessages extends MyTimeAgoMessages {
   @override
-  String prefixAgo() => 'il y a';
+  String get prefixAgo => 'il y a';
   @override
-  String prefixFromNow() => "d'ici";
+  String get prefixFromNow => "d'ici";
   @override
-  String suffixAgo() => '';
+  String get suffixAgo => '';
   @override
-  String suffixFromNow() => '';
+  String get suffixFromNow => '';
   @override
   String lessThanOneMinute(int seconds) => "moins d'une minute";
 
@@ -30,19 +30,19 @@ class FrMessages implements LookupMessages {
   String years(int years) => years == 1 ? 'un an' : '$years ans';
 
   @override
-  String wordSeparator() => ' ';
+  String get wordSeparator => ' ';
 }
 
 /// French short messages
-class FrShortMessages implements LookupMessages {
+class _FrShortMessages extends MyTimeAgoMessages {
   @override
-  String prefixAgo() => 'il y a';
+  String get prefixAgo => 'il y a';
   @override
-  String prefixFromNow() => "d'ici";
+  String get prefixFromNow => "d'ici";
   @override
-  String suffixAgo() => '';
+  String get suffixAgo => '';
   @override
-  String suffixFromNow() => '';
+  String get suffixFromNow => '';
   @override
   String lessThanOneMinute(int seconds) => "moins d'une minute";
 
@@ -62,5 +62,5 @@ class FrShortMessages implements LookupMessages {
   String years(int years) => years == 1 ? '1 an' : '$years ans';
 
   @override
-  String wordSeparator() => ' ';
+  String get wordSeparator => ' ';
 }

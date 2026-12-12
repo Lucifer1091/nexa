@@ -1,15 +1,15 @@
-import 'lookupmessages.dart';
+part of '../timeago.dart';
 
 /// German Messages
-class DeMessages implements LookupMessages {
+class _DeMessages extends MyTimeAgoMessages {
   @override
-  String prefixAgo() => 'vor';
+  String get prefixAgo => 'vor';
   @override
-  String prefixFromNow() => 'in';
+  String get prefixFromNow => 'in';
   @override
-  String suffixAgo() => '';
+  String get suffixAgo => '';
   @override
-  String suffixFromNow() => '';
+  String get suffixFromNow => '';
   @override
   String lessThanOneMinute(int seconds) => 'weniger als eine Minute';
 
@@ -69,19 +69,19 @@ class DeMessages implements LookupMessages {
   }
 
   @override
-  String wordSeparator() => ' ';
+  String get wordSeparator => ' ';
 }
 
 /// German short Messages
-class DeShortMessages implements LookupMessages {
+class _DeShortMessages extends MyTimeAgoMessages {
   @override
-  String prefixAgo() => '';
+  String get prefixAgo => '';
   @override
-  String prefixFromNow() => '';
+  String get prefixFromNow => '';
   @override
-  String suffixAgo() => '';
+  String get suffixAgo => '';
   @override
-  String suffixFromNow() => '';
+  String get suffixFromNow => '';
   @override
   String lessThanOneMinute(int seconds) => 'Jetzt';
   @override
@@ -140,5 +140,5 @@ class DeShortMessages implements LookupMessages {
   }
 
   @override
-  String wordSeparator() => ' ';
+  String get wordSeparator => ' ';
 }

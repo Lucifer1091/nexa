@@ -132,7 +132,7 @@ extension MyMapHelpers<K, V> on Map<K, V> {
     for (final MapEntry(:key, :value) in entries) {
       sb.writeln('$indent$key$separator$value');
     }
-    logger.debug(sb.toString());
+    logs.debug(sb.toString());
   }
 }
 

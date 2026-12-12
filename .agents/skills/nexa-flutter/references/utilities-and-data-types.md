@@ -1749,7 +1749,7 @@ Owned public members:
 
 ### Purpose
 
-Arabic Messages
+A utility class for handling clipboard operations.
 
 ### Setup and platform
 
@@ -1769,8 +1769,8 @@ import 'package:nexa_core/nexa_core.dart';
 ### State, callbacks, and async
 
 - No public controller type is declared in this family.
-- Callback-bearing types: `Clipboard`, `CommonUtils`, `MyDebouncer`, `MyThrottler`, `MyTimer`.
-- Async-bearing types: `Clipboard`, `MyCache`, `MyCancelableOperation`, `MyCancelableRetry`, `MyDebouncer`, `MyThrottler`, `MyTimer`, `System`, `UrlLauncher`, `Vibration`, `runCatchingAsync`.
+- Callback-bearing types: `Clipboard`, `CommonUtils`, `MyCancelableRetry`, `MyDebouncer`, `MyThrottler`.
+- Async-bearing types: `Clipboard`, `MyCache`, `MyCancelableRetry`, `MyDebouncer`, `MyFutureCatching`, `MyStopwatch`, `MyThrottler`, `System`, `UrlLauncher`, `Vibration`, `runCatchingAsync`.
 
 ### Common mistakes
 
@@ -1779,151 +1779,7 @@ import 'package:nexa_core/nexa_core.dart';
 
 ### Related public symbols
 
-`ArMessages`, `ArShortMessages`, `AzMessages`, `AzShortMessages`, `CaMessages`, `CaShortMessages`, `CancelableCompleterX`, `Clipboard`, `CommonUtils`, `CsMessages`, `CsShortMessages`, `DaMessages`, `DaShortMessages`, `DeMessages`, `DeShortMessages`, `DvMessages`, `DvShortMessages`, `EnMessages`, `EnShortMessages`, `EsMessages`, `EsShortMessages`, `FaMessages`, `FaShortMessages`, `FrMessages`, `FrShortMessages`, `FutureLookupMessages`, `GrMessages`, `GrShortMessages`, `HeMessages`, `HeShortMessages`, `HiMessages`, `HiShortMessages`, `HuMessages`, `HuShortMessages`, `IdMessages`, `IdShortMessages`, `ImageBg`, `ImageColor`, `ImageSet`, `ImageType`, `ItMessages`, `ItShortMessages`, `JaMessages`, `JaShortMessages`, `KmMessages`, `KmShortMessages`, `KoMessages`, `KoShortMessages`, `KuMessages`, `KuShortMessages`, `LookupMessages`, `MyBrowserConfiguration`, `MyCache`, `MyCancelableCompleter`, `MyCancelableOperation`, `MyCancelableRetry`, `MyDebouncer`, `MyFaker`, `MyGuid`, `MyLaunchMode`, `MyLogLevel`, `MyLogger`, `MyPlatform`, `MyRandomImage`, `MyThrottler`, `MyTimeAgo`, `MyTimer`, `MyWebViewConfiguration`, `NlMessages`, `NlShortMessages`, `PlMessages`, `PlShortMessages`, `RoMessages`, `RoShortMessages`, `RuMessages`, `RuShortMessages`, `SvMessages`, `SvShortMessages`, `System`, `TaMessages`, `TaShortMessages`, `ThMessages`, `ThShortMessages`, `TrMessages`, `TrShortMessages`, `UrlLauncher`, `ViMessages`, `ViShortMessages`, `Vibration`, `ZhMessages`, `ZhShortMessages`, `logger`, `runCatching`, `runCatchingAsync`
-
-### `ArMessages`
-
-- Kind: class
-- Import: `package:nexa_core/nexa_core.dart`
-- Source: `packages/nexa_core/lib/src/utilities/timeago/messages/ar_messages.dart`
-- Signature: `class ArMessages implements LookupMessages`
-
-Arabic Messages
-
-Owned public members:
-- `String days (int days)`
-- `String hours (int hours)`
-- `String lessThanOneMinute (int seconds)`
-- `String minutes (int minutes)`
-- `String months (int months)`
-- `String prefixAgo ()`
-- `String prefixFromNow ()`
-- `String suffixAgo ()`
-- `String suffixFromNow ()`
-- `String wordSeparator ()`
-- `String years (int years)`
-
-### `ArShortMessages`
-
-- Kind: class
-- Import: `package:nexa_core/nexa_core.dart`
-- Source: `packages/nexa_core/lib/src/utilities/timeago/messages/ar_messages.dart`
-- Signature: `class ArShortMessages implements LookupMessages`
-
-Arabic short Messages
-
-Owned public members:
-- `String days (int days)`
-- `String hours (int hours)`
-- `String lessThanOneMinute (int seconds)`
-- `String minutes (int minutes)`
-- `String months (int months)`
-- `String prefixAgo ()`
-- `String prefixFromNow ()`
-- `String suffixAgo ()`
-- `String suffixFromNow ()`
-- `String wordSeparator ()`
-- `String years (int years)`
-
-### `AzMessages`
-
-- Kind: class
-- Import: `package:nexa_core/nexa_core.dart`
-- Source: `packages/nexa_core/lib/src/utilities/timeago/messages/az_messages.dart`
-- Signature: `class AzMessages implements LookupMessages`
-
-Azeri Messages
-
-Owned public members:
-- `String days (int days)`
-- `String hours (int hours)`
-- `String lessThanOneMinute (int seconds)`
-- `String minutes (int minutes)`
-- `String months (int months)`
-- `String prefixAgo ()`
-- `String prefixFromNow ()`
-- `String suffixAgo ()`
-- `String suffixFromNow ()`
-- `String wordSeparator ()`
-- `String years (int years)`
-
-### `AzShortMessages`
-
-- Kind: class
-- Import: `package:nexa_core/nexa_core.dart`
-- Source: `packages/nexa_core/lib/src/utilities/timeago/messages/az_messages.dart`
-- Signature: `class AzShortMessages implements LookupMessages`
-
-Azeri short Messages
-
-Owned public members:
-- `String days (int days)`
-- `String hours (int hours)`
-- `String lessThanOneMinute (int seconds)`
-- `String minutes (int minutes)`
-- `String months (int months)`
-- `String prefixAgo ()`
-- `String prefixFromNow ()`
-- `String suffixAgo ()`
-- `String suffixFromNow ()`
-- `String wordSeparator ()`
-- `String years (int years)`
-
-### `CaMessages`
-
-- Kind: class
-- Import: `package:nexa_core/nexa_core.dart`
-- Source: `packages/nexa_core/lib/src/utilities/timeago/messages/ca_messages.dart`
-- Signature: `class CaMessages implements LookupMessages`
-
-Catalan Messages
-
-Owned public members:
-- `String days (int days)`
-- `String hours (int hours)`
-- `String lessThanOneMinute (int seconds)`
-- `String minutes (int minutes)`
-- `String months (int months)`
-- `String prefixAgo ()`
-- `String prefixFromNow ()`
-- `String suffixAgo ()`
-- `String suffixFromNow ()`
-- `String wordSeparator ()`
-- `String years (int years)`
-
-### `CaShortMessages`
-
-- Kind: class
-- Import: `package:nexa_core/nexa_core.dart`
-- Source: `packages/nexa_core/lib/src/utilities/timeago/messages/ca_messages.dart`
-- Signature: `class CaShortMessages implements LookupMessages`
-
-Catalan short Messages
-
-Owned public members:
-- `String days (int days)`
-- `String hours (int hours)`
-- `String lessThanOneMinute (int seconds)`
-- `String minutes (int minutes)`
-- `String months (int months)`
-- `String prefixAgo ()`
-- `String prefixFromNow ()`
-- `String suffixAgo ()`
-- `String suffixFromNow ()`
-- `String wordSeparator ()`
-- `String years (int years)`
-
-### `CancelableCompleterX`
-
-- Kind: extension
-- Import: `package:nexa_core/nexa_core.dart`
-- Source: `packages/nexa_core/lib/src/utilities/cancelable_retry.dart`
-- Signature: `extension CancelableCompleterX<T> on MyCancelableCompleter<T>`
-
-Extra helpers for [MyCancelableCompleter].
-
-Owned public members:
-- `void completeErrorIfPending (Object error, StackTrace stackTrace)`
+`Clipboard`, `CommonUtils`, `ImageBg`, `ImageColor`, `ImageSet`, `ImageType`, `MyBenchmark`, `MyBrowserConfiguration`, `MyCache`, `MyCallCanceled`, `MyCancelableRetry`, `MyDebouncer`, `MyFaker`, `MyFutureCatching`, `MyGuid`, `MyLaunchMode`, `MyLogLevel`, `MyLogRecord`, `MyLogSink`, `MyLogger`, `MyPlatform`, `MyRandomImage`, `MyRetryCallback`, `MyStopwatch`, `MyThrottler`, `MyTimeAgo`, `MyTimeAgoFutureMessages`, `MyTimeAgoMessages`, `MyTimeUnit`, `MyWebViewConfiguration`, `System`, `UrlLauncher`, `Vibration`, `logs`, `runCatching`, `runCatchingAsync`
 
 ### `Clipboard`
 
@@ -1973,611 +1829,6 @@ Owned public members:
 - `static int randomInt (int max, [int? min, int? seed])`
 - `static void afterBuildCreated (VoidCallback? onCreated)`
 - `void timer ({required Duration duration, required void Function(Duration time) onTick, VoidCallback? onDone})`
-
-### `CsMessages`
-
-- Kind: class
-- Import: `package:nexa_core/nexa_core.dart`
-- Source: `packages/nexa_core/lib/src/utilities/timeago/messages/cs_messages.dart`
-- Signature: `class CsMessages implements FutureLookupMessages`
-
-Czech Messages
-
-Owned public members:
-- `String days (int days)`
-- `String daysFromNow (int days)`
-- `String hours (int hours)`
-- `String hoursFromNow (int hours)`
-- `String lessThanOneMinute (int seconds)`
-- `String lessThanOneMinuteFromNow (int seconds)`
-- `String minutes (int minutes)`
-- `String minutesFromNow (int minutes)`
-- `String months (int months)`
-- `String monthsFromNow (int months)`
-- `String prefixAgo ()`
-- `String prefixFromNow ()`
-- `String suffixAgo ()`
-- `String suffixFromNow ()`
-- `String wordSeparator ()`
-- `String years (int years)`
-- `String yearsFromNow (int years)`
-
-### `CsShortMessages`
-
-- Kind: class
-- Import: `package:nexa_core/nexa_core.dart`
-- Source: `packages/nexa_core/lib/src/utilities/timeago/messages/cs_messages.dart`
-- Signature: `class CsShortMessages implements LookupMessages`
-
-Czech short Messages
-
-Owned public members:
-- `String days (int days)`
-- `String hours (int hours)`
-- `String lessThanOneMinute (int seconds)`
-- `String minutes (int minutes)`
-- `String months (int months)`
-- `String prefixAgo ()`
-- `String prefixFromNow ()`
-- `String suffixAgo ()`
-- `String suffixFromNow ()`
-- `String wordSeparator ()`
-- `String years (int years)`
-
-### `DaMessages`
-
-- Kind: class
-- Import: `package:nexa_core/nexa_core.dart`
-- Source: `packages/nexa_core/lib/src/utilities/timeago/messages/da_messages.dart`
-- Signature: `class DaMessages implements LookupMessages`
-
-Danish Messages
-
-Owned public members:
-- `String days (int days)`
-- `String hours (int hours)`
-- `String lessThanOneMinute (int seconds)`
-- `String minutes (int minutes)`
-- `String months (int months)`
-- `String prefixAgo ()`
-- `String prefixFromNow ()`
-- `String suffixAgo ()`
-- `String suffixFromNow ()`
-- `String wordSeparator ()`
-- `String years (int years)`
-
-### `DaShortMessages`
-
-- Kind: class
-- Import: `package:nexa_core/nexa_core.dart`
-- Source: `packages/nexa_core/lib/src/utilities/timeago/messages/da_messages.dart`
-- Signature: `class DaShortMessages implements LookupMessages`
-
-Danish short Messages
-
-Owned public members:
-- `String days (int days)`
-- `String hours (int hours)`
-- `String lessThanOneMinute (int seconds)`
-- `String minutes (int minutes)`
-- `String months (int months)`
-- `String prefixAgo ()`
-- `String prefixFromNow ()`
-- `String suffixAgo ()`
-- `String suffixFromNow ()`
-- `String wordSeparator ()`
-- `String years (int years)`
-
-### `DeMessages`
-
-- Kind: class
-- Import: `package:nexa_core/nexa_core.dart`
-- Source: `packages/nexa_core/lib/src/utilities/timeago/messages/de_messages.dart`
-- Signature: `class DeMessages implements LookupMessages`
-
-German Messages
-
-Owned public members:
-- `String days (int days)`
-- `String hours (int hours)`
-- `String lessThanOneMinute (int seconds)`
-- `String minutes (int minutes)`
-- `String months (int months)`
-- `String prefixAgo ()`
-- `String prefixFromNow ()`
-- `String suffixAgo ()`
-- `String suffixFromNow ()`
-- `String wordSeparator ()`
-- `String years (int years)`
-
-### `DeShortMessages`
-
-- Kind: class
-- Import: `package:nexa_core/nexa_core.dart`
-- Source: `packages/nexa_core/lib/src/utilities/timeago/messages/de_messages.dart`
-- Signature: `class DeShortMessages implements LookupMessages`
-
-German short Messages
-
-Owned public members:
-- `String days (int days)`
-- `String hours (int hours)`
-- `String lessThanOneMinute (int seconds)`
-- `String minutes (int minutes)`
-- `String months (int months)`
-- `String prefixAgo ()`
-- `String prefixFromNow ()`
-- `String suffixAgo ()`
-- `String suffixFromNow ()`
-- `String wordSeparator ()`
-- `String years (int years)`
-
-### `DvMessages`
-
-- Kind: class
-- Import: `package:nexa_core/nexa_core.dart`
-- Source: `packages/nexa_core/lib/src/utilities/timeago/messages/dv_messages.dart`
-- Signature: `class DvMessages implements LookupMessages`
-
-Divehi Messages
-
-Owned public members:
-- `String days (int days)`
-- `String hours (int hours)`
-- `String lessThanOneMinute (int seconds)`
-- `String minutes (int minutes)`
-- `String months (int months)`
-- `String prefixAgo ()`
-- `String prefixFromNow ()`
-- `String suffixAgo ()`
-- `String suffixFromNow ()`
-- `String wordSeparator ()`
-- `String years (int years)`
-
-### `DvShortMessages`
-
-- Kind: class
-- Import: `package:nexa_core/nexa_core.dart`
-- Source: `packages/nexa_core/lib/src/utilities/timeago/messages/dv_messages.dart`
-- Signature: `class DvShortMessages implements LookupMessages`
-
-Divehi short Messages
-
-Owned public members:
-- `String days (int days)`
-- `String hours (int hours)`
-- `String lessThanOneMinute (int seconds)`
-- `String minutes (int minutes)`
-- `String months (int months)`
-- `String prefixAgo ()`
-- `String prefixFromNow ()`
-- `String suffixAgo ()`
-- `String suffixFromNow ()`
-- `String wordSeparator ()`
-- `String years (int years)`
-
-### `EnMessages`
-
-- Kind: class
-- Import: `package:nexa_core/nexa_core.dart`
-- Source: `packages/nexa_core/lib/src/utilities/timeago/messages/en_messages.dart`
-- Signature: `class EnMessages implements LookupMessages`
-
-English Messages
-
-Owned public members:
-- `String days (int days)`
-- `String hours (int hours)`
-- `String lessThanOneMinute (int seconds)`
-- `String minutes (int minutes)`
-- `String months (int months)`
-- `String prefixAgo ()`
-- `String prefixFromNow ()`
-- `String suffixAgo ()`
-- `String suffixFromNow ()`
-- `String wordSeparator ()`
-- `String years (int years)`
-
-### `EnShortMessages`
-
-- Kind: class
-- Import: `package:nexa_core/nexa_core.dart`
-- Source: `packages/nexa_core/lib/src/utilities/timeago/messages/en_messages.dart`
-- Signature: `class EnShortMessages implements LookupMessages`
-
-English short Messages
-
-Owned public members:
-- `String days (int days)`
-- `String hours (int hours)`
-- `String lessThanOneMinute (int seconds)`
-- `String minutes (int minutes)`
-- `String months (int months)`
-- `String prefixAgo ()`
-- `String prefixFromNow ()`
-- `String suffixAgo ()`
-- `String suffixFromNow ()`
-- `String wordSeparator ()`
-- `String years (int years)`
-
-### `EsMessages`
-
-- Kind: class
-- Import: `package:nexa_core/nexa_core.dart`
-- Source: `packages/nexa_core/lib/src/utilities/timeago/messages/es_messages.dart`
-- Signature: `class EsMessages implements LookupMessages`
-
-Spanish Messages
-
-Owned public members:
-- `String days (int days)`
-- `String hours (int hours)`
-- `String lessThanOneMinute (int seconds)`
-- `String minutes (int minutes)`
-- `String months (int months)`
-- `String prefixAgo ()`
-- `String prefixFromNow ()`
-- `String suffixAgo ()`
-- `String suffixFromNow ()`
-- `String wordSeparator ()`
-- `String years (int years)`
-
-### `EsShortMessages`
-
-- Kind: class
-- Import: `package:nexa_core/nexa_core.dart`
-- Source: `packages/nexa_core/lib/src/utilities/timeago/messages/es_messages.dart`
-- Signature: `class EsShortMessages implements LookupMessages`
-
-Spanish short Messages
-
-Owned public members:
-- `String days (int days)`
-- `String hours (int hours)`
-- `String lessThanOneMinute (int seconds)`
-- `String minutes (int minutes)`
-- `String months (int months)`
-- `String prefixAgo ()`
-- `String prefixFromNow ()`
-- `String suffixAgo ()`
-- `String suffixFromNow ()`
-- `String wordSeparator ()`
-- `String years (int years)`
-
-### `FaMessages`
-
-- Kind: class
-- Import: `package:nexa_core/nexa_core.dart`
-- Source: `packages/nexa_core/lib/src/utilities/timeago/messages/fa_messages.dart`
-- Signature: `class FaMessages implements LookupMessages`
-
-Farsi Messages
-
-Owned public members:
-- `String days (int days)`
-- `String hours (int hours)`
-- `String lessThanOneMinute (int seconds)`
-- `String minutes (int minutes)`
-- `String months (int months)`
-- `String prefixAgo ()`
-- `String prefixFromNow ()`
-- `String suffixAgo ()`
-- `String suffixFromNow ()`
-- `String wordSeparator ()`
-- `String years (int years)`
-
-### `FaShortMessages`
-
-- Kind: class
-- Import: `package:nexa_core/nexa_core.dart`
-- Source: `packages/nexa_core/lib/src/utilities/timeago/messages/fa_messages.dart`
-- Signature: `class FaShortMessages implements LookupMessages`
-
-Farsi short Messages
-
-Owned public members:
-- `String days (int days)`
-- `String hours (int hours)`
-- `String lessThanOneMinute (int seconds)`
-- `String minutes (int minutes)`
-- `String months (int months)`
-- `String prefixAgo ()`
-- `String prefixFromNow ()`
-- `String suffixAgo ()`
-- `String suffixFromNow ()`
-- `String wordSeparator ()`
-- `String years (int years)`
-
-### `FrMessages`
-
-- Kind: class
-- Import: `package:nexa_core/nexa_core.dart`
-- Source: `packages/nexa_core/lib/src/utilities/timeago/messages/fr_messages.dart`
-- Signature: `class FrMessages implements LookupMessages`
-
-French messages
-
-Owned public members:
-- `String days (int days)`
-- `String hours (int hours)`
-- `String lessThanOneMinute (int seconds)`
-- `String minutes (int minutes)`
-- `String months (int months)`
-- `String prefixAgo ()`
-- `String prefixFromNow ()`
-- `String suffixAgo ()`
-- `String suffixFromNow ()`
-- `String wordSeparator ()`
-- `String years (int years)`
-
-### `FrShortMessages`
-
-- Kind: class
-- Import: `package:nexa_core/nexa_core.dart`
-- Source: `packages/nexa_core/lib/src/utilities/timeago/messages/fr_messages.dart`
-- Signature: `class FrShortMessages implements LookupMessages`
-
-French short messages
-
-Owned public members:
-- `String days (int days)`
-- `String hours (int hours)`
-- `String lessThanOneMinute (int seconds)`
-- `String minutes (int minutes)`
-- `String months (int months)`
-- `String prefixAgo ()`
-- `String prefixFromNow ()`
-- `String suffixAgo ()`
-- `String suffixFromNow ()`
-- `String wordSeparator ()`
-- `String years (int years)`
-
-### `FutureLookupMessages`
-
-- Kind: class
-- Import: `package:nexa_core/nexa_core.dart`
-- Source: `packages/nexa_core/lib/src/utilities/timeago/messages/lookupmessages.dart`
-- Signature: `abstract interface class FutureLookupMessages implements LookupMessages`
-
-Extra texts for languages whose words change form for future dates.
-
-`MyTimeAgo.format` uses these instead of the [LookupMessages] units when
-the date is in the future. Czech, for example, says "před 2 hodinami"
-(2 hours ago) but "za 2 hodiny" (in 2 hours).
-
-Owned public members:
-- `String daysFromNow (int days)`
-- `String hoursFromNow (int hours)`
-- `String lessThanOneMinuteFromNow (int seconds)`
-- `String minutesFromNow (int minutes)`
-- `String monthsFromNow (int months)`
-- `String yearsFromNow (int years)`
-
-### `GrMessages`
-
-- Kind: class
-- Import: `package:nexa_core/nexa_core.dart`
-- Source: `packages/nexa_core/lib/src/utilities/timeago/messages/gr_messages.dart`
-- Signature: `class GrMessages implements LookupMessages`
-
-Greek messages
-
-Owned public members:
-- `String days (int days)`
-- `String hours (int hours)`
-- `String lessThanOneMinute (int seconds)`
-- `String minutes (int minutes)`
-- `String months (int months)`
-- `String prefixAgo ()`
-- `String prefixFromNow ()`
-- `String suffixAgo ()`
-- `String suffixFromNow ()`
-- `String wordSeparator ()`
-- `String years (int years)`
-
-### `GrShortMessages`
-
-- Kind: class
-- Import: `package:nexa_core/nexa_core.dart`
-- Source: `packages/nexa_core/lib/src/utilities/timeago/messages/gr_messages.dart`
-- Signature: `class GrShortMessages implements LookupMessages`
-
-Greek short messages
-
-Owned public members:
-- `String days (int days)`
-- `String hours (int hours)`
-- `String lessThanOneMinute (int seconds)`
-- `String minutes (int minutes)`
-- `String months (int months)`
-- `String prefixAgo ()`
-- `String prefixFromNow ()`
-- `String suffixAgo ()`
-- `String suffixFromNow ()`
-- `String wordSeparator ()`
-- `String years (int years)`
-
-### `HeMessages`
-
-- Kind: class
-- Import: `package:nexa_core/nexa_core.dart`
-- Source: `packages/nexa_core/lib/src/utilities/timeago/messages/he_messages.dart`
-- Signature: `class HeMessages implements LookupMessages`
-
-Hebrew Messages
-
-Owned public members:
-- `String days (int days)`
-- `String hours (int hours)`
-- `String lessThanOneMinute (int seconds)`
-- `String minutes (int minutes)`
-- `String months (int months)`
-- `String prefixAgo ()`
-- `String prefixFromNow ()`
-- `String suffixAgo ()`
-- `String suffixFromNow ()`
-- `String wordSeparator ()`
-- `String years (int years)`
-
-### `HeShortMessages`
-
-- Kind: class
-- Import: `package:nexa_core/nexa_core.dart`
-- Source: `packages/nexa_core/lib/src/utilities/timeago/messages/he_messages.dart`
-- Signature: `class HeShortMessages implements LookupMessages`
-
-Hebrew short Messages
-
-Owned public members:
-- `String days (int days)`
-- `String hours (int hours)`
-- `String lessThanOneMinute (int seconds)`
-- `String minutes (int minutes)`
-- `String months (int months)`
-- `String prefixAgo ()`
-- `String prefixFromNow ()`
-- `String suffixAgo ()`
-- `String suffixFromNow ()`
-- `String wordSeparator ()`
-- `String years (int years)`
-
-### `HiMessages`
-
-- Kind: class
-- Import: `package:nexa_core/nexa_core.dart`
-- Source: `packages/nexa_core/lib/src/utilities/timeago/messages/hi_messages.dart`
-- Signature: `class HiMessages implements LookupMessages`
-
-Hindi Messages
-
-Owned public members:
-- `String days (int days)`
-- `String hours (int hours)`
-- `String lessThanOneMinute (int seconds)`
-- `String minutes (int minutes)`
-- `String months (int months)`
-- `String prefixAgo ()`
-- `String prefixFromNow ()`
-- `String suffixAgo ()`
-- `String suffixFromNow ()`
-- `String wordSeparator ()`
-- `String years (int years)`
-
-### `HiShortMessages`
-
-- Kind: class
-- Import: `package:nexa_core/nexa_core.dart`
-- Source: `packages/nexa_core/lib/src/utilities/timeago/messages/hi_messages.dart`
-- Signature: `class HiShortMessages implements LookupMessages`
-
-Hindi short Messages
-
-Owned public members:
-- `String days (int days)`
-- `String hours (int hours)`
-- `String lessThanOneMinute (int seconds)`
-- `String minutes (int minutes)`
-- `String months (int months)`
-- `String prefixAgo ()`
-- `String prefixFromNow ()`
-- `String suffixAgo ()`
-- `String suffixFromNow ()`
-- `String wordSeparator ()`
-- `String years (int years)`
-
-### `HuMessages`
-
-- Kind: class
-- Import: `package:nexa_core/nexa_core.dart`
-- Source: `packages/nexa_core/lib/src/utilities/timeago/messages/hu_messages.dart`
-- Signature: `class HuMessages implements FutureLookupMessages`
-
-Hungarian Messages
-
-Owned public members:
-- `String days (int days)`
-- `String daysFromNow (int days)`
-- `String hours (int hours)`
-- `String hoursFromNow (int hours)`
-- `String lessThanOneMinute (int seconds)`
-- `String lessThanOneMinuteFromNow (int seconds)`
-- `String minutes (int minutes)`
-- `String minutesFromNow (int minutes)`
-- `String months (int months)`
-- `String monthsFromNow (int months)`
-- `String prefixAgo ()`
-- `String prefixFromNow ()`
-- `String suffixAgo ()`
-- `String suffixFromNow ()`
-- `String wordSeparator ()`
-- `String years (int years)`
-- `String yearsFromNow (int years)`
-
-### `HuShortMessages`
-
-- Kind: class
-- Import: `package:nexa_core/nexa_core.dart`
-- Source: `packages/nexa_core/lib/src/utilities/timeago/messages/hu_messages.dart`
-- Signature: `class HuShortMessages implements LookupMessages`
-
-Hungarian short Messages
-
-Owned public members:
-- `String days (int days)`
-- `String hours (int hours)`
-- `String lessThanOneMinute (int seconds)`
-- `String minutes (int minutes)`
-- `String months (int months)`
-- `String prefixAgo ()`
-- `String prefixFromNow ()`
-- `String suffixAgo ()`
-- `String suffixFromNow ()`
-- `String wordSeparator ()`
-- `String years (int years)`
-
-### `IdMessages`
-
-- Kind: class
-- Import: `package:nexa_core/nexa_core.dart`
-- Source: `packages/nexa_core/lib/src/utilities/timeago/messages/id_messages.dart`
-- Signature: `class IdMessages implements LookupMessages`
-
-Indonesian messages
-
-Owned public members:
-- `String days (int days)`
-- `String hours (int hours)`
-- `String lessThanOneMinute (int seconds)`
-- `String minutes (int minutes)`
-- `String months (int months)`
-- `String prefixAgo ()`
-- `String prefixFromNow ()`
-- `String suffixAgo ()`
-- `String suffixFromNow ()`
-- `String wordSeparator ()`
-- `String years (int years)`
-
-### `IdShortMessages`
-
-- Kind: class
-- Import: `package:nexa_core/nexa_core.dart`
-- Source: `packages/nexa_core/lib/src/utilities/timeago/messages/id_messages.dart`
-- Signature: `class IdShortMessages implements LookupMessages`
-
-Indonesian short Messages
-
-Owned public members:
-- `String days (int days)`
-- `String hours (int hours)`
-- `String lessThanOneMinute (int seconds)`
-- `String minutes (int minutes)`
-- `String months (int months)`
-- `String prefixAgo ()`
-- `String prefixFromNow ()`
-- `String suffixAgo ()`
-- `String suffixFromNow ()`
-- `String wordSeparator ()`
-- `String years (int years)`
 
 ### `ImageBg`
 
@@ -2649,253 +1900,23 @@ Owned public members:
 - `png`
 - `ppm`
 
-### `ItMessages`
+### `MyBenchmark`
 
 - Kind: class
 - Import: `package:nexa_core/nexa_core.dart`
-- Source: `packages/nexa_core/lib/src/utilities/timeago/messages/it_messages.dart`
-- Signature: `class ItMessages implements LookupMessages`
+- Source: `packages/nexa_core/lib/src/utilities/stopwatch.dart`
+- Signature: `final class MyBenchmark`
 
-Italian messages
-
-Owned public members:
-- `String days (int days)`
-- `String hours (int hours)`
-- `String lessThanOneMinute (int seconds)`
-- `String minutes (int minutes)`
-- `String months (int months)`
-- `String prefixAgo ()`
-- `String prefixFromNow ()`
-- `String suffixAgo ()`
-- `String suffixFromNow ()`
-- `String wordSeparator ()`
-- `String years (int years)`
-
-### `ItShortMessages`
-
-- Kind: class
-- Import: `package:nexa_core/nexa_core.dart`
-- Source: `packages/nexa_core/lib/src/utilities/timeago/messages/it_messages.dart`
-- Signature: `class ItShortMessages implements LookupMessages`
-
-Italian short messages
+Statistics from [MyStopwatch.benchmark].
 
 Owned public members:
-- `String days (int days)`
-- `String hours (int hours)`
-- `String lessThanOneMinute (int seconds)`
-- `String minutes (int minutes)`
-- `String months (int months)`
-- `String prefixAgo ()`
-- `String prefixFromNow ()`
-- `String suffixAgo ()`
-- `String suffixFromNow ()`
-- `String wordSeparator ()`
-- `String years (int years)`
-
-### `JaMessages`
-
-- Kind: class
-- Import: `package:nexa_core/nexa_core.dart`
-- Source: `packages/nexa_core/lib/src/utilities/timeago/messages/ja_messages.dart`
-- Signature: `class JaMessages implements LookupMessages`
-
-Japanese messages
-
-Owned public members:
-- `String days (int days)`
-- `String hours (int hours)`
-- `String lessThanOneMinute (int seconds)`
-- `String minutes (int minutes)`
-- `String months (int months)`
-- `String prefixAgo ()`
-- `String prefixFromNow ()`
-- `String suffixAgo ()`
-- `String suffixFromNow ()`
-- `String wordSeparator ()`
-- `String years (int years)`
-
-### `JaShortMessages`
-
-- Kind: class
-- Import: `package:nexa_core/nexa_core.dart`
-- Source: `packages/nexa_core/lib/src/utilities/timeago/messages/ja_messages.dart`
-- Signature: `class JaShortMessages implements LookupMessages`
-
-Japanese short Messages
-
-Owned public members:
-- `String days (int days)`
-- `String hours (int hours)`
-- `String lessThanOneMinute (int seconds)`
-- `String minutes (int minutes)`
-- `String months (int months)`
-- `String prefixAgo ()`
-- `String prefixFromNow ()`
-- `String suffixAgo ()`
-- `String suffixFromNow ()`
-- `String wordSeparator ()`
-- `String years (int years)`
-
-### `KmMessages`
-
-- Kind: class
-- Import: `package:nexa_core/nexa_core.dart`
-- Source: `packages/nexa_core/lib/src/utilities/timeago/messages/km_messages.dart`
-- Signature: `class KmMessages implements LookupMessages`
-
-Cambodian messages
-
-Owned public members:
-- `String days (int days)`
-- `String hours (int hours)`
-- `String lessThanOneMinute (int seconds)`
-- `String minutes (int minutes)`
-- `String months (int months)`
-- `String prefixAgo ()`
-- `String prefixFromNow ()`
-- `String suffixAgo ()`
-- `String suffixFromNow ()`
-- `String wordSeparator ()`
-- `String years (int years)`
-
-### `KmShortMessages`
-
-- Kind: class
-- Import: `package:nexa_core/nexa_core.dart`
-- Source: `packages/nexa_core/lib/src/utilities/timeago/messages/km_messages.dart`
-- Signature: `class KmShortMessages implements LookupMessages`
-
-Cambodian short messages
-
-Owned public members:
-- `String days (int days)`
-- `String hours (int hours)`
-- `String lessThanOneMinute (int seconds)`
-- `String minutes (int minutes)`
-- `String months (int months)`
-- `String prefixAgo ()`
-- `String prefixFromNow ()`
-- `String suffixAgo ()`
-- `String suffixFromNow ()`
-- `String wordSeparator ()`
-- `String years (int years)`
-
-### `KoMessages`
-
-- Kind: class
-- Import: `package:nexa_core/nexa_core.dart`
-- Source: `packages/nexa_core/lib/src/utilities/timeago/messages/ko_messages.dart`
-- Signature: `class KoMessages implements FutureLookupMessages`
-
-Korean messages
-
-Owned public members:
-- `String days (int days)`
-- `String daysFromNow (int days)`
-- `String hours (int hours)`
-- `String hoursFromNow (int hours)`
-- `String lessThanOneMinute (int seconds)`
-- `String lessThanOneMinuteFromNow (int seconds)`
-- `String minutes (int minutes)`
-- `String minutesFromNow (int minutes)`
-- `String months (int months)`
-- `String monthsFromNow (int months)`
-- `String prefixAgo ()`
-- `String prefixFromNow ()`
-- `String suffixAgo ()`
-- `String suffixFromNow ()`
-- `String wordSeparator ()`
-- `String years (int years)`
-- `String yearsFromNow (int years)`
-
-### `KoShortMessages`
-
-- Kind: class
-- Import: `package:nexa_core/nexa_core.dart`
-- Source: `packages/nexa_core/lib/src/utilities/timeago/messages/ko_messages.dart`
-- Signature: `class KoShortMessages implements LookupMessages`
-
-Korean short Messages
-
-Owned public members:
-- `String days (int days)`
-- `String hours (int hours)`
-- `String lessThanOneMinute (int seconds)`
-- `String minutes (int minutes)`
-- `String months (int months)`
-- `String prefixAgo ()`
-- `String prefixFromNow ()`
-- `String suffixAgo ()`
-- `String suffixFromNow ()`
-- `String wordSeparator ()`
-- `String years (int years)`
-
-### `KuMessages`
-
-- Kind: class
-- Import: `package:nexa_core/nexa_core.dart`
-- Source: `packages/nexa_core/lib/src/utilities/timeago/messages/ku_messages.dart`
-- Signature: `class KuMessages implements LookupMessages`
-
-Kurdish messages
-
-Owned public members:
-- `String days (int days)`
-- `String hours (int hours)`
-- `String lessThanOneMinute (int seconds)`
-- `String minutes (int minutes)`
-- `String months (int months)`
-- `String prefixAgo ()`
-- `String prefixFromNow ()`
-- `String suffixAgo ()`
-- `String suffixFromNow ()`
-- `String wordSeparator ()`
-- `String years (int years)`
-
-### `KuShortMessages`
-
-- Kind: class
-- Import: `package:nexa_core/nexa_core.dart`
-- Source: `packages/nexa_core/lib/src/utilities/timeago/messages/ku_messages.dart`
-- Signature: `class KuShortMessages implements LookupMessages`
-
-Kurdish short messages
-
-Owned public members:
-- `String days (int days)`
-- `String hours (int hours)`
-- `String lessThanOneMinute (int seconds)`
-- `String minutes (int minutes)`
-- `String months (int months)`
-- `String prefixAgo ()`
-- `String prefixFromNow ()`
-- `String suffixAgo ()`
-- `String suffixFromNow ()`
-- `String wordSeparator ()`
-- `String years (int years)`
-
-### `LookupMessages`
-
-- Kind: class
-- Import: `package:nexa_core/nexa_core.dart`
-- Source: `packages/nexa_core/lib/src/utilities/timeago/messages/lookupmessages.dart`
-- Signature: `abstract class LookupMessages`
-
-[LookupMessages] template for any language
-
-Owned public members:
-- `String days (int days)`
-- `String hours (int hours)`
-- `String lessThanOneMinute (int seconds)`
-- `String minutes (int minutes)`
-- `String months (int months)`
-- `String prefixAgo ()`
-- `String prefixFromNow ()`
-- `String suffixAgo ()`
-- `String suffixFromNow ()`
-- `String wordSeparator ()`
-- `String years (int years)`
+- `Duration get max`
+- `Duration get mean`
+- `Duration get median`
+- `Duration get min`
+- `String toString ()`
+- `final List<Duration> durations;`
+- `int get runs`
 
 ### `MyBrowserConfiguration`
 
@@ -2915,88 +1936,89 @@ Owned public members:
 - Kind: class
 - Import: `package:nexa_core/nexa_core.dart`
 - Source: `packages/nexa_core/lib/src/utilities/cache.dart`
-- Signature: `class MyCache<T>`
+- Signature: `final class MyCache<T>`
 
-Provides an inmemory cache used to avoid repeating an async callback within a
-certain [duration]
+An in-memory cache that reuses the results of async callbacks, keyed by
+any value with a meaningful `==` and `hashCode`.
+
+```dart
+final users = MyCache<User>(const Duration(minutes: 5), maxEntries: 100);
+
+final user = await users.fetch(() => api.getUser(id), key: id);
+final fresh = await users.fetch(() => api.getUser(id), key: id, refresh: true);
+final shown = users.peek(id); // the cached user, or null
+users.put(id, updated);       // store a value you already have
+```
 
 Owned public members:
-- `Future<T> fetch (Future<T> Function() callback, {String? key})`
-- `MyCache (this.duration)`
+- `Future<T> fetch (FutureOr<T> Function() callback, {required Object key, Duration? ttl, bool refresh = false})`
+- `MyCache (this.duration, {this.maxEntries, Duration Function()? clock})`
+- `T? peek (Object key)`
 - `final Duration duration;`
+- `final int? maxEntries;`
+- `void clear ()`
+- `void invalidate (Object key)`
+- `void put (Object key, T value, {Duration? ttl})`
 
-### `MyCancelableCompleter`
-
-- Kind: class
-- Import: `package:nexa_core/nexa_core.dart`
-- Source: `packages/nexa_core/lib/src/utilities/cancelable_retry.dart`
-- Signature: `class MyCancelableCompleter<T>`
-
-A completer for a [MyCancelableOperation].
-
-Owned public members:
-- `MyCancelableCompleter ({this._onCancel})`
-- `bool get isCanceled`
-- `bool get isCompleted`
-- `late final operation;`
-- `void complete ([FutureOr<T>? value])`
-- `void completeError (Object error, [StackTrace? stackTrace])`
-- `void completeOperation (MyCancelableOperation<T> result, {bool propagateCancel = true})`
-
-### `MyCancelableOperation`
+### `MyCallCanceled`
 
 - Kind: class
 - Import: `package:nexa_core/nexa_core.dart`
-- Source: `packages/nexa_core/lib/src/utilities/cancelable_retry.dart`
-- Signature: `class MyCancelableOperation<T>`
+- Source: `packages/nexa_core/lib/src/utilities/debouncer.dart`
+- Signature: `final class MyCallCanceled implements Exception`
 
-An asynchronous operation that can be cancelled.
+The error a [MyDebouncer] or [MyThrottler] call fails with when it was
+replaced by a newer call or cancelled before it ran.
 
-The value of this operation is exposed as [value]. When this operation is
-cancelled, [value] won't complete either successfully or with an error. If
-[value] has already completed, cancelling the operation does nothing.
+Futures that fail with it are marked as handled, so a caller that doesn't
+await them never sees an unhandled error.
 
 Owned public members:
-- `Future<T> get value`
-- `Future<T?> valueOrCancellation ([T? cancellationValue])`
-- `Future<void> cancel ()`
-- `MyCancelableOperation<R> then <R> (FutureOr<R> Function(T) onValue, {FutureOr<R> Function(Object, StackTrace)? onError, FutureOr<R> Function()? onCancel, bool propagateCancel = true})`
-- `MyCancelableOperation<R> thenOperation <R> (FutureOr<void> Function(T, MyCancelableCompleter<R>) onValue, {FutureOr<void> Function(Object, StackTrace, MyCancelableCompleter<R>)? onError, FutureOr<void> Function(MyCancelableCompleter<R>)? onCancel, bool propagateCancel = true})`
-- `Stream<T> asStream ()`
-- `bool get isCanceled`
-- `bool get isCompleted`
-- `factory MyCancelableOperation.fromFuture (Future<T> result, {FutureOr<T> Function()? onCancel})`
-- `factory MyCancelableOperation.fromValue (T value)`
-- `static MyCancelableOperation<T> race <T> (Iterable<MyCancelableOperation<T>> operations)`
-- `static MyCancelableOperation<void> fromSubscription (StreamSubscription<void> subscription)`
+- `String toString ()`
+- `const MyCallCanceled ()`
 
 ### `MyCancelableRetry`
 
 - Kind: class
 - Import: `package:nexa_core/nexa_core.dart`
 - Source: `packages/nexa_core/lib/src/utilities/cancelable_retry.dart`
-- Signature: `class MyCancelableRetry<T>`
+- Signature: `final class MyCancelableRetry<T>`
 
-Utility for wrapping an asynchronous function
-in automatic retry logic with ability to cancel it.
+Runs [request] and retries it with exponential back-off.
 
-Allows to automatically retry request on some condition.
-Retry logic implemented with exponential back-off,
-useful when making requests over network.
-If you don't need to continue retry - you can cancel retry.
-In such case last result will be returned.
+A result is retried while [retryIf] returns `true` for it, and an error
+while [retryOnError] returns `true` for it. Without the matching callback
+a result is returned and an error is rethrown at once. An error thrown by
+[retryIf] or [retryOnError] itself is passed on to the caller.
+
+[cancel] stops further retries: [run] then returns the last result, or
+rethrows the last error, and [wasCanceled] is `true`.
+
+```dart
+final retry = MyCancelableRetry<Response>(
+  () => client.get(url),
+  retryIf: (res) => res.statusCode >= 500,
+  retryOnError: (error) => error is SocketException,
+  onRetry: (attempt, error, delay) =>
+      logs.warn('Attempt $attempt failed; retrying in $delay'),
+);
+final response = await retry.run();
+```
 
 Owned public members:
 - `Future<T> run ()`
-- `Future<void> cancel ()`
-- `MyCancelableRetry (this.request, {required this.retryIf, this.delayFactor = const Duration(milliseconds: 200), this.maxDelay = const Duration(seconds: 30), this.maxAttempts = 8, this.randomizationFactor = 0.25})`
+- `MyCancelableRetry (this.request, {this.retryIf, this.retryOnError, this.onRetry, this.delayFactor = const Duration(milliseconds: 200), this.maxDelay = const Duration(seconds: 30), this.maxAttempts = 8, this.randomizationFactor = 0.25, Random? random})`
 - `bool get isRunning`
+- `bool get wasCanceled`
 - `final Duration delayFactor;`
 - `final Duration maxDelay;`
 - `final FutureOr<T> Function() request;`
-- `final FutureOr<bool> Function(T) retryIf;`
+- `final FutureOr<bool> Function(Object error)? retryOnError;`
+- `final FutureOr<bool> Function(T result)? retryIf;`
+- `final MyRetryCallback? onRetry;`
 - `final double randomizationFactor;`
 - `final int maxAttempts;`
+- `void cancel ()`
 
 ### `MyDebouncer`
 
@@ -3005,18 +2027,35 @@ Owned public members:
 - Source: `packages/nexa_core/lib/src/utilities/debouncer.dart`
 - Signature: `final class MyDebouncer`
 
-de-bounces [run] method calls and runs it only once in given [duration].
-It will ignore any calls to [run] until [duration] has passed since the
-last call to [run].
-It can be used to de-bounce any method calls like search, filter, etc.
+Runs only the last of a burst of calls, once [duration] has passed
+without a new call. Useful for search-as-you-type and similar input.
+
+Each [run] returns a future. The future of a call that was replaced by a
+newer one, or dropped by [cancel], fails with [MyCallCanceled].
+
+```dart
+final debouncer = MyDebouncer(const Duration(milliseconds: 300));
+onChanged: (text) => debouncer.run(() => search(text));
+
+// Autosave: save at least every 2 s while typing, and on dispose.
+final saver = MyDebouncer(
+  const Duration(milliseconds: 500),
+  maxWait: const Duration(seconds: 2),
+);
+onChanged: (text) => saver.run(() => save(text));
+void dispose() => saver.flush();
+```
 
 Owned public members:
 - `Future<R> call <R> (FutureOrCallback<R> action)`
-- `Future<R> run <R> (FutureOrCallback<R> action, {bool? immediateFirstRun})`
-- `MyDebouncer ([Duration? duration])`
-- `MyDebouncer.immediate ([Duration? duration])`
-- `bool get isRunning`
+- `Future<R> run <R> (FutureOrCallback<R> action)`
+- `Future<void> flush ()`
+- `MyDebouncer (this.duration, {this.maxWait})`
+- `MyDebouncer.immediate (this.duration, {this.maxWait})`
+- `bool get isActive`
+- `bool get isPending`
 - `final Duration duration;`
+- `final Duration? maxWait;`
 - `final bool immediateFirstRun;`
 - `void cancel ()`
 
@@ -3025,18 +2064,46 @@ Owned public members:
 - Kind: class
 - Import: `package:nexa_core/nexa_core.dart`
 - Source: `packages/nexa_core/lib/src/utilities/faker.dart`
-- Signature: `class MyFaker`
+- Signature: `abstract final class MyFaker`
 
-Generates fake data such as placeholder text, for tests and prototypes.
+Generates fake data such as names, emails and placeholder text, for tests
+and prototypes.
+
+The data is safe to use with real services: emails use the reserved
+`example.com`, `example.org` and `example.net` domains (RFC 2606), and
+phone numbers use the `555-0100` to `555-0199` range set aside for
+fiction.
+
+```dart
+MyFaker.random = Random(42); // repeatable output
+final users = MyFaker.users(count: 10);
+final body = MyFaker.paragraph();
+```
 
 Owned public members:
-- `static Json generateUser ([int minAge = 18, int maxAge = 65])`
-- `static List<Json> generateUsers ([int count = 5, int minAge = 18, int maxAge = 65])`
-- `static String generateAddress ()`
-- `static String generateEmail ([String? name])`
-- `static String generateLoremIpsumWords ([num length = 50])`
-- `static String generateName ()`
-- `static String generatePhoneNumber ()`
+- `static Json user ({int minAge = 18, int maxAge = 65})`
+- `static List<Json> users ({int count = 5, int minAge = 18, int maxAge = 65})`
+- `static Random random;`
+- `static String address ()`
+- `static String email ({String? name})`
+- `static String imageUrl ({int width = 300, int height = 300, String? seed})`
+- `static String loremIpsum ({int words = 50})`
+- `static String name ()`
+- `static String paragraph ({int? sentences})`
+- `static String phoneNumber ()`
+- `static String sentence ({int? words})`
+
+### `MyFutureCatching`
+
+- Kind: extension
+- Import: `package:nexa_core/nexa_core.dart`
+- Source: `packages/nexa_core/lib/src/utilities/run_catching.dart`
+- Signature: `extension MyFutureCatching<T> on Future<T>`
+
+Turns a failed [Future] into `null`, like [runCatchingAsync].
+
+Owned public members:
+- `Future<T?> orNull ({FutureOr<T?> Function(Exception error, StackTrace stackTrace)? onError, String? label, bool log = true})`
 
 ### `MyGuid`
 
@@ -3047,16 +2114,23 @@ Owned public members:
 
 Generates unique identifiers: UUIDs, ULIDs and random IDs.
 
-```dart
-MyGuid.uuid(); // 'f47ac10b-58cc-4372-a567-0e02b2c3d479'
-MyGuid.ulid(); // '01JEB8Z3M5Q7R9T1V3X5Z7B9D1'
-MyGuid.randomId(12); // 'aZ3kP9qL2mX7'
-```
+Which one to use:
+
+| Method | Looks like | Sorts by creation time | Use for |
+|---|---|---|---|
+| [uuid] | `f47ac10b-58cc-4372-a567-0e02b2c3d479` | no | IDs in the standard format |
+| [uuidV7] | `0193a3c2-1f4e-7a01-9c2b-5d8e3f6a7b90` | yes | database keys in the standard format |
+| [ulid] | `01JEB8Z3M5Q7R9T1V3X5Z7B9D1` | yes | compact sortable keys |
+| [randomId] | `V1StGXR8Z5jdHi6BmyT2k` | no | short tokens, invite codes, OTPs |
+
+All of them draw from [Random.secure] by default.
 
 Owned public members:
-- `static String randomId ([int length = 36])`
+- `static String randomId ({int length = 21, String alphabet = alphanumeric})`
 - `static String ulid ()`
-- `static String uuid ()`
+- `static String uuid ({Random? random})`
+- `static String uuidV7 ()`
+- `static const String alphanumeric;`
 
 ### `MyLaunchMode`
 
@@ -3093,6 +2167,34 @@ Owned public members:
 - `trace`
 - `warn`
 
+### `MyLogRecord`
+
+- Kind: class
+- Import: `package:nexa_core/nexa_core.dart`
+- Source: `packages/nexa_core/lib/src/utilities/logger.dart`
+- Signature: `final class MyLogRecord`
+
+One logged message, as passed to [MyLogger.sink].
+
+Owned public members:
+- `String toString ()`
+- `const MyLogRecord ({required this.level, required this.message, required this.tag, required this.time, this.error, this.stackTrace})`
+- `final DateTime time;`
+- `final MyLogLevel level;`
+- `final Object? error;`
+- `final StackTrace? stackTrace;`
+- `final String message;`
+- `final String tag;`
+
+### `MyLogSink`
+
+- Kind: typedef
+- Import: `package:nexa_core/nexa_core.dart`
+- Source: `packages/nexa_core/lib/src/utilities/logger.dart`
+- Signature: `typedef MyLogSink = void Function(MyLogRecord record);`
+
+Receives every message that [MyLogger] lets through.
+
 ### `MyLogger`
 
 - Kind: class
@@ -3100,19 +2202,47 @@ Owned public members:
 - Source: `packages/nexa_core/lib/src/utilities/logger.dart`
 - Signature: `final class MyLogger`
 
-A minimal debug-only console logger; use the shared [logger] instance.
+A small logger with no dependencies, so it works on every platform, Wasm
+included. Use the shared [logs] instance.
 
-It has no dependencies, so it works on every platform, Wasm included.
+The settings are static, so they apply to every message, including those
+logged by the nexa packages:
+
+```dart
+MyLogger.minLevel = MyLogLevel.info; // skip trace and debug
+MyLogger.tag = 'MyApp';              // prints [MyApp] instead of [nexa]
+MyLogger.showTime = true;            // 12:03:04.512 [MyApp] INFO …
+MyLogger.colors = false;             // plain text, e.g. for Xcode
+MyLogger.icons = false;              // no 💡 / ⛔ in front
+
+// Send errors to a crash reporter, in release builds too.
+MyLogger.enabled = true;
+MyLogger.sink = (record) {
+  MyLogger.printSink(record);
+  if (record.level.index >= MyLogLevel.error.index) {
+    crashReporter.record(record.error ?? record.message, record.stackTrace);
+  }
+};
+```
 
 Owned public members:
-- `static const int detailFrames;`
-- `void debug (Object? message, {bool showDetails = false})`
-- `void error (Object? message, {StackTrace? stackTrace, bool showDetails = false})`
-- `void fatal (Object? message, {StackTrace? stackTrace, bool showDetails = false})`
-- `void info (Object? message, {bool showDetails = false})`
-- `void log (MyLogLevel level, Object? message, {StackTrace? stackTrace, bool showDetails = false})`
-- `void trace (Object? message, {bool showDetails = false})`
-- `void warn (Object? message, {bool showDetails = false})`
+- `static MyLogLevel minLevel;`
+- `static MyLogSink sink;`
+- `static String tag;`
+- `static bool colors;`
+- `static bool enabled;`
+- `static bool icons;`
+- `static bool showTime;`
+- `static const int maxLineLength;`
+- `static const int stackFrames;`
+- `static void printSink (MyLogRecord record)`
+- `void debug (Object? message, {String? tag, bool withStack = false})`
+- `void error (Object? message, {Object? error, StackTrace? stackTrace, String? tag, bool withStack = false})`
+- `void fatal (Object? message, {Object? error, StackTrace? stackTrace, String? tag, bool withStack = false})`
+- `void info (Object? message, {String? tag, bool withStack = false})`
+- `void log (MyLogLevel level, Object? message, {Object? error, StackTrace? stackTrace, String? tag, bool withStack = false})`
+- `void trace (Object? message, {String? tag, bool withStack = false})`
+- `void warn (Object? message, {String? tag, bool withStack = false})`
 
 ### `MyPlatform`
 
@@ -3153,6 +2283,42 @@ Owned public members:
 - `static String picsumImage ([int width = 200, int height = 200])`
 - `static String randomImage ({String slug = 'my', Size size = const Size(300, 300), ImageSet set = ImageSet.any, ImageBg bg = ImageBg.any, ImageType imageType = ImageType.png, String category = 'photo', ImageColor? color})`
 
+### `MyRetryCallback`
+
+- Kind: typedef
+- Import: `package:nexa_core/nexa_core.dart`
+- Source: `packages/nexa_core/lib/src/utilities/cancelable_retry.dart`
+- Signature: `typedef MyRetryCallback = void Function(int attempt, Object? error, Duration delay);`
+
+Called before each retry with the number of the attempt that just ended
+(1, 2, …), its error (`null` when a result is being retried), and the
+wait before the next attempt.
+
+### `MyStopwatch`
+
+- Kind: class
+- Import: `package:nexa_core/nexa_core.dart`
+- Source: `packages/nexa_core/lib/src/utilities/stopwatch.dart`
+- Signature: `abstract final class MyStopwatch`
+
+Measures how long code takes to run.
+
+```dart
+final (user, took) = await MyStopwatch.measure(() => api.getUser(id));
+
+// Logs "getUser took 123.4 ms" through [logs] at debug level.
+await MyStopwatch.measure(() => api.getUser(id), label: 'getUser');
+
+final stats = await MyStopwatch.benchmark(() => parse(json), runs: 20);
+print(stats); // 20 runs: median 1.2 ms, mean 1.3 ms, min 1.1 ms, max 2.0 ms
+```
+
+Owned public members:
+- `static (T, Duration) measureSync <T> (T Function() task, {String? label})`
+- `static Future<(T, Duration)> measure <T> (FutureOr<T> Function() task, {String? label})`
+- `static Future<MyBenchmark> benchmark (FutureOr<void> Function() task, {int runs = 10, int warmup = 2})`
+- `static String formatDuration (Duration duration)`
+
 ### `MyThrottler`
 
 - Kind: class
@@ -3160,22 +2326,36 @@ Owned public members:
 - Source: `packages/nexa_core/lib/src/utilities/debouncer.dart`
 - Signature: `final class MyThrottler`
 
-Runs an action at most once per [duration].
+Runs at most one call per [duration].
 
-The first call opens a throttle window of [duration]. With
-[immediateFirstRun] its action runs at the start of the window (leading
-edge); without it the action runs when the window ends (trailing edge).
-Calls made while a window is open are ignored and the future they return
-never completes.
+* By default the first call opens a window, later calls in the window
+  replace it, and the latest one runs when the window ends.
+* With [MyThrottler.immediate], the first call runs at once. Calls during
+  the window are dropped, or with `trailing: true` the latest of them
+  runs when the window ends (and opens the next window).
+
+The future of a call that was replaced, dropped or cancelled fails with
+[MyCallCanceled].
+
+```dart
+final throttler = MyThrottler.immediate(
+  const Duration(milliseconds: 100),
+  trailing: true, // the final scroll position is never lost
+);
+onScroll: (offset) => throttler.run(() => save(offset));
+```
 
 Owned public members:
 - `Future<R> call <R> (FutureOrCallback<R> action)`
-- `Future<R> run <R> (FutureOrCallback<R> action, {bool? immediateFirstRun})`
-- `MyThrottler ([Duration? duration, this.immediateFirstRun = false])`
-- `MyThrottler.immediate ([Duration? duration])`
-- `bool get isRunning`
+- `Future<R> run <R> (FutureOrCallback<R> action)`
+- `Future<void> flush ()`
+- `MyThrottler (this.duration)`
+- `MyThrottler.immediate (this.duration, {this.trailing = false})`
+- `bool get isActive`
+- `bool get isPending`
 - `final Duration duration;`
 - `final bool immediateFirstRun;`
+- `final bool trailing;`
 - `void cancel ()`
 
 ### `MyTimeAgo`
@@ -3183,12 +2363,12 @@ Owned public members:
 - Kind: class
 - Import: `package:nexa_core/nexa_core.dart`
 - Source: `packages/nexa_core/lib/src/utilities/timeago/timeago.dart`
-- Signature: `class MyTimeAgo`
+- Signature: `abstract final class MyTimeAgo`
 
 Formats dates as relative text such as "5 minutes ago" or
 "5 minutes from now".
 
-31 languages are built in, each also as a `_short` variant (`en_short`).
+32 languages are built in, each also as a `_short` variant (`en_short`).
 Locale codes are matched loosely: `de`, `de_DE`, `de-DE` and `DE` all use
 German. Unknown codes fall back to the default locale (see
 [setDefaultLocale]), then English. Add or replace a language with
@@ -3196,26 +2376,100 @@ German. Unknown codes fall back to the default locale (see
 
 Owned public members:
 - `static String format (DateTime date, {String? locale, DateTime? clock})`
-- `static String toUnitString (int value, {String? unit, String? langCode})`
+- `static String toUnitString (int value, {MyTimeUnit unit = MyTimeUnit.minute, String? locale})`
 - `static void setDefaultLocale (String locale)`
-- `static void setLocaleMessages (String locale, LookupMessages messages)`
+- `static void setLocaleMessages (String locale, MyTimeAgoMessages messages)`
 
-### `MyTimer`
+### `MyTimeAgoFutureMessages`
 
 - Kind: class
 - Import: `package:nexa_core/nexa_core.dart`
-- Source: `packages/nexa_core/lib/src/utilities/timer.dart`
-- Signature: `abstract class MyTimer`
+- Source: `packages/nexa_core/lib/src/utilities/timeago/messages/time_ago_messages.dart`
+- Signature: `abstract class MyTimeAgoFutureMessages extends MyTimeAgoMessages`
 
-A utility class that provides helper methods for working with time.
+[MyTimeAgoMessages] for languages whose words change form for future
+dates.
+
+`MyTimeAgo.format` uses these instead of the [MyTimeAgoMessages] amounts
+when the date is in the future. Czech, for example, says "před 2
+hodinami" (2 hours ago) but "za 2 hodiny" (in 2 hours).
 
 Owned public members:
-- `static Function throttle (void Function() func, Duration interval)`
-- `static Future<(Duration, Duration)> compareExecutionTimes ({required FutureOr<void> Function() taskA, required FutureOr<void> Function() taskB})`
-- `static Future<Duration> executionDuration (FutureOr<void> Function() task)`
-- `static Future<List<Duration>> executionDurations (List<FutureOr<void> Function()> tasks)`
-- `static Future<T> runWithTimeout <T> ({required FutureOr<T> Function() task, required Duration timeout})`
-- `static Timer runPeriodically ({required Duration interval, required void Function(Timer timer, int count) onExecute})`
+- `String daysFromNow (int days)`
+- `String hoursFromNow (int hours)`
+- `String lessThanOneMinuteFromNow (int seconds)`
+- `String minutesFromNow (int minutes)`
+- `String monthsFromNow (int months)`
+- `String yearsFromNow (int years)`
+- `String? weeksFromNow (int weeks)`
+- `const MyTimeAgoFutureMessages ()`
+
+### `MyTimeAgoMessages`
+
+- Kind: class
+- Import: `package:nexa_core/nexa_core.dart`
+- Source: `packages/nexa_core/lib/src/utilities/timeago/messages/time_ago_messages.dart`
+- Signature: `abstract class MyTimeAgoMessages`
+
+The texts `MyTimeAgo` uses for one language.
+
+Extend it to add a language, or to change one, then register it with
+`MyTimeAgo.setLocaleMessages`. `MyTimeAgo.format` builds
+`prefix + amount + suffix`, joined by [wordSeparator] and skipping empty
+parts: English uses no prefix and the suffix "ago", Spanish the prefix
+"hace" and no suffix.
+
+```dart
+class MyEnglish extends MyTimeAgoMessages {
+  @override
+  String get prefixAgo => '';
+  @override
+  String get prefixFromNow => 'in';
+  @override
+  String get suffixAgo => 'ago';
+  @override
+  String get suffixFromNow => '';
+  @override
+  String lessThanOneMinute(int seconds) => 'a moment';
+  @override
+  String minutes(int minutes) => minutes == 1 ? 'a minute' : '$minutes minutes';
+  // … hours, days, months and years in the same way.
+}
+
+MyTimeAgo.setLocaleMessages('en', MyEnglish());
+```
+
+Owned public members:
+- `String days (int days)`
+- `String get prefixAgo`
+- `String get prefixFromNow`
+- `String get suffixAgo`
+- `String get suffixFromNow`
+- `String get wordSeparator`
+- `String hours (int hours)`
+- `String lessThanOneMinute (int seconds)`
+- `String minutes (int minutes)`
+- `String months (int months)`
+- `String years (int years)`
+- `String? weeks (int weeks)`
+- `const MyTimeAgoMessages ()`
+
+### `MyTimeUnit`
+
+- Kind: enum
+- Import: `package:nexa_core/nexa_core.dart`
+- Source: `packages/nexa_core/lib/src/utilities/timeago/timeago.dart`
+- Signature: `enum MyTimeUnit`
+
+A unit for [MyTimeAgo.toUnitString].
+
+Owned public members:
+- `day`
+- `hour`
+- `minute`
+- `month`
+- `week`
+- `year`
 
 ### `MyWebViewConfiguration`
 
@@ -3231,232 +2485,6 @@ Owned public members:
 - `final Map<String, String> headers;`
 - `final bool enableDomStorage;`
 - `final bool enableJavaScript;`
-
-### `NlMessages`
-
-- Kind: class
-- Import: `package:nexa_core/nexa_core.dart`
-- Source: `packages/nexa_core/lib/src/utilities/timeago/messages/nl_messages.dart`
-- Signature: `class NlMessages implements LookupMessages`
-
-Dutch messages
-
-Owned public members:
-- `String days (int days)`
-- `String hours (int hours)`
-- `String lessThanOneMinute (int seconds)`
-- `String minutes (int minutes)`
-- `String months (int months)`
-- `String prefixAgo ()`
-- `String prefixFromNow ()`
-- `String suffixAgo ()`
-- `String suffixFromNow ()`
-- `String wordSeparator ()`
-- `String years (int years)`
-
-### `NlShortMessages`
-
-- Kind: class
-- Import: `package:nexa_core/nexa_core.dart`
-- Source: `packages/nexa_core/lib/src/utilities/timeago/messages/nl_messages.dart`
-- Signature: `class NlShortMessages implements LookupMessages`
-
-Dutch short messages
-
-Owned public members:
-- `String days (int days)`
-- `String hours (int hours)`
-- `String lessThanOneMinute (int seconds)`
-- `String minutes (int minutes)`
-- `String months (int months)`
-- `String prefixAgo ()`
-- `String prefixFromNow ()`
-- `String suffixAgo ()`
-- `String suffixFromNow ()`
-- `String wordSeparator ()`
-- `String years (int years)`
-
-### `PlMessages`
-
-- Kind: class
-- Import: `package:nexa_core/nexa_core.dart`
-- Source: `packages/nexa_core/lib/src/utilities/timeago/messages/pl_messages.dart`
-- Signature: `class PlMessages implements LookupMessages`
-
-Polish messgages
-
-Owned public members:
-- `String days (int days)`
-- `String hours (int hours)`
-- `String lessThanOneMinute (int seconds)`
-- `String minutes (int minutes)`
-- `String months (int months)`
-- `String prefixAgo ()`
-- `String prefixFromNow ()`
-- `String suffixAgo ()`
-- `String suffixFromNow ()`
-- `String wordSeparator ()`
-- `String years (int years)`
-
-### `PlShortMessages`
-
-- Kind: class
-- Import: `package:nexa_core/nexa_core.dart`
-- Source: `packages/nexa_core/lib/src/utilities/timeago/messages/pl_messages.dart`
-- Signature: `class PlShortMessages implements LookupMessages`
-
-Polish short Messages
-
-Owned public members:
-- `String days (int days)`
-- `String hours (int hours)`
-- `String lessThanOneMinute (int seconds)`
-- `String minutes (int minutes)`
-- `String months (int months)`
-- `String prefixAgo ()`
-- `String prefixFromNow ()`
-- `String suffixAgo ()`
-- `String suffixFromNow ()`
-- `String wordSeparator ()`
-- `String years (int years)`
-
-### `RoMessages`
-
-- Kind: class
-- Import: `package:nexa_core/nexa_core.dart`
-- Source: `packages/nexa_core/lib/src/utilities/timeago/messages/ro_messages.dart`
-- Signature: `class RoMessages implements LookupMessages`
-
-Romanian messages
-
-Owned public members:
-- `String days (int days)`
-- `String hours (int hours)`
-- `String lessThanOneMinute (int seconds)`
-- `String minutes (int minutes)`
-- `String months (int months)`
-- `String prefixAgo ()`
-- `String prefixFromNow ()`
-- `String suffixAgo ()`
-- `String suffixFromNow ()`
-- `String wordSeparator ()`
-- `String years (int years)`
-
-### `RoShortMessages`
-
-- Kind: class
-- Import: `package:nexa_core/nexa_core.dart`
-- Source: `packages/nexa_core/lib/src/utilities/timeago/messages/ro_messages.dart`
-- Signature: `class RoShortMessages implements LookupMessages`
-
-Romanian short messages
-
-Owned public members:
-- `String days (int days)`
-- `String hours (int hours)`
-- `String lessThanOneMinute (int seconds)`
-- `String minutes (int minutes)`
-- `String months (int months)`
-- `String prefixAgo ()`
-- `String prefixFromNow ()`
-- `String suffixAgo ()`
-- `String suffixFromNow ()`
-- `String wordSeparator ()`
-- `String years (int years)`
-
-### `RuMessages`
-
-- Kind: class
-- Import: `package:nexa_core/nexa_core.dart`
-- Source: `packages/nexa_core/lib/src/utilities/timeago/messages/ru_messages.dart`
-- Signature: `class RuMessages implements FutureLookupMessages`
-
-Russian messages
-
-Owned public members:
-- `String days (int days)`
-- `String daysFromNow (int days)`
-- `String hours (int hours)`
-- `String hoursFromNow (int hours)`
-- `String lessThanOneMinute (int seconds)`
-- `String lessThanOneMinuteFromNow (int seconds)`
-- `String minutes (int minutes)`
-- `String minutesFromNow (int minutes)`
-- `String months (int months)`
-- `String monthsFromNow (int months)`
-- `String prefixAgo ()`
-- `String prefixFromNow ()`
-- `String suffixAgo ()`
-- `String suffixFromNow ()`
-- `String wordSeparator ()`
-- `String years (int years)`
-- `String yearsFromNow (int years)`
-
-### `RuShortMessages`
-
-- Kind: class
-- Import: `package:nexa_core/nexa_core.dart`
-- Source: `packages/nexa_core/lib/src/utilities/timeago/messages/ru_messages.dart`
-- Signature: `class RuShortMessages implements LookupMessages`
-
-Short Russian messages for [MyTimeAgo].
-
-Owned public members:
-- `String days (int days)`
-- `String hours (int hours)`
-- `String lessThanOneMinute (int seconds)`
-- `String minutes (int minutes)`
-- `String months (int months)`
-- `String prefixAgo ()`
-- `String prefixFromNow ()`
-- `String suffixAgo ()`
-- `String suffixFromNow ()`
-- `String wordSeparator ()`
-- `String years (int years)`
-
-### `SvMessages`
-
-- Kind: class
-- Import: `package:nexa_core/nexa_core.dart`
-- Source: `packages/nexa_core/lib/src/utilities/timeago/messages/sv_messages.dart`
-- Signature: `class SvMessages implements LookupMessages`
-
-Swedish messages
-
-Owned public members:
-- `String days (int days)`
-- `String hours (int hours)`
-- `String lessThanOneMinute (int seconds)`
-- `String minutes (int minutes)`
-- `String months (int months)`
-- `String prefixAgo ()`
-- `String prefixFromNow ()`
-- `String suffixAgo ()`
-- `String suffixFromNow ()`
-- `String wordSeparator ()`
-- `String years (int years)`
-
-### `SvShortMessages`
-
-- Kind: class
-- Import: `package:nexa_core/nexa_core.dart`
-- Source: `packages/nexa_core/lib/src/utilities/timeago/messages/sv_messages.dart`
-- Signature: `class SvShortMessages implements LookupMessages`
-
-Swedish Short messages
-
-Owned public members:
-- `String days (int days)`
-- `String hours (int hours)`
-- `String lessThanOneMinute (int seconds)`
-- `String minutes (int minutes)`
-- `String months (int months)`
-- `String prefixAgo ()`
-- `String prefixFromNow ()`
-- `String suffixAgo ()`
-- `String suffixFromNow ()`
-- `String wordSeparator ()`
-- `String years (int years)`
 
 ### `System`
 
@@ -3483,138 +2511,6 @@ Owned public members:
 - `static void setOrientationLandscape ()`
 - `static void setOrientationPortrait ()`
 
-### `TaMessages`
-
-- Kind: class
-- Import: `package:nexa_core/nexa_core.dart`
-- Source: `packages/nexa_core/lib/src/utilities/timeago/messages/ta_messages.dart`
-- Signature: `class TaMessages implements LookupMessages`
-
-Tamil messages
-
-Owned public members:
-- `String days (int days)`
-- `String hours (int hours)`
-- `String lessThanOneMinute (int seconds)`
-- `String minutes (int minutes)`
-- `String months (int months)`
-- `String prefixAgo ()`
-- `String prefixFromNow ()`
-- `String suffixAgo ()`
-- `String suffixFromNow ()`
-- `String wordSeparator ()`
-- `String years (int years)`
-
-### `TaShortMessages`
-
-- Kind: class
-- Import: `package:nexa_core/nexa_core.dart`
-- Source: `packages/nexa_core/lib/src/utilities/timeago/messages/ta_messages.dart`
-- Signature: `class TaShortMessages implements LookupMessages`
-
-Tamil short Messages
-
-Owned public members:
-- `String days (int days)`
-- `String hours (int hours)`
-- `String lessThanOneMinute (int seconds)`
-- `String minutes (int minutes)`
-- `String months (int months)`
-- `String prefixAgo ()`
-- `String prefixFromNow ()`
-- `String suffixAgo ()`
-- `String suffixFromNow ()`
-- `String wordSeparator ()`
-- `String years (int years)`
-
-### `ThMessages`
-
-- Kind: class
-- Import: `package:nexa_core/nexa_core.dart`
-- Source: `packages/nexa_core/lib/src/utilities/timeago/messages/th_messages.dart`
-- Signature: `class ThMessages implements LookupMessages`
-
-Thai messages
-
-Owned public members:
-- `String days (int days)`
-- `String hours (int hours)`
-- `String lessThanOneMinute (int seconds)`
-- `String minutes (int minutes)`
-- `String months (int months)`
-- `String prefixAgo ()`
-- `String prefixFromNow ()`
-- `String suffixAgo ()`
-- `String suffixFromNow ()`
-- `String wordSeparator ()`
-- `String years (int years)`
-
-### `ThShortMessages`
-
-- Kind: class
-- Import: `package:nexa_core/nexa_core.dart`
-- Source: `packages/nexa_core/lib/src/utilities/timeago/messages/th_messages.dart`
-- Signature: `class ThShortMessages implements LookupMessages`
-
-Thai short messages
-
-Owned public members:
-- `String days (int days)`
-- `String hours (int hours)`
-- `String lessThanOneMinute (int seconds)`
-- `String minutes (int minutes)`
-- `String months (int months)`
-- `String prefixAgo ()`
-- `String prefixFromNow ()`
-- `String suffixAgo ()`
-- `String suffixFromNow ()`
-- `String wordSeparator ()`
-- `String years (int years)`
-
-### `TrMessages`
-
-- Kind: class
-- Import: `package:nexa_core/nexa_core.dart`
-- Source: `packages/nexa_core/lib/src/utilities/timeago/messages/tr_messages.dart`
-- Signature: `class TrMessages implements LookupMessages`
-
-Turkish messages
-
-Owned public members:
-- `String days (int days)`
-- `String hours (int hours)`
-- `String lessThanOneMinute (int seconds)`
-- `String minutes (int minutes)`
-- `String months (int months)`
-- `String prefixAgo ()`
-- `String prefixFromNow ()`
-- `String suffixAgo ()`
-- `String suffixFromNow ()`
-- `String wordSeparator ()`
-- `String years (int years)`
-
-### `TrShortMessages`
-
-- Kind: class
-- Import: `package:nexa_core/nexa_core.dart`
-- Source: `packages/nexa_core/lib/src/utilities/timeago/messages/tr_messages.dart`
-- Signature: `class TrShortMessages implements LookupMessages`
-
-Turkish short Messages
-
-Owned public members:
-- `String days (int days)`
-- `String hours (int hours)`
-- `String lessThanOneMinute (int seconds)`
-- `String minutes (int minutes)`
-- `String months (int months)`
-- `String prefixAgo ()`
-- `String prefixFromNow ()`
-- `String suffixAgo ()`
-- `String suffixFromNow ()`
-- `String wordSeparator ()`
-- `String years (int years)`
-
 ### `UrlLauncher`
 
 - Kind: class
@@ -3636,50 +2532,6 @@ Owned public members:
 - `static Future<bool> launchWebUrl (String? url, {bool addHttpsScheme = true, bool newTab = true, MyLaunchMode mode = MyLaunchMode.platformDefault, MyLaunchMode? fallbackMode, MyWebViewConfiguration webViewConfiguration = const MyWebViewConfiguration(), MyBrowserConfiguration browserConfiguration = const MyBrowserConfiguration(), String? webOnlyWindowName, bool checkCanLaunch = false})`
 - `static Future<bool> launchWithFeedback (BuildContext? context, String? url, {String? errorMessage, MyLaunchMode mode = MyLaunchMode.platformDefault, MyLaunchMode? fallbackMode, MyWebViewConfiguration webViewConfiguration = const MyWebViewConfiguration(), MyBrowserConfiguration browserConfiguration = const MyBrowserConfiguration(), String? webOnlyWindowName, bool checkCanLaunch = false})`
 - `static Future<bool> supportsMode (MyLaunchMode mode)`
-
-### `ViMessages`
-
-- Kind: class
-- Import: `package:nexa_core/nexa_core.dart`
-- Source: `packages/nexa_core/lib/src/utilities/timeago/messages/vi_messages.dart`
-- Signature: `class ViMessages implements LookupMessages`
-
-Vietnamese messages
-
-Owned public members:
-- `String days (int days)`
-- `String hours (int hours)`
-- `String lessThanOneMinute (int seconds)`
-- `String minutes (int minutes)`
-- `String months (int months)`
-- `String prefixAgo ()`
-- `String prefixFromNow ()`
-- `String suffixAgo ()`
-- `String suffixFromNow ()`
-- `String wordSeparator ()`
-- `String years (int years)`
-
-### `ViShortMessages`
-
-- Kind: class
-- Import: `package:nexa_core/nexa_core.dart`
-- Source: `packages/nexa_core/lib/src/utilities/timeago/messages/vi_messages.dart`
-- Signature: `class ViShortMessages implements LookupMessages`
-
-Vietnamese short messages
-
-Owned public members:
-- `String days (int days)`
-- `String hours (int hours)`
-- `String lessThanOneMinute (int seconds)`
-- `String minutes (int minutes)`
-- `String months (int months)`
-- `String prefixAgo ()`
-- `String prefixFromNow ()`
-- `String suffixAgo ()`
-- `String suffixFromNow ()`
-- `String wordSeparator ()`
-- `String years (int years)`
 
 ### `Vibration`
 
@@ -3719,81 +2571,60 @@ Owned public members:
 - `static Future<void> selectionClick ()`
 - `static Future<void> vibrate ()`
 
-### `ZhMessages`
-
-- Kind: class
-- Import: `package:nexa_core/nexa_core.dart`
-- Source: `packages/nexa_core/lib/src/utilities/timeago/messages/zh_messages.dart`
-- Signature: `class ZhMessages implements LookupMessages`
-
-Chinese messages
-
-Owned public members:
-- `String days (int days)`
-- `String hours (int hours)`
-- `String lessThanOneMinute (int seconds)`
-- `String minutes (int minutes)`
-- `String months (int months)`
-- `String prefixAgo ()`
-- `String prefixFromNow ()`
-- `String suffixAgo ()`
-- `String suffixFromNow ()`
-- `String wordSeparator ()`
-- `String years (int years)`
-
-### `ZhShortMessages`
-
-- Kind: class
-- Import: `package:nexa_core/nexa_core.dart`
-- Source: `packages/nexa_core/lib/src/utilities/timeago/messages/zh_messages.dart`
-- Signature: `class ZhShortMessages implements LookupMessages`
-
-Chinese short Messages
-
-Owned public members:
-- `String days (int days)`
-- `String hours (int hours)`
-- `String lessThanOneMinute (int seconds)`
-- `String minutes (int minutes)`
-- `String months (int months)`
-- `String prefixAgo ()`
-- `String prefixFromNow ()`
-- `String suffixAgo ()`
-- `String suffixFromNow ()`
-- `String wordSeparator ()`
-- `String years (int years)`
-
-### `logger`
+### `logs`
 
 - Kind: variable
 - Import: `package:nexa_core/nexa_core.dart`
 - Source: `packages/nexa_core/lib/src/utilities/logger.dart`
-- Signature: `const logger;`
+- Signature: `const logs;`
 
-Shared console logger used across the nexa packages.
+Shared logger used across the nexa packages.
 
-Messages are printed only in debug builds (when assertions are enabled),
-so release builds stay silent.
+By default, messages are printed only in debug builds (when assertions
+are enabled), so release builds stay silent. See [MyLogger] for the
+settings.
+
+```dart
+logs.info('Signed in');
+try {
+  await upload();
+} catch (e, s) {
+  logs.error('Upload failed', error: e, stackTrace: s, tag: 'Upload');
+}
+```
 
 ### `runCatching`
 
 - Kind: function
 - Import: `package:nexa_core/nexa_core.dart`
 - Source: `packages/nexa_core/lib/src/utilities/run_catching.dart`
-- Signature: `T? runCatching<T>(T Function() action, {T? Function(Exception error, StackTrace stackTrace)? onError})`
+- Signature: `T? runCatching<T>(T Function() action, {T? Function(Exception error, StackTrace stackTrace)? onError, String? label, bool log = true})`
 
 Runs [action] and returns its result, or `null` when it throws an
 [Exception].
 
-Give [onError] to return a fallback instead of `null`. Only [Exception]s
-are caught: errors that point to a bug, such as a [TypeError] or
-[StateError], still reach the caller, and so does anything [onError]
-throws. Use [runCatchingAsync] for asynchronous work.
+- [onError] returns a fallback instead of `null`.
+- The caught exception is logged through [logs] at warn level, tagged
+  with [label] when given. Pass `log: false` for expected failures, such
+  as parsing user input. [logs] only prints in debug builds by default.
+
+Only [Exception]s are caught. Errors that point to a bug, such as a
+[TypeError] or [StateError], still reach the caller, and so does anything
+[onError] throws, or a thrown object that isn't an [Exception] (some
+packages throw plain strings).
+
+When `T` is nullable, a `null` result and a caught exception look the
+same. Use `Either.tryCatch` or `Either.catchError` when you need to know
+whether it failed, or need the error itself.
+
+[action] must not return a [Future]: its errors would escape the `try`.
+Use [runCatchingAsync] or [MyFutureCatching.orNull] for async work; debug
+builds fail an assertion when a [Future] is returned.
 
 ```dart
 runCatching(() => int.parse('123')); // 123
-runCatching(() => int.parse('abc')); // null
-runCatching(() => int.parse('abc'), onError: (e, s) => 0); // 0
+runCatching(() => int.parse('abc')); // null, and a logged warning
+runCatching(() => int.parse(input), onError: (e, s) => 0, log: false);
 ```
 
 ### `runCatchingAsync`
@@ -3801,20 +2632,21 @@ runCatching(() => int.parse('abc'), onError: (e, s) => 0); // 0
 - Kind: function
 - Import: `package:nexa_core/nexa_core.dart`
 - Source: `packages/nexa_core/lib/src/utilities/run_catching.dart`
-- Signature: `Future<T?> runCatchingAsync<T>(FutureOr<T> Function() action, {FutureOr<T?> Function(Exception error, StackTrace stackTrace)? onError}) async`
+- Signature: `Future<T?> runCatchingAsync<T>(FutureOr<T> Function() action, {FutureOr<T?> Function(Exception error, StackTrace stackTrace)? onError, String? label, bool log = true}) async`
 
 Awaits [action] and returns its result, or `null` when it throws an
 [Exception].
 
-Works like [runCatching]: [onError] can return a fallback, and errors that
-aren't [Exception]s, as well as anything [onError] throws, reach the
-caller.
+Works like [runCatching]: [onError] can return a fallback, caught
+exceptions are logged unless `log` is `false`, and errors that aren't
+[Exception]s, as well as anything [onError] throws, reach the caller.
 
 ```dart
 final user = await runCatchingAsync(() => api.fetchUser(id));
 final count = await runCatchingAsync(
   () => api.count(),
   onError: (e, s) => 0,
+  label: 'count',
 );
 ```
 

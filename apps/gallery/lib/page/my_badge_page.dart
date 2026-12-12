@@ -102,7 +102,7 @@ class _MyBadgePageState extends State<MyBadgePage> {
                       bannerColor: const Color(0xFF2563EB),
                       child: _BannerPreviewCard(
                         title: 'Analytics',
-                        subtitle: MyFaker.generateLoremIpsumWords(),
+                        subtitle: MyFaker.loremIpsum(),
                       ),
                     ),
                     MyBanner(
@@ -111,7 +111,7 @@ class _MyBadgePageState extends State<MyBadgePage> {
                       bannerColor: const Color(0xFFF97316),
                       child: _BannerPreviewCard(
                         title: 'Preview',
-                        subtitle: MyFaker.generateLoremIpsumWords(),
+                        subtitle: MyFaker.loremIpsum(),
                       ),
                     ),
                   ],

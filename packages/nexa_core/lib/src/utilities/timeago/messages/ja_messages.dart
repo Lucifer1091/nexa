@@ -1,15 +1,15 @@
-import 'lookupmessages.dart';
+part of '../timeago.dart';
 
 /// Japanese messages
-class JaMessages implements LookupMessages {
+class _JaMessages extends MyTimeAgoMessages {
   @override
-  String prefixAgo() => '';
+  String get prefixAgo => '';
   @override
-  String prefixFromNow() => '今から';
+  String get prefixFromNow => '今から';
   @override
-  String suffixAgo() => '前';
+  String get suffixAgo => '前';
   @override
-  String suffixFromNow() => '後';
+  String get suffixFromNow => '後';
   @override
   String lessThanOneMinute(int seconds) => '1分未満';
 
@@ -29,19 +29,19 @@ class JaMessages implements LookupMessages {
   String years(int years) => '約$years年';
 
   @override
-  String wordSeparator() => '';
+  String get wordSeparator => '';
 }
 
 /// Japanese short Messages
-class JaShortMessages implements LookupMessages {
+class _JaShortMessages extends MyTimeAgoMessages {
   @override
-  String prefixAgo() => '';
+  String get prefixAgo => '';
   @override
-  String prefixFromNow() => '';
+  String get prefixFromNow => '';
   @override
-  String suffixAgo() => '';
+  String get suffixAgo => '';
   @override
-  String suffixFromNow() => '';
+  String get suffixFromNow => '';
   @override
   String lessThanOneMinute(int seconds) => 'たった今';
   @override
@@ -100,5 +100,5 @@ class JaShortMessages implements LookupMessages {
   }
 
   @override
-  String wordSeparator() => ' ';
+  String get wordSeparator => ' ';
 }

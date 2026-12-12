@@ -116,7 +116,7 @@ class MyCustomPage extends StatelessWidget {
           const SizedBox(width: 16),
           Expanded(
             child: Text(
-              MyFaker.generateLoremIpsumWords(20),
+              MyFaker.loremIpsum(words: 20),
               style: context.textTheme.bodyMedium.copyWith(
                 color: context.colorScheme.secondaryForeground,
               ),

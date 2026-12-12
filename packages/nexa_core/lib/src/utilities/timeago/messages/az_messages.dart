@@ -1,15 +1,15 @@
-import 'lookupmessages.dart';
+part of '../timeago.dart';
 
 /// Azeri Messages
-class AzMessages implements LookupMessages {
+class _AzMessages extends MyTimeAgoMessages {
   @override
-  String prefixAgo() => '';
+  String get prefixAgo => '';
   @override
-  String prefixFromNow() => '';
+  String get prefixFromNow => '';
   @override
-  String suffixAgo() => 'əvvəl';
+  String get suffixAgo => 'əvvəl';
   @override
-  String suffixFromNow() => 'indidən';
+  String get suffixFromNow => 'indidən';
   @override
   String lessThanOneMinute(int seconds) => 'bir an';
 
@@ -69,19 +69,19 @@ class AzMessages implements LookupMessages {
   }
 
   @override
-  String wordSeparator() => ' ';
+  String get wordSeparator => ' ';
 }
 
 /// Azeri short Messages
-class AzShortMessages implements LookupMessages {
+class _AzShortMessages extends MyTimeAgoMessages {
   @override
-  String prefixAgo() => '';
+  String get prefixAgo => '';
   @override
-  String prefixFromNow() => '';
+  String get prefixFromNow => '';
   @override
-  String suffixAgo() => '';
+  String get suffixAgo => '';
   @override
-  String suffixFromNow() => '';
+  String get suffixFromNow => '';
   @override
   String lessThanOneMinute(int seconds) => 'indi';
 
@@ -141,5 +141,5 @@ class AzShortMessages implements LookupMessages {
   }
 
   @override
-  String wordSeparator() => ' ';
+  String get wordSeparator => ' ';
 }

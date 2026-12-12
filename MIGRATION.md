@@ -95,7 +95,7 @@ To depend on less, map each old entrypoint to its new library:
   | `RegexFileType` | `MyFileType` |
   | `RegexMatcher` | `MyRegexMatcher` |
   | `Guid` | `MyGuid` |
-  | `TimeUtils` | `MyTimer` |
+  | `TimeUtils` | `MyStopwatch` |
   | `TimeAgo` | `MyTimeAgo` |
   | `Debouncer` | `MyDebouncer` |
   | `Throttler` | `MyThrottler` |
@@ -176,23 +176,23 @@ To depend on less, map each old entrypoint to its new library:
     `const` constructor.
   - `DateTime.timeAgo` is now a method, `timeAgo({locale, clock})`, and is a
     shorthand for `MyTimeAgo.format`. Its English wording follows
-    `MyTimeAgo` ("about 3 hours ago", "a moment ago" instead of "3 hours
-    ago", "45 seconds ago"), and future dates read "about 3 hours from now"
-    instead of a formatted date.
+    `MyTimeAgo` ("a moment ago" instead of "45 seconds ago", and weeks for
+    7 to 29 days, such as "2 weeks ago"), and future dates read "3 hours
+    from now" instead of a formatted date.
   - `MyTimeAgo.format` always uses the "from now" wording for future dates
     (they used to read "a moment ago"), and its `allowFromNow` parameter is
     removed.
   - `MyTimeAgo.format` no longer rounds past a unit: 23 h 40 min is "a day
     ago" (was "24 hours ago"), 364 days "a year ago" (was "12 months ago").
   - `MyTimeAgo` locale codes match loosely: `de_DE`, `de-DE` and `DE` use
-    German instead of falling back to English. Greek is also available as
-    `el` (`gr` still works). New `MyTimeAgo.setLocaleMessages` and
+    German instead of falling back to English. Greek is `el`. New
+    `MyTimeAgo.setLocaleMessages` and
     `MyTimeAgo.setDefaultLocale` add a language or change the default.
   - `MyTimeAgo` texts are corrected in several languages, so their output
     changes: singular forms for one unit (fr, it, nl, sv, ro, pl, el, he, ta,
     hi), Hebrew dual forms, Romanian "de" from 20, Polish future ("za 2
     godziny"), Czech future ("za 2 hodiny", was "2 hodinami od teď"; new
-    `FutureLookupMessages` lets a language give future-only forms) and
+    `MyTimeAgoFutureMessages` lets a language give future-only forms) and
     years from 5 ("před 7 lety", "7 let"), no
     doubled "ago" (hi, pl, th, ku), Vietnamese "less than a
     minute" (said "a month"), Chinese months (個月) and spacing, and the
@@ -321,6 +321,13 @@ To depend on less, map each old entrypoint to its new library:
     (`runCaching` returned `null` for both). `onError` receives an
     `Exception`. `tryJsonDecode` now catches only `FormatException`, so an
     error from `reviver` is no longer turned into `null`.
+
+    Both log the exceptions they catch through `logs` at warn level (debug
+    builds only by default); pass `label:` to name the call, or
+    `log: false` for expected failures. In debug builds, `runCatching`
+    fails an assertion when its action returns a `Future`, whose errors it
+    could never catch: use `runCatchingAsync`, or the new
+    `future.orNull()`.
   - Iterable and list helpers. The extensions are renamed, which matters only
     where code names one explicitly or in `show` / `hide`:
 
@@ -409,6 +416,107 @@ To depend on less, map each old entrypoint to its new library:
     - `MySetHelpers` treats a `null` set as empty on either side, so
       `null.isEqualTo({})` is now `true`, and every comparison accepts a
       `Set<Object?>?`.
+  - Utilities.
+
+    | common_tools | nexa_core |
+    |---|---|
+    | `logger.info(...)` (and the other levels) | `logs.info(...)`; `MyLogger.minLevel` sets the least severe level printed |
+    | `logger.error(msg, showDetails: true)` | `logs.error(msg, withStack: true)` |
+    | `logger.error('$e', stackTrace: s)` | `logs.error('Failed', error: e, stackTrace: s)` |
+    | `MyLogger.detailFrames` | `MyLogger.stackFrames` |
+    | `cache.fetch(callback)` without a key | `cache.fetch(callback, key: 'some-key')`; `key` is required |
+    | `class _ extends MyCache` / `implements MyCache` | not possible: `MyCache` is `final`; wrap it instead |
+    | `MyThrottler(duration, true)` | `MyThrottler.immediate(duration)` |
+    | `MyGuid.randomId(n)` | `MyGuid.randomId(length: n)` |
+    | `MyGuid.randomId()` (36 characters) | `MyGuid.randomId(length: 36)`; the default is now 21, about as strong as a UUID |
+    | `MyFaker.generateLoremIpsumWords(n)` | `MyFaker.loremIpsum(words: n)` |
+    | `MyFaker.generateName()` / `generatePhoneNumber()` / `generateAddress()` | `MyFaker.name()` / `phoneNumber()` / `address()` |
+    | `MyFaker.generateEmail(name)` | `MyFaker.email(name: name)` |
+    | `MyFaker.generateUser(min, max)` | `MyFaker.user(minAge: min, maxAge: max)` |
+    | `MyFaker.generateUsers(count, min, max)` | `MyFaker.users(count: count, minAge: min, maxAge: max)` |
+    | `MyDebouncer()` / `MyThrottler()` with no duration | pass it: `MyDebouncer(const Duration(milliseconds: 300))` |
+    | `debouncer.run(f, immediateFirstRun: true)` (per call) | `MyDebouncer.immediate(duration)` (same for `MyThrottler`) |
+    | `debouncer.isRunning` / `throttler.isRunning` | `isActive` (a burst or window is open) or `isPending` (a call is waiting) |
+    | `await retry.cancel()` | `retry.cancel()` (it no longer returns a future) |
+    | `MyCancelableRetry(request, retryIf: ...)` | unchanged; `retryIf` is optional, and `retryOnError` retries thrown errors |
+    | `MyCancelableOperation` / `MyCancelableCompleter` / `CancelableCompleterX` | `CancelableOperation` / `CancelableCompleter` from package:async |
+    | `TimeUtils.executionDuration(task)` | `final (_, took) = await MyStopwatch.measure(task)` |
+    | `TimeUtils.executionDurations(tasks)` | `MyStopwatch.benchmark(task, runs: n)` to compare timings, or `[for (final t in tasks) (await MyStopwatch.measure(t)).$2]` |
+    | `TimeUtils.runWithTimeout(task: t, timeout: d)` | `Future.sync(t).timeout(d)` |
+    | `TimeUtils.runPeriodically(interval: d, onExecute: f)` | `Timer.periodic(d, (t) => f(t, t.tick))` |
+    | `TimeUtils.compareExecutionTimes(taskA: a, taskB: b)` | `(await MyStopwatch.benchmark(a), await MyStopwatch.benchmark(b))` |
+    | `TimeUtils.throttle(f, d)` | `MyThrottler.immediate(d)` and `throttler.run(f)` |
+    | `MyTimeAgo.toUnitString(n, unit: 'day', langCode: 'es')` | `MyTimeAgo.toUnitString(n, unit: MyTimeUnit.day, locale: 'es')` |
+    | `MyTimeAgo.format(d, locale: 'gr')` | `locale: 'el'` (`gr` isn't a language code) |
+    | `LookupMessages` / `FutureLookupMessages` | `MyTimeAgoMessages` / `MyTimeAgoFutureMessages`, extended rather than implemented |
+    | `String prefixAgo() => …` (and `prefixFromNow`, `suffixAgo`, `suffixFromNow`, `wordSeparator`) | `String get prefixAgo => …` |
+    | `EnMessages()`, `DeMessages()` and the other language classes | removed: pick a language by locale code (`locale: 'de'`), or extend `MyTimeAgoMessages` |
+
+    Behaviour changes:
+    - The logger has new static settings: `MyLogger.sink` (where records
+      go; defaults to `MyLogger.printSink`), `enabled` (debug builds only by
+      default, as before), `tag` (defaults to `nexa`), `showTime`, `colors`
+      and `icons`. Every
+      call accepts `tag:`, and a function passed as the message is called
+      only when the message is logged.
+    - The print sink prints each line separately and splits lines longer
+      than 800 characters, so a multi-line message reaches `print` as
+      several calls.
+    - Console output is coloured by level with ANSI codes (`MyLogger.colors`
+      is `true` by default). Xcode's console shows the codes as text; set
+      `MyLogger.colors = false` there.
+    - `MyDebouncer` and `MyThrottler` gained `flush()`, which runs the
+      waiting call at once. `MyDebouncer` takes `maxWait:` so a call that
+      keeps being replaced still runs that often, and
+      `MyThrottler.immediate(d, trailing: true)` also runs the latest call
+      dropped during a window when the window ends.
+    - `MyCache` gained `maxEntries` (drops the least recently used value),
+      `fetch(refresh: true)`, a per-call `ttl`, `peek`, `put` and a `clock`
+      for tests. A negative duration or `maxEntries < 1` throws an
+      `ArgumentError`, and a value now expires exactly at its duration
+      (it used to stay valid for that one instant).
+    - Console output starts each message with a level icon (🔎 🐛 💡 ⚠️ ⛔ 💀);
+      set `MyLogger.icons = false` to turn it off.
+    - A debounced or throttled call that is replaced by a newer call, or
+      dropped by `cancel()` or by an immediate throttler, now fails with
+      `MyCallCanceled` instead of never completing. These futures are
+      marked as handled, so fire-and-forget calls stay silent.
+    - `MyThrottler()` runs the latest call at the end of each window (it ran
+      the first, by then stale, call). `MyThrottler.immediate` still runs
+      the first call and drops the rest.
+    - `MyCache` removes expired entries, has `invalidate(key)` and
+      `clear()`, and uses a monotonic clock, so changing the device time no
+      longer expires or revives entries.
+    - `MyCancelableRetry` waits `delayFactor` before the first retry (it
+      waited twice that) and validates its settings. A `cancel()` made while
+      the retry check is running no longer waits out the next delay, and a
+      `cancel()` while nothing is running still does nothing. Delays are
+      capped before the random variation is applied, so retries at
+      `maxDelay` still spread out, and very large delays no longer
+      overflow. It is now a `final class`, with new `onRetry`, `random`
+      and `wasCanceled` members.
+    - `MyTimeAgo` English drops "about" and short English drops "~": "5
+      minutes ago" (was "about 5 minutes ago"), "5 mins" (was "~5 mins").
+      English shows weeks from 7 to 29 days ("2 weeks ago"); other
+      languages keep showing days unless their messages override the new
+      optional `weeks`. `MyTimeUnit.week` is new. Portuguese (`pt`,
+      `pt_short`) is built in, and `MyTimeAgo` is an `abstract final class`.
+    - `MyGuid.ulid()` is monotonic: ULIDs made in the same millisecond add 1
+      to the previous random part, so they sort in creation order. The new
+      `MyGuid.uuidV7()` makes time-ordered UUIDs (RFC 9562), `uuid` accepts
+      a `random:` for repeatable test data, and `randomId` accepts an
+      `alphabet:` and throws an `ArgumentError` for a negative length or an
+      empty alphabet.
+    - `MyFaker.random` can be set to a seeded `Random` for repeatable
+      output, and now repeats every field of a fake user, its `id` (a UUID
+      rather than a ULID) and image URL included. `user` throws an
+      `ArgumentError` when `minAge` is greater than `maxAge`.
+    - `MyFaker` data is safe to send to real services: emails use only
+      `example.com` / `.org` / `.net` and look like
+      `jane.smith42@example.com`; phone numbers are fictional
+      `NXX-555-01XX` numbers; addresses have a matching city, state and
+      zip code and a house number. Names include accented, non-Latin and
+      long names, and users have a `birthday` matching their `age`.
   - Map helpers. The extensions are renamed: `MapUtils`, `MapBasics`,
     `MapGetOrElse` and `MapExt` → `MyMapHelpers`; `MapScrewdriver` →
     `MyMapFilters` (and `MyMapHelpers` for `toJson`); `JsonGetters` →

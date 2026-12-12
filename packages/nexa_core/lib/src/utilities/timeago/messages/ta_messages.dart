@@ -1,15 +1,15 @@
-import 'lookupmessages.dart';
+part of '../timeago.dart';
 
 /// Tamil messages
-class TaMessages implements LookupMessages {
+class _TaMessages extends MyTimeAgoMessages {
   @override
-  String prefixAgo() => '';
+  String get prefixAgo => '';
   @override
-  String prefixFromNow() => '';
+  String get prefixFromNow => '';
   @override
-  String suffixAgo() => 'முன்னர்';
+  String get suffixAgo => 'முன்னர்';
   @override
-  String suffixFromNow() => 'கழித்து';
+  String get suffixFromNow => 'கழித்து';
   @override
   String lessThanOneMinute(int seconds) => 'சில நொடிகள்';
 
@@ -30,19 +30,19 @@ class TaMessages implements LookupMessages {
   String years(int years) => years == 1 ? '1 ஆண்டு' : '$years ஆண்டுகள்';
 
   @override
-  String wordSeparator() => ' ';
+  String get wordSeparator => ' ';
 }
 
 /// Tamil short Messages
-class TaShortMessages implements LookupMessages {
+class _TaShortMessages extends MyTimeAgoMessages {
   @override
-  String prefixAgo() => '';
+  String get prefixAgo => '';
   @override
-  String prefixFromNow() => '';
+  String get prefixFromNow => '';
   @override
-  String suffixAgo() => '';
+  String get suffixAgo => '';
   @override
-  String suffixFromNow() => '';
+  String get suffixFromNow => '';
   @override
   String lessThanOneMinute(int seconds) => 'இப்போது';
   @override
@@ -101,5 +101,5 @@ class TaShortMessages implements LookupMessages {
   }
 
   @override
-  String wordSeparator() => ' ';
+  String get wordSeparator => ' ';
 }

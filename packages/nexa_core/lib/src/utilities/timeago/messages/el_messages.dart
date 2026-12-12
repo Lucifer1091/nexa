@@ -1,15 +1,15 @@
-import 'lookupmessages.dart';
+part of '../timeago.dart';
 
 /// Greek messages
-class GrMessages implements LookupMessages {
+class _ElMessages extends MyTimeAgoMessages {
   @override
-  String prefixAgo() => '';
+  String get prefixAgo => '';
   @override
-  String prefixFromNow() => '';
+  String get prefixFromNow => '';
   @override
-  String suffixAgo() => 'πριν';
+  String get suffixAgo => 'πριν';
   @override
-  String suffixFromNow() => 'από τώρα';
+  String get suffixFromNow => 'από τώρα';
   @override
   String lessThanOneMinute(int seconds) => 'μια στιγμή';
 
@@ -29,19 +29,19 @@ class GrMessages implements LookupMessages {
   String years(int years) => years == 1 ? 'έναν χρόνο' : '$years χρόνια';
 
   @override
-  String wordSeparator() => ' ';
+  String get wordSeparator => ' ';
 }
 
 /// Greek short messages
-class GrShortMessages implements LookupMessages {
+class _ElShortMessages extends MyTimeAgoMessages {
   @override
-  String prefixAgo() => '';
+  String get prefixAgo => '';
   @override
-  String prefixFromNow() => '';
+  String get prefixFromNow => '';
   @override
-  String suffixAgo() => '';
+  String get suffixAgo => '';
   @override
-  String suffixFromNow() => '';
+  String get suffixFromNow => '';
   @override
   String lessThanOneMinute(int seconds) => 'τώρα';
 
@@ -61,5 +61,5 @@ class GrShortMessages implements LookupMessages {
   String years(int years) => '$years χρ';
 
   @override
-  String wordSeparator() => ' ';
+  String get wordSeparator => ' ';
 }

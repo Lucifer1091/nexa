@@ -1,15 +1,15 @@
-import 'lookupmessages.dart';
+part of '../timeago.dart';
 
 /// Turkish messages
-class TrMessages implements LookupMessages {
+class _TrMessages extends MyTimeAgoMessages {
   @override
-  String prefixAgo() => '';
+  String get prefixAgo => '';
   @override
-  String prefixFromNow() => '';
+  String get prefixFromNow => '';
   @override
-  String suffixAgo() => 'önce';
+  String get suffixAgo => 'önce';
   @override
-  String suffixFromNow() => 'sonra';
+  String get suffixFromNow => 'sonra';
   @override
   String lessThanOneMinute(int seconds) => 'biraz';
 
@@ -29,19 +29,19 @@ class TrMessages implements LookupMessages {
   String years(int years) => '$years yıl';
 
   @override
-  String wordSeparator() => ' ';
+  String get wordSeparator => ' ';
 }
 
 /// Turkish short Messages
-class TrShortMessages implements LookupMessages {
+class _TrShortMessages extends MyTimeAgoMessages {
   @override
-  String prefixAgo() => '';
+  String get prefixAgo => '';
   @override
-  String prefixFromNow() => '';
+  String get prefixFromNow => '';
   @override
-  String suffixAgo() => '';
+  String get suffixAgo => '';
   @override
-  String suffixFromNow() => '';
+  String get suffixFromNow => '';
   @override
   String lessThanOneMinute(int seconds) => 'şimdi';
   @override
@@ -100,5 +100,5 @@ class TrShortMessages implements LookupMessages {
   }
 
   @override
-  String wordSeparator() => ' ';
+  String get wordSeparator => ' ';
 }

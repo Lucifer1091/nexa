@@ -23,7 +23,7 @@ import 'package:nexa_core/nexa_core.dart';
 orders.sumBy((o) => o.total);
 orders.groupBy((o) => o.customer, transform: (o) => o.total);
 
-MyTimeAgo.format(postedAt); // about 3 hours ago (31 locales)
+MyTimeAgo.format(postedAt); // 3 hours ago (32 languages)
 
 final debouncer = MyDebouncer(const Duration(milliseconds: 300));
 debouncer.run(() => search(query)); // only the last call within 300 ms runs
@@ -45,8 +45,8 @@ Smaller libraries are available when you only need one area:
   `joinToString`, …).
 - **`Either<L, R>`** for results without exceptions.
 - **Utilities:** `MyDebouncer`, `MyThrottler`, `MyCancelableRetry`,
-  `MyCache`, `MyTimer.runWithTimeout`, `MyGuid`, `MyTimeAgo`, `MyFaker` for test
-  data, and a `logger`.
+  `MyCache`, `MyStopwatch.measure`, `MyGuid`, `MyTimeAgo`, `MyFaker` for test
+  data, and a `logs` logger.
 - **`MyPickedFile`**: one file interface for `dart:io` paths, web `blob:`
   URLs and bytes in memory.
 

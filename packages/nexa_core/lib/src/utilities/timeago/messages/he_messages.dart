@@ -1,15 +1,15 @@
-import 'lookupmessages.dart';
+part of '../timeago.dart';
 
 /// Hebrew Messages
-class HeMessages implements LookupMessages {
+class _HeMessages extends MyTimeAgoMessages {
   @override
-  String prefixAgo() => 'לפני';
+  String get prefixAgo => 'לפני';
   @override
-  String prefixFromNow() => 'בעוד';
+  String get prefixFromNow => 'בעוד';
   @override
-  String suffixAgo() => '';
+  String get suffixAgo => '';
   @override
-  String suffixFromNow() => '';
+  String get suffixFromNow => '';
   @override
   String lessThanOneMinute(int seconds) => 'כמה רגעים';
 
@@ -29,19 +29,19 @@ class HeMessages implements LookupMessages {
   String years(int years) => _count(years, 'שנה', 'שנתיים', 'שנים');
 
   @override
-  String wordSeparator() => ' ';
+  String get wordSeparator => ' ';
 }
 
 /// Hebrew short Messages
-class HeShortMessages implements LookupMessages {
+class _HeShortMessages extends MyTimeAgoMessages {
   @override
-  String prefixAgo() => '';
+  String get prefixAgo => '';
   @override
-  String prefixFromNow() => 'בעוד';
+  String get prefixFromNow => 'בעוד';
   @override
-  String suffixAgo() => '';
+  String get suffixAgo => '';
   @override
-  String suffixFromNow() => '';
+  String get suffixFromNow => '';
   @override
   String lessThanOneMinute(int seconds) => 'כעת';
 
@@ -61,7 +61,7 @@ class HeShortMessages implements LookupMessages {
   String years(int years) => _count(years, 'שנה', 'שנתיים', 'שנים');
 
   @override
-  String wordSeparator() => ' ';
+  String get wordSeparator => ' ';
 }
 
 /// Hebrew uses a bare noun for one ("שעה") and a dual form for two

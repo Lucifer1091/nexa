@@ -84,6 +84,15 @@ void main() {
   });
 
   group('runCatching', () {
+    late MyLogSink saved;
+    setUp(() {
+      saved = MyLogger.sink;
+      MyLogger.sink = (
+        _,
+      ) {}; // Caught exceptions are logged; keep output quiet.
+    });
+    tearDown(() => MyLogger.sink = saved);
+
     test('returns the result or null on an Exception', () {
       final int? ok = runCatching(() => int.parse('123'));
       expect(ok, 123);
@@ -119,6 +128,15 @@ void main() {
   });
 
   group('runCatchingAsync', () {
+    late MyLogSink saved;
+    setUp(() {
+      saved = MyLogger.sink;
+      MyLogger.sink = (
+        _,
+      ) {}; // Caught exceptions are logged; keep output quiet.
+    });
+    tearDown(() => MyLogger.sink = saved);
+
     test('returns the result or null on an Exception', () async {
       expect(await runCatchingAsync(() async => 5), 5);
       expect(await runCatchingAsync(() => 5), 5);
@@ -149,6 +167,71 @@ void main() {
         ),
         throwsArgumentError,
       );
+    });
+  });
+
+  group('runCatching logging and checks', () {
+    late List<MyLogRecord> records;
+    late MyLogSink saved;
+    setUp(() {
+      records = [];
+      saved = MyLogger.sink;
+      MyLogger.sink = records.add;
+    });
+    tearDown(() => MyLogger.sink = saved);
+
+    test('logs a caught exception with its label', () {
+      runCatching(() => int.parse('abc'), label: 'parse price');
+      expect(records.single.level, MyLogLevel.warn);
+      expect(records.single.message, 'parse price failed');
+      expect(records.single.error, isA<FormatException>());
+      expect(records.single.stackTrace, isNotNull);
+
+      runCatching(() => int.parse('abc'));
+      expect(records.last.message, 'Caught an exception');
+    });
+
+    test('log: false and successful runs log nothing', () async {
+      runCatching(() => int.parse('abc'), log: false);
+      runCatching(() => 1);
+      await runCatchingAsync<int>(
+        () async => throw const FormatException('x'),
+        log: false,
+      );
+      expect(records, isEmpty);
+    });
+
+    test('runCatchingAsync logs too', () async {
+      await runCatchingAsync<int>(
+        () async => throw const FormatException('x'),
+        label: 'load',
+      );
+      expect(records.single.message, 'load failed');
+    });
+
+    test('runCatching rejects a Future in debug builds', () {
+      expect(
+        () => runCatching(() => Future<int>.error(const FormatException('x'))),
+        throwsA(isA<AssertionError>()),
+      );
+    });
+
+    test('Future.orNull', () async {
+      expect(await Future.value(5).orNull(), 5);
+      expect(
+        await Future<int>.error(const FormatException('x')).orNull(),
+        isNull,
+      );
+      expect(
+        await Future<int>.error(const FormatException('x'))
+            .orNull(onError: (e, s) => -1, log: false),
+        -1,
+      );
+      await expectLater(
+        Future<int>.error(StateError('bug')).orNull(),
+        throwsStateError,
+      );
+      expect(records, hasLength(1));
     });
   });
 

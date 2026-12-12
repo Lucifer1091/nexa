@@ -24,7 +24,7 @@ Future<void> main() async {
   final posted = DateTime(2026, 12, 5, 9);
   print(
     MyTimeAgo.format(posted, clock: DateTime(2026, 12, 5, 12)),
-  ); // about 3 hours ago
+  ); // 3 hours ago
 
   // Either: a value or an error, without exceptions.
   Either<String, int> parse(String input) {

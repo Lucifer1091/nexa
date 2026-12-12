@@ -203,7 +203,7 @@ class _MyTextPageState extends State<MyTextPage> {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16),
       child: MyDropCapText(
-        MyFaker.generateLoremIpsumWords(200),
+        MyFaker.loremIpsum(words: 200),
         style: TextStyle(fontStyle: FontStyle.italic),
       ),
     );

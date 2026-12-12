@@ -73,6 +73,6 @@ class MyPlatform {
 
   /// Prints the current platform.
   static void printCurrentPlatform() {
-    logger.info('Current platform: $currentPlatform');
+    logs.info('Current platform: $currentPlatform');
   }
 }

@@ -1,15 +1,15 @@
-import 'lookupmessages.dart';
+part of '../timeago.dart';
 
 /// Arabic Messages
-class ArMessages implements LookupMessages {
+class _ArMessages extends MyTimeAgoMessages {
   @override
-  String prefixAgo() => 'منذ';
+  String get prefixAgo => 'منذ';
   @override
-  String prefixFromNow() => '';
+  String get prefixFromNow => '';
   @override
-  String suffixAgo() => '';
+  String get suffixAgo => '';
   @override
-  String suffixFromNow() => 'من الآن';
+  String get suffixFromNow => 'من الآن';
   @override
   String lessThanOneMinute(int seconds) => 'ثوانٍ';
   @override
@@ -64,19 +64,19 @@ class ArMessages implements LookupMessages {
   }
 
   @override
-  String wordSeparator() => ' ';
+  String get wordSeparator => ' ';
 }
 
 /// Arabic short Messages
-class ArShortMessages implements LookupMessages {
+class _ArShortMessages extends MyTimeAgoMessages {
   @override
-  String prefixAgo() => '';
+  String get prefixAgo => '';
   @override
-  String prefixFromNow() => '';
+  String get prefixFromNow => '';
   @override
-  String suffixAgo() => '';
+  String get suffixAgo => '';
   @override
-  String suffixFromNow() => '';
+  String get suffixFromNow => '';
   @override
   String lessThanOneMinute(int seconds) => 'الأن';
 
@@ -136,5 +136,5 @@ class ArShortMessages implements LookupMessages {
   }
 
   @override
-  String wordSeparator() => ' ';
+  String get wordSeparator => ' ';
 }

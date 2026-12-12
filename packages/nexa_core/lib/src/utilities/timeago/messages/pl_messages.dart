@@ -1,15 +1,15 @@
-import 'lookupmessages.dart';
+part of '../timeago.dart';
 
 /// Polish messgages
-class PlMessages implements LookupMessages {
+class _PlMessages extends MyTimeAgoMessages {
   @override
-  String prefixAgo() => '';
+  String get prefixAgo => '';
   @override
-  String prefixFromNow() => 'za';
+  String get prefixFromNow => 'za';
   @override
-  String suffixAgo() => 'temu';
+  String get suffixAgo => 'temu';
   @override
-  String suffixFromNow() => '';
+  String get suffixFromNow => '';
   @override
   String lessThanOneMinute(int seconds) => 'chwilę';
 
@@ -32,7 +32,7 @@ class PlMessages implements LookupMessages {
   String years(int years) =>
       years == 1 ? 'rok' : _pluralize(years, 'lata', 'lat');
   @override
-  String wordSeparator() => ' ';
+  String get wordSeparator => ' ';
 
   String _pluralize(int n, String form1, String form2) {
     // Rules as per https://www.gnu.org/software/gettext/manual/html_node/Plural-forms.html
@@ -45,15 +45,15 @@ class PlMessages implements LookupMessages {
 }
 
 /// Polish short Messages
-class PlShortMessages implements LookupMessages {
+class _PlShortMessages extends MyTimeAgoMessages {
   @override
-  String prefixAgo() => '';
+  String get prefixAgo => '';
   @override
-  String prefixFromNow() => '';
+  String get prefixFromNow => '';
   @override
-  String suffixAgo() => '';
+  String get suffixAgo => '';
   @override
-  String suffixFromNow() => '';
+  String get suffixFromNow => '';
   @override
   String lessThanOneMinute(int seconds) => 'przed chwilą';
   @override
@@ -72,5 +72,5 @@ class PlShortMessages implements LookupMessages {
   String years(int years) => '$years r.';
 
   @override
-  String wordSeparator() => ' ';
+  String get wordSeparator => ' ';
 }

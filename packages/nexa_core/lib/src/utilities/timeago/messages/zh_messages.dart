@@ -1,15 +1,15 @@
-import 'lookupmessages.dart';
+part of '../timeago.dart';
 
 /// Chinese messages
-class ZhMessages implements LookupMessages {
+class _ZhMessages extends MyTimeAgoMessages {
   @override
-  String prefixAgo() => '';
+  String get prefixAgo => '';
   @override
-  String prefixFromNow() => '';
+  String get prefixFromNow => '';
   @override
-  String suffixAgo() => '前';
+  String get suffixAgo => '前';
   @override
-  String suffixFromNow() => '後';
+  String get suffixFromNow => '後';
   @override
   String lessThanOneMinute(int seconds) => '少於一分鐘';
 
@@ -29,19 +29,19 @@ class ZhMessages implements LookupMessages {
   String years(int years) => '約$years年';
 
   @override
-  String wordSeparator() => '';
+  String get wordSeparator => '';
 }
 
 /// Chinese short Messages
-class ZhShortMessages implements LookupMessages {
+class _ZhShortMessages extends MyTimeAgoMessages {
   @override
-  String prefixAgo() => '';
+  String get prefixAgo => '';
   @override
-  String prefixFromNow() => '';
+  String get prefixFromNow => '';
   @override
-  String suffixAgo() => '';
+  String get suffixAgo => '';
   @override
-  String suffixFromNow() => '';
+  String get suffixFromNow => '';
   @override
   String lessThanOneMinute(int seconds) => '刚刚';
   @override
@@ -100,5 +100,5 @@ class ZhShortMessages implements LookupMessages {
   }
 
   @override
-  String wordSeparator() => ' ';
+  String get wordSeparator => ' ';
 }

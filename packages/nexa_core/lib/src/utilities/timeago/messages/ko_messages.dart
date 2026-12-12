@@ -1,15 +1,15 @@
-import 'lookupmessages.dart';
+part of '../timeago.dart';
 
 /// Korean messages
-class KoMessages implements FutureLookupMessages {
+class _KoMessages extends MyTimeAgoFutureMessages {
   @override
-  String prefixAgo() => '';
+  String get prefixAgo => '';
   @override
-  String prefixFromNow() => '';
+  String get prefixFromNow => '';
   @override
-  String suffixAgo() => '전';
+  String get suffixAgo => '전';
   @override
-  String suffixFromNow() => '후';
+  String get suffixFromNow => '후';
   @override
   String lessThanOneMinute(int seconds) => '방금';
 
@@ -29,7 +29,7 @@ class KoMessages implements FutureLookupMessages {
   String years(int years) => '$years년';
 
   @override
-  String wordSeparator() => ' ';
+  String get wordSeparator => ' ';
 
   // 방금 means "just now", so it can't take 후 (later).
   @override
@@ -47,15 +47,15 @@ class KoMessages implements FutureLookupMessages {
 }
 
 /// Korean short Messages
-class KoShortMessages implements LookupMessages {
+class _KoShortMessages extends MyTimeAgoMessages {
   @override
-  String prefixAgo() => '';
+  String get prefixAgo => '';
   @override
-  String prefixFromNow() => '';
+  String get prefixFromNow => '';
   @override
-  String suffixAgo() => '';
+  String get suffixAgo => '';
   @override
-  String suffixFromNow() => '';
+  String get suffixFromNow => '';
   @override
   String lessThanOneMinute(int seconds) => '방금';
   @override
@@ -114,5 +114,5 @@ class KoShortMessages implements LookupMessages {
   }
 
   @override
-  String wordSeparator() => ' ';
+  String get wordSeparator => ' ';
 }

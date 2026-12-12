@@ -1,15 +1,15 @@
-import 'lookupmessages.dart';
+part of '../timeago.dart';
 
 /// Romanian messages
-class RoMessages implements LookupMessages {
+class _RoMessages extends MyTimeAgoMessages {
   @override
-  String prefixAgo() => 'acum';
+  String get prefixAgo => 'acum';
   @override
-  String prefixFromNow() => 'peste';
+  String get prefixFromNow => 'peste';
   @override
-  String suffixAgo() => '';
+  String get suffixAgo => '';
   @override
-  String suffixFromNow() => '';
+  String get suffixFromNow => '';
   @override
   String lessThanOneMinute(int seconds) => 'o clipită';
 
@@ -29,7 +29,7 @@ class RoMessages implements LookupMessages {
   String years(int years) => _count(years, 'un an', 'ani');
 
   @override
-  String wordSeparator() => ' ';
+  String get wordSeparator => ' ';
 
   /// Romanian puts "de" between the number and the noun from 20 up
   /// ("20 de minute"), except when the last two digits are 1 to 19.
@@ -41,15 +41,15 @@ class RoMessages implements LookupMessages {
 }
 
 /// Romanian short messages
-class RoShortMessages implements LookupMessages {
+class _RoShortMessages extends MyTimeAgoMessages {
   @override
-  String prefixAgo() => '';
+  String get prefixAgo => '';
   @override
-  String prefixFromNow() => '';
+  String get prefixFromNow => '';
   @override
-  String suffixAgo() => '';
+  String get suffixAgo => '';
   @override
-  String suffixFromNow() => '';
+  String get suffixFromNow => '';
   @override
   String lessThanOneMinute(int seconds) => 'acum';
 
@@ -69,5 +69,5 @@ class RoShortMessages implements LookupMessages {
   String years(int years) => '$years ani';
 
   @override
-  String wordSeparator() => ' ';
+  String get wordSeparator => ' ';
 }

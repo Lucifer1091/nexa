@@ -1,15 +1,15 @@
-import 'lookupmessages.dart';
+part of '../timeago.dart';
 
 /// Indonesian messages
-class IdMessages implements LookupMessages {
+class _IdMessages extends MyTimeAgoMessages {
   @override
-  String prefixAgo() => '';
+  String get prefixAgo => '';
   @override
-  String prefixFromNow() => '';
+  String get prefixFromNow => '';
   @override
-  String suffixAgo() => 'yang lalu';
+  String get suffixAgo => 'yang lalu';
   @override
-  String suffixFromNow() => 'dari sekarang';
+  String get suffixFromNow => 'dari sekarang';
   @override
   String lessThanOneMinute(int seconds) => 'kurang dari semenit';
 
@@ -29,20 +29,20 @@ class IdMessages implements LookupMessages {
   String years(int years) => '$years tahun';
 
   @override
-  String wordSeparator() => ' ';
+  String get wordSeparator => ' ';
 }
 
 /// Indonesian short Messages
 
-class IdShortMessages implements LookupMessages {
+class _IdShortMessages extends MyTimeAgoMessages {
   @override
-  String prefixAgo() => '';
+  String get prefixAgo => '';
   @override
-  String prefixFromNow() => '';
+  String get prefixFromNow => '';
   @override
-  String suffixAgo() => '';
+  String get suffixAgo => '';
   @override
-  String suffixFromNow() => '';
+  String get suffixFromNow => '';
   @override
   String lessThanOneMinute(int seconds) => 'baru saja';
   @override
@@ -61,5 +61,5 @@ class IdShortMessages implements LookupMessages {
   String years(int years) => '$years thn';
 
   @override
-  String wordSeparator() => ' ';
+  String get wordSeparator => ' ';
 }

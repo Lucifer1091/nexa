@@ -1,15 +1,15 @@
-import 'lookupmessages.dart';
+part of '../timeago.dart';
 
 /// Russian messages
-class RuMessages implements FutureLookupMessages {
+class _RuMessages extends MyTimeAgoFutureMessages {
   @override
-  String prefixAgo() => '';
+  String get prefixAgo => '';
   @override
-  String prefixFromNow() => 'через';
+  String get prefixFromNow => 'через';
   @override
-  String suffixAgo() => 'назад';
+  String get suffixAgo => 'назад';
   @override
-  String suffixFromNow() => '';
+  String get suffixFromNow => '';
   @override
   String lessThanOneMinute(int seconds) => 'меньше минуты';
 
@@ -28,7 +28,7 @@ class RuMessages implements FutureLookupMessages {
   @override
   String years(int years) => '$years ${_convert(years, 'years')}';
   @override
-  String wordSeparator() => ' ';
+  String get wordSeparator => ' ';
 
   // "через меньше минуты" is not Russian; "через мгновение" (in an instant) is.
   @override
@@ -98,15 +98,15 @@ class RuMessages implements FutureLookupMessages {
 }
 
 /// Short Russian messages for [MyTimeAgo].
-class RuShortMessages implements LookupMessages {
+class _RuShortMessages extends MyTimeAgoMessages {
   @override
-  String prefixAgo() => '';
+  String get prefixAgo => '';
   @override
-  String prefixFromNow() => '';
+  String get prefixFromNow => '';
   @override
-  String suffixAgo() => '';
+  String get suffixAgo => '';
   @override
-  String suffixFromNow() => '';
+  String get suffixFromNow => '';
   @override
   String lessThanOneMinute(int seconds) => 'только что';
 
@@ -125,5 +125,5 @@ class RuShortMessages implements LookupMessages {
   @override
   String years(int years) => '$years г.';
   @override
-  String wordSeparator() => ' ';
+  String get wordSeparator => ' ';
 }

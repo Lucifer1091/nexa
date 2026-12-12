@@ -1,15 +1,15 @@
-import 'lookupmessages.dart';
+part of '../timeago.dart';
 
 /// Farsi Messages
-class FaMessages implements LookupMessages {
+class _FaMessages extends MyTimeAgoMessages {
   @override
-  String prefixAgo() => '';
+  String get prefixAgo => '';
   @override
-  String prefixFromNow() => '';
+  String get prefixFromNow => '';
   @override
-  String suffixAgo() => 'پیش';
+  String get suffixAgo => 'پیش';
   @override
-  String suffixFromNow() => 'بعد';
+  String get suffixFromNow => 'بعد';
   @override
   String lessThanOneMinute(int seconds) => 'چند لحظه';
   @override
@@ -28,19 +28,19 @@ class FaMessages implements LookupMessages {
   String years(int years) => '$years سال';
 
   @override
-  String wordSeparator() => ' ';
+  String get wordSeparator => ' ';
 }
 
 /// Farsi short Messages
-class FaShortMessages implements LookupMessages {
+class _FaShortMessages extends MyTimeAgoMessages {
   @override
-  String prefixAgo() => '';
+  String get prefixAgo => '';
   @override
-  String prefixFromNow() => '';
+  String get prefixFromNow => '';
   @override
-  String suffixAgo() => '';
+  String get suffixAgo => '';
   @override
-  String suffixFromNow() => '';
+  String get suffixFromNow => '';
   @override
   String lessThanOneMinute(int seconds) => 'الان';
   @override
@@ -59,5 +59,5 @@ class FaShortMessages implements LookupMessages {
   String years(int years) => '$years سال';
 
   @override
-  String wordSeparator() => ' ';
+  String get wordSeparator => ' ';
 }

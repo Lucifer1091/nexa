@@ -1,15 +1,15 @@
-import 'lookupmessages.dart';
+part of '../timeago.dart';
 
 /// Kurdish messages
-class KuMessages implements LookupMessages {
+class _KuMessages extends MyTimeAgoMessages {
   @override
-  String prefixAgo() => '';
+  String get prefixAgo => '';
   @override
-  String prefixFromNow() => '';
+  String get prefixFromNow => '';
   @override
-  String suffixAgo() => 'لەمەوپێش';
+  String get suffixAgo => 'لەمەوپێش';
   @override
-  String suffixFromNow() => 'لە ئێستاوە';
+  String get suffixFromNow => 'لە ئێستاوە';
   @override
   String lessThanOneMinute(int seconds) => 'چەند چرکەیەک';
 
@@ -54,19 +54,19 @@ class KuMessages implements LookupMessages {
   }
 
   @override
-  String wordSeparator() => ' ';
+  String get wordSeparator => ' ';
 }
 
 /// Kurdish short messages
-class KuShortMessages implements LookupMessages {
+class _KuShortMessages extends MyTimeAgoMessages {
   @override
-  String prefixAgo() => '';
+  String get prefixAgo => '';
   @override
-  String prefixFromNow() => '';
+  String get prefixFromNow => '';
   @override
-  String suffixAgo() => '';
+  String get suffixAgo => '';
   @override
-  String suffixFromNow() => '';
+  String get suffixFromNow => '';
   @override
   String lessThanOneMinute(int seconds) => 'ئێستا';
 
@@ -86,5 +86,5 @@ class KuShortMessages implements LookupMessages {
   String years(int years) => 'ساڵ $years';
 
   @override
-  String wordSeparator() => ' ';
+  String get wordSeparator => ' ';
 }

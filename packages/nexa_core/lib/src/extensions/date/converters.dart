@@ -189,17 +189,17 @@ extension MyDateConverters on DateTime {
   /// ```
   int get totalMinutes => hour * 60 + minute;
 
-  /// Returns how far this date is from now, such as "about 3 hours ago" or,
-  /// for a future date, "about 3 hours from now".
+  /// Returns how far this date is from now, such as "3 hours ago" or,
+  /// for a future date, "3 hours from now".
   ///
   /// Shorthand for [MyTimeAgo.format]: [locale] picks the language (default
   /// `en`) and [clock] is the time to compare against (default
   /// [DateTime.now]).
   ///
   /// ```dart
-  /// posted.timeAgo(); // about 3 hours ago
+  /// posted.timeAgo(); // 3 hours ago
   /// posted.timeAgo(locale: 'de'); // vor etwa 3 Stunden
-  /// meeting.timeAgo(); // about 2 days from now
+  /// meeting.timeAgo(); // 2 days from now
   /// ```
   String timeAgo({String? locale, DateTime? clock}) =>
       MyTimeAgo.format(this, locale: locale, clock: clock);

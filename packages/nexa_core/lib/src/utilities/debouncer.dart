@@ -2,229 +2,268 @@ import 'dart:async';
 
 import '../constants/types.dart';
 
-/// de-bounces [run] method calls and runs it only once in given [duration].
-/// It will ignore any calls to [run] until [duration] has passed since the
-/// last call to [run].
-/// It can be used to de-bounce any method calls like search, filter, etc.
+/// The error a [MyDebouncer] or [MyThrottler] call fails with when it was
+/// replaced by a newer call or cancelled before it ran.
+///
+/// Futures that fail with it are marked as handled, so a caller that doesn't
+/// await them never sees an unhandled error.
+final class MyCallCanceled implements Exception {
+  /// Creates a [MyCallCanceled].
+  const MyCallCanceled();
+
+  @override
+  String toString() =>
+      'MyCallCanceled: the call was replaced or cancelled before it ran';
+}
+
+void _reject<R>(Completer<R> completer) {
+  if (completer.isCompleted) return;
+  completer.future.ignore();
+  completer.completeError(const MyCallCanceled());
+}
+
+Future<R> _rejected<R>() {
+  final completer = Completer<R>();
+  _reject(completer);
+  return completer.future;
+}
+
+/// A call waiting to run, with the completer its caller is waiting on.
+final class _PendingCall<R> {
+  _PendingCall(this._action);
+
+  final FutureOrCallback<R> _action;
+  final Completer<R> _completer = Completer<R>();
+
+  Future<R> get future => _completer.future;
+
+  /// Runs the action and completes [future] with its result or error.
+  void run() {
+    if (!_completer.isCompleted) _completer.complete(Future<R>.sync(_action));
+  }
+
+  /// Fails [future] with [MyCallCanceled].
+  void cancel() => _reject(_completer);
+}
+
+/// Runs only the last of a burst of calls, once [duration] has passed
+/// without a new call. Useful for search-as-you-type and similar input.
+///
+/// Each [run] returns a future. The future of a call that was replaced by a
+/// newer one, or dropped by [cancel], fails with [MyCallCanceled].
+///
+/// ```dart
+/// final debouncer = MyDebouncer(const Duration(milliseconds: 300));
+/// onChanged: (text) => debouncer.run(() => search(text));
+///
+/// // Autosave: save at least every 2 s while typing, and on dispose.
+/// final saver = MyDebouncer(
+///   const Duration(milliseconds: 500),
+///   maxWait: const Duration(seconds: 2),
+/// );
+/// onChanged: (text) => saver.run(() => save(text));
+/// void dispose() => saver.flush();
+/// ```
 final class MyDebouncer {
-  /// Allows to create an instance with optional [Duration] with
-  /// immediateFirstRun set to false. See [immediateFirstRun] for more details.
-  MyDebouncer([Duration? duration])
-    : duration = duration ?? const Duration(milliseconds: 300),
-      immediateFirstRun = false;
+  /// Creates a debouncer that waits [duration] after the last call before
+  /// running it.
+  ///
+  /// With [maxWait], a waiting call also runs once [maxWait] has passed since
+  /// it started waiting, so a steady stream of calls can't delay it forever.
+  MyDebouncer(this.duration, {this.maxWait}) : immediateFirstRun = false;
 
-  /// Allows to create an instance with optional [Duration] with
-  /// immediateFirstRun set to true. See [immediateFirstRun] for more details.
-  MyDebouncer.immediate([Duration? duration])
-    : duration = duration ?? const Duration(milliseconds: 300),
-      immediateFirstRun = true;
+  /// Creates a debouncer that runs the first call of a burst at once, then
+  /// behaves like [MyDebouncer.new] until [duration] passes without a call.
+  MyDebouncer.immediate(this.duration, {this.maxWait})
+    : immediateFirstRun = true;
 
-  /// de-bounce period. Default is 300 milliseconds.
-  /// It will ignore any calls to [run] until [duration] has passed since the
-  /// last call to [run].
+  /// How long to wait after the last call.
   final Duration duration;
 
-  /// Allows to run the first call immediately. Default is false.
-  /// If set to true, the first call to [run] will be executed immediately
-  /// calling the [action] and then it will wait for [duration] to run the next
-  /// call if there's any.
-  ///
-  /// If set to false, any call to [run] will be ignored until [duration] has
-  /// passed since the last call to [run] and then it will run the [action].
+  /// The longest a call waits while new calls keep arriving, or `null` for
+  /// no limit.
+  final Duration? maxWait;
+
+  /// Whether the first call of a burst runs at once.
   final bool immediateFirstRun;
 
-  Timer? _timer;
+  Timer? _idle;
+  Timer? _maxWait;
+  _PendingCall<dynamic>? _pending;
 
-  /// Returns true if timer is running and a call is scheduled to run in future
-  /// else returns false.
-  bool get isRunning => _timer?.isActive ?? false;
+  /// `true` while a call is waiting to run.
+  bool get isPending => _pending != null;
 
-  /// Runs [action] after debounced interval.
-  /// If [immediateFirstRun] is set to true, it will run the [action]
-  /// immediately for the first call and then it will wait for [duration] to
-  /// run the next call if there's any.
+  /// `true` while a burst is open: a call is waiting, or less than
+  /// [duration] has passed since the last call.
+  bool get isActive => _idle?.isActive ?? false;
+
+  /// Schedules [action], replacing any call that hasn't run yet.
   ///
-  /// This [immediateFirstRun] will override the instance level setting. If
-  /// not provided, it will use the instance level setting.
-  ///
-  /// Returns a [Future] that completes with the result of the [action] call
-  /// when it is executed. If [action] is async, it will wait for the
-  /// future to complete and then it will complete the returned future.
-  ///
-  /// Note that returned future will complete with the result of the [action]
-  /// call only when it is executed. If the [action] is not executed due to
-  /// debouncing, the returned future will not complete.
-  Future<R> run<R>(FutureOrCallback<R> action, {bool? immediateFirstRun}) {
-    immediateFirstRun ??= this.immediateFirstRun;
-
-    final completer = Completer<R>();
-
-    if (immediateFirstRun && !isRunning) {
-      // Execute the action immediately and cancel the previous timer if any!
-      _timer?.cancel();
-      // fake timer to prevent immediate call on next run.
-      _timer = Timer(duration, () {});
-      return _runAction<R>(action, completer);
+  /// The returned future completes with [action]'s result or error, or
+  /// fails with [MyCallCanceled] if this call is replaced or cancelled.
+  Future<R> run<R>(FutureOrCallback<R> action) {
+    if (immediateFirstRun && !isActive) {
+      // Opens the burst, so the next calls within [duration] are debounced.
+      _idle = Timer(duration, _onIdle);
+      return Future<R>.sync(action);
     }
 
-    _timer?.cancel();
-    _timer = Timer(duration, () => _runAction<R>(action, completer));
-
-    return completer.future;
+    _pending?.cancel();
+    final call = _pending = _PendingCall<R>(action);
+    _idle?.cancel();
+    _idle = Timer(duration, _onIdle);
+    final maxWait = this.maxWait;
+    if (maxWait != null) _maxWait ??= Timer(maxWait, _runPending);
+    return call.future;
   }
 
-  Future<R> _runAction<R>(FutureOrCallback<R> action, Completer<R> completer) {
-    final FutureOr<R> result;
-    try {
-      result = action();
-    } catch (e, s) {
-      completer.completeError(e, s);
-      return completer.future;
-    }
-
-    if (result is Future<R>) {
-      // action is async and returns a future. Wait for the future to complete
-      // and then complete the completer.
-      unawaited(
-        result
-            .then((result) => completer.complete(result))
-            .catchError(completer.completeError),
-      );
-      return completer.future;
-    }
-
-    // action is sync and returns a value.
-    completer.complete(result);
-    return completer.future;
-  }
-
-  /// alias for [run]. This also makes it so that you can use the instance
-  /// as a function.
+  /// Same as [run], so the debouncer can be called like a function.
   ///
-  /// e.g.
   /// ```dart
-  /// final debouncer = DeBouncer();
-  /// debouncer(() async {
-  ///   // your action here
-  ///   print('debounced action');
-  /// });
+  /// debouncer(() => search(text));
   /// ```
-  ///
-  /// Returns a [Future] that completes with the result of the [action] call
-  /// when it is executed. See [run] for more details.
   Future<R> call<R>(FutureOrCallback<R> action) => run<R>(action);
 
-  /// Allows to cancel current timer.
+  /// Runs the waiting call now, if there is one, and closes the burst.
+  ///
+  /// The returned future completes when that call finishes, with its error
+  /// if it fails; at once when nothing is waiting.
+  Future<void> flush() {
+    final pending = _pending;
+    _closeBurst();
+    _pending = null;
+    pending?.run();
+    return pending?.future ?? Future<void>.value();
+  }
+
+  /// Drops the call that hasn't run yet, whose future fails with
+  /// [MyCallCanceled], and closes the burst.
   void cancel() {
-    _timer?.cancel();
-    _timer = null;
+    _closeBurst();
+    _pending?.cancel();
+    _pending = null;
+  }
+
+  void _onIdle() {
+    _idle = null;
+    _runPending();
+  }
+
+  /// Runs the waiting call. When [maxWait] triggers this, the burst stays
+  /// open, so the next call is still debounced.
+  void _runPending() {
+    _maxWait?.cancel();
+    _maxWait = null;
+    final pending = _pending;
+    _pending = null;
+    pending?.run();
+  }
+
+  void _closeBurst() {
+    _idle?.cancel();
+    _idle = null;
+    _maxWait?.cancel();
+    _maxWait = null;
   }
 }
 
-/// Runs an action at most once per [duration].
+/// Runs at most one call per [duration].
 ///
-/// The first call opens a throttle window of [duration]. With
-/// [immediateFirstRun] its action runs at the start of the window (leading
-/// edge); without it the action runs when the window ends (trailing edge).
-/// Calls made while a window is open are ignored and the future they return
-/// never completes.
+/// * By default the first call opens a window, later calls in the window
+///   replace it, and the latest one runs when the window ends.
+/// * With [MyThrottler.immediate], the first call runs at once. Calls during
+///   the window are dropped, or with `trailing: true` the latest of them
+///   runs when the window ends (and opens the next window).
+///
+/// The future of a call that was replaced, dropped or cancelled fails with
+/// [MyCallCanceled].
+///
+/// ```dart
+/// final throttler = MyThrottler.immediate(
+///   const Duration(milliseconds: 100),
+///   trailing: true, // the final scroll position is never lost
+/// );
+/// onScroll: (offset) => throttler.run(() => save(offset));
+/// ```
 final class MyThrottler {
-  /// Creates a [MyThrottler] with a throttle window of [duration].
-  ///
-  /// [duration] defaults to 300 milliseconds. If [immediateFirstRun] is `true`,
-  /// the call that opens a window runs immediately; otherwise it runs when
-  /// the window ends.
-  MyThrottler([Duration? duration, this.immediateFirstRun = false])
-    : duration = duration ?? const Duration(milliseconds: 300);
+  /// Creates a throttler that runs the latest call at the end of each
+  /// [duration] window.
+  MyThrottler(this.duration) : immediateFirstRun = false, trailing = true;
 
-  /// Creates a [MyThrottler] whose calls run immediately when they open a
-  /// window.
-  ///
-  /// [duration] defaults to 300 milliseconds.
-  MyThrottler.immediate([Duration? duration])
-    : duration = duration ?? const Duration(milliseconds: 300),
-      immediateFirstRun = true;
+  /// Creates a throttler that runs the first call at once and, until
+  /// [duration] has passed, drops later calls, or with [trailing] keeps the
+  /// latest of them to run when the window ends.
+  MyThrottler.immediate(this.duration, {this.trailing = false})
+    : immediateFirstRun = true;
 
-  /// The throttle window.
+  /// The length of each window.
   final Duration duration;
 
-  /// Whether the call that opens a window runs immediately (`true`) or when
-  /// the window ends (`false`, the default).
+  /// Whether the first call runs at once instead of at the end of the
+  /// window.
   final bool immediateFirstRun;
 
-  Timer? _timer;
-  bool _isAvailable = true;
+  /// Whether the latest call of a window runs when the window ends. Always
+  /// `true` for [MyThrottler.new].
+  final bool trailing;
 
-  /// Returns true while a throttle window is open.
-  bool get isRunning => _timer?.isActive ?? false;
+  Timer? _window;
+  _PendingCall<dynamic>? _pending;
 
-  /// Runs [action] unless a throttle window is open.
-  ///
-  /// If no window is open, this call opens one and [action] runs immediately
-  /// when [immediateFirstRun] is `true`, or when the window closes otherwise.
-  /// The [immediateFirstRun] argument overrides the instance setting for this
-  /// call.
-  ///
-  /// Returns a [Future] that completes with the result (or error) of [action]
-  /// once it has run. If the call is throttled, or [cancel] is called before
-  /// a trailing action runs, the returned future never completes.
-  Future<R> run<R>(FutureOrCallback<R> action, {bool? immediateFirstRun}) {
-    immediateFirstRun ??= this.immediateFirstRun;
-    final completer = Completer<R>();
+  /// `true` while a call is waiting for the window to end.
+  bool get isPending => _pending != null;
 
-    // If throttled, return a future that never completes.
-    if (!_isAvailable) return completer.future;
+  /// `true` while a window is open.
+  bool get isActive => _window?.isActive ?? false;
 
-    _isAvailable = false;
-    if (immediateFirstRun) {
-      _timer = Timer(duration, () {
-        _isAvailable = true;
-      });
-      unawaited(_runAction<R>(action, completer));
-    } else {
-      _timer = Timer(duration, () {
-        _isAvailable = true;
-        unawaited(_runAction<R>(action, completer));
-      });
+  /// Runs or schedules [action] as described on [MyThrottler].
+  Future<R> run<R>(FutureOrCallback<R> action) {
+    if (immediateFirstRun && !isActive) {
+      _window = Timer(duration, _onWindowEnd);
+      return Future<R>.sync(action);
     }
-    return completer.future;
+    if (!trailing) return _rejected<R>();
+
+    _pending?.cancel();
+    final call = _pending = _PendingCall<R>(action);
+    _window ??= Timer(duration, _onWindowEnd);
+    return call.future;
   }
 
-  Future<void> _runAction<R>(
-    FutureOrCallback<R> action,
-    Completer<R> completer,
-  ) async {
-    try {
-      final result = await action();
-      completer.complete(result);
-    } catch (e, s) {
-      completer.completeError(e, s);
-    }
-  }
-
-  /// alias for [run]. This also makes it so that you can use the instance
-  /// as a function.
-  ///
-  /// e.g.
-  /// ```dart
-  /// final throttler = MyThrottler();
-  /// throttler(() async {
-  ///   // your action here
-  ///   print('throttled action');
-  /// });
-  /// ```
-  ///
-  /// Returns a [Future] that completes with the result of the [action] call
-  /// when it is executed. See [run] for more details.
+  /// Same as [run], so the throttler can be called like a function.
   Future<R> call<R>(FutureOrCallback<R> action) => run<R>(action);
 
-  /// Closes the current throttle window so the next call is not throttled.
+  /// Runs the waiting call now, if there is one, and closes the window.
   ///
-  /// A trailing action that has not run yet is dropped and its future never
-  /// completes.
+  /// The returned future completes when that call finishes, with its error
+  /// if it fails; at once when nothing is waiting.
+  Future<void> flush() {
+    final pending = _pending;
+    _window?.cancel();
+    _window = null;
+    _pending = null;
+    pending?.run();
+    return pending?.future ?? Future<void>.value();
+  }
+
+  /// Closes the window and drops the call that hasn't run yet; its future
+  /// fails with [MyCallCanceled].
   void cancel() {
-    _timer?.cancel();
-    _timer = null;
-    _isAvailable = true;
+    _window?.cancel();
+    _window = null;
+    _pending?.cancel();
+    _pending = null;
+  }
+
+  void _onWindowEnd() {
+    _window = null;
+    final pending = _pending;
+    _pending = null;
+    if (pending == null) return;
+    // In immediate mode the trailing call starts the next window, so two
+    // calls never run less than [duration] apart.
+    if (immediateFirstRun) _window = Timer(duration, _onWindowEnd);
+    pending.run();
   }
 }

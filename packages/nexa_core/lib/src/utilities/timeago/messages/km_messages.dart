@@ -1,15 +1,15 @@
-import 'lookupmessages.dart';
+part of '../timeago.dart';
 
 /// Cambodian messages
-class KmMessages implements LookupMessages {
+class _KmMessages extends MyTimeAgoMessages {
   @override
-  String prefixAgo() => 'មុននេះ';
+  String get prefixAgo => 'មុននេះ';
   @override
-  String prefixFromNow() => 'ក្រោយពីនេះ';
+  String get prefixFromNow => 'ក្រោយពីនេះ';
   @override
-  String suffixAgo() => '';
+  String get suffixAgo => '';
   @override
-  String suffixFromNow() => '';
+  String get suffixFromNow => '';
   @override
   String lessThanOneMinute(int seconds) => 'បន្ដិច';
 
@@ -29,19 +29,19 @@ class KmMessages implements LookupMessages {
   String years(int years) => ' $years ឆ្នាំ';
 
   @override
-  String wordSeparator() => '​';
+  String get wordSeparator => '​';
 }
 
 /// Cambodian short messages
-class KmShortMessages implements LookupMessages {
+class _KmShortMessages extends MyTimeAgoMessages {
   @override
-  String prefixAgo() => '';
+  String get prefixAgo => '';
   @override
-  String prefixFromNow() => '';
+  String get prefixFromNow => '';
   @override
-  String suffixAgo() => '';
+  String get suffixAgo => '';
   @override
-  String suffixFromNow() => '';
+  String get suffixFromNow => '';
   @override
   String lessThanOneMinute(int seconds) => 'មិញ';
 
@@ -61,5 +61,5 @@ class KmShortMessages implements LookupMessages {
   String years(int years) => '$years ឆ';
 
   @override
-  String wordSeparator() => '';
+  String get wordSeparator => '';
 }

@@ -10,25 +10,26 @@ Future<void> _wait([Duration d = const Duration(milliseconds: 40)]) =>
     Future<void>.delayed(d);
 
 void main() {
-  group('MyThrottler.immediateFirstRun', () {
-    test('false: the first call runs when the window ends', () async {
+  group('MyThrottler modes', () {
+    test('false: the latest call runs when the window ends', () async {
       final t = MyThrottler(_tick);
       final calls = <int>[];
-      final first = t.run(() {
-        calls.add(1);
-        return 1;
+      final first = t.run(() => calls.add(1));
+      final second = t.run(() {
+        calls.add(2);
+        return 2;
       });
-      unawaited(t.run(() => calls.add(2)));
 
       expect(calls, isEmpty, reason: 'not run synchronously');
       await Future<void>.delayed(Duration.zero);
       expect(calls, isEmpty, reason: 'still waiting for the window to end');
-      expect(t.isRunning, isTrue);
+      expect(t.isActive, isTrue);
 
-      expect(await first, 1);
-      expect(calls, [1]);
+      await expectLater(first, throwsA(isA<MyCallCanceled>()));
+      expect(await second, 2);
+      expect(calls, [2]);
       await _wait();
-      expect(calls, [1], reason: 'the throttled call is dropped');
+      expect(calls, [2], reason: 'the replaced call never runs');
     });
 
     test('true: the first call runs immediately', () async {
@@ -38,18 +39,9 @@ void main() {
       unawaited(t.run(() => calls.add(2)));
       await Future<void>.delayed(Duration.zero);
       expect(calls, [1]);
-      expect(t.isRunning, isTrue);
+      expect(t.isActive, isTrue);
       await _wait();
       expect(calls, [1]);
-    });
-
-    test('the per-call argument overrides the instance setting', () async {
-      final t = MyThrottler(_tick);
-      final calls = <int>[];
-      unawaited(t.run(() => calls.add(1), immediateFirstRun: true));
-      await Future<void>.delayed(Duration.zero);
-      expect(calls, [1]);
-      t.cancel();
     });
 
     test('cancel drops a pending trailing call', () async {
@@ -59,7 +51,7 @@ void main() {
       t.cancel();
       await _wait();
       expect(calls, isEmpty);
-      expect(t.isRunning, isFalse);
+      expect(t.isActive, isFalse);
     });
   });
 

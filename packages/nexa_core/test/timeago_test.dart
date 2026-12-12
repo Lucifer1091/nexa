@@ -3,9 +3,9 @@ import 'package:test/test.dart';
 
 /// Every locale key registered in MyTimeAgo.
 const _locales = [
-  'en', 'es', 'ar', 'az', 'ca', 'cs', 'da', 'de', 'dv', 'fa', 'fr', 'gr', //
+  'en', 'es', 'ar', 'az', 'ca', 'cs', 'da', 'de', 'dv', 'fa', 'fr', //
   'he', 'hi', 'id', 'it', 'ja', 'km', 'ko', 'ku', 'pl', 'nl', 'ro', 'ru',
-  'sv', 'ta', 'th', 'tr', 'vi', 'zh', 'hu', 'el',
+  'sv', 'ta', 'th', 'tr', 'vi', 'zh', 'hu', 'el', 'pt',
 ];
 
 void main() {
@@ -17,18 +17,18 @@ void main() {
       Duration.zero: 'a moment ago',
       const Duration(seconds: 30): 'a moment ago',
       const Duration(seconds: 60): 'a minute ago',
-      const Duration(minutes: 5): 'about 5 minutes ago',
+      const Duration(minutes: 5): '5 minutes ago',
       const Duration(minutes: 30): '30 minutes ago',
       const Duration(hours: 1): 'an hour ago',
-      const Duration(hours: 3): 'about 3 hours ago',
+      const Duration(hours: 3): '3 hours ago',
       const Duration(hours: 23): '23 hours ago',
       const Duration(hours: 30): 'a day ago',
-      const Duration(days: 5): 'about 5 days ago',
-      const Duration(days: 20): '20 days ago',
+      const Duration(days: 5): '5 days ago',
+      const Duration(days: 20): '3 weeks ago',
       const Duration(days: 40): 'a month ago',
-      const Duration(days: 200): 'about 7 months ago',
+      const Duration(days: 200): '7 months ago',
       const Duration(days: 400): 'a year ago',
-      const Duration(days: 800): 'about 2 years ago',
+      const Duration(days: 800): '2 years ago',
       const Duration(days: 365 * 30): '30 years ago',
     };
     cases.forEach((elapsed, expected) {
@@ -40,11 +40,11 @@ void main() {
     test('future dates read "from now"', () {
       expect(
         MyTimeAgo.format(clock.add(const Duration(minutes: 5)), clock: clock),
-        'about 5 minutes from now',
+        '5 minutes from now',
       );
       expect(
         MyTimeAgo.format(clock.add(const Duration(days: 2)), clock: clock),
-        'about 2 days from now',
+        '2 days from now',
       );
       // Regression: future dates used to read "a moment ago".
       expect(
@@ -56,14 +56,14 @@ void main() {
           clock.add(const Duration(days: 365 * 3)),
           clock: clock,
         ),
-        'about 3 years from now',
+        '3 years from now',
       );
     });
 
     test('defaults to now when no clock is given', () {
       expect(
         MyTimeAgo.format(DateTime.now().subtract(const Duration(hours: 3))),
-        'about 3 hours ago',
+        '3 hours ago',
       );
     });
 
@@ -82,7 +82,7 @@ void main() {
           clock: clock,
           locale: 'xx',
         ),
-        'about 5 minutes ago',
+        '5 minutes ago',
       );
     });
   });
@@ -107,14 +107,31 @@ void main() {
   });
 
   test('MyTimeAgo.toUnitString', () {
-    expect(MyTimeAgo.toUnitString(3, unit: 'year'), 'about 3 years');
-    expect(MyTimeAgo.toUnitString(1, unit: 'month'), 'a month');
-    expect(MyTimeAgo.toUnitString(12, unit: 'day'), '12 days');
-    expect(MyTimeAgo.toUnitString(1, unit: 'hour'), 'an hour');
-    expect(MyTimeAgo.toUnitString(2, unit: 'minute'), 'about 2 minutes');
-    expect(MyTimeAgo.toUnitString(2), 'about 2 minutes');
-    expect(MyTimeAgo.toUnitString(1, unit: 'day', langCode: 'es'), 'un día');
-    expect(MyTimeAgo.toUnitString(1, unit: 'day', langCode: 'xx'), 'a day');
+    expect(MyTimeAgo.toUnitString(3, unit: MyTimeUnit.year), '3 years');
+    expect(MyTimeAgo.toUnitString(1, unit: MyTimeUnit.month), 'a month');
+    expect(MyTimeAgo.toUnitString(12, unit: MyTimeUnit.day), '12 days');
+    expect(MyTimeAgo.toUnitString(1, unit: MyTimeUnit.hour), 'an hour');
+    expect(MyTimeAgo.toUnitString(2, unit: MyTimeUnit.minute), '2 minutes');
+    expect(MyTimeAgo.toUnitString(2), '2 minutes');
+    expect(
+      MyTimeAgo.toUnitString(1, unit: MyTimeUnit.day, locale: 'es'),
+      'un día',
+    );
+    expect(
+      MyTimeAgo.toUnitString(1, unit: MyTimeUnit.day, locale: 'xx'),
+      'a day',
+    );
+  });
+
+  test("'gr' is not a locale; Greek is 'el'", () {
+    expect(
+      MyTimeAgo.toUnitString(1, unit: MyTimeUnit.day, locale: 'gr'),
+      'a day',
+    );
+    expect(
+      MyTimeAgo.toUnitString(1, unit: MyTimeUnit.day, locale: 'el'),
+      isNot('a day'),
+    );
   });
 
   group('every locale', () {
@@ -131,7 +148,7 @@ void main() {
       Duration(days: 400),
       Duration(days: 3000),
     ];
-    const units = ['year', 'month', 'day', 'hour', 'minute'];
+    const units = MyTimeUnit.values;
     final values = [
       for (var i = 0; i <= 30; i++) i,
       for (var i = 100; i <= 125; i++) i,
@@ -160,7 +177,7 @@ void main() {
           for (final unit in units) {
             for (final v in values) {
               expect(
-                MyTimeAgo.toUnitString(v, unit: unit, langCode: locale),
+                MyTimeAgo.toUnitString(v, unit: unit, locale: locale),
                 isNotEmpty,
                 reason: '$locale $unit $v',
               );
@@ -171,12 +188,86 @@ void main() {
     }
   });
 
-  test('message classes can be used directly', () {
-    final LookupMessages de = DeMessages();
-    expect(de.prefixAgo(), 'vor');
-    expect(de.wordSeparator(), ' ');
-    final LookupMessages fr = FrMessages();
-    expect(fr.minutes(1), isNotEmpty);
+  group('custom messages', () {
+    test('a MyTimeAgoMessages subclass can add or replace a language', () {
+      MyTimeAgo.setLocaleMessages('xx', _Plain());
+      final d = ago(const Duration(hours: 3));
+      expect(
+        MyTimeAgo.format(d, clock: clock, locale: 'xx'),
+        'in the past: 3h',
+      );
+      expect(
+        MyTimeAgo.format(
+          ago(const Duration(days: 14)),
+          clock: clock,
+          locale: 'xx',
+        ),
+        'in the past: 14d',
+        reason: 'no weeks texts, so days are shown',
+      );
+    });
+  });
+
+  group('weeks', () {
+    test('English shows weeks from 7 to 29 days', () {
+      String past(int days) =>
+          MyTimeAgo.format(ago(Duration(days: days)), clock: clock);
+      expect(past(6), '6 days ago');
+      expect(past(7), 'a week ago');
+      expect(past(10), 'a week ago');
+      expect(past(11), '2 weeks ago');
+      expect(past(29), '4 weeks ago');
+      expect(past(30), 'a month ago');
+      expect(
+        MyTimeAgo.format(clock.add(const Duration(days: 14)), clock: clock),
+        '2 weeks from now',
+      );
+      expect(
+        MyTimeAgo.format(
+          ago(const Duration(days: 14)),
+          clock: clock,
+          locale: 'en_short',
+        ),
+        '2 wks',
+      );
+    });
+
+    test('languages without weeks keep showing days', () {
+      expect(
+        MyTimeAgo.format(
+          ago(const Duration(days: 14)),
+          clock: clock,
+          locale: 'de',
+        ),
+        contains('14'),
+      );
+    });
+
+    test('toUnitString with weeks', () {
+      expect(MyTimeAgo.toUnitString(2, unit: MyTimeUnit.week), '2 weeks');
+      expect(
+        MyTimeAgo.toUnitString(2, unit: MyTimeUnit.week, locale: 'de'),
+        MyTimeAgo.toUnitString(14, unit: MyTimeUnit.day, locale: 'de'),
+      );
+    });
+  });
+
+  test('Portuguese', () {
+    String fmt(Duration d, {bool future = false, String locale = 'pt'}) =>
+        MyTimeAgo.format(
+          future ? clock.add(d) : ago(d),
+          clock: clock,
+          locale: locale,
+        );
+    expect(fmt(const Duration(seconds: 5)), 'há alguns segundos');
+    expect(fmt(const Duration(minutes: 1)), 'há um minuto');
+    expect(fmt(const Duration(hours: 3)), 'há 3 horas');
+    expect(fmt(const Duration(days: 14)), 'há 2 semanas');
+    expect(fmt(const Duration(days: 60)), 'há 2 meses');
+    expect(fmt(const Duration(days: 400)), 'há um ano');
+    expect(fmt(const Duration(days: 2), future: true), 'em 2 dias');
+    expect(fmt(const Duration(hours: 3), locale: 'pt-BR'), 'há 3 horas');
+    expect(fmt(const Duration(minutes: 5), locale: 'pt_short'), '5 min');
   });
   group('rounding', () {
     // Regression: amounts used to round up past the unit ("24 hours ago").
@@ -209,9 +300,9 @@ void main() {
       expect(threeHours('zh_Hant'), threeHours('zh'));
     });
 
-    test('Greek is available as el and gr', () {
+    test('Greek is el; gr falls back to the default', () {
       expect(threeHours('el'), '3 ώρες πριν');
-      expect(threeHours('gr'), threeHours('el'));
+      expect(threeHours('gr'), '3 hours ago');
     });
   });
 
@@ -219,14 +310,14 @@ void main() {
     tearDown(() => MyTimeAgo.setDefaultLocale('en'));
 
     test('registers a language under a loosely matched code', () {
-      MyTimeAgo.setLocaleMessages('xx_TEST', EnShortMessages());
+      MyTimeAgo.setLocaleMessages('xx_TEST', _Plain());
       expect(
         MyTimeAgo.format(
           ago(const Duration(hours: 2)),
           clock: clock,
           locale: 'xx-test',
         ),
-        '~2 hrs',
+        'in the past: 2h',
       );
     });
 
@@ -238,7 +329,10 @@ void main() {
         MyTimeAgo.format(date, clock: clock, locale: 'unknown'),
         'vor etwa 2 Stunden',
       );
-      expect(MyTimeAgo.toUnitString(2, unit: 'hour'), 'etwa 2 Stunden');
+      expect(
+        MyTimeAgo.toUnitString(2, unit: MyTimeUnit.hour),
+        'etwa 2 Stunden',
+      );
     });
   });
 
@@ -378,4 +472,28 @@ void main() {
       expect(past(seconds, 'id_short'), 'baru saja');
     });
   });
+}
+
+/// A minimal custom language for the tests.
+class _Plain extends MyTimeAgoMessages {
+  @override
+  String get prefixAgo => 'in the past:';
+  @override
+  String get prefixFromNow => 'in the future:';
+  @override
+  String get suffixAgo => '';
+  @override
+  String get suffixFromNow => '';
+  @override
+  String lessThanOneMinute(int seconds) => 'now';
+  @override
+  String minutes(int minutes) => '${minutes}m';
+  @override
+  String hours(int hours) => '${hours}h';
+  @override
+  String days(int days) => '${days}d';
+  @override
+  String months(int months) => '${months}mo';
+  @override
+  String years(int years) => '${years}y';
 }

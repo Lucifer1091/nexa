@@ -41,10 +41,7 @@ class HomePage extends StatelessWidget {
           children: [
             MyText('Signed in ${MyTimeAgo.format(DateTime.now())}'),
             const MyLinkText('Docs: https://pub.dev/packages/nexa'),
-            MyButton(
-              text: 'Say hello',
-              onTap: () => logger.info('Hello, nexa'),
-            ),
+            MyButton(text: 'Say hello', onTap: () => logs.info('Hello, nexa')),
           ],
         ),
       ),

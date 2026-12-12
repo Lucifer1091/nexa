@@ -162,18 +162,15 @@ void main() {
       final clock = DateTime(2026, 12, 5, 12);
       final threeHoursAgo = DateTime(2026, 12, 5, 9);
 
-      expect(threeHoursAgo.timeAgo(clock: clock), 'about 3 hours ago');
-      expect(
-        DateTime(2026, 12, 3, 12).timeAgo(clock: clock),
-        'about 2 days ago',
-      );
+      expect(threeHoursAgo.timeAgo(clock: clock), '3 hours ago');
+      expect(DateTime(2026, 12, 3, 12).timeAgo(clock: clock), '2 days ago');
       expect(
         threeHoursAgo.timeAgo(clock: clock, locale: 'de'),
         'vor etwa 3 Stunden',
       );
       expect(
         DateTime(2026, 12, 5, 15).timeAgo(clock: clock),
-        'about 3 hours from now',
+        '3 hours from now',
       );
       expect(
         threeHoursAgo.timeAgo(clock: clock, locale: 'fr'),

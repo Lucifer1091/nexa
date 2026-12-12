@@ -1,15 +1,15 @@
-import 'lookupmessages.dart';
+part of '../timeago.dart';
 
 /// Swedish messages
-class SvMessages implements LookupMessages {
+class _SvMessages extends MyTimeAgoMessages {
   @override
-  String prefixAgo() => 'för';
+  String get prefixAgo => 'för';
   @override
-  String prefixFromNow() => 'om';
+  String get prefixFromNow => 'om';
   @override
-  String suffixAgo() => 'sedan';
+  String get suffixAgo => 'sedan';
   @override
-  String suffixFromNow() => '';
+  String get suffixFromNow => '';
   @override
   String lessThanOneMinute(int seconds) => 'en stund';
 
@@ -29,19 +29,19 @@ class SvMessages implements LookupMessages {
   String years(int years) => '$years år';
 
   @override
-  String wordSeparator() => ' ';
+  String get wordSeparator => ' ';
 }
 
 /// Swedish Short messages
-class SvShortMessages implements LookupMessages {
+class _SvShortMessages extends MyTimeAgoMessages {
   @override
-  String prefixAgo() => 'för';
+  String get prefixAgo => 'för';
   @override
-  String prefixFromNow() => 'om';
+  String get prefixFromNow => 'om';
   @override
-  String suffixAgo() => 'sedan';
+  String get suffixAgo => 'sedan';
   @override
-  String suffixFromNow() => '';
+  String get suffixFromNow => '';
   @override
   String lessThanOneMinute(int seconds) => 'nu';
 
@@ -61,5 +61,5 @@ class SvShortMessages implements LookupMessages {
   String years(int years) => '$years år';
 
   @override
-  String wordSeparator() => ' ';
+  String get wordSeparator => ' ';
 }

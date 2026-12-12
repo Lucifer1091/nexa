@@ -1,15 +1,15 @@
-import 'lookupmessages.dart';
+part of '../timeago.dart';
 
 /// Hindi Messages
-class HiMessages implements LookupMessages {
+class _HiMessages extends MyTimeAgoMessages {
   @override
-  String prefixAgo() => '';
+  String get prefixAgo => '';
   @override
-  String prefixFromNow() => '';
+  String get prefixFromNow => '';
   @override
-  String suffixAgo() => 'पूर्व';
+  String get suffixAgo => 'पूर्व';
   @override
-  String suffixFromNow() => 'अब से';
+  String get suffixFromNow => 'अब से';
   @override
   String lessThanOneMinute(int seconds) => 'एक क्षण';
 
@@ -29,19 +29,19 @@ class HiMessages implements LookupMessages {
   String years(int years) => '$years वर्ष';
 
   @override
-  String wordSeparator() => ' ';
+  String get wordSeparator => ' ';
 }
 
 /// Hindi short Messages
-class HiShortMessages implements LookupMessages {
+class _HiShortMessages extends MyTimeAgoMessages {
   @override
-  String prefixAgo() => '';
+  String get prefixAgo => '';
   @override
-  String prefixFromNow() => '';
+  String get prefixFromNow => '';
   @override
-  String suffixAgo() => '';
+  String get suffixAgo => '';
   @override
-  String suffixFromNow() => '';
+  String get suffixFromNow => '';
   @override
   String lessThanOneMinute(int seconds) => 'अभी अभी';
 
@@ -61,5 +61,5 @@ class HiShortMessages implements LookupMessages {
   String years(int years) => '$years सा';
 
   @override
-  String wordSeparator() => ' ';
+  String get wordSeparator => ' ';
 }

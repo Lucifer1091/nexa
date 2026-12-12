@@ -1,143 +1,53 @@
-import 'lookupmessages.dart';
+part of '../timeago.dart';
 
-/// English Messages
-class EnMessages implements LookupMessages {
+/// English messages: "5 minutes ago", "2 weeks from now".
+class _EnMessages extends MyTimeAgoMessages {
   @override
-  String prefixAgo() => '';
+  String get prefixAgo => '';
   @override
-  String prefixFromNow() => '';
+  String get prefixFromNow => '';
   @override
-  String suffixAgo() => 'ago';
+  String get suffixAgo => 'ago';
   @override
-  String suffixFromNow() => 'from now';
+  String get suffixFromNow => 'from now';
   @override
   String lessThanOneMinute(int seconds) => 'a moment';
   @override
-  String minutes(int minutes) {
-    if (minutes == 1) {
-      return 'a minute';
-    } else if (minutes > 1 && minutes < 11) {
-      return 'about $minutes minutes';
-    } else {
-      return '$minutes minutes';
-    }
-  }
-
+  String minutes(int minutes) => minutes == 1 ? 'a minute' : '$minutes minutes';
   @override
-  String hours(int hours) {
-    if (hours == 1) {
-      return 'an hour';
-    } else if (hours > 1 && hours < 11) {
-      return 'about $hours hours';
-    } else {
-      return '$hours hours';
-    }
-  }
-
+  String hours(int hours) => hours == 1 ? 'an hour' : '$hours hours';
   @override
-  String days(int days) {
-    if (days == 1) {
-      return 'a day';
-    } else if (days > 1 && days < 11) {
-      return 'about $days days';
-    } else {
-      return '$days days';
-    }
-  }
-
+  String days(int days) => days == 1 ? 'a day' : '$days days';
   @override
-  String months(int months) {
-    if (months == 1) {
-      return 'a month';
-    } else if (months > 1 && months < 11) {
-      return 'about $months months';
-    } else {
-      return '$months months';
-    }
-  }
-
+  String weeks(int weeks) => weeks == 1 ? 'a week' : '$weeks weeks';
   @override
-  String years(int years) {
-    if (years == 1) {
-      return 'a year';
-    } else if (years > 1 && years < 11) {
-      return 'about $years years';
-    } else {
-      return '$years years';
-    }
-  }
-
+  String months(int months) => months == 1 ? 'a month' : '$months months';
   @override
-  String wordSeparator() => ' ';
+  String years(int years) => years == 1 ? 'a year' : '$years years';
 }
 
-/// English short Messages
-class EnShortMessages implements LookupMessages {
+/// Short English messages: "5 mins", "2 wks".
+class _EnShortMessages extends MyTimeAgoMessages {
   @override
-  String prefixAgo() => '';
+  String get prefixAgo => '';
   @override
-  String prefixFromNow() => '';
+  String get prefixFromNow => '';
   @override
-  String suffixAgo() => '';
+  String get suffixAgo => '';
   @override
-  String suffixFromNow() => '';
+  String get suffixFromNow => '';
   @override
   String lessThanOneMinute(int seconds) => 'now';
   @override
-  String minutes(int minutes) {
-    if (minutes == 1) {
-      return '1 m';
-    } else if (minutes > 1 && minutes < 11) {
-      return '~$minutes mins';
-    } else {
-      return '$minutes mins';
-    }
-  }
-
+  String minutes(int minutes) => minutes == 1 ? '1 m' : '$minutes mins';
   @override
-  String hours(int hours) {
-    if (hours == 1) {
-      return '1 h';
-    } else if (hours > 1 && hours < 11) {
-      return '~$hours hrs';
-    } else {
-      return '$hours hrs';
-    }
-  }
-
+  String hours(int hours) => hours == 1 ? '1 h' : '$hours hrs';
   @override
-  String days(int days) {
-    if (days == 1) {
-      return '1 d';
-    } else if (days > 1 && days < 11) {
-      return '~$days days';
-    } else {
-      return '$days days';
-    }
-  }
-
+  String days(int days) => days == 1 ? '1 d' : '$days days';
   @override
-  String months(int months) {
-    if (months == 1) {
-      return '1 mo';
-    } else if (months > 1 && months < 11) {
-      return '~$months mos';
-    } else {
-      return '$months mos';
-    }
-  }
-
+  String weeks(int weeks) => weeks == 1 ? '1 w' : '$weeks wks';
   @override
-  String years(int years) {
-    if (years == 1) {
-      return '1 y';
-    } else if (years > 1 && years < 11) {
-      return '~$years yrs';
-    } else {
-      return '$years yrs';
-    }
-  }
-
+  String months(int months) => months == 1 ? '1 mo' : '$months mos';
   @override
-  String wordSeparator() => ' ';
+  String years(int years) => years == 1 ? '1 y' : '$years yrs';
 }

@@ -1,15 +1,15 @@
-import 'lookupmessages.dart';
+part of '../timeago.dart';
 
 /// Vietnamese messages
-class ViMessages implements LookupMessages {
+class _ViMessages extends MyTimeAgoMessages {
   @override
-  String prefixAgo() => '';
+  String get prefixAgo => '';
   @override
-  String prefixFromNow() => '';
+  String get prefixFromNow => '';
   @override
-  String suffixAgo() => 'trước';
+  String get suffixAgo => 'trước';
   @override
-  String suffixFromNow() => 'nữa';
+  String get suffixFromNow => 'nữa';
   @override
   String lessThanOneMinute(int seconds) => 'vài giây';
 
@@ -29,19 +29,19 @@ class ViMessages implements LookupMessages {
   String years(int years) => '$years năm';
 
   @override
-  String wordSeparator() => ' ';
+  String get wordSeparator => ' ';
 }
 
 /// Vietnamese short messages
-class ViShortMessages implements LookupMessages {
+class _ViShortMessages extends MyTimeAgoMessages {
   @override
-  String prefixAgo() => '';
+  String get prefixAgo => '';
   @override
-  String prefixFromNow() => '';
+  String get prefixFromNow => '';
   @override
-  String suffixAgo() => '';
+  String get suffixAgo => '';
   @override
-  String suffixFromNow() => '';
+  String get suffixFromNow => '';
   @override
   String lessThanOneMinute(int seconds) => 'bây giờ';
 
@@ -61,5 +61,5 @@ class ViShortMessages implements LookupMessages {
   String years(int years) => '$years năm';
 
   @override
-  String wordSeparator() => ' ';
+  String get wordSeparator => ' ';
 }

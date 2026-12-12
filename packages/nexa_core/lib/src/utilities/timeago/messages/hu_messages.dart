@@ -1,15 +1,15 @@
-import 'lookupmessages.dart';
+part of '../timeago.dart';
 
 /// Hungarian Messages
-class HuMessages implements FutureLookupMessages {
+class _HuMessages extends MyTimeAgoFutureMessages {
   @override
-  String prefixAgo() => '';
+  String get prefixAgo => '';
   @override
-  String prefixFromNow() => '';
+  String get prefixFromNow => '';
   @override
-  String suffixAgo() => 'ezelőtt';
+  String get suffixAgo => 'ezelőtt';
   @override
-  String suffixFromNow() => 'múlva';
+  String get suffixFromNow => 'múlva';
   @override
   String lessThanOneMinute(int seconds) => 'egy pillanattal';
 
@@ -28,7 +28,7 @@ class HuMessages implements FutureLookupMessages {
   @override
   String years(int years) => '$years évvel';
   @override
-  String wordSeparator() => ' ';
+  String get wordSeparator => ' ';
 
   // Future dates take the plain noun before "múlva": "2 óra múlva".
   @override
@@ -47,15 +47,15 @@ class HuMessages implements FutureLookupMessages {
 
 /// Hungarian short Messages
 
-class HuShortMessages implements LookupMessages {
+class _HuShortMessages extends MyTimeAgoMessages {
   @override
-  String prefixAgo() => '';
+  String get prefixAgo => '';
   @override
-  String prefixFromNow() => '';
+  String get prefixFromNow => '';
   @override
-  String suffixAgo() => '';
+  String get suffixAgo => '';
   @override
-  String suffixFromNow() => '';
+  String get suffixFromNow => '';
   @override
   String lessThanOneMinute(int seconds) => 'most';
 
@@ -75,5 +75,5 @@ class HuShortMessages implements LookupMessages {
   String years(int years) => '$years éve';
 
   @override
-  String wordSeparator() => ' ';
+  String get wordSeparator => ' ';
 }

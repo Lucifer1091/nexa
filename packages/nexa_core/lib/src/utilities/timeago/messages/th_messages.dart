@@ -1,15 +1,15 @@
-import 'lookupmessages.dart';
+part of '../timeago.dart';
 
 /// Thai messages
-class ThMessages implements LookupMessages {
+class _ThMessages extends MyTimeAgoMessages {
   @override
-  String prefixAgo() => 'เมื่อ';
+  String get prefixAgo => 'เมื่อ';
   @override
-  String prefixFromNow() => 'ใน';
+  String get prefixFromNow => 'ใน';
   @override
-  String suffixAgo() => 'ที่แล้ว';
+  String get suffixAgo => 'ที่แล้ว';
   @override
-  String suffixFromNow() => 'จากนี้';
+  String get suffixFromNow => 'จากนี้';
   @override
   String lessThanOneMinute(int seconds) => 'ไม่กี่วินาที';
 
@@ -29,19 +29,19 @@ class ThMessages implements LookupMessages {
   String years(int years) => '$years ปี';
 
   @override
-  String wordSeparator() => ' ';
+  String get wordSeparator => ' ';
 }
 
 /// Thai short messages
-class ThShortMessages implements LookupMessages {
+class _ThShortMessages extends MyTimeAgoMessages {
   @override
-  String prefixAgo() => '';
+  String get prefixAgo => '';
   @override
-  String prefixFromNow() => '';
+  String get prefixFromNow => '';
   @override
-  String suffixAgo() => '';
+  String get suffixAgo => '';
   @override
-  String suffixFromNow() => '';
+  String get suffixFromNow => '';
   @override
   String lessThanOneMinute(int seconds) => 'เมื่อครู่';
 
@@ -61,5 +61,5 @@ class ThShortMessages implements LookupMessages {
   String years(int years) => '$years ป';
 
   @override
-  String wordSeparator() => ' ';
+  String get wordSeparator => ' ';
 }

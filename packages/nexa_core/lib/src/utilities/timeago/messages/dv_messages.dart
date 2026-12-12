@@ -1,15 +1,15 @@
-import 'lookupmessages.dart';
+part of '../timeago.dart';
 
 /// Divehi Messages
-class DvMessages implements LookupMessages {
+class _DvMessages extends MyTimeAgoMessages {
   @override
-  String prefixAgo() => '';
+  String get prefixAgo => '';
   @override
-  String prefixFromNow() => '';
+  String get prefixFromNow => '';
   @override
-  String suffixAgo() => 'ކުރިން';
+  String get suffixAgo => 'ކުރިން';
   @override
-  String suffixFromNow() => 'ފަހުން';
+  String get suffixFromNow => 'ފަހުން';
   @override
   String lessThanOneMinute(int seconds) => 'ހިނދުކޮޅެއް';
 
@@ -29,19 +29,19 @@ class DvMessages implements LookupMessages {
   String years(int years) => '$years އަހަރު';
 
   @override
-  String wordSeparator() => ' ';
+  String get wordSeparator => ' ';
 }
 
 /// Divehi short Messages
-class DvShortMessages implements LookupMessages {
+class _DvShortMessages extends MyTimeAgoMessages {
   @override
-  String prefixAgo() => '';
+  String get prefixAgo => '';
   @override
-  String prefixFromNow() => '';
+  String get prefixFromNow => '';
   @override
-  String suffixAgo() => '';
+  String get suffixAgo => '';
   @override
-  String suffixFromNow() => '';
+  String get suffixFromNow => '';
   @override
   String lessThanOneMinute(int seconds) => 'މިހާރު';
 
@@ -61,5 +61,5 @@ class DvShortMessages implements LookupMessages {
   String years(int years) => '$years އަހަރު';
 
   @override
-  String wordSeparator() => ' ';
+  String get wordSeparator => ' ';
 }

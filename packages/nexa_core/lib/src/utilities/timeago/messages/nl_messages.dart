@@ -1,15 +1,15 @@
-import 'lookupmessages.dart';
+part of '../timeago.dart';
 
 /// Dutch messages
-class NlMessages implements LookupMessages {
+class _NlMessages extends MyTimeAgoMessages {
   @override
-  String prefixAgo() => '';
+  String get prefixAgo => '';
   @override
-  String prefixFromNow() => 'over';
+  String get prefixFromNow => 'over';
   @override
-  String suffixAgo() => 'geleden';
+  String get suffixAgo => 'geleden';
   @override
-  String suffixFromNow() => '';
+  String get suffixFromNow => '';
   @override
   String lessThanOneMinute(int seconds) => 'een moment';
 
@@ -29,19 +29,19 @@ class NlMessages implements LookupMessages {
   String years(int years) => '$years jaar';
 
   @override
-  String wordSeparator() => ' ';
+  String get wordSeparator => ' ';
 }
 
 /// Dutch short messages
-class NlShortMessages implements LookupMessages {
+class _NlShortMessages extends MyTimeAgoMessages {
   @override
-  String prefixAgo() => '';
+  String get prefixAgo => '';
   @override
-  String prefixFromNow() => '';
+  String get prefixFromNow => '';
   @override
-  String suffixAgo() => '';
+  String get suffixAgo => '';
   @override
-  String suffixFromNow() => '';
+  String get suffixFromNow => '';
   @override
   String lessThanOneMinute(int seconds) => 'nu';
 
@@ -61,5 +61,5 @@ class NlShortMessages implements LookupMessages {
   String years(int years) => '$years jr';
 
   @override
-  String wordSeparator() => ' ';
+  String get wordSeparator => ' ';
 }
