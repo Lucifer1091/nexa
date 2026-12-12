@@ -5,64 +5,62 @@ import 'package:test/test.dart';
 bool? b(bool? value) => value;
 
 void main() {
-  group('BooleanExtensions', () {
-    test('getOr / isTrue / isFalse', () {
+  group('MyBoolHelpers', () {
+    test('getOr', () {
       expect(b(null).getOr(), isFalse);
       expect(b(null).getOr(true), isTrue);
       expect(b(false).getOr(true), isFalse);
-      expect(b(true).isTrue, isTrue);
-      expect(b(null).isTrue, isFalse);
-      expect(b(false).isFalse, isTrue);
-      expect(b(null).isFalse, isFalse);
     });
 
-    test('toInt / binary / toggle', () {
-      expect([b(true).toInt, b(false).toInt, b(null).toInt], [1, 0, 0]);
+    test('toInt / toggled', () {
+      expect([b(true).toInt(), b(false).toInt(), b(null).toInt()], [1, 0, 0]);
       expect(
-        [b(true).binary, b(false).binary, b(null).binary],
-        ['1', '0', '0'],
-      );
-      expect(
-        [b(true).toggle, b(false).toggle, b(null).toggle],
+        [b(true).toggled, b(false).toggled, b(null).toggled],
         [false, true, true],
       );
     });
 
-    test('tri-state logic', () {
+    test('not', () {
       expect(b(true).not(), isFalse);
       expect(b(false).not(), isTrue);
       expect(b(null).not(), isNull);
-
-      expect(b(true).and(true), isTrue);
-      expect(b(true).and(false), isFalse);
-      expect(b(null).and(true), isNull);
-      expect(b(true).and(null), isNull);
-
-      expect(b(true).or(false), isTrue);
-      expect(b(false).or(false), isFalse);
-      expect(b(null).or(false), isNull);
-
-      expect(b(true).xor(false), isTrue);
-      expect(b(true).xor(true), isFalse);
-      expect(b(null).xor(true), isNull);
     });
 
-    test('randomBool returns a bool', () {
-      final seen = {for (var i = 0; i < 200; i++) randomBool()};
-      expect(seen, {true, false});
+    test('and, or and xor follow three-valued logic', () {
+      const values = [true, false, null];
+      // Expected results for every pair, in the order of [values].
+      const and = [
+        [true, false, null],
+        [false, false, false],
+        [null, false, null],
+      ];
+      const or = [
+        [true, true, true],
+        [true, false, null],
+        [true, null, null],
+      ];
+      const xor = [
+        [false, true, null],
+        [true, false, null],
+        [null, null, null],
+      ];
+      for (var i = 0; i < 3; i++) {
+        for (var j = 0; j < 3; j++) {
+          final (x, y) = (values[i], values[j]);
+          expect(b(x).and(y), and[i][j], reason: '$x and $y');
+          expect(b(x).or(y), or[i][j], reason: '$x or $y');
+          expect(b(x).xor(y), xor[i][j], reason: '$x xor $y');
+        }
+      }
     });
   });
 
-  group('DurationTimeExtension', () {
-    test('times and divide', () {
-      expect(const Duration(minutes: 15).times(4), const Duration(hours: 1));
-      expect(const Duration(hours: 1).divide(4), const Duration(minutes: 15));
-      expect(() => const Duration(hours: 1).divide(0), throwsA(anything));
-    });
-
-    test('inWeeks rounds up, inYears rounds down', () {
+  group('MyDurationHelpers', () {
+    test('inWeeks and inYears cut off the remainder', () {
       expect(const Duration(days: 7).inWeeks, 1);
-      expect(const Duration(days: 8).inWeeks, 2);
+      expect(const Duration(days: 13).inWeeks, 1);
+      expect(const Duration(hours: 23).inWeeks, 0);
+      expect(const Duration(days: -8).inWeeks, -1);
       expect(Duration.zero.inWeeks, 0);
       expect(const Duration(days: 364).inYears, 0);
       expect(const Duration(days: 730).inYears, 2);
@@ -80,11 +78,13 @@ void main() {
       expect(past.isAfter(after.subtract(offset)), isFalse);
     });
 
-    test('delay', () async {
+    test('delay and delayThen', () async {
       final sw = Stopwatch()..start();
-      expect(await const Duration(milliseconds: 20).delay(() => 42), 42);
+      expect(await const Duration(milliseconds: 20).delayThen(() => 42), 42);
       expect(sw.elapsedMilliseconds, greaterThanOrEqualTo(15));
-      await const Duration(milliseconds: 1).delay<void>();
+      await const Duration(milliseconds: 1).delay();
+      final Future<int> typed = Duration.zero.delayThen(() async => 7);
+      expect(await typed, 7);
     });
 
     test('clamp', () {
@@ -113,7 +113,7 @@ void main() {
       );
     });
 
-    test('isIn* classification', () {
+    test('isIn* gives exactly the largest whole unit, ignoring the sign', () {
       final cases = <Duration, String>{
         const Duration(days: 400): 'years',
         const Duration(days: 2): 'days',
@@ -121,10 +121,11 @@ void main() {
         const Duration(minutes: 3): 'minutes',
         const Duration(seconds: 3): 'seconds',
         const Duration(milliseconds: 3): 'millis',
+        const Duration(minutes: -90): 'hours',
       };
       cases.forEach((d, kind) {
         expect(d.isInYears, kind == 'years', reason: '$d years');
-        expect(d.isInDays, kind == 'years' || kind == 'days', reason: '$d');
+        expect(d.isInDays, kind == 'days', reason: '$d days');
         expect(d.isInHours, kind == 'hours', reason: '$d hours');
         expect(d.isInMinutes, kind == 'minutes', reason: '$d minutes');
         expect(d.isInSeconds, kind == 'seconds', reason: '$d seconds');
@@ -132,16 +133,18 @@ void main() {
       });
     });
 
-    test('absolute components', () {
+    test('hoursPart, minutesPart and secondsPart', () {
       const d = Duration(days: 1, hours: 2, minutes: 3, seconds: 4);
-      expect(d.absoluteHours, 2);
-      expect(d.absoluteMinutes, 3);
-      expect(d.absoluteSeconds, 4);
+      expect(d.hoursPart, 2);
+      expect(d.minutesPart, 3);
+      expect(d.secondsPart, 4);
     });
 
-    test('constants', () {
-      expect(DurationTimeExtension.daysPerWeek, 7);
-      expect(DurationTimeExtension.nanosecondsPerMicrosecond, 1000);
+    test('parts keep the sign of a negative duration', () {
+      const d = Duration(minutes: -90, seconds: -5);
+      expect(d.hoursPart, -1);
+      expect(d.minutesPart, -30);
+      expect(d.secondsPart, -5);
     });
   });
 }

@@ -93,6 +93,7 @@ void main() {
         expect(n(bytes).fileSizeWithSuffix(), expected, reason: '$bytes');
       });
       expect(n(1048576).fileSizeWithSuffix(dp: 2), '1.00 MB');
+      expect(n(3).fileSizeWithSuffix(dp: 2), '3 bytes');
       expect(n(0).fileSizeWithSuffix(), '0 bytes');
       expect(n(null).fileSizeWithSuffix(), '0 bytes');
     });

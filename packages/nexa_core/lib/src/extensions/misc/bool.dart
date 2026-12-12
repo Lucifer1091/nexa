@@ -1,99 +1,78 @@
-import 'dart:math';
-
-/// Convenience helpers for nullable booleans.
+/// Helpers for nullable booleans.
 ///
-/// Methods preserve `null` where appropriate to support tri-state logic.
-extension BooleanExtensions on bool? {
+/// [not], [and], [or] and [xor] use three-valued (Kleene) logic, where `null`
+/// means "unknown": a result is `null` only when the unknown value could
+/// change it.
+extension MyBoolHelpers on bool? {
   /// Returns this value, or [value] when `null`.
   ///
-  /// Example:
   /// ```dart
   /// final bool? remoteFlag = null;
-  /// final enabled = remoteFlag.getOr(true); // true
+  /// remoteFlag.getOr(true); // true
   /// ```
   bool getOr([bool value = false]) => this ?? value;
 
-  /// Returns `true` only when this value is `true`.
-  bool get isTrue => this ?? false;
-
-  /// Returns `true` only when this value is `false`.
-  bool get isFalse => this == false;
-
-  /// Converts this value to an integer bit.
+  /// Returns `1` for `true`, and `0` for `false` or `null`.
   ///
-  /// Returns `1` for `true`; otherwise `0` (`false` and `null`).
-  int get toInt => this != null && this! ? 1 : 0;
+  /// ```dart
+  /// true.toInt(); // 1
+  /// ```
+  int toInt() => this == true ? 1 : 0;
 
-  /// Converts this value to a binary string bit.
+  /// Returns the opposite value, treating `null` as `false`.
   ///
-  /// Returns `'1'` for `true`; otherwise `'0'` (`false` and `null`).
-  String get binary => (this ?? false) ? '1' : '0';
+  /// ```dart
+  /// true.toggled; // false
+  /// (null as bool?).toggled; // true
+  /// ```
+  bool get toggled => this != true;
 
-  /// Toggles the value.
+  /// Returns the logical inverse, or `null` when this is `null`.
   ///
-  /// `true` becomes `false`, and `false`/`null` become `true`.
-  bool get toggle => !(this ?? false);
-
-  /// Returns the logical inverse of this value.
-  ///
-  /// Returns `null` when this value is `null`.
-  ///
-  /// Example:
   /// ```dart
   /// true.not(); // false
-  /// false.not(); // true
   /// (null as bool?).not(); // null
   /// ```
-  bool? not() {
-    if (this == null) return null;
-    return !this!;
-  }
+  bool? not() => this == null ? null : !this!;
 
-  /// Performs logical `AND` with [other].
+  /// Logical `AND`.
   ///
-  /// Returns `null` when either operand is `null`.
+  /// `false` on either side gives `false`, even when the other is `null`.
   ///
-  /// Example:
   /// ```dart
   /// true.and(true); // true
-  /// true.and(false); // false
-  /// (null as bool?).and(true); // null
+  /// false.and(null); // false
+  /// true.and(null); // null
   /// ```
   bool? and(bool? other) {
+    if (this == false || other == false) return false;
     if (this == null || other == null) return null;
-    return this! && other;
+    return true;
   }
 
-  /// Performs logical `OR` with [other].
+  /// Logical `OR`.
   ///
-  /// Returns `null` when either operand is `null`.
+  /// `true` on either side gives `true`, even when the other is `null`.
   ///
-  /// Example:
   /// ```dart
-  /// true.or(false); // true
   /// false.or(false); // false
-  /// (null as bool?).or(false); // null
+  /// true.or(null); // true
+  /// false.or(null); // null
   /// ```
   bool? or(bool? other) {
+    if (this == true || other == true) return true;
     if (this == null || other == null) return null;
-    return this! || other;
+    return false;
   }
 
-  /// Performs logical `XOR` with [other].
+  /// Logical `XOR`, or `null` when either side is `null`.
   ///
-  /// Returns `null` when either operand is `null`.
-  ///
-  /// Example:
   /// ```dart
   /// true.xor(false); // true
-  /// true.xor(true); // false
-  /// (null as bool?).xor(true); // null
+  /// true.xor(null); // null
   /// ```
   bool? xor(bool? other) {
     if (this == null || other == null) return null;
     return this != other;
   }
 }
-
-/// Generates a random boolean value (`true` or `false`).
-bool randomBool() => Random().nextBool();

@@ -3,7 +3,7 @@
   "source": "packages/*/lib/**/*.dart",
   "generatedBy": "dart run tool/generate_catalog.dart",
   "fileCount": 589,
-  "publicSymbolCount": 1022,
+  "publicSymbolCount": 1021,
   "entrypointCount": 33,
   "entrypoints": [
     "package:nexa/nexa.dart",
@@ -1285,39 +1285,6 @@
       "domain": "data-types",
       "family": "constants",
       "reference": "references/utilities-and-data-types.md",
-      "imports": [
-        "package:nexa_core/nexa_core.dart",
-        "package:nexa_ui/nexa_ui.dart",
-        "package:nexa_ui/utilities.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_core/nexa_core.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "BooleanExtensions",
-      "kind": "extension",
-      "signature": "extension BooleanExtensions on bool?",
-      "documentation": "Convenience helpers for nullable booleans.\n\nMethods preserve `null` where appropriate to support tri-state logic.",
-      "members": [
-        "String get binary",
-        "bool get isFalse",
-        "bool get isTrue",
-        "bool get toggle",
-        "bool getOr ([bool value = false])",
-        "bool? and (bool? other)",
-        "bool? not ()",
-        "bool? or (bool? other)",
-        "bool? xor (bool? other)",
-        "int get toInt"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_core/lib/src/extensions/misc/bool.dart",
-      "domain": "extensions",
-      "family": "misc",
-      "reference": "references/extensions-values.md",
       "imports": [
         "package:nexa_core/nexa_core.dart",
         "package:nexa_ui/nexa_ui.dart",
@@ -3430,49 +3397,6 @@
       "directImportAllowed": true
     },
     {
-      "name": "DurationTimeExtension",
-      "kind": "extension",
-      "signature": "extension DurationTimeExtension on Duration",
-      "documentation": "Convenience math, conversion, and scheduling helpers for [Duration].",
-      "members": [
-        "DateTime get ago",
-        "DateTime get fromNow",
-        "Duration clamp ({Duration? min, Duration? max})",
-        "Duration divide (int by)",
-        "Duration times (int by)",
-        "Future<T> delay <T> ([FutureOrCallback<T>? callback])",
-        "bool get isInDays",
-        "bool get isInHours",
-        "bool get isInMillis",
-        "bool get isInMinutes",
-        "bool get isInSeconds",
-        "bool get isInYears",
-        "int get absoluteHours",
-        "int get absoluteMinutes",
-        "int get absoluteSeconds",
-        "int get inWeeks",
-        "int get inYears",
-        "static const int daysPerWeek;",
-        "static const int nanosecondsPerMicrosecond;"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_core/lib/src/extensions/misc/duration.dart",
-      "domain": "extensions",
-      "family": "misc",
-      "reference": "references/extensions-values.md",
-      "imports": [
-        "package:nexa_core/duration.dart",
-        "package:nexa_core/nexa_core.dart",
-        "package:nexa_ui/nexa_ui.dart",
-        "package:nexa_ui/utilities.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_core/duration.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
       "name": "DvMessages",
       "kind": "class",
       "signature": "class DvMessages implements LookupMessages",
@@ -3887,48 +3811,6 @@
         "package:nexa/nexa.dart"
       ],
       "recommendedImport": "package:nexa_ui/extensions/context.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "FileExtensionX",
-      "kind": "extension",
-      "signature": "extension FileExtensionX on MyPickedFile",
-      "documentation": "Extra metadata and file-type helpers for [MyPickedFile].\n\nType checks are based on detected MIME type first, then file extension.",
-      "members": [
-        "Future<String> getSizeWithSuffix ({int decimals = 0})",
-        "Future<double> getSize ({SizeUnit unit = SizeUnit.MB})",
-        "String get extension",
-        "String get fileName",
-        "String? get detectedMimeType",
-        "bool get isArchive",
-        "bool get isAudio",
-        "bool get isCsv",
-        "bool get isDoc",
-        "bool get isExcel",
-        "bool get isFile",
-        "bool get isImage",
-        "bool get isJson",
-        "bool get isPPT",
-        "bool get isPdf",
-        "bool get isSvg",
-        "bool get isTxt",
-        "bool get isVideo",
-        "bool get isXml"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_core/lib/src/extensions/misc/file.dart",
-      "domain": "extensions",
-      "family": "misc",
-      "reference": "references/extensions-values.md",
-      "imports": [
-        "package:nexa_core/nexa_core.dart",
-        "package:nexa_ui/nexa_ui.dart",
-        "package:nexa_ui/utilities.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_core/nexa_core.dart",
       "internal": false,
       "directImportAllowed": true
     },
@@ -8414,6 +8296,36 @@
         "package:nexa/nexa.dart"
       ],
       "recommendedImport": "package:nexa_ui/components.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
+      "name": "MyBoolHelpers",
+      "kind": "extension",
+      "signature": "extension MyBoolHelpers on bool?",
+      "documentation": "Helpers for nullable booleans.\n\n[not], [and], [or] and [xor] use three-valued (Kleene) logic, where `null`\nmeans \"unknown\": a result is `null` only when the unknown value could\nchange it.",
+      "members": [
+        "bool get toggled",
+        "bool getOr ([bool value = false])",
+        "bool? and (bool? other)",
+        "bool? not ()",
+        "bool? or (bool? other)",
+        "bool? xor (bool? other)",
+        "int toInt ()"
+      ],
+      "deprecation": "",
+      "platforms": [],
+      "source": "packages/nexa_core/lib/src/extensions/misc/bool.dart",
+      "domain": "extensions",
+      "family": "misc",
+      "reference": "references/extensions-values.md",
+      "imports": [
+        "package:nexa_core/nexa_core.dart",
+        "package:nexa_ui/nexa_ui.dart",
+        "package:nexa_ui/utilities.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_core/nexa_core.dart",
       "internal": false,
       "directImportAllowed": true
     },
@@ -13222,6 +13134,46 @@
       "directImportAllowed": true
     },
     {
+      "name": "MyDurationHelpers",
+      "kind": "extension",
+      "signature": "extension MyDurationHelpers on Duration",
+      "documentation": "Conversion, comparison and scheduling helpers for [Duration].",
+      "members": [
+        "DateTime get ago",
+        "DateTime get fromNow",
+        "Duration clamp ({Duration? min, Duration? max})",
+        "Future<T> delayThen <T> (FutureOr<T> Function() computation)",
+        "Future<void> delay ()",
+        "bool get isInDays",
+        "bool get isInHours",
+        "bool get isInMillis",
+        "bool get isInMinutes",
+        "bool get isInSeconds",
+        "bool get isInYears",
+        "int get hoursPart",
+        "int get inWeeks",
+        "int get inYears",
+        "int get minutesPart",
+        "int get secondsPart"
+      ],
+      "deprecation": "",
+      "platforms": [],
+      "source": "packages/nexa_core/lib/src/extensions/misc/duration.dart",
+      "domain": "extensions",
+      "family": "misc",
+      "reference": "references/extensions-values.md",
+      "imports": [
+        "package:nexa_core/duration.dart",
+        "package:nexa_core/nexa_core.dart",
+        "package:nexa_ui/nexa_ui.dart",
+        "package:nexa_ui/utilities.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_core/duration.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
       "name": "MyDurationPickerDialog",
       "kind": "class",
       "signature": "class MyDurationPickerDialog extends StatefulWidget",
@@ -17993,6 +17945,48 @@
         "package:nexa/nexa.dart"
       ],
       "recommendedImport": "package:nexa_ui/components/media.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
+      "name": "MyPickedFileHelpers",
+      "kind": "extension",
+      "signature": "extension MyPickedFileHelpers on MyPickedFile",
+      "documentation": "File-name, file-type and size helpers for [MyPickedFile].\n\nThe type checks match the MIME type or the file extension, so a file is\nrecognised as long as either one is known.",
+      "members": [
+        "Future<String> getSizeWithSuffix ({int decimals = 0})",
+        "Future<double> getSize ({SizeUnit unit = SizeUnit.MB})",
+        "String get extension",
+        "String get fileName",
+        "String? get detectedMimeType",
+        "bool get isArchive",
+        "bool get isAudio",
+        "bool get isCsv",
+        "bool get isDoc",
+        "bool get isExcel",
+        "bool get isImage",
+        "bool get isJson",
+        "bool get isKnownType",
+        "bool get isPdf",
+        "bool get isPpt",
+        "bool get isSvg",
+        "bool get isTxt",
+        "bool get isVideo",
+        "bool get isXml"
+      ],
+      "deprecation": "",
+      "platforms": [],
+      "source": "packages/nexa_core/lib/src/extensions/misc/file.dart",
+      "domain": "extensions",
+      "family": "misc",
+      "reference": "references/extensions-values.md",
+      "imports": [
+        "package:nexa_core/nexa_core.dart",
+        "package:nexa_ui/nexa_ui.dart",
+        "package:nexa_ui/utilities.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_core/nexa_core.dart",
       "internal": false,
       "directImportAllowed": true
     },
@@ -27169,28 +27163,6 @@
       "directImportAllowed": true
     },
     {
-      "name": "randomBool",
-      "kind": "function",
-      "signature": "bool randomBool()",
-      "documentation": "Generates a random boolean value (`true` or `false`).",
-      "members": [],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_core/lib/src/extensions/misc/bool.dart",
-      "domain": "extensions",
-      "family": "misc",
-      "reference": "references/extensions-values.md",
-      "imports": [
-        "package:nexa_core/nexa_core.dart",
-        "package:nexa_ui/nexa_ui.dart",
-        "package:nexa_ui/utilities.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_core/nexa_core.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
       "name": "RateLimitedNetworkException",
       "kind": "class",
       "signature": "final class RateLimitedNetworkException extends NetworkException",
@@ -31684,12 +31656,10 @@
       "internal": true,
       "directImportAllowed": false,
       "declarations": [
-        "BooleanExtensions",
-        "randomBool"
+        "MyBoolHelpers"
       ],
       "exportedDeclarations": [
-        "BooleanExtensions",
-        "randomBool"
+        "MyBoolHelpers"
       ],
       "exposedBy": [
         "package:nexa_core/nexa_core.dart",
@@ -31712,10 +31682,10 @@
       "internal": true,
       "directImportAllowed": false,
       "declarations": [
-        "DurationTimeExtension"
+        "MyDurationHelpers"
       ],
       "exportedDeclarations": [
-        "DurationTimeExtension"
+        "MyDurationHelpers"
       ],
       "exposedBy": [
         "package:nexa_core/duration.dart",
@@ -31739,10 +31709,10 @@
       "internal": true,
       "directImportAllowed": false,
       "declarations": [
-        "FileExtensionX"
+        "MyPickedFileHelpers"
       ],
       "exportedDeclarations": [
-        "FileExtensionX"
+        "MyPickedFileHelpers"
       ],
       "exposedBy": [
         "package:nexa_core/nexa_core.dart",

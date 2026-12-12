@@ -409,6 +409,38 @@ To depend on less, map each old entrypoint to its new library:
     - `MySetHelpers` treats a `null` set as empty on either side, so
       `null.isEqualTo({})` is now `true`, and every comparison accepts a
       `Set<Object?>?`.
+  - Bool, `Duration` and `MyPickedFile` helpers. The extensions are renamed:
+    `BooleanExtensions` → `MyBoolHelpers`, `DurationTimeExtension` →
+    `MyDurationHelpers` and `FileExtensionX` → `MyPickedFileHelpers`.
+
+    | common_tools | nexa_core |
+    |---|---|
+    | `b.isTrue` / `b.isFalse` | `b == true` / `b == false` |
+    | `b.binary` | `'${b.toInt()}'` |
+    | `b.toInt` (getter) / `b.toggle` | `b.toInt()` / `b.toggled` |
+    | `randomBool()` | `Random().nextBool()` |
+    | `d.times(n)` / `d.divide(n)` | `d * n` / `d ~/ n` |
+    | `DurationTimeExtension.daysPerWeek` / `nanosecondsPerMicrosecond` | `DateTime.daysPerWeek` / `1000` |
+    | `d.absoluteHours` / `absoluteMinutes` / `absoluteSeconds` | `d.hoursPart` / `minutesPart` / `secondsPart` |
+    | `d.delay(() => v)` / `d.delay<void>()` | `d.delayThen(() => v)` / `d.delay()` |
+    | `file.isPPT` / `file.isFile` | `file.isPpt` / `file.isKnownType` |
+
+    Behaviour changes:
+    - `and` / `or` follow three-valued logic: `false.and(null)` is `false`
+      and `true.or(null)` is `true` (both were `null`).
+    - `inWeeks` cuts off the remainder like `inDays` (8 days is now 1 week,
+      was 2).
+    - `isInDays` is `false` when `isInYears` is `true`, so exactly one
+      `isIn…` getter is `true`; they now also work for negative durations.
+    - `hoursPart` / `minutesPart` / `secondsPart` keep the sign: 90 minutes
+      back is `-1` / `-30` (the old getters gave `23` / `30`).
+    - `MyPickedFile` helpers read `name` before `path`, so files made from
+      bytes or picked on the web (`blob:` paths) get a file name, extension
+      and type. Type checks match the MIME type or the extension.
+    - `getSizeWithSuffix` now uses `num.fileSizeWithSuffix`, so it says
+      `bytes` (was `Bytes`), and byte counts never get decimals (`3 bytes`,
+      was `3.0 Bytes` with `decimals: 1`). The same decimals fix applies to
+      `num.fileSizeWithSuffix`.
   - `MyRegex` and `MyRegexMatcher` are `abstract final` classes, every
     `MyRegex` pattern is `final` and `MyRegex.uuid` is unmodifiable, so
     assigning a pattern no longer compiles. `MyRegexMatcher.matchFile`

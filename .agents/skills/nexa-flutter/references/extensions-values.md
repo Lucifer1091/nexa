@@ -1200,7 +1200,7 @@ tryJsonDecode('not json'); // null
 
 ### Purpose
 
-Convenience helpers for nullable booleans.
+Utility color transformations and serialization helpers.
 
 ### Setup and platform
 
@@ -1220,8 +1220,8 @@ import 'package:nexa_core/duration.dart';
 ### State, callbacks, and async
 
 - No public controller type is declared in this family.
-- Callback-bearing types: `DurationTimeExtension`.
-- Async-bearing types: `DurationTimeExtension`, `FileExtensionX`.
+- No callback-bearing public type was detected.
+- Async-bearing types: `MyDurationHelpers`, `MyPickedFileHelpers`.
 
 ### Common mistakes
 
@@ -1230,92 +1230,7 @@ import 'package:nexa_core/duration.dart';
 
 ### Related public symbols
 
-`BooleanExtensions`, `DurationTimeExtension`, `FileExtensionX`, `HexColor`, `StringToColor`, `randomBool`
-
-### `BooleanExtensions`
-
-- Kind: extension
-- Import: `package:nexa_core/nexa_core.dart`
-- Source: `packages/nexa_core/lib/src/extensions/misc/bool.dart`
-- Signature: `extension BooleanExtensions on bool?`
-
-Convenience helpers for nullable booleans.
-
-Methods preserve `null` where appropriate to support tri-state logic.
-
-Owned public members:
-- `String get binary`
-- `bool get isFalse`
-- `bool get isTrue`
-- `bool get toggle`
-- `bool getOr ([bool value = false])`
-- `bool? and (bool? other)`
-- `bool? not ()`
-- `bool? or (bool? other)`
-- `bool? xor (bool? other)`
-- `int get toInt`
-
-### `DurationTimeExtension`
-
-- Kind: extension
-- Import: `package:nexa_core/duration.dart`
-- Source: `packages/nexa_core/lib/src/extensions/misc/duration.dart`
-- Signature: `extension DurationTimeExtension on Duration`
-
-Convenience math, conversion, and scheduling helpers for [Duration].
-
-Owned public members:
-- `DateTime get ago`
-- `DateTime get fromNow`
-- `Duration clamp ({Duration? min, Duration? max})`
-- `Duration divide (int by)`
-- `Duration times (int by)`
-- `Future<T> delay <T> ([FutureOrCallback<T>? callback])`
-- `bool get isInDays`
-- `bool get isInHours`
-- `bool get isInMillis`
-- `bool get isInMinutes`
-- `bool get isInSeconds`
-- `bool get isInYears`
-- `int get absoluteHours`
-- `int get absoluteMinutes`
-- `int get absoluteSeconds`
-- `int get inWeeks`
-- `int get inYears`
-- `static const int daysPerWeek;`
-- `static const int nanosecondsPerMicrosecond;`
-
-### `FileExtensionX`
-
-- Kind: extension
-- Import: `package:nexa_core/nexa_core.dart`
-- Source: `packages/nexa_core/lib/src/extensions/misc/file.dart`
-- Signature: `extension FileExtensionX on MyPickedFile`
-
-Extra metadata and file-type helpers for [MyPickedFile].
-
-Type checks are based on detected MIME type first, then file extension.
-
-Owned public members:
-- `Future<String> getSizeWithSuffix ({int decimals = 0})`
-- `Future<double> getSize ({SizeUnit unit = SizeUnit.MB})`
-- `String get extension`
-- `String get fileName`
-- `String? get detectedMimeType`
-- `bool get isArchive`
-- `bool get isAudio`
-- `bool get isCsv`
-- `bool get isDoc`
-- `bool get isExcel`
-- `bool get isFile`
-- `bool get isImage`
-- `bool get isJson`
-- `bool get isPPT`
-- `bool get isPdf`
-- `bool get isSvg`
-- `bool get isTxt`
-- `bool get isVideo`
-- `bool get isXml`
+`HexColor`, `MyBoolHelpers`, `MyDurationHelpers`, `MyPickedFileHelpers`, `StringToColor`
 
 ### `HexColor`
 
@@ -1337,6 +1252,88 @@ Owned public members:
 - `double get getBrightness`
 - `double get getLuminance`
 
+### `MyBoolHelpers`
+
+- Kind: extension
+- Import: `package:nexa_core/nexa_core.dart`
+- Source: `packages/nexa_core/lib/src/extensions/misc/bool.dart`
+- Signature: `extension MyBoolHelpers on bool?`
+
+Helpers for nullable booleans.
+
+[not], [and], [or] and [xor] use three-valued (Kleene) logic, where `null`
+means "unknown": a result is `null` only when the unknown value could
+change it.
+
+Owned public members:
+- `bool get toggled`
+- `bool getOr ([bool value = false])`
+- `bool? and (bool? other)`
+- `bool? not ()`
+- `bool? or (bool? other)`
+- `bool? xor (bool? other)`
+- `int toInt ()`
+
+### `MyDurationHelpers`
+
+- Kind: extension
+- Import: `package:nexa_core/duration.dart`
+- Source: `packages/nexa_core/lib/src/extensions/misc/duration.dart`
+- Signature: `extension MyDurationHelpers on Duration`
+
+Conversion, comparison and scheduling helpers for [Duration].
+
+Owned public members:
+- `DateTime get ago`
+- `DateTime get fromNow`
+- `Duration clamp ({Duration? min, Duration? max})`
+- `Future<T> delayThen <T> (FutureOr<T> Function() computation)`
+- `Future<void> delay ()`
+- `bool get isInDays`
+- `bool get isInHours`
+- `bool get isInMillis`
+- `bool get isInMinutes`
+- `bool get isInSeconds`
+- `bool get isInYears`
+- `int get hoursPart`
+- `int get inWeeks`
+- `int get inYears`
+- `int get minutesPart`
+- `int get secondsPart`
+
+### `MyPickedFileHelpers`
+
+- Kind: extension
+- Import: `package:nexa_core/nexa_core.dart`
+- Source: `packages/nexa_core/lib/src/extensions/misc/file.dart`
+- Signature: `extension MyPickedFileHelpers on MyPickedFile`
+
+File-name, file-type and size helpers for [MyPickedFile].
+
+The type checks match the MIME type or the file extension, so a file is
+recognised as long as either one is known.
+
+Owned public members:
+- `Future<String> getSizeWithSuffix ({int decimals = 0})`
+- `Future<double> getSize ({SizeUnit unit = SizeUnit.MB})`
+- `String get extension`
+- `String get fileName`
+- `String? get detectedMimeType`
+- `bool get isArchive`
+- `bool get isAudio`
+- `bool get isCsv`
+- `bool get isDoc`
+- `bool get isExcel`
+- `bool get isImage`
+- `bool get isJson`
+- `bool get isKnownType`
+- `bool get isPdf`
+- `bool get isPpt`
+- `bool get isSvg`
+- `bool get isTxt`
+- `bool get isVideo`
+- `bool get isXml`
+
 ### `StringToColor`
 
 - Kind: extension
@@ -1348,15 +1345,6 @@ String hex parser for [Color].
 
 Owned public members:
 - `Color fromHex ()`
-
-### `randomBool`
-
-- Kind: function
-- Import: `package:nexa_core/nexa_core.dart`
-- Source: `packages/nexa_core/lib/src/extensions/misc/bool.dart`
-- Signature: `bool randomBool()`
-
-Generates a random boolean value (`true` or `false`).
 
 ## Num
 

@@ -132,7 +132,8 @@ extension NumConverters on num? {
 
   /// Converts a byte value to a human-readable size string.
   ///
-  /// Returns `'0 bytes'` for `null` or non-positive values.
+  /// Uses powers of 1024. [dp] sets the digits after the point; byte counts
+  /// never have any. Returns `'0 bytes'` for `null` or non-positive values.
   ///
   /// Example:
   /// ```dart
@@ -143,6 +144,7 @@ extension NumConverters on num? {
 
     const suffixes = ['bytes', 'KB', 'MB', 'GB', 'TB'];
     final i = min((log(this!) / log(1024)).floor(), suffixes.length - 1);
+    if (i == 0) return '${this!.round()} bytes';
     return '${(this! / pow(1024, i)).toStringAsFixed(dp)} ${suffixes[i]}';
   }
 

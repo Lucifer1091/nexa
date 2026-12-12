@@ -287,7 +287,7 @@ class _MySwipeCellState extends State<MySwipeCell>
       duration: widget.getDuration,
       controller: exposedController,
       onTap: () {
-        if (widget.closeWhenTapped.isTrue) {
+        if (widget.closeWhenTapped == true) {
           MySwipeCell.close(widget.groupTag);
         }
       },
@@ -347,13 +347,13 @@ class _MySwipeCellState extends State<MySwipeCell>
         widget.onChange?.call(openDirection!, false);
         openDirection = null;
       case ActionPaneType.start:
-        if (widget.closeWhenOpened.isTrue) {
+        if (widget.closeWhenOpened == true) {
           MySwipeCell.close(widget.groupTag, current: exposedController);
         }
         openDirection = MySwipeDirection.left;
         widget.onChange?.call(openDirection!, true);
       case ActionPaneType.end:
-        if (widget.closeWhenOpened.isTrue) {
+        if (widget.closeWhenOpened == true) {
           MySwipeCell.close(widget.groupTag, current: exposedController);
         }
         openDirection = MySwipeDirection.right;

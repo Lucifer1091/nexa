@@ -917,7 +917,7 @@ class MyTableState extends State<MyTable> {
           child: Column(
             children: [
               Visibility(
-                visible: widget.showHeader.isTrue,
+                visible: widget.showHeader == true,
                 child: _getTableHeader(context),
               ),
               SizedBox(
@@ -939,7 +939,7 @@ class MyTableState extends State<MyTable> {
       child: Column(
         children: [
           Visibility(
-            visible: widget.showHeader.isTrue,
+            visible: widget.showHeader == true,
             child: _getTableHeader(context),
           ),
           SizedBox(

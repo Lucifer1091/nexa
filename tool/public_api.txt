@@ -46,7 +46,6 @@ BiometricSuccess	packages/nexa_services/lib/src/services/biometric.dart
 BiometricUnavailable	packages/nexa_services/lib/src/services/biometric.dart
 BoolCallback	packages/nexa_core/lib/src/constants/types.dart
 BoolWidgetBuilder	packages/nexa_ui/lib/src/widgets/builders/hover_builder.dart
-BooleanExtensions	packages/nexa_core/lib/src/extensions/misc/bool.dart
 BottomCenter	packages/nexa_ui/lib/src/widgets/layout/alignments.dart
 BottomLeft	packages/nexa_ui/lib/src/widgets/layout/alignments.dart
 BottomRight	packages/nexa_ui/lib/src/widgets/layout/alignments.dart
@@ -119,7 +118,6 @@ DownloadRequest	packages/nexa_network/lib/src/core/download_request.dart
 DownloadResult	packages/nexa_network/lib/src/core/download_result.dart
 DragEnableConfig	packages/nexa_ui/lib/src/widgets/lists/reorderable_grid_view/reorderable_grid_view.dart
 DragWidgetBuilder	packages/nexa_ui/lib/src/widgets/lists/reorderable_grid_view/reorderable_grid_view.dart
-DurationTimeExtension	packages/nexa_core/lib/src/extensions/misc/duration.dart
 DvMessages	packages/nexa_core/lib/src/utilities/timeago/messages/dv_messages.dart
 DvShortMessages	packages/nexa_core/lib/src/utilities/timeago/messages/dv_messages.dart
 DynamicMap	packages/nexa_core/lib/src/constants/types.dart
@@ -133,7 +131,6 @@ EsShortMessages	packages/nexa_core/lib/src/utilities/timeago/messages/es_message
 FHUScaffoldMessengerExtension	packages/nexa_ui/lib/src/extensions/scaffold_messenger_extension.dart
 FaMessages	packages/nexa_core/lib/src/utilities/timeago/messages/fa_messages.dart
 FaShortMessages	packages/nexa_core/lib/src/utilities/timeago/messages/fa_messages.dart
-FileExtensionX	packages/nexa_core/lib/src/extensions/misc/file.dart
 FileService	packages/nexa_services/lib/src/services/file_service.dart
 FocusWidgetBuilder	packages/nexa_ui/lib/src/widgets/form/focusable.dart
 FocusableControlBuilder	packages/nexa_ui/lib/src/widgets/builders/focusable_control_builder.dart
@@ -275,6 +272,7 @@ MyBannerPosition	packages/nexa_ui/lib/src/widgets/components/badge/my_banner.dar
 MyBaseColor	packages/nexa_theme/lib/src/themes/color_scheme.dart
 MyBlueColorScheme	packages/nexa_theme/lib/src/themes/color_schemes/blue.dart
 MyBlur	packages/nexa_ui/lib/src/widgets/display/my_blur.dart
+MyBoolHelpers	packages/nexa_core/lib/src/extensions/misc/bool.dart
 MyBorder	packages/nexa_ui/lib/src/widgets/common/my_border.dart
 MyBorderBeam	packages/nexa_ui/lib/src/widgets/display/border_beam.dart
 MyBorderRadius	packages/nexa_theme/lib/src/constants/radius.dart
@@ -428,6 +426,7 @@ MyDropCapPosition	packages/nexa_ui/lib/src/widgets/components/text/my_drop_cap_t
 MyDropCapText	packages/nexa_ui/lib/src/widgets/components/text/my_drop_cap_text.dart
 MyDropDownMenu	packages/nexa_ui/lib/src/widgets/components/drop_down_menu/my_drop_down_menu.dart
 MyDropDownMenuTriggerBuilder	packages/nexa_ui/lib/src/widgets/components/drop_down_menu/my_drop_down_menu.dart
+MyDurationHelpers	packages/nexa_core/lib/src/extensions/misc/duration.dart
 MyDurationPickerDialog	packages/nexa_ui/lib/src/widgets/components/date_time_picker/pickers/my_duration_picker.dart
 MyEmeraldColorScheme	packages/nexa_theme/lib/src/themes/color_schemes/emerald.dart
 MyEnglishTranslations	packages/nexa_theme/lib/src/localization/translations.dart
@@ -575,6 +574,7 @@ MyPagination	packages/nexa_ui/lib/src/widgets/components/pagination/my_paginatio
 MyPhoneInput	packages/nexa_ui/lib/src/widgets/components/phone_input/phone_input.dart
 MyPhoneNumber	packages/nexa_ui/lib/src/widgets/components/phone_input/phone_input.dart
 MyPickedFile	packages/nexa_core/lib/src/models/picked_file.dart
+MyPickedFileHelpers	packages/nexa_core/lib/src/extensions/misc/file.dart
 MyPickedFileToXFile	packages/nexa_services/lib/src/services/x_file_adapter.dart
 MyPicker	packages/nexa_ui/lib/src/widgets/components/picker/my_picker.dart
 MyPickerItem	packages/nexa_ui/lib/src/widgets/components/picker/my_picker_item.dart
@@ -1017,7 +1017,6 @@ kMaxValue	packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/
 kMiddleValue	packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/swiper.dart
 lerpValue	packages/nexa_ui/lib/src/widgets/animations/animated_value_builder.dart
 logger	packages/nexa_core/lib/src/utilities/logger.dart
-randomBool	packages/nexa_core/lib/src/extensions/misc/bool.dart
 runCatching	packages/nexa_core/lib/src/utilities/run_catching.dart
 runCatchingAsync	packages/nexa_core/lib/src/utilities/run_catching.dart
 slideTransitionFromToAlignment	packages/nexa_ui/lib/src/widgets/components/popup/my_popup_route.dart
