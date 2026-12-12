@@ -52,7 +52,7 @@ class MyCheckboxGroupController {
 
   /// Returns the ids of the checked checkboxes.
   List<String> allChecked() {
-    return MapScrewdriver(_state?.checkBoxStates ?? <String, bool?>{})
+    return MyMapFilters(_state?.checkBoxStates ?? <String, bool?>{})
         .where((k, v) => v ?? false)
         .keys
         .toList();
@@ -60,7 +60,7 @@ class MyCheckboxGroupController {
 
   /// Returns the ids of the checkboxes that are explicitly unchecked.
   List<String> allUnChecked() {
-    return MapScrewdriver(_state?.checkBoxStates ?? <String, bool?>{})
+    return MyMapFilters(_state?.checkBoxStates ?? <String, bool?>{})
         .where((k, v) => v == false)
         .keys
         .toList();
@@ -230,16 +230,11 @@ class MyCheckboxGroupState extends State<MyCheckboxGroup> {
   /// Toggle all CheckBox
   void toggleAll(bool check, [bool notify = true]) {
     var isChanged = false;
-    checkBoxStates.forEachCanBreak((k, v) {
-      if (check) {
-        // Check failed, exit the loop
-        if (!toggle(k, check)) return true;
-      } else {
-        toggle(k, check);
-      }
+    for (final key in checkBoxStates.keys.toList()) {
+      // When checking, stop at the first box that can't be checked.
+      if (!toggle(key, check) && check) break;
       isChanged = true;
-      return false;
-    });
+    }
 
     if (isChanged && notify) {
       setState(() {});
@@ -268,7 +263,7 @@ class MyCheckboxGroupState extends State<MyCheckboxGroup> {
   void _notifyChange() {
     final change = widget.onChangeGroup;
     if (change != null) {
-      final checkedIds = MapScrewdriver(checkBoxStates)
+      final checkedIds = MyMapFilters(checkBoxStates)
           .where((k, v) => v ?? false)
           .keys
           .toList();

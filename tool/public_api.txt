@@ -186,7 +186,6 @@ ItemDistanceCalculator	packages/nexa_ui/lib/src/widgets/components/picker/my_pic
 JaMessages	packages/nexa_core/lib/src/utilities/timeago/messages/ja_messages.dart
 JaShortMessages	packages/nexa_core/lib/src/utilities/timeago/messages/ja_messages.dart
 Json	packages/nexa_core/lib/src/constants/types.dart
-JsonGetters	packages/nexa_core/lib/src/extensions/map.dart
 JwtDecoder	packages/nexa_network/lib/src/services/jwt_decoder.dart
 KeepAliveWrapper	packages/nexa_ui/lib/src/widgets/builders/keep_alive_wrapper.dart
 KeyboardDismissalNavigatorObserver	packages/nexa_ui/lib/src/widgets/custom/dismiss_keyboard.dart
@@ -210,12 +209,7 @@ LongPressMoveUpdateDetailsExtension	packages/nexa_ui/lib/src/widgets/common/my_g
 LongPressStartDetailsExtension	packages/nexa_ui/lib/src/widgets/common/my_gesture_detector.dart
 LookupMessages	packages/nexa_core/lib/src/utilities/timeago/messages/lookupmessages.dart
 LowerCaseTextInputFormatter	packages/nexa_ui/lib/src/constants/input_format.dart
-MapBasics	packages/nexa_core/lib/src/extensions/map.dart
-MapExt	packages/nexa_core/lib/src/extensions/map.dart
-MapGetOrElse	packages/nexa_core/lib/src/extensions/map.dart
 MapIndexedValue	packages/nexa_core/lib/src/constants/types.dart
-MapScrewdriver	packages/nexa_core/lib/src/extensions/map.dart
-MapUtils	packages/nexa_core/lib/src/extensions/map.dart
 MaxGap	packages/nexa_ui/lib/src/widgets/packages/gap/src/widgets/gap.dart
 MemoryCacheStore	packages/nexa_network/lib/src/core/cache_store.dart
 MinGap	packages/nexa_ui/lib/src/widgets/packages/gap/src/widgets/gap.dart
@@ -493,6 +487,7 @@ MyIterableSlices	packages/nexa_core/lib/src/extensions/iterable/sanitizers.dart
 MyIterableSorting	packages/nexa_core/lib/src/extensions/iterable/sanitizers.dart
 MyIterableValidators	packages/nexa_core/lib/src/extensions/iterable/validators.dart
 MyIterableWhere	packages/nexa_core/lib/src/extensions/iterable/sanitizers.dart
+MyJsonGetters	packages/nexa_core/lib/src/extensions/map.dart
 MyKeyboardToolbar	packages/nexa_ui/lib/src/widgets/form/keyboard_toolbar.dart
 MyLabelWidget	packages/nexa_ui/lib/src/widgets/components/progress/my_progress.dart
 MyLaunchMode	packages/nexa_services/lib/src/utilities/url_launcher/url_launcher.dart
@@ -517,6 +512,9 @@ MyLoadingOverlay	packages/nexa_ui/lib/src/widgets/components/loading/my_loading_
 MyLocalizationsDelegate	packages/nexa_theme/lib/src/localization/translations.dart
 MyLogLevel	packages/nexa_core/lib/src/utilities/logger.dart
 MyLogger	packages/nexa_core/lib/src/utilities/logger.dart
+MyMapFilters	packages/nexa_core/lib/src/extensions/map.dart
+MyMapHelpers	packages/nexa_core/lib/src/extensions/map.dart
+MyMapTransforms	packages/nexa_core/lib/src/extensions/map.dart
 MyMarqueeDirection	packages/nexa_ui/lib/src/widgets/lists/marquee_widget.dart
 MyMarqueeWidget	packages/nexa_ui/lib/src/widgets/lists/marquee_widget.dart
 MyMauveColorScheme	packages/nexa_theme/lib/src/themes/color_schemes/mauve.dart

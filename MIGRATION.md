@@ -409,6 +409,48 @@ To depend on less, map each old entrypoint to its new library:
     - `MySetHelpers` treats a `null` set as empty on either side, so
       `null.isEqualTo({})` is now `true`, and every comparison accepts a
       `Set<Object?>?`.
+  - Map helpers. The extensions are renamed: `MapUtils`, `MapBasics`,
+    `MapGetOrElse` and `MapExt` → `MyMapHelpers`; `MapScrewdriver` →
+    `MyMapFilters` (and `MyMapHelpers` for `toJson`); `JsonGetters` →
+    `MyJsonGetters`. The new `MyMapTransforms` holds `mapKeys`,
+    `mapValues`, `camelCaseKeys` and `snakeCaseKeys`.
+
+    | common_tools | nexa_core |
+    |---|---|
+    | `map.contains(k, v)` / `map.removeExact(key: k, value: v)` | `map.containsEntry(k, v)` / `map.removeEntry(k, v)` |
+    | `map.filter(test)` / `map.reject(test)` | `map.where(test)` / `map.whereNot(test)` |
+    | `map.whereKey(t)` / `map.whereValue(t)` | `map.where((k, _) => t(k))` / `map.where((_, v) => t(v))` |
+    | `map.filterKeys(keys)` / `map.rejectKeys(keys)` | `map.only(keys)` / `map.except(keys)` |
+    | `map.filterValues(vs)` / `map.rejectValues(vs)` | `map.where((_, v) => vs.contains(v))` / `map.whereNot((_, v) => vs.contains(v))` |
+    | `map.removeKeys(keys)` | `map.except(keys)` for a copy, or `map.removeWhere((k, _) => keys.contains(k))` to change it |
+    | `map.filterNull()` / `map.filterEmpty()` | `map.whereNotNull()` / `map.whereNotEmpty()` |
+    | `map.get(k, defaultValue: d)` | `map.getOrElse(k, () => d)`, or `map[k] ?? d` |
+    | `map.getValue<T>(k, defaultValue: d)` | `map.parse<T>(k, value: d)` |
+    | `map + (k, v)` / `map << MapEntry(k, v)` | `map[k] = v` |
+    | `map.prefixKeys(p)` / `suffixKeys(s)` | `map.mapKeys((k) => '$p$k')` / `map.mapKeys((k) => '$k$s')` |
+    | `map.prefixValues(p)` / `suffixValues(s)` | `map.mapValues((v) => '$p$v')` / `map.mapValues((v) => '$v$s')` |
+    | `map.capitalizeKeys()` / `kebabCaseKeys()` | `map.mapKeys((k) => k.capitalize!)` / `map.mapKeys((k) => k.paramCase!)` |
+    | `map.capitalizeValues()` / `camelCaseValues()` / `snakeCaseValues()` / `kebabCaseValues()` | `map.mapValues((v) => v?.toString().capitalize)` and so on |
+    | `map.join2(divider: d)` / `join2(convert: f)` | `map.values.join(d)` / `map.entries.map((e) => f(e.key, e.value)).join(d)` |
+    | `map.records` | `map.entries.map((e) => (e.key, e.value))`, or `for (final MapEntry(:key, :value) in map.entries)` |
+    | `map.forEachCanBreak(action)` | a `for` loop with `break`, or `map.entries.any((e) => action(e.key, e.value))` |
+
+    Behaviour changes:
+    - `getListOrNull<int>` no longer cuts fractions off: `[1.5, 2]` gives
+      `null` instead of `[1, 2]`. List items are converted like
+      `parseOrNull`, so `['1', '2']` gives `[1, 2]`.
+    - `parse` / `parseOrNull` convert for nullable types too:
+      `parseOrNull<int?>` on `3.0` gives `3` (it gave `null`).
+      `parseOrNull<String>` converts numbers and booleans like
+      `getStringOrNull`.
+    - `getIntOrNull('3.0')` gives `3`, like `getIntOrNull(3.0)`. Numbers
+      parsed from text must be finite.
+    - `getMapOrNull` returns `null` for a map with any non-`String` key
+      instead of catching the cast error.
+    - `whereNotEmpty` (was `filterEmpty`) also drops whitespace-only text,
+      empty lists and empty maps.
+    - `only` and `except` always return a new map; `removeKeys`, which
+      changed the map in place, is removed.
   - String helpers. The extensions are renamed: `StringConversions` →
     `MyStringConverters`, `StringNormalization` → `MyStringCase`,
     `StringValidators` → `MyStringValidators`, `StringToFileValidators` →

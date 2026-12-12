@@ -24,158 +24,105 @@ dynamic tryJsonDecode(
   }
 }
 
-/// Utility transforms and filters for maps.
-extension MapUtils<K, V> on Map<K, V> {
-  /// Returns true when the map contains [key] and its value equals [value].
-  bool contains(Object key, Object? value) =>
+/// Lookups, entry helpers and debugging for maps.
+extension MyMapHelpers<K, V> on Map<K, V> {
+  /// `true` when this map has [key] and its value equals [value].
+  ///
+  /// ```dart
+  /// {'a': 1}.containsEntry('a', 1); // true
+  /// {'a': 1}.containsEntry('a', 2); // false
+  /// ```
+  bool containsEntry(Object? key, Object? value) =>
       containsKey(key) && this[key] == value;
 
-  /// Removes [key] only when the current value matches [value].
-  bool removeExact({required K key, required V? value}) {
-    if (containsKey(key) && this[key] == value) {
-      remove(key);
-      return true;
-    }
-    return false;
+  /// Removes [key] only when its value equals [value], and returns whether
+  /// it was removed.
+  ///
+  /// ```dart
+  /// final map = {'a': 1};
+  /// map.removeEntry('a', 2); // false, map unchanged
+  /// map.removeEntry('a', 1); // true, map is now {}
+  /// ```
+  bool removeEntry(K key, V value) {
+    if (!containsEntry(key, value)) return false;
+    remove(key);
+    return true;
   }
 
-  /// Returns a new map with [prefix] prepended to all keys.
-  Map<String, V> prefixKeys(Object prefix) => {
-    for (final MapEntry(:key, :value) in entries) '$prefix$key': value,
-  };
+  /// The value for [key], or the result of [orElse] when [key] is missing.
+  ///
+  /// A key that is present with a `null` value returns `null`; [orElse] is
+  /// only called for missing keys.
+  ///
+  /// ```dart
+  /// {'a': 1}.getOrElse('b', () => 0); // 0
+  /// ```
+  V getOrElse(K key, V Function() orElse) =>
+      containsKey(key) ? this[key] as V : orElse();
 
-  /// Returns a new map with [suffix] appended to all keys.
-  Map<String, V> suffixKeys(Object suffix) => {
-    for (final MapEntry(:key, :value) in entries) '$key$suffix': value,
-  };
-
-  /// Returns a new map with [prefix] prepended to all values.
-  Map<K, String> prefixValues(Object prefix) => {
-    for (final MapEntry(:key, :value) in entries) key: '$prefix$value',
-  };
-
-  /// Returns a new map with [suffix] appended to all values.
-  Map<K, String> suffixValues(Object suffix) => {
-    for (final MapEntry(:key, :value) in entries) key: '$value$suffix',
-  };
-
-  /// Returns a new map with transformed key casing.
-  Map<String, V> capitalizeKeys() => {
-    for (final MapEntry(:key, :value) in entries)
-      key.toString().capitalize!: value,
-  };
-
-  /// Returns a new map with transformed value casing.
-  Map<K, String> capitalizeValues() => {
-    for (final MapEntry(:key, :value) in entries)
-      key: value.toString().capitalize!,
-  };
-
-  /// Returns a new map with camelCase keys.
-  Map<String, V> camelCaseKeys() => {
-    for (final MapEntry(:key, :value) in entries)
-      key.toString().camelCase!: value,
-  };
-
-  /// Returns a new map with camelCase values.
-  Map<K, String> camelCaseValues() => {
-    for (final MapEntry(:key, :value) in entries)
-      key: value.toString().camelCase!,
-  };
-
-  /// Returns a new map with snake_case keys.
-  Map<String, V> snakeCaseKeys() => {
-    for (final MapEntry(:key, :value) in entries)
-      key.toString().snakeCase!: value,
-  };
-
-  /// Returns a new map with snake_case values.
-  Map<K, String> snakeCaseValues() => {
-    for (final MapEntry(:key, :value) in entries)
-      key: value.toString().snakeCase!,
-  };
-
-  /// Returns a new map with kebab-case keys.
-  Map<String, V> kebabCaseKeys() => {
-    for (final MapEntry(:key, :value) in entries)
-      key.toString().paramCase!: value,
-  };
-
-  /// Returns a new map with kebab-case values.
-  Map<K, String> kebabCaseValues() => {
-    for (final MapEntry(:key, :value) in entries)
-      key: value.toString().paramCase!,
-  };
-
-  /// Returns entries that satisfy [predicate].
-  Map<K, V> filter(bool Function(K key, V value) predicate) => {
-    for (final MapEntry(:key, :value) in entries)
-      if (predicate(key, value)) key: value,
-  };
-
-  /// Returns entries that do not satisfy [predicate].
-  Map<K, V> reject(bool Function(K key, V value) predicate) => {
-    for (final MapEntry(:key, :value) in entries)
-      if (!predicate(key, value)) key: value,
-  };
-
-  /// Returns entries whose values are not null.
-  Map<K, V> filterNull() => {
-    for (final MapEntry(:key, :value) in entries) key: ?value,
-  };
-
-  /// Returns entries whose stringified value is not empty.
-  Map<K, V> filterEmpty() => {
-    for (final MapEntry(:key, :value) in entries)
-      if (value != null && value.toString().isNotEmpty) key: value,
-  };
-
-  /// Removes and returns the first map entry, or null when empty.
+  /// Removes and returns the first entry, or `null` when this map is empty.
+  ///
+  /// Throws an [UnsupportedError] on an unmodifiable map.
   MapEntry<K, V>? shift() {
     if (isEmpty) return null;
-
     final entry = entries.first;
     remove(entry.key);
     return entry;
   }
 
-  /// Returns entries where key exists in [keys].
-  Map<K, V> filterKeys(Iterable<K> keys) {
-    final keySet = keys.toSet();
+  /// A new map with keys and values swapped.
+  ///
+  /// When several keys share a value, the last one wins.
+  ///
+  /// ```dart
+  /// {'a': 1, 'b': 2}.invert(); // {1: a, 2: b}
+  /// {'a': 1, 'b': 1}.invert(); // {1: b}
+  /// ```
+  Map<V, K> invert() => {
+    for (final MapEntry(:key, :value) in entries) value: key,
+  };
+
+  /// A new map that keeps only the first key for each value.
+  ///
+  /// ```dart
+  /// {'a': 1, 'b': 1, 'c': 2}.uniqueValues(); // {a: 1, c: 2}
+  /// ```
+  Map<K, V> uniqueValues() {
+    final seen = <V>{};
     return {
       for (final MapEntry(:key, :value) in entries)
-        if (keySet.contains(key)) key: value,
+        if (seen.add(value)) key: value,
     };
   }
 
-  /// Returns entries where value exists in [values].
-  Map<K, V> filterValues(Iterable<V> values) {
-    final valueSet = values.toSet();
-    return {
-      for (final MapEntry(:key, :value) in entries)
-        if (valueSet.contains(value)) key: value,
-    };
+  /// The number of entries for which [test] returns `true`.
+  ///
+  /// ```dart
+  /// {'a': 1, 'b': 2, 'c': 3}.count((k, v) => v.isOdd); // 2
+  /// ```
+  int count(bool Function(K key, V value) test) {
+    var total = 0;
+    for (final MapEntry(:key, :value) in entries) {
+      if (test(key, value)) total++;
+    }
+    return total;
   }
 
-  /// Returns entries where key does not exist in [keys].
-  Map<K, V> rejectKeys(Iterable<K> keys) {
-    final keySet = keys.toSet();
-    return {
-      for (final MapEntry(:key, :value) in entries)
-        if (!keySet.contains(key)) key: value,
-    };
-  }
+  /// Encodes this map as JSON.
+  ///
+  /// Values that JSON can't hold, such as [DateTime], throw a
+  /// [JsonUnsupportedObjectError] unless [toEncodable] converts them.
+  ///
+  /// ```dart
+  /// {'a': 1}.toJson(); // {"a":1}
+  /// {'at': DateTime(2024)}.toJson(
+  ///   toEncodable: (o) => o is DateTime ? o.toIso8601String() : o,
+  /// );
+  /// ```
+  String toJson({Object? Function(Object? nonEncodable)? toEncodable}) =>
+      jsonEncode(this, toEncodable: toEncodable);
 
-  /// Returns entries where value does not exist in [values].
-  Map<K, V> rejectValues(Iterable<V> values) {
-    final valueSet = values.toSet();
-    return {
-      for (final MapEntry(:key, :value) in entries)
-        if (!valueSet.contains(value)) key: value,
-    };
-  }
-
-  /// Prints the map in a readable multi-line format.
+  /// Logs every entry on its own line through the package logger.
   void printDebug({
     String label = 'Map',
     String separator = ': ',
@@ -187,387 +134,283 @@ extension MapUtils<K, V> on Map<K, V> {
     }
     logger.debug(sb.toString());
   }
-
-  /// Returns a map keeping only the first key for each unique value.
-  Map<K, V> uniqueValues() {
-    final seen = <V>{};
-    final result = <K, V>{};
-    for (final MapEntry(:key, :value) in entries) {
-      if (seen.add(value)) {
-        result[key] = value;
-      }
-    }
-    return result;
-  }
 }
 
-/// Fundamental querying helpers for maps.
-extension MapBasics<K, V> on Map<K, V> {
-  /// Type-safe get with fallback when key is absent.
-  V? get(K key, {V? defaultValue}) =>
-      containsKey(key) ? this[key] : defaultValue;
-
-  /// Returns entries where key satisfies [test].
-  Map<K, V> whereKey(bool Function(K key) test) => {
-    for (final MapEntry(:key, :value) in entries)
-      if (test(key)) key: value,
-  };
-
-  /// Returns entries where value satisfies [test].
-  Map<K, V> whereValue(bool Function(V value) test) => {
-    for (final MapEntry(:key, :value) in entries)
-      if (test(value)) key: value,
-  };
-
-  /// Returns a key-value inverted map.
-  Map<V, K> invert() => {
-    for (final MapEntry(:key, :value) in entries) value: key,
-  };
-}
-
-/// Operator-style and structural helpers for maps.
-extension MapScrewdriver<K, V> on Map<K, V> {
-  /// Adds a record entry to this map.
-  void operator +((K, V) entry) => this[entry.$1] = entry.$2;
-
-  /// Adds a [MapEntry] to this map.
-  void operator <<(MapEntry<K, V> entry) => this[entry.key] = entry.value;
-
-  /// Converts this map into a JSON string.
-  String toJson({Object? Function(Object? nonEncodable)? toEncodable}) =>
-      jsonEncode(this, toEncodable: toEncodable);
-
-  /// Returns a new map excluding keys present in [keys].
-  Map<K, V> except(Iterable<K> keys) {
-    final keySet = keys.toSet();
-    return {
-      for (final MapEntry(:key, :value) in entries)
-        if (!keySet.contains(key)) key: value,
-    };
-  }
-
-  /// Returns a new map containing only keys present in [keys].
-  Map<K, V> only(Iterable<K> keys) {
-    final keySet = keys.toSet();
-    return {
-      for (final MapEntry(:key, :value) in entries)
-        if (keySet.contains(key)) key: value,
-    };
-  }
-
-  /// Returns entries satisfying [test].
+/// Filters that return a new map and never change this one.
+extension MyMapFilters<K, V> on Map<K, V> {
+  /// A new map with the entries for which [test] returns `true`.
+  ///
+  /// ```dart
+  /// {'a': 1, 'b': 2}.where((k, v) => v > 1); // {b: 2}
+  /// ```
   Map<K, V> where(bool Function(K key, V value) test) => {
     for (final MapEntry(:key, :value) in entries)
       if (test(key, value)) key: value,
   };
 
-  /// Returns entries not satisfying [test].
-  Map<K, V> whereNot(bool Function(K key, V value) test) => {
-    for (final MapEntry(:key, :value) in entries)
-      if (!test(key, value)) key: value,
+  /// A new map without the entries for which [test] returns `true`.
+  ///
+  /// ```dart
+  /// {'a': 1, 'b': 2}.whereNot((k, v) => v > 1); // {a: 1}
+  /// ```
+  Map<K, V> whereNot(bool Function(K key, V value) test) =>
+      where((key, value) => !test(key, value));
+
+  /// A new map with only the entries whose key is in [keys].
+  ///
+  /// ```dart
+  /// {'a': 1, 'b': 2}.only(['a']); // {a: 1}
+  /// ```
+  Map<K, V> only(Iterable<K> keys) {
+    final keySet = keys.toSet();
+    return where((key, _) => keySet.contains(key));
+  }
+
+  /// A new map without the entries whose key is in [keys].
+  ///
+  /// ```dart
+  /// {'a': 1, 'b': 2}.except(['a']); // {b: 2}
+  /// ```
+  Map<K, V> except(Iterable<K> keys) {
+    final keySet = keys.toSet();
+    return where((key, _) => !keySet.contains(key));
+  }
+
+  /// A new map without `null` values.
+  ///
+  /// ```dart
+  /// {'a': 1, 'b': null}.whereNotNull(); // {a: 1}
+  /// ```
+  Map<K, V> whereNotNull() => {
+    for (final MapEntry(:key, :value) in entries) key: ?value,
   };
 
-  /// Iterates map entries as records.
-  Iterable<(K key, V value)> get records sync* {
-    for (final entry in entries) {
-      yield (entry.key, entry.value);
-    }
-  }
-
-  /// Removes [keys] from this map.
+  /// A new map without `null` values, blank strings, and empty iterables
+  /// or maps.
   ///
-  /// For unmodifiable maps, it returns a new filtered map.
-  Map<K, V> removeKeys(Iterable<K> keys) {
-    final keySet = keys.toSet();
-    try {
-      removeWhere((key, _) => keySet.contains(key));
-      return this;
-    } on UnsupportedError {
-      // Unmodifiable maps (const, Map.unmodifiable, UnmodifiableMapView).
-      return {
-        for (final MapEntry(:key, :value) in entries)
-          if (!keySet.contains(key)) key: value,
-      };
-    }
-  }
+  /// ```dart
+  /// {'a': 1, 'b': '  ', 'c': [], 'd': {}, 'e': null}.whereNotEmpty();
+  /// // {a: 1}
+  /// ```
+  Map<K, V> whereNotEmpty() => where(
+    (_, value) => switch (value) {
+      null => false,
+      final String s => s.trim().isNotEmpty,
+      final Iterable<Object?> i => i.isNotEmpty,
+      final Map<Object?, Object?> m => m.isNotEmpty,
+      _ => true,
+    },
+  );
 }
 
-/// Lazy fallback getter for maps.
-extension MapGetOrElse<K, V> on Map<K, V> {
-  /// Returns the value for [key], or result of [defaultValue] when key is absent.
-  V getOrElse(K key, V Function() defaultValue) {
-    if (containsKey(key)) return this[key] as V;
-    return defaultValue();
-  }
+/// Transforms that return a new map with changed keys or values.
+///
+/// When two keys map to the same new key, the later entry wins.
+extension MyMapTransforms<K, V> on Map<K, V> {
+  /// A new map with each key replaced by [convert]'s result.
+  ///
+  /// ```dart
+  /// {'a': 1}.mapKeys((k) => 'x_$k'); // {x_a: 1}
+  /// ```
+  Map<K2, V> mapKeys<K2>(K2 Function(K key) convert) => {
+    for (final MapEntry(:key, :value) in entries) convert(key): value,
+  };
+
+  /// A new map with each value replaced by [convert]'s result.
+  ///
+  /// ```dart
+  /// {'a': 'hi'}.mapValues((v) => v.toUpperCase()); // {a: HI}
+  /// ```
+  Map<K, V2> mapValues<V2>(V2 Function(V value) convert) => {
+    for (final MapEntry(:key, :value) in entries) key: convert(value),
+  };
+
+  /// A new map with every key in camelCase.
+  ///
+  /// ```dart
+  /// {'first_name': 'Jo'}.camelCaseKeys(); // {firstName: Jo}
+  /// ```
+  Map<String, V> camelCaseKeys() => mapKeys((key) => key.toString().camelCase!);
+
+  /// A new map with every key in snake_case.
+  ///
+  /// ```dart
+  /// {'firstName': 'Jo'}.snakeCaseKeys(); // {first_name: Jo}
+  /// ```
+  Map<String, V> snakeCaseKeys() => mapKeys((key) => key.toString().snakeCase!);
 }
 
-num? _asNum(Object? value) {
-  if (value is num) return value;
-  if (value is String) return value.toNumOrNull();
-  return null;
-}
+/// `true` when [T] is [S] or `S?`.
+bool _isType<T, S>() => <T>[] is List<S?> && <S>[] is List<T>;
 
 int? _asInt(Object? value) {
-  if (value is int) return value;
-  if (value is num) {
-    final doubleValue = value.toDouble();
-    if (!doubleValue.isFinite ||
-        doubleValue.truncateToDouble() != doubleValue) {
-      return null;
-    }
-    return doubleValue.toInt();
-  }
-  if (value is String) return value.toIntOrNull();
+  final n = value is String ? value.toNumOrNull() : value;
+  if (n is int) return n;
+  if (n is double && n.isFinite && n == n.truncateToDouble()) return n.toInt();
   return null;
 }
 
 double? _asDouble(Object? value) {
-  if (value is num) return value.toDouble();
-  if (value is String) return value.toDoubleOrNull();
-  return null;
+  final n = value is String ? value.toNumOrNull() : value;
+  return n is num && n.isFinite ? n.toDouble() : null;
 }
 
-bool? _asBool(Object? value) {
-  if (value is bool) return value;
-  if (value is String) return value.toBoolOrNull();
-  if (value is num) {
-    if (value == 0) return false;
-    if (value == 1) return true;
-  }
-  return null;
+num? _asNum(Object? value) {
+  final n = value is String ? value.toNumOrNull() : value;
+  return n is num && n.isFinite ? n : null;
+}
+
+bool? _asBool(Object? value) => switch (value) {
+  final bool b => b,
+  final String s => s.toBoolOrNull(),
+  0 => false,
+  1 => true,
+  _ => null,
+};
+
+String? _asString(Object? value) => switch (value) {
+  final String s => s,
+  num() || bool() => value.toString(),
+  _ => null,
+};
+
+DateTime? _asDateTime(Object? value) => switch (value) {
+  final DateTime d => d,
+  final String s => s.toDateTime(),
+  _ => null,
+};
+
+/// Converts [value] to [T] the same way for single values and list items.
+T? _convert<T>(Object? value) {
+  if (value is T && value != null) return value;
+  final Object? result = _isType<T, int>()
+      ? _asInt(value)
+      : _isType<T, double>()
+      ? _asDouble(value)
+      : _isType<T, num>()
+      ? _asNum(value)
+      : _isType<T, bool>()
+      ? _asBool(value)
+      : _isType<T, String>()
+      ? _asString(value)
+      : _isType<T, DateTime>()
+      ? _asDateTime(value)
+      : null;
+  return result as T?;
 }
 
 List<T>? _asList<T>(Object? value) {
+  if (value is String) value = tryJsonDecode(value);
   if (value is List<T>) return value;
   if (value is! List) return null;
-
   final result = <T>[];
   for (final item in value) {
-    if (item is T) {
-      result.add(item);
-      continue;
-    }
-    if (item is num && T == int) {
-      result.add(item.toInt() as T);
-      continue;
-    }
-    if (item is num && T == double) {
-      result.add(item.toDouble() as T);
-      continue;
-    }
-    return null;
+    final converted = _convert<T>(item);
+    if (converted == null) return null;
+    result.add(converted);
   }
   return result;
 }
 
 Map<String, dynamic>? _asMap(Object? value) {
+  if (value is String) value = tryJsonDecode(value);
   if (value is Map<String, dynamic>) return value;
-  if (value is! Map) return null;
-  try {
-    return Map<String, dynamic>.from(value);
-  } catch (_) {
-    return null;
-  }
+  if (value is! Map || value.keys.any((key) => key is! String)) return null;
+  return Map<String, dynamic>.from(value);
 }
 
-/// Safe typed extraction helpers for loosely typed JSON-like maps.
-extension JsonGetters<K, V> on Map<K, V> {
-  /// Parses [key] to [T], returning [value] as fallback.
+/// Typed reads from decoded JSON.
+///
+/// Each `getXOrNull` returns `null` when the key is missing or its value
+/// can't be converted; each `getX` returns [value] instead. Conversions:
+///
+/// * numbers: from numbers or numeric text; an `int` must be a whole
+///   number (`3.0` and `'3.0'` give `3`, `1.5` gives `null`);
+/// * `bool`: from `true`/`false`, `'true'`/`'yes'`/`'1'` and their opposites,
+///   or `1`/`0`;
+/// * `String`: from text, numbers or booleans;
+/// * [DateTime]: from a [DateTime] or text that `toDateTime()` can parse;
+/// * lists and maps: from lists and maps, or from JSON text.
+extension MyJsonGetters<K, V> on Map<K, V> {
+  /// The value at [key] converted to [T], or [value] when that fails.
+  ///
+  /// Supports `int`, `double`, `num`, `bool`, `String` and [DateTime], and
+  /// their nullable forms. Any other [T] only matches values that already
+  /// are a [T].
   T parse<T>(String key, {required T value}) => parseOrNull<T>(key) ?? value;
 
-  /// Parses [key] to [T], returning null when not possible.
-  T? parseOrNull<T>(String key) {
-    if (!containsKey(key)) return null;
+  /// The value at [key] converted to [T], or `null` when the key is missing
+  /// or the value can't be converted.
+  ///
+  /// ```dart
+  /// {'n': '42'}.parseOrNull<int>('n'); // 42
+  /// {'n': 3.0}.parseOrNull<int?>('n'); // 3
+  /// ```
+  T? parseOrNull<T>(String key) => _convert<T>(this[key]);
 
-    final data = this[key];
-    if (data is T) return data;
-
-    if (T == DateTime && data is String) {
-      return data.toDateTime() as T?;
-    }
-    if (T == num) return _asNum(data) as T?;
-    if (T == int) return _asInt(data) as T?;
-    if (T == double) return _asDouble(data) as T?;
-    if (T == bool) return _asBool(data) as T?;
-
-    return null;
-  }
-
-  /// Returns the value at [key] as a [String], or [value] when it is missing or
-  /// cannot be converted.
+  /// The text at [key], or [value].
   String getString(String key, {required String value}) =>
       getStringOrNull(key) ?? value;
 
-  /// Returns value at [key] as [String], or `null` when conversion is not possible.
-  String? getStringOrNull(String key) {
-    if (!containsKey(key)) return null;
+  /// The text at [key]; numbers and booleans are converted with `toString`.
+  String? getStringOrNull(String key) => _asString(this[key]);
 
-    final data = this[key];
-    if (data is String) return data;
-    if (data is num || data is bool) return data.toString();
-    return null;
-  }
-
-  /// Returns the value at [key] as a [num], or [value] when it is missing or
-  /// cannot be converted.
+  /// The number at [key], or [value].
   num getNum(String key, {required num value}) => getNumOrNull(key) ?? value;
 
-  /// Returns value at [key] as [num], or `null` when conversion is not possible.
-  num? getNumOrNull(String key) {
-    if (!containsKey(key)) return null;
-    return _asNum(this[key]);
-  }
+  /// The finite number at [key], also parsed from text.
+  num? getNumOrNull(String key) => _asNum(this[key]);
 
-  /// Returns the value at [key] as an [int], or [value] when it is missing or
-  /// cannot be converted.
+  /// The whole number at [key], or [value].
   int getInt(String key, {required int value}) => getIntOrNull(key) ?? value;
 
-  /// Returns value at [key] as [int], or `null` when conversion is not possible.
-  int? getIntOrNull(String key) {
-    if (!containsKey(key)) return null;
-    return _asInt(this[key]);
-  }
+  /// The whole number at [key], also parsed from text such as `'42'` or
+  /// `'42.0'`. Fractions such as `1.5` give `null`.
+  int? getIntOrNull(String key) => _asInt(this[key]);
 
-  /// Returns the value at [key] as a [double], or [value] when it is missing or
-  /// cannot be converted.
+  /// The number at [key] as a [double], or [value].
   double getDouble(String key, {required double value}) =>
       getDoubleOrNull(key) ?? value;
 
-  /// Returns value at [key] as [double], or `null` when conversion is not possible.
-  double? getDoubleOrNull(String key) {
-    if (!containsKey(key)) return null;
-    return _asDouble(this[key]);
-  }
+  /// The finite number at [key] as a [double], also parsed from text.
+  double? getDoubleOrNull(String key) => _asDouble(this[key]);
 
-  /// Returns the value at [key] as a [bool], or [value] when it is missing or
-  /// cannot be converted.
+  /// The boolean at [key], or [value].
   bool getBool(String key, {required bool value}) =>
       getBoolOrNull(key) ?? value;
 
-  /// Returns value at [key] as [bool], or `null` when conversion is not possible.
-  bool? getBoolOrNull(String key) {
-    if (!containsKey(key)) return null;
-    return _asBool(this[key]);
-  }
+  /// The boolean at [key], also from text (`'true'`, `'yes'`, `'1'`, …) or
+  /// the numbers `1` and `0`.
+  bool? getBoolOrNull(String key) => _asBool(this[key]);
 
-  /// Returns the value at [key] as a [DateTime], or [value] when it is missing
-  /// or cannot be converted.
+  /// The date at [key], or [value].
   DateTime getDateTime(String key, {required DateTime value}) =>
       getDateTimeOrNull(key) ?? value;
 
-  /// Returns value at [key] as [DateTime], or `null` when conversion is not possible.
-  DateTime? getDateTimeOrNull(String key) {
-    if (!containsKey(key)) return null;
+  /// The [DateTime] at [key], also parsed from text.
+  DateTime? getDateTimeOrNull(String key) => _asDateTime(this[key]);
 
-    final data = this[key];
-    if (data is DateTime) return data;
-    if (data is String) return data.toDateTime();
-    return null;
-  }
-
-  /// Returns the value at [key] as a `List<T>`, or [value] when it is missing
-  /// or cannot be converted.
+  /// The list at [key], or [value].
   List<T> getList<T>(String key, {required List<T> value}) =>
       getListOrNull<T>(key) ?? value;
 
-  /// Returns value at [key] as `List<T>`, or `null` when conversion is not possible.
+  /// The list at [key], also decoded from JSON text, with each item
+  /// converted to [T] like [parseOrNull]. Returns `null` when any item
+  /// can't be converted.
   ///
-  /// Accepts:
-  /// - a list value
-  /// - a JSON string that decodes to a list
-  List<T>? getListOrNull<T>(String key) {
-    if (!containsKey(key)) return null;
+  /// ```dart
+  /// {'ids': [1, 2.0]}.getListOrNull<int>('ids'); // [1, 2]
+  /// {'ids': [1.5]}.getListOrNull<int>('ids'); // null
+  /// ```
+  List<T>? getListOrNull<T>(String key) => _asList<T>(this[key]);
 
-    final data = this[key];
-    final list = _asList<T>(data);
-    if (list != null) return list;
-
-    if (data is String) {
-      try {
-        return _asList<T>(jsonDecode(data));
-      } catch (_) {
-        return null;
-      }
-    }
-    return null;
-  }
-
-  /// Returns the value at [key] as a `Map<String, dynamic>`, or [value] when it
-  /// is missing or cannot be converted.
+  /// The map at [key], or [value].
   Map<String, dynamic> getMap(
     String key, {
     required Map<String, dynamic> value,
   }) => getMapOrNull(key) ?? value;
 
-  /// Returns value at [key] as `Map<String, dynamic>`, or `null` on failure.
-  ///
-  /// Accepts:
-  /// - a map value
-  /// - a JSON string that decodes to a map
-  Map<String, dynamic>? getMapOrNull(String key) {
-    if (!containsKey(key)) return null;
-
-    final data = this[key];
-    final map = _asMap(data);
-    if (map != null) return map;
-
-    if (data is String) {
-      try {
-        return _asMap(jsonDecode(data));
-      } catch (_) {
-        return null;
-      }
-    }
-    return null;
-  }
-}
-
-/// Miscellaneous helpers for map joining, counting, and typed access.
-extension MapExt<K, V> on Map<K, V> {
-  /// Returns typed value at [key], or [defaultValue] if absent or wrong type.
-  T? getValue<T>(K key, {T? defaultValue}) {
-    final value = this[key];
-    return value is T ? value : defaultValue;
-  }
-
-  /// Joins map values with an optional formatter.
-  String join2({
-    String divider = ', ',
-    String? prefix,
-    String? suffix,
-    String Function(K key, V value)? convert,
-  }) {
-    final sb = StringBuffer();
-    if (prefix != null) sb.write(prefix);
-
-    var first = true;
-    for (final MapEntry(:key, :value) in entries) {
-      if (!first) sb.write(divider);
-      sb.write(convert != null ? convert(key, value) : value.toString());
-      first = false;
-    }
-
-    if (suffix != null) sb.write(suffix);
-    return sb.toString();
-  }
-
-  /// Counts entries that satisfy [test].
-  int count(bool Function(K k, V v) test) {
-    var total = 0;
-    for (final MapEntry(:key, :value) in entries) {
-      if (test(key, value)) {
-        total++;
-      }
-    }
-    return total;
-  }
-
-  /// Iterates entries and stops when [action] returns true.
-  void forEachCanBreak(bool Function(K k, V v) action) {
-    for (final MapEntry(:key, :value) in entries) {
-      if (action(key, value)) {
-        break;
-      }
-    }
-  }
+  /// The map at [key], also decoded from JSON text. Returns `null` when any
+  /// key isn't a [String].
+  Map<String, dynamic>? getMapOrNull(String key) => _asMap(this[key]);
 }

@@ -3,7 +3,7 @@
   "source": "packages/*/lib/**/*.dart",
   "generatedBy": "dart run tool/generate_catalog.dart",
   "fileCount": 589,
-  "publicSymbolCount": 1020,
+  "publicSymbolCount": 1018,
   "entrypointCount": 33,
   "entrypoints": [
     "package:nexa/nexa.dart",
@@ -5499,48 +5499,6 @@
       "directImportAllowed": true
     },
     {
-      "name": "JsonGetters",
-      "kind": "extension",
-      "signature": "extension JsonGetters<K, V> on Map<K, V>",
-      "documentation": "Safe typed extraction helpers for loosely typed JSON-like maps.",
-      "members": [
-        "DateTime getDateTime (String key, {required DateTime value})",
-        "DateTime? getDateTimeOrNull (String key)",
-        "List<T> getList <T> (String key, {required List<T> value})",
-        "List<T>? getListOrNull <T> (String key)",
-        "Map<String, dynamic> getMap (String key, {required Map<String, dynamic> value})",
-        "Map<String, dynamic>? getMapOrNull (String key)",
-        "String getString (String key, {required String value})",
-        "String? getStringOrNull (String key)",
-        "T parse <T> (String key, {required T value})",
-        "T? parseOrNull <T> (String key)",
-        "bool getBool (String key, {required bool value})",
-        "bool? getBoolOrNull (String key)",
-        "double getDouble (String key, {required double value})",
-        "double? getDoubleOrNull (String key)",
-        "int getInt (String key, {required int value})",
-        "int? getIntOrNull (String key)",
-        "num getNum (String key, {required num value})",
-        "num? getNumOrNull (String key)"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_core/lib/src/extensions/map.dart",
-      "domain": "extensions",
-      "family": "map",
-      "reference": "references/extensions-values.md",
-      "imports": [
-        "package:nexa_core/map.dart",
-        "package:nexa_core/nexa_core.dart",
-        "package:nexa_ui/nexa_ui.dart",
-        "package:nexa_ui/utilities.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_core/map.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
       "name": "JwtDecoder",
       "kind": "class",
       "signature": "class JwtDecoder",
@@ -6448,87 +6406,6 @@
       "directImportAllowed": true
     },
     {
-      "name": "MapBasics",
-      "kind": "extension",
-      "signature": "extension MapBasics<K, V> on Map<K, V>",
-      "documentation": "Fundamental querying helpers for maps.",
-      "members": [
-        "Map<K, V> whereKey (bool Function(K key) test)",
-        "Map<K, V> whereValue (bool Function(V value) test)",
-        "Map<V, K> invert ()",
-        "V? get (K key, {V? defaultValue})"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_core/lib/src/extensions/map.dart",
-      "domain": "extensions",
-      "family": "map",
-      "reference": "references/extensions-values.md",
-      "imports": [
-        "package:nexa_core/map.dart",
-        "package:nexa_core/nexa_core.dart",
-        "package:nexa_ui/nexa_ui.dart",
-        "package:nexa_ui/utilities.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_core/map.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "MapExt",
-      "kind": "extension",
-      "signature": "extension MapExt<K, V> on Map<K, V>",
-      "documentation": "Miscellaneous helpers for map joining, counting, and typed access.",
-      "members": [
-        "String join2 ({String divider = ', ', String? prefix, String? suffix, String Function(K key, V value)? convert})",
-        "T? getValue <T> (K key, {T? defaultValue})",
-        "int count (bool Function(K k, V v) test)",
-        "void forEachCanBreak (bool Function(K k, V v) action)"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_core/lib/src/extensions/map.dart",
-      "domain": "extensions",
-      "family": "map",
-      "reference": "references/extensions-values.md",
-      "imports": [
-        "package:nexa_core/map.dart",
-        "package:nexa_core/nexa_core.dart",
-        "package:nexa_ui/nexa_ui.dart",
-        "package:nexa_ui/utilities.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_core/map.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "MapGetOrElse",
-      "kind": "extension",
-      "signature": "extension MapGetOrElse<K, V> on Map<K, V>",
-      "documentation": "Lazy fallback getter for maps.",
-      "members": [
-        "V getOrElse (K key, V Function() defaultValue)"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_core/lib/src/extensions/map.dart",
-      "domain": "extensions",
-      "family": "map",
-      "reference": "references/extensions-values.md",
-      "imports": [
-        "package:nexa_core/map.dart",
-        "package:nexa_core/nexa_core.dart",
-        "package:nexa_ui/nexa_ui.dart",
-        "package:nexa_ui/utilities.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_core/map.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
       "name": "MapIndexedValue",
       "kind": "typedef",
       "signature": "typedef MapIndexedValue<E, T> = T Function(int index, E element);",
@@ -6547,88 +6424,6 @@
         "package:nexa/nexa.dart"
       ],
       "recommendedImport": "package:nexa_core/nexa_core.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "MapScrewdriver",
-      "kind": "extension",
-      "signature": "extension MapScrewdriver<K, V> on Map<K, V>",
-      "documentation": "Operator-style and structural helpers for maps.",
-      "members": [
-        "Iterable<(K key, V value)> get records",
-        "Map<K, V> except (Iterable<K> keys)",
-        "Map<K, V> only (Iterable<K> keys)",
-        "Map<K, V> removeKeys (Iterable<K> keys)",
-        "Map<K, V> where (bool Function(K key, V value) test)",
-        "Map<K, V> whereNot (bool Function(K key, V value) test)",
-        "String toJson ({Object? Function(Object? nonEncodable)? toEncodable})",
-        "void operator + ((K, V) entry)",
-        "void operator << (MapEntry<K, V> entry)"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_core/lib/src/extensions/map.dart",
-      "domain": "extensions",
-      "family": "map",
-      "reference": "references/extensions-values.md",
-      "imports": [
-        "package:nexa_core/map.dart",
-        "package:nexa_core/nexa_core.dart",
-        "package:nexa_ui/nexa_ui.dart",
-        "package:nexa_ui/utilities.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_core/map.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "MapUtils",
-      "kind": "extension",
-      "signature": "extension MapUtils<K, V> on Map<K, V>",
-      "documentation": "Utility transforms and filters for maps.",
-      "members": [
-        "Map<K, String> camelCaseValues ()",
-        "Map<K, String> capitalizeValues ()",
-        "Map<K, String> kebabCaseValues ()",
-        "Map<K, String> prefixValues (Object prefix)",
-        "Map<K, String> snakeCaseValues ()",
-        "Map<K, String> suffixValues (Object suffix)",
-        "Map<K, V> filter (bool Function(K key, V value) predicate)",
-        "Map<K, V> filterEmpty ()",
-        "Map<K, V> filterKeys (Iterable<K> keys)",
-        "Map<K, V> filterNull ()",
-        "Map<K, V> filterValues (Iterable<V> values)",
-        "Map<K, V> reject (bool Function(K key, V value) predicate)",
-        "Map<K, V> rejectKeys (Iterable<K> keys)",
-        "Map<K, V> rejectValues (Iterable<V> values)",
-        "Map<K, V> uniqueValues ()",
-        "Map<String, V> camelCaseKeys ()",
-        "Map<String, V> capitalizeKeys ()",
-        "Map<String, V> kebabCaseKeys ()",
-        "Map<String, V> prefixKeys (Object prefix)",
-        "Map<String, V> snakeCaseKeys ()",
-        "Map<String, V> suffixKeys (Object suffix)",
-        "MapEntry<K, V>? shift ()",
-        "bool contains (Object key, Object? value)",
-        "bool removeExact ({required K key, required V? value})",
-        "void printDebug ({String label = 'Map', String separator = ': ', String indent = ' '})"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_core/lib/src/extensions/map.dart",
-      "domain": "extensions",
-      "family": "map",
-      "reference": "references/extensions-values.md",
-      "imports": [
-        "package:nexa_core/map.dart",
-        "package:nexa_core/nexa_core.dart",
-        "package:nexa_ui/nexa_ui.dart",
-        "package:nexa_ui/utilities.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_core/map.dart",
       "internal": false,
       "directImportAllowed": true
     },
@@ -15409,6 +15204,48 @@
       "directImportAllowed": true
     },
     {
+      "name": "MyJsonGetters",
+      "kind": "extension",
+      "signature": "extension MyJsonGetters<K, V> on Map<K, V>",
+      "documentation": "Typed reads from decoded JSON.\n\nEach `getXOrNull` returns `null` when the key is missing or its value\ncan't be converted; each `getX` returns [value] instead. Conversions:\n\n* numbers: from numbers or numeric text; an `int` must be a whole\n  number (`3.0` and `'3.0'` give `3`, `1.5` gives `null`);\n* `bool`: from `true`/`false`, `'true'`/`'yes'`/`'1'` and their opposites,\n  or `1`/`0`;\n* `String`: from text, numbers or booleans;\n* [DateTime]: from a [DateTime] or text that `toDateTime()` can parse;\n* lists and maps: from lists and maps, or from JSON text.",
+      "members": [
+        "DateTime getDateTime (String key, {required DateTime value})",
+        "DateTime? getDateTimeOrNull (String key)",
+        "List<T> getList <T> (String key, {required List<T> value})",
+        "List<T>? getListOrNull <T> (String key)",
+        "Map<String, dynamic> getMap (String key, {required Map<String, dynamic> value})",
+        "Map<String, dynamic>? getMapOrNull (String key)",
+        "String getString (String key, {required String value})",
+        "String? getStringOrNull (String key)",
+        "T parse <T> (String key, {required T value})",
+        "T? parseOrNull <T> (String key)",
+        "bool getBool (String key, {required bool value})",
+        "bool? getBoolOrNull (String key)",
+        "double getDouble (String key, {required double value})",
+        "double? getDoubleOrNull (String key)",
+        "int getInt (String key, {required int value})",
+        "int? getIntOrNull (String key)",
+        "num getNum (String key, {required num value})",
+        "num? getNumOrNull (String key)"
+      ],
+      "deprecation": "",
+      "platforms": [],
+      "source": "packages/nexa_core/lib/src/extensions/map.dart",
+      "domain": "extensions",
+      "family": "map",
+      "reference": "references/extensions-values.md",
+      "imports": [
+        "package:nexa_core/map.dart",
+        "package:nexa_core/nexa_core.dart",
+        "package:nexa_ui/nexa_ui.dart",
+        "package:nexa_ui/utilities.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_core/map.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
       "name": "MyKeyboardToolbar",
       "kind": "class",
       "signature": "class MyKeyboardToolbar extends StatefulWidget",
@@ -16100,6 +15937,97 @@
         "package:nexa/nexa.dart"
       ],
       "recommendedImport": "package:nexa_core/nexa_core.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
+      "name": "MyMapFilters",
+      "kind": "extension",
+      "signature": "extension MyMapFilters<K, V> on Map<K, V>",
+      "documentation": "Filters that return a new map and never change this one.",
+      "members": [
+        "Map<K, V> except (Iterable<K> keys)",
+        "Map<K, V> only (Iterable<K> keys)",
+        "Map<K, V> where (bool Function(K key, V value) test)",
+        "Map<K, V> whereNot (bool Function(K key, V value) test)",
+        "Map<K, V> whereNotEmpty ()",
+        "Map<K, V> whereNotNull ()"
+      ],
+      "deprecation": "",
+      "platforms": [],
+      "source": "packages/nexa_core/lib/src/extensions/map.dart",
+      "domain": "extensions",
+      "family": "map",
+      "reference": "references/extensions-values.md",
+      "imports": [
+        "package:nexa_core/map.dart",
+        "package:nexa_core/nexa_core.dart",
+        "package:nexa_ui/nexa_ui.dart",
+        "package:nexa_ui/utilities.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_core/map.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
+      "name": "MyMapHelpers",
+      "kind": "extension",
+      "signature": "extension MyMapHelpers<K, V> on Map<K, V>",
+      "documentation": "Lookups, entry helpers and debugging for maps.",
+      "members": [
+        "Map<K, V> uniqueValues ()",
+        "Map<V, K> invert ()",
+        "MapEntry<K, V>? shift ()",
+        "String toJson ({Object? Function(Object? nonEncodable)? toEncodable})",
+        "V getOrElse (K key, V Function() orElse)",
+        "bool containsEntry (Object? key, Object? value)",
+        "bool removeEntry (K key, V value)",
+        "int count (bool Function(K key, V value) test)",
+        "void printDebug ({String label = 'Map', String separator = ': ', String indent = ' '})"
+      ],
+      "deprecation": "",
+      "platforms": [],
+      "source": "packages/nexa_core/lib/src/extensions/map.dart",
+      "domain": "extensions",
+      "family": "map",
+      "reference": "references/extensions-values.md",
+      "imports": [
+        "package:nexa_core/map.dart",
+        "package:nexa_core/nexa_core.dart",
+        "package:nexa_ui/nexa_ui.dart",
+        "package:nexa_ui/utilities.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_core/map.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
+      "name": "MyMapTransforms",
+      "kind": "extension",
+      "signature": "extension MyMapTransforms<K, V> on Map<K, V>",
+      "documentation": "Transforms that return a new map with changed keys or values.\n\nWhen two keys map to the same new key, the later entry wins.",
+      "members": [
+        "Map<K, V2> mapValues <V2> (V2 Function(V value) convert)",
+        "Map<K2, V> mapKeys <K2> (K2 Function(K key) convert)",
+        "Map<String, V> camelCaseKeys ()",
+        "Map<String, V> snakeCaseKeys ()"
+      ],
+      "deprecation": "",
+      "platforms": [],
+      "source": "packages/nexa_core/lib/src/extensions/map.dart",
+      "domain": "extensions",
+      "family": "map",
+      "reference": "references/extensions-values.md",
+      "imports": [
+        "package:nexa_core/map.dart",
+        "package:nexa_core/nexa_core.dart",
+        "package:nexa_ui/nexa_ui.dart",
+        "package:nexa_ui/utilities.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_core/map.dart",
       "internal": false,
       "directImportAllowed": true
     },
@@ -31523,21 +31451,17 @@
       "internal": true,
       "directImportAllowed": false,
       "declarations": [
-        "JsonGetters",
-        "MapBasics",
-        "MapExt",
-        "MapGetOrElse",
-        "MapScrewdriver",
-        "MapUtils",
+        "MyJsonGetters",
+        "MyMapFilters",
+        "MyMapHelpers",
+        "MyMapTransforms",
         "tryJsonDecode"
       ],
       "exportedDeclarations": [
-        "JsonGetters",
-        "MapBasics",
-        "MapExt",
-        "MapGetOrElse",
-        "MapScrewdriver",
-        "MapUtils",
+        "MyJsonGetters",
+        "MyMapFilters",
+        "MyMapHelpers",
+        "MyMapTransforms",
         "tryJsonDecode"
       ],
       "exposedBy": [
@@ -31548,7 +31472,7 @@
         "package:nexa/nexa.dart"
       ],
       "relatedFiles": [],
-      "privateDeclarationCount": 6,
+      "privateDeclarationCount": 10,
       "platforms": []
     },
     {

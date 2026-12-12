@@ -1022,7 +1022,7 @@ Owned public members:
 
 ### Purpose
 
-Safe typed extraction helpers for loosely typed JSON-like maps.
+Typed reads from decoded JSON.
 
 ### Setup and platform
 
@@ -1050,16 +1050,27 @@ import 'package:nexa_core/map.dart';
 
 ### Related public symbols
 
-`JsonGetters`, `MapBasics`, `MapExt`, `MapGetOrElse`, `MapScrewdriver`, `MapUtils`, `tryJsonDecode`
+`MyJsonGetters`, `MyMapFilters`, `MyMapHelpers`, `MyMapTransforms`, `tryJsonDecode`
 
-### `JsonGetters`
+### `MyJsonGetters`
 
 - Kind: extension
 - Import: `package:nexa_core/map.dart`
 - Source: `packages/nexa_core/lib/src/extensions/map.dart`
-- Signature: `extension JsonGetters<K, V> on Map<K, V>`
+- Signature: `extension MyJsonGetters<K, V> on Map<K, V>`
 
-Safe typed extraction helpers for loosely typed JSON-like maps.
+Typed reads from decoded JSON.
+
+Each `getXOrNull` returns `null` when the key is missing or its value
+can't be converted; each `getX` returns [value] instead. Conversions:
+
+* numbers: from numbers or numeric text; an `int` must be a whole
+  number (`3.0` and `'3.0'` give `3`, `1.5` gives `null`);
+* `bool`: from `true`/`false`, `'true'`/`'yes'`/`'1'` and their opposites,
+  or `1`/`0`;
+* `String`: from text, numbers or booleans;
+* [DateTime]: from a [DateTime] or text that `toDateTime()` can parse;
+* lists and maps: from lists and maps, or from JSON text.
 
 Owned public members:
 - `DateTime getDateTime (String key, {required DateTime value})`
@@ -1081,103 +1092,59 @@ Owned public members:
 - `num getNum (String key, {required num value})`
 - `num? getNumOrNull (String key)`
 
-### `MapBasics`
+### `MyMapFilters`
 
 - Kind: extension
 - Import: `package:nexa_core/map.dart`
 - Source: `packages/nexa_core/lib/src/extensions/map.dart`
-- Signature: `extension MapBasics<K, V> on Map<K, V>`
+- Signature: `extension MyMapFilters<K, V> on Map<K, V>`
 
-Fundamental querying helpers for maps.
-
-Owned public members:
-- `Map<K, V> whereKey (bool Function(K key) test)`
-- `Map<K, V> whereValue (bool Function(V value) test)`
-- `Map<V, K> invert ()`
-- `V? get (K key, {V? defaultValue})`
-
-### `MapExt`
-
-- Kind: extension
-- Import: `package:nexa_core/map.dart`
-- Source: `packages/nexa_core/lib/src/extensions/map.dart`
-- Signature: `extension MapExt<K, V> on Map<K, V>`
-
-Miscellaneous helpers for map joining, counting, and typed access.
+Filters that return a new map and never change this one.
 
 Owned public members:
-- `String join2 ({String divider = ', ', String? prefix, String? suffix, String Function(K key, V value)? convert})`
-- `T? getValue <T> (K key, {T? defaultValue})`
-- `int count (bool Function(K k, V v) test)`
-- `void forEachCanBreak (bool Function(K k, V v) action)`
-
-### `MapGetOrElse`
-
-- Kind: extension
-- Import: `package:nexa_core/map.dart`
-- Source: `packages/nexa_core/lib/src/extensions/map.dart`
-- Signature: `extension MapGetOrElse<K, V> on Map<K, V>`
-
-Lazy fallback getter for maps.
-
-Owned public members:
-- `V getOrElse (K key, V Function() defaultValue)`
-
-### `MapScrewdriver`
-
-- Kind: extension
-- Import: `package:nexa_core/map.dart`
-- Source: `packages/nexa_core/lib/src/extensions/map.dart`
-- Signature: `extension MapScrewdriver<K, V> on Map<K, V>`
-
-Operator-style and structural helpers for maps.
-
-Owned public members:
-- `Iterable<(K key, V value)> get records`
 - `Map<K, V> except (Iterable<K> keys)`
 - `Map<K, V> only (Iterable<K> keys)`
-- `Map<K, V> removeKeys (Iterable<K> keys)`
 - `Map<K, V> where (bool Function(K key, V value) test)`
 - `Map<K, V> whereNot (bool Function(K key, V value) test)`
-- `String toJson ({Object? Function(Object? nonEncodable)? toEncodable})`
-- `void operator + ((K, V) entry)`
-- `void operator << (MapEntry<K, V> entry)`
+- `Map<K, V> whereNotEmpty ()`
+- `Map<K, V> whereNotNull ()`
 
-### `MapUtils`
+### `MyMapHelpers`
 
 - Kind: extension
 - Import: `package:nexa_core/map.dart`
 - Source: `packages/nexa_core/lib/src/extensions/map.dart`
-- Signature: `extension MapUtils<K, V> on Map<K, V>`
+- Signature: `extension MyMapHelpers<K, V> on Map<K, V>`
 
-Utility transforms and filters for maps.
+Lookups, entry helpers and debugging for maps.
 
 Owned public members:
-- `Map<K, String> camelCaseValues ()`
-- `Map<K, String> capitalizeValues ()`
-- `Map<K, String> kebabCaseValues ()`
-- `Map<K, String> prefixValues (Object prefix)`
-- `Map<K, String> snakeCaseValues ()`
-- `Map<K, String> suffixValues (Object suffix)`
-- `Map<K, V> filter (bool Function(K key, V value) predicate)`
-- `Map<K, V> filterEmpty ()`
-- `Map<K, V> filterKeys (Iterable<K> keys)`
-- `Map<K, V> filterNull ()`
-- `Map<K, V> filterValues (Iterable<V> values)`
-- `Map<K, V> reject (bool Function(K key, V value) predicate)`
-- `Map<K, V> rejectKeys (Iterable<K> keys)`
-- `Map<K, V> rejectValues (Iterable<V> values)`
 - `Map<K, V> uniqueValues ()`
-- `Map<String, V> camelCaseKeys ()`
-- `Map<String, V> capitalizeKeys ()`
-- `Map<String, V> kebabCaseKeys ()`
-- `Map<String, V> prefixKeys (Object prefix)`
-- `Map<String, V> snakeCaseKeys ()`
-- `Map<String, V> suffixKeys (Object suffix)`
+- `Map<V, K> invert ()`
 - `MapEntry<K, V>? shift ()`
-- `bool contains (Object key, Object? value)`
-- `bool removeExact ({required K key, required V? value})`
+- `String toJson ({Object? Function(Object? nonEncodable)? toEncodable})`
+- `V getOrElse (K key, V Function() orElse)`
+- `bool containsEntry (Object? key, Object? value)`
+- `bool removeEntry (K key, V value)`
+- `int count (bool Function(K key, V value) test)`
 - `void printDebug ({String label = 'Map', String separator = ': ', String indent = ' '})`
+
+### `MyMapTransforms`
+
+- Kind: extension
+- Import: `package:nexa_core/map.dart`
+- Source: `packages/nexa_core/lib/src/extensions/map.dart`
+- Signature: `extension MyMapTransforms<K, V> on Map<K, V>`
+
+Transforms that return a new map with changed keys or values.
+
+When two keys map to the same new key, the later entry wins.
+
+Owned public members:
+- `Map<K, V2> mapValues <V2> (V2 Function(V value) convert)`
+- `Map<K2, V> mapKeys <K2> (K2 Function(K key) convert)`
+- `Map<String, V> camelCaseKeys ()`
+- `Map<String, V> snakeCaseKeys ()`
 
 ### `tryJsonDecode`
 

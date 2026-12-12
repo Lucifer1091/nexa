@@ -1,58 +1,31 @@
-import 'dart:collection';
+import 'dart:convert';
 
 import 'package:nexa_core/nexa_core.dart';
 import 'package:test/test.dart';
 
 void main() {
-  group('MapUtils', () {
-    test('contains checks key and value', () {
-      final map = {'a': 1, 'b': null};
-      expect(map.contains('a', 1), isTrue);
-      expect(map.contains('a', 2), isFalse);
-      expect(map.contains('b', null), isTrue);
-      expect(map.contains('z', null), isFalse);
+  group('MyMapHelpers', () {
+    test('containsEntry checks key and value', () {
+      const map = <String, int?>{'a': 1, 'b': null};
+      expect(map.containsEntry('a', 1), isTrue);
+      expect(map.containsEntry('a', 2), isFalse);
+      expect(map.containsEntry('b', null), isTrue);
+      expect(map.containsEntry('z', null), isFalse);
     });
 
-    test('removeExact', () {
-      final map = {'a': 1, 'b': 2};
-      expect(map.removeExact(key: 'a', value: 2), isFalse);
-      expect(map.removeExact(key: 'a', value: 1), isTrue);
-      expect(map, {'b': 2});
-      expect(map.removeExact(key: 'z', value: null), isFalse);
+    test('removeEntry removes only a matching value', () {
+      final map = {'a': 1};
+      expect(map.removeEntry('a', 2), isFalse);
+      expect(map, {'a': 1});
+      expect(map.removeEntry('a', 1), isTrue);
+      expect(map, isEmpty);
     });
 
-    test('prefix and suffix keys/values', () {
-      const map = {'a': 1, 'b': 2};
-      expect(map.prefixKeys('x_'), {'x_a': 1, 'x_b': 2});
-      expect(map.suffixKeys(0), {'a0': 1, 'b0': 2});
-      expect(map.prefixValues('#'), {'a': '#1', 'b': '#2'});
-      expect(map.suffixValues('px'), {'a': '1px', 'b': '2px'});
-    });
-
-    test('case conversions', () {
-      const keys = {'first name': 1};
-      expect(keys.capitalizeKeys(), {'First name': 1});
-      expect(keys.camelCaseKeys(), {'firstName': 1});
-      expect(keys.snakeCaseKeys(), {'first_name': 1});
-      expect(keys.kebabCaseKeys(), {'first-name': 1});
-
-      const values = {1: 'hello world'};
-      expect(values.capitalizeValues(), {1: 'Hello world'});
-      expect(values.camelCaseValues(), {1: 'helloWorld'});
-      expect(values.snakeCaseValues(), {1: 'hello_world'});
-      expect(values.kebabCaseValues(), {1: 'hello-world'});
-    });
-
-    test('filter and reject', () {
-      const map = {'a': 1, 'b': 2, 'c': 3};
-      expect(map.filter((k, v) => v.isOdd), {'a': 1, 'c': 3});
-      expect(map.reject((k, v) => v.isOdd), {'b': 2});
-    });
-
-    test('filterNull and filterEmpty', () {
-      const map = <String, Object?>{'a': 1, 'b': null, 'c': '', 'd': 'x'};
-      expect(map.filterNull(), {'a': 1, 'c': '', 'd': 'x'});
-      expect(map.filterEmpty(), {'a': 1, 'd': 'x'});
+    test('getOrElse returns the stored value, even if null', () {
+      final map = <String, int?>{'a': null, 'b': 2};
+      expect(map.getOrElse('a', () => 9), isNull);
+      expect(map.getOrElse('b', () => 9), 2);
+      expect(map.getOrElse('z', () => 9), 9);
     });
 
     test('shift removes and returns the first entry', () {
@@ -63,100 +36,102 @@ void main() {
       expect(<String, int>{}.shift(), isNull);
     });
 
-    test('filter and reject by keys/values', () {
-      const map = {'a': 1, 'b': 2, 'c': 3};
-      expect(map.filterKeys(['a', 'c', 'z']), {'a': 1, 'c': 3});
-      expect(map.filterValues([2]), {'b': 2});
-      expect(map.rejectKeys(['a']), {'b': 2, 'c': 3});
-      expect(map.rejectValues([1, 3]), {'b': 2});
-    });
-
-    test('printDebug does not throw', () {
-      expect(() => {'a': 1}.printDebug(label: 'Test'), returnsNormally);
+    test('invert keeps the last key for a shared value', () {
+      expect({'a': 1, 'b': 2}.invert(), {1: 'a', 2: 'b'});
+      expect({'a': 1, 'b': 1}.invert(), {1: 'b'});
     });
 
     test('uniqueValues keeps the first key for each value', () {
-      expect({'a': 1, 'b': 2, 'c': 1}.uniqueValues(), {'a': 1, 'b': 2});
-    });
-  });
-
-  group('MapBasics', () {
-    const map = {'a': 1, 'b': 2};
-
-    test('get with default', () {
-      expect(map.get('a'), 1);
-      expect(map.get('z'), isNull);
-      expect(map.get('z', defaultValue: 9), 9);
-      expect(map.get('a', defaultValue: 9), 1);
+      expect({'a': 1, 'b': 1, 'c': 2}.uniqueValues(), {'a': 1, 'c': 2});
     });
 
-    test('whereKey, whereValue, invert', () {
-      expect(map.whereKey((k) => k == 'b'), {'b': 2});
-      expect(map.whereValue((v) => v < 2), {'a': 1});
-      expect(map.invert(), {1: 'a', 2: 'b'});
-    });
-  });
-
-  group('MapScrewdriver', () {
-    test('+ and << add entries', () {
-      final map = <String, int>{};
-      map + ('a', 1);
-      map << const MapEntry('b', 2);
-      expect(map, {'a': 1, 'b': 2});
+    test('count', () {
+      expect({'a': 1, 'b': 2, 'c': 3}.count((k, v) => v.isOdd), 2);
     });
 
     test('toJson', () {
       expect({'a': 1, 'b': 'x'}.toJson(), '{"a":1,"b":"x"}');
       expect(
-        {'d': DateTime.utc(2024, 3, 15)}
-            .toJson(toEncodable: (o) => (o! as DateTime).toIso8601String()),
-        '{"d":"2024-03-15T00:00:00.000Z"}',
+        {
+          'at': DateTime.utc(2024),
+        }.toJson(toEncodable: (o) => o is DateTime ? o.toIso8601String() : o),
+        '{"at":"2024-01-01T00:00:00.000Z"}',
+      );
+      expect(
+        () => {'at': DateTime(2024)}.toJson(),
+        throwsA(isA<JsonUnsupportedObjectError>()),
       );
     });
 
-    test('except, only, where, whereNot', () {
-      const map = {'a': 1, 'b': 2, 'c': 3};
-      expect(map.except(['a']), {'b': 2, 'c': 3});
-      expect(map.only(['a', 'z']), {'a': 1});
+    test('printDebug does not throw', () {
+      expect(() => {'a': 1}.printDebug(), returnsNormally);
+    });
+  });
+
+  group('MyMapFilters', () {
+    const map = <String, int>{'a': 1, 'b': 2, 'c': 3};
+
+    test('where / whereNot', () {
       expect(map.where((k, v) => v > 1), {'b': 2, 'c': 3});
       expect(map.whereNot((k, v) => v > 1), {'a': 1});
     });
 
-    test('records', () {
-      expect({'a': 1, 'b': 2}.records.toList(), [('a', 1), ('b', 2)]);
+    test('only / except return new maps, also for const maps', () {
+      expect(map.only(['a', 'z']), {'a': 1});
+      expect(map.except(['a']), {'b': 2, 'c': 3});
+      final mutable = {'a': 1, 'b': 2};
+      final result = mutable.except(['a']);
+      expect(identical(result, mutable), isFalse);
+      expect(mutable, {'a': 1, 'b': 2});
     });
 
-    test('removeKeys mutates a modifiable map', () {
-      final map = {'a': 1, 'b': 2, 'c': 3};
-      final result = map.removeKeys(['a', 'c']);
-      expect(identical(result, map), isTrue);
-      expect(map, {'b': 2});
+    test('whereNotNull', () {
+      expect(<String, int?>{'a': 1, 'b': null}.whereNotNull(), {'a': 1});
     });
 
-    test('removeKeys returns a new filtered map for unmodifiable maps', () {
-      const constMap = {'a': 1, 'b': 2};
-      expect(constMap.removeKeys(['a']), {'b': 2});
-      expect(constMap, {'a': 1, 'b': 2});
-
-      final unmodifiable = Map<String, int>.unmodifiable({'a': 1, 'b': 2});
-      expect(unmodifiable.removeKeys(['b']), {'a': 1});
-
-      final view = UnmodifiableMapView({'a': 1, 'b': 2});
-      expect(view.removeKeys(['a']), {'b': 2});
-      expect(view, {'a': 1, 'b': 2});
+    test('whereNotEmpty drops blank text and empty collections', () {
+      final input = <String, Object?>{
+        'a': 1,
+        'b': '  ',
+        'c': <int>[],
+        'd': <String, int>{},
+        'e': null,
+        'f': 'x',
+        'g': [0],
+        'h': 0,
+      };
+      expect(input.whereNotEmpty(), {
+        'a': 1,
+        'f': 'x',
+        'g': [0],
+        'h': 0,
+      });
     });
   });
 
-  group('MapGetOrElse', () {
-    test('returns the stored value, even if null', () {
-      final map = <String, int?>{'a': 1, 'n': null};
-      expect(map.getOrElse('a', () => 0), 1);
-      expect(map.getOrElse('n', () => 0), isNull);
-      expect(map.getOrElse('z', () => 0), 0);
+  group('MyMapTransforms', () {
+    test('mapKeys / mapValues', () {
+      expect({'a': 1}.mapKeys((k) => 'x_$k'), {'x_a': 1});
+      expect({'a': 'hi'}.mapValues((v) => v.toUpperCase()), {'a': 'HI'});
+      expect(<String, int?>{'a': null}.mapValues((v) => v?.toString()), {
+        'a': null,
+      });
+    });
+
+    test('camelCaseKeys / snakeCaseKeys', () {
+      expect({'first_name': 1, 'HTTPServer': 2}.camelCaseKeys(), {
+        'firstName': 1,
+        'httpServer': 2,
+      });
+      expect({'firstName': 1}.snakeCaseKeys(), {'first_name': 1});
+    });
+
+    test('colliding keys keep the later entry', () {
+      expect({'a_b': 1, 'aB': 2}.camelCaseKeys(), {'aB': 2});
     });
   });
 
-  group('JsonGetters', () {
+  group('MyJsonGetters', () {
     final json = <String, dynamic>{
       'string': 'hello',
       'int': 42,
@@ -203,6 +178,9 @@ void main() {
       expect(json.parseOrNull<Uri>('string'), isNull);
       expect(json.parse<int>('string', value: -1), -1);
       expect(json.parse<int>('int', value: -1), 42);
+      expect(json.parseOrNull<int?>('wholeDouble'), 3, reason: 'nullable T');
+      expect(json.parseOrNull<double?>('intString'), 42.0);
+      expect(json.parseOrNull<String>('int'), '42');
     });
 
     test('string getters', () {
@@ -222,6 +200,9 @@ void main() {
       expect(json.getIntOrNull('int'), 42);
       expect(json.getIntOrNull('intString'), 42);
       expect(json.getIntOrNull('double'), isNull);
+      expect(json.getIntOrNull('wholeDouble'), 3);
+      expect(<String, Object>{'n': '3.0'}.getIntOrNull('n'), 3);
+      expect(<String, Object>{'n': 'NaN'}.getDoubleOrNull('n'), isNull);
       expect(json.getIntOrNull('missing'), isNull);
       expect(json.getInt('double', value: 0), 0);
       expect(json.getDoubleOrNull('int'), 42.0);
@@ -259,6 +240,13 @@ void main() {
       expect(json.getListOrNull<int>('listString'), [1, 2]);
       expect(json.getListOrNull<int>('badListString'), isNull);
       expect(json.getListOrNull<int>('badList'), isNull);
+      expect(
+        <String, Object>{
+          'l': [1.5, 2],
+        }.getListOrNull<int>('l'),
+        isNull,
+        reason: 'fractions are not cut off',
+      );
       expect(json.getListOrNull<int>('int'), isNull);
       expect(json.getListOrNull<int>('missing'), isNull);
       expect(json.getList<int>('int', value: [0]), [0]);
@@ -273,45 +261,6 @@ void main() {
       expect(json.getMapOrNull('int'), isNull);
       expect(json.getMapOrNull('missing'), isNull);
       expect(json.getMap('int', value: {'d': 1}), {'d': 1});
-    });
-  });
-
-  group('MapExt', () {
-    const map = <String, Object?>{'a': 1, 'b': 'x'};
-
-    test('getValue', () {
-      expect(map.getValue<int>('a'), 1);
-      expect(map.getValue<int>('b'), isNull);
-      expect(map.getValue<int>('b', defaultValue: 0), 0);
-      expect(map.getValue<int>('z', defaultValue: 0), 0);
-    });
-
-    test('join2', () {
-      expect(map.join2(), '1, x');
-      expect(
-        map.join2(
-          divider: ';',
-          prefix: '{',
-          suffix: '}',
-          convert: (k, v) => '$k=$v',
-        ),
-        '{a=1;b=x}',
-      );
-      expect(<String, int>{}.join2(prefix: '[', suffix: ']'), '[]');
-    });
-
-    test('count', () {
-      expect({'a': 1, 'b': 2, 'c': 3}.count((k, v) => v > 1), 2);
-    });
-
-    test('forEachCanBreak stops when the action returns true', () {
-      final visited = <String>[];
-      final map = {'a': 1, 'b': 2, 'c': 3};
-      map.forEachCanBreak((k, v) {
-        visited.add(k);
-        return v == 2;
-      });
-      expect(visited, ['a', 'b']);
     });
   });
 }
