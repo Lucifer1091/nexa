@@ -24,7 +24,7 @@ To depend on less, map each old entrypoint to its new library:
 | `localization.dart` | `package:nexa_theme/localization.dart` |
 | `network.dart` | `package:nexa_network/nexa_network.dart` |
 | `services.dart` | `package:nexa_services/nexa_services.dart`; `MyIPAddressService` and `MyJwtDecoder` are in `nexa_network` |
-| URL launcher (`UrlLauncher`, `MyLaunchMode`, ...) | `package:nexa_services/url_launcher.dart` |
+| URL launcher (`MyUrlLauncher`, `MyLaunchMode`, ...) | `package:nexa_services/url_launcher.dart` |
 
 ## Breaking changes
 
@@ -44,7 +44,7 @@ To depend on less, map each old entrypoint to its new library:
 - **`MyUILayer(platform: ...)`.** `MyUpload` and `MyLinkText` no longer call
   the image picker and `url_launcher` directly; they use the
   `MyPlatformDelegate` installed by `MyUILayer`. Pass
-  `platform: const PlatformServices()` (from `nexa_services`). Without it,
+  `platform: const MyPlatformServices()` (from `nexa_services`). Without it,
   `MyUpload` throws an error that explains the fix, and `MyLinkText` needs an
   `onLinkTap`.
 - **Font family names.** The Geist fonts ship in `nexa_theme`, so the families
@@ -79,10 +79,10 @@ To depend on less, map each old entrypoint to its new library:
     the last segment of its path as the download name.
   - Files print as `MyPickedFile(photo.png, image/png, /path)`.
 - **`Map.printDebug`** logs through the nexa logger, in debug builds only.
-- **`Biometric.authenticate` returns a `BiometricResult`** instead of `bool`:
-  `BiometricSuccess`, `BiometricCancelled`, `BiometricNotEnrolled`,
-  `BiometricLockedOut(permanent:)`, `BiometricUnavailable` or
-  `BiometricFailed(error)`. Use `result.isSuccess` for the old behaviour, or
+- **`MyBiometric.authenticate` returns a `MyBiometricResult`** instead of `bool`:
+  `MyBiometricSuccess`, `MyBiometricCancelled`, `MyBiometricNotEnrolled`,
+  `MyBiometricLockedOut(permanent:)`, `MyBiometricUnavailable` or
+  `MyBiometricFailed(error)`. Use `result.isSuccess` for the old behaviour, or
   `switch` over it. The `message` parameter is now `reason`; pass `context:`
   to take the prompt from `MyTranslations.biometricReason`.
 - **`MyNetworkClient.clearCache()`** is new; custom `MyNetworkClient`
@@ -107,6 +107,23 @@ To depend on less, map each old entrypoint to its new library:
     `version:`. The top-level `getIPAddress` changed the same way.
   - `RequestMethodX` is gone; `value` and `isIdempotent` are fields of
     `MyRequestMethod` itself, so `method.value` still works.
+- **`nexa_services` API changes:**
+  - **Pickers throw platform errors.** `MyFileService` used to return `null`
+    for a denied permission or any other `PlatformException`, the same as a
+    cancel. It now lets the `PlatformException` through; a cancel still
+    returns `null`. `MyUpload` already handles it.
+  - **Multiple picks return a list:** `pickMultipleImages`,
+    `pickMultipleVideos` and `pickFiles` return `Future<List<MyPickedFile>>`
+    (empty when cancelled) instead of a nullable list. Drop `?? []` and `?.`.
+    Invalid or oversized files are dropped instead of failing the whole pick.
+  - `maxLimit` below 1 throws an `ArgumentError`.
+  - `MyImageConverter.toBase64String` throws an `ArgumentError` for an
+    unsupported type instead of returning `''`, and the converters throw a
+    `StateError` instead of a plain `Exception` when no Flutter view exists.
+  - `ImageConverter.isCupertino` is gone; use `MyPlatform.isIOS ||
+    MyPlatform.isMacOS` from nexa_ui.
+  - `MyUrlLauncher.launch(isNewTab:)` is gone; pass `webOnlyWindowName:
+    '_blank'` (new tab) or `'_self'`.
 - **`LifecycleEventHandler.isPaused`** can no longer be assigned; it, and
   `stateCurrent`, now read the binding's real lifecycle state.
 - **`List.replaceWhere(predicate, newElement: / replaceWith:)`**, which
@@ -170,6 +187,17 @@ To depend on less, map each old entrypoint to its new library:
   `MyNetworkLogSink`, `MyNetworkLoggerConfig`, `MyNetworkRequest`,
   `MyNetworkResponse`, `MyProgressCallback`, `MyRequestMethod`,
   `MyRetryPolicy` and `MyTokenProvider`.
+- **`nexa_services` types take the `My` prefix:**
+
+  | common_tools | nexa_services |
+  |---|---|
+  | `FileService` | `MyFileService` |
+  | `ImageConverter` | `MyImageConverter` |
+  | `UrlLauncher` | `MyUrlLauncher` |
+  | `PlatformServices` | `MyPlatformServices` |
+  | `Biometric` | `MyBiometric` |
+  | `BiometricResult` and its six subclasses | `MyBiometricResult`, `MyBiometricSuccess`, `MyBiometricCancelled`, `MyBiometricNotEnrolled`, `MyBiometricLockedOut`, `MyBiometricUnavailable`, `MyBiometricFailed` |
+  | `XFileToMyPickedFile` (extension) | `MyXFileToPickedFile` |
 
 - **Internals are no longer exported:** `TDPopupBasePanel`, the slider's
   `TDCapsule*` track shapes, `TDLoadingPainter` (unused, removed), the page
@@ -940,6 +968,27 @@ To depend on less, map each old entrypoint to its new library:
     instead of always Sunday. English apps look the same. The faded days of
     the next and previous month no longer slip a day around daylight saving
     changes.
+  - **`nexa_services`:**
+    - Image picks accept webp, heic/heif, bmp and any `image/` MIME type;
+      video picks accept any `video/` MIME type. Only jpg, png and gif used
+      to pass.
+    - Extensions in `allowedExtensions` match without case or a leading dot
+      (`'PDF'`, `'.pdf'`).
+    - `pickMultipleImages(maxLimit: 1)` picks one image instead of crashing
+      on mobile, and `maxSizeInBytes` (new on `pickMultipleImages`) and the
+      format check apply on every platform.
+    - `showFilePickerPopup(isFilePicker: true)` offers "Choose file" on
+      mobile, limited to `allowedExtensions`. The dialog closes before the
+      picker opens. New translations: `uploadFile`, `uploadFilePrompt`,
+      `chooseFile`.
+    - `MyUrlLauncher.launchWebUrl('example.com:8080')` and `'localhost:3000'`
+      get `https://` added; they used to fail.
+    - `launchPhone` allows 3–15 digit numbers, such as `112`, and keeps `*`,
+      `#`, `,` and `;` for USSD codes and extensions. `launchSms` allows
+      short codes. Both used to require 9–15 digits.
+    - `MyUrlLauncher` logs through the nexa logger (tag `MyUrlLauncher`).
+    - `MyImageConverter` disposes the images and the temporary widget tree it
+      creates.
 
 The sections below are the history of `common_tools` itself.
 

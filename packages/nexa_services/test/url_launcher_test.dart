@@ -45,7 +45,7 @@ void main() {
   group('launch', () {
     test('launches a valid URL with the requested mode', () async {
       expect(
-        await UrlLauncher.launch(
+        await MyUrlLauncher.launch(
           'https://nexa.dev/docs',
           mode: MyLaunchMode.externalApplication,
         ),
@@ -58,14 +58,14 @@ void main() {
 
     test('rejects empty and malformed URLs without launching', () async {
       for (final url in [null, '', '   ', 'http://[::1']) {
-        expect(await UrlLauncher.launch(url), isFalse, reason: '$url');
+        expect(await MyUrlLauncher.launch(url), isFalse, reason: '$url');
       }
       expect(launcher.launches, isEmpty);
     });
 
-    test('isNewTab picks the web window name', () async {
-      await UrlLauncher.launch('https://a.dev', isNewTab: true);
-      await UrlLauncher.launch('https://a.dev', isNewTab: false);
+    test('webOnlyWindowName picks the web window', () async {
+      await MyUrlLauncher.launch('https://a.dev', webOnlyWindowName: '_blank');
+      await MyUrlLauncher.launch('https://a.dev', webOnlyWindowName: '_self');
       expect(
         [for (final (_, o) in launcher.launches) o.webOnlyWindowName],
         ['_blank', '_self'],
@@ -75,7 +75,7 @@ void main() {
     test('checkCanLaunch stops when no app handles the URL', () async {
       launcher.canLaunchResult = false;
       expect(
-        await UrlLauncher.launch('https://a.dev', checkCanLaunch: true),
+        await MyUrlLauncher.launch('https://a.dev', checkCanLaunch: true),
         isFalse,
       );
       expect(launcher.launches, isEmpty);
@@ -84,7 +84,7 @@ void main() {
     test('falls back to fallbackMode when the first mode fails', () async {
       launcher.results = {PreferredLaunchMode.inAppWebView: false};
       expect(
-        await UrlLauncher.launch(
+        await MyUrlLauncher.launch(
           'https://a.dev',
           mode: MyLaunchMode.inAppWebView,
           fallbackMode: MyLaunchMode.externalApplication,
@@ -102,19 +102,40 @@ void main() {
 
     test('a platform exception is reported as false', () async {
       launcher.throwOnLaunch = true;
-      expect(await UrlLauncher.launch('https://a.dev'), isFalse);
+      expect(await MyUrlLauncher.launch('https://a.dev'), isFalse);
     });
   });
 
   group('launchWebUrl', () {
     test('adds https:// when the scheme is missing', () async {
-      await UrlLauncher.launchWebUrl('nexa.dev/docs');
+      await MyUrlLauncher.launchWebUrl('nexa.dev/docs');
       expect(launcher.urls.single, 'https://nexa.dev/docs');
     });
 
+    test('treats host:port without a scheme as a host', () async {
+      for (final url in [
+        'example.com:8080/x',
+        'localhost:3000',
+        'localhost:3000?q=1',
+      ]) {
+        expect(await MyUrlLauncher.launchWebUrl(url), isTrue, reason: url);
+      }
+      expect(launcher.urls, [
+        'https://example.com:8080/x',
+        'https://localhost:3000',
+        'https://localhost:3000?q=1',
+      ]);
+    });
+
+    test('keeps a real scheme', () async {
+      await MyUrlLauncher.launchWebUrl('http://nexa.dev');
+      expect(launcher.urls.single, 'http://nexa.dev');
+      expect(await MyUrlLauncher.launchWebUrl('mailto:a@b.dev'), isFalse);
+    });
+
     test('opens in a new tab by default on the web', () async {
-      await UrlLauncher.launchWebUrl('https://nexa.dev');
-      await UrlLauncher.launchWebUrl('https://nexa.dev', newTab: false);
+      await MyUrlLauncher.launchWebUrl('https://nexa.dev');
+      await MyUrlLauncher.launchWebUrl('https://nexa.dev', newTab: false);
       expect(
         [for (final (_, o) in launcher.launches) o.webOnlyWindowName],
         ['_blank', '_self'],
@@ -122,13 +143,13 @@ void main() {
     });
 
     test('rejects a blank URL', () async {
-      expect(await UrlLauncher.launchWebUrl(' '), isFalse);
+      expect(await MyUrlLauncher.launchWebUrl(' '), isFalse);
     });
   });
 
   group('launchEmail', () {
     test('composes a mailto URI with subject, body, cc and bcc', () async {
-      await UrlLauncher.launchEmail(
+      await MyUrlLauncher.launchEmail(
         ' team@nexa.dev ',
         subject: 'Hello there',
         body: 'Line & more',
@@ -147,9 +168,9 @@ void main() {
     });
 
     test('rejects an invalid address or cc', () async {
-      expect(await UrlLauncher.launchEmail('not-an-email'), isFalse);
+      expect(await MyUrlLauncher.launchEmail('not-an-email'), isFalse);
       expect(
-        await UrlLauncher.launchEmail('a@nexa.dev', cc: ['broken']),
+        await MyUrlLauncher.launchEmail('a@nexa.dev', cc: ['broken']),
         isFalse,
       );
       expect(launcher.launches, isEmpty);
@@ -158,22 +179,49 @@ void main() {
 
   group('phone and SMS', () {
     test('launchPhone strips formatting', () async {
-      await UrlLauncher.launchPhone('+1 (555) 010-9999');
+      await MyUrlLauncher.launchPhone('+1 (555) 010-9999');
       expect(Uri.parse(launcher.urls.single).scheme, 'tel');
       expect(Uri.parse(launcher.urls.single).path, '+15550109999');
     });
 
     test('launchSms adds the message body', () async {
-      await UrlLauncher.launchSms('+15550109999', message: 'On my way');
+      await MyUrlLauncher.launchSms('+15550109999', message: 'On my way');
       final uri = Uri.parse(launcher.urls.single);
       expect(uri.scheme, 'sms');
       expect(uri.queryParameters['body'], 'On my way');
     });
 
     test('rejects numbers without digits', () async {
-      expect(await UrlLauncher.launchPhone('call me'), isFalse);
-      expect(await UrlLauncher.launchSms(''), isFalse);
+      expect(await MyUrlLauncher.launchPhone('call me'), isFalse);
+      expect(await MyUrlLauncher.launchSms(''), isFalse);
+      expect(await MyUrlLauncher.launchPhone('12'), isFalse);
+      expect(await MyUrlLauncher.launchPhone('1234567890123456'), isFalse);
       expect(launcher.launches, isEmpty);
+    });
+
+    test('launchPhone allows short numbers, USSD codes and pauses', () async {
+      for (final number in [
+        '112',
+        '911',
+        '*123#',
+        '555 0100,,42',
+        '+1 555;9',
+      ]) {
+        expect(await MyUrlLauncher.launchPhone(number), isTrue, reason: number);
+      }
+      expect(
+        // `#` is percent-encoded in a tel: URI, as RFC 3966 requires.
+        [
+          for (final url in launcher.urls)
+            Uri.decodeComponent(Uri.parse(url).path),
+        ],
+        ['112', '911', '*123#', '5550100,,42', '+1555;9'],
+      );
+    });
+
+    test('launchSms keeps only digits and allows short codes', () async {
+      await MyUrlLauncher.launchSms('*12#34');
+      expect(Uri.parse(launcher.urls.single).path, '1234');
     });
   });
 
@@ -186,28 +234,28 @@ void main() {
       addTearDown(() => dir.delete(recursive: true));
       final file = await File('${dir.path}/a.txt').writeAsString('x');
 
-      expect(await UrlLauncher.launchFilePath(file.path), isTrue);
+      expect(await MyUrlLauncher.launchFilePath(file.path), isTrue);
       expect(Uri.parse(launcher.urls.single).scheme, 'file');
     });
 
     test('rejects missing files and non-desktop platforms', () async {
       debugDefaultTargetPlatformOverride = TargetPlatform.macOS;
-      expect(await UrlLauncher.launchFilePath('/no/such/file'), isFalse);
+      expect(await MyUrlLauncher.launchFilePath('/no/such/file'), isFalse);
       debugDefaultTargetPlatformOverride = TargetPlatform.android;
-      expect(await UrlLauncher.launchFilePath('/tmp'), isFalse);
+      expect(await MyUrlLauncher.launchFilePath('/tmp'), isFalse);
       expect(launcher.launches, isEmpty);
     });
   });
 
   test('canLaunch and supportsMode ask the platform', () async {
-    expect(await UrlLauncher.canLaunch('https://a.dev'), isTrue);
-    expect(await UrlLauncher.canLaunch(''), isFalse);
+    expect(await MyUrlLauncher.canLaunch('https://a.dev'), isTrue);
+    expect(await MyUrlLauncher.canLaunch(''), isFalse);
     launcher.canLaunchResult = false;
-    expect(await UrlLauncher.canLaunch('https://a.dev'), isFalse);
+    expect(await MyUrlLauncher.canLaunch('https://a.dev'), isFalse);
 
-    expect(await UrlLauncher.supportsMode(MyLaunchMode.inAppWebView), isTrue);
+    expect(await MyUrlLauncher.supportsMode(MyLaunchMode.inAppWebView), isTrue);
     expect(
-      await UrlLauncher.supportsMode(MyLaunchMode.inAppBrowserView),
+      await MyUrlLauncher.supportsMode(MyLaunchMode.inAppBrowserView),
       isFalse,
     );
   });
@@ -230,14 +278,14 @@ void main() {
     );
 
     await tester.runAsync(
-      () => UrlLauncher.launchWithFeedback(context, 'https://a.dev'),
+      () => MyUrlLauncher.launchWithFeedback(context, 'https://a.dev'),
     );
     await tester.pump();
     expect(find.byType(SnackBar), findsNothing);
 
     launcher.results = {PreferredLaunchMode.platformDefault: false};
     await tester.runAsync(
-      () => UrlLauncher.launchWithFeedback(
+      () => MyUrlLauncher.launchWithFeedback(
         context,
         'https://a.dev',
         errorMessage: 'Could not open the docs',

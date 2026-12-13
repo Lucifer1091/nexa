@@ -1769,7 +1769,7 @@ import 'package:nexa_core/nexa_core.dart';
 
 - No public controller type is declared in this family.
 - Callback-bearing types: `Clipboard`, `CommonUtils`, `MyCancelableRetry`, `MyDebouncer`, `MyThrottler`.
-- Async-bearing types: `Clipboard`, `MyCache`, `MyCancelableRetry`, `MyDebouncer`, `MyFutureCatching`, `MyStopwatch`, `MyThrottler`, `System`, `UrlLauncher`, `Vibration`, `runCatchingAsync`.
+- Async-bearing types: `Clipboard`, `MyCache`, `MyCancelableRetry`, `MyDebouncer`, `MyFutureCatching`, `MyStopwatch`, `MyThrottler`, `MyUrlLauncher`, `System`, `Vibration`, `runCatchingAsync`.
 
 ### Common mistakes
 
@@ -1778,7 +1778,7 @@ import 'package:nexa_core/nexa_core.dart';
 
 ### Related public symbols
 
-`Clipboard`, `CommonUtils`, `ImageBg`, `ImageColor`, `ImageSet`, `ImageType`, `MyBenchmark`, `MyBrowserConfiguration`, `MyCache`, `MyCallCanceled`, `MyCancelableRetry`, `MyDebouncer`, `MyFaker`, `MyFutureCatching`, `MyGuid`, `MyLaunchMode`, `MyLogLevel`, `MyLogRecord`, `MyLogSink`, `MyLogger`, `MyPlatform`, `MyRandomImage`, `MyRetryCallback`, `MyStopwatch`, `MyThrottler`, `MyTimeAgo`, `MyTimeAgoFutureMessages`, `MyTimeAgoMessages`, `MyTimeUnit`, `MyWebViewConfiguration`, `System`, `UrlLauncher`, `Vibration`, `logs`, `runCatching`, `runCatchingAsync`
+`Clipboard`, `CommonUtils`, `ImageBg`, `ImageColor`, `ImageSet`, `ImageType`, `MyBenchmark`, `MyBrowserConfiguration`, `MyCache`, `MyCallCanceled`, `MyCancelableRetry`, `MyDebouncer`, `MyFaker`, `MyFutureCatching`, `MyGuid`, `MyLaunchMode`, `MyLogLevel`, `MyLogRecord`, `MyLogSink`, `MyLogger`, `MyPlatform`, `MyRandomImage`, `MyRetryCallback`, `MyStopwatch`, `MyThrottler`, `MyTimeAgo`, `MyTimeAgoFutureMessages`, `MyTimeAgoMessages`, `MyTimeUnit`, `MyUrlLauncher`, `MyWebViewConfiguration`, `System`, `Vibration`, `logs`, `runCatching`, `runCatchingAsync`
 
 ### `Clipboard`
 
@@ -2470,6 +2470,28 @@ Owned public members:
 - `week`
 - `year`
 
+### `MyUrlLauncher`
+
+- Kind: class
+- Import: `package:nexa_services/nexa_services.dart`
+- Source: `packages/nexa_services/lib/src/utilities/url_launcher/url_launcher.dart`
+- Signature: `abstract final class MyUrlLauncher`
+
+Safe helpers for launching URLs, email, phone, SMS, and desktop files.
+
+Owned public members:
+- `static Future<bool> canLaunch (String? url)`
+- `static Future<bool> canLaunchUri (Uri? uri)`
+- `static Future<bool> launch (String? url, {MyLaunchMode mode = MyLaunchMode.platformDefault, MyLaunchMode? fallbackMode, MyWebViewConfiguration webViewConfiguration = const MyWebViewConfiguration(), MyBrowserConfiguration browserConfiguration = const MyBrowserConfiguration(), String? webOnlyWindowName, bool checkCanLaunch = false})`
+- `static Future<bool> launchEmail (String? email, {String? subject, String? body, List<String> cc = const <String>[], List<String> bcc = const <String>[], MyLaunchMode mode = MyLaunchMode.platformDefault, MyLaunchMode? fallbackMode, bool checkCanLaunch = false})`
+- `static Future<bool> launchFilePath (String? path, {MyLaunchMode mode = MyLaunchMode.platformDefault, MyLaunchMode? fallbackMode, bool checkCanLaunch = false})`
+- `static Future<bool> launchPhone (String? phoneNumber, {MyLaunchMode mode = MyLaunchMode.platformDefault, MyLaunchMode? fallbackMode, bool checkCanLaunch = false})`
+- `static Future<bool> launchSms (String? phoneNumber, {String? message, MyLaunchMode mode = MyLaunchMode.platformDefault, MyLaunchMode? fallbackMode, bool checkCanLaunch = false})`
+- `static Future<bool> launchUri (Uri? uri, {MyLaunchMode mode = MyLaunchMode.platformDefault, MyLaunchMode? fallbackMode, MyWebViewConfiguration webViewConfiguration = const MyWebViewConfiguration(), MyBrowserConfiguration browserConfiguration = const MyBrowserConfiguration(), String? webOnlyWindowName, bool checkCanLaunch = false})`
+- `static Future<bool> launchWebUrl (String? url, {bool addHttpsScheme = true, bool newTab = true, MyLaunchMode mode = MyLaunchMode.platformDefault, MyLaunchMode? fallbackMode, MyWebViewConfiguration webViewConfiguration = const MyWebViewConfiguration(), MyBrowserConfiguration browserConfiguration = const MyBrowserConfiguration(), String? webOnlyWindowName, bool checkCanLaunch = false})`
+- `static Future<bool> launchWithFeedback (BuildContext? context, String? url, {String? errorMessage, MyLaunchMode mode = MyLaunchMode.platformDefault, MyLaunchMode? fallbackMode, MyWebViewConfiguration webViewConfiguration = const MyWebViewConfiguration(), MyBrowserConfiguration browserConfiguration = const MyBrowserConfiguration(), String? webOnlyWindowName, bool checkCanLaunch = false})`
+- `static Future<bool> supportsMode (MyLaunchMode mode)`
+
 ### `MyWebViewConfiguration`
 
 - Kind: class
@@ -2509,28 +2531,6 @@ Owned public members:
 - `static void setLightStatusBar ()`
 - `static void setOrientationLandscape ()`
 - `static void setOrientationPortrait ()`
-
-### `UrlLauncher`
-
-- Kind: class
-- Import: `package:nexa_services/nexa_services.dart`
-- Source: `packages/nexa_services/lib/src/utilities/url_launcher/url_launcher.dart`
-- Signature: `abstract final class UrlLauncher`
-
-Safe helpers for launching URLs, email, phone, SMS, and desktop files.
-
-Owned public members:
-- `static Future<bool> canLaunch (String? url)`
-- `static Future<bool> canLaunchUri (Uri? uri)`
-- `static Future<bool> launch (String? url, {MyLaunchMode mode = MyLaunchMode.platformDefault, MyLaunchMode? fallbackMode, MyWebViewConfiguration webViewConfiguration = const MyWebViewConfiguration(), MyBrowserConfiguration browserConfiguration = const MyBrowserConfiguration(), String? webOnlyWindowName, bool checkCanLaunch = false, bool? isNewTab})`
-- `static Future<bool> launchEmail (String? email, {String? subject, String? body, List<String> cc = const <String>[], List<String> bcc = const <String>[], MyLaunchMode mode = MyLaunchMode.platformDefault, MyLaunchMode? fallbackMode, bool checkCanLaunch = false})`
-- `static Future<bool> launchFilePath (String? path, {MyLaunchMode mode = MyLaunchMode.platformDefault, MyLaunchMode? fallbackMode, bool checkCanLaunch = false})`
-- `static Future<bool> launchPhone (String? phoneNumber, {MyLaunchMode mode = MyLaunchMode.platformDefault, MyLaunchMode? fallbackMode, bool checkCanLaunch = false})`
-- `static Future<bool> launchSms (String? phoneNumber, {String? message, MyLaunchMode mode = MyLaunchMode.platformDefault, MyLaunchMode? fallbackMode, bool checkCanLaunch = false})`
-- `static Future<bool> launchUri (Uri? uri, {MyLaunchMode mode = MyLaunchMode.platformDefault, MyLaunchMode? fallbackMode, MyWebViewConfiguration webViewConfiguration = const MyWebViewConfiguration(), MyBrowserConfiguration browserConfiguration = const MyBrowserConfiguration(), String? webOnlyWindowName, bool checkCanLaunch = false})`
-- `static Future<bool> launchWebUrl (String? url, {bool addHttpsScheme = true, bool newTab = true, MyLaunchMode mode = MyLaunchMode.platformDefault, MyLaunchMode? fallbackMode, MyWebViewConfiguration webViewConfiguration = const MyWebViewConfiguration(), MyBrowserConfiguration browserConfiguration = const MyBrowserConfiguration(), String? webOnlyWindowName, bool checkCanLaunch = false})`
-- `static Future<bool> launchWithFeedback (BuildContext? context, String? url, {String? errorMessage, MyLaunchMode mode = MyLaunchMode.platformDefault, MyLaunchMode? fallbackMode, MyWebViewConfiguration webViewConfiguration = const MyWebViewConfiguration(), MyBrowserConfiguration browserConfiguration = const MyBrowserConfiguration(), String? webOnlyWindowName, bool checkCanLaunch = false})`
-- `static Future<bool> supportsMode (MyLaunchMode mode)`
 
 ### `Vibration`
 

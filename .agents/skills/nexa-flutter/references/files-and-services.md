@@ -17,7 +17,7 @@ Use only the public imports shown below. Search exact APIs with `scripts/query_c
 
 ### Purpose
 
-Biometric and device-credential authentication through `local_auth`.
+MyBiometric and device-credential authentication through `local_auth`.
 
 ### Setup and platform
 
@@ -36,7 +36,7 @@ import 'package:nexa_services/nexa_services.dart';
 
 - No public controller type is declared in this family.
 - No callback-bearing public type was detected.
-- Async-bearing types: `Biometric`.
+- Async-bearing types: `MyBiometric`.
 
 ### Common mistakes
 
@@ -45,126 +45,126 @@ import 'package:nexa_services/nexa_services.dart';
 
 ### Related public symbols
 
-`Biometric`, `BiometricCancelled`, `BiometricFailed`, `BiometricLockedOut`, `BiometricNotEnrolled`, `BiometricResult`, `BiometricSuccess`, `BiometricUnavailable`
+`MyBiometric`, `MyBiometricCancelled`, `MyBiometricFailed`, `MyBiometricLockedOut`, `MyBiometricNotEnrolled`, `MyBiometricResult`, `MyBiometricSuccess`, `MyBiometricUnavailable`
 
-### `Biometric`
+### `MyBiometric`
 
 - Kind: class
 - Import: `package:nexa_services/nexa_services.dart`
 - Source: `packages/nexa_services/lib/src/services/biometric.dart`
-- Signature: `abstract final class Biometric`
+- Signature: `abstract final class MyBiometric`
 
-Biometric and device-credential authentication through `local_auth`.
+MyBiometric and device-credential authentication through `local_auth`.
 
 Owned public members:
-- `static Future<BiometricResult> authenticate ({BuildContext? context, String? reason, bool biometricOnly = false})`
+- `static Future<MyBiometricResult> authenticate ({BuildContext? context, String? reason, bool biometricOnly = false})`
 - `static Future<bool> get isSupported`
 
-### `BiometricCancelled`
+### `MyBiometricCancelled`
 
 - Kind: class
 - Import: `package:nexa_services/nexa_services.dart`
 - Source: `packages/nexa_services/lib/src/services/biometric.dart`
-- Signature: `final class BiometricCancelled extends BiometricResult`
+- Signature: `final class MyBiometricCancelled extends MyBiometricResult`
 
 The user, the system or a timeout cancelled the prompt, or the user chose
 the fallback button.
 
 Owned public members:
-- `const BiometricCancelled ()`
+- `const MyBiometricCancelled ()`
 
-### `BiometricFailed`
+### `MyBiometricFailed`
 
 - Kind: class
 - Import: `package:nexa_services/nexa_services.dart`
 - Source: `packages/nexa_services/lib/src/services/biometric.dart`
-- Signature: `final class BiometricFailed extends BiometricResult`
+- Signature: `final class MyBiometricFailed extends MyBiometricResult`
 
 Authentication failed for another reason.
 
 Owned public members:
-- `const BiometricFailed ([this.error])`
+- `const MyBiometricFailed ([this.error])`
 - `final Object? error;`
 
-### `BiometricLockedOut`
+### `MyBiometricLockedOut`
 
 - Kind: class
 - Import: `package:nexa_services/nexa_services.dart`
 - Source: `packages/nexa_services/lib/src/services/biometric.dart`
-- Signature: `final class BiometricLockedOut extends BiometricResult`
+- Signature: `final class MyBiometricLockedOut extends MyBiometricResult`
 
 Too many failed attempts locked authentication.
 
 Owned public members:
-- `const BiometricLockedOut ({required this.permanent})`
+- `const MyBiometricLockedOut ({required this.permanent})`
 - `final bool permanent;`
 
-### `BiometricNotEnrolled`
+### `MyBiometricNotEnrolled`
 
 - Kind: class
 - Import: `package:nexa_services/nexa_services.dart`
 - Source: `packages/nexa_services/lib/src/services/biometric.dart`
-- Signature: `final class BiometricNotEnrolled extends BiometricResult`
+- Signature: `final class MyBiometricNotEnrolled extends MyBiometricResult`
 
 The device supports authentication, but no biometrics or device
 credentials are enrolled.
 
 Owned public members:
-- `const BiometricNotEnrolled ()`
+- `const MyBiometricNotEnrolled ()`
 
-### `BiometricResult`
+### `MyBiometricResult`
 
 - Kind: class
 - Import: `package:nexa_services/nexa_services.dart`
 - Source: `packages/nexa_services/lib/src/services/biometric.dart`
-- Signature: `sealed class BiometricResult`
+- Signature: `sealed class MyBiometricResult`
 
-The outcome of [Biometric.authenticate].
+The outcome of [MyBiometric.authenticate].
 
 Switch over it to handle every case:
 
 ```dart
-switch (await Biometric.authenticate(context: context)) {
-  case BiometricSuccess():
+switch (await MyBiometric.authenticate(context: context)) {
+  case MyBiometricSuccess():
     signIn();
-  case BiometricCancelled():
+  case MyBiometricCancelled():
     break;
-  case BiometricNotEnrolled():
+  case MyBiometricNotEnrolled():
     showEnrollHint();
-  case BiometricLockedOut(:final permanent):
+  case MyBiometricLockedOut(:final permanent):
     showLockedOut(permanent);
-  case BiometricUnavailable() || BiometricFailed():
+  case MyBiometricUnavailable() || MyBiometricFailed():
     usePassword();
 }
 ```
 
 Owned public members:
 - `bool get isSuccess`
-- `const BiometricResult ()`
+- `const MyBiometricResult ()`
 
-### `BiometricSuccess`
+### `MyBiometricSuccess`
 
 - Kind: class
 - Import: `package:nexa_services/nexa_services.dart`
 - Source: `packages/nexa_services/lib/src/services/biometric.dart`
-- Signature: `final class BiometricSuccess extends BiometricResult`
+- Signature: `final class MyBiometricSuccess extends MyBiometricResult`
 
 The user was authenticated.
 
 Owned public members:
-- `const BiometricSuccess ()`
+- `const MyBiometricSuccess ()`
 
-### `BiometricUnavailable`
+### `MyBiometricUnavailable`
 
 - Kind: class
 - Import: `package:nexa_services/nexa_services.dart`
 - Source: `packages/nexa_services/lib/src/services/biometric.dart`
-- Signature: `final class BiometricUnavailable extends BiometricResult`
+- Signature: `final class MyBiometricUnavailable extends MyBiometricResult`
 
 The device has no usable authentication hardware or support.
 
 Owned public members:
-- `const BiometricUnavailable ()`
+- `const MyBiometricUnavailable ()`
 
 ## File Service
 
@@ -189,7 +189,7 @@ import 'package:nexa_services/nexa_services.dart';
 
 - No public controller type is declared in this family.
 - No callback-bearing public type was detected.
-- Async-bearing types: `FileService`.
+- Async-bearing types: `MyFileService`.
 
 ### Common mistakes
 
@@ -198,26 +198,31 @@ import 'package:nexa_services/nexa_services.dart';
 
 ### Related public symbols
 
-`FileService`
+`MyFileService`
 
-### `FileService`
+### `MyFileService`
 
 - Kind: class
 - Import: `package:nexa_services/nexa_services.dart`
 - Source: `packages/nexa_services/lib/src/services/file_service.dart`
-- Signature: `class FileService`
+- Signature: `abstract final class MyFileService`
 
 Helpers for picking images, videos and documents from the device.
 
 On mobile and web the pickers of `image_picker` are used for images and
-videos, on desktop the `file_picker` dialog. Methods return `null` when the
-user cancels, the platform reports an error or a picked file fails
-validation.
+videos, on desktop the `file_picker` dialog.
+
+* Single picks return `null` when the user cancels or the picked file fails
+  validation (format, extension or size).
+* Multiple picks return the valid files and drop the others; the list is
+  empty when the user cancels.
+* Platform errors, such as a denied permission, are thrown as the
+  `PlatformException` the picker reported.
 
 Owned public members:
-- `static Future<List<MyPickedFile>?> pickFiles ({List<String>? allowedExtensions, int? maxSizeInBytes})`
-- `static Future<List<MyPickedFile>?> pickMultipleImages ({double? maxWidth, double? maxHeight, int? quality, int? maxLimit})`
-- `static Future<List<MyPickedFile>?> pickMultipleVideos ({Duration? maxDuration, int? maxSizeInBytes, int? maxLimit})`
+- `static Future<List<MyPickedFile>> pickFiles ({List<String>? allowedExtensions, int? maxSizeInBytes})`
+- `static Future<List<MyPickedFile>> pickMultipleImages ({double? maxWidth, double? maxHeight, int? quality, int? maxLimit, int? maxSizeInBytes})`
+- `static Future<List<MyPickedFile>> pickMultipleVideos ({Duration? maxDuration, int? maxSizeInBytes, int? maxLimit})`
 - `static Future<MyPickedFile?> pickFile ({List<String>? allowedExtensions, int? maxSizeInBytes})`
 - `static Future<MyPickedFile?> pickImage ({ImageSource imageSource = ImageSource.gallery, double? maxWidth, double? maxHeight, int? quality, int? maxSizeInBytes})`
 - `static Future<MyPickedFile?> pickVideo ({int? maxSizeInBytes, Duration? maxDuration, ImageSource source = ImageSource.gallery})`
@@ -246,7 +251,7 @@ import 'package:nexa_services/nexa_services.dart';
 
 - No public controller type is declared in this family.
 - No callback-bearing public type was detected.
-- Async-bearing types: `ImageConverter`.
+- Async-bearing types: `MyImageConverter`.
 
 ### Common mistakes
 
@@ -255,14 +260,14 @@ import 'package:nexa_services/nexa_services.dart';
 
 ### Related public symbols
 
-`ImageConverter`
+`MyImageConverter`
 
-### `ImageConverter`
+### `MyImageConverter`
 
 - Kind: class
 - Import: `package:nexa_services/nexa_services.dart`
 - Source: `packages/nexa_services/lib/src/services/image_converter.dart`
-- Signature: `class ImageConverter`
+- Signature: `abstract final class MyImageConverter`
 
 Conversions between images, bytes and Base64 strings.
 
@@ -271,7 +276,6 @@ Owned public members:
 - `static Future<Uint8List> getFromSvgAsset (String assetName, {Size size = const Size(48, 48), BuildContext? context, ColorMapper? colorMapper})`
 - `static Future<Uint8List> getFromWidget (Widget widget, {Duration delay = const Duration(milliseconds: 100), BuildContext? context, Size logicalSize = const Size(800, 600)})`
 - `static Uint8List fromBase64String (String base64String)`
-- `static bool get isCupertino`
 
 ## Ip Address
 
@@ -417,7 +421,7 @@ Owned public members:
 
 ### Purpose
 
-The plugin-backed [MyPlatformDelegate]: opens links with `url_launcher` and picks media with `image_picker` / `file_picker` through [FileService].
+The plugin-backed [MyPlatformDelegate]: opens links with `url_launcher` and picks media with `image_picker` / `file_picker` through [MyFileService].
 
 ### Setup and platform
 
@@ -436,7 +440,7 @@ import 'package:nexa_services/nexa_services.dart';
 
 - No public controller type is declared in this family.
 - No callback-bearing public type was detected.
-- Async-bearing types: `PlatformServices`.
+- Async-bearing types: `MyPlatformServices`.
 
 ### Common mistakes
 
@@ -445,22 +449,22 @@ import 'package:nexa_services/nexa_services.dart';
 
 ### Related public symbols
 
-`PlatformServices`
+`MyPlatformServices`
 
-### `PlatformServices`
+### `MyPlatformServices`
 
 - Kind: class
 - Import: `package:nexa_services/nexa_services.dart`
 - Source: `packages/nexa_services/lib/src/services/platform_services.dart`
-- Signature: `final class PlatformServices implements MyPlatformDelegate`
+- Signature: `final class MyPlatformServices implements MyPlatformDelegate`
 
 The plugin-backed [MyPlatformDelegate]: opens links with `url_launcher`
-and picks media with `image_picker` / `file_picker` through [FileService].
+and picks media with `image_picker` / `file_picker` through [MyFileService].
 
 Install it once at the app root:
 
 ```dart
-MyUILayer(theme: ..., platform: const PlatformServices(), child: ...)
+MyUILayer(theme: ..., platform: const MyPlatformServices(), child: ...)
 ```
 
 Owned public members:
@@ -468,7 +472,7 @@ Owned public members:
 - `Future<MyPickedFile?> pickImage ()`
 - `Future<MyPickedFile?> pickVideo ()`
 - `Future<bool> openUrl (Uri url)`
-- `const PlatformServices ()`
+- `const MyPlatformServices ()`
 
 ## X File Adapter
 
@@ -502,7 +506,7 @@ import 'package:nexa_services/nexa_services.dart';
 
 ### Related public symbols
 
-`MyPickedFileToXFile`, `XFileToMyPickedFile`
+`MyPickedFileToXFile`, `MyXFileToPickedFile`
 
 ### `MyPickedFileToXFile`
 
@@ -516,12 +520,12 @@ Converts [MyPickedFile]s back into `cross_file` [XFile]s.
 Owned public members:
 - `Future<XFile> toXFile ()`
 
-### `XFileToMyPickedFile`
+### `MyXFileToPickedFile`
 
 - Kind: extension
 - Import: `package:nexa_services/nexa_services.dart`
 - Source: `packages/nexa_services/lib/src/services/x_file_adapter.dart`
-- Signature: `extension XFileToMyPickedFile on XFile`
+- Signature: `extension MyXFileToPickedFile on XFile`
 
 Converts `cross_file` [XFile]s, as returned by image_picker and
 file_picker, into [MyPickedFile]s.

@@ -4,7 +4,7 @@ import 'package:nexa_ui/nexa_ui.dart';
 
 void main() => runApp(const ServicesExample());
 
-/// Biometric sign-in, image picking and links, backed by the platform
+/// MyBiometric sign-in, image picking and links, backed by the platform
 /// plugins (`local_auth`, `image_picker`, `file_picker`, `url_launcher`).
 ///
 /// See the package README for the Android and iOS setup these plugins need.
@@ -16,11 +16,11 @@ class ServicesExample extends StatelessWidget {
     final theme = MyColorScheme.fromName('teal');
     return MaterialApp(
       theme: theme.toMaterialTheme(),
-      // PlatformServices lets nexa_ui components (MyUpload, MyLinkText) use
+      // MyPlatformServices lets nexa_ui components (MyUpload, MyLinkText) use
       // the plugins.
       builder: (context, child) => MyUILayer(
         theme: theme,
-        platform: const PlatformServices(),
+        platform: const MyPlatformServices(),
         child: child,
       ),
       home: const ServicesPage(),
@@ -40,19 +40,19 @@ class _ServicesPageState extends State<ServicesPage> {
   MyPickedFile? _photo;
 
   Future<void> _unlock() async {
-    final result = await Biometric.authenticate(
+    final result = await MyBiometric.authenticate(
       context: context,
       reason: 'Unlock your notes',
     );
-    // BiometricResult is sealed: every outcome is handled.
+    // MyBiometricResult is sealed: every outcome is handled.
     final status = switch (result) {
-      BiometricSuccess() => 'Unlocked',
-      BiometricCancelled() => 'Cancelled',
-      BiometricNotEnrolled() => 'Set up Face ID or a fingerprint first',
-      BiometricLockedOut(:final permanent) =>
+      MyBiometricSuccess() => 'Unlocked',
+      MyBiometricCancelled() => 'Cancelled',
+      MyBiometricNotEnrolled() => 'Set up Face ID or a fingerprint first',
+      MyBiometricLockedOut(:final permanent) =>
         permanent ? 'Locked out: use your passcode' : 'Too many attempts',
-      BiometricUnavailable() => 'Biometrics are not available',
-      BiometricFailed() => 'Something went wrong',
+      MyBiometricUnavailable() => 'Biometrics are not available',
+      MyBiometricFailed() => 'Something went wrong',
     };
     if (mounted) setState(() => _status = status);
   }
@@ -60,7 +60,7 @@ class _ServicesPageState extends State<ServicesPage> {
   Future<void> _pickPhoto() async {
     // Gallery on mobile, a file dialog on desktop and the web. Files over
     // 5 MB or in other formats are rejected (null).
-    final photo = await FileService.pickImage(maxSizeInBytes: 5 << 20);
+    final photo = await MyFileService.pickImage(maxSizeInBytes: 5 << 20);
     if (mounted) setState(() => _photo = photo ?? _photo);
   }
 
@@ -79,7 +79,7 @@ class _ServicesPageState extends State<ServicesPage> {
             MyButton(
               text: 'Email support',
               type: MyButtonType.outline,
-              onTap: () => UrlLauncher.launchEmail(
+              onTap: () => MyUrlLauncher.launchEmail(
                 'support@example.com',
                 subject: 'Help with nexa',
               ),

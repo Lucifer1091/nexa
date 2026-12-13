@@ -60,7 +60,7 @@ class MyBrowserConfiguration {
 }
 
 /// Safe helpers for launching URLs, email, phone, SMS, and desktop files.
-abstract final class UrlLauncher {
+abstract final class MyUrlLauncher {
   /// Safely launches [url].
   ///
   /// By default this calls `launchUrl` directly and returns `false` on failure.
@@ -76,7 +76,6 @@ abstract final class UrlLauncher {
         const MyBrowserConfiguration(),
     String? webOnlyWindowName,
     bool checkCanLaunch = false,
-    bool? isNewTab,
   }) async {
     final Uri? uri = _parseUri(url);
     if (uri == null) {
@@ -90,8 +89,7 @@ abstract final class UrlLauncher {
       fallbackMode: fallbackMode,
       webViewConfiguration: webViewConfiguration,
       browserConfiguration: browserConfiguration,
-      webOnlyWindowName:
-          webOnlyWindowName ?? _webWindowNameFromNewTab(isNewTab),
+      webOnlyWindowName: webOnlyWindowName,
       checkCanLaunch: checkCanLaunch,
     );
   }
@@ -215,13 +213,20 @@ abstract final class UrlLauncher {
   }
 
   /// Launches the default phone dialer with [phoneNumber].
+  ///
+  /// Formatting such as spaces, dashes and brackets is removed. `*`, `#` and
+  /// the pause characters `,` and `;` are kept, so USSD codes (`*123#`) and
+  /// extensions (`555 0100,,42`) work. Short numbers such as `112` are allowed.
   static Future<bool> launchPhone(
     String? phoneNumber, {
     MyLaunchMode mode = MyLaunchMode.platformDefault,
     MyLaunchMode? fallbackMode,
     bool checkCanLaunch = false,
   }) {
-    final String? cleanedNumber = _normalizePhoneNumber(phoneNumber);
+    final String? cleanedNumber = _normalizePhoneNumber(
+      phoneNumber,
+      dialable: true,
+    );
     if (cleanedNumber == null) {
       _debugLog('Invalid phone number provided: $phoneNumber');
       return Future<bool>.value(false);
@@ -236,6 +241,8 @@ abstract final class UrlLauncher {
   }
 
   /// Launches the default SMS app with [phoneNumber] and optional [message].
+  ///
+  /// Only digits and a leading `+` are kept; short codes are allowed.
   static Future<bool> launchSms(
     String? phoneNumber, {
     String? message,
@@ -243,7 +250,10 @@ abstract final class UrlLauncher {
     MyLaunchMode? fallbackMode,
     bool checkCanLaunch = false,
   }) {
-    final String? cleanedNumber = _normalizePhoneNumber(phoneNumber);
+    final String? cleanedNumber = _normalizePhoneNumber(
+      phoneNumber,
+      dialable: false,
+    );
     if (cleanedNumber == null) {
       _debugLog('Invalid phone number provided for SMS: $phoneNumber');
       return Future<bool>.value(false);
@@ -350,7 +360,8 @@ abstract final class UrlLauncher {
       return await launcher.canLaunchUrl(uri!);
     } catch (error, stackTrace) {
       _debugLog(
-        'Exception occurred while checking URI support: $uri - $error',
+        'Exception occurred while checking URI support: $uri',
+        error: error,
         stackTrace: stackTrace,
       );
       return false;
@@ -363,7 +374,8 @@ abstract final class UrlLauncher {
       return await launcher.supportsLaunchMode(_toLauncherMode(mode));
     } catch (error, stackTrace) {
       _debugLog(
-        'Exception occurred while checking launch mode support: $mode - $error',
+        'Exception occurred while checking launch mode support: $mode',
+        error: error,
         stackTrace: stackTrace,
       );
       return false;
@@ -398,7 +410,8 @@ Future<bool> _tryLaunch(
     return launched;
   } catch (error, stackTrace) {
     _debugLog(
-      'Exception occurred while launching URI: $uri - $error',
+      'Exception occurred while launching URI: $uri',
+      error: error,
       stackTrace: stackTrace,
     );
     return false;
@@ -419,16 +432,26 @@ Uri? _parseWebUri(String? url, {required bool addHttpsScheme}) {
   final String? trimmedUrl = url.getOrNull();
   if (trimmedUrl == null) return null;
 
-  final Uri? firstPass = Uri.tryParse(trimmedUrl);
-  final bool hasScheme = firstPass?.hasScheme ?? false;
-  final String normalizedUrl = hasScheme || !addHttpsScheme
-      ? trimmedUrl
-      : 'https://$trimmedUrl';
+  final String normalizedUrl = addHttpsScheme && !_hasScheme(trimmedUrl)
+      ? 'https://$trimmedUrl'
+      : trimmedUrl;
   final Uri? uri = Uri.tryParse(normalizedUrl);
+  return _isValidWebUri(uri) ? uri : null;
+}
 
-  if (!_isValidWebUri(uri)) return null;
+/// Whether [url] starts with a real scheme such as `https:`.
+///
+/// `Uri.parse` reads `example.com:8080` and `localhost:3000` as having the
+/// schemes `example.com` and `localhost`. A "scheme" with a dot in it, or one
+/// followed by a port number, is treated as a host instead.
+bool _hasScheme(String url) {
+  final Match? match = RegExp(r'^([a-zA-Z][a-zA-Z0-9+.-]*):(.*)$')
+      .firstMatch(url);
+  if (match == null) return false;
 
-  return uri;
+  final String scheme = match.group(1)!;
+  final String rest = match.group(2)!;
+  return !scheme.contains('.') && !RegExp(r'^\d+(/|\?|#|$)').hasMatch(rest);
 }
 
 bool _isValidUri(Uri? uri) {
@@ -477,15 +500,27 @@ List<String>? _normalizeEmails(List<String> emails) {
   return normalizedEmails;
 }
 
-String? _normalizePhoneNumber(String? phoneNumber) {
+/// Cleans [phoneNumber] for a `tel:` or `sms:` link.
+///
+/// Spaces, dashes, dots and brackets are removed. A leading `+` is kept, and
+/// for `tel:` links ([dialable]) so are `*`, `#` and the pause characters `,`
+/// and `;`, so USSD codes such as `*123#` and extensions such as `555 0100,,42`
+/// keep their meaning. The number needs 3 to 15 digits before any pause, which
+/// allows emergency numbers and short codes.
+String? _normalizePhoneNumber(String? phoneNumber, {required bool dialable}) {
   final String? phone = phoneNumber.getOrNull();
   if (phone == null) return null;
 
-  final bool hasLeadingPlus = phone.startsWith('+');
-  final String digits = phone.replaceAll(RegExp(r'\D'), '');
-  if (digits.length < 9 || digits.length > 15) return null;
+  final RegExp removed = dialable ? RegExp(r'[^\d*#,;]') : RegExp(r'\D');
+  final String cleaned = phone.replaceAll(removed, '');
+  final int digits = cleaned
+      .split(RegExp('[,;]'))
+      .first
+      .replaceAll(RegExp(r'\D'), '')
+      .length;
+  if (digits < 3 || digits > 15) return null;
 
-  return '${hasLeadingPlus ? '+' : ''}$digits';
+  return '${phone.startsWith('+') ? '+' : ''}$cleaned';
 }
 
 launcher.LaunchMode _toLauncherMode(MyLaunchMode mode) {
@@ -511,18 +546,12 @@ String? _encodeQueryParameters(Map<String, String> params) {
       .join('&');
 }
 
-String? _webWindowNameFromNewTab(bool? isNewTab) {
-  if (isNewTab == null) return null;
-
-  return isNewTab ? '_blank' : '_self';
-}
-
-void _debugLog(String message, {StackTrace? stackTrace}) {
-  assert(() {
-    debugPrint(message);
-    if (stackTrace != null) {
-      debugPrint(stackTrace.toString());
-    }
-    return true;
-  }(), 'Debug logging closure should always return true.');
+void _debugLog(String message, {Object? error, StackTrace? stackTrace}) {
+  logs.log(
+    error == null ? MyLogLevel.debug : MyLogLevel.warn,
+    message,
+    error: error,
+    stackTrace: stackTrace,
+    tag: 'MyUrlLauncher',
+  );
 }

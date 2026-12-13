@@ -30,7 +30,7 @@ import 'package:nexa/nexa.dart';
 MaterialApp(
   builder: (context, child) => MyUILayer(
     theme: MyColorScheme.fromName('blue'),
-    platform: const PlatformServices(),
+    platform: const MyPlatformServices(),
     child: child,
   ),
   home: const MyHomePage(),

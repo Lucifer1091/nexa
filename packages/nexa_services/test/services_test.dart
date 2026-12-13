@@ -114,7 +114,7 @@ void main() {
     });
   });
 
-  group('PlatformServices.openUrl', () {
+  group('MyPlatformServices.openUrl', () {
     late _FakeUrlLauncher launcher;
 
     setUp(() {
@@ -123,7 +123,7 @@ void main() {
     });
 
     test('launches the URL through url_launcher', () async {
-      final opened = await const PlatformServices().openUrl(
+      final opened = await const MyPlatformServices().openUrl(
         Uri.parse('https://example.com/docs'),
       );
 
@@ -133,24 +133,27 @@ void main() {
 
     test('reports a URL the platform could not open', () async {
       launcher.result = false;
-      final opened = await const PlatformServices().openUrl(
+      final opened = await const MyPlatformServices().openUrl(
         Uri.parse('https://example.com'),
       );
       expect(opened, isFalse);
     });
   });
 
-  group('Biometric.authenticate', () {
-    test('returns BiometricSuccess when the platform authenticates', () async {
-      LocalAuthPlatform.instance = _FakeLocalAuth();
-      expect(await Biometric.authenticate(), isA<BiometricSuccess>());
-    });
+  group('MyBiometric.authenticate', () {
+    test(
+      'returns MyBiometricSuccess when the platform authenticates',
+      () async {
+        LocalAuthPlatform.instance = _FakeLocalAuth();
+        expect(await MyBiometric.authenticate(), isA<MyBiometricSuccess>());
+      },
+    );
 
     test('passes the reason to the system prompt', () async {
       final auth = _FakeLocalAuth();
       LocalAuthPlatform.instance = auth;
 
-      await Biometric.authenticate(reason: 'Unlock the vault');
+      await MyBiometric.authenticate(reason: 'Unlock the vault');
 
       expect(auth.reasons, ['Unlock the vault']);
     });
@@ -159,28 +162,23 @@ void main() {
       final auth = _FakeLocalAuth();
       LocalAuthPlatform.instance = auth;
 
-      await Biometric.authenticate();
+      await MyBiometric.authenticate();
 
       expect(auth.reasons, [const MyEnglishTranslations().biometricReason]);
     });
 
     final cases = <LocalAuthExceptionCode, Matcher>{
-      LocalAuthExceptionCode.userCanceled: isA<BiometricCancelled>(),
-      LocalAuthExceptionCode.timeout: isA<BiometricCancelled>(),
-      LocalAuthExceptionCode.noBiometricsEnrolled: isA<BiometricNotEnrolled>(),
-      LocalAuthExceptionCode.noCredentialsSet: isA<BiometricNotEnrolled>(),
-      LocalAuthExceptionCode.temporaryLockout: isA<BiometricLockedOut>().having(
-        (r) => r.permanent,
-        'permanent',
-        isFalse,
-      ),
-      LocalAuthExceptionCode.biometricLockout: isA<BiometricLockedOut>().having(
-        (r) => r.permanent,
-        'permanent',
-        isTrue,
-      ),
-      LocalAuthExceptionCode.noBiometricHardware: isA<BiometricUnavailable>(),
-      LocalAuthExceptionCode.deviceError: isA<BiometricFailed>().having(
+      LocalAuthExceptionCode.userCanceled: isA<MyBiometricCancelled>(),
+      LocalAuthExceptionCode.timeout: isA<MyBiometricCancelled>(),
+      LocalAuthExceptionCode.noBiometricsEnrolled:
+          isA<MyBiometricNotEnrolled>(),
+      LocalAuthExceptionCode.noCredentialsSet: isA<MyBiometricNotEnrolled>(),
+      LocalAuthExceptionCode.temporaryLockout: isA<MyBiometricLockedOut>()
+          .having((r) => r.permanent, 'permanent', isFalse),
+      LocalAuthExceptionCode.biometricLockout: isA<MyBiometricLockedOut>()
+          .having((r) => r.permanent, 'permanent', isTrue),
+      LocalAuthExceptionCode.noBiometricHardware: isA<MyBiometricUnavailable>(),
+      LocalAuthExceptionCode.deviceError: isA<MyBiometricFailed>().having(
         (r) => r.error,
         'error',
         isA<LocalAuthException>(),
@@ -191,7 +189,7 @@ void main() {
         final auth = _FakeLocalAuth(error: LocalAuthException(code: code));
         LocalAuthPlatform.instance = auth;
 
-        expect(await Biometric.authenticate(), matcher);
+        expect(await MyBiometric.authenticate(), matcher);
         expect(auth.calls, 1);
       });
     }

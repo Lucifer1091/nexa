@@ -32,7 +32,7 @@ MaterialApp(
   builder: (context, child) => MyUILayer(
     theme: MyColorScheme.fromName('blue'),
     darkTheme: MyColorScheme.fromName('blue', brightness: Brightness.dark),
-    platform: const PlatformServices(), // from nexa_services
+    platform: const MyPlatformServices(), // from nexa_services
     translationsResolver: (locale) => null, // null: built-in English
     child: child,
   ),
@@ -40,7 +40,7 @@ MaterialApp(
 ```
 
 Apps that use only `nexa_ui` can pass their own `MyPlatformDelegate` instead
-of `PlatformServices`, or leave `platform` out if they never use `MyUpload`
+of `MyPlatformServices`, or leave `platform` out if they never use `MyUpload`
 and give `MyLinkText` an `onLinkTap`.
 
 ## Provide an app-owned color scheme

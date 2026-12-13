@@ -20,7 +20,7 @@ class ExampleApp extends StatelessWidget {
       builder: (context, child) => MyUILayer(
         theme: light,
         darkTheme: dark,
-        platform: const PlatformServices(),
+        platform: const MyPlatformServices(),
         child: child,
       ),
       home: const HomePage(),

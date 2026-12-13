@@ -11,7 +11,7 @@ void main() {
     expect(MyRetryPolicy.standard, isA<MyRetryPolicy>()); // nexa_network
     expect(MyColorScheme.fromName('blue'), isA<MyColorScheme>()); // nexa_theme
     expect(const MyButton(text: 'x'), isA<Widget>()); // nexa_ui
-    expect(const PlatformServices(), isA<MyPlatformDelegate>()); // services
+    expect(const MyPlatformServices(), isA<MyPlatformDelegate>()); // services
   });
 
   testWidgets('the example app renders with the platform services', (
@@ -24,7 +24,7 @@ void main() {
     expect(find.text('Say hello'), findsOneWidget);
     expect(
       MyPlatformScope.maybeOf(tester.element(find.byType(HomePage))),
-      isA<PlatformServices>(),
+      isA<MyPlatformServices>(),
     );
   });
 }

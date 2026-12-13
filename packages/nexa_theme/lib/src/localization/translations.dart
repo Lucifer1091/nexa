@@ -24,6 +24,9 @@ class MyTranslations {
     this.uploadImagePrompt = 'How would you like to add the image?',
     this.captureFromCamera = 'Capture from camera',
     this.uploadFromGallery = 'Choose from gallery',
+    this.uploadFile = 'Upload file',
+    this.uploadFilePrompt = 'How would you like to add the file?',
+    this.chooseFile = 'Choose file',
     this.cancel = 'Cancel',
     this.biometricReason = 'Confirm it’s you to continue.',
     this.confirm = 'Confirm',
@@ -155,6 +158,15 @@ class MyTranslations {
 
   /// Label of the option that chooses an image from the gallery.
   final String uploadFromGallery;
+
+  /// Title of the dialog that asks how to add a file.
+  final String uploadFile;
+
+  /// Message of the dialog that asks how to add a file.
+  final String uploadFilePrompt;
+
+  /// Label of the option that chooses a file from the device.
+  final String chooseFile;
 
   /// Label of buttons that cancel the current action.
   final String cancel;

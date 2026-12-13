@@ -6644,7 +6644,7 @@ A row of thumbnails with an add button for picking images or videos.
 `MyUpload` is controlled: it shows [files] and reports picks, removals and
 replacements through [onChange]; update [files] in response. Picking goes
 through the [MyPlatformDelegate] installed with `MyUILayer(platform: ...)`
-(for example `PlatformServices` from nexa_services).
+(for example `MyPlatformServices` from nexa_services).
 
 ```dart
 MyUpload(
@@ -16208,7 +16208,7 @@ Owned public members:
 Platform capabilities that some components need but that require native
 plugins, which `nexa_ui` deliberately does not depend on.
 
-`nexa_services` provides a ready-made implementation, `PlatformServices`,
+`nexa_services` provides a ready-made implementation, `MyPlatformServices`,
 backed by `url_launcher`, `image_picker` and `file_picker`. Install it once
 at the app root through `MyUILayer(platform: ...)` or [MyPlatformScope].
 Tests and apps with their own plugins can implement it directly.
@@ -20494,7 +20494,7 @@ Use only the public imports shown below. Search exact APIs with `scripts/query_c
 
 ### Purpose
 
-Biometric and device-credential authentication through `local_auth`.
+MyBiometric and device-credential authentication through `local_auth`.
 
 ### Setup and platform
 
@@ -20513,7 +20513,7 @@ import 'package:nexa_services/nexa_services.dart';
 
 - No public controller type is declared in this family.
 - No callback-bearing public type was detected.
-- Async-bearing types: `Biometric`.
+- Async-bearing types: `MyBiometric`.
 
 ### Common mistakes
 
@@ -20522,126 +20522,126 @@ import 'package:nexa_services/nexa_services.dart';
 
 ### Related public symbols
 
-`Biometric`, `BiometricCancelled`, `BiometricFailed`, `BiometricLockedOut`, `BiometricNotEnrolled`, `BiometricResult`, `BiometricSuccess`, `BiometricUnavailable`
+`MyBiometric`, `MyBiometricCancelled`, `MyBiometricFailed`, `MyBiometricLockedOut`, `MyBiometricNotEnrolled`, `MyBiometricResult`, `MyBiometricSuccess`, `MyBiometricUnavailable`
 
-### `Biometric`
+### `MyBiometric`
 
 - Kind: class
 - Import: `package:nexa_services/nexa_services.dart`
 - Source: `packages/nexa_services/lib/src/services/biometric.dart`
-- Signature: `abstract final class Biometric`
+- Signature: `abstract final class MyBiometric`
 
-Biometric and device-credential authentication through `local_auth`.
+MyBiometric and device-credential authentication through `local_auth`.
 
 Owned public members:
-- `static Future<BiometricResult> authenticate ({BuildContext? context, String? reason, bool biometricOnly = false})`
+- `static Future<MyBiometricResult> authenticate ({BuildContext? context, String? reason, bool biometricOnly = false})`
 - `static Future<bool> get isSupported`
 
-### `BiometricCancelled`
+### `MyBiometricCancelled`
 
 - Kind: class
 - Import: `package:nexa_services/nexa_services.dart`
 - Source: `packages/nexa_services/lib/src/services/biometric.dart`
-- Signature: `final class BiometricCancelled extends BiometricResult`
+- Signature: `final class MyBiometricCancelled extends MyBiometricResult`
 
 The user, the system or a timeout cancelled the prompt, or the user chose
 the fallback button.
 
 Owned public members:
-- `const BiometricCancelled ()`
+- `const MyBiometricCancelled ()`
 
-### `BiometricFailed`
+### `MyBiometricFailed`
 
 - Kind: class
 - Import: `package:nexa_services/nexa_services.dart`
 - Source: `packages/nexa_services/lib/src/services/biometric.dart`
-- Signature: `final class BiometricFailed extends BiometricResult`
+- Signature: `final class MyBiometricFailed extends MyBiometricResult`
 
 Authentication failed for another reason.
 
 Owned public members:
-- `const BiometricFailed ([this.error])`
+- `const MyBiometricFailed ([this.error])`
 - `final Object? error;`
 
-### `BiometricLockedOut`
+### `MyBiometricLockedOut`
 
 - Kind: class
 - Import: `package:nexa_services/nexa_services.dart`
 - Source: `packages/nexa_services/lib/src/services/biometric.dart`
-- Signature: `final class BiometricLockedOut extends BiometricResult`
+- Signature: `final class MyBiometricLockedOut extends MyBiometricResult`
 
 Too many failed attempts locked authentication.
 
 Owned public members:
-- `const BiometricLockedOut ({required this.permanent})`
+- `const MyBiometricLockedOut ({required this.permanent})`
 - `final bool permanent;`
 
-### `BiometricNotEnrolled`
+### `MyBiometricNotEnrolled`
 
 - Kind: class
 - Import: `package:nexa_services/nexa_services.dart`
 - Source: `packages/nexa_services/lib/src/services/biometric.dart`
-- Signature: `final class BiometricNotEnrolled extends BiometricResult`
+- Signature: `final class MyBiometricNotEnrolled extends MyBiometricResult`
 
 The device supports authentication, but no biometrics or device
 credentials are enrolled.
 
 Owned public members:
-- `const BiometricNotEnrolled ()`
+- `const MyBiometricNotEnrolled ()`
 
-### `BiometricResult`
+### `MyBiometricResult`
 
 - Kind: class
 - Import: `package:nexa_services/nexa_services.dart`
 - Source: `packages/nexa_services/lib/src/services/biometric.dart`
-- Signature: `sealed class BiometricResult`
+- Signature: `sealed class MyBiometricResult`
 
-The outcome of [Biometric.authenticate].
+The outcome of [MyBiometric.authenticate].
 
 Switch over it to handle every case:
 
 ```dart
-switch (await Biometric.authenticate(context: context)) {
-  case BiometricSuccess():
+switch (await MyBiometric.authenticate(context: context)) {
+  case MyBiometricSuccess():
     signIn();
-  case BiometricCancelled():
+  case MyBiometricCancelled():
     break;
-  case BiometricNotEnrolled():
+  case MyBiometricNotEnrolled():
     showEnrollHint();
-  case BiometricLockedOut(:final permanent):
+  case MyBiometricLockedOut(:final permanent):
     showLockedOut(permanent);
-  case BiometricUnavailable() || BiometricFailed():
+  case MyBiometricUnavailable() || MyBiometricFailed():
     usePassword();
 }
 ```
 
 Owned public members:
 - `bool get isSuccess`
-- `const BiometricResult ()`
+- `const MyBiometricResult ()`
 
-### `BiometricSuccess`
+### `MyBiometricSuccess`
 
 - Kind: class
 - Import: `package:nexa_services/nexa_services.dart`
 - Source: `packages/nexa_services/lib/src/services/biometric.dart`
-- Signature: `final class BiometricSuccess extends BiometricResult`
+- Signature: `final class MyBiometricSuccess extends MyBiometricResult`
 
 The user was authenticated.
 
 Owned public members:
-- `const BiometricSuccess ()`
+- `const MyBiometricSuccess ()`
 
-### `BiometricUnavailable`
+### `MyBiometricUnavailable`
 
 - Kind: class
 - Import: `package:nexa_services/nexa_services.dart`
 - Source: `packages/nexa_services/lib/src/services/biometric.dart`
-- Signature: `final class BiometricUnavailable extends BiometricResult`
+- Signature: `final class MyBiometricUnavailable extends MyBiometricResult`
 
 The device has no usable authentication hardware or support.
 
 Owned public members:
-- `const BiometricUnavailable ()`
+- `const MyBiometricUnavailable ()`
 
 ## File Service
 
@@ -20666,7 +20666,7 @@ import 'package:nexa_services/nexa_services.dart';
 
 - No public controller type is declared in this family.
 - No callback-bearing public type was detected.
-- Async-bearing types: `FileService`.
+- Async-bearing types: `MyFileService`.
 
 ### Common mistakes
 
@@ -20675,26 +20675,31 @@ import 'package:nexa_services/nexa_services.dart';
 
 ### Related public symbols
 
-`FileService`
+`MyFileService`
 
-### `FileService`
+### `MyFileService`
 
 - Kind: class
 - Import: `package:nexa_services/nexa_services.dart`
 - Source: `packages/nexa_services/lib/src/services/file_service.dart`
-- Signature: `class FileService`
+- Signature: `abstract final class MyFileService`
 
 Helpers for picking images, videos and documents from the device.
 
 On mobile and web the pickers of `image_picker` are used for images and
-videos, on desktop the `file_picker` dialog. Methods return `null` when the
-user cancels, the platform reports an error or a picked file fails
-validation.
+videos, on desktop the `file_picker` dialog.
+
+* Single picks return `null` when the user cancels or the picked file fails
+  validation (format, extension or size).
+* Multiple picks return the valid files and drop the others; the list is
+  empty when the user cancels.
+* Platform errors, such as a denied permission, are thrown as the
+  `PlatformException` the picker reported.
 
 Owned public members:
-- `static Future<List<MyPickedFile>?> pickFiles ({List<String>? allowedExtensions, int? maxSizeInBytes})`
-- `static Future<List<MyPickedFile>?> pickMultipleImages ({double? maxWidth, double? maxHeight, int? quality, int? maxLimit})`
-- `static Future<List<MyPickedFile>?> pickMultipleVideos ({Duration? maxDuration, int? maxSizeInBytes, int? maxLimit})`
+- `static Future<List<MyPickedFile>> pickFiles ({List<String>? allowedExtensions, int? maxSizeInBytes})`
+- `static Future<List<MyPickedFile>> pickMultipleImages ({double? maxWidth, double? maxHeight, int? quality, int? maxLimit, int? maxSizeInBytes})`
+- `static Future<List<MyPickedFile>> pickMultipleVideos ({Duration? maxDuration, int? maxSizeInBytes, int? maxLimit})`
 - `static Future<MyPickedFile?> pickFile ({List<String>? allowedExtensions, int? maxSizeInBytes})`
 - `static Future<MyPickedFile?> pickImage ({ImageSource imageSource = ImageSource.gallery, double? maxWidth, double? maxHeight, int? quality, int? maxSizeInBytes})`
 - `static Future<MyPickedFile?> pickVideo ({int? maxSizeInBytes, Duration? maxDuration, ImageSource source = ImageSource.gallery})`
@@ -20723,7 +20728,7 @@ import 'package:nexa_services/nexa_services.dart';
 
 - No public controller type is declared in this family.
 - No callback-bearing public type was detected.
-- Async-bearing types: `ImageConverter`.
+- Async-bearing types: `MyImageConverter`.
 
 ### Common mistakes
 
@@ -20732,14 +20737,14 @@ import 'package:nexa_services/nexa_services.dart';
 
 ### Related public symbols
 
-`ImageConverter`
+`MyImageConverter`
 
-### `ImageConverter`
+### `MyImageConverter`
 
 - Kind: class
 - Import: `package:nexa_services/nexa_services.dart`
 - Source: `packages/nexa_services/lib/src/services/image_converter.dart`
-- Signature: `class ImageConverter`
+- Signature: `abstract final class MyImageConverter`
 
 Conversions between images, bytes and Base64 strings.
 
@@ -20748,7 +20753,6 @@ Owned public members:
 - `static Future<Uint8List> getFromSvgAsset (String assetName, {Size size = const Size(48, 48), BuildContext? context, ColorMapper? colorMapper})`
 - `static Future<Uint8List> getFromWidget (Widget widget, {Duration delay = const Duration(milliseconds: 100), BuildContext? context, Size logicalSize = const Size(800, 600)})`
 - `static Uint8List fromBase64String (String base64String)`
-- `static bool get isCupertino`
 
 ## Ip Address
 
@@ -20894,7 +20898,7 @@ Owned public members:
 
 ### Purpose
 
-The plugin-backed [MyPlatformDelegate]: opens links with `url_launcher` and picks media with `image_picker` / `file_picker` through [FileService].
+The plugin-backed [MyPlatformDelegate]: opens links with `url_launcher` and picks media with `image_picker` / `file_picker` through [MyFileService].
 
 ### Setup and platform
 
@@ -20913,7 +20917,7 @@ import 'package:nexa_services/nexa_services.dart';
 
 - No public controller type is declared in this family.
 - No callback-bearing public type was detected.
-- Async-bearing types: `PlatformServices`.
+- Async-bearing types: `MyPlatformServices`.
 
 ### Common mistakes
 
@@ -20922,22 +20926,22 @@ import 'package:nexa_services/nexa_services.dart';
 
 ### Related public symbols
 
-`PlatformServices`
+`MyPlatformServices`
 
-### `PlatformServices`
+### `MyPlatformServices`
 
 - Kind: class
 - Import: `package:nexa_services/nexa_services.dart`
 - Source: `packages/nexa_services/lib/src/services/platform_services.dart`
-- Signature: `final class PlatformServices implements MyPlatformDelegate`
+- Signature: `final class MyPlatformServices implements MyPlatformDelegate`
 
 The plugin-backed [MyPlatformDelegate]: opens links with `url_launcher`
-and picks media with `image_picker` / `file_picker` through [FileService].
+and picks media with `image_picker` / `file_picker` through [MyFileService].
 
 Install it once at the app root:
 
 ```dart
-MyUILayer(theme: ..., platform: const PlatformServices(), child: ...)
+MyUILayer(theme: ..., platform: const MyPlatformServices(), child: ...)
 ```
 
 Owned public members:
@@ -20945,7 +20949,7 @@ Owned public members:
 - `Future<MyPickedFile?> pickImage ()`
 - `Future<MyPickedFile?> pickVideo ()`
 - `Future<bool> openUrl (Uri url)`
-- `const PlatformServices ()`
+- `const MyPlatformServices ()`
 
 ## X File Adapter
 
@@ -20979,7 +20983,7 @@ import 'package:nexa_services/nexa_services.dart';
 
 ### Related public symbols
 
-`MyPickedFileToXFile`, `XFileToMyPickedFile`
+`MyPickedFileToXFile`, `MyXFileToPickedFile`
 
 ### `MyPickedFileToXFile`
 
@@ -20993,12 +20997,12 @@ Converts [MyPickedFile]s back into `cross_file` [XFile]s.
 Owned public members:
 - `Future<XFile> toXFile ()`
 
-### `XFileToMyPickedFile`
+### `MyXFileToPickedFile`
 
 - Kind: extension
 - Import: `package:nexa_services/nexa_services.dart`
 - Source: `packages/nexa_services/lib/src/services/x_file_adapter.dart`
-- Signature: `extension XFileToMyPickedFile on XFile`
+- Signature: `extension MyXFileToPickedFile on XFile`
 
 Converts `cross_file` [XFile]s, as returned by image_picker and
 file_picker, into [MyPickedFile]s.
@@ -22779,7 +22783,7 @@ import 'package:nexa_core/nexa_core.dart';
 
 - No public controller type is declared in this family.
 - Callback-bearing types: `Clipboard`, `CommonUtils`, `MyCancelableRetry`, `MyDebouncer`, `MyThrottler`.
-- Async-bearing types: `Clipboard`, `MyCache`, `MyCancelableRetry`, `MyDebouncer`, `MyFutureCatching`, `MyStopwatch`, `MyThrottler`, `System`, `UrlLauncher`, `Vibration`, `runCatchingAsync`.
+- Async-bearing types: `Clipboard`, `MyCache`, `MyCancelableRetry`, `MyDebouncer`, `MyFutureCatching`, `MyStopwatch`, `MyThrottler`, `MyUrlLauncher`, `System`, `Vibration`, `runCatchingAsync`.
 
 ### Common mistakes
 
@@ -22788,7 +22792,7 @@ import 'package:nexa_core/nexa_core.dart';
 
 ### Related public symbols
 
-`Clipboard`, `CommonUtils`, `ImageBg`, `ImageColor`, `ImageSet`, `ImageType`, `MyBenchmark`, `MyBrowserConfiguration`, `MyCache`, `MyCallCanceled`, `MyCancelableRetry`, `MyDebouncer`, `MyFaker`, `MyFutureCatching`, `MyGuid`, `MyLaunchMode`, `MyLogLevel`, `MyLogRecord`, `MyLogSink`, `MyLogger`, `MyPlatform`, `MyRandomImage`, `MyRetryCallback`, `MyStopwatch`, `MyThrottler`, `MyTimeAgo`, `MyTimeAgoFutureMessages`, `MyTimeAgoMessages`, `MyTimeUnit`, `MyWebViewConfiguration`, `System`, `UrlLauncher`, `Vibration`, `logs`, `runCatching`, `runCatchingAsync`
+`Clipboard`, `CommonUtils`, `ImageBg`, `ImageColor`, `ImageSet`, `ImageType`, `MyBenchmark`, `MyBrowserConfiguration`, `MyCache`, `MyCallCanceled`, `MyCancelableRetry`, `MyDebouncer`, `MyFaker`, `MyFutureCatching`, `MyGuid`, `MyLaunchMode`, `MyLogLevel`, `MyLogRecord`, `MyLogSink`, `MyLogger`, `MyPlatform`, `MyRandomImage`, `MyRetryCallback`, `MyStopwatch`, `MyThrottler`, `MyTimeAgo`, `MyTimeAgoFutureMessages`, `MyTimeAgoMessages`, `MyTimeUnit`, `MyUrlLauncher`, `MyWebViewConfiguration`, `System`, `Vibration`, `logs`, `runCatching`, `runCatchingAsync`
 
 ### `Clipboard`
 
@@ -23480,6 +23484,28 @@ Owned public members:
 - `week`
 - `year`
 
+### `MyUrlLauncher`
+
+- Kind: class
+- Import: `package:nexa_services/nexa_services.dart`
+- Source: `packages/nexa_services/lib/src/utilities/url_launcher/url_launcher.dart`
+- Signature: `abstract final class MyUrlLauncher`
+
+Safe helpers for launching URLs, email, phone, SMS, and desktop files.
+
+Owned public members:
+- `static Future<bool> canLaunch (String? url)`
+- `static Future<bool> canLaunchUri (Uri? uri)`
+- `static Future<bool> launch (String? url, {MyLaunchMode mode = MyLaunchMode.platformDefault, MyLaunchMode? fallbackMode, MyWebViewConfiguration webViewConfiguration = const MyWebViewConfiguration(), MyBrowserConfiguration browserConfiguration = const MyBrowserConfiguration(), String? webOnlyWindowName, bool checkCanLaunch = false})`
+- `static Future<bool> launchEmail (String? email, {String? subject, String? body, List<String> cc = const <String>[], List<String> bcc = const <String>[], MyLaunchMode mode = MyLaunchMode.platformDefault, MyLaunchMode? fallbackMode, bool checkCanLaunch = false})`
+- `static Future<bool> launchFilePath (String? path, {MyLaunchMode mode = MyLaunchMode.platformDefault, MyLaunchMode? fallbackMode, bool checkCanLaunch = false})`
+- `static Future<bool> launchPhone (String? phoneNumber, {MyLaunchMode mode = MyLaunchMode.platformDefault, MyLaunchMode? fallbackMode, bool checkCanLaunch = false})`
+- `static Future<bool> launchSms (String? phoneNumber, {String? message, MyLaunchMode mode = MyLaunchMode.platformDefault, MyLaunchMode? fallbackMode, bool checkCanLaunch = false})`
+- `static Future<bool> launchUri (Uri? uri, {MyLaunchMode mode = MyLaunchMode.platformDefault, MyLaunchMode? fallbackMode, MyWebViewConfiguration webViewConfiguration = const MyWebViewConfiguration(), MyBrowserConfiguration browserConfiguration = const MyBrowserConfiguration(), String? webOnlyWindowName, bool checkCanLaunch = false})`
+- `static Future<bool> launchWebUrl (String? url, {bool addHttpsScheme = true, bool newTab = true, MyLaunchMode mode = MyLaunchMode.platformDefault, MyLaunchMode? fallbackMode, MyWebViewConfiguration webViewConfiguration = const MyWebViewConfiguration(), MyBrowserConfiguration browserConfiguration = const MyBrowserConfiguration(), String? webOnlyWindowName, bool checkCanLaunch = false})`
+- `static Future<bool> launchWithFeedback (BuildContext? context, String? url, {String? errorMessage, MyLaunchMode mode = MyLaunchMode.platformDefault, MyLaunchMode? fallbackMode, MyWebViewConfiguration webViewConfiguration = const MyWebViewConfiguration(), MyBrowserConfiguration browserConfiguration = const MyBrowserConfiguration(), String? webOnlyWindowName, bool checkCanLaunch = false})`
+- `static Future<bool> supportsMode (MyLaunchMode mode)`
+
 ### `MyWebViewConfiguration`
 
 - Kind: class
@@ -23519,28 +23545,6 @@ Owned public members:
 - `static void setLightStatusBar ()`
 - `static void setOrientationLandscape ()`
 - `static void setOrientationPortrait ()`
-
-### `UrlLauncher`
-
-- Kind: class
-- Import: `package:nexa_services/nexa_services.dart`
-- Source: `packages/nexa_services/lib/src/utilities/url_launcher/url_launcher.dart`
-- Signature: `abstract final class UrlLauncher`
-
-Safe helpers for launching URLs, email, phone, SMS, and desktop files.
-
-Owned public members:
-- `static Future<bool> canLaunch (String? url)`
-- `static Future<bool> canLaunchUri (Uri? uri)`
-- `static Future<bool> launch (String? url, {MyLaunchMode mode = MyLaunchMode.platformDefault, MyLaunchMode? fallbackMode, MyWebViewConfiguration webViewConfiguration = const MyWebViewConfiguration(), MyBrowserConfiguration browserConfiguration = const MyBrowserConfiguration(), String? webOnlyWindowName, bool checkCanLaunch = false, bool? isNewTab})`
-- `static Future<bool> launchEmail (String? email, {String? subject, String? body, List<String> cc = const <String>[], List<String> bcc = const <String>[], MyLaunchMode mode = MyLaunchMode.platformDefault, MyLaunchMode? fallbackMode, bool checkCanLaunch = false})`
-- `static Future<bool> launchFilePath (String? path, {MyLaunchMode mode = MyLaunchMode.platformDefault, MyLaunchMode? fallbackMode, bool checkCanLaunch = false})`
-- `static Future<bool> launchPhone (String? phoneNumber, {MyLaunchMode mode = MyLaunchMode.platformDefault, MyLaunchMode? fallbackMode, bool checkCanLaunch = false})`
-- `static Future<bool> launchSms (String? phoneNumber, {String? message, MyLaunchMode mode = MyLaunchMode.platformDefault, MyLaunchMode? fallbackMode, bool checkCanLaunch = false})`
-- `static Future<bool> launchUri (Uri? uri, {MyLaunchMode mode = MyLaunchMode.platformDefault, MyLaunchMode? fallbackMode, MyWebViewConfiguration webViewConfiguration = const MyWebViewConfiguration(), MyBrowserConfiguration browserConfiguration = const MyBrowserConfiguration(), String? webOnlyWindowName, bool checkCanLaunch = false})`
-- `static Future<bool> launchWebUrl (String? url, {bool addHttpsScheme = true, bool newTab = true, MyLaunchMode mode = MyLaunchMode.platformDefault, MyLaunchMode? fallbackMode, MyWebViewConfiguration webViewConfiguration = const MyWebViewConfiguration(), MyBrowserConfiguration browserConfiguration = const MyBrowserConfiguration(), String? webOnlyWindowName, bool checkCanLaunch = false})`
-- `static Future<bool> launchWithFeedback (BuildContext? context, String? url, {String? errorMessage, MyLaunchMode mode = MyLaunchMode.platformDefault, MyLaunchMode? fallbackMode, MyWebViewConfiguration webViewConfiguration = const MyWebViewConfiguration(), MyBrowserConfiguration browserConfiguration = const MyBrowserConfiguration(), String? webOnlyWindowName, bool checkCanLaunch = false})`
-- `static Future<bool> supportsMode (MyLaunchMode mode)`
 
 ### `Vibration`
 
@@ -23744,7 +23748,7 @@ subclass this type or return a customized instance from
 braces, such as `{count}`, have it replaced before they are shown.
 
 Owned public members:
-- `const MyTranslations ({this.loading = 'Loading…', this.retry = 'Retry', this.error = 'Something went wrong.', this.filePickFailed = 'Could not pick the file.', this.invalidFileFormat = 'Unsupported file format.', this.linkLaunchFailed = 'Could not open link. Please try again later.', this.dismiss = 'Dismiss', this.uploadImage = 'Upload image', this.uploadImagePrompt = 'How would you like to add the image?', this.captureFromCamera = 'Capture from camera', this.uploadFromGallery = 'Choose from gallery', this.cancel = 'Cancel', this.biometricReason = 'Confirm it’s you to continue.', this.confirm = 'Confirm', this.ok = 'OK', this.next = 'Next', this.previous = 'Previous', this.back = 'Back', this.save = 'Save', this.apply = 'Apply', this.clear = 'Clear', this.top = 'Top', this.tryAgain = 'Try Again', this.firstPage = 'First page', this.lastPage = 'Last page', this.pageIndicatorLabel = 'Indicator {index} of {count}', this.switchOn = 'Open', this.switchOff = 'Close', this.noData = 'No dat...`
+- `const MyTranslations ({this.loading = 'Loading…', this.retry = 'Retry', this.error = 'Something went wrong.', this.filePickFailed = 'Could not pick the file.', this.invalidFileFormat = 'Unsupported file format.', this.linkLaunchFailed = 'Could not open link. Please try again later.', this.dismiss = 'Dismiss', this.uploadImage = 'Upload image', this.uploadImagePrompt = 'How would you like to add the image?', this.captureFromCamera = 'Capture from camera', this.uploadFromGallery = 'Choose from gallery', this.uploadFile = 'Upload file', this.uploadFilePrompt = 'How would you like to add the file?', this.chooseFile = 'Choose file', this.cancel = 'Cancel', this.biometricReason = 'Confirm it’s you to continue.', this.confirm = 'Confirm', this.ok = 'OK', this.next = 'Next', this.previous = 'Previous', this.back = 'Back', this.save = 'Save', this.apply = 'Apply', this.clear = 'Clear', this.top = 'Top', this.tryAgain = 'Try Again', this.firstPage = 'First page', this.lastPage = 'Last page', ...`
 - `final String accentColor;`
 - `final String accentColorDescription;`
 - `final String accentColorLabel;`
@@ -23757,6 +23761,7 @@ Owned public members:
 - `final String biometricReason;`
 - `final String cancel;`
 - `final String captureFromCamera;`
+- `final String chooseFile;`
 - `final String clear;`
 - `final String closeThemePicker;`
 - `final String confirm;`
@@ -23842,6 +23847,8 @@ Owned public members:
 - `final String top;`
 - `final String tryAgain;`
 - `final String uploadError;`
+- `final String uploadFile;`
+- `final String uploadFilePrompt;`
 - `final String uploadFromGallery;`
 - `final String uploadImage;`
 - `final String uploadImagePrompt;`

@@ -4,7 +4,7 @@ import 'package:nexa_core/nexa_core.dart';
 /// Platform capabilities that some components need but that require native
 /// plugins, which `nexa_ui` deliberately does not depend on.
 ///
-/// `nexa_services` provides a ready-made implementation, `PlatformServices`,
+/// `nexa_services` provides a ready-made implementation, `MyPlatformServices`,
 /// backed by `url_launcher`, `image_picker` and `file_picker`. Install it once
 /// at the app root through `MyUILayer(platform: ...)` or [MyPlatformScope].
 /// Tests and apps with their own plugins can implement it directly.
@@ -65,7 +65,7 @@ class MyPlatformScope extends InheritedWidget {
         'files), which come from a MyPlatformScope above it.',
       ),
       ErrorHint(
-        'Pass `platform: const PlatformServices()` (from nexa_services) to '
+        'Pass `platform: const MyPlatformServices()` (from nexa_services) to '
         'MyUILayer, or wrap your app in MyPlatformScope with your own '
         'MyPlatformDelegate.',
       ),

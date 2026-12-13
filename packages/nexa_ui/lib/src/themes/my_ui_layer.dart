@@ -69,7 +69,7 @@ class MyUILayer extends StatelessWidget {
   final MyTranslationsResolver? translationsResolver;
 
   /// Platform services (opening links, picking files) for components such as
-  /// `MyLinkText` and `MyUpload`. Use `PlatformServices` from nexa_services,
+  /// `MyLinkText` and `MyUpload`. Use `MyPlatformServices` from nexa_services,
   /// or your own [MyPlatformDelegate].
   final MyPlatformDelegate? platform;
 

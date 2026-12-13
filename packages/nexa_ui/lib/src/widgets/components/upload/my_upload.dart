@@ -200,7 +200,7 @@ typedef MyUploadValidatorEvent = void Function(MyUploadValidatorError e);
 /// `MyUpload` is controlled: it shows [files] and reports picks, removals and
 /// replacements through [onChange]; update [files] in response. Picking goes
 /// through the [MyPlatformDelegate] installed with `MyUILayer(platform: ...)`
-/// (for example `PlatformServices` from nexa_services).
+/// (for example `MyPlatformServices` from nexa_services).
 ///
 /// ```dart
 /// MyUpload(

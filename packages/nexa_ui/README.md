@@ -30,7 +30,7 @@ MaterialApp(
     darkTheme: dark,
     // Optional: with nexa_services, MyUpload and MyLinkText can pick files
     // and open links.
-    // platform: const PlatformServices(),
+    // platform: const MyPlatformServices(),
     child: child,
   ),
   home: const HomePage(),

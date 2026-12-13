@@ -92,7 +92,7 @@ void main() {
         isA<FlutterError>().having(
           (e) => e.toString(),
           'message',
-          contains('PlatformServices'),
+          contains('MyPlatformServices'),
         ),
       ),
     );

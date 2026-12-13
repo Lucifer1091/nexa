@@ -1472,7 +1472,7 @@ Owned public members:
 Platform capabilities that some components need but that require native
 plugins, which `nexa_ui` deliberately does not depend on.
 
-`nexa_services` provides a ready-made implementation, `PlatformServices`,
+`nexa_services` provides a ready-made implementation, `MyPlatformServices`,
 backed by `url_launcher`, `image_picker` and `file_picker`. Install it once
 at the app root through `MyUILayer(platform: ...)` or [MyPlatformScope].
 Tests and apps with their own plugins can implement it directly.

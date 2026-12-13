@@ -1,7 +1,7 @@
 /// Device services for nexa apps: biometric authentication, image, video and
 /// file picking, URL launching and image conversion.
 ///
-/// Pass [PlatformServices] to `MyUILayer(platform: ...)` so components such
+/// Pass [MyPlatformServices] to `MyUILayer(platform: ...)` so components such
 /// as `MyUpload` and `MyLinkText` can pick files and open links.
 ///
 /// This package uses native plugins (local_auth, image_picker, file_picker,

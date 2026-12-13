@@ -6,7 +6,7 @@ import 'package:nexa_core/nexa_core.dart';
 
 /// Converts `cross_file` [XFile]s, as returned by image_picker and
 /// file_picker, into [MyPickedFile]s.
-extension XFileToMyPickedFile on XFile {
+extension MyXFileToPickedFile on XFile {
   /// Wraps this [XFile] without copying its contents.
   MyPickedFile toMyPickedFile() => _XFilePickedFile(this);
 }

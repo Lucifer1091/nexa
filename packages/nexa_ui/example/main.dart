@@ -7,7 +7,7 @@ void main() => runApp(const UiExample());
 ///
 /// `MyUILayer` installs the theme, overlays (toasts, dialogs, popovers) and
 /// translations once at the root. Apps that use the `nexa_services` plugins
-/// pass `platform: const PlatformServices()` so `MyUpload` and `MyLinkText`
+/// pass `platform: const MyPlatformServices()` so `MyUpload` and `MyLinkText`
 /// can pick files and open links.
 class UiExample extends StatelessWidget {
   const UiExample({super.key});

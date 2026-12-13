@@ -936,186 +936,6 @@
       "directImportAllowed": true
     },
     {
-      "name": "Biometric",
-      "kind": "class",
-      "signature": "abstract final class Biometric",
-      "documentation": "Biometric and device-credential authentication through `local_auth`.",
-      "members": [
-        "static Future<BiometricResult> authenticate ({BuildContext? context, String? reason, bool biometricOnly = false})",
-        "static Future<bool> get isSupported"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_services/lib/src/services/biometric.dart",
-      "domain": "files-services",
-      "family": "biometric",
-      "reference": "references/files-and-services.md",
-      "imports": [
-        "package:nexa_services/nexa_services.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_services/nexa_services.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "BiometricCancelled",
-      "kind": "class",
-      "signature": "final class BiometricCancelled extends BiometricResult",
-      "documentation": "The user, the system or a timeout cancelled the prompt, or the user chose\nthe fallback button.",
-      "members": [
-        "const BiometricCancelled ()"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_services/lib/src/services/biometric.dart",
-      "domain": "files-services",
-      "family": "biometric",
-      "reference": "references/files-and-services.md",
-      "imports": [
-        "package:nexa_services/nexa_services.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_services/nexa_services.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "BiometricFailed",
-      "kind": "class",
-      "signature": "final class BiometricFailed extends BiometricResult",
-      "documentation": "Authentication failed for another reason.",
-      "members": [
-        "const BiometricFailed ([this.error])",
-        "final Object? error;"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_services/lib/src/services/biometric.dart",
-      "domain": "files-services",
-      "family": "biometric",
-      "reference": "references/files-and-services.md",
-      "imports": [
-        "package:nexa_services/nexa_services.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_services/nexa_services.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "BiometricLockedOut",
-      "kind": "class",
-      "signature": "final class BiometricLockedOut extends BiometricResult",
-      "documentation": "Too many failed attempts locked authentication.",
-      "members": [
-        "const BiometricLockedOut ({required this.permanent})",
-        "final bool permanent;"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_services/lib/src/services/biometric.dart",
-      "domain": "files-services",
-      "family": "biometric",
-      "reference": "references/files-and-services.md",
-      "imports": [
-        "package:nexa_services/nexa_services.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_services/nexa_services.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "BiometricNotEnrolled",
-      "kind": "class",
-      "signature": "final class BiometricNotEnrolled extends BiometricResult",
-      "documentation": "The device supports authentication, but no biometrics or device\ncredentials are enrolled.",
-      "members": [
-        "const BiometricNotEnrolled ()"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_services/lib/src/services/biometric.dart",
-      "domain": "files-services",
-      "family": "biometric",
-      "reference": "references/files-and-services.md",
-      "imports": [
-        "package:nexa_services/nexa_services.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_services/nexa_services.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "BiometricResult",
-      "kind": "class",
-      "signature": "sealed class BiometricResult",
-      "documentation": "The outcome of [Biometric.authenticate].\n\nSwitch over it to handle every case:\n\n```dart\nswitch (await Biometric.authenticate(context: context)) {\n  case BiometricSuccess():\n    signIn();\n  case BiometricCancelled():\n    break;\n  case BiometricNotEnrolled():\n    showEnrollHint();\n  case BiometricLockedOut(:final permanent):\n    showLockedOut(permanent);\n  case BiometricUnavailable() || BiometricFailed():\n    usePassword();\n}\n```",
-      "members": [
-        "bool get isSuccess",
-        "const BiometricResult ()"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_services/lib/src/services/biometric.dart",
-      "domain": "files-services",
-      "family": "biometric",
-      "reference": "references/files-and-services.md",
-      "imports": [
-        "package:nexa_services/nexa_services.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_services/nexa_services.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "BiometricSuccess",
-      "kind": "class",
-      "signature": "final class BiometricSuccess extends BiometricResult",
-      "documentation": "The user was authenticated.",
-      "members": [
-        "const BiometricSuccess ()"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_services/lib/src/services/biometric.dart",
-      "domain": "files-services",
-      "family": "biometric",
-      "reference": "references/files-and-services.md",
-      "imports": [
-        "package:nexa_services/nexa_services.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_services/nexa_services.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "BiometricUnavailable",
-      "kind": "class",
-      "signature": "final class BiometricUnavailable extends BiometricResult",
-      "documentation": "The device has no usable authentication hardware or support.",
-      "members": [
-        "const BiometricUnavailable ()"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_services/lib/src/services/biometric.dart",
-      "domain": "files-services",
-      "family": "biometric",
-      "reference": "references/files-and-services.md",
-      "imports": [
-        "package:nexa_services/nexa_services.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_services/nexa_services.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
       "name": "BoolCallback",
       "kind": "typedef",
       "signature": "typedef BoolCallback = void Function(bool value);",
@@ -2691,34 +2511,6 @@
       "directImportAllowed": true
     },
     {
-      "name": "FileService",
-      "kind": "class",
-      "signature": "class FileService",
-      "documentation": "Helpers for picking images, videos and documents from the device.\n\nOn mobile and web the pickers of `image_picker` are used for images and\nvideos, on desktop the `file_picker` dialog. Methods return `null` when the\nuser cancels, the platform reports an error or a picked file fails\nvalidation.",
-      "members": [
-        "static Future<List<MyPickedFile>?> pickFiles ({List<String>? allowedExtensions, int? maxSizeInBytes})",
-        "static Future<List<MyPickedFile>?> pickMultipleImages ({double? maxWidth, double? maxHeight, int? quality, int? maxLimit})",
-        "static Future<List<MyPickedFile>?> pickMultipleVideos ({Duration? maxDuration, int? maxSizeInBytes, int? maxLimit})",
-        "static Future<MyPickedFile?> pickFile ({List<String>? allowedExtensions, int? maxSizeInBytes})",
-        "static Future<MyPickedFile?> pickImage ({ImageSource imageSource = ImageSource.gallery, double? maxWidth, double? maxHeight, int? quality, int? maxSizeInBytes})",
-        "static Future<MyPickedFile?> pickVideo ({int? maxSizeInBytes, Duration? maxDuration, ImageSource source = ImageSource.gallery})",
-        "static Future<MyPickedFile?> showFilePickerPopup (BuildContext context, {bool isFilePicker = false, List<String>? allowedExtensions})"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_services/lib/src/services/file_service.dart",
-      "domain": "files-services",
-      "family": "file_service",
-      "reference": "references/files-and-services.md",
-      "imports": [
-        "package:nexa_services/nexa_services.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_services/nexa_services.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
       "name": "FocusableControlBuilder",
       "kind": "class",
       "signature": "class FocusableControlBuilder extends StatefulWidget",
@@ -3393,34 +3185,6 @@
         "package:nexa/nexa.dart"
       ],
       "recommendedImport": "package:nexa_ui/nexa_ui.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "ImageConverter",
-      "kind": "class",
-      "signature": "class ImageConverter",
-      "documentation": "Conversions between images, bytes and Base64 strings.",
-      "members": [
-        "static Future<String> toBase64String (Object object)",
-        "static Future<Uint8List> getFromSvgAsset (String assetName, {Size size = const Size(48, 48), BuildContext? context, ColorMapper? colorMapper})",
-        "static Future<Uint8List> getFromWidget (Widget widget, {Duration delay = const Duration(milliseconds: 100), BuildContext? context, Size logicalSize = const Size(800, 600)})",
-        "static Uint8List fromBase64String (String base64String)",
-        "static bool get isCupertino"
-      ],
-      "deprecation": "",
-      "platforms": [
-        "io"
-      ],
-      "source": "packages/nexa_services/lib/src/services/image_converter.dart",
-      "domain": "files-services",
-      "family": "image_converter",
-      "reference": "references/files-and-services.md",
-      "imports": [
-        "package:nexa_services/nexa_services.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_services/nexa_services.dart",
       "internal": false,
       "directImportAllowed": true
     },
@@ -5824,6 +5588,186 @@
         "package:nexa/nexa.dart"
       ],
       "recommendedImport": "package:nexa_core/nexa_core.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
+      "name": "MyBiometric",
+      "kind": "class",
+      "signature": "abstract final class MyBiometric",
+      "documentation": "MyBiometric and device-credential authentication through `local_auth`.",
+      "members": [
+        "static Future<MyBiometricResult> authenticate ({BuildContext? context, String? reason, bool biometricOnly = false})",
+        "static Future<bool> get isSupported"
+      ],
+      "deprecation": "",
+      "platforms": [],
+      "source": "packages/nexa_services/lib/src/services/biometric.dart",
+      "domain": "files-services",
+      "family": "biometric",
+      "reference": "references/files-and-services.md",
+      "imports": [
+        "package:nexa_services/nexa_services.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_services/nexa_services.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
+      "name": "MyBiometricCancelled",
+      "kind": "class",
+      "signature": "final class MyBiometricCancelled extends MyBiometricResult",
+      "documentation": "The user, the system or a timeout cancelled the prompt, or the user chose\nthe fallback button.",
+      "members": [
+        "const MyBiometricCancelled ()"
+      ],
+      "deprecation": "",
+      "platforms": [],
+      "source": "packages/nexa_services/lib/src/services/biometric.dart",
+      "domain": "files-services",
+      "family": "biometric",
+      "reference": "references/files-and-services.md",
+      "imports": [
+        "package:nexa_services/nexa_services.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_services/nexa_services.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
+      "name": "MyBiometricFailed",
+      "kind": "class",
+      "signature": "final class MyBiometricFailed extends MyBiometricResult",
+      "documentation": "Authentication failed for another reason.",
+      "members": [
+        "const MyBiometricFailed ([this.error])",
+        "final Object? error;"
+      ],
+      "deprecation": "",
+      "platforms": [],
+      "source": "packages/nexa_services/lib/src/services/biometric.dart",
+      "domain": "files-services",
+      "family": "biometric",
+      "reference": "references/files-and-services.md",
+      "imports": [
+        "package:nexa_services/nexa_services.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_services/nexa_services.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
+      "name": "MyBiometricLockedOut",
+      "kind": "class",
+      "signature": "final class MyBiometricLockedOut extends MyBiometricResult",
+      "documentation": "Too many failed attempts locked authentication.",
+      "members": [
+        "const MyBiometricLockedOut ({required this.permanent})",
+        "final bool permanent;"
+      ],
+      "deprecation": "",
+      "platforms": [],
+      "source": "packages/nexa_services/lib/src/services/biometric.dart",
+      "domain": "files-services",
+      "family": "biometric",
+      "reference": "references/files-and-services.md",
+      "imports": [
+        "package:nexa_services/nexa_services.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_services/nexa_services.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
+      "name": "MyBiometricNotEnrolled",
+      "kind": "class",
+      "signature": "final class MyBiometricNotEnrolled extends MyBiometricResult",
+      "documentation": "The device supports authentication, but no biometrics or device\ncredentials are enrolled.",
+      "members": [
+        "const MyBiometricNotEnrolled ()"
+      ],
+      "deprecation": "",
+      "platforms": [],
+      "source": "packages/nexa_services/lib/src/services/biometric.dart",
+      "domain": "files-services",
+      "family": "biometric",
+      "reference": "references/files-and-services.md",
+      "imports": [
+        "package:nexa_services/nexa_services.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_services/nexa_services.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
+      "name": "MyBiometricResult",
+      "kind": "class",
+      "signature": "sealed class MyBiometricResult",
+      "documentation": "The outcome of [MyBiometric.authenticate].\n\nSwitch over it to handle every case:\n\n```dart\nswitch (await MyBiometric.authenticate(context: context)) {\n  case MyBiometricSuccess():\n    signIn();\n  case MyBiometricCancelled():\n    break;\n  case MyBiometricNotEnrolled():\n    showEnrollHint();\n  case MyBiometricLockedOut(:final permanent):\n    showLockedOut(permanent);\n  case MyBiometricUnavailable() || MyBiometricFailed():\n    usePassword();\n}\n```",
+      "members": [
+        "bool get isSuccess",
+        "const MyBiometricResult ()"
+      ],
+      "deprecation": "",
+      "platforms": [],
+      "source": "packages/nexa_services/lib/src/services/biometric.dart",
+      "domain": "files-services",
+      "family": "biometric",
+      "reference": "references/files-and-services.md",
+      "imports": [
+        "package:nexa_services/nexa_services.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_services/nexa_services.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
+      "name": "MyBiometricSuccess",
+      "kind": "class",
+      "signature": "final class MyBiometricSuccess extends MyBiometricResult",
+      "documentation": "The user was authenticated.",
+      "members": [
+        "const MyBiometricSuccess ()"
+      ],
+      "deprecation": "",
+      "platforms": [],
+      "source": "packages/nexa_services/lib/src/services/biometric.dart",
+      "domain": "files-services",
+      "family": "biometric",
+      "reference": "references/files-and-services.md",
+      "imports": [
+        "package:nexa_services/nexa_services.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_services/nexa_services.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
+      "name": "MyBiometricUnavailable",
+      "kind": "class",
+      "signature": "final class MyBiometricUnavailable extends MyBiometricResult",
+      "documentation": "The device has no usable authentication hardware or support.",
+      "members": [
+        "const MyBiometricUnavailable ()"
+      ],
+      "deprecation": "",
+      "platforms": [],
+      "source": "packages/nexa_services/lib/src/services/biometric.dart",
+      "domain": "files-services",
+      "family": "biometric",
+      "reference": "references/files-and-services.md",
+      "imports": [
+        "package:nexa_services/nexa_services.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_services/nexa_services.dart",
       "internal": false,
       "directImportAllowed": true
     },
@@ -11402,6 +11346,34 @@
       "directImportAllowed": true
     },
     {
+      "name": "MyFileService",
+      "kind": "class",
+      "signature": "abstract final class MyFileService",
+      "documentation": "Helpers for picking images, videos and documents from the device.\n\nOn mobile and web the pickers of `image_picker` are used for images and\nvideos, on desktop the `file_picker` dialog.\n\n* Single picks return `null` when the user cancels or the picked file fails\n  validation (format, extension or size).\n* Multiple picks return the valid files and drop the others; the list is\n  empty when the user cancels.\n* Platform errors, such as a denied permission, are thrown as the\n  `PlatformException` the picker reported.",
+      "members": [
+        "static Future<List<MyPickedFile>> pickFiles ({List<String>? allowedExtensions, int? maxSizeInBytes})",
+        "static Future<List<MyPickedFile>> pickMultipleImages ({double? maxWidth, double? maxHeight, int? quality, int? maxLimit, int? maxSizeInBytes})",
+        "static Future<List<MyPickedFile>> pickMultipleVideos ({Duration? maxDuration, int? maxSizeInBytes, int? maxLimit})",
+        "static Future<MyPickedFile?> pickFile ({List<String>? allowedExtensions, int? maxSizeInBytes})",
+        "static Future<MyPickedFile?> pickImage ({ImageSource imageSource = ImageSource.gallery, double? maxWidth, double? maxHeight, int? quality, int? maxSizeInBytes})",
+        "static Future<MyPickedFile?> pickVideo ({int? maxSizeInBytes, Duration? maxDuration, ImageSource source = ImageSource.gallery})",
+        "static Future<MyPickedFile?> showFilePickerPopup (BuildContext context, {bool isFilePicker = false, List<String>? allowedExtensions})"
+      ],
+      "deprecation": "",
+      "platforms": [],
+      "source": "packages/nexa_services/lib/src/services/file_service.dart",
+      "domain": "files-services",
+      "family": "file_service",
+      "reference": "references/files-and-services.md",
+      "imports": [
+        "package:nexa_services/nexa_services.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_services/nexa_services.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
       "name": "MyFileType",
       "kind": "enum",
       "signature": "enum MyFileType",
@@ -12297,6 +12269,33 @@
         "package:nexa/nexa.dart"
       ],
       "recommendedImport": "package:nexa_ui/components/media.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
+      "name": "MyImageConverter",
+      "kind": "class",
+      "signature": "abstract final class MyImageConverter",
+      "documentation": "Conversions between images, bytes and Base64 strings.",
+      "members": [
+        "static Future<String> toBase64String (Object object)",
+        "static Future<Uint8List> getFromSvgAsset (String assetName, {Size size = const Size(48, 48), BuildContext? context, ColorMapper? colorMapper})",
+        "static Future<Uint8List> getFromWidget (Widget widget, {Duration delay = const Duration(milliseconds: 100), BuildContext? context, Size logicalSize = const Size(800, 600)})",
+        "static Uint8List fromBase64String (String base64String)"
+      ],
+      "deprecation": "",
+      "platforms": [
+        "io"
+      ],
+      "source": "packages/nexa_services/lib/src/services/image_converter.dart",
+      "domain": "files-services",
+      "family": "image_converter",
+      "reference": "references/files-and-services.md",
+      "imports": [
+        "package:nexa_services/nexa_services.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_services/nexa_services.dart",
       "internal": false,
       "directImportAllowed": true
     },
@@ -17114,7 +17113,7 @@
       "name": "MyPlatformDelegate",
       "kind": "class",
       "signature": "abstract interface class MyPlatformDelegate",
-      "documentation": "Platform capabilities that some components need but that require native\nplugins, which `nexa_ui` deliberately does not depend on.\n\n`nexa_services` provides a ready-made implementation, `PlatformServices`,\nbacked by `url_launcher`, `image_picker` and `file_picker`. Install it once\nat the app root through `MyUILayer(platform: ...)` or [MyPlatformScope].\nTests and apps with their own plugins can implement it directly.",
+      "documentation": "Platform capabilities that some components need but that require native\nplugins, which `nexa_ui` deliberately does not depend on.\n\n`nexa_services` provides a ready-made implementation, `MyPlatformServices`,\nbacked by `url_launcher`, `image_picker` and `file_picker`. Install it once\nat the app root through `MyUILayer(platform: ...)` or [MyPlatformScope].\nTests and apps with their own plugins can implement it directly.",
       "members": [
         "Future<List<MyPickedFile>> pickImages ()",
         "Future<MyPickedFile?> pickImage ()",
@@ -17160,6 +17159,32 @@
         "package:nexa/nexa.dart"
       ],
       "recommendedImport": "package:nexa_ui/components.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
+      "name": "MyPlatformServices",
+      "kind": "class",
+      "signature": "final class MyPlatformServices implements MyPlatformDelegate",
+      "documentation": "The plugin-backed [MyPlatformDelegate]: opens links with `url_launcher`\nand picks media with `image_picker` / `file_picker` through [MyFileService].\n\nInstall it once at the app root:\n\n```dart\nMyUILayer(theme: ..., platform: const MyPlatformServices(), child: ...)\n```",
+      "members": [
+        "Future<List<MyPickedFile>> pickImages ()",
+        "Future<MyPickedFile?> pickImage ()",
+        "Future<MyPickedFile?> pickVideo ()",
+        "Future<bool> openUrl (Uri url)",
+        "const MyPlatformServices ()"
+      ],
+      "deprecation": "",
+      "platforms": [],
+      "source": "packages/nexa_services/lib/src/services/platform_services.dart",
+      "domain": "files-services",
+      "family": "platform_services",
+      "reference": "references/files-and-services.md",
+      "imports": [
+        "package:nexa_services/nexa_services.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_services/nexa_services.dart",
       "internal": false,
       "directImportAllowed": true
     },
@@ -23652,7 +23677,7 @@
       "signature": "@immutable class MyTranslations",
       "documentation": "Visible strings used by the design system.\n\nEvery text that nexa_ui and nexa_services show by default comes from here,\nso an application can translate them in one place. Applications can\nsubclass this type or return a customized instance from\n[MyLocalizationsDelegate.resolver]. Strings that contain a placeholder in\nbraces, such as `{count}`, have it replaced before they are shown.",
       "members": [
-        "const MyTranslations ({this.loading = 'Loading…', this.retry = 'Retry', this.error = 'Something went wrong.', this.filePickFailed = 'Could not pick the file.', this.invalidFileFormat = 'Unsupported file format.', this.linkLaunchFailed = 'Could not open link. Please try again later.', this.dismiss = 'Dismiss', this.uploadImage = 'Upload image', this.uploadImagePrompt = 'How would you like to add the image?', this.captureFromCamera = 'Capture from camera', this.uploadFromGallery = 'Choose from gallery', this.cancel = 'Cancel', this.biometricReason = 'Confirm it’s you to continue.', this.confirm = 'Confirm', this.ok = 'OK', this.next = 'Next', this.previous = 'Previous', this.back = 'Back', this.save = 'Save', this.apply = 'Apply', this.clear = 'Clear', this.top = 'Top', this.tryAgain = 'Try Again', this.firstPage = 'First page', this.lastPage = 'Last page', this.pageIndicatorLabel = 'Indicator {index} of {count}', this.switchOn = 'Open', this.switchOff = 'Close', this.noData = 'No dat...",
+        "const MyTranslations ({this.loading = 'Loading…', this.retry = 'Retry', this.error = 'Something went wrong.', this.filePickFailed = 'Could not pick the file.', this.invalidFileFormat = 'Unsupported file format.', this.linkLaunchFailed = 'Could not open link. Please try again later.', this.dismiss = 'Dismiss', this.uploadImage = 'Upload image', this.uploadImagePrompt = 'How would you like to add the image?', this.captureFromCamera = 'Capture from camera', this.uploadFromGallery = 'Choose from gallery', this.uploadFile = 'Upload file', this.uploadFilePrompt = 'How would you like to add the file?', this.chooseFile = 'Choose file', this.cancel = 'Cancel', this.biometricReason = 'Confirm it’s you to continue.', this.confirm = 'Confirm', this.ok = 'OK', this.next = 'Next', this.previous = 'Previous', this.back = 'Back', this.save = 'Save', this.apply = 'Apply', this.clear = 'Clear', this.top = 'Top', this.tryAgain = 'Try Again', this.firstPage = 'First page', this.lastPage = 'Last page', ...",
         "final String accentColor;",
         "final String accentColorDescription;",
         "final String accentColorLabel;",
@@ -23665,6 +23690,7 @@
         "final String biometricReason;",
         "final String cancel;",
         "final String captureFromCamera;",
+        "final String chooseFile;",
         "final String clear;",
         "final String closeThemePicker;",
         "final String confirm;",
@@ -23750,6 +23776,8 @@
         "final String top;",
         "final String tryAgain;",
         "final String uploadError;",
+        "final String uploadFile;",
+        "final String uploadFilePrompt;",
         "final String uploadFromGallery;",
         "final String uploadImage;",
         "final String uploadImagePrompt;",
@@ -24557,7 +24585,7 @@
       "name": "MyUpload",
       "kind": "class",
       "signature": "class MyUpload extends StatefulWidget",
-      "documentation": "A row of thumbnails with an add button for picking images or videos.\n\n`MyUpload` is controlled: it shows [files] and reports picks, removals and\nreplacements through [onChange]; update [files] in response. Picking goes\nthrough the [MyPlatformDelegate] installed with `MyUILayer(platform: ...)`\n(for example `PlatformServices` from nexa_services).\n\n```dart\nMyUpload(\n  files: files,\n  multiple: true,\n  max: 6,\n  sizeLimit: 5 * 1024, // KB\n  onChange: (changed, type) => setState(() {\n    switch (type) {\n      case MyUploadType.add:\n        files = [...files, ...changed];\n      case MyUploadType.remove:\n        files = [for (final f in files) if (f.id != changed.single.id) f];\n      case MyUploadType.replace:\n        files = [\n          for (final f in files) f.id == changed.single.id ? changed.single : f,\n        ];\n    }\n  }),\n)\n```",
+      "documentation": "A row of thumbnails with an add button for picking images or videos.\n\n`MyUpload` is controlled: it shows [files] and reports picks, removals and\nreplacements through [onChange]; update [files] in response. Picking goes\nthrough the [MyPlatformDelegate] installed with `MyUILayer(platform: ...)`\n(for example `MyPlatformServices` from nexa_services).\n\n```dart\nMyUpload(\n  files: files,\n  multiple: true,\n  max: 6,\n  sizeLimit: 5 * 1024, // KB\n  onChange: (changed, type) => setState(() {\n    switch (type) {\n      case MyUploadType.add:\n        files = [...files, ...changed];\n      case MyUploadType.remove:\n        files = [for (final f in files) if (f.id != changed.single.id) f];\n      case MyUploadType.replace:\n        files = [\n          for (final f in files) f.id == changed.single.id ? changed.single : f,\n        ];\n    }\n  }),\n)\n```",
       "members": [
         "State<MyUpload> createState ()",
         "const MyUpload ({required this.files, super.key, this.max = 0, this.mediaType = const [MyUploadMediaType.image, MyUploadMediaType.video], this.sizeLimit, this.onCancel, this.onError, this.onValidate, this.onClick, this.onMaxLimitReached, this.onChange, this.multiple = false, this.width = 80.0, this.height = 80.0, this.type = MyUploadBoxType.roundedSquare, this.disabled = false, this.enabledReplaceType = false, this.wrapSpacing, this.wrapRunSpacing, this.wrapAlignment, this.addIcon})",
@@ -24873,6 +24901,41 @@
       "directImportAllowed": true
     },
     {
+      "name": "MyUrlLauncher",
+      "kind": "class",
+      "signature": "abstract final class MyUrlLauncher",
+      "documentation": "Safe helpers for launching URLs, email, phone, SMS, and desktop files.",
+      "members": [
+        "static Future<bool> canLaunch (String? url)",
+        "static Future<bool> canLaunchUri (Uri? uri)",
+        "static Future<bool> launch (String? url, {MyLaunchMode mode = MyLaunchMode.platformDefault, MyLaunchMode? fallbackMode, MyWebViewConfiguration webViewConfiguration = const MyWebViewConfiguration(), MyBrowserConfiguration browserConfiguration = const MyBrowserConfiguration(), String? webOnlyWindowName, bool checkCanLaunch = false})",
+        "static Future<bool> launchEmail (String? email, {String? subject, String? body, List<String> cc = const <String>[], List<String> bcc = const <String>[], MyLaunchMode mode = MyLaunchMode.platformDefault, MyLaunchMode? fallbackMode, bool checkCanLaunch = false})",
+        "static Future<bool> launchFilePath (String? path, {MyLaunchMode mode = MyLaunchMode.platformDefault, MyLaunchMode? fallbackMode, bool checkCanLaunch = false})",
+        "static Future<bool> launchPhone (String? phoneNumber, {MyLaunchMode mode = MyLaunchMode.platformDefault, MyLaunchMode? fallbackMode, bool checkCanLaunch = false})",
+        "static Future<bool> launchSms (String? phoneNumber, {String? message, MyLaunchMode mode = MyLaunchMode.platformDefault, MyLaunchMode? fallbackMode, bool checkCanLaunch = false})",
+        "static Future<bool> launchUri (Uri? uri, {MyLaunchMode mode = MyLaunchMode.platformDefault, MyLaunchMode? fallbackMode, MyWebViewConfiguration webViewConfiguration = const MyWebViewConfiguration(), MyBrowserConfiguration browserConfiguration = const MyBrowserConfiguration(), String? webOnlyWindowName, bool checkCanLaunch = false})",
+        "static Future<bool> launchWebUrl (String? url, {bool addHttpsScheme = true, bool newTab = true, MyLaunchMode mode = MyLaunchMode.platformDefault, MyLaunchMode? fallbackMode, MyWebViewConfiguration webViewConfiguration = const MyWebViewConfiguration(), MyBrowserConfiguration browserConfiguration = const MyBrowserConfiguration(), String? webOnlyWindowName, bool checkCanLaunch = false})",
+        "static Future<bool> launchWithFeedback (BuildContext? context, String? url, {String? errorMessage, MyLaunchMode mode = MyLaunchMode.platformDefault, MyLaunchMode? fallbackMode, MyWebViewConfiguration webViewConfiguration = const MyWebViewConfiguration(), MyBrowserConfiguration browserConfiguration = const MyBrowserConfiguration(), String? webOnlyWindowName, bool checkCanLaunch = false})",
+        "static Future<bool> supportsMode (MyLaunchMode mode)"
+      ],
+      "deprecation": "",
+      "platforms": [
+        "io"
+      ],
+      "source": "packages/nexa_services/lib/src/utilities/url_launcher/url_launcher.dart",
+      "domain": "utilities",
+      "family": "utilities",
+      "reference": "references/utilities-and-data-types.md",
+      "imports": [
+        "package:nexa_services/nexa_services.dart",
+        "package:nexa_services/url_launcher.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_services/nexa_services.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
       "name": "MyValidationNetworkException",
       "kind": "class",
       "signature": "final class MyValidationNetworkException extends MyNetworkException",
@@ -25020,6 +25083,28 @@
         "package:nexa/nexa.dart"
       ],
       "recommendedImport": "package:nexa_ui/components/navigation.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
+      "name": "MyXFileToPickedFile",
+      "kind": "extension",
+      "signature": "extension MyXFileToPickedFile on XFile",
+      "documentation": "Converts `cross_file` [XFile]s, as returned by image_picker and\nfile_picker, into [MyPickedFile]s.",
+      "members": [
+        "MyPickedFile toMyPickedFile ()"
+      ],
+      "deprecation": "",
+      "platforms": [],
+      "source": "packages/nexa_services/lib/src/services/x_file_adapter.dart",
+      "domain": "files-services",
+      "family": "x_file_adapter",
+      "reference": "references/files-and-services.md",
+      "imports": [
+        "package:nexa_services/nexa_services.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_services/nexa_services.dart",
       "internal": false,
       "directImportAllowed": true
     },
@@ -25797,32 +25882,6 @@
         "package:nexa/nexa.dart"
       ],
       "recommendedImport": "package:nexa_ui/components.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "PlatformServices",
-      "kind": "class",
-      "signature": "final class PlatformServices implements MyPlatformDelegate",
-      "documentation": "The plugin-backed [MyPlatformDelegate]: opens links with `url_launcher`\nand picks media with `image_picker` / `file_picker` through [FileService].\n\nInstall it once at the app root:\n\n```dart\nMyUILayer(theme: ..., platform: const PlatformServices(), child: ...)\n```",
-      "members": [
-        "Future<List<MyPickedFile>> pickImages ()",
-        "Future<MyPickedFile?> pickImage ()",
-        "Future<MyPickedFile?> pickVideo ()",
-        "Future<bool> openUrl (Uri url)",
-        "const PlatformServices ()"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_services/lib/src/services/platform_services.dart",
-      "domain": "files-services",
-      "family": "platform_services",
-      "reference": "references/files-and-services.md",
-      "imports": [
-        "package:nexa_services/nexa_services.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_services/nexa_services.dart",
       "internal": false,
       "directImportAllowed": true
     },
@@ -28227,41 +28286,6 @@
       "directImportAllowed": true
     },
     {
-      "name": "UrlLauncher",
-      "kind": "class",
-      "signature": "abstract final class UrlLauncher",
-      "documentation": "Safe helpers for launching URLs, email, phone, SMS, and desktop files.",
-      "members": [
-        "static Future<bool> canLaunch (String? url)",
-        "static Future<bool> canLaunchUri (Uri? uri)",
-        "static Future<bool> launch (String? url, {MyLaunchMode mode = MyLaunchMode.platformDefault, MyLaunchMode? fallbackMode, MyWebViewConfiguration webViewConfiguration = const MyWebViewConfiguration(), MyBrowserConfiguration browserConfiguration = const MyBrowserConfiguration(), String? webOnlyWindowName, bool checkCanLaunch = false, bool? isNewTab})",
-        "static Future<bool> launchEmail (String? email, {String? subject, String? body, List<String> cc = const <String>[], List<String> bcc = const <String>[], MyLaunchMode mode = MyLaunchMode.platformDefault, MyLaunchMode? fallbackMode, bool checkCanLaunch = false})",
-        "static Future<bool> launchFilePath (String? path, {MyLaunchMode mode = MyLaunchMode.platformDefault, MyLaunchMode? fallbackMode, bool checkCanLaunch = false})",
-        "static Future<bool> launchPhone (String? phoneNumber, {MyLaunchMode mode = MyLaunchMode.platformDefault, MyLaunchMode? fallbackMode, bool checkCanLaunch = false})",
-        "static Future<bool> launchSms (String? phoneNumber, {String? message, MyLaunchMode mode = MyLaunchMode.platformDefault, MyLaunchMode? fallbackMode, bool checkCanLaunch = false})",
-        "static Future<bool> launchUri (Uri? uri, {MyLaunchMode mode = MyLaunchMode.platformDefault, MyLaunchMode? fallbackMode, MyWebViewConfiguration webViewConfiguration = const MyWebViewConfiguration(), MyBrowserConfiguration browserConfiguration = const MyBrowserConfiguration(), String? webOnlyWindowName, bool checkCanLaunch = false})",
-        "static Future<bool> launchWebUrl (String? url, {bool addHttpsScheme = true, bool newTab = true, MyLaunchMode mode = MyLaunchMode.platformDefault, MyLaunchMode? fallbackMode, MyWebViewConfiguration webViewConfiguration = const MyWebViewConfiguration(), MyBrowserConfiguration browserConfiguration = const MyBrowserConfiguration(), String? webOnlyWindowName, bool checkCanLaunch = false})",
-        "static Future<bool> launchWithFeedback (BuildContext? context, String? url, {String? errorMessage, MyLaunchMode mode = MyLaunchMode.platformDefault, MyLaunchMode? fallbackMode, MyWebViewConfiguration webViewConfiguration = const MyWebViewConfiguration(), MyBrowserConfiguration browserConfiguration = const MyBrowserConfiguration(), String? webOnlyWindowName, bool checkCanLaunch = false})",
-        "static Future<bool> supportsMode (MyLaunchMode mode)"
-      ],
-      "deprecation": "",
-      "platforms": [
-        "io"
-      ],
-      "source": "packages/nexa_services/lib/src/utilities/url_launcher/url_launcher.dart",
-      "domain": "utilities",
-      "family": "utilities",
-      "reference": "references/utilities-and-data-types.md",
-      "imports": [
-        "package:nexa_services/nexa_services.dart",
-        "package:nexa_services/url_launcher.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_services/nexa_services.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
       "name": "ValueBuilder",
       "kind": "class",
       "signature": "class ValueBuilder<T> extends StatefulWidget",
@@ -28491,28 +28515,6 @@
         "package:nexa/nexa.dart"
       ],
       "recommendedImport": "package:nexa_ui/extensions/iterable.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "XFileToMyPickedFile",
-      "kind": "extension",
-      "signature": "extension XFileToMyPickedFile on XFile",
-      "documentation": "Converts `cross_file` [XFile]s, as returned by image_picker and\nfile_picker, into [MyPickedFile]s.",
-      "members": [
-        "MyPickedFile toMyPickedFile ()"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_services/lib/src/services/x_file_adapter.dart",
-      "domain": "files-services",
-      "family": "x_file_adapter",
-      "reference": "references/files-and-services.md",
-      "imports": [
-        "package:nexa_services/nexa_services.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_services/nexa_services.dart",
       "internal": false,
       "directImportAllowed": true
     }
@@ -33055,24 +33057,24 @@
       "internal": true,
       "directImportAllowed": false,
       "declarations": [
-        "Biometric",
-        "BiometricCancelled",
-        "BiometricFailed",
-        "BiometricLockedOut",
-        "BiometricNotEnrolled",
-        "BiometricResult",
-        "BiometricSuccess",
-        "BiometricUnavailable"
+        "MyBiometric",
+        "MyBiometricCancelled",
+        "MyBiometricFailed",
+        "MyBiometricLockedOut",
+        "MyBiometricNotEnrolled",
+        "MyBiometricResult",
+        "MyBiometricSuccess",
+        "MyBiometricUnavailable"
       ],
       "exportedDeclarations": [
-        "Biometric",
-        "BiometricCancelled",
-        "BiometricFailed",
-        "BiometricLockedOut",
-        "BiometricNotEnrolled",
-        "BiometricResult",
-        "BiometricSuccess",
-        "BiometricUnavailable"
+        "MyBiometric",
+        "MyBiometricCancelled",
+        "MyBiometricFailed",
+        "MyBiometricLockedOut",
+        "MyBiometricNotEnrolled",
+        "MyBiometricResult",
+        "MyBiometricSuccess",
+        "MyBiometricUnavailable"
       ],
       "exposedBy": [
         "package:nexa_services/nexa_services.dart",
@@ -33095,10 +33097,10 @@
       "internal": true,
       "directImportAllowed": false,
       "declarations": [
-        "FileService"
+        "MyFileService"
       ],
       "exportedDeclarations": [
-        "FileService"
+        "MyFileService"
       ],
       "exposedBy": [
         "package:nexa_services/nexa_services.dart",
@@ -33110,7 +33112,7 @@
         "packages/nexa_services/lib/src/services/platform_services.dart",
         "packages/nexa_services/lib/src/services/x_file_adapter.dart"
       ],
-      "privateDeclarationCount": 0,
+      "privateDeclarationCount": 1,
       "platforms": []
     },
     {
@@ -33121,10 +33123,10 @@
       "internal": true,
       "directImportAllowed": false,
       "declarations": [
-        "ImageConverter"
+        "MyImageConverter"
       ],
       "exportedDeclarations": [
-        "ImageConverter"
+        "MyImageConverter"
       ],
       "exposedBy": [
         "package:nexa_services/nexa_services.dart",
@@ -33149,10 +33151,10 @@
       "internal": true,
       "directImportAllowed": false,
       "declarations": [
-        "PlatformServices"
+        "MyPlatformServices"
       ],
       "exportedDeclarations": [
-        "PlatformServices"
+        "MyPlatformServices"
       ],
       "exposedBy": [
         "package:nexa_services/nexa_services.dart",
@@ -33176,11 +33178,11 @@
       "directImportAllowed": false,
       "declarations": [
         "MyPickedFileToXFile",
-        "XFileToMyPickedFile"
+        "MyXFileToPickedFile"
       ],
       "exportedDeclarations": [
         "MyPickedFileToXFile",
-        "XFileToMyPickedFile"
+        "MyXFileToPickedFile"
       ],
       "exposedBy": [
         "package:nexa_services/nexa_services.dart",
@@ -33283,14 +33285,14 @@
       "declarations": [
         "MyBrowserConfiguration",
         "MyLaunchMode",
-        "MyWebViewConfiguration",
-        "UrlLauncher"
+        "MyUrlLauncher",
+        "MyWebViewConfiguration"
       ],
       "exportedDeclarations": [
         "MyBrowserConfiguration",
         "MyLaunchMode",
-        "MyWebViewConfiguration",
-        "UrlLauncher"
+        "MyUrlLauncher",
+        "MyWebViewConfiguration"
       ],
       "exposedBy": [
         "package:nexa_services/nexa_services.dart",

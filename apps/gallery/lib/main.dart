@@ -42,7 +42,7 @@ class MyApp extends ConsumerWidget {
           theme: lightScheme,
           darkTheme: darkScheme,
           typography: typography,
-          platform: const PlatformServices(),
+          platform: const MyPlatformServices(),
           child: child,
         );
       },

@@ -3,7 +3,7 @@
 Device services for Flutter apps built with
 [nexa_ui](https://pub.dev/packages/nexa_ui): biometric authentication with a
 typed result, image, video and file picking with format and size checks,
-URL, email, phone and SMS launching, and `PlatformServices`, which connects
+URL, email, phone and SMS launching, and `MyPlatformServices`, which connects
 nexa_ui components to these plugins.
 
 Part of the [nexa](https://pub.dev/packages/nexa) family.
@@ -20,30 +20,30 @@ flutter pub add nexa_services
 import 'package:nexa_services/nexa_services.dart';
 
 // Let MyUpload and MyLinkText pick files and open links.
-MyUILayer(theme: theme, platform: const PlatformServices(), child: child);
+MyUILayer(theme: theme, platform: const MyPlatformServices(), child: child);
 
-// Biometrics: BiometricResult is sealed, so every outcome is handled.
-final result = await Biometric.authenticate(context: context);
+// Biometrics: MyBiometricResult is sealed, so every outcome is handled.
+final result = await MyBiometric.authenticate(context: context);
 switch (result) {
-  case BiometricSuccess():
+  case MyBiometricSuccess():
     unlock();
-  case BiometricLockedOut(:final permanent):
+  case MyBiometricLockedOut(:final permanent):
     showLockedOut(permanent);
-  case BiometricCancelled() ||
-      BiometricNotEnrolled() ||
-      BiometricUnavailable() ||
-      BiometricFailed():
+  case MyBiometricCancelled() ||
+      MyBiometricNotEnrolled() ||
+      MyBiometricUnavailable() ||
+      MyBiometricFailed():
     stayLocked();
 }
 
 // Picking: gallery or camera on mobile, a file dialog on desktop and web.
-final photo = await FileService.pickImage(maxSizeInBytes: 5 << 20);
-final pdfs = await FileService.pickFiles(allowedExtensions: ['pdf']);
+final photo = await MyFileService.pickImage(maxSizeInBytes: 5 << 20);
+final pdfs = await MyFileService.pickFiles(allowedExtensions: ['pdf']);
 
 // Launching.
-await UrlLauncher.launchWebUrl('nexa.dev/docs'); // adds https://
-await UrlLauncher.launchEmail('support@example.com', subject: 'Hello');
-await UrlLauncher.launchPhone('+1 555 010 9999');
+await MyUrlLauncher.launchWebUrl('nexa.dev/docs'); // adds https://
+await MyUrlLauncher.launchEmail('support@example.com', subject: 'Hello');
+await MyUrlLauncher.launchPhone('+1 555 010 9999');
 ```
 
 Picked files are `MyPickedFile`s (from nexa_core). `toMyPickedFile()` and
