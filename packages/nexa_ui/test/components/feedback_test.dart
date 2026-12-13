@@ -267,8 +267,8 @@ void main() {
       size: _wide,
       scrollable: true,
     );
-    expect(find.text('Something Went Wrong !!'), findsOneWidget);
-    expect(find.text('No Records Found !!'), findsOneWidget);
+    expect(find.text('Something went wrong'), findsOneWidget);
+    expect(find.text('No records found'), findsOneWidget);
     expect(find.text('custom action'), findsOneWidget);
     await tester.tap(find.text('Retry'));
     expect(retries, 1);

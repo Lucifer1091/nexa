@@ -2,7 +2,9 @@ import 'package:flutter/widgets.dart';
 
 /// A set of text styles that matches the Material text theme slots.
 ///
-/// Use [MyTypography.geist] for the default Geist styles.
+/// Use [MyTypography.geist] for the default Geist styles. Two typographies
+/// with the same styles are equal.
+@immutable
 class MyTypography {
   /// The package that owns the bundled Geist font assets.
   static const String fontPackage = 'nexa_theme';
@@ -313,6 +315,52 @@ class MyTypography {
       labelSmall: TextStyle.lerp(a.labelSmall, b.labelSmall, t)!,
     );
   }
+
+  /// The styles in slot order, for [operator ==] and [hashCode].
+  List<TextStyle> get _styles => [
+    displayLarge,
+    displayMedium,
+    displaySmall,
+    headlineLarge,
+    headlineMedium,
+    headlineSmall,
+    titleLarge,
+    titleMedium,
+    titleSmall,
+    bodyLarge,
+    bodyMedium,
+    bodySmall,
+    labelLarge,
+    labelMedium,
+    labelSmall,
+  ];
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    return other is MyTypography &&
+        other.displayLarge == displayLarge &&
+        other.displayMedium == displayMedium &&
+        other.displaySmall == displaySmall &&
+        other.headlineLarge == headlineLarge &&
+        other.headlineMedium == headlineMedium &&
+        other.headlineSmall == headlineSmall &&
+        other.titleLarge == titleLarge &&
+        other.titleMedium == titleMedium &&
+        other.titleSmall == titleSmall &&
+        other.bodyLarge == bodyLarge &&
+        other.bodyMedium == bodyMedium &&
+        other.bodySmall == bodySmall &&
+        other.labelLarge == labelLarge &&
+        other.labelMedium == labelMedium &&
+        other.labelSmall == labelSmall;
+  }
+
+  @override
+  int get hashCode => Object.hashAll(_styles);
+
+  @override
+  String toString() => 'MyTypography(bodyMedium: $bodyMedium)';
 }
 
 extension on TextStyle {

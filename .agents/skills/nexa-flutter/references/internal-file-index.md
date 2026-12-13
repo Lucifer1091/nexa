@@ -186,7 +186,7 @@ Files under `packages/*/lib/src/` are implementation details. Navigate them when
 | `packages/nexa_theme/lib/src/themes/index.dart` | internal export index | theme / index | 0 | no |
 | `packages/nexa_theme/lib/src/themes/material_theme.dart` | internal implementation | theme / material_theme | 2 | no |
 | `packages/nexa_theme/lib/src/themes/scroll_wrapper.dart` | internal implementation | theme / scroll_wrapper | 5 | no |
-| `packages/nexa_theme/lib/src/themes/theme.dart` | internal implementation | theme / theme | 5 | no |
+| `packages/nexa_theme/lib/src/themes/theme.dart` | internal implementation | theme / theme | 4 | no |
 | `packages/nexa_theme/lib/src/themes/typography.dart` | internal implementation | theme / typography | 1 | no |
 | `packages/nexa_theme/lib/themes.dart` | public facade | core / general | 0 | yes |
 | `packages/nexa_ui/lib/components.dart` | public facade | core / general | 0 | yes |

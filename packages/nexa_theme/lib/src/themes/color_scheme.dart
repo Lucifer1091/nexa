@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:nexa_core/nexa_core.dart';
 
+import '../extensions/misc/color.dart';
 import './color_schemes/amber.dart';
 import './color_schemes/blue.dart';
 import './color_schemes/brown.dart';
@@ -180,118 +181,20 @@ class MyColorScheme {
   /// Creates the built-in scheme called [name] for [brightness].
   ///
   /// [name] is case-insensitive and must be one of [schemes], otherwise an
-  /// [Exception] is thrown.
+  /// [ArgumentError] is thrown.
   factory MyColorScheme.fromName(
     String name, {
     Brightness brightness = Brightness.light,
   }) {
-    return switch (name.lowercase) {
-      'amber' =>
-        brightness == Brightness.light
-            ? const MyAmberColorScheme.light()
-            : const MyAmberColorScheme.dark(),
-      'blue' =>
-        brightness == Brightness.light
-            ? const MyBlueColorScheme.light()
-            : const MyBlueColorScheme.dark(),
-      'brown' =>
-        brightness == Brightness.light
-            ? const MyBrownColorScheme.light()
-            : const MyBrownColorScheme.dark(),
-      'cyan' =>
-        brightness == Brightness.light
-            ? const MyCyanColorScheme.light()
-            : const MyCyanColorScheme.dark(),
-      'emerald' =>
-        brightness == Brightness.light
-            ? const MyEmeraldColorScheme.light()
-            : const MyEmeraldColorScheme.dark(),
-      'fuchsia' =>
-        brightness == Brightness.light
-            ? const MyFuchsiaColorScheme.light()
-            : const MyFuchsiaColorScheme.dark(),
-      'gold' =>
-        brightness == Brightness.light
-            ? const MyGoldColorScheme.light()
-            : const MyGoldColorScheme.dark(),
-      'green' =>
-        brightness == Brightness.light
-            ? const MyGreenColorScheme.light()
-            : const MyGreenColorScheme.dark(),
-      'indigo' =>
-        brightness == Brightness.light
-            ? const MyIndigoColorScheme.light()
-            : const MyIndigoColorScheme.dark(),
-      'lime' =>
-        brightness == Brightness.light
-            ? const MyLimeColorScheme.light()
-            : const MyLimeColorScheme.dark(),
-      'mauve' =>
-        brightness == Brightness.light
-            ? const MyMauveColorScheme.light()
-            : const MyMauveColorScheme.dark(),
-      'mist' =>
-        brightness == Brightness.light
-            ? const MyMistColorScheme.light()
-            : const MyMistColorScheme.dark(),
-      'neutral' =>
-        brightness == Brightness.light
-            ? const MyNeutralColorScheme.light()
-            : const MyNeutralColorScheme.dark(),
-      'olive' =>
-        brightness == Brightness.light
-            ? const MyOliveColorScheme.light()
-            : const MyOliveColorScheme.dark(),
-      'orange' =>
-        brightness == Brightness.light
-            ? const MyOrangeColorScheme.light()
-            : const MyOrangeColorScheme.dark(),
-      'pink' =>
-        brightness == Brightness.light
-            ? const MyPinkColorScheme.light()
-            : const MyPinkColorScheme.dark(),
-      'purple' =>
-        brightness == Brightness.light
-            ? const MyPurpleColorScheme.light()
-            : const MyPurpleColorScheme.dark(),
-      'red' =>
-        brightness == Brightness.light
-            ? const MyRedColorScheme.light()
-            : const MyRedColorScheme.dark(),
-      'rose' =>
-        brightness == Brightness.light
-            ? const MyRoseColorScheme.light()
-            : const MyRoseColorScheme.dark(),
-      'sky' =>
-        brightness == Brightness.light
-            ? const MySkyColorScheme.light()
-            : const MySkyColorScheme.dark(),
-      'stone' =>
-        brightness == Brightness.light
-            ? const MyStoneColorScheme.light()
-            : const MyStoneColorScheme.dark(),
-      'taupe' =>
-        brightness == Brightness.light
-            ? const MyTaupeColorScheme.light()
-            : const MyTaupeColorScheme.dark(),
-      'teal' =>
-        brightness == Brightness.light
-            ? const MyTealColorScheme.light()
-            : const MyTealColorScheme.dark(),
-      'violet' =>
-        brightness == Brightness.light
-            ? const MyVioletColorScheme.light()
-            : const MyVioletColorScheme.dark(),
-      'yellow' =>
-        brightness == Brightness.light
-            ? const MyYellowColorScheme.light()
-            : const MyYellowColorScheme.dark(),
-      'zinc' =>
-        brightness == Brightness.light
-            ? const MyZincColorScheme.light()
-            : const MyZincColorScheme.dark(),
-      _ => throw Exception('Unknown color scheme: $name'),
-    };
+    final pair = _builtIn[name.lowercase];
+    if (pair == null) {
+      throw ArgumentError.value(
+        name,
+        'name',
+        'is not a built-in color scheme (${schemes.join(', ')})',
+      );
+    }
+    return brightness == Brightness.light ? pair.light : pair.dark;
   }
 
   /// Creates a scheme from the neutral [base] palette, optionally tinted by
@@ -329,8 +232,10 @@ class MyColorScheme {
 
   /// Creates a scheme from the map produced by [toJson].
   ///
-  /// The `brightness` entry falls back to [Brightness.light] when it is missing
-  /// or unknown.
+  /// Colors are hex strings in any format [MyStringToColor.fromHex] accepts.
+  /// Throws a [FormatException] naming the token when a color is missing or
+  /// invalid. The `brightness` entry falls back to [Brightness.light] when it
+  /// is missing or unknown.
   MyColorScheme.fromJson(Map<String, dynamic> json)
     : background = json._col('background'),
       foreground = json._col('foreground'),
@@ -712,7 +617,6 @@ class MyColorScheme {
     if (identical(this, other)) return true;
 
     return other is MyColorScheme &&
-        runtimeType == other.runtimeType &&
         brightness == other.brightness &&
         other.background == background &&
         other.foreground == foreground &&
@@ -746,85 +650,20 @@ class MyColorScheme {
   }
 
   @override
-  int get hashCode {
-    return brightness.hashCode ^
-        background.hashCode ^
-        foreground.hashCode ^
-        card.hashCode ^
-        cardForeground.hashCode ^
-        popover.hashCode ^
-        popoverForeground.hashCode ^
-        primary.hashCode ^
-        primaryForeground.hashCode ^
-        secondary.hashCode ^
-        secondaryForeground.hashCode ^
-        muted.hashCode ^
-        mutedForeground.hashCode ^
-        accent.hashCode ^
-        accentForeground.hashCode ^
-        destructive.hashCode ^
-        destructiveForeground.hashCode ^
-        warning.hashCode ^
-        warningForeground.hashCode ^
-        success.hashCode ^
-        successForeground.hashCode ^
-        border.hashCode ^
-        input.hashCode ^
-        ring.hashCode ^
-        selection.hashCode ^
-        chart1.hashCode ^
-        chart2.hashCode ^
-        chart3.hashCode ^
-        chart4.hashCode ^
-        chart5.hashCode;
-  }
+  int get hashCode =>
+      Object.hash(brightness, Object.hashAll(toColorMap().values));
 
   @override
   String toString() {
-    return 'ColorScheme{brightness: $brightness, background: $background, '
-        'foreground: $foreground, card: $card, '
-        'cardForeground: $cardForeground, popover: $popover, '
-        'popoverForeground: $popoverForeground, primary: $primary, '
-        'primaryForeground: $primaryForeground, secondary: $secondary, '
-        'secondaryForeground: $secondaryForeground, muted: $muted, '
-        'mutedForeground: $mutedForeground, accent: $accent, '
-        'accentForeground: $accentForeground, destructive: $destructive, '
-        'destructiveForeground: $destructiveForeground, warning: $warning, '
-        'warningForeground: $warningForeground, success: $success, '
-        'successForeground: $successForeground, border: $border, '
-        'input: $input, ring: $ring, selection: $selection, chart1: $chart1, '
-        'chart2: $chart2, chart3: $chart3, chart4: $chart4, chart5: $chart5}';
+    final colors = toJson().entries
+        .where((entry) => entry.key != 'brightness')
+        .map((entry) => '${entry.key}: ${entry.value}')
+        .join(', ');
+    return 'MyColorScheme(brightness: ${brightness.name}, $colors)';
   }
 
   /// Names of the built-in color schemes accepted by [MyColorScheme.fromName].
-  static const List<String> schemes = <String>[
-    'amber',
-    'blue',
-    'brown',
-    'cyan',
-    'emerald',
-    'fuchsia',
-    'gold',
-    'green',
-    'indigo',
-    'lime',
-    'mauve',
-    'mist',
-    'neutral',
-    'olive',
-    'orange',
-    'pink',
-    'purple',
-    'red',
-    'rose',
-    'sky',
-    'stone',
-    'taupe',
-    'teal',
-    'violet',
-    'yellow',
-    'zinc',
-  ];
+  static final List<String> schemes = List.unmodifiable(_builtIn.keys);
 
   /// The palettes that can be used as the base in [MyColorScheme.fromParts].
   static const List<MyBaseColor> baseColors = MyBaseColor.values;
@@ -833,30 +672,88 @@ class MyColorScheme {
   static const List<MyAccentColor> accentColors = MyAccentColor.values;
 }
 
-String _hexFromColor(Color color) {
-  return '#${color.toARGB32().toRadixString(16).toUpperCase()}';
-}
+/// Writes [color] as `#AARRGGBB`, always with eight digits so that alpha
+/// survives a round trip through [MyColorScheme.fromJson].
+String _hexFromColor(Color color) =>
+    '#${color.toARGB32().toRadixString(16).padLeft(8, '0').toUpperCase()}';
+
+/// The built-in schemes by name, as `(light, dark)` pairs.
+const Map<String, ({MyColorScheme light, MyColorScheme dark})> _builtIn = {
+  'amber': (light: MyAmberColorScheme.light(), dark: MyAmberColorScheme.dark()),
+  'blue': (light: MyBlueColorScheme.light(), dark: MyBlueColorScheme.dark()),
+  'brown': (light: MyBrownColorScheme.light(), dark: MyBrownColorScheme.dark()),
+  'cyan': (light: MyCyanColorScheme.light(), dark: MyCyanColorScheme.dark()),
+  'emerald': (
+    light: MyEmeraldColorScheme.light(),
+    dark: MyEmeraldColorScheme.dark(),
+  ),
+  'fuchsia': (
+    light: MyFuchsiaColorScheme.light(),
+    dark: MyFuchsiaColorScheme.dark(),
+  ),
+  'gold': (light: MyGoldColorScheme.light(), dark: MyGoldColorScheme.dark()),
+  'green': (light: MyGreenColorScheme.light(), dark: MyGreenColorScheme.dark()),
+  'indigo': (
+    light: MyIndigoColorScheme.light(),
+    dark: MyIndigoColorScheme.dark(),
+  ),
+  'lime': (light: MyLimeColorScheme.light(), dark: MyLimeColorScheme.dark()),
+  'mauve': (light: MyMauveColorScheme.light(), dark: MyMauveColorScheme.dark()),
+  'mist': (light: MyMistColorScheme.light(), dark: MyMistColorScheme.dark()),
+  'neutral': (
+    light: MyNeutralColorScheme.light(),
+    dark: MyNeutralColorScheme.dark(),
+  ),
+  'olive': (light: MyOliveColorScheme.light(), dark: MyOliveColorScheme.dark()),
+  'orange': (
+    light: MyOrangeColorScheme.light(),
+    dark: MyOrangeColorScheme.dark(),
+  ),
+  'pink': (light: MyPinkColorScheme.light(), dark: MyPinkColorScheme.dark()),
+  'purple': (
+    light: MyPurpleColorScheme.light(),
+    dark: MyPurpleColorScheme.dark(),
+  ),
+  'red': (light: MyRedColorScheme.light(), dark: MyRedColorScheme.dark()),
+  'rose': (light: MyRoseColorScheme.light(), dark: MyRoseColorScheme.dark()),
+  'sky': (light: MySkyColorScheme.light(), dark: MySkyColorScheme.dark()),
+  'stone': (light: MyStoneColorScheme.light(), dark: MyStoneColorScheme.dark()),
+  'taupe': (light: MyTaupeColorScheme.light(), dark: MyTaupeColorScheme.dark()),
+  'teal': (light: MyTealColorScheme.light(), dark: MyTealColorScheme.dark()),
+  'violet': (
+    light: MyVioletColorScheme.light(),
+    dark: MyVioletColorScheme.dark(),
+  ),
+  'yellow': (
+    light: MyYellowColorScheme.light(),
+    dark: MyYellowColorScheme.dark(),
+  ),
+  'zinc': (light: MyZincColorScheme.light(), dark: MyZincColorScheme.dark()),
+};
 
 extension _MapColorGetter on Map<String, Color> {
   Color _col(String name) {
     final Color? color = this[name];
-    assert(color != null, 'ColorScheme: Missing color for $name');
-    return color!;
+    if (color == null) {
+      throw ArgumentError.value(this, 'colors', 'has no "$name" color');
+    }
+    return color;
   }
 }
 
 extension _DynamicMapColorGetter on Map<String, dynamic> {
   Color _col(String name) {
-    String? value = this[name]?.toString();
-    assert(value != null, 'ColorScheme: Missing color for $name');
-
-    if (value!.startsWith('#')) value = value.substring(1);
-
-    if (value.length == 6) value = 'FF$value';
-
-    final parse = int.tryParse(value, radix: 16);
-
-    assert(parse != null, 'ColorScheme: Invalid hex color value $value');
-    return Color(parse!);
+    final Object? value = this[name];
+    if (value == null) {
+      throw FormatException('MyColorScheme: missing color "$name"');
+    }
+    try {
+      return value.toString().fromHex();
+    } on FormatException {
+      throw FormatException(
+        'MyColorScheme: invalid color "$name"',
+        value.toString(),
+      );
+    }
   }
 }

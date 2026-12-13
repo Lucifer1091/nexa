@@ -61,7 +61,7 @@ class _MyNavBarPageState extends State<MyNavBarPage> {
                     return Container(
                       height: 500,
                       width: 500,
-                      color: MyColors.pick(index),
+                      color: MyColors.values[index],
                     );
                   }),
                 );

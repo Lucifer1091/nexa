@@ -4,9 +4,7 @@ import 'package:material_ui/material_ui.dart';
 /// [BoxDecoration.boxShadow].
 ///
 /// The scale goes from the subtle [sm] to the large [xl2].
-class MyBoxShadows {
-  const MyBoxShadows._();
-
+abstract final class MyBoxShadows {
   /// A very subtle shadow for small elements.
   static const sm = [
     BoxShadow(color: Color(0x0d000000), offset: Offset(0, 1), blurRadius: 2),

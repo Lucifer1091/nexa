@@ -41,18 +41,14 @@ class MyScrollbar extends StatelessWidget {
   }
 }
 
-/// Scroll behavior with bouncing physics everywhere.
+/// Scroll behavior with each platform's native physics: bouncing on iOS and
+/// macOS, clamping elsewhere.
 ///
 /// A [MyScrollbar] is shown for vertical scrolling on desktop platforms, and
 /// Android uses a stretching overscroll indicator.
 class MyScrollBehavior extends ScrollBehavior {
   /// Creates a [MyScrollBehavior].
   const MyScrollBehavior();
-
-  @override
-  ScrollPhysics getScrollPhysics(BuildContext context) {
-    return const BouncingScrollPhysics();
-  }
 
   @override
   Widget buildScrollbar(
@@ -169,7 +165,7 @@ class DisableScrollbar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ScrollConfiguration(
-      behavior: NoThumbScrollBehavior().copyWith(scrollbars: false),
+      behavior: MyNoThumbScrollBehavior().copyWith(scrollbars: false),
       child: child,
     );
   }
@@ -177,7 +173,7 @@ class DisableScrollbar extends StatelessWidget {
 
 /// Scroll behavior without scrollbars that can be dragged with touch, mouse,
 /// stylus and trackpad.
-class NoThumbScrollBehavior extends ScrollBehavior {
+class MyNoThumbScrollBehavior extends ScrollBehavior {
   @override
   Set<PointerDeviceKind> get dragDevices => {
     PointerDeviceKind.touch,

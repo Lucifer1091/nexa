@@ -310,7 +310,7 @@ final MapIndexedValue<String, String> label =
 - Kind: class
 - Import: `package:nexa_theme/constants.dart`
 - Source: `packages/nexa_theme/lib/src/constants/radius.dart`
-- Signature: `class MyBorderRadius`
+- Signature: `abstract final class MyBorderRadius`
 
 The [MyRadius] scale as uniform [BorderRadius] values.
 
@@ -326,7 +326,7 @@ Owned public members:
 - Kind: class
 - Import: `package:nexa_theme/constants.dart`
 - Source: `packages/nexa_theme/lib/src/constants/shadows.dart`
-- Signature: `class MyBoxShadows`
+- Signature: `abstract final class MyBoxShadows`
 
 Elevation shadows of the design system, as lists for
 [BoxDecoration.boxShadow].
@@ -348,21 +348,17 @@ Owned public members:
 - Kind: class
 - Import: `package:nexa_theme/constants.dart`
 - Source: `packages/nexa_theme/lib/src/constants/colors.dart`
-- Signature: `class MyColors`
+- Signature: `abstract final class MyColors`
 
 Static color constants and color palettes (swatches) of the design system,
 with helpers to look them up.
 
 Owned public members:
-- `Map<String, MaterialColor> names;`
 - `static MaterialColor fromColor (Color color)`
 - `static MaterialColor fromHex (String hex)`
-- `static MaterialColor get (int index)`
-- `static MaterialColor pick (int selected)`
 - `static MaterialColor random ([math.Random? random])`
-- `static MaterialColor? getOrNull (int index)`
-- `static MaterialColor? pickOrNull (int selected)`
 - `static const List<MaterialColor> values;`
+- `static const Map<String, MaterialColor> names;`
 - `static const amber;`
 - `static const black;`
 - `static const blue;`
@@ -427,7 +423,7 @@ Owned public members:
 - Kind: class
 - Import: `package:nexa_theme/constants.dart`
 - Source: `packages/nexa_theme/lib/src/constants/radius.dart`
-- Signature: `class MyRadi`
+- Signature: `abstract final class MyRadi`
 
 The [MyRadius] scale as circular [Radius] values.
 
@@ -443,7 +439,7 @@ Owned public members:
 - Kind: class
 - Import: `package:nexa_theme/constants.dart`
 - Source: `packages/nexa_theme/lib/src/constants/radius.dart`
-- Signature: `class MyRadius`
+- Signature: `abstract final class MyRadius`
 
 Corner radius scale of the design system, in logical pixels.
 

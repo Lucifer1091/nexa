@@ -3,11 +3,11 @@
 
 - Source boundary: `packages/*/lib/**/*.dart`
 - Inventoried Dart files: 589
-- Supported public symbols: 956
+- Supported public symbols: 955
 
 ## Domains
 
-- [Themes and styling](themes-and-styling.md) — 48 symbols
+- [Themes and styling](themes-and-styling.md) — 47 symbols
 - [Layout and responsive APIs](layout-and-responsive.md) — 19 symbols
 - [Action components](components-actions.md) — 35 symbols
 - [Form components](components-forms.md) — 173 symbols

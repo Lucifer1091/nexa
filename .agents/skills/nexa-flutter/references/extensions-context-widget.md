@@ -35,7 +35,7 @@ import 'package:nexa_ui/extensions/context.dart';
 
 ### Related public symbols
 
-`ContextSizeExtension`, `ContextStateExtension`, `ContextThemeExtension`, `ContextTypographyExtension`
+`ContextSizeExtension`, `ContextStateExtension`, `MyContextTheme`, `MyContextTypography`
 
 ### `ContextSizeExtension`
 
@@ -118,12 +118,12 @@ Owned public members:
 - `void requestFocus (FocusNode focus)`
 - `void unFocus (FocusNode focus)`
 
-### `ContextThemeExtension`
+### `MyContextTheme`
 
 - Kind: extension
 - Import: `package:nexa_ui/extensions/context.dart`
 - Source: `packages/nexa_theme/lib/src/extensions/context/theme.dart`
-- Signature: `extension ContextThemeExtension on BuildContext`
+- Signature: `extension MyContextTheme on BuildContext`
 
 Theme-oriented shortcuts for [BuildContext].
 
@@ -145,12 +145,12 @@ Owned public members:
 - `bool get enableFocusOutline`
 - `bool get isDark`
 
-### `ContextTypographyExtension`
+### `MyContextTypography`
 
 - Kind: extension
 - Import: `package:nexa_ui/extensions/context.dart`
 - Source: `packages/nexa_theme/lib/src/extensions/context/typography.dart`
-- Signature: `extension ContextTypographyExtension on BuildContext`
+- Signature: `extension MyContextTypography on BuildContext`
 
 Typography shortcuts for [BuildContext].
 

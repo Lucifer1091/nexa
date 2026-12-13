@@ -166,7 +166,7 @@ const Map<String, String> _english = {
   'apply': 'Apply',
   'clear': 'Clear',
   'top': 'Top',
-  'tryAgain': 'Try Again',
+  'tryAgain': 'Try again',
   'firstPage': 'First page',
   'lastPage': 'Last page',
   'pageIndicatorLabel': 'Indicator {index} of {count}',
@@ -182,36 +182,36 @@ const Map<String, String> _english = {
   'readLess': 'read less',
   'pullToRefresh': 'Pull to refresh',
   'releaseToRefresh': 'Release to refresh',
-  'refreshing': 'Refreshing...',
+  'refreshing': 'Refreshing…',
   'refreshComplete': 'Refresh complete',
-  'uploadRetry': 'Re-Upload',
+  'uploadRetry': 'Upload again',
   'uploadError': 'Error',
-  'errorTitle': 'Something Went Wrong !!',
+  'errorTitle': 'Something went wrong',
   'errorSubtitle': 'The application has encountered an unknown error.\nPlease try again later.',
-  'emptyTitle': 'No Records Found !!',
-  'emptySubtitle': 'If using a custom view, try adjusting the filters.\nOtherwise, create some data !',
-  'noInternetTitle': 'No Internet Connection !!',
+  'emptyTitle': 'No records found',
+  'emptySubtitle': 'If using a custom view, try adjusting the filters.\nOtherwise, create some data.',
+  'noInternetTitle': 'No internet connection',
   'noInternetSubtitle': 'Please check your internet connection and try again.',
-  'restrictedTitle': 'Restricted Access !!',
+  'restrictedTitle': 'Restricted access',
   'restrictedSubtitle': 'Please refer to your system administrator.',
-  'pageNotFoundTitle': '404, Page Not Found !!',
+  'pageNotFoundTitle': '404: Page not found',
   'pageNotFoundSubtitle': "The page you are looking for doesn't seem to exist.",
-  'selectDate': 'Select Date',
-  'selectMonth': 'Select Month',
-  'selectYear': 'Select Year',
-  'selectTime': 'Select Time',
-  'selectTimeRange': 'Select Time Range',
-  'selectDateRange': 'Select Range',
-  'selectDuration': 'Select Duration',
-  'selectColor': 'Select Color',
+  'selectDate': 'Select date',
+  'selectMonth': 'Select month',
+  'selectYear': 'Select year',
+  'selectTime': 'Select time',
+  'selectTimeRange': 'Select time range',
+  'selectDateRange': 'Select range',
+  'selectDuration': 'Select duration',
+  'selectColor': 'Select color',
   'from': 'From',
   'to': 'To',
   'lastDays': 'Last {count} days',
-  'lastMonths': 'Last {count} Months',
-  'thisMonth': 'This Month',
-  'lastMonth': 'Last Month',
-  'thisYear': 'This Year',
-  'lastYear': 'Last Year',
+  'lastMonths': 'Last {count} months',
+  'thisMonth': 'This month',
+  'lastMonth': 'Last month',
+  'thisYear': 'This year',
+  'lastYear': 'Last year',
   'millisecondsUnit': 'ms.',
   'secondsUnit': 'sec.',
   'minutesUnit': 'min.',
@@ -278,7 +278,7 @@ void main() {
 
     test('fromName is case-insensitive and rejects unknown names', () {
       expect(MyColorScheme.fromName('BLUE').brightness, Brightness.light);
-      expect(() => MyColorScheme.fromName('plaid'), throwsException);
+      expect(() => MyColorScheme.fromName('plaid'), throwsArgumentError);
     });
 
     test('copyWith replaces only the given tokens', () {
@@ -302,6 +302,16 @@ void main() {
         MyThemeData.lerp(a, b, 1).colorScheme.primary,
         b.colorScheme.primary,
       );
+    });
+
+    test('toMaterialColorScheme maps surfaces, outlines and the scrim', () {
+      final scheme = MyColorScheme.fromName('blue');
+      final material = scheme.toMaterialColorScheme();
+      expect(material.scrim, Colors.black);
+      expect(material.outlineVariant, scheme.border);
+      expect(material.surfaceContainerLow, scheme.card);
+      expect(material.surfaceContainerHigh, scheme.popover);
+      expect(material.surfaceContainerHighest, scheme.muted);
     });
 
     test('toMaterialTheme keeps brightness and the Geist font', () {

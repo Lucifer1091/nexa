@@ -57,13 +57,7 @@ Future<void> _pumpRouted(WidgetTester tester, Widget child) =>
 Future<void> _loadFonts() async {
   final geist = FontLoader('packages/nexa_theme/Geist')
     ..addFont(
-      rootBundle.load('packages/nexa_theme/lib/fonts/geist/Geist-Regular.otf'),
-    )
-    ..addFont(
-      rootBundle.load('packages/nexa_theme/lib/fonts/geist/Geist-Medium.otf'),
-    )
-    ..addFont(
-      rootBundle.load('packages/nexa_theme/lib/fonts/geist/Geist-SemiBold.otf'),
+      rootBundle.load('packages/nexa_theme/lib/fonts/geist/Geist-Variable.ttf'),
     );
   final lucide = FontLoader('packages/lucide_icons_flutter/Lucide')
     ..addFont(
@@ -210,7 +204,7 @@ void main() {
         (context) =>
             MyDatePicker.date(context: context, initial: DateTime(2024, 3, 10)),
       );
-      expect(find.text('Select Date'), findsOneWidget);
+      expect(find.text('Select date'), findsOneWidget);
       expect(find.text('March 2024'), findsOneWidget);
 
       await _tapDay(tester, 15);
@@ -218,7 +212,7 @@ void main() {
 
       expect(result.done, isTrue);
       expect(result.value, DateTime(2024, 3, 15));
-      expect(find.text('Select Date'), findsNothing);
+      expect(find.text('Select date'), findsNothing);
       await disposeApp(tester);
     });
 
@@ -417,7 +411,7 @@ void main() {
           lastDate: DateTime(2025, 12),
         ),
       );
-      expect(find.text('Select Month'), findsOneWidget);
+      expect(find.text('Select month'), findsOneWidget);
       await _tapIcon(tester, LucideIcons.arrowRight);
       await _tapIcon(tester, LucideIcons.arrowRight);
       expect(find.text('2025'), findsOneWidget);
@@ -456,7 +450,7 @@ void main() {
               date.year == 2021 ? MyDateState.disabled : MyDateState.enabled,
         ),
       );
-      expect(find.text('Select Year'), findsOneWidget);
+      expect(find.text('Select year'), findsOneWidget);
       expect(find.text('2016 – 2031'), findsOneWidget);
       await _tapIcon(tester, LucideIcons.arrowRight);
       expect(find.text('2032 – 2047'), findsOneWidget);
@@ -495,7 +489,7 @@ void main() {
           initial: const TimeOfDay(hour: 9, minute: 30),
         ),
       );
-      expect(find.text('Select Time'), findsOneWidget);
+      expect(find.text('Select time'), findsOneWidget);
       await _tapText(tester, 'OK');
       expect(result.value, const TimeOfDay(hour: 9, minute: 30));
       await disposeApp(tester);
@@ -620,7 +614,7 @@ void main() {
         tester,
         (context) => MyDatePicker.duration(context: context),
       );
-      expect(find.text('Select Duration'), findsOneWidget);
+      expect(find.text('Select duration'), findsOneWidget);
       final rect = tester.getRect(_byTypeName('_Dial'));
       final gesture = await tester.startGesture(
         rect.topCenter + const Offset(0, 30),
@@ -694,7 +688,7 @@ void main() {
           endTime: const TimeOfDay(hour: 10, minute: 0),
         ),
       );
-      expect(find.text('Select Time Range'), findsOneWidget);
+      expect(find.text('Select time range'), findsOneWidget);
       await _tapText(tester, 'Next');
       await _tapText(tester, 'Back');
       await _tapText(tester, 'Next');
@@ -728,7 +722,7 @@ void main() {
       );
       await _tapDay(tester, 12);
       await _tapText(tester, 'OK');
-      expect(find.text('Select Time'), findsOneWidget);
+      expect(find.text('Select time'), findsOneWidget);
       await _tapText(tester, 'OK');
       expect(result.value, DateTime(2024, 3, 12, 14, 45));
       await disposeApp(tester);
@@ -749,7 +743,7 @@ void main() {
           ),
         ),
       );
-      expect(find.text('Select Range'), findsOneWidget);
+      expect(find.text('Select range'), findsOneWidget);
       await _tapText(tester, 'Cancel');
       expect(result.done, isTrue);
       expect(result.value, isNull);
@@ -917,7 +911,7 @@ void main() {
       await tester.tap(find.text('day 2'));
       await tester.pumpAndSettle();
       expect(taps, 1);
-      expect(find.text('Select Date'), findsNothing);
+      expect(find.text('Select date'), findsNothing);
       await disposeApp(tester);
     });
 
@@ -928,7 +922,7 @@ void main() {
       );
       await tester.tap(find.text('Disabled'));
       await tester.pumpAndSettle();
-      expect(find.text('Select Date'), findsNothing);
+      expect(find.text('Select date'), findsNothing);
       await disposeApp(tester);
     });
 

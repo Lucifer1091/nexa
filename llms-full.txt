@@ -18,7 +18,7 @@ Never import `package:nexa_*/src/...`.
 
 ## Public entrypoints
 
-- `package:nexa/nexa.dart` — 956 symbols
+- `package:nexa/nexa.dart` — 955 symbols
 - `package:nexa_core/date.dart` — 13 symbols
 - `package:nexa_core/duration.dart` — 1 symbols
 - `package:nexa_core/iterable.dart` — 21 symbols
@@ -33,8 +33,8 @@ Never import `package:nexa_*/src/...`.
 - `package:nexa_theme/constants.dart` — 5 symbols
 - `package:nexa_theme/context.dart` — 2 symbols
 - `package:nexa_theme/localization.dart` — 4 symbols
-- `package:nexa_theme/nexa_theme.dart` — 55 symbols
-- `package:nexa_theme/themes.dart` — 42 symbols
+- `package:nexa_theme/nexa_theme.dart` — 54 symbols
+- `package:nexa_theme/themes.dart` — 41 symbols
 - `package:nexa_ui/components.dart` — 663 symbols
 - `package:nexa_ui/components/actions.dart` — 33 symbols
 - `package:nexa_ui/components/data_display.dart` — 108 symbols
@@ -48,8 +48,8 @@ Never import `package:nexa_*/src/...`.
 - `package:nexa_ui/extensions/widget.dart` — 4 symbols
 - `package:nexa_ui/files.dart` — 1 symbols
 - `package:nexa_ui/layout.dart` — 19 symbols
-- `package:nexa_ui/nexa_ui.dart` — 886 symbols
-- `package:nexa_ui/theme.dart` — 48 symbols
+- `package:nexa_ui/nexa_ui.dart` — 885 symbols
+- `package:nexa_ui/theme.dart` — 47 symbols
 - `package:nexa_ui/utilities.dart` — 151 symbols
 
 ---
@@ -219,7 +219,7 @@ Owned public members:
 - `static MyColorScheme lerp (MyColorScheme a, MyColorScheme b, double t)`
 - `static const List<MyAccentColor> accentColors;`
 - `static const List<MyBaseColor> baseColors;`
-- `static const List<String> schemes;`
+- `static final List<String> schemes;`
 
 ## Color Schemes
 
@@ -924,7 +924,7 @@ import 'package:nexa_theme/nexa_theme.dart';
 
 ### Related public symbols
 
-`DisableScrollbar`, `MyScrollBehavior`, `MyScrollWrapper`, `MyScrollbar`, `NoThumbScrollBehavior`
+`DisableScrollbar`, `MyNoThumbScrollBehavior`, `MyScrollBehavior`, `MyScrollWrapper`, `MyScrollbar`
 
 ### `DisableScrollbar`
 
@@ -941,6 +941,20 @@ Owned public members:
 - `const DisableScrollbar ({required this.child, super.key})`
 - `final Widget child;`
 
+### `MyNoThumbScrollBehavior`
+
+- Kind: class
+- Import: `package:nexa_theme/nexa_theme.dart`
+- Source: `packages/nexa_theme/lib/src/themes/scroll_wrapper.dart`
+- Signature: `class MyNoThumbScrollBehavior extends ScrollBehavior`
+
+Scroll behavior without scrollbars that can be dragged with touch, mouse,
+stylus and trackpad.
+
+Owned public members:
+- `Set<PointerDeviceKind> get dragDevices`
+- `Widget buildScrollbar (BuildContext context, Widget child, ScrollableDetails details)`
+
 ### `MyScrollBehavior`
 
 - Kind: class
@@ -948,13 +962,13 @@ Owned public members:
 - Source: `packages/nexa_theme/lib/src/themes/scroll_wrapper.dart`
 - Signature: `class MyScrollBehavior extends ScrollBehavior`
 
-Scroll behavior with bouncing physics everywhere.
+Scroll behavior with each platform's native physics: bouncing on iOS and
+macOS, clamping elsewhere.
 
 A [MyScrollbar] is shown for vertical scrolling on desktop platforms, and
 Android uses a stretching overscroll indicator.
 
 Owned public members:
-- `ScrollPhysics getScrollPhysics (BuildContext context)`
 - `Widget buildOverscrollIndicator (BuildContext context, Widget child, ScrollableDetails details)`
 - `Widget buildScrollbar (BuildContext context, Widget child, ScrollableDetails details)`
 - `const MyScrollBehavior ()`
@@ -990,20 +1004,6 @@ Owned public members:
 - `final ScrollbarThemeData? theme;`
 - `final Widget child;`
 
-### `NoThumbScrollBehavior`
-
-- Kind: class
-- Import: `package:nexa_theme/nexa_theme.dart`
-- Source: `packages/nexa_theme/lib/src/themes/scroll_wrapper.dart`
-- Signature: `class NoThumbScrollBehavior extends ScrollBehavior`
-
-Scroll behavior without scrollbars that can be dragged with touch, mouse,
-stylus and trackpad.
-
-Owned public members:
-- `Set<PointerDeviceKind> get dragDevices`
-- `Widget buildScrollbar (BuildContext context, Widget child, ScrollableDetails details)`
-
 ## Theme
 
 ### Purpose
@@ -1036,7 +1036,7 @@ import 'package:nexa_theme/nexa_theme.dart';
 
 ### Related public symbols
 
-`MyTheme`, `MyThemeAnimation`, `MyThemeAnimationState`, `MyThemeData`, `MyThemeDataTween`
+`MyTheme`, `MyThemeAnimation`, `MyThemeData`, `MyThemeDataTween`
 
 ### `MyTheme`
 
@@ -1055,6 +1055,7 @@ Owned public members:
 - `const MyTheme ({required this.data, required super.child, super.key})`
 - `final MyThemeData data;`
 - `static MyThemeData of (BuildContext context)`
+- `static MyThemeData? maybeOf (BuildContext context)`
 - `void debugFillProperties (DiagnosticPropertiesBuilder properties)`
 
 ### `MyThemeAnimation`
@@ -1068,30 +1069,17 @@ Animates changes of [data] by implicitly interpolating the [MyTheme] it
 provides.
 
 Owned public members:
-- `MyThemeAnimationState createState ()`
+- `AnimatedWidgetBaseState<MyThemeAnimation> createState ()`
 - `const MyThemeAnimation ({required this.data, required super.duration, required this.child, super.key, super.curve})`
 - `final MyThemeData data;`
 - `final Widget child;`
-
-### `MyThemeAnimationState`
-
-- Kind: class
-- Import: `package:nexa_theme/nexa_theme.dart`
-- Source: `packages/nexa_theme/lib/src/themes/theme.dart`
-- Signature: `class MyThemeAnimationState extends AnimatedWidgetBaseState<MyThemeAnimation>`
-
-State of [MyThemeAnimation] that holds the theme tween.
-
-Owned public members:
-- `Widget build (BuildContext context)`
-- `void forEachTween (TweenVisitor<dynamic> visitor)`
 
 ### `MyThemeData`
 
 - Kind: class
 - Import: `package:nexa_theme/nexa_theme.dart`
 - Source: `packages/nexa_theme/lib/src/themes/theme.dart`
-- Signature: `class MyThemeData`
+- Signature: `@immutable class MyThemeData`
 
 The colors, typography and focus behavior of a design system theme.
 
@@ -1099,11 +1087,11 @@ Provide it to the widget tree with [MyTheme].
 
 Owned public members:
 - `Brightness get brightness`
-- `MyThemeData ({required this.colorScheme, this.typography = const MyTypography.geist(), this.enableFocusOutline = true})`
 - `MyThemeData copyWith ({MyColorScheme? colorScheme, MyTypography? typography, bool? enableFocusOutline})`
-- `MyThemeData.defaults ()`
 - `String toString ()`
 - `bool operator == (Object other)`
+- `const MyThemeData ({required this.colorScheme, this.typography = const MyTypography.geist(), this.enableFocusOutline = true})`
+- `const MyThemeData.defaults ()`
 - `final MyColorScheme colorScheme;`
 - `final MyTypography typography;`
 - `final bool enableFocusOutline;`
@@ -1162,15 +1150,18 @@ import 'package:nexa_theme/nexa_theme.dart';
 - Kind: class
 - Import: `package:nexa_theme/nexa_theme.dart`
 - Source: `packages/nexa_theme/lib/src/themes/typography.dart`
-- Signature: `class MyTypography`
+- Signature: `@immutable class MyTypography`
 
 A set of text styles that matches the Material text theme slots.
 
-Use [MyTypography.geist] for the default Geist styles.
+Use [MyTypography.geist] for the default Geist styles. Two typographies
+with the same styles are equal.
 
 Owned public members:
 - `MyTypography copyWith ({TextStyle? displayLarge, TextStyle? displayMedium, TextStyle? displaySmall, TextStyle? headlineLarge, TextStyle? headlineMedium, TextStyle? headlineSmall, TextStyle? titleLarge, TextStyle? titleMedium, TextStyle? titleSmall, TextStyle? bodyLarge, TextStyle? bodyMedium, TextStyle? bodySmall, TextStyle? labelLarge, TextStyle? labelMedium, TextStyle? labelSmall})`
 - `MyTypography scale (double factor)`
+- `String toString ()`
+- `bool operator == (Object other)`
 - `const MyTypography ({required this.displayLarge, required this.displayMedium, required this.displaySmall, required this.headlineLarge, required this.headlineMedium, required this.headlineSmall, required this.titleLarge, required this.titleMedium, required this.titleSmall, required this.bodyLarge, required this.bodyMedium, required this.bodySmall, required this.labelLarge, required this.labelMedium, required this.labelSmall})`
 - `const MyTypography.geist ({this.displayLarge = const TextStyle(fontSize: 57, height: 64 / 57, fontWeight: FontWeight.w400, fontFamily: _sans, package: fontPackage), this.displayMedium = const TextStyle(fontSize: 45, height: 52 / 45, fontWeight: FontWeight.w400, fontFamily: _sans, package: fontPackage), this.displaySmall = const TextStyle(fontSize: 36, height: 44 / 36, fontWeight: FontWeight.w400, fontFamily: _sans, package: fontPackage), this.headlineLarge = const TextStyle(fontSize: 32, height: 40 / 32, fontWeight: FontWeight.w400, fontFamily: _sans, package: fontPackage), this.headlineMedium = const TextStyle(fontSize: 28, height: 36 / 28, fontWeight: FontWeight.w400, fontFamily: _sans, package: fontPackage), this.headlineSmall = const TextStyle(fontSize: 24, height: 32 / 24, fontWeight: FontWeight.w400, fontFamily: _sans, package: fontPackage), this.titleLarge = const TextStyle(fontSize: 22, height: 28 / 22, fontWeight: FontWeight.w500, fontFamily: _sans, package: fontPackage), t...`
 - `factory MyTypography.custom (String fontFamily, {String? package})`
@@ -1189,6 +1180,7 @@ Owned public members:
 - `final TextStyle titleLarge;`
 - `final TextStyle titleMedium;`
 - `final TextStyle titleSmall;`
+- `int get hashCode`
 - `static MyTypography lerp (MyTypography a, MyTypography b, double t)`
 - `static const String fontPackage;`
 - `static const String kDefaultFontFamily;`
@@ -18149,7 +18141,7 @@ import 'package:nexa_ui/extensions/context.dart';
 
 ### Related public symbols
 
-`ContextSizeExtension`, `ContextStateExtension`, `ContextThemeExtension`, `ContextTypographyExtension`
+`ContextSizeExtension`, `ContextStateExtension`, `MyContextTheme`, `MyContextTypography`
 
 ### `ContextSizeExtension`
 
@@ -18232,12 +18224,12 @@ Owned public members:
 - `void requestFocus (FocusNode focus)`
 - `void unFocus (FocusNode focus)`
 
-### `ContextThemeExtension`
+### `MyContextTheme`
 
 - Kind: extension
 - Import: `package:nexa_ui/extensions/context.dart`
 - Source: `packages/nexa_theme/lib/src/extensions/context/theme.dart`
-- Signature: `extension ContextThemeExtension on BuildContext`
+- Signature: `extension MyContextTheme on BuildContext`
 
 Theme-oriented shortcuts for [BuildContext].
 
@@ -18259,12 +18251,12 @@ Owned public members:
 - `bool get enableFocusOutline`
 - `bool get isDark`
 
-### `ContextTypographyExtension`
+### `MyContextTypography`
 
 - Kind: extension
 - Import: `package:nexa_ui/extensions/context.dart`
 - Source: `packages/nexa_theme/lib/src/extensions/context/typography.dart`
-- Signature: `extension ContextTypographyExtension on BuildContext`
+- Signature: `extension MyContextTypography on BuildContext`
 
 Typography shortcuts for [BuildContext].
 
@@ -19560,7 +19552,7 @@ tryJsonDecode('not json'); // null
 
 ### Purpose
 
-Utility color transformations and serialization helpers.
+Helpers for nullable booleans.
 
 ### Setup and platform
 
@@ -19590,27 +19582,7 @@ import 'package:nexa_core/duration.dart';
 
 ### Related public symbols
 
-`HexColor`, `MyBoolHelpers`, `MyDurationHelpers`, `MyPickedFileHelpers`, `StringToColor`
-
-### `HexColor`
-
-- Kind: extension
-- Import: `package:nexa_theme/color.dart`
-- Source: `packages/nexa_theme/lib/src/extensions/misc/color.dart`
-- Signature: `extension HexColor on Color`
-
-Utility color transformations and serialization helpers.
-
-Owned public members:
-- `Color darken ([double percentage = .1])`
-- `Color lighten ([double percentage = .1])`
-- `Color scaleAlpha (double factor)`
-- `Color? mix (Color another, double amount)`
-- `String toHex ({bool leadingHashSign = true})`
-- `bool get isDark`
-- `bool get isLight`
-- `double get getBrightness`
-- `double get getLuminance`
+`MyBoolHelpers`, `MyColorExtension`, `MyDurationHelpers`, `MyPickedFileHelpers`, `MyStringToColor`
 
 ### `MyBoolHelpers`
 
@@ -19633,6 +19605,25 @@ Owned public members:
 - `bool? or (bool? other)`
 - `bool? xor (bool? other)`
 - `int toInt ()`
+
+### `MyColorExtension`
+
+- Kind: extension
+- Import: `package:nexa_theme/color.dart`
+- Source: `packages/nexa_theme/lib/src/extensions/misc/color.dart`
+- Signature: `extension MyColorExtension on Color`
+
+Color transformations and serialization helpers.
+
+Owned public members:
+- `Color darken ([double percentage = .1])`
+- `Color lighten ([double percentage = .1])`
+- `Color mix (Color another, double amount)`
+- `Color scaleAlpha (double factor)`
+- `String toHex ({bool leadingHashSign = true})`
+- `bool get isDark`
+- `bool get isLight`
+- `double get perceivedBrightness`
 
 ### `MyDurationHelpers`
 
@@ -19694,12 +19685,12 @@ Owned public members:
 - `bool get isVideo`
 - `bool get isXml`
 
-### `StringToColor`
+### `MyStringToColor`
 
 - Kind: extension
 - Import: `package:nexa_theme/color.dart`
 - Source: `packages/nexa_theme/lib/src/extensions/misc/color.dart`
-- Signature: `extension StringToColor on String`
+- Signature: `extension MyStringToColor on String`
 
 String hex parser for [Color].
 
@@ -21324,7 +21315,7 @@ final MapIndexedValue<String, String> label =
 - Kind: class
 - Import: `package:nexa_theme/constants.dart`
 - Source: `packages/nexa_theme/lib/src/constants/radius.dart`
-- Signature: `class MyBorderRadius`
+- Signature: `abstract final class MyBorderRadius`
 
 The [MyRadius] scale as uniform [BorderRadius] values.
 
@@ -21340,7 +21331,7 @@ Owned public members:
 - Kind: class
 - Import: `package:nexa_theme/constants.dart`
 - Source: `packages/nexa_theme/lib/src/constants/shadows.dart`
-- Signature: `class MyBoxShadows`
+- Signature: `abstract final class MyBoxShadows`
 
 Elevation shadows of the design system, as lists for
 [BoxDecoration.boxShadow].
@@ -21362,21 +21353,17 @@ Owned public members:
 - Kind: class
 - Import: `package:nexa_theme/constants.dart`
 - Source: `packages/nexa_theme/lib/src/constants/colors.dart`
-- Signature: `class MyColors`
+- Signature: `abstract final class MyColors`
 
 Static color constants and color palettes (swatches) of the design system,
 with helpers to look them up.
 
 Owned public members:
-- `Map<String, MaterialColor> names;`
 - `static MaterialColor fromColor (Color color)`
 - `static MaterialColor fromHex (String hex)`
-- `static MaterialColor get (int index)`
-- `static MaterialColor pick (int selected)`
 - `static MaterialColor random ([math.Random? random])`
-- `static MaterialColor? getOrNull (int index)`
-- `static MaterialColor? pickOrNull (int selected)`
 - `static const List<MaterialColor> values;`
+- `static const Map<String, MaterialColor> names;`
 - `static const amber;`
 - `static const black;`
 - `static const blue;`
@@ -21441,7 +21428,7 @@ Owned public members:
 - Kind: class
 - Import: `package:nexa_theme/constants.dart`
 - Source: `packages/nexa_theme/lib/src/constants/radius.dart`
-- Signature: `class MyRadi`
+- Signature: `abstract final class MyRadi`
 
 The [MyRadius] scale as circular [Radius] values.
 
@@ -21457,7 +21444,7 @@ Owned public members:
 - Kind: class
 - Import: `package:nexa_theme/constants.dart`
 - Source: `packages/nexa_theme/lib/src/constants/radius.dart`
-- Signature: `class MyRadius`
+- Signature: `abstract final class MyRadius`
 
 Corner radius scale of the design system, in logical pixels.
 
@@ -23748,7 +23735,7 @@ subclass this type or return a customized instance from
 braces, such as `{count}`, have it replaced before they are shown.
 
 Owned public members:
-- `const MyTranslations ({this.loading = 'Loading…', this.retry = 'Retry', this.error = 'Something went wrong.', this.filePickFailed = 'Could not pick the file.', this.invalidFileFormat = 'Unsupported file format.', this.linkLaunchFailed = 'Could not open link. Please try again later.', this.dismiss = 'Dismiss', this.uploadImage = 'Upload image', this.uploadImagePrompt = 'How would you like to add the image?', this.captureFromCamera = 'Capture from camera', this.uploadFromGallery = 'Choose from gallery', this.uploadFile = 'Upload file', this.uploadFilePrompt = 'How would you like to add the file?', this.chooseFile = 'Choose file', this.cancel = 'Cancel', this.biometricReason = 'Confirm it’s you to continue.', this.confirm = 'Confirm', this.ok = 'OK', this.next = 'Next', this.previous = 'Previous', this.back = 'Back', this.save = 'Save', this.apply = 'Apply', this.clear = 'Clear', this.top = 'Top', this.tryAgain = 'Try Again', this.firstPage = 'First page', this.lastPage = 'Last page', ...`
+- `const MyTranslations ({this.loading = 'Loading…', this.retry = 'Retry', this.error = 'Something went wrong.', this.filePickFailed = 'Could not pick the file.', this.invalidFileFormat = 'Unsupported file format.', this.linkLaunchFailed = 'Could not open link. Please try again later.', this.dismiss = 'Dismiss', this.uploadImage = 'Upload image', this.uploadImagePrompt = 'How would you like to add the image?', this.captureFromCamera = 'Capture from camera', this.uploadFromGallery = 'Choose from gallery', this.uploadFile = 'Upload file', this.uploadFilePrompt = 'How would you like to add the file?', this.chooseFile = 'Choose file', this.cancel = 'Cancel', this.biometricReason = 'Confirm it’s you to continue.', this.confirm = 'Confirm', this.ok = 'OK', this.next = 'Next', this.previous = 'Previous', this.back = 'Back', this.save = 'Save', this.apply = 'Apply', this.clear = 'Clear', this.top = 'Top', this.tryAgain = 'Try again', this.firstPage = 'First page', this.lastPage = 'Last page', ...`
 - `final String accentColor;`
 - `final String accentColorDescription;`
 - `final String accentColorLabel;`
@@ -24056,7 +24043,7 @@ Files under `packages/*/lib/src/` are implementation details. Navigate them when
 | `packages/nexa_theme/lib/src/themes/index.dart` | internal export index | theme / index | 0 | no |
 | `packages/nexa_theme/lib/src/themes/material_theme.dart` | internal implementation | theme / material_theme | 2 | no |
 | `packages/nexa_theme/lib/src/themes/scroll_wrapper.dart` | internal implementation | theme / scroll_wrapper | 5 | no |
-| `packages/nexa_theme/lib/src/themes/theme.dart` | internal implementation | theme / theme | 5 | no |
+| `packages/nexa_theme/lib/src/themes/theme.dart` | internal implementation | theme / theme | 4 | no |
 | `packages/nexa_theme/lib/src/themes/typography.dart` | internal implementation | theme / typography | 1 | no |
 | `packages/nexa_theme/lib/themes.dart` | public facade | core / general | 0 | yes |
 | `packages/nexa_ui/lib/components.dart` | public facade | core / general | 0 | yes |

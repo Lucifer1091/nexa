@@ -55,8 +55,6 @@ ContentBuilder	packages/nexa_ui/lib/src/widgets/components/checkbox/my_check_box
 ContextCallback	packages/nexa_ui/lib/src/constants/flutter_types.dart
 ContextSizeExtension	packages/nexa_ui/lib/src/extensions/context/size.dart
 ContextStateExtension	packages/nexa_ui/lib/src/extensions/context/state.dart
-ContextThemeExtension	packages/nexa_theme/lib/src/extensions/context/theme.dart
-ContextTypographyExtension	packages/nexa_theme/lib/src/extensions/context/typography.dart
 ContextValueChanged	packages/nexa_ui/lib/src/constants/flutter_types.dart
 Country	packages/nexa_ui/lib/src/widgets/components/phone_input/countries/models/country.dart
 CountryData	packages/nexa_ui/lib/src/widgets/components/phone_input/countries/country_data.dart
@@ -102,7 +100,6 @@ GapPackageListExtension	packages/nexa_ui/lib/src/widgets/packages/gap/src/extens
 GradientBorder	packages/nexa_ui/lib/src/widgets/display/gradient_border.dart
 GradientWidget	packages/nexa_ui/lib/src/widgets/display/gradient_widget.dart
 HeroDialogRoute	packages/nexa_ui/lib/src/widgets/misc/hero_page_widget/hero_dialog_route.dart
-HexColor	packages/nexa_theme/lib/src/extensions/misc/color.dart
 HoverBuilder	packages/nexa_ui/lib/src/widgets/builders/hover_builder.dart
 IconBuilder	packages/nexa_ui/lib/src/widgets/components/checkbox/my_check_box.dart
 IconExtension	packages/nexa_ui/lib/src/extensions/widget.dart
@@ -283,6 +280,7 @@ MyCollapseIconTextBuilder	packages/nexa_ui/lib/src/widgets/components/collapse/m
 MyCollapsePanel	packages/nexa_ui/lib/src/widgets/components/collapse/my_collapse_panel.dart
 MyCollapseStyle	packages/nexa_ui/lib/src/widgets/components/collapse/my_collapse.dart
 MyCollapseTreeNodeIntent	packages/nexa_ui/lib/src/widgets/components/tree/my_tree.dart
+MyColorExtension	packages/nexa_theme/lib/src/extensions/misc/color.dart
 MyColorHistoryController	packages/nexa_ui/lib/src/widgets/components/color_picker/my_color_picker.dart
 MyColorPicker	packages/nexa_ui/lib/src/widgets/components/color_picker/my_color_picker.dart
 MyColorPickerController	packages/nexa_ui/lib/src/widgets/components/color_picker/my_color_picker.dart
@@ -296,6 +294,8 @@ MyConnectionNetworkException	packages/nexa_network/lib/src/core/network_exceptio
 MyConnectivityProbe	packages/nexa_network/lib/src/core/connectivity_probe.dart
 MyContentDirection	packages/nexa_ui/lib/src/widgets/components/checkbox/my_check_box.dart
 MyContextMenu	packages/nexa_ui/lib/src/widgets/components/menu/my_context_menu.dart
+MyContextTheme	packages/nexa_theme/lib/src/extensions/context/theme.dart
+MyContextTypography	packages/nexa_theme/lib/src/extensions/context/typography.dart
 MyCupertinoSwitch	packages/nexa_ui/lib/src/widgets/components/switch/my_cupertino_switch.dart
 MyCyanColorScheme	packages/nexa_theme/lib/src/themes/color_schemes/cyan.dart
 MyDate	packages/nexa_core/lib/src/extensions/date/misc.dart
@@ -510,6 +510,7 @@ MyNetworkResponse	packages/nexa_network/lib/src/core/network_response.dart
 MyNetworkResponseDecoder	packages/nexa_network/lib/src/core/network_response_decoder.dart
 MyNeutralColorScheme	packages/nexa_theme/lib/src/themes/color_schemes/neutral.dart
 MyNoOverlayShape	packages/nexa_ui/lib/src/widgets/components/slider/my_slider_theme.dart
+MyNoThumbScrollBehavior	packages/nexa_theme/lib/src/themes/scroll_wrapper.dart
 MyNonAnimatedExpandIcon	packages/nexa_ui/lib/src/widgets/components/collapse/my_nonanimated_expand_icon.dart
 MyNotFoundNetworkException	packages/nexa_network/lib/src/core/network_exception.dart
 MyNoticeBar	packages/nexa_ui/lib/src/widgets/components/notice_bar/my_notice_bar.dart
@@ -689,6 +690,7 @@ MyStringMisc	packages/nexa_core/lib/src/extensions/string/misc.dart
 MyStringOperators	packages/nexa_core/lib/src/extensions/string/operators.dart
 MyStringSanitizers	packages/nexa_core/lib/src/extensions/string/sanitizers.dart
 MyStringSimilarity	packages/nexa_core/lib/src/extensions/string/string_similarity.dart
+MyStringToColor	packages/nexa_theme/lib/src/extensions/misc/color.dart
 MyStringValidators	packages/nexa_core/lib/src/extensions/string/validators.dart
 MySwipeCell	packages/nexa_ui/lib/src/widgets/components/swipe_cell/my_swipe_cell.dart
 MySwipeCellAction	packages/nexa_ui/lib/src/widgets/components/swipe_cell/my_swipe_cell_action.dart
@@ -738,7 +740,6 @@ MyTextarea	packages/nexa_ui/lib/src/widgets/components/text_area/textarea.dart
 MyTextareaFormField	packages/nexa_ui/lib/src/widgets/components/text_area/text_area_form_field.dart
 MyTheme	packages/nexa_theme/lib/src/themes/theme.dart
 MyThemeAnimation	packages/nexa_theme/lib/src/themes/theme.dart
-MyThemeAnimationState	packages/nexa_theme/lib/src/themes/theme.dart
 MyThemeData	packages/nexa_theme/lib/src/themes/theme.dart
 MyThemeDataTween	packages/nexa_theme/lib/src/themes/theme.dart
 MyThemePicker	packages/nexa_ui/lib/src/themes/my_theme_picker.dart
@@ -817,7 +818,6 @@ MyYellowColorScheme	packages/nexa_theme/lib/src/themes/color_schemes/yellow.dart
 MyZincColorScheme	packages/nexa_theme/lib/src/themes/color_schemes/zinc.dart
 NoLeadingSpaceFormatter	packages/nexa_ui/lib/src/constants/input_format.dart
 NoSpaceFormatter	packages/nexa_ui/lib/src/constants/input_format.dart
-NoThumbScrollBehavior	packages/nexa_theme/lib/src/themes/scroll_wrapper.dart
 NoWaveBehavior	packages/nexa_ui/lib/src/widgets/components/picker/no_wave_behavior.dart
 NumCallback	packages/nexa_core/lib/src/constants/types.dart
 NumEditController	packages/nexa_ui/lib/src/widgets/components/input/controllers/num_edit_controller.dart
@@ -893,7 +893,6 @@ StringSimilarity	packages/nexa_core/lib/src/extensions/string/string_similarity.
 StringSimilarityBuilder	packages/nexa_core/lib/src/extensions/string/string_similarity.dart
 StringSimilarityConfig	packages/nexa_core/lib/src/extensions/string/string_similarity.dart
 StringSimilarityError	packages/nexa_core/lib/src/extensions/string/string_similarity.dart
-StringToColor	packages/nexa_theme/lib/src/extensions/misc/color.dart
 SwipeMotion	packages/nexa_ui/lib/src/widgets/components/swipe_cell/my_swipe_cell_panel.dart
 SwiperCustomPagination	packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/swiper_pagination.dart
 SwiperDataBuilder	packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/swiper.dart

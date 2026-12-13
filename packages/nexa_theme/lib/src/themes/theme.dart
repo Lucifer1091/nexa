@@ -8,12 +8,13 @@ import 'typography.dart';
 /// The colors, typography and focus behavior of a design system theme.
 ///
 /// Provide it to the widget tree with [MyTheme].
+@immutable
 class MyThemeData {
   /// Creates theme data with the given [colorScheme].
   ///
   /// [typography] defaults to [MyTypography.geist] and [enableFocusOutline] to
   /// `true`.
-  MyThemeData({
+  const MyThemeData({
     required this.colorScheme,
     this.typography = const MyTypography.geist(),
     this.enableFocusOutline = true,
@@ -21,10 +22,10 @@ class MyThemeData {
 
   /// Creates the default theme data: the light blue color scheme, Geist
   /// typography and focus outlines enabled.
-  MyThemeData.defaults()
-    : colorScheme = MyBlueColorScheme.light(),
+  const MyThemeData.defaults()
+    : colorScheme = const MyBlueColorScheme.light(),
       enableFocusOutline = true,
-      typography = MyTypography.geist();
+      typography = const MyTypography.geist();
 
   /// The color tokens of the theme.
   final MyColorScheme colorScheme;
@@ -96,12 +97,23 @@ class MyTheme extends InheritedTheme {
 
   /// Returns the [MyThemeData] of the closest [MyTheme] ancestor.
   ///
-  /// Asserts in debug mode if there is none.
+  /// Throws a [FlutterError] if there is none; use [maybeOf] when a theme may
+  /// be missing.
   static MyThemeData of(BuildContext context) {
-    final theme = context.dependOnInheritedWidgetOfExactType<MyTheme>();
-    assert(theme != null, 'No MyTheme found in context');
-    return theme!.data;
+    final data = maybeOf(context);
+    if (data == null) {
+      throw FlutterError(
+        'MyTheme.of() was called with a context that has no MyTheme.\n'
+        'Wrap the app in MyUILayer (nexa_ui) or MyTheme.',
+      );
+    }
+    return data;
   }
+
+  /// Returns the [MyThemeData] of the closest [MyTheme] ancestor, or `null`
+  /// if there is none.
+  static MyThemeData? maybeOf(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<MyTheme>()?.data;
 
   @override
   bool updateShouldNotify(covariant MyTheme oldWidget) {
@@ -158,11 +170,11 @@ class MyThemeAnimation extends ImplicitlyAnimatedWidget {
   final Widget child;
 
   @override
-  MyThemeAnimationState createState() => MyThemeAnimationState();
+  AnimatedWidgetBaseState<MyThemeAnimation> createState() =>
+      _MyThemeAnimationState();
 }
 
-/// State of [MyThemeAnimation] that holds the theme tween.
-class MyThemeAnimationState extends AnimatedWidgetBaseState<MyThemeAnimation> {
+class _MyThemeAnimationState extends AnimatedWidgetBaseState<MyThemeAnimation> {
   MyThemeDataTween? _data;
 
   @override

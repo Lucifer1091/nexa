@@ -3,7 +3,7 @@
   "source": "packages/*/lib/**/*.dart",
   "generatedBy": "dart run tool/generate_catalog.dart",
   "fileCount": 589,
-  "publicSymbolCount": 956,
+  "publicSymbolCount": 955,
   "entrypointCount": 33,
   "entrypoints": [
     "package:nexa/nexa.dart",
@@ -1621,62 +1621,6 @@
       "directImportAllowed": true
     },
     {
-      "name": "ContextThemeExtension",
-      "kind": "extension",
-      "signature": "extension ContextThemeExtension on BuildContext",
-      "documentation": "Theme-oriented shortcuts for [BuildContext].\n\nWorks with package-specific theme types ([MyThemeData], [MyColorScheme]).\n\nExample:\n```dart\nfinal Color bg = context.themed<Color>(\n  Colors.white,\n  Colors.black,\n);\n```",
-      "members": [
-        "Brightness get platformBrightness",
-        "MyColorScheme get colorScheme",
-        "MyThemeData get theme",
-        "T themed <T> (T light, [T? dark])",
-        "bool get enableFocusOutline",
-        "bool get isDark"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_theme/lib/src/extensions/context/theme.dart",
-      "domain": "extensions",
-      "family": "context",
-      "reference": "references/extensions-context-widget.md",
-      "imports": [
-        "package:nexa_ui/extensions/context.dart",
-        "package:nexa_theme/context.dart",
-        "package:nexa_theme/nexa_theme.dart",
-        "package:nexa_ui/nexa_ui.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_ui/extensions/context.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "ContextTypographyExtension",
-      "kind": "extension",
-      "signature": "extension ContextTypographyExtension on BuildContext",
-      "documentation": "Typography shortcuts for [BuildContext].\n\nExposes [MyTypography] tokens directly from the active [MyTheme].\n\nExample:\n```dart\nText(\n  'Section Title',\n  style: context.textTheme.titleLarge,\n);\n```",
-      "members": [
-        "DefaultTextStyle get defaultTextStyle",
-        "MyTypography get textTheme"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_theme/lib/src/extensions/context/typography.dart",
-      "domain": "extensions",
-      "family": "context",
-      "reference": "references/extensions-context-widget.md",
-      "imports": [
-        "package:nexa_ui/extensions/context.dart",
-        "package:nexa_theme/context.dart",
-        "package:nexa_theme/nexa_theme.dart",
-        "package:nexa_ui/nexa_ui.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_ui/extensions/context.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
       "name": "ContextValueChanged",
       "kind": "typedef",
       "signature": "typedef ContextValueChanged<T> = void Function(BuildContext context, T value);",
@@ -3002,37 +2946,6 @@
         "package:nexa/nexa.dart"
       ],
       "recommendedImport": "package:nexa_ui/components.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "HexColor",
-      "kind": "extension",
-      "signature": "extension HexColor on Color",
-      "documentation": "Utility color transformations and serialization helpers.",
-      "members": [
-        "Color darken ([double percentage = .1])",
-        "Color lighten ([double percentage = .1])",
-        "Color scaleAlpha (double factor)",
-        "Color? mix (Color another, double amount)",
-        "String toHex ({bool leadingHashSign = true})",
-        "bool get isDark",
-        "bool get isLight",
-        "double get getBrightness",
-        "double get getLuminance"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_theme/lib/src/extensions/misc/color.dart",
-      "domain": "extensions",
-      "family": "misc",
-      "reference": "references/extensions-values.md",
-      "imports": [
-        "package:nexa_theme/color.dart",
-        "package:nexa_theme/nexa_theme.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_theme/color.dart",
       "internal": false,
       "directImportAllowed": true
     },
@@ -5938,7 +5851,7 @@
     {
       "name": "MyBorderRadius",
       "kind": "class",
-      "signature": "class MyBorderRadius",
+      "signature": "abstract final class MyBorderRadius",
       "documentation": "The [MyRadius] scale as uniform [BorderRadius] values.",
       "members": [
         "static const extraLarge;",
@@ -6075,7 +5988,7 @@
     {
       "name": "MyBoxShadows",
       "kind": "class",
-      "signature": "class MyBoxShadows",
+      "signature": "abstract final class MyBoxShadows",
       "documentation": "Elevation shadows of the design system, as lists for\n[BoxDecoration.boxShadow].\n\nThe scale goes from the subtle [sm] to the large [xl2].",
       "members": [
         "static const inner;",
@@ -8502,6 +8415,36 @@
       "directImportAllowed": true
     },
     {
+      "name": "MyColorExtension",
+      "kind": "extension",
+      "signature": "extension MyColorExtension on Color",
+      "documentation": "Color transformations and serialization helpers.",
+      "members": [
+        "Color darken ([double percentage = .1])",
+        "Color lighten ([double percentage = .1])",
+        "Color mix (Color another, double amount)",
+        "Color scaleAlpha (double factor)",
+        "String toHex ({bool leadingHashSign = true})",
+        "bool get isDark",
+        "bool get isLight",
+        "double get perceivedBrightness"
+      ],
+      "deprecation": "",
+      "platforms": [],
+      "source": "packages/nexa_theme/lib/src/extensions/misc/color.dart",
+      "domain": "extensions",
+      "family": "misc",
+      "reference": "references/extensions-values.md",
+      "imports": [
+        "package:nexa_theme/color.dart",
+        "package:nexa_theme/nexa_theme.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_theme/color.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
       "name": "MyColorHistoryController",
       "kind": "class",
       "signature": "class MyColorHistoryController extends ChangeNotifier",
@@ -8678,18 +8621,14 @@
     {
       "name": "MyColors",
       "kind": "class",
-      "signature": "class MyColors",
+      "signature": "abstract final class MyColors",
       "documentation": "Static color constants and color palettes (swatches) of the design system,\nwith helpers to look them up.",
       "members": [
-        "Map<String, MaterialColor> names;",
         "static MaterialColor fromColor (Color color)",
         "static MaterialColor fromHex (String hex)",
-        "static MaterialColor get (int index)",
-        "static MaterialColor pick (int selected)",
         "static MaterialColor random ([math.Random? random])",
-        "static MaterialColor? getOrNull (int index)",
-        "static MaterialColor? pickOrNull (int selected)",
         "static const List<MaterialColor> values;",
+        "static const Map<String, MaterialColor> names;",
         "static const amber;",
         "static const black;",
         "static const blue;",
@@ -8792,7 +8731,7 @@
         "static MyColorScheme lerp (MyColorScheme a, MyColorScheme b, double t)",
         "static const List<MyAccentColor> accentColors;",
         "static const List<MyBaseColor> baseColors;",
-        "static const List<String> schemes;"
+        "static final List<String> schemes;"
       ],
       "deprecation": "",
       "platforms": [],
@@ -8944,6 +8883,62 @@
         "package:nexa/nexa.dart"
       ],
       "recommendedImport": "package:nexa_ui/components/feedback.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
+      "name": "MyContextTheme",
+      "kind": "extension",
+      "signature": "extension MyContextTheme on BuildContext",
+      "documentation": "Theme-oriented shortcuts for [BuildContext].\n\nWorks with package-specific theme types ([MyThemeData], [MyColorScheme]).\n\nExample:\n```dart\nfinal Color bg = context.themed<Color>(\n  Colors.white,\n  Colors.black,\n);\n```",
+      "members": [
+        "Brightness get platformBrightness",
+        "MyColorScheme get colorScheme",
+        "MyThemeData get theme",
+        "T themed <T> (T light, [T? dark])",
+        "bool get enableFocusOutline",
+        "bool get isDark"
+      ],
+      "deprecation": "",
+      "platforms": [],
+      "source": "packages/nexa_theme/lib/src/extensions/context/theme.dart",
+      "domain": "extensions",
+      "family": "context",
+      "reference": "references/extensions-context-widget.md",
+      "imports": [
+        "package:nexa_ui/extensions/context.dart",
+        "package:nexa_theme/context.dart",
+        "package:nexa_theme/nexa_theme.dart",
+        "package:nexa_ui/nexa_ui.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_ui/extensions/context.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
+      "name": "MyContextTypography",
+      "kind": "extension",
+      "signature": "extension MyContextTypography on BuildContext",
+      "documentation": "Typography shortcuts for [BuildContext].\n\nExposes [MyTypography] tokens directly from the active [MyTheme].\n\nExample:\n```dart\nText(\n  'Section Title',\n  style: context.textTheme.titleLarge,\n);\n```",
+      "members": [
+        "DefaultTextStyle get defaultTextStyle",
+        "MyTypography get textTheme"
+      ],
+      "deprecation": "",
+      "platforms": [],
+      "source": "packages/nexa_theme/lib/src/extensions/context/typography.dart",
+      "domain": "extensions",
+      "family": "context",
+      "reference": "references/extensions-context-widget.md",
+      "imports": [
+        "package:nexa_ui/extensions/context.dart",
+        "package:nexa_theme/context.dart",
+        "package:nexa_theme/nexa_theme.dart",
+        "package:nexa_ui/nexa_ui.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_ui/extensions/context.dart",
       "internal": false,
       "directImportAllowed": true
     },
@@ -15785,6 +15780,32 @@
       "directImportAllowed": true
     },
     {
+      "name": "MyNoThumbScrollBehavior",
+      "kind": "class",
+      "signature": "class MyNoThumbScrollBehavior extends ScrollBehavior",
+      "documentation": "Scroll behavior without scrollbars that can be dragged with touch, mouse,\nstylus and trackpad.",
+      "members": [
+        "Set<PointerDeviceKind> get dragDevices",
+        "Widget buildScrollbar (BuildContext context, Widget child, ScrollableDetails details)"
+      ],
+      "deprecation": "",
+      "platforms": [],
+      "source": "packages/nexa_theme/lib/src/themes/scroll_wrapper.dart",
+      "domain": "theme",
+      "family": "scroll_wrapper",
+      "reference": "references/themes-and-styling.md",
+      "imports": [
+        "package:nexa_theme/nexa_theme.dart",
+        "package:nexa_theme/themes.dart",
+        "package:nexa_ui/nexa_ui.dart",
+        "package:nexa_ui/theme.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_theme/nexa_theme.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
       "name": "MyNoticeBar",
       "kind": "class",
       "signature": "class MyNoticeBar extends StatefulWidget",
@@ -17757,7 +17778,7 @@
     {
       "name": "MyRadi",
       "kind": "class",
-      "signature": "class MyRadi",
+      "signature": "abstract final class MyRadi",
       "documentation": "The [MyRadius] scale as circular [Radius] values.",
       "members": [
         "static const extraLarge;",
@@ -17916,7 +17937,7 @@
     {
       "name": "MyRadius",
       "kind": "class",
-      "signature": "class MyRadius",
+      "signature": "abstract final class MyRadius",
       "documentation": "Corner radius scale of the design system, in logical pixels.\n\nSee [MyRadi] for [Radius] values and [MyBorderRadius] for [BorderRadius]\nvalues.",
       "members": [
         "static const double extraLarge;",
@@ -18886,9 +18907,8 @@
       "name": "MyScrollBehavior",
       "kind": "class",
       "signature": "class MyScrollBehavior extends ScrollBehavior",
-      "documentation": "Scroll behavior with bouncing physics everywhere.\n\nA [MyScrollbar] is shown for vertical scrolling on desktop platforms, and\nAndroid uses a stretching overscroll indicator.",
+      "documentation": "Scroll behavior with each platform's native physics: bouncing on iOS and\nmacOS, clamping elsewhere.\n\nA [MyScrollbar] is shown for vertical scrolling on desktop platforms, and\nAndroid uses a stretching overscroll indicator.",
       "members": [
-        "ScrollPhysics getScrollPhysics (BuildContext context)",
         "Widget buildOverscrollIndicator (BuildContext context, Widget child, ScrollableDetails details)",
         "Widget buildScrollbar (BuildContext context, Widget child, ScrollableDetails details)",
         "const MyScrollBehavior ()"
@@ -21196,6 +21216,29 @@
       "directImportAllowed": true
     },
     {
+      "name": "MyStringToColor",
+      "kind": "extension",
+      "signature": "extension MyStringToColor on String",
+      "documentation": "String hex parser for [Color].",
+      "members": [
+        "Color fromHex ()"
+      ],
+      "deprecation": "",
+      "platforms": [],
+      "source": "packages/nexa_theme/lib/src/extensions/misc/color.dart",
+      "domain": "extensions",
+      "family": "misc",
+      "reference": "references/extensions-values.md",
+      "imports": [
+        "package:nexa_theme/color.dart",
+        "package:nexa_theme/nexa_theme.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_theme/color.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
       "name": "MyStringValidators",
       "kind": "extension",
       "signature": "extension MyStringValidators on String?",
@@ -22763,6 +22806,7 @@
         "const MyTheme ({required this.data, required super.child, super.key})",
         "final MyThemeData data;",
         "static MyThemeData of (BuildContext context)",
+        "static MyThemeData? maybeOf (BuildContext context)",
         "void debugFillProperties (DiagnosticPropertiesBuilder properties)"
       ],
       "deprecation": "",
@@ -22788,7 +22832,7 @@
       "signature": "class MyThemeAnimation extends ImplicitlyAnimatedWidget",
       "documentation": "Animates changes of [data] by implicitly interpolating the [MyTheme] it\nprovides.",
       "members": [
-        "MyThemeAnimationState createState ()",
+        "AnimatedWidgetBaseState<MyThemeAnimation> createState ()",
         "const MyThemeAnimation ({required this.data, required super.duration, required this.child, super.key, super.curve})",
         "final MyThemeData data;",
         "final Widget child;"
@@ -22811,43 +22855,17 @@
       "directImportAllowed": true
     },
     {
-      "name": "MyThemeAnimationState",
-      "kind": "class",
-      "signature": "class MyThemeAnimationState extends AnimatedWidgetBaseState<MyThemeAnimation>",
-      "documentation": "State of [MyThemeAnimation] that holds the theme tween.",
-      "members": [
-        "Widget build (BuildContext context)",
-        "void forEachTween (TweenVisitor<dynamic> visitor)"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_theme/lib/src/themes/theme.dart",
-      "domain": "theme",
-      "family": "theme",
-      "reference": "references/themes-and-styling.md",
-      "imports": [
-        "package:nexa_theme/nexa_theme.dart",
-        "package:nexa_theme/themes.dart",
-        "package:nexa_ui/nexa_ui.dart",
-        "package:nexa_ui/theme.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_theme/nexa_theme.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
       "name": "MyThemeData",
       "kind": "class",
-      "signature": "class MyThemeData",
+      "signature": "@immutable class MyThemeData",
       "documentation": "The colors, typography and focus behavior of a design system theme.\n\nProvide it to the widget tree with [MyTheme].",
       "members": [
         "Brightness get brightness",
-        "MyThemeData ({required this.colorScheme, this.typography = const MyTypography.geist(), this.enableFocusOutline = true})",
         "MyThemeData copyWith ({MyColorScheme? colorScheme, MyTypography? typography, bool? enableFocusOutline})",
-        "MyThemeData.defaults ()",
         "String toString ()",
         "bool operator == (Object other)",
+        "const MyThemeData ({required this.colorScheme, this.typography = const MyTypography.geist(), this.enableFocusOutline = true})",
+        "const MyThemeData.defaults ()",
         "final MyColorScheme colorScheme;",
         "final MyTypography typography;",
         "final bool enableFocusOutline;",
@@ -23677,7 +23695,7 @@
       "signature": "@immutable class MyTranslations",
       "documentation": "Visible strings used by the design system.\n\nEvery text that nexa_ui and nexa_services show by default comes from here,\nso an application can translate them in one place. Applications can\nsubclass this type or return a customized instance from\n[MyLocalizationsDelegate.resolver]. Strings that contain a placeholder in\nbraces, such as `{count}`, have it replaced before they are shown.",
       "members": [
-        "const MyTranslations ({this.loading = 'Loading…', this.retry = 'Retry', this.error = 'Something went wrong.', this.filePickFailed = 'Could not pick the file.', this.invalidFileFormat = 'Unsupported file format.', this.linkLaunchFailed = 'Could not open link. Please try again later.', this.dismiss = 'Dismiss', this.uploadImage = 'Upload image', this.uploadImagePrompt = 'How would you like to add the image?', this.captureFromCamera = 'Capture from camera', this.uploadFromGallery = 'Choose from gallery', this.uploadFile = 'Upload file', this.uploadFilePrompt = 'How would you like to add the file?', this.chooseFile = 'Choose file', this.cancel = 'Cancel', this.biometricReason = 'Confirm it’s you to continue.', this.confirm = 'Confirm', this.ok = 'OK', this.next = 'Next', this.previous = 'Previous', this.back = 'Back', this.save = 'Save', this.apply = 'Apply', this.clear = 'Clear', this.top = 'Top', this.tryAgain = 'Try Again', this.firstPage = 'First page', this.lastPage = 'Last page', ...",
+        "const MyTranslations ({this.loading = 'Loading…', this.retry = 'Retry', this.error = 'Something went wrong.', this.filePickFailed = 'Could not pick the file.', this.invalidFileFormat = 'Unsupported file format.', this.linkLaunchFailed = 'Could not open link. Please try again later.', this.dismiss = 'Dismiss', this.uploadImage = 'Upload image', this.uploadImagePrompt = 'How would you like to add the image?', this.captureFromCamera = 'Capture from camera', this.uploadFromGallery = 'Choose from gallery', this.uploadFile = 'Upload file', this.uploadFilePrompt = 'How would you like to add the file?', this.chooseFile = 'Choose file', this.cancel = 'Cancel', this.biometricReason = 'Confirm it’s you to continue.', this.confirm = 'Confirm', this.ok = 'OK', this.next = 'Next', this.previous = 'Previous', this.back = 'Back', this.save = 'Save', this.apply = 'Apply', this.clear = 'Clear', this.top = 'Top', this.tryAgain = 'Try again', this.firstPage = 'First page', this.lastPage = 'Last page', ...",
         "final String accentColor;",
         "final String accentColorDescription;",
         "final String accentColorLabel;",
@@ -24402,11 +24420,13 @@
     {
       "name": "MyTypography",
       "kind": "class",
-      "signature": "class MyTypography",
-      "documentation": "A set of text styles that matches the Material text theme slots.\n\nUse [MyTypography.geist] for the default Geist styles.",
+      "signature": "@immutable class MyTypography",
+      "documentation": "A set of text styles that matches the Material text theme slots.\n\nUse [MyTypography.geist] for the default Geist styles. Two typographies\nwith the same styles are equal.",
       "members": [
         "MyTypography copyWith ({TextStyle? displayLarge, TextStyle? displayMedium, TextStyle? displaySmall, TextStyle? headlineLarge, TextStyle? headlineMedium, TextStyle? headlineSmall, TextStyle? titleLarge, TextStyle? titleMedium, TextStyle? titleSmall, TextStyle? bodyLarge, TextStyle? bodyMedium, TextStyle? bodySmall, TextStyle? labelLarge, TextStyle? labelMedium, TextStyle? labelSmall})",
         "MyTypography scale (double factor)",
+        "String toString ()",
+        "bool operator == (Object other)",
         "const MyTypography ({required this.displayLarge, required this.displayMedium, required this.displaySmall, required this.headlineLarge, required this.headlineMedium, required this.headlineSmall, required this.titleLarge, required this.titleMedium, required this.titleSmall, required this.bodyLarge, required this.bodyMedium, required this.bodySmall, required this.labelLarge, required this.labelMedium, required this.labelSmall})",
         "const MyTypography.geist ({this.displayLarge = const TextStyle(fontSize: 57, height: 64 / 57, fontWeight: FontWeight.w400, fontFamily: _sans, package: fontPackage), this.displayMedium = const TextStyle(fontSize: 45, height: 52 / 45, fontWeight: FontWeight.w400, fontFamily: _sans, package: fontPackage), this.displaySmall = const TextStyle(fontSize: 36, height: 44 / 36, fontWeight: FontWeight.w400, fontFamily: _sans, package: fontPackage), this.headlineLarge = const TextStyle(fontSize: 32, height: 40 / 32, fontWeight: FontWeight.w400, fontFamily: _sans, package: fontPackage), this.headlineMedium = const TextStyle(fontSize: 28, height: 36 / 28, fontWeight: FontWeight.w400, fontFamily: _sans, package: fontPackage), this.headlineSmall = const TextStyle(fontSize: 24, height: 32 / 24, fontWeight: FontWeight.w400, fontFamily: _sans, package: fontPackage), this.titleLarge = const TextStyle(fontSize: 22, height: 28 / 22, fontWeight: FontWeight.w500, fontFamily: _sans, package: fontPackage), t...",
         "factory MyTypography.custom (String fontFamily, {String? package})",
@@ -24425,6 +24445,7 @@
         "final TextStyle titleLarge;",
         "final TextStyle titleMedium;",
         "final TextStyle titleSmall;",
+        "int get hashCode",
         "static MyTypography lerp (MyTypography a, MyTypography b, double t)",
         "static const String fontPackage;",
         "static const String kDefaultFontFamily;",
@@ -25234,32 +25255,6 @@
         "package:nexa/nexa.dart"
       ],
       "recommendedImport": "package:nexa_ui/nexa_ui.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "NoThumbScrollBehavior",
-      "kind": "class",
-      "signature": "class NoThumbScrollBehavior extends ScrollBehavior",
-      "documentation": "Scroll behavior without scrollbars that can be dragged with touch, mouse,\nstylus and trackpad.",
-      "members": [
-        "Set<PointerDeviceKind> get dragDevices",
-        "Widget buildScrollbar (BuildContext context, Widget child, ScrollableDetails details)"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_theme/lib/src/themes/scroll_wrapper.dart",
-      "domain": "theme",
-      "family": "scroll_wrapper",
-      "reference": "references/themes-and-styling.md",
-      "imports": [
-        "package:nexa_theme/nexa_theme.dart",
-        "package:nexa_theme/themes.dart",
-        "package:nexa_ui/nexa_ui.dart",
-        "package:nexa_ui/theme.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_theme/nexa_theme.dart",
       "internal": false,
       "directImportAllowed": true
     },
@@ -27396,29 +27391,6 @@
         "package:nexa/nexa.dart"
       ],
       "recommendedImport": "package:nexa_core/nexa_core.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "StringToColor",
-      "kind": "extension",
-      "signature": "extension StringToColor on String",
-      "documentation": "String hex parser for [Color].",
-      "members": [
-        "Color fromHex ()"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_theme/lib/src/extensions/misc/color.dart",
-      "domain": "extensions",
-      "family": "misc",
-      "reference": "references/extensions-values.md",
-      "imports": [
-        "package:nexa_theme/color.dart",
-        "package:nexa_theme/nexa_theme.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_theme/color.dart",
       "internal": false,
       "directImportAllowed": true
     },
@@ -33517,10 +33489,10 @@
       "internal": true,
       "directImportAllowed": false,
       "declarations": [
-        "ContextThemeExtension"
+        "MyContextTheme"
       ],
       "exportedDeclarations": [
-        "ContextThemeExtension"
+        "MyContextTheme"
       ],
       "exposedBy": [
         "package:nexa_ui/extensions/context.dart",
@@ -33543,10 +33515,10 @@
       "internal": true,
       "directImportAllowed": false,
       "declarations": [
-        "ContextTypographyExtension"
+        "MyContextTypography"
       ],
       "exportedDeclarations": [
-        "ContextTypographyExtension"
+        "MyContextTypography"
       ],
       "exposedBy": [
         "package:nexa_ui/extensions/context.dart",
@@ -33569,12 +33541,12 @@
       "internal": true,
       "directImportAllowed": false,
       "declarations": [
-        "HexColor",
-        "StringToColor"
+        "MyColorExtension",
+        "MyStringToColor"
       ],
       "exportedDeclarations": [
-        "HexColor",
-        "StringToColor"
+        "MyColorExtension",
+        "MyStringToColor"
       ],
       "exposedBy": [
         "package:nexa_theme/color.dart",
@@ -33644,7 +33616,7 @@
         "packages/nexa_theme/lib/src/themes/theme.dart",
         "packages/nexa_theme/lib/src/themes/typography.dart"
       ],
-      "privateDeclarationCount": 3,
+      "privateDeclarationCount": 4,
       "platforms": []
     },
     {
@@ -35146,17 +35118,17 @@
       "directImportAllowed": false,
       "declarations": [
         "DisableScrollbar",
+        "MyNoThumbScrollBehavior",
         "MyScrollBehavior",
         "MyScrollWrapper",
-        "MyScrollbar",
-        "NoThumbScrollBehavior"
+        "MyScrollbar"
       ],
       "exportedDeclarations": [
         "DisableScrollbar",
+        "MyNoThumbScrollBehavior",
         "MyScrollBehavior",
         "MyScrollWrapper",
-        "MyScrollbar",
-        "NoThumbScrollBehavior"
+        "MyScrollbar"
       ],
       "exposedBy": [
         "package:nexa_theme/nexa_theme.dart",
@@ -35185,14 +35157,12 @@
       "declarations": [
         "MyTheme",
         "MyThemeAnimation",
-        "MyThemeAnimationState",
         "MyThemeData",
         "MyThemeDataTween"
       ],
       "exportedDeclarations": [
         "MyTheme",
         "MyThemeAnimation",
-        "MyThemeAnimationState",
         "MyThemeData",
         "MyThemeDataTween"
       ],
@@ -35210,7 +35180,7 @@
         "packages/nexa_theme/lib/src/themes/scroll_wrapper.dart",
         "packages/nexa_theme/lib/src/themes/typography.dart"
       ],
-      "privateDeclarationCount": 0,
+      "privateDeclarationCount": 1,
       "platforms": []
     },
     {

@@ -14,7 +14,7 @@ import '../../themes/typography.dart';
 ///   style: context.textTheme.titleLarge,
 /// );
 /// ```
-extension ContextTypographyExtension on BuildContext {
+extension MyContextTypography on BuildContext {
   /// Returns the nearest [DefaultTextStyle] widget.
   ///
   /// Use `defaultTextStyle.style` to access the inherited [TextStyle].

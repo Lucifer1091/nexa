@@ -51,8 +51,10 @@ context.textTheme.titleLarge; // Geist text styles
   `MyTranslationsResolver` (via `MyUILayer` in nexa_ui, or
   `MyLocalizationsDelegate`).
 
-The Geist fonts add about 4.8 MB to the package. Their font families are
-`packages/nexa_theme/Geist` and `packages/nexa_theme/GeistMono`.
+Geist and Geist Mono ship as variable fonts (one upright and one italic file
+each, about 700 KB in all) that cover every weight from 100 to 900. Their
+font families are `packages/nexa_theme/Geist` and
+`packages/nexa_theme/GeistMono`.
 
 See [example/main.dart](example/main.dart).
 

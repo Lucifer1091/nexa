@@ -36,10 +36,12 @@ extension MyTypographyMaterialExtension on MyTypography {
 extension MyColorSchemeMaterialExtension on MyColorScheme {
   /// Returns a Material [ColorScheme] derived from this scheme.
   ///
-  /// The colors are seeded from [primary]. Then primary, secondary, accent (as
-  /// tertiary), destructive (as error), background (as surface), foreground,
-  /// border (as outline) and the matching `*Foreground` colors are overridden
-  /// with this scheme's tokens.
+  /// The colors are seeded from [primary], then overridden with this scheme's
+  /// tokens: primary, secondary, accent (as tertiary), destructive (as error)
+  /// and their `*Foreground` colors; background, card, popover and muted as
+  /// the surface and its container levels; border as outline and outline
+  /// variant. The scrim is black and the surface tint transparent. The
+  /// remaining roles, such as the `*Container` colors, come from the seed.
   ColorScheme toMaterialColorScheme() {
     final base = ColorScheme.fromSeed(
       seedColor: primary,
@@ -57,11 +59,19 @@ extension MyColorSchemeMaterialExtension on MyColorScheme {
       onError: destructiveForeground,
       surface: background,
       onSurface: foreground,
-      outline: border,
+      surfaceTint: Colors.transparent,
+      // Material 3 cards, dialogs, menus, sheets and navigation bars draw on
+      // these levels; derive them from the scheme instead of the seed palette.
+      surfaceContainerLowest: background,
+      surfaceContainerLow: card,
+      surfaceContainer: popover,
+      surfaceContainerHigh: popover,
+      surfaceContainerHighest: muted,
       onSurfaceVariant: mutedForeground,
-      surfaceContainerHighest: card,
-      inversePrimary: accent,
-      scrim: ring,
+      outline: border,
+      outlineVariant: border,
+      // Overlays dim the screen with a translucent scrim, so it must be black.
+      scrim: Colors.black,
     );
   }
 

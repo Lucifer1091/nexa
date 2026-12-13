@@ -68,6 +68,36 @@ void main() {
       expect(restored.toColorMap(), scheme.toColorMap());
     });
 
+    test('toJson keeps alpha, including fully transparent colors', () {
+      final scheme = MyColorScheme.fromName('blue').copyWith(
+        background: const Color(0x00FFFFFF),
+        border: const Color(0x0A000000),
+      );
+      final json = scheme.toJson();
+      expect(json['background'], '#00FFFFFF');
+      expect(json['border'], '#0A000000');
+      expect(MyColorScheme.fromJson(json), scheme);
+    });
+
+    test('fromJson names a missing or invalid color', () {
+      final json = MyColorScheme.fromName('blue').toJson();
+      Matcher namesToken(String token) => throwsA(
+        isA<FormatException>().having(
+          (e) => e.message,
+          'message',
+          contains(token),
+        ),
+      );
+      expect(
+        () => MyColorScheme.fromJson({...json}..remove('ring')),
+        namesToken('ring'),
+      );
+      expect(
+        () => MyColorScheme.fromJson({...json, 'card': 'nope'}),
+        namesToken('card'),
+      );
+    });
+
     test('equality and hashCode follow the tokens', () {
       final a = MyColorScheme.fromName('blue');
       final b = MyColorScheme.fromName('blue');
@@ -76,7 +106,10 @@ void main() {
       expect(a, b);
       expect(a.hashCode, b.hashCode);
       expect(a, isNot(c));
-      expect(a.toString(), contains('primary:'));
+      expect(a.toString(), startsWith('MyColorScheme(brightness: light'));
+      // A copy with the same tokens equals the built-in subclass.
+      expect(a.copyWith(), a);
+      expect(MyColorScheme.fromJson(a.toJson()), a);
     });
 
     test('lerp is the start and end colors at 0 and 1', () {
@@ -116,6 +149,17 @@ void main() {
       expect(scaled.displayLarge.fontSize, base.displayLarge.fontSize! * 2);
     });
 
+    test('typographies with the same styles are equal', () {
+      expect(MyTypography.custom('Inter'), MyTypography.custom('Inter'));
+      expect(
+        MyTypography.custom('Inter').hashCode,
+        MyTypography.custom('Inter').hashCode,
+      );
+      expect(MyTypography.custom('Inter'), isNot(MyTypography.custom('Lato')));
+      // ignore: prefer_const_constructors
+      expect(MyThemeData.defaults(), MyThemeData.defaults());
+    });
+
     test('copyWith and lerp', () {
       const base = MyTypography.geist();
       final bigger = base.copyWith(
@@ -139,10 +183,19 @@ void main() {
       expect(() => '12345'.fromHex(), throwsFormatException);
     });
 
+    test('fromHex accepts shorthand and spaces, and rejects a stray #', () {
+      expect('#fa0'.fromHex(), const Color(0xFFFFAA00));
+      expect('8fa0'.fromHex(), const Color(0x88FFAA00));
+      expect('  #1565C0 '.fromHex(), const Color(0xFF1565C0));
+      expect(() => '15#65C0'.fromHex(), throwsFormatException);
+      expect(() => '#12345g'.fromHex(), throwsFormatException);
+    });
+
     test('toHex is the inverse of fromHex', () {
       const color = Color(0x801565C0);
-      expect(color.toHex(), '#801565c0');
-      expect(color.toHex(leadingHashSign: false), '801565c0');
+      expect(color.toHex(), '#801565C0');
+      expect(color.toHex(leadingHashSign: false), '801565C0');
+      expect(const Color(0x00000000).toHex(), '#00000000');
       expect(color.toHex().fromHex(), color);
     });
 
@@ -169,10 +222,8 @@ void main() {
       );
       expect(const Color(0xFF000000).isDark, isTrue);
       expect(const Color(0xFFFFFFFF).isLight, isTrue);
-      expect(
-        const Color(0xFFFFFFFF).getLuminance,
-        greaterThan(const Color(0xFF000000).getLuminance),
-      );
+      expect(const Color(0xFFFFFFFF).perceivedBrightness, 255);
+      expect(const Color(0xFF000000).perceivedBrightness, 0);
     });
   });
 

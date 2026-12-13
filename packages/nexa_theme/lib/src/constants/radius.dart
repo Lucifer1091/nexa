@@ -4,9 +4,7 @@ import 'package:material_ui/material_ui.dart';
 ///
 /// See [MyRadi] for [Radius] values and [MyBorderRadius] for [BorderRadius]
 /// values.
-class MyRadius {
-  MyRadius._();
-
+abstract final class MyRadius {
   /// Small radius, 3 logical pixels.
   static const double small = 3;
 
@@ -24,9 +22,7 @@ class MyRadius {
 }
 
 /// The [MyRadius] scale as circular [Radius] values.
-class MyRadi {
-  MyRadi._();
-
+abstract final class MyRadi {
   /// A [Radius] of [MyRadius.small].
   static const small = Radius.circular(MyRadius.small);
 
@@ -44,9 +40,7 @@ class MyRadi {
 }
 
 /// The [MyRadius] scale as uniform [BorderRadius] values.
-class MyBorderRadius {
-  const MyBorderRadius._();
-
+abstract final class MyBorderRadius {
   /// A [BorderRadius] on all corners of [MyRadius.small].
   static const small = BorderRadius.all(MyRadi.small);
 

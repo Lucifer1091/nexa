@@ -267,7 +267,7 @@ void main() {
     );
     expect(find.text('40%'), findsOneWidget);
     expect(find.text('Loading…'), findsOneWidget);
-    expect(find.text('Re-Upload'), findsOneWidget);
+    expect(find.text('Upload again'), findsOneWidget);
     expect(find.text('Error'), findsOneWidget);
     await _dispose(tester);
   });

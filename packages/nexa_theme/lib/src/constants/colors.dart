@@ -8,9 +8,7 @@ import '../extensions/misc/color.dart';
 
 /// Static color constants and color palettes (swatches) of the design system,
 /// with helpers to look them up.
-class MyColors {
-  MyColors._();
-
+abstract final class MyColors {
   /// Opaque black.
   static const black = Color(0xff000000);
 
@@ -66,7 +64,7 @@ class MyColors {
   ];
 
   /// Maps the display name of each swatch in [values] to the swatch.
-  Map<String, MaterialColor> names = {
+  static const Map<String, MaterialColor> names = {
     'Slate': MyColors.slate,
     'Gray': MyColors.gray,
     'Zinc': MyColors.zinc,
@@ -99,31 +97,6 @@ class MyColors {
   ///
   /// Pass [random] (for example `Random(42)`) for repeatable results.
   static MaterialColor random([math.Random? random]) => values.random(random);
-
-  /// Returns the swatch of [values] counted from the end, so `0` is the last
-  /// one ([rose]).
-  ///
-  /// Throws a [RangeError] if [selected] is out of range.
-  static MaterialColor pick(int selected) {
-    return values.elementAt(values.length - selected - 1);
-  }
-
-  /// Like [pick], but returns `null` when [selected] is out of range.
-  static MaterialColor? pickOrNull(int selected) {
-    return values.elementAtOrNull(values.length - selected - 1);
-  }
-
-  /// Returns the swatch of [values] at [index].
-  ///
-  /// Throws a [RangeError] if [index] is out of range.
-  static MaterialColor get(int index) {
-    return values.elementAt(index);
-  }
-
-  /// Like [get], but returns `null` when [index] is out of range.
-  static MaterialColor? getOrNull(int index) {
-    return values.elementAtOrNull(index);
-  }
 
   /// Returns the swatch in [values] whose shade 500 equals [color].
   ///

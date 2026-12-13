@@ -1167,7 +1167,7 @@ tryJsonDecode('not json'); // null
 
 ### Purpose
 
-Utility color transformations and serialization helpers.
+Helpers for nullable booleans.
 
 ### Setup and platform
 
@@ -1197,27 +1197,7 @@ import 'package:nexa_core/duration.dart';
 
 ### Related public symbols
 
-`HexColor`, `MyBoolHelpers`, `MyDurationHelpers`, `MyPickedFileHelpers`, `StringToColor`
-
-### `HexColor`
-
-- Kind: extension
-- Import: `package:nexa_theme/color.dart`
-- Source: `packages/nexa_theme/lib/src/extensions/misc/color.dart`
-- Signature: `extension HexColor on Color`
-
-Utility color transformations and serialization helpers.
-
-Owned public members:
-- `Color darken ([double percentage = .1])`
-- `Color lighten ([double percentage = .1])`
-- `Color scaleAlpha (double factor)`
-- `Color? mix (Color another, double amount)`
-- `String toHex ({bool leadingHashSign = true})`
-- `bool get isDark`
-- `bool get isLight`
-- `double get getBrightness`
-- `double get getLuminance`
+`MyBoolHelpers`, `MyColorExtension`, `MyDurationHelpers`, `MyPickedFileHelpers`, `MyStringToColor`
 
 ### `MyBoolHelpers`
 
@@ -1240,6 +1220,25 @@ Owned public members:
 - `bool? or (bool? other)`
 - `bool? xor (bool? other)`
 - `int toInt ()`
+
+### `MyColorExtension`
+
+- Kind: extension
+- Import: `package:nexa_theme/color.dart`
+- Source: `packages/nexa_theme/lib/src/extensions/misc/color.dart`
+- Signature: `extension MyColorExtension on Color`
+
+Color transformations and serialization helpers.
+
+Owned public members:
+- `Color darken ([double percentage = .1])`
+- `Color lighten ([double percentage = .1])`
+- `Color mix (Color another, double amount)`
+- `Color scaleAlpha (double factor)`
+- `String toHex ({bool leadingHashSign = true})`
+- `bool get isDark`
+- `bool get isLight`
+- `double get perceivedBrightness`
 
 ### `MyDurationHelpers`
 
@@ -1301,12 +1300,12 @@ Owned public members:
 - `bool get isVideo`
 - `bool get isXml`
 
-### `StringToColor`
+### `MyStringToColor`
 
 - Kind: extension
 - Import: `package:nexa_theme/color.dart`
 - Source: `packages/nexa_theme/lib/src/extensions/misc/color.dart`
-- Signature: `extension StringToColor on String`
+- Signature: `extension MyStringToColor on String`
 
 String hex parser for [Color].
 

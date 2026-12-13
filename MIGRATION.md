@@ -124,6 +124,24 @@ To depend on less, map each old entrypoint to its new library:
     MyPlatform.isMacOS` from nexa_ui.
   - `MyUrlLauncher.launch(isNewTab:)` is gone; pass `webOnlyWindowName:
     '_blank'` (new tab) or `'_self'`.
+- **`nexa_theme` API changes:**
+  - `MyColors.pick`, `pickOrNull`, `get` and `getOrNull` are gone. Use
+    `MyColors.values[i]` (`pick(i)` counted from the end:
+    `MyColors.values.reversed.elementAt(i)`). `MyColors.names` is now
+    `static const`; it used to be an instance field nobody could reach.
+  - `Color.getBrightness` is now `perceivedBrightness`, and `getLuminance` is
+    gone; use Flutter's `computeLuminance()`. `mix` returns `Color`, not
+    `Color?`.
+  - `MyColorScheme.fromName` throws an `ArgumentError` for an unknown name
+    instead of an `Exception`, and `MyColorScheme.schemes` is `static final`
+    (it can't be used in `const` expressions).
+  - `MyColorScheme.fromJson` throws a `FormatException` naming the token for
+    a missing or invalid color, and `fromColors` an `ArgumentError`; both
+    used to fail on a null check in release builds.
+  - `MyTheme.of` throws a `FlutterError` without a `MyTheme` above it; the
+    new `MyTheme.maybeOf` returns `null`. `MyThemeAnimationState` is private.
+  - `MyColors`, `MyRadius`, `MyRadi`, `MyBorderRadius` and `MyBoxShadows` are
+    `abstract final`.
 - **`LifecycleEventHandler.isPaused`** can no longer be assigned; it, and
   `stateCurrent`, now read the binding's real lifecycle state.
 - **`List.replaceWhere(predicate, newElement: / replaceWith:)`**, which
@@ -198,6 +216,12 @@ To depend on less, map each old entrypoint to its new library:
   | `Biometric` | `MyBiometric` |
   | `BiometricResult` and its six subclasses | `MyBiometricResult`, `MyBiometricSuccess`, `MyBiometricCancelled`, `MyBiometricNotEnrolled`, `MyBiometricLockedOut`, `MyBiometricUnavailable`, `MyBiometricFailed` |
   | `XFileToMyPickedFile` (extension) | `MyXFileToPickedFile` |
+- **`nexa_theme` extensions and scroll behavior take the `My` prefix:**
+  `StringToColor` → `MyStringToColor`, `HexColor` → `MyColorExtension`,
+  `ContextThemeExtension` → `MyContextTheme`, `ContextTypographyExtension` →
+  `MyContextTypography`, `NoThumbScrollBehavior` →
+  `MyNoThumbScrollBehavior`. Only code that names an extension explicitly
+  (or hides it in an import) needs to change.
 
 - **Internals are no longer exported:** `TDPopupBasePanel`, the slider's
   `TDCapsule*` track shapes, `TDLoadingPainter` (unused, removed), the page
@@ -989,6 +1013,36 @@ To depend on less, map each old entrypoint to its new library:
     - `MyUrlLauncher` logs through the nexa logger (tag `MyUrlLauncher`).
     - `MyImageConverter` disposes the images and the temporary widget tree it
       creates.
+  - **`nexa_theme`:**
+    - `MyTypography` compares by value, so rebuilding `MyUILayer` no longer
+      notifies every widget that reads the theme, or restarts the theme
+      animation. `MyThemeData` is `@immutable` with `const` constructors.
+    - `MyColorScheme` equality ignores the subclass: a copy or a scheme read
+      from JSON equals the built-in scheme with the same colors.
+      `toString` starts with `MyColorScheme(`.
+    - `MyColorScheme.toJson` always writes eight hex digits, so transparent
+      colors keep their alpha (`0x00FFFFFF` used to come back opaque).
+    - `toHex()` writes upper case (`#FF2196F3`). `fromHex()` also accepts
+      `#RGB` / `#ARGB` shorthand and surrounding spaces, and rejects a `#`
+      anywhere but the start.
+    - `toMaterialColorScheme` maps the surface container levels, outline
+      variant and surface tint from the scheme, and the scrim is black (it
+      was the opaque `ring` color). Material 3 cards, dialogs, menus,
+      navigation bars and dividers now match the theme.
+    - `MyScrollBehavior` uses each platform's physics: bouncing on iOS and
+      macOS, clamping elsewhere. It used to bounce everywhere, so Android's
+      stretch effect never showed. Pass `physics:` to a scrollable to keep
+      bouncing.
+    - Geist and Geist Mono are variable fonts (Geist 1.10.0): about 700 KB
+      instead of 4.8 MB, with the same families, weights and italics. Glyphs
+      may differ slightly from the older static files.
+    - English strings use sentence case without ` !!`: `Try again`,
+      `Something went wrong`, `No records found`, `No internet connection`,
+      `Restricted access`, `404: Page not found`, `Select date` (and the
+      other `Select …` titles), `Last {count} months`, `This month` /
+      `Last month` / `This year` / `Last year`, `Refreshing…`, and
+      `Upload again` instead of `Re-Upload`. Update tests that find these
+      texts.
 
 The sections below are the history of `common_tools` itself.
 

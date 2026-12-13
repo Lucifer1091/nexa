@@ -1,11 +1,19 @@
 import 'dart:convert';
 import 'dart:io';
 
+/// Each family ships one variable font per style, which covers every weight
+/// from 100 to 900.
 const _expectedFamilies = {
-  'packages/nexa_theme/Geist': 'lib/fonts/geist/',
-  'packages/nexa_theme/GeistMono': 'lib/fonts/geist_mono/',
+  'packages/nexa_theme/Geist': {
+    'packages/nexa_theme/lib/fonts/geist/Geist-Variable.ttf': 'normal',
+    'packages/nexa_theme/lib/fonts/geist/Geist-Italic-Variable.ttf': 'italic',
+  },
+  'packages/nexa_theme/GeistMono': {
+    'packages/nexa_theme/lib/fonts/geist_mono/GeistMono-Variable.ttf': 'normal',
+    'packages/nexa_theme/lib/fonts/geist_mono/GeistMono-Italic-Variable.ttf':
+        'italic',
+  },
 };
-const _expectedWeights = {100, 200, 300, 400, 500, 600, 700, 800, 900};
 
 void main(List<String> arguments) {
   final manifestPath = arguments.isEmpty
@@ -42,27 +50,14 @@ void main(List<String> arguments) {
 
     final fonts = (entry['fonts'] as List<dynamic>)
         .cast<Map<String, dynamic>>();
-    final weights = fonts
-        .map((font) => font['weight'] as int?)
-        .whereType<int>()
-        .toSet();
-    if (weights.length != _expectedWeights.length ||
-        !weights.containsAll(_expectedWeights)) {
-      errors.add(
-        '${expected.key} has weights ${weights.toList()..sort()}; '
-        'expected ${_expectedWeights.toList()..sort()}',
-      );
-    }
-
-    for (final font in fonts) {
-      final asset = font['asset'] as String;
-      final expectedPrefix = 'packages/nexa_theme/${expected.value}';
-      if (!asset.startsWith(expectedPrefix)) {
-        errors.add(
-          'Unexpected asset for ${expected.key}: $asset '
-          '(expected prefix $expectedPrefix)',
-        );
-      }
+    final actual = {
+      for (final font in fonts)
+        font['asset'] as String: font['style'] as String? ?? 'normal',
+    };
+    final expectedAssets = expected.value;
+    if (actual.length != expectedAssets.length ||
+        expectedAssets.entries.any((e) => actual[e.key] != e.value)) {
+      errors.add('${expected.key} has fonts $actual; expected $expectedAssets');
     }
   }
 
@@ -75,6 +70,6 @@ void main(List<String> arguments) {
   }
 
   stdout.writeln(
-    'Verified package-owned Geist and GeistMono families with all weights.',
+    'Verified the package-owned Geist and GeistMono variable fonts.',
   );
 }

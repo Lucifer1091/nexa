@@ -164,7 +164,7 @@ Owned public members:
 - `static MyColorScheme lerp (MyColorScheme a, MyColorScheme b, double t)`
 - `static const List<MyAccentColor> accentColors;`
 - `static const List<MyBaseColor> baseColors;`
-- `static const List<String> schemes;`
+- `static final List<String> schemes;`
 
 ## Color Schemes
 
@@ -869,7 +869,7 @@ import 'package:nexa_theme/nexa_theme.dart';
 
 ### Related public symbols
 
-`DisableScrollbar`, `MyScrollBehavior`, `MyScrollWrapper`, `MyScrollbar`, `NoThumbScrollBehavior`
+`DisableScrollbar`, `MyNoThumbScrollBehavior`, `MyScrollBehavior`, `MyScrollWrapper`, `MyScrollbar`
 
 ### `DisableScrollbar`
 
@@ -886,6 +886,20 @@ Owned public members:
 - `const DisableScrollbar ({required this.child, super.key})`
 - `final Widget child;`
 
+### `MyNoThumbScrollBehavior`
+
+- Kind: class
+- Import: `package:nexa_theme/nexa_theme.dart`
+- Source: `packages/nexa_theme/lib/src/themes/scroll_wrapper.dart`
+- Signature: `class MyNoThumbScrollBehavior extends ScrollBehavior`
+
+Scroll behavior without scrollbars that can be dragged with touch, mouse,
+stylus and trackpad.
+
+Owned public members:
+- `Set<PointerDeviceKind> get dragDevices`
+- `Widget buildScrollbar (BuildContext context, Widget child, ScrollableDetails details)`
+
 ### `MyScrollBehavior`
 
 - Kind: class
@@ -893,13 +907,13 @@ Owned public members:
 - Source: `packages/nexa_theme/lib/src/themes/scroll_wrapper.dart`
 - Signature: `class MyScrollBehavior extends ScrollBehavior`
 
-Scroll behavior with bouncing physics everywhere.
+Scroll behavior with each platform's native physics: bouncing on iOS and
+macOS, clamping elsewhere.
 
 A [MyScrollbar] is shown for vertical scrolling on desktop platforms, and
 Android uses a stretching overscroll indicator.
 
 Owned public members:
-- `ScrollPhysics getScrollPhysics (BuildContext context)`
 - `Widget buildOverscrollIndicator (BuildContext context, Widget child, ScrollableDetails details)`
 - `Widget buildScrollbar (BuildContext context, Widget child, ScrollableDetails details)`
 - `const MyScrollBehavior ()`
@@ -935,20 +949,6 @@ Owned public members:
 - `final ScrollbarThemeData? theme;`
 - `final Widget child;`
 
-### `NoThumbScrollBehavior`
-
-- Kind: class
-- Import: `package:nexa_theme/nexa_theme.dart`
-- Source: `packages/nexa_theme/lib/src/themes/scroll_wrapper.dart`
-- Signature: `class NoThumbScrollBehavior extends ScrollBehavior`
-
-Scroll behavior without scrollbars that can be dragged with touch, mouse,
-stylus and trackpad.
-
-Owned public members:
-- `Set<PointerDeviceKind> get dragDevices`
-- `Widget buildScrollbar (BuildContext context, Widget child, ScrollableDetails details)`
-
 ## Theme
 
 ### Purpose
@@ -981,7 +981,7 @@ import 'package:nexa_theme/nexa_theme.dart';
 
 ### Related public symbols
 
-`MyTheme`, `MyThemeAnimation`, `MyThemeAnimationState`, `MyThemeData`, `MyThemeDataTween`
+`MyTheme`, `MyThemeAnimation`, `MyThemeData`, `MyThemeDataTween`
 
 ### `MyTheme`
 
@@ -1000,6 +1000,7 @@ Owned public members:
 - `const MyTheme ({required this.data, required super.child, super.key})`
 - `final MyThemeData data;`
 - `static MyThemeData of (BuildContext context)`
+- `static MyThemeData? maybeOf (BuildContext context)`
 - `void debugFillProperties (DiagnosticPropertiesBuilder properties)`
 
 ### `MyThemeAnimation`
@@ -1013,30 +1014,17 @@ Animates changes of [data] by implicitly interpolating the [MyTheme] it
 provides.
 
 Owned public members:
-- `MyThemeAnimationState createState ()`
+- `AnimatedWidgetBaseState<MyThemeAnimation> createState ()`
 - `const MyThemeAnimation ({required this.data, required super.duration, required this.child, super.key, super.curve})`
 - `final MyThemeData data;`
 - `final Widget child;`
-
-### `MyThemeAnimationState`
-
-- Kind: class
-- Import: `package:nexa_theme/nexa_theme.dart`
-- Source: `packages/nexa_theme/lib/src/themes/theme.dart`
-- Signature: `class MyThemeAnimationState extends AnimatedWidgetBaseState<MyThemeAnimation>`
-
-State of [MyThemeAnimation] that holds the theme tween.
-
-Owned public members:
-- `Widget build (BuildContext context)`
-- `void forEachTween (TweenVisitor<dynamic> visitor)`
 
 ### `MyThemeData`
 
 - Kind: class
 - Import: `package:nexa_theme/nexa_theme.dart`
 - Source: `packages/nexa_theme/lib/src/themes/theme.dart`
-- Signature: `class MyThemeData`
+- Signature: `@immutable class MyThemeData`
 
 The colors, typography and focus behavior of a design system theme.
 
@@ -1044,11 +1032,11 @@ Provide it to the widget tree with [MyTheme].
 
 Owned public members:
 - `Brightness get brightness`
-- `MyThemeData ({required this.colorScheme, this.typography = const MyTypography.geist(), this.enableFocusOutline = true})`
 - `MyThemeData copyWith ({MyColorScheme? colorScheme, MyTypography? typography, bool? enableFocusOutline})`
-- `MyThemeData.defaults ()`
 - `String toString ()`
 - `bool operator == (Object other)`
+- `const MyThemeData ({required this.colorScheme, this.typography = const MyTypography.geist(), this.enableFocusOutline = true})`
+- `const MyThemeData.defaults ()`
 - `final MyColorScheme colorScheme;`
 - `final MyTypography typography;`
 - `final bool enableFocusOutline;`
@@ -1107,15 +1095,18 @@ import 'package:nexa_theme/nexa_theme.dart';
 - Kind: class
 - Import: `package:nexa_theme/nexa_theme.dart`
 - Source: `packages/nexa_theme/lib/src/themes/typography.dart`
-- Signature: `class MyTypography`
+- Signature: `@immutable class MyTypography`
 
 A set of text styles that matches the Material text theme slots.
 
-Use [MyTypography.geist] for the default Geist styles.
+Use [MyTypography.geist] for the default Geist styles. Two typographies
+with the same styles are equal.
 
 Owned public members:
 - `MyTypography copyWith ({TextStyle? displayLarge, TextStyle? displayMedium, TextStyle? displaySmall, TextStyle? headlineLarge, TextStyle? headlineMedium, TextStyle? headlineSmall, TextStyle? titleLarge, TextStyle? titleMedium, TextStyle? titleSmall, TextStyle? bodyLarge, TextStyle? bodyMedium, TextStyle? bodySmall, TextStyle? labelLarge, TextStyle? labelMedium, TextStyle? labelSmall})`
 - `MyTypography scale (double factor)`
+- `String toString ()`
+- `bool operator == (Object other)`
 - `const MyTypography ({required this.displayLarge, required this.displayMedium, required this.displaySmall, required this.headlineLarge, required this.headlineMedium, required this.headlineSmall, required this.titleLarge, required this.titleMedium, required this.titleSmall, required this.bodyLarge, required this.bodyMedium, required this.bodySmall, required this.labelLarge, required this.labelMedium, required this.labelSmall})`
 - `const MyTypography.geist ({this.displayLarge = const TextStyle(fontSize: 57, height: 64 / 57, fontWeight: FontWeight.w400, fontFamily: _sans, package: fontPackage), this.displayMedium = const TextStyle(fontSize: 45, height: 52 / 45, fontWeight: FontWeight.w400, fontFamily: _sans, package: fontPackage), this.displaySmall = const TextStyle(fontSize: 36, height: 44 / 36, fontWeight: FontWeight.w400, fontFamily: _sans, package: fontPackage), this.headlineLarge = const TextStyle(fontSize: 32, height: 40 / 32, fontWeight: FontWeight.w400, fontFamily: _sans, package: fontPackage), this.headlineMedium = const TextStyle(fontSize: 28, height: 36 / 28, fontWeight: FontWeight.w400, fontFamily: _sans, package: fontPackage), this.headlineSmall = const TextStyle(fontSize: 24, height: 32 / 24, fontWeight: FontWeight.w400, fontFamily: _sans, package: fontPackage), this.titleLarge = const TextStyle(fontSize: 22, height: 28 / 22, fontWeight: FontWeight.w500, fontFamily: _sans, package: fontPackage), t...`
 - `factory MyTypography.custom (String fontFamily, {String? package})`
@@ -1134,6 +1125,7 @@ Owned public members:
 - `final TextStyle titleLarge;`
 - `final TextStyle titleMedium;`
 - `final TextStyle titleSmall;`
+- `int get hashCode`
 - `static MyTypography lerp (MyTypography a, MyTypography b, double t)`
 - `static const String fontPackage;`
 - `static const String kDefaultFontFamily;`

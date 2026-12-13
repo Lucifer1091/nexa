@@ -14,16 +14,12 @@ import '../../themes/theme.dart';
 ///   Colors.black,
 /// );
 /// ```
-extension ContextThemeExtension on BuildContext {
+extension MyContextTheme on BuildContext {
   /// Returns the active package theme for this context.
   MyThemeData get theme => MyTheme.of(this);
 
-  /// Returns `true` when the active theme is dark.
-  ///
-  /// This checks both `theme.brightness` and `colorScheme.brightness`.
-  bool get isDark =>
-      theme.brightness == Brightness.dark ||
-      colorScheme.brightness == Brightness.dark;
+  /// Returns `true` when the active color scheme is dark.
+  bool get isDark => theme.brightness == Brightness.dark;
 
   /// Returns platform brightness from [MediaQuery].
   ///

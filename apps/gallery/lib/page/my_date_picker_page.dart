@@ -59,7 +59,7 @@ class _MyDatePickerPageState extends State<MyDatePickerPage> {
 
   Widget _dateTimeField(BuildContext context) {
     return MyDateField(
-      placeholder: 'Select Date & Time',
+      placeholder: 'Select date & time',
       margin: EdgeInsets.symmetric(horizontal: 16),
       leading: Icon(
         LucideIcons.calendar,
@@ -72,7 +72,7 @@ class _MyDatePickerPageState extends State<MyDatePickerPage> {
 
   Widget _dateField(BuildContext context) {
     return MyDateField(
-      placeholder: 'Select Date',
+      placeholder: 'Select date',
       margin: EdgeInsets.symmetric(horizontal: 16),
       leading: Icon(
         LucideIcons.calendar,
@@ -92,7 +92,7 @@ class _MyDatePickerPageState extends State<MyDatePickerPage> {
         children: [
           MyDateFormField(
             mode: DateTimeFieldPickerMode.date,
-            placeholder: 'Select Date',
+            placeholder: 'Select date',
             leading: Icon(
               LucideIcons.calendar,
               color: context.colorScheme.mutedForeground,

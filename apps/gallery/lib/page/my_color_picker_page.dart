@@ -74,7 +74,7 @@ class _MyColorPickerPageState extends State<MyColorPickerPage> {
     return MyColorPicker(
       value: _dialogColor,
       presentation: MyColorPickerPresentation.dialog,
-      dialogTitle: const Text('Select Color'),
+      dialogTitle: const Text('Select color'),
       showLabel: true,
       showAlpha: true,
       onChanged: (value) => setState(() => _dialogColor = value),

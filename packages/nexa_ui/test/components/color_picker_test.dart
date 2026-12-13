@@ -331,7 +331,7 @@ void main() {
       );
       await tester.tap(find.byType(MyButton).first);
       await tester.pumpAndSettle();
-      expect(find.text('Select Color'), findsOneWidget);
+      expect(find.text('Select color'), findsOneWidget);
       await tester.tap(find.byKey(const Key('my-color-picker-dialog-history')));
       await tester.pumpAndSettle();
       await tester.tap(
@@ -362,10 +362,10 @@ void main() {
         find.byKey(const Key('my-color-picker-dialog-eye-dropper')),
       );
       await tester.pumpAndSettle();
-      expect(find.text('Select Color'), findsOneWidget);
+      expect(find.text('Select color'), findsOneWidget);
       await tester.tap(find.byKey(const Key('my-color-picker-dialog-cancel')));
       await tester.pumpAndSettle();
-      expect(find.text('Select Color'), findsNothing);
+      expect(find.text('Select color'), findsNothing);
       await disposeApp(tester);
     });
 
@@ -382,7 +382,7 @@ void main() {
       );
       await tester.tap(find.byType(MyButton).first);
       await tester.pumpAndSettle();
-      expect(find.text('Select Color'), findsNothing);
+      expect(find.text('Select color'), findsNothing);
       await disposeApp(tester);
     });
   });
