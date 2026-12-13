@@ -81,4 +81,31 @@ void main() {
 
     expect(await File(target).readAsString(), 'from memory');
   });
+
+  test('fromPath guesses the MIME type and is not in memory', () async {
+    final source = File(p.join(dir.path, 'photo.png'));
+    await source.writeAsBytes([1]);
+
+    final file = MyPickedFile.fromPath(source.path);
+
+    expect(file.mimeType, 'image/png');
+    expect(file.isInMemory, isFalse);
+    expect(
+      file.toString(),
+      'MyPickedFile(photo.png, image/png, ${source.path})',
+    );
+  });
+
+  test('openRead past the end matches an in-memory file', () async {
+    final source = File(p.join(dir.path, 'short.txt'));
+    await source.writeAsString('abc');
+    final onDisk = MyPickedFile.fromPath(source.path);
+    final inMemory = MyPickedFile.fromData(await source.readAsBytes());
+
+    Future<List<int>> read(MyPickedFile f) async =>
+        (await f.openRead(1, 100).toList()).expand((c) => c).toList();
+
+    expect(await read(onDisk), utf8.encode('bc'));
+    expect(await read(inMemory), utf8.encode('bc'));
+  });
 }

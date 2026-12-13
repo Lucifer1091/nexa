@@ -27,6 +27,25 @@ void main() {
     expect(utf8.decode(chunks.expand((c) => c).toList()), 'a');
   });
 
+  test('fromPath shares one fetch and fixes lastModified', () async {
+    final blob = web.Blob(
+      [Uint8List.fromList(utf8.encode('abc')).toJS].toJS,
+      web.BlobPropertyBag(type: 'text/plain'),
+    );
+    final url = web.URL.createObjectURL(blob);
+    addTearDown(() => web.URL.revokeObjectURL(url));
+
+    final file = MyPickedFile.fromPath(url, name: 'a.txt');
+    final results = await Future.wait([file.readAsBytes(), file.readAsBytes()]);
+
+    expect(identical(results[0], results[1]), isTrue);
+    expect(file.mimeType, 'text/plain');
+    expect(file.isInMemory, isFalse);
+    expect(await file.lastModified(), await file.lastModified());
+    final past = await file.openRead(1, 100).toList();
+    expect(utf8.decode(past.expand((c) => c).toList()), 'bc');
+  });
+
   test('fromPath reports a failed fetch', () async {
     final file = MyPickedFile.fromPath('/does-not-exist-${DateTime.now()}');
     await expectLater(file.readAsBytes(), throwsStateError);

@@ -6,12 +6,8 @@ import 'package:nexa_ui/nexa_ui.dart';
 
 import '../support/pump.dart';
 
-MyPickedFile _file(String name, {int length = 10}) => MyPickedFile.fromData(
-  Uint8List(length),
-  name: name,
-  path: name,
-  length: length,
-);
+MyPickedFile _file(String name, {int length = 10}) =>
+    MyPickedFile.fromData(Uint8List(length), name: name, path: name);
 
 /// Hosts a [MyUpload] whose files live in parent state, the way apps use it:
 /// every onChange replaces the list.

@@ -55,6 +55,29 @@ To depend on less, map each old entrypoint to its new library:
   members and the same `fromPath` / `fromData` factories, but it can no longer
   be extended; implement it instead. Convert from and to `XFile` with
   `xFile.toMyPickedFile()` and `pickedFile.toXFile()` from `nexa_services`.
+  Further changes:
+  - Classes that implement `MyPickedFile` must add `bool get isInMemory`:
+    `true` when the contents are held in memory and `path` is only a label.
+    `toXFile()` uses it, so an in-memory file with a path keeps its bytes
+    instead of pointing the `XFile` at a path that may not exist.
+  - `MyPickedFile.fromData` no longer takes `length`; the size is always the
+    number of bytes.
+  - `fromData` takes `name` from the last segment of `path` when no `name` is
+    given, as `fromPath` already did. Both decode URL paths, so
+    `.../a%20b.pdf?x=1` gives `a b.pdf`.
+  - Both factories guess `mimeType` from the extension when none is given;
+    the lookup is public as `MyPickedFile.guessMimeType(fileName)`. Wrapped
+    `XFile`s without a MIME type use the same guess.
+  - `openRead` with an `end` past the end of the file stops at the end on
+    every platform. In-memory and web files used to throw a `RangeError`.
+  - `readAsBytes()` on in-memory and web files returns an unmodifiable view;
+    copy it before changing it.
+  - On the web, `lastModified()` without a given time is fixed when the file
+    is created instead of changing on every call. Calls to `readAsBytes()`
+    made at the same time share one fetch, a failed fetch is retried on the
+    next call, and network failures throw a `StateError`. `saveTo` uses only
+    the last segment of its path as the download name.
+  - Files print as `MyPickedFile(photo.png, image/png, /path)`.
 - **`Map.printDebug`** logs through the nexa logger, in debug builds only.
 - **`Biometric.authenticate` returns a `BiometricResult`** instead of `bool`:
   `BiometricSuccess`, `BiometricCancelled`, `BiometricNotEnrolled`,

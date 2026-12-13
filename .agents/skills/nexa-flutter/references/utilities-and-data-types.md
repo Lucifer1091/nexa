@@ -1742,8 +1742,10 @@ Owned public members:
 - `String get name`
 - `String get path`
 - `String? get mimeType`
-- `factory MyPickedFile.fromData (Uint8List bytes, {String? mimeType, String? name, int? length, DateTime? lastModified, String? path})`
+- `bool get isInMemory`
+- `factory MyPickedFile.fromData (Uint8List bytes, {String? mimeType, String? name, DateTime? lastModified, String? path})`
 - `factory MyPickedFile.fromPath (String path, {String? mimeType, String? name, int? length, DateTime? lastModified})`
+- `static String? guessMimeType (String fileName)`
 
 ## Utilities
 

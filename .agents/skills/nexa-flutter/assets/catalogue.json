@@ -16563,8 +16563,10 @@
         "String get name",
         "String get path",
         "String? get mimeType",
-        "factory MyPickedFile.fromData (Uint8List bytes, {String? mimeType, String? name, int? length, DateTime? lastModified, String? path})",
-        "factory MyPickedFile.fromPath (String path, {String? mimeType, String? name, int? length, DateTime? lastModified})"
+        "bool get isInMemory",
+        "factory MyPickedFile.fromData (Uint8List bytes, {String? mimeType, String? name, DateTime? lastModified, String? path})",
+        "factory MyPickedFile.fromPath (String path, {String? mimeType, String? name, int? length, DateTime? lastModified})",
+        "static String? guessMimeType (String fileName)"
       ],
       "deprecation": "",
       "platforms": [
@@ -30060,7 +30062,9 @@
       "internal": true,
       "directImportAllowed": false,
       "declarations": [
-        "MyPickedFile"
+        "MyPickedFile",
+        "describePickedFile",
+        "sliceBytes"
       ],
       "exportedDeclarations": [
         "MyPickedFile"
@@ -30079,7 +30083,7 @@
         "packages/nexa_core/lib/src/models/_picked_file_platform_stub.dart",
         "packages/nexa_core/lib/src/models/_picked_file_platform_web.dart"
       ],
-      "privateDeclarationCount": 1,
+      "privateDeclarationCount": 2,
       "platforms": [
         "io",
         "js_interop"

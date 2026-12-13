@@ -5,8 +5,8 @@ import 'picked_file.dart';
 /// Fallback for platforms with neither `dart:io` nor `dart:js_interop`.
 MyPickedFile createPathFile(
   String path, {
+  required String name,
   String? mimeType,
-  String? name,
   int? length,
   DateTime? lastModified,
 }) => throw UnsupportedError(

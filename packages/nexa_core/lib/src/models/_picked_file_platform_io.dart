@@ -2,26 +2,26 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 
-import 'package:path/path.dart' as p;
-
 import 'picked_file.dart';
 
 /// Creates a [MyPickedFile] backed by a `dart:io` [File].
+///
+/// [name] and [mimeType] are already resolved by [MyPickedFile.fromPath].
 MyPickedFile createPathFile(
   String path, {
+  required String name,
   String? mimeType,
-  String? name,
   int? length,
   DateTime? lastModified,
 }) => _IoPickedFile(
   File(path),
-  mimeType: mimeType,
   name: name,
+  mimeType: mimeType,
   length: length,
   lastModified: lastModified,
 );
 
-/// Writes [bytes] to the file at [path].
+/// Writes [bytes] to the file at [path], replacing any file already there.
 Future<void> saveBytes(Uint8List bytes, String path, {String? mimeType}) async {
   await File(path).writeAsBytes(bytes, flush: true);
 }
@@ -29,11 +29,11 @@ Future<void> saveBytes(Uint8List bytes, String path, {String? mimeType}) async {
 final class _IoPickedFile implements MyPickedFile {
   _IoPickedFile(
     this._file, {
+    required this.name,
     this.mimeType,
-    String? name,
     this._length,
     this._lastModified,
-  }) : name = name ?? p.basename(_file.path);
+  });
 
   final File _file;
   final int? _length;
@@ -47,6 +47,9 @@ final class _IoPickedFile implements MyPickedFile {
 
   @override
   final String? mimeType;
+
+  @override
+  bool get isInMemory => false;
 
   @override
   Future<int> length() async => _length ?? await _file.length();
@@ -71,4 +74,7 @@ final class _IoPickedFile implements MyPickedFile {
   Future<void> saveTo(String path) async {
     await _file.copy(path);
   }
+
+  @override
+  String toString() => describePickedFile(this);
 }

@@ -9,21 +9,24 @@ import 'picked_file.dart';
 
 /// Creates a [MyPickedFile] whose contents are fetched from the URL [path]
 /// (for example a `blob:` URL).
+///
+/// [name] and [mimeType] are already resolved by [MyPickedFile.fromPath].
 MyPickedFile createPathFile(
   String path, {
+  required String name,
   String? mimeType,
-  String? name,
   int? length,
   DateTime? lastModified,
 }) => _UrlPickedFile(
   path,
-  mimeType: mimeType,
   name: name,
+  mimeType: mimeType,
   length: length,
   lastModified: lastModified,
 );
 
-/// Starts a browser download of [bytes], suggesting [path] as the file name.
+/// Starts a browser download of [bytes], suggesting the last segment of
+/// [path] as the file name.
 Future<void> saveBytes(Uint8List bytes, String path, {String? mimeType}) async {
   final blob = web.Blob(
     [bytes.toJS].toJS,
@@ -35,7 +38,9 @@ Future<void> saveBytes(Uint8List bytes, String path, {String? mimeType}) async {
   Timer(const Duration(minutes: 1), () => web.URL.revokeObjectURL(url));
 }
 
-void _download(String url, String fileName) {
+void _download(String url, String path) {
+  // Browsers ignore folders in the suggested name; keep only the file name.
+  final String fileName = path.split(RegExp(r'[/\\]')).last;
   final anchor = web.HTMLAnchorElement()
     ..href = url
     ..download = fileName
@@ -48,15 +53,15 @@ void _download(String url, String fileName) {
 final class _UrlPickedFile implements MyPickedFile {
   _UrlPickedFile(
     this.path, {
+    required this.name,
     this.mimeType,
-    String? name,
     this._length,
-    this._lastModified,
-  }) : name = name ?? Uri.tryParse(path)?.pathSegments.lastOrNull ?? '';
+    DateTime? lastModified,
+  }) : _lastModified = lastModified ?? DateTime.now();
 
   final int? _length;
-  final DateTime? _lastModified;
-  Uint8List? _cache;
+  final DateTime _lastModified;
+  Future<Uint8List>? _bytes;
 
   @override
   final String path;
@@ -68,23 +73,48 @@ final class _UrlPickedFile implements MyPickedFile {
   final String? mimeType;
 
   @override
+  bool get isInMemory => false;
+
+  @override
   Future<int> length() async => _length ?? (await readAsBytes()).length;
 
+  /// The given time, or when this object was created; browsers don't expose
+  /// a modification time for URLs.
   @override
-  Future<DateTime> lastModified() async => _lastModified ?? DateTime.now();
+  Future<DateTime> lastModified() async => _lastModified;
 
+  /// Fetches the URL once; calls made while a fetch is running share it, and
+  /// a failed fetch is retried on the next call.
   @override
-  Future<Uint8List> readAsBytes() async {
-    final cached = _cache;
-    if (cached != null) return cached;
-    final response = await web.window.fetch(path.toJS).toDart;
+  Future<Uint8List> readAsBytes() {
+    final Future<Uint8List>? running = _bytes;
+    if (running != null) return running;
+    final Future<Uint8List> fetch = _bytes = _fetch();
+    unawaited(
+      fetch.then<void>(
+        (_) {},
+        onError: (Object _) {
+          if (identical(_bytes, fetch)) _bytes = null;
+        },
+      ),
+    );
+    return fetch;
+  }
+
+  Future<Uint8List> _fetch() async {
+    final web.Response response;
+    try {
+      response = await web.window.fetch(path.toJS).toDart;
+    } catch (error) {
+      throw StateError('Could not read $path: $error');
+    }
     if (!response.ok) {
       throw StateError(
         'Could not read $path: HTTP ${response.status} ${response.statusText}',
       );
     }
     final buffer = await response.arrayBuffer().toDart;
-    return _cache = buffer.toDart.asUint8List();
+    return buffer.toDart.asUint8List().asUnmodifiableView();
   }
 
   @override
@@ -93,12 +123,14 @@ final class _UrlPickedFile implements MyPickedFile {
 
   @override
   Stream<Uint8List> openRead([int? start, int? end]) async* {
-    final bytes = await readAsBytes();
-    yield Uint8List.sublistView(bytes, start ?? 0, end ?? bytes.length);
+    yield sliceBytes(await readAsBytes(), start, end);
   }
 
   @override
   Future<void> saveTo(String path) async {
     _download(this.path, path);
   }
+
+  @override
+  String toString() => describePickedFile(this);
 }

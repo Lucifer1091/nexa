@@ -70,12 +70,7 @@ class WebDioDownloadDelegate implements DioDownloadDelegate {
         preparedDownload.suggestedFileName;
 
     return DownloadArtifact(
-      file: MyPickedFile.fromData(
-        bytes,
-        mimeType: mimeType,
-        name: fileName,
-        length: bytes.length,
-      ),
+      file: MyPickedFile.fromData(bytes, mimeType: mimeType, name: fileName),
       bytesWritten: bytes.length,
     );
   }

@@ -91,6 +91,27 @@ void main() {
       // ignores `name` for in-memory files, so only the contents are checked.
       expect(await xFile.readAsBytes(), bytes);
     });
+
+    test('toXFile keeps the bytes of an in-memory file with a path', () async {
+      // The path is only a label; nothing exists there.
+      final picked = MyPickedFile.fromData(
+        bytes,
+        path: '/does/not/exist/c.txt',
+      );
+      final xFile = await picked.toXFile();
+
+      expect(await xFile.readAsBytes(), bytes);
+    });
+
+    test('a wrapped XFile without a MIME type guesses one', () {
+      final picked = XFile('/tmp/photo.PNG').toMyPickedFile();
+      expect(picked.mimeType, 'image/png');
+      expect(picked.isInMemory, isFalse);
+    });
+
+    test('a wrapped XFile without a path is in memory', () {
+      expect(XFile.fromData(bytes).toMyPickedFile().isInMemory, isTrue);
+    });
   });
 
   group('PlatformServices.openUrl', () {

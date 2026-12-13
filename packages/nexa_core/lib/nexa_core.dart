@@ -20,7 +20,7 @@ export 'src/extensions/misc/duration.dart';
 export 'src/extensions/misc/file.dart';
 export 'src/extensions/num/index.dart';
 export 'src/extensions/string/index.dart';
-export 'src/models/picked_file.dart';
+export 'src/models/picked_file.dart' show MyPickedFile;
 export 'src/utilities/cache.dart';
 export 'src/utilities/cancelable_retry.dart';
 export 'src/utilities/debouncer.dart';
