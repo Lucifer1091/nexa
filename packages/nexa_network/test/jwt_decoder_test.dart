@@ -15,7 +15,7 @@ void main() {
   group('decode', () {
     test('returns the payload claims', () {
       final String token = _token({'sub': '42', 'name': 'Ann', 'admin': true});
-      expect(JwtDecoder.decode(token), {
+      expect(MyJwtDecoder.decode(token), {
         'sub': '42',
         'name': 'Ann',
         'admin': true,
@@ -27,12 +27,12 @@ void main() {
       final Map<String, Object?> payload = {'s': '??>~~~', 'n': 'é'};
       final String token = _token(payload);
       expect(token.split('.')[1], anyOf(contains('-'), contains('_')));
-      expect(JwtDecoder.decode(token), payload);
+      expect(MyJwtDecoder.decode(token), payload);
     });
 
     test('throws for a token without three parts', () {
       expect(
-        () => JwtDecoder.decode('a.b'),
+        () => MyJwtDecoder.decode('a.b'),
         throwsA(
           isA<FormatException>().having(
             (e) => e.message,
@@ -41,8 +41,8 @@ void main() {
           ),
         ),
       );
-      expect(() => JwtDecoder.decode(''), throwsFormatException);
-      expect(() => JwtDecoder.decode('a.b.c.d'), throwsFormatException);
+      expect(() => MyJwtDecoder.decode(''), throwsFormatException);
+      expect(() => MyJwtDecoder.decode('a.b.c.d'), throwsFormatException);
     });
 
     test('throws for a payload that is not base64 JSON', () {
@@ -52,7 +52,7 @@ void main() {
         'a.${_segment([1, 2])}.c',
       ]) {
         expect(
-          () => JwtDecoder.decode(token),
+          () => MyJwtDecoder.decode(token),
           throwsA(
             isA<FormatException>().having(
               (e) => e.message,
@@ -66,9 +66,9 @@ void main() {
     });
 
     test('tryDecode returns null instead of throwing', () {
-      expect(JwtDecoder.tryDecode('nope'), isNull);
-      expect(JwtDecoder.tryDecode('a.%%%.c'), isNull);
-      expect(JwtDecoder.tryDecode(_token({'a': 1})), {'a': 1});
+      expect(MyJwtDecoder.tryDecode('nope'), isNull);
+      expect(MyJwtDecoder.tryDecode('a.%%%.c'), isNull);
+      expect(MyJwtDecoder.tryDecode(_token({'a': 1})), {'a': 1});
     });
   });
 
@@ -77,13 +77,13 @@ void main() {
       final DateTime exp = DateTime.now().add(const Duration(hours: 1));
       final String token = _token({'exp': _epochSeconds(exp)});
 
-      expect(JwtDecoder.isExpired(token), isFalse);
+      expect(MyJwtDecoder.isExpired(token), isFalse);
       expect(
-        JwtDecoder.getExpirationDate(token)!.millisecondsSinceEpoch,
+        MyJwtDecoder.getExpirationDate(token)!.millisecondsSinceEpoch,
         _epochSeconds(exp) * 1000,
       );
       expect(
-        JwtDecoder.getRemainingTime(token),
+        MyJwtDecoder.getRemainingTime(token),
         isA<Duration>().having(
           (d) => d.inMinutes,
           'minutes',
@@ -94,21 +94,21 @@ void main() {
 
     test('a token that expired in the past is expired', () {
       final String token = _token({'exp': _epochSeconds(DateTime.now()) - 60});
-      expect(JwtDecoder.isExpired(token), isTrue);
-      expect(JwtDecoder.getRemainingTime(token)!.isNegative, isTrue);
+      expect(MyJwtDecoder.isExpired(token), isTrue);
+      expect(MyJwtDecoder.getRemainingTime(token)!.isNegative, isTrue);
     });
 
     test('accepts exp as a numeric string', () {
       final int exp = _epochSeconds(DateTime.now()) + 3600;
-      expect(JwtDecoder.isExpired(_token({'exp': '$exp'})), isFalse);
+      expect(MyJwtDecoder.isExpired(_token({'exp': '$exp'})), isFalse);
     });
 
     test('accepts a fractional exp (NumericDate allows fractions)', () {
       final double exp = _epochSeconds(DateTime.now()) + 3600.5;
       final String token = _token({'exp': exp});
-      expect(JwtDecoder.isExpired(token), isFalse);
+      expect(MyJwtDecoder.isExpired(token), isFalse);
       expect(
-        JwtDecoder.getExpirationDate(token)!.millisecondsSinceEpoch,
+        MyJwtDecoder.getExpirationDate(token)!.millisecondsSinceEpoch,
         exp.toInt() * 1000,
       );
     });
@@ -116,14 +116,14 @@ void main() {
     test('getTokenTime is the time since iat', () {
       final String token = _token({'iat': _epochSeconds(DateTime.now()) - 120});
       expect(
-        JwtDecoder.getTokenTime(token)!.inSeconds,
+        MyJwtDecoder.getTokenTime(token)!.inSeconds,
         inInclusiveRange(119, 122),
       );
     });
 
     test('expiry helpers throw for malformed tokens', () {
-      expect(() => JwtDecoder.isExpired('bad'), throwsFormatException);
-      expect(() => JwtDecoder.getTokenTime('bad'), throwsFormatException);
+      expect(() => MyJwtDecoder.isExpired('bad'), throwsFormatException);
+      expect(() => MyJwtDecoder.getTokenTime('bad'), throwsFormatException);
     });
   });
 }

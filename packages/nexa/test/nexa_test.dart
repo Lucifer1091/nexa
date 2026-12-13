@@ -8,7 +8,7 @@ void main() {
   test('one import reaches every nexa package', () {
     // One public API from each package, resolved through package:nexa only.
     expect(MyGuid.uuid(), hasLength(36)); // nexa_core
-    expect(RetryPolicy.standard, isA<RetryPolicy>()); // nexa_network
+    expect(MyRetryPolicy.standard, isA<MyRetryPolicy>()); // nexa_network
     expect(MyColorScheme.fromName('blue'), isA<MyColorScheme>()); // nexa_theme
     expect(const MyButton(text: 'x'), isA<Widget>()); // nexa_ui
     expect(const PlatformServices(), isA<MyPlatformDelegate>()); // services

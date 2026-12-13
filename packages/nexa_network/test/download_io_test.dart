@@ -45,8 +45,8 @@ void main() {
       ),
     );
 
-    final DownloadResult result = await client.download(
-      DownloadRequest(
+    final MyDownloadResult result = await client.download(
+      MyDownloadRequest(
         path: '/files/report.png',
         savePath: target('nested/out.png'),
         query: const <String, dynamic>{'v': 2},
@@ -79,8 +79,8 @@ void main() {
     () async {
       final (:client, adapter: _) = makeClient((_, _) => bytesBody(_payload));
 
-      final DownloadResult result = await client.download(
-        const DownloadRequest(path: 'https://cdn.test/a/archive.zip'),
+      final MyDownloadResult result = await client.download(
+        const MyDownloadRequest(path: 'https://cdn.test/a/archive.zip'),
       );
       addTearDown(() => File(result.filePath!).parent.delete(recursive: true));
 
@@ -90,11 +90,72 @@ void main() {
     },
   );
 
+  test('without savePath it uses the Content-Disposition name', () async {
+    final (:client, adapter: _) = makeClient(
+      (_, _) => bytesBody(
+        _payload,
+        headers: <String, List<String>>{
+          'content-disposition': <String>['attachment; filename="report.pdf"'],
+        },
+      ),
+    );
+
+    final MyDownloadResult result = await client.download(
+      const MyDownloadRequest(path: 'https://cdn.test/files/1234'),
+    );
+    addTearDown(() => File(result.filePath!).parent.delete(recursive: true));
+
+    expect(p.basename(result.filePath!), 'report.pdf');
+    expect(result.file.name, 'report.pdf');
+  });
+
+  test('a Content-Disposition name cannot leave the download folder', () async {
+    final (:client, adapter: _) = makeClient(
+      (_, _) => bytesBody(
+        _payload,
+        headers: <String, List<String>>{
+          'content-disposition': <String>[
+            'attachment; filename="../../evil.sh"',
+          ],
+        },
+      ),
+    );
+
+    final MyDownloadResult result = await client.download(
+      const MyDownloadRequest(path: 'https://cdn.test/files/x.bin'),
+    );
+    final Directory folder = File(result.filePath!).parent;
+    addTearDown(() => folder.delete(recursive: true));
+
+    expect(p.basename(result.filePath!), 'evil.sh');
+    expect(p.dirname(folder.path), Directory.systemTemp.path);
+  });
+
+  test('a failed download without savePath leaves nothing behind', () async {
+    List<String> ours() =>
+        Directory.systemTemp
+            .listSync()
+            .map((FileSystemEntity e) => p.basename(e.path))
+            .where((String name) => name.startsWith('nexa_download_'))
+            .toList()
+          ..sort();
+    final List<String> before = ours();
+    final (:client, adapter: _) = makeClient(
+      (_, _) => bytesBody(_payload, status: 404),
+    );
+
+    await expectLater(
+      client.download(const MyDownloadRequest(path: 'https://cdn.test/x.bin')),
+      throwsA(isA<MyNotFoundNetworkException>()),
+    );
+    expect(ours(), before);
+  });
+
   test('replaces an existing file and leaves no backup', () async {
     await File(target()).writeAsString('old');
     final (:client, adapter: _) = makeClient((_, _) => bytesBody(_payload));
 
-    await client.download(DownloadRequest(path: '/f', savePath: target()));
+    await client.download(MyDownloadRequest(path: '/f', savePath: target()));
 
     expect(await File(target()).readAsBytes(), _payload);
     expect(leftovers(), <String>['file.bin']);
@@ -108,22 +169,22 @@ void main() {
     );
     final (:client, :adapter) = makeClient(
       (_, _) => bytesBody(_payload),
-      interceptors: <NetworkInterceptor>[interceptor],
+      interceptors: <MyNetworkInterceptor>[interceptor],
     );
 
     await expectLater(
       client.download(
-        DownloadRequest(
+        MyDownloadRequest(
           path: '/f',
           savePath: target(),
           overwriteExisting: false,
         ),
       ),
-      throwsA(isA<StorageNetworkException>()),
+      throwsA(isA<MyStorageNetworkException>()),
     );
     expect(adapter.requests, isEmpty);
     expect(await File(target()).readAsString(), 'old');
-    expect(interceptor.errors.single, isA<StorageNetworkException>());
+    expect(interceptor.errors.single, isA<MyStorageNetworkException>());
   });
 
   test('a 401 refreshes the token and retries with the new one', () async {
@@ -135,11 +196,11 @@ void main() {
           : bytesBody(<int>[1, 2, 3], status: 401),
       tokenProvider: tokens,
       authRefreshStrategy: refresh,
-      retryPolicy: RetryPolicy.none,
+      retryPolicy: MyRetryPolicy.none,
     );
 
-    final DownloadResult result = await client.download(
-      DownloadRequest(path: '/f', savePath: target(), requiresAuth: true),
+    final MyDownloadResult result = await client.download(
+      MyDownloadRequest(path: '/f', savePath: target(), requiresAuth: true),
     );
 
     expect(refresh.calls, 1);
@@ -160,9 +221,9 @@ void main() {
 
     await expectLater(
       client.download(
-        DownloadRequest(path: '/f', savePath: target(), requiresAuth: true),
+        MyDownloadRequest(path: '/f', savePath: target(), requiresAuth: true),
       ),
-      throwsA(isA<UnauthorizedNetworkException>()),
+      throwsA(isA<MyUnauthorizedNetworkException>()),
     );
     expect(refresh.calls, 1);
     expect(adapter.requests, hasLength(1));
@@ -176,16 +237,16 @@ void main() {
     );
     final (:client, :adapter) = makeClient(
       (_, _) => bytesBody(<int>[1, 2, 3], status: 500),
-      interceptors: <NetworkInterceptor>[interceptor],
+      interceptors: <MyNetworkInterceptor>[interceptor],
     );
 
     await expectLater(
-      client.download(DownloadRequest(path: '/f', savePath: target())),
-      throwsA(isA<ServerNetworkException>()),
+      client.download(MyDownloadRequest(path: '/f', savePath: target())),
+      throwsA(isA<MyServerNetworkException>()),
     );
     expect(adapter.requests, hasLength(3), reason: 'GET 500 is retried');
     expect(leftovers(), isEmpty);
-    expect(interceptor.errors.single, isA<ServerNetworkException>());
+    expect(interceptor.errors.single, isA<MyServerNetworkException>());
   });
 
   test('a transient failure is retried and then succeeds', () async {
@@ -195,8 +256,8 @@ void main() {
           : bytesBody(_payload),
     );
 
-    final DownloadResult result = await client.download(
-      DownloadRequest(path: '/f', savePath: target()),
+    final MyDownloadResult result = await client.download(
+      MyDownloadRequest(path: '/f', savePath: target()),
     );
 
     expect(adapter.requests, hasLength(2));
@@ -211,28 +272,28 @@ void main() {
       final (:client, adapter: _) = makeClient(
         (RequestOptions o, _) =>
             throw DioException.connectionError(requestOptions: o, reason: 'x'),
-        retryPolicy: RetryPolicy.none,
+        retryPolicy: MyRetryPolicy.none,
       );
 
       await expectLater(
-        client.download(DownloadRequest(path: '/f', savePath: target())),
-        throwsA(isA<ConnectionNetworkException>()),
+        client.download(MyDownloadRequest(path: '/f', savePath: target())),
+        throwsA(isA<MyConnectionNetworkException>()),
       );
       expect(leftovers(), <String>['file.bin']);
       expect(await File(target()).readAsString(), 'old');
     },
   );
 
-  test('a file system error maps to StorageNetworkException', () async {
+  test('a file system error maps to MyStorageNetworkException', () async {
     final (:client, adapter: _) = makeClient(
       (_, _) => throw const FileSystemException('disk full'),
-      retryPolicy: RetryPolicy.none,
+      retryPolicy: MyRetryPolicy.none,
     );
 
     await expectLater(
-      client.download(DownloadRequest(path: '/f', savePath: target())),
+      client.download(MyDownloadRequest(path: '/f', savePath: target())),
       throwsA(
-        isA<StorageNetworkException>().having(
+        isA<MyStorageNetworkException>().having(
           (e) => e.message,
           'message',
           'disk full',
@@ -241,16 +302,16 @@ void main() {
     );
   });
 
-  test('an unwritable destination maps to StorageNetworkException', () async {
+  test('an unwritable destination maps to MyStorageNetworkException', () async {
     // A regular file where a directory is needed.
     await File(target('blocker')).writeAsString('x');
     final (:client, :adapter) = makeClient((_, _) => bytesBody(_payload));
 
     await expectLater(
       client.download(
-        DownloadRequest(path: '/f', savePath: target('blocker/sub/out.bin')),
+        MyDownloadRequest(path: '/f', savePath: target('blocker/sub/out.bin')),
       ),
-      throwsA(isA<StorageNetworkException>()),
+      throwsA(isA<MyStorageNetworkException>()),
     );
     expect(adapter.requests, isEmpty);
   });
@@ -262,21 +323,21 @@ void main() {
     );
 
     await expectLater(
-      client.download(DownloadRequest(path: '/f', savePath: target())),
-      throwsA(isA<ConnectionNetworkException>()),
+      client.download(MyDownloadRequest(path: '/f', savePath: target())),
+      throwsA(isA<MyConnectionNetworkException>()),
     );
     expect(adapter.requests, isEmpty);
   });
 
-  test('a cancelled download maps to CancelledNetworkException', () async {
-    final DioCancelToken token = DioCancelToken()..cancel();
+  test('a cancelled download maps to MyCancelledNetworkException', () async {
+    final MyDioCancelToken token = MyDioCancelToken()..cancel();
     final (:client, adapter: _) = makeClient((_, _) => bytesBody(_payload));
 
     await expectLater(
       client.download(
-        DownloadRequest(path: '/f', savePath: target(), cancelToken: token),
+        MyDownloadRequest(path: '/f', savePath: target(), cancelToken: token),
       ),
-      throwsA(isA<CancelledNetworkException>()),
+      throwsA(isA<MyCancelledNetworkException>()),
     );
     expect(leftovers(), isEmpty);
   });
@@ -284,11 +345,11 @@ void main() {
   test('request interceptors apply to downloads', () async {
     final (:client, :adapter) = makeClient(
       (_, _) => bytesBody(_payload),
-      interceptors: <NetworkInterceptor>[
+      interceptors: <MyNetworkInterceptor>[
         RecordingInterceptor(
           'a',
           <String>[],
-          onRequestHook: (NetworkRequest r) => r.copyWith(
+          onRequestHook: (MyNetworkRequest r) => r.copyWith(
             path: '/signed',
             headers: <String, String>{'X-Sig': 'abc'},
           ),
@@ -296,8 +357,8 @@ void main() {
       ],
     );
 
-    final DownloadResult result = await client.download(
-      DownloadRequest(path: '/f', savePath: target()),
+    final MyDownloadResult result = await client.download(
+      MyDownloadRequest(path: '/f', savePath: target()),
     );
 
     expect(adapter.requests.single.path, '/signed');
@@ -310,10 +371,13 @@ void main() {
     final List<String> logs = <String>[];
     final (:client, adapter: _) = makeClient(
       (_, _) => bytesBody(_payload),
-      loggerConfig: NetworkLoggerConfig(level: LogLevel.body, sink: logs.add),
+      loggerConfig: MyNetworkLoggerConfig(
+        level: MyNetworkLogLevel.body,
+        sink: logs.add,
+      ),
     );
 
-    await client.download(DownloadRequest(path: '/f', savePath: target()));
+    await client.download(MyDownloadRequest(path: '/f', savePath: target()));
 
     expect(logs, contains('[dio] Response body: <download body omitted>'));
   });
@@ -323,33 +387,36 @@ void main() {
     final (:client, adapter: _) = makeClient(
       (RequestOptions o, _) =>
           throw DioException.connectionError(requestOptions: o, reason: 'x'),
-      retryPolicy: RetryPolicy.none,
-      loggerConfig: NetworkLoggerConfig(level: LogLevel.body, sink: logs.add),
+      retryPolicy: MyRetryPolicy.none,
+      loggerConfig: MyNetworkLoggerConfig(
+        level: MyNetworkLogLevel.body,
+        sink: logs.add,
+      ),
     );
 
     await expectLater(
-      client.download(DownloadRequest(path: '/f', savePath: target())),
-      throwsA(isA<ConnectionNetworkException>()),
+      client.download(MyDownloadRequest(path: '/f', savePath: target())),
+      throwsA(isA<MyConnectionNetworkException>()),
     );
 
     expect(logs, contains('[dio] Error body: <download body omitted>'));
   });
 
-  group('DownloadRequest.copyWith', () {
+  group('MyDownloadRequest.copyWith', () {
     test('keeps values unless overridden and can clear savePath', () {
-      final DioCancelToken token = DioCancelToken();
+      final MyDioCancelToken token = MyDioCancelToken();
       void onProgress(int a, int b) {}
-      const DownloadRequest original = DownloadRequest(
+      const MyDownloadRequest original = MyDownloadRequest(
         path: '/a',
         savePath: '/tmp/a',
       );
-      final DownloadRequest copy = original.copyWith(
+      final MyDownloadRequest copy = original.copyWith(
         path: '/b',
         query: <String, dynamic>{'q': 1},
         headers: <String, String>{'h': 'v'},
         timeout: const Duration(seconds: 1),
         requiresAuth: true,
-        retryPolicy: RetryPolicy.none,
+        retryPolicy: MyRetryPolicy.none,
         cancelToken: token,
         extra: <String, Object?>{'e': 1},
         onReceiveProgress: onProgress,
@@ -361,7 +428,7 @@ void main() {
       expect(copy.headers, <String, String>{'h': 'v'});
       expect(copy.timeout, const Duration(seconds: 1));
       expect(copy.requiresAuth, isTrue);
-      expect(copy.retryPolicy, RetryPolicy.none);
+      expect(copy.retryPolicy, MyRetryPolicy.none);
       expect(copy.cancelToken, same(token));
       expect(copy.extra, <String, Object?>{'e': 1});
       expect(copy.onReceiveProgress, same(onProgress));
@@ -380,8 +447,8 @@ void main() {
       downloadDelegate: delegate,
     );
 
-    final DownloadResult result = await client.download(
-      DownloadRequest(path: '/files/a.bin', savePath: target('a.bin')),
+    final MyDownloadResult result = await client.download(
+      MyDownloadRequest(path: '/files/a.bin', savePath: target('a.bin')),
     );
 
     expect(await File(target('a.bin')).readAsBytes(), _payload);
@@ -398,16 +465,16 @@ void main() {
 
 /// Forwards to [inner] and records each step. Written against the public
 /// `package:nexa_network/nexa_network.dart` API only.
-final class _RecordingDelegate implements DioDownloadDelegate {
+final class _RecordingDelegate implements MyDioDownloadDelegate {
   _RecordingDelegate(this.inner);
 
-  final DioDownloadDelegate inner;
+  final MyDioDownloadDelegate inner;
   final List<String> calls = <String>[];
 
   @override
-  Future<PreparedDownload> prepare({
-    required DownloadRequest request,
-    required NetworkRequest networkRequest,
+  Future<MyPreparedDownload> prepare({
+    required MyDownloadRequest request,
+    required MyNetworkRequest networkRequest,
   }) {
     calls.add('prepare');
     return inner.prepare(request: request, networkRequest: networkRequest);
@@ -416,8 +483,8 @@ final class _RecordingDelegate implements DioDownloadDelegate {
   @override
   Future<Response<dynamic>> dispatch({
     required Dio dio,
-    required NetworkRequest request,
-    required PreparedDownload preparedDownload,
+    required MyNetworkRequest request,
+    required MyPreparedDownload preparedDownload,
     required Map<String, String> headers,
     required CancelToken? cancelToken,
     required Duration timeout,
@@ -434,10 +501,10 @@ final class _RecordingDelegate implements DioDownloadDelegate {
   }
 
   @override
-  Future<DownloadArtifact> finalize({
-    required DownloadRequest request,
-    required NetworkRequest networkRequest,
-    required PreparedDownload preparedDownload,
+  Future<MyDownloadArtifact> finalize({
+    required MyDownloadRequest request,
+    required MyNetworkRequest networkRequest,
+    required MyPreparedDownload preparedDownload,
     required Response<dynamic> response,
   }) {
     calls.add('finalize');
@@ -451,8 +518,8 @@ final class _RecordingDelegate implements DioDownloadDelegate {
 
   @override
   Future<void> cleanup({
-    required PreparedDownload preparedDownload,
-    required NetworkRequest networkRequest,
+    required MyPreparedDownload preparedDownload,
+    required MyNetworkRequest networkRequest,
     bool bestEffort = false,
   }) {
     calls.add('cleanup');

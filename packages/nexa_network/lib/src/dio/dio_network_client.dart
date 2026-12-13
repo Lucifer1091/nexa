@@ -2,9 +2,9 @@ import 'dart:async';
 
 import 'package:dio/dio.dart';
 
-import '../core/auth_refresh_strategy.dart';
 import '../core/cache_policy.dart';
 import '../core/cache_store.dart';
+import '../core/connectivity_probe.dart';
 import '../core/download_request.dart';
 import '../core/download_result.dart';
 import '../core/network_client.dart';
@@ -22,13 +22,26 @@ import './network_log_interceptor.dart';
 const String _operationExtraKey = 'network.operation';
 const String _downloadOperation = 'download';
 
-/// Dio-backed implementation of [NetworkClient].
-class DioNetworkClient implements NetworkClient {
+/// Dio-backed implementation of [MyNetworkClient].
+///
+/// Every request goes through the same steps: request interceptors, the
+/// cache (for `GET`), the connectivity probe, then up to
+/// `MyRetryPolicy.maxAttempts` tries. A `401` on a request with
+/// `requiresAuth` refreshes the token once and tries again; refreshes
+/// started by requests that fail together are shared. Any failure,
+/// including one thrown by a token provider, probe or interceptor, reaches
+/// the caller as a [MyNetworkException], after the `onError` interceptors.
+class MyDioNetworkClient implements MyNetworkClient {
   /// Creates a Dio-based network client.
-  DioNetworkClient({
-    required NetworkConfig config,
+  ///
+  /// Pass [dio] to customise the transport (adapters, proxies, certificate
+  /// pinning). Its options are kept, except that an empty `baseUrl` is set
+  /// to `config.baseUrl`; every request accepts any status code so the
+  /// client can map errors and refresh tokens itself.
+  MyDioNetworkClient({
+    required MyNetworkConfig config,
     Dio? dio,
-    DioDownloadDelegate? downloadDelegate,
+    MyDioDownloadDelegate? downloadDelegate,
   }) : _config = config,
        _downloadDelegate = downloadDelegate ?? createDioDownloadDelegate(),
        _dio =
@@ -40,342 +53,336 @@ class DioNetworkClient implements NetworkClient {
                receiveTimeout: config.defaultTimeout,
                sendTimeout: config.defaultTimeout,
                headers: config.defaultHeaders,
-               validateStatus: (_) => true,
+               validateStatus: _acceptAnyStatus,
              ),
            ) {
+    if (_dio.options.baseUrl.isEmpty && config.baseUrl.isNotEmpty) {
+      _dio.options.baseUrl = config.baseUrl;
+    }
     if (_config.loggerConfig.isEnabled) {
       _dio.interceptors.add(NetworkLogInterceptor(_config.loggerConfig));
     }
   }
 
-  final NetworkConfig _config;
-  final DioDownloadDelegate _downloadDelegate;
+  final MyNetworkConfig _config;
+  final MyDioDownloadDelegate _downloadDelegate;
   final Dio _dio;
+
+  /// The refresh in progress, shared by every request that gets a 401
+  /// while it runs.
+  Future<bool>? _refreshing;
 
   /// Underlying Dio instance for advanced transport customization.
   Dio get dio => _dio;
 
   @override
-  Future<NetworkResponse<T>> send<T>(
-    NetworkRequest request, {
-    required NetworkResponseDecoder<T> decoder,
-  }) async {
-    final NetworkRequest preparedRequest = await _applyRequestInterceptors(
-      request,
-    );
+  Future<MyNetworkResponse<T>> send<T>(
+    MyNetworkRequest request, {
+    required MyNetworkResponseDecoder<T> decoder,
+  }) {
+    MyNetworkRequest current = request;
+    return _guard(() => current, () async {
+      current = await _applyRequestInterceptors(request);
+      final MyNetworkRequest prepared = current;
+      final MyCachePolicy cachePolicy =
+          prepared.cachePolicy ?? _config.defaultCachePolicy;
+      final _CacheLookup? cache = await _lookUpCache(prepared, cachePolicy);
 
-    final RetryPolicy retryPolicy =
-        preparedRequest.retryPolicy ?? _config.defaultRetryPolicy;
-    final CachePolicy cachePolicy =
-        preparedRequest.cachePolicy ?? _config.defaultCachePolicy;
-
-    if (preparedRequest.method == RequestMethod.get && cachePolicy.isEnabled) {
-      final NetworkResponse<T>? cachedResponse = await _readFromCache<T>(
-        preparedRequest,
-        decoder,
-        cachePolicy,
-      );
-      if (cachedResponse != null) {
-        final NetworkResponse<dynamic> intercepted =
-            await _applyResponseInterceptors<dynamic>(cachedResponse);
-        return intercepted as NetworkResponse<T>;
+      if (cache?.entry?.isExpired == false) {
+        final MyNetworkResponse<T>? fresh = await _decodeCached(
+          prepared,
+          cache!,
+          decoder,
+        );
+        if (fresh != null) return _applyResponseInterceptors(fresh);
       }
-    }
 
-    final bool hasConnection = await _hasConnection();
-    if (!hasConnection) {
-      final NetworkException exception = NetworkException.connection(
-        message: 'No internet connection',
-        request: preparedRequest,
-      );
-      await _notifyErrorInterceptors(exception);
-      throw exception;
-    }
-
-    // Values below 1 are rejected by an assert in RetryPolicy; in release
-    // builds they behave as 1 (a single try, no retries).
-    final int maxAttempts = retryPolicy.maxAttempts < 1
-        ? 1
-        : retryPolicy.maxAttempts;
-    int attempt = 0;
-    bool hasRetriedAuth = false;
-
-    while (attempt < maxAttempts) {
-      attempt += 1;
+      final MyNetworkResponse<T> response;
       try {
-        final Response<dynamic> response = await _dispatch(preparedRequest);
-        final int statusCode = response.statusCode ?? 0;
-
-        if (statusCode == 401 &&
-            preparedRequest.requiresAuth &&
-            !hasRetriedAuth &&
-            _config.authRefreshStrategy != null) {
-          hasRetriedAuth = true;
-          final bool refreshed = await _refreshAuth(
-            _config.authRefreshStrategy!,
-          );
-          if (refreshed) {
-            // The retry with the new token doesn't count as an attempt, so it
-            // also happens with RetryPolicy.none. hasRetriedAuth stops loops.
-            attempt -= 1;
-            continue;
-          }
-        }
-
-        if (!_isSuccessStatusCode(statusCode)) {
-          final NetworkException exception = _mapResponseException(
-            request: preparedRequest,
-            response: response,
-          );
-          if (_shouldRetry(retryPolicy, preparedRequest, attempt, exception)) {
-            await Future<void>.delayed(retryPolicy.delayForAttempt(attempt));
-            continue;
-          }
-          throw exception;
-        }
-
-        final NetworkResponse<T> networkResponse = await _decodeResponse<T>(
-          request: preparedRequest,
-          response: response,
-          decoder: decoder,
+        response = await _run(
+          request: prepared,
+          dispatch: (Map<String, String> headers) => _dio.request<dynamic>(
+            prepared.path,
+            data: prepared.body,
+            queryParameters: prepared.query,
+            cancelToken: _resolveCancelToken(prepared),
+            onSendProgress: prepared.onSendProgress,
+            onReceiveProgress: prepared.onReceiveProgress,
+            options: Options(
+              method: prepared.method.value,
+              headers: headers,
+              contentType: prepared.contentType,
+              sendTimeout: _timeoutFor(prepared),
+              receiveTimeout: _timeoutFor(prepared),
+              validateStatus: _acceptAnyStatus,
+            ),
+          ),
+          onSuccess: (Response<dynamic> raw) async {
+            final MyNetworkResponse<T> decoded = await _decodeResponse<T>(
+              request: prepared,
+              rawData: raw.data,
+              statusCode: raw.statusCode ?? 0,
+              headers: _normalizeHeaders(raw.headers.map),
+              decoder: decoder,
+            );
+            if (cache != null) {
+              await _writeToCache(cache, decoded, cachePolicy);
+            }
+            return decoded;
+          },
         );
-
-        if (preparedRequest.method == RequestMethod.get &&
-            cachePolicy.isEnabled) {
-          await _writeToCache(preparedRequest, networkResponse, cachePolicy);
+      } on MyNetworkException catch (error) {
+        if (cache != null &&
+            cachePolicy.staleIfError &&
+            _canServeStale(error)) {
+          final MyNetworkResponse<T>? stale = await _decodeCached(
+            prepared,
+            cache,
+            decoder,
+          );
+          if (stale != null) return _applyResponseInterceptors(stale);
         }
-
-        final NetworkResponse<dynamic> intercepted =
-            await _applyResponseInterceptors<dynamic>(networkResponse);
-        return intercepted as NetworkResponse<T>;
-      } on DioException catch (error, stackTrace) {
-        final NetworkException exception = _mapDioException(
-          error: error,
-          request: preparedRequest,
-          stackTrace: stackTrace,
-        );
-        if (_shouldRetry(retryPolicy, preparedRequest, attempt, exception)) {
-          await Future<void>.delayed(retryPolicy.delayForAttempt(attempt));
-          continue;
-        }
-        await _notifyErrorInterceptors(exception);
-        throw exception;
-      } on NetworkException catch (exception) {
-        if (_shouldRetry(retryPolicy, preparedRequest, attempt, exception)) {
-          await Future<void>.delayed(retryPolicy.delayForAttempt(attempt));
-          continue;
-        }
-        await _notifyErrorInterceptors(exception);
         rethrow;
       }
-    }
-
-    final NetworkException exception = NetworkException.unknown(
-      message: 'Request failed after $maxAttempts attempts',
-      request: preparedRequest,
-    );
-    await _notifyErrorInterceptors(exception);
-    throw exception;
+      return _applyResponseInterceptors(response);
+    });
   }
 
   @override
-  Future<DownloadResult> download(DownloadRequest request) async {
-    final NetworkRequest preparedRequest = await _applyRequestInterceptors(
-      _toNetworkRequest(request),
-    );
-    final DownloadRequest resolvedRequest = _toResolvedDownloadRequest(
-      original: request,
-      preparedRequest: preparedRequest,
-    );
-    final RetryPolicy retryPolicy =
-        preparedRequest.retryPolicy ?? _config.defaultRetryPolicy;
-    final PreparedDownload preparedDownload;
-
-    try {
-      preparedDownload = await _downloadDelegate.prepare(
-        request: resolvedRequest,
-        networkRequest: preparedRequest,
+  Future<MyDownloadResult> download(MyDownloadRequest request) {
+    MyNetworkRequest current = _toNetworkRequest(request);
+    return _guard(() => current, () async {
+      current = await _applyRequestInterceptors(current);
+      final MyNetworkRequest prepared = current;
+      final MyDownloadRequest resolvedRequest = _toResolvedDownloadRequest(
+        original: request,
+        preparedRequest: prepared,
       );
-    } on NetworkException catch (exception) {
+      final MyPreparedDownload preparedDownload = await _downloadDelegate
+          .prepare(request: resolvedRequest, networkRequest: prepared);
+
+      return _run(
+        request: prepared,
+        beforeAttempt: () => _downloadDelegate.cleanup(
+          preparedDownload: preparedDownload,
+          networkRequest: prepared,
+        ),
+        afterFailure: () => _downloadDelegate.cleanup(
+          preparedDownload: preparedDownload,
+          networkRequest: prepared,
+          bestEffort: true,
+        ),
+        dispatch: (Map<String, String> headers) => _downloadDelegate.dispatch(
+          dio: _dio,
+          request: prepared,
+          preparedDownload: preparedDownload,
+          headers: headers,
+          cancelToken: _resolveCancelToken(prepared),
+          timeout: _timeoutFor(prepared),
+        ),
+        onSuccess: (Response<dynamic> response) async {
+          final MyDownloadArtifact artifact = await _downloadDelegate.finalize(
+            request: resolvedRequest,
+            networkRequest: prepared,
+            preparedDownload: preparedDownload,
+            response: response,
+          );
+          return _toDownloadResult(
+            request: resolvedRequest,
+            response: response,
+            artifact: artifact,
+          );
+        },
+      );
+    });
+  }
+
+  @override
+  Future<void> clearCache() async {
+    await _config.cacheStore?.clear();
+  }
+
+  /// Runs [body], turning any error into a [MyNetworkException] and telling
+  /// the error interceptors once.
+  Future<R> _guard<R>(
+    MyNetworkRequest Function() request,
+    Future<R> Function() body,
+  ) async {
+    try {
+      return await body();
+    } on MyNetworkException catch (exception) {
       await _notifyErrorInterceptors(exception);
       rethrow;
-    }
-
-    final bool hasConnection = await _hasConnection();
-    if (!hasConnection) {
-      final NetworkException exception = NetworkException.connection(
-        message: 'No internet connection',
-        request: preparedRequest,
+    } catch (error, stackTrace) {
+      final MyNetworkException exception = MyNetworkException.unknown(
+        message: 'Unexpected error: $error',
+        request: request(),
+        cause: error,
+        stackTrace: stackTrace,
       );
       await _notifyErrorInterceptors(exception);
       throw exception;
     }
+  }
 
-    // Values below 1 are rejected by an assert in RetryPolicy; in release
-    // builds they behave as 1 (a single try, no retries).
-    final int maxAttempts = retryPolicy.maxAttempts < 1
-        ? 1
-        : retryPolicy.maxAttempts;
+  /// Sends [request] with retries and one token refresh, shared by [send]
+  /// and [download].
+  Future<R> _run<R>({
+    required MyNetworkRequest request,
+    required Future<Response<dynamic>> Function(Map<String, String> headers)
+    dispatch,
+    required Future<R> Function(Response<dynamic> response) onSuccess,
+    Future<void> Function()? beforeAttempt,
+    Future<void> Function()? afterFailure,
+  }) async {
+    if (!await _hasConnection()) {
+      throw MyNetworkException.connection(
+        message: 'No internet connection',
+        request: request,
+      );
+    }
+
+    final MyRetryPolicy retryPolicy =
+        request.retryPolicy ?? _config.defaultRetryPolicy;
     int attempt = 0;
     bool hasRetriedAuth = false;
-
-    while (attempt < maxAttempts) {
+    while (true) {
       attempt += 1;
       try {
-        await _downloadDelegate.cleanup(
-          preparedDownload: preparedDownload,
-          networkRequest: preparedRequest,
+        await beforeAttempt?.call();
+        final (Map<String, String> headers, String? token) = await _headersFor(
+          request,
         );
-
-        final Response<dynamic> response = await _dispatchDownload(
-          preparedRequest,
-          preparedDownload,
-        );
+        final Response<dynamic> response = await dispatch(headers);
         final int statusCode = response.statusCode ?? 0;
 
         if (statusCode == 401 &&
-            preparedRequest.requiresAuth &&
+            request.requiresAuth &&
             !hasRetriedAuth &&
             _config.authRefreshStrategy != null) {
           hasRetriedAuth = true;
-          await _downloadDelegate.cleanup(
-            preparedDownload: preparedDownload,
-            networkRequest: preparedRequest,
-          );
-          final bool refreshed = await _refreshAuth(
-            _config.authRefreshStrategy!,
-          );
-          if (refreshed) {
+          if (await _refreshAuth(usedToken: token)) {
             // The retry with the new token doesn't count as an attempt, so it
-            // also happens with RetryPolicy.none. hasRetriedAuth stops loops.
+            // also happens with MyRetryPolicy.none. hasRetriedAuth stops loops.
             attempt -= 1;
             continue;
           }
         }
 
         if (!_isSuccessStatusCode(statusCode)) {
-          await _downloadDelegate.cleanup(
-            preparedDownload: preparedDownload,
-            networkRequest: preparedRequest,
+          throw _mapResponseException(request: request, response: response);
+        }
+        return await onSuccess(response);
+      } catch (error, stackTrace) {
+        await afterFailure?.call();
+        final MyNetworkException exception;
+        if (error is MyNetworkException) {
+          exception = error;
+        } else if (error is DioException) {
+          exception = _mapDioException(
+            error: error,
+            request: request,
+            stackTrace: stackTrace,
           );
-          final NetworkException exception = _mapResponseException(
-            request: preparedRequest,
-            response: response,
-          );
-          if (_shouldRetry(retryPolicy, preparedRequest, attempt, exception)) {
-            await Future<void>.delayed(retryPolicy.delayForAttempt(attempt));
-            continue;
-          }
-          throw exception;
+        } else {
+          rethrow;
         }
 
-        final DownloadArtifact artifact = await _downloadDelegate.finalize(
-          request: resolvedRequest,
-          networkRequest: preparedRequest,
-          preparedDownload: preparedDownload,
-          response: response,
+        final Duration? delay = _retryDelay(
+          retryPolicy,
+          request,
+          attempt,
+          exception,
         );
-        return _toDownloadResult(
-          request: resolvedRequest,
-          response: response,
-          artifact: artifact,
-        );
-      } on DioException catch (error, stackTrace) {
-        await _downloadDelegate.cleanup(
-          preparedDownload: preparedDownload,
-          networkRequest: preparedRequest,
-          bestEffort: true,
-        );
-        final NetworkException exception = _mapDioException(
-          error: error,
-          request: preparedRequest,
-          stackTrace: stackTrace,
-        );
-        if (_shouldRetry(retryPolicy, preparedRequest, attempt, exception)) {
-          await Future<void>.delayed(retryPolicy.delayForAttempt(attempt));
-          continue;
-        }
-        await _notifyErrorInterceptors(exception);
-        throw exception;
-      } on NetworkException catch (exception) {
-        await _downloadDelegate.cleanup(
-          preparedDownload: preparedDownload,
-          networkRequest: preparedRequest,
-          bestEffort: true,
-        );
-        if (_shouldRetry(retryPolicy, preparedRequest, attempt, exception)) {
-          await Future<void>.delayed(retryPolicy.delayForAttempt(attempt));
-          continue;
-        }
-        await _notifyErrorInterceptors(exception);
-        rethrow;
+        if (delay == null) throw exception;
+        await _wait(delay, request);
       }
     }
-
-    final NetworkException exception = NetworkException.unknown(
-      message: 'Download failed after $maxAttempts attempts',
-      request: preparedRequest,
-    );
-    await _notifyErrorInterceptors(exception);
-    throw exception;
   }
 
-  Future<Response<dynamic>> _dispatch(NetworkRequest request) {
-    final CancelToken? cancelToken = _resolveCancelToken(request);
-    final Map<String, String> headers = <String, String>{
-      ..._config.defaultHeaders,
-      ...request.headers,
-    };
-
-    return _attachAuthHeaders(headers: headers, request: request).then((
-      Map<String, String> resolvedHeaders,
-    ) {
-      final Duration timeout = request.timeout ?? _config.defaultTimeout;
-      return _dio.request<dynamic>(
-        request.path,
-        data: request.body,
-        queryParameters: request.query,
-        cancelToken: cancelToken,
-        onSendProgress: request.onSendProgress,
-        onReceiveProgress: request.onReceiveProgress,
-        options: Options(
-          method: request.method.value,
-          headers: resolvedHeaders,
-          contentType: request.contentType,
-          sendTimeout: timeout,
-          receiveTimeout: timeout,
-        ),
-      );
-    });
-  }
-
-  Future<Response<dynamic>> _dispatchDownload(
-    NetworkRequest request,
-    PreparedDownload preparedDownload,
+  /// The wait before the next try, or `null` when [exception] is final.
+  Duration? _retryDelay(
+    MyRetryPolicy policy,
+    MyNetworkRequest request,
+    int attempt,
+    MyNetworkException exception,
   ) {
-    final CancelToken? cancelToken = _resolveCancelToken(request);
+    // Values below 1 are rejected by an assert in MyRetryPolicy; in release
+    // builds they behave as 1 (a single try, no retries).
+    if (attempt >= policy.maxAttempts) return null;
+    if (!policy.allowsMethod(request.method)) return null;
+    if (!policy.allowsException(exception)) return null;
+    return policy.retryDelay(attempt, exception);
+  }
+
+  /// Waits [delay], ending early with a [MyCancelledNetworkException] when the
+  /// request is cancelled.
+  Future<void> _wait(Duration delay, MyNetworkRequest request) async {
+    final CancelToken? token = _resolveCancelToken(request);
+    if (token == null) {
+      await Future<void>.delayed(delay);
+      return;
+    }
+    final Completer<void> done = Completer<void>();
+    final Timer timer = Timer(delay, done.complete);
+    unawaited(
+      token.whenCancel.then((_) {
+        if (!done.isCompleted) done.complete();
+      }),
+    );
+    await done.future;
+    timer.cancel();
+    if (token.isCancelled) {
+      throw MyNetworkException.cancelled(
+        message: 'Request cancelled',
+        request: request,
+      );
+    }
+  }
+
+  /// Refreshes the token after a 401, sharing one refresh between
+  /// requests. Returns `true` when the request should be tried again.
+  Future<bool> _refreshAuth({required String? usedToken}) async {
+    // Another request already refreshed the token: just try again.
+    if (usedToken != null && _refreshing == null) {
+      final String? current = await _config.tokenProvider?.getToken();
+      if (current != null && current.isNotEmpty && current != usedToken) {
+        return true;
+      }
+    }
+    final Future<bool> refresh = _refreshing ??= _config.authRefreshStrategy!
+        .refreshToken()
+        .whenComplete(() => _refreshing = null);
+    return refresh;
+  }
+
+  /// The headers for one try, and the token they carry (if the client
+  /// added one).
+  Future<(Map<String, String>, String?)> _headersFor(
+    MyNetworkRequest request,
+  ) async {
     final Map<String, String> headers = <String, String>{
       ..._config.defaultHeaders,
       ...request.headers,
     };
-
-    return _attachAuthHeaders(headers: headers, request: request).then((
-      Map<String, String> resolvedHeaders,
-    ) {
-      final Duration timeout = request.timeout ?? _config.defaultTimeout;
-      return _downloadDelegate.dispatch(
-        dio: _dio,
-        request: request,
-        preparedDownload: preparedDownload,
-        headers: resolvedHeaders,
-        cancelToken: cancelToken,
-        timeout: timeout,
-      );
-    });
+    if (!request.requiresAuth ||
+        _config.tokenProvider == null ||
+        _hasAuthorizationHeader(headers)) {
+      return (headers, null);
+    }
+    final String? token = await _config.tokenProvider!.getToken();
+    if (token == null || token.isEmpty) return (headers, null);
+    return (
+      <String, String>{...headers, 'Authorization': 'Bearer $token'},
+      token,
+    );
   }
 
-  NetworkRequest _toNetworkRequest(DownloadRequest request) {
-    return NetworkRequest(
+  Duration _timeoutFor(MyNetworkRequest request) =>
+      request.timeout ?? _config.defaultTimeout;
+
+  MyNetworkRequest _toNetworkRequest(MyDownloadRequest request) {
+    return MyNetworkRequest(
       path: request.path,
       query: request.query,
       headers: request.headers,
@@ -391,9 +398,9 @@ class DioNetworkClient implements NetworkClient {
     );
   }
 
-  DownloadRequest _toResolvedDownloadRequest({
-    required DownloadRequest original,
-    required NetworkRequest preparedRequest,
+  MyDownloadRequest _toResolvedDownloadRequest({
+    required MyDownloadRequest original,
+    required MyNetworkRequest preparedRequest,
   }) {
     return original.copyWith(
       path: preparedRequest.path,
@@ -408,15 +415,15 @@ class DioNetworkClient implements NetworkClient {
     );
   }
 
-  DownloadResult _toDownloadResult({
-    required DownloadRequest request,
+  MyDownloadResult _toDownloadResult({
+    required MyDownloadRequest request,
     required Response<dynamic> response,
-    required DownloadArtifact artifact,
+    required MyDownloadArtifact artifact,
   }) {
     final Map<String, List<String>> headers = _normalizeHeaders(
       response.headers.map,
     );
-    return DownloadResult(
+    return MyDownloadResult(
       file: artifact.file,
       filePath: artifact.filePath,
       statusCode: response.statusCode ?? 0,
@@ -442,169 +449,142 @@ class DioNetworkClient implements NetworkClient {
     if (contentType == null || contentType.trim().isEmpty) {
       return null;
     }
-
     return contentType.split(';').first.trim();
   }
 
-  Future<Map<String, String>> _attachAuthHeaders({
-    required Map<String, String> headers,
-    required NetworkRequest request,
-  }) async {
-    if (!request.requiresAuth || _config.tokenProvider == null) {
-      return headers;
-    }
-
-    if (_hasAuthorizationHeader(headers)) {
-      return headers;
-    }
-
-    final String? token = await _config.tokenProvider!.getToken();
-    if (token == null || token.isEmpty) {
-      return headers;
-    }
-
-    return <String, String>{...headers, 'Authorization': 'Bearer $token'};
-  }
-
-  Future<NetworkResponse<T>> _decodeResponse<T>({
-    required NetworkRequest request,
-    required Response<dynamic> response,
-    required NetworkResponseDecoder<T> decoder,
+  Future<MyNetworkResponse<T>> _decodeResponse<T>({
+    required MyNetworkRequest request,
+    required Object? rawData,
+    required int statusCode,
+    required Map<String, List<String>> headers,
+    required MyNetworkResponseDecoder<T> decoder,
     bool isFromCache = false,
-    Object? rawData,
-    Map<String, List<String>>? headers,
-    int? statusCode,
   }) async {
-    final Object? payload = rawData ?? response.data;
-    final Map<String, List<String>> normalizedHeaders =
-        headers ?? _normalizeHeaders(response.headers.map);
-    final int resolvedStatusCode = statusCode ?? response.statusCode ?? 0;
-
     try {
-      final T data = await decoder(payload);
-      return NetworkResponse<T>(
+      final T data = await decoder(rawData);
+      return MyNetworkResponse<T>(
         data: data,
-        statusCode: resolvedStatusCode,
-        headers: normalizedHeaders,
-        rawData: payload,
+        statusCode: statusCode,
+        headers: headers,
+        rawData: rawData,
         request: request,
         isFromCache: isFromCache,
       );
     } catch (error, stackTrace) {
-      throw NetworkException.parsing(
+      throw MyNetworkException.parsing(
         message: 'Failed to decode response: $error',
         request: request,
-        responseBody: payload,
-        headers: normalizedHeaders,
+        responseBody: rawData,
+        headers: headers,
         cause: error,
         stackTrace: stackTrace,
       );
     }
   }
 
-  Future<NetworkRequest> _applyRequestInterceptors(
-    NetworkRequest request,
+  Future<MyNetworkRequest> _applyRequestInterceptors(
+    MyNetworkRequest request,
   ) async {
-    NetworkRequest currentRequest = request;
-    for (final NetworkInterceptor interceptor in _config.interceptors) {
+    MyNetworkRequest currentRequest = request;
+    for (final MyNetworkInterceptor interceptor in _config.interceptors) {
       currentRequest = await interceptor.onRequest(currentRequest);
     }
     return currentRequest;
   }
 
-  Future<NetworkResponse<T>> _applyResponseInterceptors<T>(
-    NetworkResponse<T> response,
+  Future<MyNetworkResponse<T>> _applyResponseInterceptors<T>(
+    MyNetworkResponse<T> response,
   ) async {
-    NetworkResponse<dynamic> currentResponse = response;
-    for (final NetworkInterceptor interceptor in _config.interceptors) {
-      currentResponse = await interceptor.onResponse(currentResponse);
+    MyNetworkResponse<T> currentResponse = response;
+    for (final MyNetworkInterceptor interceptor in _config.interceptors) {
+      currentResponse = await interceptor.onResponse<T>(currentResponse);
     }
-    return currentResponse as NetworkResponse<T>;
+    return currentResponse;
   }
 
-  Future<void> _notifyErrorInterceptors(NetworkException exception) async {
-    for (final NetworkInterceptor interceptor in _config.interceptors) {
+  Future<void> _notifyErrorInterceptors(MyNetworkException exception) async {
+    for (final MyNetworkInterceptor interceptor in _config.interceptors) {
       await interceptor.onError(exception);
     }
   }
 
-  Future<NetworkResponse<T>?> _readFromCache<T>(
-    NetworkRequest request,
-    NetworkResponseDecoder<T> decoder,
-    CachePolicy cachePolicy,
+  /// Reads the cache entry for a cacheable request, deleting it when it has
+  /// expired and may not be used as a fallback.
+  Future<_CacheLookup?> _lookUpCache(
+    MyNetworkRequest request,
+    MyCachePolicy policy,
   ) async {
-    final CacheStore? cacheStore = _config.cacheStore;
-    if (cacheStore == null) {
+    final MyCacheStore? store = _config.cacheStore;
+    if (store == null ||
+        !policy.isEnabled ||
+        request.method != MyRequestMethod.get) {
       return null;
     }
-
-    final String cacheKey = await _cacheKeyFor(request);
-    final NetworkCacheEntry? entry = await cacheStore.read(cacheKey);
-    if (entry == null) {
-      return null;
+    final String key = await _cacheKeyFor(request);
+    MyNetworkCacheEntry? entry = await store.read(key);
+    if (entry != null && entry.isExpired && !policy.staleIfError) {
+      await store.remove(key);
+      entry = null;
     }
+    return _CacheLookup(store, key, entry);
+  }
 
-    if (entry.isExpired && !cachePolicy.allowStale) {
-      await cacheStore.remove(cacheKey);
-      return null;
-    }
-
+  /// Decodes a cached entry, deleting it when it no longer decodes.
+  Future<MyNetworkResponse<T>?> _decodeCached<T>(
+    MyNetworkRequest request,
+    _CacheLookup cache,
+    MyNetworkResponseDecoder<T> decoder,
+  ) async {
+    final MyNetworkCacheEntry? entry = cache.entry;
+    if (entry == null) return null;
     try {
       return await _decodeResponse<T>(
         request: request,
-        response: Response<dynamic>(
-          requestOptions: RequestOptions(path: request.path),
-          data: entry.rawData,
-          statusCode: entry.statusCode,
-        ),
+        rawData: entry.rawData,
+        statusCode: entry.statusCode,
+        headers: entry.headers,
         decoder: decoder,
         isFromCache: true,
-        rawData: entry.rawData,
-        headers: entry.headers,
-        statusCode: entry.statusCode,
       );
-    } on ParsingNetworkException {
-      await cacheStore.remove(cacheKey);
+    } on MyParsingNetworkException {
+      await cache.store.remove(cache.key);
       return null;
     }
   }
 
   Future<void> _writeToCache<T>(
-    NetworkRequest request,
-    NetworkResponse<T> response,
-    CachePolicy cachePolicy,
-  ) async {
-    final CacheStore? cacheStore = _config.cacheStore;
-    if (cacheStore == null) {
-      return;
-    }
-
-    final String cacheKey = await _cacheKeyFor(request);
-    await cacheStore.write(
-      cacheKey,
-      NetworkCacheEntry(
+    _CacheLookup cache,
+    MyNetworkResponse<T> response,
+    MyCachePolicy policy,
+  ) {
+    return cache.store.write(
+      cache.key,
+      MyNetworkCacheEntry(
         rawData: response.rawData,
         statusCode: response.statusCode,
         headers: response.headers,
         cachedAt: DateTime.now(),
-        ttl: cachePolicy.ttl,
+        ttl: policy.ttl,
       ),
     );
   }
 
+  bool _canServeStale(MyNetworkException error) => switch (error) {
+    MyConnectionNetworkException() ||
+    MyTimeoutNetworkException() ||
+    MyServerNetworkException() => true,
+    _ => false,
+  };
+
   Future<bool> _hasConnection() async {
-    final probe = _config.connectivityProbe;
+    final MyConnectivityProbe? probe = _config.connectivityProbe;
     if (probe == null) {
       return true;
     }
     return probe.hasConnection();
   }
 
-  Future<bool> _refreshAuth(AuthRefreshStrategy strategy) {
-    return strategy.refreshToken();
-  }
-
-  CancelToken? _resolveCancelToken(NetworkRequest request) {
+  CancelToken? _resolveCancelToken(MyNetworkRequest request) {
     final Object? rawValue = request.cancelToken?.rawValue;
     if (rawValue is CancelToken) {
       return rawValue;
@@ -622,29 +602,12 @@ class DioNetworkClient implements NetworkClient {
     return statusCode >= 200 && statusCode < 300;
   }
 
-  bool _shouldRetry(
-    RetryPolicy policy,
-    NetworkRequest request,
-    int attempt,
-    NetworkException exception,
-  ) {
-    if (attempt >= policy.maxAttempts) {
-      return false;
-    }
-
-    if (!policy.allowsMethod(request.method)) {
-      return false;
-    }
-
-    return policy.allowsException(exception);
-  }
-
-  NetworkException _mapDioException({
+  MyNetworkException _mapDioException({
     required DioException error,
-    required NetworkRequest request,
+    required MyNetworkRequest request,
     required StackTrace stackTrace,
   }) {
-    final NetworkException? nestedException = _mapNestedException(
+    final MyNetworkException? nestedException = _mapNestedException(
       error: error,
       request: request,
       stackTrace: stackTrace,
@@ -655,7 +618,7 @@ class DioNetworkClient implements NetworkClient {
 
     switch (error.type) {
       case DioExceptionType.cancel:
-        return NetworkException.cancelled(
+        return MyNetworkException.cancelled(
           message: error.message ?? 'Request cancelled',
           request: request,
           cause: error,
@@ -665,14 +628,14 @@ class DioNetworkClient implements NetworkClient {
       case DioExceptionType.connectionTimeout:
       case DioExceptionType.sendTimeout:
       case DioExceptionType.receiveTimeout:
-        return NetworkException.timeout(
+        return MyNetworkException.timeout(
           message: error.message ?? 'Request timed out',
           request: request,
           cause: error,
           stackTrace: stackTrace,
         );
       case DioExceptionType.connectionError:
-        return NetworkException.connection(
+        return MyNetworkException.connection(
           message: error.message ?? 'Unable to reach the network',
           request: request,
           cause: error,
@@ -681,7 +644,7 @@ class DioNetworkClient implements NetworkClient {
       case DioExceptionType.badResponse:
         final Response<dynamic>? response = error.response;
         if (response == null) {
-          return NetworkException.unknown(
+          return MyNetworkException.unknown(
             message: error.message ?? 'Unexpected response error',
             request: request,
             cause: error,
@@ -691,7 +654,7 @@ class DioNetworkClient implements NetworkClient {
         return _mapResponseException(request: request, response: response);
       case DioExceptionType.badCertificate:
       case DioExceptionType.unknown:
-        return NetworkException.unknown(
+        return MyNetworkException.unknown(
           message: error.message ?? 'Unexpected network error',
           request: request,
           cause: error,
@@ -700,9 +663,9 @@ class DioNetworkClient implements NetworkClient {
     }
   }
 
-  NetworkException? _mapNestedException({
+  MyNetworkException? _mapNestedException({
     required DioException error,
-    required NetworkRequest request,
+    required MyNetworkRequest request,
     required StackTrace stackTrace,
   }) {
     final Object? nestedError = error.error;
@@ -715,7 +678,7 @@ class DioNetworkClient implements NetworkClient {
     }
 
     if (nestedError is TimeoutException) {
-      return NetworkException.timeout(
+      return MyNetworkException.timeout(
         message: nestedError.message ?? error.message ?? 'Request timed out',
         request: request,
         cause: error,
@@ -724,7 +687,7 @@ class DioNetworkClient implements NetworkClient {
     }
 
     if (_downloadDelegate.isStorageError(nestedError)) {
-      return NetworkException.storage(
+      return MyNetworkException.storage(
         message:
             _downloadDelegate.storageErrorMessage(nestedError) ??
             error.message ??
@@ -738,8 +701,8 @@ class DioNetworkClient implements NetworkClient {
     return null;
   }
 
-  NetworkException _mapResponseException({
-    required NetworkRequest request,
+  MyNetworkException _mapResponseException({
+    required MyNetworkRequest request,
     required Response<dynamic> response,
   }) {
     final int statusCode = response.statusCode ?? 0;
@@ -749,7 +712,7 @@ class DioNetworkClient implements NetworkClient {
     final String message = _extractMessage(response.data, statusCode);
 
     if (statusCode == 401) {
-      return NetworkException.unauthorized(
+      return MyNetworkException.unauthorized(
         message: message,
         request: request,
         responseBody: response.data,
@@ -758,7 +721,7 @@ class DioNetworkClient implements NetworkClient {
     }
 
     if (statusCode == 403) {
-      return NetworkException.forbidden(
+      return MyNetworkException.forbidden(
         message: message,
         request: request,
         responseBody: response.data,
@@ -767,7 +730,7 @@ class DioNetworkClient implements NetworkClient {
     }
 
     if (statusCode == 404) {
-      return NetworkException.notFound(
+      return MyNetworkException.notFound(
         message: message,
         request: request,
         responseBody: response.data,
@@ -776,7 +739,7 @@ class DioNetworkClient implements NetworkClient {
     }
 
     if (statusCode == 429) {
-      return NetworkException.rateLimited(
+      return MyNetworkException.rateLimited(
         message: message,
         request: request,
         responseBody: response.data,
@@ -785,7 +748,7 @@ class DioNetworkClient implements NetworkClient {
     }
 
     if (statusCode == 400 || statusCode == 422) {
-      return NetworkException.validation(
+      return MyNetworkException.validation(
         message: message,
         request: request,
         statusCode: statusCode,
@@ -795,7 +758,7 @@ class DioNetworkClient implements NetworkClient {
     }
 
     if (statusCode >= 500) {
-      return NetworkException.server(
+      return MyNetworkException.server(
         message: message,
         request: request,
         statusCode: statusCode,
@@ -804,7 +767,7 @@ class DioNetworkClient implements NetworkClient {
       );
     }
 
-    return NetworkException.unknown(
+    return MyNetworkException.unknown(
       message: message,
       request: request,
       statusCode: statusCode,
@@ -851,58 +814,60 @@ class DioNetworkClient implements NetworkClient {
     return Map<String, Object?>.unmodifiable(sanitized);
   }
 
-  Future<String> _cacheKeyFor(NetworkRequest request) async {
-    final Uri uri = _composeUri(request);
-    final String key = '${request.method.value}:$uri';
+  /// The cache key: the method, the full URL with every query parameter
+  /// (from [MyNetworkRequest.path] and [MyNetworkRequest.query]) in sorted
+  /// order, and the cache scope.
+  Future<String> _cacheKeyFor(MyNetworkRequest request) async {
+    final String key = '${request.method.value}:${_composeUri(request)}';
     final String? scope = await _config.cacheScope?.call();
     // Length-prefixed so a scope can't be crafted to collide with another.
     return scope == null ? key : '${scope.length}:$scope|$key';
   }
 
-  @override
-  Future<void> clearCache() async {
-    await _config.cacheStore?.clear();
-  }
-
-  Uri _composeUri(NetworkRequest request) {
-    final Uri rawUri = Uri.parse(request.path);
-    if (rawUri.isAbsolute) {
-      return rawUri.replace(
-        queryParameters: _normalizedQueryParameters(request.query),
+  Uri _composeUri(MyNetworkRequest request) {
+    final Uri pathUri = Uri.parse(request.path);
+    final Uri base;
+    if (pathUri.isAbsolute) {
+      base = pathUri;
+    } else {
+      final String baseUrl = _dio.options.baseUrl.replaceFirst(
+        RegExp(r'/$'),
+        '',
       );
+      final String path = pathUri.path.startsWith('/')
+          ? pathUri.path
+          : '/${pathUri.path}';
+      base = baseUrl.isEmpty ? Uri(path: path) : Uri.parse('$baseUrl$path');
     }
 
-    final String trimmedBaseUrl = _config.baseUrl.replaceFirst(
-      RegExp(r'/$'),
-      '',
-    );
-    final String normalizedPath = request.path.startsWith('/')
-        ? request.path
-        : '/${request.path}';
-    final Uri baseUri = trimmedBaseUrl.isEmpty
-        ? Uri(path: normalizedPath)
-        : Uri.parse('$trimmedBaseUrl$normalizedPath');
-    return baseUri.replace(
-      queryParameters: _normalizedQueryParameters(request.query),
+    final Map<String, List<String>> query = <String, List<String>>{
+      for (final MapEntry<String, List<String>> entry
+          in pathUri.queryParametersAll.entries)
+        entry.key: <String>[...entry.value],
+    };
+    request.query.forEach((String key, dynamic value) {
+      if (value == null) return;
+      final Iterable<Object?> values = value is Iterable
+          ? value.cast<Object?>()
+          : <Object?>[value];
+      (query[key] ??= <String>[]).addAll(values.map((Object? v) => '$v'));
+    });
+    final List<String> keys = query.keys.toList()..sort();
+    return base.replace(
+      queryParameters: query.isEmpty
+          ? null
+          : <String, List<String>>{for (final String k in keys) k: query[k]!},
     );
   }
+}
 
-  Map<String, String> _normalizedQueryParameters(Map<String, dynamic> query) {
-    final List<MapEntry<String, dynamic>> entries =
-        query.entries.toList(growable: false)..sort((
-          MapEntry<String, dynamic> left,
-          MapEntry<String, dynamic> right,
-        ) {
-          return left.key.compareTo(right.key);
-        });
-    final Map<String, String> normalized = <String, String>{};
-    for (final MapEntry<String, dynamic> entry in entries) {
-      final Object? value = entry.value;
-      if (value == null) {
-        continue;
-      }
-      normalized[entry.key] = value.toString();
-    }
-    return normalized;
-  }
+bool _acceptAnyStatus(int? _) => true;
+
+/// A cache store, the key for one request, and the entry found under it.
+final class _CacheLookup {
+  _CacheLookup(this.store, this.key, this.entry);
+
+  final MyCacheStore store;
+  final String key;
+  final MyNetworkCacheEntry? entry;
 }

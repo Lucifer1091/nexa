@@ -4,8 +4,8 @@ import 'package:test/test.dart';
 import 'support/fakes.dart';
 
 void main() {
-  test('RequestMethod values and idempotency', () {
-    expect(RequestMethod.values.map((m) => m.value), <String>[
+  test('MyRequestMethod values and idempotency', () {
+    expect(MyRequestMethod.values.map((m) => m.value), <String>[
       'GET',
       'POST',
       'PUT',
@@ -13,26 +13,26 @@ void main() {
       'DELETE',
       'HEAD',
     ]);
-    expect(RequestMethod.values.where((m) => !m.isIdempotent), <RequestMethod>[
-      RequestMethod.post,
-      RequestMethod.patch,
-    ]);
+    expect(
+      MyRequestMethod.values.where((m) => !m.isIdempotent),
+      <MyRequestMethod>[MyRequestMethod.post, MyRequestMethod.patch],
+    );
   });
 
-  test('NetworkRequest.copyWith keeps values unless overridden', () {
-    final DioCancelToken token = DioCancelToken();
+  test('MyNetworkRequest.copyWith keeps values unless overridden', () {
+    final MyDioCancelToken token = MyDioCancelToken();
     void progress(int a, int b) {}
-    const NetworkRequest original = NetworkRequest(path: '/a', body: 'x');
-    final NetworkRequest copy = original.copyWith(
+    const MyNetworkRequest original = MyNetworkRequest(path: '/a', body: 'x');
+    final MyNetworkRequest copy = original.copyWith(
       path: '/b',
-      method: RequestMethod.patch,
+      method: MyRequestMethod.patch,
       query: <String, dynamic>{'q': 1},
       headers: <String, String>{'h': 'v'},
       contentType: 'text/plain',
       timeout: const Duration(seconds: 2),
       requiresAuth: true,
-      retryPolicy: RetryPolicy.none,
-      cachePolicy: const CachePolicy.memory(),
+      retryPolicy: MyRetryPolicy.none,
+      cachePolicy: const MyCachePolicy(ttl: Duration(minutes: 5)),
       cancelToken: token,
       extra: <String, Object?>{'e': 1},
       onSendProgress: progress,
@@ -40,15 +40,15 @@ void main() {
     );
 
     expect(copy.path, '/b');
-    expect(copy.method, RequestMethod.patch);
+    expect(copy.method, MyRequestMethod.patch);
     expect(copy.query, <String, dynamic>{'q': 1});
     expect(copy.headers, <String, String>{'h': 'v'});
     expect(copy.body, 'x');
     expect(copy.contentType, 'text/plain');
     expect(copy.timeout, const Duration(seconds: 2));
     expect(copy.requiresAuth, isTrue);
-    expect(copy.retryPolicy, RetryPolicy.none);
-    expect(copy.cachePolicy?.mode, CacheMode.memory);
+    expect(copy.retryPolicy, MyRetryPolicy.none);
+    expect(copy.cachePolicy?.ttl, const Duration(minutes: 5));
     expect(copy.cancelToken, same(token));
     expect(copy.extra, <String, Object?>{'e': 1});
     expect(copy.onSendProgress, same(progress));
@@ -57,54 +57,54 @@ void main() {
     expect(original.copyWith().body, 'x');
   });
 
-  test('NetworkConfig.copyWith keeps values unless overridden', () {
+  test('MyNetworkConfig.copyWith keeps values unless overridden', () {
     final FakeTokens tokens = FakeTokens();
     final FakeRefresh refresh = FakeRefresh(tokens);
     final FakeProbe probe = FakeProbe(true);
-    final MemoryCacheStore store = MemoryCacheStore();
+    final MyMemoryCacheStore store = MyMemoryCacheStore();
     String? scope() => 'u';
-    final List<NetworkInterceptor> interceptors = <NetworkInterceptor>[
+    final List<MyNetworkInterceptor> interceptors = <MyNetworkInterceptor>[
       RecordingInterceptor('a', <String>[]),
     ];
-    const NetworkConfig base = NetworkConfig();
+    const MyNetworkConfig base = MyNetworkConfig();
 
-    final NetworkConfig copy = base.copyWith(
+    final MyNetworkConfig copy = base.copyWith(
       baseUrl: 'https://x.test',
       defaultHeaders: <String, String>{'a': 'b'},
       defaultTimeout: const Duration(seconds: 1),
-      loggerConfig: const NetworkLoggerConfig(level: LogLevel.basic),
+      loggerConfig: const MyNetworkLoggerConfig(level: MyNetworkLogLevel.basic),
       connectivityProbe: probe,
       tokenProvider: tokens,
       authRefreshStrategy: refresh,
       cacheStore: store,
       cacheScope: scope,
-      defaultCachePolicy: const CachePolicy.disk(),
-      defaultRetryPolicy: RetryPolicy.none,
+      defaultCachePolicy: const MyCachePolicy(ttl: Duration(minutes: 5)),
+      defaultRetryPolicy: MyRetryPolicy.none,
       interceptors: interceptors,
     );
 
     expect(copy.baseUrl, 'https://x.test');
     expect(copy.defaultHeaders, <String, String>{'a': 'b'});
     expect(copy.defaultTimeout, const Duration(seconds: 1));
-    expect(copy.loggerConfig.level, LogLevel.basic);
+    expect(copy.loggerConfig.level, MyNetworkLogLevel.basic);
     expect(copy.connectivityProbe, same(probe));
     expect(copy.tokenProvider, same(tokens));
     expect(copy.authRefreshStrategy, same(refresh));
     expect(copy.cacheStore, same(store));
     expect(copy.cacheScope, same(scope));
-    expect(copy.defaultCachePolicy.mode, CacheMode.disk);
-    expect(copy.defaultRetryPolicy, RetryPolicy.none);
+    expect(copy.defaultCachePolicy.ttl, const Duration(minutes: 5));
+    expect(copy.defaultRetryPolicy, MyRetryPolicy.none);
     expect(copy.interceptors, same(interceptors));
 
-    final NetworkConfig same_ = copy.copyWith();
+    final MyNetworkConfig same_ = copy.copyWith();
     expect(same_.baseUrl, 'https://x.test');
     expect(same_.cacheStore, same(store));
-    expect(base.defaultRetryPolicy, RetryPolicy.standard);
+    expect(base.defaultRetryPolicy, MyRetryPolicy.standard);
   });
 
-  test('DioNetworkClient builds its own Dio from the config', () {
-    final DioNetworkClient client = DioNetworkClient(
-      config: const NetworkConfig(
+  test('MyDioNetworkClient builds its own Dio from the config', () {
+    final MyDioNetworkClient client = MyDioNetworkClient(
+      config: const MyNetworkConfig(
         baseUrl: 'https://x.test',
         defaultTimeout: Duration(seconds: 7),
         defaultHeaders: <String, String>{'X-App': 'nexa'},
@@ -124,7 +124,7 @@ void main() {
     );
 
     await client.send(
-      const NetworkRequest(
+      const MyNetworkRequest(
         path: '/x',
         requiresAuth: true,
         headers: <String, String>{'authorization': 'Basic abc'},
@@ -143,15 +143,15 @@ void main() {
     );
 
     await client.send(
-      const NetworkRequest(path: '/x', requiresAuth: true),
+      const MyNetworkRequest(path: '/x', requiresAuth: true),
       decoder: asMap,
     );
     tokens.token = '';
     await client.send(
-      const NetworkRequest(path: '/x', requiresAuth: true),
+      const MyNetworkRequest(path: '/x', requiresAuth: true),
       decoder: asMap,
     );
-    await client.send(const NetworkRequest(path: '/x'), decoder: asMap);
+    await client.send(const MyNetworkRequest(path: '/x'), decoder: asMap);
 
     for (final request in adapter.requests) {
       expect(request.headers.containsKey('Authorization'), isFalse);
@@ -168,8 +168,8 @@ void main() {
     );
 
     await expectLater(
-      client.send(const NetworkRequest(path: '/x'), decoder: asMap),
-      throwsA(isA<UnauthorizedNetworkException>()),
+      client.send(const MyNetworkRequest(path: '/x'), decoder: asMap),
+      throwsA(isA<MyUnauthorizedNetworkException>()),
     );
     expect(refresh.calls, 0);
     expect(adapter.requests, hasLength(1));
@@ -186,10 +186,10 @@ void main() {
 
     await expectLater(
       client.send(
-        const NetworkRequest(path: '/x', requiresAuth: true),
+        const MyNetworkRequest(path: '/x', requiresAuth: true),
         decoder: asMap,
       ),
-      throwsA(isA<UnauthorizedNetworkException>()),
+      throwsA(isA<MyUnauthorizedNetworkException>()),
     );
     expect(refresh.calls, 1);
     expect(adapter.requests, hasLength(1));
@@ -199,9 +199,9 @@ void main() {
     final (:client, :adapter) = makeClient((_, _) => jsonBody({}));
 
     await client.send(
-      const NetworkRequest(
+      const MyNetworkRequest(
         path: '/x',
-        method: RequestMethod.put,
+        method: MyRequestMethod.put,
         body: <String, Object?>{'a': 1},
         contentType: 'application/json',
         timeout: Duration(seconds: 3),

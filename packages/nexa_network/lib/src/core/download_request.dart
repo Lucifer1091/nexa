@@ -1,13 +1,13 @@
 import 'network_cancel_token.dart';
-import 'network_request.dart' show ProgressCallback;
+import 'network_request.dart' show MyProgressCallback;
 import 'retry_policy.dart';
 
-const Object _savePathNotOverridden = Object();
+const Object _unset = Object();
 
 /// Immutable description of a file download request.
-class DownloadRequest {
+class MyDownloadRequest {
   /// Creates a download request description.
-  const DownloadRequest({
+  const MyDownloadRequest({
     required this.path,
     this.savePath,
     this.query = const <String, dynamic>{},
@@ -40,47 +40,56 @@ class DownloadRequest {
   final bool requiresAuth;
 
   /// Retry policy override for this request.
-  final RetryPolicy? retryPolicy;
+  final MyRetryPolicy? retryPolicy;
 
   /// Optional transport-specific cancellation handle.
-  final NetworkCancelToken? cancelToken;
+  final MyNetworkCancelToken? cancelToken;
 
   /// Extra metadata carried alongside the request.
   final Map<String, Object?> extra;
 
   /// Callback invoked as bytes are downloaded.
-  final ProgressCallback? onReceiveProgress;
+  final MyProgressCallback? onReceiveProgress;
 
   /// Whether an existing destination file should be replaced on success.
   final bool overwriteExisting;
 
   /// Creates a new request with overridden values.
-  DownloadRequest copyWith({
+  ///
+  /// Pass `null` to clear a nullable field, for example
+  /// `copyWith(timeout: null)` to fall back to the default timeout.
+  MyDownloadRequest copyWith({
     String? path,
-    Object? savePath = _savePathNotOverridden,
+    Object? savePath = _unset,
     Map<String, dynamic>? query,
     Map<String, String>? headers,
-    Duration? timeout,
+    Object? timeout = _unset,
     bool? requiresAuth,
-    RetryPolicy? retryPolicy,
-    NetworkCancelToken? cancelToken,
+    Object? retryPolicy = _unset,
+    Object? cancelToken = _unset,
     Map<String, Object?>? extra,
-    ProgressCallback? onReceiveProgress,
+    Object? onReceiveProgress = _unset,
     bool? overwriteExisting,
   }) {
-    return DownloadRequest(
+    return MyDownloadRequest(
       path: path ?? this.path,
-      savePath: identical(savePath, _savePathNotOverridden)
+      savePath: identical(savePath, _unset)
           ? this.savePath
           : savePath as String?,
       query: query ?? this.query,
       headers: headers ?? this.headers,
-      timeout: timeout ?? this.timeout,
+      timeout: identical(timeout, _unset) ? this.timeout : timeout as Duration?,
       requiresAuth: requiresAuth ?? this.requiresAuth,
-      retryPolicy: retryPolicy ?? this.retryPolicy,
-      cancelToken: cancelToken ?? this.cancelToken,
+      retryPolicy: identical(retryPolicy, _unset)
+          ? this.retryPolicy
+          : retryPolicy as MyRetryPolicy?,
+      cancelToken: identical(cancelToken, _unset)
+          ? this.cancelToken
+          : cancelToken as MyNetworkCancelToken?,
       extra: extra ?? this.extra,
-      onReceiveProgress: onReceiveProgress ?? this.onReceiveProgress,
+      onReceiveProgress: identical(onReceiveProgress, _unset)
+          ? this.onReceiveProgress
+          : onReceiveProgress as MyProgressCallback?,
       overwriteExisting: overwriteExisting ?? this.overwriteExisting,
     );
   }

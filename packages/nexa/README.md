@@ -9,7 +9,7 @@ The complete nexa toolkit for Flutter in one import: core utilities, networking,
 | Package | What it contains | Flutter |
 |---|---|---|
 | [nexa_core](https://pub.dev/packages/nexa_core) | Extensions, utilities, `Either`, `MyPickedFile` | no |
-| [nexa_network](https://pub.dev/packages/nexa_network) | `NetworkClient` and its Dio implementation | no |
+| [nexa_network](https://pub.dev/packages/nexa_network) | `MyNetworkClient` and its Dio implementation | no |
 | [nexa_theme](https://pub.dev/packages/nexa_theme) | Color schemes, Geist typography, translations | yes |
 | [nexa_ui](https://pub.dev/packages/nexa_ui) | Components, layout, overlays, `MyUILayer` | yes |
 | [nexa_services](https://pub.dev/packages/nexa_services) | Biometrics, file and image picking, URL launching | yes |

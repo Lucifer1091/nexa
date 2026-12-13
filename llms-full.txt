@@ -18,7 +18,7 @@ Never import `package:nexa_*/src/...`.
 
 ## Public entrypoints
 
-- `package:nexa/nexa.dart` — 960 symbols
+- `package:nexa/nexa.dart` — 956 symbols
 - `package:nexa_core/date.dart` — 13 symbols
 - `package:nexa_core/duration.dart` — 1 symbols
 - `package:nexa_core/iterable.dart` — 21 symbols
@@ -26,7 +26,7 @@ Never import `package:nexa_*/src/...`.
 - `package:nexa_core/nexa_core.dart` — 125 symbols
 - `package:nexa_core/number.dart` — 11 symbols
 - `package:nexa_core/string.dart` — 15 symbols
-- `package:nexa_network/nexa_network.dart` — 52 symbols
+- `package:nexa_network/nexa_network.dart` — 48 symbols
 - `package:nexa_services/nexa_services.dart` — 17 symbols
 - `package:nexa_services/url_launcher.dart` — 4 symbols
 - `package:nexa_theme/color.dart` — 2 symbols
@@ -20754,7 +20754,7 @@ Owned public members:
 
 ### Purpose
 
-Exception thrown when an IP address cannot be resolved as a string.
+Thrown when the public IP address can't be found.
 
 ### Setup and platform
 
@@ -20773,7 +20773,7 @@ import 'package:nexa_network/nexa_network.dart';
 
 - No public controller type is declared in this family.
 - No callback-bearing public type was detected.
-- Async-bearing types: `IPAddressService`, `getIPAddress`.
+- Async-bearing types: `MyIPAddressService`, `getIPAddress`.
 
 ### Common mistakes
 
@@ -20782,55 +20782,46 @@ import 'package:nexa_network/nexa_network.dart';
 
 ### Related public symbols
 
-`IPAddressException`, `IPAddressFormat`, `IPAddressService`, `IPAddressVersion`, `getIPAddress`, `handleJSONResponse`
+`MyIPAddressException`, `MyIPAddressService`, `MyIPAddressVersion`, `getIPAddress`
 
-### `IPAddressException`
+### `MyIPAddressException`
 
 - Kind: class
 - Import: `package:nexa_network/nexa_network.dart`
 - Source: `packages/nexa_network/lib/src/services/ip_address.dart`
-- Signature: `class IPAddressException implements Exception`
+- Signature: `class MyIPAddressException implements Exception`
 
-Exception thrown when an IP address cannot be resolved as a string.
+Thrown when the public IP address can't be found.
 
 Owned public members:
 - `String toString ()`
-- `const IPAddressException (this.message, {this.cause})`
+- `const MyIPAddressException (this.message, {this.cause})`
 - `final Object? cause;`
 - `final String message;`
 
-### `IPAddressFormat`
-
-- Kind: enum
-- Import: `package:nexa_network/nexa_network.dart`
-- Source: `packages/nexa_network/lib/src/services/ip_address.dart`
-- Signature: `enum IPAddressFormat`
-
-Enum representing the format in which the IP address should be returned.
-
-Owned public members:
-- `json`
-- `string`
-
-### `IPAddressService`
+### `MyIPAddressService`
 
 - Kind: class
 - Import: `package:nexa_network/nexa_network.dart`
 - Source: `packages/nexa_network/lib/src/services/ip_address.dart`
-- Signature: `class IPAddressService`
+- Signature: `class MyIPAddressService`
 
-Retrieves the public IP address using the package network layer.
+Looks up the device's public IP address with the ipify API.
+
+```dart
+final String ip = await MyIPAddressService().getIPAddress();
+```
 
 Owned public members:
-- `Future<Object> getIPAddress ({IPAddressFormat ipAddressFormat = IPAddressFormat.string, String defaultErrorMessage = 'Not able to find the IP Address.', IPAddressVersion ipAddressVersion = IPAddressVersion.v64})`
-- `IPAddressService ({NetworkClient? networkClient})`
+- `Future<String> getIPAddress ({MyIPAddressVersion version = MyIPAddressVersion.v64})`
+- `MyIPAddressService ({MyNetworkClient? networkClient})`
 
-### `IPAddressVersion`
+### `MyIPAddressVersion`
 
 - Kind: enum
 - Import: `package:nexa_network/nexa_network.dart`
 - Source: `packages/nexa_network/lib/src/services/ip_address.dart`
-- Signature: `enum IPAddressVersion`
+- Signature: `enum MyIPAddressVersion`
 
 IP protocol endpoint to use when resolving the public address.
 
@@ -20844,23 +20835,9 @@ Owned public members:
 - Kind: function
 - Import: `package:nexa_network/nexa_network.dart`
 - Source: `packages/nexa_network/lib/src/services/ip_address.dart`
-- Signature: `Future<Object> getIPAddress({IPAddressFormat ipAddressFormat = IPAddressFormat.string, String defaultErrorMessage = 'Not able to find the IP Address.', IPAddressVersion ipAddressVersion = IPAddressVersion.v64, NetworkClient? networkClient})`
+- Signature: `Future<String> getIPAddress({MyIPAddressVersion version = MyIPAddressVersion.v64, MyNetworkClient? networkClient})`
 
-Retrieves the public IP address using the package network layer.
-
-This top-level helper preserves the previous API while allowing callers to
-inject a custom [networkClient] for shared configuration or tests.
-
-### `handleJSONResponse`
-
-- Kind: function
-- Import: `package:nexa_network/nexa_network.dart`
-- Source: `packages/nexa_network/lib/src/services/ip_address.dart`
-- Signature: `Map<String, Object> handleJSONResponse({bool status = false, String value = ''})`
-
-Handles the JSON response for IP address retrieval.
-
-Returns a map with `status` and `ip_address` keys.
+Returns the public IP address; see [MyIPAddressService.getIPAddress].
 
 ## Jwt Decoder
 
@@ -20894,14 +20871,14 @@ import 'package:nexa_network/nexa_network.dart';
 
 ### Related public symbols
 
-`JwtDecoder`
+`MyJwtDecoder`
 
-### `JwtDecoder`
+### `MyJwtDecoder`
 
 - Kind: class
 - Import: `package:nexa_network/nexa_network.dart`
 - Source: `packages/nexa_network/lib/src/services/jwt_decoder.dart`
-- Signature: `class JwtDecoder`
+- Signature: `class MyJwtDecoder`
 
 Decodes JWT payloads and reads their expiry claims.
 
@@ -22034,8 +22011,8 @@ import 'package:nexa_network/nexa_network.dart';
 ### State, callbacks, and async
 
 - No public controller type is declared in this family.
-- Callback-bearing types: `DownloadRequest`, `NetworkRequest`.
-- Async-bearing types: `AuthRefreshStrategy`, `CacheStore`, `ConnectivityProbe`, `DioDownloadDelegate`, `DioNetworkClient`, `MemoryCacheStore`, `NetworkClient`, `NetworkInterceptor`, `TokenProvider`.
+- Callback-bearing types: `MyDownloadRequest`, `MyNetworkRequest`.
+- Async-bearing types: `MyAuthRefreshStrategy`, `MyCacheStore`, `MyConnectivityProbe`, `MyDioDownloadDelegate`, `MyDioNetworkClient`, `MyMemoryCacheStore`, `MyNetworkClient`, `MyNetworkInterceptor`, `MyTokenProvider`.
 
 ### Common mistakes
 
@@ -22044,215 +22021,217 @@ import 'package:nexa_network/nexa_network.dart';
 
 ### Related public symbols
 
-`AuthRefreshStrategy`, `CacheMode`, `CachePolicy`, `CacheScope`, `CacheStore`, `CancelledNetworkException`, `ConnectionNetworkException`, `ConnectivityProbe`, `DioCancelToken`, `DioDownloadDelegate`, `DioNetworkClient`, `DownloadArtifact`, `DownloadRequest`, `DownloadResult`, `ForbiddenNetworkException`, `LogLevel`, `MemoryCacheStore`, `NetworkCacheEntry`, `NetworkCancelToken`, `NetworkClient`, `NetworkConfig`, `NetworkException`, `NetworkInterceptor`, `NetworkLogSink`, `NetworkLoggerConfig`, `NetworkRequest`, `NetworkResponse`, `NetworkResponseDecoder`, `NotFoundNetworkException`, `ParsingNetworkException`, `PreparedDownload`, `ProgressCallback`, `RateLimitedNetworkException`, `RequestMethod`, `RequestMethodX`, `RetryPolicy`, `ServerNetworkException`, `StorageNetworkException`, `TimeoutNetworkException`, `TokenProvider`, `UnauthorizedNetworkException`, `UnknownNetworkException`, `ValidationNetworkException`, `createDioDownloadDelegate`
+`MyAuthRefreshStrategy`, `MyCachePolicy`, `MyCacheScope`, `MyCacheStore`, `MyCancelledNetworkException`, `MyConnectionNetworkException`, `MyConnectivityProbe`, `MyDioCancelToken`, `MyDioDownloadDelegate`, `MyDioNetworkClient`, `MyDownloadArtifact`, `MyDownloadRequest`, `MyDownloadResult`, `MyForbiddenNetworkException`, `MyMemoryCacheStore`, `MyNetworkCacheEntry`, `MyNetworkCancelToken`, `MyNetworkClient`, `MyNetworkConfig`, `MyNetworkException`, `MyNetworkInterceptor`, `MyNetworkLogLevel`, `MyNetworkLogSink`, `MyNetworkLoggerConfig`, `MyNetworkRequest`, `MyNetworkResponse`, `MyNetworkResponseDecoder`, `MyNotFoundNetworkException`, `MyParsingNetworkException`, `MyPreparedDownload`, `MyProgressCallback`, `MyRateLimitedNetworkException`, `MyRequestMethod`, `MyRetryPolicy`, `MyServerNetworkException`, `MyStorageNetworkException`, `MyTimeoutNetworkException`, `MyTokenProvider`, `MyUnauthorizedNetworkException`, `MyUnknownNetworkException`, `MyValidationNetworkException`, `createDioDownloadDelegate`
 
-### `AuthRefreshStrategy`
+### `MyAuthRefreshStrategy`
 
 - Kind: class
 - Import: `package:nexa_network/nexa_network.dart`
 - Source: `packages/nexa_network/lib/src/core/auth_refresh_strategy.dart`
-- Signature: `abstract interface class AuthRefreshStrategy`
+- Signature: `abstract interface class MyAuthRefreshStrategy`
 
 Refreshes authentication state after an unauthorized response.
 
 Owned public members:
 - `Future<bool> refreshToken ()`
 
-### `CacheMode`
-
-- Kind: enum
-- Import: `package:nexa_network/nexa_network.dart`
-- Source: `packages/nexa_network/lib/src/core/cache_policy.dart`
-- Signature: `enum CacheMode`
-
-Describes the cache medium requested for a network call.
-
-Owned public members:
-- `disk`
-- `memory`
-- `none`
-
-### `CachePolicy`
+### `MyCachePolicy`
 
 - Kind: class
 - Import: `package:nexa_network/nexa_network.dart`
 - Source: `packages/nexa_network/lib/src/core/cache_policy.dart`
-- Signature: `class CachePolicy`
+- Signature: `class MyCachePolicy`
 
-Configures cache behavior for a request.
+Configures response caching for `GET` requests.
+
+Caching needs a `MyNetworkConfig.cacheStore`; the store decides where
+entries live (memory, disk, …). A policy only says how long an entry is
+fresh and whether an expired one may stand in when the network fails.
+
+```dart
+const MyNetworkRequest(
+  path: '/countries',
+  cachePolicy: MyCachePolicy(ttl: Duration(hours: 1), staleIfError: true),
+);
+```
 
 Owned public members:
-- `CachePolicy copyWith ({CacheMode? mode, Duration? ttl, bool? allowStale})`
+- `MyCachePolicy copyWith ({Duration? ttl, bool? staleIfError})`
 - `bool get isEnabled`
-- `const CachePolicy ({this.mode = CacheMode.none, this.ttl = Duration.zero, this.allowStale = false})`
-- `const CachePolicy.disk ({Duration ttl = const Duration(minutes: 5), bool allowStale = false})`
-- `const CachePolicy.memory ({Duration ttl = const Duration(minutes: 5), bool allowStale = false})`
-- `final CacheMode mode;`
+- `const MyCachePolicy ({this.ttl = Duration.zero, this.staleIfError = false})`
 - `final Duration ttl;`
-- `final bool allowStale;`
-- `static const CachePolicy none;`
+- `final bool staleIfError;`
+- `static const MyCachePolicy none;`
 
-### `CacheScope`
+### `MyCacheScope`
 
 - Kind: typedef
 - Import: `package:nexa_network/nexa_network.dart`
 - Source: `packages/nexa_network/lib/src/core/network_config.dart`
-- Signature: `typedef CacheScope = FutureOr<String?> Function();`
+- Signature: `typedef MyCacheScope = FutureOr<String?> Function();`
 
 Returns the scope that cached responses belong to, such as the signed-in
 user's ID, or `null` for responses shared by everyone.
 
-### `CacheStore`
+### `MyCacheStore`
 
 - Kind: class
 - Import: `package:nexa_network/nexa_network.dart`
 - Source: `packages/nexa_network/lib/src/core/cache_store.dart`
-- Signature: `abstract interface class CacheStore`
+- Signature: `abstract interface class MyCacheStore`
 
 Storage contract for cached network responses.
 
 Owned public members:
-- `Future<NetworkCacheEntry?> read (String key)`
+- `Future<MyNetworkCacheEntry?> read (String key)`
 - `Future<void> clear ()`
 - `Future<void> remove (String key)`
-- `Future<void> write (String key, NetworkCacheEntry entry)`
+- `Future<void> write (String key, MyNetworkCacheEntry entry)`
 
-### `CancelledNetworkException`
+### `MyCancelledNetworkException`
 
 - Kind: class
 - Import: `package:nexa_network/nexa_network.dart`
 - Source: `packages/nexa_network/lib/src/core/network_exception.dart`
-- Signature: `final class CancelledNetworkException extends NetworkException`
+- Signature: `final class MyCancelledNetworkException extends MyNetworkException`
 
 Raised when the request is cancelled.
 
 Owned public members:
-- `const CancelledNetworkException ({required super.message, required super.request, super.responseBody, super.headers, super.cause, super.stackTrace})`
+- `const MyCancelledNetworkException ({required super.message, required super.request, super.responseBody, super.headers, super.cause, super.stackTrace})`
 
-### `ConnectionNetworkException`
+### `MyConnectionNetworkException`
 
 - Kind: class
 - Import: `package:nexa_network/nexa_network.dart`
 - Source: `packages/nexa_network/lib/src/core/network_exception.dart`
-- Signature: `final class ConnectionNetworkException extends NetworkException`
+- Signature: `final class MyConnectionNetworkException extends MyNetworkException`
 
 Raised when the request cannot reach the network.
 
 Owned public members:
-- `const ConnectionNetworkException ({required super.message, required super.request, super.responseBody, super.headers, super.cause, super.stackTrace})`
+- `const MyConnectionNetworkException ({required super.message, required super.request, super.responseBody, super.headers, super.cause, super.stackTrace})`
 
-### `ConnectivityProbe`
+### `MyConnectivityProbe`
 
 - Kind: class
 - Import: `package:nexa_network/nexa_network.dart`
 - Source: `packages/nexa_network/lib/src/core/connectivity_probe.dart`
-- Signature: `abstract interface class ConnectivityProbe`
+- Signature: `abstract interface class MyConnectivityProbe`
 
 Checks whether the client should attempt network work right now.
 
 Owned public members:
 - `Future<bool> hasConnection ()`
 
-### `DioCancelToken`
+### `MyDioCancelToken`
 
 - Kind: class
 - Import: `package:nexa_network/nexa_network.dart`
 - Source: `packages/nexa_network/lib/src/dio/dio_cancel_token.dart`
-- Signature: `class DioCancelToken implements NetworkCancelToken`
+- Signature: `class MyDioCancelToken implements MyNetworkCancelToken`
 
 Network cancellation token backed by Dio's [CancelToken].
 
 Owned public members:
-- `DioCancelToken ({CancelToken? token})`
+- `MyDioCancelToken ({CancelToken? token})`
 - `Object get rawValue`
 - `bool get isCancelled`
 - `void cancel ([Object? reason])`
 
-### `DioDownloadDelegate`
+### `MyDioDownloadDelegate`
 
 - Kind: class
 - Import: `package:nexa_network/nexa_network.dart`
 - Source: `packages/nexa_network/lib/src/dio/dio_download_delegate.dart`
-- Signature: `abstract interface class DioDownloadDelegate`
+- Signature: `abstract interface class MyDioDownloadDelegate`
 
 Platform-specific download adapter used by the Dio network client.
 
 Owned public members:
-- `Future<DownloadArtifact> finalize ({required DownloadRequest request, required NetworkRequest networkRequest, required PreparedDownload preparedDownload, required Response<dynamic> response})`
-- `Future<PreparedDownload> prepare ({required DownloadRequest request, required NetworkRequest networkRequest})`
-- `Future<Response<dynamic>> dispatch ({required Dio dio, required NetworkRequest request, required PreparedDownload preparedDownload, required Map<String, String> headers, required CancelToken? cancelToken, required Duration timeout})`
-- `Future<void> cleanup ({required PreparedDownload preparedDownload, required NetworkRequest networkRequest, bool bestEffort = false})`
+- `Future<MyDownloadArtifact> finalize ({required MyDownloadRequest request, required MyNetworkRequest networkRequest, required MyPreparedDownload preparedDownload, required Response<dynamic> response})`
+- `Future<MyPreparedDownload> prepare ({required MyDownloadRequest request, required MyNetworkRequest networkRequest})`
+- `Future<Response<dynamic>> dispatch ({required Dio dio, required MyNetworkRequest request, required MyPreparedDownload preparedDownload, required Map<String, String> headers, required CancelToken? cancelToken, required Duration timeout})`
+- `Future<void> cleanup ({required MyPreparedDownload preparedDownload, required MyNetworkRequest networkRequest, bool bestEffort = false})`
 - `String? storageErrorMessage (Object? error)`
 - `bool isStorageError (Object? error)`
 
-### `DioNetworkClient`
+### `MyDioNetworkClient`
 
 - Kind: class
 - Import: `package:nexa_network/nexa_network.dart`
 - Source: `packages/nexa_network/lib/src/dio/dio_network_client.dart`
-- Signature: `class DioNetworkClient implements NetworkClient`
+- Signature: `class MyDioNetworkClient implements MyNetworkClient`
 
-Dio-backed implementation of [NetworkClient].
+Dio-backed implementation of [MyNetworkClient].
+
+Every request goes through the same steps: request interceptors, the
+cache (for `GET`), the connectivity probe, then up to
+`MyRetryPolicy.maxAttempts` tries. A `401` on a request with
+`requiresAuth` refreshes the token once and tries again; refreshes
+started by requests that fail together are shared. Any failure,
+including one thrown by a token provider, probe or interceptor, reaches
+the caller as a [MyNetworkException], after the `onError` interceptors.
 
 Owned public members:
 - `Dio get dio`
-- `DioNetworkClient ({required NetworkConfig config, Dio? dio, DioDownloadDelegate? downloadDelegate})`
-- `Future<DownloadResult> download (DownloadRequest request)`
-- `Future<NetworkResponse<T>> send <T> (NetworkRequest request, {required NetworkResponseDecoder<T> decoder})`
+- `Future<MyDownloadResult> download (MyDownloadRequest request)`
+- `Future<MyNetworkResponse<T>> send <T> (MyNetworkRequest request, {required MyNetworkResponseDecoder<T> decoder})`
 - `Future<void> clearCache ()`
+- `MyDioNetworkClient ({required MyNetworkConfig config, Dio? dio, MyDioDownloadDelegate? downloadDelegate})`
 
-### `DownloadArtifact`
+### `MyDownloadArtifact`
 
 - Kind: class
 - Import: `package:nexa_network/nexa_network.dart`
 - Source: `packages/nexa_network/lib/src/dio/dio_download_delegate.dart`
-- Signature: `class DownloadArtifact`
+- Signature: `class MyDownloadArtifact`
 
 Completed platform-specific download artifact.
 
 Owned public members:
-- `const DownloadArtifact ({required this.file, required this.bytesWritten, this.filePath})`
+- `const MyDownloadArtifact ({required this.file, required this.bytesWritten, this.filePath})`
 - `final MyPickedFile file;`
 - `final String? filePath;`
 - `final int bytesWritten;`
 
-### `DownloadRequest`
+### `MyDownloadRequest`
 
 - Kind: class
 - Import: `package:nexa_network/nexa_network.dart`
 - Source: `packages/nexa_network/lib/src/core/download_request.dart`
-- Signature: `class DownloadRequest`
+- Signature: `class MyDownloadRequest`
 
 Immutable description of a file download request.
 
 Owned public members:
-- `DownloadRequest copyWith ({String? path, Object? savePath = _savePathNotOverridden, Map<String, dynamic>? query, Map<String, String>? headers, Duration? timeout, bool? requiresAuth, RetryPolicy? retryPolicy, NetworkCancelToken? cancelToken, Map<String, Object?>? extra, ProgressCallback? onReceiveProgress, bool? overwriteExisting})`
-- `const DownloadRequest ({required this.path, this.savePath, this.query = const <String, dynamic>{}, this.headers = const <String, String>{}, this.timeout, this.requiresAuth = false, this.retryPolicy, this.cancelToken, this.extra = const <String, Object?>{}, this.onReceiveProgress, this.overwriteExisting = true})`
+- `MyDownloadRequest copyWith ({String? path, Object? savePath = _unset, Map<String, dynamic>? query, Map<String, String>? headers, Object? timeout = _unset, bool? requiresAuth, Object? retryPolicy = _unset, Object? cancelToken = _unset, Map<String, Object?>? extra, Object? onReceiveProgress = _unset, bool? overwriteExisting})`
+- `const MyDownloadRequest ({required this.path, this.savePath, this.query = const <String, dynamic>{}, this.headers = const <String, String>{}, this.timeout, this.requiresAuth = false, this.retryPolicy, this.cancelToken, this.extra = const <String, Object?>{}, this.onReceiveProgress, this.overwriteExisting = true})`
 - `final Duration? timeout;`
 - `final Map<String, Object?> extra;`
 - `final Map<String, String> headers;`
 - `final Map<String, dynamic> query;`
-- `final NetworkCancelToken? cancelToken;`
-- `final ProgressCallback? onReceiveProgress;`
-- `final RetryPolicy? retryPolicy;`
+- `final MyNetworkCancelToken? cancelToken;`
+- `final MyProgressCallback? onReceiveProgress;`
+- `final MyRetryPolicy? retryPolicy;`
 - `final String path;`
 - `final String? savePath;`
 - `final bool overwriteExisting;`
 - `final bool requiresAuth;`
 
-### `DownloadResult`
+### `MyDownloadResult`
 
 - Kind: class
 - Import: `package:nexa_network/nexa_network.dart`
 - Source: `packages/nexa_network/lib/src/core/download_result.dart`
-- Signature: `class DownloadResult`
+- Signature: `class MyDownloadResult`
 
 Completed file download metadata.
 
 Owned public members:
-- `const DownloadResult ({required this.file, required this.filePath, required this.statusCode, required this.headers, required this.bytesWritten, required this.request, this.contentLength, this.mimeType})`
-- `final DownloadRequest request;`
+- `const MyDownloadResult ({required this.file, required this.filePath, required this.statusCode, required this.headers, required this.bytesWritten, required this.request, this.contentLength, this.mimeType})`
 - `final Map<String, List<String>> headers;`
+- `final MyDownloadRequest request;`
 - `final MyPickedFile file;`
 - `final String? filePath;`
 - `final String? mimeType;`
@@ -22260,24 +22239,157 @@ Owned public members:
 - `final int statusCode;`
 - `final int? contentLength;`
 
-### `ForbiddenNetworkException`
+### `MyForbiddenNetworkException`
 
 - Kind: class
 - Import: `package:nexa_network/nexa_network.dart`
 - Source: `packages/nexa_network/lib/src/core/network_exception.dart`
-- Signature: `final class ForbiddenNetworkException extends NetworkException`
+- Signature: `final class MyForbiddenNetworkException extends MyNetworkException`
 
 Raised after a `403 Forbidden` response.
 
 Owned public members:
-- `const ForbiddenNetworkException ({required super.message, required super.request, super.statusCode = 403, super.responseBody, super.headers, super.cause, super.stackTrace})`
+- `const MyForbiddenNetworkException ({required super.message, required super.request, super.statusCode = 403, super.responseBody, super.headers, super.cause, super.stackTrace})`
 
-### `LogLevel`
+### `MyMemoryCacheStore`
+
+- Kind: class
+- Import: `package:nexa_network/nexa_network.dart`
+- Source: `packages/nexa_network/lib/src/core/cache_store.dart`
+- Signature: `class MyMemoryCacheStore implements MyCacheStore`
+
+In-memory cache store for lightweight caching needs.
+
+Owned public members:
+- `Future<MyNetworkCacheEntry?> read (String key)`
+- `Future<void> clear ()`
+- `Future<void> remove (String key)`
+- `Future<void> write (String key, MyNetworkCacheEntry entry)`
+- `MyMemoryCacheStore ()`
+
+### `MyNetworkCacheEntry`
+
+- Kind: class
+- Import: `package:nexa_network/nexa_network.dart`
+- Source: `packages/nexa_network/lib/src/core/cache_store.dart`
+- Signature: `class MyNetworkCacheEntry`
+
+A cached network payload with metadata used by the transport.
+
+Owned public members:
+- `bool get isExpired`
+- `const MyNetworkCacheEntry ({required this.rawData, required this.statusCode, required this.headers, required this.cachedAt, required this.ttl})`
+- `final DateTime cachedAt;`
+- `final Duration ttl;`
+- `final Map<String, List<String>> headers;`
+- `final Object? rawData;`
+- `final int statusCode;`
+
+### `MyNetworkCancelToken`
+
+- Kind: class
+- Import: `package:nexa_network/nexa_network.dart`
+- Source: `packages/nexa_network/lib/src/core/network_cancel_token.dart`
+- Signature: `abstract interface class MyNetworkCancelToken`
+
+Transport-agnostic cancellation handle for network requests.
+
+Owned public members:
+- `Object get rawValue`
+- `bool get isCancelled`
+
+### `MyNetworkClient`
+
+- Kind: class
+- Import: `package:nexa_network/nexa_network.dart`
+- Source: `packages/nexa_network/lib/src/core/network_client.dart`
+- Signature: `abstract interface class MyNetworkClient`
+
+Public contract implemented by concrete network transports.
+
+Owned public members:
+- `Future<MyDownloadResult> download (MyDownloadRequest request)`
+- `Future<MyNetworkResponse<T>> send <T> (MyNetworkRequest request, {required MyNetworkResponseDecoder<T> decoder})`
+- `Future<void> clearCache ()`
+
+### `MyNetworkConfig`
+
+- Kind: class
+- Import: `package:nexa_network/nexa_network.dart`
+- Source: `packages/nexa_network/lib/src/core/network_config.dart`
+- Signature: `class MyNetworkConfig`
+
+Shared configuration applied to a network client.
+
+Owned public members:
+- `MyNetworkConfig copyWith ({String? baseUrl, Map<String, String>? defaultHeaders, Duration? defaultTimeout, MyNetworkLoggerConfig? loggerConfig, Object? connectivityProbe = _unset, Object? tokenProvider = _unset, Object? authRefreshStrategy = _unset, Object? cacheStore = _unset, Object? cacheScope = _unset, MyCachePolicy? defaultCachePolicy, MyRetryPolicy? defaultRetryPolicy, List<MyNetworkInterceptor>? interceptors})`
+- `const MyNetworkConfig ({this.baseUrl = '', this.defaultHeaders = const <String, String>{}, this.defaultTimeout = const Duration(seconds: 30), this.loggerConfig = const MyNetworkLoggerConfig(), this.connectivityProbe, this.tokenProvider, this.authRefreshStrategy, this.cacheStore, this.cacheScope, this.defaultCachePolicy = MyCachePolicy.none, this.defaultRetryPolicy = MyRetryPolicy.standard, this.interceptors = const <MyNetworkInterceptor>[]})`
+- `final Duration defaultTimeout;`
+- `final List<MyNetworkInterceptor> interceptors;`
+- `final Map<String, String> defaultHeaders;`
+- `final MyAuthRefreshStrategy? authRefreshStrategy;`
+- `final MyCachePolicy defaultCachePolicy;`
+- `final MyCacheScope? cacheScope;`
+- `final MyCacheStore? cacheStore;`
+- `final MyConnectivityProbe? connectivityProbe;`
+- `final MyNetworkLoggerConfig loggerConfig;`
+- `final MyRetryPolicy defaultRetryPolicy;`
+- `final MyTokenProvider? tokenProvider;`
+- `final String baseUrl;`
+
+### `MyNetworkException`
+
+- Kind: class
+- Import: `package:nexa_network/nexa_network.dart`
+- Source: `packages/nexa_network/lib/src/core/network_exception.dart`
+- Signature: `sealed class MyNetworkException implements Exception`
+
+Base type for all transport-independent network failures.
+
+Owned public members:
+- `String toString ()`
+- `const MyNetworkException ({required this.message, required this.request, this.statusCode, this.responseBody, this.headers = const <String, List<String>>{}, this.cause, this.stackTrace})`
+- `factory MyNetworkException.cancelled ({required String message, required MyNetworkRequest request, Object? responseBody, Map<String, List<String>> headers = const <String, List<String>>{}, Object? cause, StackTrace? stackTrace})`
+- `factory MyNetworkException.connection ({required String message, required MyNetworkRequest request, Object? responseBody, Map<String, List<String>> headers = const <String, List<String>>{}, Object? cause, StackTrace? stackTrace})`
+- `factory MyNetworkException.forbidden ({required String message, required MyNetworkRequest request, int statusCode = 403, Object? responseBody, Map<String, List<String>> headers = const <String, List<String>>{}, Object? cause, StackTrace? stackTrace})`
+- `factory MyNetworkException.notFound ({required String message, required MyNetworkRequest request, int statusCode = 404, Object? responseBody, Map<String, List<String>> headers = const <String, List<String>>{}, Object? cause, StackTrace? stackTrace})`
+- `factory MyNetworkException.parsing ({required String message, required MyNetworkRequest request, Object? responseBody, Map<String, List<String>> headers = const <String, List<String>>{}, Object? cause, StackTrace? stackTrace})`
+- `factory MyNetworkException.rateLimited ({required String message, required MyNetworkRequest request, int statusCode = 429, Object? responseBody, Map<String, List<String>> headers = const <String, List<String>>{}, Object? cause, StackTrace? stackTrace})`
+- `factory MyNetworkException.server ({required String message, required MyNetworkRequest request, required int statusCode, Object? responseBody, Map<String, List<String>> headers = const <String, List<String>>{}, Object? cause, StackTrace? stackTrace})`
+- `factory MyNetworkException.storage ({required String message, required MyNetworkRequest request, Object? responseBody, Map<String, List<String>> headers = const <String, List<String>>{}, Object? cause, StackTrace? stackTrace})`
+- `factory MyNetworkException.timeout ({required String message, required MyNetworkRequest request, Object? responseBody, Map<String, List<String>> headers = const <String, List<String>>{}, Object? cause, StackTrace? stackTrace})`
+- `factory MyNetworkException.unauthorized ({required String message, required MyNetworkRequest request, int statusCode = 401, Object? responseBody, Map<String, List<String>> headers = const <String, List<String>>{}, Object? cause, StackTrace? stackTrace})`
+- `factory MyNetworkException.unknown ({required String message, required MyNetworkRequest request, int? statusCode, Object? responseBody, Map<String, List<String>> headers = const <String, List<String>>{}, Object? cause, StackTrace? stackTrace})`
+- `factory MyNetworkException.validation ({required String message, required MyNetworkRequest request, required int statusCode, Object? responseBody, Map<String, List<String>> headers = const <String, List<String>>{}, Object? cause, StackTrace? stackTrace})`
+- `final Map<String, List<String>> headers;`
+- `final MyNetworkRequest request;`
+- `final Object? cause;`
+- `final Object? responseBody;`
+- `final StackTrace? stackTrace;`
+- `final String message;`
+- `final int? statusCode;`
+
+### `MyNetworkInterceptor`
+
+- Kind: class
+- Import: `package:nexa_network/nexa_network.dart`
+- Source: `packages/nexa_network/lib/src/core/network_interceptor.dart`
+- Signature: `abstract class MyNetworkInterceptor`
+
+Cross-cutting hook for request, response, and error handling.
+
+Owned public members:
+- `Future<MyNetworkRequest> onRequest (MyNetworkRequest request)`
+- `Future<MyNetworkResponse<T>> onResponse <T> (MyNetworkResponse<T> response)`
+- `Future<void> onError (MyNetworkException exception)`
+- `const MyNetworkInterceptor ()`
+
+### `MyNetworkLogLevel`
 
 - Kind: enum
 - Import: `package:nexa_network/nexa_network.dart`
 - Source: `packages/nexa_network/lib/src/core/log_level.dart`
-- Signature: `enum LogLevel`
+- Signature: `enum MyNetworkLogLevel`
 
 Controls how much request and response data is logged.
 
@@ -22287,428 +22399,290 @@ Owned public members:
 - `headers`
 - `off`
 
-### `MemoryCacheStore`
-
-- Kind: class
-- Import: `package:nexa_network/nexa_network.dart`
-- Source: `packages/nexa_network/lib/src/core/cache_store.dart`
-- Signature: `class MemoryCacheStore implements CacheStore`
-
-In-memory cache store for lightweight caching needs.
-
-Owned public members:
-- `Future<NetworkCacheEntry?> read (String key)`
-- `Future<void> clear ()`
-- `Future<void> remove (String key)`
-- `Future<void> write (String key, NetworkCacheEntry entry)`
-- `MemoryCacheStore ()`
-
-### `NetworkCacheEntry`
-
-- Kind: class
-- Import: `package:nexa_network/nexa_network.dart`
-- Source: `packages/nexa_network/lib/src/core/cache_store.dart`
-- Signature: `class NetworkCacheEntry`
-
-A cached network payload with metadata used by the transport.
-
-Owned public members:
-- `bool get isExpired`
-- `const NetworkCacheEntry ({required this.rawData, required this.statusCode, required this.headers, required this.cachedAt, required this.ttl})`
-- `final DateTime cachedAt;`
-- `final Duration ttl;`
-- `final Map<String, List<String>> headers;`
-- `final Object? rawData;`
-- `final int statusCode;`
-
-### `NetworkCancelToken`
-
-- Kind: class
-- Import: `package:nexa_network/nexa_network.dart`
-- Source: `packages/nexa_network/lib/src/core/network_cancel_token.dart`
-- Signature: `abstract interface class NetworkCancelToken`
-
-Transport-agnostic cancellation handle for network requests.
-
-Owned public members:
-- `Object get rawValue`
-- `bool get isCancelled`
-
-### `NetworkClient`
-
-- Kind: class
-- Import: `package:nexa_network/nexa_network.dart`
-- Source: `packages/nexa_network/lib/src/core/network_client.dart`
-- Signature: `abstract interface class NetworkClient`
-
-Public contract implemented by concrete network transports.
-
-Owned public members:
-- `Future<DownloadResult> download (DownloadRequest request)`
-- `Future<NetworkResponse<T>> send <T> (NetworkRequest request, {required NetworkResponseDecoder<T> decoder})`
-- `Future<void> clearCache ()`
-
-### `NetworkConfig`
-
-- Kind: class
-- Import: `package:nexa_network/nexa_network.dart`
-- Source: `packages/nexa_network/lib/src/core/network_config.dart`
-- Signature: `class NetworkConfig`
-
-Shared configuration applied to a network client.
-
-Owned public members:
-- `NetworkConfig copyWith ({String? baseUrl, Map<String, String>? defaultHeaders, Duration? defaultTimeout, NetworkLoggerConfig? loggerConfig, ConnectivityProbe? connectivityProbe, TokenProvider? tokenProvider, AuthRefreshStrategy? authRefreshStrategy, CacheStore? cacheStore, CacheScope? cacheScope, CachePolicy? defaultCachePolicy, RetryPolicy? defaultRetryPolicy, List<NetworkInterceptor>? interceptors})`
-- `const NetworkConfig ({this.baseUrl = '', this.defaultHeaders = const <String, String>{}, this.defaultTimeout = const Duration(seconds: 30), this.loggerConfig = const NetworkLoggerConfig(), this.connectivityProbe, this.tokenProvider, this.authRefreshStrategy, this.cacheStore, this.cacheScope, this.defaultCachePolicy = CachePolicy.none, this.defaultRetryPolicy = RetryPolicy.standard, this.interceptors = const <NetworkInterceptor>[]})`
-- `final AuthRefreshStrategy? authRefreshStrategy;`
-- `final CachePolicy defaultCachePolicy;`
-- `final CacheScope? cacheScope;`
-- `final CacheStore? cacheStore;`
-- `final ConnectivityProbe? connectivityProbe;`
-- `final Duration defaultTimeout;`
-- `final List<NetworkInterceptor> interceptors;`
-- `final Map<String, String> defaultHeaders;`
-- `final NetworkLoggerConfig loggerConfig;`
-- `final RetryPolicy defaultRetryPolicy;`
-- `final String baseUrl;`
-- `final TokenProvider? tokenProvider;`
-
-### `NetworkException`
-
-- Kind: class
-- Import: `package:nexa_network/nexa_network.dart`
-- Source: `packages/nexa_network/lib/src/core/network_exception.dart`
-- Signature: `sealed class NetworkException implements Exception`
-
-Base type for all transport-independent network failures.
-
-Owned public members:
-- `String toString ()`
-- `const NetworkException ({required this.message, required this.request, this.statusCode, this.responseBody, this.headers = const <String, List<String>>{}, this.cause, this.stackTrace})`
-- `factory NetworkException.cancelled ({required String message, required NetworkRequest request, Object? responseBody, Map<String, List<String>> headers = const <String, List<String>>{}, Object? cause, StackTrace? stackTrace})`
-- `factory NetworkException.connection ({required String message, required NetworkRequest request, Object? responseBody, Map<String, List<String>> headers = const <String, List<String>>{}, Object? cause, StackTrace? stackTrace})`
-- `factory NetworkException.forbidden ({required String message, required NetworkRequest request, int statusCode = 403, Object? responseBody, Map<String, List<String>> headers = const <String, List<String>>{}, Object? cause, StackTrace? stackTrace})`
-- `factory NetworkException.notFound ({required String message, required NetworkRequest request, int statusCode = 404, Object? responseBody, Map<String, List<String>> headers = const <String, List<String>>{}, Object? cause, StackTrace? stackTrace})`
-- `factory NetworkException.parsing ({required String message, required NetworkRequest request, Object? responseBody, Map<String, List<String>> headers = const <String, List<String>>{}, Object? cause, StackTrace? stackTrace})`
-- `factory NetworkException.rateLimited ({required String message, required NetworkRequest request, int statusCode = 429, Object? responseBody, Map<String, List<String>> headers = const <String, List<String>>{}, Object? cause, StackTrace? stackTrace})`
-- `factory NetworkException.server ({required String message, required NetworkRequest request, required int statusCode, Object? responseBody, Map<String, List<String>> headers = const <String, List<String>>{}, Object? cause, StackTrace? stackTrace})`
-- `factory NetworkException.storage ({required String message, required NetworkRequest request, Object? responseBody, Map<String, List<String>> headers = const <String, List<String>>{}, Object? cause, StackTrace? stackTrace})`
-- `factory NetworkException.timeout ({required String message, required NetworkRequest request, Object? responseBody, Map<String, List<String>> headers = const <String, List<String>>{}, Object? cause, StackTrace? stackTrace})`
-- `factory NetworkException.unauthorized ({required String message, required NetworkRequest request, int statusCode = 401, Object? responseBody, Map<String, List<String>> headers = const <String, List<String>>{}, Object? cause, StackTrace? stackTrace})`
-- `factory NetworkException.unknown ({required String message, required NetworkRequest request, int? statusCode, Object? responseBody, Map<String, List<String>> headers = const <String, List<String>>{}, Object? cause, StackTrace? stackTrace})`
-- `factory NetworkException.validation ({required String message, required NetworkRequest request, required int statusCode, Object? responseBody, Map<String, List<String>> headers = const <String, List<String>>{}, Object? cause, StackTrace? stackTrace})`
-- `final Map<String, List<String>> headers;`
-- `final NetworkRequest request;`
-- `final Object? cause;`
-- `final Object? responseBody;`
-- `final StackTrace? stackTrace;`
-- `final String message;`
-- `final int? statusCode;`
-
-### `NetworkInterceptor`
-
-- Kind: class
-- Import: `package:nexa_network/nexa_network.dart`
-- Source: `packages/nexa_network/lib/src/core/network_interceptor.dart`
-- Signature: `abstract class NetworkInterceptor`
-
-Cross-cutting hook for request, response, and error handling.
-
-Owned public members:
-- `Future<NetworkRequest> onRequest (NetworkRequest request)`
-- `Future<NetworkResponse<dynamic>> onResponse (NetworkResponse<dynamic> response)`
-- `Future<void> onError (NetworkException exception)`
-- `const NetworkInterceptor ()`
-
-### `NetworkLogSink`
+### `MyNetworkLogSink`
 
 - Kind: typedef
 - Import: `package:nexa_network/nexa_network.dart`
 - Source: `packages/nexa_network/lib/src/core/network_logger_config.dart`
-- Signature: `typedef NetworkLogSink = void Function(String message);`
+- Signature: `typedef MyNetworkLogSink = void Function(String message);`
 
 Signature used by the transport logger to emit messages.
 
-### `NetworkLoggerConfig`
+### `MyNetworkLoggerConfig`
 
 - Kind: class
 - Import: `package:nexa_network/nexa_network.dart`
 - Source: `packages/nexa_network/lib/src/core/network_logger_config.dart`
-- Signature: `class NetworkLoggerConfig`
+- Signature: `class MyNetworkLoggerConfig`
 
 Settings for request and response logging.
 
 Owned public members:
-- `NetworkLoggerConfig copyWith ({LogLevel? level, bool? enabledInRelease, int? maxBodyCharacters, Set<String>? redactedHeaders, NetworkLogSink? sink})`
+- `MyNetworkLoggerConfig copyWith ({MyNetworkLogLevel? level, bool? enabledInRelease, int? maxBodyCharacters, Set<String>? redactedHeaders, Set<String>? redactedFields, MyNetworkLogSink? sink})`
 - `bool get isEnabled`
-- `const NetworkLoggerConfig ({this.level = LogLevel.off, this.enabledInRelease = false, this.maxBodyCharacters = 2048, this.redactedHeaders = const <String>{'authorization', 'cookie', 'set-cookie', 'x-api-key', 'api-key', 'token', 'access-token', 'access_token', 'refresh-token', 'refresh_token'}, this.sink = _defaultNetworkLogSink})`
-- `final LogLevel level;`
-- `final NetworkLogSink sink;`
+- `const MyNetworkLoggerConfig ({this.level = MyNetworkLogLevel.off, this.enabledInRelease = false, this.maxBodyCharacters = 2048, this.redactedHeaders = const <String>{'authorization', 'cookie', 'set-cookie', 'x-api-key', 'api-key', 'token', 'access-token', 'access_token', 'refresh-token', 'refresh_token'}, this.redactedFields = const <String>{'password', 'passwd', 'new_password', 'old_password', 'secret', 'client_secret', 'token', 'access_token', 'refresh_token', 'id_token', 'api_key', 'apikey', 'otp', 'pin', 'cvv', 'card_number'}, this.sink = _defaultNetworkLogSink})`
+- `final MyNetworkLogLevel level;`
+- `final MyNetworkLogSink sink;`
+- `final Set<String> redactedFields;`
 - `final Set<String> redactedHeaders;`
 - `final bool enabledInRelease;`
 - `final int maxBodyCharacters;`
 
-### `NetworkRequest`
+### `MyNetworkRequest`
 
 - Kind: class
 - Import: `package:nexa_network/nexa_network.dart`
 - Source: `packages/nexa_network/lib/src/core/network_request.dart`
-- Signature: `class NetworkRequest`
+- Signature: `class MyNetworkRequest`
 
 Immutable description of a transport request.
 
 Owned public members:
-- `NetworkRequest copyWith ({String? path, RequestMethod? method, Map<String, dynamic>? query, Map<String, String>? headers, Object? body = _bodyNotOverridden, String? contentType, Duration? timeout, bool? requiresAuth, RetryPolicy? retryPolicy, CachePolicy? cachePolicy, NetworkCancelToken? cancelToken, Map<String, Object?>? extra, ProgressCallback? onSendProgress, ProgressCallback? onReceiveProgress})`
-- `const NetworkRequest ({required this.path, this.method = RequestMethod.get, this.query = const <String, dynamic>{}, this.headers = const <String, String>{}, this.body, this.contentType, this.timeout, this.requiresAuth = false, this.retryPolicy, this.cachePolicy, this.cancelToken, this.extra = const <String, Object?>{}, this.onSendProgress, this.onReceiveProgress})`
-- `final CachePolicy? cachePolicy;`
+- `MyNetworkRequest copyWith ({String? path, MyRequestMethod? method, Map<String, dynamic>? query, Map<String, String>? headers, Object? body = _unset, Object? contentType = _unset, Object? timeout = _unset, bool? requiresAuth, Object? retryPolicy = _unset, Object? cachePolicy = _unset, Object? cancelToken = _unset, Map<String, Object?>? extra, Object? onSendProgress = _unset, Object? onReceiveProgress = _unset})`
+- `const MyNetworkRequest ({required this.path, this.method = MyRequestMethod.get, this.query = const <String, dynamic>{}, this.headers = const <String, String>{}, this.body, this.contentType, this.timeout, this.requiresAuth = false, this.retryPolicy, this.cachePolicy, this.cancelToken, this.extra = const <String, Object?>{}, this.onSendProgress, this.onReceiveProgress})`
 - `final Duration? timeout;`
 - `final Map<String, Object?> extra;`
 - `final Map<String, String> headers;`
 - `final Map<String, dynamic> query;`
-- `final NetworkCancelToken? cancelToken;`
+- `final MyCachePolicy? cachePolicy;`
+- `final MyNetworkCancelToken? cancelToken;`
+- `final MyProgressCallback? onReceiveProgress;`
+- `final MyProgressCallback? onSendProgress;`
+- `final MyRequestMethod method;`
+- `final MyRetryPolicy? retryPolicy;`
 - `final Object? body;`
-- `final ProgressCallback? onReceiveProgress;`
-- `final ProgressCallback? onSendProgress;`
-- `final RequestMethod method;`
-- `final RetryPolicy? retryPolicy;`
 - `final String path;`
 - `final String? contentType;`
 - `final bool requiresAuth;`
 
-### `NetworkResponse`
+### `MyNetworkResponse`
 
 - Kind: class
 - Import: `package:nexa_network/nexa_network.dart`
 - Source: `packages/nexa_network/lib/src/core/network_response.dart`
-- Signature: `class NetworkResponse<T>`
+- Signature: `class MyNetworkResponse<T>`
 
 Decoded network response returned by the transport.
 
 Owned public members:
-- `const NetworkResponse ({required this.data, required this.statusCode, required this.headers, required this.rawData, required this.request, this.isFromCache = false})`
+- `MyNetworkResponse<T> copyWith ({T? data, int? statusCode, Map<String, List<String>>? headers, Object? rawData = _unset, MyNetworkRequest? request, bool? isFromCache})`
+- `const MyNetworkResponse ({required this.data, required this.statusCode, required this.headers, required this.rawData, required this.request, this.isFromCache = false})`
 - `final Map<String, List<String>> headers;`
-- `final NetworkRequest request;`
+- `final MyNetworkRequest request;`
 - `final Object? rawData;`
 - `final T data;`
 - `final bool isFromCache;`
 - `final int statusCode;`
 
-### `NetworkResponseDecoder`
+### `MyNetworkResponseDecoder`
 
 - Kind: typedef
 - Import: `package:nexa_network/nexa_network.dart`
 - Source: `packages/nexa_network/lib/src/core/network_response_decoder.dart`
-- Signature: `typedef NetworkResponseDecoder<T> = FutureOr<T> Function(Object? rawData);`
+- Signature: `typedef MyNetworkResponseDecoder<T> = FutureOr<T> Function(Object? rawData);`
 
 Converts raw transport payloads into typed models.
 
-### `NotFoundNetworkException`
+### `MyNotFoundNetworkException`
 
 - Kind: class
 - Import: `package:nexa_network/nexa_network.dart`
 - Source: `packages/nexa_network/lib/src/core/network_exception.dart`
-- Signature: `final class NotFoundNetworkException extends NetworkException`
+- Signature: `final class MyNotFoundNetworkException extends MyNetworkException`
 
 Raised after a `404 Not Found` response.
 
 Owned public members:
-- `const NotFoundNetworkException ({required super.message, required super.request, super.statusCode = 404, super.responseBody, super.headers, super.cause, super.stackTrace})`
+- `const MyNotFoundNetworkException ({required super.message, required super.request, super.statusCode = 404, super.responseBody, super.headers, super.cause, super.stackTrace})`
 
-### `ParsingNetworkException`
+### `MyParsingNetworkException`
 
 - Kind: class
 - Import: `package:nexa_network/nexa_network.dart`
 - Source: `packages/nexa_network/lib/src/core/network_exception.dart`
-- Signature: `final class ParsingNetworkException extends NetworkException`
+- Signature: `final class MyParsingNetworkException extends MyNetworkException`
 
 Raised when the raw payload cannot be decoded into the requested model.
 
 Owned public members:
-- `const ParsingNetworkException ({required super.message, required super.request, super.responseBody, super.headers, super.cause, super.stackTrace})`
+- `const MyParsingNetworkException ({required super.message, required super.request, super.responseBody, super.headers, super.cause, super.stackTrace})`
 
-### `PreparedDownload`
+### `MyPreparedDownload`
 
 - Kind: class
 - Import: `package:nexa_network/nexa_network.dart`
 - Source: `packages/nexa_network/lib/src/dio/dio_download_delegate.dart`
-- Signature: `class PreparedDownload`
+- Signature: `class MyPreparedDownload`
 
 Prepared platform-specific download target information.
 
 Owned public members:
-- `const PreparedDownload ({required this.suggestedFileName, this.filePath, this.tempPath})`
+- `const MyPreparedDownload ({required this.suggestedFileName, this.filePath, this.tempPath})`
 - `final String suggestedFileName;`
 - `final String? filePath;`
 - `final String? tempPath;`
 
-### `ProgressCallback`
+### `MyProgressCallback`
 
 - Kind: typedef
 - Import: `package:nexa_network/nexa_network.dart`
 - Source: `packages/nexa_network/lib/src/core/network_request.dart`
-- Signature: `typedef ProgressCallback = void Function(int count, int total);`
+- Signature: `typedef MyProgressCallback = void Function(int count, int total);`
 
 Signature for transfer progress notifications.
 
-### `RateLimitedNetworkException`
+### `MyRateLimitedNetworkException`
 
 - Kind: class
 - Import: `package:nexa_network/nexa_network.dart`
 - Source: `packages/nexa_network/lib/src/core/network_exception.dart`
-- Signature: `final class RateLimitedNetworkException extends NetworkException`
+- Signature: `final class MyRateLimitedNetworkException extends MyNetworkException`
 
 Raised after a `429 Too Many Requests` response.
 
 Owned public members:
-- `const RateLimitedNetworkException ({required super.message, required super.request, super.statusCode = 429, super.responseBody, super.headers, super.cause, super.stackTrace})`
+- `const MyRateLimitedNetworkException ({required super.message, required super.request, super.statusCode = 429, super.responseBody, super.headers, super.cause, super.stackTrace})`
 
-### `RequestMethod`
+### `MyRequestMethod`
 
 - Kind: enum
 - Import: `package:nexa_network/nexa_network.dart`
 - Source: `packages/nexa_network/lib/src/core/network_method.dart`
-- Signature: `enum RequestMethod`
+- Signature: `enum MyRequestMethod`
 
 HTTP methods supported by the reusable network layer.
 
 Owned public members:
-- `delete`
-- `get`
-- `head`
-- `patch`
-- `post`
-- `put`
+- `const MyRequestMethod (this.value, {required this.isIdempotent})`
+- `delete('DELETE', isIdempotent: true)`
+- `final String value;`
+- `final bool isIdempotent;`
+- `get('GET', isIdempotent: true)`
+- `head('HEAD', isIdempotent: true)`
+- `patch('PATCH', isIdempotent: false)`
+- `post('POST', isIdempotent: false)`
+- `put('PUT', isIdempotent: true)`
 
-### `RequestMethodX`
-
-- Kind: extension
-- Import: `package:nexa_network/nexa_network.dart`
-- Source: `packages/nexa_network/lib/src/core/network_method.dart`
-- Signature: `extension RequestMethodX on RequestMethod`
-
-Convenience helpers for [RequestMethod].
-
-Owned public members:
-- `String get value`
-- `bool get isIdempotent`
-
-### `RetryPolicy`
+### `MyRetryPolicy`
 
 - Kind: class
 - Import: `package:nexa_network/nexa_network.dart`
 - Source: `packages/nexa_network/lib/src/core/retry_policy.dart`
-- Signature: `class RetryPolicy`
+- Signature: `class MyRetryPolicy`
 
 Configures automatic retries for transient failures.
 
 Owned public members:
 - `Duration delayForAttempt (int attemptNumber)`
-- `RetryPolicy copyWith ({int? maxAttempts, Duration? baseDelay, Duration? maxDelay, bool? useExponentialBackoff, bool? useJitter, Set<RequestMethod>? retryableMethods, Set<int>? retryableStatusCodes, bool? retryConnectionErrors, bool? retryTimeouts})`
-- `bool allowsException (NetworkException exception)`
-- `bool allowsMethod (RequestMethod method)`
-- `const RetryPolicy ({this.maxAttempts = 1, this.baseDelay = const Duration(milliseconds: 250), this.maxDelay = const Duration(seconds: 5), this.useExponentialBackoff = true, this.useJitter = true, this.retryableMethods = const <RequestMethod>{RequestMethod.get, RequestMethod.put, RequestMethod.delete, RequestMethod.head}, this.retryableStatusCodes = const <int>{408, 429, 500, 502, 503, 504}, this.retryConnectionErrors = true, this.retryTimeouts = true})`
+- `Duration? retryDelay (int attemptNumber, MyNetworkException exception)`
+- `MyRetryPolicy copyWith ({int? maxAttempts, Duration? baseDelay, Duration? maxDelay, bool? useExponentialBackoff, bool? useJitter, Set<MyRequestMethod>? retryableMethods, Set<int>? retryableStatusCodes, bool? retryConnectionErrors, bool? retryTimeouts, Object? maxRetryAfter = _unset})`
+- `bool allowsException (MyNetworkException exception)`
+- `bool allowsMethod (MyRequestMethod method)`
+- `const MyRetryPolicy ({this.maxAttempts = 1, this.baseDelay = const Duration(milliseconds: 250), this.maxDelay = const Duration(seconds: 5), this.useExponentialBackoff = true, this.useJitter = true, this.retryableMethods = const <MyRequestMethod>{MyRequestMethod.get, MyRequestMethod.put, MyRequestMethod.delete, MyRequestMethod.head}, this.retryableStatusCodes = const <int>{408, 429, 500, 502, 503, 504}, this.retryConnectionErrors = true, this.retryTimeouts = true, this.maxRetryAfter = const Duration(seconds: 30)})`
 - `final Duration baseDelay;`
 - `final Duration maxDelay;`
-- `final Set<RequestMethod> retryableMethods;`
+- `final Duration? maxRetryAfter;`
+- `final Set<MyRequestMethod> retryableMethods;`
 - `final Set<int> retryableStatusCodes;`
 - `final bool retryConnectionErrors;`
 - `final bool retryTimeouts;`
 - `final bool useExponentialBackoff;`
 - `final bool useJitter;`
 - `final int maxAttempts;`
-- `static const RetryPolicy none;`
-- `static const RetryPolicy standard;`
+- `static Duration? parseRetryAfter (String value, {DateTime? now})`
+- `static const MyRetryPolicy none;`
+- `static const MyRetryPolicy standard;`
 
-### `ServerNetworkException`
+### `MyServerNetworkException`
 
 - Kind: class
 - Import: `package:nexa_network/nexa_network.dart`
 - Source: `packages/nexa_network/lib/src/core/network_exception.dart`
-- Signature: `final class ServerNetworkException extends NetworkException`
+- Signature: `final class MyServerNetworkException extends MyNetworkException`
 
 Raised after a `5xx` server-side response.
 
 Owned public members:
-- `const ServerNetworkException ({required super.message, required super.request, required super.statusCode, super.responseBody, super.headers, super.cause, super.stackTrace})`
+- `const MyServerNetworkException ({required super.message, required super.request, required super.statusCode, super.responseBody, super.headers, super.cause, super.stackTrace})`
 
-### `StorageNetworkException`
+### `MyStorageNetworkException`
 
 - Kind: class
 - Import: `package:nexa_network/nexa_network.dart`
 - Source: `packages/nexa_network/lib/src/core/network_exception.dart`
-- Signature: `final class StorageNetworkException extends NetworkException`
+- Signature: `final class MyStorageNetworkException extends MyNetworkException`
 
 Raised when a local file system operation fails.
 
 Owned public members:
-- `const StorageNetworkException ({required super.message, required super.request, super.responseBody, super.headers, super.cause, super.stackTrace})`
+- `const MyStorageNetworkException ({required super.message, required super.request, super.responseBody, super.headers, super.cause, super.stackTrace})`
 
-### `TimeoutNetworkException`
+### `MyTimeoutNetworkException`
 
 - Kind: class
 - Import: `package:nexa_network/nexa_network.dart`
 - Source: `packages/nexa_network/lib/src/core/network_exception.dart`
-- Signature: `final class TimeoutNetworkException extends NetworkException`
+- Signature: `final class MyTimeoutNetworkException extends MyNetworkException`
 
 Raised when the request times out.
 
 Owned public members:
-- `const TimeoutNetworkException ({required super.message, required super.request, super.responseBody, super.headers, super.cause, super.stackTrace})`
+- `const MyTimeoutNetworkException ({required super.message, required super.request, super.responseBody, super.headers, super.cause, super.stackTrace})`
 
-### `TokenProvider`
+### `MyTokenProvider`
 
 - Kind: class
 - Import: `package:nexa_network/nexa_network.dart`
 - Source: `packages/nexa_network/lib/src/core/token_provider.dart`
-- Signature: `abstract interface class TokenProvider`
+- Signature: `abstract interface class MyTokenProvider`
 
 Provides access tokens for authenticated requests.
 
 Owned public members:
 - `Future<String?> getToken ()`
 
-### `UnauthorizedNetworkException`
+### `MyUnauthorizedNetworkException`
 
 - Kind: class
 - Import: `package:nexa_network/nexa_network.dart`
 - Source: `packages/nexa_network/lib/src/core/network_exception.dart`
-- Signature: `final class UnauthorizedNetworkException extends NetworkException`
+- Signature: `final class MyUnauthorizedNetworkException extends MyNetworkException`
 
 Raised after a `401 Unauthorized` response.
 
 Owned public members:
-- `const UnauthorizedNetworkException ({required super.message, required super.request, super.statusCode = 401, super.responseBody, super.headers, super.cause, super.stackTrace})`
+- `const MyUnauthorizedNetworkException ({required super.message, required super.request, super.statusCode = 401, super.responseBody, super.headers, super.cause, super.stackTrace})`
 
-### `UnknownNetworkException`
+### `MyUnknownNetworkException`
 
 - Kind: class
 - Import: `package:nexa_network/nexa_network.dart`
 - Source: `packages/nexa_network/lib/src/core/network_exception.dart`
-- Signature: `final class UnknownNetworkException extends NetworkException`
+- Signature: `final class MyUnknownNetworkException extends MyNetworkException`
 
 Raised when no more specific exception matches.
 
 Owned public members:
-- `const UnknownNetworkException ({required super.message, required super.request, super.statusCode, super.responseBody, super.headers, super.cause, super.stackTrace})`
+- `const MyUnknownNetworkException ({required super.message, required super.request, super.statusCode, super.responseBody, super.headers, super.cause, super.stackTrace})`
 
-### `ValidationNetworkException`
+### `MyValidationNetworkException`
 
 - Kind: class
 - Import: `package:nexa_network/nexa_network.dart`
 - Source: `packages/nexa_network/lib/src/core/network_exception.dart`
-- Signature: `final class ValidationNetworkException extends NetworkException`
+- Signature: `final class MyValidationNetworkException extends MyNetworkException`
 
 Raised after a client-side validation response such as `400` or `422`.
 
 Owned public members:
-- `const ValidationNetworkException ({required super.message, required super.request, required super.statusCode, super.responseBody, super.headers, super.cause, super.stackTrace})`
+- `const MyValidationNetworkException ({required super.message, required super.request, required super.statusCode, super.responseBody, super.headers, super.cause, super.stackTrace})`
 
 ### `createDioDownloadDelegate`
 
 - Kind: function
 - Import: `package:nexa_network/nexa_network.dart`
 - Source: `packages/nexa_network/lib/src/dio/dio_download_delegate.dart`
-- Signature: `DioDownloadDelegate createDioDownloadDelegate()`
+- Signature: `MyDioDownloadDelegate createDioDownloadDelegate()`
 
 Creates the platform-specific download delegate.
 
@@ -23990,7 +23964,7 @@ Files under `packages/*/lib/src/` are implementation details. Navigate them when
 | `packages/nexa_core/lib/string.dart` | public facade | core / general | 0 | yes |
 | `packages/nexa_network/lib/nexa_network.dart` | public facade | core / general | 0 | yes |
 | `packages/nexa_network/lib/src/core/auth_refresh_strategy.dart` | internal implementation | core / general | 1 | no |
-| `packages/nexa_network/lib/src/core/cache_policy.dart` | internal implementation | core / general | 2 | no |
+| `packages/nexa_network/lib/src/core/cache_policy.dart` | internal implementation | core / general | 1 | no |
 | `packages/nexa_network/lib/src/core/cache_store.dart` | internal implementation | core / general | 3 | no |
 | `packages/nexa_network/lib/src/core/connectivity_probe.dart` | internal implementation | core / general | 1 | no |
 | `packages/nexa_network/lib/src/core/download_request.dart` | internal implementation | core / general | 1 | no |
@@ -24003,7 +23977,7 @@ Files under `packages/*/lib/src/` are implementation details. Navigate them when
 | `packages/nexa_network/lib/src/core/network_exception.dart` | internal implementation | core / general | 13 | no |
 | `packages/nexa_network/lib/src/core/network_interceptor.dart` | internal implementation | core / general | 1 | no |
 | `packages/nexa_network/lib/src/core/network_logger_config.dart` | internal implementation | core / general | 2 | no |
-| `packages/nexa_network/lib/src/core/network_method.dart` | internal implementation | core / general | 2 | no |
+| `packages/nexa_network/lib/src/core/network_method.dart` | internal implementation | core / general | 1 | no |
 | `packages/nexa_network/lib/src/core/network_request.dart` | internal implementation | core / general | 2 | no |
 | `packages/nexa_network/lib/src/core/network_response.dart` | internal implementation | core / general | 1 | no |
 | `packages/nexa_network/lib/src/core/network_response_decoder.dart` | internal implementation | core / general | 1 | no |
@@ -24017,7 +23991,7 @@ Files under `packages/*/lib/src/` are implementation details. Navigate them when
 | `packages/nexa_network/lib/src/dio/dio_network_client.dart` | internal implementation | core / general | 1 | no |
 | `packages/nexa_network/lib/src/dio/index.dart` | internal export index | core / general | 0 | no |
 | `packages/nexa_network/lib/src/dio/network_log_interceptor.dart` | internal implementation | core / general | 0 | no |
-| `packages/nexa_network/lib/src/services/ip_address.dart` | internal implementation | files-services / ip_address | 6 | no |
+| `packages/nexa_network/lib/src/services/ip_address.dart` | internal implementation | files-services / ip_address | 4 | no |
 | `packages/nexa_network/lib/src/services/jwt_decoder.dart` | internal implementation | files-services / jwt_decoder | 1 | no |
 | `packages/nexa_services/lib/nexa_services.dart` | public facade | core / general | 0 | yes |
 | `packages/nexa_services/lib/src/services/biometric.dart` | internal implementation | files-services / biometric | 8 | no |

@@ -1,151 +1,86 @@
 import '../core/network_client.dart';
 import '../core/network_config.dart';
-import '../core/network_exception.dart';
 import '../core/network_request.dart';
-import '../core/network_response.dart';
 import '../dio/dio_network_client.dart';
 
-/// Enum representing the format in which the IP address should be returned.
-enum IPAddressFormat {
-  /// IP address will be wrapped in a response map.
-  json,
-
-  /// IP address will be returned as a string.
-  string,
-}
-
 /// IP protocol endpoint to use when resolving the public address.
-enum IPAddressVersion {
+enum MyIPAddressVersion {
   /// Resolve through the IPv4-only endpoint.
   v4,
 
   /// Resolve through the IPv6-only endpoint.
   v6,
 
-  /// Resolve through the dual-stack endpoint.
+  /// Resolve through the dual-stack endpoint, which returns IPv6 when the
+  /// device has it and IPv4 otherwise.
   v64,
 }
 
-/// Exception thrown when an IP address cannot be resolved as a string.
-class IPAddressException implements Exception {
+/// Thrown when the public IP address can't be found.
+class MyIPAddressException implements Exception {
   /// Creates an IP address lookup exception.
-  const IPAddressException(this.message, {this.cause});
+  const MyIPAddressException(this.message, {this.cause});
 
   /// Human-readable error message.
   final String message;
 
-  /// Original failure reported by the network layer, when available.
+  /// The original failure, usually a `MyNetworkException`.
   final Object? cause;
 
   @override
-  String toString() {
-    return message;
-  }
+  String toString() => cause == null ? message : '$message ($cause)';
 }
 
-/// Retrieves the public IP address using the package network layer.
-class IPAddressService {
-  /// Creates an IP address service.
-  IPAddressService({NetworkClient? networkClient})
+/// Looks up the device's public IP address with the ipify API.
+///
+/// ```dart
+/// final String ip = await MyIPAddressService().getIPAddress();
+/// ```
+class MyIPAddressService {
+  /// Creates an IP address service. Pass [networkClient] to share your
+  /// client's configuration, or a fake in tests.
+  MyIPAddressService({MyNetworkClient? networkClient})
     : _networkClient =
-          networkClient ?? DioNetworkClient(config: const NetworkConfig());
+          networkClient ?? MyDioNetworkClient(config: const MyNetworkConfig());
 
-  final NetworkClient _networkClient;
+  final MyNetworkClient _networkClient;
 
-  /// Retrieves the public IP address using the ipify API.
+  /// Returns the public IP address, such as `203.0.113.7`.
   ///
-  /// Returns either a string IP address or a response map depending on
-  /// [ipAddressFormat]. When [ipAddressFormat] is [IPAddressFormat.string],
-  /// failures throw [IPAddressException]. When it is [IPAddressFormat.json],
-  /// failures return a map with `status: false`.
-  Future<Object> getIPAddress({
-    IPAddressFormat ipAddressFormat = IPAddressFormat.string,
-    String defaultErrorMessage = 'Not able to find the IP Address.',
-    IPAddressVersion ipAddressVersion = IPAddressVersion.v64,
+  /// Throws an [MyIPAddressException] when the lookup fails or the response is
+  /// empty.
+  Future<String> getIPAddress({
+    MyIPAddressVersion version = MyIPAddressVersion.v64,
   }) async {
+    final String address;
     try {
-      final NetworkResponse<String> response = await _networkClient
-          .send<String>(
-            NetworkRequest(path: _getUrl(ipAddressVersion)),
-            decoder: _decodeIPAddress,
-          );
-
-      return switch (ipAddressFormat) {
-        IPAddressFormat.json => handleJSONResponse(
-          status: true,
-          value: response.data,
-        ),
-        IPAddressFormat.string => response.data,
-      };
-    } on NetworkException catch (error) {
-      return _handleFailure(
-        ipAddressFormat: ipAddressFormat,
-        defaultErrorMessage: defaultErrorMessage,
-        cause: error,
-      );
+      address = (await _networkClient.send<String>(
+        MyNetworkRequest(path: _urlFor(version)),
+        decoder: (Object? rawData) => '${rawData ?? ''}'.trim(),
+      )).data;
     } catch (error) {
-      return _handleFailure(
-        ipAddressFormat: ipAddressFormat,
-        defaultErrorMessage: defaultErrorMessage,
-        cause: error,
-      );
+      throw MyIPAddressException('Could not get the IP address', cause: error);
     }
+    if (address.isEmpty) {
+      throw const MyIPAddressException('The IP address response was empty');
+    }
+    return address;
   }
 }
 
-/// Retrieves the public IP address using the package network layer.
-///
-/// This top-level helper preserves the previous API while allowing callers to
-/// inject a custom [networkClient] for shared configuration or tests.
-Future<Object> getIPAddress({
-  IPAddressFormat ipAddressFormat = IPAddressFormat.string,
-  String defaultErrorMessage = 'Not able to find the IP Address.',
-  IPAddressVersion ipAddressVersion = IPAddressVersion.v64,
-  NetworkClient? networkClient,
+/// Returns the public IP address; see [MyIPAddressService.getIPAddress].
+Future<String> getIPAddress({
+  MyIPAddressVersion version = MyIPAddressVersion.v64,
+  MyNetworkClient? networkClient,
 }) {
-  return IPAddressService(networkClient: networkClient).getIPAddress(
-    ipAddressFormat: ipAddressFormat,
-    defaultErrorMessage: defaultErrorMessage,
-    ipAddressVersion: ipAddressVersion,
-  );
+  return MyIPAddressService(networkClient: networkClient)
+      .getIPAddress(version: version);
 }
 
-/// Handles the JSON response for IP address retrieval.
-///
-/// Returns a map with `status` and `ip_address` keys.
-Map<String, Object> handleJSONResponse({
-  bool status = false,
-  String value = '',
-}) {
-  return <String, Object>{'status': status, 'ip_address': value};
-}
-
-Object _handleFailure({
-  required IPAddressFormat ipAddressFormat,
-  required String defaultErrorMessage,
-  required Object cause,
-}) {
-  return switch (ipAddressFormat) {
-    IPAddressFormat.json => handleJSONResponse(value: defaultErrorMessage),
-    IPAddressFormat.string => throw IPAddressException(
-      defaultErrorMessage,
-      cause: cause,
-    ),
-  };
-}
-
-String _decodeIPAddress(Object? rawData) {
-  if (rawData == null) return '';
-
-  if (rawData is String) return rawData.trim();
-
-  return rawData.toString().trim();
-}
-
-String _getUrl(IPAddressVersion ipAddressVersion) {
-  return switch (ipAddressVersion) {
-    IPAddressVersion.v64 => 'https://api64.ipify.org',
-    IPAddressVersion.v4 => 'https://api4.ipify.org',
-    IPAddressVersion.v6 => 'https://api6.ipify.org',
+String _urlFor(MyIPAddressVersion version) {
+  return switch (version) {
+    MyIPAddressVersion.v64 => 'https://api64.ipify.org',
+    MyIPAddressVersion.v4 => 'https://api4.ipify.org',
+    MyIPAddressVersion.v6 => 'https://api6.ipify.org',
   };
 }

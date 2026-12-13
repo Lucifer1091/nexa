@@ -13,7 +13,7 @@ class NetworkLogInterceptor extends Interceptor {
   static const String _startedAtKey = 'network_logger_started_at';
 
   /// Logger settings.
-  final NetworkLoggerConfig config;
+  final MyNetworkLoggerConfig config;
 
   @override
   void onError(DioException err, ErrorInterceptorHandler handler) {
@@ -25,15 +25,16 @@ class NetworkLogInterceptor extends Interceptor {
     final Duration? elapsed = _elapsed(err.requestOptions);
     config.sink(
       '[dio] ERROR ${err.requestOptions.method} '
-      '${err.requestOptions.uri} (${_formatDuration(elapsed)}) '
+      '${_redactUri(err.requestOptions.uri)} (${_formatDuration(elapsed)}) '
       '${err.type}: ${err.message}',
     );
 
-    if (config.level == LogLevel.headers || config.level == LogLevel.body) {
+    if (config.level == MyNetworkLogLevel.headers ||
+        config.level == MyNetworkLogLevel.body) {
       _logHeaders(err.requestOptions.headers, prefix: '[dio] Request headers');
     }
 
-    if (config.level == LogLevel.body) {
+    if (config.level == MyNetworkLogLevel.body) {
       _logBody(err.requestOptions.data, prefix: '[dio] Request body');
       if (_isDownloadRequest(err.requestOptions)) {
         config.sink('[dio] Error body: <download body omitted>');
@@ -53,13 +54,14 @@ class NetworkLogInterceptor extends Interceptor {
     }
 
     options.extra[_startedAtKey] = DateTime.now();
-    config.sink('[dio] REQUEST ${options.method} ${options.uri}');
+    config.sink('[dio] REQUEST ${options.method} ${_redactUri(options.uri)}');
 
-    if (config.level == LogLevel.headers || config.level == LogLevel.body) {
+    if (config.level == MyNetworkLogLevel.headers ||
+        config.level == MyNetworkLogLevel.body) {
       _logHeaders(options.headers, prefix: '[dio] Request headers');
     }
 
-    if (config.level == LogLevel.body) {
+    if (config.level == MyNetworkLogLevel.body) {
       _logBody(options.data, prefix: '[dio] Request body');
     }
 
@@ -78,11 +80,13 @@ class NetworkLogInterceptor extends Interceptor {
 
     final Duration? elapsed = _elapsed(response.requestOptions);
     config.sink(
-      '[dio] RESPONSE ${response.requestOptions.method} ${response.requestOptions.uri} '
+      '[dio] RESPONSE ${response.requestOptions.method} '
+      '${_redactUri(response.requestOptions.uri)} '
       '${response.statusCode} (${_formatDuration(elapsed)})',
     );
 
-    if (config.level == LogLevel.headers || config.level == LogLevel.body) {
+    if (config.level == MyNetworkLogLevel.headers ||
+        config.level == MyNetworkLogLevel.body) {
       final Map<String, Object?> headers = <String, Object?>{};
       response.headers.map.forEach((String key, List<String> value) {
         headers[key] = value.join(', ');
@@ -90,7 +94,7 @@ class NetworkLogInterceptor extends Interceptor {
       _logHeaders(headers, prefix: '[dio] Response headers');
     }
 
-    if (config.level == LogLevel.body) {
+    if (config.level == MyNetworkLogLevel.body) {
       if (_isDownloadRequest(response.requestOptions) ||
           response.data is ResponseBody) {
         config.sink('[dio] Response body: <download body omitted>');
@@ -153,7 +157,7 @@ class NetworkLogInterceptor extends Interceptor {
       final Map<String, Object?> sanitized = <String, Object?>{};
       value.forEach((Object? key, Object? nestedValue) {
         final String keyString = key.toString();
-        sanitized[keyString] = _shouldRedact(keyString)
+        sanitized[keyString] = _isSecretField(keyString)
             ? '<redacted>'
             : _sanitizeBody(nestedValue);
       });
@@ -173,6 +177,35 @@ class NetworkLogInterceptor extends Interceptor {
       sanitized[key] = _shouldRedact(key) ? '<redacted>' : value;
     });
     return sanitized;
+  }
+
+  bool _isSecretField(String key) {
+    final String lower = key.toLowerCase();
+    return config.redactedFields.any(
+      (String field) => field.toLowerCase() == lower,
+    );
+  }
+
+  /// [uri] with the values of secret query parameters replaced.
+  String _redactUri(Uri uri) {
+    if (!uri.hasQuery) return uri.toString();
+    final List<String> parts = <String>[
+      for (final String pair in uri.query.split('&'))
+        if (pair.isNotEmpty)
+          switch (pair.indexOf('=')) {
+            -1 => pair,
+            final int at
+                when _isSecretField(
+                  Uri.decodeQueryComponent(pair.substring(0, at)),
+                ) =>
+              '${pair.substring(0, at)}=<redacted>',
+            _ => pair,
+          },
+    ];
+    final String text = uri.toString();
+    final String fragment = uri.hasFragment ? '#${uri.fragment}' : '';
+    return '${text.substring(0, text.indexOf('?') + 1)}${parts.join('&')}'
+        '$fragment';
   }
 
   bool _shouldRedact(String key) {

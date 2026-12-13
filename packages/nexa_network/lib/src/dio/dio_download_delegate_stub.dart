@@ -5,22 +5,22 @@ import '../core/network_request.dart';
 import './dio_download_delegate.dart';
 
 /// Fallback delegate used when no supported platform implementation exists.
-class UnsupportedDioDownloadDelegate implements DioDownloadDelegate {
+class UnsupportedDioDownloadDelegate implements MyDioDownloadDelegate {
   /// Creates the unsupported delegate.
   const UnsupportedDioDownloadDelegate();
 
   @override
   Future<void> cleanup({
-    required PreparedDownload preparedDownload,
-    required NetworkRequest networkRequest,
+    required MyPreparedDownload preparedDownload,
+    required MyNetworkRequest networkRequest,
     bool bestEffort = false,
   }) async {}
 
   @override
   Future<Response<dynamic>> dispatch({
     required Dio dio,
-    required NetworkRequest request,
-    required PreparedDownload preparedDownload,
+    required MyNetworkRequest request,
+    required MyPreparedDownload preparedDownload,
     required Map<String, String> headers,
     required CancelToken? cancelToken,
     required Duration timeout,
@@ -29,10 +29,10 @@ class UnsupportedDioDownloadDelegate implements DioDownloadDelegate {
   }
 
   @override
-  Future<DownloadArtifact> finalize({
-    required DownloadRequest request,
-    required NetworkRequest networkRequest,
-    required PreparedDownload preparedDownload,
+  Future<MyDownloadArtifact> finalize({
+    required MyDownloadRequest request,
+    required MyNetworkRequest networkRequest,
+    required MyPreparedDownload preparedDownload,
     required Response<dynamic> response,
   }) {
     throw UnsupportedError('Downloads are not supported on this platform.');
@@ -42,11 +42,11 @@ class UnsupportedDioDownloadDelegate implements DioDownloadDelegate {
   bool isStorageError(Object? error) => false;
 
   @override
-  Future<PreparedDownload> prepare({
-    required DownloadRequest request,
-    required NetworkRequest networkRequest,
+  Future<MyPreparedDownload> prepare({
+    required MyDownloadRequest request,
+    required MyNetworkRequest networkRequest,
   }) async {
-    return PreparedDownload(
+    return MyPreparedDownload(
       suggestedFileName: inferDownloadFileName(request.path),
     );
   }
@@ -56,6 +56,6 @@ class UnsupportedDioDownloadDelegate implements DioDownloadDelegate {
 }
 
 /// Creates the fallback download delegate.
-DioDownloadDelegate createDioDownloadDelegate() {
+MyDioDownloadDelegate createDioDownloadDelegate() {
   return const UnsupportedDioDownloadDelegate();
 }

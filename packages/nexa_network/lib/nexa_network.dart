@@ -1,7 +1,7 @@
 /// A typed, testable HTTP client for Dart and Flutter built on Dio, with
 /// retries, caching, token refresh, interceptors and cross-platform downloads.
 ///
-/// Program against [NetworkClient] and create a [DioNetworkClient] at your
+/// Program against [MyNetworkClient] and create a [MyDioNetworkClient] at your
 /// composition root. This library has no Flutter dependency.
 ///
 /// Part of the [nexa](https://github.com/Lucifer1091/nexa) package family.

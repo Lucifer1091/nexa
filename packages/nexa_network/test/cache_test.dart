@@ -3,40 +3,31 @@ import 'package:test/test.dart';
 
 import 'support/fakes.dart';
 
-const NetworkRequest _feed = NetworkRequest(path: '/feed');
+const MyNetworkRequest _feed = MyNetworkRequest(path: '/feed');
 
 void main() {
-  group('CachePolicy', () {
-    test('is enabled only with a mode and a positive ttl', () {
-      expect(CachePolicy.none.isEnabled, isFalse);
-      expect(const CachePolicy.memory().isEnabled, isTrue);
-      expect(const CachePolicy.disk().isEnabled, isTrue);
-      expect(const CachePolicy.memory(ttl: Duration.zero).isEnabled, isFalse);
-      expect(
-        const CachePolicy(ttl: Duration(minutes: 1)).isEnabled,
-        isFalse,
-        reason: 'mode none',
-      );
+  group('MyCachePolicy', () {
+    test('is enabled only with a positive ttl', () {
+      expect(MyCachePolicy.none.isEnabled, isFalse);
+      expect(const MyCachePolicy(ttl: Duration(minutes: 1)).isEnabled, isTrue);
+      expect(const MyCachePolicy(staleIfError: true).isEnabled, isFalse);
     });
 
     test('copyWith overrides only the given values', () {
-      final CachePolicy policy = const CachePolicy.memory().copyWith(
-        mode: CacheMode.disk,
-        ttl: const Duration(seconds: 3),
-        allowStale: true,
-      );
-      expect(policy.mode, CacheMode.disk);
+      final MyCachePolicy policy = const MyCachePolicy(
+        ttl: Duration(minutes: 1),
+      ).copyWith(ttl: const Duration(seconds: 3), staleIfError: true);
       expect(policy.ttl, const Duration(seconds: 3));
-      expect(policy.allowStale, isTrue);
-      final CachePolicy same = policy.copyWith();
-      expect(same.mode, CacheMode.disk);
-      expect(same.allowStale, isTrue);
+      expect(policy.staleIfError, isTrue);
+      final MyCachePolicy same = policy.copyWith();
+      expect(same.ttl, const Duration(seconds: 3));
+      expect(same.staleIfError, isTrue);
     });
   });
 
-  group('MemoryCacheStore', () {
-    NetworkCacheEntry entry({Duration age = Duration.zero}) =>
-        NetworkCacheEntry(
+  group('MyMemoryCacheStore', () {
+    MyNetworkCacheEntry entry({Duration age = Duration.zero}) =>
+        MyNetworkCacheEntry(
           rawData: 'x',
           statusCode: 200,
           headers: const <String, List<String>>{},
@@ -45,7 +36,7 @@ void main() {
         );
 
     test('reads, removes and clears entries', () async {
-      final MemoryCacheStore store = MemoryCacheStore();
+      final MyMemoryCacheStore store = MyMemoryCacheStore();
       expect(await store.read('a'), isNull);
       await store.write('a', entry());
       await store.write('b', entry());
@@ -61,14 +52,17 @@ void main() {
       expect(entry(age: const Duration(minutes: 2)).isExpired, isTrue);
     });
 
-    test('keeps expired entries so the client can apply allowStale', () async {
-      final MemoryCacheStore store = MemoryCacheStore();
-      await store.write('a', entry(age: const Duration(minutes: 2)));
-      expect(await store.read('a'), isNotNull);
-    });
+    test(
+      'keeps expired entries so the client can apply staleIfError',
+      () async {
+        final MyMemoryCacheStore store = MyMemoryCacheStore();
+        await store.write('a', entry(age: const Duration(minutes: 2)));
+        expect(await store.read('a'), isNotNull);
+      },
+    );
   });
 
-  group('DioNetworkClient cache', () {
+  group('MyDioNetworkClient cache', () {
     test('an expired entry is evicted and refetched', () async {
       final RecordingCacheStore store = RecordingCacheStore(
         ageOnWrite: const Duration(hours: 1),
@@ -79,7 +73,7 @@ void main() {
       );
 
       await client.send(_feed, decoder: asMap);
-      final NetworkResponse<Map<String, Object?>> second = await client.send(
+      final MyNetworkResponse<Map<String, Object?>> second = await client.send(
         _feed,
         decoder: asMap,
       );
@@ -98,11 +92,11 @@ void main() {
       final (:client, :adapter) = makeClient(
         (_, int i) => jsonBody({'n': i}),
         cacheStore: store,
-        defaultCachePolicy: const CachePolicy.memory(ttl: Duration(minutes: 5)),
+        defaultCachePolicy: const MyCachePolicy(ttl: Duration(minutes: 5)),
       );
 
       await client.send(_feed, decoder: asMap);
-      final NetworkResponse<Map<String, Object?>> second = await client.send(
+      final MyNetworkResponse<Map<String, Object?>> second = await client.send(
         _feed,
         decoder: asMap,
       );
@@ -114,26 +108,115 @@ void main() {
       expect(adapter.requests, hasLength(1));
     });
 
-    test('allowStale serves an expired entry', () async {
+    test('staleIfError refetches an expired entry when online', () async {
       final RecordingCacheStore store = RecordingCacheStore(
         ageOnWrite: const Duration(hours: 1),
       );
       final (:client, :adapter) = makeClient(
         (_, int i) => jsonBody({'n': i}),
         cacheStore: store,
-        defaultCachePolicy: const CachePolicy.memory(allowStale: true),
+        defaultCachePolicy: const MyCachePolicy(
+          ttl: Duration(minutes: 5),
+          staleIfError: true,
+        ),
       );
 
       await client.send(_feed, decoder: asMap);
-      final NetworkResponse<Map<String, Object?>> second = await client.send(
+      final MyNetworkResponse<Map<String, Object?>> second = await client.send(
         _feed,
         decoder: asMap,
       );
 
-      expect(second.isFromCache, isTrue);
-      expect(second.data, {'n': 0});
-      expect(adapter.requests, hasLength(1));
+      expect(second.isFromCache, isFalse);
+      expect(second.data, {'n': 1});
+      expect(adapter.requests, hasLength(2));
       expect(store.removals, isEmpty);
+    });
+
+    for (final (String name, int status) in <(String, int)>[
+      ('a 5xx', 503),
+      ('a 404', 404),
+    ]) {
+      test('staleIfError and $name', () async {
+        final RecordingCacheStore store = RecordingCacheStore(
+          ageOnWrite: const Duration(hours: 1),
+        );
+        final (:client, adapter: _) = makeClient(
+          (_, int i) => jsonBody({'n': i}, status: i == 0 ? 200 : status),
+          cacheStore: store,
+          retryPolicy: MyRetryPolicy.none,
+          defaultCachePolicy: const MyCachePolicy(
+            ttl: Duration(minutes: 5),
+            staleIfError: true,
+          ),
+        );
+
+        await client.send(_feed, decoder: asMap);
+        final Future<MyNetworkResponse<Map<String, Object?>>> second = client
+            .send(_feed, decoder: asMap);
+
+        if (status >= 500) {
+          final MyNetworkResponse<Map<String, Object?>> stale = await second;
+          expect(stale.isFromCache, isTrue);
+          expect(stale.data, {'n': 0});
+        } else {
+          await expectLater(second, throwsA(isA<MyNotFoundNetworkException>()));
+        }
+      });
+    }
+
+    test('staleIfError serves an expired entry when offline', () async {
+      final RecordingCacheStore store = RecordingCacheStore(
+        ageOnWrite: const Duration(hours: 1),
+      );
+      final FakeProbe probe = FakeProbe(true);
+      final (:client, adapter: _) = makeClient(
+        (_, int i) => jsonBody({'n': i}),
+        cacheStore: store,
+        connectivityProbe: probe,
+        defaultCachePolicy: const MyCachePolicy(
+          ttl: Duration(minutes: 5),
+          staleIfError: true,
+        ),
+      );
+
+      await client.send(_feed, decoder: asMap);
+      probe.online = false;
+      final MyNetworkResponse<Map<String, Object?>> stale = await client.send(
+        _feed,
+        decoder: asMap,
+      );
+      expect(stale.isFromCache, isTrue);
+      expect(stale.data, {'n': 0});
+    });
+
+    test('cache keys include query strings written in the path', () async {
+      final (:client, :adapter) = makeClient(
+        (_, int i) => jsonBody({'n': i}),
+        cacheStore: MyMemoryCacheStore(),
+      );
+
+      final MyNetworkResponse<Map<String, Object?>> one = await client.send(
+        const MyNetworkRequest(path: '/items?page=1'),
+        decoder: asMap,
+      );
+      final MyNetworkResponse<Map<String, Object?>> two = await client.send(
+        const MyNetworkRequest(path: '/items?page=2'),
+        decoder: asMap,
+      );
+      final MyNetworkResponse<Map<String, Object?>> again = await client.send(
+        const MyNetworkRequest(
+          path: '/items',
+          query: <String, dynamic>{'page': 1},
+        ),
+        decoder: asMap,
+      );
+
+      expect(one.data, {'n': 0});
+      expect(two.data, {'n': 1});
+      expect(two.isFromCache, isFalse);
+      expect(again.isFromCache, isTrue, reason: 'same URL as page=1');
+      expect(adapter.requests, hasLength(2));
     });
 
     test('a corrupt entry is evicted before the network is used', () async {
@@ -145,7 +228,7 @@ void main() {
 
       await client.send(_feed, decoder: asMap);
       await store.corrupt(store.writes.single, 'not a map');
-      final NetworkResponse<Map<String, Object?>> second = await client.send(
+      final MyNetworkResponse<Map<String, Object?>> second = await client.send(
         _feed,
         decoder: asMap,
       );
@@ -164,14 +247,14 @@ void main() {
         (_, int i) => jsonBody({'n': i}),
         cacheStore: store,
       );
-      const NetworkRequest post = NetworkRequest(
+      const MyNetworkRequest post = MyNetworkRequest(
         path: '/feed',
-        method: RequestMethod.post,
+        method: MyRequestMethod.post,
         body: <String, Object?>{'a': 1},
       );
 
       await client.send(post, decoder: asMap);
-      final NetworkResponse<Map<String, Object?>> second = await client.send(
+      final MyNetworkResponse<Map<String, Object?>> second = await client.send(
         post,
         decoder: asMap,
       );
@@ -190,20 +273,20 @@ void main() {
 
       await expectLater(
         client.send(_feed, decoder: asMap),
-        throwsA(isA<NotFoundNetworkException>()),
+        throwsA(isA<MyNotFoundNetworkException>()),
       );
       expect(store.writes, isEmpty);
     });
 
-    test('a request-level CachePolicy.none bypasses the cache', () async {
+    test('a request-level MyCachePolicy.none bypasses the cache', () async {
       final RecordingCacheStore store = RecordingCacheStore();
       final (:client, :adapter) = makeClient(
         (_, int i) => jsonBody({'n': i}),
         cacheStore: store,
       );
-      const NetworkRequest uncached = NetworkRequest(
+      const MyNetworkRequest uncached = MyNetworkRequest(
         path: '/feed',
-        cachePolicy: CachePolicy.none,
+        cachePolicy: MyCachePolicy.none,
       );
 
       await client.send(uncached, decoder: asMap);
@@ -216,7 +299,7 @@ void main() {
     test('an enabled policy without a store does nothing', () async {
       final (:client, :adapter) = makeClient(
         (_, int i) => jsonBody({'n': i}),
-        defaultCachePolicy: const CachePolicy.memory(),
+        defaultCachePolicy: const MyCachePolicy(ttl: Duration(minutes: 5)),
       );
 
       await client.send(_feed, decoder: asMap);
@@ -234,14 +317,14 @@ void main() {
       );
 
       await client.send(
-        const NetworkRequest(
+        const MyNetworkRequest(
           path: 'feed',
           query: <String, dynamic>{'b': 2, 'a': 1, 'c': null},
         ),
         decoder: asMap,
       );
-      final NetworkResponse<Map<String, Object?>> second = await client.send(
-        const NetworkRequest(
+      final MyNetworkResponse<Map<String, Object?>> second = await client.send(
+        const MyNetworkRequest(
           path: '/feed',
           query: <String, dynamic>{'a': 1, 'b': 2},
         ),
@@ -264,7 +347,7 @@ void main() {
         );
 
         await client.send(
-          const NetworkRequest(path: 'https://other.test/x'),
+          const MyNetworkRequest(path: 'https://other.test/x'),
           decoder: asMap,
         );
 
@@ -279,8 +362,8 @@ void main() {
       final List<String> log = <String>[];
       final (:client, adapter: _) = makeClient(
         (_, int i) => jsonBody({'n': i}),
-        cacheStore: MemoryCacheStore(),
-        interceptors: <NetworkInterceptor>[RecordingInterceptor('a', log)],
+        cacheStore: MyMemoryCacheStore(),
+        interceptors: <MyNetworkInterceptor>[RecordingInterceptor('a', log)],
       );
 
       await client.send(_feed, decoder: asMap);

@@ -9,7 +9,7 @@ import 'package:nexa_network/nexa_network.dart';
 const String kBaseUrl = 'https://api.test';
 
 /// Retries up to three times without any real delay.
-const RetryPolicy fastRetry = RetryPolicy(
+const MyRetryPolicy fastRetry = MyRetryPolicy(
   maxAttempts: 3,
   baseDelay: Duration.zero,
   maxDelay: Duration.zero,
@@ -82,7 +82,7 @@ ResponseBody bytesBody(
   },
 );
 
-final class FakeTokens implements TokenProvider {
+final class FakeTokens implements MyTokenProvider {
   FakeTokens([this.token = 'old']);
 
   String? token;
@@ -91,7 +91,7 @@ final class FakeTokens implements TokenProvider {
   Future<String?> getToken() async => token;
 }
 
-final class FakeRefresh implements AuthRefreshStrategy {
+final class FakeRefresh implements MyAuthRefreshStrategy {
   FakeRefresh(this._tokens, {this.succeeds = true});
 
   final FakeTokens _tokens;
@@ -108,7 +108,7 @@ final class FakeRefresh implements AuthRefreshStrategy {
   }
 }
 
-final class FakeProbe implements ConnectivityProbe {
+final class FakeProbe implements MyConnectivityProbe {
   FakeProbe(this.online);
 
   bool online;
@@ -122,7 +122,7 @@ final class FakeProbe implements ConnectivityProbe {
 }
 
 /// Records every call to an interceptor hook in a shared [log].
-final class RecordingInterceptor extends NetworkInterceptor {
+final class RecordingInterceptor extends MyNetworkInterceptor {
   RecordingInterceptor(
     this.name,
     this.log, {
@@ -132,39 +132,42 @@ final class RecordingInterceptor extends NetworkInterceptor {
 
   final String name;
   final List<String> log;
-  final NetworkRequest Function(NetworkRequest request)? onRequestHook;
-  final NetworkResponse<dynamic> Function(NetworkResponse<dynamic> response)?
+  final MyNetworkRequest Function(MyNetworkRequest request)? onRequestHook;
+  final MyNetworkResponse<dynamic> Function(
+    MyNetworkResponse<dynamic> response,
+  )?
   onResponseHook;
-  final List<NetworkException> errors = <NetworkException>[];
+  final List<MyNetworkException> errors = <MyNetworkException>[];
 
   @override
-  Future<NetworkRequest> onRequest(NetworkRequest request) async {
+  Future<MyNetworkRequest> onRequest(MyNetworkRequest request) async {
     log.add('$name.request');
     return onRequestHook?.call(request) ?? request;
   }
 
   @override
-  Future<NetworkResponse<dynamic>> onResponse(
-    NetworkResponse<dynamic> response,
+  Future<MyNetworkResponse<T>> onResponse<T>(
+    MyNetworkResponse<T> response,
   ) async {
     log.add('$name.response');
-    return onResponseHook?.call(response) ?? response;
+    final MyNetworkResponse<dynamic>? hooked = onResponseHook?.call(response);
+    return hooked == null ? response : hooked as MyNetworkResponse<T>;
   }
 
   @override
-  Future<void> onError(NetworkException exception) async {
+  Future<void> onError(MyNetworkException exception) async {
     log.add('$name.error');
     errors.add(exception);
   }
 }
 
 /// Memory cache store that records writes and removals, and can age entries.
-final class RecordingCacheStore implements CacheStore {
+final class RecordingCacheStore implements MyCacheStore {
   RecordingCacheStore({this.ageOnWrite = Duration.zero});
 
   /// Moves `cachedAt` back by this much on write, to simulate old entries.
   Duration ageOnWrite;
-  final MemoryCacheStore _inner = MemoryCacheStore();
+  final MyMemoryCacheStore _inner = MyMemoryCacheStore();
   final List<String> writes = <String>[];
   final List<String> removals = <String>[];
 
@@ -172,7 +175,7 @@ final class RecordingCacheStore implements CacheStore {
   Future<void> clear() => _inner.clear();
 
   @override
-  Future<NetworkCacheEntry?> read(String key) => _inner.read(key);
+  Future<MyNetworkCacheEntry?> read(String key) => _inner.read(key);
 
   @override
   Future<void> remove(String key) async {
@@ -183,11 +186,11 @@ final class RecordingCacheStore implements CacheStore {
   }
 
   @override
-  Future<void> write(String key, NetworkCacheEntry entry) async {
+  Future<void> write(String key, MyNetworkCacheEntry entry) async {
     writes.add(key);
     await _inner.write(
       key,
-      NetworkCacheEntry(
+      MyNetworkCacheEntry(
         rawData: entry.rawData,
         statusCode: entry.statusCode,
         headers: entry.headers,
@@ -199,10 +202,10 @@ final class RecordingCacheStore implements CacheStore {
 
   /// Replaces the stored raw data of [key].
   Future<void> corrupt(String key, Object? rawData) async {
-    final NetworkCacheEntry entry = (await _inner.read(key))!;
+    final MyNetworkCacheEntry entry = (await _inner.read(key))!;
     await _inner.write(
       key,
-      NetworkCacheEntry(
+      MyNetworkCacheEntry(
         rawData: rawData,
         statusCode: entry.statusCode,
         headers: entry.headers,
@@ -213,29 +216,29 @@ final class RecordingCacheStore implements CacheStore {
   }
 }
 
-/// A [DioNetworkClient] wired to a [FakeAdapter].
-typedef FakeClient = ({DioNetworkClient client, FakeAdapter adapter});
+/// A [MyDioNetworkClient] wired to a [FakeAdapter].
+typedef FakeClient = ({MyDioNetworkClient client, FakeAdapter adapter});
 
 FakeClient makeClient(
   FakeHandler handler, {
-  TokenProvider? tokenProvider,
-  AuthRefreshStrategy? authRefreshStrategy,
-  CacheStore? cacheStore,
-  CacheScope? cacheScope,
-  CachePolicy? defaultCachePolicy,
-  RetryPolicy retryPolicy = fastRetry,
-  List<NetworkInterceptor> interceptors = const <NetworkInterceptor>[],
-  ConnectivityProbe? connectivityProbe,
-  NetworkLoggerConfig loggerConfig = const NetworkLoggerConfig(),
+  MyTokenProvider? tokenProvider,
+  MyAuthRefreshStrategy? authRefreshStrategy,
+  MyCacheStore? cacheStore,
+  MyCacheScope? cacheScope,
+  MyCachePolicy? defaultCachePolicy,
+  MyRetryPolicy retryPolicy = fastRetry,
+  List<MyNetworkInterceptor> interceptors = const <MyNetworkInterceptor>[],
+  MyConnectivityProbe? connectivityProbe,
+  MyNetworkLoggerConfig loggerConfig = const MyNetworkLoggerConfig(),
   Map<String, String> defaultHeaders = const <String, String>{},
-  DioDownloadDelegate? downloadDelegate,
+  MyDioDownloadDelegate? downloadDelegate,
 }) {
   final FakeAdapter adapter = FakeAdapter(handler);
   final Dio dio = Dio(
     BaseOptions(baseUrl: kBaseUrl, validateStatus: (_) => true),
   )..httpClientAdapter = adapter;
-  final DioNetworkClient client = DioNetworkClient(
-    config: NetworkConfig(
+  final MyDioNetworkClient client = MyDioNetworkClient(
+    config: MyNetworkConfig(
       baseUrl: kBaseUrl,
       defaultHeaders: defaultHeaders,
       tokenProvider: tokenProvider,
@@ -244,7 +247,9 @@ FakeClient makeClient(
       cacheScope: cacheScope,
       defaultCachePolicy:
           defaultCachePolicy ??
-          (cacheStore == null ? CachePolicy.none : const CachePolicy.memory()),
+          (cacheStore == null
+              ? MyCachePolicy.none
+              : const MyCachePolicy(ttl: Duration(minutes: 5))),
       defaultRetryPolicy: retryPolicy,
       interceptors: interceptors,
       connectivityProbe: connectivityProbe,

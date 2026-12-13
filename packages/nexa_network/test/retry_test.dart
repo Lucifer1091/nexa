@@ -4,18 +4,18 @@ import 'package:test/test.dart';
 
 import 'support/fakes.dart';
 
-const NetworkRequest _get = NetworkRequest(path: '/items');
+const MyNetworkRequest _get = MyNetworkRequest(path: '/items');
 
 void main() {
-  group('RetryPolicy', () {
+  group('MyRetryPolicy', () {
     test('defaults: none makes one attempt, standard makes three', () {
-      expect(RetryPolicy.none.maxAttempts, 1);
-      expect(RetryPolicy.standard.maxAttempts, 3);
+      expect(MyRetryPolicy.none.maxAttempts, 1);
+      expect(MyRetryPolicy.standard.maxAttempts, 3);
     });
 
     test('allowsMethod covers idempotent methods only by default', () {
-      const RetryPolicy policy = RetryPolicy();
-      for (final RequestMethod method in RequestMethod.values) {
+      const MyRetryPolicy policy = MyRetryPolicy();
+      for (final MyRequestMethod method in MyRequestMethod.values) {
         expect(
           policy.allowsMethod(method),
           method.isIdempotent,
@@ -25,17 +25,17 @@ void main() {
     });
 
     test('allowsException follows the flags and status codes', () {
-      const NetworkRequest request = NetworkRequest(path: '/');
-      const RetryPolicy policy = RetryPolicy();
-      const RetryPolicy strict = RetryPolicy(
+      const MyNetworkRequest request = MyNetworkRequest(path: '/');
+      const MyRetryPolicy policy = MyRetryPolicy();
+      const MyRetryPolicy strict = MyRetryPolicy(
         retryConnectionErrors: false,
         retryTimeouts: false,
       );
-      final NetworkException connection = NetworkException.connection(
+      final MyNetworkException connection = MyNetworkException.connection(
         message: 'offline',
         request: request,
       );
-      final NetworkException timeout = NetworkException.timeout(
+      final MyNetworkException timeout = MyNetworkException.timeout(
         message: 'slow',
         request: request,
       );
@@ -46,13 +46,13 @@ void main() {
       expect(strict.allowsException(timeout), isFalse);
       expect(
         policy.allowsException(
-          NetworkException.rateLimited(message: '', request: request),
+          MyNetworkException.rateLimited(message: '', request: request),
         ),
         isTrue,
       );
       expect(
         policy.allowsException(
-          NetworkException.server(
+          MyNetworkException.server(
             message: '',
             request: request,
             statusCode: 503,
@@ -62,7 +62,7 @@ void main() {
       );
       expect(
         policy.allowsException(
-          NetworkException.server(
+          MyNetworkException.server(
             message: '',
             request: request,
             statusCode: 501,
@@ -72,7 +72,7 @@ void main() {
       );
       expect(
         policy.allowsException(
-          NetworkException.unknown(
+          MyNetworkException.unknown(
             message: '',
             request: request,
             statusCode: 408,
@@ -82,20 +82,20 @@ void main() {
       );
       expect(
         policy.allowsException(
-          NetworkException.notFound(message: '', request: request),
+          MyNetworkException.notFound(message: '', request: request),
         ),
         isFalse,
       );
       expect(
         policy.allowsException(
-          NetworkException.parsing(message: '', request: request),
+          MyNetworkException.parsing(message: '', request: request),
         ),
         isFalse,
       );
     });
 
     group('delayForAttempt', () {
-      const RetryPolicy policy = RetryPolicy(
+      const MyRetryPolicy policy = MyRetryPolicy(
         baseDelay: Duration(milliseconds: 100),
         maxDelay: Duration(milliseconds: 1000),
         useJitter: false,
@@ -120,7 +120,7 @@ void main() {
       });
 
       test('is constant without exponential backoff', () {
-        final RetryPolicy linear = policy.copyWith(
+        final MyRetryPolicy linear = policy.copyWith(
           useExponentialBackoff: false,
         );
         expect(linear.delayForAttempt(1), const Duration(milliseconds: 100));
@@ -128,7 +128,7 @@ void main() {
       });
 
       test('jitter adds at most the delay itself, within maxDelay', () {
-        final RetryPolicy jittered = policy.copyWith(useJitter: true);
+        final MyRetryPolicy jittered = policy.copyWith(useJitter: true);
         for (int i = 0; i < 50; i++) {
           final int first = jittered.delayForAttempt(1).inMilliseconds;
           expect(first, inInclusiveRange(100, 200));
@@ -139,20 +139,20 @@ void main() {
 
       test('a zero base delay never waits', () {
         expect(
-          const RetryPolicy(baseDelay: Duration.zero).delayForAttempt(3),
+          const MyRetryPolicy(baseDelay: Duration.zero).delayForAttempt(3),
           Duration.zero,
         );
       });
     });
 
     test('copyWith overrides only the given values', () {
-      final RetryPolicy copy = RetryPolicy.standard.copyWith(
+      final MyRetryPolicy copy = MyRetryPolicy.standard.copyWith(
         maxAttempts: 5,
         baseDelay: Duration.zero,
         maxDelay: const Duration(seconds: 1),
         useExponentialBackoff: false,
         useJitter: false,
-        retryableMethods: <RequestMethod>{RequestMethod.post},
+        retryableMethods: <MyRequestMethod>{MyRequestMethod.post},
         retryableStatusCodes: <int>{418},
         retryConnectionErrors: false,
         retryTimeouts: false,
@@ -162,21 +162,21 @@ void main() {
       expect(copy.maxDelay, const Duration(seconds: 1));
       expect(copy.useExponentialBackoff, isFalse);
       expect(copy.useJitter, isFalse);
-      expect(copy.retryableMethods, <RequestMethod>{RequestMethod.post});
+      expect(copy.retryableMethods, <MyRequestMethod>{MyRequestMethod.post});
       expect(copy.retryableStatusCodes, <int>{418});
       expect(copy.retryConnectionErrors, isFalse);
       expect(copy.retryTimeouts, isFalse);
 
-      final RetryPolicy same = RetryPolicy.standard.copyWith();
+      final MyRetryPolicy same = MyRetryPolicy.standard.copyWith();
       expect(same.maxAttempts, 3);
       expect(
         same.retryableStatusCodes,
-        RetryPolicy.standard.retryableStatusCodes,
+        MyRetryPolicy.standard.retryableStatusCodes,
       );
     });
   });
 
-  group('DioNetworkClient retries', () {
+  group('MyDioNetworkClient retries', () {
     test('retries a 5xx until it succeeds', () async {
       final (:client, :adapter) = makeClient(
         (_, int i) => i < 2
@@ -184,10 +184,8 @@ void main() {
             : jsonBody({'ok': true}),
       );
 
-      final NetworkResponse<Map<String, Object?>> response = await client.send(
-        _get,
-        decoder: asMap,
-      );
+      final MyNetworkResponse<Map<String, Object?>> response = await client
+          .send(_get, decoder: asMap);
 
       expect(response.data, {'ok': true});
       expect(adapter.requests, hasLength(3));
@@ -201,7 +199,7 @@ void main() {
       await expectLater(
         client.send(_get, decoder: asMap),
         throwsA(
-          isA<ServerNetworkException>()
+          isA<MyServerNetworkException>()
               .having((e) => e.statusCode, 'statusCode', 502)
               .having((e) => e.message, 'message', 'down'),
         ),
@@ -220,10 +218,8 @@ void main() {
         return jsonBody({'ok': true});
       });
 
-      final NetworkResponse<Map<String, Object?>> response = await client.send(
-        _get,
-        decoder: asMap,
-      );
+      final MyNetworkResponse<Map<String, Object?>> response = await client
+          .send(_get, decoder: asMap);
 
       expect(response.data, {'ok': true});
       expect(adapter.requests, hasLength(2));
@@ -240,7 +236,7 @@ void main() {
 
       await expectLater(
         client.send(_get, decoder: asMap),
-        throwsA(isA<TimeoutNetworkException>()),
+        throwsA(isA<MyTimeoutNetworkException>()),
       );
       expect(adapter.requests, hasLength(1));
     });
@@ -255,7 +251,7 @@ void main() {
 
       await expectLater(
         client.send(_get, decoder: asMap),
-        throwsA(isA<ConnectionNetworkException>()),
+        throwsA(isA<MyConnectionNetworkException>()),
       );
       expect(adapter.requests, hasLength(3));
     });
@@ -267,10 +263,10 @@ void main() {
 
       await expectLater(
         client.send(
-          const NetworkRequest(path: '/orders', method: RequestMethod.post),
+          const MyNetworkRequest(path: '/orders', method: MyRequestMethod.post),
           decoder: asMap,
         ),
-        throwsA(isA<ServerNetworkException>()),
+        throwsA(isA<MyServerNetworkException>()),
       );
       expect(adapter.requests, hasLength(1));
     });
@@ -282,12 +278,12 @@ void main() {
           (_, int i) =>
               i == 0 ? jsonBody({}, status: 503) : jsonBody({'ok': 1}),
           retryPolicy: fastRetry.copyWith(
-            retryableMethods: <RequestMethod>{RequestMethod.post},
+            retryableMethods: <MyRequestMethod>{MyRequestMethod.post},
           ),
         );
 
         await client.send(
-          const NetworkRequest(path: '/orders', method: RequestMethod.post),
+          const MyNetworkRequest(path: '/orders', method: MyRequestMethod.post),
           decoder: asMap,
         );
         expect(adapter.requests, hasLength(2));
@@ -301,7 +297,7 @@ void main() {
 
       await expectLater(
         client.send(_get, decoder: asMap),
-        throwsA(isA<NotFoundNetworkException>()),
+        throwsA(isA<MyNotFoundNetworkException>()),
       );
       expect(adapter.requests, hasLength(1));
     });
@@ -322,10 +318,10 @@ void main() {
 
       await expectLater(
         client.send(
-          const NetworkRequest(path: '/x', retryPolicy: RetryPolicy.none),
+          const MyNetworkRequest(path: '/x', retryPolicy: MyRetryPolicy.none),
           decoder: asMap,
         ),
-        throwsA(isA<ServerNetworkException>()),
+        throwsA(isA<MyServerNetworkException>()),
       );
       expect(adapter.requests, hasLength(1));
     });

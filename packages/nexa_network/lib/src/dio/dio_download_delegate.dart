@@ -11,40 +11,40 @@ import 'dio_download_delegate_stub.dart'
     as delegate_impl;
 
 /// Creates the platform-specific download delegate.
-DioDownloadDelegate createDioDownloadDelegate() {
+MyDioDownloadDelegate createDioDownloadDelegate() {
   return delegate_impl.createDioDownloadDelegate();
 }
 
 /// Platform-specific download adapter used by the Dio network client.
-abstract interface class DioDownloadDelegate {
+abstract interface class MyDioDownloadDelegate {
   /// Prepares any platform-specific download target before dispatch.
-  Future<PreparedDownload> prepare({
-    required DownloadRequest request,
-    required NetworkRequest networkRequest,
+  Future<MyPreparedDownload> prepare({
+    required MyDownloadRequest request,
+    required MyNetworkRequest networkRequest,
   });
 
   /// Performs the platform-specific transport operation.
   Future<Response<dynamic>> dispatch({
     required Dio dio,
-    required NetworkRequest request,
-    required PreparedDownload preparedDownload,
+    required MyNetworkRequest request,
+    required MyPreparedDownload preparedDownload,
     required Map<String, String> headers,
     required CancelToken? cancelToken,
     required Duration timeout,
   });
 
   /// Converts a completed response into a platform-independent artifact.
-  Future<DownloadArtifact> finalize({
-    required DownloadRequest request,
-    required NetworkRequest networkRequest,
-    required PreparedDownload preparedDownload,
+  Future<MyDownloadArtifact> finalize({
+    required MyDownloadRequest request,
+    required MyNetworkRequest networkRequest,
+    required MyPreparedDownload preparedDownload,
     required Response<dynamic> response,
   });
 
   /// Cleans up any temporary download resources.
   Future<void> cleanup({
-    required PreparedDownload preparedDownload,
-    required NetworkRequest networkRequest,
+    required MyPreparedDownload preparedDownload,
+    required MyNetworkRequest networkRequest,
     bool bestEffort = false,
   });
 
@@ -56,9 +56,9 @@ abstract interface class DioDownloadDelegate {
 }
 
 /// Prepared platform-specific download target information.
-class PreparedDownload {
+class MyPreparedDownload {
   /// Creates prepared download target metadata.
-  const PreparedDownload({
+  const MyPreparedDownload({
     required this.suggestedFileName,
     this.filePath,
     this.tempPath,
@@ -75,9 +75,9 @@ class PreparedDownload {
 }
 
 /// Completed platform-specific download artifact.
-class DownloadArtifact {
+class MyDownloadArtifact {
   /// Creates a completed artifact.
-  const DownloadArtifact({
+  const MyDownloadArtifact({
     required this.file,
     required this.bytesWritten,
     this.filePath,

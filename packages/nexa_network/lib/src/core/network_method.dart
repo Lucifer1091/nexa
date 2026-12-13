@@ -1,46 +1,29 @@
 /// HTTP methods supported by the reusable network layer.
-enum RequestMethod {
+enum MyRequestMethod {
   /// `GET`
-  get,
+  get('GET', isIdempotent: true),
 
   /// `POST`
-  post,
+  post('POST', isIdempotent: false),
 
   /// `PUT`
-  put,
+  put('PUT', isIdempotent: true),
 
   /// `PATCH`
-  patch,
+  patch('PATCH', isIdempotent: false),
 
   /// `DELETE`
-  delete,
+  delete('DELETE', isIdempotent: true),
 
   /// `HEAD`
-  head,
-}
+  head('HEAD', isIdempotent: true);
 
-/// Convenience helpers for [RequestMethod].
-extension RequestMethodX on RequestMethod {
+  const MyRequestMethod(this.value, {required this.isIdempotent});
+
   /// Canonical uppercase HTTP method name.
-  String get value {
-    return switch (this) {
-      RequestMethod.get => 'GET',
-      RequestMethod.post => 'POST',
-      RequestMethod.put => 'PUT',
-      RequestMethod.patch => 'PATCH',
-      RequestMethod.delete => 'DELETE',
-      RequestMethod.head => 'HEAD',
-    };
-  }
+  final String value;
 
-  /// Returns `true` when the method is idempotent by default.
-  bool get isIdempotent {
-    return switch (this) {
-      RequestMethod.get ||
-      RequestMethod.put ||
-      RequestMethod.delete ||
-      RequestMethod.head => true,
-      RequestMethod.post || RequestMethod.patch => false,
-    };
-  }
+  /// Whether sending the request twice has the same effect as sending it
+  /// once, which makes it safe to retry.
+  final bool isIdempotent;
 }

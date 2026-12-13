@@ -8,13 +8,13 @@ void main() {
     final List<String> log = <String>[];
     final (:client, adapter: _) = makeClient(
       (_, _) => jsonBody({'ok': 1}),
-      interceptors: <NetworkInterceptor>[
+      interceptors: <MyNetworkInterceptor>[
         RecordingInterceptor('a', log),
         RecordingInterceptor('b', log),
       ],
     );
 
-    await client.send(const NetworkRequest(path: '/x'), decoder: asMap);
+    await client.send(const MyNetworkRequest(path: '/x'), decoder: asMap);
 
     expect(log, <String>['a.request', 'b.request', 'a.response', 'b.response']);
   });
@@ -23,11 +23,11 @@ void main() {
     final (:client, :adapter) = makeClient(
       (_, _) => jsonBody({'ok': 1}),
       defaultHeaders: <String, String>{'X-App': 'nexa'},
-      interceptors: <NetworkInterceptor>[
+      interceptors: <MyNetworkInterceptor>[
         RecordingInterceptor(
           'a',
           <String>[],
-          onRequestHook: (NetworkRequest r) => r.copyWith(
+          onRequestHook: (MyNetworkRequest r) => r.copyWith(
             path: '/rewritten',
             headers: <String, String>{...r.headers, 'X-Trace': '1'},
           ),
@@ -35,15 +35,15 @@ void main() {
         RecordingInterceptor(
           'b',
           <String>[],
-          onRequestHook: (NetworkRequest r) => r.copyWith(
+          onRequestHook: (MyNetworkRequest r) => r.copyWith(
             query: <String, dynamic>{'seen': r.headers['X-Trace']},
           ),
         ),
       ],
     );
 
-    final NetworkResponse<Map<String, Object?>> response = await client.send(
-      const NetworkRequest(path: '/x'),
+    final MyNetworkResponse<Map<String, Object?>> response = await client.send(
+      const MyNetworkRequest(path: '/x'),
       decoder: asMap,
     );
 
@@ -57,12 +57,12 @@ void main() {
   test('response interceptors can replace the response', () async {
     final (:client, adapter: _) = makeClient(
       (_, _) => jsonBody({'n': 1}),
-      interceptors: <NetworkInterceptor>[
+      interceptors: <MyNetworkInterceptor>[
         RecordingInterceptor(
           'a',
           <String>[],
-          onResponseHook: (NetworkResponse<dynamic> r) =>
-              NetworkResponse<Map<String, Object?>>(
+          onResponseHook: (MyNetworkResponse<dynamic> r) =>
+              MyNetworkResponse<Map<String, Object?>>(
                 data: <String, Object?>{
                   ...(r.data as Map<String, Object?>),
                   'a': true,
@@ -76,8 +76,8 @@ void main() {
         RecordingInterceptor(
           'b',
           <String>[],
-          onResponseHook: (NetworkResponse<dynamic> r) =>
-              NetworkResponse<Map<String, Object?>>(
+          onResponseHook: (MyNetworkResponse<dynamic> r) =>
+              MyNetworkResponse<Map<String, Object?>>(
                 data: <String, Object?>{
                   ...(r.data as Map<String, Object?>),
                   'b': r.data['a'],
@@ -91,8 +91,8 @@ void main() {
       ],
     );
 
-    final NetworkResponse<Map<String, Object?>> response = await client.send(
-      const NetworkRequest(path: '/x'),
+    final MyNetworkResponse<Map<String, Object?>> response = await client.send(
+      const MyNetworkRequest(path: '/x'),
       decoder: asMap,
     );
 
@@ -106,12 +106,12 @@ void main() {
     final RecordingInterceptor b = RecordingInterceptor('b', log);
     final (:client, :adapter) = makeClient(
       (_, _) => jsonBody({}, status: 503),
-      interceptors: <NetworkInterceptor>[a, b],
+      interceptors: <MyNetworkInterceptor>[a, b],
     );
 
     await expectLater(
-      client.send(const NetworkRequest(path: '/x'), decoder: asMap),
-      throwsA(isA<ServerNetworkException>()),
+      client.send(const MyNetworkRequest(path: '/x'), decoder: asMap),
+      throwsA(isA<MyServerNetworkException>()),
     );
 
     // Retried attempts are not reported, only the final failure.
@@ -124,43 +124,43 @@ void main() {
     final RecordingInterceptor a = RecordingInterceptor('a', <String>[]);
     final (:client, adapter: _) = makeClient(
       (_, _) => jsonBody({}),
-      interceptors: <NetworkInterceptor>[a],
+      interceptors: <MyNetworkInterceptor>[a],
     );
 
     await expectLater(
       client.send<int>(
-        const NetworkRequest(path: '/x'),
+        const MyNetworkRequest(path: '/x'),
         decoder: (Object? raw) => raw! as int,
       ),
-      throwsA(isA<ParsingNetworkException>()),
+      throwsA(isA<MyParsingNetworkException>()),
     );
-    expect(a.errors.single, isA<ParsingNetworkException>());
+    expect(a.errors.single, isA<MyParsingNetworkException>());
   });
 
   test('the default interceptor hooks pass everything through', () async {
     final (:client, :adapter) = makeClient(
       (_, _) => jsonBody({'ok': 1}, status: 200),
-      interceptors: <NetworkInterceptor>[const _Passthrough()],
+      interceptors: <MyNetworkInterceptor>[const _Passthrough()],
     );
 
-    final NetworkResponse<Map<String, Object?>> response = await client.send(
-      const NetworkRequest(path: '/x'),
+    final MyNetworkResponse<Map<String, Object?>> response = await client.send(
+      const MyNetworkRequest(path: '/x'),
       decoder: asMap,
     );
     expect(response.data, {'ok': 1});
 
     final (client: failing, adapter: _) = makeClient(
       (_, _) => jsonBody({}, status: 404),
-      interceptors: <NetworkInterceptor>[const _Passthrough()],
+      interceptors: <MyNetworkInterceptor>[const _Passthrough()],
     );
     await expectLater(
-      failing.send(const NetworkRequest(path: '/x'), decoder: asMap),
-      throwsA(isA<NotFoundNetworkException>()),
+      failing.send(const MyNetworkRequest(path: '/x'), decoder: asMap),
+      throwsA(isA<MyNotFoundNetworkException>()),
     );
     expect(adapter.requests, hasLength(1));
   });
 }
 
-final class _Passthrough extends NetworkInterceptor {
+final class _Passthrough extends MyNetworkInterceptor {
   const _Passthrough();
 }

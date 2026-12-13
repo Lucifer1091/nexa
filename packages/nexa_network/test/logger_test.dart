@@ -6,23 +6,23 @@ import 'support/fakes.dart';
 
 FakeClient _logged(
   List<String> logs,
-  LogLevel level,
+  MyNetworkLogLevel level,
   FakeHandler handler, {
   int maxBodyCharacters = 2048,
 }) => makeClient(
   handler,
-  retryPolicy: RetryPolicy.none,
+  retryPolicy: MyRetryPolicy.none,
   tokenProvider: FakeTokens('secret-token'),
-  loggerConfig: NetworkLoggerConfig(
+  loggerConfig: MyNetworkLoggerConfig(
     level: level,
     sink: logs.add,
     maxBodyCharacters: maxBodyCharacters,
   ),
 );
 
-const NetworkRequest _post = NetworkRequest(
+const MyNetworkRequest _post = MyNetworkRequest(
   path: '/login',
-  method: RequestMethod.post,
+  method: MyRequestMethod.post,
   requiresAuth: true,
   headers: <String, String>{'X-Api-Key': 'k-123', 'X-Visible': 'yes'},
   body: <String, Object?>{
@@ -35,23 +35,23 @@ const NetworkRequest _post = NetworkRequest(
 );
 
 void main() {
-  group('NetworkLoggerConfig', () {
+  group('MyNetworkLoggerConfig', () {
     test('is off by default and when the level is off', () {
-      expect(const NetworkLoggerConfig().isEnabled, isFalse);
+      expect(const MyNetworkLoggerConfig().isEnabled, isFalse);
       expect(
-        const NetworkLoggerConfig(enabledInRelease: true).isEnabled,
+        const MyNetworkLoggerConfig(enabledInRelease: true).isEnabled,
         isFalse,
       );
     });
 
     test('is on in debug builds (tests run with asserts)', () {
       expect(
-        const NetworkLoggerConfig(level: LogLevel.basic).isEnabled,
+        const MyNetworkLoggerConfig(level: MyNetworkLogLevel.basic).isEnabled,
         isTrue,
       );
       expect(
-        const NetworkLoggerConfig(
-          level: LogLevel.basic,
+        const MyNetworkLoggerConfig(
+          level: MyNetworkLogLevel.basic,
           enabledInRelease: true,
         ).isEnabled,
         isTrue,
@@ -60,24 +60,25 @@ void main() {
 
     test('copyWith overrides only the given values', () {
       void sink(String _) {}
-      final NetworkLoggerConfig config = const NetworkLoggerConfig().copyWith(
-        level: LogLevel.body,
-        enabledInRelease: true,
-        maxBodyCharacters: 5,
-        redactedHeaders: <String>{'x'},
-        sink: sink,
-      );
-      expect(config.level, LogLevel.body);
+      final MyNetworkLoggerConfig config = const MyNetworkLoggerConfig()
+          .copyWith(
+            level: MyNetworkLogLevel.body,
+            enabledInRelease: true,
+            maxBodyCharacters: 5,
+            redactedHeaders: <String>{'x'},
+            sink: sink,
+          );
+      expect(config.level, MyNetworkLogLevel.body);
       expect(config.enabledInRelease, isTrue);
       expect(config.maxBodyCharacters, 5);
       expect(config.redactedHeaders, <String>{'x'});
       expect(config.sink, same(sink));
-      expect(config.copyWith().level, LogLevel.body);
+      expect(config.copyWith().level, MyNetworkLogLevel.body);
     });
 
     test('redacts the common credential headers by default', () {
       expect(
-        const NetworkLoggerConfig().redactedHeaders,
+        const MyNetworkLoggerConfig().redactedHeaders,
         containsAll(<String>['authorization', 'cookie', 'x-api-key']),
       );
     });
@@ -87,7 +88,7 @@ void main() {
     final List<String> logs = <String>[];
     final (:client, adapter: _) = _logged(
       logs,
-      LogLevel.off,
+      MyNetworkLogLevel.off,
       (_, _) => jsonBody({}),
     );
     await client.send(_post, decoder: asMap);
@@ -99,7 +100,7 @@ void main() {
     final List<String> logs = <String>[];
     final (:client, adapter: _) = _logged(
       logs,
-      LogLevel.basic,
+      MyNetworkLogLevel.basic,
       (_, _) => jsonBody({'ok': true}),
     );
 
@@ -117,7 +118,7 @@ void main() {
     final List<String> logs = <String>[];
     final (:client, adapter: _) = _logged(
       logs,
-      LogLevel.headers,
+      MyNetworkLogLevel.headers,
       (_, _) => jsonBody(
         {'ok': true},
         headers: <String, List<String>>{
@@ -141,11 +142,42 @@ void main() {
     expect(all, isNot(contains('body')), reason: 'no bodies at this level');
   });
 
+  test('passwords and secret query parameters are redacted', () async {
+    final List<String> logs = <String>[];
+    final (:client, adapter: _) = _logged(
+      logs,
+      MyNetworkLogLevel.body,
+      (_, _) => jsonBody({'ok': true}),
+    );
+
+    await client.send(
+      const MyNetworkRequest(
+        path: '/login',
+        method: MyRequestMethod.post,
+        query: <String, dynamic>{'access_token': 'q-secret', 'page': 2},
+        body: <String, Object?>{
+          'user': 'ann',
+          'Password': 'hunter2',
+          'nested': <String, Object?>{'client_secret': 'cs'},
+        },
+      ),
+      decoder: asMap,
+    );
+    final String all = logs.join('\n');
+
+    expect(all, contains('access_token=<redacted>'));
+    expect(all, contains('page=2'));
+    expect(all, contains('"user": "ann"'));
+    expect(all, isNot(contains('q-secret')));
+    expect(all, isNot(contains('hunter2')));
+    expect(all, isNot(contains('"cs"')));
+  });
+
   test('body level redacts sensitive keys in bodies', () async {
     final List<String> logs = <String>[];
     final (:client, adapter: _) = _logged(
       logs,
-      LogLevel.body,
+      MyNetworkLogLevel.body,
       (_, _) => jsonBody({'refresh_token': 'r-secret', 'name': 'ann'}),
     );
 
@@ -170,13 +202,13 @@ void main() {
     final List<String> logs = <String>[];
     final (:client, adapter: _) = _logged(
       logs,
-      LogLevel.body,
+      MyNetworkLogLevel.body,
       (_, _) => textBody('abcdefghijklmnopqrstuvwxyz'),
       maxBodyCharacters: 10,
     );
 
     await client.send<Object?>(
-      const NetworkRequest(path: '/text'),
+      const MyNetworkRequest(path: '/text'),
       decoder: (Object? raw) => raw,
     );
 
@@ -188,14 +220,14 @@ void main() {
     final List<String> logs = <String>[];
     final (:client, adapter: _) = _logged(
       logs,
-      LogLevel.body,
+      MyNetworkLogLevel.body,
       (RequestOptions o, _) =>
           throw DioException.connectionError(requestOptions: o, reason: 'down'),
     );
 
     await expectLater(
       client.send(_post, decoder: asMap),
-      throwsA(isA<ConnectionNetworkException>()),
+      throwsA(isA<MyConnectionNetworkException>()),
     );
 
     final List<String> errorLogs = logs
@@ -216,14 +248,14 @@ void main() {
     final List<String> logs = <String>[];
     final (:client, adapter: _) = _logged(
       logs,
-      LogLevel.headers,
+      MyNetworkLogLevel.headers,
       (RequestOptions o, _) =>
           throw DioException.connectionError(requestOptions: o, reason: 'down'),
     );
 
     await expectLater(
       client.send(_post, decoder: asMap),
-      throwsA(isA<ConnectionNetworkException>()),
+      throwsA(isA<MyConnectionNetworkException>()),
     );
 
     final List<String> errorLogs = logs
@@ -237,27 +269,27 @@ void main() {
     final List<String> logs = <String>[];
     final (:client, adapter: _) = _logged(
       logs,
-      LogLevel.body,
+      MyNetworkLogLevel.body,
       (_, _) => jsonBody({}),
     );
 
     await client
         .send(
-          const NetworkRequest(
+          const MyNetworkRequest(
             path: '/x',
-            method: RequestMethod.put,
+            method: MyRequestMethod.put,
             body: <String, Object?>{'when': _Opaque()},
           ),
           decoder: asMap,
         )
         .catchError(
           // Dio itself may refuse to encode the body; only the log matters here.
-          (Object _) => NetworkResponse<Map<String, Object?>>(
+          (Object _) => MyNetworkResponse<Map<String, Object?>>(
             data: const <String, Object?>{},
             statusCode: 0,
             headers: const <String, List<String>>{},
             rawData: null,
-            request: const NetworkRequest(path: '/x'),
+            request: const MyNetworkRequest(path: '/x'),
           ),
         );
 

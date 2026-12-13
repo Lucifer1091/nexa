@@ -5,26 +5,25 @@ import 'package:dio/dio.dart';
 import 'package:nexa_core/nexa_core.dart';
 
 import '../core/download_request.dart';
-import '../core/network_method.dart';
 import '../core/network_request.dart';
 import './dio_download_delegate.dart';
 
 /// Creates the web download delegate.
-DioDownloadDelegate createDioDownloadDelegate() {
+MyDioDownloadDelegate createDioDownloadDelegate() {
   return const WebDioDownloadDelegate();
 }
 
 /// Web download delegate that returns in-memory [MyPickedFile] instances.
-class WebDioDownloadDelegate implements DioDownloadDelegate {
+class WebDioDownloadDelegate implements MyDioDownloadDelegate {
   /// Creates the web delegate.
   const WebDioDownloadDelegate();
 
   @override
-  Future<PreparedDownload> prepare({
-    required DownloadRequest request,
-    required NetworkRequest networkRequest,
+  Future<MyPreparedDownload> prepare({
+    required MyDownloadRequest request,
+    required MyNetworkRequest networkRequest,
   }) async {
-    return PreparedDownload(
+    return MyPreparedDownload(
       suggestedFileName: inferDownloadFileName(request.path),
     );
   }
@@ -32,8 +31,8 @@ class WebDioDownloadDelegate implements DioDownloadDelegate {
   @override
   Future<Response<dynamic>> dispatch({
     required Dio dio,
-    required NetworkRequest request,
-    required PreparedDownload preparedDownload,
+    required MyNetworkRequest request,
+    required MyPreparedDownload preparedDownload,
     required Map<String, String> headers,
     required CancelToken? cancelToken,
     required Duration timeout,
@@ -57,10 +56,10 @@ class WebDioDownloadDelegate implements DioDownloadDelegate {
   }
 
   @override
-  Future<DownloadArtifact> finalize({
-    required DownloadRequest request,
-    required NetworkRequest networkRequest,
-    required PreparedDownload preparedDownload,
+  Future<MyDownloadArtifact> finalize({
+    required MyDownloadRequest request,
+    required MyNetworkRequest networkRequest,
+    required MyPreparedDownload preparedDownload,
     required Response<dynamic> response,
   }) async {
     final Uint8List bytes = _asBytes(response.data);
@@ -69,7 +68,7 @@ class WebDioDownloadDelegate implements DioDownloadDelegate {
         filenameFromHeaders(response.headers.map) ??
         preparedDownload.suggestedFileName;
 
-    return DownloadArtifact(
+    return MyDownloadArtifact(
       file: MyPickedFile.fromData(bytes, mimeType: mimeType, name: fileName),
       bytesWritten: bytes.length,
     );
@@ -77,8 +76,8 @@ class WebDioDownloadDelegate implements DioDownloadDelegate {
 
   @override
   Future<void> cleanup({
-    required PreparedDownload preparedDownload,
-    required NetworkRequest networkRequest,
+    required MyPreparedDownload preparedDownload,
+    required MyNetworkRequest networkRequest,
     bool bestEffort = false,
   }) async {}
 

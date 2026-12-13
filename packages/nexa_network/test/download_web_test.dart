@@ -26,8 +26,8 @@ void main() {
         ),
       );
 
-      final DownloadResult result = await client.download(
-        DownloadRequest(
+      final MyDownloadResult result = await client.download(
+        MyDownloadRequest(
           path: '/files/123',
           onReceiveProgress: (int count, int total) =>
               progress.add((count, total)),
@@ -58,8 +58,8 @@ void main() {
       ),
     );
 
-    final DownloadResult result = await client.download(
-      const DownloadRequest(path: '/f'),
+    final MyDownloadResult result = await client.download(
+      const MyDownloadRequest(path: '/f'),
     );
     expect(result.file.name, 'résumé.txt');
   });
@@ -74,8 +74,8 @@ void main() {
       ),
     );
 
-    final DownloadResult result = await client.download(
-      const DownloadRequest(path: '/f'),
+    final MyDownloadResult result = await client.download(
+      const MyDownloadRequest(path: '/f'),
     );
     expect(result.file.name, 'plain.csv');
   });
@@ -83,8 +83,8 @@ void main() {
   test('falls back to the URL file name', () async {
     final (:client, adapter: _) = makeClient((_, _) => bytesBody(_payload));
 
-    final DownloadResult result = await client.download(
-      const DownloadRequest(path: '/files/data.json?x=1'),
+    final MyDownloadResult result = await client.download(
+      const MyDownloadRequest(path: '/files/data.json?x=1'),
     );
     expect(result.file.name, 'data.json');
   });
@@ -100,8 +100,8 @@ void main() {
       authRefreshStrategy: refresh,
     );
 
-    final DownloadResult result = await client.download(
-      const DownloadRequest(path: '/f', requiresAuth: true),
+    final MyDownloadResult result = await client.download(
+      const MyDownloadRequest(path: '/f', requiresAuth: true),
     );
 
     expect(refresh.calls, 1);
@@ -109,14 +109,14 @@ void main() {
     expect(result.bytesWritten, _payload.length);
   });
 
-  test('a failed response maps to a NetworkException', () async {
+  test('a failed response maps to a MyNetworkException', () async {
     final (:client, adapter: _) = makeClient(
       (_, _) => bytesBody(<int>[], status: 404),
     );
 
     await expectLater(
-      client.download(const DownloadRequest(path: '/f')),
-      throwsA(isA<NotFoundNetworkException>()),
+      client.download(const MyDownloadRequest(path: '/f')),
+      throwsA(isA<MyNotFoundNetworkException>()),
     );
   });
 }

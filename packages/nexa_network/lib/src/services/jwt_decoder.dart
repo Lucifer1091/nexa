@@ -1,8 +1,8 @@
 import 'dart:convert';
 
 /// Decodes JWT payloads and reads their expiry claims.
-class JwtDecoder {
-  JwtDecoder._();
+class MyJwtDecoder {
+  MyJwtDecoder._();
 
   /// Decode a string JWT token into a `Map<String, dynamic>`
   static Map<String, dynamic>? decode(String token) {

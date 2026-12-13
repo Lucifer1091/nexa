@@ -10,7 +10,7 @@ void main() {
     );
 
     final response = await client.send(
-      const NetworkRequest(path: '/users/7'),
+      const MyNetworkRequest(path: '/users/7'),
       decoder: asMap,
     );
 
@@ -20,14 +20,14 @@ void main() {
     expect(adapter.requests.single.uri.toString(), 'https://api.test/users/7');
   });
 
-  test('a 404 maps to NotFoundNetworkException', () async {
+  test('a 404 maps to MyNotFoundNetworkException', () async {
     final (:client, adapter: _) = makeClient(
       (_, _) => jsonBody({'error': 'missing'}, status: 404),
     );
 
     await expectLater(
-      client.send(const NetworkRequest(path: '/nope'), decoder: asMap),
-      throwsA(isA<NotFoundNetworkException>()),
+      client.send(const MyNetworkRequest(path: '/nope'), decoder: asMap),
+      throwsA(isA<MyNotFoundNetworkException>()),
     );
   });
 
@@ -38,7 +38,7 @@ void main() {
     );
 
     await client.send(
-      const NetworkRequest(path: '/me', requiresAuth: true),
+      const MyNetworkRequest(path: '/me', requiresAuth: true),
       decoder: asMap,
     );
 
@@ -59,7 +59,7 @@ void main() {
       );
 
       final response = await client.send(
-        const NetworkRequest(path: '/me', requiresAuth: true),
+        const MyNetworkRequest(path: '/me', requiresAuth: true),
         decoder: asMap,
       );
 
@@ -81,11 +81,11 @@ void main() {
     );
 
     final response = await client.send(
-      const NetworkRequest(
+      const MyNetworkRequest(
         path: '/orders',
-        method: RequestMethod.post,
+        method: MyRequestMethod.post,
         requiresAuth: true,
-        retryPolicy: RetryPolicy.none,
+        retryPolicy: MyRetryPolicy.none,
       ),
       decoder: asMap,
     );
@@ -105,14 +105,14 @@ void main() {
 
     await expectLater(
       client.send(
-        const NetworkRequest(
+        const MyNetworkRequest(
           path: '/orders',
           requiresAuth: true,
-          retryPolicy: RetryPolicy.none,
+          retryPolicy: MyRetryPolicy.none,
         ),
         decoder: asMap,
       ),
-      throwsA(isA<UnauthorizedNetworkException>()),
+      throwsA(isA<MyUnauthorizedNetworkException>()),
     );
     expect(refresh.calls, 1);
     expect(adapter.requests, hasLength(2));
@@ -121,12 +121,12 @@ void main() {
     test('a cached GET is served without a second request', () async {
       final (:client, :adapter) = makeClient(
         (_, _) => jsonBody({'n': 1}),
-        cacheStore: MemoryCacheStore(),
+        cacheStore: MyMemoryCacheStore(),
       );
 
-      await client.send(const NetworkRequest(path: '/feed'), decoder: asMap);
+      await client.send(const MyNetworkRequest(path: '/feed'), decoder: asMap);
       final second = await client.send(
-        const NetworkRequest(path: '/feed'),
+        const MyNetworkRequest(path: '/feed'),
         decoder: asMap,
       );
 
@@ -138,19 +138,19 @@ void main() {
       var user = 'alice';
       final (:client, :adapter) = makeClient(
         (_, _) => jsonBody({'user': user}),
-        cacheStore: MemoryCacheStore(),
+        cacheStore: MyMemoryCacheStore(),
         cacheScope: () => user,
       );
 
-      await client.send(const NetworkRequest(path: '/me'), decoder: asMap);
+      await client.send(const MyNetworkRequest(path: '/me'), decoder: asMap);
       user = 'bob';
       final bob = await client.send(
-        const NetworkRequest(path: '/me'),
+        const MyNetworkRequest(path: '/me'),
         decoder: asMap,
       );
       user = 'alice';
       final alice = await client.send(
-        const NetworkRequest(path: '/me'),
+        const MyNetworkRequest(path: '/me'),
         decoder: asMap,
       );
 
@@ -164,13 +164,13 @@ void main() {
     test('clearCache forgets every cached response', () async {
       final (:client, :adapter) = makeClient(
         (_, _) => jsonBody({'n': 1}),
-        cacheStore: MemoryCacheStore(),
+        cacheStore: MyMemoryCacheStore(),
       );
 
-      await client.send(const NetworkRequest(path: '/feed'), decoder: asMap);
+      await client.send(const MyNetworkRequest(path: '/feed'), decoder: asMap);
       await client.clearCache();
       final after = await client.send(
-        const NetworkRequest(path: '/feed'),
+        const MyNetworkRequest(path: '/feed'),
         decoder: asMap,
       );
 

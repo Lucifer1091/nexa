@@ -18,32 +18,33 @@ dart pub add nexa_network
 ```dart
 import 'package:nexa_network/nexa_network.dart';
 
-final NetworkClient client = DioNetworkClient(
-  config: NetworkConfig(
+final MyNetworkClient client = MyDioNetworkClient(
+  config: MyNetworkConfig(
     baseUrl: 'https://api.example.com',
     tokenProvider: tokens, // adds `Authorization: Bearer …`
-    authRefreshStrategy: refresher, // called once on a 401, then retried
-    defaultRetryPolicy: RetryPolicy.standard,
-    cacheStore: MemoryCacheStore(),
+    authRefreshStrategy: refresher, // on a 401: refreshed once, then retried
+    defaultRetryPolicy: MyRetryPolicy.standard,
+    cacheStore: MyMemoryCacheStore(),
     cacheScope: () => session.userId, // never share cached data between users
   ),
 );
 
 try {
   final response = await client.send(
-    const NetworkRequest(
+    const MyNetworkRequest(
       path: '/users/me',
       requiresAuth: true,
-      cachePolicy: CachePolicy.memory(ttl: Duration(minutes: 1)),
+      // An expired copy is still used if the network fails.
+      cachePolicy: MyCachePolicy(ttl: Duration(minutes: 1), staleIfError: true),
     ),
     decoder: (json) => User.fromJson(json! as Map<String, Object?>),
   );
   print(response.data.name);
-} on NetworkException catch (error) {
+} on MyNetworkException catch (error) {
   switch (error) {
-    case ConnectionNetworkException():
+    case MyConnectionNetworkException():
       showOffline();
-    case UnauthorizedNetworkException():
+    case MyUnauthorizedNetworkException():
       signOut();
     default:
       showError(error.message);
@@ -56,7 +57,7 @@ either way you get a `MyPickedFile`:
 
 ```dart
 final result = await client.download(
-  const DownloadRequest(path: '/reports/latest.pdf'),
+  const MyDownloadRequest(path: '/reports/latest.pdf'),
 );
 final bytes = await result.file.readAsBytes();
 ```
@@ -65,12 +66,16 @@ Call `client.clearCache()` when the user signs out.
 
 ### Highlights
 
-- `NetworkClient` is an interface; `DioNetworkClient` implements it. Fake it
-  in tests, or pass your own `Dio` to `DioNetworkClient`.
-- `RetryPolicy`: attempts, exponential backoff with jitter, which methods,
-  status codes and errors are retried.
-- `NetworkInterceptor` hooks for requests, responses and errors.
-- `JwtDecoder` (read claims and expiry) and `IPAddressService` (public IP
+- `MyNetworkClient` is an interface; `MyDioNetworkClient` implements it. Fake it
+  in tests, or pass your own `Dio` to `MyDioNetworkClient`.
+- `MyRetryPolicy`: attempts, exponential backoff with jitter, which methods,
+  status codes and errors are retried. A server's `Retry-After` is honoured.
+- Requests that get a 401 at the same time share one token refresh.
+- Every failure is a `MyNetworkException`, including errors thrown by your
+  token provider or interceptors.
+- `MyNetworkInterceptor` hooks for requests, responses and errors.
+- Logs redact auth headers, passwords and tokens in bodies and URLs.
+- `MyJwtDecoder` (read claims and expiry) and `MyIPAddressService` (public IP
   lookup).
 
 See [example/main.dart](example/main.dart).

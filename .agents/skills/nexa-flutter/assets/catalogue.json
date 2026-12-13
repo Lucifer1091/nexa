@@ -3,7 +3,7 @@
   "source": "packages/*/lib/**/*.dart",
   "generatedBy": "dart run tool/generate_catalog.dart",
   "fileCount": 589,
-  "publicSymbolCount": 960,
+  "publicSymbolCount": 956,
   "entrypointCount": 33,
   "entrypoints": [
     "package:nexa/nexa.dart",
@@ -661,28 +661,6 @@
         "package:nexa/nexa.dart"
       ],
       "recommendedImport": "package:nexa_core/nexa_core.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "AuthRefreshStrategy",
-      "kind": "class",
-      "signature": "abstract interface class AuthRefreshStrategy",
-      "documentation": "Refreshes authentication state after an unauthorized response.",
-      "members": [
-        "Future<bool> refreshToken ()"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_network/lib/src/core/auth_refresh_strategy.dart",
-      "domain": "core",
-      "family": "general",
-      "reference": "references/utilities-and-data-types.md",
-      "imports": [
-        "package:nexa_network/nexa_network.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_network/nexa_network.dart",
       "internal": false,
       "directImportAllowed": true
     },
@@ -1572,105 +1550,6 @@
       "directImportAllowed": true
     },
     {
-      "name": "CacheMode",
-      "kind": "enum",
-      "signature": "enum CacheMode",
-      "documentation": "Describes the cache medium requested for a network call.",
-      "members": [
-        "disk",
-        "memory",
-        "none"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_network/lib/src/core/cache_policy.dart",
-      "domain": "core",
-      "family": "general",
-      "reference": "references/utilities-and-data-types.md",
-      "imports": [
-        "package:nexa_network/nexa_network.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_network/nexa_network.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "CachePolicy",
-      "kind": "class",
-      "signature": "class CachePolicy",
-      "documentation": "Configures cache behavior for a request.",
-      "members": [
-        "CachePolicy copyWith ({CacheMode? mode, Duration? ttl, bool? allowStale})",
-        "bool get isEnabled",
-        "const CachePolicy ({this.mode = CacheMode.none, this.ttl = Duration.zero, this.allowStale = false})",
-        "const CachePolicy.disk ({Duration ttl = const Duration(minutes: 5), bool allowStale = false})",
-        "const CachePolicy.memory ({Duration ttl = const Duration(minutes: 5), bool allowStale = false})",
-        "final CacheMode mode;",
-        "final Duration ttl;",
-        "final bool allowStale;",
-        "static const CachePolicy none;"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_network/lib/src/core/cache_policy.dart",
-      "domain": "core",
-      "family": "general",
-      "reference": "references/utilities-and-data-types.md",
-      "imports": [
-        "package:nexa_network/nexa_network.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_network/nexa_network.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "CacheScope",
-      "kind": "typedef",
-      "signature": "typedef CacheScope = FutureOr<String?> Function();",
-      "documentation": "Returns the scope that cached responses belong to, such as the signed-in\nuser's ID, or `null` for responses shared by everyone.",
-      "members": [],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_network/lib/src/core/network_config.dart",
-      "domain": "core",
-      "family": "general",
-      "reference": "references/utilities-and-data-types.md",
-      "imports": [
-        "package:nexa_network/nexa_network.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_network/nexa_network.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "CacheStore",
-      "kind": "class",
-      "signature": "abstract interface class CacheStore",
-      "documentation": "Storage contract for cached network responses.",
-      "members": [
-        "Future<NetworkCacheEntry?> read (String key)",
-        "Future<void> clear ()",
-        "Future<void> remove (String key)",
-        "Future<void> write (String key, NetworkCacheEntry entry)"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_network/lib/src/core/cache_store.dart",
-      "domain": "core",
-      "family": "general",
-      "reference": "references/utilities-and-data-types.md",
-      "imports": [
-        "package:nexa_network/nexa_network.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_network/nexa_network.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
       "name": "CalendarValue",
       "kind": "class",
       "signature": "abstract class CalendarValue",
@@ -1695,28 +1574,6 @@
         "package:nexa/nexa.dart"
       ],
       "recommendedImport": "package:nexa_ui/components/forms.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "CancelledNetworkException",
-      "kind": "class",
-      "signature": "final class CancelledNetworkException extends NetworkException",
-      "documentation": "Raised when the request is cancelled.",
-      "members": [
-        "const CancelledNetworkException ({required super.message, required super.request, super.responseBody, super.headers, super.cause, super.stackTrace})"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_network/lib/src/core/network_exception.dart",
-      "domain": "core",
-      "family": "general",
-      "reference": "references/utilities-and-data-types.md",
-      "imports": [
-        "package:nexa_network/nexa_network.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_network/nexa_network.dart",
       "internal": false,
       "directImportAllowed": true
     },
@@ -1818,50 +1675,6 @@
         "package:nexa/nexa.dart"
       ],
       "recommendedImport": "package:nexa_ui/nexa_ui.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "ConnectionNetworkException",
-      "kind": "class",
-      "signature": "final class ConnectionNetworkException extends NetworkException",
-      "documentation": "Raised when the request cannot reach the network.",
-      "members": [
-        "const ConnectionNetworkException ({required super.message, required super.request, super.responseBody, super.headers, super.cause, super.stackTrace})"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_network/lib/src/core/network_exception.dart",
-      "domain": "core",
-      "family": "general",
-      "reference": "references/utilities-and-data-types.md",
-      "imports": [
-        "package:nexa_network/nexa_network.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_network/nexa_network.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "ConnectivityProbe",
-      "kind": "class",
-      "signature": "abstract interface class ConnectivityProbe",
-      "documentation": "Checks whether the client should attempt network work right now.",
-      "members": [
-        "Future<bool> hasConnection ()"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_network/lib/src/core/connectivity_probe.dart",
-      "domain": "core",
-      "family": "general",
-      "reference": "references/utilities-and-data-types.md",
-      "imports": [
-        "package:nexa_network/nexa_network.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_network/nexa_network.dart",
       "internal": false,
       "directImportAllowed": true
     },
@@ -2125,7 +1938,7 @@
     {
       "name": "createDioDownloadDelegate",
       "kind": "function",
-      "signature": "DioDownloadDelegate createDioDownloadDelegate()",
+      "signature": "MyDioDownloadDelegate createDioDownloadDelegate()",
       "documentation": "Creates the platform-specific download delegate.",
       "members": [],
       "deprecation": "",
@@ -2551,88 +2364,6 @@
       "directImportAllowed": true
     },
     {
-      "name": "DioCancelToken",
-      "kind": "class",
-      "signature": "class DioCancelToken implements NetworkCancelToken",
-      "documentation": "Network cancellation token backed by Dio's [CancelToken].",
-      "members": [
-        "DioCancelToken ({CancelToken? token})",
-        "Object get rawValue",
-        "bool get isCancelled",
-        "void cancel ([Object? reason])"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_network/lib/src/dio/dio_cancel_token.dart",
-      "domain": "core",
-      "family": "general",
-      "reference": "references/utilities-and-data-types.md",
-      "imports": [
-        "package:nexa_network/nexa_network.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_network/nexa_network.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "DioDownloadDelegate",
-      "kind": "class",
-      "signature": "abstract interface class DioDownloadDelegate",
-      "documentation": "Platform-specific download adapter used by the Dio network client.",
-      "members": [
-        "Future<DownloadArtifact> finalize ({required DownloadRequest request, required NetworkRequest networkRequest, required PreparedDownload preparedDownload, required Response<dynamic> response})",
-        "Future<PreparedDownload> prepare ({required DownloadRequest request, required NetworkRequest networkRequest})",
-        "Future<Response<dynamic>> dispatch ({required Dio dio, required NetworkRequest request, required PreparedDownload preparedDownload, required Map<String, String> headers, required CancelToken? cancelToken, required Duration timeout})",
-        "Future<void> cleanup ({required PreparedDownload preparedDownload, required NetworkRequest networkRequest, bool bestEffort = false})",
-        "String? storageErrorMessage (Object? error)",
-        "bool isStorageError (Object? error)"
-      ],
-      "deprecation": "",
-      "platforms": [
-        "html",
-        "io",
-        "js_interop"
-      ],
-      "source": "packages/nexa_network/lib/src/dio/dio_download_delegate.dart",
-      "domain": "core",
-      "family": "general",
-      "reference": "references/utilities-and-data-types.md",
-      "imports": [
-        "package:nexa_network/nexa_network.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_network/nexa_network.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "DioNetworkClient",
-      "kind": "class",
-      "signature": "class DioNetworkClient implements NetworkClient",
-      "documentation": "Dio-backed implementation of [NetworkClient].",
-      "members": [
-        "Dio get dio",
-        "DioNetworkClient ({required NetworkConfig config, Dio? dio, DioDownloadDelegate? downloadDelegate})",
-        "Future<DownloadResult> download (DownloadRequest request)",
-        "Future<NetworkResponse<T>> send <T> (NetworkRequest request, {required NetworkResponseDecoder<T> decoder})",
-        "Future<void> clearCache ()"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_network/lib/src/dio/dio_network_client.dart",
-      "domain": "core",
-      "family": "general",
-      "reference": "references/utilities-and-data-types.md",
-      "imports": [
-        "package:nexa_network/nexa_network.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_network/nexa_network.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
       "name": "DisableScrollbar",
       "kind": "class",
       "signature": "class DisableScrollbar extends StatelessWidget",
@@ -2762,99 +2493,6 @@
         "package:nexa/nexa.dart"
       ],
       "recommendedImport": "package:nexa_ui/components.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "DownloadArtifact",
-      "kind": "class",
-      "signature": "class DownloadArtifact",
-      "documentation": "Completed platform-specific download artifact.",
-      "members": [
-        "const DownloadArtifact ({required this.file, required this.bytesWritten, this.filePath})",
-        "final MyPickedFile file;",
-        "final String? filePath;",
-        "final int bytesWritten;"
-      ],
-      "deprecation": "",
-      "platforms": [
-        "html",
-        "io",
-        "js_interop"
-      ],
-      "source": "packages/nexa_network/lib/src/dio/dio_download_delegate.dart",
-      "domain": "core",
-      "family": "general",
-      "reference": "references/utilities-and-data-types.md",
-      "imports": [
-        "package:nexa_network/nexa_network.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_network/nexa_network.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "DownloadRequest",
-      "kind": "class",
-      "signature": "class DownloadRequest",
-      "documentation": "Immutable description of a file download request.",
-      "members": [
-        "DownloadRequest copyWith ({String? path, Object? savePath = _savePathNotOverridden, Map<String, dynamic>? query, Map<String, String>? headers, Duration? timeout, bool? requiresAuth, RetryPolicy? retryPolicy, NetworkCancelToken? cancelToken, Map<String, Object?>? extra, ProgressCallback? onReceiveProgress, bool? overwriteExisting})",
-        "const DownloadRequest ({required this.path, this.savePath, this.query = const <String, dynamic>{}, this.headers = const <String, String>{}, this.timeout, this.requiresAuth = false, this.retryPolicy, this.cancelToken, this.extra = const <String, Object?>{}, this.onReceiveProgress, this.overwriteExisting = true})",
-        "final Duration? timeout;",
-        "final Map<String, Object?> extra;",
-        "final Map<String, String> headers;",
-        "final Map<String, dynamic> query;",
-        "final NetworkCancelToken? cancelToken;",
-        "final ProgressCallback? onReceiveProgress;",
-        "final RetryPolicy? retryPolicy;",
-        "final String path;",
-        "final String? savePath;",
-        "final bool overwriteExisting;",
-        "final bool requiresAuth;"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_network/lib/src/core/download_request.dart",
-      "domain": "core",
-      "family": "general",
-      "reference": "references/utilities-and-data-types.md",
-      "imports": [
-        "package:nexa_network/nexa_network.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_network/nexa_network.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "DownloadResult",
-      "kind": "class",
-      "signature": "class DownloadResult",
-      "documentation": "Completed file download metadata.",
-      "members": [
-        "const DownloadResult ({required this.file, required this.filePath, required this.statusCode, required this.headers, required this.bytesWritten, required this.request, this.contentLength, this.mimeType})",
-        "final DownloadRequest request;",
-        "final Map<String, List<String>> headers;",
-        "final MyPickedFile file;",
-        "final String? filePath;",
-        "final String? mimeType;",
-        "final int bytesWritten;",
-        "final int statusCode;",
-        "final int? contentLength;"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_network/lib/src/core/download_result.dart",
-      "domain": "core",
-      "family": "general",
-      "reference": "references/utilities-and-data-types.md",
-      "imports": [
-        "package:nexa_network/nexa_network.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_network/nexa_network.dart",
       "internal": false,
       "directImportAllowed": true
     },
@@ -3173,28 +2811,6 @@
       "directImportAllowed": true
     },
     {
-      "name": "ForbiddenNetworkException",
-      "kind": "class",
-      "signature": "final class ForbiddenNetworkException extends NetworkException",
-      "documentation": "Raised after a `403 Forbidden` response.",
-      "members": [
-        "const ForbiddenNetworkException ({required super.message, required super.request, super.statusCode = 403, super.responseBody, super.headers, super.cause, super.stackTrace})"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_network/lib/src/core/network_exception.dart",
-      "domain": "core",
-      "family": "general",
-      "reference": "references/utilities-and-data-types.md",
-      "imports": [
-        "package:nexa_network/nexa_network.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_network/nexa_network.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
       "name": "Formatters",
       "kind": "typedef",
       "signature": "typedef Formatters = List<TextInputFormatter>;",
@@ -3469,8 +3085,8 @@
     {
       "name": "getIPAddress",
       "kind": "function",
-      "signature": "Future<Object> getIPAddress({IPAddressFormat ipAddressFormat = IPAddressFormat.string, String defaultErrorMessage = 'Not able to find the IP Address.', IPAddressVersion ipAddressVersion = IPAddressVersion.v64, NetworkClient? networkClient})",
-      "documentation": "Retrieves the public IP address using the package network layer.\n\nThis top-level helper preserves the previous API while allowing callers to\ninject a custom [networkClient] for shared configuration or tests.",
+      "signature": "Future<String> getIPAddress({MyIPAddressVersion version = MyIPAddressVersion.v64, MyNetworkClient? networkClient})",
+      "documentation": "Returns the public IP address; see [MyIPAddressService.getIPAddress].",
       "members": [],
       "deprecation": "",
       "platforms": [],
@@ -3563,26 +3179,6 @@
         "package:nexa/nexa.dart"
       ],
       "recommendedImport": "package:nexa_ui/components.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "handleJSONResponse",
-      "kind": "function",
-      "signature": "Map<String, Object> handleJSONResponse({bool status = false, String value = ''})",
-      "documentation": "Handles the JSON response for IP address retrieval.\n\nReturns a map with `status` and `ip_address` keys.",
-      "members": [],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_network/lib/src/services/ip_address.dart",
-      "domain": "files-services",
-      "family": "ip_address",
-      "reference": "references/files-and-services.md",
-      "imports": [
-        "package:nexa_network/nexa_network.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_network/nexa_network.dart",
       "internal": false,
       "directImportAllowed": true
     },
@@ -4021,54 +3617,6 @@
       "directImportAllowed": true
     },
     {
-      "name": "IPAddressException",
-      "kind": "class",
-      "signature": "class IPAddressException implements Exception",
-      "documentation": "Exception thrown when an IP address cannot be resolved as a string.",
-      "members": [
-        "String toString ()",
-        "const IPAddressException (this.message, {this.cause})",
-        "final Object? cause;",
-        "final String message;"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_network/lib/src/services/ip_address.dart",
-      "domain": "files-services",
-      "family": "ip_address",
-      "reference": "references/files-and-services.md",
-      "imports": [
-        "package:nexa_network/nexa_network.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_network/nexa_network.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "IPAddressFormat",
-      "kind": "enum",
-      "signature": "enum IPAddressFormat",
-      "documentation": "Enum representing the format in which the IP address should be returned.",
-      "members": [
-        "json",
-        "string"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_network/lib/src/services/ip_address.dart",
-      "domain": "files-services",
-      "family": "ip_address",
-      "reference": "references/files-and-services.md",
-      "imports": [
-        "package:nexa_network/nexa_network.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_network/nexa_network.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
       "name": "IpAddressInputFormatter",
       "kind": "class",
       "signature": "class IpAddressInputFormatter extends TextInputFormatter",
@@ -4088,53 +3636,6 @@
         "package:nexa/nexa.dart"
       ],
       "recommendedImport": "package:nexa_ui/nexa_ui.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "IPAddressService",
-      "kind": "class",
-      "signature": "class IPAddressService",
-      "documentation": "Retrieves the public IP address using the package network layer.",
-      "members": [
-        "Future<Object> getIPAddress ({IPAddressFormat ipAddressFormat = IPAddressFormat.string, String defaultErrorMessage = 'Not able to find the IP Address.', IPAddressVersion ipAddressVersion = IPAddressVersion.v64})",
-        "IPAddressService ({NetworkClient? networkClient})"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_network/lib/src/services/ip_address.dart",
-      "domain": "files-services",
-      "family": "ip_address",
-      "reference": "references/files-and-services.md",
-      "imports": [
-        "package:nexa_network/nexa_network.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_network/nexa_network.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "IPAddressVersion",
-      "kind": "enum",
-      "signature": "enum IPAddressVersion",
-      "documentation": "IP protocol endpoint to use when resolving the public address.",
-      "members": [
-        "v4",
-        "v6",
-        "v64"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_network/lib/src/services/ip_address.dart",
-      "domain": "files-services",
-      "family": "ip_address",
-      "reference": "references/files-and-services.md",
-      "imports": [
-        "package:nexa_network/nexa_network.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_network/nexa_network.dart",
       "internal": false,
       "directImportAllowed": true
     },
@@ -4206,33 +3707,6 @@
         "package:nexa/nexa.dart"
       ],
       "recommendedImport": "package:nexa_core/nexa_core.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "JwtDecoder",
-      "kind": "class",
-      "signature": "class JwtDecoder",
-      "documentation": "Decodes JWT payloads and reads their expiry claims.",
-      "members": [
-        "static DateTime? getExpirationDate (String token)",
-        "static Duration? getRemainingTime (String token)",
-        "static Duration? getTokenTime (String token)",
-        "static Map<String, dynamic>? decode (String token)",
-        "static Map<String, dynamic>? tryDecode (String token)",
-        "static bool isExpired (String token)"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_network/lib/src/services/jwt_decoder.dart",
-      "domain": "files-services",
-      "family": "jwt_decoder",
-      "reference": "references/files-and-services.md",
-      "imports": [
-        "package:nexa_network/nexa_network.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_network/nexa_network.dart",
       "internal": false,
       "directImportAllowed": true
     },
@@ -4710,31 +4184,6 @@
       "directImportAllowed": true
     },
     {
-      "name": "LogLevel",
-      "kind": "enum",
-      "signature": "enum LogLevel",
-      "documentation": "Controls how much request and response data is logged.",
-      "members": [
-        "basic",
-        "body",
-        "headers",
-        "off"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_network/lib/src/core/log_level.dart",
-      "domain": "core",
-      "family": "general",
-      "reference": "references/utilities-and-data-types.md",
-      "imports": [
-        "package:nexa_network/nexa_network.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_network/nexa_network.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
       "name": "logs",
       "kind": "variable",
       "signature": "const logs;",
@@ -4920,32 +4369,6 @@
         "package:nexa/nexa.dart"
       ],
       "recommendedImport": "package:nexa_ui/components.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "MemoryCacheStore",
-      "kind": "class",
-      "signature": "class MemoryCacheStore implements CacheStore",
-      "documentation": "In-memory cache store for lightweight caching needs.",
-      "members": [
-        "Future<NetworkCacheEntry?> read (String key)",
-        "Future<void> clear ()",
-        "Future<void> remove (String key)",
-        "Future<void> write (String key, NetworkCacheEntry entry)",
-        "MemoryCacheStore ()"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_network/lib/src/core/cache_store.dart",
-      "domain": "core",
-      "family": "general",
-      "reference": "references/utilities-and-data-types.md",
-      "imports": [
-        "package:nexa_network/nexa_network.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_network/nexa_network.dart",
       "internal": false,
       "directImportAllowed": true
     },
@@ -5693,6 +5116,28 @@
         "package:nexa/nexa.dart"
       ],
       "recommendedImport": "package:nexa_ui/components.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
+      "name": "MyAuthRefreshStrategy",
+      "kind": "class",
+      "signature": "abstract interface class MyAuthRefreshStrategy",
+      "documentation": "Refreshes authentication state after an unauthorized response.",
+      "members": [
+        "Future<bool> refreshToken ()"
+      ],
+      "deprecation": "",
+      "platforms": [],
+      "source": "packages/nexa_network/lib/src/core/auth_refresh_strategy.dart",
+      "domain": "core",
+      "family": "general",
+      "reference": "references/utilities-and-data-types.md",
+      "imports": [
+        "package:nexa_network/nexa_network.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_network/nexa_network.dart",
       "internal": false,
       "directImportAllowed": true
     },
@@ -7221,6 +6666,78 @@
       "directImportAllowed": true
     },
     {
+      "name": "MyCachePolicy",
+      "kind": "class",
+      "signature": "class MyCachePolicy",
+      "documentation": "Configures response caching for `GET` requests.\n\nCaching needs a `MyNetworkConfig.cacheStore`; the store decides where\nentries live (memory, disk, …). A policy only says how long an entry is\nfresh and whether an expired one may stand in when the network fails.\n\n```dart\nconst MyNetworkRequest(\n  path: '/countries',\n  cachePolicy: MyCachePolicy(ttl: Duration(hours: 1), staleIfError: true),\n);\n```",
+      "members": [
+        "MyCachePolicy copyWith ({Duration? ttl, bool? staleIfError})",
+        "bool get isEnabled",
+        "const MyCachePolicy ({this.ttl = Duration.zero, this.staleIfError = false})",
+        "final Duration ttl;",
+        "final bool staleIfError;",
+        "static const MyCachePolicy none;"
+      ],
+      "deprecation": "",
+      "platforms": [],
+      "source": "packages/nexa_network/lib/src/core/cache_policy.dart",
+      "domain": "core",
+      "family": "general",
+      "reference": "references/utilities-and-data-types.md",
+      "imports": [
+        "package:nexa_network/nexa_network.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_network/nexa_network.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
+      "name": "MyCacheScope",
+      "kind": "typedef",
+      "signature": "typedef MyCacheScope = FutureOr<String?> Function();",
+      "documentation": "Returns the scope that cached responses belong to, such as the signed-in\nuser's ID, or `null` for responses shared by everyone.",
+      "members": [],
+      "deprecation": "",
+      "platforms": [],
+      "source": "packages/nexa_network/lib/src/core/network_config.dart",
+      "domain": "core",
+      "family": "general",
+      "reference": "references/utilities-and-data-types.md",
+      "imports": [
+        "package:nexa_network/nexa_network.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_network/nexa_network.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
+      "name": "MyCacheStore",
+      "kind": "class",
+      "signature": "abstract interface class MyCacheStore",
+      "documentation": "Storage contract for cached network responses.",
+      "members": [
+        "Future<MyNetworkCacheEntry?> read (String key)",
+        "Future<void> clear ()",
+        "Future<void> remove (String key)",
+        "Future<void> write (String key, MyNetworkCacheEntry entry)"
+      ],
+      "deprecation": "",
+      "platforms": [],
+      "source": "packages/nexa_network/lib/src/core/cache_store.dart",
+      "domain": "core",
+      "family": "general",
+      "reference": "references/utilities-and-data-types.md",
+      "imports": [
+        "package:nexa_network/nexa_network.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_network/nexa_network.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
       "name": "MyCalendarPickerDialog",
       "kind": "class",
       "signature": "class MyCalendarPickerDialog extends StatefulWidget",
@@ -7364,6 +6881,28 @@
         "package:nexa/nexa.dart"
       ],
       "recommendedImport": "package:nexa_core/nexa_core.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
+      "name": "MyCancelledNetworkException",
+      "kind": "class",
+      "signature": "final class MyCancelledNetworkException extends MyNetworkException",
+      "documentation": "Raised when the request is cancelled.",
+      "members": [
+        "const MyCancelledNetworkException ({required super.message, required super.request, super.responseBody, super.headers, super.cause, super.stackTrace})"
+      ],
+      "deprecation": "",
+      "platforms": [],
+      "source": "packages/nexa_network/lib/src/core/network_exception.dart",
+      "domain": "core",
+      "family": "general",
+      "reference": "references/utilities-and-data-types.md",
+      "imports": [
+        "package:nexa_network/nexa_network.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_network/nexa_network.dart",
       "internal": false,
       "directImportAllowed": true
     },
@@ -9355,6 +8894,50 @@
       "directImportAllowed": true
     },
     {
+      "name": "MyConnectionNetworkException",
+      "kind": "class",
+      "signature": "final class MyConnectionNetworkException extends MyNetworkException",
+      "documentation": "Raised when the request cannot reach the network.",
+      "members": [
+        "const MyConnectionNetworkException ({required super.message, required super.request, super.responseBody, super.headers, super.cause, super.stackTrace})"
+      ],
+      "deprecation": "",
+      "platforms": [],
+      "source": "packages/nexa_network/lib/src/core/network_exception.dart",
+      "domain": "core",
+      "family": "general",
+      "reference": "references/utilities-and-data-types.md",
+      "imports": [
+        "package:nexa_network/nexa_network.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_network/nexa_network.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
+      "name": "MyConnectivityProbe",
+      "kind": "class",
+      "signature": "abstract interface class MyConnectivityProbe",
+      "documentation": "Checks whether the client should attempt network work right now.",
+      "members": [
+        "Future<bool> hasConnection ()"
+      ],
+      "deprecation": "",
+      "platforms": [],
+      "source": "packages/nexa_network/lib/src/core/connectivity_probe.dart",
+      "domain": "core",
+      "family": "general",
+      "reference": "references/utilities-and-data-types.md",
+      "imports": [
+        "package:nexa_network/nexa_network.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_network/nexa_network.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
       "name": "MyContentDirection",
       "kind": "enum",
       "signature": "enum MyContentDirection",
@@ -10695,6 +10278,88 @@
       "directImportAllowed": true
     },
     {
+      "name": "MyDioCancelToken",
+      "kind": "class",
+      "signature": "class MyDioCancelToken implements MyNetworkCancelToken",
+      "documentation": "Network cancellation token backed by Dio's [CancelToken].",
+      "members": [
+        "MyDioCancelToken ({CancelToken? token})",
+        "Object get rawValue",
+        "bool get isCancelled",
+        "void cancel ([Object? reason])"
+      ],
+      "deprecation": "",
+      "platforms": [],
+      "source": "packages/nexa_network/lib/src/dio/dio_cancel_token.dart",
+      "domain": "core",
+      "family": "general",
+      "reference": "references/utilities-and-data-types.md",
+      "imports": [
+        "package:nexa_network/nexa_network.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_network/nexa_network.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
+      "name": "MyDioDownloadDelegate",
+      "kind": "class",
+      "signature": "abstract interface class MyDioDownloadDelegate",
+      "documentation": "Platform-specific download adapter used by the Dio network client.",
+      "members": [
+        "Future<MyDownloadArtifact> finalize ({required MyDownloadRequest request, required MyNetworkRequest networkRequest, required MyPreparedDownload preparedDownload, required Response<dynamic> response})",
+        "Future<MyPreparedDownload> prepare ({required MyDownloadRequest request, required MyNetworkRequest networkRequest})",
+        "Future<Response<dynamic>> dispatch ({required Dio dio, required MyNetworkRequest request, required MyPreparedDownload preparedDownload, required Map<String, String> headers, required CancelToken? cancelToken, required Duration timeout})",
+        "Future<void> cleanup ({required MyPreparedDownload preparedDownload, required MyNetworkRequest networkRequest, bool bestEffort = false})",
+        "String? storageErrorMessage (Object? error)",
+        "bool isStorageError (Object? error)"
+      ],
+      "deprecation": "",
+      "platforms": [
+        "html",
+        "io",
+        "js_interop"
+      ],
+      "source": "packages/nexa_network/lib/src/dio/dio_download_delegate.dart",
+      "domain": "core",
+      "family": "general",
+      "reference": "references/utilities-and-data-types.md",
+      "imports": [
+        "package:nexa_network/nexa_network.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_network/nexa_network.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
+      "name": "MyDioNetworkClient",
+      "kind": "class",
+      "signature": "class MyDioNetworkClient implements MyNetworkClient",
+      "documentation": "Dio-backed implementation of [MyNetworkClient].\n\nEvery request goes through the same steps: request interceptors, the\ncache (for `GET`), the connectivity probe, then up to\n`MyRetryPolicy.maxAttempts` tries. A `401` on a request with\n`requiresAuth` refreshes the token once and tries again; refreshes\nstarted by requests that fail together are shared. Any failure,\nincluding one thrown by a token provider, probe or interceptor, reaches\nthe caller as a [MyNetworkException], after the `onError` interceptors.",
+      "members": [
+        "Dio get dio",
+        "Future<MyDownloadResult> download (MyDownloadRequest request)",
+        "Future<MyNetworkResponse<T>> send <T> (MyNetworkRequest request, {required MyNetworkResponseDecoder<T> decoder})",
+        "Future<void> clearCache ()",
+        "MyDioNetworkClient ({required MyNetworkConfig config, Dio? dio, MyDioDownloadDelegate? downloadDelegate})"
+      ],
+      "deprecation": "",
+      "platforms": [],
+      "source": "packages/nexa_network/lib/src/dio/dio_network_client.dart",
+      "domain": "core",
+      "family": "general",
+      "reference": "references/utilities-and-data-types.md",
+      "imports": [
+        "package:nexa_network/nexa_network.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_network/nexa_network.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
       "name": "MyDirectionalSelectTreeNodeIntent",
       "kind": "class",
       "signature": "class MyDirectionalSelectTreeNodeIntent extends Intent",
@@ -10871,6 +10536,99 @@
         "package:nexa/nexa.dart"
       ],
       "recommendedImport": "package:nexa_ui/components.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
+      "name": "MyDownloadArtifact",
+      "kind": "class",
+      "signature": "class MyDownloadArtifact",
+      "documentation": "Completed platform-specific download artifact.",
+      "members": [
+        "const MyDownloadArtifact ({required this.file, required this.bytesWritten, this.filePath})",
+        "final MyPickedFile file;",
+        "final String? filePath;",
+        "final int bytesWritten;"
+      ],
+      "deprecation": "",
+      "platforms": [
+        "html",
+        "io",
+        "js_interop"
+      ],
+      "source": "packages/nexa_network/lib/src/dio/dio_download_delegate.dart",
+      "domain": "core",
+      "family": "general",
+      "reference": "references/utilities-and-data-types.md",
+      "imports": [
+        "package:nexa_network/nexa_network.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_network/nexa_network.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
+      "name": "MyDownloadRequest",
+      "kind": "class",
+      "signature": "class MyDownloadRequest",
+      "documentation": "Immutable description of a file download request.",
+      "members": [
+        "MyDownloadRequest copyWith ({String? path, Object? savePath = _unset, Map<String, dynamic>? query, Map<String, String>? headers, Object? timeout = _unset, bool? requiresAuth, Object? retryPolicy = _unset, Object? cancelToken = _unset, Map<String, Object?>? extra, Object? onReceiveProgress = _unset, bool? overwriteExisting})",
+        "const MyDownloadRequest ({required this.path, this.savePath, this.query = const <String, dynamic>{}, this.headers = const <String, String>{}, this.timeout, this.requiresAuth = false, this.retryPolicy, this.cancelToken, this.extra = const <String, Object?>{}, this.onReceiveProgress, this.overwriteExisting = true})",
+        "final Duration? timeout;",
+        "final Map<String, Object?> extra;",
+        "final Map<String, String> headers;",
+        "final Map<String, dynamic> query;",
+        "final MyNetworkCancelToken? cancelToken;",
+        "final MyProgressCallback? onReceiveProgress;",
+        "final MyRetryPolicy? retryPolicy;",
+        "final String path;",
+        "final String? savePath;",
+        "final bool overwriteExisting;",
+        "final bool requiresAuth;"
+      ],
+      "deprecation": "",
+      "platforms": [],
+      "source": "packages/nexa_network/lib/src/core/download_request.dart",
+      "domain": "core",
+      "family": "general",
+      "reference": "references/utilities-and-data-types.md",
+      "imports": [
+        "package:nexa_network/nexa_network.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_network/nexa_network.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
+      "name": "MyDownloadResult",
+      "kind": "class",
+      "signature": "class MyDownloadResult",
+      "documentation": "Completed file download metadata.",
+      "members": [
+        "const MyDownloadResult ({required this.file, required this.filePath, required this.statusCode, required this.headers, required this.bytesWritten, required this.request, this.contentLength, this.mimeType})",
+        "final Map<String, List<String>> headers;",
+        "final MyDownloadRequest request;",
+        "final MyPickedFile file;",
+        "final String? filePath;",
+        "final String? mimeType;",
+        "final int bytesWritten;",
+        "final int statusCode;",
+        "final int? contentLength;"
+      ],
+      "deprecation": "",
+      "platforms": [],
+      "source": "packages/nexa_network/lib/src/core/download_result.dart",
+      "domain": "core",
+      "family": "general",
+      "reference": "references/utilities-and-data-types.md",
+      "imports": [
+        "package:nexa_network/nexa_network.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_network/nexa_network.dart",
       "internal": false,
       "directImportAllowed": true
     },
@@ -11799,6 +11557,28 @@
         "package:nexa/nexa.dart"
       ],
       "recommendedImport": "package:nexa_ui/components/data_display.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
+      "name": "MyForbiddenNetworkException",
+      "kind": "class",
+      "signature": "final class MyForbiddenNetworkException extends MyNetworkException",
+      "documentation": "Raised after a `403 Forbidden` response.",
+      "members": [
+        "const MyForbiddenNetworkException ({required super.message, required super.request, super.statusCode = 403, super.responseBody, super.headers, super.cause, super.stackTrace})"
+      ],
+      "deprecation": "",
+      "platforms": [],
+      "source": "packages/nexa_network/lib/src/core/network_exception.dart",
+      "domain": "core",
+      "family": "general",
+      "reference": "references/utilities-and-data-types.md",
+      "imports": [
+        "package:nexa_network/nexa_network.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_network/nexa_network.dart",
       "internal": false,
       "directImportAllowed": true
     },
@@ -13264,6 +13044,78 @@
       "directImportAllowed": true
     },
     {
+      "name": "MyIPAddressException",
+      "kind": "class",
+      "signature": "class MyIPAddressException implements Exception",
+      "documentation": "Thrown when the public IP address can't be found.",
+      "members": [
+        "String toString ()",
+        "const MyIPAddressException (this.message, {this.cause})",
+        "final Object? cause;",
+        "final String message;"
+      ],
+      "deprecation": "",
+      "platforms": [],
+      "source": "packages/nexa_network/lib/src/services/ip_address.dart",
+      "domain": "files-services",
+      "family": "ip_address",
+      "reference": "references/files-and-services.md",
+      "imports": [
+        "package:nexa_network/nexa_network.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_network/nexa_network.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
+      "name": "MyIPAddressService",
+      "kind": "class",
+      "signature": "class MyIPAddressService",
+      "documentation": "Looks up the device's public IP address with the ipify API.\n\n```dart\nfinal String ip = await MyIPAddressService().getIPAddress();\n```",
+      "members": [
+        "Future<String> getIPAddress ({MyIPAddressVersion version = MyIPAddressVersion.v64})",
+        "MyIPAddressService ({MyNetworkClient? networkClient})"
+      ],
+      "deprecation": "",
+      "platforms": [],
+      "source": "packages/nexa_network/lib/src/services/ip_address.dart",
+      "domain": "files-services",
+      "family": "ip_address",
+      "reference": "references/files-and-services.md",
+      "imports": [
+        "package:nexa_network/nexa_network.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_network/nexa_network.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
+      "name": "MyIPAddressVersion",
+      "kind": "enum",
+      "signature": "enum MyIPAddressVersion",
+      "documentation": "IP protocol endpoint to use when resolving the public address.",
+      "members": [
+        "v4",
+        "v6",
+        "v64"
+      ],
+      "deprecation": "",
+      "platforms": [],
+      "source": "packages/nexa_network/lib/src/services/ip_address.dart",
+      "domain": "files-services",
+      "family": "ip_address",
+      "reference": "references/files-and-services.md",
+      "imports": [
+        "package:nexa_network/nexa_network.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_network/nexa_network.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
       "name": "MyIterableAggregates",
       "kind": "extension",
       "signature": "extension MyIterableAggregates<T> on Iterable<T>?",
@@ -13740,6 +13592,33 @@
         "package:nexa/nexa.dart"
       ],
       "recommendedImport": "package:nexa_core/map.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
+      "name": "MyJwtDecoder",
+      "kind": "class",
+      "signature": "class MyJwtDecoder",
+      "documentation": "Decodes JWT payloads and reads their expiry claims.",
+      "members": [
+        "static DateTime? getExpirationDate (String token)",
+        "static Duration? getRemainingTime (String token)",
+        "static Duration? getTokenTime (String token)",
+        "static Map<String, dynamic>? decode (String token)",
+        "static Map<String, dynamic>? tryDecode (String token)",
+        "static bool isExpired (String token)"
+      ],
+      "deprecation": "",
+      "platforms": [],
+      "source": "packages/nexa_network/lib/src/services/jwt_decoder.dart",
+      "domain": "files-services",
+      "family": "jwt_decoder",
+      "reference": "references/files-and-services.md",
+      "imports": [
+        "package:nexa_network/nexa_network.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_network/nexa_network.dart",
       "internal": false,
       "directImportAllowed": true
     },
@@ -14674,6 +14553,32 @@
       "directImportAllowed": true
     },
     {
+      "name": "MyMemoryCacheStore",
+      "kind": "class",
+      "signature": "class MyMemoryCacheStore implements MyCacheStore",
+      "documentation": "In-memory cache store for lightweight caching needs.",
+      "members": [
+        "Future<MyNetworkCacheEntry?> read (String key)",
+        "Future<void> clear ()",
+        "Future<void> remove (String key)",
+        "Future<void> write (String key, MyNetworkCacheEntry entry)",
+        "MyMemoryCacheStore ()"
+      ],
+      "deprecation": "",
+      "platforms": [],
+      "source": "packages/nexa_network/lib/src/core/cache_store.dart",
+      "domain": "core",
+      "family": "general",
+      "reference": "references/utilities-and-data-types.md",
+      "imports": [
+        "package:nexa_network/nexa_network.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_network/nexa_network.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
       "name": "MyMenuBar",
       "kind": "class",
       "signature": "class MyMenuBar extends StatefulWidget",
@@ -15441,6 +15346,344 @@
       "directImportAllowed": true
     },
     {
+      "name": "MyNetworkCacheEntry",
+      "kind": "class",
+      "signature": "class MyNetworkCacheEntry",
+      "documentation": "A cached network payload with metadata used by the transport.",
+      "members": [
+        "bool get isExpired",
+        "const MyNetworkCacheEntry ({required this.rawData, required this.statusCode, required this.headers, required this.cachedAt, required this.ttl})",
+        "final DateTime cachedAt;",
+        "final Duration ttl;",
+        "final Map<String, List<String>> headers;",
+        "final Object? rawData;",
+        "final int statusCode;"
+      ],
+      "deprecation": "",
+      "platforms": [],
+      "source": "packages/nexa_network/lib/src/core/cache_store.dart",
+      "domain": "core",
+      "family": "general",
+      "reference": "references/utilities-and-data-types.md",
+      "imports": [
+        "package:nexa_network/nexa_network.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_network/nexa_network.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
+      "name": "MyNetworkCancelToken",
+      "kind": "class",
+      "signature": "abstract interface class MyNetworkCancelToken",
+      "documentation": "Transport-agnostic cancellation handle for network requests.",
+      "members": [
+        "Object get rawValue",
+        "bool get isCancelled"
+      ],
+      "deprecation": "",
+      "platforms": [],
+      "source": "packages/nexa_network/lib/src/core/network_cancel_token.dart",
+      "domain": "core",
+      "family": "general",
+      "reference": "references/utilities-and-data-types.md",
+      "imports": [
+        "package:nexa_network/nexa_network.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_network/nexa_network.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
+      "name": "MyNetworkClient",
+      "kind": "class",
+      "signature": "abstract interface class MyNetworkClient",
+      "documentation": "Public contract implemented by concrete network transports.",
+      "members": [
+        "Future<MyDownloadResult> download (MyDownloadRequest request)",
+        "Future<MyNetworkResponse<T>> send <T> (MyNetworkRequest request, {required MyNetworkResponseDecoder<T> decoder})",
+        "Future<void> clearCache ()"
+      ],
+      "deprecation": "",
+      "platforms": [],
+      "source": "packages/nexa_network/lib/src/core/network_client.dart",
+      "domain": "core",
+      "family": "general",
+      "reference": "references/utilities-and-data-types.md",
+      "imports": [
+        "package:nexa_network/nexa_network.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_network/nexa_network.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
+      "name": "MyNetworkConfig",
+      "kind": "class",
+      "signature": "class MyNetworkConfig",
+      "documentation": "Shared configuration applied to a network client.",
+      "members": [
+        "MyNetworkConfig copyWith ({String? baseUrl, Map<String, String>? defaultHeaders, Duration? defaultTimeout, MyNetworkLoggerConfig? loggerConfig, Object? connectivityProbe = _unset, Object? tokenProvider = _unset, Object? authRefreshStrategy = _unset, Object? cacheStore = _unset, Object? cacheScope = _unset, MyCachePolicy? defaultCachePolicy, MyRetryPolicy? defaultRetryPolicy, List<MyNetworkInterceptor>? interceptors})",
+        "const MyNetworkConfig ({this.baseUrl = '', this.defaultHeaders = const <String, String>{}, this.defaultTimeout = const Duration(seconds: 30), this.loggerConfig = const MyNetworkLoggerConfig(), this.connectivityProbe, this.tokenProvider, this.authRefreshStrategy, this.cacheStore, this.cacheScope, this.defaultCachePolicy = MyCachePolicy.none, this.defaultRetryPolicy = MyRetryPolicy.standard, this.interceptors = const <MyNetworkInterceptor>[]})",
+        "final Duration defaultTimeout;",
+        "final List<MyNetworkInterceptor> interceptors;",
+        "final Map<String, String> defaultHeaders;",
+        "final MyAuthRefreshStrategy? authRefreshStrategy;",
+        "final MyCachePolicy defaultCachePolicy;",
+        "final MyCacheScope? cacheScope;",
+        "final MyCacheStore? cacheStore;",
+        "final MyConnectivityProbe? connectivityProbe;",
+        "final MyNetworkLoggerConfig loggerConfig;",
+        "final MyRetryPolicy defaultRetryPolicy;",
+        "final MyTokenProvider? tokenProvider;",
+        "final String baseUrl;"
+      ],
+      "deprecation": "",
+      "platforms": [],
+      "source": "packages/nexa_network/lib/src/core/network_config.dart",
+      "domain": "core",
+      "family": "general",
+      "reference": "references/utilities-and-data-types.md",
+      "imports": [
+        "package:nexa_network/nexa_network.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_network/nexa_network.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
+      "name": "MyNetworkException",
+      "kind": "class",
+      "signature": "sealed class MyNetworkException implements Exception",
+      "documentation": "Base type for all transport-independent network failures.",
+      "members": [
+        "String toString ()",
+        "const MyNetworkException ({required this.message, required this.request, this.statusCode, this.responseBody, this.headers = const <String, List<String>>{}, this.cause, this.stackTrace})",
+        "factory MyNetworkException.cancelled ({required String message, required MyNetworkRequest request, Object? responseBody, Map<String, List<String>> headers = const <String, List<String>>{}, Object? cause, StackTrace? stackTrace})",
+        "factory MyNetworkException.connection ({required String message, required MyNetworkRequest request, Object? responseBody, Map<String, List<String>> headers = const <String, List<String>>{}, Object? cause, StackTrace? stackTrace})",
+        "factory MyNetworkException.forbidden ({required String message, required MyNetworkRequest request, int statusCode = 403, Object? responseBody, Map<String, List<String>> headers = const <String, List<String>>{}, Object? cause, StackTrace? stackTrace})",
+        "factory MyNetworkException.notFound ({required String message, required MyNetworkRequest request, int statusCode = 404, Object? responseBody, Map<String, List<String>> headers = const <String, List<String>>{}, Object? cause, StackTrace? stackTrace})",
+        "factory MyNetworkException.parsing ({required String message, required MyNetworkRequest request, Object? responseBody, Map<String, List<String>> headers = const <String, List<String>>{}, Object? cause, StackTrace? stackTrace})",
+        "factory MyNetworkException.rateLimited ({required String message, required MyNetworkRequest request, int statusCode = 429, Object? responseBody, Map<String, List<String>> headers = const <String, List<String>>{}, Object? cause, StackTrace? stackTrace})",
+        "factory MyNetworkException.server ({required String message, required MyNetworkRequest request, required int statusCode, Object? responseBody, Map<String, List<String>> headers = const <String, List<String>>{}, Object? cause, StackTrace? stackTrace})",
+        "factory MyNetworkException.storage ({required String message, required MyNetworkRequest request, Object? responseBody, Map<String, List<String>> headers = const <String, List<String>>{}, Object? cause, StackTrace? stackTrace})",
+        "factory MyNetworkException.timeout ({required String message, required MyNetworkRequest request, Object? responseBody, Map<String, List<String>> headers = const <String, List<String>>{}, Object? cause, StackTrace? stackTrace})",
+        "factory MyNetworkException.unauthorized ({required String message, required MyNetworkRequest request, int statusCode = 401, Object? responseBody, Map<String, List<String>> headers = const <String, List<String>>{}, Object? cause, StackTrace? stackTrace})",
+        "factory MyNetworkException.unknown ({required String message, required MyNetworkRequest request, int? statusCode, Object? responseBody, Map<String, List<String>> headers = const <String, List<String>>{}, Object? cause, StackTrace? stackTrace})",
+        "factory MyNetworkException.validation ({required String message, required MyNetworkRequest request, required int statusCode, Object? responseBody, Map<String, List<String>> headers = const <String, List<String>>{}, Object? cause, StackTrace? stackTrace})",
+        "final Map<String, List<String>> headers;",
+        "final MyNetworkRequest request;",
+        "final Object? cause;",
+        "final Object? responseBody;",
+        "final StackTrace? stackTrace;",
+        "final String message;",
+        "final int? statusCode;"
+      ],
+      "deprecation": "",
+      "platforms": [],
+      "source": "packages/nexa_network/lib/src/core/network_exception.dart",
+      "domain": "core",
+      "family": "general",
+      "reference": "references/utilities-and-data-types.md",
+      "imports": [
+        "package:nexa_network/nexa_network.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_network/nexa_network.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
+      "name": "MyNetworkInterceptor",
+      "kind": "class",
+      "signature": "abstract class MyNetworkInterceptor",
+      "documentation": "Cross-cutting hook for request, response, and error handling.",
+      "members": [
+        "Future<MyNetworkRequest> onRequest (MyNetworkRequest request)",
+        "Future<MyNetworkResponse<T>> onResponse <T> (MyNetworkResponse<T> response)",
+        "Future<void> onError (MyNetworkException exception)",
+        "const MyNetworkInterceptor ()"
+      ],
+      "deprecation": "",
+      "platforms": [],
+      "source": "packages/nexa_network/lib/src/core/network_interceptor.dart",
+      "domain": "core",
+      "family": "general",
+      "reference": "references/utilities-and-data-types.md",
+      "imports": [
+        "package:nexa_network/nexa_network.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_network/nexa_network.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
+      "name": "MyNetworkLoggerConfig",
+      "kind": "class",
+      "signature": "class MyNetworkLoggerConfig",
+      "documentation": "Settings for request and response logging.",
+      "members": [
+        "MyNetworkLoggerConfig copyWith ({MyNetworkLogLevel? level, bool? enabledInRelease, int? maxBodyCharacters, Set<String>? redactedHeaders, Set<String>? redactedFields, MyNetworkLogSink? sink})",
+        "bool get isEnabled",
+        "const MyNetworkLoggerConfig ({this.level = MyNetworkLogLevel.off, this.enabledInRelease = false, this.maxBodyCharacters = 2048, this.redactedHeaders = const <String>{'authorization', 'cookie', 'set-cookie', 'x-api-key', 'api-key', 'token', 'access-token', 'access_token', 'refresh-token', 'refresh_token'}, this.redactedFields = const <String>{'password', 'passwd', 'new_password', 'old_password', 'secret', 'client_secret', 'token', 'access_token', 'refresh_token', 'id_token', 'api_key', 'apikey', 'otp', 'pin', 'cvv', 'card_number'}, this.sink = _defaultNetworkLogSink})",
+        "final MyNetworkLogLevel level;",
+        "final MyNetworkLogSink sink;",
+        "final Set<String> redactedFields;",
+        "final Set<String> redactedHeaders;",
+        "final bool enabledInRelease;",
+        "final int maxBodyCharacters;"
+      ],
+      "deprecation": "",
+      "platforms": [],
+      "source": "packages/nexa_network/lib/src/core/network_logger_config.dart",
+      "domain": "core",
+      "family": "general",
+      "reference": "references/utilities-and-data-types.md",
+      "imports": [
+        "package:nexa_network/nexa_network.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_network/nexa_network.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
+      "name": "MyNetworkLogLevel",
+      "kind": "enum",
+      "signature": "enum MyNetworkLogLevel",
+      "documentation": "Controls how much request and response data is logged.",
+      "members": [
+        "basic",
+        "body",
+        "headers",
+        "off"
+      ],
+      "deprecation": "",
+      "platforms": [],
+      "source": "packages/nexa_network/lib/src/core/log_level.dart",
+      "domain": "core",
+      "family": "general",
+      "reference": "references/utilities-and-data-types.md",
+      "imports": [
+        "package:nexa_network/nexa_network.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_network/nexa_network.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
+      "name": "MyNetworkLogSink",
+      "kind": "typedef",
+      "signature": "typedef MyNetworkLogSink = void Function(String message);",
+      "documentation": "Signature used by the transport logger to emit messages.",
+      "members": [],
+      "deprecation": "",
+      "platforms": [],
+      "source": "packages/nexa_network/lib/src/core/network_logger_config.dart",
+      "domain": "core",
+      "family": "general",
+      "reference": "references/utilities-and-data-types.md",
+      "imports": [
+        "package:nexa_network/nexa_network.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_network/nexa_network.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
+      "name": "MyNetworkRequest",
+      "kind": "class",
+      "signature": "class MyNetworkRequest",
+      "documentation": "Immutable description of a transport request.",
+      "members": [
+        "MyNetworkRequest copyWith ({String? path, MyRequestMethod? method, Map<String, dynamic>? query, Map<String, String>? headers, Object? body = _unset, Object? contentType = _unset, Object? timeout = _unset, bool? requiresAuth, Object? retryPolicy = _unset, Object? cachePolicy = _unset, Object? cancelToken = _unset, Map<String, Object?>? extra, Object? onSendProgress = _unset, Object? onReceiveProgress = _unset})",
+        "const MyNetworkRequest ({required this.path, this.method = MyRequestMethod.get, this.query = const <String, dynamic>{}, this.headers = const <String, String>{}, this.body, this.contentType, this.timeout, this.requiresAuth = false, this.retryPolicy, this.cachePolicy, this.cancelToken, this.extra = const <String, Object?>{}, this.onSendProgress, this.onReceiveProgress})",
+        "final Duration? timeout;",
+        "final Map<String, Object?> extra;",
+        "final Map<String, String> headers;",
+        "final Map<String, dynamic> query;",
+        "final MyCachePolicy? cachePolicy;",
+        "final MyNetworkCancelToken? cancelToken;",
+        "final MyProgressCallback? onReceiveProgress;",
+        "final MyProgressCallback? onSendProgress;",
+        "final MyRequestMethod method;",
+        "final MyRetryPolicy? retryPolicy;",
+        "final Object? body;",
+        "final String path;",
+        "final String? contentType;",
+        "final bool requiresAuth;"
+      ],
+      "deprecation": "",
+      "platforms": [],
+      "source": "packages/nexa_network/lib/src/core/network_request.dart",
+      "domain": "core",
+      "family": "general",
+      "reference": "references/utilities-and-data-types.md",
+      "imports": [
+        "package:nexa_network/nexa_network.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_network/nexa_network.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
+      "name": "MyNetworkResponse",
+      "kind": "class",
+      "signature": "class MyNetworkResponse<T>",
+      "documentation": "Decoded network response returned by the transport.",
+      "members": [
+        "MyNetworkResponse<T> copyWith ({T? data, int? statusCode, Map<String, List<String>>? headers, Object? rawData = _unset, MyNetworkRequest? request, bool? isFromCache})",
+        "const MyNetworkResponse ({required this.data, required this.statusCode, required this.headers, required this.rawData, required this.request, this.isFromCache = false})",
+        "final Map<String, List<String>> headers;",
+        "final MyNetworkRequest request;",
+        "final Object? rawData;",
+        "final T data;",
+        "final bool isFromCache;",
+        "final int statusCode;"
+      ],
+      "deprecation": "",
+      "platforms": [],
+      "source": "packages/nexa_network/lib/src/core/network_response.dart",
+      "domain": "core",
+      "family": "general",
+      "reference": "references/utilities-and-data-types.md",
+      "imports": [
+        "package:nexa_network/nexa_network.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_network/nexa_network.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
+      "name": "MyNetworkResponseDecoder",
+      "kind": "typedef",
+      "signature": "typedef MyNetworkResponseDecoder<T> = FutureOr<T> Function(Object? rawData);",
+      "documentation": "Converts raw transport payloads into typed models.",
+      "members": [],
+      "deprecation": "",
+      "platforms": [],
+      "source": "packages/nexa_network/lib/src/core/network_response_decoder.dart",
+      "domain": "core",
+      "family": "general",
+      "reference": "references/utilities-and-data-types.md",
+      "imports": [
+        "package:nexa_network/nexa_network.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_network/nexa_network.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
       "name": "MyNeutralColorScheme",
       "kind": "class",
       "signature": "@immutable class MyNeutralColorScheme extends MyColorScheme",
@@ -15517,6 +15760,28 @@
         "package:nexa/nexa.dart"
       ],
       "recommendedImport": "package:nexa_ui/components/forms.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
+      "name": "MyNotFoundNetworkException",
+      "kind": "class",
+      "signature": "final class MyNotFoundNetworkException extends MyNetworkException",
+      "documentation": "Raised after a `404 Not Found` response.",
+      "members": [
+        "const MyNotFoundNetworkException ({required super.message, required super.request, super.statusCode = 404, super.responseBody, super.headers, super.cause, super.stackTrace})"
+      ],
+      "deprecation": "",
+      "platforms": [],
+      "source": "packages/nexa_network/lib/src/core/network_exception.dart",
+      "domain": "core",
+      "family": "general",
+      "reference": "references/utilities-and-data-types.md",
+      "imports": [
+        "package:nexa_network/nexa_network.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_network/nexa_network.dart",
       "internal": false,
       "directImportAllowed": true
     },
@@ -16477,6 +16742,28 @@
       "directImportAllowed": true
     },
     {
+      "name": "MyParsingNetworkException",
+      "kind": "class",
+      "signature": "final class MyParsingNetworkException extends MyNetworkException",
+      "documentation": "Raised when the raw payload cannot be decoded into the requested model.",
+      "members": [
+        "const MyParsingNetworkException ({required super.message, required super.request, super.responseBody, super.headers, super.cause, super.stackTrace})"
+      ],
+      "deprecation": "",
+      "platforms": [],
+      "source": "packages/nexa_network/lib/src/core/network_exception.dart",
+      "domain": "core",
+      "family": "general",
+      "reference": "references/utilities-and-data-types.md",
+      "imports": [
+        "package:nexa_network/nexa_network.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_network/nexa_network.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
       "name": "MyPhoneInput",
       "kind": "class",
       "signature": "class MyPhoneInput extends StatefulWidget",
@@ -17129,6 +17416,35 @@
       "directImportAllowed": true
     },
     {
+      "name": "MyPreparedDownload",
+      "kind": "class",
+      "signature": "class MyPreparedDownload",
+      "documentation": "Prepared platform-specific download target information.",
+      "members": [
+        "const MyPreparedDownload ({required this.suggestedFileName, this.filePath, this.tempPath})",
+        "final String suggestedFileName;",
+        "final String? filePath;",
+        "final String? tempPath;"
+      ],
+      "deprecation": "",
+      "platforms": [
+        "html",
+        "io",
+        "js_interop"
+      ],
+      "source": "packages/nexa_network/lib/src/dio/dio_download_delegate.dart",
+      "domain": "core",
+      "family": "general",
+      "reference": "references/utilities-and-data-types.md",
+      "imports": [
+        "package:nexa_network/nexa_network.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_network/nexa_network.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
       "name": "MyProgress",
       "kind": "class",
       "signature": "class MyProgress extends StatelessWidget",
@@ -17167,6 +17483,26 @@
         "package:nexa/nexa.dart"
       ],
       "recommendedImport": "package:nexa_ui/components/feedback.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
+      "name": "MyProgressCallback",
+      "kind": "typedef",
+      "signature": "typedef MyProgressCallback = void Function(int count, int total);",
+      "documentation": "Signature for transfer progress notifications.",
+      "members": [],
+      "deprecation": "",
+      "platforms": [],
+      "source": "packages/nexa_network/lib/src/core/network_request.dart",
+      "domain": "core",
+      "family": "general",
+      "reference": "references/utilities-and-data-types.md",
+      "imports": [
+        "package:nexa_network/nexa_network.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_network/nexa_network.dart",
       "internal": false,
       "directImportAllowed": true
     },
@@ -17642,6 +17978,28 @@
       "directImportAllowed": true
     },
     {
+      "name": "MyRateLimitedNetworkException",
+      "kind": "class",
+      "signature": "final class MyRateLimitedNetworkException extends MyNetworkException",
+      "documentation": "Raised after a `429 Too Many Requests` response.",
+      "members": [
+        "const MyRateLimitedNetworkException ({required super.message, required super.request, super.statusCode = 429, super.responseBody, super.headers, super.cause, super.stackTrace})"
+      ],
+      "deprecation": "",
+      "platforms": [],
+      "source": "packages/nexa_network/lib/src/core/network_exception.dart",
+      "domain": "core",
+      "family": "general",
+      "reference": "references/utilities-and-data-types.md",
+      "imports": [
+        "package:nexa_network/nexa_network.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_network/nexa_network.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
       "name": "MyRatingBar",
       "kind": "class",
       "signature": "class MyRatingBar extends StatefulWidget",
@@ -17992,6 +18350,36 @@
       "directImportAllowed": true
     },
     {
+      "name": "MyRequestMethod",
+      "kind": "enum",
+      "signature": "enum MyRequestMethod",
+      "documentation": "HTTP methods supported by the reusable network layer.",
+      "members": [
+        "const MyRequestMethod (this.value, {required this.isIdempotent})",
+        "delete('DELETE', isIdempotent: true)",
+        "final String value;",
+        "final bool isIdempotent;",
+        "get('GET', isIdempotent: true)",
+        "head('HEAD', isIdempotent: true)",
+        "patch('PATCH', isIdempotent: false)",
+        "post('POST', isIdempotent: false)",
+        "put('PUT', isIdempotent: true)"
+      ],
+      "deprecation": "",
+      "platforms": [],
+      "source": "packages/nexa_network/lib/src/core/network_method.dart",
+      "domain": "core",
+      "family": "general",
+      "reference": "references/utilities-and-data-types.md",
+      "imports": [
+        "package:nexa_network/nexa_network.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_network/nexa_network.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
       "name": "MyResizeGripPainter",
       "kind": "class",
       "signature": "class MyResizeGripPainter extends CustomPainter",
@@ -18099,6 +18487,46 @@
         "package:nexa/nexa.dart"
       ],
       "recommendedImport": "package:nexa_core/nexa_core.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
+      "name": "MyRetryPolicy",
+      "kind": "class",
+      "signature": "class MyRetryPolicy",
+      "documentation": "Configures automatic retries for transient failures.",
+      "members": [
+        "Duration delayForAttempt (int attemptNumber)",
+        "Duration? retryDelay (int attemptNumber, MyNetworkException exception)",
+        "MyRetryPolicy copyWith ({int? maxAttempts, Duration? baseDelay, Duration? maxDelay, bool? useExponentialBackoff, bool? useJitter, Set<MyRequestMethod>? retryableMethods, Set<int>? retryableStatusCodes, bool? retryConnectionErrors, bool? retryTimeouts, Object? maxRetryAfter = _unset})",
+        "bool allowsException (MyNetworkException exception)",
+        "bool allowsMethod (MyRequestMethod method)",
+        "const MyRetryPolicy ({this.maxAttempts = 1, this.baseDelay = const Duration(milliseconds: 250), this.maxDelay = const Duration(seconds: 5), this.useExponentialBackoff = true, this.useJitter = true, this.retryableMethods = const <MyRequestMethod>{MyRequestMethod.get, MyRequestMethod.put, MyRequestMethod.delete, MyRequestMethod.head}, this.retryableStatusCodes = const <int>{408, 429, 500, 502, 503, 504}, this.retryConnectionErrors = true, this.retryTimeouts = true, this.maxRetryAfter = const Duration(seconds: 30)})",
+        "final Duration baseDelay;",
+        "final Duration maxDelay;",
+        "final Duration? maxRetryAfter;",
+        "final Set<MyRequestMethod> retryableMethods;",
+        "final Set<int> retryableStatusCodes;",
+        "final bool retryConnectionErrors;",
+        "final bool retryTimeouts;",
+        "final bool useExponentialBackoff;",
+        "final bool useJitter;",
+        "final int maxAttempts;",
+        "static Duration? parseRetryAfter (String value, {DateTime? now})",
+        "static const MyRetryPolicy none;",
+        "static const MyRetryPolicy standard;"
+      ],
+      "deprecation": "",
+      "platforms": [],
+      "source": "packages/nexa_network/lib/src/core/retry_policy.dart",
+      "domain": "core",
+      "family": "general",
+      "reference": "references/utilities-and-data-types.md",
+      "imports": [
+        "package:nexa_network/nexa_network.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_network/nexa_network.dart",
       "internal": false,
       "directImportAllowed": true
     },
@@ -19006,6 +19434,28 @@
         "package:nexa/nexa.dart"
       ],
       "recommendedImport": "package:nexa_ui/components/forms.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
+      "name": "MyServerNetworkException",
+      "kind": "class",
+      "signature": "final class MyServerNetworkException extends MyNetworkException",
+      "documentation": "Raised after a `5xx` server-side response.",
+      "members": [
+        "const MyServerNetworkException ({required super.message, required super.request, required super.statusCode, super.responseBody, super.headers, super.cause, super.stackTrace})"
+      ],
+      "deprecation": "",
+      "platforms": [],
+      "source": "packages/nexa_network/lib/src/core/network_exception.dart",
+      "domain": "core",
+      "family": "general",
+      "reference": "references/utilities-and-data-types.md",
+      "imports": [
+        "package:nexa_network/nexa_network.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_network/nexa_network.dart",
       "internal": false,
       "directImportAllowed": true
     },
@@ -20308,6 +20758,28 @@
         "package:nexa/nexa.dart"
       ],
       "recommendedImport": "package:nexa_core/nexa_core.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
+      "name": "MyStorageNetworkException",
+      "kind": "class",
+      "signature": "final class MyStorageNetworkException extends MyNetworkException",
+      "documentation": "Raised when a local file system operation fails.",
+      "members": [
+        "const MyStorageNetworkException ({required super.message, required super.request, super.responseBody, super.headers, super.cause, super.stackTrace})"
+      ],
+      "deprecation": "",
+      "platforms": [],
+      "source": "packages/nexa_network/lib/src/core/network_exception.dart",
+      "domain": "core",
+      "family": "general",
+      "reference": "references/utilities-and-data-types.md",
+      "imports": [
+        "package:nexa_network/nexa_network.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_network/nexa_network.dart",
       "internal": false,
       "directImportAllowed": true
     },
@@ -22907,6 +23379,28 @@
       "directImportAllowed": true
     },
     {
+      "name": "MyTimeoutNetworkException",
+      "kind": "class",
+      "signature": "final class MyTimeoutNetworkException extends MyNetworkException",
+      "documentation": "Raised when the request times out.",
+      "members": [
+        "const MyTimeoutNetworkException ({required super.message, required super.request, super.responseBody, super.headers, super.cause, super.stackTrace})"
+      ],
+      "deprecation": "",
+      "platforms": [],
+      "source": "packages/nexa_network/lib/src/core/network_exception.dart",
+      "domain": "core",
+      "family": "general",
+      "reference": "references/utilities-and-data-types.md",
+      "imports": [
+        "package:nexa_network/nexa_network.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_network/nexa_network.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
       "name": "MyTimePickerDialog",
       "kind": "class",
       "signature": "class MyTimePickerDialog extends StatefulWidget",
@@ -23086,6 +23580,28 @@
         "package:nexa/nexa.dart"
       ],
       "recommendedImport": "package:nexa_ui/components/feedback.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
+      "name": "MyTokenProvider",
+      "kind": "class",
+      "signature": "abstract interface class MyTokenProvider",
+      "documentation": "Provides access tokens for authenticated requests.",
+      "members": [
+        "Future<String?> getToken ()"
+      ],
+      "deprecation": "",
+      "platforms": [],
+      "source": "packages/nexa_network/lib/src/core/token_provider.dart",
+      "domain": "core",
+      "family": "general",
+      "reference": "references/utilities-and-data-types.md",
+      "imports": [
+        "package:nexa_network/nexa_network.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_network/nexa_network.dart",
       "internal": false,
       "directImportAllowed": true
     },
@@ -23994,6 +24510,50 @@
       "directImportAllowed": true
     },
     {
+      "name": "MyUnauthorizedNetworkException",
+      "kind": "class",
+      "signature": "final class MyUnauthorizedNetworkException extends MyNetworkException",
+      "documentation": "Raised after a `401 Unauthorized` response.",
+      "members": [
+        "const MyUnauthorizedNetworkException ({required super.message, required super.request, super.statusCode = 401, super.responseBody, super.headers, super.cause, super.stackTrace})"
+      ],
+      "deprecation": "",
+      "platforms": [],
+      "source": "packages/nexa_network/lib/src/core/network_exception.dart",
+      "domain": "core",
+      "family": "general",
+      "reference": "references/utilities-and-data-types.md",
+      "imports": [
+        "package:nexa_network/nexa_network.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_network/nexa_network.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
+      "name": "MyUnknownNetworkException",
+      "kind": "class",
+      "signature": "final class MyUnknownNetworkException extends MyNetworkException",
+      "documentation": "Raised when no more specific exception matches.",
+      "members": [
+        "const MyUnknownNetworkException ({required super.message, required super.request, super.statusCode, super.responseBody, super.headers, super.cause, super.stackTrace})"
+      ],
+      "deprecation": "",
+      "platforms": [],
+      "source": "packages/nexa_network/lib/src/core/network_exception.dart",
+      "domain": "core",
+      "family": "general",
+      "reference": "references/utilities-and-data-types.md",
+      "imports": [
+        "package:nexa_network/nexa_network.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_network/nexa_network.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
       "name": "MyUpload",
       "kind": "class",
       "signature": "class MyUpload extends StatefulWidget",
@@ -24313,6 +24873,28 @@
       "directImportAllowed": true
     },
     {
+      "name": "MyValidationNetworkException",
+      "kind": "class",
+      "signature": "final class MyValidationNetworkException extends MyNetworkException",
+      "documentation": "Raised after a client-side validation response such as `400` or `422`.",
+      "members": [
+        "const MyValidationNetworkException ({required super.message, required super.request, required super.statusCode, super.responseBody, super.headers, super.cause, super.stackTrace})"
+      ],
+      "deprecation": "",
+      "platforms": [],
+      "source": "packages/nexa_network/lib/src/core/network_exception.dart",
+      "domain": "core",
+      "family": "general",
+      "reference": "references/utilities-and-data-types.md",
+      "imports": [
+        "package:nexa_network/nexa_network.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_network/nexa_network.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
       "name": "MyVioletColorScheme",
       "kind": "class",
       "signature": "@immutable class MyVioletColorScheme extends MyColorScheme",
@@ -24525,317 +25107,6 @@
       "directImportAllowed": true
     },
     {
-      "name": "NetworkCacheEntry",
-      "kind": "class",
-      "signature": "class NetworkCacheEntry",
-      "documentation": "A cached network payload with metadata used by the transport.",
-      "members": [
-        "bool get isExpired",
-        "const NetworkCacheEntry ({required this.rawData, required this.statusCode, required this.headers, required this.cachedAt, required this.ttl})",
-        "final DateTime cachedAt;",
-        "final Duration ttl;",
-        "final Map<String, List<String>> headers;",
-        "final Object? rawData;",
-        "final int statusCode;"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_network/lib/src/core/cache_store.dart",
-      "domain": "core",
-      "family": "general",
-      "reference": "references/utilities-and-data-types.md",
-      "imports": [
-        "package:nexa_network/nexa_network.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_network/nexa_network.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "NetworkCancelToken",
-      "kind": "class",
-      "signature": "abstract interface class NetworkCancelToken",
-      "documentation": "Transport-agnostic cancellation handle for network requests.",
-      "members": [
-        "Object get rawValue",
-        "bool get isCancelled"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_network/lib/src/core/network_cancel_token.dart",
-      "domain": "core",
-      "family": "general",
-      "reference": "references/utilities-and-data-types.md",
-      "imports": [
-        "package:nexa_network/nexa_network.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_network/nexa_network.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "NetworkClient",
-      "kind": "class",
-      "signature": "abstract interface class NetworkClient",
-      "documentation": "Public contract implemented by concrete network transports.",
-      "members": [
-        "Future<DownloadResult> download (DownloadRequest request)",
-        "Future<NetworkResponse<T>> send <T> (NetworkRequest request, {required NetworkResponseDecoder<T> decoder})",
-        "Future<void> clearCache ()"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_network/lib/src/core/network_client.dart",
-      "domain": "core",
-      "family": "general",
-      "reference": "references/utilities-and-data-types.md",
-      "imports": [
-        "package:nexa_network/nexa_network.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_network/nexa_network.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "NetworkConfig",
-      "kind": "class",
-      "signature": "class NetworkConfig",
-      "documentation": "Shared configuration applied to a network client.",
-      "members": [
-        "NetworkConfig copyWith ({String? baseUrl, Map<String, String>? defaultHeaders, Duration? defaultTimeout, NetworkLoggerConfig? loggerConfig, ConnectivityProbe? connectivityProbe, TokenProvider? tokenProvider, AuthRefreshStrategy? authRefreshStrategy, CacheStore? cacheStore, CacheScope? cacheScope, CachePolicy? defaultCachePolicy, RetryPolicy? defaultRetryPolicy, List<NetworkInterceptor>? interceptors})",
-        "const NetworkConfig ({this.baseUrl = '', this.defaultHeaders = const <String, String>{}, this.defaultTimeout = const Duration(seconds: 30), this.loggerConfig = const NetworkLoggerConfig(), this.connectivityProbe, this.tokenProvider, this.authRefreshStrategy, this.cacheStore, this.cacheScope, this.defaultCachePolicy = CachePolicy.none, this.defaultRetryPolicy = RetryPolicy.standard, this.interceptors = const <NetworkInterceptor>[]})",
-        "final AuthRefreshStrategy? authRefreshStrategy;",
-        "final CachePolicy defaultCachePolicy;",
-        "final CacheScope? cacheScope;",
-        "final CacheStore? cacheStore;",
-        "final ConnectivityProbe? connectivityProbe;",
-        "final Duration defaultTimeout;",
-        "final List<NetworkInterceptor> interceptors;",
-        "final Map<String, String> defaultHeaders;",
-        "final NetworkLoggerConfig loggerConfig;",
-        "final RetryPolicy defaultRetryPolicy;",
-        "final String baseUrl;",
-        "final TokenProvider? tokenProvider;"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_network/lib/src/core/network_config.dart",
-      "domain": "core",
-      "family": "general",
-      "reference": "references/utilities-and-data-types.md",
-      "imports": [
-        "package:nexa_network/nexa_network.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_network/nexa_network.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "NetworkException",
-      "kind": "class",
-      "signature": "sealed class NetworkException implements Exception",
-      "documentation": "Base type for all transport-independent network failures.",
-      "members": [
-        "String toString ()",
-        "const NetworkException ({required this.message, required this.request, this.statusCode, this.responseBody, this.headers = const <String, List<String>>{}, this.cause, this.stackTrace})",
-        "factory NetworkException.cancelled ({required String message, required NetworkRequest request, Object? responseBody, Map<String, List<String>> headers = const <String, List<String>>{}, Object? cause, StackTrace? stackTrace})",
-        "factory NetworkException.connection ({required String message, required NetworkRequest request, Object? responseBody, Map<String, List<String>> headers = const <String, List<String>>{}, Object? cause, StackTrace? stackTrace})",
-        "factory NetworkException.forbidden ({required String message, required NetworkRequest request, int statusCode = 403, Object? responseBody, Map<String, List<String>> headers = const <String, List<String>>{}, Object? cause, StackTrace? stackTrace})",
-        "factory NetworkException.notFound ({required String message, required NetworkRequest request, int statusCode = 404, Object? responseBody, Map<String, List<String>> headers = const <String, List<String>>{}, Object? cause, StackTrace? stackTrace})",
-        "factory NetworkException.parsing ({required String message, required NetworkRequest request, Object? responseBody, Map<String, List<String>> headers = const <String, List<String>>{}, Object? cause, StackTrace? stackTrace})",
-        "factory NetworkException.rateLimited ({required String message, required NetworkRequest request, int statusCode = 429, Object? responseBody, Map<String, List<String>> headers = const <String, List<String>>{}, Object? cause, StackTrace? stackTrace})",
-        "factory NetworkException.server ({required String message, required NetworkRequest request, required int statusCode, Object? responseBody, Map<String, List<String>> headers = const <String, List<String>>{}, Object? cause, StackTrace? stackTrace})",
-        "factory NetworkException.storage ({required String message, required NetworkRequest request, Object? responseBody, Map<String, List<String>> headers = const <String, List<String>>{}, Object? cause, StackTrace? stackTrace})",
-        "factory NetworkException.timeout ({required String message, required NetworkRequest request, Object? responseBody, Map<String, List<String>> headers = const <String, List<String>>{}, Object? cause, StackTrace? stackTrace})",
-        "factory NetworkException.unauthorized ({required String message, required NetworkRequest request, int statusCode = 401, Object? responseBody, Map<String, List<String>> headers = const <String, List<String>>{}, Object? cause, StackTrace? stackTrace})",
-        "factory NetworkException.unknown ({required String message, required NetworkRequest request, int? statusCode, Object? responseBody, Map<String, List<String>> headers = const <String, List<String>>{}, Object? cause, StackTrace? stackTrace})",
-        "factory NetworkException.validation ({required String message, required NetworkRequest request, required int statusCode, Object? responseBody, Map<String, List<String>> headers = const <String, List<String>>{}, Object? cause, StackTrace? stackTrace})",
-        "final Map<String, List<String>> headers;",
-        "final NetworkRequest request;",
-        "final Object? cause;",
-        "final Object? responseBody;",
-        "final StackTrace? stackTrace;",
-        "final String message;",
-        "final int? statusCode;"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_network/lib/src/core/network_exception.dart",
-      "domain": "core",
-      "family": "general",
-      "reference": "references/utilities-and-data-types.md",
-      "imports": [
-        "package:nexa_network/nexa_network.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_network/nexa_network.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "NetworkInterceptor",
-      "kind": "class",
-      "signature": "abstract class NetworkInterceptor",
-      "documentation": "Cross-cutting hook for request, response, and error handling.",
-      "members": [
-        "Future<NetworkRequest> onRequest (NetworkRequest request)",
-        "Future<NetworkResponse<dynamic>> onResponse (NetworkResponse<dynamic> response)",
-        "Future<void> onError (NetworkException exception)",
-        "const NetworkInterceptor ()"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_network/lib/src/core/network_interceptor.dart",
-      "domain": "core",
-      "family": "general",
-      "reference": "references/utilities-and-data-types.md",
-      "imports": [
-        "package:nexa_network/nexa_network.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_network/nexa_network.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "NetworkLoggerConfig",
-      "kind": "class",
-      "signature": "class NetworkLoggerConfig",
-      "documentation": "Settings for request and response logging.",
-      "members": [
-        "NetworkLoggerConfig copyWith ({LogLevel? level, bool? enabledInRelease, int? maxBodyCharacters, Set<String>? redactedHeaders, NetworkLogSink? sink})",
-        "bool get isEnabled",
-        "const NetworkLoggerConfig ({this.level = LogLevel.off, this.enabledInRelease = false, this.maxBodyCharacters = 2048, this.redactedHeaders = const <String>{'authorization', 'cookie', 'set-cookie', 'x-api-key', 'api-key', 'token', 'access-token', 'access_token', 'refresh-token', 'refresh_token'}, this.sink = _defaultNetworkLogSink})",
-        "final LogLevel level;",
-        "final NetworkLogSink sink;",
-        "final Set<String> redactedHeaders;",
-        "final bool enabledInRelease;",
-        "final int maxBodyCharacters;"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_network/lib/src/core/network_logger_config.dart",
-      "domain": "core",
-      "family": "general",
-      "reference": "references/utilities-and-data-types.md",
-      "imports": [
-        "package:nexa_network/nexa_network.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_network/nexa_network.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "NetworkLogSink",
-      "kind": "typedef",
-      "signature": "typedef NetworkLogSink = void Function(String message);",
-      "documentation": "Signature used by the transport logger to emit messages.",
-      "members": [],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_network/lib/src/core/network_logger_config.dart",
-      "domain": "core",
-      "family": "general",
-      "reference": "references/utilities-and-data-types.md",
-      "imports": [
-        "package:nexa_network/nexa_network.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_network/nexa_network.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "NetworkRequest",
-      "kind": "class",
-      "signature": "class NetworkRequest",
-      "documentation": "Immutable description of a transport request.",
-      "members": [
-        "NetworkRequest copyWith ({String? path, RequestMethod? method, Map<String, dynamic>? query, Map<String, String>? headers, Object? body = _bodyNotOverridden, String? contentType, Duration? timeout, bool? requiresAuth, RetryPolicy? retryPolicy, CachePolicy? cachePolicy, NetworkCancelToken? cancelToken, Map<String, Object?>? extra, ProgressCallback? onSendProgress, ProgressCallback? onReceiveProgress})",
-        "const NetworkRequest ({required this.path, this.method = RequestMethod.get, this.query = const <String, dynamic>{}, this.headers = const <String, String>{}, this.body, this.contentType, this.timeout, this.requiresAuth = false, this.retryPolicy, this.cachePolicy, this.cancelToken, this.extra = const <String, Object?>{}, this.onSendProgress, this.onReceiveProgress})",
-        "final CachePolicy? cachePolicy;",
-        "final Duration? timeout;",
-        "final Map<String, Object?> extra;",
-        "final Map<String, String> headers;",
-        "final Map<String, dynamic> query;",
-        "final NetworkCancelToken? cancelToken;",
-        "final Object? body;",
-        "final ProgressCallback? onReceiveProgress;",
-        "final ProgressCallback? onSendProgress;",
-        "final RequestMethod method;",
-        "final RetryPolicy? retryPolicy;",
-        "final String path;",
-        "final String? contentType;",
-        "final bool requiresAuth;"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_network/lib/src/core/network_request.dart",
-      "domain": "core",
-      "family": "general",
-      "reference": "references/utilities-and-data-types.md",
-      "imports": [
-        "package:nexa_network/nexa_network.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_network/nexa_network.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "NetworkResponse",
-      "kind": "class",
-      "signature": "class NetworkResponse<T>",
-      "documentation": "Decoded network response returned by the transport.",
-      "members": [
-        "const NetworkResponse ({required this.data, required this.statusCode, required this.headers, required this.rawData, required this.request, this.isFromCache = false})",
-        "final Map<String, List<String>> headers;",
-        "final NetworkRequest request;",
-        "final Object? rawData;",
-        "final T data;",
-        "final bool isFromCache;",
-        "final int statusCode;"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_network/lib/src/core/network_response.dart",
-      "domain": "core",
-      "family": "general",
-      "reference": "references/utilities-and-data-types.md",
-      "imports": [
-        "package:nexa_network/nexa_network.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_network/nexa_network.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "NetworkResponseDecoder",
-      "kind": "typedef",
-      "signature": "typedef NetworkResponseDecoder<T> = FutureOr<T> Function(Object? rawData);",
-      "documentation": "Converts raw transport payloads into typed models.",
-      "members": [],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_network/lib/src/core/network_response_decoder.dart",
-      "domain": "core",
-      "family": "general",
-      "reference": "references/utilities-and-data-types.md",
-      "imports": [
-        "package:nexa_network/nexa_network.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_network/nexa_network.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
       "name": "NoLeadingSpaceFormatter",
       "kind": "class",
       "signature": "class NoLeadingSpaceFormatter extends TextInputFormatter",
@@ -24878,28 +25149,6 @@
         "package:nexa/nexa.dart"
       ],
       "recommendedImport": "package:nexa_ui/nexa_ui.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "NotFoundNetworkException",
-      "kind": "class",
-      "signature": "final class NotFoundNetworkException extends NetworkException",
-      "documentation": "Raised after a `404 Not Found` response.",
-      "members": [
-        "const NotFoundNetworkException ({required super.message, required super.request, super.statusCode = 404, super.responseBody, super.headers, super.cause, super.stackTrace})"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_network/lib/src/core/network_exception.dart",
-      "domain": "core",
-      "family": "general",
-      "reference": "references/utilities-and-data-types.md",
-      "imports": [
-        "package:nexa_network/nexa_network.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_network/nexa_network.dart",
       "internal": false,
       "directImportAllowed": true
     },
@@ -25504,28 +25753,6 @@
       "directImportAllowed": true
     },
     {
-      "name": "ParsingNetworkException",
-      "kind": "class",
-      "signature": "final class ParsingNetworkException extends NetworkException",
-      "documentation": "Raised when the raw payload cannot be decoded into the requested model.",
-      "members": [
-        "const ParsingNetworkException ({required super.message, required super.request, super.responseBody, super.headers, super.cause, super.stackTrace})"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_network/lib/src/core/network_exception.dart",
-      "domain": "core",
-      "family": "general",
-      "reference": "references/utilities-and-data-types.md",
-      "imports": [
-        "package:nexa_network/nexa_network.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_network/nexa_network.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
       "name": "PlaceholderBuilder",
       "kind": "typedef",
       "signature": "typedef PlaceholderBuilder = Widget Function(int dropIndex, int dropInddex, Widget dragWidget);",
@@ -25668,55 +25895,6 @@
         "package:nexa/nexa.dart"
       ],
       "recommendedImport": "package:nexa_core/nexa_core.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "PreparedDownload",
-      "kind": "class",
-      "signature": "class PreparedDownload",
-      "documentation": "Prepared platform-specific download target information.",
-      "members": [
-        "const PreparedDownload ({required this.suggestedFileName, this.filePath, this.tempPath})",
-        "final String suggestedFileName;",
-        "final String? filePath;",
-        "final String? tempPath;"
-      ],
-      "deprecation": "",
-      "platforms": [
-        "html",
-        "io",
-        "js_interop"
-      ],
-      "source": "packages/nexa_network/lib/src/dio/dio_download_delegate.dart",
-      "domain": "core",
-      "family": "general",
-      "reference": "references/utilities-and-data-types.md",
-      "imports": [
-        "package:nexa_network/nexa_network.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_network/nexa_network.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "ProgressCallback",
-      "kind": "typedef",
-      "signature": "typedef ProgressCallback = void Function(int count, int total);",
-      "documentation": "Signature for transfer progress notifications.",
-      "members": [],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_network/lib/src/core/network_request.dart",
-      "domain": "core",
-      "family": "general",
-      "reference": "references/utilities-and-data-types.md",
-      "imports": [
-        "package:nexa_network/nexa_network.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_network/nexa_network.dart",
       "internal": false,
       "directImportAllowed": true
     },
@@ -25865,28 +26043,6 @@
         "package:nexa/nexa.dart"
       ],
       "recommendedImport": "package:nexa_ui/components/forms.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "RateLimitedNetworkException",
-      "kind": "class",
-      "signature": "final class RateLimitedNetworkException extends NetworkException",
-      "documentation": "Raised after a `429 Too Many Requests` response.",
-      "members": [
-        "const RateLimitedNetworkException ({required super.message, required super.request, super.statusCode = 429, super.responseBody, super.headers, super.cause, super.stackTrace})"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_network/lib/src/core/network_exception.dart",
-      "domain": "core",
-      "family": "general",
-      "reference": "references/utilities-and-data-types.md",
-      "imports": [
-        "package:nexa_network/nexa_network.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_network/nexa_network.dart",
       "internal": false,
       "directImportAllowed": true
     },
@@ -26127,56 +26283,6 @@
       "directImportAllowed": true
     },
     {
-      "name": "RequestMethod",
-      "kind": "enum",
-      "signature": "enum RequestMethod",
-      "documentation": "HTTP methods supported by the reusable network layer.",
-      "members": [
-        "delete",
-        "get",
-        "head",
-        "patch",
-        "post",
-        "put"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_network/lib/src/core/network_method.dart",
-      "domain": "core",
-      "family": "general",
-      "reference": "references/utilities-and-data-types.md",
-      "imports": [
-        "package:nexa_network/nexa_network.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_network/nexa_network.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "RequestMethodX",
-      "kind": "extension",
-      "signature": "extension RequestMethodX on RequestMethod",
-      "documentation": "Convenience helpers for [RequestMethod].",
-      "members": [
-        "String get value",
-        "bool get isIdempotent"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_network/lib/src/core/network_method.dart",
-      "domain": "core",
-      "family": "general",
-      "reference": "references/utilities-and-data-types.md",
-      "imports": [
-        "package:nexa_network/nexa_network.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_network/nexa_network.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
       "name": "Responsive",
       "kind": "class",
       "signature": "class Responsive extends AdaptiveWidget",
@@ -26247,43 +26353,6 @@
         "package:nexa/nexa.dart"
       ],
       "recommendedImport": "package:nexa_ui/components.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "RetryPolicy",
-      "kind": "class",
-      "signature": "class RetryPolicy",
-      "documentation": "Configures automatic retries for transient failures.",
-      "members": [
-        "Duration delayForAttempt (int attemptNumber)",
-        "RetryPolicy copyWith ({int? maxAttempts, Duration? baseDelay, Duration? maxDelay, bool? useExponentialBackoff, bool? useJitter, Set<RequestMethod>? retryableMethods, Set<int>? retryableStatusCodes, bool? retryConnectionErrors, bool? retryTimeouts})",
-        "bool allowsException (NetworkException exception)",
-        "bool allowsMethod (RequestMethod method)",
-        "const RetryPolicy ({this.maxAttempts = 1, this.baseDelay = const Duration(milliseconds: 250), this.maxDelay = const Duration(seconds: 5), this.useExponentialBackoff = true, this.useJitter = true, this.retryableMethods = const <RequestMethod>{RequestMethod.get, RequestMethod.put, RequestMethod.delete, RequestMethod.head}, this.retryableStatusCodes = const <int>{408, 429, 500, 502, 503, 504}, this.retryConnectionErrors = true, this.retryTimeouts = true})",
-        "final Duration baseDelay;",
-        "final Duration maxDelay;",
-        "final Set<RequestMethod> retryableMethods;",
-        "final Set<int> retryableStatusCodes;",
-        "final bool retryConnectionErrors;",
-        "final bool retryTimeouts;",
-        "final bool useExponentialBackoff;",
-        "final bool useJitter;",
-        "final int maxAttempts;",
-        "static const RetryPolicy none;",
-        "static const RetryPolicy standard;"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_network/lib/src/core/retry_policy.dart",
-      "domain": "core",
-      "family": "general",
-      "reference": "references/utilities-and-data-types.md",
-      "imports": [
-        "package:nexa_network/nexa_network.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_network/nexa_network.dart",
       "internal": false,
       "directImportAllowed": true
     },
@@ -26605,28 +26674,6 @@
         "package:nexa/nexa.dart"
       ],
       "recommendedImport": "package:nexa_ui/components/data_display.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "ServerNetworkException",
-      "kind": "class",
-      "signature": "final class ServerNetworkException extends NetworkException",
-      "documentation": "Raised after a `5xx` server-side response.",
-      "members": [
-        "const ServerNetworkException ({required super.message, required super.request, required super.statusCode, super.responseBody, super.headers, super.cause, super.stackTrace})"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_network/lib/src/core/network_exception.dart",
-      "domain": "core",
-      "family": "general",
-      "reference": "references/utilities-and-data-types.md",
-      "imports": [
-        "package:nexa_network/nexa_network.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_network/nexa_network.dart",
       "internal": false,
       "directImportAllowed": true
     },
@@ -27083,28 +27130,6 @@
         "package:nexa/nexa.dart"
       ],
       "recommendedImport": "package:nexa_ui/components/data_display.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "StorageNetworkException",
-      "kind": "class",
-      "signature": "final class StorageNetworkException extends NetworkException",
-      "documentation": "Raised when a local file system operation fails.",
-      "members": [
-        "const StorageNetworkException ({required super.message, required super.request, super.responseBody, super.headers, super.cause, super.stackTrace})"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_network/lib/src/core/network_exception.dart",
-      "domain": "core",
-      "family": "general",
-      "reference": "references/utilities-and-data-types.md",
-      "imports": [
-        "package:nexa_network/nexa_network.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_network/nexa_network.dart",
       "internal": false,
       "directImportAllowed": true
     },
@@ -27760,28 +27785,6 @@
       "directImportAllowed": true
     },
     {
-      "name": "TimeoutNetworkException",
-      "kind": "class",
-      "signature": "final class TimeoutNetworkException extends NetworkException",
-      "documentation": "Raised when the request times out.",
-      "members": [
-        "const TimeoutNetworkException ({required super.message, required super.request, super.responseBody, super.headers, super.cause, super.stackTrace})"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_network/lib/src/core/network_exception.dart",
-      "domain": "core",
-      "family": "general",
-      "reference": "references/utilities-and-data-types.md",
-      "imports": [
-        "package:nexa_network/nexa_network.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_network/nexa_network.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
       "name": "TimeRange",
       "kind": "class",
       "signature": "class TimeRange",
@@ -27931,28 +27934,6 @@
         "package:nexa/nexa.dart"
       ],
       "recommendedImport": "package:nexa_ui/components/feedback.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "TokenProvider",
-      "kind": "class",
-      "signature": "abstract interface class TokenProvider",
-      "documentation": "Provides access tokens for authenticated requests.",
-      "members": [
-        "Future<String?> getToken ()"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_network/lib/src/core/token_provider.dart",
-      "domain": "core",
-      "family": "general",
-      "reference": "references/utilities-and-data-types.md",
-      "imports": [
-        "package:nexa_network/nexa_network.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_network/nexa_network.dart",
       "internal": false,
       "directImportAllowed": true
     },
@@ -28198,28 +28179,6 @@
       "directImportAllowed": true
     },
     {
-      "name": "UnauthorizedNetworkException",
-      "kind": "class",
-      "signature": "final class UnauthorizedNetworkException extends NetworkException",
-      "documentation": "Raised after a `401 Unauthorized` response.",
-      "members": [
-        "const UnauthorizedNetworkException ({required super.message, required super.request, super.statusCode = 401, super.responseBody, super.headers, super.cause, super.stackTrace})"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_network/lib/src/core/network_exception.dart",
-      "domain": "core",
-      "family": "general",
-      "reference": "references/utilities-and-data-types.md",
-      "imports": [
-        "package:nexa_network/nexa_network.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_network/nexa_network.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
       "name": "UnboundedStack",
       "kind": "class",
       "signature": "final class UnboundedStack<T> extends LifoStack<T>",
@@ -28240,28 +28199,6 @@
         "package:nexa/nexa.dart"
       ],
       "recommendedImport": "package:nexa_core/nexa_core.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "UnknownNetworkException",
-      "kind": "class",
-      "signature": "final class UnknownNetworkException extends NetworkException",
-      "documentation": "Raised when no more specific exception matches.",
-      "members": [
-        "const UnknownNetworkException ({required super.message, required super.request, super.statusCode, super.responseBody, super.headers, super.cause, super.stackTrace})"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_network/lib/src/core/network_exception.dart",
-      "domain": "core",
-      "family": "general",
-      "reference": "references/utilities-and-data-types.md",
-      "imports": [
-        "package:nexa_network/nexa_network.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_network/nexa_network.dart",
       "internal": false,
       "directImportAllowed": true
     },
@@ -28321,28 +28258,6 @@
         "package:nexa/nexa.dart"
       ],
       "recommendedImport": "package:nexa_services/nexa_services.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "ValidationNetworkException",
-      "kind": "class",
-      "signature": "final class ValidationNetworkException extends NetworkException",
-      "documentation": "Raised after a client-side validation response such as `400` or `422`.",
-      "members": [
-        "const ValidationNetworkException ({required super.message, required super.request, required super.statusCode, super.responseBody, super.headers, super.cause, super.stackTrace})"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_network/lib/src/core/network_exception.dart",
-      "domain": "core",
-      "family": "general",
-      "reference": "references/utilities-and-data-types.md",
-      "imports": [
-        "package:nexa_network/nexa_network.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_network/nexa_network.dart",
       "internal": false,
       "directImportAllowed": true
     },
@@ -32005,10 +31920,10 @@
       "internal": true,
       "directImportAllowed": false,
       "declarations": [
-        "AuthRefreshStrategy"
+        "MyAuthRefreshStrategy"
       ],
       "exportedDeclarations": [
-        "AuthRefreshStrategy"
+        "MyAuthRefreshStrategy"
       ],
       "exposedBy": [
         "package:nexa_network/nexa_network.dart",
@@ -32046,12 +31961,10 @@
       "internal": true,
       "directImportAllowed": false,
       "declarations": [
-        "CacheMode",
-        "CachePolicy"
+        "MyCachePolicy"
       ],
       "exportedDeclarations": [
-        "CacheMode",
-        "CachePolicy"
+        "MyCachePolicy"
       ],
       "exposedBy": [
         "package:nexa_network/nexa_network.dart",
@@ -32089,14 +32002,14 @@
       "internal": true,
       "directImportAllowed": false,
       "declarations": [
-        "CacheStore",
-        "MemoryCacheStore",
-        "NetworkCacheEntry"
+        "MyCacheStore",
+        "MyMemoryCacheStore",
+        "MyNetworkCacheEntry"
       ],
       "exportedDeclarations": [
-        "CacheStore",
-        "MemoryCacheStore",
-        "NetworkCacheEntry"
+        "MyCacheStore",
+        "MyMemoryCacheStore",
+        "MyNetworkCacheEntry"
       ],
       "exposedBy": [
         "package:nexa_network/nexa_network.dart",
@@ -32134,10 +32047,10 @@
       "internal": true,
       "directImportAllowed": false,
       "declarations": [
-        "ConnectivityProbe"
+        "MyConnectivityProbe"
       ],
       "exportedDeclarations": [
-        "ConnectivityProbe"
+        "MyConnectivityProbe"
       ],
       "exposedBy": [
         "package:nexa_network/nexa_network.dart",
@@ -32175,10 +32088,10 @@
       "internal": true,
       "directImportAllowed": false,
       "declarations": [
-        "DownloadRequest"
+        "MyDownloadRequest"
       ],
       "exportedDeclarations": [
-        "DownloadRequest"
+        "MyDownloadRequest"
       ],
       "exposedBy": [
         "package:nexa_network/nexa_network.dart",
@@ -32216,10 +32129,10 @@
       "internal": true,
       "directImportAllowed": false,
       "declarations": [
-        "DownloadResult"
+        "MyDownloadResult"
       ],
       "exportedDeclarations": [
-        "DownloadResult"
+        "MyDownloadResult"
       ],
       "exposedBy": [
         "package:nexa_network/nexa_network.dart",
@@ -32291,10 +32204,10 @@
       "internal": true,
       "directImportAllowed": false,
       "declarations": [
-        "LogLevel"
+        "MyNetworkLogLevel"
       ],
       "exportedDeclarations": [
-        "LogLevel"
+        "MyNetworkLogLevel"
       ],
       "exposedBy": [
         "package:nexa_network/nexa_network.dart",
@@ -32332,10 +32245,10 @@
       "internal": true,
       "directImportAllowed": false,
       "declarations": [
-        "NetworkCancelToken"
+        "MyNetworkCancelToken"
       ],
       "exportedDeclarations": [
-        "NetworkCancelToken"
+        "MyNetworkCancelToken"
       ],
       "exposedBy": [
         "package:nexa_network/nexa_network.dart",
@@ -32373,10 +32286,10 @@
       "internal": true,
       "directImportAllowed": false,
       "declarations": [
-        "NetworkClient"
+        "MyNetworkClient"
       ],
       "exportedDeclarations": [
-        "NetworkClient"
+        "MyNetworkClient"
       ],
       "exposedBy": [
         "package:nexa_network/nexa_network.dart",
@@ -32414,12 +32327,12 @@
       "internal": true,
       "directImportAllowed": false,
       "declarations": [
-        "CacheScope",
-        "NetworkConfig"
+        "MyCacheScope",
+        "MyNetworkConfig"
       ],
       "exportedDeclarations": [
-        "CacheScope",
-        "NetworkConfig"
+        "MyCacheScope",
+        "MyNetworkConfig"
       ],
       "exposedBy": [
         "package:nexa_network/nexa_network.dart",
@@ -32446,7 +32359,7 @@
         "packages/nexa_network/lib/src/core/retry_policy.dart",
         "packages/nexa_network/lib/src/core/token_provider.dart"
       ],
-      "privateDeclarationCount": 0,
+      "privateDeclarationCount": 1,
       "platforms": []
     },
     {
@@ -32457,34 +32370,34 @@
       "internal": true,
       "directImportAllowed": false,
       "declarations": [
-        "CancelledNetworkException",
-        "ConnectionNetworkException",
-        "ForbiddenNetworkException",
-        "NetworkException",
-        "NotFoundNetworkException",
-        "ParsingNetworkException",
-        "RateLimitedNetworkException",
-        "ServerNetworkException",
-        "StorageNetworkException",
-        "TimeoutNetworkException",
-        "UnauthorizedNetworkException",
-        "UnknownNetworkException",
-        "ValidationNetworkException"
+        "MyCancelledNetworkException",
+        "MyConnectionNetworkException",
+        "MyForbiddenNetworkException",
+        "MyNetworkException",
+        "MyNotFoundNetworkException",
+        "MyParsingNetworkException",
+        "MyRateLimitedNetworkException",
+        "MyServerNetworkException",
+        "MyStorageNetworkException",
+        "MyTimeoutNetworkException",
+        "MyUnauthorizedNetworkException",
+        "MyUnknownNetworkException",
+        "MyValidationNetworkException"
       ],
       "exportedDeclarations": [
-        "CancelledNetworkException",
-        "ConnectionNetworkException",
-        "ForbiddenNetworkException",
-        "NetworkException",
-        "NotFoundNetworkException",
-        "ParsingNetworkException",
-        "RateLimitedNetworkException",
-        "ServerNetworkException",
-        "StorageNetworkException",
-        "TimeoutNetworkException",
-        "UnauthorizedNetworkException",
-        "UnknownNetworkException",
-        "ValidationNetworkException"
+        "MyCancelledNetworkException",
+        "MyConnectionNetworkException",
+        "MyForbiddenNetworkException",
+        "MyNetworkException",
+        "MyNotFoundNetworkException",
+        "MyParsingNetworkException",
+        "MyRateLimitedNetworkException",
+        "MyServerNetworkException",
+        "MyStorageNetworkException",
+        "MyTimeoutNetworkException",
+        "MyUnauthorizedNetworkException",
+        "MyUnknownNetworkException",
+        "MyValidationNetworkException"
       ],
       "exposedBy": [
         "package:nexa_network/nexa_network.dart",
@@ -32522,10 +32435,10 @@
       "internal": true,
       "directImportAllowed": false,
       "declarations": [
-        "NetworkInterceptor"
+        "MyNetworkInterceptor"
       ],
       "exportedDeclarations": [
-        "NetworkInterceptor"
+        "MyNetworkInterceptor"
       ],
       "exposedBy": [
         "package:nexa_network/nexa_network.dart",
@@ -32563,12 +32476,12 @@
       "internal": true,
       "directImportAllowed": false,
       "declarations": [
-        "NetworkLogSink",
-        "NetworkLoggerConfig"
+        "MyNetworkLogSink",
+        "MyNetworkLoggerConfig"
       ],
       "exportedDeclarations": [
-        "NetworkLogSink",
-        "NetworkLoggerConfig"
+        "MyNetworkLogSink",
+        "MyNetworkLoggerConfig"
       ],
       "exposedBy": [
         "package:nexa_network/nexa_network.dart",
@@ -32606,12 +32519,10 @@
       "internal": true,
       "directImportAllowed": false,
       "declarations": [
-        "RequestMethod",
-        "RequestMethodX"
+        "MyRequestMethod"
       ],
       "exportedDeclarations": [
-        "RequestMethod",
-        "RequestMethodX"
+        "MyRequestMethod"
       ],
       "exposedBy": [
         "package:nexa_network/nexa_network.dart",
@@ -32649,12 +32560,12 @@
       "internal": true,
       "directImportAllowed": false,
       "declarations": [
-        "NetworkRequest",
-        "ProgressCallback"
+        "MyNetworkRequest",
+        "MyProgressCallback"
       ],
       "exportedDeclarations": [
-        "NetworkRequest",
-        "ProgressCallback"
+        "MyNetworkRequest",
+        "MyProgressCallback"
       ],
       "exposedBy": [
         "package:nexa_network/nexa_network.dart",
@@ -32692,10 +32603,10 @@
       "internal": true,
       "directImportAllowed": false,
       "declarations": [
-        "NetworkResponse"
+        "MyNetworkResponse"
       ],
       "exportedDeclarations": [
-        "NetworkResponse"
+        "MyNetworkResponse"
       ],
       "exposedBy": [
         "package:nexa_network/nexa_network.dart",
@@ -32722,7 +32633,7 @@
         "packages/nexa_network/lib/src/core/retry_policy.dart",
         "packages/nexa_network/lib/src/core/token_provider.dart"
       ],
-      "privateDeclarationCount": 0,
+      "privateDeclarationCount": 1,
       "platforms": []
     },
     {
@@ -32733,10 +32644,10 @@
       "internal": true,
       "directImportAllowed": false,
       "declarations": [
-        "NetworkResponseDecoder"
+        "MyNetworkResponseDecoder"
       ],
       "exportedDeclarations": [
-        "NetworkResponseDecoder"
+        "MyNetworkResponseDecoder"
       ],
       "exposedBy": [
         "package:nexa_network/nexa_network.dart",
@@ -32774,10 +32685,10 @@
       "internal": true,
       "directImportAllowed": false,
       "declarations": [
-        "RetryPolicy"
+        "MyRetryPolicy"
       ],
       "exportedDeclarations": [
-        "RetryPolicy"
+        "MyRetryPolicy"
       ],
       "exposedBy": [
         "package:nexa_network/nexa_network.dart",
@@ -32804,7 +32715,7 @@
         "packages/nexa_network/lib/src/core/network_response_decoder.dart",
         "packages/nexa_network/lib/src/core/token_provider.dart"
       ],
-      "privateDeclarationCount": 0,
+      "privateDeclarationCount": 1,
       "platforms": []
     },
     {
@@ -32815,10 +32726,10 @@
       "internal": true,
       "directImportAllowed": false,
       "declarations": [
-        "TokenProvider"
+        "MyTokenProvider"
       ],
       "exportedDeclarations": [
-        "TokenProvider"
+        "MyTokenProvider"
       ],
       "exposedBy": [
         "package:nexa_network/nexa_network.dart",
@@ -32856,10 +32767,10 @@
       "internal": true,
       "directImportAllowed": false,
       "declarations": [
-        "DioCancelToken"
+        "MyDioCancelToken"
       ],
       "exportedDeclarations": [
-        "DioCancelToken"
+        "MyDioCancelToken"
       ],
       "exposedBy": [
         "package:nexa_network/nexa_network.dart",
@@ -32885,17 +32796,17 @@
       "internal": true,
       "directImportAllowed": false,
       "declarations": [
-        "DioDownloadDelegate",
-        "DownloadArtifact",
-        "PreparedDownload",
+        "MyDioDownloadDelegate",
+        "MyDownloadArtifact",
+        "MyPreparedDownload",
         "createDioDownloadDelegate",
         "filenameFromHeaders",
         "inferDownloadFileName"
       ],
       "exportedDeclarations": [
-        "DioDownloadDelegate",
-        "DownloadArtifact",
-        "PreparedDownload",
+        "MyDioDownloadDelegate",
+        "MyDownloadArtifact",
+        "MyPreparedDownload",
         "createDioDownloadDelegate"
       ],
       "exposedBy": [
@@ -33001,10 +32912,10 @@
       "internal": true,
       "directImportAllowed": false,
       "declarations": [
-        "DioNetworkClient"
+        "MyDioNetworkClient"
       ],
       "exportedDeclarations": [
-        "DioNetworkClient"
+        "MyDioNetworkClient"
       ],
       "exposedBy": [
         "package:nexa_network/nexa_network.dart",
@@ -33019,7 +32930,7 @@
         "packages/nexa_network/lib/src/dio/index.dart",
         "packages/nexa_network/lib/src/dio/network_log_interceptor.dart"
       ],
-      "privateDeclarationCount": 2,
+      "privateDeclarationCount": 4,
       "platforms": []
     },
     {
@@ -33076,20 +32987,16 @@
       "internal": true,
       "directImportAllowed": false,
       "declarations": [
-        "IPAddressException",
-        "IPAddressFormat",
-        "IPAddressService",
-        "IPAddressVersion",
-        "getIPAddress",
-        "handleJSONResponse"
+        "MyIPAddressException",
+        "MyIPAddressService",
+        "MyIPAddressVersion",
+        "getIPAddress"
       ],
       "exportedDeclarations": [
-        "IPAddressException",
-        "IPAddressFormat",
-        "IPAddressService",
-        "IPAddressVersion",
-        "getIPAddress",
-        "handleJSONResponse"
+        "MyIPAddressException",
+        "MyIPAddressService",
+        "MyIPAddressVersion",
+        "getIPAddress"
       ],
       "exposedBy": [
         "package:nexa_network/nexa_network.dart",
@@ -33098,7 +33005,7 @@
       "relatedFiles": [
         "packages/nexa_network/lib/src/services/jwt_decoder.dart"
       ],
-      "privateDeclarationCount": 3,
+      "privateDeclarationCount": 1,
       "platforms": []
     },
     {
@@ -33109,10 +33016,10 @@
       "internal": true,
       "directImportAllowed": false,
       "declarations": [
-        "JwtDecoder"
+        "MyJwtDecoder"
       ],
       "exportedDeclarations": [
-        "JwtDecoder"
+        "MyJwtDecoder"
       ],
       "exposedBy": [
         "package:nexa_network/nexa_network.dart",

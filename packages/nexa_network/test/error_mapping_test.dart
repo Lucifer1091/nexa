@@ -6,15 +6,15 @@ import 'package:test/test.dart';
 
 import 'support/fakes.dart';
 
-const NetworkRequest _get = NetworkRequest(
+const MyNetworkRequest _get = MyNetworkRequest(
   path: '/items',
-  retryPolicy: RetryPolicy.none,
+  retryPolicy: MyRetryPolicy.none,
 );
 
-Future<NetworkException> _failure(
+Future<MyNetworkException> _failure(
   FakeHandler handler, {
-  NetworkRequest request = _get,
-  NetworkResponseDecoder<Object?>? decoder,
+  MyNetworkRequest request = _get,
+  MyNetworkResponseDecoder<Object?>? decoder,
 }) async {
   final (:client, adapter: _) = makeClient(handler);
   try {
@@ -22,20 +22,20 @@ Future<NetworkException> _failure(
       request,
       decoder: decoder ?? (Object? raw) => raw,
     );
-  } on NetworkException catch (exception) {
+  } on MyNetworkException catch (exception) {
     return exception;
   }
-  fail('Expected a NetworkException');
+  fail('Expected a MyNetworkException');
 }
 
 void main() {
   group('status codes', () {
-    test('400 and 422 map to ValidationNetworkException', () async {
+    test('400 and 422 map to MyValidationNetworkException', () async {
       for (final int status in <int>[400, 422]) {
-        final NetworkException e = await _failure(
+        final MyNetworkException e = await _failure(
           (_, _) => jsonBody({'message': 'bad email'}, status: status),
         );
-        expect(e, isA<ValidationNetworkException>());
+        expect(e, isA<MyValidationNetworkException>());
         expect(e.statusCode, status);
         expect(e.message, 'bad email');
         expect(e.responseBody, {'message': 'bad email'});
@@ -43,35 +43,35 @@ void main() {
       }
     });
 
-    test('401 maps to UnauthorizedNetworkException', () async {
-      final NetworkException e = await _failure(
+    test('401 maps to MyUnauthorizedNetworkException', () async {
+      final MyNetworkException e = await _failure(
         (_, _) => jsonBody({'detail': 'no session'}, status: 401),
       );
-      expect(e, isA<UnauthorizedNetworkException>());
+      expect(e, isA<MyUnauthorizedNetworkException>());
       expect(e.statusCode, 401);
       expect(e.message, 'no session');
     });
 
-    test('403 maps to ForbiddenNetworkException', () async {
-      final NetworkException e = await _failure(
+    test('403 maps to MyForbiddenNetworkException', () async {
+      final MyNetworkException e = await _failure(
         (_, _) => jsonBody({'title': 'nope'}, status: 403),
       );
-      expect(e, isA<ForbiddenNetworkException>());
+      expect(e, isA<MyForbiddenNetworkException>());
       expect(e.statusCode, 403);
       expect(e.message, 'nope');
     });
 
-    test('404 maps to NotFoundNetworkException', () async {
-      final NetworkException e = await _failure(
+    test('404 maps to MyNotFoundNetworkException', () async {
+      final MyNetworkException e = await _failure(
         (_, _) => textBody('gone', status: 404),
       );
-      expect(e, isA<NotFoundNetworkException>());
+      expect(e, isA<MyNotFoundNetworkException>());
       expect(e.statusCode, 404);
       expect(e.message, 'gone');
     });
 
-    test('429 maps to RateLimitedNetworkException with headers', () async {
-      final NetworkException e = await _failure(
+    test('429 maps to MyRateLimitedNetworkException with headers', () async {
+      final MyNetworkException e = await _failure(
         (_, _) => jsonBody(
           {'error': 'slow down'},
           status: 429,
@@ -80,36 +80,40 @@ void main() {
           },
         ),
       );
-      expect(e, isA<RateLimitedNetworkException>());
+      expect(e, isA<MyRateLimitedNetworkException>());
       expect(e.statusCode, 429);
       expect(e.headers['retry-after'], <String>['10']);
       expect(() => e.headers['x'] = <String>[], throwsUnsupportedError);
     });
 
-    test('5xx maps to ServerNetworkException', () async {
+    test('5xx maps to MyServerNetworkException', () async {
       for (final int status in <int>[500, 503, 599]) {
-        final NetworkException e = await _failure(
+        final MyNetworkException e = await _failure(
           (_, _) => jsonBody(<String, Object?>{}, status: status),
         );
-        expect(e, isA<ServerNetworkException>());
+        expect(e, isA<MyServerNetworkException>());
         expect(e.statusCode, status);
         expect(e.message, 'Request failed with status $status');
       }
     });
 
-    test('other non-2xx codes map to UnknownNetworkException', () async {
-      final NetworkException e = await _failure(
+    test('other non-2xx codes map to MyUnknownNetworkException', () async {
+      final MyNetworkException e = await _failure(
         (_, _) => jsonBody(<String, Object?>{'message': '  '}, status: 409),
       );
-      expect(e, isA<UnknownNetworkException>());
+      expect(e, isA<MyUnknownNetworkException>());
       expect(e.statusCode, 409);
       expect(e.message, 'Request failed with status 409');
-      expect(e.toString(), contains('statusCode: 409'));
+      expect(
+        e.toString(),
+        'MyUnknownNetworkException: GET /items → 409: '
+        'Request failed with status 409',
+      );
     });
   });
 
   group('transport errors', () {
-    test('timeouts map to TimeoutNetworkException', () async {
+    test('timeouts map to MyTimeoutNetworkException', () async {
       final List<DioException Function(RequestOptions)> errors =
           <DioException Function(RequestOptions)>[
             (o) => DioException.connectionTimeout(
@@ -130,47 +134,50 @@ void main() {
             ),
           ];
       for (final DioException Function(RequestOptions) error in errors) {
-        final NetworkException e = await _failure(
+        final MyNetworkException e = await _failure(
           (RequestOptions o, _) => throw error(o),
         );
-        expect(e, isA<TimeoutNetworkException>());
+        expect(e, isA<MyTimeoutNetworkException>());
         expect(e.cause, isA<DioException>());
         expect(e.stackTrace, isNotNull);
       }
     });
 
-    test('a nested TimeoutException maps to TimeoutNetworkException', () async {
-      final NetworkException e = await _failure(
-        (_, _) => throw TimeoutException('took too long'),
-      );
-      expect(e, isA<TimeoutNetworkException>());
-      expect(e.message, 'took too long');
-    });
+    test(
+      'a nested TimeoutException maps to MyTimeoutNetworkException',
+      () async {
+        final MyNetworkException e = await _failure(
+          (_, _) => throw TimeoutException('took too long'),
+        );
+        expect(e, isA<MyTimeoutNetworkException>());
+        expect(e.message, 'took too long');
+      },
+    );
 
-    test('connection errors map to ConnectionNetworkException', () async {
-      final NetworkException e = await _failure(
+    test('connection errors map to MyConnectionNetworkException', () async {
+      final MyNetworkException e = await _failure(
         (RequestOptions o, _) =>
             throw DioException.connectionError(requestOptions: o, reason: 'x'),
       );
-      expect(e, isA<ConnectionNetworkException>());
+      expect(e, isA<MyConnectionNetworkException>());
       expect(e.statusCode, isNull);
     });
 
     test('bad certificates and unknown errors map to Unknown', () async {
-      final NetworkException cert = await _failure(
+      final MyNetworkException cert = await _failure(
         (RequestOptions o, _) =>
             throw DioException.badCertificate(requestOptions: o),
       );
-      expect(cert, isA<UnknownNetworkException>());
+      expect(cert, isA<MyUnknownNetworkException>());
 
-      final NetworkException unknown = await _failure(
+      final MyNetworkException unknown = await _failure(
         (_, _) => throw StateError('boom'),
       );
-      expect(unknown, isA<UnknownNetworkException>());
+      expect(unknown, isA<MyUnknownNetworkException>());
     });
 
     test('a badResponse DioException maps by its status code', () async {
-      final NetworkException e = await _failure(
+      final MyNetworkException e = await _failure(
         (RequestOptions o, _) => throw DioException.badResponse(
           statusCode: 403,
           requestOptions: o,
@@ -181,54 +188,54 @@ void main() {
           ),
         ),
       );
-      expect(e, isA<ForbiddenNetworkException>());
+      expect(e, isA<MyForbiddenNetworkException>());
       expect(e.message, 'denied');
     });
 
     test('a badResponse without a response maps to Unknown', () async {
-      final NetworkException e = await _failure(
+      final MyNetworkException e = await _failure(
         (RequestOptions o, _) => throw DioException(
           requestOptions: o,
           type: DioExceptionType.badResponse,
           message: 'weird',
         ),
       );
-      expect(e, isA<UnknownNetworkException>());
+      expect(e, isA<MyUnknownNetworkException>());
       expect(e.message, 'weird');
     });
 
     test('a DioException wrapping another maps the inner one', () async {
-      final NetworkException e = await _failure(
+      final MyNetworkException e = await _failure(
         (RequestOptions o, _) => throw DioException(
           requestOptions: o,
           error: DioException.connectionError(requestOptions: o, reason: 'x'),
         ),
       );
-      expect(e, isA<ConnectionNetworkException>());
+      expect(e, isA<MyConnectionNetworkException>());
     });
   });
 
   group('cancellation', () {
     test(
-      'a cancelled DioCancelToken maps to CancelledNetworkException',
+      'a cancelled MyDioCancelToken maps to MyCancelledNetworkException',
       () async {
-        final DioCancelToken token = DioCancelToken();
+        final MyDioCancelToken token = MyDioCancelToken();
         expect(token.isCancelled, isFalse);
         expect(token.rawValue, isA<CancelToken>());
         token.cancel('user left');
         expect(token.isCancelled, isTrue);
 
-        final NetworkException e = await _failure(
+        final MyNetworkException e = await _failure(
           (_, _) => jsonBody({}),
-          request: NetworkRequest(path: '/items', cancelToken: token),
+          request: MyNetworkRequest(path: '/items', cancelToken: token),
         );
-        expect(e, isA<CancelledNetworkException>());
+        expect(e, isA<MyCancelledNetworkException>());
       },
     );
 
-    test('a DioCancelToken can wrap an existing CancelToken', () {
+    test('a MyDioCancelToken can wrap an existing CancelToken', () {
       final CancelToken raw = CancelToken();
-      final DioCancelToken token = DioCancelToken(token: raw);
+      final MyDioCancelToken token = MyDioCancelToken(token: raw);
       expect(token.rawValue, same(raw));
       raw.cancel();
       expect(token.isCancelled, isTrue);
@@ -237,31 +244,31 @@ void main() {
     test('a non-Dio cancel token is ignored', () async {
       final (:client, :adapter) = makeClient((_, _) => jsonBody({'ok': 1}));
       await client.send(
-        NetworkRequest(path: '/x', cancelToken: _ForeignToken()),
+        MyNetworkRequest(path: '/x', cancelToken: _ForeignToken()),
         decoder: asMap,
       );
       expect(adapter.requests.single.cancelToken, isNull);
     });
   });
 
-  test('a throwing decoder maps to ParsingNetworkException', () async {
+  test('a throwing decoder maps to MyParsingNetworkException', () async {
     final FormatException cause = const FormatException('not a user');
-    final NetworkException e = await _failure(
+    final MyNetworkException e = await _failure(
       (_, _) => jsonBody({'id': 'x'}),
       decoder: (Object? raw) => throw cause,
     );
-    expect(e, isA<ParsingNetworkException>());
+    expect(e, isA<MyParsingNetworkException>());
     expect(e.cause, same(cause));
     expect(e.responseBody, {'id': 'x'});
     expect(e.message, contains('not a user'));
   });
 
-  test('an async throwing decoder maps to ParsingNetworkException', () async {
-    final NetworkException e = await _failure(
+  test('an async throwing decoder maps to MyParsingNetworkException', () async {
+    final MyNetworkException e = await _failure(
       (_, _) => jsonBody({'id': 'x'}),
       decoder: (Object? raw) async => throw StateError('async'),
     );
-    expect(e, isA<ParsingNetworkException>());
+    expect(e, isA<MyParsingNetworkException>());
   });
 
   group('connectivity', () {
@@ -274,13 +281,13 @@ void main() {
       final (:client, :adapter) = makeClient(
         (_, _) => jsonBody({}),
         connectivityProbe: probe,
-        interceptors: <NetworkInterceptor>[interceptor],
+        interceptors: <MyNetworkInterceptor>[interceptor],
       );
 
       await expectLater(
         client.send(_get, decoder: asMap),
         throwsA(
-          isA<ConnectionNetworkException>().having(
+          isA<MyConnectionNetworkException>().having(
             (e) => e.message,
             'message',
             'No internet connection',
@@ -289,7 +296,7 @@ void main() {
       );
       expect(adapter.requests, isEmpty);
       expect(probe.calls, 1);
-      expect(interceptor.errors.single, isA<ConnectionNetworkException>());
+      expect(interceptor.errors.single, isA<MyConnectionNetworkException>());
     });
 
     test('an online probe lets the request through', () async {
@@ -307,12 +314,12 @@ void main() {
       final (:client, :adapter) = makeClient(
         (_, _) => jsonBody({'ok': 1}),
         connectivityProbe: probe,
-        cacheStore: MemoryCacheStore(),
+        cacheStore: MyMemoryCacheStore(),
       );
 
       await client.send(_get, decoder: asMap);
       probe.online = false;
-      final NetworkResponse<Map<String, Object?>> cached = await client.send(
+      final MyNetworkResponse<Map<String, Object?>> cached = await client.send(
         _get,
         decoder: asMap,
       );
@@ -322,39 +329,42 @@ void main() {
     });
   });
 
-  group('NetworkException factories', () {
-    const NetworkRequest request = NetworkRequest(path: '/');
+  group('MyNetworkException factories', () {
+    const MyNetworkRequest request = MyNetworkRequest(path: '/');
 
     test('create the matching subclass with defaults', () {
       expect(
-        NetworkException.unauthorized(
+        MyNetworkException.unauthorized(
           message: 'm',
           request: request,
         ).statusCode,
         401,
       );
       expect(
-        NetworkException.forbidden(message: 'm', request: request).statusCode,
+        MyNetworkException.forbidden(message: 'm', request: request).statusCode,
         403,
       );
       expect(
-        NetworkException.notFound(message: 'm', request: request).statusCode,
+        MyNetworkException.notFound(message: 'm', request: request).statusCode,
         404,
       );
       expect(
-        NetworkException.rateLimited(message: 'm', request: request).statusCode,
+        MyNetworkException.rateLimited(
+          message: 'm',
+          request: request,
+        ).statusCode,
         429,
       );
       expect(
-        NetworkException.cancelled(message: 'm', request: request),
-        isA<CancelledNetworkException>(),
+        MyNetworkException.cancelled(message: 'm', request: request),
+        isA<MyCancelledNetworkException>(),
       );
       expect(
-        NetworkException.storage(message: 'm', request: request),
-        isA<StorageNetworkException>(),
+        MyNetworkException.storage(message: 'm', request: request),
+        isA<MyStorageNetworkException>(),
       );
       expect(
-        NetworkException.validation(
+        MyNetworkException.validation(
           message: 'm',
           request: request,
           statusCode: 422,
@@ -362,14 +372,14 @@ void main() {
         422,
       );
       expect(
-        NetworkException.timeout(message: 'm', request: request).headers,
+        MyNetworkException.timeout(message: 'm', request: request).headers,
         isEmpty,
       );
     });
   });
 }
 
-final class _ForeignToken implements NetworkCancelToken {
+final class _ForeignToken implements MyNetworkCancelToken {
   @override
   bool get isCancelled => false;
 

@@ -3,9 +3,9 @@ import 'package:nexa_core/nexa_core.dart';
 import 'download_request.dart';
 
 /// Completed file download metadata.
-class DownloadResult {
+class MyDownloadResult {
   /// Creates a completed download result.
-  const DownloadResult({
+  const MyDownloadResult({
     required this.file,
     required this.filePath,
     required this.statusCode,
@@ -38,5 +38,5 @@ class DownloadResult {
   final String? mimeType;
 
   /// Effective request used for the completed download.
-  final DownloadRequest request;
+  final MyDownloadRequest request;
 }

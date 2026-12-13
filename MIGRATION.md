@@ -23,7 +23,7 @@ To depend on less, map each old entrypoint to its new library:
 | `extensions/duration.dart`, `map.dart`, `number.dart`, `string.dart` | `package:nexa_core/<same name>` |
 | `localization.dart` | `package:nexa_theme/localization.dart` |
 | `network.dart` | `package:nexa_network/nexa_network.dart` |
-| `services.dart` | `package:nexa_services/nexa_services.dart`; `IPAddressService` and `JwtDecoder` are in `nexa_network` |
+| `services.dart` | `package:nexa_services/nexa_services.dart`; `MyIPAddressService` and `MyJwtDecoder` are in `nexa_network` |
 | URL launcher (`UrlLauncher`, `MyLaunchMode`, ...) | `package:nexa_services/url_launcher.dart` |
 
 ## Breaking changes
@@ -85,10 +85,28 @@ To depend on less, map each old entrypoint to its new library:
   `BiometricFailed(error)`. Use `result.isSuccess` for the old behaviour, or
   `switch` over it. The `message` parameter is now `reason`; pass `context:`
   to take the prompt from `MyTranslations.biometricReason`.
-- **`NetworkClient.clearCache()`** is new; custom `NetworkClient`
-  implementations must add it. Set `NetworkConfig.cacheScope` (for example
+- **`MyNetworkClient.clearCache()`** is new; custom `MyNetworkClient`
+  implementations must add it. Set `MyNetworkConfig.cacheScope` (for example
   `() => session.userId`) so cached responses are never shared between users,
   or call `clearCache()` on sign-out.
+- **`nexa_network` API changes:**
+  - **Caching:** `CacheMode` and the `CachePolicy.memory()` / `.disk()`
+    constructors are gone; the mode never changed anything, because the
+    client always used `cacheStore`. Write `MyCachePolicy(ttl: …)`.
+    `allowStale` is now **`staleIfError`**, with a new meaning: an expired
+    entry is used only when the request fails with a connection error, a
+    timeout or a 5xx (it used to be served forever without refetching).
+  - **`MyNetworkInterceptor.onResponse` is generic:** override
+    `Future<MyNetworkResponse<T>> onResponse<T>(MyNetworkResponse<T> response)`
+    and return `response.copyWith(…)` to change it. Building a new
+    `NetworkResponse<dynamic>` used to crash the request with a `TypeError`.
+  - **`MyIPAddressService.getIPAddress({version})` returns `Future<String>`**
+    and throws `MyIPAddressException` on failure or an empty response.
+    `IPAddressFormat`, `handleJSONResponse`, `defaultErrorMessage` and the
+    `{status, ip_address}` map are gone, and `ipAddressVersion:` is now
+    `version:`. The top-level `getIPAddress` changed the same way.
+  - `RequestMethodX` is gone; `value` and `isIdempotent` are fields of
+    `MyRequestMethod` itself, so `method.value` still works.
 - **`LifecycleEventHandler.isPaused`** can no longer be assigned; it, and
   `stateCurrent`, now read the binding's real lifecycle state.
 - **`List.replaceWhere(predicate, newElement: / replaceWith:)`**, which
@@ -128,6 +146,30 @@ To depend on less, map each old entrypoint to its new library:
   | `CancelableCompleter` | `MyCancelableCompleter` |
 
   `MyPickedFile` and the `logger` instance keep their names.
+
+- **`nexa_network` types take the `My` prefix.** Add `My` to every class,
+  enum, typedef and exception (`NetworkClient` → `MyNetworkClient`,
+  `DioNetworkClient` → `MyDioNetworkClient`, `NotFoundNetworkException` →
+  `MyNotFoundNetworkException`, and so on), except:
+
+  | common_tools | nexa_network |
+  |---|---|
+  | `LogLevel` | `MyNetworkLogLevel` (nexa_core already has `MyLogLevel`) |
+  | `ResponseDecoder` | `MyNetworkResponseDecoder` |
+  | `RequestMethodX` | removed; its members are on `MyRequestMethod` |
+  | `getIPAddress`, `createDioDownloadDelegate` | unchanged (functions) |
+
+  The full list: `MyAuthRefreshStrategy`, `MyCachePolicy`, `MyCacheScope`,
+  `MyCacheStore`, `MyMemoryCacheStore`, `MyNetworkCacheEntry`,
+  `MyConnectivityProbe`, `MyDioCancelToken`, `MyDioDownloadDelegate`,
+  `MyDioNetworkClient`, `MyDownloadArtifact`, `MyPreparedDownload`,
+  `MyDownloadRequest`, `MyDownloadResult`, `MyIPAddressException`,
+  `MyIPAddressService`, `MyIPAddressVersion`, `MyJwtDecoder`,
+  `MyNetworkCancelToken`, `MyNetworkClient`, `MyNetworkConfig`,
+  `MyNetworkException` and its twelve subclasses, `MyNetworkInterceptor`,
+  `MyNetworkLogSink`, `MyNetworkLoggerConfig`, `MyNetworkRequest`,
+  `MyNetworkResponse`, `MyProgressCallback`, `MyRequestMethod`,
+  `MyRetryPolicy` and `MyTokenProvider`.
 
 - **Internals are no longer exported:** `TDPopupBasePanel`, the slider's
   `TDCapsule*` track shapes, `TDLoadingPainter` (unused, removed), the page
@@ -756,9 +798,9 @@ To depend on less, map each old entrypoint to its new library:
     - `image` adds heic, heif, avif and ico; `audio` adds m4a, oga and opus.
     - `MyRegexMatcher.match` returns `false` for an empty `pattern` (it
       matched everything).
-  - `ResponseDecoder` is now `NetworkResponseDecoder` (the old name clashed
+  - `ResponseDecoder` is now `MyNetworkResponseDecoder` (the old name clashed
     with dio's, so importing both needed `hide`).
-  - `JwtDecoder.getExpirationDate` returns `DateTime?`, `getRemainingTime`
+  - `MyJwtDecoder.getExpirationDate` returns `DateTime?`, `getRemainingTime`
     and `getTokenTime` return `Duration?` (null when the claim is missing).
   - `MySliderThemeData.copyWith(themeData:)` is now
     `copyWith(sliderThemeData:)`.
@@ -805,9 +847,9 @@ To depend on less, map each old entrypoint to its new library:
   - `CrossFadedTransition` shows a new child of the same type and key at
     once (it used to keep the old one).
   - `MyMenuButton` / `MyMenuLabel` work in horizontal `MyMenuGroup`s.
-  - `JwtDecoder.isExpired` is false for a token without `exp`, and true at
+  - `MyJwtDecoder.isExpired` is false for a token without `exp`, and true at
     exactly `exp`. A non-numeric `exp` / `iat` throws `FormatException`.
-  - `RetryPolicy(maxAttempts:)` below 1 fails an assert (release builds
+  - `MyRetryPolicy(maxAttempts:)` below 1 fails an assert (release builds
     send once).
   - `MyThrottler()` (default `immediateFirstRun: false`) runs the action when
     the window ends; use `MyThrottler.immediate()` to run it at once.
@@ -854,9 +896,37 @@ To depend on less, map each old entrypoint to its new library:
     for null). File-type checks such as `isPdf` ignore case.
   - `Iterable.joinToString` follows Kotlin: prefix and postfix wrap the whole
     result, and truncation is `1, 2, ...`.
-  - `MemoryCacheStore.read` returns expired entries; the client drops them
-    unless `CachePolicy.allowStale` is set (stale entries used to be
-    unreachable). Custom `CacheStore`s should do the same.
+  - **`nexa_network` requests:**
+    - Query strings written in `path` (`/items?page=2`) are part of the
+      cache key; pages used to share one entry.
+    - A custom `Dio` passed to `MyDioNetworkClient` gets token refresh and
+      error mapping like the built-in one, and an empty `baseUrl` is filled
+      from the config.
+    - Errors thrown by a token provider, connectivity probe, refresh
+      strategy or interceptor reach the caller as a
+      `MyUnknownNetworkException` (with the original as `cause`), and
+      `onError` interceptors run once per failed request.
+    - 429 is retried only if it is in `retryableStatusCodes` (it always
+      was). A `Retry-After` header sets the wait; longer than
+      `MyRetryPolicy.maxRetryAfter` (30 s by default, `null` to ignore the
+      header) means no retry.
+    - Requests that get a 401 at the same time share one `refreshToken()`
+      call, and a request whose token was already replaced retries without
+      refreshing.
+    - Cancelling a request while it waits to retry ends the wait at once.
+    - Native downloads without `savePath` are named after the
+      `Content-Disposition` header, and a failed one leaves no empty temp
+      folder.
+    - Logs at `MyNetworkLogLevel.body` redact `password`, `client_secret`,
+      tokens and similar fields in bodies and query strings; see
+      `MyNetworkLoggerConfig.redactedFields`.
+    - `copyWith` on requests and the config can clear a nullable field
+      (`copyWith(timeout: null)`). `MyNetworkResponse.copyWith` is new.
+    - `MyNetworkException.toString()` names the type and request:
+      `MyNotFoundNetworkException: GET /users/7 → 404: User not found`.
+  - `MyMemoryCacheStore.read` returns expired entries; the client drops them
+    unless `MyCachePolicy.staleIfError` is set (stale entries used to be
+    unreachable). Custom `MyCacheStore`s should do the same.
   - The `decimal`, `decimalWithDp` and `signNumber` input formatters reject
     only the invalid keystroke instead of clearing the field.
   - Tapping the mask of a `MySlidePopupRoute` (action sheets, drawers,

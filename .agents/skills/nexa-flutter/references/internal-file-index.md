@@ -101,7 +101,7 @@ Files under `packages/*/lib/src/` are implementation details. Navigate them when
 | `packages/nexa_core/lib/string.dart` | public facade | core / general | 0 | yes |
 | `packages/nexa_network/lib/nexa_network.dart` | public facade | core / general | 0 | yes |
 | `packages/nexa_network/lib/src/core/auth_refresh_strategy.dart` | internal implementation | core / general | 1 | no |
-| `packages/nexa_network/lib/src/core/cache_policy.dart` | internal implementation | core / general | 2 | no |
+| `packages/nexa_network/lib/src/core/cache_policy.dart` | internal implementation | core / general | 1 | no |
 | `packages/nexa_network/lib/src/core/cache_store.dart` | internal implementation | core / general | 3 | no |
 | `packages/nexa_network/lib/src/core/connectivity_probe.dart` | internal implementation | core / general | 1 | no |
 | `packages/nexa_network/lib/src/core/download_request.dart` | internal implementation | core / general | 1 | no |
@@ -114,7 +114,7 @@ Files under `packages/*/lib/src/` are implementation details. Navigate them when
 | `packages/nexa_network/lib/src/core/network_exception.dart` | internal implementation | core / general | 13 | no |
 | `packages/nexa_network/lib/src/core/network_interceptor.dart` | internal implementation | core / general | 1 | no |
 | `packages/nexa_network/lib/src/core/network_logger_config.dart` | internal implementation | core / general | 2 | no |
-| `packages/nexa_network/lib/src/core/network_method.dart` | internal implementation | core / general | 2 | no |
+| `packages/nexa_network/lib/src/core/network_method.dart` | internal implementation | core / general | 1 | no |
 | `packages/nexa_network/lib/src/core/network_request.dart` | internal implementation | core / general | 2 | no |
 | `packages/nexa_network/lib/src/core/network_response.dart` | internal implementation | core / general | 1 | no |
 | `packages/nexa_network/lib/src/core/network_response_decoder.dart` | internal implementation | core / general | 1 | no |
@@ -128,7 +128,7 @@ Files under `packages/*/lib/src/` are implementation details. Navigate them when
 | `packages/nexa_network/lib/src/dio/dio_network_client.dart` | internal implementation | core / general | 1 | no |
 | `packages/nexa_network/lib/src/dio/index.dart` | internal export index | core / general | 0 | no |
 | `packages/nexa_network/lib/src/dio/network_log_interceptor.dart` | internal implementation | core / general | 0 | no |
-| `packages/nexa_network/lib/src/services/ip_address.dart` | internal implementation | files-services / ip_address | 6 | no |
+| `packages/nexa_network/lib/src/services/ip_address.dart` | internal implementation | files-services / ip_address | 4 | no |
 | `packages/nexa_network/lib/src/services/jwt_decoder.dart` | internal implementation | files-services / jwt_decoder | 1 | no |
 | `packages/nexa_services/lib/nexa_services.dart` | public facade | core / general | 0 | yes |
 | `packages/nexa_services/lib/src/services/biometric.dart` | internal implementation | files-services / biometric | 8 | no |

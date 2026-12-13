@@ -1,7 +1,7 @@
 /// A cached network payload with metadata used by the transport.
-class NetworkCacheEntry {
+class MyNetworkCacheEntry {
   /// Creates a cache entry.
-  const NetworkCacheEntry({
+  const MyNetworkCacheEntry({
     required this.rawData,
     required this.statusCode,
     required this.headers,
@@ -29,12 +29,12 @@ class NetworkCacheEntry {
 }
 
 /// Storage contract for cached network responses.
-abstract interface class CacheStore {
+abstract interface class MyCacheStore {
   /// Reads a cached entry for [key].
-  Future<NetworkCacheEntry?> read(String key);
+  Future<MyNetworkCacheEntry?> read(String key);
 
   /// Writes [entry] to [key].
-  Future<void> write(String key, NetworkCacheEntry entry);
+  Future<void> write(String key, MyNetworkCacheEntry entry);
 
   /// Removes an entry from the store.
   Future<void> remove(String key);
@@ -44,11 +44,12 @@ abstract interface class CacheStore {
 }
 
 /// In-memory cache store for lightweight caching needs.
-class MemoryCacheStore implements CacheStore {
+class MyMemoryCacheStore implements MyCacheStore {
   /// Creates an in-memory cache store.
-  MemoryCacheStore();
+  MyMemoryCacheStore();
 
-  final Map<String, NetworkCacheEntry> _entries = <String, NetworkCacheEntry>{};
+  final Map<String, MyNetworkCacheEntry> _entries =
+      <String, MyNetworkCacheEntry>{};
 
   @override
   Future<void> clear() async {
@@ -58,9 +59,9 @@ class MemoryCacheStore implements CacheStore {
   /// Returns the entry for [key], expired or not.
   ///
   /// Expired entries are kept so the client can serve them when the request's
-  /// `CachePolicy.allowStale` is set; otherwise the client removes them.
+  /// `MyCachePolicy.allowStale` is set; otherwise the client removes them.
   @override
-  Future<NetworkCacheEntry?> read(String key) async => _entries[key];
+  Future<MyNetworkCacheEntry?> read(String key) async => _entries[key];
 
   @override
   Future<void> remove(String key) async {
@@ -68,7 +69,7 @@ class MemoryCacheStore implements CacheStore {
   }
 
   @override
-  Future<void> write(String key, NetworkCacheEntry entry) async {
+  Future<void> write(String key, MyNetworkCacheEntry entry) async {
     _entries[key] = entry;
   }
 }

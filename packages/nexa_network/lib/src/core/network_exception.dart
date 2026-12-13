@@ -1,9 +1,9 @@
 import 'network_request.dart';
 
 /// Base type for all transport-independent network failures.
-sealed class NetworkException implements Exception {
+sealed class MyNetworkException implements Exception {
   /// Creates a network exception.
-  const NetworkException({
+  const MyNetworkException({
     required this.message,
     required this.request,
     this.statusCode,
@@ -14,15 +14,15 @@ sealed class NetworkException implements Exception {
   });
 
   /// Creates a connectivity exception.
-  factory NetworkException.connection({
+  factory MyNetworkException.connection({
     required String message,
-    required NetworkRequest request,
+    required MyNetworkRequest request,
     Object? responseBody,
     Map<String, List<String>> headers = const <String, List<String>>{},
     Object? cause,
     StackTrace? stackTrace,
   }) {
-    return ConnectionNetworkException(
+    return MyConnectionNetworkException(
       message: message,
       request: request,
       responseBody: responseBody,
@@ -33,15 +33,15 @@ sealed class NetworkException implements Exception {
   }
 
   /// Creates a timeout exception.
-  factory NetworkException.timeout({
+  factory MyNetworkException.timeout({
     required String message,
-    required NetworkRequest request,
+    required MyNetworkRequest request,
     Object? responseBody,
     Map<String, List<String>> headers = const <String, List<String>>{},
     Object? cause,
     StackTrace? stackTrace,
   }) {
-    return TimeoutNetworkException(
+    return MyTimeoutNetworkException(
       message: message,
       request: request,
       responseBody: responseBody,
@@ -52,15 +52,15 @@ sealed class NetworkException implements Exception {
   }
 
   /// Creates a cancellation exception.
-  factory NetworkException.cancelled({
+  factory MyNetworkException.cancelled({
     required String message,
-    required NetworkRequest request,
+    required MyNetworkRequest request,
     Object? responseBody,
     Map<String, List<String>> headers = const <String, List<String>>{},
     Object? cause,
     StackTrace? stackTrace,
   }) {
-    return CancelledNetworkException(
+    return MyCancelledNetworkException(
       message: message,
       request: request,
       responseBody: responseBody,
@@ -71,16 +71,16 @@ sealed class NetworkException implements Exception {
   }
 
   /// Creates an unauthorized exception.
-  factory NetworkException.unauthorized({
+  factory MyNetworkException.unauthorized({
     required String message,
-    required NetworkRequest request,
+    required MyNetworkRequest request,
     int statusCode = 401,
     Object? responseBody,
     Map<String, List<String>> headers = const <String, List<String>>{},
     Object? cause,
     StackTrace? stackTrace,
   }) {
-    return UnauthorizedNetworkException(
+    return MyUnauthorizedNetworkException(
       message: message,
       request: request,
       statusCode: statusCode,
@@ -92,16 +92,16 @@ sealed class NetworkException implements Exception {
   }
 
   /// Creates a forbidden exception.
-  factory NetworkException.forbidden({
+  factory MyNetworkException.forbidden({
     required String message,
-    required NetworkRequest request,
+    required MyNetworkRequest request,
     int statusCode = 403,
     Object? responseBody,
     Map<String, List<String>> headers = const <String, List<String>>{},
     Object? cause,
     StackTrace? stackTrace,
   }) {
-    return ForbiddenNetworkException(
+    return MyForbiddenNetworkException(
       message: message,
       request: request,
       statusCode: statusCode,
@@ -113,16 +113,16 @@ sealed class NetworkException implements Exception {
   }
 
   /// Creates a not-found exception.
-  factory NetworkException.notFound({
+  factory MyNetworkException.notFound({
     required String message,
-    required NetworkRequest request,
+    required MyNetworkRequest request,
     int statusCode = 404,
     Object? responseBody,
     Map<String, List<String>> headers = const <String, List<String>>{},
     Object? cause,
     StackTrace? stackTrace,
   }) {
-    return NotFoundNetworkException(
+    return MyNotFoundNetworkException(
       message: message,
       request: request,
       statusCode: statusCode,
@@ -134,16 +134,16 @@ sealed class NetworkException implements Exception {
   }
 
   /// Creates a validation exception.
-  factory NetworkException.validation({
+  factory MyNetworkException.validation({
     required String message,
-    required NetworkRequest request,
+    required MyNetworkRequest request,
     required int statusCode,
     Object? responseBody,
     Map<String, List<String>> headers = const <String, List<String>>{},
     Object? cause,
     StackTrace? stackTrace,
   }) {
-    return ValidationNetworkException(
+    return MyValidationNetworkException(
       message: message,
       request: request,
       statusCode: statusCode,
@@ -155,16 +155,16 @@ sealed class NetworkException implements Exception {
   }
 
   /// Creates a rate-limited exception.
-  factory NetworkException.rateLimited({
+  factory MyNetworkException.rateLimited({
     required String message,
-    required NetworkRequest request,
+    required MyNetworkRequest request,
     int statusCode = 429,
     Object? responseBody,
     Map<String, List<String>> headers = const <String, List<String>>{},
     Object? cause,
     StackTrace? stackTrace,
   }) {
-    return RateLimitedNetworkException(
+    return MyRateLimitedNetworkException(
       message: message,
       request: request,
       statusCode: statusCode,
@@ -176,16 +176,16 @@ sealed class NetworkException implements Exception {
   }
 
   /// Creates a server exception.
-  factory NetworkException.server({
+  factory MyNetworkException.server({
     required String message,
-    required NetworkRequest request,
+    required MyNetworkRequest request,
     required int statusCode,
     Object? responseBody,
     Map<String, List<String>> headers = const <String, List<String>>{},
     Object? cause,
     StackTrace? stackTrace,
   }) {
-    return ServerNetworkException(
+    return MyServerNetworkException(
       message: message,
       request: request,
       statusCode: statusCode,
@@ -197,15 +197,15 @@ sealed class NetworkException implements Exception {
   }
 
   /// Creates a parsing exception.
-  factory NetworkException.parsing({
+  factory MyNetworkException.parsing({
     required String message,
-    required NetworkRequest request,
+    required MyNetworkRequest request,
     Object? responseBody,
     Map<String, List<String>> headers = const <String, List<String>>{},
     Object? cause,
     StackTrace? stackTrace,
   }) {
-    return ParsingNetworkException(
+    return MyParsingNetworkException(
       message: message,
       request: request,
       responseBody: responseBody,
@@ -216,15 +216,15 @@ sealed class NetworkException implements Exception {
   }
 
   /// Creates a storage exception.
-  factory NetworkException.storage({
+  factory MyNetworkException.storage({
     required String message,
-    required NetworkRequest request,
+    required MyNetworkRequest request,
     Object? responseBody,
     Map<String, List<String>> headers = const <String, List<String>>{},
     Object? cause,
     StackTrace? stackTrace,
   }) {
-    return StorageNetworkException(
+    return MyStorageNetworkException(
       message: message,
       request: request,
       responseBody: responseBody,
@@ -235,16 +235,16 @@ sealed class NetworkException implements Exception {
   }
 
   /// Creates an unknown exception.
-  factory NetworkException.unknown({
+  factory MyNetworkException.unknown({
     required String message,
-    required NetworkRequest request,
+    required MyNetworkRequest request,
     int? statusCode,
     Object? responseBody,
     Map<String, List<String>> headers = const <String, List<String>>{},
     Object? cause,
     StackTrace? stackTrace,
   }) {
-    return UnknownNetworkException(
+    return MyUnknownNetworkException(
       message: message,
       request: request,
       statusCode: statusCode,
@@ -259,7 +259,7 @@ sealed class NetworkException implements Exception {
   final String message;
 
   /// Request that produced the failure.
-  final NetworkRequest request;
+  final MyNetworkRequest request;
 
   /// HTTP status code when available.
   final int? statusCode;
@@ -276,16 +276,36 @@ sealed class NetworkException implements Exception {
   /// Stack trace captured for the failure.
   final StackTrace? stackTrace;
 
+  /// Describes the failure and the request it belongs to, for example
+  /// `MyNotFoundNetworkException: GET /users/7 → 404: User not found`.
   @override
   String toString() {
-    return 'NetworkException(message: $message, statusCode: $statusCode)';
+    final String status = statusCode == null ? '' : ' → $statusCode';
+    return '$_typeName: ${request.method.value} ${request.path}$status: '
+        '$message';
   }
+
+  // Spelled out because runtimeType names are minified on the web.
+  String get _typeName => switch (this) {
+    MyConnectionNetworkException() => 'MyConnectionNetworkException',
+    MyTimeoutNetworkException() => 'MyTimeoutNetworkException',
+    MyCancelledNetworkException() => 'MyCancelledNetworkException',
+    MyUnauthorizedNetworkException() => 'MyUnauthorizedNetworkException',
+    MyForbiddenNetworkException() => 'MyForbiddenNetworkException',
+    MyNotFoundNetworkException() => 'MyNotFoundNetworkException',
+    MyValidationNetworkException() => 'MyValidationNetworkException',
+    MyRateLimitedNetworkException() => 'MyRateLimitedNetworkException',
+    MyServerNetworkException() => 'MyServerNetworkException',
+    MyParsingNetworkException() => 'MyParsingNetworkException',
+    MyStorageNetworkException() => 'MyStorageNetworkException',
+    MyUnknownNetworkException() => 'MyUnknownNetworkException',
+  };
 }
 
 /// Raised when the request cannot reach the network.
-final class ConnectionNetworkException extends NetworkException {
+final class MyConnectionNetworkException extends MyNetworkException {
   /// Creates a connectivity exception.
-  const ConnectionNetworkException({
+  const MyConnectionNetworkException({
     required super.message,
     required super.request,
     super.responseBody,
@@ -296,9 +316,9 @@ final class ConnectionNetworkException extends NetworkException {
 }
 
 /// Raised when the request times out.
-final class TimeoutNetworkException extends NetworkException {
+final class MyTimeoutNetworkException extends MyNetworkException {
   /// Creates a timeout exception.
-  const TimeoutNetworkException({
+  const MyTimeoutNetworkException({
     required super.message,
     required super.request,
     super.responseBody,
@@ -309,9 +329,9 @@ final class TimeoutNetworkException extends NetworkException {
 }
 
 /// Raised when the request is cancelled.
-final class CancelledNetworkException extends NetworkException {
+final class MyCancelledNetworkException extends MyNetworkException {
   /// Creates a cancellation exception.
-  const CancelledNetworkException({
+  const MyCancelledNetworkException({
     required super.message,
     required super.request,
     super.responseBody,
@@ -322,9 +342,9 @@ final class CancelledNetworkException extends NetworkException {
 }
 
 /// Raised after a `401 Unauthorized` response.
-final class UnauthorizedNetworkException extends NetworkException {
+final class MyUnauthorizedNetworkException extends MyNetworkException {
   /// Creates an unauthorized exception.
-  const UnauthorizedNetworkException({
+  const MyUnauthorizedNetworkException({
     required super.message,
     required super.request,
     super.statusCode = 401,
@@ -336,9 +356,9 @@ final class UnauthorizedNetworkException extends NetworkException {
 }
 
 /// Raised after a `403 Forbidden` response.
-final class ForbiddenNetworkException extends NetworkException {
+final class MyForbiddenNetworkException extends MyNetworkException {
   /// Creates a forbidden exception.
-  const ForbiddenNetworkException({
+  const MyForbiddenNetworkException({
     required super.message,
     required super.request,
     super.statusCode = 403,
@@ -350,9 +370,9 @@ final class ForbiddenNetworkException extends NetworkException {
 }
 
 /// Raised after a `404 Not Found` response.
-final class NotFoundNetworkException extends NetworkException {
+final class MyNotFoundNetworkException extends MyNetworkException {
   /// Creates a not-found exception.
-  const NotFoundNetworkException({
+  const MyNotFoundNetworkException({
     required super.message,
     required super.request,
     super.statusCode = 404,
@@ -364,9 +384,9 @@ final class NotFoundNetworkException extends NetworkException {
 }
 
 /// Raised after a client-side validation response such as `400` or `422`.
-final class ValidationNetworkException extends NetworkException {
+final class MyValidationNetworkException extends MyNetworkException {
   /// Creates a validation exception.
-  const ValidationNetworkException({
+  const MyValidationNetworkException({
     required super.message,
     required super.request,
     required super.statusCode,
@@ -378,9 +398,9 @@ final class ValidationNetworkException extends NetworkException {
 }
 
 /// Raised after a `429 Too Many Requests` response.
-final class RateLimitedNetworkException extends NetworkException {
+final class MyRateLimitedNetworkException extends MyNetworkException {
   /// Creates a rate-limited exception.
-  const RateLimitedNetworkException({
+  const MyRateLimitedNetworkException({
     required super.message,
     required super.request,
     super.statusCode = 429,
@@ -392,9 +412,9 @@ final class RateLimitedNetworkException extends NetworkException {
 }
 
 /// Raised after a `5xx` server-side response.
-final class ServerNetworkException extends NetworkException {
+final class MyServerNetworkException extends MyNetworkException {
   /// Creates a server exception.
-  const ServerNetworkException({
+  const MyServerNetworkException({
     required super.message,
     required super.request,
     required super.statusCode,
@@ -406,9 +426,9 @@ final class ServerNetworkException extends NetworkException {
 }
 
 /// Raised when the raw payload cannot be decoded into the requested model.
-final class ParsingNetworkException extends NetworkException {
+final class MyParsingNetworkException extends MyNetworkException {
   /// Creates a parsing exception.
-  const ParsingNetworkException({
+  const MyParsingNetworkException({
     required super.message,
     required super.request,
     super.responseBody,
@@ -419,9 +439,9 @@ final class ParsingNetworkException extends NetworkException {
 }
 
 /// Raised when a local file system operation fails.
-final class StorageNetworkException extends NetworkException {
+final class MyStorageNetworkException extends MyNetworkException {
   /// Creates a storage exception.
-  const StorageNetworkException({
+  const MyStorageNetworkException({
     required super.message,
     required super.request,
     super.responseBody,
@@ -432,9 +452,9 @@ final class StorageNetworkException extends NetworkException {
 }
 
 /// Raised when no more specific exception matches.
-final class UnknownNetworkException extends NetworkException {
+final class MyUnknownNetworkException extends MyNetworkException {
   /// Creates an unknown exception.
-  const UnknownNetworkException({
+  const MyUnknownNetworkException({
     required super.message,
     required super.request,
     super.statusCode,

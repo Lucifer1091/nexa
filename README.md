@@ -11,7 +11,7 @@ each package under `packages/` is published to pub.dev on its own, and
 | Package | What it contains | Needs Flutter |
 |---|---|---|
 | [nexa_core](packages/nexa_core) | Extensions, utilities, `Either`, `MyPickedFile` | no |
-| [nexa_network](packages/nexa_network) | `NetworkClient` and its Dio implementation | no |
+| [nexa_network](packages/nexa_network) | `MyNetworkClient` and its Dio implementation | no |
 | [nexa_theme](packages/nexa_theme) | Color schemes, Geist typography, translations | yes |
 | [nexa_ui](packages/nexa_ui) | Components, layout, overlays, `MyUILayer` | yes |
 | [nexa_services](packages/nexa_services) | Biometrics, file and image picking, URL launching | yes |

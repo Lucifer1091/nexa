@@ -3,9 +3,9 @@ import 'package:dio/dio.dart';
 import '../core/network_cancel_token.dart';
 
 /// Network cancellation token backed by Dio's [CancelToken].
-class DioCancelToken implements NetworkCancelToken {
+class MyDioCancelToken implements MyNetworkCancelToken {
   /// Creates a Dio-backed cancellation token.
-  DioCancelToken({CancelToken? token}) : _token = token ?? CancelToken();
+  MyDioCancelToken({CancelToken? token}) : _token = token ?? CancelToken();
 
   final CancelToken _token;
 

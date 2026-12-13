@@ -3,17 +3,17 @@ import 'network_cancel_token.dart';
 import 'network_method.dart';
 import 'retry_policy.dart';
 
-const Object _bodyNotOverridden = Object();
+const Object _unset = Object();
 
 /// Signature for transfer progress notifications.
-typedef ProgressCallback = void Function(int count, int total);
+typedef MyProgressCallback = void Function(int count, int total);
 
 /// Immutable description of a transport request.
-class NetworkRequest {
+class MyNetworkRequest {
   /// Creates a request description.
-  const NetworkRequest({
+  const MyNetworkRequest({
     required this.path,
-    this.method = RequestMethod.get,
+    this.method = MyRequestMethod.get,
     this.query = const <String, dynamic>{},
     this.headers = const <String, String>{},
     this.body,
@@ -32,7 +32,7 @@ class NetworkRequest {
   final String path;
 
   /// HTTP method.
-  final RequestMethod method;
+  final MyRequestMethod method;
 
   /// Query parameters appended to the request URL.
   final Map<String, dynamic> query;
@@ -53,55 +53,70 @@ class NetworkRequest {
   final bool requiresAuth;
 
   /// Retry policy override for this request.
-  final RetryPolicy? retryPolicy;
+  final MyRetryPolicy? retryPolicy;
 
   /// Cache policy override for this request.
-  final CachePolicy? cachePolicy;
+  final MyCachePolicy? cachePolicy;
 
   /// Optional transport-specific cancellation handle.
-  final NetworkCancelToken? cancelToken;
+  final MyNetworkCancelToken? cancelToken;
 
   /// Extra metadata carried alongside the request.
   final Map<String, Object?> extra;
 
   /// Callback invoked as bytes are uploaded.
-  final ProgressCallback? onSendProgress;
+  final MyProgressCallback? onSendProgress;
 
   /// Callback invoked as bytes are downloaded.
-  final ProgressCallback? onReceiveProgress;
+  final MyProgressCallback? onReceiveProgress;
 
   /// Creates a new request with overridden values.
-  NetworkRequest copyWith({
+  ///
+  /// Pass `null` to clear a nullable field, for example
+  /// `copyWith(timeout: null)` to fall back to the default timeout.
+  MyNetworkRequest copyWith({
     String? path,
-    RequestMethod? method,
+    MyRequestMethod? method,
     Map<String, dynamic>? query,
     Map<String, String>? headers,
-    Object? body = _bodyNotOverridden,
-    String? contentType,
-    Duration? timeout,
+    Object? body = _unset,
+    Object? contentType = _unset,
+    Object? timeout = _unset,
     bool? requiresAuth,
-    RetryPolicy? retryPolicy,
-    CachePolicy? cachePolicy,
-    NetworkCancelToken? cancelToken,
+    Object? retryPolicy = _unset,
+    Object? cachePolicy = _unset,
+    Object? cancelToken = _unset,
     Map<String, Object?>? extra,
-    ProgressCallback? onSendProgress,
-    ProgressCallback? onReceiveProgress,
+    Object? onSendProgress = _unset,
+    Object? onReceiveProgress = _unset,
   }) {
-    return NetworkRequest(
+    return MyNetworkRequest(
       path: path ?? this.path,
       method: method ?? this.method,
       query: query ?? this.query,
       headers: headers ?? this.headers,
-      body: identical(body, _bodyNotOverridden) ? this.body : body,
-      contentType: contentType ?? this.contentType,
-      timeout: timeout ?? this.timeout,
+      body: identical(body, _unset) ? this.body : body,
+      contentType: identical(contentType, _unset)
+          ? this.contentType
+          : contentType as String?,
+      timeout: identical(timeout, _unset) ? this.timeout : timeout as Duration?,
       requiresAuth: requiresAuth ?? this.requiresAuth,
-      retryPolicy: retryPolicy ?? this.retryPolicy,
-      cachePolicy: cachePolicy ?? this.cachePolicy,
-      cancelToken: cancelToken ?? this.cancelToken,
+      retryPolicy: identical(retryPolicy, _unset)
+          ? this.retryPolicy
+          : retryPolicy as MyRetryPolicy?,
+      cachePolicy: identical(cachePolicy, _unset)
+          ? this.cachePolicy
+          : cachePolicy as MyCachePolicy?,
+      cancelToken: identical(cancelToken, _unset)
+          ? this.cancelToken
+          : cancelToken as MyNetworkCancelToken?,
       extra: extra ?? this.extra,
-      onSendProgress: onSendProgress ?? this.onSendProgress,
-      onReceiveProgress: onReceiveProgress ?? this.onReceiveProgress,
+      onSendProgress: identical(onSendProgress, _unset)
+          ? this.onSendProgress
+          : onSendProgress as MyProgressCallback?,
+      onReceiveProgress: identical(onReceiveProgress, _unset)
+          ? this.onReceiveProgress
+          : onReceiveProgress as MyProgressCallback?,
     );
   }
 }

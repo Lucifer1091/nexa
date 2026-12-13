@@ -14,7 +14,7 @@ final class User {
 }
 
 /// Reads the signed-in user's access token, for example from secure storage.
-final class SessionTokens implements TokenProvider {
+final class SessionTokens implements MyTokenProvider {
   String? accessToken = 'secret';
 
   @override
@@ -23,40 +23,40 @@ final class SessionTokens implements TokenProvider {
 
 Future<void> main() async {
   final tokens = SessionTokens();
-  final NetworkClient client = DioNetworkClient(
-    config: NetworkConfig(
+  final MyNetworkClient client = MyDioNetworkClient(
+    config: MyNetworkConfig(
       baseUrl: 'https://api.example.com',
       tokenProvider: tokens,
       // Up to 3 attempts on connection errors, timeouts, 408, 429 and 5xx,
       // with exponential backoff and jitter.
-      defaultRetryPolicy: RetryPolicy.standard,
+      defaultRetryPolicy: MyRetryPolicy.standard,
       // Keeps cached responses of different users apart.
       cacheScope: () => tokens.accessToken,
-      cacheStore: MemoryCacheStore(),
+      cacheStore: MyMemoryCacheStore(),
     ),
   );
 
   try {
     final response = await client.send(
-      const NetworkRequest(
+      const MyNetworkRequest(
         path: '/users/me',
         requiresAuth: true,
-        cachePolicy: CachePolicy.memory(ttl: Duration(minutes: 1)),
+        cachePolicy: MyCachePolicy(ttl: Duration(minutes: 1)),
       ),
       decoder: (json) => User.fromJson(json! as Map<String, Object?>),
     );
     print('Hello, ${response.data.name}');
 
     final download = await client.download(
-      const DownloadRequest(path: '/reports/latest.pdf'),
+      const MyDownloadRequest(path: '/reports/latest.pdf'),
     );
     print('Saved ${download.bytesWritten} bytes to ${download.filePath}');
-  } on NetworkException catch (error) {
-    // NetworkException is sealed: switch over it to handle each case.
+  } on MyNetworkException catch (error) {
+    // MyNetworkException is sealed: switch over it to handle each case.
     final message = switch (error) {
-      ConnectionNetworkException() => 'You are offline.',
-      UnauthorizedNetworkException() => 'Please sign in again.',
-      NotFoundNetworkException() => 'Not found.',
+      MyConnectionNetworkException() => 'You are offline.',
+      MyUnauthorizedNetworkException() => 'Please sign in again.',
+      MyNotFoundNetworkException() => 'Not found.',
       _ => error.message,
     };
     print(message);

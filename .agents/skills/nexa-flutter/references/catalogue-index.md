@@ -3,7 +3,7 @@
 
 - Source boundary: `packages/*/lib/**/*.dart`
 - Inventoried Dart files: 589
-- Supported public symbols: 960
+- Supported public symbols: 956
 
 ## Domains
 
@@ -22,8 +22,8 @@
 - [Context and widget extensions](extensions-context-widget.md) — 8 symbols
 - [Value extensions](extensions-values.md) — 84 symbols
 - [Networking](networking.md) — 0 symbols
-- [Files and services](files-and-services.md) — 20 symbols
-- [Utilities and data types](utilities-and-data-types.md) — 128 symbols
+- [Files and services](files-and-services.md) — 18 symbols
+- [Utilities and data types](utilities-and-data-types.md) — 126 symbols
 - [Localization](localization.md) — 4 symbols
 
 ## Lookup

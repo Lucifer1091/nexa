@@ -18,60 +18,60 @@ String _token(Object? payload) =>
 int _epochSeconds(DateTime time) => time.millisecondsSinceEpoch ~/ 1000;
 
 void main() {
-  group('JwtDecoder without an exp claim', () {
+  group('MyJwtDecoder without an exp claim', () {
     final String token = _token({'sub': 'user'});
 
     test('is not expired (exp is optional, RFC 7519)', () {
-      expect(JwtDecoder.isExpired(token), isFalse);
+      expect(MyJwtDecoder.isExpired(token), isFalse);
     });
 
     test('has no expiration date or remaining time', () {
-      expect(JwtDecoder.getExpirationDate(token), isNull);
-      expect(JwtDecoder.getRemainingTime(token), isNull);
+      expect(MyJwtDecoder.getExpirationDate(token), isNull);
+      expect(MyJwtDecoder.getRemainingTime(token), isNull);
     });
 
     test('an explicit null exp counts as absent', () {
-      expect(JwtDecoder.isExpired(_token({'exp': null})), isFalse);
+      expect(MyJwtDecoder.isExpired(_token({'exp': null})), isFalse);
     });
 
     test('getTokenTime is null without an iat claim', () {
-      expect(JwtDecoder.getTokenTime(token), isNull);
+      expect(MyJwtDecoder.getTokenTime(token), isNull);
     });
 
     test('a non-numeric exp is rejected rather than read as epoch', () {
       final String bad = _token({'exp': 'soon'});
-      expect(() => JwtDecoder.isExpired(bad), throwsFormatException);
-      expect(() => JwtDecoder.getExpirationDate(bad), throwsFormatException);
-      expect(() => JwtDecoder.getRemainingTime(bad), throwsFormatException);
+      expect(() => MyJwtDecoder.isExpired(bad), throwsFormatException);
+      expect(() => MyJwtDecoder.getExpirationDate(bad), throwsFormatException);
+      expect(() => MyJwtDecoder.getRemainingTime(bad), throwsFormatException);
     });
 
     test('a token is expired at the exp instant', () {
       final int exp = _epochSeconds(DateTime.now());
-      expect(JwtDecoder.isExpired(_token({'exp': exp})), isTrue);
+      expect(MyJwtDecoder.isExpired(_token({'exp': exp})), isTrue);
     });
   });
 
-  group('NetworkResponseDecoder', () {
+  group('MyNetworkResponseDecoder', () {
     test('does not clash with dio ResponseDecoder', () {
       int decodeInt(Object? raw) => raw! as int;
       String decodeBody(List<int> bytes, RequestOptions o, ResponseBody b) =>
           '';
-      final NetworkResponseDecoder<int> ours = decodeInt;
+      final MyNetworkResponseDecoder<int> ours = decodeInt;
       final ResponseDecoder dios = decodeBody;
       expect(ours(3), 3);
       expect(dios, isNotNull);
     });
   });
 
-  group('RetryPolicy.maxAttempts', () {
+  group('MyRetryPolicy.maxAttempts', () {
     test('below 1 is rejected', () {
       for (final int attempts in <int>[0, -1]) {
         expect(
-          () => RetryPolicy(maxAttempts: attempts),
+          () => MyRetryPolicy(maxAttempts: attempts),
           throwsA(isA<AssertionError>()),
         );
         expect(
-          () => RetryPolicy.standard.copyWith(maxAttempts: attempts),
+          () => MyRetryPolicy.standard.copyWith(maxAttempts: attempts),
           throwsA(isA<AssertionError>()),
         );
       }
@@ -83,8 +83,8 @@ void main() {
         retryPolicy: fastRetry.copyWith(maxAttempts: 1),
       );
       await expectLater(
-        client.send(const NetworkRequest(path: '/x'), decoder: asMap),
-        throwsA(isA<ServerNetworkException>()),
+        client.send(const MyNetworkRequest(path: '/x'), decoder: asMap),
+        throwsA(isA<MyServerNetworkException>()),
       );
       expect(adapter.requests, hasLength(1));
     });

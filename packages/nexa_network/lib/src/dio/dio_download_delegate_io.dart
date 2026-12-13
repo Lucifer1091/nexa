@@ -12,57 +12,54 @@ import '../core/network_request.dart';
 import './dio_download_delegate.dart';
 
 /// Creates the native download delegate.
-DioDownloadDelegate createDioDownloadDelegate() {
+MyDioDownloadDelegate createDioDownloadDelegate() {
   return const IoDioDownloadDelegate();
 }
 
 /// Native/mobile/desktop download delegate backed by `dart:io`.
-class IoDioDownloadDelegate implements DioDownloadDelegate {
+class IoDioDownloadDelegate implements MyDioDownloadDelegate {
   /// Creates the native delegate.
   const IoDioDownloadDelegate();
 
+  /// Without a `savePath`, the download is staged in the system temp folder
+  /// and only gets its own folder once it succeeds (see [finalize]).
   @override
-  Future<PreparedDownload> prepare({
-    required DownloadRequest request,
-    required NetworkRequest networkRequest,
+  Future<MyPreparedDownload> prepare({
+    required MyDownloadRequest request,
+    required MyNetworkRequest networkRequest,
   }) async {
     final String suggestedFileName = inferDownloadFileName(request.path);
-    final String finalPath = await _resolveFinalPath(
-      request: request,
-      suggestedFileName: suggestedFileName,
-    );
-    final File destinationFile = File(finalPath);
-    final File tempFile = File(_temporaryDownloadPath(finalPath));
+    final String? savePath = request.savePath;
+    if (savePath == null || savePath.trim().isEmpty) {
+      return MyPreparedDownload(
+        suggestedFileName: suggestedFileName,
+        tempPath: path.join(
+          Directory.systemTemp.path,
+          'nexa_download_${MyGuid.uuid()}.part',
+        ),
+      );
+    }
 
+    final File destinationFile = File(savePath);
+    final MyPreparedDownload prepared = MyPreparedDownload(
+      suggestedFileName: suggestedFileName,
+      filePath: savePath,
+      tempPath: _temporaryDownloadPath(savePath),
+    );
     try {
       if (!await destinationFile.parent.exists()) {
         await destinationFile.parent.create(recursive: true);
       }
       if (!request.overwriteExisting && await destinationFile.exists()) {
-        throw NetworkException.storage(
+        throw MyNetworkException.storage(
           message: 'Destination file already exists: ${destinationFile.path}',
           request: networkRequest,
         );
       }
-
-      await cleanup(
-        preparedDownload: PreparedDownload(
-          suggestedFileName: suggestedFileName,
-          filePath: finalPath,
-          tempPath: tempFile.path,
-        ),
-        networkRequest: networkRequest,
-      );
-
-      return PreparedDownload(
-        suggestedFileName: suggestedFileName,
-        filePath: finalPath,
-        tempPath: tempFile.path,
-      );
-    } on NetworkException {
-      rethrow;
+      await cleanup(preparedDownload: prepared, networkRequest: networkRequest);
+      return prepared;
     } on FileSystemException catch (error, stackTrace) {
-      throw NetworkException.storage(
+      throw MyNetworkException.storage(
         message: 'Failed to prepare download destination',
         request: networkRequest,
         cause: error,
@@ -74,8 +71,8 @@ class IoDioDownloadDelegate implements DioDownloadDelegate {
   @override
   Future<Response<dynamic>> dispatch({
     required Dio dio,
-    required NetworkRequest request,
-    required PreparedDownload preparedDownload,
+    required MyNetworkRequest request,
+    required MyPreparedDownload preparedDownload,
     required Map<String, String> headers,
     required CancelToken? cancelToken,
     required Duration timeout,
@@ -98,24 +95,48 @@ class IoDioDownloadDelegate implements DioDownloadDelegate {
     );
   }
 
+  /// Moves the finished download into place.
+  ///
+  /// Without a `savePath`, the file goes into a new folder in the system temp
+  /// folder, named after the response's `Content-Disposition` header, or
+  /// the last part of the URL when there is none.
   @override
-  Future<DownloadArtifact> finalize({
-    required DownloadRequest request,
-    required NetworkRequest networkRequest,
-    required PreparedDownload preparedDownload,
+  Future<MyDownloadArtifact> finalize({
+    required MyDownloadRequest request,
+    required MyNetworkRequest networkRequest,
+    required MyPreparedDownload preparedDownload,
     required Response<dynamic> response,
   }) async {
-    final String finalPath = preparedDownload.filePath!;
-    final File destinationFile = File(finalPath);
     final File tempFile = File(preparedDownload.tempPath!);
-
     if (!await tempFile.exists()) {
-      throw NetworkException.storage(
+      throw MyNetworkException.storage(
         message: 'Temporary download file is missing',
         request: networkRequest,
       );
     }
-
+    Directory? ownDirectory;
+    final String finalPath;
+    try {
+      if (preparedDownload.filePath case final String filePath) {
+        finalPath = filePath;
+      } else {
+        ownDirectory = await Directory.systemTemp.createTemp('nexa_download_');
+        finalPath = path.join(
+          ownDirectory.path,
+          _safeFileName(filenameFromHeaders(response.headers.map)) ??
+              preparedDownload.suggestedFileName,
+        );
+      }
+    } on FileSystemException catch (error, stackTrace) {
+      await _deleteQuietly(tempFile);
+      throw MyNetworkException.storage(
+        message: 'Failed to create a folder for the download',
+        request: networkRequest,
+        cause: error,
+        stackTrace: stackTrace,
+      );
+    }
+    final File destinationFile = File(finalPath);
     final File backupFile = File(_backupDownloadPath(finalPath));
     bool committed = false;
 
@@ -130,7 +151,7 @@ class IoDioDownloadDelegate implements DioDownloadDelegate {
 
       final File completedFile = await tempFile.rename(destinationFile.path);
       committed = true;
-      return DownloadArtifact(
+      return MyDownloadArtifact(
         file: MyPickedFile.fromPath(
           completedFile.path,
           mimeType: _mimeTypeFromResponse(response),
@@ -147,7 +168,14 @@ class IoDioDownloadDelegate implements DioDownloadDelegate {
       } on FileSystemException {
         // Keep the original write failure as the surfaced error.
       }
-      throw NetworkException.storage(
+      if (ownDirectory != null) {
+        try {
+          await ownDirectory.delete(recursive: true);
+        } on FileSystemException {
+          // Best-effort cleanup only.
+        }
+      }
+      throw MyNetworkException.storage(
         message: 'Failed to finalize downloaded file',
         request: networkRequest,
         cause: error,
@@ -173,8 +201,8 @@ class IoDioDownloadDelegate implements DioDownloadDelegate {
 
   @override
   Future<void> cleanup({
-    required PreparedDownload preparedDownload,
-    required NetworkRequest networkRequest,
+    required MyPreparedDownload preparedDownload,
+    required MyNetworkRequest networkRequest,
     bool bestEffort = false,
   }) async {
     final List<String> candidates = <String>[
@@ -193,7 +221,7 @@ class IoDioDownloadDelegate implements DioDownloadDelegate {
         if (bestEffort) {
           continue;
         }
-        throw NetworkException.storage(
+        throw MyNetworkException.storage(
           message: 'Failed to clean up temporary download file',
           request: networkRequest,
           cause: error,
@@ -214,19 +242,21 @@ class IoDioDownloadDelegate implements DioDownloadDelegate {
     return null;
   }
 
-  Future<String> _resolveFinalPath({
-    required DownloadRequest request,
-    required String suggestedFileName,
-  }) async {
-    final String? savePath = request.savePath;
-    if (savePath != null && savePath.trim().isNotEmpty) {
-      return savePath;
-    }
+  /// The last part of a server-supplied file name, or `null` when nothing
+  /// usable is left. Strips folders so a name like `../../x` stays inside
+  /// the download folder.
+  String? _safeFileName(String? name) {
+    if (name == null) return null;
+    final String last = name.split(RegExp(r'[\\/]')).last.trim();
+    return last.isEmpty || last == '.' || last == '..' ? null : last;
+  }
 
-    final Directory tempDirectory = await Directory.systemTemp.createTemp(
-      'nexa_download_',
-    );
-    return path.join(tempDirectory.path, suggestedFileName);
+  Future<void> _deleteQuietly(File file) async {
+    try {
+      if (await file.exists()) await file.delete();
+    } on FileSystemException {
+      // Best-effort cleanup only.
+    }
   }
 
   Future<void> _restoreBackupIfNeeded({

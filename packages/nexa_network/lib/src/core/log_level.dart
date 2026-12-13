@@ -1,5 +1,5 @@
 /// Controls how much request and response data is logged.
-enum LogLevel {
+enum MyNetworkLogLevel {
   /// Disable request logging.
   off,
 

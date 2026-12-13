@@ -277,7 +277,7 @@ Owned public members:
 
 ### Purpose
 
-Exception thrown when an IP address cannot be resolved as a string.
+Thrown when the public IP address can't be found.
 
 ### Setup and platform
 
@@ -296,7 +296,7 @@ import 'package:nexa_network/nexa_network.dart';
 
 - No public controller type is declared in this family.
 - No callback-bearing public type was detected.
-- Async-bearing types: `IPAddressService`, `getIPAddress`.
+- Async-bearing types: `MyIPAddressService`, `getIPAddress`.
 
 ### Common mistakes
 
@@ -305,55 +305,46 @@ import 'package:nexa_network/nexa_network.dart';
 
 ### Related public symbols
 
-`IPAddressException`, `IPAddressFormat`, `IPAddressService`, `IPAddressVersion`, `getIPAddress`, `handleJSONResponse`
+`MyIPAddressException`, `MyIPAddressService`, `MyIPAddressVersion`, `getIPAddress`
 
-### `IPAddressException`
+### `MyIPAddressException`
 
 - Kind: class
 - Import: `package:nexa_network/nexa_network.dart`
 - Source: `packages/nexa_network/lib/src/services/ip_address.dart`
-- Signature: `class IPAddressException implements Exception`
+- Signature: `class MyIPAddressException implements Exception`
 
-Exception thrown when an IP address cannot be resolved as a string.
+Thrown when the public IP address can't be found.
 
 Owned public members:
 - `String toString ()`
-- `const IPAddressException (this.message, {this.cause})`
+- `const MyIPAddressException (this.message, {this.cause})`
 - `final Object? cause;`
 - `final String message;`
 
-### `IPAddressFormat`
-
-- Kind: enum
-- Import: `package:nexa_network/nexa_network.dart`
-- Source: `packages/nexa_network/lib/src/services/ip_address.dart`
-- Signature: `enum IPAddressFormat`
-
-Enum representing the format in which the IP address should be returned.
-
-Owned public members:
-- `json`
-- `string`
-
-### `IPAddressService`
+### `MyIPAddressService`
 
 - Kind: class
 - Import: `package:nexa_network/nexa_network.dart`
 - Source: `packages/nexa_network/lib/src/services/ip_address.dart`
-- Signature: `class IPAddressService`
+- Signature: `class MyIPAddressService`
 
-Retrieves the public IP address using the package network layer.
+Looks up the device's public IP address with the ipify API.
+
+```dart
+final String ip = await MyIPAddressService().getIPAddress();
+```
 
 Owned public members:
-- `Future<Object> getIPAddress ({IPAddressFormat ipAddressFormat = IPAddressFormat.string, String defaultErrorMessage = 'Not able to find the IP Address.', IPAddressVersion ipAddressVersion = IPAddressVersion.v64})`
-- `IPAddressService ({NetworkClient? networkClient})`
+- `Future<String> getIPAddress ({MyIPAddressVersion version = MyIPAddressVersion.v64})`
+- `MyIPAddressService ({MyNetworkClient? networkClient})`
 
-### `IPAddressVersion`
+### `MyIPAddressVersion`
 
 - Kind: enum
 - Import: `package:nexa_network/nexa_network.dart`
 - Source: `packages/nexa_network/lib/src/services/ip_address.dart`
-- Signature: `enum IPAddressVersion`
+- Signature: `enum MyIPAddressVersion`
 
 IP protocol endpoint to use when resolving the public address.
 
@@ -367,23 +358,9 @@ Owned public members:
 - Kind: function
 - Import: `package:nexa_network/nexa_network.dart`
 - Source: `packages/nexa_network/lib/src/services/ip_address.dart`
-- Signature: `Future<Object> getIPAddress({IPAddressFormat ipAddressFormat = IPAddressFormat.string, String defaultErrorMessage = 'Not able to find the IP Address.', IPAddressVersion ipAddressVersion = IPAddressVersion.v64, NetworkClient? networkClient})`
+- Signature: `Future<String> getIPAddress({MyIPAddressVersion version = MyIPAddressVersion.v64, MyNetworkClient? networkClient})`
 
-Retrieves the public IP address using the package network layer.
-
-This top-level helper preserves the previous API while allowing callers to
-inject a custom [networkClient] for shared configuration or tests.
-
-### `handleJSONResponse`
-
-- Kind: function
-- Import: `package:nexa_network/nexa_network.dart`
-- Source: `packages/nexa_network/lib/src/services/ip_address.dart`
-- Signature: `Map<String, Object> handleJSONResponse({bool status = false, String value = ''})`
-
-Handles the JSON response for IP address retrieval.
-
-Returns a map with `status` and `ip_address` keys.
+Returns the public IP address; see [MyIPAddressService.getIPAddress].
 
 ## Jwt Decoder
 
@@ -417,14 +394,14 @@ import 'package:nexa_network/nexa_network.dart';
 
 ### Related public symbols
 
-`JwtDecoder`
+`MyJwtDecoder`
 
-### `JwtDecoder`
+### `MyJwtDecoder`
 
 - Kind: class
 - Import: `package:nexa_network/nexa_network.dart`
 - Source: `packages/nexa_network/lib/src/services/jwt_decoder.dart`
-- Signature: `class JwtDecoder`
+- Signature: `class MyJwtDecoder`
 
 Decodes JWT payloads and reads their expiry claims.
 
