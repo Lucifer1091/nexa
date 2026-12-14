@@ -90,6 +90,21 @@ class _MyPickerItemState extends State<MyPickerItem> {
   }
 
   @override
+  void didUpdateWidget(covariant MyPickerItem oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    // The picker may replace (and dispose) the column's controller: follow the
+    // new one instead of keeping a listener on the old one.
+    if (oldWidget.fixedExtentScrollController !=
+        widget.fixedExtentScrollController) {
+      oldWidget.fixedExtentScrollController.removeListener(listener!);
+      widget.fixedExtentScrollController.addListener(listener!);
+    }
+    if (oldWidget.itemDistanceCalculator != widget.itemDistanceCalculator) {
+      _itemDistanceCalculator = widget.itemDistanceCalculator;
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
     /// The distance of the child item from the center at this time
     /// Do not use widget.fixedExtentScrollController.selectedItem

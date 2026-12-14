@@ -180,10 +180,14 @@ class MyFormState extends State<MyForm> {
   }
 
   /// Unregisters a form field
+  ///
+  /// Does nothing when another field has since registered with the same [id]
+  /// (for example a replacement field built before [field] disposed).
   void unregisterField(
     Object id,
     MyFormBuilderFieldState<MyFormBuilderField<dynamic>, dynamic> field,
   ) {
+    if (!identical(_fields[id], field)) return;
     _fields.remove(id);
     _transformers.remove(id);
     if (widget.clearValueOnUnregister) {

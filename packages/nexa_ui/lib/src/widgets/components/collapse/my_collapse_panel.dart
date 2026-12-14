@@ -33,6 +33,11 @@ class MyCollapsePanel extends ExpansionPanel {
   ///
   /// Required, and unique among the panels, when the panel is used in a
   /// [MyCollapse.accordion].
+  ///
+  /// It also identifies the panel across rebuilds: give each panel a unique
+  /// value when panels can be inserted, removed or reordered, so that their
+  /// expanded state and animation stay with them. Panels without a value are
+  /// identified by their position.
   final Object? value;
 
   /// Builds a short text shown before the expand icon, such as "Expand" or

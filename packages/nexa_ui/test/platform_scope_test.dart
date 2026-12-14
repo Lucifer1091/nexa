@@ -162,4 +162,72 @@ void main() {
 
     expect(platform.multiImagePicks, 1);
   });
+
+  testWidgets('switching platform keeps the app subtree mounted', (
+    tester,
+  ) async {
+    final platform = _FakePlatform();
+    MyPlatformDelegate? found;
+    Widget app(MyPlatformDelegate? delegate) => MaterialApp(
+      builder: (context, navigator) => MyUILayer(
+        theme: MyColorScheme.fromName('blue'),
+        platform: delegate,
+        child: navigator!,
+      ),
+      home: Scaffold(
+        body: Column(
+          children: [
+            const TextField(),
+            Builder(
+              builder: (context) {
+                found = MyPlatformScope.maybeOf(context);
+                return const SizedBox();
+              },
+            ),
+          ],
+        ),
+      ),
+    );
+
+    await tester.pumpWidget(app(null));
+    await tester.pump();
+    await tester.enterText(find.byType(TextField), 'typed');
+    expect(found, isNull);
+
+    await tester.pumpWidget(app(platform));
+    await tester.pump();
+    expect(find.text('typed'), findsOneWidget);
+    expect(found, same(platform));
+
+    await tester.pumpWidget(app(null));
+    await tester.pump();
+    expect(find.text('typed'), findsOneWidget);
+    expect(found, isNull);
+  });
+
+  testWidgets('MyUILayer without platform inherits an enclosing scope', (
+    tester,
+  ) async {
+    final outer = _FakePlatform();
+    MyPlatformDelegate? found;
+    await tester.pumpWidget(
+      MyPlatformScope(
+        delegate: outer,
+        child: MaterialApp(
+          builder: (context, navigator) => MyUILayer(
+            theme: MyColorScheme.fromName('blue'),
+            child: navigator!,
+          ),
+          home: Builder(
+            builder: (context) {
+              found = MyPlatformScope.maybeOf(context);
+              return const SizedBox();
+            },
+          ),
+        ),
+      ),
+    );
+    await tester.pump();
+    expect(found, same(outer));
+  });
 }

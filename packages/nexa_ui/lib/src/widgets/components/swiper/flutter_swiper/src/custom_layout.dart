@@ -11,6 +11,7 @@ abstract class _CustomLayoutStateBase<T extends _SubSwiper> extends State<T>
 
   @override
   void initState() {
+    _currentIndex = widget.index ?? 0;
     _createAnimationController();
     widget.controller.addListener(_onController);
     super.initState();
@@ -56,10 +57,21 @@ abstract class _CustomLayoutStateBase<T extends _SubSwiper> extends State<T>
       }
     }
 
+    // Follow a new index from the parent. The index this state reports
+    // through onIndexChanged comes back here too, but by then it already
+    // matches the current item.
+    final int? index = widget.index;
+    if (index != null &&
+        index != oldWidget.index &&
+        index != widget.getCorrectIndex(_currentIndex)) {
+      _currentIndex = index;
+    }
+
     super.didUpdateWidget(oldWidget);
   }
 
   int _ensureIndex(int index) {
+    if (widget.itemCount == 0) return 0;
     index = index % widget.itemCount;
     if (index < 0) {
       index += widget.itemCount;
@@ -83,7 +95,7 @@ abstract class _CustomLayoutStateBase<T extends _SubSwiper> extends State<T>
   Widget _buildAnimation(BuildContext context, Widget? w) {
     final List<Widget> list = [];
 
-    if (_animationCount != null) {
+    if (_animationCount != null && widget.itemCount > 0) {
       final double? animationValue = _animation?.value;
       for (int i = 0; i < _animationCount!; ++i) {
         int realIndex = _currentIndex + i + (_startIndex ?? 0);
@@ -167,6 +179,7 @@ abstract class _CustomLayoutStateBase<T extends _SubSwiper> extends State<T>
   }
 
   void _onController() {
+    if (widget.itemCount == 0) return widget.controller.complete();
     switch (widget.controller.event) {
       case IndexController.PREVIOUS:
         final int prevIndex = _prevIndex();
@@ -187,17 +200,30 @@ abstract class _CustomLayoutStateBase<T extends _SubSwiper> extends State<T>
           ).whenComplete(widget.controller.complete),
         );
       case IndexController.MOVE:
-        throw Exception(
-          'Custom layout does not support SwiperControllerEvent.MOVE_INDEX yet!',
-        );
+        _jumpTo(widget.controller.index);
+        widget.controller.complete();
       case MySwiperController.STOP_AUTOPLAY:
       case MySwiperController.START_AUTOPLAY:
         break;
     }
   }
 
-  void _onPanEnd(DragEndDetails details) {
+  /// Shows the item at [index] without animating.
+  void _jumpTo(int index) {
     if (_lockScroll) return;
+    final int target = widget.loop
+        ? index
+        : index.clamp(0, widget.itemCount - 1);
+    if (widget.getCorrectIndex(target) ==
+        widget.getCorrectIndex(_currentIndex)) {
+      return;
+    }
+    setState(() => _currentIndex = target);
+    widget.onIndexChanged?.call(widget.getCorrectIndex(target));
+  }
+
+  void _onPanEnd(DragEndDetails details) {
+    if (_lockScroll || widget.itemCount == 0) return;
 
     final double velocity = widget.scrollDirection == Axis.horizontal
         ? details.velocity.pixelsPerSecond.dx
@@ -219,7 +245,7 @@ abstract class _CustomLayoutStateBase<T extends _SubSwiper> extends State<T>
   }
 
   void _onPanStart(DragStartDetails details) {
-    if (_lockScroll) return;
+    if (_lockScroll || widget.itemCount == 0) return;
     _currentValue = _animationController.value;
     _currentPos = widget.scrollDirection == Axis.horizontal
         ? details.globalPosition.dx
@@ -227,13 +253,15 @@ abstract class _CustomLayoutStateBase<T extends _SubSwiper> extends State<T>
   }
 
   void _onPanUpdate(DragUpdateDetails details) {
-    if (_lockScroll) return;
-    final double position = widget.scrollDirection == Axis.horizontal
+    if (_lockScroll || widget.itemCount == 0) return;
+    final bool horizontal = widget.scrollDirection == Axis.horizontal;
+    final double position = horizontal
         ? details.globalPosition.dx
         : details.globalPosition.dy;
+    final double extent = horizontal ? _swiperWidth : _swiperHeight;
     double value =
         (_currentValue ?? 0.5) +
-        (position - (_currentPos ?? position)) / _swiperWidth / 2;
+        (position - (_currentPos ?? position)) / extent / 2;
     // no loop ?
     if (!widget.loop) {
       if (_currentIndex >= widget.itemCount - 1) {

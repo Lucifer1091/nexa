@@ -254,6 +254,12 @@ abstract class _MyPopupBaseState<T extends _MyPopupBasePanel> extends State<T>
 
   Widget _buildContent() => NotificationListener<ScrollNotification>(
     onNotification: (notification) {
+      // Only the content's own vertical scrollable resizes the panel, not a
+      // nested one or a horizontal carousel.
+      if (notification.depth != 0 ||
+          notification.metrics.axis != Axis.vertical) {
+        return false;
+      }
       if (notification is ScrollUpdateNotification) {
         final metrics = notification.metrics;
         if ((metrics.pixels <= 0 ||
@@ -261,6 +267,10 @@ abstract class _MyPopupBaseState<T extends _MyPopupBasePanel> extends State<T>
             notification.dragDetails != null) {
           _handleDragUpdate(notification.dragDetails!);
         }
+      } else if (notification is ScrollEndNotification) {
+        // The drag handle's end callback never runs for a content drag, so
+        // end the drag here; otherwise the content is never measured again.
+        _isDragging = false;
       }
       return false;
     },

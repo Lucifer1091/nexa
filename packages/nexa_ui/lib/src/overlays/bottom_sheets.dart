@@ -44,7 +44,7 @@ class MyBottomSheet {
       isDismissible: isDismissible,
       context: context,
       isScrollControlled: isScrollControlled,
-      backgroundColor: color,
+      backgroundColor: color ?? context.colorScheme.background,
       sheetAnimationStyle: duration == null
           ? null
           : AnimationStyle(duration: duration, reverseDuration: duration),
@@ -66,14 +66,16 @@ class MyBottomSheet {
         showDivider: showDivider,
         bottomSheet: bottomSheet,
         showTopBar: showTopBar,
+        color: color,
       ),
     );
   }
 
-  /// Builds the rounded, white content of a bottom sheet used by [show].
+  /// Builds the rounded content of a bottom sheet used by [show].
   ///
   /// It stacks the optional drag handle ([showTopBar]), [header], [title] and
-  /// divider ([showDivider]) above [bottomSheet].
+  /// divider ([showDivider]) above [bottomSheet]. The background is [color],
+  /// or the theme's background colour when null.
   static ClipRRect buildBottomSheetContent(
     BuildContext context, {
     required Widget bottomSheet,
@@ -81,38 +83,42 @@ class MyBottomSheet {
     String? title,
     bool showDivider = true,
     bool showTopBar = true,
+    Color? color,
   }) => ClipRRect(
     borderRadius: const BorderRadius.only(
       topLeft: Radius.circular(30),
       topRight: Radius.circular(30),
     ),
     child: ColoredBox(
-      color: Colors.white,
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          const SizedBox(height: 8),
-          if (showTopBar)
-            Container(
-              margin: const EdgeInsets.only(bottom: 10, top: 2),
-              height: 4,
-              width: 50,
-              decoration: BoxDecoration(
-                color: const Color(0xFF958F8F),
-                borderRadius: BorderRadius.circular(30),
+      color: color ?? context.colorScheme.background,
+      child: DefaultTextStyle.merge(
+        style: TextStyle(color: context.colorScheme.foreground),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const SizedBox(height: 8),
+            if (showTopBar)
+              Container(
+                margin: const EdgeInsets.only(bottom: 10, top: 2),
+                height: 4,
+                width: 50,
+                decoration: BoxDecoration(
+                  color: context.colorScheme.mutedForeground,
+                  borderRadius: BorderRadius.circular(30),
+                ),
               ),
-            ),
-          header ?? const SizedBox(),
-          if (title != null)
-            Text(title, style: context.textTheme.titleLarge)
-          else
-            const SizedBox(),
-          if (showDivider) ...[
-            const SizedBox(height: 12),
-            const Divider(color: Color(0xFFEFEFEF), height: 1),
+            header ?? const SizedBox(),
+            if (title != null)
+              Text(title, style: context.textTheme.titleLarge)
+            else
+              const SizedBox(),
+            if (showDivider) ...[
+              const SizedBox(height: 12),
+              Divider(color: context.colorScheme.border, height: 1),
+            ],
+            Expanded(child: bottomSheet),
           ],
-          Expanded(child: bottomSheet),
-        ],
+        ),
       ),
     ),
   );
@@ -175,6 +181,7 @@ class MyBottomSheet {
         constraints: constraints,
         isDismissible: isDismissible,
         enableDrag: enableDrag,
+        useSafeArea: useSafeArea,
         settings: routeSettings,
       ),
     );
@@ -198,6 +205,7 @@ class BottomSheetRoute<T> extends ModalBottomSheetRoute<T> {
     super.constraints,
     super.isDismissible = true,
     super.enableDrag = true,
+    super.useSafeArea = false,
     super.settings,
   }) : super(
          backgroundColor: Colors.transparent,

@@ -51,19 +51,17 @@ class _MyIndexesListState extends State<MyIndexesList> {
   @override
   void initState() {
     super.initState();
-    _containerKeys = widget.indexList.asMap().map(
-      (index, e) => MapEntry(e, GlobalKey()),
-    );
+    _containerKeys = {for (final e in widget.indexList) e: GlobalKey()};
   }
 
   @override
   void didUpdateWidget(MyIndexesList oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (widget.indexList != oldWidget.indexList) {
-      _containerKeys = widget.indexList.asMap().map(
-        (index, e) => MapEntry(e, GlobalKey()),
-      );
-    }
+    // Keep each letter's key stable so its entry is not remounted.
+    final old = _containerKeys;
+    _containerKeys = {
+      for (final e in widget.indexList) e: old[e] ?? GlobalKey(),
+    };
   }
 
   @override

@@ -59,17 +59,10 @@ class MyPlatform {
 
   /// The [TargetPlatform] of the current platform.
   ///
-  /// Falls back to [TargetPlatform.android] on the web and for unknown
-  /// platforms.
-  static TargetPlatform get targetPlatform {
-    if (isAndroid) return TargetPlatform.android;
-    if (isIOS) return TargetPlatform.iOS;
-    if (isMacOS) return TargetPlatform.macOS;
-    if (isWindows) return TargetPlatform.windows;
-    if (isLinux) return TargetPlatform.linux;
-    if (isFuchsia) return TargetPlatform.fuchsia;
-    return TargetPlatform.android;
-  }
+  /// On the web this is the platform of the host (for example
+  /// [TargetPlatform.iOS] in Safari on an iPhone), as [defaultTargetPlatform]
+  /// reports it.
+  static TargetPlatform get targetPlatform => defaultTargetPlatform;
 
   /// Prints the current platform.
   static void printCurrentPlatform() {

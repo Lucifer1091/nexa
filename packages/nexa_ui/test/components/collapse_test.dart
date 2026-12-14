@@ -112,4 +112,44 @@ void main() {
     expect(find.text('P2 closed'), findsOneWidget);
     await disposeApp(tester);
   });
+
+  testWidgets('panel state follows the panel value when a panel is inserted', (
+    tester,
+  ) async {
+    MyCollapsePanel panel(String id, {bool expanded = false}) =>
+        MyCollapsePanel(
+          value: id,
+          isExpanded: expanded,
+          headerBuilder: (context, isExpanded) => Text('Header $id'),
+          body: Text('Body $id'),
+        );
+    await pumpApp(
+      tester,
+      MyCollapse(children: [panel('a', expanded: true), panel('b')]),
+      scrollable: true,
+    );
+    await tester.pumpAndSettle();
+
+    await tester.pumpWidget(
+      buildTestApp(
+        MyCollapse(
+          children: [panel('new'), panel('a', expanded: true), panel('b')],
+        ),
+        scrollable: true,
+      ),
+    );
+    await tester.pump(const Duration(milliseconds: 20));
+    // Panel a stays fully open: its body is not animating in again.
+    final fade = tester.widget<FadeTransition>(
+      find
+          .ancestor(
+            of: find.text('Body a'),
+            matching: find.byType(FadeTransition),
+          )
+          .first,
+    );
+    expect(fade.opacity.value, 1);
+    await tester.pumpAndSettle();
+    await disposeApp(tester);
+  });
 }

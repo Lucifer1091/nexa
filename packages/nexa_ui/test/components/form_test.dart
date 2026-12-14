@@ -50,6 +50,28 @@ void main() {
     await disposeApp(tester);
   });
 
+  testWidgets('a replaced field with the same id stays registered', (
+    tester,
+  ) async {
+    final formKey = GlobalKey<MyFormState>();
+    Widget build(String which) => MyForm(
+      key: formKey,
+      clearValueOnUnregister: true,
+      child: MyInputFormField(
+        key: ValueKey(which),
+        id: 'name',
+        initialValue: which,
+      ),
+    );
+    await pumpApp(tester, build('A'));
+    await tester.pumpWidget(buildTestApp(build('B')));
+    await tester.pump();
+    final form = formKey.currentState!;
+    expect(form.fields.containsKey('name'), isTrue);
+    expect(form.value['name'], 'B');
+    await disposeApp(tester);
+  });
+
   testWidgets('a field error can be set from outside', (tester) async {
     final formKey = GlobalKey<MyFormState>();
     await pumpApp(
@@ -166,6 +188,56 @@ void main() {
     expect(find.text('Done'), findsNothing);
     await disposeApp(tester);
   }, variant: TargetPlatformVariant.only(TargetPlatform.iOS));
+
+  testWidgets('MyFocusable handles swapping the external focus node', (
+    tester,
+  ) async {
+    final first = FocusNode(debugLabel: 'first');
+    final second = FocusNode(debugLabel: 'second');
+    addTearDown(first.dispose);
+    addTearDown(second.dispose);
+    final node = ValueNotifier<FocusNode?>(first);
+    addTearDown(node.dispose);
+    await pumpApp(
+      tester,
+      ValueListenableBuilder<FocusNode?>(
+        valueListenable: node,
+        builder: (context, value, _) => MyFocusable(
+          params: MyFocusableParams(focusNode: value),
+          builder: (context, focused, child) =>
+              Text(focused ? 'focused' : 'blurred'),
+        ),
+      ),
+    );
+    first.requestFocus();
+    await tester.pump();
+    expect(find.text('focused'), findsOneWidget);
+
+    // External -> internal.
+    node.value = null;
+    await tester.pump();
+    expect(tester.takeException(), isNull);
+    expect(find.text('blurred'), findsOneWidget);
+
+    // Internal -> external.
+    node.value = second;
+    await tester.pump();
+    expect(tester.takeException(), isNull);
+    second.requestFocus();
+    // Let the focus change settle.
+    await tester.pump();
+    await tester.pump();
+    expect(find.text('focused'), findsOneWidget);
+
+    // Focused external -> another, unfocused external: the state resyncs.
+    node.value = first;
+    await tester.pump();
+    expect(find.text('blurred'), findsOneWidget);
+    first.requestFocus();
+    await tester.pump();
+    expect(find.text('focused'), findsOneWidget);
+    await disposeApp(tester);
+  });
 }
 
 Widget _toolbar(BuildContext context) => const Text('Done');

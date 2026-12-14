@@ -114,10 +114,13 @@ class MyUILayer extends StatelessWidget {
         ),
       ),
     );
-    final delegate = platform;
-    return delegate == null
-        ? layer
-        : MyPlatformScope(delegate: delegate, child: layer);
+    // Always insert the scope (inheriting the enclosing delegate when
+    // [platform] is null) so switching [platform] keeps the app mounted.
+    return buildStableMyPlatformScope(
+      context: context,
+      delegate: platform,
+      child: layer,
+    );
   }
 }
 
@@ -156,13 +159,12 @@ class MyAnimatedTheme extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (!enableThemeAnimation || duration == Duration.zero) {
-      return MyTheme(data: data, child: child);
-    }
-
+    // Always return the same widget type so toggling animations (for example
+    // the OS reduce-motion setting) keeps the subtree, and its state, mounted.
+    // A zero duration applies changes immediately.
     return MyThemeAnimation(
       data: data,
-      duration: duration,
+      duration: enableThemeAnimation ? duration : Duration.zero,
       curve: curve,
       child: child,
     );

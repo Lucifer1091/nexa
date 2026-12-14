@@ -227,10 +227,19 @@ class _MyPopoverState extends State<MyPopover>
   @override
   void didUpdateWidget(covariant MyPopover oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (widget.controller != null &&
-        widget.controller != oldWidget.controller) {
-      oldWidget.controller?.removeListener(_onPopoverToggle);
-      widget.controller!.addListener(_onPopoverToggle);
+    if (widget.controller != oldWidget.controller) {
+      final MyPopoverController? previous = oldWidget.controller ?? _controller;
+      final bool wasOpen = previous?.isOpen ?? false;
+      previous?.removeListener(_onPopoverToggle);
+      if (widget.controller == null) {
+        // Switched to `visible` (or nothing): own a controller again.
+        _controller ??= MyPopoverController(isOpen: widget.visible ?? wasOpen);
+      } else {
+        _controller?.dispose();
+        _controller = null;
+      }
+      controller.addListener(_onPopoverToggle);
+      if (controller.isOpen != wasOpen) _onPopoverToggle();
     }
 
     if (widget.focusNode != oldWidget.focusNode) {

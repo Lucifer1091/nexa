@@ -850,7 +850,9 @@ class MyInputState extends State<MyInput>
 
     if (widget.focusNode != oldWidget.focusNode) {
       (oldWidget.focusNode ?? _focusNode)?.removeListener(_handleFocusChanged);
-      (widget.focusNode ?? _focusNode)?.addListener(_handleFocusChanged);
+      // Use the effective node so that an internal node created on demand
+      // (external -> none) gets the listener too.
+      _effectiveFocusNode.addListener(_handleFocusChanged);
     }
 
     _effectiveFocusNode.canRequestFocus = _canRequestFocus;

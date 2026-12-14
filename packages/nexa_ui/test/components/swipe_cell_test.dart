@@ -249,4 +249,59 @@ void main() {
     expect(find.text('End'), findsNothing);
     await disposeApp(tester);
   });
+
+  testWidgets('a parent rebuild keeps the cell mounted and the pane open', (
+    tester,
+  ) async {
+    late StateSetter rebuild;
+    var count = 0;
+    var inits = 0;
+    await pumpApp(
+      tester,
+      StatefulBuilder(
+        builder: (context, setState) {
+          rebuild = setState;
+          return Column(
+            children: [
+              Text('build $count'),
+              MySwipeCell(
+                right: _panel(['Delete'], []),
+                cell: _MountCounter(onInit: () => inits++),
+              ),
+            ],
+          );
+        },
+      ),
+    );
+    expect(inits, 1);
+    await tester.drag(find.text('Row'), const Offset(-500, 0));
+    await tester.pumpAndSettle();
+    expect(find.text('Delete'), findsOneWidget);
+    rebuild(() => count++);
+    await tester.pumpAndSettle();
+    expect(find.text('build 1'), findsOneWidget);
+    expect(inits, 1);
+    expect(find.text('Delete'), findsOneWidget);
+    await disposeApp(tester);
+  });
+}
+
+class _MountCounter extends StatefulWidget {
+  const _MountCounter({required this.onInit});
+
+  final VoidCallback onInit;
+
+  @override
+  State<_MountCounter> createState() => _MountCounterState();
+}
+
+class _MountCounterState extends State<_MountCounter> {
+  @override
+  void initState() {
+    super.initState();
+    widget.onInit();
+  }
+
+  @override
+  Widget build(BuildContext context) => const MyCell(title: 'Row');
 }

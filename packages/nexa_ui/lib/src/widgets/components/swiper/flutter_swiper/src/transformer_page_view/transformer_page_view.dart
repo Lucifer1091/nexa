@@ -550,7 +550,6 @@ class _TransformerPageViewState extends State<TransformerPageView> {
   void didUpdateWidget(TransformerPageView oldWidget) {
     _transformer = widget.transformer;
     final int index = widget.index;
-    bool created = false;
     // Swap controllers only when the parent passes a different one. A
     // controller this state created is kept across rebuilds and disposed when
     // replaced, after the PageView has detached from it.
@@ -562,9 +561,9 @@ class _TransformerPageViewState extends State<TransformerPageView> {
         _pageController = widget.pageController!;
         _ownedPageController = null;
       } else {
-        created = true;
         _pageController = _createPageController();
       }
+      _fromIndex = _activeIndex = _pageController.initialPage;
       if (owned != null) {
         WidgetsBinding.instance.addPostFrameCallback((_) => owned.dispose());
       }
@@ -576,20 +575,26 @@ class _TransformerPageViewState extends State<TransformerPageView> {
           current.jumpToPage(current.initialPage);
         }
       });
-    }
-
-    if (_pageController.getRenderIndexFromRealIndex(_activeIndex) != index) {
-      _fromIndex = _activeIndex = _pageController.initialPage;
-      if (!created && _pageController.hasClients) {
-        final int initPage = _pageController.getRealIndexFromRenderIndex(index);
-        unawaited(
-          _pageController.animateToPage(
-            initPage,
-            duration: widget.duration,
-            curve: widget.curve,
-          ),
-        );
-      }
+    } else if (index != oldWidget.index &&
+        _pageController.getRenderIndexFromRealIndex(_activeIndex) != index &&
+        _pageController.hasClients) {
+      // Animate to the nearest real page that shows [index], so a looping
+      // view does not scroll back through every page to its middle.
+      final int current = _pageController.getRenderIndexFromRealIndex(
+        _activeIndex,
+      );
+      final int delta = _pageController.reverse
+          ? current - index
+          : index - current;
+      final int target = _activeIndex + delta;
+      _fromIndex = _activeIndex;
+      unawaited(
+        _pageController.animateToPage(
+          target,
+          duration: widget.duration,
+          curve: widget.curve,
+        ),
+      );
     }
     if (_transformer != null) {
       WidgetsBinding.instance.addPostFrameCallback(_onGetSize);

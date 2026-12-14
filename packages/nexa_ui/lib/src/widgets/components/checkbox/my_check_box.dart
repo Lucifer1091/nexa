@@ -9,6 +9,7 @@ import '../../common/my_gesture_detector.dart';
 import '../../form/focusable.dart';
 import '../../packages/gap/src/widgets/gap.dart';
 import '../divider/my_divider.dart';
+import '../radio/my_radio.dart';
 import '../text/my_text.dart';
 import './my_check_box_group.dart';
 
@@ -265,7 +266,11 @@ class MyCheckboxState extends State<MyCheckbox> {
 
   /// The focus node of the checkbox: the one given in [MyCheckbox.focus], or an
   /// internally created one.
-  FocusNode get focusNode => widget.focus.focusNode ?? _focusNode!;
+  ///
+  /// The internal node is created on demand, so that removing an external
+  /// node later still yields a usable one.
+  FocusNode get focusNode =>
+      widget.focus.focusNode ?? (_focusNode ??= FocusNode());
 
   /// The current check value.
   bool? checked;
@@ -278,7 +283,6 @@ class MyCheckboxState extends State<MyCheckbox> {
   void initState() {
     checked = widget.checked;
     super.initState();
-    if (widget.focus.focusNode == null) _focusNode = FocusNode();
   }
 
   @override
@@ -289,8 +293,10 @@ class MyCheckboxState extends State<MyCheckbox> {
 
   @override
   void didUpdateWidget(MyCheckbox oldWidget) {
-    checked = widget.checked;
     super.didUpdateWidget(oldWidget);
+    // Only follow the prop when it changed, so an uncontrolled checkbox keeps
+    // the user's choice when the parent rebuilds with the same value.
+    if (oldWidget.checked != widget.checked) checked = widget.checked;
   }
 
   @override
@@ -315,8 +321,13 @@ class MyCheckboxState extends State<MyCheckbox> {
     final check = _buildCheckboxIcon(context, groupState, checked);
 
     Widget buildFocus(Widget child, [BorderRadius? radius]) {
+      final isMixed = widget.tristate && checked == null;
       return Semantics(
-        checked: widget.checked,
+        // The effective value: in a group, or when uncontrolled, it differs
+        // from widget.checked.
+        checked: checked ?? false,
+        mixed: widget.tristate ? isMixed : null,
+        inMutuallyExclusiveGroup: widget is MyRadio ? true : null,
         focusable: widget.enabled,
         enabled: widget.enabled,
         child: CallbackShortcuts(
@@ -558,12 +569,13 @@ class MyCheckboxState extends State<MyCheckbox> {
   ) {
     if (!widget.enabled) return;
 
-    setState(() {
-      checked = value;
-      if (groupState != null && id != null) {
-        groupState.toggle(id, checked);
-      }
-    });
+    // The group rejects the change, for example when it would exceed
+    // MyCheckboxGroup.maxChecked: keep the value and do not report it.
+    if (groupState != null && id != null && !groupState.toggle(id, value)) {
+      return;
+    }
+
+    setState(() => checked = value);
 
     widget.onChanged?.call(checked);
 

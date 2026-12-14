@@ -257,6 +257,37 @@ void main() {
       expect(steps, isEmpty);
       await disposeApp(tester);
     });
+
+    testWidgets('handles zero length and reacts to autoPlay changes', (
+      tester,
+    ) async {
+      final steps = <int>[];
+      Widget build({required int length, required bool autoPlay}) => Center(
+        child: MyTimerPageIndicator(
+          totalLength: length,
+          durationInSeconds: 1,
+          autoPlay: autoPlay,
+          onStepChanged: steps.add,
+        ),
+      );
+      await pumpApp(tester, build(length: 0, autoPlay: true));
+      await tester.pump(const Duration(milliseconds: 2500));
+      expect(tester.takeException(), isNull);
+      expect(steps, isEmpty);
+
+      await tester.pumpWidget(buildTestApp(build(length: 3, autoPlay: false)));
+      await tester.pump(const Duration(seconds: 2));
+      expect(steps, isEmpty);
+
+      await tester.pumpWidget(buildTestApp(build(length: 3, autoPlay: true)));
+      await tester.pump(const Duration(milliseconds: 1100));
+      expect(steps, [1]);
+
+      await tester.pumpWidget(buildTestApp(build(length: 3, autoPlay: false)));
+      await tester.pump(const Duration(seconds: 3));
+      expect(steps, [1]);
+      await disposeApp(tester);
+    });
   });
 
   group('MyStoryboard', () {
@@ -399,6 +430,45 @@ void main() {
       expect(find.text('a'), findsOneWidget);
       await disposeApp(tester);
     });
+
+    test('keeps visited pages unless disposeUnused is set', () {
+      final keep = MyIndexedStackController(totalPages: 5);
+      addTearDown(keep.dispose);
+      for (var i = 1; i <= 3; i++) {
+        keep.jumpTo(i);
+      }
+      expect(keep.loadedIndexes, {0, 1, 2, 3});
+
+      final evict = MyIndexedStackController(
+        totalPages: 5,
+        disposeUnused: true,
+      );
+      addTearDown(evict.dispose);
+      for (var i = 1; i <= 3; i++) {
+        evict.jumpTo(i);
+      }
+      expect(evict.loadedIndexes, {1, 2, 3});
+    });
+
+    testWidgets('keeps loaded pages when the number of children changes', (
+      tester,
+    ) async {
+      Widget build(int index, int count) => MyIndexedStack(
+        index: index,
+        animate: false,
+        children: [for (var i = 0; i < count; i++) Text('p$i')],
+      );
+      await pumpApp(tester, build(0, 3));
+      await tester.pumpWidget(buildTestApp(build(2, 3)));
+      await tester.pump();
+      expect(find.text('p0', skipOffstage: false), findsOneWidget);
+
+      await tester.pumpWidget(buildTestApp(build(2, 4)));
+      await tester.pump();
+      expect(find.text('p0', skipOffstage: false), findsOneWidget);
+      expect(find.text('p2'), findsOneWidget);
+      await disposeApp(tester);
+    });
   });
 
   group('MyMarqueeWidget', () {
@@ -502,6 +572,41 @@ void main() {
       await disposeApp(tester);
     });
 
+    testWidgets('removing the grid mid-drag removes the drag proxy', (
+      tester,
+    ) async {
+      final visible = ValueNotifier(true);
+      addTearDown(visible.dispose);
+      await _pumpRouted(
+        tester,
+        ValueListenableBuilder<bool>(
+          valueListenable: visible,
+          builder: (context, show, _) => show
+              ? Align(
+                  alignment: Alignment.topLeft,
+                  child: _ReorderDemo(onReorder: (_, _) {}),
+                )
+              : const Text('gone'),
+        ),
+      );
+      final from = tester.getCenter(find.text('Card 0'));
+      final gesture = await tester.startGesture(from);
+      await tester.pump(const Duration(milliseconds: 50));
+      for (var i = 1; i <= 5; i++) {
+        await gesture.moveTo(from + Offset(0, 20.0 * i));
+        await tester.pump(const Duration(milliseconds: 50));
+      }
+
+      visible.value = false;
+      await tester.pumpAndSettle();
+      expect(find.text('gone'), findsOneWidget);
+      expect(find.text('Card 0'), findsNothing);
+      await gesture.up();
+      await tester.pump();
+      expect(tester.takeException(), isNull);
+      await disposeApp(tester);
+    });
+
     testWidgets('sliver variant reorders too', (tester) async {
       final calls = <(int, int)>[];
       await _pumpRouted(
@@ -520,6 +625,42 @@ void main() {
       await gesture.up();
       await tester.pumpAndSettle();
       expect(calls, isNotEmpty);
+      await disposeApp(tester);
+    });
+  });
+
+  group('MyMarqueeWidget rebuilds', () {
+    testWidgets('keeps scrolling under a parent that rebuilds often', (
+      tester,
+    ) async {
+      final tick = ValueNotifier(0);
+      addTearDown(tick.dispose);
+      await pumpApp(
+        tester,
+        SizedBox(
+          width: 200,
+          height: 40,
+          child: ValueListenableBuilder<int>(
+            valueListenable: tick,
+            // A new, non-const but equal child on every rebuild.
+            builder: (context, _, _) => MyMarqueeWidget(
+              animationDuration: const Duration(milliseconds: 500),
+              backDuration: const Duration(milliseconds: 500),
+              pauseDuration: const Duration(milliseconds: 300),
+              child: Row(
+                children: [for (var i = 0; i < 10; i++) Text('label $i  ')],
+              ),
+            ),
+          ),
+        ),
+      );
+      final scrollable = tester.state<ScrollableState>(find.byType(Scrollable));
+      // Rebuild every 100ms, faster than the 300ms pause.
+      for (var i = 0; i < 8; i++) {
+        tick.value++;
+        await tester.pump(const Duration(milliseconds: 100));
+      }
+      expect(scrollable.position.pixels, greaterThan(0));
       await disposeApp(tester);
     });
   });

@@ -204,11 +204,14 @@ class MyReadMoreTextState extends State<MyReadMoreText> {
 
         switch (widget.trimMode) {
           case TrimMode.Length:
-            if (widget.trimLength < widget.data.length) {
+            // Count and cut whole characters (grapheme clusters), so an emoji
+            // or other surrogate pair is never split in half.
+            final Characters characters = widget.data.characters;
+            if (widget.trimLength < characters.length) {
               textSpan = TextSpan(
                 style: effectiveTextStyle,
                 text: _readMore
-                    ? widget.data.substring(0, widget.trimLength)
+                    ? characters.take(widget.trimLength).toString()
                     : widget.data,
                 children: <TextSpan>[link],
               );
@@ -234,6 +237,8 @@ class MyReadMoreTextState extends State<MyReadMoreText> {
           textSpan,
           textAlign: textAlign,
           textDirection: textDirection,
+          // The scaler the trim point was measured with.
+          textScaler: textScaleFactor,
         );
       },
     );

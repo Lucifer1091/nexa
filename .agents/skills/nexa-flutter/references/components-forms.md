@@ -270,6 +270,7 @@ Owned public members:
 - `bool toggle (String id, bool? check, [bool notify = false])`
 - `bool? getCheckBoxStateById (String id, bool? checked)`
 - `void didUpdateWidget (MyCheckboxGroup oldWidget)`
+- `void dispose ()`
 - `void initState ()`
 - `void toggleAll (bool check, [bool notify = true])`
 
@@ -897,7 +898,7 @@ Pops with the chosen range when confirmed. Usually shown through
 
 Owned public members:
 - `State<MyDateRangePickerDialog> createState ()`
-- `const MyDateRangePickerDialog ({required this.firstDate, required this.lastDate, super.key, this.initialDateRange, this.currentDate, this.selectableDayPredicate, this.restorationId, this.showQuickSelector})`
+- `const MyDateRangePickerDialog ({required this.firstDate, required this.lastDate, super.key, this.initialDateRange, this.currentDate, this.selectableDayPredicate, this.restorationId, this.showQuickSelector, this.minRangeDays, this.maxRangeDays})`
 - `final DateTime firstDate;`
 - `final DateTime lastDate;`
 - `final DateTime? currentDate;`
@@ -905,6 +906,8 @@ Owned public members:
 - `final SelectableDayForRangePredicate? selectableDayPredicate;`
 - `final String? restorationId;`
 - `final bool? showQuickSelector;`
+- `final int? maxRangeDays;`
+- `final int? minRangeDays;`
 
 ### `MyDateState`
 
@@ -1736,7 +1739,7 @@ formatting and behavior.
 
 Owned public members:
 - `State<MyOtp> createState ()`
-- `const MyOtp ({required this.maxLength, required this.children, super.key, this.enabled = true, this.gap, this.jumpToNextWhenFilled = true, this.onChanged, this.inputFormatters, this.keyboardType, this.initialValue})`
+- `const MyOtp ({required this.maxLength, required this.children, super.key, this.enabled = true, this.readOnly = false, this.gap, this.jumpToNextWhenFilled = true, this.onChanged, this.inputFormatters, this.keyboardType, this.initialValue})`
 - `final List<TextInputFormatter>? inputFormatters;`
 - `final List<Widget> children;`
 - `final String? initialValue;`
@@ -1744,6 +1747,7 @@ Owned public members:
 - `final ValueChanged<String>? onChanged;`
 - `final bool enabled;`
 - `final bool jumpToNextWhenFilled;`
+- `final bool readOnly;`
 - `final double? gap;`
 - `final int maxLength;`
 
@@ -1757,9 +1761,12 @@ Owned public members:
 A form field that wraps a [MyOtp] and stores the code as a [String].
 
 Empty slots are represented by spaces in the value, so the value always has
-[MyOtp.maxLength] characters.
+[MyOtp.maxLength] characters. The validator receives only the entered
+characters, without the spaces of empty slots, so a required check can test
+`isEmpty` and a complete check can compare the length with `maxLength`.
 
 Owned public members:
+- `MyFormBuilderFieldState<MyOtpFormField, String> createState ()`
 - `MyOtpFormField ({required int maxLength, required List<Widget> children, super.id, super.key, super.onSaved, super.forceErrorText, String? Function(String)? validator, super.initialValue, super.enabled, super.autovalidateMode, super.restorationId, super.label, super.error, super.description, void Function(String)? onChanged, super.valueTransformer, super.onReset, super.readOnly, double? gap, bool jumpToNextWhenFilled = true, List<TextInputFormatter>? inputFormatters, TextInputType? keyboardType})`
 
 ### `MyOtpGroup`
@@ -1826,13 +1833,14 @@ descendants through a provider and is mostly meant for [MyOtpSlot] and
 [MyOtpGroup].
 
 Owned public members:
+- `List<({FocusNode focusNode, TextEditingController controller})> get registeredOTPs`
 - `Widget build (BuildContext context)`
-- `final registeredOTPs;`
 - `int groups;`
+- `int indexOfSlot (TextEditingController controller)`
 - `int registerGroup ()`
 - `int registerSlot ({required FocusNode focusNode, required TextEditingController controller})`
+- `late List<String> values;`
 - `late final ValueNotifier<String> result;`
-- `late final values;`
 - `void didUpdateWidget (covariant MyOtp oldWidget)`
 - `void dispose ()`
 - `void initState ()`
@@ -1841,6 +1849,8 @@ Owned public members:
 - `void jumpToSlot (int index, {bool clear = false})`
 - `void listenToSlot (int index)`
 - `void setValues (String values)`
+- `void unregisterGroup ()`
+- `void unregisterSlot ({required TextEditingController controller})`
 
 ### `kInvisibleCharCode`
 
@@ -1898,8 +1908,9 @@ import 'package:nexa_ui/components/forms.dart';
 A country with its codes, dial code and other reference data.
 
 Owned public members:
-- `const Country ({required this.name, required this.iso2, required this.iso3, required this.region, required this.flagEmoji, required this.dialCode, required this.currencies, required this.languages, required this.timezones})`
+- `const Country ({required this.name, required this.iso2, required this.iso3, required this.region, required this.flagEmoji, required this.dialCode, this.areaCodes = const <String>[], required this.currencies, required this.languages, required this.timezones})`
 - `final List<CurrencyInfo> currencies;`
+- `final List<String> areaCodes;`
 - `final List<String> languages;`
 - `final List<String> timezones;`
 - `final String dialCode;`

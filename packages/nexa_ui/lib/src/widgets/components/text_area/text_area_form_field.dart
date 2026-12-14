@@ -230,12 +230,20 @@ class _MyFormBuilderTextareaState
   @override
   void didUpdateWidget(covariant MyTextareaFormField oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (oldWidget.controller == null && widget.controller != null) {
+    if (oldWidget.controller == widget.controller) return;
+
+    (oldWidget.controller ?? _controller)?.removeListener(onControllerChanged);
+    if (widget.controller != null) {
+      // Switching to an external controller: drop the internal one, if any,
+      // and adopt the external controller's text as the field value.
       _controller?.dispose();
-    }
-    if (oldWidget.controller != null && widget.controller == null) {
+      _controller = null;
+      if (widget.controller!.text != value) setValue(widget.controller!.text);
+    } else {
+      // Switching back to an internal controller: seed it with the value.
       _controller = TextEditingController(text: value);
     }
+    controller.addListener(onControllerChanged);
   }
 
   @override
@@ -246,12 +254,8 @@ class _MyFormBuilderTextareaState
     }
   }
 
-  @override
-  void reset() {
-    super.reset();
-    controller.text = initialValue ?? '';
-    widget.onChanged?.call(controller.text);
-  }
+  // reset() needs no override: the base reset calls didChange(initialValue),
+  // which updates the controller and calls onChanged once.
 
   void onControllerChanged() {
     if (controller.text != value) {

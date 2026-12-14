@@ -119,6 +119,8 @@ class DragInfo extends Drag {
   }
 
   void dispose() {
+    // Stops the auto-scroll loop.
+    hasEnd = true;
     _overlayEntry
       ?..remove()
       ..dispose();
@@ -323,7 +325,13 @@ class _ScreenshotWidgetState extends State<_ScreenshotWidget> {
       pixelRatio: widget.devicePixelRatio,
     );
 
-    final byteData = await image.toByteData(format: ui.ImageByteFormat.png);
+    final ByteData? byteData;
+    try {
+      byteData = await image.toByteData(format: ui.ImageByteFormat.png);
+    } finally {
+      image.dispose();
+    }
+    if (!mounted) return;
 
     widget.dragWidgetCallback();
 

@@ -75,7 +75,9 @@ class _MyBorderBeamState extends State<MyBorderBeam>
     if (_controller.duration != widget.duration) {
       _controller.duration = widget.duration;
       if (_controller.isAnimating) {
-        unawaited(_controller.repeat(min: _controller.value));
+        // Restart over the full range; repeat() continues from the current
+        // value, so the beam does not jump.
+        unawaited(_controller.repeat());
       }
     }
   }

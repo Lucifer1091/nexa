@@ -953,7 +953,8 @@ class CountryData {
       iso3: "DOM",
       region: "Americas",
       flagEmoji: "🇩🇴",
-      dialCode: "+18091829",
+      dialCode: "+1",
+      areaCodes: <String>["809", "829", "849"],
       currencies: <CurrencyInfo>[
         CurrencyInfo(code: "DOP", name: "Dominican peso", symbol: "\$"),
       ],
@@ -1638,6 +1639,7 @@ class CountryData {
       region: "Asia",
       flagEmoji: "🇰🇿",
       dialCode: "+7",
+      areaCodes: <String>["6", "7"],
       currencies: <CurrencyInfo>[
         CurrencyInfo(code: "KZT", name: "Kazakhstani tenge", symbol: "лв"),
       ],
@@ -2528,7 +2530,8 @@ class CountryData {
       iso3: "PRI",
       region: "Americas",
       flagEmoji: "🇵🇷",
-      dialCode: "+17871939",
+      dialCode: "+1",
+      areaCodes: <String>["787", "939"],
       currencies: <CurrencyInfo>[
         CurrencyInfo(code: "USD", name: "United States dollar", symbol: "\$"),
       ],

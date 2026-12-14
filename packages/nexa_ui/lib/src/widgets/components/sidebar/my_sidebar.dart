@@ -97,10 +97,11 @@ class MySideBar extends StatefulWidget {
     this.unSelectedBgColor,
   });
 
-  /// The `value` of the item that is selected initially.
+  /// The `value` of the selected item.
   ///
-  /// It is only read when the widget's state is created; later changes are not
-  /// applied. Use [controller] to change the selection afterwards.
+  /// When it changes the sidebar selects (and scrolls to) the new item
+  /// without calling [onChanged] or [onSelected]. A [controller] can also
+  /// change the selection.
   final int? value;
 
   /// The `value` of the item that is selected initially when [value] is null.
@@ -152,8 +153,10 @@ class MySideBar extends StatefulWidget {
 
   /// Whether to show a loading indicator instead of the items.
   ///
-  /// It is only read when the widget's state is created; falls back to
-  /// [MySideBarController.loading]. Use [controller] to change it afterwards.
+  /// When null, [MySideBarController.loading] decides. When set, it is applied
+  /// on creation and whenever it changes, and is copied into
+  /// [MySideBarController.loading]; the controller can still change it
+  /// afterwards (for example [MySideBarController.init] clears it).
   final bool? loading;
 
   /// The widget shown while loading; defaults to a large loader.
@@ -179,8 +182,19 @@ class _MySideBarState extends State<MySideBar> {
   late int? currentIndex;
   final _scrollerController = ScrollController();
   final GlobalKey globalKey = GlobalKey();
-  final double itemHeight = 56;
   bool _loading = false;
+
+  /// Applies [MySideBar.loading], keeping the controller in step so its
+  /// later notifications do not undo it.
+  void _applyWidgetLoading() {
+    final loading = widget.loading;
+    if (loading == null) {
+      _loading = widget.controller?.loading ?? false;
+      return;
+    }
+    _loading = loading;
+    widget.controller?.loading = loading;
+  }
 
   void _onControllerChanged() {
     final controller = widget.controller!;
@@ -209,43 +223,49 @@ class _MySideBarState extends State<MySideBar> {
       }
     }
 
-    // While the loader was showing the list is not laid out yet.
-    if (needScroll && item != null && globalKey.currentContext != null) {
-      try {
-        final height = globalKey.currentContext!.size!.height;
-        final offset = _scrollerController.offset;
-        final distance = item.index * itemHeight - offset;
-        if (distance + itemHeight > height) {
-          unawaited(
-            _scrollerController.animateTo(
-              offset + itemHeight,
-              duration: const Duration(milliseconds: 100),
-              curve: Curves.easeIn,
-            ),
-          );
-        } else if (distance < 0) {
-          unawaited(
-            _scrollerController.animateTo(
-              offset - itemHeight,
-              duration: const Duration(milliseconds: 100),
-              curve: Curves.easeIn,
-            ),
-          );
-        }
-      } catch (exception, stack) {
-        FlutterError.reportError(
-          FlutterErrorDetails(
-            exception: exception,
-            stack: stack,
-            library: 'nexa_ui',
-            context: ErrorDescription('while scrolling MySideBar to an item'),
-          ),
-        );
-      }
-    }
+    if (needScroll && item != null) _scrollTo(item.index);
 
     if (item != null) {
       onSelect(item, isController: true);
+    }
+  }
+
+  /// Scrolls just far enough to show the item at [index].
+  void _scrollTo(int index) {
+    // While the loader was showing the list is not laid out yet.
+    if (!_scrollerController.hasClients || displayChildren.isEmpty) return;
+    try {
+      final position = _scrollerController.position;
+      final viewport = position.viewportDimension;
+      // The items share one height; measure it rather than assume it.
+      final itemExtent =
+          (position.maxScrollExtent + viewport) / displayChildren.length;
+      final top = index * itemExtent;
+      final offset = position.pixels;
+      double? target;
+      if (top + itemExtent > offset + viewport) {
+        target = top + itemExtent - viewport;
+      } else if (top < offset) {
+        target = top;
+      }
+      if (target != null) {
+        unawaited(
+          _scrollerController.animateTo(
+            target.clamp(position.minScrollExtent, position.maxScrollExtent),
+            duration: const Duration(milliseconds: 100),
+            curve: Curves.easeIn,
+          ),
+        );
+      }
+    } catch (exception, stack) {
+      FlutterError.reportError(
+        FlutterErrorDetails(
+          exception: exception,
+          stack: stack,
+          library: 'nexa_ui',
+          context: ErrorDescription('while scrolling MySideBar to an item'),
+        ),
+      );
     }
   }
 
@@ -253,7 +273,7 @@ class _MySideBarState extends State<MySideBar> {
   void initState() {
     super.initState();
 
-    _loading = widget.loading ?? widget.controller?.loading ?? false;
+    _applyWidgetLoading();
 
     widget.controller?.addListener(_onControllerChanged);
 
@@ -346,8 +366,6 @@ class _MySideBarState extends State<MySideBar> {
   @override
   Widget build(BuildContext context) {
     if (_loading) {
-      widget.controller?.loading = true;
-
       return widget.loadingWidget ??
           SizedBox(
             width: MediaQuery.of(context).size.width,
@@ -416,6 +434,20 @@ class _MySideBarState extends State<MySideBar> {
       widget.controller?.addListener(_onControllerChanged);
     }
     getDisplayChildren();
+    if (widget.loading != oldWidget.loading) {
+      _applyWidgetLoading();
+    }
+    final value = widget.value;
+    if (value != null && value != oldWidget.value) {
+      final item = displayChildren.where((e) => e.value == value).firstOrNull;
+      if (item != null && item.index != currentIndex) {
+        currentValue = value;
+        currentIndex = item.index;
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (mounted) _scrollTo(item.index);
+        });
+      }
+    }
     super.didUpdateWidget(oldWidget);
   }
 }

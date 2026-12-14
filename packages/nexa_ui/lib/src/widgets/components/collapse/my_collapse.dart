@@ -158,7 +158,7 @@ class _MyCollapseState extends State<MyCollapse> {
       if (_isChildExpanded(index) &&
           index != 0 &&
           !_isChildExpanded(index - 1)) {
-        items.add(_buildGap(context, index * 2 - 1));
+        items.add(_buildGap(context, index - 1));
       }
 
       final isLastChild = index == widget.children.length - 1;
@@ -169,11 +169,12 @@ class _MyCollapseState extends State<MyCollapse> {
 
       items.add(
         MaterialSlice(
-          key: ValueKey<int>(index * 2),
+          key: ValueKey<Object>((#slice, _panelId(index))),
           color: widget.backgroundColor ?? context.colorScheme.background,
           child: Column(
-            // to prevent collapse state change when parent rebuild
-            key: ValueKey<int>(index * 2),
+            // Keyed by the panel, so its state follows it when panels are
+            // inserted, removed or reordered.
+            key: ValueKey<Object>((#panel, _panelId(index))),
             children: [
               MergeSemantics(
                 child: MyGestureDetector(
@@ -228,7 +229,7 @@ class _MyCollapseState extends State<MyCollapse> {
       );
 
       if (_isChildExpanded(index) && !isLastChild) {
-        items.add(_buildGap(context, index * 2 + 1));
+        items.add(_buildGap(context, index));
       }
     }
 
@@ -247,8 +248,19 @@ class _MyCollapseState extends State<MyCollapse> {
     return collapse;
   }
 
-  MergeableMaterialItem _buildGap(BuildContext context, int value) {
-    return MaterialGap(size: 0, key: ValueKey<int>(value));
+  // The gap after the panel at [index].
+  MergeableMaterialItem _buildGap(BuildContext context, int index) {
+    return MaterialGap(
+      size: 0,
+      key: ValueKey<Object>((#gapAfter, _panelId(index))),
+    );
+  }
+
+  // A stable identity for the panel at [index]: its [MyCollapsePanel.value]
+  // when it has one, otherwise its position.
+  Object _panelId(int index) {
+    final value = widget.children[index].value;
+    return value == null ? (#index, index) : (#value, value);
   }
 
   bool _isCardStyle() {
@@ -304,7 +316,7 @@ class _MyCollapseState extends State<MyCollapse> {
     int index,
   ) {
     final Widget expandedIcon = Container(
-      key: ValueKey<int>(index * 2),
+      key: ValueKey<Object>((#icon, _panelId(index))),
       margin: EdgeInsetsDirectional.zero,
       child: MyNonAnimatedExpandIcon(
         isExpanded: _isChildExpanded(index),

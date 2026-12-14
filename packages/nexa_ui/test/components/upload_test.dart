@@ -1,6 +1,9 @@
+import 'dart:async';
+import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:nexa_ui/nexa_ui.dart';
 
@@ -85,6 +88,62 @@ Future<void> _dispose(WidgetTester tester) async {
   imageCache
     ..clear()
     ..clearLiveImages();
+}
+
+/// A platform whose image picker completes only when the test says so.
+final class _SlowPlatform implements MyPlatformDelegate {
+  final Completer<MyPickedFile?> pick = Completer<MyPickedFile?>();
+  int picks = 0;
+
+  @override
+  Future<bool> openUrl(Uri url) async => true;
+
+  @override
+  Future<MyPickedFile?> pickImage() {
+    picks += 1;
+    return pick.future;
+  }
+
+  @override
+  Future<List<MyPickedFile>> pickImages() async => const [];
+
+  @override
+  Future<MyPickedFile?> pickVideo() async => null;
+}
+
+/// A picked file whose size can't be read.
+final class _UnreadableFile implements MyPickedFile {
+  @override
+  String get path => 'gone.png';
+
+  @override
+  String get name => 'gone.png';
+
+  @override
+  String? get mimeType => 'image/png';
+
+  @override
+  bool get isInMemory => false;
+
+  @override
+  Future<int> length() => Future.error(StateError('file is gone'));
+
+  @override
+  Future<DateTime> lastModified() => Future.error(StateError('file is gone'));
+
+  @override
+  Future<Uint8List> readAsBytes() => Future.error(StateError('file is gone'));
+
+  @override
+  Future<String> readAsString({Encoding encoding = utf8}) =>
+      Future.error(StateError('file is gone'));
+
+  @override
+  Stream<Uint8List> openRead([int? start, int? end]) =>
+      Stream.error(StateError('file is gone'));
+
+  @override
+  Future<void> saveTo(String path) => Future.error(StateError('file is gone'));
 }
 
 void main() {
@@ -283,5 +342,90 @@ void main() {
     expect(a.key, const Key('x'));
     expect(const MyUploadFile(id: 2).key, const Key(''));
     expect(MyUploadFile(id: 3, source: _file('p')).key, const Key('p'));
+  });
+
+  group('regressions', () {
+    testWidgets('two quick taps pick once', (tester) async {
+      final platform = _SlowPlatform();
+      await pumpApp(tester, const _Host(), platform: platform);
+      await tester.tap(find.byIcon(Icons.add_a_photo));
+      await tester.pump();
+      await tester.tap(find.byIcon(Icons.add_a_photo));
+      await tester.pump();
+      platform.pick.complete(_file('a.png'));
+      await tester.pump();
+      await tester.pump();
+      expect(platform.picks, 1);
+      final state = tester.state<_HostState>(find.byType(_Host));
+      expect(state.events, [MyUploadType.add]);
+      await _dispose(tester);
+    });
+
+    testWidgets('removed while the picker is open', (tester) async {
+      final platform = _SlowPlatform();
+      await pumpApp(tester, const _Host(), platform: platform);
+      await tester.tap(find.byIcon(Icons.add_a_photo));
+      await tester.pump();
+      await tester.pumpWidget(buildTestApp(const SizedBox()));
+      platform.pick.complete(_file('a.png'));
+      await tester.pump();
+      expect(tester.takeException(), isNull);
+      await _dispose(tester);
+    });
+
+    testWidgets('a file whose size cannot be read reports onError', (
+      tester,
+    ) async {
+      final errors = <Object>[];
+      final platform = FakePlatform()..picked = _UnreadableFile();
+      await pumpApp(
+        tester,
+        MyUpload(files: const [], sizeLimit: 1, onError: errors.add),
+        platform: platform,
+      );
+      await tester.tap(find.byIcon(LucideIcons.imagePlus));
+      await tester.pump();
+      await tester.pump();
+      expect(errors.single, isA<StateError>());
+      await _dispose(tester);
+    });
+
+    testWidgets('initial files over max without handlers do not throw', (
+      tester,
+    ) async {
+      final errors = <Object>[];
+      await pumpApp(
+        tester,
+        MyUpload(
+          multiple: true,
+          max: 1,
+          onError: errors.add,
+          files: [
+            MyUploadFile(id: 1, source: _file('a')),
+            MyUploadFile(id: 2, source: _file('b')),
+          ],
+        ),
+        platform: FakePlatform(),
+      );
+      await tester.pump();
+      expect(tester.takeException(), isNull);
+      expect(errors.single, isA<StateError>());
+      await _dispose(tester);
+    });
+
+    testWidgets('disabled: null is treated as enabled', (tester) async {
+      final platform = FakePlatform();
+      await pumpApp(
+        tester,
+        // ignore: avoid_redundant_argument_values
+        const MyUpload(files: [], disabled: null),
+        platform: platform,
+      );
+      await tester.tap(find.byIcon(LucideIcons.imagePlus));
+      await tester.pump();
+      expect(tester.takeException(), isNull);
+      expect(platform.imagePicks, 1);
+      await _dispose(tester);
+    });
   });
 }

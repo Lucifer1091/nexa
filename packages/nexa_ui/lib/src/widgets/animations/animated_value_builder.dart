@@ -138,14 +138,15 @@ class _AnimatedValueBuilderState<T> extends State<AnimatedValueBuilder<T>>
     super.initState();
     _currentValue = widget.initialValue ?? widget.value;
     _controller = AnimationController(vsync: this, duration: widget.duration);
+    final animateIn =
+        widget.initialValue != null && widget.initialValue != widget.value;
+    // Start at the end before the status listener is attached, so onEnd is
+    // not called (synchronously, during initState) for the initial value.
+    if (!animateIn) _controller.value = 1;
     _createCurvedAnimation();
     _rebuildAnimation(start: _currentValue, end: widget.value);
 
-    if (widget.initialValue != null && widget.initialValue != widget.value) {
-      unawaited(_controller.forward());
-    } else {
-      _controller.value = 1;
-    }
+    if (animateIn) unawaited(_controller.forward());
   }
 
   @override

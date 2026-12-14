@@ -561,4 +561,83 @@ void main() {
       expect(notified, 5);
     });
   });
+
+  group('regressions', () {
+    Widget inline({
+      required Color value,
+      required ValueChanged<Color> onChanged,
+      ValueChanged<Color>? onChanging,
+    }) => Center(
+      child: SizedBox(
+        width: 360,
+        child: MyColorPicker(
+          value: value,
+          presentation: MyColorPickerPresentation.inline,
+          onChanging: onChanging,
+          onChanged: onChanged,
+        ),
+      ),
+    );
+
+    testWidgets('dragging through black keeps the hue', (tester) async {
+      const blue = Color(0xFF0000FF);
+      final changed = <Color>[];
+      await _pumpRouted(tester, inline(value: blue, onChanged: changed.add));
+      final rect = tester.getRect(_byTypeName('_ColorPlane'));
+      final gesture = await tester.startGesture(rect.center);
+      await tester.pump();
+      // Past the left edge (black), then back into the plane.
+      await gesture.moveTo(rect.centerLeft - const Offset(20, 0));
+      await tester.pump();
+      await gesture.moveTo(rect.centerLeft - const Offset(10, 0));
+      await tester.pump();
+      await gesture.moveTo(rect.bottomRight - const Offset(5, 5));
+      await tester.pump();
+      await gesture.up();
+      await tester.pumpAndSettle();
+      expect(HSVColor.fromColor(changed.last).hue, closeTo(240, 1));
+      await disposeApp(tester);
+    });
+
+    testWidgets('the hue slider works on a grey', (tester) async {
+      const grey = Color(0xFF808080);
+      final changed = <Color>[];
+      await _pumpRouted(tester, inline(value: grey, onChanged: changed.add));
+      final hue = tester.getRect(_byTypeName('_HueSlider'));
+      await tester.tapAt(hue.centerLeft + Offset(hue.width / 3, 0));
+      await tester.pumpAndSettle();
+      // Saturating the grey on the plane now gives the chosen (green) hue.
+      final plane = tester.getRect(_byTypeName('_ColorPlane'));
+      await tester.tapAt(plane.bottomRight - const Offset(5, 5));
+      await tester.pumpAndSettle();
+      expect(HSVColor.fromColor(changed.last).hue, closeTo(120, 2));
+      await disposeApp(tester);
+    });
+
+    testWidgets('typing in an input records one history entry on commit', (
+      tester,
+    ) async {
+      final history = MyColorHistoryController();
+      addTearDown(history.dispose);
+      final changed = <Color>[];
+      await _pumpRouted(
+        tester,
+        MyRecentColorsScope(
+          controller: history,
+          child: inline(value: _red, onChanged: changed.add),
+        ),
+      );
+      final field = _field('my-color-picker-g-input');
+      for (final text in ['2', '25', '255']) {
+        await tester.enterText(field, text);
+        await tester.pump();
+      }
+      expect(_channel(changed.last.g), 255);
+      expect(history.recentColors, isEmpty);
+      await tester.testTextInput.receiveAction(TextInputAction.done);
+      await tester.pumpAndSettle();
+      expect(history.recentColors, [changed.last]);
+      await disposeApp(tester);
+    });
+  });
 }

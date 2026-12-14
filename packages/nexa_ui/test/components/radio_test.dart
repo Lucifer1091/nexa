@@ -117,4 +117,37 @@ void main() {
     await tester.pumpAndSettle();
     await disposeApp(tester);
   });
+
+  testWidgets('a parent rebuild keeps the user selection', (tester) async {
+    Widget build(String selectId) => MyRadioGroup(
+      selectId: selectId,
+      child: const Column(
+        children: [
+          MyRadio(id: 'a', title: 'Alpha'),
+          MyRadio(id: 'b', title: 'Beta'),
+          MyRadio(id: 'c', title: 'Gamma'),
+        ],
+      ),
+    );
+    Map<String, bool?> states() => tester
+        .state<MyRadioGroupState>(find.byType(MyRadioGroup))
+        .checkBoxStates;
+    await pumpApp(tester, build('a'));
+    await tester.tap(find.text('Beta'));
+    await tester.pump();
+    expect(states()['b'], isTrue);
+
+    // MyRadioGroup builds a fresh [selectId] list each time.
+    await tester.pumpWidget(buildTestApp(build('a')));
+    await tester.pump();
+    expect(states()['b'], isTrue);
+    expect(states()['a'], isNot(isTrue));
+
+    // A different selectId is still applied.
+    await tester.pumpWidget(buildTestApp(build('c')));
+    await tester.pump();
+    expect(states()['c'], isTrue);
+    expect(states()['b'], isNot(isTrue));
+    await disposeApp(tester);
+  });
 }

@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:nexa_core/nexa_core.dart';
 
 import '../../../data_types/time_range.dart';
 import '../../../extensions/date/date_flutter.dart';
@@ -22,9 +23,32 @@ import './pickers/my_time_picker.dart';
 class MyDatePicker {
   MyDatePicker._();
 
+  /// [date] moved to the nearest day within [first] and [last], compared by
+  /// calendar day. A date outside them becomes that bound's day at midnight.
+  static DateTime _clampDay(DateTime date, DateTime? first, DateTime? last) {
+    if (first != null && date.isBeforeDate(first)) {
+      return DateUtils.dateOnly(first);
+    }
+    if (last != null && date.isAfterDate(last)) {
+      return DateUtils.dateOnly(last);
+    }
+    return date;
+  }
+
+  /// The number of calendar days from [start] to [end], inclusive of both,
+  /// counted on UTC dates so a daylight saving change can't shift it.
+  static int _inclusiveDays(DateTime start, DateTime end) =>
+      DateTime.utc(
+        end.year,
+        end.month,
+        end.day,
+      ).difference(DateTime.utc(start.year, start.month, start.day)).inDays +
+      1;
+
   /// Shows a calendar dialog to pick a single date.
   ///
-  /// [initial] is the preselected date and defaults to now. [firstDate] and
+  /// [initial] is the preselected date and defaults to today; it is moved
+  /// into [firstDate]..[lastDate] when it lies outside them. [firstDate] and
   /// [lastDate] bound the selectable days. [showOutsideDays] controls whether
   /// days of adjacent months are displayed, and [stateBuilder] can disable
   /// individual days. When [barrierDismissible] is `false` the dialog can only
@@ -42,7 +66,9 @@ class MyDatePicker {
 
     final dialog = MyCalendarPickerDialog(
       selectionMode: MyCalendarSelectionMode.single,
-      initial: CalendarValue.single(initial ?? DateTime.now()),
+      initial: CalendarValue.single(
+        _clampDay(initial ?? DateTime.now(), firstDate, lastDate),
+      ),
       firstDate: firstDate,
       lastDate: lastDate,
       showOutsideDays: showOutsideDays,
@@ -245,17 +271,23 @@ class MyDatePicker {
         if (!baseOk) return false;
 
         if (start != null && end == null && !DateUtils.isSameDay(day, start)) {
+          // Calendar-day arithmetic: adding a Duration of days is off by an
+          // hour (and so by a day at midnight) across daylight saving.
           if (minRangeDays != null) {
-            final earliestAllowedEnd = start.add(
-              Duration(days: minRangeDays - 1),
+            final earliestAllowedEnd = DateTime(
+              start.year,
+              start.month,
+              start.day + minRangeDays - 1,
             );
-            if (day.isBefore(earliestAllowedEnd)) return false;
+            if (day.isBeforeDate(earliestAllowedEnd)) return false;
           }
           if (maxRangeDays != null) {
-            final latestAllowedEnd = start.add(
-              Duration(days: maxRangeDays - 1),
+            final latestAllowedEnd = DateTime(
+              start.year,
+              start.month,
+              start.day + maxRangeDays - 1,
             );
-            if (day.isAfter(latestAllowedEnd)) return false;
+            if (day.isAfterDate(latestAllowedEnd)) return false;
           }
         }
 
@@ -270,6 +302,8 @@ class MyDatePicker {
       currentDate: currentDate,
       selectableDayPredicate: combinedSelectable ?? selectableDayPredicate,
       showQuickSelector: showQuickSelector,
+      minRangeDays: minRangeDays,
+      maxRangeDays: maxRangeDays,
     );
 
     final DateTimeRange? picked = await MyDialog.show<DateTimeRange>(
@@ -282,7 +316,7 @@ class MyDatePicker {
 
     // Final safety check (in case the dialog allows confirming outside the predicate)
     if (picked != null && (minRangeDays != null || maxRangeDays != null)) {
-      final selLen = picked.end.difference(picked.start).inDays + 1;
+      final selLen = _inclusiveDays(picked.start, picked.end);
       if ((minRangeDays != null && selLen < minRangeDays) ||
           (maxRangeDays != null && selLen > maxRangeDays)) {
         return null;

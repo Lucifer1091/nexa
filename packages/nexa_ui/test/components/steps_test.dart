@@ -112,6 +112,31 @@ void main() {
     await disposeApp(tester);
   });
 
+  testWidgets(
+    'an owned controller keeps progress when the step count changes',
+    (tester) async {
+      Widget build(int count) => MySteps(
+        steps: [..._items(), ..._items()].sublist(0, count),
+        clickable: true,
+      );
+      await pumpApp(tester, build(4), size: const Size(800, 600));
+      await tester.tap(find.text('Step 3'));
+      await tester.pump();
+      // Steps 1 and 2 are completed.
+      expect(find.byIcon(Icons.check_rounded), findsNWidgets(2));
+
+      await tester.pumpWidget(buildTestApp(build(6)));
+      await tester.pump();
+      expect(find.byIcon(Icons.check_rounded), findsNWidgets(2));
+
+      // Shrinking clamps the current step: both remaining steps are completed.
+      await tester.pumpWidget(buildTestApp(build(2)));
+      await tester.pump();
+      expect(find.byIcon(Icons.check_rounded), findsNWidgets(2));
+      await disposeApp(tester);
+    },
+  );
+
   for (final type in MyStepType.values) {
     for (final direction in Axis.values) {
       testWidgets('${type.name} steps (${direction.name}) follow the '
@@ -178,4 +203,49 @@ void main() {
       await disposeApp(tester);
     });
   }
+
+  testWidgets('each step shows its own state, current or not', (tester) async {
+    final controller = MyStepController(
+      total: 4,
+      states: {0: MyStepState.error, 1: MyStepState.success},
+      current: 3,
+    );
+    addTearDown(controller.dispose);
+    await pumpApp(
+      tester,
+      MySteps(steps: _items(icons: true), controller: controller),
+      size: const Size(800, 600),
+    );
+    // Step 1 failed, even though step 4 is the current one.
+    expect(find.byIcon(Icons.close), findsOneWidget);
+    controller.setState(2, MyStepState.error);
+    await tester.pump();
+    expect(find.byIcon(Icons.close), findsNWidgets(2));
+    await disposeApp(tester);
+  });
+
+  test('MyStepValue hashes equal states equally', () {
+    final a = MyStepValue(
+      states: {1: MyStepState.error, 2: MyStepState.success},
+      current: 1,
+      total: 3,
+    );
+    final b = MyStepValue(
+      states: {2: MyStepState.success, 1: MyStepState.error},
+      current: 1,
+      total: 3,
+    );
+    expect(a, b);
+    expect(a.hashCode, b.hashCode);
+    expect({a, b}, hasLength(1));
+  });
+
+  test('MyStepController.jumpTo clamps the step', () {
+    final controller = MyStepController(total: 3);
+    addTearDown(controller.dispose);
+    controller.jumpTo(10);
+    expect(controller.value.current, 3);
+    controller.jumpTo(-2);
+    expect(controller.value.current, 0);
+  });
 }

@@ -90,7 +90,8 @@ class MyImageViewer extends StatefulWidget {
 
   /// How the images and the thumbnails are fitted in their boxes.
   ///
-  /// The thumbnails default to [BoxFit.cover].
+  /// The images default to [BoxFit.contain] and the thumbnails to
+  /// [BoxFit.cover].
   final BoxFit? fit, thumbnailFit;
 
   /// The width of a thumbnail, defaults to 55.
@@ -184,8 +185,22 @@ class _MyImageViewerState extends State<MyImageViewer> {
     if (!_thumbnailScrollController.hasClients) return;
 
     final selectedIndex = _currentPageNotifier.value;
-    final itemExtent = widget.thumbnailWidth;
-    final targetOffset = selectedIndex * itemExtent;
+    // Each thumbnail is its size along the strip's axis plus the border
+    // padding. Scrolling by whole items keeps the list's leading padding in
+    // front of the selected thumbnail.
+    final bool isVertical =
+        widget.thumbnailAlignment != MyThumbnailAlignment.bottom;
+    final double itemExtent =
+        (isVertical ? widget.thumbnailHeight : widget.thumbnailWidth) +
+        _paddingOfBorder;
+    final ScrollPosition position = _thumbnailScrollController.position;
+    double targetOffset = selectedIndex * itemExtent;
+    if (position.hasContentDimensions) {
+      targetOffset = targetOffset.clamp(
+        position.minScrollExtent,
+        position.maxScrollExtent,
+      );
+    }
 
     unawaited(
       _thumbnailScrollController.animateTo(
@@ -300,7 +315,7 @@ class _MyImageViewerState extends State<MyImageViewer> {
       itemCount: widget.images.length,
       itemBuilder: (context, index) {
         return MyImage(
-          fit: widget.fit,
+          fit: widget.fit ?? BoxFit.contain,
           width: double.maxFinite,
           height: double.maxFinite,
           source: widget.images[index],

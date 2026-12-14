@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:nexa_ui/nexa_ui.dart';
 
 import '../support/pump.dart';
+import '../support/state_probe.dart';
 
 void main() {
   group('widget extensions', () {
@@ -376,6 +377,123 @@ void main() {
       expect([1, 2].toWidgetList((v) => Text('$v')).length, 2);
       const List<int>? none = null;
       expect(none.toWidgetList((v) => Text('$v')), isEmpty);
+    });
+  });
+
+  group('widget extension toggles', () {
+    testWidgets('flipping enabled keeps the wrapped widget state', (
+      tester,
+    ) async {
+      final enabled = ValueNotifier(true);
+      addTearDown(enabled.dispose);
+      await pumpApp(
+        tester,
+        ValueListenableBuilder<bool>(
+          valueListenable: enabled,
+          builder: (context, on, _) => Column(
+            children: [
+              const StateProbe(key: ValueKey('center')).center(enabled: on),
+              const StateProbe(key: ValueKey('padding'))
+                  .padding(all: 4, enabled: on),
+              const StateProbe(key: ValueKey('opacity'))
+                  .opacity(opacity: 0.5, enabled: on),
+              const StateProbe(key: ValueKey('sizedBox'))
+                  .sizedBox(width: 80, height: 20, enabled: on),
+              const StateProbe(key: ValueKey('clickable'))
+                  .clickable(onTap: on ? () {} : null),
+            ],
+          ),
+        ),
+      );
+      const keys = ['center', 'padding', 'opacity', 'sizedBox', 'clickable'];
+      for (final key in keys) {
+        tester.state<StateProbeState>(find.byKey(ValueKey(key))).increment();
+      }
+      await tester.pump();
+      expect(find.text('count: 1'), findsNWidgets(keys.length));
+
+      enabled.value = false;
+      await tester.pump();
+      expect(find.text('count: 1'), findsNWidgets(keys.length));
+
+      enabled.value = true;
+      await tester.pump();
+      expect(find.text('count: 1'), findsNWidgets(keys.length));
+      await disposeApp(tester);
+    });
+
+    testWidgets('disabled wrappers lay out as if absent', (tester) async {
+      await pumpApp(
+        tester,
+        Align(
+          alignment: Alignment.topLeft,
+          child: SizedBox(
+            width: 100,
+            height: 50,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                const ColoredBox(
+                  key: ValueKey('c'),
+                  color: Color(0xFF000000),
+                ).center(enabled: false).sizedBox(height: 10),
+                const SizedBox(
+                  key: ValueKey('p'),
+                  width: 20,
+                  height: 10,
+                ).padding(all: 8, enabled: false),
+                const SizedBox(
+                  key: ValueKey('s'),
+                  width: 20,
+                  height: 10,
+                ).sizedBox(height: 30, enabled: false),
+              ],
+            ),
+          ),
+        ),
+      );
+      // Center would loosen the constraints; disabled it passes them through.
+      expect(
+        tester.getSize(find.byKey(const ValueKey('c'))),
+        const Size(100, 10),
+      );
+      expect(
+        tester.getSize(find.byKey(const ValueKey('p'))),
+        const Size(100, 10),
+      );
+      expect(
+        tester.getSize(find.byKey(const ValueKey('s'))),
+        const Size(100, 10),
+      );
+      await disposeApp(tester);
+    });
+
+    testWidgets('context.width reads MediaQuery, not the render box', (
+      tester,
+    ) async {
+      late BuildContext ctx;
+      await pumpApp(
+        tester,
+        Align(
+          alignment: Alignment.topLeft,
+          child: SizedBox(
+            width: 100,
+            height: 50,
+            child: Builder(
+              builder: (context) {
+                ctx = context;
+                return const SizedBox.expand();
+              },
+            ),
+          ),
+        ),
+        size: const Size(700, 1000),
+      );
+      expect(ctx.width, 700);
+      expect(ctx.height, 1000);
+      // The instance member wins: this is the render box size.
+      expect(ctx.size, const Size(100, 50));
+      await disposeApp(tester);
     });
   });
 }

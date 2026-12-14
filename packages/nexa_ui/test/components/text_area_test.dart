@@ -114,4 +114,61 @@ void main() {
     expect(formKey.currentState!.value['bio'], 'I write Flutter apps.');
     await disposeApp(tester);
   });
+
+  group('prop updates', () {
+    testWidgets('MyTextarea survives losing its external focus node', (
+      tester,
+    ) async {
+      final external = FocusNode();
+      addTearDown(external.dispose);
+      await pumpApp(tester, Center(child: MyTextarea(focusNode: external)));
+      await tester.pumpWidget(buildTestApp(const Center(child: MyTextarea())));
+      await tester.pump();
+      expect(tester.takeException(), isNull);
+      final node = tester
+          .widget<EditableText>(find.byType(EditableText))
+          .focusNode;
+      expect(node, isNot(same(external)));
+
+      await tester.tap(find.byType(EditableText));
+      await tester.pump();
+      expect(node.hasFocus, isTrue);
+      await disposeApp(tester);
+    });
+
+    testWidgets('MyTextareaFormField follows a swapped controller', (
+      tester,
+    ) async {
+      final formKey = GlobalKey<MyFormState>();
+      final changes = <String>[];
+      final external = TextEditingController(text: 'ext');
+      addTearDown(external.dispose);
+      Widget build(TextEditingController? controller) => MyForm(
+        key: formKey,
+        initialValue: const {'bio': 'hi'},
+        child: MyTextareaFormField(
+          id: 'bio',
+          controller: controller,
+          onChanged: changes.add,
+        ),
+      );
+      await pumpApp(tester, build(null));
+      // Internal -> external: the internal controller is disposed once.
+      await tester.pumpWidget(buildTestApp(build(external)));
+      await tester.pump();
+      expect(formKey.currentState!.value['bio'], 'ext');
+
+      await tester.enterText(find.byType(EditableText), 'typed');
+      await tester.pump();
+      expect(formKey.currentState!.value['bio'], 'typed');
+
+      // reset() reports the initial value once.
+      changes.clear();
+      formKey.currentState!.reset();
+      await tester.pump();
+      expect(changes, hasLength(1));
+      await disposeApp(tester);
+      expect(tester.takeException(), isNull);
+    });
+  });
 }

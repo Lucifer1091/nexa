@@ -112,7 +112,9 @@ class MySliderState extends State<MySlider> {
   @override
   void didUpdateWidget(covariant MySlider oldWidget) {
     super.didUpdateWidget(oldWidget);
-    value = widget.value;
+    // Only follow the prop when it changed, so a dragged value survives a
+    // parent rebuild with the same value.
+    if (oldWidget.value != widget.value) value = widget.value;
   }
 
   /// Whether the slider is enabled, which is when [MySlider.onChanged] is set.
@@ -324,7 +326,9 @@ class _MyRangeSliderState extends State<MyRangeSlider> {
   @override
   void didUpdateWidget(covariant MyRangeSlider oldWidget) {
     super.didUpdateWidget(oldWidget);
-    rangeValues = widget.value;
+    // Only follow the prop when it changed, so a dragged range survives a
+    // parent rebuild with the same value.
+    if (oldWidget.value != widget.value) rangeValues = widget.value;
   }
 
   bool get enabled => widget.onChanged != null;

@@ -1,3 +1,4 @@
+import 'package:flutter/semantics.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:nexa_ui/nexa_ui.dart';
@@ -221,6 +222,252 @@ void main() {
       expect(find.text('You must agree'), findsNothing);
       expect(formKey.currentState!.value['terms'], isTrue);
       await disposeApp(tester);
+    });
+  });
+
+  group('regressions', () {
+    SemanticsProperties semanticsOf(WidgetTester tester, String title) {
+      final semantics = tester.widget<Semantics>(
+        find
+            .descendant(
+              of: find.ancestor(
+                of: find.text(title),
+                matching: find.byWidgetPredicate(
+                  (widget) => widget is MyCheckbox,
+                ),
+              ),
+              matching: find.byWidgetPredicate(
+                (widget) =>
+                    widget is Semantics && widget.properties.checked != null,
+              ),
+            )
+            .first,
+      );
+      return semantics.properties;
+    }
+
+    testWidgets('controller does nothing after the group is disposed', (
+      tester,
+    ) async {
+      final controller = MyCheckboxGroupController();
+      await pumpApp(
+        tester,
+        MyCheckboxGroup(
+          controller: controller,
+          child: const MyCheckbox(id: 'a', title: 'A'),
+        ),
+      );
+      await disposeApp(tester);
+      controller
+        ..toggle('a', true)
+        ..toggleAll(true)
+        ..reverseAll();
+      expect(tester.takeException(), isNull);
+      expect(controller.allChecked(), isEmpty);
+    });
+
+    testWidgets('a swapped controller detaches from the group', (tester) async {
+      final first = MyCheckboxGroupController();
+      final second = MyCheckboxGroupController();
+      Widget build(MyCheckboxGroupController controller) => MyCheckboxGroup(
+        controller: controller,
+        checkedIds: const ['a'],
+        child: const MyCheckbox(id: 'a', title: 'A'),
+      );
+      await pumpApp(tester, build(first));
+      await tester.pumpWidget(buildTestApp(build(second)));
+      expect(first.allChecked(), isEmpty);
+      expect(second.allChecked(), ['a']);
+      await disposeApp(tester);
+    });
+
+    testWidgets('a check rejected by maxChecked is not reported', (
+      tester,
+    ) async {
+      final changes = <bool?>[];
+      final groups = <List<String>>[];
+      var overloads = 0;
+      await pumpApp(
+        tester,
+        MyCheckboxGroup(
+          maxChecked: 1,
+          checkedIds: const ['a'],
+          onOverloadChecked: () => overloads++,
+          onChangeGroup: groups.add,
+          child: Column(
+            children: [
+              const MyCheckbox(id: 'a', title: 'A'),
+              MyCheckbox(id: 'b', title: 'B', onChanged: changes.add),
+            ],
+          ),
+        ),
+      );
+      await tester.tap(find.text('B'));
+      await tester.pumpAndSettle();
+      expect(overloads, 1);
+      expect(changes, isEmpty);
+      expect(groups, isEmpty);
+      expect(semanticsOf(tester, 'B').checked, isFalse);
+      await disposeApp(tester);
+    });
+
+    testWidgets('toggleAll and reverseAll notify the group once', (
+      tester,
+    ) async {
+      final controller = MyCheckboxGroupController();
+      final groups = <List<String>>[];
+      await pumpApp(
+        tester,
+        MyCheckboxGroup(
+          controller: controller,
+          onChangeGroup: groups.add,
+          child: const Column(
+            children: [
+              MyCheckbox(id: 'a', title: 'A'),
+              MyCheckbox(id: 'b', title: 'B'),
+              MyCheckbox(id: 'c', title: 'C'),
+            ],
+          ),
+        ),
+      );
+      controller.toggleAll(true);
+      await tester.pump();
+      expect(groups, hasLength(1));
+      expect(groups.last, unorderedEquals(['a', 'b', 'c']));
+
+      controller.toggle('a', false);
+      await tester.pump();
+      expect(groups, hasLength(2));
+
+      controller.reverseAll();
+      await tester.pump();
+      expect(groups, hasLength(3));
+      expect(groups.last, ['a']);
+      await disposeApp(tester);
+    });
+
+    testWidgets('semantics report the effective checked value', (tester) async {
+      await pumpApp(
+        tester,
+        Column(
+          children: [
+            const MyCheckboxGroup(
+              checkedIds: ['a'],
+              child: MyCheckbox(id: 'a', title: 'Grouped'),
+            ),
+            MyCheckbox(title: 'Loose', onChanged: (_) {}),
+            const MyCheckbox(title: 'Tri', tristate: true),
+            MyRadioGroup(
+              selectId: 'r',
+              child: const MyRadio(id: 'r', title: 'Radio'),
+            ),
+          ],
+        ),
+      );
+      expect(semanticsOf(tester, 'Grouped').checked, isTrue);
+
+      // An uncontrolled checkbox reads its own state after a tap.
+      expect(semanticsOf(tester, 'Loose').checked, isFalse);
+      await tester.tap(find.text('Loose'));
+      await tester.pumpAndSettle();
+      expect(semanticsOf(tester, 'Loose').checked, isTrue);
+
+      final tri = semanticsOf(tester, 'Tri');
+      expect(tri.checked, isFalse);
+      expect(tri.mixed, isTrue);
+
+      final radio = semanticsOf(tester, 'Radio');
+      expect(radio.checked, isTrue);
+      expect(radio.inMutuallyExclusiveGroup, isTrue);
+      await disposeApp(tester);
+    });
+  });
+
+  group('prop updates', () {
+    testWidgets('a same-content checkedIds rebuild keeps the user state', (
+      tester,
+    ) async {
+      final controller = MyCheckboxGroupController();
+      // A fresh list on every build, as callers often write it.
+      Widget build(String initial) => MyCheckboxGroup(
+        controller: controller,
+        checkedIds: [initial],
+        child: const Column(
+          children: [
+            MyCheckbox(id: 'a', title: 'A'),
+            MyCheckbox(id: 'b', title: 'B'),
+          ],
+        ),
+      );
+      await pumpApp(tester, build('a'));
+      await tester.tap(find.text('B'));
+      await tester.pump();
+      expect(controller.allChecked(), unorderedEquals(['a', 'b']));
+
+      await tester.pumpWidget(buildTestApp(build('a')));
+      await tester.pump();
+      expect(controller.allChecked(), unorderedEquals(['a', 'b']));
+
+      // A changed list still resets the group.
+      await tester.pumpWidget(buildTestApp(build('b')));
+      await tester.pump();
+      expect(controller.allChecked(), ['b']);
+      await disposeApp(tester);
+    });
+
+    testWidgets('an uncontrolled checkbox survives a same-prop rebuild', (
+      tester,
+    ) async {
+      Widget build(bool checked) => Center(
+        child: MyCheckbox(title: 'Terms', checked: checked),
+      );
+      MyCheckboxState state() =>
+          tester.state<MyCheckboxState>(find.byType(MyCheckbox));
+      await pumpApp(tester, build(false));
+      await tester.tap(find.text('Terms'));
+      await tester.pump();
+      expect(state().checked, isTrue);
+
+      await tester.pumpWidget(buildTestApp(build(false)));
+      await tester.pump();
+      expect(state().checked, isTrue);
+
+      // A changed prop is still followed.
+      await tester.pumpWidget(buildTestApp(build(true)));
+      await tester.pump();
+      await tester.pumpWidget(buildTestApp(build(false)));
+      await tester.pump();
+      expect(state().checked, isFalse);
+      await disposeApp(tester);
+    });
+
+    testWidgets('removing and adding an external focus node', (tester) async {
+      final external = FocusNode();
+      addTearDown(external.dispose);
+      Widget build(FocusNode? node) => Center(
+        child: MyCheckbox(
+          title: 'Focus',
+          focus: MyFocusableParams(focusNode: node),
+        ),
+      );
+      MyCheckboxState state() =>
+          tester.state<MyCheckboxState>(find.byType(MyCheckbox));
+      await pumpApp(tester, build(external));
+      expect(state().focusNode, same(external));
+
+      await tester.pumpWidget(buildTestApp(build(null)));
+      await tester.pump();
+      expect(tester.takeException(), isNull);
+      final internal = state().focusNode;
+      expect(internal, isNot(same(external)));
+
+      await tester.pumpWidget(buildTestApp(build(external)));
+      await tester.pump();
+      expect(state().focusNode, same(external));
+      await disposeApp(tester);
+      expect(tester.takeException(), isNull);
+      // The external node was not disposed by the checkbox.
+      expect(() => external.addListener(() {}), returnsNormally);
     });
   });
 }

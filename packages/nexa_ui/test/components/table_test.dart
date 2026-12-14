@@ -260,4 +260,144 @@ void main() {
     await tester.pump();
     await disposeApp(tester);
   });
+
+  testWidgets('scrolling table gives unsized columns a width', (tester) async {
+    await pumpApp(
+      tester,
+      MyTable(
+        width: 400,
+        columns: [
+          MyTableColumn(title: 'A', field: 'name', width: 300),
+          MyTableColumn(title: 'B', field: 'age', width: 300),
+          MyTableColumn(title: 'C', field: 'name'),
+        ],
+        data: _rows(),
+      ),
+    );
+    expect(tester.takeException(), isNull);
+    expect(find.text('C'), findsOneWidget);
+    expect(
+      tester
+          .getSize(
+            find
+                .ancestor(of: find.text('C'), matching: find.byType(SizedBox))
+                .last,
+          )
+          .width,
+      greaterThanOrEqualTo(100),
+    );
+    await disposeApp(tester);
+  });
+
+  testWidgets('sorting mixed and null values does not throw', (tester) async {
+    await pumpApp(
+      tester,
+      MyTable(
+        columns: [
+          MyTableColumn(title: 'Name', field: 'name'),
+          MyTableColumn(title: 'Score', field: 'score', sortable: true),
+        ],
+        data: [
+          {'name': 'Carol', 'score': 'N/A'},
+          {'name': 'Alice', 'score': 3},
+          {'name': 'Bob', 'score': null},
+          {'name': 'Dave', 'score': 1.5},
+        ],
+      ),
+    );
+    List<String> names() => [
+      for (final text in tester.widgetList<Text>(find.byType(Text)))
+        if (const ['Alice', 'Bob', 'Carol', 'Dave'].contains(text.data))
+          text.data!,
+    ];
+    final sort = find.descendant(
+      of: find.byType(MyGestureDetector),
+      matching: find.byType(CustomPaint),
+    );
+    await tester.tap(sort.first);
+    await tester.pump();
+    expect(tester.takeException(), isNull);
+    // Numbers numerically, then other values, nulls last.
+    expect(names(), ['Dave', 'Alice', 'Carol', 'Bob']);
+    await tester.tap(sort.first);
+    await tester.pump();
+    // Descending keeps nulls last.
+    expect(names(), ['Carol', 'Alice', 'Dave', 'Bob']);
+    await disposeApp(tester);
+  });
+
+  testWidgets('select all skips rows that are not selectable', (tester) async {
+    final selections = <List<dynamic>?>[];
+    await pumpApp(
+      tester,
+      MyTable(
+        columns: [
+          MyTableColumn(
+            title: 'Sel',
+            selection: true,
+            width: 120,
+            // Row 0 is checked but locked, row 2 is locked and unchecked.
+            checked: (index, row) => index == 0,
+            selectable: (index, row) => index == 1,
+          ),
+          MyTableColumn(title: 'Name', field: 'name'),
+        ],
+        data: _rows(),
+        onSelect: selections.add,
+      ),
+    );
+    // The locked checked row doesn't count: nothing selectable is checked.
+    expect(find.byIcon(Icons.indeterminate_check_box_rounded), findsNothing);
+    final header = find.byWidgetPredicate(
+      (w) => w is MyCheckbox && w.id == 'header',
+    );
+    await tester.tap(header);
+    await tester.pump();
+    expect(
+      [for (final row in selections.last!) (row as Json)['name']],
+      ['Carol', 'Alice'],
+    );
+    expect(_isChecked(tester, 2), isFalse);
+    await disposeApp(tester);
+  });
+
+  testWidgets('right-pinned columns draw the border on the first one', (
+    tester,
+  ) async {
+    await pumpApp(
+      tester,
+      MyTable(
+        width: 400,
+        columns: [
+          MyTableColumn(title: 'Name', field: 'name', width: 200),
+          MyTableColumn(title: 'Age', field: 'age', width: 200),
+          MyTableColumn(
+            title: 'R1',
+            field: 'name',
+            fixed: MyTableColumnFixed.right,
+            width: 100,
+          ),
+          MyTableColumn(
+            title: 'R2',
+            field: 'name',
+            fixed: MyTableColumnFixed.right,
+            width: 100,
+          ),
+        ],
+        data: _rows(),
+      ),
+    );
+    double leftBorder(String title) {
+      final box = tester.widget<DecoratedBox>(
+        find
+            .ancestor(of: find.text(title), matching: find.byType(DecoratedBox))
+            .first,
+      );
+      return ((box.decoration as BoxDecoration).border! as Border).left.width;
+    }
+
+    expect(leftBorder('R1'), 2);
+    expect(leftBorder('R2'), isNot(2));
+    await disposeApp(tester);
+  });
 }

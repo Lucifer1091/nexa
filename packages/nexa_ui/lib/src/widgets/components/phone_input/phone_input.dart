@@ -165,6 +165,7 @@ class _MyPhoneInputState extends State<MyPhoneInput> {
   TextEditingController? _internalController;
   Country? _selectedCountry;
   bool _updatingController = false;
+  String _lastText = '';
 
   @override
   void initState() {
@@ -259,17 +260,43 @@ class _MyPhoneInputState extends State<MyPhoneInput> {
     return null;
   }
 
+  /// The country that is picked for a dial code shared by several countries
+  /// when no area code tells them apart.
+  static const Map<String, String> _primaryCountryByDialCode = {
+    '+1': 'US',
+    '+7': 'RU',
+  };
+
   Country? _countryByDialCode(String text) {
     final normalized = text.startsWith('+') ? text : '+$text';
-    final countries = _effectiveCountries.toList(growable: false)
-      ..sort((a, b) => b.dialCode.length.compareTo(a.dialCode.length));
+    Country? best;
+    var bestLength = 0;
+    var bestIsPrimary = false;
 
-    for (final country in countries) {
-      if (normalized.startsWith(country.dialCode)) {
-        return country;
+    for (final country in _effectiveCountries) {
+      final dialCode = country.dialCode;
+      if (!normalized.startsWith(dialCode)) continue;
+
+      var length = dialCode.length;
+      for (final areaCode in country.areaCodes) {
+        final prefix = '$dialCode$areaCode';
+        if (prefix.length > length && normalized.startsWith(prefix)) {
+          length = prefix.length;
+        }
+      }
+
+      final isPrimary =
+          _primaryCountryByDialCode[dialCode] == country.iso2.toUpperCase();
+      // Longest matching prefix wins; on a tie the primary country of the
+      // dial code wins, then the first country in the list.
+      if (length > bestLength ||
+          (length == bestLength && isPrimary && !bestIsPrimary)) {
+        best = country;
+        bestLength = length;
+        bestIsPrimary = isPrimary;
       }
     }
-    return null;
+    return best;
   }
 
   bool _matchesCountry(Country country, String? searchQuery) {
@@ -278,7 +305,10 @@ class _MyPhoneInputState extends State<MyPhoneInput> {
     return country.name.toLowerCase().contains(query) ||
         country.iso2.toLowerCase().contains(query) ||
         country.iso3.toLowerCase().contains(query) ||
-        country.dialCode.toLowerCase().contains(query);
+        country.dialCode.toLowerCase().contains(query) ||
+        country.areaCodes.any(
+          (areaCode) => '${country.dialCode}$areaCode'.contains(query),
+        );
   }
 
   void _handleControllerChanged() {
@@ -306,7 +336,12 @@ class _MyPhoneInputState extends State<MyPhoneInput> {
       _updatingController = true;
       _controller.value = TextEditingValue(
         text: nationalNumber,
-        selection: TextSelection.collapsed(offset: nationalNumber.length),
+        selection: detectedCountry != null
+            ? TextSelection.collapsed(offset: nationalNumber.length)
+            : _PhoneInputTextFormatter.keptSelection(
+                current,
+                (_, character) => _PhoneInputTextFormatter._isDigit(character),
+              ),
       );
       _updatingController = false;
     }
@@ -315,7 +350,10 @@ class _MyPhoneInputState extends State<MyPhoneInput> {
       _setSelectedCountry(detectedCountry, emitChanged: false);
     }
 
-    if (emitChanged) {
+    // Selection-only changes of the controller must not report a change.
+    final textChanged = _controller.text != _lastText;
+    _lastText = _controller.text;
+    if (emitChanged && textChanged) {
       widget.onChanged?.call(value);
     }
   }
@@ -471,22 +509,47 @@ class _PhoneInputTextFormatter extends TextInputFormatter {
     final buffer = StringBuffer();
     for (var i = 0; i < newValue.text.length; i++) {
       final character = newValue.text[i];
-      if (i == 0 && character == '+') {
-        buffer.write(character);
-      } else if (_isDigit(character)) {
-        buffer.write(character);
-      }
+      if (_keeps(i, character)) buffer.write(character);
     }
 
     final text = buffer.toString();
     if (text == newValue.text) return newValue;
     return TextEditingValue(
       text: text,
-      selection: TextSelection.collapsed(offset: text.length),
+      selection: keptSelection(newValue, _keeps),
     );
   }
 
-  bool _isDigit(String value) {
+  static bool _keeps(int index, String character) {
+    return (index == 0 && character == '+') || _isDigit(character);
+  }
+
+  /// Maps the selection of [value] onto its text with the dropped characters
+  /// removed, so the cursor stays where it was relative to the kept ones.
+  static TextSelection keptSelection(
+    TextEditingValue value,
+    bool Function(int index, String character) keeps,
+  ) {
+    final selection = value.selection;
+    int map(int offset) {
+      final end = offset.clamp(0, value.text.length);
+      var kept = 0;
+      for (var i = 0; i < end; i++) {
+        if (keeps(i, value.text[i])) kept++;
+      }
+      return kept;
+    }
+
+    if (!selection.isValid) {
+      return TextSelection.collapsed(offset: map(value.text.length));
+    }
+    return TextSelection(
+      baseOffset: map(selection.baseOffset),
+      extentOffset: map(selection.extentOffset),
+    );
+  }
+
+  static bool _isDigit(String value) {
     final codeUnit = value.codeUnitAt(0);
     return codeUnit >= 48 && codeUnit <= 57;
   }

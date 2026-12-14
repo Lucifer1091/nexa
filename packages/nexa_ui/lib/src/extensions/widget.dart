@@ -1,5 +1,6 @@
 import 'dart:ui' show ImageFilter;
 
+import 'package:flutter/rendering.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../widgets/common/my_gesture_detector.dart';
@@ -24,16 +25,18 @@ extension WidgetExtensions on Widget {
 
   /// Wraps this widget in [Center].
   ///
-  /// Returns this widget unchanged when [enabled] is `false`.
+  /// When [enabled] is `false` the wrapper lays this widget out as if it were
+  /// not there. The wrapper stays in the tree either way, so toggling
+  /// [enabled] keeps this widget's state.
   Widget center({
     Key? key,
     double? widthFactor,
     double? heightFactor,
     bool enabled = true,
   }) {
-    if (!enabled) return this;
-    return Center(
+    return _ToggleableCenter(
       key: key,
+      enabled: enabled,
       widthFactor: widthFactor,
       heightFactor: heightFactor,
       child: this,
@@ -42,7 +45,10 @@ extension WidgetExtensions on Widget {
 
   /// Wraps this widget in [Expanded].
   ///
-  /// Returns this widget unchanged when [enabled] is `false`.
+  /// Returns this widget unchanged when [enabled] is `false`. Unlike the other
+  /// helpers this cannot wrap with a no-op, because [Expanded] is only valid
+  /// directly inside a [Flex]; toggling [enabled] therefore remounts this
+  /// widget.
   Widget expanded({int flex = 1, bool enabled = true}) {
     if (!enabled) return this;
     return Expanded(flex: flex, child: this);
@@ -50,7 +56,10 @@ extension WidgetExtensions on Widget {
 
   /// Wraps this widget in [Flexible].
   ///
-  /// Returns this widget unchanged when [enabled] is `false`.
+  /// Returns this widget unchanged when [enabled] is `false`. Unlike the other
+  /// helpers this cannot wrap with a no-op, because [Flexible] is only valid
+  /// directly inside a [Flex]; toggling [enabled] therefore remounts this
+  /// widget.
   Widget flexible({
     int flex = 1,
     FlexFit fit = FlexFit.loose,
@@ -64,7 +73,8 @@ extension WidgetExtensions on Widget {
   ///
   /// You can provide [all], axis-level ([vertical]/[horizontal]), or side-level
   /// values; more specific values override broader ones.
-  /// Returns this widget unchanged when [enabled] is `false`.
+  /// Applies no padding when [enabled] is `false`; the [Padding] stays in the
+  /// tree so toggling [enabled] keeps this widget's state.
   Widget padding({
     double? all,
     double? left,
@@ -76,17 +86,18 @@ extension WidgetExtensions on Widget {
     bool enabled = true,
     Key? key,
   }) {
-    if (!enabled) return this;
     return Padding(
       key: key,
-      padding: EdgeInsets.all(all ?? 0).except(
-        left: left,
-        top: top,
-        right: right,
-        bottom: bottom,
-        vertical: vertical,
-        horizontal: horizontal,
-      ),
+      padding: !enabled
+          ? EdgeInsets.zero
+          : EdgeInsets.all(all ?? 0).except(
+              left: left,
+              top: top,
+              right: right,
+              bottom: bottom,
+              vertical: vertical,
+              horizontal: horizontal,
+            ),
       child: this,
     );
   }
@@ -98,10 +109,10 @@ extension WidgetExtensions on Widget {
 
   /// Wraps this widget in [Opacity].
   ///
-  /// Returns this widget unchanged when [enabled] is `false`.
+  /// Uses full opacity when [enabled] is `false`; the [Opacity] stays in the
+  /// tree so toggling [enabled] keeps this widget's state.
   Widget opacity({required double opacity, bool enabled = true}) {
-    if (!enabled) return this;
-    return Opacity(opacity: opacity, child: this);
+    return Opacity(opacity: enabled ? opacity : 1, child: this);
   }
 
   /// Wraps this widget in [Align].
@@ -155,15 +166,20 @@ extension WidgetExtensions on Widget {
 
   /// Wraps this widget in [SizedBox].
   ///
-  /// Returns this widget unchanged when [enabled] is `false`.
+  /// Applies no size when [enabled] is `false`; the [SizedBox] stays in the
+  /// tree so toggling [enabled] keeps this widget's state.
   Widget sizedBox({
     double? width,
     double? height,
     bool enabled = true,
     Key? key,
   }) {
-    if (!enabled) return this;
-    return SizedBox(key: key, width: width, height: height, child: this);
+    return SizedBox(
+      key: key,
+      width: enabled ? width : null,
+      height: enabled ? height : null,
+      child: this,
+    );
   }
 
   /// Wraps this widget in [FittedBox].
@@ -221,19 +237,26 @@ extension WidgetExtensions on Widget {
   /// Wraps the widget in a [GestureDetector] to handle tap and double-tap events.
   /// The [onTap] and [onDoubleTap] callbacks are optional.
   /// The [opaque] parameter determines the hit test behavior.
+  ///
+  /// With neither callback the detector stays in the tree but is inert (no
+  /// click cursor, hit testing deferred to this widget), so adding or removing
+  /// the callbacks keeps this widget's state.
   Widget clickable({
     VoidCallback? onTap,
     VoidCallback? onDoubleTap,
     Key? key,
     bool opaque = true,
   }) {
-    if (onTap == null && onDoubleTap == null) return this;
+    final active = onTap != null || onDoubleTap != null;
 
     return MyGestureDetector(
       key: key,
       onTap: onTap,
       onDoubleTap: onDoubleTap,
-      behavior: opaque ? HitTestBehavior.opaque : HitTestBehavior.deferToChild,
+      cursor: active ? SystemMouseCursors.click : MouseCursor.defer,
+      behavior: active && opaque
+          ? HitTestBehavior.opaque
+          : HitTestBehavior.deferToChild,
       child: this,
     );
   }
@@ -274,6 +297,79 @@ extension WidgetExtensions on Widget {
   /// Wraps this widget in [SliverFillRemaining] with overscroll fill enabled.
   SliverFillRemaining get sliverFillRemaining =>
       SliverFillRemaining(fillOverscroll: true, child: this);
+}
+
+/// A [Center] that lays its child out as if it were absent while disabled.
+class _ToggleableCenter extends SingleChildRenderObjectWidget {
+  const _ToggleableCenter({
+    required this.enabled,
+    super.key,
+    this.widthFactor,
+    this.heightFactor,
+    super.child,
+  });
+
+  final bool enabled;
+  final double? widthFactor;
+  final double? heightFactor;
+
+  @override
+  _RenderToggleableCenter createRenderObject(BuildContext context) {
+    return _RenderToggleableCenter(
+      enabled,
+      widthFactor: widthFactor,
+      heightFactor: heightFactor,
+      textDirection: Directionality.maybeOf(context),
+    );
+  }
+
+  @override
+  void updateRenderObject(
+    BuildContext context,
+    _RenderToggleableCenter renderObject,
+  ) {
+    renderObject
+      ..enabled = enabled
+      ..widthFactor = widthFactor
+      ..heightFactor = heightFactor
+      ..textDirection = Directionality.maybeOf(context);
+  }
+}
+
+class _RenderToggleableCenter extends RenderPositionedBox {
+  _RenderToggleableCenter(
+    this._enabled, {
+    super.widthFactor,
+    super.heightFactor,
+    super.textDirection,
+  });
+
+  bool get enabled => _enabled;
+  bool _enabled;
+  set enabled(bool value) {
+    if (_enabled == value) return;
+    _enabled = value;
+    markNeedsLayout();
+  }
+
+  @override
+  Size computeDryLayout(covariant BoxConstraints constraints) {
+    if (_enabled) return super.computeDryLayout(constraints);
+    return child?.getDryLayout(constraints) ?? constraints.smallest;
+  }
+
+  @override
+  void performLayout() {
+    if (_enabled) return super.performLayout();
+    final child = this.child;
+    if (child == null) {
+      size = constraints.smallest;
+      return;
+    }
+    child.layout(constraints, parentUsesSize: true);
+    size = child.size;
+    (child.parentData! as BoxParentData).offset = Offset.zero;
+  }
 }
 
 /// Extra text-style helpers.

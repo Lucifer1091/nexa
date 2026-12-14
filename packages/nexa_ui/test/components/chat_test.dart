@@ -143,6 +143,51 @@ void main() {
     await disposeApp(tester);
   });
 
+  testWidgets('the default tail is drawn on the side its padding reserves', (
+    tester,
+  ) async {
+    await pumpApp(
+      tester,
+      const Center(
+        child: MyChatBubble(
+          color: Colors.blue,
+          type: MyChatBubbleType.tail,
+          child: SizedBox(width: 100, height: 40),
+        ),
+      ),
+    );
+    final tailFinder = find.byWidgetPredicate(
+      (widget) =>
+          widget is CustomPaint &&
+          widget.painter.runtimeType.toString() == '_TailPainter',
+    );
+    expect(tailFinder, findsOneWidget);
+    // The 8px tail sits after the bubble's end edge, inside the right
+    // padding (LTR), at the bottom: not below the bubble.
+    final padding = tester.widget<Padding>(
+      find.ancestor(of: tailFinder, matching: find.byType(Padding)).first,
+    );
+    expect(padding.padding, const EdgeInsets.only(right: 8));
+    final bubble = tester.getSize(tailFinder);
+    expect(
+      tester.renderObject(tailFinder),
+      paints..path(
+        includes: [Offset(bubble.width + 2, bubble.height - 1)],
+        excludes: [Offset(bubble.width - 4, bubble.height + 4)],
+      ),
+    );
+    await disposeApp(tester);
+  });
+
+  test('MyTailChatBubbleType.copyWith keeps and replaces padding', () {
+    const type = MyTailChatBubbleType(padding: EdgeInsets.all(3));
+    expect(type.copyWith(size: () => const Size(4, 4)).padding, type.padding);
+    expect(
+      type.copyWith(padding: () => const EdgeInsets.all(9)).padding,
+      const EdgeInsets.all(9),
+    );
+  });
+
   test('axis helpers resolve directions', () {
     expect(
       AxisDirectional.start.resolve(TextDirection.ltr),

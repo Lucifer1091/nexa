@@ -272,7 +272,9 @@ class _MySwipeCellState extends State<MySwipeCell>
     final leftConfirmLength = widget.left?.confirms?.length ?? 0;
 
     final slidable = Slidable(
-      key: widget.slidableKey ?? UniqueKey(),
+      // A key created per build would remount the Slidable (closing an open
+      // pane) on every parent rebuild.
+      key: widget.slidableKey,
       closeOnScroll: false,
       controller: controller,
       enabled: !(widget.disabled ?? false),

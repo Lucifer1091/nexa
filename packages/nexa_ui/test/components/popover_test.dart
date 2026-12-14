@@ -127,6 +127,54 @@ void main() {
     expect(find.text('shown'), findsNothing);
   });
 
+  testWidgets('switching between controller and visible', (tester) async {
+    final controller = MyPopoverController();
+    addTearDown(controller.dispose);
+    MyPopoverController? current = controller;
+    bool? visible;
+    late StateSetter setState;
+    await pumpNavApp(
+      tester,
+      (_) => StatefulBuilder(
+        builder: (context, set) {
+          setState = set;
+          return _centered(
+            MyPopover(
+              controller: current,
+              visible: visible,
+              closeOnTapOutside: false,
+              popover: (_) => const Text('shown'),
+              child: const Text('anchor'),
+            ),
+          );
+        },
+      ),
+      size: _size,
+    );
+    // controller -> visible: an internal controller is created.
+    setState(() {
+      current = null;
+      visible = true;
+    });
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+    expect(find.text('shown'), findsOneWidget);
+
+    // visible -> controller: the internal controller no longer drives it.
+    setState(() {
+      current = controller;
+      visible = null;
+    });
+    await tester.pumpAndSettle();
+    expect(find.text('shown'), findsNothing);
+    controller.show();
+    await tester.pumpAndSettle();
+    expect(find.text('shown'), findsOneWidget);
+    controller.hide();
+    await tester.pumpAndSettle();
+    expect(find.text('shown'), findsNothing);
+  });
+
   testWidgets('focusing the child opens the popover', (tester) async {
     final focusNode = FocusNode();
     addTearDown(focusNode.dispose);

@@ -156,6 +156,95 @@ void main() {
     });
   });
 
+  group('MySideBar props', () {
+    Widget sideBar({bool? loading, int? value, MySideBarController? c}) => Row(
+      children: [
+        SizedBox(
+          width: 120,
+          child: MySideBar(
+            height: 200,
+            loading: loading,
+            value: value,
+            controller: c,
+            children: _sideItems(5),
+          ),
+        ),
+      ],
+    );
+
+    bool selected(WidgetTester tester, String label) => tester
+        .widget<MyWrapSideBarItem>(
+          find.ancestor(
+            of: find.text(label),
+            matching: find.byType(MyWrapSideBarItem),
+          ),
+        )
+        .selected;
+
+    testWidgets('loading follows the widget', (tester) async {
+      final controller = MySideBarController();
+      addTearDown(controller.dispose);
+      await pumpApp(tester, sideBar(loading: true, c: controller));
+      expect(find.byType(MyLoader), findsOneWidget);
+      await tester.pumpWidget(
+        buildTestApp(sideBar(loading: false, c: controller)),
+      );
+      await tester.pump();
+      expect(find.byType(MyLoader), findsNothing);
+      expect(find.text('Option 0'), findsOneWidget);
+      expect(controller.loading, isFalse);
+      await tester.pumpWidget(
+        buildTestApp(sideBar(loading: true, c: controller)),
+      );
+      await tester.pump();
+      expect(find.byType(MyLoader), findsOneWidget);
+      await disposeApp(tester);
+    });
+
+    testWidgets('value follows the widget', (tester) async {
+      await pumpApp(tester, sideBar(value: 0));
+      expect(selected(tester, 'Option 0'), isTrue);
+      await tester.pumpWidget(buildTestApp(sideBar(value: 3)));
+      await tester.pumpAndSettle();
+      expect(selected(tester, 'Option 3'), isTrue);
+      expect(selected(tester, 'Option 0'), isFalse);
+      await disposeApp(tester);
+    });
+
+    testWidgets('selecting a far item scrolls all the way to it', (
+      tester,
+    ) async {
+      final controller = MySideBarController();
+      addTearDown(controller.dispose);
+      await pumpApp(
+        tester,
+        Row(
+          children: [
+            SizedBox(
+              width: 120,
+              child: MySideBar(height: 200, controller: controller),
+            ),
+          ],
+        ),
+      );
+      controller.init([
+        for (var i = 0; i < 30; i++)
+          MySideItemProps(index: i, value: i, label: 'Item $i'),
+      ]);
+      await tester.pump();
+      controller.selectTo(20);
+      await tester.pumpAndSettle();
+      final bar = tester.getRect(find.byType(MySideBar));
+      final item = tester.getRect(find.text('Item 20'));
+      expect(bar.top <= item.top && item.bottom <= bar.bottom, isTrue);
+      controller.selectTo(1);
+      await tester.pumpAndSettle();
+      final first = tester.getRect(find.text('Item 1'));
+      expect(bar.top <= first.top && first.bottom <= bar.bottom, isTrue);
+      await disposeApp(tester);
+    });
+  });
+
   group('MyNavBar', () {
     testWidgets('tapping an item reports its index', (tester) async {
       final taps = <int>[];
@@ -193,6 +282,45 @@ void main() {
       expect(find.byIcon(Icons.home), findsOneWidget);
       await tester.tap(find.byIcon(Icons.person));
       expect(taps, [1, 2]);
+      await disposeApp(tester);
+    });
+
+    testWidgets('a tap on the padding around the icon selects the item', (
+      tester,
+    ) async {
+      final taps = <int>[];
+      await pumpApp(
+        tester,
+        Align(
+          alignment: Alignment.bottomCenter,
+          child: MyNavBar(
+            onTap: taps.add,
+            items: [
+              MyNavBarItem(
+                icon: const Icon(Icons.home),
+                title: const Text('A'),
+              ),
+              MyNavBarItem(
+                icon: const Icon(Icons.star),
+                title: const Text('B'),
+              ),
+            ],
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      final pill = tester.getRect(
+        find
+            .ancestor(
+              of: find.byIcon(Icons.star),
+              matching: find.byType(Material),
+            )
+            .first,
+      );
+      // Above the icon, and left of it: both in the padding.
+      await tester.tapAt(pill.topCenter + const Offset(0, 3));
+      await tester.tapAt(pill.centerLeft + const Offset(6, 0));
+      expect(taps, [1, 1]);
       await disposeApp(tester);
     });
 

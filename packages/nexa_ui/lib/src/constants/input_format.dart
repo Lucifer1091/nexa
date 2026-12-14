@@ -277,18 +277,18 @@ class NoLeadingSpaceFormatter extends TextInputFormatter {
   ) {
     if (newValue.text.startsWith(' ')) {
       final String trimmedText = newValue.text.trimLeft();
+      final removed = newValue.text.length - trimmedText.length;
+
+      // Shift the caret left by the number of removed characters, so it stays
+      // next to the same character.
+      int shift(int offset) =>
+          offset < 0 ? offset : math.max(0, offset - removed);
 
       return TextEditingValue(
         text: trimmedText,
         selection: newValue.selection.copyWith(
-          baseOffset: math.min(
-            trimmedText.length,
-            newValue.selection.baseOffset,
-          ),
-          extentOffset: math.min(
-            trimmedText.length,
-            newValue.selection.extentOffset,
-          ),
+          baseOffset: shift(newValue.selection.baseOffset),
+          extentOffset: shift(newValue.selection.extentOffset),
         ),
       );
     }

@@ -359,4 +359,99 @@ void main() {
       await disposeApp(tester);
     });
   });
+
+  group('MySelect search regressions', () {
+    testWidgets('itemsBuilder only reruns when the search text changes', (
+      tester,
+    ) async {
+      final searchController = TextEditingController();
+      addTearDown(searchController.dispose);
+      final queries = <String?>[];
+      final searches = <String>[];
+      await pumpApp(
+        tester,
+        _top(
+          MySelect<String>.withSearch(
+            minWidth: 300,
+            placeholder: const Text('Async'),
+            searchController: searchController,
+            onSearchChanged: searches.add,
+            itemsBuilder: (context, query) async {
+              queries.add(query);
+              await Future<void>.delayed(const Duration(milliseconds: 10));
+              return MySelectItemList([
+                for (final f in _fruits)
+                  if (f.toLowerCase().contains(query?.toLowerCase() ?? ''))
+                    MyOption(value: f, child: Text(f)),
+              ]);
+            },
+          ),
+        ),
+      );
+      await tester.tap(find.text('Async'));
+      await tester.pump();
+      await tester.pumpAndSettle();
+      expect(find.text('Cherry'), findsOneWidget);
+
+      await tester.enterText(find.byType(EditableText), 'an');
+      await tester.pumpAndSettle();
+      final calls = queries.length;
+      expect(queries.last, 'an');
+      expect(searches, ['an']);
+
+      // Moving the cursor or selecting text does not refetch the items.
+      searchController.selection = const TextSelection.collapsed(offset: 1);
+      await tester.pump();
+      searchController.selection = const TextSelection(
+        baseOffset: 0,
+        extentOffset: 2,
+      );
+      await tester.pumpAndSettle();
+      expect(queries, hasLength(calls));
+      expect(searches, ['an']);
+      expect(find.text('Banana'), findsOneWidget);
+
+      await tester.enterText(find.byType(EditableText), 'ang');
+      await tester.pumpAndSettle();
+      expect(queries, hasLength(calls + 1));
+      expect(queries.last, 'ang');
+      await disposeApp(tester);
+    });
+
+    testWidgets('the selected option does not steal focus from the search', (
+      tester,
+    ) async {
+      final searchFocusNode = FocusNode();
+      addTearDown(searchFocusNode.dispose);
+      await pumpApp(
+        tester,
+        _top(
+          MySelect<String>.withSearch(
+            minWidth: 300,
+            initialValue: 'Banana',
+            placeholder: const Text('Fruit'),
+            searchFocusNode: searchFocusNode,
+            selectedOptionBuilder: (context, value) => Text('Got $value'),
+            itemsBuilder: (context, query) => MySelectItemList([
+              for (final f in _fruits)
+                if (f.toLowerCase().contains(query?.toLowerCase() ?? ''))
+                  MyOption(value: f, child: Text(f)),
+            ]),
+          ),
+        ),
+      );
+      await tester.tap(find.text('Got Banana'));
+      await tester.pumpAndSettle();
+      expect(searchFocusNode.hasFocus, isTrue);
+
+      // Each keystroke rebuilds the options, including the selected one.
+      for (final query in ['a', 'an', 'ana']) {
+        await tester.enterText(find.byType(EditableText), query);
+        await tester.pumpAndSettle();
+        expect(find.text('Banana'), findsOneWidget);
+        expect(searchFocusNode.hasFocus, isTrue, reason: query);
+      }
+      await disposeApp(tester);
+    });
+  });
 }

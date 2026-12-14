@@ -6,7 +6,7 @@ import 'package:material_ui/material_ui.dart';
 ///
 /// Whenever [blur] changes, the blur sigma is tweened over [duration] using
 /// [curve]. While [enabled] is false, or the animated sigma is close to zero,
-/// the child is returned without any filter.
+/// no filter is applied (the child stays mounted either way).
 class AnimatedBlur extends ImplicitlyAnimatedWidget {
   /// Creates an [AnimatedBlur].
   const AnimatedBlur({
@@ -63,16 +63,18 @@ class _AnimatedBlurState extends AnimatedWidgetBaseState<AnimatedBlur> {
     );
     final child = widget.child ?? const SizedBox.shrink();
 
-    if (!widget.enabled || blur <= 0.001) return child;
+    final active = widget.enabled && blur > 0.001;
 
-    Widget filteredChild = BackdropFilter(
-      filter: ImageFilter.blur(sigmaX: blur, sigmaY: blur),
-      blendMode: widget.blendMode,
-      child: child,
+    // Keep the same tree shape whether or not the blur is active, so the child
+    // keeps its state when the blur animates to or from zero.
+    return ClipRect(
+      clipBehavior: active && widget.clipToBounds ? Clip.hardEdge : Clip.none,
+      child: BackdropFilter(
+        enabled: active,
+        filter: ImageFilter.blur(sigmaX: blur, sigmaY: blur),
+        blendMode: widget.blendMode,
+        child: child,
+      ),
     );
-
-    if (widget.clipToBounds) filteredChild = ClipRect(child: filteredChild);
-
-    return filteredChild;
   }
 }

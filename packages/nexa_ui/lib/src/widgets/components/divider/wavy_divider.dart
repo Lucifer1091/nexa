@@ -9,7 +9,7 @@ class _WavyDivider extends StatelessWidget {
     this.direction = Axis.horizontal,
     this.waveLength = 20,
     this.waveHeight = 6,
-  });
+  }) : assert(waveLength > 0, 'waveLength must be greater than 0');
 
   /// Length of the divider (width for horizontal, height for vertical)
   final double? length;
@@ -17,7 +17,7 @@ class _WavyDivider extends StatelessWidget {
   /// Thickness of the wavy line
   final double thickness;
 
-  /// Color of the wavy line
+  /// Color of the wavy line, defaults to the theme border color.
   final Color? color;
 
   /// Direction of the divider
@@ -40,7 +40,7 @@ class _WavyDivider extends StatelessWidget {
           : length ?? MediaQuery.of(context).size.height,
       child: CustomPaint(
         painter: _WavyLinePainter(
-          color: color,
+          color: color ?? context.colorScheme.border,
           thickness: thickness,
           direction: direction,
           waveLength: waveLength,
@@ -55,28 +55,29 @@ class _WavyDivider extends StatelessWidget {
 class _WavyLinePainter extends CustomPainter {
   const _WavyLinePainter({
     required this.direction,
-    this.thickness,
-    this.waveLength,
-    this.waveHeight,
-    this.color,
+    required this.color,
+    required this.thickness,
+    required this.waveLength,
+    required this.waveHeight,
   });
 
-  final double? thickness;
-  final Color? color;
+  final double thickness;
+  final Color color;
   final Axis direction;
-  final double? waveLength;
-  final double? waveHeight;
+  final double waveLength;
+  final double waveHeight;
 
   @override
   void paint(Canvas canvas, Size size) {
+    // A non-positive wave length would never advance the loops below.
+    if (waveLength <= 0) return;
+
     final Paint paint = Paint()
-      ..color = color ?? Colors.grey.shade300
-      ..strokeWidth = thickness ?? 2
+      ..color = color
+      ..strokeWidth = thickness
       ..style = PaintingStyle.stroke;
 
     final Path path = Path();
-    final double waveLength = this.waveLength ?? 20;
-    final double waveHeight = 6;
 
     if (direction == Axis.horizontal) {
       path.moveTo(0, size.height / 2);
@@ -118,5 +119,10 @@ class _WavyLinePainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(CustomPainter oldDelegate) => false;
+  bool shouldRepaint(_WavyLinePainter oldDelegate) =>
+      oldDelegate.color != color ||
+      oldDelegate.thickness != thickness ||
+      oldDelegate.direction != direction ||
+      oldDelegate.waveLength != waveLength ||
+      oldDelegate.waveHeight != waveHeight;
 }

@@ -25,7 +25,11 @@ class FutureOrBuilder<T> extends StatelessWidget {
   /// Future to resolve.
   final FutureOr<T> future;
 
-  /// Whether or not the future result should be stored.
+  /// Whether the first future (and so its result) is kept across rebuilds.
+  ///
+  /// When true, later futures passed by rebuilds are ignored, so a parent
+  /// that creates a new future in `build` does not restart the work. Give the
+  /// widget a new key to start over with a new future.
   final bool rememberFutureResult;
 
   /// Widget to display when connected to an asynchronous computation and awaiting interaction.
@@ -94,7 +98,11 @@ class MyFutureBuilder<T> extends StatefulWidget {
   /// Future to resolve.
   final Future<T>? future;
 
-  /// Whether or not the future result should be stored.
+  /// Whether the first future (and so its result) is kept across rebuilds.
+  ///
+  /// When true, later futures passed by rebuilds are ignored, so a parent
+  /// that creates a new future in `build` does not restart the work. Give the
+  /// widget a new key to start over with a new future.
   final bool rememberFutureResult;
 
   /// Widget to display when connected to an asynchronous computation and awaiting interaction.
@@ -120,53 +128,39 @@ class MyFutureBuilder<T> extends StatefulWidget {
 }
 
 class _MyFutureBuilderState<T> extends State<MyFutureBuilder<T>> {
-  Future<T>? _cachedFuture;
+  /// The future the [FutureBuilder] resolves.
+  ///
+  /// With [MyFutureBuilder.rememberFutureResult] the first non-null future is
+  /// kept, so a parent that creates a new future on every build does not
+  /// restart the work or lose its result.
+  Future<T>? _future;
 
   @override
   void initState() {
     super.initState();
-    // If rememberFutureResult is true, we cache the future so that it can be reused
-    // on rebuilds. This is useful for cases where the future is expensive to compute.
-    // If it is false, we use the provided future directly.
-    if (widget.rememberFutureResult) {
-      _cachedFuture = widget.future;
-    } else {
-      // If rememberFutureResult is false, we do not cache the future.
-      // This means that the future will be recreated on every rebuild.
-      _cachedFuture = null;
-    }
+    _future = widget.future;
   }
 
   @override
   void didUpdateWidget(covariant MyFutureBuilder<T> oldWidget) {
-    if (widget.rememberFutureResult) {
-      // If rememberFutureResult is true, we need to update the cached future
-      // to the new future provided in the widget.
-      if (widget.future != oldWidget.future) {
-        _cachedFuture = widget.future;
-      }
-    } else {
-      // If rememberFutureResult is false, we do not cache the future.
-      _cachedFuture = null;
-    }
     super.didUpdateWidget(oldWidget);
+    if (!widget.rememberFutureResult || _future == null) {
+      _future = widget.future;
+    }
   }
 
   @override
   Widget build(BuildContext context) {
+    final future = _future;
     return FutureBuilder<T>(
-      key: ValueKey(widget.future),
+      key: ValueKey(future),
       initialData: widget.initialData,
-      future: widget.rememberFutureResult ? _cachedFuture : widget.future,
+      future: future,
       builder: (context, snapshot) {
         return snapshot.when(
           loading: () => widget.onLoading ?? widget.inProgress,
-          data: (data, isComplete) {
-            if (isComplete) {
-              return widget.onSuccess(data);
-            }
-            return widget.inProgress;
-          },
+          // Also shows initialData while the future is pending.
+          data: (data, isComplete) => widget.onSuccess(data),
           error: (error, stackTrace) {
             if (widget.onError != null) {
               return widget.onError!(error);

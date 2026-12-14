@@ -312,6 +312,28 @@ void main() {
     await disposeApp(tester);
   });
 
+  testWidgets('shift-click keeps the current anchor node selected', (
+    tester,
+  ) async {
+    await pumpApp(tester, const _TreeHarness(recursive: false));
+    await tester.tap(find.text('Date'));
+    await tester.pump(kDoubleTapTimeout);
+    await tester.pumpAndSettle();
+    expect(MyTree.getSelectedItems(_state(tester).nodes), ['Date']);
+
+    // Green Apple's row was not rebuilt by the first tap; its callback must
+    // still see the selected Date node.
+    await tester.sendKeyDownEvent(LogicalKeyboardKey.shiftLeft);
+    await tester.tap(find.text('Green Apple'));
+    await tester.sendKeyUpEvent(LogicalKeyboardKey.shiftLeft);
+    await tester.pumpAndSettle();
+    expect(
+      MyTree.getSelectedItems(_state(tester).nodes),
+      unorderedEquals(['Green Apple', 'Banana', 'Date']),
+    );
+    await disposeApp(tester);
+  });
+
   testWidgets('arrow keys expand and collapse the focused node', (
     tester,
   ) async {

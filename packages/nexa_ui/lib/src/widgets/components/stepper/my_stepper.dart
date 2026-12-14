@@ -52,7 +52,8 @@ enum MyStepperOverlimitType {
 /// An event that can be sent to a [MyStepper] through its
 /// `eventController`.
 enum MyStepperEventType {
-  /// Resets the value to 0 and unfocuses the input.
+  /// Resets the value to 0, or to the nearest of `min` and `max` when 0 is
+  /// outside them, and unfocuses the input.
   cleanValue,
 }
 
@@ -159,13 +160,17 @@ class MyStepper extends StatefulWidget {
   /// Called when the input field loses focus.
   final VoidCallback? onBlur;
 
-  /// Called with the new value when it changes, whether through the buttons or
-  /// by typing.
+  /// Called with the new value when it changes, whether through the buttons,
+  /// a [MyStepperEventType.cleanValue] event or by typing.
+  ///
+  /// A typed number is applied when the input is submitted or loses focus, or
+  /// when a button is tapped, not on every keystroke.
   final ValueChanged<int>? onChange;
 
   /// Called when the value goes below [min] or above [max].
   ///
-  /// The value is clamped to the limit.
+  /// The value is clamped to the limit. A typed number is checked when it is
+  /// applied, see [onChange].
   final MyStepperOverlimitFunction? onOverlimit;
 
   /// A stream through which events such as [MyStepperEventType.cleanValue] can
@@ -197,22 +202,61 @@ class _MyStepperState extends State<MyStepper> {
     }
     _controller._bindState(this);
 
-    if (widget.eventController != null) {
-      _eventSubscription = widget.eventController?.stream.listen((
-        MyStepperEventType event,
-      ) {
-        if (event == MyStepperEventType.cleanValue) {
-          cleanValue();
-        }
-      });
-    }
+    _subscribe(widget.eventController);
     _textController = TextEditingController(
       text: _controller._value.toString(),
     );
 
     _focusNode.addListener(() {
-      if (!_focusNode.hasFocus) widget.onBlur?.call();
+      if (!mounted || _focusNode.hasFocus) return;
+      _commitText();
+      widget.onBlur?.call();
     });
+  }
+
+  void _subscribe(StreamController<MyStepperEventType>? eventController) {
+    _eventSubscription = eventController?.stream.listen((event) {
+      if (event == MyStepperEventType.cleanValue) cleanValue();
+    });
+  }
+
+  @override
+  void didUpdateWidget(covariant MyStepper oldWidget) {
+    super.didUpdateWidget(oldWidget);
+
+    if (oldWidget.eventController != widget.eventController) {
+      unawaited(_eventSubscription?.cancel());
+      _eventSubscription = null;
+      _subscribe(widget.eventController);
+    }
+
+    var textChanged = false;
+    if (oldWidget.controller != widget.controller) {
+      if (_controller._state == this) _controller._state = null;
+      if (widget.controller != null) {
+        // An external controller is the source of truth for the value.
+        _controller = widget.controller!;
+      } else {
+        // Back to an internal controller: keep the current value.
+        _controller = MyStepperController().._value = _controller._value;
+      }
+      _controller._bindState(this);
+      textChanged = true;
+    }
+
+    if (oldWidget.min != widget.min || oldWidget.max != widget.max) {
+      // Keep the value inside the new limits. This happens silently, without
+      // onChange or onOverlimit, because it is not a user action.
+      final clamped = widget.min <= widget.max
+          ? _controller._value.clamp(widget.min, widget.max)
+          : _controller._value;
+      if (clamped != _controller._value) {
+        _controller._value = clamped;
+        textChanged = true;
+      }
+    }
+
+    if (textChanged) _setText(_controller._value);
   }
 
   @override
@@ -271,7 +315,41 @@ class _MyStepperState extends State<MyStepper> {
     };
   }
 
+  /// Applies the typed number: clamps it to [MyStepper.min] and
+  /// [MyStepper.max], calling [MyStepper.onOverlimit] when it was outside, and
+  /// calls [MyStepper.onChange] when the value changed.
+  ///
+  /// Text that is not a number, such as an empty field, restores the current
+  /// value.
+  void _commitText() {
+    final parsed = int.tryParse(_textController.text);
+    final previous = _controller._value;
+    var next = parsed ?? previous;
+    MyStepperOverlimitType? overlimit;
+    if (parsed != null && parsed < widget.min) {
+      next = widget.min;
+      overlimit = MyStepperOverlimitType.minus;
+    } else if (parsed != null && parsed > widget.max) {
+      next = widget.max;
+      overlimit = MyStepperOverlimitType.plus;
+    }
+
+    if (next != previous) setState(() => _controller._value = next);
+    if (_textController.text != next.toString()) _setText(next);
+    if (overlimit != null) widget.onOverlimit?.call(overlimit);
+    if (next != previous) widget.onChange?.call(next);
+  }
+
+  void _setText(int value) {
+    final text = value.toString();
+    _textController.value = TextEditingValue(
+      text: text,
+      selection: TextSelection.collapsed(offset: text.length),
+    );
+  }
+
   void onAdd() {
+    _commitText();
     if (_controller._value >= widget.max) return;
 
     if (_controller._value + widget.step > widget.max) {
@@ -290,6 +368,7 @@ class _MyStepperState extends State<MyStepper> {
   }
 
   void onReduce() {
+    _commitText();
     if (_controller._value <= widget.min) return;
 
     if (_controller._value - widget.step < widget.min) {
@@ -308,14 +387,13 @@ class _MyStepperState extends State<MyStepper> {
   }
 
   void cleanValue() {
-    setState(() => _controller._value = 0);
-    _textController.value = TextEditingValue(
-      text: _controller._value.toString(),
-      selection: TextSelection.fromPosition(
-        TextPosition(offset: _controller._value.toString().length),
-      ),
-    );
+    final previous = _controller._value;
+    final next = 0.clamp(widget.min, widget.max);
+    setState(() => _controller._value = next);
+    // Set the text before unfocusing so the blur does not apply stale text.
+    _setText(next);
     _focusNode.unfocus();
+    if (next != previous) widget.onChange?.call(next);
   }
 
   void renderNumber() {
@@ -384,56 +462,19 @@ class _MyStepperState extends State<MyStepper> {
                       isDense: true,
                     ),
                     inputFormatters: [
-                      FilteringTextInputFormatter.digitsOnly,
+                      // Only an integer, with a leading minus sign when the
+                      // minimum is negative. The value is clamped when it is
+                      // applied, not while typing.
                       TextInputFormatter.withFunction((oldValue, newValue) {
-                        try {
-                          if (newValue.text == '') {
-                            setState(() => _controller._value = widget.min);
-
-                            widget.onOverlimit?.call(
-                              MyStepperOverlimitType.minus,
-                            );
-
-                            return newValue.copyWith(
-                              text: _controller._value.toString(),
-                              selection: TextSelection.collapsed(
-                                offset: _controller._value.toString().length,
-                              ),
-                            );
-                          }
-
-                          final newNum = int.parse(newValue.text);
-
-                          if (newNum < widget.min) {
-                            setState(() => _controller._value = widget.min);
-
-                            widget.onOverlimit?.call(
-                              MyStepperOverlimitType.minus,
-                            );
-                          } else if (newNum > widget.max) {
-                            setState(() => _controller._value = widget.max);
-                            widget.onOverlimit?.call(
-                              MyStepperOverlimitType.plus,
-                            );
-                          } else {
-                            setState(() => _controller._value = newNum);
-                          }
-
-                          return newValue.copyWith(
-                            text: _controller._value.toString(),
-                            selection: TextSelection.collapsed(
-                              offset: _controller._value.toString().length,
-                            ),
-                          );
-                        } catch (e) {
-                          return oldValue;
-                        }
+                        final pattern = widget.min < 0
+                            ? RegExp(r'^-?\d*$')
+                            : RegExp(r'^\d*$');
+                        return pattern.hasMatch(newValue.text)
+                            ? newValue
+                            : oldValue;
                       }),
                     ],
-                    onChanged: (newValue) {
-                      final result = int.parse(newValue);
-                      widget.onChange?.call(result);
-                    },
+                    onSubmitted: (_) => _commitText(),
                   ),
                 ),
               ),

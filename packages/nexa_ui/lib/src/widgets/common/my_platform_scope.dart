@@ -48,7 +48,8 @@ class MyPlatformScope extends InheritedWidget {
     final scope = listen
         ? context.dependOnInheritedWidgetOfExactType<MyPlatformScope>()
         : context.getInheritedWidgetOfExactType<MyPlatformScope>();
-    return scope?.delegate;
+    final delegate = scope?.delegate;
+    return delegate is _NoPlatformDelegate ? null : delegate;
   }
 
   /// The nearest delegate.
@@ -75,4 +76,48 @@ class MyPlatformScope extends InheritedWidget {
   @override
   bool updateShouldNotify(MyPlatformScope oldWidget) =>
       delegate != oldWidget.delegate;
+}
+
+/// Builds a [MyPlatformScope] that always occupies the same place in the tree.
+///
+/// With a null [delegate] the scope re-provides the delegate of the nearest
+/// enclosing [MyPlatformScope], or none, so lookups behave as if the scope
+/// were absent. Used by `MyUILayer` so that toggling its `platform` between
+/// null and a value keeps the app subtree mounted.
+///
+/// Not exported from the package.
+Widget buildStableMyPlatformScope({
+  required BuildContext context,
+  required MyPlatformDelegate? delegate,
+  required Widget child,
+}) {
+  return MyPlatformScope(
+    delegate:
+        delegate ??
+        MyPlatformScope.maybeOf(context) ??
+        const _NoPlatformDelegate(),
+    child: child,
+  );
+}
+
+/// Marks a [MyPlatformScope] that provides no delegate.
+///
+/// [MyPlatformScope.maybeOf] reports it as `null`.
+final class _NoPlatformDelegate implements MyPlatformDelegate {
+  const _NoPlatformDelegate();
+
+  Never _unsupported() =>
+      throw UnsupportedError('No MyPlatformDelegate is installed.');
+
+  @override
+  Future<bool> openUrl(Uri url) => _unsupported();
+
+  @override
+  Future<MyPickedFile?> pickImage() => _unsupported();
+
+  @override
+  Future<List<MyPickedFile>> pickImages() => _unsupported();
+
+  @override
+  Future<MyPickedFile?> pickVideo() => _unsupported();
 }

@@ -188,6 +188,102 @@ void main() {
     await tester.pumpAndSettle();
   });
 
+  Future<StateSetter> pushContent(
+    WidgetTester tester,
+    Widget Function(double extra) content,
+  ) async {
+    final context = await pumpNavContext(tester, size: _size);
+    late StateSetter setContent;
+    var extra = 0.0;
+    unawaited(
+      Navigator.of(context).push(
+        MySlidePopupRoute<void>(
+          builder: (_) => StatefulBuilder(
+            builder: (context, setState) {
+              setContent = (fn) => setState(() {
+                fn();
+                extra += 100;
+              });
+              return MyPopupBottomDisplayPanel(
+                title: 'Scroll',
+                hideClose: true,
+                draggable: true,
+                minHeightRatio: 0.1,
+                child: content(extra),
+              );
+            },
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    return setContent;
+  }
+
+  testWidgets('a horizontal carousel in the content does not resize it', (
+    tester,
+  ) async {
+    await pushContent(
+      tester,
+      (_) => SizedBox(
+        height: 120,
+        child: ListView(
+          key: const Key('carousel'),
+          scrollDirection: Axis.horizontal,
+          physics: const BouncingScrollPhysics(),
+          children: [
+            for (var i = 0; i < 10; i++)
+              SizedBox(width: 150, child: Text('card $i')),
+          ],
+        ),
+      ),
+    );
+    final panel = find.byType(MyPopupBottomDisplayPanel);
+    final start = tester.getSize(panel).height;
+    await tester.drag(find.byKey(const Key('carousel')), const Offset(150, 0));
+    await tester.pumpAndSettle();
+    expect(tester.getSize(panel).height, start);
+    Navigator.of(tester.element(panel)).pop();
+    await tester.pumpAndSettle();
+  });
+
+  testWidgets('the content is measured again after a content drag', (
+    tester,
+  ) async {
+    final setContent = await pushContent(
+      tester,
+      (extra) => Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          SizedBox(height: 50 + extra),
+          SizedBox(
+            height: 150,
+            child: ListView(
+              key: const Key('list'),
+              physics: const BouncingScrollPhysics(),
+              children: [
+                for (var i = 0; i < 20; i++)
+                  SizedBox(height: 40, child: Text('row $i')),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+    final panel = find.byType(MyPopupBottomDisplayPanel);
+    // Pull the list down at its top edge: the panel follows the drag.
+    await tester.drag(find.byKey(const Key('list')), const Offset(0, 60));
+    await tester.pumpAndSettle();
+    final dragged = tester.getSize(panel).height;
+
+    // Growing the content resizes the panel to it again.
+    setContent(() {});
+    await tester.pumpAndSettle();
+    expect(tester.getSize(panel).height, greaterThan(dragged));
+    Navigator.of(tester.element(panel)).pop();
+    await tester.pumpAndSettle();
+  });
+
   testWidgets('MyPopupBottomConfirmPanel left and right actions', (
     tester,
   ) async {

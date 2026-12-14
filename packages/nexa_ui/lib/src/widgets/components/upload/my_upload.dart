@@ -274,7 +274,9 @@ class MyUpload extends StatefulWidget {
   /// Called when the user dismisses the picker without picking anything.
   final VoidCallback? onCancel;
 
-  /// Called when picking throws, for example when access is denied.
+  /// Called when picking or reading the picked files throws, for example
+  /// when access is denied, and when the initial [files] exceed [max] and
+  /// neither [onMaxLimitReached] nor [onValidate] is set.
   final MyUploadErrorEvent? onError;
 
   /// Called when picked files are rejected for their size or count.
@@ -325,6 +327,10 @@ class MyUpload extends StatefulWidget {
 class _MyUploadState extends State<MyUpload> {
   List<MyUploadFile> fileList = [];
 
+  /// Whether a pick is in progress. A second tap meanwhile is ignored: both
+  /// picks would number their files from the same list and repeat ids.
+  bool _busy = false;
+
   bool get canUpload => widget.multiple
       ? (widget.max == 0 || fileList.length < widget.max)
       : fileList.isEmpty;
@@ -339,7 +345,7 @@ class _MyUploadState extends State<MyUpload> {
     super.initState();
     fileList = widget.files;
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      _validateInitialFiles();
+      if (mounted) _validateInitialFiles();
     });
   }
 
@@ -356,8 +362,50 @@ class _MyUploadState extends State<MyUpload> {
       } else if (widget.onValidate != null) {
         widget.onValidate!(MyUploadValidatorError.overQuantity);
       } else {
-        throw Exception('Initial file count exceeds the maximum limit');
+        // A configuration mistake: report it rather than throw from a frame
+        // callback.
+        final error = StateError(
+          'MyUpload: ${fileList.length} initial files exceed max '
+          '(${widget.max}).',
+        );
+        if (widget.onError != null) {
+          widget.onError!(error);
+        } else {
+          FlutterError.reportError(
+            FlutterErrorDetails(
+              exception: error,
+              library: 'nexa_ui',
+              context: ErrorDescription('while checking MyUpload.files'),
+            ),
+          );
+        }
       }
+    }
+  }
+
+  /// Runs [pick] unless another pick is in progress, reporting what it
+  /// throws (reading a file's size, for example) through [MyUpload.onError].
+  Future<void> _pickExclusively(Future<void> Function() pick) async {
+    if (_busy) return;
+    _busy = true;
+    try {
+      await pick();
+    } on Object catch (e, stack) {
+      if (!mounted) return;
+      if (widget.onError != null) {
+        widget.onError!(e);
+      } else {
+        FlutterError.reportError(
+          FlutterErrorDetails(
+            exception: e,
+            stack: stack,
+            library: 'nexa_ui',
+            context: ErrorDescription('while picking files for MyUpload'),
+          ),
+        );
+      }
+    } finally {
+      _busy = false;
     }
   }
 
@@ -382,6 +430,9 @@ class _MyUploadState extends State<MyUpload> {
         if (media != null) medias = [media];
       }
 
+      // The upload may have been removed while the picker was open.
+      if (!mounted) return [];
+
       if (medias.isEmpty) {
         widget.onCancel?.call();
         return [];
@@ -398,9 +449,11 @@ class _MyUploadState extends State<MyUpload> {
         return [];
       }
     } on PlatformException catch (e) {
-      widget.onError?.call(e);
+      if (mounted) widget.onError?.call(e);
+      return [];
     } catch (e) {
-      widget.onError?.call(e);
+      if (mounted) widget.onError?.call(e);
+      return [];
     }
 
     return medias;
@@ -410,6 +463,7 @@ class _MyUploadState extends State<MyUpload> {
     if (!canUpload || files.isEmpty) return;
 
     final result = await validateResources(files);
+    if (!mounted) return;
 
     if (result != null) {
       widget.onValidate?.call(result);
@@ -435,6 +489,7 @@ class _MyUploadState extends State<MyUpload> {
     if (files.isEmpty || files.length != 1) return;
 
     final result = await validateResources(files, false);
+    if (!mounted) return;
 
     if (result != null) {
       widget.onValidate?.call(result);
@@ -491,10 +546,13 @@ class _MyUploadState extends State<MyUpload> {
           context,
           shouldDisplay: canUpload,
           onTap: () async {
-            if (widget.disabled!) return;
+            if (widget.disabled ?? false) return;
 
-            final files = await getMediaFromPicker(widget.multiple);
-            unawaited(extractImageList(files));
+            await _pickExclusively(() async {
+              final files = await getMediaFromPicker(widget.multiple);
+              if (!mounted) return;
+              await extractImageList(files);
+            });
           },
         ),
       );
@@ -549,8 +607,11 @@ class _MyUploadState extends State<MyUpload> {
         widget.onClick?.call(file.id);
 
         if (widget.enabledReplaceType ?? false) {
-          final files = await getMediaFromPicker(false);
-          unawaited(replaceMedia(files, file));
+          await _pickExclusively(() async {
+            final files = await getMediaFromPicker(false);
+            if (!mounted) return;
+            await replaceMedia(files, file);
+          });
         }
       },
       child: Stack(

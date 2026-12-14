@@ -27,15 +27,40 @@ class SplitView extends StatelessWidget {
   final double navigationWidth;
 
   @override
+  Widget build(BuildContext context) => _SplitViewBody(view: this);
+}
+
+class _SplitViewBody extends StatefulWidget {
+  const _SplitViewBody({required this.view});
+
+  final SplitView view;
+
+  @override
+  State<_SplitViewBody> createState() => _SplitViewBodyState();
+}
+
+class _SplitViewBodyState extends State<_SplitViewBody> {
+  // Moves the content between the single and split layouts without
+  // remounting it, so its state survives crossing the breakpoint.
+  final GlobalKey _contentKey = GlobalKey(debugLabel: 'SplitView.content');
+
+  @override
   Widget build(BuildContext context) {
+    final view = widget.view;
     return LayoutBuilder(
       builder: (context, constraints) {
         final useSplitLayout =
-            constraints.hasBoundedWidth && constraints.maxWidth >= breakpoint;
+            constraints.hasBoundedWidth &&
+            constraints.maxWidth >= view.breakpoint;
 
-        if (!useSplitLayout) return contentBuilder(context);
+        final content = KeyedSubtree(
+          key: _contentKey,
+          child: Builder(builder: view.contentBuilder),
+        );
 
-        final effectiveNavigationWidth = navigationWidth.clamp(
+        if (!useSplitLayout) return content;
+
+        final effectiveNavigationWidth = view.navigationWidth.clamp(
           0.0,
           constraints.maxWidth,
         );
@@ -44,9 +69,9 @@ class SplitView extends StatelessWidget {
           children: [
             SizedBox(
               width: effectiveNavigationWidth,
-              child: navigationBuilder(context),
+              child: view.navigationBuilder(context),
             ),
-            Expanded(child: contentBuilder(context)),
+            Expanded(child: content),
           ],
         );
       },

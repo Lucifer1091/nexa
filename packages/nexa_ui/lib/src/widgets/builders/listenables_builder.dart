@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 
 /// [ListenablesBuilder]
@@ -60,6 +62,10 @@ class _ListenablesBuilderState extends State<ListenablesBuilder> {
   DateTime? _lastBuildTime;
   final Set<Listenable> _activeListenables = {}; // Track active listeners
 
+  /// A trailing rebuild scheduled for a change that arrived within
+  /// [ListenablesBuilder.threshold] of the previous rebuild.
+  Timer? _trailing;
+
   @override
   void initState() {
     super.initState();
@@ -83,16 +89,29 @@ class _ListenablesBuilderState extends State<ListenablesBuilder> {
   }
 
   void _listener() {
-    if (widget.buildWhen?.call() ?? true) {
-      final now = DateTime.now();
-      if (widget.threshold == null ||
-          _lastBuildTime == null ||
-          now.difference(_lastBuildTime!) > widget.threshold!) {
-        setState(() {
-          _lastBuildTime = now;
-        });
-      }
+    if (!(widget.buildWhen?.call() ?? true)) return;
+
+    final threshold = widget.threshold;
+    final last = _lastBuildTime;
+    final now = DateTime.now();
+    if (threshold == null || last == null || now.difference(last) > threshold) {
+      _trailing?.cancel();
+      _trailing = null;
+      _rebuild();
+      return;
     }
+
+    // Too soon: rebuild once the interval ends so the last change is shown.
+    _trailing ??= Timer(threshold - now.difference(last), () {
+      _trailing = null;
+      if (mounted) _rebuild();
+    });
+  }
+
+  void _rebuild() {
+    setState(() {
+      _lastBuildTime = DateTime.now();
+    });
   }
 
   @override
@@ -106,6 +125,7 @@ class _ListenablesBuilderState extends State<ListenablesBuilder> {
 
   @override
   void dispose() {
+    _trailing?.cancel();
     _removeListeners();
     super.dispose();
   }

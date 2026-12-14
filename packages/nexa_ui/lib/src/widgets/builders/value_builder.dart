@@ -1,9 +1,11 @@
+import 'package:flutter/scheduler.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Builds a widget from the current [value] and a function that updates it.
 ///
-/// [setValue] stores the new value and schedules a rebuild after the current
-/// frame. It returns the value it was given.
+/// [setValue] stores the new value and rebuilds; when called during a build,
+/// the rebuild happens once the current frame ends. It returns the value it
+/// was given.
 typedef ValueBuilderCallback<T> = Widget Function(
   BuildContext context,
   T? Function(T? value) setValue,
@@ -58,6 +60,15 @@ class _ValueBuilderState<T> extends State<ValueBuilder<T>> {
 
   void _scheduleRebuild() {
     if (_rebuildScheduled) return;
+
+    // Outside build/layout/paint, rebuild right away (this also schedules a
+    // frame when the app is idle). During a build, wait for the frame to end.
+    if (SchedulerBinding.instance.schedulerPhase !=
+        SchedulerPhase.persistentCallbacks) {
+      setState(() {});
+      return;
+    }
+
     _rebuildScheduled = true;
 
     WidgetsBinding.instance.addPostFrameCallback((_) {

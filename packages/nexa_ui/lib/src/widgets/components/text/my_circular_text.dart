@@ -273,6 +273,7 @@ class _CircularTextPainter extends CustomPainter {
   @override
   bool shouldRepaint(_CircularTextPainter oldDelegate) {
     bool isTextItemsChanged() {
+      if (children.length != oldDelegate.children.length) return true;
       bool isChanged = false;
       for (int i = 0; i < children.length; i++) {
         if (i >= oldDelegate.children.length ||

@@ -492,11 +492,20 @@ class _DialState extends State<_Dial> with SingleTickerProviderStateMixin {
       _turningAngle += newTheta - oldTheta;
     }
 
-    // Enforce optional bounds (in angle space; keeps behavior consistent with original)
-    if (_upperBoundAngle != null && _turningAngle < _upperBoundAngle) {
-      _turningAngle = _upperBoundAngle;
-    } else if (_lowerBoundAngle != null && _turningAngle > _lowerBoundAngle) {
-      _turningAngle = _lowerBoundAngle;
+    _clampTurningAngle();
+  }
+
+  // Enforces the bounds in angle space, where a longer duration is a smaller
+  // angle. Without a lowerBound the duration still can't go below zero:
+  // turning back past 12 o'clock from zero would wrap to 59 minutes (or a
+  // negative duration).
+  void _clampTurningAngle() {
+    final upper = _upperBoundAngle;
+    final lower = _lowerBoundAngle ?? _kPiByTwo;
+    if (upper != null && _turningAngle < upper) {
+      _turningAngle = upper;
+    } else if (_turningAngle > lower) {
+      _turningAngle = lower;
     }
   }
 
@@ -547,6 +556,15 @@ class _DialState extends State<_Dial> with SingleTickerProviderStateMixin {
     _position = box?.globalToLocal(d.globalPosition);
     _center = box?.size.center(Offset.zero);
     _updateThetaForPan();
+
+    // Move the value to the tapped position within the current revolution;
+    // without this the hand moved but the value didn't, and it animated back.
+    final factor = _baseToSecondaryFactor(widget.baseUnit);
+    final revolutions = (_angleToBaseUnit(_turningAngle) / factor + 1e-9)
+        .floor();
+    final fraction = ((_kPiByTwo - _theta.value) % _kTwoPi) / _kTwoPi;
+    _turningAngle = _kPiByTwo - (revolutions + fraction) * _kTwoPi;
+    _clampTurningAngle();
 
     final snapped = _notifyOnChangedIfNeeded();
     _animateTo(_getThetaForDuration(snapped, widget.baseUnit));

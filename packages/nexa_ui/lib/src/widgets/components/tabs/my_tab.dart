@@ -135,9 +135,14 @@ class MyTab extends Tab {
   }
 
   Widget _buildLabelText(BuildContext context) {
+    // The tab bar animates the label style (labelStyle and
+    // unselectedLabelStyle, plus the label colors) through DefaultTextStyle.
+    // The theme style only fills in what that inherited style leaves unset.
+    final inherited = DefaultTextStyle.of(context).style
+        .copyWith(inherit: true);
     if (child != null) {
       return DefaultTextStyle.merge(
-        style: context.textTheme.titleSmall,
+        style: context.textTheme.titleSmall.merge(inherited),
         child: child!,
       );
     }
@@ -146,7 +151,9 @@ class MyTab extends Tab {
       text!,
       softWrap: false,
       overflow: TextOverflow.fade,
-      style: context.textTheme.bodyMedium.copyWith(fontSize: _getFontSize),
+      style: context.textTheme.bodyMedium
+          .copyWith(fontSize: _getFontSize)
+          .merge(inherited),
     );
   }
 

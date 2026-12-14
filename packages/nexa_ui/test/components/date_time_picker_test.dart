@@ -1199,4 +1199,365 @@ void main() {
       expect(tester.takeException(), isNull);
     });
   });
+
+  group('regressions', () {
+    testWidgets('multi selection copies the value and deselects by day', (
+      tester,
+    ) async {
+      final changes = <CalendarValue?>[];
+      // An unmodifiable list, with a selected date that isn't midnight.
+      final initial = CalendarValue.multi(
+        List.unmodifiable([DateTime(2024, 3, 1), DateTime(2024, 3, 5, 10, 30)]),
+      );
+      await _pumpLauncher(
+        tester,
+        (context) => MyDialog.show<CalendarValue?>(
+          context: context,
+          builder: (_) => MyCalendarPickerDialog(
+            selectionMode: MyCalendarSelectionMode.multi,
+            initial: initial,
+            onChanged: changes.add,
+          ),
+        ),
+      );
+      await _tapDay(tester, 7);
+      expect(tester.takeException(), isNull);
+      expect(initial.dates, hasLength(2));
+      expect(changes.last, isNot(initial));
+      await _tapDay(tester, 5);
+      expect((changes.last! as MultiCalendarValue).dates, [
+        DateTime(2024, 3, 1),
+        DateTime(2024, 3, 7),
+      ]);
+      await _tapText(tester, 'Cancel');
+      await disposeApp(tester);
+    });
+
+    test('equal multi values have equal hash codes', () {
+      final a = CalendarValue.multi([DateTime(2024, 3, 1)]);
+      final b = CalendarValue.multi([DateTime(2024, 3, 1)]);
+      expect(a, b);
+      expect(a.hashCode, b.hashCode);
+    });
+
+    testWidgets('bounds with a time of day keep their own day', (tester) async {
+      final result = await _pumpLauncher(
+        tester,
+        (context) => MyDatePicker.date(
+          context: context,
+          initial: DateTime(2024, 3, 12),
+          firstDate: DateTime(2024, 3, 10, 15),
+          lastDate: DateTime(2024, 3, 20, 8),
+        ),
+      );
+      await _tapDay(tester, 20);
+      await _tapDay(tester, 10);
+      await _tapText(tester, 'OK');
+      expect(result.value, DateTime(2024, 3, 10));
+      await disposeApp(tester);
+    });
+
+    testWidgets('month view compares bounds by month', (tester) async {
+      final result = await _pumpLauncher(
+        tester,
+        (context) => MyDatePicker.month(
+          context: context,
+          initialMonth: DateTime(2024, 5),
+          firstDate: DateTime(2024, 3, 31, 12),
+          lastDate: DateTime(2024, 12),
+        ),
+      );
+      await _tapText(tester, 'Mar');
+      await _tapText(tester, 'OK');
+      expect(result.value, DateTime(2024, 3));
+      await disposeApp(tester);
+    });
+
+    testWidgets('month view disables a month only when all its days are', (
+      tester,
+    ) async {
+      final result = await _pumpLauncher(
+        tester,
+        (context) => MyDatePicker.month(
+          context: context,
+          initialMonth: DateTime(2024, 5),
+          // Weekends and all of July are disabled; June 1st is a Saturday.
+          stateBuilder: (date) =>
+              date.weekday >= DateTime.saturday || date.month == 7
+              ? MyDateState.disabled
+              : MyDateState.enabled,
+        ),
+      );
+      await _tapText(tester, 'Jul'); // ignored
+      await _tapText(tester, 'Jun');
+      await _tapText(tester, 'OK');
+      expect(result.value, DateTime(2024, 6));
+      await disposeApp(tester);
+    });
+
+    testWidgets('default initial date is clamped to the bounds', (
+      tester,
+    ) async {
+      final result = await _pumpLauncher(
+        tester,
+        (context) => MyDatePicker.date(
+          context: context,
+          firstDate: DateTime(2020),
+          lastDate: DateTime(2020, 1, 15),
+        ),
+      );
+      await _tapText(tester, 'OK');
+      expect(result.value, DateTime(2020, 1, 15));
+      await disposeApp(tester);
+    });
+
+    testWidgets('month dialog paging stays within firstDate', (tester) async {
+      final result = await _pumpLauncher(
+        tester,
+        (context) => MyDatePicker.month(
+          context: context,
+          initialMonth: DateTime(2024, 3),
+          firstDate: DateTime(2023, 6),
+          lastDate: DateTime(2024, 12),
+        ),
+      );
+      await _tapIcon(tester, LucideIcons.arrowLeft);
+      await _tapText(tester, 'OK');
+      expect(result.value, DateTime(2023, 6));
+      await disposeApp(tester);
+    });
+
+    testWidgets('dates: deselecting all returns an empty list', (tester) async {
+      final result = await _pumpLauncher(
+        tester,
+        (context) => MyDatePicker.dates(
+          context: context,
+          initial: [DateTime(2024, 3, 1)],
+        ),
+      );
+      await _tapDay(tester, 1);
+      await _tapText(tester, 'OK');
+      expect(result.done, isTrue);
+      expect(result.value, isEmpty);
+      await disposeApp(tester);
+    });
+
+    testWidgets('dates: OK waits until min dates are selected', (tester) async {
+      final result = await _pumpLauncher(
+        tester,
+        (context) => MyDatePicker.dates(
+          context: context,
+          initial: [DateTime(2024, 3, 1)],
+          min: 2,
+        ),
+      );
+      await _tapText(tester, 'OK'); // one date: ignored
+      expect(result.done, isFalse);
+      await _tapDay(tester, 4);
+      await _tapText(tester, 'OK');
+      expect(result.value, [DateTime(2024, 3, 1), DateTime(2024, 3, 4)]);
+      await disposeApp(tester);
+    });
+
+    testWidgets('range length counts calendar days', (tester) async {
+      // 9 to 11 March 2024 spans the US daylight saving change; run with
+      // TZ=America/New_York to exercise it.
+      final result = await _pumpLauncher(
+        tester,
+        (context) => MyDatePicker.range(
+          context: context,
+          firstDate: DateTime(2024, 3),
+          lastDate: DateTime(2024, 3, 31),
+          minRangeDays: 3,
+          maxRangeDays: 3,
+          showQuickSelector: false,
+        ),
+      );
+      await tester.tap(find.text('9').first);
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('11').first);
+      await tester.pumpAndSettle();
+      await _tapText(tester, 'OK');
+      expect(
+        result.value,
+        DateTimeRange(start: DateTime(2024, 3, 9), end: DateTime(2024, 3, 11)),
+      );
+      await disposeApp(tester);
+    });
+
+    testWidgets('quick ranges that break the rules are not offered', (
+      tester,
+    ) async {
+      await _pumpLauncher(
+        tester,
+        (context) => MyDatePicker.range(context: context, minRangeDays: 10),
+      );
+      expect(find.text('Last 3 days'), findsNothing);
+      expect(find.text('Last 7 days'), findsNothing);
+      expect(find.text('Last 15 days'), findsOneWidget);
+      await _tapText(tester, 'Cancel');
+      await disposeApp(tester);
+    });
+
+    testWidgets('time range auto adjust compares minutes', (tester) async {
+      final result = await _pumpLauncher(
+        tester,
+        (context) => MyDatePicker.timeRange(
+          context: context,
+          startTime: const TimeOfDay(hour: 10, minute: 45),
+          endTime: const TimeOfDay(hour: 11, minute: 30),
+        ),
+      );
+      await _tapText(tester, 'PM'); // start 22:45, after the end
+      await _tapText(tester, 'Next');
+      await _tapText(tester, 'OK');
+      expect(result.value?.start, const TimeOfDay(hour: 22, minute: 45));
+      expect(result.value?.end, const TimeOfDay(hour: 22, minute: 45));
+      await disposeApp(tester);
+    });
+
+    testWidgets('time range without an end never ends before the start', (
+      tester,
+    ) async {
+      final result = await _pumpLauncher(
+        tester,
+        (context) => MyDatePicker.timeRange(
+          context: context,
+          startTime: const TimeOfDay(hour: 23, minute: 59),
+        ),
+      );
+      await _tapText(tester, 'Next');
+      await _tapText(tester, 'OK');
+      expect(result.value?.end, const TimeOfDay(hour: 23, minute: 59));
+      await disposeApp(tester);
+    });
+
+    testWidgets('tapping the duration dial changes the value', (tester) async {
+      final result = await _pumpLauncher(
+        tester,
+        (context) => MyDatePicker.duration(context: context),
+      );
+      final rect = tester.getRect(_byTypeName('_Dial'));
+      await tester.tapAt(rect.centerRight - const Offset(30, 0));
+      await tester.pumpAndSettle();
+      await _tapText(tester, 'OK');
+      expect(result.value, const Duration(minutes: 15));
+      await disposeApp(tester);
+    });
+
+    testWidgets('dragging the duration dial back past zero stays at zero', (
+      tester,
+    ) async {
+      final result = await _pumpLauncher(
+        tester,
+        (context) => MyDatePicker.duration(
+          context: context,
+          initial: const Duration(minutes: 15),
+        ),
+      );
+      final rect = tester.getRect(_byTypeName('_Dial'));
+      Offset at(double turns) =>
+          rect.center +
+          Offset(
+            rect.width / 2.5 * _sin(turns * 2 * math.pi),
+            -rect.height / 2.5 * _cos(turns * 2 * math.pi),
+          );
+      // From 3 o'clock (15 minutes) straight back to 11 o'clock: twenty
+      // minutes counter-clockwise, past zero.
+      final gesture = await tester.startGesture(at(0.25));
+      await tester.pump();
+      await gesture.moveTo(at(0.245));
+      await tester.pump();
+      await gesture.moveTo(at(-1 / 12));
+      await tester.pump();
+      await gesture.moveTo(at(-1 / 12 - 0.002));
+      await tester.pump();
+      await gesture.up();
+      await tester.pumpAndSettle();
+      await _tapText(tester, 'OK');
+      expect(result.value, Duration.zero);
+      await disposeApp(tester);
+    });
+
+    testWidgets('date field removed while its dialog is open', (tester) async {
+      late StateSetter setOuter;
+      var show = true;
+      final changes = <DateTime?>[];
+      await _pumpRouted(
+        tester,
+        StatefulBuilder(
+          builder: (context, setState) {
+            setOuter = setState;
+            return show
+                ? MyDateField(
+                    placeholder: 'Pick',
+                    selected: DateTime(2024, 3, 10),
+                    formatDate: (date) => 'Pick',
+                    onChanged: changes.add,
+                  )
+                : const SizedBox();
+          },
+        ),
+      );
+      await tester.tap(find.text('Pick'));
+      await tester.pumpAndSettle();
+      setOuter(() => show = false);
+      await tester.pumpAndSettle();
+      await _tapDay(tester, 12);
+      await _tapText(tester, 'OK');
+      expect(tester.takeException(), isNull);
+      expect(changes, isEmpty);
+      await disposeApp(tester);
+    });
+  });
+
+  group('prop updates', () {
+    testWidgets('MyDateFormField clears on reset', (tester) async {
+      final formKey = GlobalKey<MyFormState>();
+      await _pumpRouted(
+        tester,
+        MyForm(
+          key: formKey,
+          child: MyDateFormField(
+            id: 'dob',
+            placeholder: 'Birthday',
+            formatDate: (date) => 'picked ${date.day}',
+          ),
+        ),
+      );
+      await tester.tap(find.text('Birthday'));
+      await tester.pumpAndSettle();
+      await _tapText(tester, 'OK');
+      expect(find.text('Birthday'), findsNothing);
+
+      formKey.currentState!.reset();
+      await tester.pumpAndSettle();
+      expect(find.text('Birthday'), findsOneWidget);
+      await disposeApp(tester);
+    });
+
+    testWidgets('MyDateField follows a changed selectedRange', (tester) async {
+      Widget build(DateTimeRange? range) => MyDateField(
+        mode: DateTimeFieldPickerMode.range,
+        placeholder: 'Pick range',
+        selectedRange: range,
+        formatDateRange: (range) => 'range ${range.start.day}',
+      );
+      await _pumpRouted(tester, build(null));
+      expect(find.text('Pick range'), findsOneWidget);
+
+      final range = DateTimeRange(
+        start: DateTime(2024, 3, 4),
+        end: DateTime(2024, 3, 8),
+      );
+      await tester.pumpWidget(buildTestApp(build(range)));
+      await tester.pump();
+      expect(find.text('range 4'), findsOneWidget);
+
+      await tester.pumpWidget(buildTestApp(build(null)));
+      await tester.pump();
+      expect(find.text('Pick range'), findsOneWidget);
+      await disposeApp(tester);
+    });
+  });
 }

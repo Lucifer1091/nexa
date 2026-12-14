@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:nexa_ui/nexa_ui.dart';
 
 import '../support/pump.dart';
+import '../support/state_probe.dart';
 
 const _box = SizedBox(width: 40, height: 40, child: Text('box'));
 
@@ -207,6 +208,25 @@ void main() {
       await disposeApp(tester);
     });
 
+    testWidgets(
+      'AnimatedValueBuilder does not call onEnd for the start value',
+      (tester) async {
+        var ended = 0;
+        await pumpApp(
+          tester,
+          AnimatedValueBuilder<double>(
+            value: 1,
+            duration: const Duration(milliseconds: 200),
+            onEnd: (_) => ended++,
+            builder: (context, value, child) => Text('v=$value'),
+          ),
+        );
+        await tester.pumpAndSettle();
+        expect(ended, 0);
+        await disposeApp(tester);
+      },
+    );
+
     testWidgets('AnimatedShake shakes when enabled and settles when not', (
       tester,
     ) async {
@@ -394,6 +414,50 @@ void main() {
       await disposeApp(tester);
     });
 
+    test('typewriter remaining time scales with the animation progress', () {
+      final typewriter = AnimatedTypewriter(
+        'abcd',
+        speed: const Duration(milliseconds: 10),
+      );
+      final controller = AnimationController(
+        vsync: const TestVSync(),
+        duration: typewriter.duration,
+      );
+      addTearDown(controller.dispose);
+      typewriter.initAnimation(controller);
+      // 4 characters + 8 blink steps = 12 steps of 10 ms.
+      expect(typewriter.remaining, const Duration(milliseconds: 120));
+      controller.value = 0.5;
+      expect(typewriter.remaining, const Duration(milliseconds: 60));
+      controller.value = 1;
+      expect(typewriter.remaining, Duration.zero);
+    });
+
+    testWidgets('a shorter texts list restarts from the first text', (
+      tester,
+    ) async {
+      Widget build(List<String> texts) => AnimatedTextKit(
+        repeatForever: true,
+        pause: const Duration(milliseconds: 10),
+        texts: [
+          for (final text in texts)
+            AnimatedTextReveal(
+              text,
+              duration: const Duration(milliseconds: 20),
+            ),
+        ],
+      );
+      await pumpApp(tester, build(['one', 'two']));
+      await tester.pump(const Duration(milliseconds: 25));
+      await tester.pump(const Duration(milliseconds: 15));
+      await tester.pump(const Duration(milliseconds: 5));
+      await tester.pumpWidget(buildTestApp(build(['solo'])));
+      await tester.pump(const Duration(milliseconds: 25));
+      expect(tester.takeException(), isNull);
+      expect(find.text('solo'), findsOneWidget);
+      await disposeApp(tester);
+    });
+
     testWidgets('tap displays full text and skips pause', (tester) async {
       var taps = 0;
       await pumpApp(
@@ -446,5 +510,126 @@ void main() {
         expect(find.text('next'), findsNothing);
       });
     }
+  });
+
+  group('state preservation', () {
+    testWidgets('AnimatedBlur keeps child state when the blur toggles', (
+      tester,
+    ) async {
+      final enabled = ValueNotifier(true);
+      addTearDown(enabled.dispose);
+      await pumpApp(
+        tester,
+        ValueListenableBuilder<bool>(
+          valueListenable: enabled,
+          builder: (context, value, _) => AnimatedBlur(
+            enabled: value,
+            clipToBounds: true,
+            child: const StateProbe(),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      tester.state<StateProbeState>(find.byType(StateProbe)).increment();
+      await tester.pump();
+
+      enabled.value = false;
+      await tester.pump();
+      expect(find.text('count: 1'), findsOneWidget);
+      expect(
+        tester.widget<BackdropFilter>(find.byType(BackdropFilter)).enabled,
+        isFalse,
+      );
+
+      enabled.value = true;
+      await tester.pump();
+      expect(find.text('count: 1'), findsOneWidget);
+      await disposeApp(tester);
+    });
+
+    testWidgets('AnimatedBounce does not replay for an equal child', (
+      tester,
+    ) async {
+      final tick = ValueNotifier(0);
+      final childKey = ValueNotifier<Key?>(null);
+      addTearDown(tick.dispose);
+      addTearDown(childKey.dispose);
+      await pumpApp(
+        tester,
+        ListenableBuilder(
+          listenable: Listenable.merge([tick, childKey]),
+          // A new, non-const child on every rebuild.
+          builder: (context, _) => AnimatedBounce(
+            duration: const Duration(milliseconds: 300),
+            child: SizedBox(key: childKey.value, width: 10, height: 10),
+          ),
+        ),
+      );
+      double scale() => tester
+          .widget<ScaleTransition>(
+            find.descendant(
+              of: find.byType(AnimatedBounce),
+              matching: find.byType(ScaleTransition),
+            ),
+          )
+          .scale
+          .value;
+      await tester.pumpAndSettle();
+      expect(scale(), 1);
+
+      tick.value++;
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 10));
+      expect(scale(), 1);
+
+      childKey.value = const ValueKey('replay');
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 10));
+      expect(scale(), lessThan(1));
+      await tester.pumpAndSettle();
+      await disposeApp(tester);
+    });
+
+    testWidgets('AnimatedFadeScale does not replay for an equal child', (
+      tester,
+    ) async {
+      final tick = ValueNotifier(0);
+      final childKey = ValueNotifier<Key?>(null);
+      addTearDown(tick.dispose);
+      addTearDown(childKey.dispose);
+      await pumpApp(
+        tester,
+        ListenableBuilder(
+          listenable: Listenable.merge([tick, childKey]),
+          builder: (context, _) => AnimatedFadeScale(
+            duration: const Duration(milliseconds: 300),
+            child: SizedBox(key: childKey.value, width: 10, height: 10),
+          ),
+        ),
+      );
+      double opacity() => tester
+          .widget<FadeTransition>(
+            find.descendant(
+              of: find.byType(AnimatedFadeScale),
+              matching: find.byType(FadeTransition),
+            ),
+          )
+          .opacity
+          .value;
+      await tester.pumpAndSettle();
+      expect(opacity(), 1);
+
+      tick.value++;
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 10));
+      expect(opacity(), 1);
+
+      childKey.value = const ValueKey('replay');
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 10));
+      expect(opacity(), lessThan(1));
+      await tester.pumpAndSettle();
+      await disposeApp(tester);
+    });
   });
 }

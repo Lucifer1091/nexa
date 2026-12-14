@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:nexa_ui/nexa_ui.dart';
@@ -68,6 +70,75 @@ void main() {
       });
     }
   }
+
+  testWidgets('MyBottomSheet.show uses the theme or the given colour', (
+    tester,
+  ) async {
+    final context = await pumpNavContext(tester, size: _size);
+    final background = MyTheme.of(context).colorScheme.background;
+    Color sheetColor() => tester
+        .widget<ColoredBox>(
+          find
+              .ancestor(
+                of: find.text('body'),
+                matching: find.byType(ColoredBox),
+              )
+              .first,
+        )
+        .color;
+
+    unawaited(
+      MyBottomSheet.show<void>(context, bottomSheet: const Text('body')),
+    );
+    await tester.pumpAndSettle();
+    expect(sheetColor(), background);
+    Navigator.of(context).pop();
+    await tester.pumpAndSettle();
+
+    const custom = Color(0xFF123456);
+    unawaited(
+      MyBottomSheet.show<void>(
+        context,
+        color: custom,
+        bottomSheet: const Text('body'),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(sheetColor(), custom);
+    Navigator.of(context).pop();
+    await tester.pumpAndSettle();
+  });
+
+  testWidgets('floating sheet honours useSafeArea', (tester) async {
+    final context = await pumpNavContext(tester, size: _size);
+    int safeAreas() => find
+        .ancestor(of: find.text('safe'), matching: find.byType(SafeArea))
+        .evaluate()
+        .length;
+
+    unawaited(
+      MyBottomSheet.floating<void>(
+        context: context,
+        builder: (_) => const SizedBox(height: 100, child: Text('safe')),
+      ),
+    );
+    await tester.pumpAndSettle();
+    final without = safeAreas();
+    Navigator.of(context).pop();
+    await tester.pumpAndSettle();
+
+    unawaited(
+      MyBottomSheet.floating<void>(
+        context: context,
+        useSafeArea: true,
+        builder: (_) => const SizedBox(height: 100, child: Text('safe')),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(safeAreas(), greaterThan(without));
+    Navigator.of(context).pop();
+    await tester.pumpAndSettle();
+  });
 
   testWidgets('floating sheet closes on a barrier tap', (tester) async {
     final context = await pumpNavContext(tester, size: _size);

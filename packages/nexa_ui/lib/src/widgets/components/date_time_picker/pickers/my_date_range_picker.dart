@@ -57,6 +57,8 @@ class MyDateRangePickerDialog extends StatefulWidget {
     this.selectableDayPredicate,
     this.restorationId,
     this.showQuickSelector,
+    this.minRangeDays,
+    this.maxRangeDays,
   });
 
   /// The range selected when the dialog opens, or `null` for none.
@@ -79,6 +81,14 @@ class MyDateRangePickerDialog extends StatefulWidget {
 
   /// Whether the quick range selector is shown, treated as `true` when `null`.
   final bool? showQuickSelector;
+
+  /// The fewest days a range may span, counting both ends. Quick ranges that
+  /// are shorter are not offered.
+  final int? minRangeDays;
+
+  /// The most days a range may span, counting both ends. Quick ranges that
+  /// are longer are not offered.
+  final int? maxRangeDays;
 
   @override
   State<MyDateRangePickerDialog> createState() =>
@@ -148,6 +158,8 @@ class _MyDateRangePickerDialogState extends State<MyDateRangePickerDialog>
   Widget build(BuildContext context) {
     final Widget contents = _CalendarRangePickerDialog(
       showQuickSelector: widget.showQuickSelector,
+      minRangeDays: widget.minRangeDays,
+      maxRangeDays: widget.maxRangeDays,
       key: _calendarPickerKey,
       selectedStartDate: _selectedStart.value,
       selectedEndDate: _selectedEnd.value,
@@ -186,8 +198,12 @@ class _CalendarRangePickerDialog extends StatelessWidget {
     required this.selectableDayPredicate,
     super.key,
     this.showQuickSelector,
+    this.minRangeDays,
+    this.maxRangeDays,
   });
 
+  final int? minRangeDays;
+  final int? maxRangeDays;
   final DateTime? selectedStartDate;
   final DateTime? selectedEndDate;
   final DateTime firstDate;
@@ -300,6 +316,8 @@ class _CalendarRangePickerDialog extends StatelessWidget {
                     onRangeChanged: onRangeChanged,
                     selectableDayPredicate: selectableDayPredicate,
                     showQuickSelector: showQuickSelector,
+                    minRangeDays: minRangeDays,
+                    maxRangeDays: maxRangeDays,
                   ),
                 ),
               ],
@@ -320,8 +338,14 @@ class _QuickSelectorWidget extends StatelessWidget {
     required this.firstDate,
     required this.lastDate,
     this.showQuickSelector,
+    this.selectableDayPredicate,
+    this.minRangeDays,
+    this.maxRangeDays,
   });
 
+  final SelectableDayForRangePredicate? selectableDayPredicate;
+  final int? minRangeDays;
+  final int? maxRangeDays;
   final Widget child;
   final DateTimeRange? selected;
   final bool? showQuickSelector;
@@ -418,10 +442,28 @@ class _QuickSelectorWidget extends StatelessWidget {
       return !start.isBefore(min) && !end.isAfter(max);
     }
 
+    // A preset must also obey the rules a tapped range does, or picking it
+    // and confirming would complete with null.
+    bool obeysRules(DateTimeRange r) {
+      final start = DateUtils.dateOnly(r.start);
+      final end = DateUtils.dateOnly(r.end);
+      final days =
+          DateTime.utc(end.year, end.month, end.day)
+              .difference(DateTime.utc(start.year, start.month, start.day))
+              .inDays +
+          1;
+      if (minRangeDays != null && days < minRangeDays!) return false;
+      if (maxRangeDays != null && days > maxRangeDays!) return false;
+      final predicate = selectableDayPredicate;
+      if (predicate == null) return true;
+      if (!predicate(start, null, null)) return false;
+      return DateUtils.isSameDay(start, end) || predicate(end, start, null);
+    }
+
     return _ranges(MyTranslations.of(context))
         .where((q) {
           if (q.range == null) return true; // "Clear" is always allowed
-          return inBounds(q.range!);
+          return inBounds(q.range!) && obeysRules(q.range!);
         })
         .toList(growable: false);
   }
@@ -513,6 +555,8 @@ class _CalendarDateRangePicker extends StatefulWidget {
     DateTime? initialEndDate,
     DateTime? currentDate,
     this.showQuickSelector,
+    this.minRangeDays,
+    this.maxRangeDays,
   }) : initialStartDate = initialStartDate != null
            ? DateUtils.dateOnly(initialStartDate)
            : null,
@@ -544,6 +588,8 @@ class _CalendarDateRangePicker extends StatefulWidget {
   final ValueChanged<DateTime?>? onEndDateChanged;
   final ValueChanged<DateTimeRange?> onRangeChanged;
   final bool? showQuickSelector;
+  final int? minRangeDays;
+  final int? maxRangeDays;
 
   @override
   State<_CalendarDateRangePicker> createState() =>
@@ -702,6 +748,9 @@ class _CalendarDateRangePickerState extends State<_CalendarDateRangePicker> {
       },
       firstDate: widget.firstDate,
       lastDate: widget.lastDate,
+      selectableDayPredicate: widget.selectableDayPredicate,
+      minRangeDays: widget.minRangeDays,
+      maxRangeDays: widget.maxRangeDays,
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: <Widget>[

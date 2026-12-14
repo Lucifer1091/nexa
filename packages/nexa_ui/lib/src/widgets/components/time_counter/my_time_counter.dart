@@ -136,14 +136,7 @@ class _MyTimeCounterState extends State<MyTimeCounter>
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    _style =
-        widget.style ??
-        MyTimeCounterStyle.generateStyle(
-          context,
-          size: widget.size,
-          theme: widget.theme,
-          splitWithUnit: widget.splitWithUnit,
-        );
+    _updateStyle();
 
     timeUnitMap = {
       'D': 'day',
@@ -154,9 +147,26 @@ class _MyTimeCounterState extends State<MyTimeCounter>
     };
   }
 
+  void _updateStyle() {
+    _style =
+        widget.style ??
+        MyTimeCounterStyle.generateStyle(
+          context,
+          size: widget.size,
+          theme: widget.theme,
+          splitWithUnit: widget.splitWithUnit,
+        );
+  }
+
   @override
   void didUpdateWidget(MyTimeCounter oldWidget) {
     super.didUpdateWidget(oldWidget);
+    if (widget.style != oldWidget.style ||
+        widget.size != oldWidget.size ||
+        widget.theme != oldWidget.theme ||
+        widget.splitWithUnit != oldWidget.splitWithUnit) {
+      _updateStyle();
+    }
     if (widget.controller != oldWidget.controller) {
       oldWidget.controller?.removeListener(_onControllerChanged);
       widget.controller?.addListener(_onControllerChanged);
@@ -225,7 +235,7 @@ class _MyTimeCounterState extends State<MyTimeCounter>
 
     if (widget.autoStart) {
       WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
-        startTimer();
+        if (mounted) startTimer();
       });
     }
   }
@@ -332,25 +342,22 @@ class _MyTimeCounterState extends State<MyTimeCounter>
       map[dayKey] = _toDigits(duration.inDays, length);
       duration = duration - Duration(days: duration.inDays);
     }
+    // Each unit takes what the larger units in the format left over, so the
+    // largest unit present carries the total (`mm:ss` with 2h left shows
+    // 120:00, `HH:mm:ss` with 30h left shows 30:00:00).
     if (hourKey != null) {
-      final length = hourKey.length;
-      final upNum = length > 2 ? pow(10, length).toInt() : 24;
-      final time = duration.inHours.remainder(upNum);
-      map[hourKey] = _toDigits(time, length);
+      final time = duration.inHours;
+      map[hourKey] = _toDigits(time, hourKey.length);
       duration = duration - Duration(hours: time);
     }
     if (minuteKey != null) {
-      final length = minuteKey.length;
-      final upNum = length > 2 ? pow(10, length).toInt() : 60;
-      final time = duration.inMinutes.remainder(upNum);
-      map[minuteKey] = _toDigits(time, length);
+      final time = duration.inMinutes;
+      map[minuteKey] = _toDigits(time, minuteKey.length);
       duration = duration - Duration(minutes: time);
     }
     if (secondKey != null) {
-      final length = secondKey.length;
-      final upNum = length > 2 ? pow(10, length).toInt() : 60;
-      final time = duration.inSeconds.remainder(upNum);
-      map[secondKey] = _toDigits(time, length);
+      final time = duration.inSeconds;
+      map[secondKey] = _toDigits(time, secondKey.length);
       duration = duration - Duration(seconds: time);
     }
     if (millisecondKey != null) {

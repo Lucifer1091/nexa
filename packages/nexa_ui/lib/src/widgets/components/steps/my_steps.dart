@@ -130,11 +130,27 @@ class _MyStepsState extends State<MySteps> {
   @override
   void didUpdateWidget(MySteps oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (widget.controller == null &&
-        _ownedController != null &&
-        _ownedController!.value.total != widget.steps.length) {
-      _ownedController!.dispose();
+    if (widget.controller != null) {
+      // The owned controller is no longer used; one is created again on
+      // demand if the external controller is removed later.
+      _ownedController?.dispose();
       _ownedController = null;
+      return;
+    }
+    final owned = _ownedController;
+    final total = widget.steps.length;
+    if (owned != null && owned.value.total != total) {
+      // Keep the progress: resize the owned controller and clamp the current
+      // step instead of recreating it.
+      final value = owned.value;
+      owned.value = MyStepValue(
+        states: {
+          for (final entry in value.states.entries)
+            if (entry.key < total) entry.key: entry.value,
+        },
+        current: value.current.clamp(0, total),
+        total: total,
+      );
     }
   }
 
@@ -168,7 +184,7 @@ class _MyStepsState extends State<MySteps> {
             data: item.value,
             current: value.current,
             stepsCount: steps.length,
-            state: value.states[value.current],
+            state: value.states[item.key],
             type: type,
             size: size,
             readOnly: readOnly,
@@ -239,7 +255,7 @@ class MyStepController extends ValueNotifier<MyStepValue> {
   /// Sets the [MyStepState] of the step at index [step], or clears it when
   /// [state] is null.
   ///
-  /// The state is only shown while that step is the current one.
+  /// The state is shown on that step whether or not it is the current one.
   void setState(int step, MyStepState? state) {
     final Map<int, MyStepState> newStates = Map.from(value.states);
     if (state == null) {
@@ -256,11 +272,12 @@ class MyStepController extends ValueNotifier<MyStepValue> {
 
   /// Makes the step at index [step] the current step.
   ///
-  /// The index is not checked against [MyStepValue.total].
+  /// [step] is clamped to the range 0 to [MyStepValue.total], where `total`
+  /// marks every step as completed, like [next].
   void jumpTo(int step) {
     value = MyStepValue(
       states: value.states,
-      current: step,
+      current: step.clamp(0, value.total),
       total: value.total,
     );
   }
@@ -297,7 +314,14 @@ class MyStepValue {
   }
 
   @override
-  int get hashCode => Object.hash(states, current, total);
+  int get hashCode => Object.hash(
+    // Hash the entries, not the map identity, to match `==`'s mapEquals.
+    Object.hashAllUnordered(
+      states.entries.map((entry) => Object.hash(entry.key, entry.value)),
+    ),
+    current,
+    total,
+  );
 
   @override
   String toString() {

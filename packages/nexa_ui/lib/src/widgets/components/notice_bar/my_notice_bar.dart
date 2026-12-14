@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:cupertino_ui/cupertino_ui.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:nexa_theme/nexa_theme.dart';
@@ -186,12 +187,14 @@ class _MyNoticeBarState extends State<MyNoticeBar> {
     }
   }
 
+  // Compares by value, so a parent that rebuilds often with an equal,
+  // non-const configuration does not restart the marquee before it ends.
   bool _shouldRestartMarquee(MyNoticeBar oldWidget) {
-    return oldWidget.content != widget.content ||
-        oldWidget.style != widget.style ||
+    return !_sameContent(oldWidget.content, widget.content) ||
+        !_sameLayoutStyle(oldWidget.style, widget.style) ||
         oldWidget.theme != widget.theme ||
-        oldWidget.left != widget.left ||
-        oldWidget.right != widget.right ||
+        !_sameSideWidget(oldWidget.left, widget.left) ||
+        !_sameSideWidget(oldWidget.right, widget.right) ||
         oldWidget.prefixIcon != widget.prefixIcon ||
         oldWidget.suffixIcon != widget.suffixIcon ||
         oldWidget.marquee != widget.marquee ||
@@ -200,6 +203,25 @@ class _MyNoticeBarState extends State<MyNoticeBar> {
         oldWidget.direction != widget.direction ||
         oldWidget.height != widget.height ||
         oldWidget.maxLines != widget.maxLines;
+  }
+
+  static bool _sameContent(Object? a, Object? b) {
+    if (a is List<String> && b is List<String>) return listEquals(a, b);
+    return a == b;
+  }
+
+  // Only the text style and padding change what the marquee measures.
+  static bool _sameLayoutStyle(MyNoticeBarStyle? a, MyNoticeBarStyle? b) {
+    if (identical(a, b)) return true;
+    if (a == null || b == null) return false;
+    return a.textStyle == b.textStyle && a.padding == b.padding;
+  }
+
+  // A side widget rebuilt with new props updates in place; only a different
+  // widget type or key (or adding/removing it) replaces it.
+  static bool _sameSideWidget(Widget? a, Widget? b) {
+    if (a == null || b == null) return a == b;
+    return Widget.canUpdate(a, b);
   }
 
   void _scheduleMarqueeRestart() {

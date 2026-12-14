@@ -94,11 +94,9 @@ class MyNavBar extends StatelessWidget {
               ? MainAxisAlignment.spaceEvenly
               : MainAxisAlignment.spaceBetween,
           children: [
-            for (final item in items)
+            for (final (index, item) in items.indexed)
               TweenAnimationBuilder<double>(
-                tween: Tween(
-                  end: items.indexOf(item) == currentIndex ? 1.0 : 0.0,
-                ),
+                tween: Tween(end: index == currentIndex ? 1.0 : 0.0),
                 curve: curve,
                 duration: duration,
                 builder: (context, t, _) {
@@ -122,7 +120,9 @@ class MyNavBar extends StatelessWidget {
                     ),
                     shape: itemShape,
                     child: GestureDetector(
-                      onTap: () => onTap?.call(items.indexOf(item)),
+                      // The padding is most of the pill; taps there count.
+                      behavior: HitTestBehavior.opaque,
+                      onTap: () => onTap?.call(index),
                       child: Padding(
                         padding:
                             itemPadding -
@@ -140,7 +140,7 @@ class MyNavBar extends StatelessWidget {
                                 ),
                                 size: 24,
                               ),
-                              child: items.indexOf(item) == currentIndex
+                              child: index == currentIndex
                                   ? item.activeIcon ?? item.icon
                                   : item.icon,
                             ),

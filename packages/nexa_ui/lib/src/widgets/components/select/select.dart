@@ -173,11 +173,39 @@ class _MySelectScope<T> {
     required this.controller,
     required this.onSelect,
     required this.ensureSelectedVisible,
+    this.searchFocusNode,
   });
 
   final MySelectController<T> controller;
   final ValueChanged<T> onSelect;
   final bool ensureSelectedVisible;
+  final FocusNode? searchFocusNode;
+}
+
+/// Lives as long as the popover of a select is open, so the selected option is
+/// focused and scrolled into view only once per opening, not each time the
+/// options are rebuilt (for example on every search keystroke).
+class _MySelectOpenSession extends StatefulWidget {
+  const _MySelectOpenSession({required this.child});
+
+  final Widget child;
+
+  @override
+  State<_MySelectOpenSession> createState() => _MySelectOpenSessionState();
+}
+
+class _MySelectOpenSessionState extends State<_MySelectOpenSession> {
+  bool _selectedShown = false;
+
+  /// Returns true the first time it is called during this opening.
+  bool claimSelectedVisible() {
+    if (_selectedShown) return false;
+    _selectedShown = true;
+    return true;
+  }
+
+  @override
+  Widget build(BuildContext context) => widget.child;
 }
 
 bool _setEquals<E>(Set<E> left, Set<E> right) {
@@ -943,6 +971,10 @@ class MySelectState<T> extends State<MySelect<T>> {
 
   /// Whether the scroll-to-top chevron is currently shown.
   final showScrollToTop = ValueNotifier(false);
+
+  /// The text of the search field, updated only when the text changes, so
+  /// cursor or selection moves do not rebuild or refetch the items.
+  final _searchText = ValueNotifier<String>('');
   final _triggerKey = GlobalKey();
 
   /// Whether the popup list is being auto-scrolled towards the top.
@@ -1007,6 +1039,7 @@ class MySelectState<T> extends State<MySelect<T>> {
     _ensureOwnedObjects();
     _attachScrollController(scrollController);
     if (hasSearch) {
+      _searchText.value = searchController.text;
       _attachSearchController(searchController);
       _attachPopoverController(popoverController);
     }
@@ -1132,6 +1165,7 @@ class MySelectState<T> extends State<MySelect<T>> {
     _controller?.dispose();
     showScrollToBottom.dispose();
     showScrollToTop.dispose();
+    _searchText.dispose();
     super.dispose();
   }
 
@@ -1190,7 +1224,11 @@ class MySelectState<T> extends State<MySelect<T>> {
   }
 
   void _handleSearchTextChanged() {
-    widget.onSearchChanged?.call(searchController.text);
+    final text = searchController.text;
+    // The controller also notifies for cursor and selection changes.
+    if (text == _searchText.value) return;
+    _searchText.value = text;
+    widget.onSearchChanged?.call(text);
     if (scrollController.hasClients) {
       scrollController.jumpTo(0);
     }
@@ -1814,6 +1852,7 @@ class MySelectState<T> extends State<MySelect<T>> {
                 controller: controller,
                 onSelect: select,
                 ensureSelectedVisible: ensureSelectedVisible,
+                searchFocusNode: hasSearch ? searchFocusNode : null,
               ),
               child: MyPopover(
                 groupId: widget.groupId,
@@ -1827,7 +1866,7 @@ class MySelectState<T> extends State<MySelect<T>> {
                 popover: (_) {
                   final items = hasSearch
                       ? ListenableBuilder(
-                          listenable: searchController,
+                          listenable: _searchText,
                           builder: (context, child) {
                             return _buildResolvedItems(
                               context,
@@ -1837,36 +1876,38 @@ class MySelectState<T> extends State<MySelect<T>> {
                         )
                       : _buildResolvedItems(context, effectiveOptionsPadding);
 
-                  return ConstrainedBox(
-                    constraints: popupConstraints,
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        if (search != null)
-                          ConstrainedBox(
-                            constraints: popupChildConstraints,
-                            child: search,
+                  return _MySelectOpenSession(
+                    child: ConstrainedBox(
+                      constraints: popupConstraints,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          if (search != null)
+                            ConstrainedBox(
+                              constraints: popupChildConstraints,
+                              child: search,
+                            ),
+                          if (widget.header != null)
+                            ConstrainedBox(
+                              constraints: popupChildConstraints,
+                              child: widget.header,
+                            ),
+                          ?scrollToTopChild,
+                          Flexible(
+                            child: ConstrainedBox(
+                              constraints: popupChildConstraints,
+                              child: items,
+                            ),
                           ),
-                        if (widget.header != null)
-                          ConstrainedBox(
-                            constraints: popupChildConstraints,
-                            child: widget.header,
-                          ),
-                        ?scrollToTopChild,
-                        Flexible(
-                          child: ConstrainedBox(
-                            constraints: popupChildConstraints,
-                            child: items,
-                          ),
-                        ),
-                        ?scrollToBottomChild,
-                        if (widget.footer != null)
-                          ConstrainedBox(
-                            constraints: popupChildConstraints,
-                            child: widget.footer,
-                          ),
-                      ],
+                          ?scrollToBottomChild,
+                          if (widget.footer != null)
+                            ConstrainedBox(
+                              constraints: popupChildConstraints,
+                              child: widget.footer,
+                            ),
+                        ],
+                      ),
                     ),
                   );
                 },
@@ -1958,8 +1999,14 @@ class _MyOptionState<T> extends State<MyOption<T>> {
 
     final inherited = context.read<_MySelectScope<T>>();
     final selected = inherited.controller.value.contains(widget.value);
-    if (selected && inherited.ensureSelectedVisible) {
-      focusNode.requestFocus();
+    final session = context
+        .findAncestorStateOfType<_MySelectOpenSessionState>();
+    if (selected &&
+        inherited.ensureSelectedVisible &&
+        (session?.claimSelectedVisible() ?? true)) {
+      // With a search field, typing goes there: only scroll the selected
+      // option into view, do not take focus away from the search.
+      if (inherited.searchFocusNode == null) focusNode.requestFocus();
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (!mounted) return;
         unawaited(

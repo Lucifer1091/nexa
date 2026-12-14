@@ -203,8 +203,9 @@ class MyImageProvider extends StatelessWidget {
   /// Checks if the image is an asset image.
   bool get _isAsset => imageUri.startsWith(assetPrefix);
 
-  /// Checks if the image is an SVG.
-  bool get _isSvg => imageUri.endsWith('.svg');
+  /// Checks if the image is an SVG: a path or URL ending in `.svg` (in any
+  /// case, ignoring a URL's query and fragment) or an `image/svg+xml` data URI.
+  bool get _isSvg => _isSvgUri(imageUri);
 
   /// Checks if the image is a base64 memory image.
   bool get _isBase64 => imageUri.startsWith(_base64UriPrefix);
@@ -224,7 +225,6 @@ class MyImageProvider extends StatelessWidget {
     if (_isAsset) {
       return SvgPicture.asset(
         imageUri,
-        key: key,
         fit: fit,
         width: width,
         height: height,
@@ -242,7 +242,6 @@ class MyImageProvider extends StatelessWidget {
     if (_isNetwork) {
       return SvgPicture.network(
         imageUri,
-        key: key,
         fit: fit,
         width: width,
         height: height,
@@ -258,12 +257,30 @@ class MyImageProvider extends StatelessWidget {
       );
     }
 
+    if (_isBase64) {
+      // A `data:image/svg+xml` URI, decoded lazily by a loader keyed by the
+      // URI, so rebuilds reuse the cached picture.
+      return SvgPicture(
+        _SvgDataUriLoader(imageUri),
+        fit: fit,
+        width: width,
+        height: height,
+        alignment: alignment,
+        semanticsLabel: semanticLabel,
+        excludeFromSemantics: excludeFromSemantics,
+        matchTextDirection: matchTextDirection,
+        allowDrawingOutsideViewBox: allowDrawingOutsideViewBox,
+        placeholderBuilder: loader != null ? (_) => loader! : null,
+        colorFilter: _getColorFilter(colorFilter, color, colorBlendMode),
+        errorBuilder: error != null ? (_, _, _) => error! : null,
+      );
+    }
+
     // Neither an asset nor a URL: a local file path ending in .svg. Read it
     // through MyPickedFile, which works on IO and the web (`SvgPicture.file`
     // takes flutter_svg's own File type, which doesn't compile for the web).
     return SvgPicture(
       _SvgPathLoader(imageUri),
-      key: key,
       fit: fit,
       width: width,
       height: height,
@@ -285,7 +302,6 @@ class MyImageProvider extends StatelessWidget {
     if (_isAsset) {
       return Image.asset(
         imageUri,
-        key: key,
         fit: fit,
         filterQuality: filterQuality,
         scale: scale,
@@ -317,7 +333,6 @@ class MyImageProvider extends StatelessWidget {
       if (!cache) {
         return Image.network(
           url,
-          key: key,
           fit: fit,
           scale: scale,
           color: color,
@@ -337,7 +352,9 @@ class MyImageProvider extends StatelessWidget {
           cacheHeight: cacheHeight,
           headers: headers,
           frameBuilder: frameBuilder,
-          loadingBuilder: loader != null ? (_, _, _) => loader! : null,
+          loadingBuilder: loader != null
+              ? (_, child, progress) => progress == null ? child : loader!
+              : null,
           errorBuilder: error,
           opacity: opacity,
         );
@@ -384,7 +401,6 @@ class MyImageProvider extends StatelessWidget {
 
     return Image(
       image: ResizeImage.resizeIfNeeded(cacheWidth, cacheHeight, fileImage),
-      key: key,
       fit: fit,
       color: color,
       width: width,
@@ -423,14 +439,15 @@ class MyImageProvider extends StatelessWidget {
   Widget _createBase64Image() {
     final error = (this.error != null ? (_, _, _) => this.error! : null);
 
-    final data = imageUri;
-    final bytes = data.base64Bytes;
-
-    return Image.memory(
-      bytes,
-      key: key,
+    // The provider is keyed by the data URI and decodes it lazily, so a
+    // rebuild hits the image cache instead of decoding a new byte array.
+    return Image(
+      image: ResizeImage.resizeIfNeeded(
+        cacheWidth,
+        cacheHeight,
+        _Base64Image(imageUri, scale: scale),
+      ),
       fit: fit,
-      scale: scale,
       color: color,
       width: width,
       height: height,
@@ -446,8 +463,6 @@ class MyImageProvider extends StatelessWidget {
       excludeFromSemantics: excludeFromSemantics,
       matchTextDirection: matchTextDirection,
       gaplessPlayback: gaplessPlayback,
-      cacheWidth: cacheWidth,
-      cacheHeight: cacheHeight,
     );
   }
 
@@ -459,7 +474,6 @@ class MyImageProvider extends StatelessWidget {
 
     return Image.memory(
       bytes,
-      key: key,
       fit: fit,
       scale: scale,
       color: color,
@@ -553,34 +567,71 @@ class MyImageProvider extends StatelessWidget {
     return imageContent;
   }
 
-  /// Precache the image
+  /// Precache the image.
+  ///
+  /// Warms the same cache the widget reads from: network images go through
+  /// [CachedNetworkImageProvider] when [cache] is true (the widget default)
+  /// and through [NetworkImage] otherwise, both with [headers].
   static Future<void> precache(
     BuildContext context,
     String imageUri, {
     String assetPrefix = 'assets',
+    Map<String, String>? headers,
+    bool cache = true,
   }) async {
-    if (imageUri.endsWith('.svg')) {
-      if (imageUri.startsWith(assetPrefix)) {
-        final loader = SvgAssetLoader(imageUri);
-        await svg.cache.putIfAbsent(
-          loader.cacheKey(null),
-          () => loader.loadBytes(null),
-        );
-      } else if (imageUri.startsWith('http')) {
-        final loader = SvgNetworkLoader(imageUri);
+    final bool isNetwork = imageUri.startsWith('http');
+    final bool isAsset = imageUri.startsWith(assetPrefix);
+    final bool isDataUri = imageUri.startsWith(_base64UriPrefix);
+
+    if (_isSvgUri(imageUri)) {
+      final SvgLoader<Object?>? loader = isDataUri
+          ? _SvgDataUriLoader(imageUri)
+          : isAsset
+          ? SvgAssetLoader(imageUri)
+          : isNetwork
+          ? SvgNetworkLoader(imageUri, headers: headers)
+          : null;
+      if (loader != null) {
         await svg.cache.putIfAbsent(
           loader.cacheKey(null),
           () => loader.loadBytes(null),
         );
       }
-    } else {
-      if (imageUri.startsWith(assetPrefix)) {
-        await precacheImage(AssetImage(imageUri), context);
-      } else if (imageUri.startsWith('http')) {
-        await precacheImage(NetworkImage(imageUri), context);
-      }
+    } else if (isDataUri) {
+      await precacheImage(_Base64Image(imageUri), context);
+    } else if (isAsset) {
+      await precacheImage(AssetImage(imageUri), context);
+    } else if (isNetwork) {
+      await precacheImage(
+        cache
+            ? CachedNetworkImageProvider(
+                imageUri,
+                headers: headers,
+                cacheKey: imageUri,
+              )
+            : NetworkImage(imageUri, headers: headers),
+        context,
+      );
     }
   }
+}
+
+/// Whether [uri] points at an SVG image.
+///
+/// A `data:` URI is an SVG when its MIME type is `image/svg+xml`; any other
+/// string when its path ends in `.svg` (case-insensitive). The query and
+/// fragment of a network URL are ignored.
+bool _isSvgUri(String uri) {
+  if (uri.startsWith(_base64UriPrefix)) {
+    final int comma = uri.indexOf(',');
+    final String header = uri.substring(5, comma < 0 ? uri.length : comma);
+    return header.split(';').first.trim().toLowerCase() == 'image/svg+xml';
+  }
+  String path = uri;
+  if (uri.startsWith('http')) {
+    path = Uri.tryParse(uri)?.path ?? uri.split(RegExp('[?#]')).first;
+  }
+  return path.toLowerCase().endsWith('.svg');
 }
 
 /// Helpers to turn image bytes into a base64 data URI.
@@ -719,6 +770,75 @@ final class _SvgPathLoader extends SvgLoader<String> {
   @override
   bool operator ==(Object other) =>
       other is _SvgPathLoader && other.path == path;
+}
+
+/// Loads an SVG from a `data:image/svg+xml` URI (base64 or percent-encoded).
+///
+/// Keyed by the URI, so rebuilding with the same source reuses the cached
+/// picture.
+@immutable
+final class _SvgDataUriLoader extends SvgLoader<String> {
+  const _SvgDataUriLoader(this.uri);
+
+  final String uri;
+
+  @override
+  Future<String?> prepareMessage(BuildContext? context) async =>
+      UriData.parse(uri).contentAsString(encoding: utf8);
+
+  @override
+  String provideSvg(String? message) => message ?? '';
+
+  @override
+  int get hashCode => Object.hash(_SvgDataUriLoader, uri);
+
+  @override
+  bool operator ==(Object other) =>
+      other is _SvgDataUriLoader && other.uri == uri;
+}
+
+/// Decodes a base64 `data:image/...` URI.
+///
+/// Keyed by the URI string rather than the decoded bytes ([MemoryImage]
+/// compares bytes by identity), so rebuilds hit the image cache, and the
+/// base64 is only decoded when the image is actually loaded.
+@immutable
+final class _Base64Image extends ImageProvider<_Base64Image> {
+  const _Base64Image(this.uri, {this.scale = 1.0});
+
+  final String uri;
+  final double scale;
+
+  @override
+  Future<_Base64Image> obtainKey(ImageConfiguration configuration) =>
+      SynchronousFuture<_Base64Image>(this);
+
+  @override
+  ImageStreamCompleter loadImage(
+    _Base64Image key,
+    ImageDecoderCallback decode,
+  ) {
+    return MultiFrameImageStreamCompleter(
+      codec: _loadAsync(key, decode),
+      scale: key.scale,
+      debugLabel: 'data URI (${key.uri.length} chars)',
+    );
+  }
+
+  Future<ui.Codec> _loadAsync(
+    _Base64Image key,
+    ImageDecoderCallback decode,
+  ) async {
+    final Uint8List bytes = key.uri.base64Bytes;
+    return decode(await ui.ImmutableBuffer.fromUint8List(bytes));
+  }
+
+  @override
+  bool operator ==(Object other) =>
+      other is _Base64Image && other.uri == uri && other.scale == scale;
+
+  @override
+  int get hashCode => Object.hash(uri, scale);
 }
 
 /// Decodes the bytes of a [MyPickedFile], read with [MyPickedFile.readAsBytes].

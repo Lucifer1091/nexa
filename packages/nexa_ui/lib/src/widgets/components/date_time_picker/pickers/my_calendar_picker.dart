@@ -94,7 +94,8 @@ class MyYearPickerDialog extends StatefulWidget {
   /// The latest selectable date.
   final DateTime? lastDate;
 
-  /// Decides whether each date is enabled; all are enabled when `null`.
+  /// Decides whether each date is enabled; all are enabled when `null`. A
+  /// year is enabled when any of its days is.
   final MyDateStateBuilder? stateBuilder;
 
   @override
@@ -230,7 +231,8 @@ class MyMonthPickerDialog extends StatefulWidget {
   /// The latest selectable date.
   final DateTime? lastDate;
 
-  /// Decides whether each date is enabled; all are enabled when `null`.
+  /// Decides whether each date is enabled; all are enabled when `null`. A
+  /// month is enabled when any of its days is.
   final MyDateStateBuilder? stateBuilder;
 
   @override
@@ -249,17 +251,33 @@ class _MyMonthPickerDialogState extends State<MyMonthPickerDialog> {
   @override
   void initState() {
     super.initState();
-    _view = _CalendarView(widget.initialMonth.year, widget.initialMonth.month);
+    _view = _clamp(
+      _CalendarView(widget.initialMonth.year, widget.initialMonth.month),
+    );
+  }
+
+  /// [view] moved into the months between firstDate and lastDate, so paging
+  /// a year never lands on (and confirms) a month outside them.
+  _CalendarView _clamp(_CalendarView view) {
+    final first = widget.firstDate;
+    final last = widget.lastDate;
+    if (first != null && view.asDate().isBeforeMonth(first)) {
+      return first.toCalendarView();
+    }
+    if (last != null && view.asDate().isAfterMonth(last)) {
+      return last.toCalendarView();
+    }
+    return view;
   }
 
   void _prev() {
     if (_atFirstYear) return;
-    setState(() => _view = _view.previousYear);
+    setState(() => _view = _clamp(_view.previousYear));
   }
 
   void _next() {
     if (_atLastYear) return;
-    setState(() => _view = _view.nextYear);
+    setState(() => _view = _clamp(_view.nextYear));
   }
 
   @override
@@ -404,8 +422,27 @@ class _MyCalendarPickerDialogState extends State<MyCalendarPickerDialog> {
     widget.onChanged?.call(value);
   }
 
+  bool get _isMulti => widget.selectionMode == MyCalendarSelectionMode.multi;
+
+  /// Whether OK may confirm: in multi mode at least [MyCalendarPickerDialog.min]
+  /// dates must be selected.
+  bool get _canConfirm {
+    final min = widget.min;
+    if (!_isMulti || min == null) return true;
+    final count = _value?.toMulti().dates.length ?? 0;
+    return count >= min;
+  }
+
   void _handleCancel() => Navigator.pop(context);
-  void _handleOk() => Navigator.pop(context, _value);
+
+  void _handleOk() {
+    if (!_canConfirm) return;
+    // An empty multi selection is a valid answer, unlike `null` (cancel).
+    Navigator.pop(
+      context,
+      _value ?? (_isMulti ? CalendarValue.multi(<DateTime>[]) : null),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -449,7 +486,9 @@ class _MyCalendarPickerDialogState extends State<MyCalendarPickerDialog> {
 
     final right = MyDialogButtonOptions(
       title: MyTranslations.of(context).ok,
-      titleColor: context.colorScheme.primaryForeground,
+      titleColor: _canConfirm
+          ? context.colorScheme.primaryForeground
+          : context.colorScheme.primaryForeground.scaleAlpha(0.5),
       action: _handleOk,
     );
 
@@ -832,7 +871,7 @@ class MultiCalendarValue extends CalendarValue {
   }
 
   @override
-  int get hashCode => dates.hashCode;
+  int get hashCode => Object.hashAll(dates);
 
   @override
   SingleCalendarValue toSingle() {
@@ -924,22 +963,38 @@ extension _DateHelpers on DateTime {
       year < other.year || (year == other.year && month < other.month);
   bool isAfterMonth(DateTime other) =>
       year > other.year || (year == other.year && month > other.month);
+}
 
-  static bool monthOverlapsRange(
-    DateTime monthAnchor,
-    DateTime first,
-    DateTime last,
+/// Whether some day from [start] to [end] (inclusive, compared by calendar
+/// day) lies within [firstDate] and [lastDate] and is enabled by
+/// [stateBuilder]. Month and year views use it so that a month or year is
+/// disabled only when none of its days can be picked; the time of day of the
+/// bounds is ignored.
+bool _anyDayEnabled(
+  DateTime start,
+  DateTime end, {
+  DateTime? firstDate,
+  DateTime? lastDate,
+  MyDateStateBuilder? stateBuilder,
+}) {
+  var from = start;
+  var to = end;
+  if (firstDate != null && from.isBeforeDate(firstDate)) {
+    from = DateTime(firstDate.year, firstDate.month, firstDate.day);
+  }
+  if (lastDate != null && to.isAfterDate(lastDate)) {
+    to = DateTime(lastDate.year, lastDate.month, lastDate.day);
+  }
+  if (from.isAfterDate(to)) return false;
+  if (stateBuilder == null) return true;
+  for (
+    var day = from;
+    !day.isAfterDate(to);
+    day = DateTime(day.year, day.month, day.day + 1)
   ) {
-    final mStart = DateTime(monthAnchor.year, monthAnchor.month);
-    final mEnd = DateTime(monthAnchor.year, monthAnchor.month + 1, 0);
-    return !(mEnd.isBefore(first) || mStart.isAfter(last));
+    if (stateBuilder(day) != MyDateState.disabled) return true;
   }
-
-  static bool yearOverlapsRange(int year, DateTime first, DateTime last) {
-    final yStart = DateTime(year);
-    final yEnd = DateTime(year, 12, 31);
-    return !(yEnd.isBefore(first) || yStart.isAfter(last));
-  }
+  return false;
 }
 
 class _Calendar extends StatefulWidget {
@@ -995,9 +1050,11 @@ class _CalendarState extends State<_Calendar> {
     );
   }
 
+  // Compared by calendar day: a bound with a time of day still allows its
+  // own day.
   bool _withinBounds(DateTime d) {
-    if (widget.firstDate != null && d.isBefore(widget.firstDate!)) return false;
-    if (widget.lastDate != null && d.isAfter(widget.lastDate!)) return false;
+    if (d.isBeforeDate(widget.firstDate)) return false;
+    if (d.isAfterDate(widget.lastDate)) return false;
     return true;
   }
 
@@ -1013,7 +1070,7 @@ class _CalendarState extends State<_Calendar> {
       final multi = widget.value!.toMulti();
       final atCap = multi.dates.length >= widget.max!;
       if (atCap) {
-        return multi.dates.contains(date);
+        return multi.dates.any((d) => d.isSameDate(date));
       }
     }
     return true;
@@ -1038,7 +1095,7 @@ class _CalendarState extends State<_Calendar> {
       if (!_enabled(date)) return;
 
       if (calendarValue is SingleCalendarValue &&
-          date.isAtSameMomentAs(calendarValue.date)) {
+          date.isSameDate(calendarValue.date)) {
         if (_canDeselectSingle(date)) widget.onChanged?.call(null);
         return;
       }
@@ -1058,27 +1115,24 @@ class _CalendarState extends State<_Calendar> {
         if (!_enabled(date)) return;
 
         // Adding a date can never go below min, so only max applies here.
-        final multi = calendarValue.toMulti();
-        multi.dates.add(date);
+        // Work on a copy: the current value's list may be the caller's (or
+        // const), and the old and new values must differ.
+        final dates = [...calendarValue.toMulti().dates, date];
         // Prevent exceeding max explicitly (safety in case _enabled path changes)
-        if (widget.max != null && multi.dates.length > widget.max!) {
-          multi.dates.remove(date);
-          return;
-        }
-        widget.onChanged?.call(multi);
+        if (widget.max != null && dates.length > widget.max!) return;
+        widget.onChanged?.call(CalendarValue.multi(dates));
         return;
       } else {
-        final multi = calendarValue.toMulti();
+        // Match by calendar day, like the lookup: selected dates may carry a
+        // time of day or be UTC.
+        final dates = [
+          for (final d in calendarValue.toMulti().dates)
+            if (!d.isSameDate(date)) d,
+        ];
+        if (!_canDeselectMulti(dates.length)) return;
 
-        final nextCount = multi.dates.length - 1;
-        if (!_canDeselectMulti(nextCount)) return;
-
-        multi.dates.remove(date);
-        if (multi.dates.isEmpty) {
-          widget.onChanged?.call(null);
-          return;
-        }
-        widget.onChanged?.call(multi);
+        // An empty selection stays a (multi) value: null means cancelled.
+        widget.onChanged?.call(CalendarValue.multi(dates));
         return;
       }
     }
@@ -1155,20 +1209,14 @@ class _MonthCalendar extends StatelessWidget {
   final DateTime? firstDate;
   final DateTime? lastDate;
 
-  bool _monthWithinBounds(DateTime monthAnchor) {
-    if (firstDate == null && lastDate == null) return true;
-    final f = firstDate ?? DateTime(1);
-    final l = lastDate ?? DateTime(9999);
-    return _DateHelpers.monthOverlapsRange(monthAnchor, f, l);
-  }
-
-  bool _enabled(DateTime date) {
-    if (!_monthWithinBounds(date)) return false;
-    final state = stateBuilder?.call(date) ?? MyDateState.enabled;
-    if (state == MyDateState.disabled) return false;
-
-    return true;
-  }
+  // A month is enabled when any of its days can be picked.
+  bool _enabled(DateTime date) => _anyDayEnabled(
+    DateTime(date.year, date.month),
+    DateTime(date.year, date.month + 1, 0),
+    firstDate: firstDate,
+    lastDate: lastDate,
+    stateBuilder: stateBuilder,
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -1254,18 +1302,14 @@ class _YearCalendar extends StatelessWidget {
   final DateTime? firstDate;
   final DateTime? lastDate;
 
-  bool _yearWithinBounds(int y) {
-    if (firstDate == null && lastDate == null) return true;
-    final f = firstDate ?? DateTime(1);
-    final l = lastDate ?? DateTime(9999);
-    return _DateHelpers.yearOverlapsRange(y, f, l);
-  }
-
-  bool _enabled(DateTime date) {
-    if (!_yearWithinBounds(date.year)) return false;
-    final state = stateBuilder?.call(date) ?? MyDateState.enabled;
-    return state != MyDateState.disabled;
-  }
+  // A year is enabled when any of its days can be picked.
+  bool _enabled(DateTime date) => _anyDayEnabled(
+    DateTime(date.year),
+    DateTime(date.year, 12, 31),
+    firstDate: firstDate,
+    lastDate: lastDate,
+    stateBuilder: stateBuilder,
+  );
 
   @override
   Widget build(BuildContext context) {

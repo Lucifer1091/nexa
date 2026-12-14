@@ -5,7 +5,8 @@ import 'package:flutter/widgets.dart';
 /// These helpers map snapshot states to callbacks and expose an `isComplete`
 /// flag for data callbacks:
 /// - `true` for [ConnectionState.none] and [ConnectionState.done]
-/// - `false` for [ConnectionState.active]
+/// - `false` for [ConnectionState.active], and for [ConnectionState.waiting]
+///   when the snapshot already holds data (for example `initialData`)
 extension AsyncSnapshotExt<T> on AsyncSnapshot<T> {
   /// Returns `true` when no asynchronous computation is connected.
   bool get isNone => connectionState == ConnectionState.none;
@@ -24,7 +25,8 @@ extension AsyncSnapshotExt<T> on AsyncSnapshot<T> {
   /// If [data] is omitted and snapshot contains data, [loading] is used.
   /// The second `data` argument (`isComplete`) is `true` for
   /// [ConnectionState.none]/[ConnectionState.done], and `false` for
-  /// [ConnectionState.active].
+  /// [ConnectionState.active] and for [ConnectionState.waiting] with data
+  /// (for example `initialData`). Waiting without data calls `loading`.
   ///
   /// Example:
   /// ```dart
@@ -54,6 +56,8 @@ extension AsyncSnapshotExt<T> on AsyncSnapshot<T> {
         if (this.data is T) return resolveData(this.data as T, true);
         return loading();
       case ConnectionState.waiting:
+        // Initial data (or the previous result) is shown while waiting.
+        if (hasData) return resolveData(this.data as T, false);
         return loading();
       case ConnectionState.active:
         if (hasError) return error(this.error!, stackTrace);
@@ -73,7 +77,8 @@ extension AsyncSnapshotExt<T> on AsyncSnapshot<T> {
   ///
   /// The second `data` argument (`isComplete`) is `true` for
   /// [ConnectionState.none]/[ConnectionState.done], and `false` for
-  /// [ConnectionState.active].
+  /// [ConnectionState.active] and for [ConnectionState.waiting] with data
+  /// (for example `initialData`). Waiting without data calls `loading`.
   ///
   /// Example:
   /// ```dart
@@ -94,6 +99,8 @@ extension AsyncSnapshotExt<T> on AsyncSnapshot<T> {
         if (this.data is T) return data(this.data as T, true);
         return loading();
       case ConnectionState.waiting:
+        // Initial data (or the previous result) is shown while waiting.
+        if (hasData) return data(this.data as T, false);
         return loading();
       case ConnectionState.active:
         if (hasError) return error(this.error!, stackTrace);

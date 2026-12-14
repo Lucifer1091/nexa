@@ -134,4 +134,30 @@ void main() {
     expect(value, isTrue);
     await disposeApp(tester);
   });
+
+  testWidgets('an uncontrolled switch survives a same-prop rebuild', (
+    tester,
+  ) async {
+    Widget build(bool isOn) => Center(
+      child: MySwitch(isOn: isOn, onChanged: (_) => false),
+    );
+    bool value() =>
+        tester.widget<MyCupertinoSwitch>(find.byType(MyCupertinoSwitch)).value;
+    await pumpApp(tester, build(false));
+    await tester.tap(find.byType(MySwitch));
+    await tester.pumpAndSettle();
+    expect(value(), isTrue);
+
+    await tester.pumpWidget(buildTestApp(build(false)));
+    await tester.pumpAndSettle();
+    expect(value(), isTrue);
+
+    // A changed prop is still followed.
+    await tester.pumpWidget(buildTestApp(build(true)));
+    await tester.pumpAndSettle();
+    await tester.pumpWidget(buildTestApp(build(false)));
+    await tester.pumpAndSettle();
+    expect(value(), isFalse);
+    await disposeApp(tester);
+  });
 }

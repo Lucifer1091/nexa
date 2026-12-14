@@ -3,8 +3,12 @@ import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
 
-/// Plays a one-shot scale bounce on [child] whenever it is built or
-/// reconfigured.
+/// Plays a one-shot scale bounce on [child] when it is first built, when the
+/// animation configuration changes, and when [child] is replaced by a widget of
+/// a different type or key.
+///
+/// Rebuilding with an equal child (same type and key) does not replay the
+/// bounce; give [child] a new [Key] to replay it.
 ///
 /// The child scales from [beginScale] (or a value derived from [value]) to
 /// [endScale] over [duration] using [curve], which defaults to an elastic
@@ -85,7 +89,8 @@ class _AnimatedBounceState extends State<AnimatedBounce>
       _createAnimation();
     }
 
-    if (animationConfigChanged || oldWidget.child != widget.child) {
+    if (animationConfigChanged ||
+        !Widget.canUpdate(oldWidget.child, widget.child)) {
       _play();
     }
   }

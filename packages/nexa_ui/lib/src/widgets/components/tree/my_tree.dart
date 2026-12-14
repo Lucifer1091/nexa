@@ -1079,6 +1079,11 @@ class _MyTreeState<T> extends State<MyTree<T>> {
   int? _currentFocusedIndex;
   int? _startFocusedIndex;
 
+  /// The rows of the latest build. Row callbacks read it when called rather
+  /// than capturing their build's list: a row whose data didn't change keeps
+  /// its old callback, and the old list holds stale nodes.
+  List<_MyTreeNodeData> _rows = const [];
+
   void _walkFlattened(
     _MyTreeWalker<T> walker,
     List<MyTreeNode<T>> nodes,
@@ -1175,9 +1180,10 @@ class _MyTreeState<T> extends State<MyTree<T>> {
               }
 
               _currentFocusedIndex = currentIndex;
+              final rows = _rows;
               if (_rangeMultiSelect && _startFocusedIndex != null) {
                 _onChangeSelectionRange(
-                  children,
+                  rows,
                   _startFocusedIndex!,
                   _currentFocusedIndex!,
                   recursiveSelection,
@@ -1186,10 +1192,13 @@ class _MyTreeState<T> extends State<MyTree<T>> {
               }
 
               _startFocusedIndex = currentIndex;
+              final current = currentIndex < rows.length
+                  ? rows[currentIndex].node as MyTreeItemNode<T>
+                  : node;
               widget.onSelectionChanged?.call(
-                _collectSelection(node, recursiveSelection),
+                _collectSelection(current, recursiveSelection),
                 _multiSelect,
-                !node.selected,
+                !current.selected,
               );
             },
           ),
@@ -1201,6 +1210,7 @@ class _MyTreeState<T> extends State<MyTree<T>> {
     );
 
     _markSelectionPositions(children);
+    _rows = children;
 
     return Shortcuts(
       shortcuts: {

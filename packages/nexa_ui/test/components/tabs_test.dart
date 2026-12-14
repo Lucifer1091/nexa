@@ -1,3 +1,4 @@
+import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:nexa_ui/nexa_ui.dart';
@@ -131,6 +132,61 @@ void main() {
     await disposeApp(tester);
   });
 
+  testWidgets('labelStyle and unselectedLabelStyle reach the tab text', (
+    tester,
+  ) async {
+    TextStyle style(String text) =>
+        tester.renderObject<RenderParagraph>(find.text(text)).text.style!;
+    await pumpApp(
+      tester,
+      DefaultTabController(
+        length: 2,
+        child: MyTabBar(
+          labelStyle: const TextStyle(
+            fontSize: 20,
+            fontWeight: FontWeight.w700,
+          ),
+          unselectedLabelStyle: const TextStyle(
+            fontSize: 12,
+            fontWeight: FontWeight.w300,
+          ),
+          labelColor: Colors.red,
+          tabs: const [
+            MyTab(text: 'A'),
+            MyTab(text: 'B'),
+          ],
+        ),
+      ),
+    );
+    expect(style('A').fontSize, 20);
+    expect(style('A').fontWeight, FontWeight.w700);
+    expect(style('A').color, isSameColorAs(Colors.red));
+    expect(style('B').fontSize, 12);
+    expect(style('B').fontWeight, FontWeight.w300);
+    await disposeApp(tester);
+  });
+
+  testWidgets('the default tab styles keep the size and set the weight', (
+    tester,
+  ) async {
+    TextStyle style(String text) =>
+        tester.renderObject<RenderParagraph>(find.text(text)).text.style!;
+    await pumpApp(
+      tester,
+      _tabs(
+        tabs: const [
+          MyTab(text: 'Large', size: MyTabSize.large),
+          MyTab(text: 'Small'),
+        ],
+      ),
+    );
+    expect(style('Large').fontSize, 16);
+    expect(style('Large').fontWeight, FontWeight.w600);
+    expect(style('Small').fontSize, 14);
+    expect(style('Small').fontWeight, FontWeight.w400);
+    await disposeApp(tester);
+  });
+
   testWidgets('an icon-only tab can be built from iconData', (tester) async {
     await pumpApp(tester, _tabs(tabs: [MyTab(iconData: Icons.star)]));
     expect(find.byIcon(Icons.star), findsOneWidget);
@@ -193,4 +249,104 @@ void main() {
       await disposeApp(tester);
     });
   }
+
+  group('MyTabBar prop updates', () {
+    CustomPainter? indicatorPainter(WidgetTester tester) => tester
+        .widgetList<CustomPaint>(
+          find.descendant(
+            of: find.byType(MyTabBar),
+            matching: find.byType(CustomPaint),
+          ),
+        )
+        .map((p) => p.painter)
+        .firstWhere((p) => p.runtimeType.toString() == '_IndicatorPainter');
+
+    testWidgets('indicators built with equal values are equal', (tester) async {
+      late BuildContext context;
+      await pumpApp(
+        tester,
+        Builder(
+          builder: (c) {
+            context = c;
+            return const SizedBox();
+          },
+        ),
+      );
+      MyTabIndicator build() => MyTabIndicator(
+        context,
+        type: MyTabIndicatorType.material,
+        gradient: [Colors.red, Colors.blue],
+      );
+      expect(build(), build());
+      expect(build().hashCode, build().hashCode);
+      expect(build(), isNot(build().copyWith(radius: 3)));
+      expect(MyTabIndicator(context), isNot(build()));
+      await disposeApp(tester);
+    });
+
+    testWidgets('a parent rebuild keeps the indicator painter', (tester) async {
+      Widget build() => _tabs(
+        indicator: (c) =>
+            MyTabIndicator(c, gradient: [Colors.red, Colors.blue]),
+      );
+      await pumpApp(tester, build());
+      final before = indicatorPainter(tester);
+      await tester.pumpWidget(buildTestApp(build()));
+      await tester.pump();
+      expect(indicatorPainter(tester), same(before));
+
+      // The default indicator is also stable.
+      await tester.pumpWidget(buildTestApp(_tabs()));
+      final defaults = indicatorPainter(tester);
+      await tester.pumpWidget(buildTestApp(_tabs()));
+      expect(indicatorPainter(tester), same(defaults));
+      await disposeApp(tester);
+    });
+
+    testWidgets('the bar fills its parent and ignores non-size media', (
+      tester,
+    ) async {
+      final child = Align(
+        alignment: Alignment.topLeft,
+        child: SizedBox(width: 300, height: 400, child: _tabs()),
+      );
+      Widget build(EdgeInsets padding) => Builder(
+        builder: (context) => MediaQuery(
+          data: MediaQuery.of(context).copyWith(padding: padding),
+          child: child,
+        ),
+      );
+      await pumpApp(tester, build(EdgeInsets.zero), size: const Size(800, 600));
+      expect(tester.getSize(find.byType(MyTabBar)).width, 300);
+
+      // Only the screen size matters to the bar: a padding or keyboard change
+      // must not rebuild it.
+      final rebuilt = <Widget>[];
+      debugOnRebuildDirtyWidget = (element, _) => rebuilt.add(element.widget);
+      addTearDown(() => debugOnRebuildDirtyWidget = null);
+      await tester.pumpWidget(buildTestApp(build(const EdgeInsets.all(10))));
+      debugOnRebuildDirtyWidget = null;
+      expect(rebuilt.whereType<MyTabBar>(), isEmpty);
+
+      // In an unbounded parent the bar is as wide as the screen.
+      await tester.pumpWidget(
+        buildTestApp(
+          SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            child: DefaultTabController(
+              length: 2,
+              child: MyTabBar(
+                tabs: [
+                  MyTab(text: 'Tab 0'),
+                  MyTab(text: 'Tab 1'),
+                ],
+              ),
+            ),
+          ),
+        ),
+      );
+      expect(tester.getSize(find.byType(MyTabBar)).width, 800);
+      await disposeApp(tester);
+    });
+  });
 }

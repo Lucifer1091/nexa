@@ -203,7 +203,7 @@ Owned public members:
 - `final int? cacheHeight;`
 - `final int? cacheWidth;`
 - `final ui.ColorFilter? colorFilter;`
-- `static Future<void> precache (BuildContext context, String imageUri, {String assetPrefix = 'assets'})`
+- `static Future<void> precache (BuildContext context, String imageUri, {String assetPrefix = 'assets', Map<String, String>? headers, bool cache = true})`
 
 ### `MyImageType`
 

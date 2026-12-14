@@ -118,15 +118,28 @@ class _MyFocusableState extends State<MyFocusable> {
 
   final isFocused = ValueNotifier(false);
 
-  FocusNode get focusNode => widget.params.focusNode ?? _internal!;
+  // The internal node is created on first use (including when an external
+  // node is removed) and kept until dispose, so swapping between external
+  // nodes and none never leaves the getter without a node.
+  FocusNode get focusNode =>
+      widget.params.focusNode ?? (_internal ??= FocusNode());
 
   @override
   void initState() {
     super.initState();
-    if (widget.params.focusNode == null) _internal = FocusNode();
     isFocused
       ..value = focusNode.hasFocus
       ..addListener(onFocusChange);
+  }
+
+  @override
+  void didUpdateWidget(covariant MyFocusable oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    final oldNode = oldWidget.params.focusNode ?? _internal;
+    if (!identical(oldNode, focusNode)) {
+      // Focus reports changes of its new node only, so resync the state now.
+      isFocused.value = focusNode.hasFocus;
+    }
   }
 
   @override

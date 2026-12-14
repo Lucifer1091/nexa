@@ -52,6 +52,11 @@ class _MyTimeRangeDialogState extends State<MyTimeRangeDialog>
     _endTime = widget.endTime;
     _startDefaultTime = _startTime ?? TimeOfDay.now();
     _endDefaultTime = _endTime ?? TimeOfDay.now();
+    // A missing end defaults to now, which may lie before the given start.
+    if (widget.autoAdjust &&
+        _minutes(_endDefaultTime!) < _minutes(_startDefaultTime!)) {
+      _endDefaultTime = _startDefaultTime;
+    }
   }
 
   @override
@@ -94,27 +99,27 @@ class _MyTimeRangeDialogState extends State<MyTimeRangeDialog>
     });
   }
 
+  // Compares whole minutes of the day: moving only the hour can leave the
+  // other end before this one (10:45 against a 10:30 end).
   void _autoAdjustTime({TimeOfDay? startTime, TimeOfDay? endTime}) {
     if (!widget.autoAdjust) return;
     if (startTime != null) {
       _startTime = startTime;
-      if (_timeToDouble(startTime) > _timeToDouble(_endTime)) {
-        _endTime = _endTime?.replacing(hour: startTime.hour);
-      }
+      if (_minutes(startTime) > _minutes(_effectiveEnd)) _endTime = startTime;
     }
     if (endTime != null) {
       _endTime = endTime;
-      if (_timeToDouble(_startTime) > _timeToDouble(endTime)) {
-        _startTime = _startTime?.replacing(hour: endTime.hour);
-      }
+      if (_minutes(_effectiveStart) > _minutes(endTime)) _startTime = endTime;
     }
     setState(() {});
   }
 
-  double _timeToDouble(TimeOfDay? time) {
-    if (time == null) return 0;
-    return time.hour + time.minute / 60.0;
-  }
+  TimeOfDay get _effectiveStart =>
+      _startTime ?? _startDefaultTime ?? TimeOfDay.now();
+
+  TimeOfDay get _effectiveEnd => _endTime ?? _endDefaultTime ?? TimeOfDay.now();
+
+  static int _minutes(TimeOfDay time) => time.hour * 60 + time.minute;
 
   Widget _startTimePicker() {
     final left = MyDialogButtonOptions(
@@ -135,7 +140,7 @@ class _MyTimeRangeDialogState extends State<MyTimeRangeDialog>
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
         _TimePicker(
-          time: _startTime ?? TimeOfDay.now(),
+          time: _effectiveStart,
           onTimeChanged: (start) => _updateTime(startTime: start),
           restorationId: 'start_time_picker',
         ),
@@ -169,7 +174,7 @@ class _MyTimeRangeDialogState extends State<MyTimeRangeDialog>
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
         _TimePicker(
-          time: _endTime ?? TimeOfDay.now(),
+          time: _effectiveEnd,
           onTimeChanged: (end) => _updateTime(endTime: end),
           restorationId: 'end_time_picker',
         ),
@@ -199,10 +204,7 @@ class _MyTimeRangeDialogState extends State<MyTimeRangeDialog>
   void _handleOk() {
     Navigator.pop(
       context,
-      TimeRange(
-        start: _startTime ?? _startDefaultTime ?? TimeOfDay.now(),
-        end: _endTime ?? _endDefaultTime ?? TimeOfDay.now(),
-      ),
+      TimeRange(start: _effectiveStart, end: _effectiveEnd),
     );
   }
 }

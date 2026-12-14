@@ -95,7 +95,8 @@ class MyTabBar extends StatefulWidget {
 
   /// The width of the bar.
   ///
-  /// Defaults to the width of the screen.
+  /// Defaults to the width available from the parent, or the width of the
+  /// screen when the parent's width is unbounded.
   final double? width;
 
   /// The height of the bar.
@@ -146,8 +147,10 @@ class _MyTabBarState extends State<MyTabBar> {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      width: widget.width ?? MediaQuery.of(context).size.width,
+    final Widget bar = Container(
+      // Fill the width the parent gives, capped to the screen width so an
+      // unbounded parent (a Row, for example) still gets a finite bar.
+      width: widget.width ?? double.infinity,
       height: widget.height ?? _defaultHeight,
       decoration:
           widget.decoration ??
@@ -181,6 +184,11 @@ class _MyTabBarState extends State<MyTabBar> {
         onTap: widget.onTap,
         padding: EdgeInsets.zero,
       ),
+    );
+    if (widget.width != null) return bar;
+    return ConstrainedBox(
+      constraints: BoxConstraints(maxWidth: MediaQuery.sizeOf(context).width),
+      child: bar,
     );
   }
 

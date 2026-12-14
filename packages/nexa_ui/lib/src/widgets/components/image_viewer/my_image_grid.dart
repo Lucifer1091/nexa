@@ -72,18 +72,13 @@ class MyImageGrid extends StatelessWidget {
   /// Called with all [images] and the index of the tapped cell.
   final void Function(List<Object?> images, int index)? onTap;
 
-  /// The number of cells the grid shows.
-  int get count {
-    if (numOfShowImages > images.length || images.length <= 3) {
-      return images.length;
-    }
-
-    return numOfShowImages;
-  }
+  /// The number of cells the grid shows: [numOfShowImages], or fewer when
+  /// there are fewer [images].
+  int get count => numOfShowImages.clamp(0, images.length);
 
   @override
   Widget build(BuildContext context) {
-    return images.isEmpty
+    return count == 0
         ? const SizedBox.shrink()
         : GridView.builder(
             primary: false,
@@ -147,7 +142,7 @@ class MyImageGrid extends StatelessWidget {
 
   // Check if item is last image in grid to view image or number
   bool _isLastItem(int index) {
-    return index < images.length - 1 && index == numOfShowImages - 1;
+    return index == count - 1 && images.length > count;
   }
 }
 

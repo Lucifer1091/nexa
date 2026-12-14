@@ -1,6 +1,5 @@
 import 'dart:async';
 
-import 'package:flutter/gestures.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// A widget that detects multiple taps on its child within a specified
@@ -51,61 +50,44 @@ class MyMultiTapDetector extends StatefulWidget {
 class _MyMultiTapDetectorState extends State<MyMultiTapDetector> {
   Timer? _resetTimer;
 
+  /// The taps counted in the current sequence.
+  int _count = 0;
+
   @override
   void dispose() {
     _resetTimer?.cancel();
     super.dispose();
   }
 
-  void _startResetTimer() {
+  void _reset() {
     _resetTimer?.cancel();
-    _resetTimer = Timer(widget.duration, () {
-      // Reset timer expired without completing the sequence
-      if (widget.onTapProgress != null) {
-        widget.onTapProgress?.call(0);
-      }
-    });
+    _resetTimer = null;
+    final hadTaps = _count > 0;
+    _count = 0;
+    if (hadTaps) widget.onTapProgress?.call(0);
+  }
+
+  void _handleTapUp(TapUpDetails details) {
+    _resetTimer?.cancel();
+    _count++;
+    widget.onTapProgress?.call(_count);
+    if (_count >= widget.tapCount) {
+      // The sequence is complete; the next tap starts a new one.
+      _count = 0;
+      _resetTimer = null;
+      widget.onTap();
+      widget.onTapProgress?.call(0);
+      return;
+    }
+    // Each tap must follow the previous one within [duration].
+    _resetTimer = Timer(widget.duration, _reset);
   }
 
   @override
   Widget build(BuildContext context) {
-    return RawGestureDetector(
-      gestures: {
-        SerialTapGestureRecognizer:
-            GestureRecognizerFactoryWithHandlers<SerialTapGestureRecognizer>(
-              SerialTapGestureRecognizer.new,
-              (SerialTapGestureRecognizer instance) {
-                instance
-                  ..onSerialTapDown = (SerialTapDownDetails details) {
-                    _startResetTimer();
-
-                    // Report progress if callback is provided
-                    if (widget.onTapProgress != null) {
-                      widget.onTapProgress?.call(details.count);
-                    }
-                  }
-                  ..onSerialTapUp = (SerialTapUpDetails details) {
-                    if (details.count == widget.tapCount) {
-                      _resetTimer?.cancel();
-                      widget.onTap();
-
-                      // Reset progress
-                      if (widget.onTapProgress != null) {
-                        widget.onTapProgress?.call(0);
-                      }
-                    }
-                  }
-                  ..onSerialTapCancel = (SerialTapCancelDetails details) {
-                    _resetTimer?.cancel();
-
-                    // Reset progress
-                    if (widget.onTapProgress != null) {
-                      widget.onTapProgress?.call(0);
-                    }
-                  };
-              },
-            ),
-      },
+    return GestureDetector(
+      onTapUp: _handleTapUp,
+      onTapCancel: _reset,
       child: widget.child,
     );
   }

@@ -99,6 +99,12 @@ class FocusableControlState extends State<FocusableControlBuilder> {
   /// Whether the control currently has focus.
   bool get isFocused => _isFocused;
 
+  bool _showFocusHighlight = false;
+
+  /// Whether the control has focus and the focus highlight should be shown
+  /// (usually when focus came from the keyboard rather than a pointer).
+  bool get showFocusHighlight => _showFocusHighlight;
+
   bool _isPressed = false;
 
   /// Whether the control is currently being pressed.
@@ -142,6 +148,11 @@ class FocusableControlState extends State<FocusableControlBuilder> {
     _wasFocused = v;
   }
 
+  void _handleFocusHighlightChanged(bool v) {
+    if (_showFocusHighlight == v) return;
+    setState(() => _showFocusHighlight = v);
+  }
+
   void _handlePressed() {
     if (widget.requestFocusOnPress) {
       _focusNode.requestFocus();
@@ -182,7 +193,7 @@ class FocusableControlState extends State<FocusableControlBuilder> {
       descendantsAreFocusable: widget.descendantsAreFocusable,
       descendantsAreTraversable: widget.descendantsAreTraversable,
       onFocusChange: _handleFocusChanged,
-      onShowFocusHighlight: _handleFocusChanged,
+      onShowFocusHighlight: _handleFocusHighlightChanged,
       onShowHoverHighlight: _handleHoverChanged,
       shortcuts: widget.shortcuts,
       mouseCursor: cursor,

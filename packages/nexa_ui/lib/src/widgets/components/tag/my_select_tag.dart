@@ -209,6 +209,10 @@ class _MyClickTagState extends State<MySelectTag> {
   @override
   void didUpdateWidget(covariant MySelectTag oldWidget) {
     super.didUpdateWidget(oldWidget);
-    _isSelected = widget.isSelected;
+    // Only follow the prop when it changed, so an uncontrolled tag keeps the
+    // user's choice when the parent rebuilds with the same value.
+    if (oldWidget.isSelected != widget.isSelected) {
+      _isSelected = widget.isSelected;
+    }
   }
 }

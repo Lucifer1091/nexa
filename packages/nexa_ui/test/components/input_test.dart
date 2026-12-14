@@ -529,4 +529,106 @@ void main() {
       expect(fromValue.text, 'x');
     });
   });
+
+  group('MyInputFormField prop updates', () {
+    testWidgets('typing in a swapped controller reaches the form value', (
+      tester,
+    ) async {
+      final formKey = GlobalKey<MyFormState>();
+      final first = TextEditingController(text: 'one');
+      final second = TextEditingController(text: 'two');
+      addTearDown(first.dispose);
+      addTearDown(second.dispose);
+      Widget build(TextEditingController? controller) => MyForm(
+        key: formKey,
+        child: MyInputFormField(id: 'name', controller: controller),
+      );
+      await pumpApp(tester, build(first));
+      await tester.pumpWidget(buildTestApp(build(second)));
+      await tester.pump();
+      expect(formKey.currentState!.value['name'], 'two');
+
+      await tester.enterText(find.byType(EditableText), 'typed');
+      await tester.pump();
+      expect(second.text, 'typed');
+      expect(formKey.currentState!.value['name'], 'typed');
+
+      // The old controller no longer drives the field.
+      first.text = 'stale';
+      await tester.pump();
+      expect(formKey.currentState!.value['name'], 'typed');
+
+      // Back to an internal controller, which keeps the value.
+      await tester.pumpWidget(buildTestApp(build(null)));
+      await tester.pump();
+      expect(find.text('typed'), findsOneWidget);
+      await tester.enterText(find.byType(EditableText), 'inner');
+      await tester.pump();
+      expect(formKey.currentState!.value['name'], 'inner');
+      await disposeApp(tester);
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('internal to external controller does not double-dispose', (
+      tester,
+    ) async {
+      final external = TextEditingController(text: 'ext');
+      addTearDown(external.dispose);
+      await pumpApp(tester, MyInputFormField());
+      await tester.pumpWidget(
+        buildTestApp(MyInputFormField(controller: external)),
+      );
+      await tester.pump();
+      expect(find.text('ext'), findsOneWidget);
+      await disposeApp(tester);
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('reset calls onChanged once', (tester) async {
+      final formKey = GlobalKey<MyFormState>();
+      final changes = <String>[];
+      await pumpApp(
+        tester,
+        MyForm(
+          key: formKey,
+          initialValue: const {'name': 'Ada'},
+          child: MyInputFormField(id: 'name', onChanged: changes.add),
+        ),
+      );
+      await tester.enterText(find.byType(EditableText), 'Grace');
+      await tester.pump();
+      changes.clear();
+      formKey.currentState!.reset();
+      await tester.pump();
+      expect(changes, ['Ada']);
+      await disposeApp(tester);
+    });
+  });
+
+  testWidgets('MyInput listens to its internal node after losing an '
+      'external focus node', (tester) async {
+    final external = FocusNode();
+    addTearDown(external.dispose);
+    const focused = Color(0xFFFF0000);
+    const idle = Color(0xFF0000FF);
+    final style = WidgetStateTextStyle.resolveWith(
+      (states) => TextStyle(
+        color: states.contains(WidgetState.focused) ? focused : idle,
+      ),
+    );
+    Widget build(FocusNode? node) => Center(
+      child: MyInput(focusNode: node, style: style),
+    );
+    Color? color() =>
+        tester.widget<EditableText>(find.byType(EditableText)).style.color;
+    await pumpApp(tester, build(external));
+    await tester.pumpWidget(buildTestApp(build(null)));
+    await tester.pump();
+    expect(color(), idle);
+
+    await tester.tap(find.byType(EditableText));
+    await tester.pump();
+    expect(color(), focused);
+    await disposeApp(tester);
+  });
 }

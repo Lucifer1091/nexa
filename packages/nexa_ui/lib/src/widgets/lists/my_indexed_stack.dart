@@ -122,6 +122,14 @@ class _MyIndexedStackState extends State<MyIndexedStack>
             ),
             totalPages: widget.children.length,
           );
+      if (wasInternal && _internal) {
+        // Only the number of children changed: keep the pages that were
+        // already loaded and are still in range.
+        _controller._adoptLoadedPages(
+          previousController.loadedIndexes,
+          widget.children.length,
+        );
+      }
       _controller.addListener(_handleControllerChanged);
 
       if (wasInternal) {
@@ -232,9 +240,10 @@ class _MyIndexedStackState extends State<MyIndexedStack>
 
 /// Decides which pages of a [MyIndexedStack] are built and kept alive.
 ///
-/// The controller tracks the current index and the set of loaded pages. Pages
-/// are evicted least recently used first once more than [maxCachedPages] are
-/// loaded; the current page and [preloadIndexes] are never evicted.
+/// The controller tracks the current index and the set of loaded pages. When
+/// [disposeUnused] is true, pages are evicted least recently used first once
+/// more than [maxCachedPages] are loaded; the current page and
+/// [preloadIndexes] are never evicted. Otherwise visited pages stay loaded.
 class MyIndexedStackController extends ChangeNotifier
     with WidgetsBindingObserver {
   /// Creates a [MyIndexedStackController] showing page [initialIndex].
@@ -278,14 +287,16 @@ class MyIndexedStackController extends ChangeNotifier
   /// Required by [preloadAdjacentPages].
   final int? totalPages;
 
-  /// The number of pages that may stay loaded at the same time.
+  /// The number of pages that may stay loaded at the same time when
+  /// [disposeUnused] is true.
   final int maxCachedPages;
 
   /// The pages that are loaded right away and never evicted.
   final List<int> preloadIndexes;
 
-  /// Whether pages beyond [maxCachedPages] are also evicted after a page
-  /// switch, once the next frame has rendered.
+  /// Whether least recently used pages beyond [maxCachedPages] are evicted.
+  ///
+  /// When false (the default), every visited page stays loaded.
   final bool disposeUnused;
 
   /// The pages that are evicted when the system reports memory pressure.
@@ -338,9 +349,20 @@ class MyIndexedStackController extends ChangeNotifier
       ..remove(index)
       ..add(index);
 
-    if (_loadedPages.length > maxCachedPages) {
+    if (disposeUnused && _loadedPages.length > maxCachedPages) {
       _enforceMaxSize();
     }
+  }
+
+  /// Loads [indexes] below [length] (keeping their order), with the current
+  /// page as the most recently used one.
+  void _adoptLoadedPages(Iterable<int> indexes, int length) {
+    final current = _currentIndex;
+    _loadedPages
+      ..clear()
+      ..addAll(indexes.where((index) => index >= 0 && index < length));
+    _markAsUsed(current);
+    preloadIndexes.where((index) => index < length).forEach(_loadedPages.add);
   }
 
   /// Switch to a given index, only if it's valid.

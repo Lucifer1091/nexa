@@ -554,37 +554,52 @@ class MyRefreshTriggerState extends State<MyRefreshTrigger>
   /// - [refreshCallback]: Optional callback to use instead of
   ///   [MyRefreshTrigger.onRefresh].
   ///
-  /// Returns a Future that completes when refresh finishes.
+  /// Returns a Future that completes when refresh finishes. Errors thrown by
+  /// the callback are reported through [FlutterError.reportError] rather
+  /// than rethrown, and end the refresh without the completed stage.
+  ///
+  /// Overlapping calls run one after another.
   Future<void> refresh([FutureVoidCallback? refreshCallback]) async {
     _scrolling = false;
     final int count = ++_currentFutureCount;
     _completeTimer?.cancel();
-    if (_currentFuture != null) {
-      await _currentFuture;
+    // Wait for the refreshes started before this one. _currentFuture never
+    // completes with an error.
+    while (true) {
+      final Future<void>? pending = _currentFuture;
+      if (pending == null) break;
+      await pending;
+      if (!mounted) return;
+      if (identical(_currentFuture, pending)) break;
     }
     if (!mounted) {
       return;
     }
     _setRefreshing();
-    final future = _refresh(refreshCallback);
+    final Future<bool> future = _refresh(refreshCallback);
     setState(() {
       _currentFuture = future;
     });
-    return _currentFuture!.whenComplete(() {
-      if (!mounted || count != _currentFutureCount) {
+    final bool succeeded = await future;
+    if (!mounted || count != _currentFutureCount) {
+      // A later call is queued behind this one and finishes the refresh.
+      return;
+    }
+    setState(() {
+      _currentFuture = null;
+      if (!succeeded) {
+        _stage = TriggerStage.idle;
+        _currentExtent = 0;
         return;
       }
-      setState(() {
-        _currentFuture = null;
-        _stage = TriggerStage.completed;
-        _completeTimer = Timer(_completeDuration, () {
-          if (!mounted) {
-            return;
-          }
-          setState(() {
-            _stage = TriggerStage.idle;
-            _currentExtent = 0;
-          });
+      _stage = TriggerStage.completed;
+      _completeTimer = Timer(_completeDuration, () {
+        if (!mounted) {
+          return;
+        }
+        setState(() {
+          _stage = TriggerStage.idle;
+          _currentExtent = 0;
         });
       });
     });
@@ -599,9 +614,23 @@ class MyRefreshTriggerState extends State<MyRefreshTrigger>
     });
   }
 
-  Future<void> _refresh([FutureVoidCallback? refresh]) {
+  /// Runs the refresh callback; completes with whether it succeeded.
+  Future<bool> _refresh([FutureVoidCallback? refresh]) async {
     refresh ??= widget.onRefresh;
-    return refresh?.call() ?? Future.value();
+    try {
+      await refresh?.call();
+      return true;
+    } catch (exception, stack) {
+      FlutterError.reportError(
+        FlutterErrorDetails(
+          exception: exception,
+          stack: stack,
+          library: 'nexa_ui',
+          context: ErrorDescription('while running MyRefreshTrigger.onRefresh'),
+        ),
+      );
+      return false;
+    }
   }
 
   @override

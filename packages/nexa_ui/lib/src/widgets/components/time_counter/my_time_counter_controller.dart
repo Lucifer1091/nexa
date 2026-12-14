@@ -19,6 +19,9 @@ enum MyTimeCounterStatus {
 }
 
 /// Countdown controller, can control [start], [pause], [reset] & [resume]
+///
+/// Every command notifies the listeners, even when it repeats the previous
+/// one (for example [start] again after the counter finished).
 class MyTimeCounterController extends ValueNotifier<MyTimeCounterStatus> {
   /// Creates a [MyTimeCounterController] in the [MyTimeCounterStatus.idle]
   /// state.
@@ -30,31 +33,30 @@ class MyTimeCounterController extends ValueNotifier<MyTimeCounterStatus> {
   int? get time => _time;
 
   /// Starts the timer.
-  void start() {
-    value = MyTimeCounterStatus.start;
-  }
+  void start() => _command(MyTimeCounterStatus.start);
 
   /// Pauses the timer.
-  void pause() {
-    value = MyTimeCounterStatus.pause;
-  }
+  void pause() => _command(MyTimeCounterStatus.pause);
 
   /// Resumes a paused timer.
-  void resume() {
-    value = MyTimeCounterStatus.resume;
-  }
+  void resume() => _command(MyTimeCounterStatus.resume);
 
   /// Resets the timer to [time] milliseconds, or to the time of the counter
   /// when null.
   ///
   /// The counter restarts by itself when [MyTimeCounter.autoStart] is true.
   void reset([int? time]) {
-    if (value == MyTimeCounterStatus.reset) {
-      _time = time;
+    _time = time;
+    _command(MyTimeCounterStatus.reset);
+  }
+
+  // Delivers [status] to the listeners even when it equals the current value,
+  // which [ValueNotifier] would otherwise swallow.
+  void _command(MyTimeCounterStatus status) {
+    if (value == status) {
       notifyListeners();
     } else {
-      _time = time;
-      value = MyTimeCounterStatus.reset;
+      value = status;
     }
   }
 }

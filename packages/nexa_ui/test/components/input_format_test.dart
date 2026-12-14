@@ -60,6 +60,28 @@ void main() {
     expect(_format([const LowerCaseTextInputFormatter()], 'aBc'), 'abc');
   });
 
+  test('NoLeadingSpaceFormatter keeps the caret on the same character', () {
+    final result = NoLeadingSpaceFormatter().formatEditUpdate(
+      TextEditingValue.empty,
+      const TextEditingValue(
+        text: '   hello',
+        // Caret between "he" and "llo".
+        selection: TextSelection.collapsed(offset: 5),
+      ),
+    );
+    expect(result.text, 'hello');
+    expect(result.selection, const TextSelection.collapsed(offset: 2));
+
+    final atStart = NoLeadingSpaceFormatter().formatEditUpdate(
+      TextEditingValue.empty,
+      const TextEditingValue(
+        text: '  ab',
+        selection: TextSelection.collapsed(offset: 1),
+      ),
+    );
+    expect(atStart.selection, const TextSelection.collapsed(offset: 0));
+  });
+
   test('IpAddressInputFormatter inserts dots between octets', () {
     final ip = [IpAddressInputFormatter()];
     expect(_format(ip, '1921681'), '192.168.1');

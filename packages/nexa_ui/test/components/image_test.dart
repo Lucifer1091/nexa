@@ -1,7 +1,9 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -373,6 +375,268 @@ void main() {
     await tester.fling(find.byType(PageView), const Offset(0, 300), 1000);
     await tester.pumpAndSettle();
     expect(find.text('Photos'), findsNothing);
+    await _dispose(tester);
+  });
+
+  group('MyImageProvider regressions', () {
+    testWidgets('uncached network loader gives way to the loaded image', (
+      tester,
+    ) async {
+      await pumpApp(
+        tester,
+        const MyImage(
+          source: 'https://example.invalid/a.png',
+          cache: false,
+          loader: Text('loading'),
+          error: Text('offline'),
+        ),
+      );
+      final image = tester.widget<Image>(find.byType(Image));
+      final context = tester.element(find.byType(Image));
+      const child = SizedBox(key: Key('frame'));
+      // Flutter calls the builder with a null progress once loading is done.
+      expect(image.loadingBuilder!(context, child, null), same(child));
+      expect(
+        image.loadingBuilder!(
+          context,
+          child,
+          const ImageChunkEvent(
+            cumulativeBytesLoaded: 1,
+            expectedTotalBytes: 2,
+          ),
+        ),
+        isA<Text>(),
+      );
+      for (var i = 0; i < 5; i++) {
+        await tester.runAsync(() => Future<void>.delayed(_ioDelay));
+        await tester.pump();
+      }
+      await _dispose(tester);
+    });
+
+    testWidgets('base64 sources keep a stable image provider on rebuild', (
+      tester,
+    ) async {
+      final uri = 'data:image/png;base64,${base64Encode(_png)}';
+      await pumpApp(tester, MyImage(source: uri));
+      final first = tester.widget<Image>(find.byType(Image)).image;
+
+      // An equal but distinct string, as a parent rebuild would produce.
+      await tester.pumpWidget(
+        buildTestApp(MyImage(source: String.fromCharCodes(uri.codeUnits))),
+      );
+      final second = tester.widget<Image>(find.byType(Image)).image;
+      expect(second, first);
+      expect(second.hashCode, first.hashCode);
+
+      await tester.runAsync(() => Future<void>.delayed(_ioDelay));
+      await tester.pump();
+      expect(tester.takeException(), isNull);
+      await _dispose(tester);
+    });
+
+    testWidgets('detects SVG by URL path, any case and data-URI mime type', (
+      tester,
+    ) async {
+      const svgXml =
+          '<svg xmlns="http://www.w3.org/2000/svg" width="4" height="4">'
+          '<rect width="4" height="4" fill="#f00"/></svg>';
+      await pumpApp(
+        tester,
+        Column(
+          children: [
+            MyImage(
+              source:
+                  'data:image/svg+xml;base64,'
+                  '${base64Encode(utf8.encode(svgXml))}',
+              width: 4,
+              height: 4,
+              error: const Text('bad svg'),
+            ),
+            const MyImage(
+              source: 'https://example.invalid/x.svg?v=2#top',
+              error: Text('offline svg'),
+            ),
+            const MyImage(
+              source: 'assets/missing.SVG',
+              error: Text('missing svg'),
+            ),
+          ],
+        ),
+      );
+      expect(find.byType(SvgPicture), findsNWidgets(3));
+      expect(find.byType(Image), findsNothing);
+      for (var i = 0; i < 5; i++) {
+        await tester.runAsync(() => Future<void>.delayed(_ioDelay));
+        await tester.pump();
+      }
+      expect(tester.takeException(), isNull);
+      expect(find.text('bad svg'), findsNothing);
+      await _dispose(tester);
+    });
+
+    testWidgets('a GlobalKey is not forwarded to the inner image', (
+      tester,
+    ) async {
+      final uri = 'data:image/png;base64,${base64Encode(_png)}';
+      await pumpApp(
+        tester,
+        Column(
+          children: [
+            MyImageProvider(_png, key: GlobalKey()),
+            MyImageProvider(uri, key: GlobalKey()),
+            MyImageProvider(
+              'assets/missing.png',
+              key: GlobalKey(),
+              error: const Text('x'),
+            ),
+            MyImageProvider(
+              'assets/missing.svg',
+              key: GlobalKey(),
+              error: const Text('x'),
+            ),
+            MyImageProvider(
+              'https://example.invalid/a.png',
+              key: GlobalKey(),
+              cache: false,
+              error: const Text('x'),
+            ),
+          ],
+        ),
+      );
+      expect(tester.takeException(), isNull);
+      for (var i = 0; i < 5; i++) {
+        await tester.runAsync(() => Future<void>.delayed(_ioDelay));
+        await tester.pump();
+      }
+      await _dispose(tester);
+    });
+
+    testWidgets('precache warms the provider used for rendering', (
+      tester,
+    ) async {
+      await pumpApp(tester, const SizedBox());
+      final context = tester.element(find.byType(SizedBox).last);
+      const url = 'https://example.invalid/p.png';
+
+      // Seeds the cache under [key] with an image that completes on demand,
+      // so precache only finishes if it resolves that very key (and nothing
+      // touches the network or the disk cache).
+      Future<bool> precachesKey(
+        ImageProvider<Object> key,
+        Future<void> Function() precache,
+      ) async {
+        final info = Completer<ImageInfo>();
+        imageCache.putIfAbsent(
+          key,
+          () => OneFrameImageStreamCompleter(info.future),
+        );
+        var done = false;
+        unawaited(precache().then((_) => done = true));
+        await tester.pump();
+        expect(done, isFalse);
+        final image = await tester.runAsync(
+          () => createTestImage(cache: false),
+        );
+        info.complete(ImageInfo(image: image!));
+        await tester.pump();
+        return done;
+      }
+
+      expect(
+        await precachesKey(
+          CachedNetworkImageProvider(url, cacheKey: url),
+          () =>
+              MyImageProvider.precache(context, url, headers: const {'a': 'b'}),
+        ),
+        isTrue,
+      );
+      expect(imageCache.containsKey(const NetworkImage(url)), isFalse);
+
+      expect(
+        await precachesKey(
+          const NetworkImage(url),
+          () => MyImageProvider.precache(context, url, cache: false),
+        ),
+        isTrue,
+      );
+      await _dispose(tester);
+    });
+  });
+
+  group('MyImageViewer regressions', () {
+    testWidgets('images default to BoxFit.contain', (tester) async {
+      await pumpApp(
+        tester,
+        const SizedBox(width: 400, child: MyImageViewer(images: _icons)),
+        size: const Size(800, 1000),
+      );
+      final image = tester.widget<MyImage>(
+        find
+            .descendant(
+              of: find.byType(PageView),
+              matching: find.byType(MyImage),
+            )
+            .first,
+      );
+      expect(image.fit, BoxFit.contain);
+      await _dispose(tester);
+    });
+
+    testWidgets('thumbnail strip scrolls by whole thumbnails', (tester) async {
+      final images = [for (var i = 0; i < 20; i++) Icons.star];
+      double offsetAfterTapping(int index) {
+        final list = tester.widget<ListView>(find.byType(ListView));
+        return list.controller!.offset;
+      }
+
+      Finder thumbnails() => find.descendant(
+        of: find.byType(ListView),
+        matching: find.byType(MyImage),
+      );
+
+      // Horizontal: 55 wide + 3 border padding per item.
+      await pumpApp(
+        tester,
+        SizedBox(width: 400, child: MyImageViewer(images: images)),
+        size: const Size(800, 1000),
+      );
+      await tester.tap(thumbnails().at(5));
+      await tester.pumpAndSettle();
+      expect(offsetAfterTapping(5), 5 * 58.0);
+
+      // Vertical: the item extent is the height (80) + 3, not the width.
+      await pumpApp(
+        tester,
+        SizedBox(
+          width: 400,
+          child: MyImageViewer(
+            images: images,
+            thumbnailAlignment: MyThumbnailAlignment.left,
+            thumbnailWidth: 40,
+            thumbnailHeight: 80,
+          ),
+        ),
+        size: const Size(800, 1000),
+      );
+      await tester.tap(thumbnails().at(2));
+      await tester.pumpAndSettle();
+      expect(offsetAfterTapping(2), 2 * 83.0);
+      await _dispose(tester);
+    });
+  });
+
+  testWidgets('MyImageGrid respects numOfShowImages for short lists', (
+    tester,
+  ) async {
+    await pumpApp(
+      tester,
+      const MyImageGrid(images: _icons, numOfShowImages: 2),
+    );
+    expect(find.text('+2'), findsOneWidget);
+    // The third image is hidden behind the +N cell, not rendered after it.
+    expect(find.byIcon(Icons.looks_3), findsNothing);
+    expect(find.byIcon(Icons.looks_one), findsOneWidget);
     await _dispose(tester);
   });
 }

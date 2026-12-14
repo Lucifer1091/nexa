@@ -315,15 +315,14 @@ class _MyTextareaState extends State<MyTextarea> {
   late double _textareaHeight;
   FocusNode? _focusNode;
 
-  FocusNode get focusNode => widget.focusNode ?? _focusNode!;
+  // The internal node is created on demand, so that removing an external
+  // node later still yields a usable one. It is disposed only in dispose().
+  FocusNode get focusNode => widget.focusNode ?? (_focusNode ??= FocusNode());
 
   @override
   void initState() {
     super.initState();
     _textareaHeight = widget.minHeight;
-    if (widget.focusNode == null) {
-      _focusNode = FocusNode();
-    }
   }
 
   @override

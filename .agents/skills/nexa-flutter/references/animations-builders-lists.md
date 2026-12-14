@@ -59,7 +59,7 @@ Implicitly animates a backdrop blur applied behind [child].
 
 Whenever [blur] changes, the blur sigma is tweened over [duration] using
 [curve]. While [enabled] is false, or the animated sigma is close to zero,
-the child is returned without any filter.
+no filter is applied (the child stays mounted either way).
 
 Owned public members:
 - `AnimatedWidgetBaseState<AnimatedBlur> createState ()`
@@ -77,8 +77,12 @@ Owned public members:
 - Source: `packages/nexa_ui/lib/src/widgets/animations/animated_bounce.dart`
 - Signature: `class AnimatedBounce extends StatefulWidget`
 
-Plays a one-shot scale bounce on [child] whenever it is built or
-reconfigured.
+Plays a one-shot scale bounce on [child] when it is first built, when the
+animation configuration changes, and when [child] is replaced by a widget of
+a different type or key.
+
+Rebuilding with an equal child (same type and key) does not replay the
+bounce; give [child] a new [Key] to replay it.
 
 The child scales from [beginScale] (or a value derived from [value]) to
 [endScale] over [duration] using [curve], which defaults to an elastic
@@ -127,6 +131,11 @@ A convenience wrapper around Flutter's built-in [FadeTransition] and
 
 The animation starts with the child being invisible and scaled down,
 and then fades in and scales up to its normal size.
+
+The automatic animation replays when [delay] or [value] changes or when
+[child] is replaced by a widget of a different type or key. Rebuilding with
+an equal child (same type and key) does not replay it; give [child] a new
+[Key] to replay it.
 
 Owned public members:
 - `State<AnimatedFadeScale> createState ()`
@@ -673,6 +682,7 @@ Owned public members:
 - `bool get isFocused`
 - `bool get isHovered`
 - `bool get isPressed`
+- `bool get showFocusHighlight`
 - `bool get wasFocused`
 - `bool get wasHovered`
 - `void dispose ()`
@@ -903,8 +913,9 @@ Owned public members:
 
 Builds a widget from the current [value] and a function that updates it.
 
-[setValue] stores the new value and schedules a rebuild after the current
-frame. It returns the value it was given.
+[setValue] stores the new value and rebuilds; when called during a build,
+the rebuild happens once the current frame ends. It returns the value it
+was given.
 
 ### `ValueLayoutBuilder`
 
@@ -2092,9 +2103,10 @@ Owned public members:
 
 Decides which pages of a [MyIndexedStack] are built and kept alive.
 
-The controller tracks the current index and the set of loaded pages. Pages
-are evicted least recently used first once more than [maxCachedPages] are
-loaded; the current page and [preloadIndexes] are never evicted.
+The controller tracks the current index and the set of loaded pages. When
+[disposeUnused] is true, pages are evicted least recently used first once
+more than [maxCachedPages] are loaded; the current page and
+[preloadIndexes] are never evicted. Otherwise visited pages stay loaded.
 
 Owned public members:
 - `MyIndexedStackController ({int initialIndex = 0, this.preloadIndexes = const [], this.disposeUnused = false, this.totalPages, this.maxCachedPages = 3, this.removableIndexes = const [], this.isListenMemoryPressure = false})`
@@ -2193,6 +2205,10 @@ Owned public members:
 Scrolls [child] back and forth automatically when it overflows.
 
 Nothing moves when the child fits in the available space.
+
+The scroll loop restarts when the configuration changes, when the content
+or viewport size changes, or when [child] is replaced by a widget of a
+different type or key. Rebuilding with an equal child does not restart it.
 
 Owned public members:
 - `State<MyMarqueeWidget> createState ()`

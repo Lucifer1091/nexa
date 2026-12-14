@@ -7,6 +7,11 @@ import 'package:material_ui/material_ui.dart';
 ///
 /// The animation starts with the child being invisible and scaled down,
 /// and then fades in and scales up to its normal size.
+///
+/// The automatic animation replays when [delay] or [value] changes or when
+/// [child] is replaced by a widget of a different type or key. Rebuilding with
+/// an equal child (same type and key) does not replay it; give [child] a new
+/// [Key] to replay it.
 class AnimatedFadeScale extends StatefulWidget {
   /// Creates an [AnimatedFadeScale].
   const AnimatedFadeScale({
@@ -112,7 +117,7 @@ class _AnimatedFadeScaleState extends State<AnimatedFadeScale>
     final shouldRestartAutoAnimation =
         widget.value == null &&
         (oldWidget.value != widget.value ||
-            oldWidget.child != widget.child ||
+            !Widget.canUpdate(oldWidget.child, widget.child) ||
             oldWidget.delay != widget.delay);
 
     final shouldSyncValue =

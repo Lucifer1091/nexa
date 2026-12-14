@@ -1015,7 +1015,7 @@ Owned public members:
 A [MyChatBubbleType] that draws an external triangular tail.
 
 Owned public members:
-- `MyTailChatBubbleType copyWith ({ValueGetter<AxisAlignmentGeometry>? tailAlignment, ValueGetter<AxisDirectional>? position, ValueGetter<Size>? size, ValueGetter<BorderRadiusGeometry>? borderRadius, ValueGetter<double>? tailRadius, ValueGetter<MyTailBehavior>? tailBehavior})`
+- `MyTailChatBubbleType copyWith ({ValueGetter<AxisAlignmentGeometry>? tailAlignment, ValueGetter<AxisDirectional>? position, ValueGetter<Size>? size, ValueGetter<BorderRadiusGeometry>? borderRadius, ValueGetter<double>? tailRadius, ValueGetter<MyTailBehavior>? tailBehavior, ValueGetter<EdgeInsetsGeometry>? padding})`
 - `Widget wrap (BuildContext context, Widget child, MyChatBubbleData data, MyChatBubble chat)`
 - `const MyTailChatBubbleType ({this.tailAlignment, this.position, this.size, this.borderRadius, this.tailRadius, this.tailBehavior, this.padding})`
 - `final AxisAlignmentGeometry? tailAlignment;`
@@ -2323,6 +2323,9 @@ Owned public members:
 - Signature: `class MyTimeCounterController extends ValueNotifier<MyTimeCounterStatus>`
 
 Countdown controller, can control [start], [pause], [reset] & [resume]
+
+Every command notifies the listeners, even when it repeats the previous
+one (for example [start] again after the counter finished).
 
 Owned public members:
 - `MyTimeCounterController ()`

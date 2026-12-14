@@ -1071,8 +1071,9 @@ Use [type], [size] and [position] to choose the look, for example
 
 Owned public members:
 - `BoxPainter createBoxPainter ([VoidCallback? onChanged])`
+- `MyTabIndicator (BuildContext context, {double? height, double? width, Color? color, List<Color>? gradient, double? radius, double strokeWidth = 2, PaintingStyle style = PaintingStyle.fill, EdgeInsetsGeometry insets = EdgeInsets.zero, EdgeInsetsGeometry padding = EdgeInsets.zero, MyTabIndicatorType type = MyTabIndicatorType.line, MyTabIndicatorSize size = MyTabIndicatorSize.tiny, MyTabIndicatorPosition position = MyTabIndicatorPosition.bottom})`
 - `MyTabIndicator copyWith ({BuildContext? context, double? height, double? width, MyTabIndicatorType? type, MyTabIndicatorSize? size, Color? color, List<Color>? gradient, double? radius, double? strokeWidth, PaintingStyle? style, EdgeInsetsGeometry? insets, MyTabIndicatorPosition? position, EdgeInsetsGeometry? padding})`
-- `const MyTabIndicator (this.context, {this.height, this.width, this.color, this.gradient, this.radius, this.strokeWidth = 2, this.style = PaintingStyle.fill, this.insets = EdgeInsets.zero, this.padding = EdgeInsets.zero, this.type = MyTabIndicatorType.line, this.size = MyTabIndicatorSize.tiny, this.position = MyTabIndicatorPosition.bottom})`
+- `bool operator == (Object other)`
 - `final BuildContext context;`
 - `final Color? color;`
 - `final EdgeInsetsGeometry insets;`
@@ -1086,6 +1087,7 @@ Owned public members:
 - `final double? height;`
 - `final double? radius;`
 - `final double? width;`
+- `int get hashCode`
 
 ### `MyTabIndicatorPosition`
 

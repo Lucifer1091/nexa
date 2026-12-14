@@ -298,9 +298,14 @@ mixin ReorderableGridStateMixin<T extends ReorderableGridWidgetMixin>
     if (widget.dragWidgetBuilder?.takeScreenshot ?? false) {
       final ui.Image? screenshot = await takeScreenShot(item);
 
-      final ByteData? byteData = await screenshot?.toByteData(
-        format: ui.ImageByteFormat.png,
-      );
+      final ByteData? byteData;
+      try {
+        byteData = await screenshot?.toByteData(format: ui.ImageByteFormat.png);
+      } finally {
+        // The PNG bytes are all that is kept; release the GPU image.
+        screenshot?.dispose();
+      }
+      if (!mounted) return;
 
       if (byteData != null) {
         _dragInfo?.startDrag(MemoryImage(byteData.buffer.asUint8List()));
@@ -348,6 +353,17 @@ mixin ReorderableGridStateMixin<T extends ReorderableGridWidgetMixin>
 
     _dragInfo?.dispose();
     _dragInfo = null;
+  }
+
+  @override
+  void dispose() {
+    // Leaving mid-drag (for example when the route is popped) must still
+    // remove the drag proxy from the overlay and stop the gesture.
+    _recognizer?.dispose();
+    _recognizer = null;
+    _dragInfo?.dispose();
+    _dragInfo = null;
+    super.dispose();
   }
 
   // stock at here.

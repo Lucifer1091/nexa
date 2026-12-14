@@ -176,8 +176,8 @@ class _MyStepsItems extends StatelessWidget {
       shouldSetIconWidgetDecoration = false;
     }
 
-    // Error
-    if (state == MyStepState.error && current == index) {
+    // Error, on whichever step it was set
+    if (state == MyStepState.error) {
       bgColor = destructive;
       textColor = destructiveFg;
       titleColor = destructive;

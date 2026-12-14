@@ -169,6 +169,60 @@ void main() {
     });
   });
 
+  group('MyButton focus node swaps', () {
+    Widget button(FocusNode? node, List<Set<WidgetState>> seen) => Center(
+      child: MyButton(
+        text: 'S',
+        focus: MyFocusableParams(focusNode: node),
+        style: (states) {
+          seen.add({...states});
+          return MyButtonStyle();
+        },
+        onTap: () {},
+      ),
+    );
+
+    testWidgets('internal to external node tracks the new node', (
+      tester,
+    ) async {
+      final node = FocusNode();
+      addTearDown(node.dispose);
+      final seen = <Set<WidgetState>>[];
+      await pumpApp(tester, button(null, seen));
+      await tester.pumpWidget(buildTestApp(button(node, seen)));
+      seen.clear();
+      node.requestFocus();
+      await tester.pump();
+      await tester.pump();
+      expect(seen.last, contains(WidgetState.focused));
+      await disposeApp(tester);
+    });
+
+    testWidgets('external A to external B moves the listener', (tester) async {
+      final a = FocusNode();
+      final b = FocusNode();
+      addTearDown(a.dispose);
+      addTearDown(b.dispose);
+      final seen = <Set<WidgetState>>[];
+      await pumpApp(tester, button(a, seen));
+      await tester.pumpWidget(buildTestApp(button(b, seen)));
+      seen.clear();
+      b.requestFocus();
+      await tester.pump();
+      await tester.pump();
+      expect(seen.last, contains(WidgetState.focused));
+
+      // A no longer drives this button, even after it is disposed.
+      await disposeApp(tester);
+      final standalone = Focus(focusNode: a, child: const SizedBox());
+      await tester.pumpWidget(buildTestApp(standalone));
+      a.requestFocus();
+      await tester.pump();
+      expect(tester.takeException(), isNull);
+      await disposeApp(tester);
+    });
+  });
+
   group('MyFavoriteButton', () {
     testWidgets('tap toggles and reports the new value', (tester) async {
       final values = <bool>[];
@@ -243,6 +297,72 @@ void main() {
       expect(fired, 1);
       expect(progress.last, 0);
       await disposeApp(tester);
+    });
+  });
+
+  group('MyMultiTapDetector duration', () {
+    Future<int> tapAt(
+      WidgetTester tester, {
+      required Duration duration,
+      required Duration gap,
+      int taps = 3,
+      List<int>? progress,
+    }) async {
+      var fired = 0;
+      await pumpApp(
+        tester,
+        Center(
+          child: MyMultiTapDetector(
+            tapCount: 3,
+            duration: duration,
+            onTap: () => fired++,
+            onTapProgress: progress?.add,
+            child: const ColoredBox(
+              color: Colors.red,
+              child: SizedBox(width: 100, height: 100),
+            ),
+          ),
+        ),
+      );
+      final target = find.byType(MyMultiTapDetector);
+      for (var i = 0; i < taps; i++) {
+        await tester.tap(target);
+        await tester.pump(gap);
+      }
+      await tester.pump(duration);
+      await disposeApp(tester);
+      return fired;
+    }
+
+    testWidgets('a long duration allows slow taps', (tester) async {
+      final fired = await tapAt(
+        tester,
+        duration: const Duration(seconds: 1),
+        gap: const Duration(milliseconds: 600),
+      );
+      expect(fired, 1);
+    });
+
+    testWidgets('a short duration rejects taps further apart', (tester) async {
+      final fired = await tapAt(
+        tester,
+        duration: const Duration(milliseconds: 150),
+        gap: const Duration(milliseconds: 200),
+      );
+      expect(fired, 0);
+    });
+
+    testWidgets('extra taps start a new sequence', (tester) async {
+      final progress = <int>[];
+      final fired = await tapAt(
+        tester,
+        duration: const Duration(milliseconds: 500),
+        gap: const Duration(milliseconds: 50),
+        taps: 7,
+        progress: progress,
+      );
+      expect(fired, 2);
+      expect(progress, [1, 2, 3, 0, 1, 2, 3, 0, 1, 0]);
     });
   });
 

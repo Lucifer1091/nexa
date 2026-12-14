@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
 
@@ -359,6 +360,11 @@ class MySwiper extends StatefulWidget {
 abstract class _SwiperTimerMixin extends State<MySwiper> {
   Timer? _timer;
 
+  /// Whether a user drag paused a running autoplay, so the end of the scroll
+  /// may resume it. Stops requested through the controller or the widget are
+  /// not resumed by scrolling.
+  bool _pausedByInteraction = false;
+
   MySwiperController? _controller;
 
   /// The controller this state created because none was passed in.
@@ -377,9 +383,11 @@ abstract class _SwiperTimerMixin extends State<MySwiper> {
   void _onController() {
     switch (_controller?.event) {
       case MySwiperController.START_AUTOPLAY:
+        _pausedByInteraction = false;
         if (_timer == null) _startAutoplay();
 
       case MySwiperController.STOP_AUTOPLAY:
+        _pausedByInteraction = false;
         if (_timer != null) _stopAutoplay();
     }
   }
@@ -415,11 +423,28 @@ abstract class _SwiperTimerMixin extends State<MySwiper> {
   }
 
   void _handleAutoplay() {
-    if (_autoplayEnabled() && _timer != null) return;
-    _stopAutoplay();
-    if (_autoplayEnabled()) {
-      _startAutoplay();
+    if (!_autoplayEnabled()) {
+      _pausedByInteraction = false;
+      _stopAutoplay();
+      return;
     }
+    // A drag in progress resumes autoplay when it ends.
+    if (_timer != null || _pausedByInteraction) return;
+    _startAutoplay();
+  }
+
+  /// Pauses a running autoplay because the user started dragging.
+  void _pauseForInteraction() {
+    if (_timer == null) return;
+    _stopAutoplay();
+    _pausedByInteraction = true;
+  }
+
+  /// Resumes autoplay paused by [_pauseForInteraction].
+  void _resumeAfterInteraction() {
+    if (!_pausedByInteraction) return;
+    _pausedByInteraction = false;
+    if (_timer == null && _autoplayEnabled()) _startAutoplay();
   }
 
   void _startAutoplay() {
@@ -495,16 +520,28 @@ class _MySwiperState extends _SwiperTimerMixin {
   @override
   void didUpdateWidget(MySwiper oldWidget) {
     super.didUpdateWidget(oldWidget);
+    // Only a changed index moves the swiper; an unchanged one (including the
+    // index the swiper itself reported through onIndexChanged) keeps the
+    // current slide.
+    final int? index = widget.index;
+    if (index != null && index != oldWidget.index) {
+      _activeIndex = index;
+    }
+    if (_activeIndex >= widget.itemCount) {
+      _activeIndex = math.max(0, widget.itemCount - 1);
+    }
     if (_isPageViewLayout()) {
+      // The page controller is rebuilt only when its configuration changes,
+      // starting at the current slide. Index changes are animated by the page
+      // view itself, so they do not interrupt a drag.
       if (_pageController == null ||
-          (widget.index != oldWidget.index ||
-              widget.loop != oldWidget.loop ||
+          (widget.loop != oldWidget.loop ||
               widget.itemCount != oldWidget.itemCount ||
               widget.viewportFraction != oldWidget.viewportFraction ||
               _getReverse(widget) != _getReverse(oldWidget))) {
         final TransformerPageController? old = _pageController;
         _pageController = TransformerPageController(
-          initialPage: widget.index ?? 0,
+          initialPage: _activeIndex,
           loop: widget.loop,
           itemCount: widget.itemCount,
           reverse: _getReverse(widget),
@@ -523,9 +560,6 @@ class _MySwiperState extends _SwiperTimerMixin {
           _pageController = null;
         }
       });
-    }
-    if (widget.index != null && widget.index != _activeIndex) {
-      _activeIndex = widget.index!;
     }
   }
 
@@ -586,13 +620,14 @@ class _MySwiperState extends _SwiperTimerMixin {
         return NotificationListener(
           child: child,
           onNotification: (ScrollNotification notification) {
+            if (notification.depth != 0) return false;
             if (notification is ScrollStartNotification) {
               if (notification.dragDetails != null) {
                 // by human
-                if (_timer != null) _stopAutoplay();
+                _pauseForInteraction();
               }
             } else if (notification is ScrollEndNotification) {
-              if (_timer == null) _startAutoplay();
+              _resumeAfterInteraction();
             }
 
             return false;
@@ -869,7 +904,8 @@ class _TinderState extends _CustomLayoutStateBase<_TinderSwiper> {
     return Opacity(
       opacity: o,
       child: Transform.rotate(
-        angle: a / 180.0,
+        // The rotation values are in degrees.
+        angle: a * math.pi / 180.0,
         child: Transform.translate(
           key: ValueKey<int>(_currentIndex + i),
           offset: Offset(f, fy),

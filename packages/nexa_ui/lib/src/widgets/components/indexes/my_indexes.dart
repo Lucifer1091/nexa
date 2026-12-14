@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:math';
 
+import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 
 import './my_indexes_anchor.dart';
@@ -119,9 +120,13 @@ class _MyIndexesState extends State<MyIndexes> {
   @override
   void didUpdateWidget(MyIndexes oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (widget.indexList != oldWidget.indexList) {
+    // Compare by value: a parent rebuilding with an equal, non-const list must
+    // not reset the active index.
+    if (!listEquals(widget.indexList, oldWidget.indexList)) {
       _indexList = widget.indexList ?? _azList();
-      _activeIndex.value = _indexList.elementAtOrNull(0) ?? '';
+      if (!_indexList.contains(_activeIndex.value)) {
+        _activeIndex.value = _indexList.elementAtOrNull(0) ?? '';
+      }
     }
     if (widget.scrollController != oldWidget.scrollController) {
       // Only dispose the controller this state created, never the caller's.
@@ -168,44 +173,60 @@ class _MyIndexesState extends State<MyIndexes> {
     _anchorKeys.clear();
     _contentKeys.clear();
     return _indexList.map((index) {
-      final isPinnedOffset = capsuleTheme && _activeIndex.value == index;
-
-      return SliverStickyHeader.builder(
-        sticky: widget.sticky ?? true,
-        pinnedOffset: isPinnedOffset ? 8 + stickyOffset : stickyOffset,
-        builder: (context, state) {
-          _anchorKeys[index] = context;
-
-          if (state.isPinned && _activeIndex.value != index && !_isAnimating) {
-            WidgetsBinding.instance.addPostFrameCallback((_) {
-              _activeIndex.value = index;
-              widget.onChange?.call(index);
-            });
-          }
-
-          return MyIndexesAnchor(
-            text: index,
-            capsuleTheme: capsuleTheme,
-            activeIndex: _activeIndex,
-            anchorBuilder: widget.anchorBuilder,
-            sticky: widget.sticky ?? true,
-          );
-        },
-        sliver: SliverToBoxAdapter(
-          child: Builder(
-            builder: (context) {
-              _contentKeys[index] = context;
-              return Padding(
-                padding: isPinnedOffset
-                    ? EdgeInsets.only(top: 8)
-                    : EdgeInsets.zero,
-                child: widget.builder(context, index),
-              );
-            },
-          ),
-        ),
+      if (!capsuleTheme) return _sliver(index, false, stickyOffset);
+      // The capsule theme offsets the active section, so that section follows
+      // the active index as it changes.
+      return ValueListenableBuilder<String>(
+        valueListenable: _activeIndex,
+        builder: (context, active, _) =>
+            _sliver(index, active == index, stickyOffset),
       );
     }).toList();
+  }
+
+  Widget _sliver(String index, bool isPinnedOffset, double stickyOffset) {
+    final capsuleTheme = widget.capsuleTheme ?? false;
+    return SliverStickyHeader.builder(
+      sticky: widget.sticky ?? true,
+      pinnedOffset: isPinnedOffset ? 8 + stickyOffset : stickyOffset,
+      builder: (context, state) {
+        _anchorKeys[index] = context;
+
+        // Sections scrolled fully past the top also report isPinned, with a
+        // scroll percentage of 1; only the header on top is the active one,
+        // otherwise each rebuild flips the active index between them.
+        if (state.isPinned &&
+            state.scrollPercentage < 1 &&
+            _activeIndex.value != index &&
+            !_isAnimating) {
+          WidgetsBinding.instance.addPostFrameCallback((_) {
+            _activeIndex.value = index;
+            widget.onChange?.call(index);
+          });
+        }
+
+        return MyIndexesAnchor(
+          text: index,
+          capsuleTheme: capsuleTheme,
+          activeIndex: _activeIndex,
+          anchorBuilder: widget.anchorBuilder,
+          sticky: widget.sticky ?? true,
+        );
+      },
+      sliver: SliverToBoxAdapter(
+        child: Builder(
+          builder: (context) {
+            _contentKeys[index] = context;
+            return Padding(
+              padding: isPinnedOffset
+                  ? EdgeInsets.only(top: 8)
+                  : EdgeInsets.zero,
+              child: widget.builder(context, index),
+            );
+          },
+        ),
+      ),
+    );
   }
 
   List<String> _azList() {

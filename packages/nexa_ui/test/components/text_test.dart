@@ -1,4 +1,5 @@
 import 'package:flutter/gestures.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:nexa_ui/nexa_ui.dart';
@@ -194,6 +195,68 @@ void main() {
     );
     await tester.pump();
     expect(find.byType(MyCircularText), findsOneWidget);
+    await disposeApp(tester);
+  });
+
+  testWidgets('MyText does not forward its GlobalKey to the inner Text', (
+    tester,
+  ) async {
+    await pumpApp(tester, MyText('keyed', key: GlobalKey()));
+    expect(tester.takeException(), isNull);
+    expect(find.text('keyed'), findsOneWidget);
+    await disposeApp(tester);
+  });
+
+  testWidgets('MyCircularText repaints when a trailing item is removed', (
+    tester,
+  ) async {
+    final first = MyCircularTextItem(text: const MyText('ONE'));
+    final second = MyCircularTextItem(text: const MyText('TWO'));
+    RenderCustomPaint render() => tester.renderObject<RenderCustomPaint>(
+      find
+          .descendant(
+            of: find.byType(MyCircularText),
+            matching: find.byType(CustomPaint),
+          )
+          .first,
+    );
+
+    await pumpApp(tester, MyCircularText(children: [first, second]));
+    final before = render().painter!;
+    await tester.pumpWidget(buildTestApp(MyCircularText(children: [first])));
+    expect(render().painter!.shouldRepaint(before), isTrue);
+    await disposeApp(tester);
+  });
+
+  testWidgets('MyReadMoreText trims whole characters, never half an emoji', (
+    tester,
+  ) async {
+    await pumpApp(tester, MyReadMoreText('😀' * 30, trimLength: 3));
+    final span = tester
+        .widget<SelectableText>(find.byType(SelectableText))
+        .textSpan!;
+    expect(span.text, '😀😀😀');
+    await disposeApp(tester);
+  });
+
+  testWidgets('MyReadMoreText renders with the scaler it measured with', (
+    tester,
+  ) async {
+    await pumpApp(
+      tester,
+      const SizedBox(
+        width: 200,
+        child: MyReadMoreText(
+          _lorem,
+          trimMode: TrimMode.Line,
+          textScaleFactor: TextScaler.linear(2),
+        ),
+      ),
+    );
+    expect(
+      tester.widget<SelectableText>(find.byType(SelectableText)).textScaler,
+      const TextScaler.linear(2),
+    );
     await disposeApp(tester);
   });
 }

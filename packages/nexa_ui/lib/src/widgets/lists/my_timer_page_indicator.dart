@@ -91,6 +91,36 @@ class _MyTimerPageIndicatorState extends State<MyTimerPageIndicator>
     _startAnimations();
   }
 
+  @override
+  void didUpdateWidget(MyTimerPageIndicator oldWidget) {
+    super.didUpdateWidget(oldWidget);
+
+    if (widget.totalLength != oldWidget.totalLength &&
+        _currentIndex >= widget.totalLength) {
+      _currentIndex = widget.totalLength > 0 ? widget.totalLength - 1 : 0;
+    }
+
+    final durationChanged =
+        widget.durationInSeconds != oldWidget.durationInSeconds;
+    if (durationChanged) {
+      _progressController.duration = Duration(
+        seconds: widget.durationInSeconds,
+      );
+    }
+
+    if (widget.autoPlay != oldWidget.autoPlay || durationChanged) {
+      _autoTimer?.cancel();
+      if (_wasPaused || _wasDetached) return;
+      if (durationChanged) {
+        unawaited(_progressController.forward(from: 0));
+      }
+      if (widget.autoPlay) {
+        if (!durationChanged) unawaited(_progressController.forward(from: 0));
+        _startAutoPlay();
+      }
+    }
+  }
+
   /// Initializes the animation controllers for the progress and width animations.
   void _initializeControllers() {
     _progressController =
@@ -132,6 +162,8 @@ class _MyTimerPageIndicatorState extends State<MyTimerPageIndicator>
   /// Moves to the next indicator, wrapping around if necessary.
   void _nextIndicator() {
     if (!mounted) return;
+
+    if (widget.totalLength <= 1) return;
 
     final nextIndex = (_currentIndex + 1) % widget.totalLength;
     if (nextIndex == _currentIndex) return;

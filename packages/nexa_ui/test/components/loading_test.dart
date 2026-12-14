@@ -167,6 +167,85 @@ void main() {
     expect(await quiet, 1);
   });
 
+  testWidgets('overlapping MyLoadingOverlay.async calls share the overlay', (
+    tester,
+  ) async {
+    final context = await pumpNavContext(tester);
+    final controller = MyOverlayScope.of(context).loading;
+    final first = Completer<int>();
+    final second = Completer<int>();
+    final a = MyLoadingOverlay.async<int>(
+      context,
+      text: 'Busy',
+      future: () => first.future,
+    );
+    final b = MyLoadingOverlay.async<int>(
+      context,
+      text: 'Busy',
+      future: () => second.future,
+    );
+    await tester.pump();
+    first.complete(1);
+    expect(await a, 1);
+    await tester.pump();
+    // The second call is still running, so the overlay stays.
+    expect(controller.isShowing, isTrue);
+    expect(find.text('Busy'), findsOneWidget);
+    second.complete(2);
+    expect(await b, 2);
+    await tester.pump();
+    expect(controller.isShowing, isFalse);
+  });
+
+  testWidgets('dismiss() forces the overlay away during async calls', (
+    tester,
+  ) async {
+    final context = await pumpNavContext(tester);
+    final controller = MyOverlayScope.of(context).loading;
+    final first = Completer<int>();
+    final a = MyLoadingOverlay.async<int>(
+      context,
+      text: 'Busy',
+      future: () => first.future,
+    );
+    await tester.pump();
+    MyLoadingOverlay.dismiss(context);
+    await tester.pump();
+    expect(controller.isShowing, isFalse);
+
+    // A call started after the forced dismiss keeps its overlay when the
+    // earlier call finishes.
+    final second = Completer<int>();
+    final b = MyLoadingOverlay.async<int>(
+      context,
+      text: 'Again',
+      future: () => second.future,
+    );
+    await tester.pump();
+    first.complete(1);
+    await a;
+    await tester.pump();
+    expect(find.text('Again'), findsOneWidget);
+    second.complete(2);
+    await b;
+    await tester.pump();
+    expect(controller.isShowing, isFalse);
+  });
+
+  testWidgets('a shown overlay outlives async calls until dismissed', (
+    tester,
+  ) async {
+    final context = await pumpNavContext(tester);
+    final controller = MyOverlayScope.of(context).loading;
+    MyLoadingOverlay.show(context, text: 'Manual');
+    await MyLoadingOverlay.async<int>(context, future: () async => 1);
+    await tester.pump();
+    expect(controller.isShowing, isTrue);
+    MyLoadingOverlay.dismiss(context);
+    await tester.pump();
+    expect(controller.isShowing, isFalse);
+  });
+
   testWidgets('MyLoadingOverlay.async dismisses when the future fails', (
     tester,
   ) async {

@@ -10,7 +10,10 @@ class _DashedLine extends StatelessWidget {
     this.thickness = 2,
     this.color = Colors.grey,
     this.direction = Axis.horizontal,
-  });
+  }) : assert(
+         dashLength + dashSpace > 0,
+         'dashLength + dashSpace must be greater than 0',
+       );
 
   /// Width of the line (for horizontal) or thickness (for vertical)
   final double? width;
@@ -81,6 +84,8 @@ class _DashedLinePainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
+    // A non-positive step would never advance the loops below.
+    if (dashLength + dashSpace <= 0) return;
     if (direction == Axis.horizontal) {
       double startX = 0;
       final centerY = size.height / 2;

@@ -110,4 +110,24 @@ void main() {
     expect(find.text('4.0'), findsOneWidget);
     await disposeApp(tester);
   });
+
+  testWidgets('a tapped rating survives a same-prop rebuild', (tester) async {
+    Widget bar(double rating) => Center(
+      child: MyRatingBar(
+        initialRating: rating,
+        allowHalfRating: false,
+        showRatingText: true,
+      ),
+    );
+    await pumpApp(tester, bar(1));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byIcon(Icons.star_border_rounded).at(2));
+    await tester.pumpAndSettle();
+    expect(find.text('3'), findsOneWidget);
+
+    await tester.pumpWidget(buildTestApp(bar(1)));
+    await tester.pumpAndSettle();
+    expect(find.text('3'), findsOneWidget);
+    await disposeApp(tester);
+  });
 }

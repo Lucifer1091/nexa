@@ -263,7 +263,12 @@ class _MyDateFieldState extends State<MyDateField> {
   @override
   void didUpdateWidget(covariant MyDateField oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (widget.selected != null) selected = widget.selected;
+    // Follow both props when they change, including to null (for example
+    // after Form.reset()), but keep the user's pick on a same-prop rebuild.
+    if (oldWidget.selected != widget.selected) selected = widget.selected;
+    if (oldWidget.selectedRange != widget.selectedRange) {
+      selectedRange = widget.selectedRange;
+    }
   }
 
   String defaultDateFormat(DateTime date) {
@@ -391,7 +396,8 @@ class _MyDateFieldState extends State<MyDateField> {
           stateBuilder: _stateBuilder,
         );
 
-        if (date != null) {
+        // The field may have been removed while the dialog was open.
+        if (date != null && mounted) {
           setState(() => selected = date);
           widget.onChanged?.call(selected);
         }
@@ -403,7 +409,8 @@ class _MyDateFieldState extends State<MyDateField> {
           initial: selected?.timeOfDay,
         )).toDateTime();
 
-        if (date != null) {
+        // The field may have been removed while the dialog was open.
+        if (date != null && mounted) {
           setState(() => selected = date);
           widget.onChanged?.call(selected);
         }
@@ -419,7 +426,8 @@ class _MyDateFieldState extends State<MyDateField> {
           showOutsideDays: widget.showOutsideDays ?? true,
           stateBuilder: _stateBuilder,
         );
-        if (date != null) {
+        // The field may have been removed while the dialog was open.
+        if (date != null && mounted) {
           setState(() => selected = date);
           widget.onChanged?.call(selected);
         }
@@ -433,7 +441,8 @@ class _MyDateFieldState extends State<MyDateField> {
           initialMonth: selected,
         );
 
-        if (date != null) {
+        // The field may have been removed while the dialog was open.
+        if (date != null && mounted) {
           setState(() => selected = date);
           widget.onChanged?.call(selected);
         }
@@ -447,7 +456,7 @@ class _MyDateFieldState extends State<MyDateField> {
           initialYear: selected?.year,
         );
 
-        if (year != null) {
+        if (year != null && mounted) {
           setState(() {
             selected = DateTime(year);
           });
@@ -464,7 +473,8 @@ class _MyDateFieldState extends State<MyDateField> {
           initialMonth: selected,
         );
 
-        if (date != null) {
+        // The field may have been removed while the dialog was open.
+        if (date != null && mounted) {
           setState(() => selected = date);
           widget.onChanged?.call(selected);
         }

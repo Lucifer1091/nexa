@@ -11,6 +11,7 @@ class Country {
     required this.region,
     required this.flagEmoji,
     required this.dialCode,
+    this.areaCodes = const <String>[],
     required this.currencies,
     required this.languages,
     required this.timezones,
@@ -33,6 +34,15 @@ class Country {
 
   /// The international dial code including the leading `+`.
   final String dialCode;
+
+  /// The leading digits of the national number that identify this country
+  /// when it shares [dialCode] with other countries, such as `809`, `829` and
+  /// `849` for the Dominican Republic under `+1`.
+  ///
+  /// These digits belong to the national number, not to [dialCode]. They are
+  /// used to detect the country of a pasted international number. Empty for
+  /// most countries.
+  final List<String> areaCodes;
 
   /// The currencies used in the country.
   final List<CurrencyInfo> currencies;

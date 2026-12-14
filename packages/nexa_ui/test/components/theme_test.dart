@@ -148,6 +148,44 @@ void main() {
     expect(scheme.brightness, Brightness.dark);
   });
 
+  testWidgets('toggling theme animation keeps the app subtree mounted', (
+    tester,
+  ) async {
+    // The probe sits directly below MyUILayer (no GlobalKey on the way, unlike
+    // MaterialApp's Navigator), as when MyUILayer wraps the whole app.
+    Widget build({required bool animate, bool reduceMotion = false}) =>
+        MaterialApp(
+          home: Builder(
+            builder: (context) => MediaQuery(
+              data: MediaQuery.of(context)
+                  .copyWith(disableAnimations: reduceMotion),
+              child: MyUILayer(
+                theme: MyColorScheme.fromName('blue'),
+                enableThemeAnimation: animate,
+                child: const _StateProbe(),
+              ),
+            ),
+          ),
+        );
+
+    await tester.pumpWidget(build(animate: true));
+    await tester.pump();
+    final state = tester.state(find.byType(_StateProbe));
+
+    await tester.pumpWidget(build(animate: false));
+    await tester.pump();
+    expect(tester.state(find.byType(_StateProbe)), same(state));
+
+    await tester.pumpWidget(build(animate: true, reduceMotion: true));
+    await tester.pump();
+    expect(tester.state(find.byType(_StateProbe)), same(state));
+
+    await tester.pumpWidget(build(animate: true));
+    await tester.pump();
+    expect(tester.state(find.byType(_StateProbe)), same(state));
+    await tester.pumpWidget(const SizedBox());
+  });
+
   testWidgets('MyOverlayScope.of explains a missing MyUILayer', (tester) async {
     late BuildContext context;
     await tester.pumpWidget(
@@ -161,4 +199,16 @@ void main() {
     expect(MyOverlayScope.maybeOf(context), isNull);
     expect(() => MyOverlayScope.of(context), throwsFlutterError);
   });
+}
+
+class _StateProbe extends StatefulWidget {
+  const _StateProbe();
+
+  @override
+  State<_StateProbe> createState() => _StateProbeState();
+}
+
+class _StateProbeState extends State<_StateProbe> {
+  @override
+  Widget build(BuildContext context) => const SizedBox();
 }

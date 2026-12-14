@@ -38,6 +38,34 @@ void main() {
     await disposeApp(tester);
   });
 
+  testWidgets('MyBorderBeam keeps the full loop after a duration change', (
+    tester,
+  ) async {
+    Widget build(Duration d) => Center(
+      child: MyBorderBeam(duration: d, child: _content),
+    );
+    await pumpApp(tester, build(const Duration(seconds: 1)));
+    await tester.pump(const Duration(milliseconds: 500));
+    await tester.pumpWidget(buildTestApp(build(const Duration(seconds: 2))));
+    final paint = tester.widget<CustomPaint>(
+      find
+          .descendant(
+            of: find.byType(MyBorderBeam),
+            matching: find.byType(CustomPaint),
+          )
+          .first,
+    );
+    // ignore: avoid_dynamic_calls
+    final progress = (paint.painter! as dynamic).progress as Animation<double>;
+    var lowest = 1.0;
+    for (var i = 0; i < 25; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+      if (progress.value < lowest) lowest = progress.value;
+    }
+    expect(lowest, lessThan(0.3));
+    await disposeApp(tester);
+  });
+
   testWidgets('decorative wrappers render their child', (tester) async {
     await pumpApp(
       tester,

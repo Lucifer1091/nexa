@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show mergeSort;
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
@@ -30,6 +31,7 @@ class MyOtp extends StatefulWidget {
     required this.children,
     super.key,
     this.enabled = true,
+    this.readOnly = false,
     this.gap,
     this.jumpToNextWhenFilled = true,
     this.onChanged,
@@ -47,6 +49,11 @@ class MyOtp extends StatefulWidget {
   /// Whether the input is enabled, defaults to true
   /// {@endtemplate}
   final bool enabled;
+
+  /// {@template MyOtp.readOnly}
+  /// Whether the slots are read-only, defaults to false
+  /// {@endtemplate}
+  final bool readOnly;
 
   /// {@template MyOtp.gap}
   /// The gap between each slot, defaults to 8
@@ -97,13 +104,20 @@ class MyOtp extends StatefulWidget {
 /// descendants through a provider and is mostly meant for [MyOtpSlot] and
 /// [MyOtpGroup].
 class MyOtpState extends State<MyOtp> {
-  /// The focus nodes and controllers of the slots registered so far, in order.
-  final registeredOTPs =
-      <({FocusNode focusNode, TextEditingController controller})>[];
+  final _slots = <({FocusNode focusNode, TextEditingController controller})>[];
+
+  /// The focus nodes and controllers of the registered slots, in the order
+  /// they appear in the tree.
+  ///
+  /// Slots unregister themselves when they are disposed.
+  List<({FocusNode focusNode, TextEditingController controller})>
+  get registeredOTPs => List.unmodifiable(_slots);
 
   /// The current character of each slot, with an empty string for an empty
   /// slot.
-  late final values = List<String>.filled(widget.maxLength, '');
+  ///
+  /// Always holds [MyOtp.maxLength] entries.
+  late List<String> values = List<String>.filled(widget.maxLength, '');
 
   /// The whole OTP value, with a space for each empty slot.
   ///
@@ -114,6 +128,9 @@ class MyOtpState extends State<MyOtp> {
   /// The number of [MyOtpGroup]s registered so far.
   int groups = 0;
 
+  bool _mounted = false;
+  bool _reorderScheduled = false;
+
   @override
   void initState() {
     super.initState();
@@ -123,42 +140,119 @@ class MyOtpState extends State<MyOtp> {
     result.addListener(() {
       widget.onChanged?.call(result.value);
     });
+    WidgetsBinding.instance.addPostFrameCallback((_) => _mounted = true);
   }
 
   @override
   void dispose() {
+    for (final slot in _slots) {
+      slot.controller.removeListener(_handleSlotChanged);
+    }
+    _slots.clear();
     result.dispose();
     super.dispose();
   }
 
-  // Call this method to register a slot, returns the index of the slot
   /// Registers a slot and returns its zero-based index.
   ///
   /// The slot is filled from the OTP's initial value if it is still empty.
+  /// The slot must call [unregisterSlot] when it is disposed.
   int registerSlot({
     required FocusNode focusNode,
     required TextEditingController controller,
   }) {
-    registeredOTPs.add((focusNode: focusNode, controller: controller));
+    _slots.add((focusNode: focusNode, controller: controller));
 
-    final index = registeredOTPs.length - 1;
+    final index = _slots.length - 1;
 
     // Set the initial value of the slot
-    if (controller.text == kInvisibleCharCode && result.value[index] != ' ') {
+    if (controller.text == kInvisibleCharCode &&
+        index < result.value.length &&
+        result.value[index] != ' ') {
       controller.text = result.value[index];
     }
 
     listenToSlot(index);
+    // A slot added after the first frame (for example a remounted one) is
+    // appended; move it to its position in the tree.
+    if (_mounted) _scheduleReorder();
     return index;
+  }
+
+  /// Unregisters the slot that uses [controller] and stops listening to it.
+  void unregisterSlot({required TextEditingController controller}) {
+    final index = _slots.indexWhere(
+      (slot) => identical(slot.controller, controller),
+    );
+    if (index == -1) return;
+    _slots.removeAt(index);
+    // A remounted slot may already use the same controller again.
+    if (indexOfSlot(controller) == -1) {
+      controller.removeListener(_handleSlotChanged);
+    }
+    if (mounted) _scheduleReorder();
+  }
+
+  /// The index of the slot that uses [controller], or -1 if it is not
+  /// registered.
+  int indexOfSlot(TextEditingController controller) {
+    return _slots.indexWhere((slot) => identical(slot.controller, controller));
+  }
+
+  void _scheduleReorder() {
+    if (_reorderScheduled) return;
+    _reorderScheduled = true;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _reorderScheduled = false;
+      if (!mounted) return;
+
+      // Collect the slots of this OTP in tree order.
+      final ordered = <TextEditingController>[];
+      void visit(Element element) {
+        if (element is StatefulElement) {
+          final state = element.state;
+          if (state is _MyOtpSlotState) {
+            final controller = state._registeredController;
+            if (controller != null) ordered.add(controller);
+          }
+          // Slots of a nested OTP belong to that OTP.
+          if (state is MyOtpState) return;
+        }
+        element.visitChildElements(visit);
+      }
+
+      context.visitChildElements(visit);
+      int position(TextEditingController controller) {
+        final index = ordered.indexOf(controller);
+        return index == -1 ? ordered.length : index;
+      }
+
+      mergeSort(
+        _slots,
+        compare: (a, b) =>
+            position(a.controller).compareTo(position(b.controller)),
+      );
+      setState(() {});
+      _updateResult();
+    });
   }
 
   @override
   void didUpdateWidget(covariant MyOtp oldWidget) {
     super.didUpdateWidget(oldWidget);
+    if (oldWidget.maxLength != widget.maxLength) {
+      values = List<String>.filled(widget.maxLength, '');
+      // Updating the result notifies MyOtp.onChanged, which must not run
+      // during build.
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _updateResult();
+      });
+    }
     if (oldWidget.initialValue != widget.initialValue) {
       final value = (widget.initialValue ?? '').padRight(widget.maxLength);
-      for (var index = 0; index < registeredOTPs.length; index++) {
-        final slot = registeredOTPs[index];
+      for (var index = 0; index < _slots.length; index++) {
+        if (index >= value.length) break;
+        final slot = _slots[index];
         // Set the initial value of the slot
         if (slot.controller.text == kInvisibleCharCode && value[index] != ' ') {
           WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -169,32 +263,46 @@ class MyOtpState extends State<MyOtp> {
     }
   }
 
-  // Call this method to register a group, returns the index of the group
   /// Registers a group and returns its zero-based index.
   int registerGroup() {
     groups++;
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      setState(() {});
+      if (mounted) setState(() {});
     });
     return groups - 1;
   }
 
+  /// Unregisters a group registered with [registerGroup].
+  void unregisterGroup() {
+    if (groups > 0) groups--;
+    if (!mounted) return;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) setState(() {});
+    });
+  }
+
   /// Starts updating [values] and [result] when the slot at [index] changes.
   void listenToSlot(int index) {
-    final slot = registeredOTPs[index];
+    // Removing first avoids listening twice to the same controller.
+    _slots[index].controller
+      ..removeListener(_handleSlotChanged)
+      ..addListener(_handleSlotChanged);
+  }
 
-    slot.controller.addListener(() {
-      final text =
-          (slot.controller.text.split('').lastOrNull ?? kInvisibleCharCode)
-              .replaceAll(kInvisibleCharCode, ' ');
-      values[index] = text;
+  void _handleSlotChanged() => _updateResult();
 
-      final wholeValue = values.reduce((value, element) {
-        final parsedElement = element.isEmpty ? ' ' : element;
-        return value + parsedElement;
-      });
-      result.value = wholeValue;
-    });
+  /// Rebuilds [values] and [result] from the text of the slots, by position.
+  void _updateResult() {
+    final next = List<String>.filled(widget.maxLength, '');
+    for (var i = 0; i < _slots.length && i < next.length; i++) {
+      final text = _slots[i].controller.text;
+      next[i] = (text.split('').lastOrNull ?? kInvisibleCharCode).replaceAll(
+        kInvisibleCharCode,
+        ' ',
+      );
+    }
+    values = next;
+    result.value = next.map((value) => value.isEmpty ? ' ' : value).join();
   }
 
   /// Moves focus to the slot at [index] if it exists.
@@ -203,8 +311,8 @@ class MyOtpState extends State<MyOtp> {
   /// [MyOtp.jumpToNextWhenFilled] is false.
   void jumpToSlot(int index, {bool clear = false}) {
     if (!widget.jumpToNextWhenFilled) return;
-    if (index < registeredOTPs.length) {
-      final nextSlot = registeredOTPs[index];
+    if (index >= 0 && index < _slots.length) {
+      final nextSlot = _slots[index];
       nextSlot.focusNode.requestFocus();
       if (clear) nextSlot.controller.text = kInvisibleCharCode;
     }
@@ -212,10 +320,10 @@ class MyOtpState extends State<MyOtp> {
 
   /// Moves focus to the slot after the focused one, unless it is the last.
   void jumpToNextSlot() {
-    final focusedSlotIndex = registeredOTPs.indexWhere(
+    final focusedSlotIndex = _slots.indexWhere(
       (slot) => slot.focusNode.hasFocus,
     );
-    if (focusedSlotIndex == registeredOTPs.length - 1) return;
+    if (focusedSlotIndex == _slots.length - 1) return;
     jumpToSlot(focusedSlotIndex + 1);
   }
 
@@ -223,7 +331,7 @@ class MyOtpState extends State<MyOtp> {
   ///
   /// If [clear] is true that slot is emptied.
   void jumpToPreviousSlot({bool clear = false}) {
-    final focusedSlotIndex = registeredOTPs.indexWhere(
+    final focusedSlotIndex = _slots.indexWhere(
       (slot) => slot.focusNode.hasFocus,
     );
     if (focusedSlotIndex == 0) return;
@@ -232,11 +340,15 @@ class MyOtpState extends State<MyOtp> {
 
   /// Writes each character of [values] into the slot with the same index.
   ///
-  /// The string must not be longer than the number of registered slots.
+  /// Characters past the last slot, or past [MyOtp.maxLength], are ignored.
   void setValues(String values) {
-    for (var i = 0; i < values.length; i++) {
-      final slot = registeredOTPs[i];
-      slot.controller.text = values[i];
+    final count = [
+      values.length,
+      _slots.length,
+      widget.maxLength,
+    ].reduce((a, b) => a < b ? a : b);
+    for (var i = 0; i < count; i++) {
+      _slots[i].controller.text = values[i];
     }
   }
 
@@ -282,6 +394,12 @@ class _MyOtpGroupState extends State<MyOtpGroup> {
   void initState() {
     super.initState();
     otpProvider.registerGroup();
+  }
+
+  @override
+  void dispose() {
+    otpProvider.unregisterGroup();
+    super.dispose();
   }
 
   @override
@@ -412,7 +530,17 @@ class _MyOtpSlotState extends State<MyOtpSlot> {
   FocusNode get focusNode => widget.focusNode ?? _focusNode!;
   TextEditController? _controller;
   TextEditController get controller => widget.controller ?? _controller!;
-  late final int index;
+
+  /// The controller this slot registered with, used to unregister it.
+  TextEditController? _registeredController;
+
+  /// The position of this slot in its OTP.
+  int get index {
+    final registered = _registeredController;
+    if (registered == null) return 0;
+    final index = otpProvider.indexOfSlot(registered);
+    return index == -1 ? 0 : index;
+  }
 
   @override
   void initState() {
@@ -439,14 +567,16 @@ class _MyOtpSlotState extends State<MyOtpSlot> {
     }
 
     controller.text = widget.initialValue ?? kInvisibleCharCode;
-    index = otpProvider.registerSlot(
-      focusNode: focusNode,
-      controller: controller,
-    );
+    _registeredController = controller;
+    otpProvider.registerSlot(focusNode: focusNode, controller: controller);
   }
 
   @override
   void dispose() {
+    final registered = _registeredController;
+    if (registered != null) {
+      otpProvider.unregisterSlot(controller: registered);
+    }
     _focusNode?.dispose();
     _controller?.dispose();
     super.dispose();
@@ -548,6 +678,12 @@ class _MyOtpSlotState extends State<MyOtpSlot> {
           decoration: effectiveDecoration,
           textAlign: TextAlign.center,
           textInputAction: widget.textInputAction,
+          readOnly: otpProvider.widget.readOnly,
+          // The first slot receives a pasted or autofilled code and spreads
+          // it over the other slots.
+          autofillHints: index == 0
+              ? const [AutofillHints.oneTimeCode]
+              : const <String>[],
           onChanged: (v) {
             // sanitize the text and format it
             var sanitizedV = v.replaceAll(kInvisibleCharCode, '');
@@ -571,9 +707,14 @@ class _MyOtpSlotState extends State<MyOtpSlot> {
             // to all the slots
             // this condition happens only for the first slot
             if (sanitizedV.length > 1) {
+              final filled = [
+                sanitizedV.length,
+                otpProvider.widget.maxLength,
+                otpProvider.registeredOTPs.length,
+              ].reduce((a, b) => a < b ? a : b);
               otpProvider
                 ..setValues(sanitizedV)
-                ..jumpToSlot(sanitizedV.length - 1);
+                ..jumpToSlot(filled - 1);
             } else {
               if (sanitizedV.isEmpty) {
                 final previousText = controller.previous?.text ?? '';

@@ -163,6 +163,13 @@ class DataHandler<T> extends ChangeNotifier {
   /// Reference to the global configuration instance
   final DataHandlerConfig _config = DataHandlerConfig();
 
+  /// Incremented by each [refresh] call, so a slower earlier call cannot
+  /// overwrite the result of a later one.
+  int _refreshGeneration = 0;
+
+  /// Whether [dispose] has been called.
+  bool _disposed = false;
+
   /// Gets the current data state
   DataState get state => _state;
 
@@ -468,12 +475,19 @@ class DataHandler<T> extends ChangeNotifier {
   /// ```dart
   /// await userHandler.refresh(() => userService.getUsers());
   /// ```
+  ///
+  /// When refresh is called again before an earlier call completes, only the
+  /// latest call's result is applied. Results that arrive after [dispose] are
+  /// ignored.
   Future<void> refresh(Future<T> Function() dataFetcher) async {
+    final generation = ++_refreshGeneration;
     startLoading();
     try {
       final T newData = await dataFetcher();
+      if (_disposed || generation != _refreshGeneration) return;
       onSuccess(newData);
     } catch (error) {
+      if (_disposed || generation != _refreshGeneration) return;
       onError(error.toString());
     }
   }
@@ -496,6 +510,7 @@ class DataHandler<T> extends ChangeNotifier {
   /// It clears the data reference to help with garbage collection.
   @override
   void dispose() {
+    _disposed = true;
     _data = null;
     super.dispose();
   }
@@ -545,16 +560,25 @@ extension DataHandlerList<T extends List<R>, R> on DataHandler<T> {
     bool enabled = true,
     bool useGlobalWidgets = true,
   }) {
+    Widget empty(String message) =>
+        onEmptyList?.call(message) ?? Center(child: Text(message));
+
     return when(
       enabled: enabled,
       useGlobalWidgets: useGlobalWidgets,
       onSuccess: (T data) {
+        if (data.isEmpty) {
+          // A successful load of an empty list shows the empty state too.
+          return Builder(
+            builder: (context) =>
+                _getEmptyWidget(context, empty, useGlobalWidgets),
+          );
+        }
         return onSuccess(data);
       },
       onLoading: onLoading,
       onError: onError,
-      onEmpty: (String message) =>
-          onEmptyList?.call(message) ?? Center(child: Text(message)),
+      onEmpty: empty,
     );
   }
 }

@@ -128,8 +128,13 @@ class _MyRatingBarState extends State<MyRatingBar>
       _updateStarKeys();
     }
 
-    if (oldWidget.initialRating != widget.initialRating) {
-      _rating = widget.initialRating.clamp(0.0, widget.maxRating.toDouble());
+    final max = widget.maxRating.toDouble();
+    if (oldWidget.initialRating != widget.initialRating || _rating > max) {
+      // A changed initialRating wins; otherwise a lowered maxRating re-clamps
+      // the user's rating.
+      _rating = oldWidget.initialRating != widget.initialRating
+          ? widget.initialRating.clamp(0.0, max)
+          : max;
       _animation = Tween<double>(
         begin: _animation.value,
         end: _rating,

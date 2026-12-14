@@ -114,6 +114,73 @@ void main() {
     await disposeApp(tester);
   });
 
+  group('refresh() errors', () {
+    Future<GlobalKey<MyRefreshTriggerState>> pump(WidgetTester tester) async {
+      final key = GlobalKey<MyRefreshTriggerState>();
+      await pumpApp(
+        tester,
+        MyRefreshTrigger(
+          key: key,
+          completeDuration: const Duration(milliseconds: 100),
+          indicatorBuilder: (context, stage) =>
+              Text('stage ${stage.stage.name}'),
+          child: _list(),
+        ),
+      );
+      return key;
+    }
+
+    testWidgets('a failing callback is reported, not rethrown', (tester) async {
+      final key = await pump(tester);
+      final done = key.currentState!.refresh(
+        () => Future<void>.error(StateError('offline')),
+      );
+      await tester.pump();
+      await expectLater(done, completes);
+      await tester.pump();
+      expect(tester.takeException(), isA<StateError>());
+      // A failure does not show the completed stage.
+      expect(find.text('stage completed'), findsNothing);
+      await tester.pumpAndSettle();
+      expect(find.text('stage idle'), findsOneWidget);
+      await disposeApp(tester);
+    });
+
+    testWidgets('an overlapping refresh after a failure still finishes', (
+      tester,
+    ) async {
+      final key = await pump(tester);
+      final first = Completer<void>();
+      final calls = <String>[];
+      final a = key.currentState!.refresh(() {
+        calls.add('a');
+        return first.future;
+      });
+      await tester.pump();
+      final b = key.currentState!.refresh(() async => calls.add('b'));
+      await tester.pump();
+      first.completeError(StateError('offline'));
+      await a;
+      await b;
+      await tester.pump();
+      expect(tester.takeException(), isA<StateError>());
+      expect(calls, ['a', 'b']);
+      expect(find.text('stage completed'), findsOneWidget);
+      await tester.pump(const Duration(milliseconds: 100));
+      await tester.pumpAndSettle();
+      expect(find.text('stage idle'), findsOneWidget);
+
+      // Later refreshes run normally.
+      await key.currentState!.refresh(() async => calls.add('c'));
+      await tester.pump();
+      expect(calls, ['a', 'b', 'c']);
+      expect(find.text('stage completed'), findsOneWidget);
+      await tester.pump(const Duration(milliseconds: 100));
+      await tester.pumpAndSettle();
+      await disposeApp(tester);
+    });
+  });
+
   for (final reverse in [false, true]) {
     testWidgets('horizontal pull (reverse: $reverse) refreshes', (
       tester,

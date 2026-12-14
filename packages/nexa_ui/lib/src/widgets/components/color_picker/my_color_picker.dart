@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math' as math;
 import 'dart:ui' as ui;
 
 import 'package:flutter/foundation.dart';
@@ -643,12 +644,21 @@ class _MyColorPickerState extends State<MyColorPicker> {
   Object get _effectivePopoverGroupId =>
       widget.popoverGroupId ?? _internalPopoverGroupId;
 
+  /// A color reported by typing in an input but not yet recorded in the
+  /// recent colors: that waits for the input to be committed (submitted or
+  /// unfocused) or the popover to close, so each keystroke isn't recorded.
+  Color? _pendingHistory;
+
   @override
   void initState() {
     super.initState();
-    _popoverController = MyPopoverController();
+    _popoverController = MyPopoverController()..addListener(_onPopoverChanged);
     _internalPopoverGroupId = Object();
     widget.controller?.addListener(_onControllerChanged);
+  }
+
+  void _onPopoverChanged() {
+    if (!_popoverController.isOpen) _commitHistory();
   }
 
   @override
@@ -666,7 +676,9 @@ class _MyColorPickerState extends State<MyColorPicker> {
   @override
   void dispose() {
     widget.controller?.removeListener(_onControllerChanged);
-    _popoverController.dispose();
+    _popoverController
+      ..removeListener(_onPopoverChanged)
+      ..dispose();
     super.dispose();
   }
 
@@ -681,6 +693,23 @@ class _MyColorPickerState extends State<MyColorPicker> {
     setState(() => _previewValue = color);
     widget.controller?.value = color;
     widget.onChanged?.call(color);
+    _pendingHistory = null;
+    MyRecentColorsScope.maybeOf(context)?.add(color);
+  }
+
+  // A keystroke in an input: reported like a commit, but recorded in the
+  // recent colors only by [_commitHistory].
+  void _handleEdited(Color color) {
+    setState(() => _previewValue = color);
+    widget.controller?.value = color;
+    widget.onChanged?.call(color);
+    _pendingHistory = color;
+  }
+
+  void _commitHistory() {
+    final color = _pendingHistory;
+    if (color == null || !mounted) return;
+    _pendingHistory = null;
     MyRecentColorsScope.maybeOf(context)?.add(color);
   }
 
@@ -862,6 +891,8 @@ class _MyColorPickerState extends State<MyColorPicker> {
       onEyeDropperRequested: onEyeDropperRequested,
       onChanging: _handleChanging,
       onChanged: _handleChanged,
+      onEdited: _handleEdited,
+      onEditCommitted: _commitHistory,
     );
   }
 
@@ -1051,6 +1082,8 @@ class _MyColorPickerPanel extends StatefulWidget {
     this.onHistorySelected,
     this.onChanged,
     this.onChanging,
+    this.onEdited,
+    this.onEditCommitted,
   });
 
   final Color value;
@@ -1068,6 +1101,12 @@ class _MyColorPickerPanel extends StatefulWidget {
   final ValueChanged<Color>? onChanged;
   final ValueChanged<Color>? onChanging;
 
+  /// Called for each edit in an input; [onChanged] is used when null.
+  final ValueChanged<Color>? onEdited;
+
+  /// Called when an edited input is submitted or loses focus.
+  final VoidCallback? onEditCommitted;
+
   @override
   State<_MyColorPickerPanel> createState() => _MyColorPickerPanelState();
 }
@@ -1075,6 +1114,12 @@ class _MyColorPickerPanel extends StatefulWidget {
 class _MyColorPickerPanelState extends State<_MyColorPickerPanel> {
   late MyColorPickerMode _mode;
   late Color _value;
+
+  /// The edited color as hue, saturation and value: the source of truth for
+  /// the plane, the hue slider and the HSL/HSV inputs. Greys, black and white
+  /// have no hue of their own, so deriving it from [_value] would reset it to
+  /// red (0) whenever the color passes through one.
+  late HSVColor _hsv;
   bool _showHistory = false;
 
   @override
@@ -1082,29 +1127,61 @@ class _MyColorPickerPanelState extends State<_MyColorPickerPanel> {
     super.initState();
     _mode = widget.initialMode;
     _value = widget.value;
+    _hsv = HSVColor.fromColor(widget.value);
   }
 
   @override
   void didUpdateWidget(covariant _MyColorPickerPanel oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (oldWidget.value != widget.value) {
-      _value = widget.value;
+    // A value equal to ours is the parent echoing our own change.
+    if (oldWidget.value != widget.value && widget.value != _value) {
+      _setColor(widget.value);
     }
   }
 
+  void _setColor(Color color) {
+    _hsv = _hsvFor(color, previous: _hsv, previousColor: _value);
+    _value = color;
+  }
+
+  void _setHsv(HSVColor hsv) {
+    _hsv = hsv;
+    _value = hsv.toColor();
+  }
+
   void _emitChanging(Color color) {
-    setState(() => _value = color);
+    setState(() => _setColor(color));
     widget.onChanging?.call(color);
   }
 
   void _emitChanged(Color color) {
-    setState(() => _value = color);
+    setState(() => _setColor(color));
     widget.onChanged?.call(color);
+  }
+
+  void _emitHsvChanging(HSVColor hsv) {
+    setState(() => _setHsv(hsv));
+    widget.onChanging?.call(_value);
+  }
+
+  void _emitHsvChanged(HSVColor hsv) {
+    setState(() => _setHsv(hsv));
+    widget.onChanged?.call(_value);
+  }
+
+  void _emitEdited(Color color) {
+    setState(() => _setColor(color));
+    (widget.onEdited ?? widget.onChanged)?.call(color);
+  }
+
+  void _emitHsvEdited(HSVColor hsv) {
+    setState(() => _setHsv(hsv));
+    (widget.onEdited ?? widget.onChanged)?.call(_value);
   }
 
   void _selectHistoryColor(Color color) {
     setState(() {
-      _value = color;
+      _setColor(color);
       if (widget.layout == _MyColorPickerPanelLayout.stacked &&
           widget.showHistoryView == null) {
         _showHistory = false;
@@ -1133,9 +1210,10 @@ class _MyColorPickerPanelState extends State<_MyColorPickerPanel> {
     return RepaintBoundary(
       child: _ColorPlane(
         color: _value,
+        hsv: _hsv,
         mode: _mode,
-        onChanging: _emitChanging,
-        onChanged: _emitChanged,
+        onChanging: _emitHsvChanging,
+        onChanged: _emitHsvChanged,
       ),
     );
   }
@@ -1161,9 +1239,10 @@ class _MyColorPickerPanelState extends State<_MyColorPickerPanel> {
                 child: RepaintBoundary(
                   child: _HueSlider(
                     color: _value,
+                    hsv: _hsv,
                     axis: Axis.vertical,
-                    onChanging: _emitChanging,
-                    onChanged: _emitChanged,
+                    onChanging: _emitHsvChanging,
+                    onChanged: _emitHsvChanged,
                   ),
                 ),
               ),
@@ -1224,9 +1303,10 @@ class _MyColorPickerPanelState extends State<_MyColorPickerPanel> {
             child: RepaintBoundary(
               child: _HueSlider(
                 color: _value,
+                hsv: _hsv,
                 axis: Axis.horizontal,
-                onChanging: _emitChanging,
-                onChanged: _emitChanged,
+                onChanging: _emitHsvChanging,
+                onChanged: _emitHsvChanged,
               ),
             ),
           ),
@@ -1286,11 +1366,14 @@ class _MyColorPickerPanelState extends State<_MyColorPickerPanel> {
         Expanded(
           child: _ColorInputs(
             value: _value,
+            hsv: _hsv,
             mode: _mode,
             showAlpha: widget.showAlpha,
             overlayGroupId: widget.overlayGroupId,
             onModeChanged: (mode) => setState(() => _mode = mode),
-            onChanged: _emitChanged,
+            onChanged: _emitEdited,
+            onHsvChanged: _emitHsvEdited,
+            onCommitted: widget.onEditCommitted,
           ),
         ),
       ],
@@ -1316,19 +1399,25 @@ class _MyColorPickerPanelState extends State<_MyColorPickerPanel> {
 class _ColorInputs extends StatelessWidget {
   const _ColorInputs({
     required this.value,
+    required this.hsv,
     required this.mode,
     required this.showAlpha,
     required this.overlayGroupId,
     required this.onModeChanged,
     required this.onChanged,
+    required this.onHsvChanged,
+    this.onCommitted,
   });
 
   final Color value;
+  final HSVColor hsv;
   final MyColorPickerMode mode;
   final bool showAlpha;
   final Object overlayGroupId;
   final ValueChanged<MyColorPickerMode> onModeChanged;
   final ValueChanged<Color> onChanged;
+  final ValueChanged<HSVColor> onHsvChanged;
+  final VoidCallback? onCommitted;
 
   @override
   Widget build(BuildContext context) {
@@ -1386,6 +1475,7 @@ class _ColorInputs extends StatelessWidget {
         value: _channel(value.r).toString(),
         placeholder: 'R',
         max: 255,
+        onCommitted: onCommitted,
         onChanged: (number) =>
             onChanged(value.withValues(red: number.clamp(0, 255) / 255)),
       ),
@@ -1394,6 +1484,7 @@ class _ColorInputs extends StatelessWidget {
         value: _channel(value.g).toString(),
         placeholder: 'G',
         max: 255,
+        onCommitted: onCommitted,
         onChanged: (number) =>
             onChanged(value.withValues(green: number.clamp(0, 255) / 255)),
       ),
@@ -1402,6 +1493,7 @@ class _ColorInputs extends StatelessWidget {
         value: _channel(value.b).toString(),
         placeholder: 'B',
         max: 255,
+        onCommitted: onCommitted,
         onChanged: (number) =>
             onChanged(value.withValues(blue: number.clamp(0, 255) / 255)),
       ),
@@ -1411,6 +1503,7 @@ class _ColorInputs extends StatelessWidget {
           value: _channel(value.a).toString(),
           placeholder: 'A',
           max: 255,
+          onCommitted: onCommitted,
           onChanged: (number) =>
               onChanged(value.withValues(alpha: number.clamp(0, 255) / 255)),
         ),
@@ -1418,31 +1511,35 @@ class _ColorInputs extends StatelessWidget {
   }
 
   List<Widget> _buildHslInputs() {
-    final hsl = HSLColor.fromColor(value);
+    final hsl = _hsvToHsl(hsv);
+    void emit(HSLColor next) => onHsvChanged(_hslToHsv(next));
     return [
       _NumberInput(
         key: const Key('my-color-picker-hsl-h-input'),
         value: hsl.hue.round().toString(),
         placeholder: 'H',
         max: 360,
+        onCommitted: onCommitted,
         onChanged: (number) =>
-            onChanged(hsl.withHue(number.clamp(0, 360).toDouble()).toColor()),
+            emit(hsl.withHue(number.clamp(0, 360).toDouble())),
       ),
       _NumberInput(
         key: const Key('my-color-picker-hsl-s-input'),
         value: (hsl.saturation * 100).round().toString(),
         placeholder: 'S',
         max: 100,
+        onCommitted: onCommitted,
         onChanged: (number) =>
-            onChanged(hsl.withSaturation(number.clamp(0, 100) / 100).toColor()),
+            emit(hsl.withSaturation(number.clamp(0, 100) / 100)),
       ),
       _NumberInput(
         key: const Key('my-color-picker-hsl-l-input'),
         value: (hsl.lightness * 100).round().toString(),
         placeholder: 'L',
         max: 100,
+        onCommitted: onCommitted,
         onChanged: (number) =>
-            onChanged(hsl.withLightness(number.clamp(0, 100) / 100).toColor()),
+            emit(hsl.withLightness(number.clamp(0, 100) / 100)),
       ),
       if (showAlpha)
         _NumberInput(
@@ -1450,38 +1547,41 @@ class _ColorInputs extends StatelessWidget {
           value: (value.a * 100).round().toString(),
           placeholder: 'A',
           max: 100,
+          onCommitted: onCommitted,
           onChanged: (number) =>
-              onChanged(value.withValues(alpha: number.clamp(0, 100) / 100)),
+              onHsvChanged(hsv.withAlpha(number.clamp(0, 100) / 100)),
         ),
     ];
   }
 
   List<Widget> _buildHsvInputs() {
-    final hsv = HSVColor.fromColor(value);
     return [
       _NumberInput(
         key: const Key('my-color-picker-hsv-h-input'),
         value: hsv.hue.round().toString(),
         placeholder: 'H',
         max: 360,
+        onCommitted: onCommitted,
         onChanged: (number) =>
-            onChanged(hsv.withHue(number.clamp(0, 360).toDouble()).toColor()),
+            onHsvChanged(hsv.withHue(number.clamp(0, 360).toDouble())),
       ),
       _NumberInput(
         key: const Key('my-color-picker-hsv-s-input'),
         value: (hsv.saturation * 100).round().toString(),
         placeholder: 'S',
         max: 100,
+        onCommitted: onCommitted,
         onChanged: (number) =>
-            onChanged(hsv.withSaturation(number.clamp(0, 100) / 100).toColor()),
+            onHsvChanged(hsv.withSaturation(number.clamp(0, 100) / 100)),
       ),
       _NumberInput(
         key: const Key('my-color-picker-hsv-v-input'),
         value: (hsv.value * 100).round().toString(),
         placeholder: 'V',
         max: 100,
+        onCommitted: onCommitted,
         onChanged: (number) =>
-            onChanged(hsv.withValue(number.clamp(0, 100) / 100).toColor()),
+            onHsvChanged(hsv.withValue(number.clamp(0, 100) / 100)),
       ),
       if (showAlpha)
         _NumberInput(
@@ -1489,8 +1589,9 @@ class _ColorInputs extends StatelessWidget {
           value: (value.a * 100).round().toString(),
           placeholder: 'A',
           max: 100,
+          onCommitted: onCommitted,
           onChanged: (number) =>
-              onChanged(value.withValues(alpha: number.clamp(0, 100) / 100)),
+              onHsvChanged(hsv.withAlpha(number.clamp(0, 100) / 100)),
         ),
     ];
   }
@@ -1503,6 +1604,7 @@ class _ColorInputs extends StatelessWidget {
           key: const Key('my-color-picker-hex-input'),
           value: _formatColor(value, showAlpha: showAlpha),
           placeholder: showAlpha ? '#AARRGGBB' : '#RRGGBB',
+          onCommitted: onCommitted,
           inputFormatters: [
             FilteringTextInputFormatter.allow(RegExp(r'[#a-fA-F0-9]')),
             LengthLimitingTextInputFormatter(showAlpha ? 9 : 7),
@@ -1532,6 +1634,7 @@ class _NumberInput extends StatelessWidget {
     required this.placeholder,
     required this.max,
     required this.onChanged,
+    this.onCommitted,
     super.key,
   });
 
@@ -1539,6 +1642,7 @@ class _NumberInput extends StatelessWidget {
   final String placeholder;
   final int max;
   final ValueChanged<double> onChanged;
+  final VoidCallback? onCommitted;
 
   @override
   Widget build(BuildContext context) {
@@ -1553,6 +1657,7 @@ class _NumberInput extends StatelessWidget {
           FilteringTextInputFormatter.digitsOnly,
           LengthLimitingTextInputFormatter(max == 360 ? 3 : 3),
         ],
+        onCommitted: onCommitted,
         onChanged: (text) {
           final number = double.tryParse(text);
           if (number != null) onChanged(number);
@@ -1567,6 +1672,7 @@ class _TextValueInput extends StatefulWidget {
     required this.value,
     required this.placeholder,
     required this.onChanged,
+    this.onCommitted,
     this.keyboardType,
     this.inputFormatters,
     super.key,
@@ -1575,6 +1681,9 @@ class _TextValueInput extends StatefulWidget {
   final String value;
   final String placeholder;
   final ValueChanged<String> onChanged;
+
+  /// Called once edits are committed: on submit or when focus leaves.
+  final VoidCallback? onCommitted;
   final TextInputType? keyboardType;
   final List<TextInputFormatter>? inputFormatters;
 
@@ -1609,10 +1718,24 @@ class _TextValueInputState extends State<_TextValueInput> {
     super.dispose();
   }
 
+  bool _edited = false;
+
   void _handleFocus() {
-    if (!_focusNode.hasFocus && widget.value != _controller.text) {
-      _controller.text = widget.value;
+    if (!_focusNode.hasFocus) {
+      _commit();
+      if (widget.value != _controller.text) _controller.text = widget.value;
     }
+  }
+
+  void _handleChanged(String text) {
+    _edited = true;
+    widget.onChanged(text);
+  }
+
+  void _commit() {
+    if (!_edited) return;
+    _edited = false;
+    widget.onCommitted?.call();
   }
 
   @override
@@ -1623,7 +1746,8 @@ class _TextValueInputState extends State<_TextValueInput> {
       placeholder: widget.placeholder,
       keyboardType: widget.keyboardType,
       inputFormatters: widget.inputFormatters,
-      onChanged: widget.onChanged,
+      onChanged: _handleChanged,
+      onSubmitted: (_) => _commit(),
     );
   }
 }
@@ -1631,36 +1755,36 @@ class _TextValueInputState extends State<_TextValueInput> {
 class _ColorPlane extends StatefulWidget {
   const _ColorPlane({
     required this.color,
+    required this.hsv,
     required this.mode,
     this.onChanging,
     this.onChanged,
   });
 
   final Color color;
+  final HSVColor hsv;
   final MyColorPickerMode mode;
-  final ValueChanged<Color>? onChanging;
-  final ValueChanged<Color>? onChanged;
+  final ValueChanged<HSVColor>? onChanging;
+  final ValueChanged<HSVColor>? onChanged;
 
   @override
   State<_ColorPlane> createState() => _ColorPlaneState();
 }
 
 class _ColorPlaneState extends State<_ColorPlane> {
-  Color? _latestDragColor;
+  HSVColor? _latestDragColor;
 
-  Color _colorAt(Offset local, Size size) {
+  // The hue comes from the picker's state, not from the color: a grey or
+  // black has no hue of its own.
+  HSVColor _colorAt(Offset local, Size size) {
     final dx = (local.dx / size.width).clamp(0.0, 1.0);
     final dy = (local.dy / size.height).clamp(0.0, 1.0);
-    final hsv = HSVColor.fromColor(widget.color);
-    final hsl = HSLColor.fromColor(widget.color);
+    final hsv = widget.hsv;
     return switch (widget.mode) {
-      MyColorPickerMode.hsl => HSLColor.fromAHSL(
-        widget.color.a,
-        hsl.hue,
-        dy,
-        dx,
-      ).toColor(),
-      _ => HSVColor.fromAHSV(widget.color.a, hsv.hue, dy, dx).toColor(),
+      MyColorPickerMode.hsl => _hslToHsv(
+        HSLColor.fromAHSL(hsv.alpha, hsv.hue, dy, dx),
+      ),
+      _ => HSVColor.fromAHSV(hsv.alpha, hsv.hue, dy, dx),
     };
   }
 
@@ -1693,13 +1817,13 @@ class _ColorPlaneState extends State<_ColorPlane> {
             borderRadius: MyBorderRadius.medium,
             child: CustomPaint(
               painter: _ColorPlanePainter(
-                color: widget.color,
+                hue: widget.hsv.hue,
                 mode: widget.mode,
               ),
               child: Stack(
                 children: [
                   Align(
-                    alignment: _planeAlignment(widget.color, widget.mode),
+                    alignment: _planeAlignment(widget.hsv, widget.mode),
                     child: _ColorHandle(color: widget.color),
                   ),
                 ],
@@ -1715,28 +1839,30 @@ class _ColorPlaneState extends State<_ColorPlane> {
 class _HueSlider extends StatefulWidget {
   const _HueSlider({
     required this.color,
+    required this.hsv,
     required this.axis,
     this.onChanging,
     this.onChanged,
   });
 
   final Color color;
+  final HSVColor hsv;
   final Axis axis;
-  final ValueChanged<Color>? onChanging;
-  final ValueChanged<Color>? onChanged;
+  final ValueChanged<HSVColor>? onChanging;
+  final ValueChanged<HSVColor>? onChanged;
 
   @override
   State<_HueSlider> createState() => _HueSliderState();
 }
 
 class _HueSliderState extends State<_HueSlider> {
-  Color? _latestDragColor;
+  HSVColor? _latestDragColor;
 
-  Color _colorAt(Offset local, Size size) {
+  HSVColor _colorAt(Offset local, Size size) {
     final ratio = widget.axis == Axis.horizontal
         ? (local.dx / size.width).clamp(0.0, 1.0)
         : (local.dy / size.height).clamp(0.0, 1.0);
-    return HSVColor.fromColor(widget.color).withHue(ratio * 360).toColor();
+    return widget.hsv.withHue(ratio * 360);
   }
 
   void _updateDrag(Offset local, Size size) {
@@ -1753,7 +1879,7 @@ class _HueSliderState extends State<_HueSlider> {
 
   @override
   Widget build(BuildContext context) {
-    final hue = HSVColor.fromColor(widget.color).hue / 360;
+    final hue = widget.hsv.hue / 360;
     return LayoutBuilder(
       builder: (context, constraints) {
         final size = Size(constraints.maxWidth, constraints.maxHeight);
@@ -1994,19 +2120,15 @@ class _SliderHandle extends StatelessWidget {
 }
 
 class _ColorPlanePainter extends CustomPainter {
-  const _ColorPlanePainter({required this.color, required this.mode});
+  const _ColorPlanePainter({required this.hue, required this.mode});
 
-  final Color color;
+  final double hue;
   final MyColorPickerMode mode;
 
   @override
   void paint(Canvas canvas, Size size) {
     final rect = Offset.zero & size;
-    final hueColor = HSVColor.fromColor(color)
-        .withSaturation(1)
-        .withValue(1)
-        .withAlpha(1)
-        .toColor();
+    final hueColor = HSVColor.fromAHSV(1, hue, 1, 1).toColor();
     final isHsl = mode == MyColorPickerMode.hsl;
     canvas.drawRect(
       rect,
@@ -2044,7 +2166,7 @@ class _ColorPlanePainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant _ColorPlanePainter oldDelegate) =>
-      oldDelegate.color != color || oldDelegate.mode != mode;
+      oldDelegate.hue != hue || oldDelegate.mode != mode;
 }
 
 class _HueSliderPainter extends CustomPainter {
@@ -2244,13 +2366,57 @@ String _formatColor(Color color, {required bool showAlpha}) {
 
 int _channel(double value) => (value * 255).round().clamp(0, 255);
 
-Alignment _planeAlignment(Color color, MyColorPickerMode mode) {
+Alignment _planeAlignment(HSVColor hsv, MyColorPickerMode mode) {
   if (mode == MyColorPickerMode.hsl) {
-    final hsl = HSLColor.fromColor(color);
+    final hsl = _hsvToHsl(hsv);
     return Alignment(hsl.lightness * 2 - 1, hsl.saturation * 2 - 1);
   }
-  final hsv = HSVColor.fromColor(color);
   return Alignment(hsv.value * 2 - 1, hsv.saturation * 2 - 1);
+}
+
+/// [color] as HSV, keeping [previous]'s hue (and saturation) where [color]
+/// doesn't determine them: a grey has no hue and black no saturation either.
+/// A change of opacity alone keeps [previous] as it is.
+HSVColor _hsvFor(
+  Color color, {
+  required HSVColor previous,
+  required Color previousColor,
+}) {
+  if (color.withValues(alpha: 1) == previousColor.withValues(alpha: 1)) {
+    return previous.withAlpha(color.a);
+  }
+  final next = HSVColor.fromColor(color);
+  if (next.value == 0) {
+    return next.withHue(previous.hue).withSaturation(previous.saturation);
+  }
+  if (next.saturation == 0) return next.withHue(previous.hue);
+  return next;
+}
+
+/// Converts between HSV and HSL without going through a [Color], so the hue
+/// survives for greys, black and white.
+HSVColor _hslToHsv(HSLColor hsl) {
+  final l = hsl.lightness;
+  final v = l + hsl.saturation * math.min(l, 1 - l);
+  final s = v == 0 ? 0.0 : 2 * (1 - l / v);
+  return HSVColor.fromAHSV(
+    hsl.alpha,
+    hsl.hue,
+    s.clamp(0.0, 1.0),
+    v.clamp(0.0, 1.0),
+  );
+}
+
+HSLColor _hsvToHsl(HSVColor hsv) {
+  final v = hsv.value;
+  final l = v * (1 - hsv.saturation / 2);
+  final s = (l == 0 || l == 1) ? 0.0 : (v - l) / math.min(l, 1 - l);
+  return HSLColor.fromAHSL(
+    hsv.alpha,
+    hsv.hue,
+    s.clamp(0.0, 1.0),
+    l.clamp(0.0, 1.0),
+  );
 }
 
 Color _withPreviousAlpha(Color next, Color previous, bool showAlpha) {

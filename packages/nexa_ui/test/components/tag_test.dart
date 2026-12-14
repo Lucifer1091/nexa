@@ -102,4 +102,36 @@ void main() {
     expect(values, [true, false, false]);
     await disposeApp(tester);
   });
+
+  testWidgets('an uncontrolled MySelectTag survives a same-prop rebuild', (
+    tester,
+  ) async {
+    final changes = <bool>[];
+    Widget build(bool selected) => Center(
+      child: MySelectTag(
+        'Pick',
+        isSelected: selected,
+        onSelectChanged: changes.add,
+      ),
+    );
+    await pumpApp(tester, build(false));
+    await tester.tap(find.text('Pick'));
+    await tester.pump();
+    expect(changes, [true]);
+
+    await tester.pumpWidget(buildTestApp(build(false)));
+    await tester.pump();
+    // Still selected, so the next tap deselects.
+    await tester.tap(find.text('Pick'));
+    await tester.pump();
+    expect(changes, [true, false]);
+
+    // A changed prop is still followed.
+    await tester.pumpWidget(buildTestApp(build(true)));
+    await tester.pump();
+    await tester.tap(find.text('Pick'));
+    await tester.pump();
+    expect(changes, [true, false, false]);
+    await disposeApp(tester);
+  });
 }

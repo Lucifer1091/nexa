@@ -14,6 +14,10 @@ enum MyMarqueeDirection {
 /// Scrolls [child] back and forth automatically when it overflows.
 ///
 /// Nothing moves when the child fits in the available space.
+///
+/// The scroll loop restarts when the configuration changes, when the content
+/// or viewport size changes, or when [child] is replaced by a widget of a
+/// different type or key. Rebuilding with an equal child does not restart it.
 class MyMarqueeWidget extends StatefulWidget {
   /// Creates a [MyMarqueeWidget].
   const MyMarqueeWidget({
@@ -67,7 +71,7 @@ class _MyMarqueeWidgetState extends State<MyMarqueeWidget> {
   @override
   void didUpdateWidget(covariant MyMarqueeWidget oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (oldWidget.child != widget.child ||
+    if (!Widget.canUpdate(oldWidget.child, widget.child) ||
         oldWidget.direction != widget.direction ||
         oldWidget.textDirection != widget.textDirection ||
         oldWidget.marqueedirection != widget.marqueedirection ||

@@ -247,20 +247,25 @@ class _MyButtonState extends State<MyButton> {
       _state.update(WidgetState.disabled, !widget.enabled);
     }
 
-    if (oldWidget.focus.focusNode != null && widget.focus.focusNode == null) {
-      oldWidget.focus.focusNode!.removeListener(onFocusChange);
-      _focusNode?.dispose();
-      _focusNode = null;
-      _focusNode = FocusNode();
+    if (oldWidget.focus.focusNode != widget.focus.focusNode) {
+      final FocusNode oldNode = oldWidget.focus.focusNode ?? _focusNode!;
+      oldNode.removeListener(onFocusChange);
+      if (widget.focus.focusNode == null) {
+        _focusNode ??= FocusNode();
+      } else {
+        _focusNode?.dispose();
+        _focusNode = null;
+      }
       focusNode.addListener(onFocusChange);
+      _state.update(WidgetState.focused, focusNode.hasFocus);
     }
     _updateParams();
   }
 
   @override
   void dispose() {
-    _state.dispose();
     focusNode.removeListener(onFocusChange);
+    _state.dispose();
     _focusNode?.dispose();
     _focusNode = null;
     super.dispose();

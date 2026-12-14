@@ -21,13 +21,19 @@ extension ContextSizeExtension on BuildContext {
   NavigatorState? get navigator => Navigator.maybeOf(this);
 
   /// Returns the current logical screen size from [MediaQuery].
+  ///
+  /// Note: `context.size` does not reach this getter. [BuildContext.size] is an
+  /// instance member, and instance members always win over extension members,
+  /// so `context.size` returns the size of the context's render box instead.
+  /// Call `MediaQuery.sizeOf(context)` (or use [width] / [height]) for the
+  /// screen size. This getter is due to be renamed.
   Size get size => MediaQuery.sizeOf(this);
 
-  /// Returns `size.width`.
-  double get width => size.width;
+  /// Returns the screen width from [MediaQuery.sizeOf].
+  double get width => MediaQuery.sizeOf(this).width;
 
-  /// Returns `size.height`.
-  double get height => size.height;
+  /// Returns the screen height from [MediaQuery.sizeOf].
+  double get height => MediaQuery.sizeOf(this).height;
 
   /// Returns the nearest [MediaQueryData].
   MediaQueryData get mediaQuery => MediaQuery.of(this);

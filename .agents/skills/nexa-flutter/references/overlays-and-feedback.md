@@ -63,7 +63,7 @@ fading barrier.
 It is the route pushed by [MyBottomSheet.floating].
 
 Owned public members:
-- `BottomSheetRoute ({required super.builder, required super.isScrollControlled, super.capturedThemes, super.barrierLabel, super.barrierOnTapHint, super.shape, super.clipBehavior, super.constraints, super.isDismissible = true, super.enableDrag = true, super.settings})`
+- `BottomSheetRoute ({required super.builder, required super.isScrollControlled, super.capturedThemes, super.barrierLabel, super.barrierOnTapHint, super.shape, super.clipBehavior, super.constraints, super.isDismissible = true, super.enableDrag = true, super.useSafeArea = false, super.settings})`
 - `Widget buildModalBarrier ()`
 
 ### `MyBottomSheet`
@@ -76,7 +76,7 @@ Owned public members:
 Helpers for showing bottom sheets.
 
 Owned public members:
-- `static ClipRRect buildBottomSheetContent (BuildContext context, {required Widget bottomSheet, Widget? header, String? title, bool showDivider = true, bool showTopBar = true})`
+- `static ClipRRect buildBottomSheetContent (BuildContext context, {required Widget bottomSheet, Widget? header, String? title, bool showDivider = true, bool showTopBar = true, Color? color})`
 - `static Future<T?> floating <T> ({required BuildContext context, required WidgetBuilder builder, String? barrierLabel, ShapeBorder? shape, Clip? clipBehavior, BoxConstraints? constraints, bool isScrollControlled = false, bool useRootNavigator = false, bool isDismissible = true, bool enableDrag = true, bool useSafeArea = false, RouteSettings? routeSettings})`
 - `static Future<T?> show <T> (BuildContext context, {required Widget bottomSheet, String? title, Widget? header, Color? color, Duration? duration, bool isScrollControlled = false, double? maxHeight, double? maxWidth, bool showDivider = true, bool isDismissible = true, bool showTopBar = true})`
 - `static Future<dynamic> showBottomSheetOrDialog ({required BuildContext context, required Widget child, BottomSheetDialog bottomSheetDialog = BottomSheetDialog.dialog, bool floating = false})`

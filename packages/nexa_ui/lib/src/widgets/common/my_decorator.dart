@@ -126,32 +126,35 @@ class MyDecorator extends StatelessWidget {
       ),
     };
 
-    Widget decorated = Container(
+    // Keep the same tree shape whether or not the focus ring is shown, so the
+    // child keeps its state when keyboard focus arrives or leaves.
+    final decorated = Container(
       decoration: primaryDecoration,
-      padding: border?.padding,
+      padding: border?.padding ?? EdgeInsets.zero,
       child: child,
     );
 
-    if (enabled &&
-        secondaryBorder != null &&
-        !effectiveDisableSecondaryBorder) {
-      decorated = Padding(
-        padding: secondaryBorder.padding ?? EdgeInsets.zero,
-        child: CustomPaint(
-          foregroundPainter: _MyOutwardBorderPainter(
-            border: secondaryBorder.toBorder(),
-            offset: secondaryBorder.offset ?? 0,
-            radius:
-                secondaryBorder.radius?.resolve(textDirection) ??
-                BorderRadius.zero,
-            textDirection: textDirection,
-          ),
-          child: decorated,
-        ),
-      );
-    }
+    final showSecondary =
+        enabled && secondaryBorder != null && !effectiveDisableSecondaryBorder;
 
-    return decorated;
+    return Padding(
+      padding: showSecondary
+          ? secondaryBorder.padding ?? EdgeInsets.zero
+          : EdgeInsets.zero,
+      child: CustomPaint(
+        foregroundPainter: showSecondary
+            ? _MyOutwardBorderPainter(
+                border: secondaryBorder.toBorder(),
+                offset: secondaryBorder.offset ?? 0,
+                radius:
+                    secondaryBorder.radius?.resolve(textDirection) ??
+                    BorderRadius.zero,
+                textDirection: textDirection,
+              )
+            : null,
+        child: decorated,
+      ),
+    );
   }
 }
 

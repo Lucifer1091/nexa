@@ -165,7 +165,6 @@ class MyText extends StatelessWidget {
     if (textSpan == null) {
       return Text(
         text!,
-        key: key,
         style: effectiveTextStyle,
         strutStyle: strutStyle,
         textAlign: textAlign,

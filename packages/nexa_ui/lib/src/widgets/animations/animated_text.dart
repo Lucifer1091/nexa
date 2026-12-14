@@ -47,7 +47,8 @@ class AnimatedTypewriter extends AnimatedText {
   @override
   Duration get remaining =>
       speed *
-      (textCharacters.length + extraLengthForBlinks - _typewriterText.value);
+      ((textCharacters.length + extraLengthForBlinks) *
+          (1 - _typewriterText.value.clamp(0, 1)));
 
   @override
   void initAnimation(AnimationController controller) {
@@ -345,6 +346,20 @@ class _AnimatedTextKitState extends State<AnimatedTextKit>
   void initState() {
     super.initState();
     _initAnimation();
+  }
+
+  @override
+  void didUpdateWidget(AnimatedTextKit oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    // The list got shorter than the current position: start over from the
+    // first text instead of indexing past the end.
+    if (_index >= widget.texts.length) {
+      _timer?.cancel();
+      _controller.dispose();
+      _index = 0;
+      _isCurrentlyPausing = false;
+      _initAnimation();
+    }
   }
 
   @override

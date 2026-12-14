@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:material_ui/material_ui.dart';
 
 import 'package:nexa_core/nexa_core.dart';
@@ -261,6 +263,10 @@ class MyTable extends StatefulWidget {
   State<MyTable> createState() => MyTableState();
 }
 
+/// The narrowest width given to a column without its own width when the
+/// table scrolls horizontally.
+const double _kMinUnsizedColumnWidth = 100;
+
 /// The state of a [MyTable].
 class MyTableState extends State<MyTable> {
   bool? _sortable;
@@ -298,7 +304,25 @@ class MyTableState extends State<MyTable> {
     return widget.columns.where((col) => col.fixed == fixed).toList();
   }
 
-  Widget _getTableHeader(BuildContext context) {
+  /// Wraps [cell] to the width of [column]: its own width when set, else
+  /// [unsizedWidth] when the table scrolls horizontally (an [Expanded] has no
+  /// bounded width to fill there), else an even share of the row.
+  Widget _sizedCell(MyTableColumn column, Widget cell, double? unsizedWidth) {
+    final width = column.width ?? unsizedWidth;
+    if (width != null) return SizedBox(width: width, child: cell);
+    return Expanded(child: cell);
+  }
+
+  /// The width of a column without its own width when the columns overflow
+  /// [tableWidth] and the table scrolls horizontally.
+  double _unsizedColumnWidth(double tableWidth) {
+    final unsized = widget.columns.where((col) => col.width == null).length;
+    if (unsized == 0) return 0;
+    final remaining = tableWidth - _getColumnsWidth();
+    return math.max(remaining / unsized, _kMinUnsizedColumnWidth);
+  }
+
+  Widget _getTableHeader(BuildContext context, [double? unsizedWidth]) {
     final fixedLeftCol = _getColumns(MyTableColumnFixed.left);
     final fixedNonCol = _getColumns(MyTableColumnFixed.none);
     final fixedRightCol = _getColumns(MyTableColumnFixed.right);
@@ -311,11 +335,7 @@ class MyTableState extends State<MyTable> {
 
     for (var i = 0; i < fixedLeftCol.length; i++) {
       final cell = _getCell(fixedLeftCol[i], true, null, start, i == 0);
-      if (fixedLeftCol[i].width != null) {
-        fixedLeftCells.add(SizedBox(width: fixedLeftCol[i].width, child: cell));
-      } else {
-        fixedLeftCells.add(Expanded(child: cell));
-      }
+      fixedLeftCells.add(_sizedCell(fixedLeftCol[i], cell, unsizedWidth));
       start++;
     }
 
@@ -323,30 +343,20 @@ class MyTableState extends State<MyTable> {
 
     for (var i = 0; i < fixedNonCol.length; i++) {
       final cell = _getCell(fixedNonCol[i], true, null, start, i == 0);
-      if (fixedNonCol[i].width != null) {
-        cells.add(SizedBox(width: fixedNonCol[i].width, child: cell));
-      } else {
-        cells.add(Expanded(child: cell));
-      }
+      cells.add(_sizedCell(fixedNonCol[i], cell, unsizedWidth));
       start++;
     }
 
     for (var i = 0; i < fixedRightCol.length; i++) {
       final cell = _getCell(fixedRightCol[i], true, null, start, i == 0);
-      if (fixedRightCol[i].width != null) {
-        fixedRightCells.add(
-          SizedBox(width: fixedRightCol[i].width, child: cell),
-        );
-      } else {
-        fixedRightCells.add(Expanded(child: cell));
-      }
+      fixedRightCells.add(_sizedCell(fixedRightCol[i], cell, unsizedWidth));
       start++;
     }
 
     return Row(children: [...fixedLeftCells, ...cells, ...fixedRightCells]);
   }
 
-  Widget _getTableContent(BuildContext context) {
+  Widget _getTableContent(BuildContext context, [double? unsizedWidth]) {
     if (widget.loading ?? false) {
       return _getLoader();
     }
@@ -375,11 +385,7 @@ class MyTableState extends State<MyTable> {
           j == (fixedLeftCol.length - 1) ||
               j == (fixedLeftCol.length + fixedNonCol.length),
         );
-        if (headerCol[j].width != null) {
-          row.add(SizedBox(width: headerCol[j].width, child: cell));
-        } else {
-          row.add(Expanded(child: cell));
-        }
+        row.add(_sizedCell(headerCol[j], cell, unsizedWidth));
       }
 
       cells.add(
@@ -519,12 +525,15 @@ class MyTableState extends State<MyTable> {
               _checkAll = checked ?? false;
               _hasChecked = checked ?? false ? _totalSelectable : 0;
               final data = widget.data ?? const <Json>[];
+              final selectList = <Json>[];
               for (var i = 0; i < data.length; i++) {
-                if (_selectableColumn.selectable?.call(i, data[i]) ?? true) {
+                if (_isSelectable(i, data[i])) {
                   _checkedList[i] = checked ?? false;
                 }
+                // Rows that can't be selected keep their state.
+                if (_checkedList[i]) selectList.add(data[i]);
               }
-              widget.onSelect?.call(checked ?? false ? widget.data : []);
+              widget.onSelect?.call(selectList);
             });
           },
         );
@@ -652,19 +661,43 @@ class MyTableState extends State<MyTable> {
     final ascending = _sortable;
     if (ascending != null && field != null) {
       order.sort((a, b) {
-        final aValue = data[a][field];
-        final bValue = data[b][field];
-        var result = 0;
-        if (aValue is Comparable && bValue is Comparable) {
-          result = ascending
-              ? aValue.compareTo(bValue)
-              : bValue.compareTo(aValue);
+        final Object? aValue = data[a][field];
+        final Object? bValue = data[b][field];
+        // Nulls go last whatever the direction.
+        if (aValue == null || bValue == null) {
+          if (aValue == null && bValue == null) return a.compareTo(b);
+          return aValue == null ? 1 : -1;
         }
-        return result != 0 ? result : a.compareTo(b);
+        final result = _compareValues(aValue, bValue);
+        if (result != 0) return ascending ? result : -result;
+        return a.compareTo(b);
       });
     }
     _order = order;
   }
+
+  /// A total order over non-null cell values: numbers first, compared
+  /// numerically; then other values grouped by type, compared by their own
+  /// order when [Comparable] and by their string form otherwise.
+  static int _compareValues(Object aValue, Object bValue) {
+    if (aValue is num && bValue is num) return aValue.compareTo(bValue);
+    if (aValue is num) return -1;
+    if (bValue is num) return 1;
+    final aType = _typeKey(aValue);
+    final bType = _typeKey(bValue);
+    if (aType != bType) return aType.compareTo(bType);
+    if (aValue is Comparable) {
+      try {
+        return aValue.compareTo(bValue);
+      } on Object {
+        // Not comparable after all: use the string form.
+      }
+    }
+    return aValue.toString().compareTo(bValue.toString());
+  }
+
+  static String _typeKey(Object value) =>
+      value is String ? 'String' : value.runtimeType.toString();
 
   bool _notEmptyData() {
     return widget.data != null && widget.data!.isNotEmpty;
@@ -695,6 +728,9 @@ class MyTableState extends State<MyTable> {
     }
   }
 
+  bool _isSelectable(int index, Json row) =>
+      _selectableColumn.selectable?.call(index, row) ?? true;
+
   void _initColumns() {
     _totalSelectable = 0;
     _hasChecked = 0;
@@ -712,12 +748,12 @@ class MyTableState extends State<MyTable> {
       final data = widget.data!;
       for (var i = 0; i < data.length; i++) {
         final check = _selectableColumn.checked?.call(i, data[i]) ?? false;
+        final selectable = _isSelectable(i, data[i]);
         _checkedList[i] = check;
-        if (check) {
-          _hasChecked++;
-        }
-        if (_selectableColumn.selectable?.call(i, data[i]) ?? true) {
+        // Only rows the user can toggle count towards the select-all state.
+        if (selectable) {
           _totalSelectable++;
+          if (check) _hasChecked++;
         }
       }
     }
@@ -851,7 +887,11 @@ class MyTableState extends State<MyTable> {
           j == 0 ? '' : widget.data?[_order[j - 1]],
           // Data index of the row shown at position j - 1; the header uses 0.
           j == 0 ? 0 : _order[j - 1],
-          i == titles.length - 1,
+          // The border sits next to the scrolling columns: after the last
+          // left-pinned column and before the first right-pinned one.
+          col.fixed == MyTableColumnFixed.right
+              ? i == 0
+              : i == titles.length - 1,
         );
         cells.add(SizedBox(width: col.width ?? cellWidth, child: cell));
       }
@@ -908,6 +948,7 @@ class MyTableState extends State<MyTable> {
     }
 
     if (width < _getColumnsWidth()) {
+      final unsizedWidth = _unsizedColumnWidth(width);
       return Container(
         width: width,
         color: widget.backgroundColor ?? context.colorScheme.background,
@@ -918,14 +959,14 @@ class MyTableState extends State<MyTable> {
             children: [
               Visibility(
                 visible: widget.showHeader == true,
-                child: _getTableHeader(context),
+                child: _getTableHeader(context, unsizedWidth),
               ),
               SizedBox(
                 height: widget.height,
                 child: SingleChildScrollView(
                   controller: _scrollController,
                   physics: const BouncingScrollPhysics(),
-                  child: _getTableContent(context),
+                  child: _getTableContent(context, unsizedWidth),
                 ),
               ),
             ],

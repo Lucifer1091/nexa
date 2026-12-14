@@ -1,4 +1,5 @@
 import 'package:cupertino_ui/cupertino_ui.dart';
+import 'package:flutter/foundation.dart';
 import 'package:nexa_core/nexa_core.dart';
 
 import 'package:nexa_theme/nexa_theme.dart';
@@ -131,7 +132,8 @@ class MyCheckboxGroup extends StatefulWidget {
 
   /// The ids of the checkboxes that are initially checked.
   ///
-  /// The group's state is reset when this list changes.
+  /// The group's state is reset when the contents of this list change
+  /// (compared by value).
   final List<String>? checkedIds;
 
   /// Called when the user tries to check more than [maxChecked] checkboxes.
@@ -171,6 +173,10 @@ class MyCheckboxGroupState extends State<MyCheckboxGroup> {
   ///
   Map<String, bool?> checkBoxStates = {};
 
+  /// Whether a batch operation such as [toggleAll] is running, so that
+  /// [toggle] leaves the single change notification to the batch.
+  bool _batching = false;
+
   @override
   void initState() {
     super.initState();
@@ -181,8 +187,14 @@ class MyCheckboxGroupState extends State<MyCheckboxGroup> {
   }
 
   /// Synchronize the default selected id configured in the group to the status
+  ///
+  /// Checkboxes already known to the group and not in [checkIds] are
+  /// unchecked; otherwise they would re-register their own last state on the
+  /// next build and survive the reset.
   void _syncCheckState(List<String>? checkIds) {
-    checkBoxStates.clear();
+    for (final id in checkBoxStates.keys.toList()) {
+      checkBoxStates[id] = false;
+    }
     checkIds?.forEach((element) {
       checkBoxStates[element] = true;
     });
@@ -193,9 +205,23 @@ class MyCheckboxGroupState extends State<MyCheckboxGroup> {
     super.didUpdateWidget(oldWidget);
     final oldCheckIds = oldWidget.checkedIds;
     final newCheckIds = widget.checkedIds;
-    if (oldCheckIds != newCheckIds) {
+    // Compare by value: callers (and MyRadioGroup) often build a fresh list
+    // on every build, which must not reset the user's selection.
+    if (!listEquals(oldCheckIds, newCheckIds)) {
       _syncCheckState(newCheckIds);
     }
+    if (oldWidget.controller != widget.controller) {
+      if (oldWidget.controller?._state == this) {
+        oldWidget.controller!._state = null;
+      }
+      widget.controller?._state = this;
+    }
+  }
+
+  @override
+  void dispose() {
+    if (widget.controller?._state == this) widget.controller!._state = null;
+    super.dispose();
   }
 
   ///
@@ -220,6 +246,8 @@ class MyCheckboxGroupState extends State<MyCheckboxGroup> {
 
     checkBoxStates[id] = check;
 
+    if (_batching) return true;
+
     if (notify) setState(() {});
 
     _notifyChange();
@@ -228,16 +256,24 @@ class MyCheckboxGroupState extends State<MyCheckboxGroup> {
   }
 
   /// Toggle all CheckBox
+  ///
+  /// [MyCheckboxGroup.onChangeGroup] is called once when anything changed;
+  /// [notify] controls whether the group rebuilds.
   void toggleAll(bool check, [bool notify = true]) {
     var isChanged = false;
-    for (final key in checkBoxStates.keys.toList()) {
-      // When checking, stop at the first box that can't be checked.
-      if (!toggle(key, check) && check) break;
-      isChanged = true;
+    _batching = true;
+    try {
+      for (final key in checkBoxStates.keys.toList()) {
+        // When checking, stop at the first box that can't be checked.
+        if (!toggle(key, check) && check) break;
+        isChanged = true;
+      }
+    } finally {
+      _batching = false;
     }
 
-    if (isChanged && notify) {
-      setState(() {});
+    if (isChanged) {
+      if (notify) setState(() {});
       _notifyChange();
     }
   }
@@ -247,14 +283,19 @@ class MyCheckboxGroupState extends State<MyCheckboxGroup> {
     final reverseValue = checkBoxStates.map(
       (key, value) => MapEntry(key, !(value ?? false)),
     );
-    checkBoxStates
-      ..forEach((key, value) {
-        checkBoxStates[key] = false;
-      })
-      ..forEach((k, v) {
-        final check = reverseValue[k] ?? false;
-        toggle(k, check);
-      });
+    _batching = true;
+    try {
+      checkBoxStates
+        ..forEach((key, value) {
+          checkBoxStates[key] = false;
+        })
+        ..forEach((k, v) {
+          final check = reverseValue[k] ?? false;
+          toggle(k, check);
+        });
+    } finally {
+      _batching = false;
+    }
 
     setState(() {});
     _notifyChange();

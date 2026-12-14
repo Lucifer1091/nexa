@@ -145,4 +145,106 @@ void main() {
     expect(find.text('A item 0'), findsOneWidget);
     await disposeApp(tester);
   });
+
+  _propUpdateTests();
+}
+
+class _CountingEntry extends StatefulWidget {
+  const _CountingEntry(this.label, this.isActive, this.inits);
+
+  final String label;
+  final bool isActive;
+  final List<String> inits;
+
+  @override
+  State<_CountingEntry> createState() => _CountingEntryState();
+}
+
+class _CountingEntryState extends State<_CountingEntry> {
+  @override
+  void initState() {
+    super.initState();
+    widget.inits.add(widget.label);
+  }
+
+  @override
+  Widget build(BuildContext context) => SizedBox(
+    width: 20,
+    height: 20,
+    child: Text(widget.isActive ? '[${widget.label}]' : widget.label),
+  );
+}
+
+void _propUpdateTests() {
+  group('MyIndexes prop updates', () {
+    testWidgets('an equal non-const index list keeps the active index', (
+      tester,
+    ) async {
+      // Not sticky, so only selection (not scroll position) moves the index.
+      Widget build() => MyIndexes(
+        indexList: List.of(_groups),
+        sticky: false,
+        builder: _content,
+        indexBuilder: (context, index, isActive) =>
+            Text(isActive ? '[$index]' : index),
+      );
+      await pumpApp(tester, build(), size: const Size(600, 800));
+      await tester.tap(_indexBarEntry('D'));
+      await tester.pumpAndSettle();
+      expect(find.text('[D]'), findsOneWidget);
+
+      await tester.pumpWidget(buildTestApp(build()));
+      await tester.pump();
+      expect(find.text('[D]'), findsOneWidget);
+      expect(find.text('[A]'), findsNothing);
+      await tester.pump(const Duration(seconds: 1));
+      await disposeApp(tester);
+    });
+
+    testWidgets('capsule theme offsets the newly active section', (
+      tester,
+    ) async {
+      await pumpApp(
+        tester,
+        MyIndexes(indexList: _groups, capsuleTheme: true, builder: _content),
+        size: const Size(600, 800),
+      );
+      EdgeInsetsGeometry paddingOf(String letter) => tester
+          .widget<Padding>(
+            find
+                .ancestor(
+                  of: find.text('$letter item 0'),
+                  matching: find.byType(Padding),
+                )
+                .first,
+          )
+          .padding;
+      expect(paddingOf('A'), const EdgeInsets.only(top: 8));
+
+      await tester.tap(_indexBarEntry('D'));
+      await tester.pumpAndSettle();
+      expect(paddingOf('D'), const EdgeInsets.only(top: 8));
+      await tester.pump(const Duration(seconds: 1));
+      await disposeApp(tester);
+    });
+
+    testWidgets('index strip entries keep their state when letters change', (
+      tester,
+    ) async {
+      final inits = <String>[];
+      Widget build(List<String> letters) => MyIndexes(
+        indexList: letters,
+        builder: _content,
+        indexBuilder: (context, index, isActive) =>
+            _CountingEntry(index, isActive, inits),
+      );
+      await pumpApp(tester, build(_groups), size: const Size(600, 800));
+      expect(inits, _groups);
+
+      await tester.pumpWidget(buildTestApp(build([..._groups, 'F'])));
+      await tester.pump();
+      expect(inits, [..._groups, 'F']);
+      await disposeApp(tester);
+    });
+  });
 }

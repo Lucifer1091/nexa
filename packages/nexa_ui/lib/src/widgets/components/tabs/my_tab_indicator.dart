@@ -1,5 +1,6 @@
 import 'dart:ui' as ui;
 
+import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:nexa_core/nexa_core.dart';
 
@@ -56,9 +57,43 @@ enum MyTabIndicatorType {
 class MyTabIndicator extends Decoration {
   /// Creates a [MyTabIndicator] that reads theme colors from [context].
   ///
-  /// The indicator color defaults to the theme primary color.
-  const MyTabIndicator(
-    this.context, {
+  /// The indicator color defaults to the theme primary color, which is read
+  /// from [context] once, here, so that two indicators built with equal
+  /// values compare equal.
+  MyTabIndicator(
+    BuildContext context, {
+    double? height,
+    double? width,
+    Color? color,
+    List<Color>? gradient,
+    double? radius,
+    double strokeWidth = 2,
+    PaintingStyle style = PaintingStyle.fill,
+    EdgeInsetsGeometry insets = EdgeInsets.zero,
+    EdgeInsetsGeometry padding = EdgeInsets.zero,
+    MyTabIndicatorType type = MyTabIndicatorType.line,
+    MyTabIndicatorSize size = MyTabIndicatorSize.tiny,
+    MyTabIndicatorPosition position = MyTabIndicatorPosition.bottom,
+  }) : this._(
+         context,
+         context.colorScheme.primary,
+         height: height,
+         width: width,
+         color: color,
+         gradient: gradient,
+         radius: radius,
+         strokeWidth: strokeWidth,
+         style: style,
+         insets: insets,
+         padding: padding,
+         type: type,
+         size: size,
+         position: position,
+       );
+
+  const MyTabIndicator._(
+    this.context,
+    this._themeColor, {
     this.height,
     this.width,
     this.color,
@@ -74,7 +109,15 @@ class MyTabIndicator extends Decoration {
   });
 
   /// The context used to look up the theme colors.
+  ///
+  /// The theme colors are read when the indicator is created; the context is
+  /// not used for painting and does not take part in equality.
   final BuildContext context;
+
+  // The theme primary color, resolved from [context] at construction.
+  final Color _themeColor;
+
+  Color get _paintColor => color ?? _themeColor;
 
   /// The height of the indicator in logical pixels.
   ///
@@ -147,8 +190,9 @@ class MyTabIndicator extends Decoration {
     MyTabIndicatorPosition? position,
     EdgeInsetsGeometry? padding,
   }) {
-    return MyTabIndicator(
+    return MyTabIndicator._(
       context ?? this.context,
+      context == null ? _themeColor : context.colorScheme.primary,
       height: height ?? this.height,
       width: width ?? this.width,
       type: type ?? this.type,
@@ -163,6 +207,43 @@ class MyTabIndicator extends Decoration {
       padding: padding ?? this.padding,
     );
   }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    return other is MyTabIndicator &&
+        other.runtimeType == runtimeType &&
+        other._themeColor == _themeColor &&
+        other.height == height &&
+        other.width == width &&
+        other.type == type &&
+        other.size == size &&
+        other.color == color &&
+        listEquals(other.gradient, gradient) &&
+        other.radius == radius &&
+        other.strokeWidth == strokeWidth &&
+        other.style == style &&
+        other.insets == insets &&
+        other.position == position &&
+        other.padding == padding;
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    _themeColor,
+    height,
+    width,
+    type,
+    size,
+    color,
+    gradient == null ? null : Object.hashAll(gradient!),
+    radius,
+    strokeWidth,
+    style,
+    insets,
+    position,
+    padding,
+  );
 
   @override
   BoxPainter createBoxPainter([VoidCallback? onChanged]) {
@@ -226,7 +307,7 @@ class _MaterialIndicatorPainter extends BoxPainter {
     final Rect rect = Rect.fromLTWH(left, top, width, indicatorHeight);
 
     final Paint paint = Paint()
-      ..color = decoration.color ?? decoration.context.colorScheme.primary
+      ..color = decoration._paintColor
       ..style = decoration.style
       ..strokeWidth = decoration.strokeWidth
       ..strokeCap = StrokeCap.round;
@@ -304,7 +385,7 @@ class _TabIndicatorPainter extends BoxPainter {
     final Rect indicator = _indicatorRectFor(rect, textDirection);
 
     final Paint paint = Paint()
-      ..color = decoration.color ?? decoration.context.colorScheme.primary
+      ..color = decoration._paintColor
       ..style = decoration.style
       ..strokeWidth = decoration.strokeWidth
       ..strokeCap = StrokeCap.round;
@@ -353,7 +434,7 @@ class _DotIndicatorPainter extends BoxPainter {
     }
 
     final Paint paint = Paint()
-      ..color = decoration.color ?? decoration.context.colorScheme.primary
+      ..color = decoration._paintColor
       ..style = decoration.style
       ..strokeWidth = decoration.strokeWidth
       ..strokeCap = StrokeCap.round;

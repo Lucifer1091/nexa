@@ -602,6 +602,7 @@ class _MyHorizontalTabBarState extends State<_MyHorizontalTabBar> {
   }
 
   void _initIndicatorPainter() {
+    final old = _indicatorPainter;
     _indicatorPainter = !_controllerIsValid
         ? null
         : _IndicatorPainter(
@@ -611,8 +612,10 @@ class _MyHorizontalTabBarState extends State<_MyHorizontalTabBar> {
                 widget.indicatorSize ?? TabBarTheme.of(context).indicatorSize,
             indicatorPadding: widget.indicatorPadding,
             tabKeys: _tabKeys,
-            old: _indicatorPainter,
+            old: old,
           );
+    // The replaced painter's BoxPainter is no longer used.
+    old?.dispose();
   }
 
   @override
@@ -632,7 +635,8 @@ class _MyHorizontalTabBarState extends State<_MyHorizontalTabBar> {
     } else if (widget.indicatorColor != oldWidget.indicatorColor ||
         widget.indicatorWeight != oldWidget.indicatorWeight ||
         widget.indicatorSize != oldWidget.indicatorSize ||
-        widget.indicator != oldWidget.indicator) {
+        widget.indicator != oldWidget.indicator ||
+        widget.indicatorPadding != oldWidget.indicatorPadding) {
       _initIndicatorPainter();
     }
 
@@ -646,7 +650,7 @@ class _MyHorizontalTabBarState extends State<_MyHorizontalTabBar> {
 
   @override
   void dispose() {
-    _indicatorPainter!.dispose();
+    _indicatorPainter?.dispose();
     if (_controllerIsValid) {
       _controller!.animation!.removeListener(_handleTabControllerAnimationTick);
       _controller!.removeListener(_handleTabControllerTick);

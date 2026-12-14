@@ -142,6 +142,17 @@ To depend on less, map each old entrypoint to its new library:
     new `MyTheme.maybeOf` returns `null`. `MyThemeAnimationState` is private.
   - `MyColors`, `MyRadius`, `MyRadi`, `MyBorderRadius` and `MyBoxShadows` are
     `abstract final`.
+- **`nexa_ui` API changes:**
+  - `MyOtpState.registeredOTPs` is a read-only view; slots register and
+    unregister through `registerSlot` / `unregisterSlot`. `values` is no
+    longer `final`, so it can follow a changed `maxLength`.
+  - New, all optional: `Country.areaCodes`, `MyOtp.readOnly`,
+    `FocusableControlState.showFocusHighlight`,
+    `MyBottomSheet.buildBottomSheetContent(color:)`,
+    `BottomSheetRoute(useSafeArea:)`,
+    `MyImageProvider.precache(headers:, cache:)`,
+    `MyTailChatBubbleType.copyWith(padding:)`, and
+    `MyDateRangePickerDialog(minRangeDays:, maxRangeDays:)`.
 - **`LifecycleEventHandler.isPaused`** can no longer be assigned; it, and
   `stateCurrent`, now read the binding's real lifecycle state.
 - **`List.replaceWhere(predicate, newElement: / replaceWith:)`**, which
@@ -1043,6 +1054,137 @@ To depend on less, map each old entrypoint to its new library:
       `Last month` / `This year` / `Last year`, `Refreshing…`, and
       `Upload again` instead of `Re-Upload`. Update tests that find these
       texts.
+  - **`nexa_ui`:**
+    - State that was lost: turning on "reduce motion" (or toggling
+      `enableThemeAnimation`) no longer rebuilds everything under
+      `MyUILayer`. `MyIndexedStack` keeps visited pages unless
+      `disposeUnused: true` (`maxCachedPages` only applies then). A
+      `MySwipeCell` stays open when its parent rebuilds. A `MyForm` field that
+      replaces one with the same id stays registered.
+    - Crashes fixed: `MyTable` with columns wider than the screen, or sorting
+      mixed or null values (nulls now sort last); pasting a long code into
+      `MyOtp`, or remounting its slots; `MyTimerPageIndicator`, swiper STACK /
+      TINDER layouts and dash or wave dividers with zero items or steps (the
+      dividers used to hang); a shorter `AnimatedTextKit.texts` list;
+      switching `MyPopover` between `controller` and `visible`; a
+      `GlobalKey` on `MyImage` or `MyText`.
+    - `MyImage(cache: false)` shows the image instead of the loader forever.
+      Base64 images are decoded once, not on every build. URLs ending in
+      `.SVG` or `.svg?…` and `data:image/svg+xml` URIs render as SVG.
+      `precache` warms the cache the image actually uses. Invalid base64
+      shows the `error` widget.
+    - `MyImageViewer` images are `BoxFit.contain` by default instead of
+      stretched, and the thumbnail strip follows the selected thumbnail.
+      `MyImageGrid` with three or fewer images respects `numOfShowImages`.
+    - `MyTimeCounter` gives the largest unit in the format the whole
+      remaining time: `HH:mm:ss` with 30 hours left shows `30:00:00`, not
+      `06:00:00`. Repeated controller commands (`pause` after an automatic
+      restart) work, and style changes apply.
+    - Phone input: the Dominican Republic and Puerto Rico dial code is `+1`
+      with their area codes (809/829/849, 787/939); they showed `+18091829`
+      and `+17871939`. Pasting `+1…` or `+7…` picks the country by area code,
+      then the main country (US, Russia). `onChanged` no longer fires on
+      cursor moves, and the cursor no longer jumps to the end.
+    - `MyOtpFormField`: `reset()` clears the slots, `readOnly` works, the
+      validator gets the entered characters without padding spaces (an empty
+      code is `''`), and the first slot offers SMS code autofill.
+    - `MyStepper` clamps a typed number when you submit, leave the field or
+      press +/−, not on every keystroke, so `50` can be typed with `min: 10`.
+      `onChange` and `onOverlimit` fire then too. A minus sign can be typed
+      when `min < 0`, and `cleanValue` respects `min`.
+    - `MyCheckboxGroup`: `toggleAll` and `reverseAll` call `onChangeGroup`
+      once; a check rejected by `maxChecked` isn't reported; screen readers
+      get the real checked state.
+    - `MySelect`: an async `itemsBuilder` runs again only when the search
+      text changes, and the selected option no longer takes focus from the
+      search field.
+    - Date pickers: a `firstDate` / `lastDate` with a time of day keeps its
+      day selectable (`firstDate: DateTime.now()` used to disable today).
+      `MyDatePicker.date` clamps its initial date into the bounds.
+      `MyDatePicker.dates` returns `[]` when everything is deselected (null
+      only means cancel), waits for `min` dates before OK, and no longer
+      changes the list you passed in. In month and year views a period is
+      disabled only when all its days are. Range lengths count calendar days
+      across daylight saving changes, and quick ranges that break
+      `minRangeDays` / `maxRangeDays` / the day predicate aren't offered.
+      Time-range auto-adjust compares minutes, not only the hour.
+    - The duration dial changes on tap, and dragging back past zero stops at
+      zero instead of jumping to 59 minutes.
+    - `MyColorPicker` keeps the hue on greys, black and white, and records
+      recent colours only when an edit is committed, not on every keystroke.
+    - `MyUpload` ignores a second pick while one is running, and reports
+      errors (including too many initial files) to `onError` /
+      `onMaxLimitReached` instead of throwing.
+    - `MyTable` select-all reports only rows that can be selected.
+      Shift-click ranges in `MyTree` keep the anchor selected.
+    - `MySwiper`: `index` is applied only when it changes (a parent rebuild
+      used to jump back), index changes animate, adding or removing items
+      keeps the current page, autoplay stays stopped after `stopAutoplay()`,
+      STACK / TINDER honour `index` and `controller.move`, and Tinder cards
+      rotate in real degrees (about 20° instead of 6°).
+    - `MySteps` shows each step's own state, so an error on a finished step
+      stays visible; `jumpTo` clamps.
+    - `MySideBar` follows later `loading` and `value` changes and scrolls far
+      enough to show the selected item. `MyNavBar` items respond to taps on
+      their padding.
+    - `MyMultiTapDetector.duration` is the real maximum gap between taps
+      (it was about 300 ms whatever you set).
+    - `MyTab` text follows the tab bar's `labelStyle` /
+      `unselectedLabelStyle` weight and size.
+    - `MyRefreshTrigger` reports an `onRefresh` error through
+      `FlutterError.onError` instead of rethrowing, and can't get stuck
+      refreshing.
+    - Overlapping `MyLoadingOverlay.async` calls keep the overlay until the
+      last one finishes; `dismiss()` still closes it at once.
+    - Popup panels ignore horizontal scrolling in their content and keep
+      following the content's height.
+    - `MyBottomSheet` uses the theme (or `color`) instead of white, so it
+      works in dark mode; `floating` honours `useSafeArea`.
+    - `MyFutureBuilder` / `MyStreamBuilder` show `initialData`, and
+      `rememberFutureResult` keeps the first future. `FocusableControlBuilder`
+      reports real focus, not only the keyboard highlight.
+      `ListenablesBuilder` with a `threshold` shows the last change.
+      `MyPlatform.targetPlatform` is correct on web.
+    - Widgets keep what the user did when the parent rebuilds with the same
+      props, and follow props that actually change:
+      - `MyCheckboxGroup` / `MyRadioGroup` compare `checkedIds` /
+        `selectId` by value, so a rebuild with an equal list no longer
+        resets the selection. A changed list resets it fully: boxes not in
+        the list end up unchecked.
+      - `MySwitch`, `MyCheckbox`, `MySlider`, `MyRangeSlider` and
+        `MySelectTag` re-sync from their value prop only when it changes.
+        To force them back, pass a different value or a new key.
+        `MyRatingBar` clamps the rating when `maxRating` drops.
+      - `MyDateField` follows `selected` and `selectedRange`, including
+        `null`, so `Form.reset()` and `setValue(null)` clear it.
+      - `MyIndexes` keeps the active letter for an equal `indexList`, and
+        `MySteps` keeps its progress when the step count changes.
+        `MyCollapse` panel state follows `MyCollapsePanel.value` when panels
+        are inserted, removed or reordered (give each panel a unique value).
+      - `MyNoticeBar` doesn't restart its marquee for equal content, style
+        or side widgets. `AnimatedBounce` and `AnimatedFadeScale` don't
+        replay, and `MyMarqueeWidget` doesn't restart, for an equal child;
+        give the child a new `Key` to replay.
+    - Swapping or removing a `controller`, `focusNode` or `eventController`
+      works on `MyInput`, `MyInputFormField`, `MyTextarea(FormField)`,
+      `MyCheckbox`, `MyRadio`, `MyButton`, `MyStepper` and `MyFocusable`; it
+      used to keep the old one or throw. A form field given an external
+      controller takes its text as the value. `MyInputFormField` /
+      `MyTextareaFormField` `reset()` call `onChanged` once, not twice.
+      `MyStepper` re-clamps when `min` / `max` change, without calling
+      `onChange`.
+    - Turning a flag on or off no longer rebuilds the child from scratch:
+      `MyUILayer(platform:)` (it now always inserts a `MyPlatformScope`),
+      the keyboard focus ring, `AnimatedBlur`, `SplitView` at its breakpoint,
+      and the `enabled:` flag of the `center`, `padding`, `opacity`,
+      `sizedBox` and `clickable` widget extensions, which now leave an inert
+      wrapper when disabled. `expanded` and `flexible` can't do this, since
+      Flutter needs them directly inside a `Flex`.
+    - `MyTabIndicator` reads the primary colour when it is created and has
+      value equality, so the tab bar no longer rebuilds its indicator
+      painter on every parent rebuild; its constructor is no longer
+      `const`. `MyTabBar` fills its parent (capped at the screen width)
+      instead of always taking the screen width.
 
 The sections below are the history of `common_tools` itself.
 

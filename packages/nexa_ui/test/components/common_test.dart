@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:nexa_ui/nexa_ui.dart';
 
 import '../support/pump.dart';
+import '../support/state_probe.dart';
 
 const _target = SizedBox(width: 100, height: 60, child: Text('target'));
 
@@ -396,6 +397,47 @@ void main() {
       await tester.pumpWidget(buildTestApp(build(2)));
       expect(find.text('v 2'), findsOneWidget);
       expect(builds, greaterThan(1));
+      await disposeApp(tester);
+    });
+  });
+
+  group('MyDecorator state', () {
+    testWidgets('keeps child state and size when the focus ring toggles', (
+      tester,
+    ) async {
+      final focused = ValueNotifier(false);
+      addTearDown(focused.dispose);
+      await pumpApp(
+        tester,
+        Center(
+          child: ValueListenableBuilder<bool>(
+            valueListenable: focused,
+            builder: (context, value, _) =>
+                MyDecorator(focused: value, child: const StateProbe()),
+          ),
+        ),
+      );
+      tester.state<StateProbeState>(find.byType(StateProbe)).increment();
+      await tester.pump();
+      final sizeBefore = tester.getSize(find.byType(MyDecorator));
+
+      focused.value = true;
+      await tester.pump();
+      expect(find.text('count: 1'), findsOneWidget);
+      expect(tester.getSize(find.byType(MyDecorator)), sizeBefore);
+      expect(
+        find.descendant(
+          of: find.byType(MyDecorator),
+          matching: find.byWidgetPredicate(
+            (w) => w is CustomPaint && w.foregroundPainter != null,
+          ),
+        ),
+        findsOneWidget,
+      );
+
+      focused.value = false;
+      await tester.pump();
+      expect(find.text('count: 1'), findsOneWidget);
       await disposeApp(tester);
     });
   });

@@ -173,6 +173,44 @@ void main() {
     await disposeApp(tester);
   });
 
+  testWidgets('rebuilding with equal props does not restart the marquee', (
+    tester,
+  ) async {
+    late StateSetter setState;
+    await pumpApp(
+      tester,
+      StatefulBuilder(
+        builder: (context, set) {
+          setState = set;
+          // Fresh, equal instances every build.
+          return MyNoticeBar(
+            content: [_long, 'second'],
+            marquee: true,
+            speed: 200,
+            style: MyNoticeBarStyle(
+              context: context,
+              padding: const EdgeInsets.all(8),
+            ),
+            left: Icon(Icons.info, color: Colors.red),
+            right: Text('x'),
+          );
+        },
+      ),
+    );
+    await tester.pump();
+    final position = tester
+        .state<ScrollableState>(find.byType(Scrollable))
+        .position;
+    for (var i = 0; i < 10; i++) {
+      setState(() {});
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    // About a second of scrolling at 200 px/s, not just the last 100 ms.
+    expect(position.pixels, greaterThan(100));
+    await tester.pump(const Duration(seconds: 30));
+    await disposeApp(tester);
+  });
+
   testWidgets('empty content renders nothing', (tester) async {
     await pumpApp(tester, const MyNoticeBar(prefixIcon: Icons.info));
     expect(find.byType(MyText), findsNothing);

@@ -14,12 +14,23 @@ class MyLoadingController {
   OverlayEntry? _entry;
   bool _disposed = false;
 
+  /// The [run] calls currently holding the overlay.
+  int _runs = 0;
+
+  /// Whether [show] was called since the last [dismiss].
+  bool _shown = false;
+
+  /// Bumped by [dismiss], so [run] calls started before a forced dismiss do
+  /// not release a later holder's overlay.
+  int _generation = 0;
+
   /// Whether the overlay is currently shown.
   bool get isShowing => _entry?.mounted ?? false;
 
   /// Shows a full-screen loading overlay above the root [Overlay].
   ///
-  /// Does nothing if an overlay is already showing or the controller is
+  /// Does nothing (apart from keeping the overlay up until [dismiss]) if an
+  /// overlay is already showing, and nothing at all if the controller is
   /// disposed. If [child] is null, a [MyLoader] is built from [size], [icon],
   /// [text], [refreshWidget], [textColor] and [axis]; [text] defaults to the
   /// localized "loading" text. The background is dimmed with [opacityColor] at
@@ -39,9 +50,39 @@ class MyLoadingController {
     double opacity = 0.3,
     Color opacityColor = Colors.black,
   }) {
-    if (_disposed || isShowing) return;
+    if (_disposed) return;
+    _shown = true;
+    _insert(
+      context,
+      child: child,
+      size: size,
+      icon: icon,
+      text: text,
+      refreshWidget: refreshWidget,
+      textColor: textColor,
+      axis: axis,
+      blurBackground: blurBackground,
+      opacity: opacity,
+      opacityColor: opacityColor,
+    );
+  }
+
+  void _insert(
+    BuildContext context, {
+    required Widget? child,
+    required MyLoaderSize size,
+    required MyLoaderIcon? icon,
+    required String? text,
+    required Widget? refreshWidget,
+    required Color? textColor,
+    required Axis axis,
+    required bool blurBackground,
+    required double opacity,
+    required Color opacityColor,
+  }) {
+    if (isShowing) return;
     // Drop an entry whose Overlay went away without a dismiss().
-    if (_entry != null) dismiss();
+    if (_entry != null) _remove();
 
     final overlay = Overlay.maybeOf(context, rootOverlay: true);
     if (overlay == null) {
@@ -87,8 +128,16 @@ class MyLoadingController {
     overlay.insert(_entry!);
   }
 
-  /// Removes the overlay if it is showing.
+  /// Removes the overlay if it is showing, also while [run] calls are still
+  /// in progress; those then leave it alone when they finish.
   void dismiss() {
+    _runs = 0;
+    _shown = false;
+    _generation++;
+    _remove();
+  }
+
+  void _remove() {
     final entry = _entry;
     _entry = null;
     // Remove and dispose even when the entry is no longer mounted (its
@@ -101,8 +150,10 @@ class MyLoadingController {
 
   /// Shows the overlay while [future] runs and returns its result.
   ///
-  /// The overlay is dismissed when [future] completes, also when it throws. If
-  /// [enabled] is false, no overlay is shown. The remaining parameters are the
+  /// The overlay is dismissed when [future] completes, also when it throws,
+  /// unless other [run] calls are still in progress or [show] was called; the
+  /// last one to finish removes it. If [enabled] is false, no overlay is
+  /// shown. The remaining parameters are the
   /// same as for [show].
   Future<T?> run<T>(
     BuildContext context, {
@@ -119,8 +170,10 @@ class MyLoadingController {
     double opacity = 0.3,
     Color opacityColor = Colors.black,
   }) async {
-    if (enabled) {
-      show(
+    final bool holds = enabled && !_disposed;
+    final int generation = _generation;
+    if (holds) {
+      _insert(
         context,
         child: child,
         axis: axis,
@@ -133,12 +186,16 @@ class MyLoadingController {
         opacityColor: opacityColor,
         blurBackground: blurBackground,
       );
+      _runs++;
     }
 
     try {
       return await future();
     } finally {
-      if (enabled) dismiss();
+      if (holds && generation == _generation) {
+        _runs--;
+        if (_runs == 0 && !_shown) _remove();
+      }
     }
   }
 

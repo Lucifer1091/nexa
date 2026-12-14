@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:nexa_ui/nexa_ui.dart';
 
 import '../support/pump.dart';
+import '../support/state_probe.dart';
 
 class _Adaptive extends AdaptiveWidget {
   const _Adaptive();
@@ -278,6 +279,43 @@ void main() {
       expect(tester.getTopLeft(find.text('tl')), Offset.zero);
       expect(tester.getBottomRight(find.text('br')), const Offset(400, 400));
       expect(tester.getCenter(find.text('cl')).dy, closeTo(200, 1));
+      await disposeApp(tester);
+    });
+  });
+
+  group('SplitView state', () {
+    testWidgets('content keeps its state across the breakpoint', (
+      tester,
+    ) async {
+      final width = ValueNotifier<double>(400);
+      addTearDown(width.dispose);
+      await pumpApp(
+        tester,
+        ValueListenableBuilder<double>(
+          valueListenable: width,
+          builder: (context, value, _) => SizedBox(
+            width: value,
+            child: SplitView(
+              navigationBuilder: (_) => const Text('nav'),
+              contentBuilder: (_) => const StateProbe(),
+            ),
+          ),
+        ),
+        size: const Size(1000, 800),
+      );
+      tester.state<StateProbeState>(find.byType(StateProbe)).increment();
+      await tester.pump();
+      expect(find.text('nav'), findsNothing);
+
+      width.value = 900;
+      await tester.pump();
+      expect(find.text('nav'), findsOneWidget);
+      expect(find.text('count: 1'), findsOneWidget);
+
+      width.value = 400;
+      await tester.pump();
+      expect(find.text('nav'), findsNothing);
+      expect(find.text('count: 1'), findsOneWidget);
       await disposeApp(tester);
     });
   });

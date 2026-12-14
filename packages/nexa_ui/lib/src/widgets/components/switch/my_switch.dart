@@ -148,7 +148,9 @@ class MySwitchState extends State<MySwitch> {
   @override
   void didUpdateWidget(covariant MySwitch oldWidget) {
     super.didUpdateWidget(oldWidget);
-    isOn = widget.isOn;
+    // Only follow the prop when it changed, so an uncontrolled switch keeps
+    // the user's choice when the parent rebuilds with the same value.
+    if (oldWidget.isOn != widget.isOn) isOn = widget.isOn;
   }
 
   @override

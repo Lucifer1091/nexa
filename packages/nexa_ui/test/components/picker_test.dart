@@ -272,4 +272,66 @@ void main() {
     expect(confirmed, [3]);
     await disposeApp(tester);
   });
+
+  testWidgets('MyPickerItem follows a replaced scroll controller', (
+    tester,
+  ) async {
+    final first = _CountingController();
+    final second = _CountingController();
+    addTearDown(second.dispose);
+
+    Widget build(FixedExtentScrollController controller) => SizedBox(
+      height: 200,
+      child: ListWheelScrollView(
+        controller: controller,
+        itemExtent: 40,
+        children: [
+          for (var i = 0; i < 5; i++)
+            MyPickerItem(
+              fixedExtentScrollController: controller,
+              colIndex: 0,
+              index: i,
+              content: 'Row $i',
+              itemHeight: 40,
+            ),
+        ],
+      ),
+    );
+
+    await pumpApp(tester, build(first));
+    expect(first.listeners, greaterThan(0));
+    final rows = first.listeners;
+
+    await tester.pumpWidget(buildTestApp(build(second)));
+    // Like the picker, dispose the old controller once it is replaced.
+    first.dispose();
+    expect(first.listeners, 0);
+    expect(second.listeners, rows);
+
+    // Scrolling the new controller still restyles the rows.
+    second.jumpToItem(3);
+    await tester.pump();
+    expect(tester.takeException(), isNull);
+    final selected = tester.widget<MyText>(
+      find.widgetWithText(MyText, 'Row 3'),
+    );
+    expect(selected.style?.fontWeight, FontWeight.w600);
+    await disposeApp(tester);
+  });
+}
+
+class _CountingController extends FixedExtentScrollController {
+  int listeners = 0;
+
+  @override
+  void addListener(VoidCallback listener) {
+    listeners++;
+    super.addListener(listener);
+  }
+
+  @override
+  void removeListener(VoidCallback listener) {
+    listeners--;
+    super.removeListener(listener);
+  }
 }

@@ -201,6 +201,49 @@ void main() {
     await disposeApp(tester);
   });
 
+  testWidgets('FocusableControlBuilder tracks focus and highlight apart', (
+    tester,
+  ) async {
+    final manager = FocusManager.instance;
+    final strategy = manager.highlightStrategy;
+    addTearDown(() => manager.highlightStrategy = strategy);
+    manager.highlightStrategy = FocusHighlightStrategy.alwaysTraditional;
+
+    final focused = <bool>[];
+    late FocusableControlState state;
+    await pumpApp(
+      tester,
+      Center(
+        child: FocusableControlBuilder(
+          onPressed: () {},
+          onFocusChanged: (_, control) => focused.add(control.isFocused),
+          builder: (context, control) {
+            state = control;
+            return const SizedBox(width: 80, height: 40, child: Text('ctl'));
+          },
+        ),
+      ),
+    );
+    state.focusNode.requestFocus();
+    await tester.pump();
+    expect(state.isFocused, isTrue);
+    expect(state.showFocusHighlight, isTrue);
+    expect(focused, [true]);
+
+    // Switching to pointer/touch interaction hides the highlight only.
+    manager.highlightStrategy = FocusHighlightStrategy.alwaysTouch;
+    await tester.pump();
+    expect(state.showFocusHighlight, isFalse);
+    expect(state.isFocused, isTrue);
+    expect(focused, [true]);
+
+    state.focusNode.unfocus();
+    await tester.pump();
+    expect(state.isFocused, isFalse);
+    expect(focused, [true, false]);
+    await disposeApp(tester);
+  });
+
   testWidgets('disabled FocusableControlBuilder ignores presses', (
     tester,
   ) async {
@@ -239,6 +282,69 @@ void main() {
       await tester.pump();
       await tester.pump();
       expect(find.text('data ok'), findsOneWidget);
+      await disposeApp(tester);
+    });
+
+    testWidgets('MyFutureBuilder shows initialData while pending', (
+      tester,
+    ) async {
+      final completer = Completer<String>();
+      await pumpApp(
+        tester,
+        MyFutureBuilder<String>(
+          future: completer.future,
+          initialData: 'cached',
+          inProgress: const Text('progress'),
+          onSuccess: (data) => Text('data $data'),
+        ),
+      );
+      expect(find.text('data cached'), findsOneWidget);
+      completer.complete('fresh');
+      await tester.pump();
+      expect(find.text('data fresh'), findsOneWidget);
+      await disposeApp(tester);
+    });
+
+    testWidgets('rememberFutureResult keeps the first future', (tester) async {
+      var calls = 0;
+      Future<String> load() async => 'result ${++calls}';
+      Widget build(int rebuild) => MyFutureBuilder<String>(
+        key: const ValueKey('remember'),
+        // A parent creating a new future on every build.
+        future: load(),
+        rememberFutureResult: true,
+        inProgress: Text('progress $rebuild'),
+        onSuccess: (data) => Text(data),
+      );
+      await pumpApp(tester, build(0));
+      await tester.pump();
+      expect(find.text('result 1'), findsOneWidget);
+
+      await tester.pumpWidget(buildTestApp(build(1)));
+      expect(find.text('result 1'), findsOneWidget);
+      await tester.pump();
+      expect(find.text('result 1'), findsOneWidget);
+      await disposeApp(tester);
+    });
+
+    testWidgets('MyStreamBuilder shows initialData before the first event', (
+      tester,
+    ) async {
+      final controller = StreamController<int>();
+      addTearDown(controller.close);
+      await pumpApp(
+        tester,
+        MyStreamBuilder<int>(
+          stream: controller.stream,
+          initialData: 7,
+          inProgress: const Text('progress'),
+          onSuccess: (data) => Text('value $data'),
+        ),
+      );
+      expect(find.text('value 7'), findsOneWidget);
+      controller.add(8);
+      await tester.pump();
+      expect(find.text('value 8'), findsOneWidget);
       await disposeApp(tester);
     });
 
@@ -426,10 +532,36 @@ void main() {
         ),
       ),
     );
-    // Within the threshold of the last build, notifications are dropped.
+    // Within the threshold of the last build, the rebuild is deferred.
     b.value = 'z';
     await tester.pump();
     expect(find.text('only y'), findsOneWidget);
+    await disposeApp(tester);
+  });
+
+  testWidgets('ListenablesBuilder shows the last change after a threshold', (
+    tester,
+  ) async {
+    final a = ValueNotifier(0);
+    addTearDown(a.dispose);
+    await pumpApp(
+      tester,
+      ListenablesBuilder(
+        listenables: [a],
+        threshold: const Duration(milliseconds: 200),
+        builder: (context) => Text('v${a.value}'),
+      ),
+    );
+    a.value = 1;
+    await tester.pump();
+    expect(find.text('v1'), findsOneWidget);
+    a
+      ..value = 2
+      ..value = 3;
+    await tester.pump();
+    expect(find.text('v1'), findsOneWidget);
+    await tester.pump(const Duration(milliseconds: 250));
+    expect(find.text('v3'), findsOneWidget);
     await disposeApp(tester);
   });
 
@@ -467,6 +599,29 @@ void main() {
     await tester.pump();
     await tester.pump();
     expect(find.text('value 2'), findsOneWidget);
+    await disposeApp(tester);
+  });
+
+  testWidgets('ValueBuilder setValue schedules a frame when idle', (
+    tester,
+  ) async {
+    late int? Function(int?) setter;
+    await pumpApp(
+      tester,
+      ValueBuilder<int>(
+        initialValue: 1,
+        builder: (context, setValue, value) {
+          setter = setValue;
+          return Text('value $value');
+        },
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(tester.binding.hasScheduledFrame, isFalse);
+    setter(5);
+    expect(tester.binding.hasScheduledFrame, isTrue);
+    await tester.pump();
+    expect(find.text('value 5'), findsOneWidget);
     await disposeApp(tester);
   });
 

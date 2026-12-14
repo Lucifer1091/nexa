@@ -378,6 +378,85 @@ void main() {
       await disposeApp(tester);
     });
   });
+
+  group('prop updates', () {
+    testWidgets('a dragged MySlider value survives a same-prop rebuild', (
+      tester,
+    ) async {
+      Widget build(double value) => Center(
+        child: Builder(
+          builder: (context) => MySlider(
+            sliderThemeData: MySliderThemeData(
+              context: context,
+              min: 0,
+              max: 100,
+            ),
+            value: value,
+            onChanged: (_) {},
+          ),
+        ),
+      );
+      setSurface(tester, _surface);
+      await pumpApp(tester, build(10));
+      final rect = tester.getRect(_slider);
+      await tester.dragFrom(
+        rect.centerLeft + Offset(rect.width * 0.1, 0),
+        Offset(rect.width * 0.5, 0),
+      );
+      await tester.pumpAndSettle();
+      final dragged = tester.widget<Slider>(_slider).value;
+      expect(dragged, greaterThan(40));
+
+      await tester.pumpWidget(buildTestApp(build(10)));
+      await tester.pump();
+      expect(tester.widget<Slider>(_slider).value, dragged);
+
+      await tester.pumpWidget(buildTestApp(build(20)));
+      await tester.pump();
+      expect(tester.widget<Slider>(_slider).value, 20);
+      await disposeApp(tester);
+    });
+
+    testWidgets('a dragged MyRangeSlider survives a same-prop rebuild', (
+      tester,
+    ) async {
+      Widget build(RangeValues value) => Center(
+        child: Builder(
+          builder: (context) => MyRangeSlider(
+            sliderThemeData: MySliderThemeData(
+              context: context,
+              min: 0,
+              max: 100,
+            ),
+            value: value,
+            onChanged: (_) {},
+          ),
+        ),
+      );
+      setSurface(tester, _surface);
+      await pumpApp(tester, build(const RangeValues(10, 60)));
+      final box = tester.renderObject<RenderBox>(_rangeSlider);
+      final rect = tester.getRect(_rangeSlider);
+      final from = box.localToGlobal(Offset(0, box.size.height / 2));
+      final endThumb = Offset(from.dx + _trackX(box, 0.6), rect.center.dy);
+      await tester.dragFrom(endThumb, Offset(rect.width * 0.2, 0));
+      await tester.pumpAndSettle();
+      final dragged = tester.widget<RangeSlider>(_rangeSlider).values;
+      expect(dragged.end, greaterThan(60));
+
+      await tester.pumpWidget(buildTestApp(build(const RangeValues(10, 60))));
+      await tester.pump();
+      expect(tester.widget<RangeSlider>(_rangeSlider).values, dragged);
+
+      await tester.pumpWidget(buildTestApp(build(const RangeValues(20, 30))));
+      await tester.pump();
+      expect(
+        tester.widget<RangeSlider>(_rangeSlider).values,
+        const RangeValues(20, 30),
+      );
+      await disposeApp(tester);
+    });
+  });
 }
 
 /// X position of [fraction] along the slider track inside [box]. The track

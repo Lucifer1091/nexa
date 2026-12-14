@@ -706,6 +706,8 @@ class MyTailChatBubbleType extends MyChatBubbleType {
   final AxisAlignmentGeometry? tailAlignment;
 
   /// The position of the tail relative to the bubble.
+  ///
+  /// Defaults to [AxisDirectional.end].
   final AxisDirectional? position;
 
   /// The size of the tail.
@@ -762,6 +764,8 @@ class MyTailChatBubbleType extends MyChatBubbleType {
   /// - [tailRadius] (`ValueGetter<double>?`, optional): New tail radius value.
   /// - [tailBehavior] (`ValueGetter<TailBehavior>?`, optional): New tail
   /// behavior value.
+  /// - [padding] (`ValueGetter<EdgeInsetsGeometry>?`, optional): New padding
+  /// value.
   ///
   /// Returns:
   /// A new [MyTailChatBubbleType] with the specified values updated.
@@ -772,6 +776,7 @@ class MyTailChatBubbleType extends MyChatBubbleType {
     ValueGetter<BorderRadiusGeometry>? borderRadius,
     ValueGetter<double>? tailRadius,
     ValueGetter<MyTailBehavior>? tailBehavior,
+    ValueGetter<EdgeInsetsGeometry>? padding,
   }) {
     return MyTailChatBubbleType(
       tailAlignment: tailAlignment?.call() ?? this.tailAlignment,
@@ -780,6 +785,7 @@ class MyTailChatBubbleType extends MyChatBubbleType {
       borderRadius: borderRadius?.call() ?? this.borderRadius,
       tailRadius: tailRadius?.call() ?? this.tailRadius,
       tailBehavior: tailBehavior?.call() ?? this.tailBehavior,
+      padding: padding?.call() ?? this.padding,
     );
   }
 
@@ -855,9 +861,6 @@ class MyTailChatBubbleType extends MyChatBubbleType {
       final tailRadius = this.tailRadius ?? MyRadius.small;
       final tailAlignment = (this.tailAlignment ?? AxisAlignmentDirectional.end)
           .resolve(textDirection);
-      final position = (this.position ?? AxisDirectional.down).resolve(
-        textDirection,
-      );
       child = CustomPaint(
         painter: _TailPainter(
           color: color,
