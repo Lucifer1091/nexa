@@ -1,5 +1,6 @@
 import 'dart:ui';
 
+import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:nexa_theme/nexa_theme.dart';
@@ -10,9 +11,27 @@ import './indicators/my_loader_options.dart';
 import './my_loader.dart';
 
 /// App-root-scoped controller for loading overlays.
+///
+/// The overlay is modal while shown: it absorbs pointer events, hides the
+/// content below it from screen readers, keeps keyboard focus (so Tab cannot
+/// reach the content below and Escape does nothing) and blocks back
+/// navigation (Android back, `Navigator.maybePop`) on the route that showed
+/// it and on the routes that enclose that route's navigator.
 class MyLoadingController {
   OverlayEntry? _entry;
   bool _disposed = false;
+
+  /// Traps focus inside the overlay while it is shown.
+  FocusScopeNode? _focusScope;
+
+  /// The focus to restore when the overlay is removed.
+  FocusNode? _previousFocus;
+
+  /// Vetoes pops on [_blockedRoutes] while the overlay is shown.
+  final _BlockingPopEntry _popEntry = _BlockingPopEntry();
+
+  /// The routes [_popEntry] is registered with.
+  final List<ModalRoute<Object?>> _blockedRoutes = [];
 
   /// The [run] calls currently holding the overlay.
   int _runs = 0;
@@ -35,6 +54,11 @@ class MyLoadingController {
   /// [text], [refreshWidget], [textColor] and [axis]; [text] defaults to the
   /// localized "loading" text. The background is dimmed with [opacityColor] at
   /// [opacity] and slightly blurred when [blurBackground] is true.
+  /// [semanticsLabel] is announced by screen readers; it defaults to [text]
+  /// or the localized "loading" text.
+  ///
+  /// While shown, back navigation is blocked on the route of [context] and
+  /// on the routes enclosing its navigator (see [MyLoadingController]).
   ///
   /// Throws a [FlutterError] if there is no [Overlay] above [context].
   void show(
@@ -49,6 +73,7 @@ class MyLoadingController {
     bool blurBackground = true,
     double opacity = 0.3,
     Color opacityColor = Colors.black,
+    String? semanticsLabel,
   }) {
     if (_disposed) return;
     _shown = true;
@@ -64,6 +89,7 @@ class MyLoadingController {
       blurBackground: blurBackground,
       opacity: opacity,
       opacityColor: opacityColor,
+      semanticsLabel: semanticsLabel,
     );
   }
 
@@ -79,6 +105,7 @@ class MyLoadingController {
     required bool blurBackground,
     required double opacity,
     required Color opacityColor,
+    required String? semanticsLabel,
   }) {
     if (isShowing) return;
     // Drop an entry whose Overlay went away without a dismiss().
@@ -92,40 +119,95 @@ class MyLoadingController {
     }
 
     final translations = MyTranslations.of(context);
+    final label = semanticsLabel ?? text ?? translations.loading;
+    final focusScope = _focusScope = FocusScopeNode(
+      debugLabel: 'MyLoadingOverlay',
+    );
+    _previousFocus = FocusManager.instance.primaryFocus;
     _entry = OverlayEntry(
       builder: (context) {
-        return Material(
-          type: MaterialType.transparency,
-          child: Stack(
-            children: [
-              Positioned.fill(
-                child: BackdropFilter(
-                  filter: blurBackground
-                      ? ImageFilter.blur(sigmaX: 1, sigmaY: 1)
-                      : ImageFilter.blur(),
-                  child: ColoredBox(
-                    color: opacityColor.withValues(alpha: opacity),
-                  ),
+        // BlockSemantics is outermost so the routes below this entry drop out
+        // of the semantics tree while the overlay is shown.
+        return BlockSemantics(
+          child: Material(
+            type: MaterialType.transparency,
+            // Swallow Escape (DismissIntent) so it does not pop the route
+            // below.
+            child: Actions(
+              actions: <Type, Action<Intent>>{DismissIntent: DoNothingAction()},
+              child: FocusScope(
+                node: focusScope,
+                autofocus: true,
+                includeSemantics: false,
+                child: Stack(
+                  children: [
+                    Positioned.fill(
+                      child: BackdropFilter(
+                        filter: blurBackground
+                            ? ImageFilter.blur(sigmaX: 1, sigmaY: 1)
+                            : ImageFilter.blur(),
+                        child: ModalBarrier(
+                          dismissible: false,
+                          color: opacityColor.withValues(alpha: opacity),
+                        ),
+                      ),
+                    ),
+                    Center(
+                      child: Semantics(
+                        label: label,
+                        liveRegion: true,
+                        container: true,
+                        child: ExcludeSemantics(
+                          child:
+                              child ??
+                              MyLoader(
+                                size: size,
+                                icon: icon,
+                                text: text ?? translations.loading,
+                                textColor: textColor,
+                                refreshWidget: refreshWidget,
+                                axis: axis,
+                              ),
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
               ),
-              Center(
-                child:
-                    child ??
-                    MyLoader(
-                      size: size,
-                      icon: icon,
-                      text: text ?? translations.loading,
-                      textColor: textColor,
-                      refreshWidget: refreshWidget,
-                      axis: axis,
-                    ),
-              ),
-            ],
+            ),
           ),
         );
       },
     );
     overlay.insert(_entry!);
+    _blockPops(context);
+    // Move focus off the content below once the scope is attached.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (identical(_focusScope, focusScope) && focusScope.context != null) {
+        focusScope.requestFocus();
+      }
+    });
+  }
+
+  /// Registers [_popEntry] with the route of [context] and with every route
+  /// that encloses that route's navigator (nested navigators, e.g. a
+  /// go_router ShellRoute), so whichever navigator handles back is blocked.
+  void _blockPops(BuildContext context) {
+    BuildContext? current = context;
+    while (current != null && current.mounted) {
+      final route = ModalRoute.of<Object?>(current);
+      if (route == null || _blockedRoutes.contains(route)) break;
+      route.registerPopEntry(_popEntry);
+      _blockedRoutes.add(route);
+      current = route.navigator?.context;
+    }
+  }
+
+  void _unblockPops() {
+    for (final route in _blockedRoutes) {
+      route.unregisterPopEntry(_popEntry);
+    }
+    _blockedRoutes.clear();
   }
 
   /// Removes the overlay if it is showing, also while [run] calls are still
@@ -138,8 +220,30 @@ class MyLoadingController {
   }
 
   void _remove() {
+    _unblockPops();
     final entry = _entry;
     _entry = null;
+    final focusScope = _focusScope;
+    _focusScope = null;
+    final previousFocus = _previousFocus;
+    _previousFocus = null;
+    if (focusScope != null) {
+      final hadFocus = focusScope.hasFocus;
+      if (entry?.mounted ?? false) {
+        // Dispose once the entry's FocusScope widget has let go of the node.
+        WidgetsBinding.instance.addPostFrameCallback(
+          (_) => focusScope.dispose(),
+        );
+      } else {
+        focusScope.dispose();
+      }
+      if (hadFocus &&
+          previousFocus != null &&
+          previousFocus.context != null &&
+          previousFocus.canRequestFocus) {
+        previousFocus.requestFocus();
+      }
+    }
     // Remove and dispose even when the entry is no longer mounted (its
     // Overlay was torn down first, e.g. when the app unmounts); otherwise the
     // entry leaks. remove() is safe once the Overlay is gone.
@@ -169,6 +273,7 @@ class MyLoadingController {
     bool blurBackground = true,
     double opacity = 0.3,
     Color opacityColor = Colors.black,
+    String? semanticsLabel,
   }) async {
     final bool holds = enabled && !_disposed;
     final int generation = _generation;
@@ -185,6 +290,7 @@ class MyLoadingController {
         opacity: opacity,
         opacityColor: opacityColor,
         blurBackground: blurBackground,
+        semanticsLabel: semanticsLabel,
       );
       _runs++;
     }
@@ -205,6 +311,7 @@ class MyLoadingController {
   void dispose() {
     if (_disposed) return;
     dismiss();
+    _popEntry.dispose();
     _disposed = true;
   }
 }
@@ -228,6 +335,7 @@ abstract final class MyLoadingOverlay {
     bool blurBackground = true,
     double opacity = 0.3,
     Color opacityColor = Colors.black,
+    String? semanticsLabel,
   }) {
     _controller(context).show(
       context,
@@ -241,6 +349,7 @@ abstract final class MyLoadingOverlay {
       blurBackground: blurBackground,
       opacity: opacity,
       opacityColor: opacityColor,
+      semanticsLabel: semanticsLabel,
     );
   }
 
@@ -266,6 +375,7 @@ abstract final class MyLoadingOverlay {
     bool blurBackground = true,
     double opacity = 0.3,
     Color opacityColor = Colors.black,
+    String? semanticsLabel,
   }) {
     return _controller(context).run(
       context,
@@ -281,6 +391,17 @@ abstract final class MyLoadingOverlay {
       blurBackground: blurBackground,
       opacity: opacity,
       opacityColor: opacityColor,
+      semanticsLabel: semanticsLabel,
     );
   }
+}
+
+/// A [PopEntry] that refuses every pop while it is registered.
+class _BlockingPopEntry extends PopEntry<Object?> {
+  final ValueNotifier<bool> _canPop = ValueNotifier<bool>(false);
+
+  @override
+  ValueListenable<bool> get canPopNotifier => _canPop;
+
+  void dispose() => _canPop.dispose();
 }

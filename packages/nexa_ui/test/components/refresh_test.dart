@@ -53,6 +53,140 @@ void main() {
     await disposeApp(tester);
   });
 
+  group('release to refresh', () {
+    Future<TestGesture> pullBy(WidgetTester tester, List<double> moves) async {
+      final gesture = await tester.startGesture(
+        tester.getCenter(find.text('Row 1')),
+      );
+      for (final dy in moves) {
+        await gesture.moveBy(Offset(0, dy));
+        await tester.pump();
+      }
+      return gesture;
+    }
+
+    Future<void> pumpTrigger(WidgetTester tester, VoidCallback onRefresh) =>
+        pumpApp(
+          tester,
+          MyRefreshTrigger(
+            minExtent: 50,
+            maxExtent: 100,
+            completeDuration: const Duration(milliseconds: 100),
+            onRefresh: () async => onRefresh(),
+            child: _list(),
+          ),
+        );
+
+    testWidgets('pulling back while held does not refresh until release', (
+      tester,
+    ) async {
+      var refreshes = 0;
+      await pumpTrigger(tester, () => refreshes++);
+      final gesture = await pullBy(tester, [
+        for (var i = 0; i < 8; i++) 30,
+        -20,
+        -20,
+      ]);
+      await tester.pump(const Duration(milliseconds: 300));
+      expect(refreshes, 0, reason: 'the finger is still down');
+
+      await gesture.up();
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 300));
+      expect(refreshes, 1, reason: 'released past the threshold');
+      await tester.pumpAndSettle();
+      await disposeApp(tester);
+    });
+
+    testWidgets('pulling back below the threshold cancels', (tester) async {
+      var refreshes = 0;
+      await pumpTrigger(tester, () => refreshes++);
+      final gesture = await pullBy(tester, [
+        for (var i = 0; i < 8; i++) 30,
+        for (var i = 0; i < 5; i++) -40,
+      ]);
+      await gesture.up();
+      await tester.pumpAndSettle();
+      expect(refreshes, 0);
+      await disposeApp(tester);
+    });
+  });
+
+  testWidgets('only the primary scrollable gets the refresh physics', (
+    tester,
+  ) async {
+    await pumpApp(
+      tester,
+      ScrollConfiguration(
+        behavior: const ScrollBehavior().copyWith(
+          physics: const ClampingScrollPhysics(),
+        ),
+        child: MyRefreshTrigger(
+          onRefresh: () async {},
+          child: ListView(
+            key: const ValueKey('primary'),
+            children: [
+              SizedBox(
+                height: 80,
+                child: ListView(
+                  key: const ValueKey('nested horizontal'),
+                  scrollDirection: Axis.horizontal,
+                  children: [
+                    for (var i = 0; i < 20; i++)
+                      SizedBox(width: 60, child: Text('Chip $i')),
+                  ],
+                ),
+              ),
+              SizedBox(
+                height: 80,
+                child: ListView(
+                  key: const ValueKey('nested vertical'),
+                  children: [
+                    for (var i = 0; i < 5; i++)
+                      SizedBox(height: 40, child: Text('Inner $i')),
+                  ],
+                ),
+              ),
+              for (var i = 0; i < 20; i++)
+                SizedBox(height: 60, child: Text('Row $i')),
+            ],
+          ),
+        ),
+      ),
+    );
+
+    ScrollPhysics scrollPhysicsOf(String key) => tester
+        .state<ScrollableState>(
+          find
+              .descendant(
+                of: find.byKey(ValueKey(key)),
+                matching: find.byType(Scrollable),
+              )
+              .first,
+        )
+        .position
+        .physics;
+
+    List<Type> physicsOf(String key) {
+      final types = <Type>[];
+      for (
+        ScrollPhysics? physics = scrollPhysicsOf(key);
+        physics != null;
+        physics = physics.parent
+      ) {
+        types.add(physics.runtimeType);
+      }
+      return types;
+    }
+
+    expect(physicsOf('primary'), contains(RefreshTriggerPhysics));
+    for (final nested in ['nested horizontal', 'nested vertical']) {
+      expect(physicsOf(nested), contains(ClampingScrollPhysics));
+      expect(physicsOf(nested), isNot(contains(RefreshTriggerPhysics)));
+    }
+    await disposeApp(tester);
+  });
+
   testWidgets('a short pull does not refresh', (tester) async {
     var refreshes = 0;
     await pumpApp(

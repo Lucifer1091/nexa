@@ -1,5 +1,4 @@
-import 'dart:collection' show Queue;
-
+import 'package:flutter/scheduler.dart' show SchedulerBinding;
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:nexa_core/nexa_core.dart';
@@ -329,6 +328,13 @@ class MyToast {
   static void closeAll(BuildContext context) {
     MyOverlayScope.of(context).toast.closeAll();
   }
+
+  /// The number of toasts currently registered on [overlayState].
+  ///
+  /// Toasts unregister when they close, or once their Overlay is torn down.
+  @visibleForTesting
+  static int debugActiveToastCount(OverlayState overlayState) =>
+      _MyToastImpl._activeToastCount(overlayState);
 
   /// The sliding setting used when no other setting is given.
   ///

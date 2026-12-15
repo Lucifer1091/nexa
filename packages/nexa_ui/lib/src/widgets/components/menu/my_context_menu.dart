@@ -197,13 +197,30 @@ class _MyContextMenuState extends State<MyContextMenu> {
           children: widget.items,
         );
       },
-      child: MyGestureDetector(
-        cursor: MouseCursor.defer,
-        behavior: widget.behavior,
-        longPressDuration: widget.longPressDuration,
-        onSecondaryTapDown: (details) => _openAt(details.globalPosition),
-        onLongPressStart: (details) => _openAt(details.globalPosition),
-        child: widget.child,
+      child: Builder(
+        builder: (triggerContext) {
+          // MyGestureDetector rewrites `globalPosition` into the nested
+          // navigator's overlay space, while MyGlobalAnchor expects a true
+          // global position (the portal maps it into its own overlay). Derive
+          // the global position from the trigger-local one instead.
+          Offset toGlobal(Offset localPosition) {
+            final box = triggerContext.findRenderObject();
+            return box is RenderBox && box.attached
+                ? box.localToGlobal(localPosition)
+                : localPosition;
+          }
+
+          return MyGestureDetector(
+            cursor: MouseCursor.defer,
+            behavior: widget.behavior,
+            longPressDuration: widget.longPressDuration,
+            onSecondaryTapDown: (details) =>
+                _openAt(toGlobal(details.localPosition)),
+            onLongPressStart: (details) =>
+                _openAt(toGlobal(details.localPosition)),
+            child: widget.child,
+          );
+        },
       ),
     );
   }

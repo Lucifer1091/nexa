@@ -159,13 +159,17 @@ class MyActionSheet {
   /// [showPagination] is false
   final bool scrollable;
 
-  /// Called when the cancel button is tapped.
+  /// Called when the cancel button is tapped, after the sheet has started
+  /// closing.
   final VoidCallback? onCancel;
 
   /// Called after the sheet has been closed, however it was dismissed.
   final VoidCallback? onClose;
 
   /// Called with the item and its index when an enabled item is tapped.
+  ///
+  /// The sheet's own route is closed first and then [onSelected] runs, so it
+  /// may push a new route or show a dialog without that route being popped.
   final MyActionSheetItemCallback? onSelected;
 
   /// Whether the sheet is padded by the bottom safe-area inset.

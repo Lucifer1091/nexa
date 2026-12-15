@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -393,5 +394,152 @@ void main() {
     );
     expect(find.text('Standalone'), findsOneWidget);
     expect(find.text('Content'), findsOneWidget);
+  });
+
+  group('MyDialog.show with nested navigators', () {
+    testWidgets('builder gets the route context, so pop closes the dialog', (
+      tester,
+    ) async {
+      final home = await pumpNestedNavContext(tester);
+      final page = await pushTextPage(tester, home, 'inner page 2');
+      BuildContext? built;
+      final result = MyDialog.show<String>(
+        context: page,
+        builder: (context) {
+          built = context;
+          return TextButton(
+            // The class's documented pattern: pop with the builder's context.
+            onPressed: () => Navigator.pop(context, 'ok'),
+            child: const Text('close'),
+          );
+        },
+      );
+      await tester.pumpAndSettle();
+      expect(ModalRoute.of(built!), isA<RawDialogRoute<String>>());
+      await tester.tap(find.text('close'));
+      await tester.pumpAndSettle();
+      expect(await result, 'ok');
+      expect(find.text('close'), findsNothing);
+      // The nested navigator's page was not popped instead of the dialog.
+      expect(find.text('inner page 2'), findsOneWidget);
+    });
+
+    testWidgets('useRootNavigator and routeSettings', (tester) async {
+      final inner = await pumpNestedNavContext(tester);
+      final innerNavigator = Navigator.of(inner);
+      BuildContext? built;
+      final result = MyDialog.show<void>(
+        context: inner,
+        useRootNavigator: false,
+        routeSettings: const RouteSettings(name: '/confirm'),
+        builder: (context) {
+          built = context;
+          return const Text('nested dialog');
+        },
+      );
+      await tester.pumpAndSettle();
+      final route = ModalRoute.of(built!)!;
+      expect(route.navigator, same(innerNavigator));
+      expect(route.settings.name, '/confirm');
+      Navigator.pop(built!);
+      await tester.pumpAndSettle();
+      await result;
+
+      final rootResult = MyDialog.show<void>(
+        context: inner,
+        builder: (context) {
+          built = context;
+          return const Text('root dialog');
+        },
+      );
+      await tester.pumpAndSettle();
+      expect(
+        ModalRoute.of(built!)!.navigator,
+        same(Navigator.of(inner, rootNavigator: true)),
+      );
+      Navigator.pop(built!);
+      await tester.pumpAndSettle();
+      await rootResult;
+    });
+  });
+
+  group('MyDialogScaffold and the keyboard', () {
+    Future<void> openInput(
+      WidgetTester tester,
+      TextEditingController controller,
+    ) async {
+      final context = await pumpNavContext(tester, size: const Size(400, 640));
+      // Closed at the end of each test by popping it.
+      unawaited(
+        MyDialog.show<void>(
+          context: context,
+          builder: (_) => MyInputDialog(
+            textEditingController: controller,
+            title: 'Rename',
+            content: 'Enter a new name for the file.',
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+    }
+
+    testWidgets('MyInputDialog moves above the keyboard', (tester) async {
+      final controller = TextEditingController();
+      addTearDown(controller.dispose);
+      await openInput(tester, controller);
+      tester.view.viewInsets = const FakeViewPadding(bottom: 300);
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+      const keyboardTop = 640 - 300;
+      expect(
+        tester.getRect(find.byType(TextField)).bottom,
+        lessThanOrEqualTo(keyboardTop),
+      );
+      final confirm = find.byType(MyDialogButton).last;
+      expect(tester.getRect(confirm).bottom, lessThanOrEqualTo(keyboardTop));
+      Navigator.pop(tester.element(confirm));
+      await tester.pumpAndSettle();
+    });
+
+    testWidgets('scrolls instead of overflowing when space is short', (
+      tester,
+    ) async {
+      final controller = TextEditingController();
+      addTearDown(controller.dispose);
+      await openInput(tester, controller);
+      tester.view.viewInsets = const FakeViewPadding(bottom: 480);
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+      // The dialog stays above the keyboard and its body scrolls.
+      final scroll = find
+          .descendant(
+            of: find.byType(MyDialogScaffold),
+            matching: find.byType(SingleChildScrollView),
+          )
+          .first;
+      expect(tester.getRect(scroll).bottom, lessThanOrEqualTo(640 - 480));
+      final position = tester
+          .state<ScrollableState>(
+            find
+                .descendant(of: scroll, matching: find.byType(Scrollable))
+                .first,
+          )
+          .position;
+      expect(position.maxScrollExtent, greaterThan(0));
+      // The field and the buttons can be scrolled into the space above it.
+      await tester.ensureVisible(find.byType(TextField));
+      await tester.pumpAndSettle();
+      final field = tester.getRect(find.byType(TextField));
+      expect(field.top, greaterThanOrEqualTo(0));
+      expect(field.bottom, lessThanOrEqualTo(640 - 480));
+      await tester.ensureVisible(find.byType(MyDialogButton).last);
+      await tester.pumpAndSettle();
+      expect(
+        tester.getRect(find.byType(MyDialogButton).last).bottom,
+        lessThanOrEqualTo(640 - 480),
+      );
+      Navigator.pop(tester.element(find.byType(TextField)));
+      await tester.pumpAndSettle();
+    });
   });
 }

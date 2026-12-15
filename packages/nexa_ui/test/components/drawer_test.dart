@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:nexa_ui/nexa_ui.dart';
@@ -99,5 +101,54 @@ void main() {
     );
     expect(find.text('Standalone'), findsOneWidget);
     expect(find.text('B'), findsOneWidget);
+  });
+
+  testWidgets('close() closes only the drawer when a dialog is above it', (
+    tester,
+  ) async {
+    final inner = await pumpNestedNavContext(tester, size: _size);
+    var closes = 0;
+    late final MyDrawer drawer;
+    drawer = MyDrawer(
+      inner,
+      visible: true,
+      title: 'Menu',
+      items: [MyDrawerItem(title: 'Open dialog')],
+      onClose: () => closes++,
+      // A drawer item that opens a dialog on the same (nested) navigator.
+      onItemTap: (_, _) => unawaited(
+        MyDialog.show<void>(
+          context: inner,
+          useRootNavigator: false,
+          builder: (_) => const Text('item dialog'),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Open dialog'));
+    await tester.pumpAndSettle();
+    expect(find.text('item dialog'), findsOneWidget);
+
+    drawer.close();
+    await tester.pumpAndSettle();
+    // The dialog on top stays; the drawer below it is gone.
+    expect(find.text('item dialog'), findsOneWidget);
+    expect(find.text('Menu'), findsNothing);
+    expect(closes, 1);
+
+    // A second close is a no-op, and the drawer can be shown again.
+    drawer.close();
+    expect(closes, 1);
+    Navigator.pop(tester.element(find.text('item dialog')));
+    await tester.pumpAndSettle();
+    expect(find.text('inner home'), findsOneWidget);
+    drawer.show();
+    await tester.pumpAndSettle();
+    expect(find.text('Menu'), findsOneWidget);
+    drawer.close();
+    await tester.pumpAndSettle();
+    expect(find.text('Menu'), findsNothing);
+    expect(find.text('inner home'), findsOneWidget);
+    expect(closes, 2);
   });
 }

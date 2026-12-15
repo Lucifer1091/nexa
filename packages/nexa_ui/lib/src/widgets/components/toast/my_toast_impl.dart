@@ -3,13 +3,21 @@ part of 'my_toast.dart';
 class _MyToastImpl {
   const _MyToastImpl._();
 
-  static final _toastControllers = Queue<ToastController>();
-  static final List<_ActiveToastOverlay> _activeToasts = [];
+  /// The toasts currently shown, kept per [OverlayState] so that a torn-down
+  /// overlay (and every entry in it) can be garbage collected with its list.
+  static final Expando<List<_ActiveToastOverlay>> _activeToastsByOverlay =
+      Expando<List<_ActiveToastOverlay>>('activeToasts');
   static const double _stackGap = 14;
   static const double _expandedStackGap = 10;
   static const double _stackScaleStep = .03;
   static const double _minStackScale = .82;
   static const double _estimatedToastHeight = 72;
+
+  static List<_ActiveToastOverlay> _activeToasts(OverlayState overlayState) =>
+      _activeToastsByOverlay[overlayState] ??= <_ActiveToastOverlay>[];
+
+  static int _activeToastCount(OverlayState overlayState) =>
+      _activeToastsByOverlay[overlayState]?.length ?? 0;
 
   static OverlayState? _resolveOverlayState({
     BuildContext? context,
@@ -35,28 +43,21 @@ class _MyToastImpl {
     return null;
   }
 
-  static _ToastStackTransform _resolveStackTransform({
-    required String toastId,
-    required OverlayState overlayState,
-    required Alignment alignment,
-  }) {
-    final alignedToasts = _activeToasts
-        .where(
-          (toast) =>
-              toast.overlayState == overlayState &&
-              toast.alignment == alignment,
-        )
+  static List<_ActiveToastOverlay> _alignedToasts(_ActiveToastOverlay toast) {
+    return _activeToasts(toast.overlayState)
+        .where((other) => other.alignment == toast.alignment)
         .toList();
-    final int toastIndex = alignedToasts.indexWhere(
-      (toast) => toast.id == toastId,
-    );
+  }
+
+  static _ToastStackTransform _resolveStackTransform(
+    _ActiveToastOverlay toast,
+  ) {
+    final alignedToasts = _alignedToasts(toast);
+    final int toastIndex = alignedToasts.indexOf(toast);
     if (toastIndex == -1) return const _ToastStackTransform();
 
-    final bool isExpanded = _isStackExpanded(
-      overlayState: overlayState,
-      alignment: alignment,
-    );
-    final double direction = alignment.y < 0 ? 1 : -1;
+    final bool isExpanded = _isStackExpanded(alignedToasts);
+    final double direction = toast.alignment.y < 0 ? 1 : -1;
     final double offsetY =
         direction *
         (isExpanded
@@ -91,80 +92,31 @@ class _MyToastImpl {
     return offset;
   }
 
-  static bool _isStackExpanded({
-    required OverlayState overlayState,
-    required Alignment alignment,
-  }) {
-    return _activeToasts.any(
-      (toast) =>
-          toast.overlayState == overlayState &&
-          toast.alignment == alignment &&
-          toast.expandOnHover &&
-          toast.isHovering,
+  static bool _isStackExpanded(List<_ActiveToastOverlay> alignedToasts) {
+    return alignedToasts.any(
+      (toast) => toast.expandOnHover && toast.isHovering,
     );
   }
 
-  static void _rebuildActiveToasts({
-    required OverlayState overlayState,
-    required Alignment alignment,
-  }) {
-    for (final toast in _activeToasts) {
-      if (toast.overlayState == overlayState &&
-          toast.alignment == alignment &&
-          toast.overlayEntry.mounted) {
-        toast.overlayEntry.markNeedsBuild();
-      }
+  static void _rebuildAlignedToasts(_ActiveToastOverlay toast) {
+    for (final other in _alignedToasts(toast)) {
+      if (other.overlayEntry.mounted) other.overlayEntry.markNeedsBuild();
     }
   }
 
-  static _ActiveToastOverlay? _removeActiveToast(String toastId) {
-    final int index = _activeToasts.indexWhere((toast) => toast.id == toastId);
-    if (index == -1) return null;
-
-    return _activeToasts.removeAt(index);
-  }
-
-  static _ActiveToastOverlay? _findActiveToast(String toastId) {
-    final int index = _activeToasts.indexWhere((toast) => toast.id == toastId);
-    if (index == -1) return null;
-
-    return _activeToasts[index];
-  }
-
-  static void _updateToastHover({
-    required String toastId,
-    required bool isHovering,
-  }) {
-    final toast = _findActiveToast(toastId);
-    if (toast == null || toast.isHovering == isHovering) return;
+  static void _updateToastHover(_ActiveToastOverlay toast, bool isHovering) {
+    if (toast.isHovering == isHovering) return;
 
     toast.isHovering = isHovering;
-    _rebuildActiveToasts(
-      overlayState: toast.overlayState,
-      alignment: toast.alignment,
-    );
+    _rebuildAlignedToasts(toast);
   }
 
-  static void _updateToastHeight({
-    required String toastId,
-    required double height,
-  }) {
-    final toast = _findActiveToast(toastId);
-    if (toast == null) return;
-
+  static void _updateToastHeight(_ActiveToastOverlay toast, double height) {
     final double nextHeight = height <= 0 ? 0 : height;
     if ((toast.height - nextHeight).abs() < .5) return;
 
     toast.height = nextHeight;
-    if (_isStackExpanded(
-      overlayState: toast.overlayState,
-      alignment: toast.alignment,
-    )) {
-      _rebuildActiveToasts(
-        overlayState: toast.overlayState,
-        alignment: toast.alignment,
-      );
-    }
+    if (_isStackExpanded(_alignedToasts(toast))) _rebuildAlignedToasts(toast);
   }
 
   static ToastController _showToast({
@@ -172,7 +124,7 @@ class _MyToastImpl {
     required bool expandOnHover,
     required Widget Function({
       required ToastController controller,
-      required _ToastStackTransform stackTransform,
+      required _ActiveToastOverlay toast,
     })
     builder,
     BuildContext? context,
@@ -195,69 +147,64 @@ class _MyToastImpl {
 
     final String toastId = MyGuid.uuid();
     late final OverlayEntry overlayEntry;
+    late final _ActiveToastOverlay activeToast;
     var closed = false;
 
     final toastController = ToastController(
       id: toastId,
       close: () {
+        if (closed) return;
         // Remove and dispose exactly once, even when the Overlay was torn
         // down first (the entry is then unmounted but still owned by us).
-        if (!closed) {
-          closed = true;
-          overlayEntry
-            ..remove()
-            ..dispose();
-          onDisposed?.call();
-        }
+        closed = true;
+        overlayEntry
+          ..remove()
+          ..dispose();
 
-        _toastControllers.removeWhere((toast) => toast.id == toastId);
-        final removedToast = _removeActiveToast(toastId);
-        if (removedToast != null) {
-          _rebuildActiveToasts(
-            overlayState: removedToast.overlayState,
-            alignment: removedToast.alignment,
-          );
+        final toasts = _activeToastsByOverlay[resolvedOverlayState];
+        if (toasts != null && toasts.remove(activeToast)) {
+          if (toasts.isEmpty) {
+            _activeToastsByOverlay[resolvedOverlayState] = null;
+          } else if (resolvedOverlayState.mounted) {
+            _rebuildAlignedToasts(activeToast);
+          }
         }
+        onDisposed?.call();
       },
     );
 
     overlayEntry = OverlayEntry(
       builder: (overlayContext) {
-        final stackTransform = _resolveStackTransform(
-          toastId: toastId,
-          overlayState: resolvedOverlayState,
-          alignment: alignment,
-        );
-
-        Widget child = builder(
-          controller: toastController,
-          stackTransform: stackTransform,
-        );
+        Widget child = builder(controller: toastController, toast: activeToast);
 
         if (capturedThemes != null) {
           child = capturedThemes.wrap(child);
         }
 
-        return child;
+        return _ToastEntryLifecycle(
+          // The toast widget can be disposed without close() running, when
+          // the Overlay itself is torn down before the toast times out.
+          // Release the entry then instead of keeping it registered forever.
+          onDisposed: () {
+            if (!closed && !resolvedOverlayState.mounted) {
+              toastController.close();
+            }
+          },
+          child: child,
+        );
       },
     );
 
-    _toastControllers.add(toastController);
-    _activeToasts.add(
-      _ActiveToastOverlay(
-        id: toastId,
-        alignment: alignment,
-        overlayState: resolvedOverlayState,
-        overlayEntry: overlayEntry,
-        expandOnHover: expandOnHover,
-      ),
+    activeToast = _ActiveToastOverlay(
+      alignment: alignment,
+      overlayState: resolvedOverlayState,
+      overlayEntry: overlayEntry,
+      expandOnHover: expandOnHover,
     );
+    _activeToasts(resolvedOverlayState).add(activeToast);
 
     resolvedOverlayState.insert(overlayEntry);
-    _rebuildActiveToasts(
-      overlayState: resolvedOverlayState,
-      alignment: alignment,
-    );
+    _rebuildAlignedToasts(activeToast);
 
     return toastController;
   }
@@ -280,7 +227,8 @@ class _MyToastImpl {
       alignment: toastSetting.toastAlignment,
       expandOnHover: toastSetting.expandOnHover,
       onDisposed: onDisposed,
-      builder: ({required controller, required stackTransform}) {
+      builder: ({required controller, required toast}) {
+        final stackTransform = _resolveStackTransform(toast);
         return ToastSlider(
           toastController: controller,
           leading: leading,
@@ -290,12 +238,8 @@ class _MyToastImpl {
           toastStyle: toastStyle,
           stackOffsetY: stackTransform.offsetY,
           stackScale: stackTransform.scale,
-          onHeightChanged: (height) {
-            _updateToastHeight(toastId: controller.id, height: height);
-          },
-          onHoverChanged: (isHovering) {
-            _updateToastHover(toastId: controller.id, isHovering: isHovering);
-          },
+          onHeightChanged: (height) => _updateToastHeight(toast, height),
+          onHoverChanged: (isHovering) => _updateToastHover(toast, isHovering),
           onTapped: onTapped,
         );
       },
@@ -305,14 +249,12 @@ class _MyToastImpl {
 
 class _ActiveToastOverlay {
   _ActiveToastOverlay({
-    required this.id,
     required this.alignment,
     required this.overlayState,
     required this.overlayEntry,
     required this.expandOnHover,
   });
 
-  final String id;
   final Alignment alignment;
   final OverlayState overlayState;
   final OverlayEntry overlayEntry;
@@ -326,4 +268,33 @@ class _ToastStackTransform {
 
   final double offsetY;
   final double scale;
+}
+
+/// Calls [onDisposed] after the frame in which this widget is disposed, so
+/// the caller can check whether the surrounding Overlay is gone as well.
+class _ToastEntryLifecycle extends StatefulWidget {
+  const _ToastEntryLifecycle({required this.onDisposed, required this.child});
+
+  final VoidCallback onDisposed;
+  final Widget child;
+
+  @override
+  State<_ToastEntryLifecycle> createState() => _ToastEntryLifecycleState();
+}
+
+class _ToastEntryLifecycleState extends State<_ToastEntryLifecycle> {
+  @override
+  void dispose() {
+    final VoidCallback onDisposed = widget.onDisposed;
+    SchedulerBinding.instance
+      ..addPostFrameCallback(
+        (_) => onDisposed(),
+        debugLabel: 'MyToast.releaseEntry',
+      )
+      ..ensureVisualUpdate();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => widget.child;
 }

@@ -14,7 +14,11 @@ import './my_draggable_dialog.dart';
 /// ```dart
 /// final result = await MyDialog.show<bool>(
 ///   context: context,
-///   builder: (context) => const Text('Hello'),
+///   builder: (context) => TextButton(
+///     // `context` here belongs to the dialog route, so this pops the dialog.
+///     onPressed: () => Navigator.pop(context, true),
+///     child: const Text('Hello'),
+///   ),
 /// );
 /// ```
 class MyDialog {
@@ -31,6 +35,13 @@ class MyDialog {
   /// dialog route, and a [draggable] one is wrapped so the user can drag it
   /// around. When [hideSoftKeyboard] is `true` (the default) the keyboard is
   /// closed first, and [barrierDismissible] allows closing by tapping outside.
+  ///
+  /// [builder] is called with the dialog route's own [BuildContext], so
+  /// `Navigator.pop(context)` inside it closes the dialog, and theme and
+  /// [MediaQuery] lookups resolve at the dialog's position. The dialog is
+  /// pushed onto the root navigator unless [useRootNavigator] is `false`, in
+  /// which case it goes on the navigator nearest to [context]. [routeSettings]
+  /// is passed to the pushed route.
   static Future<T?> show<T>({
     required BuildContext context,
     required WidgetBuilder builder,
@@ -40,6 +51,8 @@ class MyDialog {
     bool hideSoftKeyboard = true,
     bool barrierDismissible = true,
     MyDialogAnimation dialogAnimation = MyDialogAnimation.scale,
+    bool useRootNavigator = true,
+    RouteSettings? routeSettings,
   }) async {
     if (hideSoftKeyboard) DismissKeyboard.hideKeyboard(context);
 
@@ -47,6 +60,8 @@ class MyDialog {
       context: context,
       barrierLabel: MyTranslations.of(context).dismiss,
       fullscreenDialog: fullscreen,
+      useRootNavigator: useRootNavigator,
+      routeSettings: routeSettings,
       barrierDismissible: barrierDismissible,
       barrierColor: const Color.fromRGBO(0, 0, 0, 0.8),
       transitionDuration: duration ?? animationDuration,
@@ -61,13 +76,13 @@ class MyDialog {
           );
         }
 
-        return FocusScope(
-          canRequestFocus: animation.value == 1,
-          child: animate ?? child,
-        );
+        // No FocusScope gated on the animation here: it made the route's own
+        // scope take focus on push, so `autofocus` fields (MyInputDialog)
+        // never got focus or brought up the keyboard.
+        return animate ?? child;
       },
-      pageBuilder: (_, _, child) {
-        var content = builder.call(context);
+      pageBuilder: (routeContext, _, _) {
+        var content = builder(routeContext);
 
         if (draggable) content = MyDraggableDialog(child: content);
 

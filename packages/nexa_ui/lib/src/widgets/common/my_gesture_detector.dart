@@ -268,11 +268,27 @@ class MyGestureDetector extends StatelessWidget {
   final bool excludeFromSemantics;
 
   // See https://github.com/nank1ro/flutter-shadcn-ui/issues/319
-  /// Converts [globalPosition] to account for a nested navigator.
+  /// Maps a screen [globalPosition] into the coordinate space of the nearest
+  /// [Navigator]'s [Overlay] when that navigator is nested.
   ///
-  /// When the nearest [Navigator]'s overlay differs from the root navigator's
-  /// overlay, the position is shifted by the nested overlay's offset. Otherwise
-  /// it is returned unchanged.
+  /// Every position-carrying callback of [MyGestureDetector] ([onTapDown],
+  /// [onTapUp], [onSecondaryTapDown], [onSecondaryTapUp], [onDoubleTapDown],
+  /// [onLongPressDown], [onLongPressStart], [onLongPressEnd]) receives details
+  /// whose `globalPosition` went through this method:
+  ///
+  /// * inside a nested navigator (e.g. a shell route next to a side bar) it is
+  ///   **local to that navigator's overlay**, not a screen position;
+  /// * otherwise it is the unchanged screen (global) position.
+  ///
+  /// `localPosition` is never changed and is always local to this detector.
+  /// To obtain a real screen position regardless of nesting, convert
+  /// `localPosition` with the detector's [RenderBox.localToGlobal].
+  ///
+  /// The mapping uses [RenderBox.globalToLocal] of the overlay, so it also
+  /// accounts for transforms (scale, rotation) between the screen and the
+  /// overlay.
+  // TODO(api): `globalPosition` is a misnomer here; revisit in the API pass
+  // (e.g. expose the overlay-local position separately).
   Offset correctGlobalPosition(BuildContext context, Offset globalPosition) {
     // Get the root navigator's overlay (screen coordinates)
     final rootNavigator = Navigator.maybeOf(context, rootNavigator: true);
@@ -287,14 +303,11 @@ class MyGestureDetector extends StatelessWidget {
     }
 
     final shellRenderObject = shellOverlay.context.findRenderObject();
-    if (shellRenderObject is! RenderBox) {
+    if (shellRenderObject is! RenderBox || !shellRenderObject.attached) {
       return globalPosition;
     }
 
-    final shellOffset = shellRenderObject.localToGlobal(Offset.zero);
-    final correctedPosition = globalPosition - shellOffset;
-
-    return correctedPosition;
+    return shellRenderObject.globalToLocal(globalPosition);
   }
 
   MyHoverStrategies _hoverStrategies() {
@@ -449,26 +462,49 @@ class MyGestureDetector extends StatelessWidget {
       onLongPressEnd?.call(d.copyWith(globalPosition: correctedGlobalPosition));
     }
 
-    gestures[TapGestureRecognizer] =
-        GestureRecognizerFactoryWithHandlers<TapGestureRecognizer>(
-          () => TapGestureRecognizer(
-            debugOwner: this,
-            supportedDevices: supportedDevices,
-          ),
-          (TapGestureRecognizer instance) {
-            instance
-              ..onTapDown = effectiveOnTapDown
-              ..onTapUp = effectiveOnTapUp
-              ..onTap = onTap
-              ..onTapCancel = effectiveOnTapCancel
-              ..onSecondaryTapDown = effectiveOnSecondaryTapDown
-              ..onSecondaryTapUp = effectiveOnSecondaryTapUp
-              ..onSecondaryTap = effectiveOnSecondaryTap
-              ..onSecondaryTapCancel = effectiveOnSecondaryTapCancel
-              ..gestureSettings = gestureSettings
-              ..supportedDevices = supportedDevices;
-          },
-        );
+    // Only join the gesture arena for taps when a tap callback is set;
+    // otherwise a detector used just for hover / long press would win taps
+    // meant for an ancestor InkWell or GestureDetector.
+    final hasPrimaryTap =
+        onTap != null ||
+        onTapDown != null ||
+        onTapUp != null ||
+        onTapCancel != null;
+    final hasSecondaryTap =
+        onSecondaryTap != null ||
+        onSecondaryTapDown != null ||
+        onSecondaryTapUp != null ||
+        onSecondaryTapCancel != null;
+    if (hasPrimaryTap || hasSecondaryTap) {
+      gestures[TapGestureRecognizer] =
+          GestureRecognizerFactoryWithHandlers<TapGestureRecognizer>(
+            () => TapGestureRecognizer(
+              debugOwner: this,
+              supportedDevices: supportedDevices,
+            ),
+            (TapGestureRecognizer instance) {
+              instance
+                ..onTapDown = hasPrimaryTap ? effectiveOnTapDown : null
+                ..onTapUp = hasPrimaryTap ? effectiveOnTapUp : null
+                ..onTap = onTap
+                ..onTapCancel = hasPrimaryTap ? effectiveOnTapCancel : null
+                ..onSecondaryTapDown = hasSecondaryTap
+                    ? effectiveOnSecondaryTapDown
+                    : null
+                ..onSecondaryTapUp = hasSecondaryTap
+                    ? effectiveOnSecondaryTapUp
+                    : null
+                ..onSecondaryTap = hasSecondaryTap
+                    ? effectiveOnSecondaryTap
+                    : null
+                ..onSecondaryTapCancel = hasSecondaryTap
+                    ? effectiveOnSecondaryTapCancel
+                    : null
+                ..gestureSettings = gestureSettings
+                ..supportedDevices = supportedDevices;
+            },
+          );
+    }
 
     if (onDoubleTap != null ||
         onDoubleTapDown != null ||

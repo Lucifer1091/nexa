@@ -271,15 +271,39 @@ class _MyPopoverState extends State<MyPopover>
     super.dispose();
   }
 
+  // The node that had focus before the popover took it, restored on close.
+  FocusNode? _focusBeforeOpen;
+
   void _onPopoverToggle() {
     if (controller.isOpen) {
       unawaited(animationController.forward(from: 0));
       if (widget.requestFocusOnOpen) {
+        final previous = FocusManager.instance.primaryFocus;
+        if (previous != null && previous != _popoverFocusNode) {
+          _focusBeforeOpen = previous;
+        }
         _popoverFocusNode.requestFocus();
       }
     } else {
       unawaited(animationController.reverse());
+      _restoreFocus();
     }
+  }
+
+  /// Returns focus to the node that was focused before the popover opened,
+  /// if focus is still inside the popover (so a click that focused something
+  /// else is not overridden) and that node is still in the tree.
+  void _restoreFocus() {
+    final previous = _focusBeforeOpen;
+    _focusBeforeOpen = null;
+    if (previous == null || !_popoverFocusNode.hasFocus) return;
+    final previousContext = previous.context;
+    if (previousContext == null ||
+        !previousContext.mounted ||
+        !previous.canRequestFocus) {
+      return;
+    }
+    previous.requestFocus();
   }
 
   void _onChildFocusChange() {

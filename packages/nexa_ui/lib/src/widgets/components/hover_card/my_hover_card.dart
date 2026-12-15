@@ -10,7 +10,9 @@ import '../popover/popover.dart';
 /// Shows a card next to [child] while the pointer hovers over it.
 ///
 /// The card stays open while the pointer moves from [child] onto the card.
-/// On touch devices a long press on [child] opens it.
+/// On touch devices a long press on [child] opens it. When a focusable widget
+/// inside [child] gains keyboard focus (focus highlight visible), the card
+/// opens as well and closes again when focus leaves [child] and the card.
 ///
 /// ```dart
 /// MyHoverCard(
@@ -78,6 +80,9 @@ class MyHoverCard extends StatefulWidget {
   final List<BoxShadow>? shadows;
 
   /// Whether the card takes focus when it opens, defaults to `false`.
+  ///
+  /// Ignored while the trigger has keyboard focus: a card opened from the
+  /// keyboard leaves focus on the trigger.
   final bool requestFocusOnOpen;
 
   @override
@@ -88,6 +93,8 @@ class _MyHoverCardState extends State<MyHoverCard> {
   MyPopoverController? _controller;
   bool _triggerHovered = false;
   bool _contentHovered = false;
+  bool _triggerFocused = false;
+  bool _contentFocused = false;
   int _hoverRevision = 0;
   Timer? _showTimer;
   Timer? _hideTimer;
@@ -157,18 +164,55 @@ class _MyHoverCardState extends State<MyHoverCard> {
     _showTimer?.cancel();
     _showTimer = Timer(_wait, () {
       if (!mounted || revision != _hoverRevision) return;
-      if (_triggerHovered || _contentHovered) _effectiveController.show();
+      if (_isActive) _effectiveController.show();
     });
   }
 
-  void _scheduleHide() {
+  bool get _isActive =>
+      _triggerHovered || _contentHovered || _triggerFocused || _contentFocused;
+
+  void _scheduleHide({Duration? delay}) {
     final revision = ++_hoverRevision;
     _showTimer?.cancel();
     _hideTimer?.cancel();
-    _hideTimer = Timer(_debounce, () {
+    _hideTimer = Timer(delay ?? _debounce, () {
       if (!mounted || revision != _hoverRevision) return;
-      if (!_triggerHovered && !_contentHovered) _effectiveController.hide();
+      if (!_isActive) _effectiveController.hide();
     });
+  }
+
+  void _handleTriggerFocusChange(bool focused) {
+    if (focused) {
+      // Only keyboard focus opens the card; a click or tap that focuses the
+      // trigger is already covered by hover / long press.
+      if (FocusManager.instance.highlightMode !=
+          FocusHighlightMode.traditional) {
+        return;
+      }
+      _hoverRevision++;
+      _showTimer?.cancel();
+      _hideTimer?.cancel();
+      // Rebuild first so the card does not pull focus away from the trigger
+      // (see requestFocusOnOpen in build), then open it.
+      setState(() => _triggerFocused = true);
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted && _triggerFocused) _effectiveController.show();
+      });
+    } else if (_triggerFocused) {
+      setState(() => _triggerFocused = false);
+      // Deferred so focus moving from the trigger into the card keeps it open.
+      _scheduleHide(delay: Duration.zero);
+    }
+  }
+
+  void _handleContentFocusChange(bool focused) {
+    _contentFocused = focused;
+    if (focused) {
+      _hoverRevision++;
+      _hideTimer?.cancel();
+    } else {
+      _scheduleHide(delay: Duration.zero);
+    }
   }
 
   void _showFromLongPress() {
@@ -193,22 +237,34 @@ class _MyHoverCardState extends State<MyHoverCard> {
       padding: widget.padding,
       decoration: widget.decoration,
       shadows: widget.shadows,
-      requestFocusOnOpen: widget.requestFocusOnOpen,
+      // A card opened by keyboard focus leaves focus on the trigger, so Tab
+      // keeps navigating and blurring the trigger closes the card.
+      requestFocusOnOpen: widget.requestFocusOnOpen && !_triggerFocused,
       popover: (context) {
-        return MouseRegion(
-          onEnter: _handleContentEnter,
-          onExit: _handleContentExit,
-          child: widget.hoverBuilder(context),
+        return Focus(
+          canRequestFocus: false,
+          skipTraversal: true,
+          onFocusChange: _handleContentFocusChange,
+          child: MouseRegion(
+            onEnter: _handleContentEnter,
+            onExit: _handleContentExit,
+            child: widget.hoverBuilder(context),
+          ),
         );
       },
-      child: MouseRegion(
-        hitTestBehavior: widget.behavior ?? HitTestBehavior.deferToChild,
-        onEnter: _handleTriggerEnter,
-        onExit: _handleTriggerExit,
-        child: GestureDetector(
-          behavior: widget.behavior,
-          onLongPress: _showFromLongPress,
-          child: widget.child,
+      child: Focus(
+        canRequestFocus: false,
+        skipTraversal: true,
+        onFocusChange: _handleTriggerFocusChange,
+        child: MouseRegion(
+          hitTestBehavior: widget.behavior ?? HitTestBehavior.deferToChild,
+          onEnter: _handleTriggerEnter,
+          onExit: _handleTriggerExit,
+          child: GestureDetector(
+            behavior: widget.behavior,
+            onLongPress: _showFromLongPress,
+            child: widget.child,
+          ),
         ),
       ),
     );

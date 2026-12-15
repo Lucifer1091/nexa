@@ -153,7 +153,9 @@ import 'package:nexa_ui/components/feedback.dart';
 Shows a card next to [child] while the pointer hovers over it.
 
 The card stays open while the pointer moves from [child] onto the card.
-On touch devices a long press on [child] opens it.
+On touch devices a long press on [child] opens it. When a focusable widget
+inside [child] gains keyboard focus (focus highlight visible), the card
+opens as well and closes again when focus leaves [child] and the card.
 
 ```dart
 MyHoverCard(

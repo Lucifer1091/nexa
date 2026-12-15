@@ -114,12 +114,16 @@ the result of the `builder` passed to [show].
 ```dart
 final result = await MyDialog.show<bool>(
   context: context,
-  builder: (context) => const Text('Hello'),
+  builder: (context) => TextButton(
+    // `context` here belongs to the dialog route, so this pops the dialog.
+    onPressed: () => Navigator.pop(context, true),
+    child: const Text('Hello'),
+  ),
 );
 ```
 
 Owned public members:
-- `static Future<T?> show <T> ({required BuildContext context, required WidgetBuilder builder, Duration? duration, bool fullscreen = false, bool draggable = false, bool hideSoftKeyboard = true, bool barrierDismissible = true, MyDialogAnimation dialogAnimation = MyDialogAnimation.scale})`
+- `static Future<T?> show <T> ({required BuildContext context, required WidgetBuilder builder, Duration? duration, bool fullscreen = false, bool draggable = false, bool hideSoftKeyboard = true, bool barrierDismissible = true, MyDialogAnimation dialogAnimation = MyDialogAnimation.scale, bool useRootNavigator = true, RouteSettings? routeSettings})`
 - `static Widget dialogAnimatedWrapperWidget ({required Animation<double> animation, required Widget child, required MyDialogAnimation dialogAnimation, Curve curve = Curves.easeOut, Curve reverseCurve = Curves.easeIn})`
 - `static const Duration animationDuration;`
 - `static const double degrees2Radians;`
@@ -268,15 +272,22 @@ The frame shared by the dialogs: a centered, bordered, rounded surface.
 The surface is 320 logical pixels wide unless [width] is set, and shows an
 optional close button in its top right corner.
 
+The surface is kept clear of the on-screen keyboard: it is padded by
+[MediaQuery.viewInsetsOf], animated like Material's `Dialog`, and the view
+insets are removed for [body]. When [scrollable] is `true` the [body]
+scrolls if it does not fit in the remaining space.
+
 Owned public members:
 - `Widget build (BuildContext context)`
-- `const MyDialogScaffold ({required this.body, super.key, this.height, this.width, this.margin, this.showCloseButton, this.backgroundColor, this.radius})`
+- `const MyDialogScaffold ({required this.body, super.key, this.height, this.width, this.margin, this.showCloseButton, this.backgroundColor, this.radius, this.scrollable = false})`
 - `final BorderRadius? radius;`
 - `final Color? backgroundColor;`
 - `final EdgeInsetsGeometry? margin;`
 - `final Widget body;`
+- `final bool scrollable;`
 - `final bool? showCloseButton;`
 - `final double? height, width;`
+- `static const Duration insetAnimationDuration;`
 
 ### `MyDialogShrinkButtons`
 
@@ -783,12 +794,18 @@ Owned public members:
 
 App-root-scoped controller for loading overlays.
 
+The overlay is modal while shown: it absorbs pointer events, hides the
+content below it from screen readers, keeps keyboard focus (so Tab cannot
+reach the content below and Escape does nothing) and blocks back
+navigation (Android back, `Navigator.maybePop`) on the route that showed
+it and on the routes that enclose that route's navigator.
+
 Owned public members:
-- `Future<T?> run <T> (BuildContext context, {required Future<T> Function() future, bool enabled = true, Widget? child, MyLoaderSize size = MyLoaderSize.medium, MyLoaderIcon? icon, String? text, Widget? refreshWidget, Color? textColor, Axis axis = Axis.vertical, bool blurBackground = true, double opacity = 0.3, Color opacityColor = Colors.black})`
+- `Future<T?> run <T> (BuildContext context, {required Future<T> Function() future, bool enabled = true, Widget? child, MyLoaderSize size = MyLoaderSize.medium, MyLoaderIcon? icon, String? text, Widget? refreshWidget, Color? textColor, Axis axis = Axis.vertical, bool blurBackground = true, double opacity = 0.3, Color opacityColor = Colors.black, String? semanticsLabel})`
 - `bool get isShowing`
 - `void dismiss ()`
 - `void dispose ()`
-- `void show (BuildContext context, {Widget? child, MyLoaderSize size = MyLoaderSize.medium, MyLoaderIcon? icon, String? text, Widget? refreshWidget, Color? textColor, Axis axis = Axis.vertical, bool blurBackground = true, double opacity = 0.3, Color opacityColor = Colors.black})`
+- `void show (BuildContext context, {Widget? child, MyLoaderSize size = MyLoaderSize.medium, MyLoaderIcon? icon, String? text, Widget? refreshWidget, Color? textColor, Axis axis = Axis.vertical, bool blurBackground = true, double opacity = 0.3, Color opacityColor = Colors.black, String? semanticsLabel})`
 
 ### `MyLoadingOverlay`
 
@@ -800,9 +817,9 @@ Owned public members:
 Backwards-friendly facade that resolves the app-scoped controller.
 
 Owned public members:
-- `static Future<T?> async <T> (BuildContext context, {required Future<T> Function() future, bool enabled = true, Widget? child, MyLoaderSize size = MyLoaderSize.medium, MyLoaderIcon? icon, String? text, Widget? refreshWidget, Color? textColor, Axis axis = Axis.vertical, bool blurBackground = true, double opacity = 0.3, Color opacityColor = Colors.black})`
+- `static Future<T?> async <T> (BuildContext context, {required Future<T> Function() future, bool enabled = true, Widget? child, MyLoaderSize size = MyLoaderSize.medium, MyLoaderIcon? icon, String? text, Widget? refreshWidget, Color? textColor, Axis axis = Axis.vertical, bool blurBackground = true, double opacity = 0.3, Color opacityColor = Colors.black, String? semanticsLabel})`
 - `static void dismiss (BuildContext context)`
-- `static void show (BuildContext context, {Widget? child, MyLoaderSize size = MyLoaderSize.medium, MyLoaderIcon? icon, String? text, Widget? refreshWidget, Color? textColor, Axis axis = Axis.vertical, bool blurBackground = true, double opacity = 0.3, Color opacityColor = Colors.black})`
+- `static void show (BuildContext context, {Widget? child, MyLoaderSize size = MyLoaderSize.medium, MyLoaderIcon? icon, String? text, Widget? refreshWidget, Color? textColor, Axis axis = Axis.vertical, bool blurBackground = true, double opacity = 0.3, Color opacityColor = Colors.black, String? semanticsLabel})`
 
 ### `MySpinLoader`
 
@@ -1294,8 +1311,8 @@ Owned public members:
 - `final double? modalTop;`
 - `final double? modalWidth;`
 - `void dispose ()`
-- `void startFocusListener (BuildContext context)`
-- `void stopFocusListener (BuildContext context)`
+- `void startFocusListener ([BuildContext? context])`
+- `void stopFocusListener ([BuildContext? context])`
 
 ### `PopupClick`
 
@@ -2304,6 +2321,7 @@ Owned public members:
 - `static ToastController show ({required Widget title, BuildContext? context, OverlayState? overlayState, Widget? leading, Widget? trailing, SlidingToastSetting? toastSetting, ToastStyle? toastStyle, void Function()? onDisposed, void Function()? onTapped})`
 - `static const SlidingToastSetting defaultSetting;`
 - `static const ToastStyle defaultStyle;`
+- `static int debugActiveToastCount (OverlayState overlayState)`
 - `static void closeAll (BuildContext context)`
 - `static void error ({BuildContext? context, String? title, String? subtitle, Duration? duration, Widget? action, Alignment? toastAlignment})`
 - `static void info ({BuildContext? context, String? title, String? subtitle, Duration? duration, Widget? action, Alignment? toastAlignment})`

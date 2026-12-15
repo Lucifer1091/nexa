@@ -2,6 +2,10 @@ import 'dart:async';
 import 'dart:math';
 import 'dart:ui' show PointerDeviceKind;
 
+import 'package:flutter/foundation.dart' show setEquals;
+import 'package:flutter/gestures.dart'
+    show GestureVelocityTrackerBuilder, MultitouchDragStrategy;
+import 'package:flutter/services.dart' show LogicalKeyboardKey;
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:nexa_theme/nexa_theme.dart';
@@ -462,14 +466,7 @@ class MyRefreshTriggerState extends State<MyRefreshTrigger>
           notification.dragDetails,
         );
         if (_stage == TriggerStage.pulling) {
-          if (pullDelta < 0 && _currentExtent >= _minExtent) {
-            setState(() {
-              _scrolling = false;
-            });
-            unawaited(refresh());
-          } else {
-            _applyPullDelta(pullDelta);
-          }
+          _handlePullingDelta(pullDelta, notification.dragDetails);
         } else if (_stage == TriggerStage.idle &&
             _isAtRefreshEdge(notification.metrics) &&
             pullDelta > 0) {
@@ -483,19 +480,30 @@ class MyRefreshTriggerState extends State<MyRefreshTrigger>
         notification.dragDetails,
       );
       if (_stage == TriggerStage.pulling) {
-        if (pullDelta < 0 && _currentExtent >= _minExtent) {
-          setState(() {
-            _scrolling = false;
-          });
-          unawaited(refresh());
-        } else {
-          _applyPullDelta(pullDelta);
-        }
+        _handlePullingDelta(pullDelta, notification.dragDetails);
       } else if (_stage == TriggerStage.idle && pullDelta > 0) {
         _applyPullDelta(pullDelta);
       }
     }
     return false;
+  }
+
+  /// Handles a pull update while pulling: release-to-refresh.
+  ///
+  /// While the user's finger is down ([dragDetails] is not null) the pull
+  /// only moves the indicator, past the threshold or back below it, which
+  /// cancels the refresh. Once released, the scrollable springs back
+  /// (updates without drag details): if the pull was still past
+  /// [MyRefreshTrigger.minExtent] at that moment, the refresh starts.
+  void _handlePullingDelta(double pullDelta, DragUpdateDetails? dragDetails) {
+    if (dragDetails == null && pullDelta < 0 && _currentExtent >= _minExtent) {
+      setState(() {
+        _scrolling = false;
+      });
+      unawaited(refresh());
+    } else {
+      _applyPullDelta(pullDelta);
+    }
   }
 
   bool _isAtRefreshEdge(ScrollMetrics metrics) {
@@ -657,8 +665,12 @@ class MyRefreshTriggerState extends State<MyRefreshTrigger>
             fit: StackFit.passthrough,
             children: [
               ScrollConfiguration(
-                behavior: ScrollConfiguration.of(context)
-                    .copyWith(physics: _physics, dragDevices: _dragDevices),
+                behavior: _RefreshTriggerScrollBehavior(
+                  parent: ScrollConfiguration.of(context),
+                  trigger: this,
+                  physics: _physics,
+                  dragDevices: _dragDevices,
+                ),
                 child: widget.child,
               ),
               AnimatedBuilder(
@@ -705,6 +717,101 @@ class MyRefreshTriggerState extends State<MyRefreshTrigger>
         },
       ),
     );
+  }
+}
+
+/// The scroll behavior below a [MyRefreshTrigger].
+///
+/// Only the primary scrollable of the trigger, the first [Scrollable] below it
+/// that scrolls along [MyRefreshTrigger.direction], gets the refresh
+/// [physics]. Every other descendant scrollable (nested lists, horizontal
+/// carousels, ...) keeps the physics of the [parent] behavior.
+class _RefreshTriggerScrollBehavior extends ScrollBehavior {
+  const _RefreshTriggerScrollBehavior({
+    required this.parent,
+    required this.trigger,
+    required this.physics,
+    required this._dragDevices,
+  });
+
+  final ScrollBehavior parent;
+  final MyRefreshTriggerState trigger;
+  final ScrollPhysics physics;
+  final Set<PointerDeviceKind> _dragDevices;
+
+  /// Whether [context] belongs to the primary scrollable of [trigger].
+  bool _isPrimaryScrollable(BuildContext context) {
+    final Widget scrollable = context.widget;
+    if (scrollable is! Scrollable ||
+        axisDirectionToAxis(scrollable.axisDirection) !=
+            trigger.widget.direction) {
+      return false;
+    }
+    var isPrimary = false;
+    context.visitAncestorElements((element) {
+      if (element is! StatefulElement) return true;
+      if (element.state is ScrollableState) return false;
+      if (identical(element.state, trigger)) {
+        isPrimary = true;
+        return false;
+      }
+      return true;
+    });
+    return isPrimary;
+  }
+
+  @override
+  ScrollPhysics getScrollPhysics(BuildContext context) {
+    return _isPrimaryScrollable(context)
+        ? physics
+        : parent.getScrollPhysics(context);
+  }
+
+  @override
+  Set<PointerDeviceKind> get dragDevices => _dragDevices;
+
+  @override
+  TargetPlatform getPlatform(BuildContext context) =>
+      parent.getPlatform(context);
+
+  @override
+  MultitouchDragStrategy getMultitouchDragStrategy(BuildContext context) =>
+      parent.getMultitouchDragStrategy(context);
+
+  @override
+  Set<LogicalKeyboardKey> get pointerAxisModifiers =>
+      parent.pointerAxisModifiers;
+
+  @override
+  Widget buildScrollbar(
+    BuildContext context,
+    Widget child,
+    ScrollableDetails details,
+  ) => parent.buildScrollbar(context, child, details);
+
+  @override
+  Widget buildOverscrollIndicator(
+    BuildContext context,
+    Widget child,
+    ScrollableDetails details,
+  ) => parent.buildOverscrollIndicator(context, child, details);
+
+  @override
+  GestureVelocityTrackerBuilder velocityTrackerBuilder(BuildContext context) =>
+      parent.velocityTrackerBuilder(context);
+
+  @override
+  ScrollViewKeyboardDismissBehavior getKeyboardDismissBehavior(
+    BuildContext context,
+  ) => parent.getKeyboardDismissBehavior(context);
+
+  @override
+  bool shouldNotify(_RefreshTriggerScrollBehavior oldDelegate) {
+    return oldDelegate.parent.runtimeType != parent.runtimeType ||
+        parent.shouldNotify(oldDelegate.parent) ||
+        oldDelegate.physics != physics ||
+        !identical(oldDelegate.trigger, trigger) ||
+        !setEquals(oldDelegate._dragDevices, _dragDevices);
   }
 }
 

@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "source": "packages/*/lib/**/*.dart",
   "generatedBy": "dart run tool/generate_catalog.dart",
-  "fileCount": 589,
+  "fileCount": 590,
   "publicSymbolCount": 955,
   "entrypointCount": 33,
   "entrypoints": [
@@ -1323,7 +1323,7 @@
       "name": "buildCancelButton",
       "kind": "function",
       "signature": "Widget buildCancelButton(BuildContext context, bool showPagination, String? cancelText, VoidCallback? onCancel)",
-      "documentation": "Builds the cancel button shown below the grid and group layouts.\n\nThe top padding is larger when [showPagination] is true. Tapping the button\ncalls [onCancel] and then pops the enclosing route. [cancelText] defaults\nto [MyTranslations.cancel].",
+      "documentation": "Builds the cancel button shown below the grid and group layouts.\n\nThe top padding is larger when [showPagination] is true. Tapping the button\ncloses the enclosing sheet route and then calls [onCancel]. [cancelText] defaults\nto [MyTranslations.cancel].",
       "members": [],
       "deprecation": "",
       "platforms": [],
@@ -4696,7 +4696,7 @@
       "name": "MyAnchorAuto",
       "kind": "class",
       "signature": "@immutable class MyAnchorAuto extends MyAnchorBase",
-      "documentation": "Automatically infers the position of the [MyPortal] in the global\ncoordinate system adjusting according to the [offset],\n[followerAnchor] and [targetAnchor] properties.",
+      "documentation": "Automatically infers the position of the [MyPortal] from the position of\nits child, adjusting according to the [offset], [followerAnchor] and\n[targetAnchor] properties.\n\nThe overlay follows the child while it is visible (e.g. when the child\nscrolls) and is flipped and clamped to stay within the safe viewport: the\noverlay bounds minus the keyboard (`viewInsets`), the system padding\n(`viewPadding`) and [viewportPadding].",
       "members": [
         "bool operator == (Object other)",
         "const MyAnchorAuto ({this.offset = Offset.zero, this.followTargetOnResize = true, this.followerAnchor = Alignment.topCenter, this.targetAnchor = Alignment.bottomCenter, this.allowHorizontalFlip = true, this.allowVerticalFlip = true, this.viewportPadding = const EdgeInsets.all(8)})",
@@ -9898,9 +9898,9 @@
       "name": "MyDialog",
       "kind": "class",
       "signature": "class MyDialog",
-      "documentation": "Shows dialogs on top of the current route.\n\nThe dialog widgets in this folder, such as `MyAlertDialog`, are meant to be\nthe result of the `builder` passed to [show].\n\n```dart\nfinal result = await MyDialog.show<bool>(\n  context: context,\n  builder: (context) => const Text('Hello'),\n);\n```",
+      "documentation": "Shows dialogs on top of the current route.\n\nThe dialog widgets in this folder, such as `MyAlertDialog`, are meant to be\nthe result of the `builder` passed to [show].\n\n```dart\nfinal result = await MyDialog.show<bool>(\n  context: context,\n  builder: (context) => TextButton(\n    // `context` here belongs to the dialog route, so this pops the dialog.\n    onPressed: () => Navigator.pop(context, true),\n    child: const Text('Hello'),\n  ),\n);\n```",
       "members": [
-        "static Future<T?> show <T> ({required BuildContext context, required WidgetBuilder builder, Duration? duration, bool fullscreen = false, bool draggable = false, bool hideSoftKeyboard = true, bool barrierDismissible = true, MyDialogAnimation dialogAnimation = MyDialogAnimation.scale})",
+        "static Future<T?> show <T> ({required BuildContext context, required WidgetBuilder builder, Duration? duration, bool fullscreen = false, bool draggable = false, bool hideSoftKeyboard = true, bool barrierDismissible = true, MyDialogAnimation dialogAnimation = MyDialogAnimation.scale, bool useRootNavigator = true, RouteSettings? routeSettings})",
         "static Widget dialogAnimatedWrapperWidget ({required Animation<double> animation, required Widget child, required MyDialogAnimation dialogAnimation, Curve curve = Curves.easeOut, Curve reverseCurve = Curves.easeIn})",
         "static const Duration animationDuration;",
         "static const double degrees2Radians;",
@@ -10139,16 +10139,18 @@
       "name": "MyDialogScaffold",
       "kind": "class",
       "signature": "class MyDialogScaffold extends StatelessWidget",
-      "documentation": "The frame shared by the dialogs: a centered, bordered, rounded surface.\n\nThe surface is 320 logical pixels wide unless [width] is set, and shows an\noptional close button in its top right corner.",
+      "documentation": "The frame shared by the dialogs: a centered, bordered, rounded surface.\n\nThe surface is 320 logical pixels wide unless [width] is set, and shows an\noptional close button in its top right corner.\n\nThe surface is kept clear of the on-screen keyboard: it is padded by\n[MediaQuery.viewInsetsOf], animated like Material's `Dialog`, and the view\ninsets are removed for [body]. When [scrollable] is `true` the [body]\nscrolls if it does not fit in the remaining space.",
       "members": [
         "Widget build (BuildContext context)",
-        "const MyDialogScaffold ({required this.body, super.key, this.height, this.width, this.margin, this.showCloseButton, this.backgroundColor, this.radius})",
+        "const MyDialogScaffold ({required this.body, super.key, this.height, this.width, this.margin, this.showCloseButton, this.backgroundColor, this.radius, this.scrollable = false})",
         "final BorderRadius? radius;",
         "final Color? backgroundColor;",
         "final EdgeInsetsGeometry? margin;",
         "final Widget body;",
+        "final bool scrollable;",
         "final bool? showCloseButton;",
-        "final double? height, width;"
+        "final double? height, width;",
+        "static const Duration insetAnimationDuration;"
       ],
       "deprecation": "",
       "platforms": [],
@@ -12090,7 +12092,7 @@
       "name": "MyHoverCard",
       "kind": "class",
       "signature": "class MyHoverCard extends StatefulWidget",
-      "documentation": "Shows a card next to [child] while the pointer hovers over it.\n\nThe card stays open while the pointer moves from [child] onto the card.\nOn touch devices a long press on [child] opens it.\n\n```dart\nMyHoverCard(\n  hoverBuilder: (context) => const Text('Details'),\n  child: const Text('Hover me'),\n)\n```",
+      "documentation": "Shows a card next to [child] while the pointer hovers over it.\n\nThe card stays open while the pointer moves from [child] onto the card.\nOn touch devices a long press on [child] opens it. When a focusable widget\ninside [child] gains keyboard focus (focus highlight visible), the card\nopens as well and closes again when focus leaves [child] and the card.\n\n```dart\nMyHoverCard(\n  hoverBuilder: (context) => const Text('Details'),\n  child: const Text('Hover me'),\n)\n```",
       "members": [
         "State<MyHoverCard> createState ()",
         "const MyHoverCard ({required this.child, required this.hoverBuilder, super.key, this.controller, this.wait, this.debounce, this.anchor, this.behavior, this.closeOnTapOutside = true, this.padding, this.decoration, this.shadows, this.requestFocusOnOpen = false})",
@@ -14179,13 +14181,13 @@
       "name": "MyLoadingController",
       "kind": "class",
       "signature": "class MyLoadingController",
-      "documentation": "App-root-scoped controller for loading overlays.",
+      "documentation": "App-root-scoped controller for loading overlays.\n\nThe overlay is modal while shown: it absorbs pointer events, hides the\ncontent below it from screen readers, keeps keyboard focus (so Tab cannot\nreach the content below and Escape does nothing) and blocks back\nnavigation (Android back, `Navigator.maybePop`) on the route that showed\nit and on the routes that enclose that route's navigator.",
       "members": [
-        "Future<T?> run <T> (BuildContext context, {required Future<T> Function() future, bool enabled = true, Widget? child, MyLoaderSize size = MyLoaderSize.medium, MyLoaderIcon? icon, String? text, Widget? refreshWidget, Color? textColor, Axis axis = Axis.vertical, bool blurBackground = true, double opacity = 0.3, Color opacityColor = Colors.black})",
+        "Future<T?> run <T> (BuildContext context, {required Future<T> Function() future, bool enabled = true, Widget? child, MyLoaderSize size = MyLoaderSize.medium, MyLoaderIcon? icon, String? text, Widget? refreshWidget, Color? textColor, Axis axis = Axis.vertical, bool blurBackground = true, double opacity = 0.3, Color opacityColor = Colors.black, String? semanticsLabel})",
         "bool get isShowing",
         "void dismiss ()",
         "void dispose ()",
-        "void show (BuildContext context, {Widget? child, MyLoaderSize size = MyLoaderSize.medium, MyLoaderIcon? icon, String? text, Widget? refreshWidget, Color? textColor, Axis axis = Axis.vertical, bool blurBackground = true, double opacity = 0.3, Color opacityColor = Colors.black})"
+        "void show (BuildContext context, {Widget? child, MyLoaderSize size = MyLoaderSize.medium, MyLoaderIcon? icon, String? text, Widget? refreshWidget, Color? textColor, Axis axis = Axis.vertical, bool blurBackground = true, double opacity = 0.3, Color opacityColor = Colors.black, String? semanticsLabel})"
       ],
       "deprecation": "",
       "platforms": [],
@@ -14209,9 +14211,9 @@
       "signature": "abstract final class MyLoadingOverlay",
       "documentation": "Backwards-friendly facade that resolves the app-scoped controller.",
       "members": [
-        "static Future<T?> async <T> (BuildContext context, {required Future<T> Function() future, bool enabled = true, Widget? child, MyLoaderSize size = MyLoaderSize.medium, MyLoaderIcon? icon, String? text, Widget? refreshWidget, Color? textColor, Axis axis = Axis.vertical, bool blurBackground = true, double opacity = 0.3, Color opacityColor = Colors.black})",
+        "static Future<T?> async <T> (BuildContext context, {required Future<T> Function() future, bool enabled = true, Widget? child, MyLoaderSize size = MyLoaderSize.medium, MyLoaderIcon? icon, String? text, Widget? refreshWidget, Color? textColor, Axis axis = Axis.vertical, bool blurBackground = true, double opacity = 0.3, Color opacityColor = Colors.black, String? semanticsLabel})",
         "static void dismiss (BuildContext context)",
-        "static void show (BuildContext context, {Widget? child, MyLoaderSize size = MyLoaderSize.medium, MyLoaderIcon? icon, String? text, Widget? refreshWidget, Color? textColor, Axis axis = Axis.vertical, bool blurBackground = true, double opacity = 0.3, Color opacityColor = Colors.black})"
+        "static void show (BuildContext context, {Widget? child, MyLoaderSize size = MyLoaderSize.medium, MyLoaderIcon? icon, String? text, Widget? refreshWidget, Color? textColor, Axis axis = Axis.vertical, bool blurBackground = true, double opacity = 0.3, Color opacityColor = Colors.black, String? semanticsLabel})"
       ],
       "deprecation": "",
       "platforms": [],
@@ -20080,8 +20082,8 @@
         "final double? modalTop;",
         "final double? modalWidth;",
         "void dispose ()",
-        "void startFocusListener (BuildContext context)",
-        "void stopFocusListener (BuildContext context)"
+        "void startFocusListener ([BuildContext? context])",
+        "void stopFocusListener ([BuildContext? context])"
       ],
       "deprecation": "",
       "platforms": [],
@@ -23584,6 +23586,7 @@
         "static ToastController show ({required Widget title, BuildContext? context, OverlayState? overlayState, Widget? leading, Widget? trailing, SlidingToastSetting? toastSetting, ToastStyle? toastStyle, void Function()? onDisposed, void Function()? onTapped})",
         "static const SlidingToastSetting defaultSetting;",
         "static const ToastStyle defaultStyle;",
+        "static int debugActiveToastCount (OverlayState overlayState)",
         "static void closeAll (BuildContext context)",
         "static void error ({BuildContext? context, String? title, String? subtitle, Duration? duration, Widget? action, Alignment? toastAlignment})",
         "static void info ({BuildContext? context, String? title, String? subtitle, Duration? duration, Widget? action, Alignment? toastAlignment})",
@@ -37761,7 +37764,31 @@
         "packages/nexa_ui/lib/src/widgets/common/my_platform_scope.dart",
         "packages/nexa_ui/lib/src/widgets/common/my_provider.dart"
       ],
-      "privateDeclarationCount": 1,
+      "privateDeclarationCount": 2,
+      "platforms": []
+    },
+    {
+      "path": "packages/nexa_ui/lib/src/widgets/components/action_sheet/close_own_route.dart",
+      "role": "internal implementation",
+      "domain": "components",
+      "family": "action_sheet",
+      "internal": true,
+      "directImportAllowed": false,
+      "declarations": [
+        "closeActionSheetRoute"
+      ],
+      "exportedDeclarations": [],
+      "exposedBy": [],
+      "relatedFiles": [
+        "packages/nexa_ui/lib/src/widgets/components/action_sheet/index.dart",
+        "packages/nexa_ui/lib/src/widgets/components/action_sheet/my_action_sheet.dart",
+        "packages/nexa_ui/lib/src/widgets/components/action_sheet/my_action_sheet_grid.dart",
+        "packages/nexa_ui/lib/src/widgets/components/action_sheet/my_action_sheet_group.dart",
+        "packages/nexa_ui/lib/src/widgets/components/action_sheet/my_action_sheet_item.dart",
+        "packages/nexa_ui/lib/src/widgets/components/action_sheet/my_action_sheet_item_widget.dart",
+        "packages/nexa_ui/lib/src/widgets/components/action_sheet/my_action_sheet_list.dart"
+      ],
+      "privateDeclarationCount": 0,
       "platforms": []
     },
     {
@@ -37775,6 +37802,7 @@
       "exportedDeclarations": [],
       "exposedBy": [],
       "relatedFiles": [
+        "packages/nexa_ui/lib/src/widgets/components/action_sheet/close_own_route.dart",
         "packages/nexa_ui/lib/src/widgets/components/action_sheet/my_action_sheet.dart",
         "packages/nexa_ui/lib/src/widgets/components/action_sheet/my_action_sheet_grid.dart",
         "packages/nexa_ui/lib/src/widgets/components/action_sheet/my_action_sheet_group.dart",
@@ -37811,6 +37839,7 @@
         "package:nexa/nexa.dart"
       ],
       "relatedFiles": [
+        "packages/nexa_ui/lib/src/widgets/components/action_sheet/close_own_route.dart",
         "packages/nexa_ui/lib/src/widgets/components/action_sheet/index.dart",
         "packages/nexa_ui/lib/src/widgets/components/action_sheet/my_action_sheet_grid.dart",
         "packages/nexa_ui/lib/src/widgets/components/action_sheet/my_action_sheet_group.dart",
@@ -37841,6 +37870,7 @@
         "package:nexa/nexa.dart"
       ],
       "relatedFiles": [
+        "packages/nexa_ui/lib/src/widgets/components/action_sheet/close_own_route.dart",
         "packages/nexa_ui/lib/src/widgets/components/action_sheet/index.dart",
         "packages/nexa_ui/lib/src/widgets/components/action_sheet/my_action_sheet.dart",
         "packages/nexa_ui/lib/src/widgets/components/action_sheet/my_action_sheet_group.dart",
@@ -37871,6 +37901,7 @@
         "package:nexa/nexa.dart"
       ],
       "relatedFiles": [
+        "packages/nexa_ui/lib/src/widgets/components/action_sheet/close_own_route.dart",
         "packages/nexa_ui/lib/src/widgets/components/action_sheet/index.dart",
         "packages/nexa_ui/lib/src/widgets/components/action_sheet/my_action_sheet.dart",
         "packages/nexa_ui/lib/src/widgets/components/action_sheet/my_action_sheet_grid.dart",
@@ -37901,6 +37932,7 @@
         "package:nexa/nexa.dart"
       ],
       "relatedFiles": [
+        "packages/nexa_ui/lib/src/widgets/components/action_sheet/close_own_route.dart",
         "packages/nexa_ui/lib/src/widgets/components/action_sheet/index.dart",
         "packages/nexa_ui/lib/src/widgets/components/action_sheet/my_action_sheet.dart",
         "packages/nexa_ui/lib/src/widgets/components/action_sheet/my_action_sheet_grid.dart",
@@ -37935,6 +37967,7 @@
         "package:nexa/nexa.dart"
       ],
       "relatedFiles": [
+        "packages/nexa_ui/lib/src/widgets/components/action_sheet/close_own_route.dart",
         "packages/nexa_ui/lib/src/widgets/components/action_sheet/index.dart",
         "packages/nexa_ui/lib/src/widgets/components/action_sheet/my_action_sheet.dart",
         "packages/nexa_ui/lib/src/widgets/components/action_sheet/my_action_sheet_grid.dart",
@@ -37965,6 +37998,7 @@
         "package:nexa/nexa.dart"
       ],
       "relatedFiles": [
+        "packages/nexa_ui/lib/src/widgets/components/action_sheet/close_own_route.dart",
         "packages/nexa_ui/lib/src/widgets/components/action_sheet/index.dart",
         "packages/nexa_ui/lib/src/widgets/components/action_sheet/my_action_sheet.dart",
         "packages/nexa_ui/lib/src/widgets/components/action_sheet/my_action_sheet_grid.dart",
@@ -41194,7 +41228,7 @@
         "packages/nexa_ui/lib/src/widgets/components/loading/index.dart",
         "packages/nexa_ui/lib/src/widgets/components/loading/my_loader.dart"
       ],
-      "privateDeclarationCount": 0,
+      "privateDeclarationCount": 1,
       "platforms": []
     },
     {
@@ -42252,7 +42286,7 @@
       "relatedFiles": [
         "packages/nexa_ui/lib/src/widgets/components/refresh/index.dart"
       ],
-      "privateDeclarationCount": 3,
+      "privateDeclarationCount": 4,
       "platforms": []
     },
     {
@@ -44410,7 +44444,7 @@
         "packages/nexa_ui/lib/src/widgets/components/toast/index.dart",
         "packages/nexa_ui/lib/src/widgets/components/toast/my_toast.dart"
       ],
-      "privateDeclarationCount": 3,
+      "privateDeclarationCount": 5,
       "platforms": []
     },
     {

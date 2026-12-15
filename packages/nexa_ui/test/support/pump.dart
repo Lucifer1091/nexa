@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:nexa_ui/nexa_ui.dart';
@@ -130,4 +132,50 @@ final class FakePlatform implements MyPlatformDelegate {
     videoPicks += 1;
     return picked;
   }
+}
+
+/// Pumps a home page holding a nested [Navigator] (like a go_router
+/// ShellRoute) and returns a context below that inner navigator, on a page
+/// showing 'inner home'.
+Future<BuildContext> pumpNestedNavContext(
+  WidgetTester tester, {
+  Size? size,
+}) async {
+  late BuildContext inner;
+  await pumpNavApp(
+    tester,
+    (_) => Navigator(
+      onGenerateRoute: (_) => MaterialPageRoute<void>(
+        builder: (context) {
+          inner = context;
+          return const Text('inner home');
+        },
+      ),
+    ),
+    size: size,
+  );
+  await tester.pumpAndSettle();
+  return inner;
+}
+
+/// Pushes a page showing [label] on the navigator of [context] and returns
+/// a context on that page.
+Future<BuildContext> pushTextPage(
+  WidgetTester tester,
+  BuildContext context,
+  String label,
+) async {
+  late BuildContext page;
+  unawaited(
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (context) {
+          page = context;
+          return Scaffold(body: Text(label));
+        },
+      ),
+    ),
+  );
+  await tester.pumpAndSettle();
+  return page;
 }

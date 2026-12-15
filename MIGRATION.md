@@ -153,6 +153,15 @@ To depend on less, map each old entrypoint to its new library:
     `MyImageProvider.precache(headers:, cache:)`,
     `MyTailChatBubbleType.copyWith(padding:)`, and
     `MyDateRangePickerDialog(minRangeDays:, maxRangeDays:)`.
+  - More optional parameters: `MyDialog.show(useRootNavigator:,
+    routeSettings:)`, `MyDialogScaffold(scrollable:)`, and `semanticsLabel`
+    on `MyLoadingController.show` / `run` and `MyLoadingOverlay.show` /
+    `async`. `MyToast.debugActiveToastCount` is new, for tests.
+  - `MySlidePopupRoute.startFocusListener` / `stopFocusListener` take an
+    optional (unused) `BuildContext`; only subclasses that override them
+    need updating.
+  - `MyAnchorAuto.followTargetOnResize` no longer does anything: popups
+    always follow their target.
 - **`LifecycleEventHandler.isPaused`** can no longer be assigned; it, and
   `stateCurrent`, now read the binding's real lifecycle state.
 - **`List.replaceWhere(predicate, newElement: / replaceWith:)`**, which
@@ -1185,6 +1194,45 @@ To depend on less, map each old entrypoint to its new library:
       painter on every parent rebuild; its constructor is no longer
       `const`. `MyTabBar` fills its parent (capped at the screen width)
       instead of always taking the screen width.
+    - Overlays close themselves and work with nested navigators (go_router
+      `ShellRoute` and similar):
+      - `MyDialog.show` passes the dialog route's context to `builder`, so
+        `Navigator.pop(context)` closes the dialog and theme / MediaQuery
+        lookups resolve at the dialog. It used to pass the caller's context.
+        `autofocus` inside dialog content now works.
+      - Action sheet items and cancel buttons close the sheet's own route,
+        and the sheet closes before `onSelected` / `onCancel` run. A page
+        pushed from `onSelected` used to be popped straight away.
+      - `MyDrawer.close()` closes the drawer even when a dialog or page is
+        above it (the drawer is removed without animation); it used to pop
+        the top route.
+      - `MySlidePopupRoute` listens to focus only with `focusMove`, and only
+        moves fields inside its own route.
+    - `MyLoadingOverlay` is modal: while it shows, back and Escape do
+      nothing, focus stays in the overlay, screen readers skip the content
+      below and announce "Loading" (or `semanticsLabel`). Focus returns
+      when it closes.
+    - Dialogs built on `MyDialogScaffold` move above the keyboard, and the
+      alert, input and image dialogs scroll when they don't fit.
+    - Popovers, hover cards and dropdowns follow their target while the page
+      scrolls, appear on their first frame, and keep clear of the keyboard
+      and notches (so they may flip or clamp where they didn't before).
+      `MyAnchor` positions by the target's bounding box.
+    - `MyContextMenu` opens at the pointer when the overlay is offset, such as
+      beside a sidebar. `MyGlobalAnchor.offset` is a screen position; pass
+      `details.globalPosition`, not an overlay-local offset.
+    - `MyGestureDetector` without tap callbacks no longer takes part in tap
+      handling, so taps reach an ancestor `InkWell` / `GestureDetector`. On
+      touch screens an `onHover`-only detector no longer gets hover from a
+      tap.
+    - `MyHoverCard` opens when its trigger gets keyboard focus and closes on
+      blur. `MyPopover` gives focus back to its trigger as soon as it closes.
+    - Toasts move above the keyboard, and toasts not owned by a
+      `MyToastController` are released (and `onDisposed` fires) when their
+      overlay goes away.
+    - `MyRefreshTrigger` refreshes when you release past the threshold;
+      pulling back below it before releasing cancels. Its physics apply only
+      to the main scrollable, so nested lists keep the app's physics.
 
 The sections below are the history of `common_tools` itself.
 

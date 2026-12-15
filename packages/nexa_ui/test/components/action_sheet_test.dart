@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:nexa_ui/nexa_ui.dart';
@@ -14,6 +16,13 @@ List<ActionSheetItem> _items(int n, {bool icons = false, String? group}) => [
 ];
 
 const _tall = Size(800, 1400);
+
+/// Pushes a page showing [label], as an onSelected callback would.
+void _push(BuildContext context, String label) => unawaited(
+  Navigator.of(
+    context,
+  ).push(MaterialPageRoute<void>(builder: (_) => Scaffold(body: Text(label)))),
+);
 
 void main() {
   testWidgets('list sheet selects an item and closes', (tester) async {
@@ -219,5 +228,69 @@ void main() {
     ).show();
     await tester.pumpAndSettle();
     expect(find.text('G'), findsOneWidget);
+  });
+
+  group('selecting closes the sheet\'s own route', () {
+    testWidgets('list item that pushes a page keeps the page', (tester) async {
+      final context = await pumpNavContext(tester, size: _tall);
+      var closed = 0;
+      MyActionSheet.showListActionSheet(
+        context,
+        items: _items(3),
+        onClose: () => closed++,
+        onSelected: (item, index) => _push(context, 'Details $index'),
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Option 1'));
+      await tester.pumpAndSettle();
+      expect(find.text('Details 1'), findsOneWidget);
+      expect(find.text('Option 0'), findsNothing);
+      expect(closed, 1);
+    });
+
+    testWidgets('grid item in a nested navigator pushes on top of it', (
+      tester,
+    ) async {
+      final inner = await pumpNestedNavContext(tester, size: _tall);
+      var closed = 0;
+      MyActionSheet.showGridActionSheet(
+        inner,
+        items: _items(3, icons: true),
+        onClose: () => closed++,
+        onSelected: (item, index) => _push(inner, 'Nested details $index'),
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Option 2'));
+      await tester.pumpAndSettle();
+      expect(find.text('Nested details 2'), findsOneWidget);
+      expect(find.text('Option 0'), findsNothing);
+      expect(closed, 1);
+      // The pushed page is on the inner navigator and pops back to its home.
+      Navigator.pop(tester.element(find.text('Nested details 2')));
+      await tester.pumpAndSettle();
+      expect(find.text('inner home'), findsOneWidget);
+    });
+
+    testWidgets('cancel that opens a dialog keeps the dialog', (tester) async {
+      final context = await pumpNavContext(tester, size: _tall);
+      MyActionSheet.showGroupActionSheet(
+        context,
+        items: _items(2, icons: true, group: 'G'),
+        cancelText: 'Never mind',
+        onCancel: () => unawaited(
+          MyDialog.show<void>(
+            context: context,
+            builder: (_) => const Text('after cancel'),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Never mind'));
+      await tester.pumpAndSettle();
+      expect(find.text('after cancel'), findsOneWidget);
+      expect(find.text('Option 0'), findsNothing);
+      Navigator.pop(tester.element(find.text('after cancel')));
+      await tester.pumpAndSettle();
+    });
   });
 }

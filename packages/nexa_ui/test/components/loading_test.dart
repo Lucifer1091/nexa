@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:nexa_ui/nexa_ui.dart';
@@ -279,5 +280,143 @@ void main() {
     await tester.pump();
     expect(find.text('never'), findsNothing);
     controller.dispose();
+  });
+
+  group('MyLoadingOverlay is modal', () {
+    testWidgets('blocks back navigation until dismissed', (tester) async {
+      final home = await pumpNavContext(tester);
+      final page = await pushTextPage(tester, home, 'Page 2');
+      MyLoadingOverlay.show(page, child: const Text('busy'));
+      await tester.pump();
+      // Android back and maybePop leave the page (and the overlay) in place.
+      expect(await tester.binding.handlePopRoute(), isTrue);
+      await tester.pumpAndSettle();
+      expect(find.text('Page 2'), findsOneWidget);
+      expect(await Navigator.maybePop(page), isTrue);
+      await tester.pumpAndSettle();
+      expect(find.text('Page 2'), findsOneWidget);
+      expect(MyOverlayScope.of(page).loading.isShowing, isTrue);
+
+      MyLoadingOverlay.dismiss(page);
+      await tester.pump();
+      await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
+      expect(find.text('Page 2'), findsNothing);
+    });
+
+    testWidgets('blocks back on the routes enclosing a nested navigator', (
+      tester,
+    ) async {
+      final home = await pumpNavContext(tester);
+      late BuildContext inner;
+      unawaited(
+        Navigator.of(home).push(
+          MaterialPageRoute<void>(
+            builder: (_) => Navigator(
+              onGenerateRoute: (_) => MaterialPageRoute<void>(
+                builder: (context) {
+                  inner = context;
+                  return const Text('shell child');
+                },
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      MyLoadingOverlay.show(inner, child: const Text('busy'));
+      await tester.pump();
+      // The root navigator would pop the shell page holding the nested one.
+      await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
+      expect(find.text('shell child'), findsOneWidget);
+      MyLoadingOverlay.dismiss(inner);
+      await tester.pump();
+      await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
+      expect(find.text('shell child'), findsNothing);
+    });
+
+    testWidgets('traps focus, swallows Escape and restores focus', (
+      tester,
+    ) async {
+      final field = FocusNode();
+      addTearDown(field.dispose);
+      final home = await pumpNavContext(tester);
+      late BuildContext page;
+      unawaited(
+        Navigator.of(home).push(
+          MaterialPageRoute<void>(
+            builder: (context) {
+              page = context;
+              return Scaffold(
+                body: Column(
+                  children: [
+                    TextField(focusNode: field),
+                    const TextField(),
+                  ],
+                ),
+              );
+            },
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      field.requestFocus();
+      await tester.pump();
+      expect(field.hasFocus, isTrue);
+
+      MyLoadingOverlay.show(page, child: const Text('busy'));
+      await tester.pump();
+      await tester.pump();
+      expect(field.hasFocus, isFalse);
+      await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+      await tester.pump();
+      expect(
+        tester
+            .widgetList<EditableText>(find.byType(EditableText))
+            .any((editable) => editable.focusNode.hasFocus),
+        isFalse,
+      );
+      await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+      await tester.pumpAndSettle();
+      expect(find.byType(TextField), findsNWidgets(2));
+
+      MyLoadingOverlay.dismiss(page);
+      await tester.pump();
+      expect(field.hasFocus, isTrue);
+    });
+
+    testWidgets('has a loading label and hides the content below', (
+      tester,
+    ) async {
+      final semantics = tester.ensureSemantics();
+      final context = await pumpNavContext(
+        tester,
+        child: const Center(child: Text('Behind')),
+      );
+      expect(find.semantics.byLabel('Behind'), findsOneWidget);
+      MyLoadingOverlay.show(
+        context,
+        child: const SizedBox.square(dimension: 20),
+      );
+      await tester.pump();
+      expect(find.semantics.byLabel('Loading…'), findsOneWidget);
+      expect(find.semantics.byLabel('Behind'), findsNothing);
+      MyLoadingOverlay.dismiss(context);
+      await tester.pump();
+
+      MyLoadingOverlay.show(
+        context,
+        child: const Text('busy'),
+        semanticsLabel: 'Saving',
+      );
+      await tester.pump();
+      expect(find.semantics.byLabel('Saving'), findsOneWidget);
+      MyLoadingOverlay.dismiss(context);
+      await tester.pump();
+      expect(find.semantics.byLabel('Behind'), findsOneWidget);
+      semantics.dispose();
+    });
   });
 }

@@ -7,9 +7,14 @@ sealed class MyAnchorBase {
   const MyAnchorBase();
 }
 
-/// Automatically infers the position of the [MyPortal] in the global
-/// coordinate system adjusting according to the [offset],
-/// [followerAnchor] and [targetAnchor] properties.
+/// Automatically infers the position of the [MyPortal] from the position of
+/// its child, adjusting according to the [offset], [followerAnchor] and
+/// [targetAnchor] properties.
+///
+/// The overlay follows the child while it is visible (e.g. when the child
+/// scrolls) and is flipped and clamped to stay within the safe viewport: the
+/// overlay bounds minus the keyboard (`viewInsets`), the system padding
+/// (`viewPadding`) and [viewportPadding].
 @immutable
 class MyAnchorAuto extends MyAnchorBase {
   /// Creates a [MyAnchorAuto].
@@ -26,8 +31,11 @@ class MyAnchorAuto extends MyAnchorBase {
   /// The offset of the overlay from the target widget.
   final Offset offset;
 
-  /// Whether the overlay is automatically adjusted to follow the target
-  /// widget when the target widget moves dues to a window resize.
+  /// Kept for compatibility; it no longer has any effect.
+  ///
+  /// The overlay is laid out against the target's current position every
+  /// frame, so it always follows the target when it moves (scrolling, window
+  /// resize, layout changes), regardless of this value.
   final bool followTargetOnResize;
 
   /// The coordinates of the overlay from which the overlay starts, which
@@ -142,7 +150,13 @@ class MyGlobalAnchor extends MyAnchorBase {
     this.viewportPadding = const EdgeInsets.all(8),
   });
 
-  /// The global offset where the overlay is positioned.
+  /// The position where the overlay is placed, in global (screen)
+  /// coordinates, e.g. `PointerEvent.position` / `TapDownDetails.globalPosition`
+  /// of a plain [GestureDetector].
+  ///
+  /// It is converted into the coordinate space of the [Overlay] the portal is
+  /// shown in, so it stays correct when that overlay is not at the screen
+  /// origin (e.g. a nested navigator next to a side bar).
   final Offset offset;
 
   /// The coordinates of the overlay from which the overlay starts.
@@ -208,19 +222,13 @@ class MyPortal extends StatefulWidget {
   State<MyPortal> createState() => _MyPortalState();
 }
 
-class _MyPortalState extends State<MyPortal> {
-  final layerLink = LayerLink();
+class _MyPortalState extends State<MyPortal> with WidgetsBindingObserver {
   final overlayPortalController = OverlayPortalController();
-  final overlayKey = GlobalKey();
-
-  Offset? _calculatedPosition;
-  bool _overlayReady = false;
-  Size? _lastViewportSize;
-  bool _positionCalculationScheduled = false;
 
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     updateVisibility();
   }
 
@@ -229,13 +237,20 @@ class _MyPortalState extends State<MyPortal> {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.visible != widget.visible) {
       updateVisibility();
-    } else if (widget.visible && oldWidget.anchor != widget.anchor) {
-      _schedulePositionCalculation();
     }
   }
 
   @override
+  void didChangeMetrics() {
+    // The safe viewport depends on the view's insets and padding (keyboard,
+    // notches), which are read from the overlay's MediaQuery without a
+    // dependency; rebuild the overlay child when they change.
+    if (mounted && overlayPortalController.isShowing) setState(() {});
+  }
+
+  @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     hide();
     super.dispose();
   }
@@ -246,17 +261,8 @@ class _MyPortalState extends State<MyPortal> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
       if (shouldShow) {
-        _calculatePosition();
         show();
       } else {
-        if (_calculatedPosition != null) {
-          setState(() {
-            _calculatedPosition = null;
-            _overlayReady = false;
-          });
-        } else if (_overlayReady) {
-          setState(() => _overlayReady = false);
-        }
         hide();
       }
     });
@@ -274,106 +280,176 @@ class _MyPortalState extends State<MyPortal> {
     }
   }
 
-  void _schedulePositionCalculation() {
-    if (_positionCalculationScheduled) return;
-    _positionCalculationScheduled = true;
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      _positionCalculationScheduled = false;
-      if (!mounted) return;
-      _calculatePosition();
-    });
-  }
+  /// Builds the overlay child during the layout of the [Overlay], once the
+  /// paint transform of [MyPortal.child] is known for the current frame.
+  ///
+  /// Because [OverlayPortal.overlayChildLayoutBuilder] re-runs this whenever
+  /// the target's transform or the overlay size changes, the overlay follows
+  /// its target when it scrolls, moves or the window resizes.
+  Widget _buildOverlayChild(BuildContext context, OverlayChildLayoutInfo info) {
+    final anchor = widget.anchor;
+    final overlayState = Overlay.maybeOf(context);
+    final overlayBox = overlayState?.context.findRenderObject();
+    final overlayRenderBox = overlayBox is RenderBox && overlayBox.attached
+        ? overlayBox
+        : null;
 
-  void _calculatePosition() {
-    if (!mounted) return;
+    final targetRect = switch (anchor) {
+      MyGlobalAnchor(:final offset) =>
+        // MyGlobalAnchor.offset is a global (screen) position; the overlay
+        // child is laid out in the coordinate space of the Overlay, which is
+        // not at the screen origin for nested navigators / overlays.
+        (overlayRenderBox?.globalToLocal(offset) ?? offset) & Size.zero,
+      _ => MatrixUtils.transformRect(
+        info.childPaintTransform,
+        Offset.zero & info.childSize,
+      ),
+    };
 
-    final overlayState = Overlay.of(context, debugRequiredFor: widget);
-    final overlayAncestor = overlayState.context.findRenderObject();
-    if (overlayAncestor is! RenderBox ||
-        !overlayAncestor.attached ||
-        !overlayAncestor.hasSize) {
-      _schedulePositionCalculation();
-      return;
-    }
+    final viewportPadding = switch (anchor) {
+      MyAnchorAuto(:final viewportPadding) => viewportPadding,
+      MyGlobalAnchor(:final viewportPadding) => viewportPadding,
+      MyAnchor() => EdgeInsets.zero,
+    };
 
-    if (widget.anchor case final MyAnchorAuto anchor) {
-      _calculateAutoPosition(anchor, overlayAncestor);
-    } else if (widget.anchor case final MyGlobalAnchor anchor) {
-      _calculateGlobalPosition(anchor, overlayAncestor);
-    }
-  }
-
-  void _calculateAutoPosition(MyAnchorAuto anchor, RenderBox overlayAncestor) {
-    final box = context.findRenderObject();
-
-    final ready = box is RenderBox && box.attached && box.hasSize;
-
-    if (!ready) {
-      _schedulePositionCalculation();
-      return;
-    }
-
-    final overlay = overlayKey.currentContext?.findRenderObject() as RenderBox?;
-    final overlayReady = overlay != null && overlay.attached && overlay.hasSize;
-    final overlaySize = overlayReady ? overlay.size : Size.zero;
-    final topLeft = box.localToGlobal(Offset.zero, ancestor: overlayAncestor);
-    final position = _resolveAutoPosition(
-      targetTopLeft: topLeft,
-      targetSize: box.size,
-      overlaySize: overlaySize,
-      viewport: _safeViewport(overlayAncestor.size, anchor.viewportPadding),
-      anchor: anchor,
-    );
-
-    _updateCalculatedPosition(position, overlayReady);
-  }
-
-  void _calculateGlobalPosition(
-    MyGlobalAnchor anchor,
-    RenderBox overlayAncestor,
-  ) {
-    final overlay = overlayKey.currentContext?.findRenderObject() as RenderBox?;
-    final overlayReady = overlay != null && overlay.attached && overlay.hasSize;
-    final overlaySize = overlayReady ? overlay.size : Size.zero;
-    final position = _resolveGlobalPosition(
-      overlaySize: overlaySize,
-      viewport: _safeViewport(overlayAncestor.size, anchor.viewportPadding),
-      anchor: anchor,
-    );
-
-    _updateCalculatedPosition(position, overlayReady);
-  }
-
-  Rect _safeViewport(Size viewportSize, EdgeInsets viewportPadding) {
-    final viewport = Offset.zero & viewportSize;
-    return Rect.fromLTRB(
-      viewport.left + viewportPadding.left,
-      viewport.top + viewportPadding.top,
-      viewport.right - viewportPadding.right,
-      viewport.bottom - viewportPadding.bottom,
+    return CustomSingleChildLayout(
+      delegate: _MyPortalLayoutDelegate(
+        anchor: anchor,
+        target: targetRect,
+        viewport: _safeViewport(
+          context: context,
+          overlayContext: overlayState?.context,
+          overlayBox: overlayRenderBox,
+          overlaySize: info.overlaySize,
+          viewportPadding: viewportPadding,
+        ),
+      ),
+      child: widget.portalBuilder(context),
     );
   }
 
-  void _updateCalculatedPosition(Offset position, bool overlayReady) {
-    if (position != _calculatedPosition || _overlayReady != overlayReady) {
-      if (mounted) {
-        setState(() {
-          _calculatedPosition = position;
-          _overlayReady = overlayReady;
-        });
-      }
-    } else if (!overlayReady) {
-      _schedulePositionCalculation();
-    }
-  }
-
-  Offset _resolveAutoPosition({
-    required Offset targetTopLeft,
-    required Size targetSize,
+  /// The part of the overlay the portal content may occupy, in the overlay's
+  /// coordinate space.
+  ///
+  /// Starts from the overlay bounds, removes the parts covered by system UI
+  /// (the keyboard via `viewInsets`, notches and system bars via
+  /// `viewPadding`) and finally deflates the result by [viewportPadding].
+  Rect _safeViewport({
+    required BuildContext context,
+    required BuildContext? overlayContext,
+    required RenderBox? overlayBox,
     required Size overlaySize,
-    required Rect viewport,
-    required MyAnchorAuto anchor,
+    required EdgeInsets viewportPadding,
   }) {
+    var viewport = Offset.zero & overlaySize;
+
+    // The MediaQuery around the portal registers a dependency (rebuilds when
+    // it changes); the one around the overlay is usually the app-level one and
+    // still carries the insets that e.g. a Scaffold strips for its body. It is
+    // read without a dependency, didChangeMetrics triggers the rebuild.
+    final local = MediaQuery.maybeOf(context);
+    final app = overlayContext
+        ?.getInheritedWidgetOfExactType<MediaQuery>()
+        ?.data;
+    final screen = app?.size ?? local?.size;
+    if (screen != null) {
+      EdgeInsets insetsOf(MediaQueryData? data) {
+        if (data == null) return EdgeInsets.zero;
+        final insets = data.viewInsets;
+        final padding = data.viewPadding;
+        return EdgeInsets.fromLTRB(
+          math.max(insets.left, padding.left),
+          math.max(insets.top, padding.top),
+          math.max(insets.right, padding.right),
+          math.max(insets.bottom, padding.bottom),
+        );
+      }
+
+      final a = insetsOf(local);
+      final b = insetsOf(app);
+      final insets = EdgeInsets.fromLTRB(
+        math.max(a.left, b.left),
+        math.max(a.top, b.top),
+        math.max(a.right, b.right),
+        math.max(a.bottom, b.bottom),
+      );
+      if (insets != EdgeInsets.zero) {
+        // MediaQuery insets are relative to the screen; map the safe area into
+        // the overlay's coordinate space before intersecting.
+        final safeGlobal = insets.deflateRect(Offset.zero & screen);
+        final safeLocal = overlayBox == null
+            ? safeGlobal
+            : Rect.fromPoints(
+                overlayBox.globalToLocal(safeGlobal.topLeft),
+                overlayBox.globalToLocal(safeGlobal.bottomRight),
+              );
+        viewport = Rect.fromLTRB(
+          math.max(viewport.left, safeLocal.left),
+          math.max(viewport.top, safeLocal.top),
+          math.min(viewport.right, safeLocal.right),
+          math.min(viewport.bottom, safeLocal.bottom),
+        );
+      }
+    }
+
+    final left = viewport.left + viewportPadding.left;
+    final top = viewport.top + viewportPadding.top;
+    return Rect.fromLTRB(
+      left,
+      top,
+      math.max(left, viewport.right - viewportPadding.right),
+      math.max(top, viewport.bottom - viewportPadding.bottom),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return OverlayPortal.overlayChildLayoutBuilder(
+      controller: overlayPortalController,
+      overlayChildBuilder: _buildOverlayChild,
+      child: widget.child,
+    );
+  }
+}
+
+/// Positions the portal content inside the overlay according to an anchor.
+///
+/// Runs during layout with the final size of the content, so the flip and
+/// clamp-to-viewport logic uses real sizes without an invisible first frame.
+class _MyPortalLayoutDelegate extends SingleChildLayoutDelegate {
+  _MyPortalLayoutDelegate({
+    required this.anchor,
+    required this.target,
+    required this.viewport,
+  });
+
+  final MyAnchorBase anchor;
+
+  /// The target rect in the overlay's coordinate space. For a
+  /// [MyGlobalAnchor] this is an empty rect at the anchor point.
+  final Rect target;
+
+  /// The safe area of the overlay in its own coordinate space.
+  final Rect viewport;
+
+  @override
+  BoxConstraints getConstraintsForChild(BoxConstraints constraints) =>
+      constraints.loosen();
+
+  @override
+  Offset getPositionForChild(Size size, Size childSize) {
+    return switch (anchor) {
+      final MyAnchorAuto anchor => _resolveAutoPosition(childSize, anchor),
+      final MyGlobalAnchor anchor => _resolveGlobalPosition(childSize, anchor),
+      final MyAnchor anchor =>
+        target.topLeft +
+            _alignmentOffset(target.size, anchor.overlayAlignment) -
+            _alignmentOffset(childSize, anchor.childAlignment) +
+            anchor.offset,
+    };
+  }
+
+  Offset _resolveAutoPosition(Size overlaySize, MyAnchorAuto anchor) {
     final horizontalFirst =
         (anchor.targetAnchor.x - anchor.followerAnchor.x).abs() >
         (anchor.targetAnchor.y - anchor.followerAnchor.y).abs();
@@ -408,31 +484,17 @@ class _MyPortalState extends State<MyPortal> {
         candidate.flipY ? -anchor.offset.dy : anchor.offset.dy,
       );
       final targetPoint =
-          targetTopLeft + _alignmentOffset(targetSize, targetAnchor);
+          target.topLeft + _alignmentOffset(target.size, targetAnchor);
       final origin =
           targetPoint - _alignmentOffset(overlaySize, followerAnchor) + offset;
       preferred ??= origin;
-      final bounds = origin & overlaySize;
-      if (viewport.contains(bounds.topLeft) &&
-          viewport.contains(bounds.bottomRight)) {
-        return origin;
-      }
+      if (_fits(origin & overlaySize)) return origin;
     }
 
-    final value = preferred ?? targetTopLeft;
-    final maxX = math.max(viewport.left, viewport.right - overlaySize.width);
-    final maxY = math.max(viewport.top, viewport.bottom - overlaySize.height);
-    return Offset(
-      value.dx.clamp(viewport.left, maxX),
-      value.dy.clamp(viewport.top, maxY),
-    );
+    return _clamp(preferred ?? target.topLeft, overlaySize);
   }
 
-  Offset _resolveGlobalPosition({
-    required Size overlaySize,
-    required Rect viewport,
-    required MyGlobalAnchor anchor,
-  }) {
+  Offset _resolveGlobalPosition(Size overlaySize, MyGlobalAnchor anchor) {
     final candidates = <({bool flipX, bool flipY})>[
       (flipX: false, flipY: false),
       if (anchor.allowHorizontalFlip) (flipX: true, flipY: false),
@@ -449,16 +511,19 @@ class _MyPortalState extends State<MyPortal> {
         flipY: candidate.flipY,
       );
       final origin =
-          anchor.offset - _alignmentOffset(overlaySize, followerAnchor);
+          target.topLeft - _alignmentOffset(overlaySize, followerAnchor);
       preferred ??= origin;
-      final bounds = origin & overlaySize;
-      if (viewport.contains(bounds.topLeft) &&
-          viewport.contains(bounds.bottomRight)) {
-        return origin;
-      }
+      if (_fits(origin & overlaySize)) return origin;
     }
 
-    final value = preferred ?? anchor.offset;
+    return _clamp(preferred ?? target.topLeft, overlaySize);
+  }
+
+  bool _fits(Rect bounds) =>
+      viewport.contains(bounds.topLeft) &&
+      viewport.contains(bounds.bottomRight);
+
+  Offset _clamp(Offset value, Size overlaySize) {
     final maxX = math.max(viewport.left, viewport.right - overlaySize.width);
     final maxY = math.max(viewport.top, viewport.bottom - overlaySize.height);
     return Offset(
@@ -467,7 +532,7 @@ class _MyPortalState extends State<MyPortal> {
     );
   }
 
-  Alignment _flipAlignment(
+  static Alignment _flipAlignment(
     Alignment alignment, {
     required bool flipX,
     required bool flipY,
@@ -478,129 +543,18 @@ class _MyPortalState extends State<MyPortal> {
     );
   }
 
-  Offset _alignmentOffset(Size size, Alignment alignment) {
+  static Offset _alignmentOffset(Size size, Alignment alignment) {
     return Offset(
       (alignment.x + 1) * size.width / 2,
       (alignment.y + 1) * size.height / 2,
     );
   }
 
-  Widget buildAutoPosition(BuildContext context, MyAnchorAuto anchor) {
-    if (anchor.followTargetOnResize) {
-      final viewportSize = MediaQuery.sizeOf(context);
-      if (_lastViewportSize != viewportSize) {
-        _lastViewportSize = viewportSize;
-        _schedulePositionCalculation();
-      }
-    }
-
-    if (_calculatedPosition == null) {
-      _schedulePositionCalculation();
-      return const SizedBox.shrink();
-    }
-
-    final position = _calculatedPosition!;
-
-    final overlay = overlayKey.currentContext?.findRenderObject() as RenderBox?;
-
-    if (overlay == null) {
-      _schedulePositionCalculation();
-    }
-
-    return CustomSingleChildLayout(
-      delegate: MyPositionDelegate(
-        target: position,
-        verticalOffset: 0,
-        preferBelow: true,
-        exactPosition: true,
-      ),
-      child: KeyedSubtree(
-        key: overlayKey,
-        child: Visibility.maintain(
-          // The overlay layout details are available only after the view is
-          // rendered, in this way we can avoid the flickering effect.
-          visible: _overlayReady,
-          child: IgnorePointer(
-            ignoring: !_overlayReady,
-            child: widget.portalBuilder(context),
-          ),
-        ),
-      ),
-    );
-  }
-
-  Widget buildManualPosition(BuildContext context, MyAnchor anchor) {
-    return CompositedTransformFollower(
-      link: layerLink,
-      offset: anchor.offset,
-      followerAnchor: anchor.childAlignment,
-      targetAnchor: anchor.overlayAlignment,
-      child: widget.portalBuilder(context),
-    );
-  }
-
-  Widget buildGlobalPosition(BuildContext context, MyGlobalAnchor anchor) {
-    final viewportSize = MediaQuery.sizeOf(context);
-    if (_lastViewportSize != viewportSize) {
-      _lastViewportSize = viewportSize;
-      _schedulePositionCalculation();
-    }
-
-    if (_calculatedPosition == null) {
-      _schedulePositionCalculation();
-      return const SizedBox.shrink();
-    }
-
-    final position = _calculatedPosition!;
-    final overlay = overlayKey.currentContext?.findRenderObject() as RenderBox?;
-
-    if (overlay == null) {
-      _schedulePositionCalculation();
-    }
-
-    return CustomSingleChildLayout(
-      delegate: MyPositionDelegate(
-        target: position,
-        verticalOffset: 0,
-        preferBelow: true,
-        exactPosition: true,
-      ),
-      child: KeyedSubtree(
-        key: overlayKey,
-        child: Visibility.maintain(
-          visible: _overlayReady,
-          child: IgnorePointer(
-            ignoring: !_overlayReady,
-            child: widget.portalBuilder(context),
-          ),
-        ),
-      ),
-    );
-  }
-
   @override
-  Widget build(BuildContext context) {
-    return CompositedTransformTarget(
-      link: layerLink,
-      child: OverlayPortal(
-        controller: overlayPortalController,
-        overlayChildBuilder: (context) {
-          return Center(
-            widthFactor: 1,
-            heightFactor: 1,
-            child: switch (widget.anchor) {
-              final MyAnchorAuto anchor => buildAutoPosition(context, anchor),
-              final MyAnchor anchor => buildManualPosition(context, anchor),
-              final MyGlobalAnchor anchor => buildGlobalPosition(
-                context,
-                anchor,
-              ),
-            },
-          );
-        },
-        child: widget.child,
-      ),
-    );
+  bool shouldRelayout(_MyPortalLayoutDelegate oldDelegate) {
+    return anchor != oldDelegate.anchor ||
+        target != oldDelegate.target ||
+        viewport != oldDelegate.viewport;
   }
 }
 

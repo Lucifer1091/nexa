@@ -200,6 +200,7 @@ class MyImageDialog extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MyDialogScaffold(
+      scrollable: true,
       height: height,
       width: width,
       margin: margin,

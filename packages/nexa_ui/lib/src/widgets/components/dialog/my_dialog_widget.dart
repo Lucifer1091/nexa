@@ -14,6 +14,11 @@ import './my_dialog_config.dart';
 ///
 /// The surface is 320 logical pixels wide unless [width] is set, and shows an
 /// optional close button in its top right corner.
+///
+/// The surface is kept clear of the on-screen keyboard: it is padded by
+/// [MediaQuery.viewInsetsOf], animated like Material's `Dialog`, and the view
+/// insets are removed for [body]. When [scrollable] is `true` the [body]
+/// scrolls if it does not fit in the remaining space.
 class MyDialogScaffold extends StatelessWidget {
   /// Creates a [MyDialogScaffold] around [body].
   const MyDialogScaffold({
@@ -25,10 +30,21 @@ class MyDialogScaffold extends StatelessWidget {
     this.showCloseButton,
     this.backgroundColor,
     this.radius,
+    this.scrollable = false,
   });
 
   /// The content of the dialog.
   final Widget body;
+
+  /// Whether [body] is wrapped in a scroll view so it scrolls when it does not
+  /// fit, for example above the keyboard on a small phone.
+  ///
+  /// Defaults to `false`, which gives [body] bounded constraints instead (for
+  /// bodies that size themselves with `Flexible` or a [LayoutBuilder]).
+  final bool scrollable;
+
+  /// How long the dialog takes to move when the keyboard insets change.
+  static const Duration insetAnimationDuration = Duration(milliseconds: 100);
 
   /// The height and width of the dialog.
   ///
@@ -51,6 +67,22 @@ class MyDialogScaffold extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    return AnimatedPadding(
+      padding: MediaQuery.viewInsetsOf(context),
+      duration: insetAnimationDuration,
+      curve: Curves.decelerate,
+      child: MediaQuery.removeViewInsets(
+        removeLeft: true,
+        removeTop: true,
+        removeRight: true,
+        removeBottom: true,
+        context: context,
+        child: _buildSurface(context),
+      ),
+    );
+  }
+
+  Widget _buildSurface(BuildContext context) {
     return Center(
       child: Material(
         type: MaterialType.transparency,
@@ -65,7 +97,13 @@ class MyDialogScaffold extends StatelessWidget {
           ),
           child: Stack(
             children: [
-              body,
+              if (scrollable)
+                SingleChildScrollView(
+                  physics: const ClampingScrollPhysics(),
+                  child: body,
+                )
+              else
+                body,
               if (showCloseButton ?? false)
                 Positioned(
                   top: 6,

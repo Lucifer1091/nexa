@@ -1084,9 +1084,14 @@ Owned public members:
 - Source: `packages/nexa_ui/lib/src/widgets/common/portal.dart`
 - Signature: `@immutable class MyAnchorAuto extends MyAnchorBase`
 
-Automatically infers the position of the [MyPortal] in the global
-coordinate system adjusting according to the [offset],
-[followerAnchor] and [targetAnchor] properties.
+Automatically infers the position of the [MyPortal] from the position of
+its child, adjusting according to the [offset], [followerAnchor] and
+[targetAnchor] properties.
+
+The overlay follows the child while it is visible (e.g. when the child
+scrolls) and is flipped and clamped to stay within the safe viewport: the
+overlay bounds minus the keyboard (`viewInsets`), the system padding
+(`viewPadding`) and [viewportPadding].
 
 Owned public members:
 - `bool operator == (Object other)`

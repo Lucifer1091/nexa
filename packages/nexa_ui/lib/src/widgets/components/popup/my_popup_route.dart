@@ -1,6 +1,5 @@
 import 'dart:math';
 
-import 'package:flutter/rendering.dart';
 import 'package:material_ui/material_ui.dart';
 
 const Duration _bottomSheetEnterDuration = Duration(milliseconds: 250);
@@ -179,12 +178,27 @@ class MySlidePopupRoute<T> extends PopupRoute<T> {
     Animation<double> animation,
     Animation<double> secondaryAnimation,
   ) {
-    return Material(color: Colors.transparent, child: builder.call(context));
+    return Material(
+      color: Colors.transparent,
+      // An inert focus node that marks this route's subtree, so focus changes
+      // elsewhere are ignored by [focusMove].
+      child: Focus(
+        focusNode: _pageFocusNode,
+        includeSemantics: false,
+        child: builder(context),
+      ),
+    );
   }
+
+  final FocusNode _pageFocusNode = FocusNode(
+    debugLabel: 'MySlidePopupRoute page',
+    canRequestFocus: false,
+    skipTraversal: true,
+  );
 
   @override
   TickerFuture didPush() {
-    startFocusListener(navigator!.context);
+    startFocusListener();
     open?.call();
     animation?.addStatusListener((status) {
       if (status == AnimationStatus.completed) {
@@ -196,31 +210,59 @@ class MySlidePopupRoute<T> extends PopupRoute<T> {
 
   @override
   void dispose() {
-    stopFocusListener(navigator!.context);
+    stopFocusListener();
+    _pageFocusNode.dispose();
     super.dispose();
   }
 
+  bool _listeningToFocus = false;
+
   /// Starts listening for focus changes so the popup can move out of the way
   /// of the focused input when [focusMove] is true.
-  void startFocusListener(BuildContext context) {
+  ///
+  /// Does nothing when [focusMove] is false. Only focus changes inside this
+  /// route's own subtree are tracked; [context] is unused and kept for
+  /// compatibility.
+  void startFocusListener([BuildContext? context]) {
+    if (!focusMove || _listeningToFocus) return;
+    _listeningToFocus = true;
     FocusManager.instance.addListener(_handleFocusChange);
   }
 
   /// Stops listening for the focus changes started by [startFocusListener].
-  void stopFocusListener(BuildContext context) {
+  ///
+  /// [context] is unused and kept for compatibility.
+  void stopFocusListener([BuildContext? context]) {
+    if (!_listeningToFocus) return;
+    _listeningToFocus = false;
     FocusManager.instance.removeListener(_handleFocusChange);
   }
 
   void _handleFocusChange() {
+    if (!isActive) return;
     final focusNode = FocusManager.instance.primaryFocus;
-    if (focusNode != null && focusNode.context != null) {
-      final renderObject = focusNode.context!.findRenderObject();
-      if (renderObject is RenderPointerListener) {
-        _focusY = renderObject.localToGlobal(Offset.zero).dy;
-        _focusHeight = renderObject.size.height;
-      }
+    final focusContext = focusNode?.context;
+    // Ignore focus outside this route (for example in a route below or a
+    // dialog above it).
+    if (focusNode == null ||
+        focusContext == null ||
+        !focusNode.ancestors.contains(_pageFocusNode)) {
+      return;
     }
-    (focusNode?.context as Element?)?.markNeedsBuild();
+    final renderObject = focusContext.findRenderObject();
+    if (renderObject is! RenderBox ||
+        !renderObject.attached ||
+        !renderObject.hasSize) {
+      return;
+    }
+    final focusY = renderObject.localToGlobal(Offset.zero).dy;
+    final focusHeight = renderObject.size.height;
+    if (focusY == _focusY && focusHeight == _focusHeight) return;
+    _focusY = focusY;
+    _focusHeight = focusHeight;
+    // Rebuild this route's transitions (which position the popup above the
+    // keyboard) rather than whatever element happens to hold focus.
+    changedInternalState();
   }
 
   @override

@@ -348,4 +348,59 @@ void main() {
       greaterThan(tester.getTopLeft(find.text('One')).dx),
     );
   });
+
+  group('MyContextMenu inside an overlay that is offset by a side panel', () {
+    const sidebarWidth = 200.0;
+
+    Widget shell(Widget Function(Widget page) wrapOverlay) {
+      const page = Align(
+        alignment: Alignment.topLeft,
+        child: MyContextMenu(
+          items: [MyMenuButton(text: 'Shifted')],
+          child: SizedBox(width: 400, height: 400, child: Text('area')),
+        ),
+      );
+      return Row(
+        children: [
+          const SizedBox(width: sidebarWidth),
+          Expanded(child: wrapOverlay(page)),
+        ],
+      );
+    }
+
+    Future<void> expectMenuAtClick(WidgetTester tester) async {
+      const click = Offset(sidebarWidth + 100, 120);
+      await tester.tapAt(click, buttons: kSecondaryButton);
+      await tester.pumpAndSettle();
+      expect(find.text('Shifted'), findsOneWidget);
+      // The menu's top-left corner is at the click position, not shifted by
+      // the side panel's width.
+      final menu = tester.getRect(find.byType(MyMenuGroup));
+      expect(menu.left, moreOrLessEquals(click.dx, epsilon: 6));
+      expect(menu.top, moreOrLessEquals(click.dy, epsilon: 6));
+    }
+
+    testWidgets('nested Navigator (desktop shell)', (tester) async {
+      await pumpNavApp(
+        tester,
+        (_) => shell(
+          (page) => Navigator(
+            onGenerateRoute: (_) =>
+                PageRouteBuilder<void>(pageBuilder: (_, _, _) => page),
+          ),
+        ),
+        size: _size,
+      );
+      await expectMenuAtClick(tester);
+    });
+
+    testWidgets('plain Overlay', (tester) async {
+      await pumpNavApp(
+        tester,
+        (_) => shell((page) => Overlay.wrap(child: page)),
+        size: _size,
+      );
+      await expectMenuAtClick(tester);
+    });
+  });
 }

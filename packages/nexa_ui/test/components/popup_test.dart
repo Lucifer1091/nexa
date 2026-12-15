@@ -352,4 +352,125 @@ void main() {
     }
     expect(closes, 2);
   });
+
+  group('focusMove', () {
+    testWidgets('focus outside the route is left alone', (tester) async {
+      final outside = FocusNode(debugLabel: 'outside');
+      addTearDown(outside.dispose);
+      final context = await pumpNavContext(
+        tester,
+        size: _size,
+        child: _FocusAttacher(node: outside),
+      );
+      final popped = Navigator.of(context).push(
+        MySlidePopupRoute<void>(
+          focusMove: true,
+          builder: (_) => const SizedBox(height: 100, child: TextField()),
+        ),
+      );
+      await tester.pumpAndSettle();
+      outside.requestFocus();
+      FocusManager.instance.applyFocusChangesIfNeeded();
+      expect(outside.hasPrimaryFocus, isTrue);
+      // The old global listener marked whatever element held focus as dirty.
+      expect((outside.context! as Element).dirty, isFalse);
+      await tester.pump();
+      Navigator.of(context).pop();
+      await tester.pumpAndSettle();
+      await popped;
+    });
+
+    testWidgets('a focused field in the route is moved above the keyboard', (
+      tester,
+    ) async {
+      final context = await pumpNavContext(tester, size: _size);
+      final popped = Navigator.of(context).push(
+        MySlidePopupRoute<void>(
+          slideTransitionFrom: MySlideFrom.top,
+          focusMove: true,
+          builder: (_) => const SizedBox(
+            height: 1100,
+            child: Column(
+              children: [
+                Spacer(),
+                TextField(key: Key('low field')),
+              ],
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      final field = find.byKey(const Key('low field'));
+      expect(tester.getRect(field).bottom, greaterThan(800));
+      await tester.showKeyboard(field);
+      await tester.pumpAndSettle();
+      tester.view.viewInsets = const FakeViewPadding(bottom: 400);
+      await tester.pumpAndSettle();
+      final editable = find.descendant(
+        of: field,
+        matching: find.byType(EditableText),
+      );
+      expect(tester.getRect(editable).bottom, lessThanOrEqualTo(800));
+      Navigator.of(context).pop();
+      await tester.pumpAndSettle();
+      await popped;
+    });
+
+    testWidgets('without focusMove the route does not listen to focus', (
+      tester,
+    ) async {
+      final context = await pumpNavContext(tester, size: _size);
+      final popped = Navigator.of(context).push(
+        MySlidePopupRoute<void>(
+          slideTransitionFrom: MySlideFrom.top,
+          builder: (_) => const SizedBox(
+            height: 1100,
+            child: Column(
+              children: [
+                Spacer(),
+                TextField(key: Key('low field')),
+              ],
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      final field = find.byKey(const Key('low field'));
+      final before = tester.getRect(field);
+      await tester.showKeyboard(field);
+      tester.view.viewInsets = const FakeViewPadding(bottom: 400);
+      await tester.pumpAndSettle();
+      expect(tester.getRect(field), before);
+      Navigator.of(context).pop();
+      await tester.pumpAndSettle();
+      await popped;
+    });
+  });
+}
+
+/// Attaches [node] to its own element without listening to it (unlike
+/// [Focus]), so a rebuild requested from outside can be detected.
+class _FocusAttacher extends StatefulWidget {
+  const _FocusAttacher({required this.node});
+
+  final FocusNode node;
+
+  @override
+  State<_FocusAttacher> createState() => _FocusAttacherState();
+}
+
+class _FocusAttacherState extends State<_FocusAttacher> {
+  late final FocusAttachment _attachment = widget.node.attach(context);
+
+  @override
+  void dispose() {
+    _attachment.detach();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    _attachment.reparent();
+    return const SizedBox.expand();
+  }
 }

@@ -4,6 +4,9 @@ import 'package:material_ui/material_ui.dart';
 
 /// Positions a toast on the screen at an alignment, inside the safe area.
 ///
+/// Bottom-aligned toasts are also lifted above the on-screen keyboard (the
+/// bottom view insets of the [MediaQuery]).
+///
 /// The toast width is limited to [newMaxWidth] (320 by default) and its
 /// height to [newMaxHeight] (40% of the screen height by default).
 class ToastPositionWidget extends StatelessWidget {
@@ -47,8 +50,13 @@ class ToastPositionWidget extends StatelessWidget {
 
     final width = newMaxWidth ?? 320;
 
+    // Keep bottom toasts above the on-screen keyboard.
+    final double keyboardInset = alignment.y > 0
+        ? MediaQuery.viewInsetsOf(context).bottom
+        : 0;
+
     // SafeArea is used to avoid the status bar and the bottom navigation bar of the device
-    return SafeArea(
+    final Widget positioned = SafeArea(
       child: Align(
         alignment: alignment,
         child: Padding(
@@ -72,6 +80,12 @@ class ToastPositionWidget extends StatelessWidget {
           ),
         ),
       ),
+    );
+
+    if (keyboardInset <= 0) return positioned;
+    return Padding(
+      padding: EdgeInsets.only(bottom: keyboardInset),
+      child: positioned,
     );
   }
 }

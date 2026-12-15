@@ -169,12 +169,23 @@ class MyDrawer {
   void open() => show();
 
   /// Closes the drawer if it is shown and calls [onClose].
+  ///
+  /// Only the drawer's own route is closed: if another route (such as a
+  /// dialog opened from a drawer item) is shown above it, the drawer is
+  /// removed from below that route and the route on top stays.
   @mustCallSuper
   void close() {
-    if (_drawerRoute != null) {
-      Navigator.of(context).pop();
-      _deleteRouter();
+    final route = _drawerRoute;
+    if (route == null) return;
+    final navigator = route.navigator;
+    if (route.isActive && navigator != null) {
+      if (route.isCurrent) {
+        navigator.pop();
+      } else {
+        navigator.removeRoute(route);
+      }
     }
+    _deleteRouter();
   }
 
   void _deleteRouter() {

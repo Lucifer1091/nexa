@@ -277,6 +277,7 @@ Files under `packages/*/lib/src/` are implementation details. Navigate them when
 | `packages/nexa_ui/lib/src/widgets/common/my_platform_scope.dart` | internal implementation | widgets / common | 2 | no |
 | `packages/nexa_ui/lib/src/widgets/common/my_provider.dart` | internal implementation | widgets / common | 3 | no |
 | `packages/nexa_ui/lib/src/widgets/common/portal.dart` | internal implementation | widgets / common | 6 | no |
+| `packages/nexa_ui/lib/src/widgets/components/action_sheet/close_own_route.dart` | internal implementation | components / action_sheet | 0 | no |
 | `packages/nexa_ui/lib/src/widgets/components/action_sheet/index.dart` | internal export index | components / action_sheet | 0 | no |
 | `packages/nexa_ui/lib/src/widgets/components/action_sheet/my_action_sheet.dart` | internal implementation | components / action_sheet | 4 | no |
 | `packages/nexa_ui/lib/src/widgets/components/action_sheet/my_action_sheet_grid.dart` | internal implementation | components / action_sheet | 1 | no |

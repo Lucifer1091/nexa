@@ -1,5 +1,3 @@
-import 'dart:async';
-
 import 'package:material_ui/material_ui.dart';
 
 import 'package:nexa_theme/nexa_theme.dart';
@@ -7,6 +5,7 @@ import 'package:nexa_theme/nexa_theme.dart';
 import '../../common/my_gesture_detector.dart';
 import '../../packages/gap/src/widgets/gap.dart';
 import '../text/my_text.dart';
+import './close_own_route.dart';
 import './my_action_sheet.dart';
 
 /// An icon-and-label tile used by the grid and group action sheet layouts.
@@ -57,13 +56,16 @@ class _MyActionSheetItemWidgetState extends State<MyActionSheetItemWidget> {
   @override
   Widget build(BuildContext context) {
     if (item == null) return const SizedBox.shrink();
+    final route = ModalRoute.of(context);
 
     return MyGestureDetector(
       onTap: item!.disabled
           ? null
           : () {
+              // Close the sheet's own route first, so a route pushed by
+              // onSelected is not the one that gets popped.
+              closeActionSheetRoute(route);
               onSelected?.call(item!, index);
-              unawaited(Navigator.maybePop(context));
             },
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
@@ -138,7 +140,7 @@ MainAxisAlignment getMainAxisAlignment(MyActionSheetAlign align) {
 /// Builds the cancel button shown below the grid and group layouts.
 ///
 /// The top padding is larger when [showPagination] is true. Tapping the button
-/// calls [onCancel] and then pops the enclosing route. [cancelText] defaults
+/// closes the enclosing sheet route and then calls [onCancel]. [cancelText] defaults
 /// to [MyTranslations.cancel].
 Widget buildCancelButton(
   BuildContext context,
@@ -146,12 +148,13 @@ Widget buildCancelButton(
   String? cancelText,
   VoidCallback? onCancel,
 ) {
+  final route = ModalRoute.of(context);
   return Padding(
     padding: EdgeInsets.only(top: showPagination ? 16 : 8),
     child: MyGestureDetector(
       onTap: () {
+        closeActionSheetRoute(route);
         onCancel?.call();
-        unawaited(Navigator.maybePop(context));
       },
       child: Container(
         decoration: BoxDecoration(

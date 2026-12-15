@@ -2,6 +2,8 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:nexa_ui/nexa_ui.dart';
+import 'package:nexa_ui/src/widgets/components/toast/views/toast_slider.dart';
+import 'package:nexa_ui/src/widgets/components/toast/widgets/toast_container_widget.dart';
 
 import '../support/pump.dart';
 
@@ -223,6 +225,90 @@ void main() {
     expect(find.text('explicit'), findsOneWidget);
     controller.close();
     await tester.pump();
+  });
+
+  testWidgets('toasts of a torn-down overlay release their entries', (
+    tester,
+  ) async {
+    var context = await pumpNavContext(tester);
+    final oldOverlay = Overlay.of(context, rootOverlay: true);
+    var disposed = 0;
+    // An explicit overlayState bypasses MyOverlayScope, so no
+    // MyToastController owns these toasts.
+    for (final alignment in [Alignment.topCenter, Alignment.topCenter]) {
+      MyToast.show(
+        overlayState: oldOverlay,
+        title: const Text('orphan'),
+        toastSetting: SlidingToastSetting(toastAlignment: alignment),
+        onDisposed: () => disposed++,
+      );
+    }
+    await tester.pump();
+    expect(MyToast.debugActiveToastCount(oldOverlay), 2);
+
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump();
+    expect(MyToast.debugActiveToastCount(oldOverlay), 0);
+    expect(disposed, 2);
+
+    context = await pumpNavContext(tester);
+    final newOverlay = Overlay.of(context, rootOverlay: true);
+    MyToast.show(overlayState: newOverlay, title: const Text('fresh'));
+    await tester.pump();
+    expect(MyToast.debugActiveToastCount(newOverlay), 1);
+    final slider = tester.widget<ToastSlider>(find.byType(ToastSlider));
+    expect(slider.stackOffsetY, 0, reason: 'no stale toast stacks under it');
+    expect(slider.stackScale, 1);
+
+    await _runOut(tester);
+    expect(MyToast.debugActiveToastCount(newOverlay), 0);
+  });
+
+  testWidgets('bottom toasts sit above the keyboard', (tester) async {
+    Future<double> toastBottom({required double keyboard}) async {
+      tester.view.viewInsets = FakeViewPadding(bottom: keyboard);
+      addTearDown(tester.view.resetViewInsets);
+      final context = await pumpNavContext(tester, size: const Size(800, 600));
+      final controller = MyToast.show(
+        context: context,
+        title: const Text('above keys'),
+        toastSetting: const SlidingToastSetting(
+          toastAlignment: Alignment.bottomCenter,
+          toastStartPosition: ToastPosition.bottom,
+          padding: EdgeInsets.zero,
+        ),
+      );
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 600));
+      final double bottom = tester
+          .getBottomLeft(find.byType(ToastContainerWidget))
+          .dy;
+      controller.close();
+      await disposeApp(tester);
+      return bottom;
+    }
+
+    final double withoutKeyboard = await toastBottom(keyboard: 0);
+    final double withKeyboard = await toastBottom(keyboard: 250);
+    expect(withoutKeyboard, closeTo(600, 1));
+    expect(withKeyboard, closeTo(350, 1));
+
+    // Top toasts ignore the keyboard.
+    tester.view.viewInsets = const FakeViewPadding(bottom: 250);
+    final context = await pumpNavContext(tester, size: const Size(800, 600));
+    MyToast.show(
+      context: context,
+      title: const Text('top'),
+      toastSetting: const SlidingToastSetting(
+        toastAlignment: Alignment.topCenter,
+        toastStartPosition: ToastPosition.top,
+        padding: EdgeInsets.zero,
+      ),
+    );
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 600));
+    expect(tester.getTopLeft(find.byType(ToastContainerWidget)).dy, 0);
+    await _runOut(tester);
   });
 
   test('settings and styles copy', () {

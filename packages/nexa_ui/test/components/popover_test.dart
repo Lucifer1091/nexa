@@ -233,6 +233,184 @@ void main() {
     expect(tester.getRect(popover).bottom, lessThanOrEqualTo(600));
   });
 
+  testWidgets('an auto-anchored popover follows its target when scrolled', (
+    tester,
+  ) async {
+    final controller = MyPopoverController(isOpen: true);
+    addTearDown(controller.dispose);
+    final scroll = ScrollController();
+    addTearDown(scroll.dispose);
+    await pumpNavApp(
+      tester,
+      (_) => ListView(
+        controller: scroll,
+        children: [
+          const SizedBox(height: 200),
+          Align(
+            alignment: Alignment.topLeft,
+            child: MyPopover(
+              controller: controller,
+              popover: (_) => const SizedBox(width: 120, height: 40),
+              child: const Text('scrolled anchor'),
+            ),
+          ),
+          const SizedBox(height: 2000),
+        ],
+      ),
+      size: _size,
+    );
+    await tester.pumpAndSettle();
+    final popover = find.byWidgetPredicate(
+      (w) => w is SizedBox && w.width == 120 && w.height == 40,
+    );
+    final anchorBefore = tester.getRect(find.text('scrolled anchor'));
+    final before = tester.getRect(popover);
+    expect(before.top, greaterThan(anchorBefore.bottom));
+
+    // Mouse wheel / trackpad scrolling keeps the popover open.
+    await tester.sendEventToBinding(
+      PointerScrollEvent(
+        position: tester.getCenter(find.text('scrolled anchor')),
+        scrollDelta: const Offset(0, 100),
+      ),
+    );
+    await tester.pump();
+    final anchorAfter = tester.getRect(find.text('scrolled anchor'));
+    expect(anchorAfter.top, moreOrLessEquals(anchorBefore.top - 100));
+    final after = tester.getRect(popover);
+    expect(after.top - anchorAfter.bottom, before.top - anchorBefore.bottom);
+    expect(after.left, before.left);
+  });
+
+  testWidgets('a popover is kept above the on-screen keyboard', (tester) async {
+    final controller = MyPopoverController(isOpen: true);
+    addTearDown(controller.dispose);
+    tester.view.viewInsets = const FakeViewPadding(bottom: 300);
+    addTearDown(tester.view.resetViewInsets);
+    await pumpNavApp(
+      tester,
+      (_) => Align(
+        alignment: Alignment.bottomCenter,
+        child: MyPopover(
+          controller: controller,
+          popover: (_) => const SizedBox(width: 200, height: 100),
+          child: const Text('above keyboard'),
+        ),
+      ),
+      size: _size,
+    );
+    await tester.pumpAndSettle();
+    final rect = tester.getRect(
+      find.byWidgetPredicate(
+        (w) => w is SizedBox && w.width == 200 && w.height == 100,
+      ),
+    );
+    // The keyboard covers the bottom 300 logical pixels of the 800 high view.
+    expect(rect.bottom, lessThanOrEqualTo(_size.height - 300));
+    expect(
+      rect.bottom,
+      lessThanOrEqualTo(tester.getRect(find.text('above keyboard')).top),
+    );
+  });
+
+  testWidgets('closing a popover returns focus to the trigger', (tester) async {
+    final controller = MyPopoverController();
+    addTearDown(controller.dispose);
+    final trigger = FocusNode(debugLabel: 'trigger');
+    addTearDown(trigger.dispose);
+    await pumpNavApp(
+      tester,
+      (_) => _centered(
+        MyPopover(
+          controller: controller,
+          popover: (_) => const Text('focus body'),
+          child: Focus(focusNode: trigger, child: const Text('anchor')),
+        ),
+      ),
+      size: _size,
+    );
+    trigger.requestFocus();
+    await tester.pump();
+    expect(trigger.hasFocus, isTrue);
+
+    controller.show();
+    await tester.pumpAndSettle();
+    expect(trigger.hasFocus, isFalse, reason: 'the popover takes focus');
+
+    // Focus returns as soon as the popover closes, not only once its exit
+    // animation has finished and the overlay was removed.
+    await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+    await tester.pump();
+    expect(controller.isOpen, isFalse);
+    expect(find.text('focus body'), findsOneWidget, reason: 'still fading');
+    expect(trigger.hasFocus, isTrue);
+    await tester.pumpAndSettle();
+    expect(trigger.hasFocus, isTrue);
+
+    // Programmatic close restores it as well.
+    controller.show();
+    await tester.pumpAndSettle();
+    expect(trigger.hasFocus, isFalse);
+    controller.hide();
+    await tester.pump();
+    expect(trigger.hasFocus, isTrue);
+    await tester.pumpAndSettle();
+    expect(trigger.hasFocus, isTrue);
+  });
+
+  testWidgets('MyHoverCard opens on keyboard focus and closes on blur', (
+    tester,
+  ) async {
+    final trigger = FocusNode(debugLabel: 'hover trigger');
+    addTearDown(trigger.dispose);
+    final other = FocusNode(debugLabel: 'other');
+    addTearDown(other.dispose);
+    await pumpNavApp(
+      tester,
+      (_) => _centered(
+        Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            MyHoverCard(
+              hoverBuilder: (_) => const Text('focus card'),
+              child: Focus(focusNode: trigger, child: const Text('trigger')),
+            ),
+            Focus(focusNode: other, child: const Text('other')),
+          ],
+        ),
+      ),
+      size: _size,
+    );
+    expect(find.text('focus card'), findsNothing);
+
+    // A pointer-driven focus (no focus highlight) does not open the card.
+    FocusManager.instance.highlightStrategy =
+        FocusHighlightStrategy.alwaysTouch;
+    addTearDown(
+      () => FocusManager.instance.highlightStrategy =
+          FocusHighlightStrategy.automatic,
+    );
+    trigger.requestFocus();
+    await tester.pumpAndSettle();
+    expect(find.text('focus card'), findsNothing);
+    trigger.unfocus();
+    await tester.pumpAndSettle();
+
+    // Keyboard focus (focus highlight visible) on the trigger opens the card.
+    FocusManager.instance.highlightStrategy =
+        FocusHighlightStrategy.alwaysTraditional;
+    trigger.requestFocus();
+    await tester.pumpAndSettle();
+    expect(trigger.hasFocus, isTrue);
+    expect(find.text('focus card'), findsOneWidget);
+
+    // Moving focus away closes it.
+    other.requestFocus();
+    await tester.pumpAndSettle();
+    expect(other.hasFocus, isTrue);
+    expect(find.text('focus card'), findsNothing);
+  });
+
   test('anchor equality', () {
     expect(const MyAnchorAuto(), const MyAnchorAuto());
     expect(const MyAnchorAuto().hashCode, const MyAnchorAuto().hashCode);

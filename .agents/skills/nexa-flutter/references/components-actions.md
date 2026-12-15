@@ -264,7 +264,7 @@ Owned public members:
 Builds the cancel button shown below the grid and group layouts.
 
 The top padding is larger when [showPagination] is true. Tapping the button
-calls [onCancel] and then pops the enclosing route. [cancelText] defaults
+closes the enclosing sheet route and then calls [onCancel]. [cancelText] defaults
 to [MyTranslations.cancel].
 
 ### `getMainAxisAlignment`

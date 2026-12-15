@@ -116,6 +116,96 @@ void main() {
       debugDefaultTargetPlatformOverride = null;
     });
 
+    testWidgets('a detector without tap callbacks lets taps reach ancestors', (
+      tester,
+    ) async {
+      var ancestorTaps = 0;
+      var longPresses = 0;
+      final hovers = <bool>[];
+      await pumpApp(
+        tester,
+        Center(
+          child: GestureDetector(
+            onTap: () => ancestorTaps++,
+            child: MyGestureDetector(
+              onHover: hovers.add,
+              onLongPress: () => longPresses++,
+              child: _target,
+            ),
+          ),
+        ),
+      );
+      await tester.tap(find.text('target'));
+      await tester.pump(const Duration(milliseconds: 500));
+      expect(ancestorTaps, 1, reason: 'the inner detector must not win taps');
+
+      await tester.longPress(find.text('target'));
+      await tester.pump();
+      expect(longPresses, 1);
+      expect(ancestorTaps, 1);
+      await disposeApp(tester);
+    });
+
+    testWidgets('secondary-only detector does not claim primary taps', (
+      tester,
+    ) async {
+      var ancestorTaps = 0;
+      var secondary = 0;
+      await pumpApp(
+        tester,
+        Center(
+          child: GestureDetector(
+            onTap: () => ancestorTaps++,
+            child: MyGestureDetector(
+              onSecondaryTapDown: (_) => secondary++,
+              child: _target,
+            ),
+          ),
+        ),
+      );
+      await tester.tap(find.text('target'));
+      await tester.pump(const Duration(milliseconds: 500));
+      await tester.tap(find.text('target'), buttons: kSecondaryButton);
+      await tester.pump();
+      expect(ancestorTaps, 1);
+      expect(secondary, 1);
+      await disposeApp(tester);
+    });
+
+    testWidgets('positions are local to a nested navigator overlay', (
+      tester,
+    ) async {
+      TapDownDetails? details;
+      await pumpApp(
+        tester,
+        Row(
+          children: [
+            const SizedBox(width: 150),
+            Expanded(
+              child: Navigator(
+                onGenerateRoute: (_) => PageRouteBuilder<void>(
+                  pageBuilder: (_, _, _) => Align(
+                    alignment: Alignment.topLeft,
+                    child: MyGestureDetector(
+                      onTapDown: (d) => details = d,
+                      child: _target,
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ),
+      );
+      await tester.tapAt(const Offset(170, 30));
+      await tester.pump(const Duration(milliseconds: 500));
+      // `globalPosition` is documented to be overlay-local inside a nested
+      // navigator; `localPosition` stays local to the detector.
+      expect(details!.globalPosition, const Offset(20, 30));
+      expect(details!.localPosition, const Offset(20, 30));
+      await disposeApp(tester);
+    });
+
     test('details copyWith keeps unspecified values', () {
       final down = TapDownDetails(
         globalPosition: const Offset(1, 2),

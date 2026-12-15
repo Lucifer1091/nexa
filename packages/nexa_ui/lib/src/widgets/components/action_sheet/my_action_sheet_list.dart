@@ -1,5 +1,3 @@
-import 'dart:async';
-
 import 'package:material_ui/material_ui.dart';
 
 import 'package:nexa_theme/nexa_theme.dart';
@@ -7,6 +5,7 @@ import 'package:nexa_theme/nexa_theme.dart';
 import '../../common/my_gesture_detector.dart';
 import '../../packages/gap/src/widgets/gap.dart';
 import '../text/my_text.dart';
+import './close_own_route.dart';
 import './my_action_sheet.dart';
 import './my_action_sheet_item_widget.dart';
 
@@ -104,6 +103,7 @@ class MyActionSheetList extends StatelessWidget {
   }
 
   Widget _buildOptionsList(BuildContext context) {
+    final route = ModalRoute.of(context);
     return ColoredBox(
       color: context.colorScheme.background,
       child: ListView.builder(
@@ -116,8 +116,10 @@ class MyActionSheetList extends StatelessWidget {
             onTap: item.disabled
                 ? null
                 : () {
+                    // Close the sheet's own route first, so a route pushed by
+                    // onSelected is not the one that gets popped.
+                    closeActionSheetRoute(route);
                     onSelected?.call(item, index);
-                    unawaited(Navigator.maybePop(context));
                   },
             child: Container(
               height: 56,
@@ -172,13 +174,14 @@ class MyActionSheetList extends StatelessWidget {
   }
 
   Widget _buildCancelButton(BuildContext context) {
+    final route = ModalRoute.of(context);
     return Column(
       children: [
         const Gap(8),
         MyGestureDetector(
           onTap: () {
+            closeActionSheetRoute(route);
             onCancel?.call();
-            unawaited(Navigator.maybePop(context));
           },
           child: Container(
             color: context.colorScheme.background,
