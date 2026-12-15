@@ -204,9 +204,12 @@ class MyTable extends StatefulWidget {
   /// Defaults to the standard empty state widget.
   final Widget? empty;
 
-  /// The height of the scrolling table body.
+  /// The height of the scrolling table body, below the header.
   ///
-  /// Not used when columns are fixed to the left or right.
+  /// When null the body is as tall as its rows, but no taller than the space
+  /// the parent leaves below the header when it bounds the height. Only the
+  /// rows in view are built, so give large tables a height or a parent with a
+  /// bounded height; with neither every row is built.
   final double? height;
 
   /// The height of the content of each row in logical pixels, before padding.
@@ -224,7 +227,7 @@ class MyTable extends StatefulWidget {
 
   /// Whether the header row is shown.
   ///
-  /// Not used when columns are fixed to the left or right.
+  /// Defaults to true.
   final bool? showHeader;
 
   /// Whether every other row has a tinted background.
@@ -237,7 +240,8 @@ class MyTable extends StatefulWidget {
 
   /// The width of the table.
   ///
-  /// Defaults to the width of the screen.
+  /// Defaults to the maximum width the parent allows, or the width of the
+  /// screen when the parent does not bound the width.
   final double? width;
 
   /// The field of the column the rows are initially sorted by, ascending.
@@ -249,7 +253,11 @@ class MyTable extends StatefulWidget {
   /// Called with the row index, row data and column when a data cell is tapped.
   final MyOnCellTap? onCellTap;
 
-  /// Called with the controller of the table body when it scrolls.
+  /// Called with the controller of the table body when it scrolls
+  /// vertically.
+  ///
+  /// With pinned columns this is the controller of the unpinned columns'
+  /// rows; the pinned columns scroll in step with it.
   final MyOnScroll? onScroll;
 
   /// Called with the selected rows whenever the selection changes.
@@ -279,12 +287,52 @@ class MyTableState extends State<MyTable> {
 
   /// The indices into [MyTable.data] in display order.
   List<int> _order = const <int>[];
+
+  /// The display position of each index into [MyTable.data]; the inverse of
+  /// [_order].
+  List<int> _positionOf = const <int>[];
+
+  List<MyTableColumn> _leftColumns = const [];
+  List<MyTableColumn> _noneColumns = const [];
+  List<MyTableColumn> _rightColumns = const [];
+
+  /// Scrolls the rows of the unpinned columns; passed to [MyTable.onScroll].
   final _scrollController = ScrollController();
+
+  /// Scroll the rows of the left- and right-pinned columns in step with
+  /// [_scrollController].
+  final _leftController = ScrollController();
+  final _rightController = ScrollController();
+  bool _syncing = false;
 
   @override
   void dispose() {
     _scrollController.dispose();
+    _leftController.dispose();
+    _rightController.dispose();
     super.dispose();
+  }
+
+  /// Moves the other row lists to the vertical offset of [source].
+  void _syncScroll(ScrollController source) {
+    if (_syncing || !source.hasClients) return;
+    final offset = source.offset;
+    _syncing = true;
+    try {
+      for (final controller in [
+        _scrollController,
+        _leftController,
+        _rightController,
+      ]) {
+        if (!identical(controller, source) &&
+            controller.hasClients &&
+            controller.offset != offset) {
+          controller.jumpTo(offset);
+        }
+      }
+    } finally {
+      _syncing = false;
+    }
   }
 
   Alignment _getVerticalAlign(MyTableColumnAlign x) {
@@ -322,83 +370,111 @@ class MyTableState extends State<MyTable> {
     return math.max(remaining / unsized, _kMinUnsizedColumnWidth);
   }
 
-  Widget _getTableHeader(BuildContext context, [double? unsizedWidth]) {
-    final fixedLeftCol = _getColumns(MyTableColumnFixed.left);
-    final fixedNonCol = _getColumns(MyTableColumnFixed.none);
-    final fixedRightCol = _getColumns(MyTableColumnFixed.right);
+  /// The height of a header or data row: the row content plus its padding.
+  double get _rowExtent => (widget.rowHeight ?? 22) + 16;
 
-    var start = 0;
+  /// Whether data rows are shown rather than the loading or empty state.
+  bool get _hasRows => !(widget.loading ?? false) && _notEmptyData();
 
-    final fixedLeftCells = <Widget>[],
-        cells = <Widget>[],
-        fixedRightCells = <Widget>[];
-
-    for (var i = 0; i < fixedLeftCol.length; i++) {
-      final cell = _getCell(fixedLeftCol[i], true, null, start, i == 0);
-      fixedLeftCells.add(_sizedCell(fixedLeftCol[i], cell, unsizedWidth));
-      start++;
-    }
-
-    start = fixedLeftCol.length;
-
-    for (var i = 0; i < fixedNonCol.length; i++) {
-      final cell = _getCell(fixedNonCol[i], true, null, start, i == 0);
-      cells.add(_sizedCell(fixedNonCol[i], cell, unsizedWidth));
-      start++;
-    }
-
-    for (var i = 0; i < fixedRightCol.length; i++) {
-      final cell = _getCell(fixedRightCol[i], true, null, start, i == 0);
-      fixedRightCells.add(_sizedCell(fixedRightCol[i], cell, unsizedWidth));
-      start++;
-    }
-
-    return Row(children: [...fixedLeftCells, ...cells, ...fixedRightCells]);
+  /// Whether [column] draws the thick border next to the scrolling columns:
+  /// after the last left-pinned column and before the first right-pinned one.
+  bool _isFixedBorder(MyTableColumn column) {
+    return switch (column.fixed) {
+      MyTableColumnFixed.left => identical(column, _leftColumns.lastOrNull),
+      MyTableColumnFixed.right => identical(column, _rightColumns.firstOrNull),
+      _ => false,
+    };
   }
 
-  Widget _getTableContent(BuildContext context, [double? unsizedWidth]) {
-    if (widget.loading ?? false) {
-      return _getLoader();
-    }
+  /// The header row of [columns].
+  Widget _buildHeaderRow(List<MyTableColumn> columns, double? unsizedWidth) {
+    return Row(
+      children: [
+        for (final column in columns)
+          _sizedCell(
+            column,
+            _getCell(column, true, null, 0, _isFixedBorder(column)),
+            unsizedWidth,
+          ),
+      ],
+    );
+  }
 
-    if (widget.data == null || widget.data!.isEmpty) {
-      return _getEmpty();
-    }
+  /// The data row shown at [position] with the cells of [columns].
+  Widget _buildDataRow(
+    BuildContext context,
+    int position,
+    List<MyTableColumn> columns,
+    double? unsizedWidth,
+  ) {
+    final index = _order[position];
+    final data = widget.data![index];
+    return ColoredBox(
+      // Keyed by data index so the row's state follows it when sorting.
+      key: ValueKey<int>(index),
+      color: (widget.stripe ?? false) && position.isEven
+          ? context.colorScheme.secondary.scaleAlpha(0.5)
+          : context.colorScheme.background,
+      child: Row(
+        children: [
+          for (final column in columns)
+            _sizedCell(
+              column,
+              _getCell(column, false, data, index, _isFixedBorder(column)),
+              unsizedWidth,
+            ),
+        ],
+      ),
+    );
+  }
 
-    final cells = <Widget>[];
-    final fixedLeftCol = _getColumns(MyTableColumnFixed.left);
-    final fixedNonCol = _getColumns(MyTableColumnFixed.none);
-    final fixedRightCol = _getColumns(MyTableColumnFixed.right);
+  /// A lazily built, [height] high list of the data rows with the cells of
+  /// [columns], scrolled by [controller].
+  Widget _buildRowList(
+    List<MyTableColumn> columns,
+    ScrollController controller,
+    double height,
+    double? unsizedWidth,
+  ) {
+    return SizedBox(
+      height: height,
+      child: ListView.builder(
+        controller: controller,
+        physics: const BouncingScrollPhysics(),
+        padding: EdgeInsets.zero,
+        itemExtent: _rowExtent,
+        itemCount: _order.length,
+        findChildIndexCallback: (key) {
+          if (key is! ValueKey<int>) return null;
+          final index = key.value;
+          return index < _positionOf.length ? _positionOf[index] : null;
+        },
+        itemBuilder: (context, position) =>
+            _buildDataRow(context, position, columns, unsizedWidth),
+      ),
+    );
+  }
 
-    final headerCol = [...fixedLeftCol, ...fixedNonCol, ...fixedRightCol];
+  /// The loading or empty state, in a [MyTable.height] high box when set.
+  Widget _buildPlaceholder() {
+    final placeholder = (widget.loading ?? false) ? _getLoader() : _getEmpty();
+    final height = widget.height;
+    if (height == null) return placeholder;
+    return SizedBox(
+      height: height,
+      child: SingleChildScrollView(child: placeholder),
+    );
+  }
 
-    for (var position = 0; position < _order.length; position++) {
-      final i = _order[position];
-      final data = widget.data![i];
-      final row = <Widget>[];
-      for (var j = 0; j < headerCol.length; j++) {
-        final cell = _getCell(
-          headerCol[j],
-          false,
-          data,
-          i,
-          j == (fixedLeftCol.length - 1) ||
-              j == (fixedLeftCol.length + fixedNonCol.length),
-        );
-        row.add(_sizedCell(headerCol[j], cell, unsizedWidth));
-      }
-
-      cells.add(
-        ColoredBox(
-          color: (widget.stripe ?? false) && position.isEven
-              ? context.colorScheme.secondary.scaleAlpha(0.5)
-              : context.colorScheme.background,
-          child: Row(children: row),
-        ),
-      );
-    }
-
-    return Column(children: cells);
+  /// The height of the scrolling body: [MyTable.height] when set, else the
+  /// height of all rows, limited to the space the parent leaves below the
+  /// header when it bounds the height.
+  double _bodyHeight(BoxConstraints constraints, double headerHeight) {
+    final height = widget.height;
+    if (height != null) return height;
+    final content = _order.length * _rowExtent;
+    if (!constraints.hasBoundedHeight) return content;
+    return math.max(0, math.min(content, constraints.maxHeight - headerHeight));
   }
 
   Widget _getCell(
@@ -542,33 +618,33 @@ class MyTableState extends State<MyTable> {
       content = Row(children: [?checkBox, text]);
     }
 
-    final cell = GestureDetector(
-      onTap: () {
-        if (!isHeader) widget.onCellTap?.call(index, data as Json, column);
-      },
-      child: DecoratedBox(
-        decoration: BoxDecoration(
-          border: Border(
-            top: topBorder,
-            right: rightBorder,
-            bottom: bottomBorder,
-            left: leftBorder,
-          ),
+    final Widget cell = DecoratedBox(
+      decoration: BoxDecoration(
+        border: Border(
+          top: topBorder,
+          right: rightBorder,
+          bottom: bottomBorder,
+          left: leftBorder,
         ),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 16),
-          child: SizedBox(
-            height: widget.rowHeight ?? 22,
-            child: Align(
-              alignment: _getVerticalAlign(column.align!),
-              child: content,
-            ),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 16),
+        child: SizedBox(
+          height: widget.rowHeight ?? 22,
+          child: Align(
+            alignment: _getVerticalAlign(column.align!),
+            child: content,
           ),
         ),
       ),
     );
 
-    return cell;
+    final onCellTap = widget.onCellTap;
+    if (isHeader || onCellTap == null) return cell;
+    return GestureDetector(
+      onTap: () => onCellTap(index, data as Json?, column),
+      child: cell,
+    );
   }
 
   Widget _getCellText(
@@ -674,6 +750,11 @@ class MyTableState extends State<MyTable> {
       });
     }
     _order = order;
+    final positionOf = List<int>.filled(order.length, 0);
+    for (var position = 0; position < order.length; position++) {
+      positionOf[order[position]] = position;
+    }
+    _positionOf = positionOf;
   }
 
   /// A total order over non-null cell values: numbers first, compared
@@ -709,8 +790,11 @@ class MyTableState extends State<MyTable> {
     _sortKey = widget.defaultSort;
     _sortable = widget.defaultSort != null;
     _scrollController.addListener(() {
+      _syncScroll(_scrollController);
       widget.onScroll?.call(_scrollController);
     });
+    _leftController.addListener(() => _syncScroll(_leftController));
+    _rightController.addListener(() => _syncScroll(_rightController));
     _initColumns();
   }
 
@@ -759,97 +843,6 @@ class MyTableState extends State<MyTable> {
     }
   }
 
-  Widget _getFixedTable(BuildContext context) {
-    final fixedLeftCol = _getColumns(MyTableColumnFixed.left);
-    final fixedNonCol = _getColumns(MyTableColumnFixed.none);
-    final fixedRightCol = _getColumns(MyTableColumnFixed.right);
-
-    final fixedLeftTitle = _getCellsText(fixedLeftCol);
-    final fixedNonTitle = _getCellsText(fixedNonCol);
-    final fixedRightTitle = _getCellsText(fixedRightCol);
-
-    final width = widget.width ?? MediaQuery.of(context).size.width;
-    final cellWidth = width / widget.columns.length;
-
-    final fixedLeftCols = _getVerticalCell(
-      fixedLeftCol,
-      fixedLeftTitle,
-      cellWidth,
-    );
-
-    final fixedNonCols = _getVerticalCell(
-      fixedNonCol,
-      fixedNonTitle,
-      cellWidth,
-    );
-
-    final fixedRightCols = _getVerticalCell(
-      fixedRightCol,
-      fixedRightTitle,
-      cellWidth,
-    );
-
-    var fixedCellsWidth = 0.0;
-    for (final column in widget.columns) {
-      if (column.fixed == MyTableColumnFixed.left ||
-          column.fixed == MyTableColumnFixed.right) {
-        fixedCellsWidth += column.width ?? cellWidth;
-      }
-    }
-
-    var fixedNonCellsWidth = 0.0;
-    for (final column in fixedNonCol) {
-      fixedNonCellsWidth += column.width ?? cellWidth;
-    }
-
-    if ((width - fixedCellsWidth) < fixedNonCellsWidth) {
-      var content = [Row(children: fixedNonCols), _getEmpty()];
-      if (widget.loading ?? false) {
-        content = [Row(children: fixedNonCols), _getLoader()];
-      }
-      return Container(
-        width: width,
-        color: widget.backgroundColor ?? context.colorScheme.background,
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Column(children: [...fixedLeftCols]),
-            SizedBox(
-              width: width - fixedCellsWidth,
-              child: SingleChildScrollView(
-                scrollDirection: Axis.horizontal,
-                child: Column(children: content),
-              ),
-            ),
-            Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [...fixedRightCols],
-            ),
-          ],
-        ),
-      );
-    }
-
-    final child = Container(
-      width: width,
-      color: widget.backgroundColor ?? context.colorScheme.background,
-      child: Row(
-        children: [...fixedLeftCols, ...fixedNonCols, ...fixedRightCols],
-      ),
-    );
-
-    var placeholder = _getEmpty();
-
-    if (widget.loading ?? false) {
-      placeholder = _getLoader();
-    }
-
-    return ColoredBox(
-      color: widget.backgroundColor ?? context.colorScheme.background,
-      child: Column(children: [child, placeholder]),
-    );
-  }
-
   Widget _getEmpty() {
     return Visibility(
       visible: widget.data == null || widget.data!.isEmpty,
@@ -871,52 +864,6 @@ class MyTableState extends State<MyTable> {
     );
   }
 
-  List<Widget> _getVerticalCell(
-    List<MyTableColumn> cols,
-    List<List<String>> titles,
-    double cellWidth,
-  ) {
-    final rows = <Widget>[];
-    for (var i = 0; i < titles.length; i++) {
-      final cells = <Widget>[];
-      for (var j = 0; j < titles[i].length; j++) {
-        final col = cols[i];
-        final cell = _getCell(
-          col,
-          j == 0,
-          j == 0 ? '' : widget.data?[_order[j - 1]],
-          // Data index of the row shown at position j - 1; the header uses 0.
-          j == 0 ? 0 : _order[j - 1],
-          // The border sits next to the scrolling columns: after the last
-          // left-pinned column and before the first right-pinned one.
-          col.fixed == MyTableColumnFixed.right
-              ? i == 0
-              : i == titles.length - 1,
-        );
-        cells.add(SizedBox(width: col.width ?? cellWidth, child: cell));
-      }
-      rows.add(Column(children: cells));
-    }
-    return rows;
-  }
-
-  List<List<String>> _getCellsText(List<MyTableColumn> columns) {
-    final list = <List<String>>[];
-    for (final column in columns) {
-      final titles = <String>[column.title ?? ''];
-      if (widget.loading == false) {
-        final dataList = <String>[];
-        for (final i in _order) {
-          final data = widget.data![i];
-          dataList.add((data as Map?)?[column.field]?.toString() ?? '');
-        }
-        titles.addAll(dataList);
-      }
-      list.add(titles);
-    }
-    return list;
-  }
-
   /// Returns the icon of the select-all checkbox.
   ///
   /// The icon is checked when [checked] is true and indeterminate when
@@ -936,61 +883,132 @@ class MyTableState extends State<MyTable> {
   }
 
   @override
-  Widget build(BuildContext context) {
-    final width = widget.width ?? MediaQuery.of(context).size.width;
-    final fixedCols = [
-      ..._getColumns(MyTableColumnFixed.left),
-      ..._getColumns(MyTableColumnFixed.right),
-    ];
+  Widget build(BuildContext context) => LayoutBuilder(builder: _buildLayout);
 
-    if (fixedCols.isNotEmpty) {
-      return _getFixedTable(context);
+  Widget _buildLayout(BuildContext context, BoxConstraints constraints) {
+    _leftColumns = _getColumns(MyTableColumnFixed.left);
+    _noneColumns = _getColumns(MyTableColumnFixed.none);
+    _rightColumns = _getColumns(MyTableColumnFixed.right);
+
+    final width =
+        widget.width ??
+        (constraints.hasBoundedWidth
+            ? constraints.maxWidth
+            : MediaQuery.sizeOf(context).width);
+    final showHeader = widget.showHeader ?? true;
+    final bodyHeight = _bodyHeight(constraints, showHeader ? _rowExtent : 0);
+    final background = widget.backgroundColor ?? context.colorScheme.background;
+
+    if (_leftColumns.isNotEmpty || _rightColumns.isNotEmpty) {
+      return _buildPinnedTable(width, showHeader, bodyHeight, background);
     }
 
-    if (width < _getColumnsWidth()) {
-      final unsizedWidth = _unsizedColumnWidth(width);
-      return Container(
-        width: width,
-        color: widget.backgroundColor ?? context.colorScheme.background,
-        child: SingleChildScrollView(
-          scrollDirection: Axis.horizontal,
-          physics: const ClampingScrollPhysics(),
-          child: Column(
-            children: [
-              Visibility(
-                visible: widget.showHeader == true,
-                child: _getTableHeader(context, unsizedWidth),
-              ),
-              SizedBox(
-                height: widget.height,
-                child: SingleChildScrollView(
-                  controller: _scrollController,
-                  physics: const BouncingScrollPhysics(),
-                  child: _getTableContent(context, unsizedWidth),
-                ),
-              ),
-            ],
-          ),
-        ),
-      );
+    final columns = widget.columns;
+    // Columns wider than the table scroll horizontally; an unsized column
+    // then has no width to share and gets its own.
+    final scrolls = width < _getColumnsWidth();
+    final unsizedWidth = scrolls ? _unsizedColumnWidth(width) : null;
+    final content = Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        if (showHeader) _buildHeaderRow(columns, unsizedWidth),
+        if (_hasRows)
+          _buildRowList(columns, _scrollController, bodyHeight, unsizedWidth)
+        else
+          _buildPlaceholder(),
+      ],
+    );
+
+    if (!scrolls) {
+      return Container(width: width, color: background, child: content);
+    }
+
+    var contentWidth = 0.0;
+    for (final column in columns) {
+      contentWidth += column.width ?? unsizedWidth!;
     }
     return Container(
       width: width,
-      color: widget.backgroundColor ?? context.colorScheme.background,
-      child: Column(
+      color: background,
+      child: SingleChildScrollView(
+        scrollDirection: Axis.horizontal,
+        physics: const ClampingScrollPhysics(),
+        child: SizedBox(width: contentWidth, child: content),
+      ),
+    );
+  }
+
+  /// A table with columns pinned to the left or right.
+  ///
+  /// The pinned columns and the horizontally scrolling columns between them
+  /// each have their own lazy row list; the lists' vertical scroll offsets are
+  /// kept in sync.
+  Widget _buildPinnedTable(
+    double width,
+    bool showHeader,
+    double bodyHeight,
+    Color background,
+  ) {
+    final cellWidth = width / widget.columns.length;
+    double groupWidth(List<MyTableColumn> columns) {
+      var sum = 0.0;
+      for (final column in columns) {
+        sum += column.width ?? cellWidth;
+      }
+      return sum;
+    }
+
+    final hasRows = _hasRows;
+    Widget group(List<MyTableColumn> columns, ScrollController controller) {
+      return Column(
+        mainAxisSize: MainAxisSize.min,
         children: [
-          Visibility(
-            visible: widget.showHeader == true,
-            child: _getTableHeader(context),
+          if (showHeader) _buildHeaderRow(columns, cellWidth),
+          if (hasRows)
+            _buildRowList(columns, controller, bodyHeight, cellWidth),
+        ],
+      );
+    }
+
+    final leftWidth = groupWidth(_leftColumns);
+    final rightWidth = groupWidth(_rightColumns);
+    final noneWidth = groupWidth(_noneColumns);
+    final viewportWidth = math.max(0.0, width - leftWidth - rightWidth);
+
+    return Container(
+      width: width,
+      color: background,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              if (_leftColumns.isNotEmpty)
+                SizedBox(
+                  width: leftWidth,
+                  child: group(_leftColumns, _leftController),
+                ),
+              if (_noneColumns.isNotEmpty)
+                SizedBox(
+                  width: math.min(noneWidth, viewportWidth),
+                  child: SingleChildScrollView(
+                    scrollDirection: Axis.horizontal,
+                    physics: const ClampingScrollPhysics(),
+                    child: SizedBox(
+                      width: noneWidth,
+                      child: group(_noneColumns, _scrollController),
+                    ),
+                  ),
+                ),
+              if (_rightColumns.isNotEmpty)
+                SizedBox(
+                  width: rightWidth,
+                  child: group(_rightColumns, _rightController),
+                ),
+            ],
           ),
-          SizedBox(
-            height: widget.height,
-            child: SingleChildScrollView(
-              controller: _scrollController,
-              physics: const BouncingScrollPhysics(),
-              child: _getTableContent(context),
-            ),
-          ),
+          if (!hasRows) _buildPlaceholder(),
         ],
       ),
     );

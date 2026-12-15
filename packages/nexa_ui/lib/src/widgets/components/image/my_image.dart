@@ -170,10 +170,17 @@ class MyImage extends StatelessWidget {
   /// Whether the image is painted with anti-aliasing, defaults to `false`.
   final bool isAntiAlias;
 
-  /// The height in pixels the image is decoded at.
+  /// The height in device pixels the image is decoded at.
+  ///
+  /// When neither [cacheWidth] nor [cacheHeight] is set, an image with a
+  /// known [width] or [height] (including the 72 pixel defaults of [type]) is
+  /// decoded at its shown size times the device pixel ratio, keeping its
+  /// aspect ratio and never upscaling; see [MyImageProvider.cacheHeight].
   final int? cacheHeight;
 
-  /// The width in pixels the image is decoded at.
+  /// The width in device pixels the image is decoded at.
+  ///
+  /// See [cacheHeight].
   final int? cacheWidth;
 
   /// The text direction of an icon [source].

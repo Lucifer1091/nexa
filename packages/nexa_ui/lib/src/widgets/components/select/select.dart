@@ -111,15 +111,41 @@ abstract class MySelectItemDelegate {
 
   /// Whether the items should be laid out shrink-wrapped.
   bool get preferShrinkWrap => false;
+
+  /// The fixed main-axis extent of every item, or null when items size
+  /// themselves.
+  ///
+  /// When given, the popup list lays items out more cheaply and can scroll
+  /// straight to an item that is not built yet.
+  double? get itemExtent => null;
+
+  /// The index of the item that shows [value], or null when unknown.
+  ///
+  /// Used to scroll the selected option into view when the popup opens even
+  /// though, in a lazily built list, it is not built yet.
+  int? indexOf(Object? value) => null;
 }
 
 /// Delegate backed by an indexed widget builder.
+///
+/// Items are built lazily, only when they scroll into view, so prefer it to
+/// [MySelectItemList] for long lists such as a country picker: rebuilding the
+/// popup (for example on each search keystroke) then builds only the visible
+/// options.
 class MySelectItemBuilder extends MySelectItemDelegate {
   /// Creates a [MySelectItemBuilder] that builds items with [builder].
   ///
   /// [itemCount] bounds the number of items; when null the builder is called
-  /// until it returns null.
-  const MySelectItemBuilder({required this.builder, this.itemCount});
+  /// until it returns null. [indexOfValue] lets the popup scroll to the
+  /// selected option before it is built; [itemExtent] and [shrinkWrap] tune
+  /// the layout of the popup list.
+  const MySelectItemBuilder({
+    required this.builder,
+    this.itemCount,
+    this.itemExtent,
+    this.indexOfValue,
+    this.shrinkWrap = false,
+  });
 
   /// Builds the item at the given index, or returns null if there is none.
   final Widget? Function(BuildContext context, int index) builder;
@@ -128,12 +154,35 @@ class MySelectItemBuilder extends MySelectItemDelegate {
   final int? itemCount;
 
   @override
+  final double? itemExtent;
+
+  /// Returns the index of the item showing a value, or null (or a negative
+  /// number) when no item shows it.
+  final int? Function(Object? value)? indexOfValue;
+
+  /// Whether the popup list shrink-wraps its items, so a short (for example
+  /// filtered) list makes a short popup. Defaults to `false`.
+  final bool shrinkWrap;
+
+  @override
+  bool get preferShrinkWrap => shrinkWrap;
+
+  @override
+  int? indexOf(Object? value) {
+    final index = indexOfValue?.call(value);
+    return index == null || index < 0 ? null : index;
+  }
+
+  @override
   Widget? build(BuildContext context, int index) {
     return builder(context, index);
   }
 }
 
 /// Delegate backed by a static list of widgets.
+///
+/// Every widget of the list is created up front, each time the delegate is
+/// created; for long lists prefer [MySelectItemBuilder].
 class MySelectItemList extends MySelectItemDelegate {
   /// Creates a [MySelectItemList] with the given [children].
   const MySelectItemList(this.children);
@@ -148,6 +197,15 @@ class MySelectItemList extends MySelectItemDelegate {
 
   @override
   int get itemCount => children.length;
+
+  @override
+  int? indexOf(Object? value) {
+    for (var i = 0; i < children.length; i++) {
+      final child = children[i];
+      if (child is MyOption && child.value == value) return i;
+    }
+    return null;
+  }
 
   @override
   bool get preferShrinkWrap => true;
@@ -196,6 +254,10 @@ class _MySelectOpenSession extends StatefulWidget {
 
 class _MySelectOpenSessionState extends State<_MySelectOpenSession> {
   bool _selectedShown = false;
+
+  /// Whether the popup already tried to scroll an unbuilt selected option
+  /// into view during this opening.
+  bool _revealStarted = false;
 
   /// Returns true the first time it is called during this opening.
   bool claimSelectedVisible() {
@@ -1516,13 +1578,71 @@ class MySelectState<T> extends State<MySelect<T>> {
     }
 
     _scheduleScrollIndicatorsUpdate();
+    _revealSelected(context, effectiveDelegate, optionsPadding);
     return ListView.builder(
       padding: optionsPadding,
       controller: scrollController,
       itemCount: itemCount,
+      itemExtent: effectiveDelegate.itemExtent,
       shrinkWrap: widget.shrinkWrap ?? effectiveDelegate.preferShrinkWrap,
       itemBuilder: effectiveDelegate.build,
     );
+  }
+
+  /// How many frames the popup may take to bring an unbuilt selected option
+  /// into the built range when item extents are estimated.
+  static const _maxRevealAttempts = 3;
+
+  /// Scrolls the selected option into view when it is not built (it lies
+  /// beyond the visible part of a lazily built list), once per opening.
+  ///
+  /// The list jumps to the option's estimated offset; once built, the option
+  /// itself scrolls precisely into view (see [MyOption]).
+  void _revealSelected(
+    BuildContext context,
+    MySelectItemDelegate delegate,
+    EdgeInsetsGeometry optionsPadding,
+  ) {
+    if (!ensureSelectedVisible) return;
+    final session = context
+        .findAncestorStateOfType<_MySelectOpenSessionState>();
+    if (session == null || session._revealStarted) return;
+    int? index;
+    for (final value in controller.value) {
+      index = delegate.indexOf(value);
+      if (index != null) break;
+    }
+    if (index == null) return;
+    session._revealStarted = true;
+    final leading = optionsPadding
+        .resolve(Directionality.maybeOf(context) ?? TextDirection.ltr)
+        .top;
+    void attempt(int count) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        // The option was built and scrolled itself into view, or the popup
+        // closed.
+        if (!mounted || !session.mounted || session._selectedShown) return;
+        if (!scrollController.hasClients) return;
+        final position = scrollController.position;
+        final itemCount = delegate.itemCount;
+        final extent =
+            delegate.itemExtent ??
+            (itemCount == null || itemCount == 0
+                ? null
+                : (position.maxScrollExtent + position.viewportDimension) /
+                      itemCount);
+        if (extent == null) return;
+        position.jumpTo(
+          (leading + index! * extent).clamp(
+            position.minScrollExtent,
+            position.maxScrollExtent,
+          ),
+        );
+        if (count + 1 < _maxRevealAttempts) attempt(count + 1);
+      });
+    }
+
+    attempt(0);
   }
 
   Widget _buildResolvedItems(
@@ -1874,7 +1994,14 @@ class MySelectState<T> extends State<MySelect<T>> {
                             );
                           },
                         )
-                      : _buildResolvedItems(context, effectiveOptionsPadding);
+                      // A Builder, so the items are built below the open
+                      // session (see _revealSelected).
+                      : Builder(
+                          builder: (context) => _buildResolvedItems(
+                            context,
+                            effectiveOptionsPadding,
+                          ),
+                        );
 
                   return _MySelectOpenSession(
                     child: ConstrainedBox(

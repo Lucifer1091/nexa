@@ -292,18 +292,39 @@ class MyCheckboxState extends State<MyCheckbox> {
   }
 
   @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _registerWithGroup();
+  }
+
+  @override
   void didUpdateWidget(MyCheckbox oldWidget) {
     super.didUpdateWidget(oldWidget);
     // Only follow the prop when it changed, so an uncontrolled checkbox keeps
     // the user's choice when the parent rebuilds with the same value.
     if (oldWidget.checked != widget.checked) checked = widget.checked;
+    if (oldWidget.id != widget.id) _registerWithGroup();
+  }
+
+  /// Adds this checkbox's own value to the enclosing group, unless the group
+  /// already knows its id (from [MyCheckboxGroup.ids],
+  /// [MyCheckboxGroup.checkedIds] or an earlier toggle).
+  void _registerWithGroup() {
+    final id = widget.id;
+    if (id == null) return;
+    final group = context
+        .getInheritedWidgetOfExactType<MyCheckboxGroupInherited>()
+        ?.state;
+    group?.register(id, checked);
   }
 
   @override
   Widget build(BuildContext context) {
     // Checks if it is contained in a MyCheckboxGroup. If so, the state is managed by the Group.
-    final groupState = MyCheckboxGroupInherited.of(context)?.state;
     final id = widget.id;
+    // Depend on this checkbox's id only, so the group rebuilds it only when
+    // its own state (or the group configuration) changes.
+    final groupState = MyCheckboxGroupInherited.of(context, id: id)?.state;
 
     //  Only CheckBox with id set will be included in Group management
     if (groupState != null && id != null) {
@@ -312,7 +333,7 @@ class MyCheckboxState extends State<MyCheckbox> {
       // 2.There is no checkedIds attribute, and it has not been checked, so the
       //   checked attribute set by the current CheckedBox is used
       // 3.The state after the user checks
-      checked = groupState.getCheckBoxStateById(id, checked);
+      checked = groupState.checkStateOf(id, checked);
     }
 
     final shape =

@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "source": "packages/*/lib/**/*.dart",
   "generatedBy": "dart run tool/generate_catalog.dart",
-  "fileCount": 590,
-  "publicSymbolCount": 951,
+  "fileCount": 591,
+  "publicSymbolCount": 952,
   "entrypointCount": 33,
   "entrypoints": [
     "package:nexa/nexa.dart",
@@ -2281,7 +2281,8 @@
         "final ValueChanged<String>? onSelected;",
         "final Widget child;",
         "final bool closeOnTapOutside;",
-        "final bool matchInputWidth;"
+        "final bool matchInputWidth;",
+        "static int get debugKeyHandlerCount"
       ],
       "deprecation": "",
       "platforms": [],
@@ -5554,11 +5555,12 @@
       "name": "MyCheckboxGroup",
       "kind": "class",
       "signature": "class MyCheckboxGroup extends StatefulWidget",
-      "documentation": "Manages the check state of the [MyCheckbox]es below it.\n\nOnly checkboxes that have an [MyCheckbox.id] take part. Use [controller] to\nchange the state from code and [onChangeGroup] to observe it. The [child]\ncan\nbe any widget tree containing checkboxes. For example:\n\n```dart\nMyCheckboxGroup(\n  onChangeGroup: (ids) {},\n  child: Column(\n    children: [\n      MyCheckbox(id: 'a', title: 'A'),\n      MyCheckbox(id: 'b', title: 'B'),\n    ],\n  ),\n)\n```",
+      "documentation": "Manages the check state of the [MyCheckbox]es below it.\n\nOnly checkboxes that have an [MyCheckbox.id] take part. The group holds the\ncheck state of every id, independently of which checkboxes are currently\nbuilt: in a lazily built list (such as a `ListView.builder`), pass every\nid as [ids] so that [MyCheckboxGroupController.toggleAll],\n[MyCheckboxGroupController.allChecked] and\n[MyCheckboxGroupController.hasUnchecked] cover the checkboxes that are\nnot built, and give initial values through [checkedIds]. Use [controller] to\nchange the state from code and [onChangeGroup] to observe it. The [child]\ncan\nbe any widget tree containing checkboxes. For example:\n\n```dart\nMyCheckboxGroup(\n  onChangeGroup: (ids) {},\n  child: Column(\n    children: [\n      MyCheckbox(id: 'a', title: 'A'),\n      MyCheckbox(id: 'b', title: 'B'),\n    ],\n  ),\n)\n```",
       "members": [
         "State<StatefulWidget> createState ()",
-        "const MyCheckboxGroup ({required this.child, super.key, this.onChangeGroup, this.controller, this.checkedIds, this.maxChecked, this.titleMaxLine, this.customContentBuilder, this.contentDirection, this.shape, this.spacing, this.customIconBuilder, this.onOverloadChecked})",
+        "const MyCheckboxGroup ({required this.child, super.key, this.onChangeGroup, this.controller, this.checkedIds, this.ids, this.maxChecked, this.titleMaxLine, this.customContentBuilder, this.contentDirection, this.shape, this.spacing, this.customIconBuilder, this.onOverloadChecked})",
         "final List<String>? checkedIds;",
+        "final List<String>? ids;",
         "final MyCheckboxGroupController? controller;",
         "final MyCheckboxShape? shape;",
         "final MyContentBuilder? customContentBuilder;",
@@ -5643,7 +5645,7 @@
         "List<String> allChecked ()",
         "List<String> allUnChecked ()",
         "bool checked (String id)",
-        "bool hasUnchecked (int total)",
+        "bool hasUnchecked ([int? total])",
         "void deselectWhere (List<String> ids)",
         "void reverseAll ()",
         "void selectWhere (List<String> ids)",
@@ -5669,13 +5671,16 @@
     {
       "name": "MyCheckboxGroupInherited",
       "kind": "class",
-      "signature": "class MyCheckboxGroupInherited extends InheritedWidget",
-      "documentation": "Exposes the [MyCheckboxGroupState] to the checkboxes below a group.",
+      "signature": "class MyCheckboxGroupInherited extends InheritedModel<String>",
+      "documentation": "Exposes the [MyCheckboxGroupState] to the checkboxes below a group.\n\nA checkbox that depends on it with its id as the aspect (see [of]) is\nrebuilt only when its own check state, or the group's configuration,\nchanges.",
       "members": [
+        "MyCheckboxGroupInherited (this.state, Widget child, {super.key})",
         "bool updateShouldNotify (covariant MyCheckboxGroupInherited oldWidget)",
-        "const MyCheckboxGroupInherited (this.state, Widget child, {super.key})",
+        "bool updateShouldNotifyDependent (covariant MyCheckboxGroupInherited oldWidget, Set<String> dependencies)",
+        "final Map<String, bool?> states;",
+        "final MyCheckboxGroup group;",
         "final MyCheckboxGroupState state;",
-        "static MyCheckboxGroupInherited? of (BuildContext context)"
+        "static MyCheckboxGroupInherited? of (BuildContext context, {String? id})"
       ],
       "deprecation": "",
       "platforms": [],
@@ -5702,10 +5707,12 @@
         "Map<String, bool?> checkBoxStates;",
         "Widget build (BuildContext context)",
         "bool toggle (String id, bool? check, [bool notify = false])",
+        "bool? checkStateOf (String id, [bool? fallback])",
         "bool? getCheckBoxStateById (String id, bool? checked)",
         "void didUpdateWidget (MyCheckboxGroup oldWidget)",
         "void dispose ()",
         "void initState ()",
+        "void register (String id, bool? checked)",
         "void toggleAll (bool check, [bool notify = true])"
       ],
       "deprecation": "",
@@ -5785,6 +5792,7 @@
         "Widget build (BuildContext context)",
         "bool canNotCancel;",
         "bool? checked;",
+        "void didChangeDependencies ()",
         "void didUpdateWidget (MyCheckbox oldWidget)",
         "void dispose ()",
         "void initState ()",
@@ -11876,20 +11884,23 @@
       "name": "MyIndexes",
       "kind": "class",
       "signature": "class MyIndexes extends StatefulWidget",
-      "documentation": "A scrolling list divided into sections with sticky headers and a side\nstrip of index letters.\n\nTapping or dragging on the strip scrolls to the matching section.\n\n```dart\nMyIndexes(\n  indexList: const ['A', 'B', 'C'],\n  builder: (context, index) => Text('Items for $index'),\n)\n```",
+      "documentation": "A scrolling list divided into sections with sticky headers and a side\nstrip of index letters.\n\nTapping or dragging on the strip scrolls to the matching section.\n\n[builder] builds each section's whole content as one widget, and every\nsection is built up front. For long lists (a contacts list with thousands\nof rows) use [itemCount] + [itemBuilder] instead: rows are built lazily,\nso only the rows near the viewport (plus the first row of each section)\nare built. Give [itemExtent] when rows share a height.\n\n```dart\nMyIndexes(\n  indexList: const ['A', 'B', 'C'],\n  builder: (context, index) => Text('Items for $index'),\n)\n\nMyIndexes(\n  indexList: letters,\n  itemCount: (index) => contacts[index]!.length,\n  itemExtent: 48,\n  itemBuilder: (context, index, i) => Text(contacts[index]![i]),\n)\n```",
       "members": [
         "State<MyIndexes> createState ()",
-        "const MyIndexes ({required this.builder, super.key, this.indexList, this.indexListMaxHeight = 0.8, this.sticky = true, this.stickyOffset = 0, this.capsuleTheme = false, this.reverse = false, this.scrollController, this.onChange, this.onSelect, this.anchorBuilder, this.indexBuilder})",
+        "const MyIndexes ({super.key, this.builder, this.itemCount, this.itemBuilder, this.itemExtent, this.indexList, this.indexListMaxHeight = 0.8, this.sticky = true, this.stickyOffset = 0, this.capsuleTheme = false, this.reverse = false, this.scrollController, this.onChange, this.onSelect, this.anchorBuilder, this.indexBuilder})",
         "final List<String>? indexList;",
         "final ScrollController? scrollController;",
         "final Widget Function(BuildContext context, String index, bool isActive)? indexBuilder;",
-        "final Widget? Function(BuildContext context, String index) builder;",
+        "final Widget Function(BuildContext context, String index, int itemIndex)? itemBuilder;",
+        "final Widget? Function(BuildContext context, String index)? builder;",
         "final Widget? Function(BuildContext context, String index, bool isPinnedToTop)? anchorBuilder;",
         "final bool? capsuleTheme;",
         "final bool? reverse;",
         "final bool? sticky;",
         "final double? indexListMaxHeight;",
+        "final double? itemExtent;",
         "final double? stickyOffset;",
+        "final int Function(String index)? itemCount;",
         "final void Function(String index)? onChange;",
         "final void Function(String index)? onSelect;"
       ],
@@ -14797,6 +14808,7 @@
         "String? debugLabel;",
         "bool get enabled",
         "bool get validForMouseTracker",
+        "bool hitTest (BoxHitTestResult result, {required Offset position})",
         "set cursor (MouseCursor value)",
         "set enabled (bool value)",
         "set groupId (Object? value)",
@@ -18749,10 +18761,10 @@
       "name": "MyReadMoreText",
       "kind": "class",
       "signature": "class MyReadMoreText extends StatefulWidget",
-      "documentation": "Selectable text that is collapsed when it is long and can be expanded\nwith a trailing \"read more\" link.\n\nThe text is collapsed by [trimLength] characters or [trimLines] lines,\ndepending on [trimMode]. It needs a bounded width.\n\n```dart\nMyReadMoreText(longText, trimMode: MyTrimMode.line, trimLines: 3)\n```",
+      "documentation": "Text that is collapsed when it is long and can be expanded with a\ntrailing \"read more\" link.\n\nThe text is collapsed by [trimLength] characters or [trimLines] lines,\ndepending on [trimMode]. [MyTrimMode.line] needs a bounded width; its\nmeasurement is cached while the text, style, width and line count stay the\nsame, so rebuilds and toggling the link don't measure again.\n\nThe text is selectable by default; set [selectable] to false to render a\nlighter [Text.rich], for example in long lists.\n\n```dart\nMyReadMoreText(longText, trimMode: MyTrimMode.line, trimLines: 3)\n```",
       "members": [
         "MyReadMoreTextState createState ()",
-        "const MyReadMoreText (this.data, {super.key, this.trimExpandedText, this.trimCollapsedText, this.colorClickableText, this.trimLength = 240, this.trimLines = 2, this.trimMode = MyTrimMode.length, this.style, this.textAlign, this.textDirection, this.locale, this.textScaleFactor, this.semanticsLabel})",
+        "const MyReadMoreText (this.data, {super.key, this.trimExpandedText, this.trimCollapsedText, this.colorClickableText, this.trimLength = 240, this.trimLines = 2, this.trimMode = MyTrimMode.length, this.style, this.textAlign, this.textDirection, this.locale, this.textScaleFactor, this.semanticsLabel, this.selectable = true})",
         "final Color? colorClickableText;",
         "final Locale? locale;",
         "final MyTrimMode trimMode;",
@@ -18764,6 +18776,7 @@
         "final TextDirection? textDirection;",
         "final TextScaler? textScaleFactor;",
         "final TextStyle? style;",
+        "final bool selectable;",
         "final int trimLength;",
         "final int trimLines;"
       ],
@@ -18790,6 +18803,7 @@
       "documentation": "The state of a [MyReadMoreText].",
       "members": [
         "Widget build (BuildContext context)",
+        "static int get debugMeasureCount",
         "void dispose ()"
       ],
       "deprecation": "",
@@ -20311,12 +20325,17 @@
       "name": "MySelectItemBuilder",
       "kind": "class",
       "signature": "class MySelectItemBuilder extends MySelectItemDelegate",
-      "documentation": "Delegate backed by an indexed widget builder.",
+      "documentation": "Delegate backed by an indexed widget builder.\n\nItems are built lazily, only when they scroll into view, so prefer it to\n[MySelectItemList] for long lists such as a country picker: rebuilding the\npopup (for example on each search keystroke) then builds only the visible\noptions.",
       "members": [
         "Widget? build (BuildContext context, int index)",
-        "const MySelectItemBuilder ({required this.builder, this.itemCount})",
+        "bool get preferShrinkWrap",
+        "const MySelectItemBuilder ({required this.builder, this.itemCount, this.itemExtent, this.indexOfValue, this.shrinkWrap = false})",
         "final Widget? Function(BuildContext context, int index) builder;",
-        "final int? itemCount;"
+        "final bool shrinkWrap;",
+        "final double? itemExtent;",
+        "final int? Function(Object? value)? indexOfValue;",
+        "final int? itemCount;",
+        "int? indexOf (Object? value)"
       ],
       "deprecation": "",
       "platforms": [],
@@ -20343,7 +20362,9 @@
         "Widget? build (BuildContext context, int index)",
         "bool get preferShrinkWrap",
         "const MySelectItemDelegate ()",
+        "double? get itemExtent",
         "int? get itemCount",
+        "int? indexOf (Object? value)",
         "static const empty;"
       ],
       "deprecation": "",
@@ -20366,13 +20387,14 @@
       "name": "MySelectItemList",
       "kind": "class",
       "signature": "class MySelectItemList extends MySelectItemDelegate",
-      "documentation": "Delegate backed by a static list of widgets.",
+      "documentation": "Delegate backed by a static list of widgets.\n\nEvery widget of the list is created up front, each time the delegate is\ncreated; for long lists prefer [MySelectItemBuilder].",
       "members": [
         "Widget build (BuildContext context, int index)",
         "bool get preferShrinkWrap",
         "const MySelectItemList (this.children)",
         "final List<Widget> children;",
-        "int get itemCount"
+        "int get itemCount",
+        "int? indexOf (Object? value)"
       ],
       "deprecation": "",
       "platforms": [],
@@ -20877,7 +20899,7 @@
       "name": "MySkeleton",
       "kind": "class",
       "signature": "class MySkeleton extends StatefulWidget",
-      "documentation": "A placeholder shown while content is loading, drawn as grey shapes with an\noptional moving highlight.\n\nThe default constructor builds one of the presets of [MySkeletonTheme];\n[MySkeleton.lines] and [MySkeleton.card] build common layouts and\n[MySkeleton.fromRowCol] draws a custom layout.\n\n```dart\nMySkeleton.card(mediaHeight: 120)\n```",
+      "documentation": "A placeholder shown while content is loading, drawn as grey shapes with an\noptional moving highlight.\n\nThe default constructor builds one of the presets of [MySkeletonTheme];\n[MySkeleton.lines] and [MySkeleton.card] build common layouts and\n[MySkeleton.fromRowCol] draws a custom layout.\n\n```dart\nMySkeleton.card(mediaHeight: 120)\n```\n\nAll skeletons share one animation clock and lay the highlight out in a\nshared space, so the bands line up across placeholders. Wrap a loading\nlayout in a [MySkeletonScope] to use its bounds as that space; without a\nscope the screen is used.",
       "members": [
         "State<MySkeleton> createState ()",
         "const MySkeleton.fromRowCol ({required this.rowCol, super.key, this.animation = MySkeletonAnimation.gradient, this.style = const MySkeletonStyle()})",
@@ -21059,6 +21081,32 @@
       "deprecation": "",
       "platforms": [],
       "source": "packages/nexa_ui/lib/src/widgets/components/skeleton/my_skeleton_rowcol.dart",
+      "domain": "components",
+      "family": "skeleton",
+      "reference": "references/components-feedback.md",
+      "imports": [
+        "package:nexa_ui/components/feedback.dart",
+        "package:nexa_ui/components.dart",
+        "package:nexa_ui/nexa_ui.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_ui/components/feedback.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
+      "name": "MySkeletonScope",
+      "kind": "class",
+      "signature": "class MySkeletonScope extends StatefulWidget",
+      "documentation": "Shares one shimmer animation among the [MySkeleton]s below it.\n\nEvery skeleton in the subtree reads its highlight position from a single\nticker owned by the scope, and the highlight is laid out across the bounds\nof the scope instead of each placeholder. The bands of all placeholders\ntherefore line up and move together, like one sheet of light passing over\nthe whole loading layout.\n\nWrap a loading list or page in a scope:\n\n```dart\nMySkeletonScope(\n  child: ListView(\n    children: [for (var i = 0; i < 20; i++) MySkeleton.lines()],\n  ),\n)\n```\n\nSkeletons without a scope share an app-wide clock and lay the highlight\nout across the screen, so they stay in step as well. The ticker only runs\nwhile at least one animated skeleton is shown.",
+      "members": [
+        "State<MySkeletonScope> createState ()",
+        "const MySkeletonScope ({required this.child, super.key})",
+        "final Widget child;"
+      ],
+      "deprecation": "",
+      "platforms": [],
+      "source": "packages/nexa_ui/lib/src/widgets/components/skeleton/my_skeleton_shimmer.dart",
       "domain": "components",
       "family": "skeleton",
       "reference": "references/components-feedback.md",
@@ -21408,8 +21456,8 @@
       "signature": "class MySlidingToastSetting",
       "documentation": "The settings of the sliding animation and the behavior of a toast.\n\nPass it to `MyToast.show` or configure it for the whole app with\n`MyToast.init`.",
       "members": [
-        "MySlidingToastSetting copyWith ({double? maxWidth, double? maxHeight, Curve? curve, Duration? animationDuration, Duration? displayDuration, bool? showReverseAnimation, double? progressBarHeight, bool? showProgressBar, bool? disableMultiTapping, bool? pauseOnHover, bool? dismissible, bool? expandOnHover, MyToastPosition? toastStartPosition, Alignment? toastAlignment, EdgeInsets? padding})",
-        "const MySlidingToastSetting ({this.maxWidth, this.maxHeight, this.curve = Curves.easeOutCubic, this.animationDuration = const Duration(milliseconds: 500), this.displayDuration = const Duration(seconds: 3), this.showReverseAnimation = true, this.showProgressBar = true, this.progressBarHeight = 3, this.disableMultiTapping = false, this.pauseOnHover = false, this.dismissible = true, this.expandOnHover = false, this.toastStartPosition = MyToastPosition.bottom, this.toastAlignment = Alignment.bottomCenter, this.padding = const EdgeInsets.all(10)})",
+        "MySlidingToastSetting copyWith ({double? maxWidth, double? maxHeight, Curve? curve, Duration? animationDuration, Duration? displayDuration, bool? showReverseAnimation, double? progressBarHeight, bool? showProgressBar, bool? disableMultiTapping, bool? pauseOnHover, bool? dismissible, bool? expandOnHover, MyToastPosition? toastStartPosition, Alignment? toastAlignment, EdgeInsets? padding, int? maxVisible})",
+        "const MySlidingToastSetting ({this.maxWidth, this.maxHeight, this.curve = Curves.easeOutCubic, this.animationDuration = const Duration(milliseconds: 500), this.displayDuration = const Duration(seconds: 3), this.showReverseAnimation = true, this.showProgressBar = true, this.progressBarHeight = 3, this.disableMultiTapping = false, this.pauseOnHover = false, this.dismissible = true, this.expandOnHover = false, this.toastStartPosition = MyToastPosition.bottom, this.toastAlignment = Alignment.bottomCenter, this.padding = const EdgeInsets.all(10), this.maxVisible = defaultMaxVisible})",
         "final Alignment toastAlignment;",
         "final Curve curve;",
         "final Duration animationDuration;",
@@ -21424,7 +21472,9 @@
         "final bool showReverseAnimation;",
         "final double progressBarHeight;",
         "final double? maxHeight;",
-        "final double? maxWidth;"
+        "final double? maxWidth;",
+        "final int? maxVisible;",
+        "static const int defaultMaxVisible;"
       ],
       "deprecation": "",
       "platforms": [],
@@ -24865,7 +24915,8 @@
       "documentation": "Shows a count down or count up timer, formatted into days, hours, minutes,\nseconds and milliseconds.\n\nAll times are in milliseconds. Use a [MyTimeCounterController] to start,\npause, resume or reset the timer.\n\n```dart\nMyTimeCounter(\n  time: 60 * 1000,\n  format: 'mm:ss',\n  onFinish: () {},\n)\n```",
       "members": [
         "State<MyTimeCounter> createState ()",
-        "const MyTimeCounter ({required this.time, super.key, this.autoStart = true, this.content, this.format = 'HH:mm:ss', this.millisecond = false, this.size = MyTimeCounterSize.medium, this.splitWithUnit = false, this.theme = MyTimeCounterTheme.defaultTheme, this.style, this.onChange, this.onFinish, this.direction = MyTimeCounterDirection.down, this.controller})",
+        "const MyTimeCounter ({required this.time, super.key, this.autoStart = true, this.content, this.format = 'HH:mm:ss', this.millisecond = false, this.size = MyTimeCounterSize.medium, this.splitWithUnit = false, this.theme = MyTimeCounterTheme.defaultTheme, this.style, this.onChange, this.onFinish, this.direction = MyTimeCounterDirection.down, this.controller, this.updateInterval})",
+        "final Duration? updateInterval;",
         "final MyTimeCounterController? controller;",
         "final MyTimeCounterDirection direction;",
         "final MyTimeCounterSize size;",
@@ -25880,11 +25931,12 @@
       "signature": "class MyTreeItemNode<T> extends MyTreeNode<T>",
       "documentation": "A [MyTreeNode] that holds a [data] item and is shown as a row of a\n[MyTree].",
       "members": [
-        "MyTreeItemNode ({required this.data, this.children = const [], this.expanded = false, this.selected = false})",
+        "MyTreeItemNode ({required this.data, this.children = const [], this.expanded = false, this.selected = false, Object? key})",
         "MyTreeItemNode<T> updateChildren (List<MyTreeNode<T>> children)",
         "MyTreeItemNode<T> updateState ({bool? expanded, bool? selected})",
         "bool operator == (Object other)",
         "final List<MyTreeNode<T>> children;",
+        "final Object key;",
         "final T data;",
         "final bool expanded;",
         "final bool selected;",
@@ -25910,12 +25962,14 @@
       "name": "MyTreeNode",
       "kind": "class",
       "signature": "abstract class MyTreeNode<T>",
-      "documentation": "A node of a [MyTree].\n\nA node knows its [children] and whether it is [expanded] or [selected].\nNodes\nare immutable, [updateState] and [updateChildren] return changed copies.\n\nUse [MyTreeItemNode] for the nodes that are shown and [MyTreeRootNode] to\ngroup nodes without showing the group.",
+      "documentation": "A node of a [MyTree].\n\nA node knows its [children] and whether it is [expanded] or [selected].\nNodes are immutable, [updateState] and [updateChildren] return changed\ncopies that keep the node's [key].\n\nUse [MyTreeItemNode] for the nodes that are shown and [MyTreeRootNode] to\ngroup nodes without showing the group.",
       "members": [
         "List<MyTreeNode<T>> get children",
         "MyTreeNode<T> updateChildren (List<MyTreeNode<T>> children)",
         "MyTreeNode<T> updateState ({bool? expanded, bool? selected})",
+        "Object get key",
         "bool get expanded",
+        "bool get indeterminate",
         "bool get leaf",
         "bool get selected"
       ],
@@ -26088,13 +26142,14 @@
       "signature": "class MyTreeRootNode<T> extends MyTreeNode<T>",
       "documentation": "A [MyTreeNode] that groups [children] without being shown itself.\n\nIt is always expanded and never selected.",
       "members": [
-        "MyTreeRootNode ({required this.children})",
+        "MyTreeRootNode ({required this.children, Object? key})",
         "MyTreeRootNode<T> updateChildren (List<MyTreeNode<T>> children)",
         "MyTreeRootNode<T> updateState ({bool? expanded, bool? selected})",
         "bool get expanded",
         "bool get selected",
         "bool operator == (Object other)",
         "final List<MyTreeNode<T>> children;",
+        "final Object key;",
         "int get hashCode"
       ],
       "deprecation": "",
@@ -37397,7 +37452,7 @@
         "packages/nexa_ui/lib/src/widgets/common/my_provider.dart",
         "packages/nexa_ui/lib/src/widgets/common/portal.dart"
       ],
-      "privateDeclarationCount": 0,
+      "privateDeclarationCount": 1,
       "platforms": []
     },
     {
@@ -38524,7 +38579,7 @@
         "packages/nexa_ui/lib/src/widgets/components/chat/axis_direction.dart",
         "packages/nexa_ui/lib/src/widgets/components/chat/index.dart"
       ],
-      "privateDeclarationCount": 8,
+      "privateDeclarationCount": 11,
       "platforms": []
     },
     {
@@ -40024,7 +40079,7 @@
         "packages/nexa_ui/lib/src/widgets/components/image/index.dart",
         "packages/nexa_ui/lib/src/widgets/components/image/my_image.dart"
       ],
-      "privateDeclarationCount": 7,
+      "privateDeclarationCount": 11,
       "platforms": [
         "io"
       ]
@@ -40215,7 +40270,7 @@
         "packages/nexa_ui/lib/src/widgets/components/indexes/my_indexes_anchor.dart",
         "packages/nexa_ui/lib/src/widgets/components/indexes/my_indexes_list.dart"
       ],
-      "privateDeclarationCount": 1,
+      "privateDeclarationCount": 3,
       "platforms": []
     },
     {
@@ -42545,7 +42600,8 @@
       "exposedBy": [],
       "relatedFiles": [
         "packages/nexa_ui/lib/src/widgets/components/skeleton/my_skeleton.dart",
-        "packages/nexa_ui/lib/src/widgets/components/skeleton/my_skeleton_rowcol.dart"
+        "packages/nexa_ui/lib/src/widgets/components/skeleton/my_skeleton_rowcol.dart",
+        "packages/nexa_ui/lib/src/widgets/components/skeleton/my_skeleton_shimmer.dart"
       ],
       "privateDeclarationCount": 0,
       "platforms": []
@@ -42577,9 +42633,10 @@
       ],
       "relatedFiles": [
         "packages/nexa_ui/lib/src/widgets/components/skeleton/index.dart",
-        "packages/nexa_ui/lib/src/widgets/components/skeleton/my_skeleton_rowcol.dart"
+        "packages/nexa_ui/lib/src/widgets/components/skeleton/my_skeleton_rowcol.dart",
+        "packages/nexa_ui/lib/src/widgets/components/skeleton/my_skeleton_shimmer.dart"
       ],
-      "privateDeclarationCount": 2,
+      "privateDeclarationCount": 1,
       "platforms": []
     },
     {
@@ -42611,9 +42668,41 @@
       ],
       "relatedFiles": [
         "packages/nexa_ui/lib/src/widgets/components/skeleton/index.dart",
-        "packages/nexa_ui/lib/src/widgets/components/skeleton/my_skeleton.dart"
+        "packages/nexa_ui/lib/src/widgets/components/skeleton/my_skeleton.dart",
+        "packages/nexa_ui/lib/src/widgets/components/skeleton/my_skeleton_shimmer.dart"
       ],
       "privateDeclarationCount": 0,
+      "platforms": []
+    },
+    {
+      "path": "packages/nexa_ui/lib/src/widgets/components/skeleton/my_skeleton_shimmer.dart",
+      "role": "internal implementation",
+      "domain": "components",
+      "family": "skeleton",
+      "internal": true,
+      "directImportAllowed": false,
+      "declarations": [
+        "MySkeletonClock",
+        "MySkeletonItemBox",
+        "MySkeletonItemRenderBox",
+        "MySkeletonScope",
+        "MySkeletonShimmer"
+      ],
+      "exportedDeclarations": [
+        "MySkeletonScope"
+      ],
+      "exposedBy": [
+        "package:nexa_ui/components/feedback.dart",
+        "package:nexa_ui/components.dart",
+        "package:nexa_ui/nexa_ui.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "relatedFiles": [
+        "packages/nexa_ui/lib/src/widgets/components/skeleton/index.dart",
+        "packages/nexa_ui/lib/src/widgets/components/skeleton/my_skeleton.dart",
+        "packages/nexa_ui/lib/src/widgets/components/skeleton/my_skeleton_rowcol.dart"
+      ],
+      "privateDeclarationCount": 2,
       "platforms": []
     },
     {
@@ -44025,7 +44114,7 @@
         "packages/nexa_ui/lib/src/widgets/components/text/my_drop_cap_text.dart",
         "packages/nexa_ui/lib/src/widgets/components/text/my_text.dart"
       ],
-      "privateDeclarationCount": 2,
+      "privateDeclarationCount": 4,
       "platforms": []
     },
     {
@@ -44626,7 +44715,7 @@
       "relatedFiles": [
         "packages/nexa_ui/lib/src/widgets/components/tree/index.dart"
       ],
-      "privateDeclarationCount": 8,
+      "privateDeclarationCount": 13,
       "platforms": []
     },
     {

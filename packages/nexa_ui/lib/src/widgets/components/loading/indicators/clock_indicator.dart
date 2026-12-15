@@ -25,9 +25,6 @@ class _ClockIndicatorState extends State<_ClockIndicator>
     );
 
     animation = _rotationTween.animate(controller)
-      ..addListener(() {
-        setState(() {});
-      })
       ..addStatusListener((status) {
         if (status == AnimationStatus.completed) {
           unawaited(controller.repeat());
@@ -49,39 +46,32 @@ class _ClockIndicatorState extends State<_ClockIndicator>
 
   @override
   Widget build(BuildContext context) {
-    return AnimatedBuilder(
-      animation: animation,
-      builder: (context, child) {
-        return CustomPaint(
-          size: Size.square(_size),
-          painter: _ClockShapePainter(
-            animation.value * 2,
-            animation.value,
-            widget.options.backgroundColor ?? context.colorScheme.muted,
-            widget.options.color ?? context.colorScheme.destructive,
-            widget.options.secondaryColor ?? context.colorScheme.primary,
-            widget.options.tertiaryColor ?? context.colorScheme.mutedForeground,
-            widget.options.strokeWidth ?? 3,
-          ),
-        );
-      },
+    // The painter repaints on every tick of [animation]; nothing is rebuilt.
+    return CustomPaint(
+      size: Size.square(_size),
+      painter: _ClockShapePainter(
+        animation,
+        widget.options.backgroundColor ?? context.colorScheme.muted,
+        widget.options.color ?? context.colorScheme.destructive,
+        widget.options.secondaryColor ?? context.colorScheme.primary,
+        widget.options.tertiaryColor ?? context.colorScheme.mutedForeground,
+        widget.options.strokeWidth ?? 3,
+      ),
     );
   }
 }
 
 class _ClockShapePainter extends CustomPainter {
   _ClockShapePainter(
-    this.angle,
-    this.angle2,
+    this.animation,
     this.frameColor,
     this.minuteColor,
     this.hourColor,
     this.dotColor,
     this.strokeWidth,
-  );
+  ) : super(repaint: animation);
 
-  double angle;
-  double angle2;
+  final Animation<double> animation;
   final Color frameColor;
   final Color minuteColor;
   final Color hourColor;
@@ -90,6 +80,8 @@ class _ClockShapePainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
+    final double angle2 = animation.value;
+    final double angle = angle2 * 2;
     final paint1 = Paint()
       ..color = frameColor
       ..strokeWidth = strokeWidth
@@ -132,7 +124,12 @@ class _ClockShapePainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(CustomPainter oldDelegate) {
-    return true;
+  bool shouldRepaint(covariant _ClockShapePainter oldDelegate) {
+    return oldDelegate.animation != animation ||
+        oldDelegate.frameColor != frameColor ||
+        oldDelegate.minuteColor != minuteColor ||
+        oldDelegate.hourColor != hourColor ||
+        oldDelegate.dotColor != dotColor ||
+        oldDelegate.strokeWidth != strokeWidth;
   }
 }

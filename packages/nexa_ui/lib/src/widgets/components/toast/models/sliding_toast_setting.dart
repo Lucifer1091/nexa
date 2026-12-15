@@ -26,7 +26,12 @@ class MySlidingToastSetting {
     this.toastStartPosition = MyToastPosition.bottom,
     this.toastAlignment = Alignment.bottomCenter,
     this.padding = const EdgeInsets.all(10),
+    this.maxVisible = defaultMaxVisible,
   }) : assert(
+         maxVisible == null || maxVisible > 0,
+         'maxVisible must be null or greater than zero.',
+       ),
+       assert(
          !identical(animationDuration, Duration.zero),
          'animationDuration must be greater than zero.',
        ),
@@ -117,6 +122,18 @@ class MySlidingToastSetting {
   /// 10 pixels on all sides.
   final EdgeInsets padding;
 
+  /// The default of [maxVisible].
+  static const int defaultMaxVisible = 5;
+
+  /// The most toasts that stay on screen at [toastAlignment] once this toast
+  /// is shown.
+  ///
+  /// When showing this toast makes the stack at the same alignment (in the
+  /// same overlay) longer than this, the oldest toasts of that stack are
+  /// closed right away, as if their handle was closed. Null means no limit.
+  /// Defaults to [defaultMaxVisible] (5). Must be null or greater than zero.
+  final int? maxVisible;
+
   /// Returns a copy of this setting with the given fields replaced.
   MySlidingToastSetting copyWith({
     double? maxWidth,
@@ -134,6 +151,7 @@ class MySlidingToastSetting {
     MyToastPosition? toastStartPosition,
     Alignment? toastAlignment,
     EdgeInsets? padding,
+    int? maxVisible,
   }) {
     return MySlidingToastSetting(
       maxWidth: maxWidth ?? this.maxWidth,
@@ -151,6 +169,7 @@ class MySlidingToastSetting {
       toastStartPosition: toastStartPosition ?? this.toastStartPosition,
       toastAlignment: toastAlignment ?? this.toastAlignment,
       padding: padding ?? this.padding,
+      maxVisible: maxVisible ?? this.maxVisible,
     );
   }
 }

@@ -1293,26 +1293,42 @@ strip of index letters.
 
 Tapping or dragging on the strip scrolls to the matching section.
 
+[builder] builds each section's whole content as one widget, and every
+section is built up front. For long lists (a contacts list with thousands
+of rows) use [itemCount] + [itemBuilder] instead: rows are built lazily,
+so only the rows near the viewport (plus the first row of each section)
+are built. Give [itemExtent] when rows share a height.
+
 ```dart
 MyIndexes(
   indexList: const ['A', 'B', 'C'],
   builder: (context, index) => Text('Items for $index'),
 )
+
+MyIndexes(
+  indexList: letters,
+  itemCount: (index) => contacts[index]!.length,
+  itemExtent: 48,
+  itemBuilder: (context, index, i) => Text(contacts[index]![i]),
+)
 ```
 
 Owned public members:
 - `State<MyIndexes> createState ()`
-- `const MyIndexes ({required this.builder, super.key, this.indexList, this.indexListMaxHeight = 0.8, this.sticky = true, this.stickyOffset = 0, this.capsuleTheme = false, this.reverse = false, this.scrollController, this.onChange, this.onSelect, this.anchorBuilder, this.indexBuilder})`
+- `const MyIndexes ({super.key, this.builder, this.itemCount, this.itemBuilder, this.itemExtent, this.indexList, this.indexListMaxHeight = 0.8, this.sticky = true, this.stickyOffset = 0, this.capsuleTheme = false, this.reverse = false, this.scrollController, this.onChange, this.onSelect, this.anchorBuilder, this.indexBuilder})`
 - `final List<String>? indexList;`
 - `final ScrollController? scrollController;`
 - `final Widget Function(BuildContext context, String index, bool isActive)? indexBuilder;`
-- `final Widget? Function(BuildContext context, String index) builder;`
+- `final Widget Function(BuildContext context, String index, int itemIndex)? itemBuilder;`
+- `final Widget? Function(BuildContext context, String index)? builder;`
 - `final Widget? Function(BuildContext context, String index, bool isPinnedToTop)? anchorBuilder;`
 - `final bool? capsuleTheme;`
 - `final bool? reverse;`
 - `final bool? sticky;`
 - `final double? indexListMaxHeight;`
+- `final double? itemExtent;`
 - `final double? stickyOffset;`
+- `final int Function(String index)? itemCount;`
 - `final void Function(String index)? onChange;`
 - `final void Function(String index)? onSelect;`
 
@@ -2097,11 +2113,16 @@ Owned public members:
 - Source: `packages/nexa_ui/lib/src/widgets/components/text/read_more_text.dart`
 - Signature: `class MyReadMoreText extends StatefulWidget`
 
-Selectable text that is collapsed when it is long and can be expanded
-with a trailing "read more" link.
+Text that is collapsed when it is long and can be expanded with a
+trailing "read more" link.
 
 The text is collapsed by [trimLength] characters or [trimLines] lines,
-depending on [trimMode]. It needs a bounded width.
+depending on [trimMode]. [MyTrimMode.line] needs a bounded width; its
+measurement is cached while the text, style, width and line count stay the
+same, so rebuilds and toggling the link don't measure again.
+
+The text is selectable by default; set [selectable] to false to render a
+lighter [Text.rich], for example in long lists.
 
 ```dart
 MyReadMoreText(longText, trimMode: MyTrimMode.line, trimLines: 3)
@@ -2109,7 +2130,7 @@ MyReadMoreText(longText, trimMode: MyTrimMode.line, trimLines: 3)
 
 Owned public members:
 - `MyReadMoreTextState createState ()`
-- `const MyReadMoreText (this.data, {super.key, this.trimExpandedText, this.trimCollapsedText, this.colorClickableText, this.trimLength = 240, this.trimLines = 2, this.trimMode = MyTrimMode.length, this.style, this.textAlign, this.textDirection, this.locale, this.textScaleFactor, this.semanticsLabel})`
+- `const MyReadMoreText (this.data, {super.key, this.trimExpandedText, this.trimCollapsedText, this.colorClickableText, this.trimLength = 240, this.trimLines = 2, this.trimMode = MyTrimMode.length, this.style, this.textAlign, this.textDirection, this.locale, this.textScaleFactor, this.semanticsLabel, this.selectable = true})`
 - `final Color? colorClickableText;`
 - `final Locale? locale;`
 - `final MyTrimMode trimMode;`
@@ -2121,6 +2142,7 @@ Owned public members:
 - `final TextDirection? textDirection;`
 - `final TextScaler? textScaleFactor;`
 - `final TextStyle? style;`
+- `final bool selectable;`
 - `final int trimLength;`
 - `final int trimLines;`
 
@@ -2135,6 +2157,7 @@ The state of a [MyReadMoreText].
 
 Owned public members:
 - `Widget build (BuildContext context)`
+- `static int get debugMeasureCount`
 - `void dispose ()`
 
 ### `MyStartAngleAlignment`
@@ -2278,7 +2301,8 @@ MyTimeCounter(
 
 Owned public members:
 - `State<MyTimeCounter> createState ()`
-- `const MyTimeCounter ({required this.time, super.key, this.autoStart = true, this.content, this.format = 'HH:mm:ss', this.millisecond = false, this.size = MyTimeCounterSize.medium, this.splitWithUnit = false, this.theme = MyTimeCounterTheme.defaultTheme, this.style, this.onChange, this.onFinish, this.direction = MyTimeCounterDirection.down, this.controller})`
+- `const MyTimeCounter ({required this.time, super.key, this.autoStart = true, this.content, this.format = 'HH:mm:ss', this.millisecond = false, this.size = MyTimeCounterSize.medium, this.splitWithUnit = false, this.theme = MyTimeCounterTheme.defaultTheme, this.style, this.onChange, this.onFinish, this.direction = MyTimeCounterDirection.down, this.controller, this.updateInterval})`
+- `final Duration? updateInterval;`
 - `final MyTimeCounterController? controller;`
 - `final MyTimeCounterDirection direction;`
 - `final MyTimeCounterSize size;`
@@ -2686,11 +2710,12 @@ A [MyTreeNode] that holds a [data] item and is shown as a row of a
 [MyTree].
 
 Owned public members:
-- `MyTreeItemNode ({required this.data, this.children = const [], this.expanded = false, this.selected = false})`
+- `MyTreeItemNode ({required this.data, this.children = const [], this.expanded = false, this.selected = false, Object? key})`
 - `MyTreeItemNode<T> updateChildren (List<MyTreeNode<T>> children)`
 - `MyTreeItemNode<T> updateState ({bool? expanded, bool? selected})`
 - `bool operator == (Object other)`
 - `final List<MyTreeNode<T>> children;`
+- `final Object key;`
 - `final T data;`
 - `final bool expanded;`
 - `final bool selected;`
@@ -2706,8 +2731,8 @@ Owned public members:
 A node of a [MyTree].
 
 A node knows its [children] and whether it is [expanded] or [selected].
-Nodes
-are immutable, [updateState] and [updateChildren] return changed copies.
+Nodes are immutable, [updateState] and [updateChildren] return changed
+copies that keep the node's [key].
 
 Use [MyTreeItemNode] for the nodes that are shown and [MyTreeRootNode] to
 group nodes without showing the group.
@@ -2716,7 +2741,9 @@ Owned public members:
 - `List<MyTreeNode<T>> get children`
 - `MyTreeNode<T> updateChildren (List<MyTreeNode<T>> children)`
 - `MyTreeNode<T> updateState ({bool? expanded, bool? selected})`
+- `Object get key`
 - `bool get expanded`
+- `bool get indeterminate`
 - `bool get leaf`
 - `bool get selected`
 
@@ -2829,13 +2856,14 @@ A [MyTreeNode] that groups [children] without being shown itself.
 It is always expanded and never selected.
 
 Owned public members:
-- `MyTreeRootNode ({required this.children})`
+- `MyTreeRootNode ({required this.children, Object? key})`
 - `MyTreeRootNode<T> updateChildren (List<MyTreeNode<T>> children)`
 - `MyTreeRootNode<T> updateState ({bool? expanded, bool? selected})`
 - `bool get expanded`
 - `bool get selected`
 - `bool operator == (Object other)`
 - `final List<MyTreeNode<T>> children;`
+- `final Object key;`
 - `int get hashCode`
 
 ### `MyTreeSelectionDefaultHandler`

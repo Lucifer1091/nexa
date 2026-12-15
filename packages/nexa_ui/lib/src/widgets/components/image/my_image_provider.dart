@@ -1,9 +1,12 @@
+import 'dart:async';
 import 'dart:convert';
+import 'dart:math' as math;
 import 'dart:typed_data';
 import 'dart:ui' as ui;
 
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:flutter/foundation.dart' show SynchronousFuture;
+import 'package:flutter/foundation.dart'
+    show SynchronousFuture, objectRuntimeType;
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:nexa_core/nexa_core.dart';
@@ -89,10 +92,22 @@ class MyImageProvider extends StatelessWidget {
   /// A boolean property that determines whether the image can be drawn outside its viewBox. Default is `false`.
   final bool allowDrawingOutsideViewBox;
 
-  /// An optional integer property that sets the height of the image cache.
+  /// The height in device pixels the image is decoded at.
+  ///
+  /// When neither [cacheWidth] nor [cacheHeight] is set and [width] or
+  /// [height] is, the image is decoded at its shown size: the logical size
+  /// times the device pixel ratio (times [maxZoom] with [enableZoom] and the
+  /// hover scale with [enableScaleAnimation]), keeping its aspect ratio and
+  /// never upscaling. This is skipped for [BoxFit.none], a [repeat] other
+  /// than [ImageRepeat.noRepeat] and a [centerSlice], whose painted size
+  /// depends on the image's pixel size. Set [cacheWidth] or [cacheHeight] to
+  /// pick the decode size yourself. For a cached network image the size is
+  /// also used to resize the file stored on disk.
   final int? cacheHeight;
 
-  /// An optional integer property that sets the width of the image cache.
+  /// The width in device pixels the image is decoded at.
+  ///
+  /// See [cacheHeight] for how the decode size is picked when neither is set.
   final int? cacheWidth;
 
   ///  An optional `Rect` property that defines the center slice of the image.
@@ -128,8 +143,12 @@ class MyImageProvider extends StatelessWidget {
   /// An optional `Widget` property that defines the error placeholder widget displayed when the image fails to load.
   final Widget? error;
 
-  /// A boolean property that determines whether the image should be cached. Default is `true`.
-  /// If false then use [Image.network] else [CachedNetworkImage]
+  /// Whether network images are cached on disk, defaults to `true`.
+  ///
+  /// When true they are loaded with [CachedNetworkImageProvider] and fade in
+  /// over [loader] for [fadeDuration], otherwise with [NetworkImage] (and
+  /// [loader] is shown while loading, without a fade). Every other option
+  /// applies to both.
   final bool cache;
 
   /// An optional `ui.ColorFilter` property that sets the color filter of the image.
@@ -296,15 +315,14 @@ class MyImageProvider extends StatelessWidget {
   }
 
   /// Create any image type except svg
-  Widget? _createOtherImage() {
+  Widget? _createOtherImage(BuildContext context) {
     final error = (this.error != null ? (_, _, _) => this.error! : null);
 
     if (_isAsset) {
-      return Image.asset(
-        imageUri,
+      return Image(
+        image: _decodeSized(context, ExactAssetImage(imageUri, scale: scale)),
         fit: fit,
         filterQuality: filterQuality,
-        scale: scale,
         color: color,
         width: width,
         height: height,
@@ -317,8 +335,6 @@ class MyImageProvider extends StatelessWidget {
         excludeFromSemantics: excludeFromSemantics,
         matchTextDirection: matchTextDirection,
         gaplessPlayback: gaplessPlayback,
-        cacheWidth: cacheWidth,
-        cacheHeight: cacheHeight,
         errorBuilder: error,
         frameBuilder: frameBuilder,
         opacity: opacity,
@@ -331,10 +347,12 @@ class MyImageProvider extends StatelessWidget {
 
     if (isNetwork) {
       if (!cache) {
-        return Image.network(
-          url,
+        return Image(
+          image: _decodeSized(
+            context,
+            NetworkImage(url, scale: scale, headers: headers),
+          ),
           fit: fit,
-          scale: scale,
           color: color,
           width: width,
           height: height,
@@ -348,9 +366,6 @@ class MyImageProvider extends StatelessWidget {
           excludeFromSemantics: excludeFromSemantics,
           matchTextDirection: matchTextDirection,
           gaplessPlayback: gaplessPlayback,
-          cacheWidth: cacheWidth,
-          cacheHeight: cacheHeight,
-          headers: headers,
           frameBuilder: frameBuilder,
           loadingBuilder: loader != null
               ? (_, child, progress) => progress == null ? child : loader!
@@ -360,27 +375,41 @@ class MyImageProvider extends StatelessWidget {
         );
       }
 
-      return CachedNetworkImage(
-        imageUrl: url,
-        height: height,
-        width: width,
+      // Cached on disk by CachedNetworkImageProvider. A plain Image (rather
+      // than the CachedNetworkImage widget) is used so every option of this
+      // widget applies (semantics, opacity, repeat, centerSlice, isAntiAlias,
+      // gaplessPlayback, frameBuilder) and so the decode size keeps the
+      // image's aspect ratio (CachedNetworkImage.memCacheWidth/Height resize
+      // to exactly that size when both are given).
+      return Image(
+        image: _decodeSized(
+          context,
+          CachedNetworkImageProvider(
+            url,
+            scale: scale,
+            headers: headers,
+            cacheKey: url,
+            maxWidth: cacheWidth,
+            maxHeight: cacheHeight,
+          ),
+        ),
         fit: fit,
-        scale: scale,
-        placeholder: loader != null ? (_, _) => loader! : null,
-        errorWidget: error,
-        fadeInDuration: fadeDuration,
-        fadeOutDuration: const Duration(milliseconds: 300),
-        httpHeaders: headers,
-        cacheKey: url,
-        maxHeightDiskCache: cacheHeight,
-        maxWidthDiskCache: cacheWidth,
-        memCacheHeight: cacheHeight,
-        memCacheWidth: cacheWidth,
-        filterQuality: filterQuality,
-        alignment: alignment,
         color: color,
+        width: width,
+        height: height,
+        alignment: alignment,
+        filterQuality: filterQuality,
         colorBlendMode: colorBlendMode,
+        isAntiAlias: isAntiAlias,
+        repeat: repeat,
+        centerSlice: centerSlice,
+        semanticLabel: semanticLabel,
+        excludeFromSemantics: excludeFromSemantics,
         matchTextDirection: matchTextDirection,
+        gaplessPlayback: gaplessPlayback,
+        frameBuilder: _fadeInFrameBuilder,
+        errorBuilder: error,
+        opacity: opacity,
       );
     }
 
@@ -400,7 +429,7 @@ class MyImageProvider extends StatelessWidget {
     if (fileImage == null) return null;
 
     return Image(
-      image: ResizeImage.resizeIfNeeded(cacheWidth, cacheHeight, fileImage),
+      image: _decodeSized(context, fileImage),
       fit: fit,
       color: color,
       width: width,
@@ -436,17 +465,13 @@ class MyImageProvider extends StatelessWidget {
   }
 
   /// Create image from base64 data
-  Widget _createBase64Image() {
+  Widget _createBase64Image(BuildContext context) {
     final error = (this.error != null ? (_, _, _) => this.error! : null);
 
     // The provider is keyed by the data URI and decodes it lazily, so a
     // rebuild hits the image cache instead of decoding a new byte array.
     return Image(
-      image: ResizeImage.resizeIfNeeded(
-        cacheWidth,
-        cacheHeight,
-        _Base64Image(imageUri, scale: scale),
-      ),
+      image: _decodeSized(context, _Base64Image(imageUri, scale: scale)),
       fit: fit,
       color: color,
       width: width,
@@ -463,19 +488,19 @@ class MyImageProvider extends StatelessWidget {
       excludeFromSemantics: excludeFromSemantics,
       matchTextDirection: matchTextDirection,
       gaplessPlayback: gaplessPlayback,
+      opacity: opacity,
     );
   }
 
   /// Create image from memory image
-  Widget _createMemoryImage() {
+  Widget _createMemoryImage(BuildContext context) {
     final error = (this.error != null ? (_, _, _) => this.error! : null);
 
     final Uint8List bytes = source! as Uint8List;
 
-    return Image.memory(
-      bytes,
+    return Image(
+      image: _decodeSized(context, MemoryImage(bytes, scale: scale)),
       fit: fit,
-      scale: scale,
       color: color,
       width: width,
       height: height,
@@ -491,8 +516,72 @@ class MyImageProvider extends StatelessWidget {
       excludeFromSemantics: excludeFromSemantics,
       matchTextDirection: matchTextDirection,
       gaplessPlayback: gaplessPlayback,
-      cacheWidth: cacheWidth,
-      cacheHeight: cacheHeight,
+      opacity: opacity,
+    );
+  }
+
+  /// Wraps [provider] so the image is decoded at the size it is shown at.
+  ///
+  /// An explicit [cacheWidth] or [cacheHeight] wins and is used as given.
+  /// Otherwise, when [width] or [height] is known, the image is decoded at
+  /// that logical size times the device pixel ratio (and times the largest
+  /// zoom or hover scale), keeping its aspect ratio and never upscaling.
+  ImageProvider _decodeSized(BuildContext context, ImageProvider provider) {
+    if (cacheWidth != null || cacheHeight != null) {
+      return ResizeImage.resizeIfNeeded(cacheWidth, cacheHeight, provider);
+    }
+    // With these the painted size depends on the image's pixel size.
+    if (fit == BoxFit.none ||
+        repeat != ImageRepeat.noRepeat ||
+        centerSlice != null) {
+      return provider;
+    }
+    double factor = MediaQuery.maybeDevicePixelRatioOf(context) ?? 1.0;
+    if (enableZoom) factor *= math.max(1, maxZoom);
+    if (enableScaleAnimation) {
+      factor *= math.max(1, math.max(normalScale, hoverScale));
+    }
+    int? toPixels(double? logical) =>
+        logical != null && logical.isFinite && logical > 0
+        ? (logical * factor).ceil()
+        : null;
+    final int? targetWidth = toPixels(width);
+    final int? targetHeight = toPixels(height);
+    if (targetWidth == null && targetHeight == null) return provider;
+    return _DecodeSizedImage(
+      provider,
+      width: targetWidth,
+      height: targetHeight,
+    );
+  }
+
+  /// Fades a cached network image in over the [loader], like
+  /// `CachedNetworkImage` does, after applying [frameBuilder].
+  Widget _fadeInFrameBuilder(
+    BuildContext context,
+    Widget child,
+    int? frame,
+    bool wasSynchronouslyLoaded,
+  ) {
+    final Widget image =
+        frameBuilder?.call(context, child, frame, wasSynchronouslyLoaded) ??
+        child;
+    if (wasSynchronouslyLoaded) return image;
+    if (frame == null) return loader ?? image;
+    return Stack(
+      fit: StackFit.passthrough,
+      alignment: Alignment.center,
+      children: [
+        _FadeIn(duration: fadeDuration, child: image),
+        if (loader != null)
+          IgnorePointer(
+            child: _FadeIn(
+              duration: const Duration(milliseconds: 300),
+              reverse: true,
+              child: loader!,
+            ),
+          ),
+      ],
     );
   }
 
@@ -521,16 +610,16 @@ class MyImageProvider extends StatelessWidget {
       if (_isSvg) {
         image = _createSvgImage();
       } else if (_isBase64) {
-        image = _createBase64Image();
+        image = _createBase64Image(context);
       } else {
-        image = _createOtherImage();
+        image = _createOtherImage(context);
       }
     } else if (source is MyPickedFile || ioFilePath(source) != null) {
-      image = _createOtherImage();
+      image = _createOtherImage(context);
     } else if (source is IconData) {
       image = _createIconImage();
     } else if (source is Uint8List) {
-      image = _createMemoryImage();
+      image = _createMemoryImage(context);
     }
 
     if (image == null) {
@@ -903,4 +992,174 @@ final class _PickedFileImage extends ImageProvider<_PickedFileImage> {
 
   @override
   int get hashCode => Object.hash(_path ?? identityHashCode(file), scale);
+}
+
+/// Fades [child] in (or out when [reverse]) once, when first built.
+class _FadeIn extends StatefulWidget {
+  const _FadeIn({
+    required this.duration,
+    required this.child,
+    this.reverse = false,
+  });
+
+  final Duration duration;
+  final bool reverse;
+  final Widget child;
+
+  @override
+  State<_FadeIn> createState() => _FadeInState();
+}
+
+class _FadeInState extends State<_FadeIn> with SingleTickerProviderStateMixin {
+  late final AnimationController _controller = AnimationController(
+    vsync: this,
+    duration: widget.duration,
+  );
+  late final Animation<double> _opacity =
+      CurvedAnimation(
+        parent: _controller,
+        curve: widget.reverse ? Curves.easeOut : Curves.easeIn,
+      ).drive(
+        Tween<double>(
+          begin: widget.reverse ? 1 : 0,
+          end: widget.reverse ? 0 : 1,
+        ),
+      );
+
+  @override
+  void initState() {
+    super.initState();
+    unawaited(_controller.forward());
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) =>
+      FadeTransition(opacity: _opacity, child: widget.child);
+}
+
+/// Decodes [imageProvider] no larger than needed to cover [width] x [height]
+/// device pixels.
+///
+/// Unlike [ResizeImage] with both sizes set, the image keeps its aspect ratio:
+/// it is scaled by the factor that makes it cover the target box (the box a
+/// `BoxFit.cover` image fills), and it is never scaled up.
+@immutable
+final class _DecodeSizedImage extends ImageProvider<_DecodeSizedKey> {
+  const _DecodeSizedImage(this.imageProvider, {this.width, this.height})
+    : assert(width != null || height != null);
+
+  final ImageProvider imageProvider;
+
+  /// The target width in device pixels.
+  final int? width;
+
+  /// The target height in device pixels.
+  final int? height;
+
+  /// The size [intrinsicWidth] x [intrinsicHeight] is decoded at.
+  ui.TargetImageSize _targetSize(int intrinsicWidth, int intrinsicHeight) {
+    if (intrinsicWidth <= 0 || intrinsicHeight <= 0) {
+      return const ui.TargetImageSize();
+    }
+    final double scale = math.max(
+      width != null ? width! / intrinsicWidth : 0,
+      height != null ? height! / intrinsicHeight : 0,
+    );
+    if (scale >= 1) return const ui.TargetImageSize();
+    return ui.TargetImageSize(
+      width: math.max(1, (intrinsicWidth * scale).ceil()),
+      height: math.max(1, (intrinsicHeight * scale).ceil()),
+    );
+  }
+
+  @override
+  Future<_DecodeSizedKey> obtainKey(ImageConfiguration configuration) {
+    Completer<_DecodeSizedKey>? completer;
+    SynchronousFuture<_DecodeSizedKey>? result;
+    unawaited(
+      imageProvider
+          .obtainKey(configuration)
+          .then(
+            (Object key) {
+              final sized = _DecodeSizedKey(key, width, height);
+              if (completer == null) {
+                // obtainKey completed synchronously.
+                result = SynchronousFuture<_DecodeSizedKey>(sized);
+              } else {
+                completer.complete(sized);
+              }
+            },
+            onError: (Object error, StackTrace stack) {
+              completer?.completeError(error, stack);
+            },
+          ),
+    );
+    if (result != null) return result!;
+    completer = Completer<_DecodeSizedKey>();
+    return completer.future;
+  }
+
+  @override
+  ImageStreamCompleter loadImage(
+    _DecodeSizedKey key,
+    ImageDecoderCallback decode,
+  ) {
+    Future<ui.Codec> decodeSized(
+      ui.ImmutableBuffer buffer, {
+      ui.TargetImageSizeCallback? getTargetSize,
+    }) {
+      return decode(buffer, getTargetSize: getTargetSize ?? _targetSize);
+    }
+
+    final ImageStreamCompleter completer = imageProvider.loadImage(
+      key.providerKey,
+      decodeSized,
+    );
+    completer.addEphemeralErrorListener((Object _, StackTrace? _) {
+      // Let the cache track the key before evicting it, like ResizeImage.
+      scheduleMicrotask(() => PaintingBinding.instance.imageCache.evict(key));
+    });
+    return completer;
+  }
+
+  @override
+  bool operator ==(Object other) =>
+      other is _DecodeSizedImage &&
+      other.imageProvider == imageProvider &&
+      other.width == width &&
+      other.height == height;
+
+  @override
+  int get hashCode => Object.hash(imageProvider, width, height);
+
+  @override
+  String toString() =>
+      '${objectRuntimeType(this, '_DecodeSizedImage')}'
+      '($imageProvider, ${width}x$height)';
+}
+
+/// The cache key of a [_DecodeSizedImage].
+@immutable
+final class _DecodeSizedKey {
+  const _DecodeSizedKey(this.providerKey, this.width, this.height);
+
+  final Object providerKey;
+  final int? width;
+  final int? height;
+
+  @override
+  bool operator ==(Object other) =>
+      other is _DecodeSizedKey &&
+      other.providerKey == providerKey &&
+      other.width == width &&
+      other.height == height;
+
+  @override
+  int get hashCode => Object.hash(_DecodeSizedKey, providerKey, width, height);
 }

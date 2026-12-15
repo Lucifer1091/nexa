@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
@@ -13,8 +15,8 @@ import '../../form/focusable.dart';
 /// A node of a [MyTree].
 ///
 /// A node knows its [children] and whether it is [expanded] or [selected].
-/// Nodes
-/// are immutable, [updateState] and [updateChildren] return changed copies.
+/// Nodes are immutable, [updateState] and [updateChildren] return changed
+/// copies that keep the node's [key].
 ///
 /// Use [MyTreeItemNode] for the nodes that are shown and [MyTreeRootNode] to
 /// group nodes without showing the group.
@@ -31,6 +33,24 @@ abstract class MyTreeNode<T> {
   /// Whether the node has no children.
   bool get leaf => children.isEmpty;
 
+  /// Identifies this node across the copies that [updateState] and
+  /// [updateChildren] return.
+  ///
+  /// A [MyTree] keys its rows by it, so a row keeps its state and focus while
+  /// the node is updated, and the static helpers of [MyTree] that take nodes,
+  /// such as [MyTree.selectNode] or [MyTree.expandNode], find nodes by it.
+  /// Keys must be unique within a tree.
+  ///
+  /// Defaults to the node itself.
+  Object get key => this;
+
+  /// Whether this node is not [selected] but an item node below it is.
+  ///
+  /// With [MyTree.recursiveSelection] a parent is selected when all of its
+  /// children are, so this tells that only some of them are. The result is
+  /// cached per node, which relies on nodes being immutable.
+  bool get indeterminate => !selected && _hasSelectedDescendant(this);
+
   /// Returns a copy of this node with the given [expanded] and [selected]
   /// states.
   ///
@@ -41,16 +61,42 @@ abstract class MyTreeNode<T> {
   MyTreeNode<T> updateChildren(List<MyTreeNode<T>> children);
 }
 
+/// Whether a node has a selected item node below it, cached per node.
+final Expando<bool> _selectedDescendantCache = Expando<bool>();
+
+bool _hasSelectedDescendant(MyTreeNode<dynamic> node) {
+  final cached = _selectedDescendantCache[node];
+  if (cached != null) return cached;
+  var result = false;
+  for (final child in node.children) {
+    if ((child is! MyTreeRootNode && child.selected) ||
+        _hasSelectedDescendant(child)) {
+      result = true;
+      break;
+    }
+  }
+  _selectedDescendantCache[node] = result;
+  return result;
+}
+
+/// The identity of a node created without a key.
+class _MyTreeNodeIdentity {}
+
 /// A [MyTreeNode] that holds a [data] item and is shown as a row of a
 /// [MyTree].
 class MyTreeItemNode<T> extends MyTreeNode<T> {
   /// Creates a [MyTreeItemNode] that holds [data].
+  ///
+  /// Pass a [key], such as the id of [data], to recognize the node when you
+  /// create it again; otherwise every node created with this constructor is
+  /// distinct, even from one with equal values.
   MyTreeItemNode({
     required this.data,
     this.children = const [],
     this.expanded = false,
     this.selected = false,
-  });
+    Object? key,
+  }) : key = key ?? _MyTreeNodeIdentity();
 
   /// The item that this node represents.
   final T data;
@@ -64,6 +110,13 @@ class MyTreeItemNode<T> extends MyTreeNode<T> {
   @override
   final bool selected;
 
+  /// Identifies this node across its copies.
+  ///
+  /// Defaults to a unique object created with the node and kept by the
+  /// copies [updateState] and [updateChildren] return.
+  @override
+  final Object key;
+
   @override
   MyTreeItemNode<T> updateState({bool? expanded, bool? selected}) {
     return MyTreeItemNode(
@@ -71,6 +124,7 @@ class MyTreeItemNode<T> extends MyTreeNode<T> {
       children: children,
       expanded: expanded ?? this.expanded,
       selected: selected ?? this.selected,
+      key: key,
     );
   }
 
@@ -81,22 +135,28 @@ class MyTreeItemNode<T> extends MyTreeNode<T> {
       children: children,
       expanded: expanded,
       selected: selected,
+      key: key,
     );
   }
 
+  /// Whether [other] is the same node, by [key], in the same state.
+  ///
+  /// Children are compared only when the lists are not identical, so
+  /// comparing a node with an updated copy is cheap.
   @override
   bool operator ==(Object other) {
+    if (identical(this, other)) return true;
     return other is MyTreeItemNode<T> &&
+        other.key == key &&
         other.data == data &&
-        listEquals(other.children, children) &&
         other.expanded == expanded &&
-        other.selected == selected;
+        other.selected == selected &&
+        (identical(other.children, children) ||
+            listEquals(other.children, children));
   }
 
   @override
-  int get hashCode {
-    return Object.hash(data, Object.hashAll(children), expanded, selected);
-  }
+  int get hashCode => Object.hash(key, data, expanded, selected);
 }
 
 /// A [MyTreeNode] that groups [children] without being shown itself.
@@ -104,10 +164,18 @@ class MyTreeItemNode<T> extends MyTreeNode<T> {
 /// It is always expanded and never selected.
 class MyTreeRootNode<T> extends MyTreeNode<T> {
   /// Creates a [MyTreeRootNode] with the given [children].
-  MyTreeRootNode({required this.children});
+  MyTreeRootNode({required this.children, Object? key})
+    : key = key ?? _MyTreeNodeIdentity();
 
   @override
   final List<MyTreeNode<T>> children;
+
+  /// Identifies this node across its copies.
+  ///
+  /// Defaults to a unique object created with the node and kept by the
+  /// copies [updateChildren] returns.
+  @override
+  final Object key;
 
   @override
   bool get expanded => true;
@@ -120,16 +188,20 @@ class MyTreeRootNode<T> extends MyTreeNode<T> {
 
   @override
   MyTreeRootNode<T> updateChildren(List<MyTreeNode<T>> children) {
-    return MyTreeRootNode(children: children);
+    return MyTreeRootNode(children: children, key: key);
   }
 
   @override
   bool operator ==(Object other) {
-    return other is MyTreeRootNode<T> && listEquals(other.children, children);
+    if (identical(this, other)) return true;
+    return other is MyTreeRootNode<T> &&
+        other.key == key &&
+        (identical(other.children, children) ||
+            listEquals(other.children, children));
   }
 
   @override
-  int get hashCode => Object.hashAll(children);
+  int get hashCode => key.hashCode;
 }
 
 /// The position of a selected tree row within a run of selected rows.
@@ -681,7 +753,10 @@ class MyTree<T> extends StatefulWidget {
     MyTreeNode<K> oldNode,
     MyTreeNode<K> newNode,
   ) {
-    return replaceNodes(nodes, (node) => node == oldNode ? newNode : null);
+    return replaceNodes(
+      nodes,
+      (node) => node.key == oldNode.key ? newNode : null,
+    );
   }
 
   /// Returns [nodes] with the node that holds [oldItem] replaced by [newItem].
@@ -695,20 +770,88 @@ class MyTree<T> extends StatefulWidget {
     });
   }
 
-  /// Returns [nodes] where the children of selected nodes are selected as well.
+  /// Returns [nodes] where the children of selected nodes are selected as
+  /// well, and then every item node with item children is selected exactly
+  /// when all of those children are.
+  ///
+  /// This is the selection [MyTree.recursiveSelection] maintains: a parent
+  /// whose children are only partly selected is not selected and is
+  /// [MyTreeNode.indeterminate].
   static List<MyTreeNode<K>> updateRecursiveSelection<K>(
     List<MyTreeNode<K>> nodes,
   ) {
-    return replaceNodesWithParent(nodes, (parent, node) {
-      if (node is MyTreeItemNode<K> &&
-          !node.selected &&
-          parent != null &&
-          parent.selected) {
-        return node.updateState(selected: true);
-      }
-      return null;
-    });
+    final pushedDown = _selectDescendants(nodes, false) ?? nodes;
+    return _selectFromChildren(pushedDown) ?? pushedDown;
   }
+
+  /// Selects the item nodes below selected item nodes, looking through root
+  /// nodes; null when nothing changed.
+  static List<MyTreeNode<K>>? _selectDescendants<K>(
+    List<MyTreeNode<K>> nodes,
+    bool parentSelected,
+  ) {
+    List<MyTreeNode<K>>? result;
+    for (var i = 0; i < nodes.length; i++) {
+      final node = nodes[i];
+      var newNode =
+          node is MyTreeItemNode<K> && parentSelected && !node.selected
+          ? node.updateState(selected: true)
+          : node;
+      final childrenSelected = newNode is MyTreeRootNode<K>
+          ? parentSelected
+          : newNode.selected;
+      final newChildren = _selectDescendants(
+        newNode.children,
+        childrenSelected,
+      );
+      if (newChildren != null) newNode = newNode.updateChildren(newChildren);
+      if (!identical(newNode, node)) {
+        (result ??= List<MyTreeNode<K>>.of(nodes))[i] = newNode;
+      }
+    }
+    return result;
+  }
+
+  /// Selects each item node with item children exactly when all of them are
+  /// selected, bottom up; null when nothing changed.
+  static List<MyTreeNode<K>>? _selectFromChildren<K>(
+    List<MyTreeNode<K>> nodes,
+  ) {
+    List<MyTreeNode<K>>? result;
+    for (var i = 0; i < nodes.length; i++) {
+      final node = nodes[i];
+      final newChildren = _selectFromChildren(node.children);
+      var newNode = newChildren == null
+          ? node
+          : node.updateChildren(newChildren);
+      if (newNode is MyTreeItemNode<K>) {
+        bool? allSelected;
+        void visit(List<MyTreeNode<K>> children) {
+          for (final child in children) {
+            if (child is MyTreeRootNode<K>) {
+              visit(child.children);
+            } else {
+              allSelected = (allSelected ?? true) && child.selected;
+            }
+          }
+        }
+
+        visit(newNode.children);
+        final all = allSelected;
+        if (all != null && all != newNode.selected) {
+          newNode = newNode.updateState(selected: all);
+        }
+      }
+      if (!identical(newNode, node)) {
+        (result ??= List<MyTreeNode<K>>.of(nodes))[i] = newNode;
+      }
+    }
+    return result;
+  }
+
+  static Set<Object> _keysOf<K>(Iterable<MyTreeNode<K>> nodes) => {
+    for (final node in nodes) node.key,
+  };
 
   /// Returns the selected item nodes of [nodes], in depth first order.
   static List<MyTreeNode<K>> getSelectedNodes<K>(List<MyTreeNode<K>> nodes) {
@@ -758,7 +901,8 @@ class MyTree<T> extends StatefulWidget {
   ) {
     return replaceNodes(
       nodes,
-      (node) => node == target ? node.updateState(expanded: true) : null,
+      (node) =>
+          node.key == target.key ? node.updateState(expanded: true) : null,
     );
   }
 
@@ -782,7 +926,8 @@ class MyTree<T> extends StatefulWidget {
   ) {
     return replaceNodes(
       nodes,
-      (node) => node == target ? node.updateState(expanded: false) : null,
+      (node) =>
+          node.key == target.key ? node.updateState(expanded: false) : null,
     );
   }
 
@@ -806,7 +951,8 @@ class MyTree<T> extends StatefulWidget {
   ) {
     return replaceNodes(
       nodes,
-      (node) => node == target ? node.updateState(selected: true) : null,
+      (node) =>
+          node.key == target.key ? node.updateState(selected: true) : null,
     );
   }
 
@@ -830,7 +976,8 @@ class MyTree<T> extends StatefulWidget {
   ) {
     return replaceNodes(
       nodes,
-      (node) => node == target ? node.updateState(selected: false) : null,
+      (node) =>
+          node.key == target.key ? node.updateState(selected: false) : null,
     );
   }
 
@@ -854,8 +1001,9 @@ class MyTree<T> extends StatefulWidget {
   ) {
     return replaceNodes(
       nodes,
-      (node) =>
-          node == target ? node.updateState(selected: !node.selected) : null,
+      (node) => node.key == target.key
+          ? node.updateState(selected: !node.selected)
+          : null,
     );
   }
 
@@ -864,9 +1012,10 @@ class MyTree<T> extends StatefulWidget {
     List<MyTreeNode<K>> nodes,
     Iterable<MyTreeNode<K>> targets,
   ) {
+    final keys = _keysOf(targets);
     return replaceNodes(
       nodes,
-      (node) => targets.contains(node)
+      (node) => keys.contains(node.key)
           ? node.updateState(selected: !node.selected)
           : null,
     );
@@ -892,8 +1041,9 @@ class MyTree<T> extends StatefulWidget {
     List<MyTreeNode<K>> nodes,
     Iterable<K> targets,
   ) {
+    final items = targets.toSet();
     return replaceNodes(nodes, (node) {
-      if (node is MyTreeItemNode<K> && targets.contains(node.data)) {
+      if (node is MyTreeItemNode<K> && items.contains(node.data)) {
         return node.updateState(selected: !node.selected);
       }
       return null;
@@ -932,8 +1082,9 @@ class MyTree<T> extends StatefulWidget {
     List<MyTreeNode<K>> nodes,
     Iterable<MyTreeNode<K>> selectedNodes,
   ) {
+    final keys = _keysOf(selectedNodes);
     return replaceNodes(nodes, (node) {
-      return selectedNodes.contains(node) && !node.selected
+      return keys.contains(node.key) && !node.selected
           ? node.updateState(selected: true)
           : null;
     });
@@ -944,9 +1095,10 @@ class MyTree<T> extends StatefulWidget {
     List<MyTreeNode<K>> nodes,
     Iterable<K> selectedItems,
   ) {
+    final items = selectedItems.toSet();
     return replaceNodes(nodes, (node) {
       if (node is MyTreeItemNode<K> &&
-          selectedItems.contains(node.data) &&
+          items.contains(node.data) &&
           !node.selected) {
         return node.updateState(selected: true);
       }
@@ -959,8 +1111,9 @@ class MyTree<T> extends StatefulWidget {
     List<MyTreeNode<K>> nodes,
     Iterable<MyTreeNode<K>> deselectedNodes,
   ) {
+    final keys = _keysOf(deselectedNodes);
     return replaceNodes(nodes, (node) {
-      return deselectedNodes.contains(node) && node.selected
+      return keys.contains(node.key) && node.selected
           ? node.updateState(selected: false)
           : null;
     });
@@ -972,9 +1125,10 @@ class MyTree<T> extends StatefulWidget {
     List<MyTreeNode<K>> nodes,
     Iterable<K> deselectedItems,
   ) {
+    final items = deselectedItems.toSet();
     return replaceNodes(nodes, (node) {
       if (node is MyTreeItemNode<K> &&
-          deselectedItems.contains(node.data) &&
+          items.contains(node.data) &&
           node.selected) {
         return node.updateState(selected: false);
       }
@@ -988,9 +1142,10 @@ class MyTree<T> extends StatefulWidget {
     List<MyTreeNode<K>> nodes,
     Iterable<MyTreeNode<K>> selectedNodes,
   ) {
+    final keys = _keysOf(selectedNodes);
     return replaceNodes(nodes, (node) {
       if (node is! MyTreeItemNode<K>) return null;
-      final selected = selectedNodes.contains(node);
+      final selected = keys.contains(node.key);
       return node.selected == selected
           ? null
           : node.updateState(selected: selected);
@@ -1003,9 +1158,10 @@ class MyTree<T> extends StatefulWidget {
     List<MyTreeNode<K>> nodes,
     Iterable<K> selectedItems,
   ) {
+    final items = selectedItems.toSet();
     return replaceNodes(nodes, (node) {
       if (node is! MyTreeItemNode<K>) return null;
-      final selected = selectedItems.contains(node.data);
+      final selected = items.contains(node.data);
       return node.selected == selected
           ? null
           : node.updateState(selected: selected);
@@ -1013,6 +1169,9 @@ class MyTree<T> extends StatefulWidget {
   }
 
   /// The nodes of the tree.
+  ///
+  /// Only the rows of nodes whose ancestors are all expanded are built, and
+  /// only those in view. Rows are keyed by [MyTreeNode.key].
   final List<MyTreeNode<T>> nodes;
 
   /// Builds the row of an item node, usually a [MyTreeItem].
@@ -1058,6 +1217,12 @@ class MyTree<T> extends StatefulWidget {
 
   /// Whether selecting a row also selects all of its descendants.
   ///
+  /// Parents then reflect their children: a selection change also reports
+  /// the ancestors that become selected because all of their children are,
+  /// or deselected because some are not. A parent with only some children
+  /// selected is [MyTreeNode.indeterminate]. Use
+  /// [MyTree.updateRecursiveSelection] to bring existing nodes in line.
+  ///
   /// Defaults to true.
   final bool? recursiveSelection;
 
@@ -1065,47 +1230,260 @@ class MyTree<T> extends StatefulWidget {
   State<MyTree<T>> createState() => _MyTreeState<T>();
 }
 
-typedef _MyTreeWalker<T> = void Function(
-  bool parentExpanded,
-  MyTreeItemNode<T> node,
-  List<MyTreeNodeDepth> depth,
-);
-
 typedef _MyNodeWalker<T> = void Function(MyTreeItemNode<T> node);
 
-class _MyTreeState<T> extends State<MyTree<T>> {
+/// The most rows that animate in when a node expands, or out when it
+/// collapses; larger changes show or hide their rows at once.
+const int _kMaxAnimatedRows = 100;
+
+/// The key of the list item of a tree row: the row's [MyTreeNode.key].
+class _MyTreeRowKey extends ValueKey<Object> {
+  const _MyTreeRowKey(super.value);
+}
+
+/// Wraps a tree row so it can grow in when shown and shrink out when hidden.
+///
+/// The structure is the same whatever the [animation], so the row keeps its
+/// state when it stops animating.
+class _MyTreeRow extends StatelessWidget {
+  const _MyTreeRow({
+    required this.animation,
+    required this.leaving,
+    required this.child,
+    super.key,
+  });
+
+  final Animation<double> animation;
+  final bool leaving;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    return IgnorePointer(
+      ignoring: leaving,
+      child: SizeTransition(
+        sizeFactor: animation,
+        alignment: Alignment.topCenter,
+        child: FadeTransition(opacity: animation, child: child),
+      ),
+    );
+  }
+}
+
+class _MyTreeState<T> extends State<MyTree<T>> with TickerProviderStateMixin {
   bool _multiSelect = false;
   bool _rangeMultiSelect = false;
-  int? _currentFocusedIndex;
-  int? _startFocusedIndex;
 
-  /// The rows of the latest build. Row callbacks read it when called rather
-  /// than capturing their build's list: a row whose data didn't change keeps
-  /// its old callback, and the old list holds stale nodes.
+  /// The keys of the focused node and of the node a shift selection starts
+  /// at. Keys rather than row indices, so they follow the node when rows
+  /// above it are shown or hidden.
+  Object? _currentFocusedKey;
+  Object? _startFocusedKey;
+
+  /// The rows: the nodes on an expanded path, plus the rows of a collapsed
+  /// node while they shrink out. Row callbacks read it when called rather
+  /// than capturing a build's list.
   List<_MyTreeNodeData> _rows = const [];
 
-  void _walkFlattened(
-    _MyTreeWalker<T> walker,
-    List<MyTreeNode<T>> nodes,
-    bool parentExpanded,
-    List<MyTreeNodeDepth> depth,
-  ) {
-    for (var i = 0; i < nodes.length; i++) {
-      final node = nodes[i];
-      if (node is MyTreeItemNode<T>) {
-        final newDepth = List<MyTreeNodeDepth>.of(depth)
-          ..add(MyTreeNodeDepth(i, nodes.length));
-        walker(parentExpanded, node, newDepth);
-        _walkFlattened(
-          walker,
-          node.children,
-          parentExpanded && node.expanded,
-          newDepth,
-        );
-      } else if (node is MyTreeRootNode<T>) {
-        _walkFlattened(walker, node.children, parentExpanded, depth);
+  /// The index in [_rows] of each row's node key.
+  Map<Object, int> _indexByKey = const {};
+
+  /// The keys of the shown (not leaving) rows.
+  Set<Object> _visibleKeys = const {};
+
+  /// The keys of the rows that are growing in.
+  Set<Object> _insertedKeys = const {};
+
+  /// The keys of the rows that are shrinking out.
+  Set<Object> _leavingKeys = const {};
+
+  late final AnimationController _insertController = AnimationController(
+    vsync: this,
+    duration: kDefaultDuration,
+    value: 1,
+  );
+  late final AnimationController _removeController = AnimationController(
+    vsync: this,
+    duration: kDefaultDuration,
+    value: 1,
+  )..addStatusListener(_handleRemoveStatus);
+  late final CurvedAnimation _insertAnimation;
+  late final CurvedAnimation _removeCurve;
+  late final Animation<double> _removeAnimation;
+
+  @override
+  void initState() {
+    super.initState();
+    _insertAnimation = CurvedAnimation(
+      parent: _insertController,
+      curve: Curves.easeInOut,
+    );
+    _removeCurve = CurvedAnimation(
+      parent: _removeController,
+      curve: Curves.easeInOut,
+    );
+    _removeAnimation = ReverseAnimation(_removeCurve);
+    _updateRows(animate: false);
+  }
+
+  @override
+  void didUpdateWidget(covariant MyTree<T> oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    final nodesChanged = !identical(oldWidget.nodes, widget.nodes);
+    if (nodesChanged ||
+        oldWidget.branchLine != widget.branchLine ||
+        oldWidget.showExpandIcon != widget.showExpandIcon) {
+      _updateRows(animate: nodesChanged);
+    }
+  }
+
+  @override
+  void dispose() {
+    _insertAnimation.dispose();
+    _removeCurve.dispose();
+    _insertController.dispose();
+    _removeController.dispose();
+    super.dispose();
+  }
+
+  void _handleRemoveStatus(AnimationStatus status) {
+    if (status != AnimationStatus.completed || _leavingKeys.isEmpty) return;
+    if (!mounted) return;
+    setState(() {
+      _leavingKeys = const {};
+      _updateRows(animate: false);
+    });
+  }
+
+  static MyTreeItemNode<K>? _firstItem<K>(List<MyTreeNode<K>> nodes) {
+    for (final node in nodes) {
+      if (node is MyTreeItemNode<K>) return node;
+      if (node is MyTreeRootNode<K>) {
+        final first = _firstItem(node.children);
+        if (first != null) return first;
       }
     }
+    return null;
+  }
+
+  /// Flattens the nodes on an expanded path into [_rows].
+  ///
+  /// The children of collapsed nodes are skipped, so the cost follows the
+  /// number of shown rows, not the size of the tree. When [animate] is true,
+  /// rows that were not shown before grow in, and the rows of a node that was
+  /// just collapsed stay as leaving rows while they shrink out.
+  void _updateRows({required bool animate}) {
+    final branchLine = widget.branchLine ?? MyTreeBranchLine.path;
+    final showExpandIcon = widget.showExpandIcon ?? true;
+    final previous = _visibleKeys;
+    final wasShownKeys = animate
+        ? {...previous, ..._leavingKeys}
+        : _leavingKeys;
+    final rows = <_MyTreeNodeData>[];
+    final visible = <Object>{};
+    final leaving = <Object>{};
+    var leavingBudget = _kMaxAnimatedRows;
+
+    _MyTreeNodeData row(
+      MyTreeItemNode<T> node,
+      List<MyTreeNodeDepth> depth,
+      bool shown,
+    ) {
+      final key = node.key;
+      return _MyTreeNodeData(
+        depth: depth,
+        node: node,
+        branchLine: branchLine,
+        parentExpanded: shown,
+        showExpandIcon: showExpandIcon,
+        onFocusChanged: (reason) => _handleRowFocusChanged(key, reason),
+      );
+    }
+
+    // All children of an expanded node are shown together, so the first one
+    // tells whether they were.
+    bool childrenWereShown(List<MyTreeNode<T>> children) {
+      if (wasShownKeys.isEmpty) return false;
+      final first = _firstItem(children);
+      return first != null && wasShownKeys.contains(first.key);
+    }
+
+    // Adds the leaving rows of [nodes]; false when they exceed the budget.
+    bool addLeaving(
+      List<MyTreeNode<T>> nodes,
+      List<MyTreeNodeDepth> depth,
+      List<_MyTreeNodeData> out,
+    ) {
+      for (var i = 0; i < nodes.length; i++) {
+        final node = nodes[i];
+        if (node is MyTreeItemNode<T>) {
+          if (--leavingBudget < 0) return false;
+          final nodeDepth = [...depth, MyTreeNodeDepth(i, nodes.length)];
+          out.add(row(node, nodeDepth, false));
+          if (childrenWereShown(node.children) &&
+              !addLeaving(node.children, nodeDepth, out)) {
+            return false;
+          }
+        } else if (node is MyTreeRootNode<T>) {
+          if (!addLeaving(node.children, depth, out)) return false;
+        }
+      }
+      return true;
+    }
+
+    void walk(List<MyTreeNode<T>> nodes, List<MyTreeNodeDepth> depth) {
+      for (var i = 0; i < nodes.length; i++) {
+        final node = nodes[i];
+        if (node is MyTreeItemNode<T>) {
+          final nodeDepth = [...depth, MyTreeNodeDepth(i, nodes.length)];
+          rows.add(row(node, nodeDepth, true));
+          visible.add(node.key);
+          if (node.expanded) {
+            walk(node.children, nodeDepth);
+          } else if (leavingBudget > 0 && childrenWereShown(node.children)) {
+            final out = <_MyTreeNodeData>[];
+            if (addLeaving(node.children, nodeDepth, out)) {
+              rows.addAll(out);
+              for (final data in out) {
+                leaving.add(data.node.key);
+              }
+            }
+          }
+        } else if (node is MyTreeRootNode<T>) {
+          walk(node.children, depth);
+        }
+      }
+    }
+
+    walk(widget.nodes, const []);
+    _markSelectionPositions(rows);
+
+    final inserted = <Object>{};
+    if (animate && previous.isNotEmpty) {
+      for (final key in visible) {
+        if (previous.contains(key)) continue;
+        inserted.add(key);
+        if (inserted.length > _kMaxAnimatedRows) break;
+      }
+    }
+    if (inserted.isNotEmpty && inserted.length <= _kMaxAnimatedRows) {
+      _insertedKeys = inserted;
+      unawaited(_insertController.forward(from: 0));
+    } else if (inserted.isNotEmpty || !_insertController.isAnimating) {
+      _insertedKeys = const {};
+    }
+
+    if (leaving.isEmpty) {
+      _leavingKeys = const {};
+    } else {
+      final fresh = !leaving.every(_leavingKeys.contains);
+      _leavingKeys = leaving;
+      if (fresh) unawaited(_removeController.forward(from: 0));
+    }
+
+    _rows = rows;
+    _visibleKeys = visible;
+    _indexByKey = {for (var i = 0; i < rows.length; i++) rows[i].node.key: i};
   }
 
   void _walkItemNodes(_MyNodeWalker<T> walker, List<MyTreeNode<T>> nodes) {
@@ -1119,22 +1497,117 @@ class _MyTreeState<T> extends State<MyTree<T>> {
     }
   }
 
-  List<MyTreeNode<T>> _collectSelection(
-    MyTreeItemNode<T> node,
-    bool recursive,
-  ) {
-    if (!recursive) return [node];
+  bool get _recursive => widget.recursiveSelection ?? true;
+
+  List<MyTreeNode<T>> _collectSelection(MyTreeItemNode<T> node) {
+    if (!_recursive) return [node];
 
     final selectedItems = <MyTreeNode<T>>[];
     _walkItemNodes(selectedItems.add, [node]);
     return selectedItems;
   }
 
+  /// Reports a selection change of [targets].
+  ///
+  /// With recursive selection a parent reflects its children: it ends up
+  /// selected when all of them are and deselected otherwise, so ancestors
+  /// whose state changes are reported along with [targets].
+  void _reportSelection(
+    List<MyTreeNode<T>> targets,
+    bool multiSelect,
+    bool selected,
+  ) {
+    final onSelectionChanged = widget.onSelectionChanged;
+    if (onSelectionChanged == null) return;
+    if (!_recursive) {
+      onSelectionChanged(targets, multiSelect, selected);
+      return;
+    }
+
+    final targetKeys = {for (final target in targets) target.key};
+    // The selection state of every item node after the change.
+    final result = <Object, bool>{};
+
+    bool resolve(MyTreeNode<T> node) {
+      var hasItemChildren = false;
+      var allSelected = true;
+      void visitChildren(List<MyTreeNode<T>> children) {
+        for (final child in children) {
+          if (child is MyTreeRootNode<T>) {
+            visitChildren(child.children);
+          } else {
+            hasItemChildren = true;
+            if (!resolve(child)) allSelected = false;
+          }
+        }
+      }
+
+      visitChildren(node.children);
+      final bool state;
+      if (hasItemChildren) {
+        state = allSelected;
+      } else if (targetKeys.contains(node.key)) {
+        state = !multiSelect || selected;
+      } else {
+        state = multiSelect && node.selected;
+      }
+      result[node.key] = state;
+      return state;
+    }
+
+    for (final node in widget.nodes) {
+      if (node is MyTreeRootNode<T>) {
+        for (final child in node.children) {
+          resolve(child);
+        }
+      } else {
+        resolve(node);
+      }
+    }
+
+    final reported = <MyTreeNode<T>>[];
+    _walkItemNodes((node) {
+      final state = result[node.key] ?? false;
+      if (!multiSelect) {
+        if (state) reported.add(node);
+      } else if (state == selected &&
+          (targetKeys.contains(node.key) || node.selected != state)) {
+        reported.add(node);
+      }
+    }, widget.nodes);
+    onSelectionChanged(reported, multiSelect, selected);
+  }
+
+  void _handleRowFocusChanged(Object key, _MyTreeFocusChangeReason reason) {
+    if (reason == _MyTreeFocusChangeReason.focusScope) {
+      _startFocusedKey = key;
+      _currentFocusedKey = key;
+      return;
+    }
+
+    _currentFocusedKey = key;
+    final rows = _rows;
+    final index = _indexByKey[key];
+    if (index == null) return;
+    final startIndex = _indexByKey[_startFocusedKey];
+    if (_rangeMultiSelect && startIndex != null) {
+      _onChangeSelectionRange(rows, startIndex, index);
+      return;
+    }
+
+    _startFocusedKey = key;
+    final current = rows[index].node as MyTreeItemNode<T>;
+    _reportSelection(
+      _collectSelection(current),
+      _multiSelect,
+      !current.selected,
+    );
+  }
+
   void _onChangeSelectionRange(
     List<_MyTreeNodeData> children,
     int start,
     int end,
-    bool recursive,
   ) {
     if (children.isEmpty) return;
     if (start > end) {
@@ -1147,70 +1620,16 @@ class _MyTreeState<T> extends State<MyTree<T>> {
     for (var i = start; i <= end && i < children.length; i++) {
       if (!children[i].parentExpanded) continue;
       selectedItems.addAll(
-        _collectSelection(children[i].node as MyTreeItemNode<T>, recursive),
+        _collectSelection(children[i].node as MyTreeItemNode<T>),
       );
     }
-    widget.onSelectionChanged?.call(selectedItems, false, true);
+    _reportSelection(selectedItems, false, true);
   }
 
   @override
   Widget build(BuildContext context) {
-    final branchLine = widget.branchLine ?? MyTreeBranchLine.path;
-    final showExpandIcon = widget.showExpandIcon ?? true;
     final allowMultiSelect = widget.allowMultiSelect ?? true;
-    final recursiveSelection = widget.recursiveSelection ?? true;
-    final children = <_MyTreeNodeData>[];
-
-    var index = 0;
-    _walkFlattened(
-      (expanded, node, depth) {
-        final currentIndex = index++;
-        children.add(
-          _MyTreeNodeData(
-            depth: depth,
-            node: node,
-            branchLine: branchLine,
-            parentExpanded: expanded,
-            showExpandIcon: showExpandIcon,
-            onFocusChanged: (reason) {
-              if (reason == _MyTreeFocusChangeReason.focusScope) {
-                _startFocusedIndex = currentIndex;
-                _currentFocusedIndex = currentIndex;
-                return;
-              }
-
-              _currentFocusedIndex = currentIndex;
-              final rows = _rows;
-              if (_rangeMultiSelect && _startFocusedIndex != null) {
-                _onChangeSelectionRange(
-                  rows,
-                  _startFocusedIndex!,
-                  _currentFocusedIndex!,
-                  recursiveSelection,
-                );
-                return;
-              }
-
-              _startFocusedIndex = currentIndex;
-              final current = currentIndex < rows.length
-                  ? rows[currentIndex].node as MyTreeItemNode<T>
-                  : node;
-              widget.onSelectionChanged?.call(
-                _collectSelection(current, recursiveSelection),
-                _multiSelect,
-                !current.selected,
-              );
-            },
-          ),
-        );
-      },
-      widget.nodes,
-      true,
-      [],
-    );
-
-    _markSelectionPositions(children);
-    _rows = children;
+    final rows = _rows;
 
     return Shortcuts(
       shortcuts: {
@@ -1259,12 +1678,12 @@ class _MyTreeState<T> extends State<MyTree<T>> {
         actions: {
           MySelectTreeNodeIntent: CallbackAction<MySelectTreeNodeIntent>(
             onInvoke: (intent) {
-              final index = _currentFocusedIndex;
-              if (index == null || index >= children.length) return null;
+              final index = _indexByKey[_currentFocusedKey];
+              if (index == null) return null;
 
-              final selectedNode = children[index].node as MyTreeItemNode<T>;
-              widget.onSelectionChanged?.call(
-                _collectSelection(selectedNode, recursiveSelection),
+              final selectedNode = _rows[index].node as MyTreeItemNode<T>;
+              _reportSelection(
+                _collectSelection(selectedNode),
                 _multiSelect,
                 !selectedNode.selected,
               );
@@ -1274,30 +1693,31 @@ class _MyTreeState<T> extends State<MyTree<T>> {
           MyDirectionalSelectTreeNodeIntent:
               CallbackAction<MyDirectionalSelectTreeNodeIntent>(
                 onInvoke: (intent) {
-                  if (children.isEmpty) return null;
+                  final rows = _rows;
+                  if (rows.isEmpty) return null;
 
-                  _currentFocusedIndex ??= 0;
-                  _startFocusedIndex ??= _currentFocusedIndex;
+                  final currentIndex = _indexByKey[_currentFocusedKey] ?? 0;
+                  final startIndex =
+                      _indexByKey[_startFocusedKey] ?? currentIndex;
+                  _currentFocusedKey = rows[currentIndex].node.key;
+                  _startFocusedKey = rows[startIndex].node.key;
 
-                  final currentIndex = _currentFocusedIndex!;
-                  final startIndex = _startFocusedIndex!;
-                  final reverseSelection = currentIndex < startIndex;
-                  final equalSelection = currentIndex == startIndex;
                   final nextIndex = _nextSelectableIndex(
-                    children,
+                    rows,
                     currentIndex,
                     startIndex,
-                    reverseSelection,
-                    equalSelection,
+                    currentIndex < startIndex,
+                    currentIndex == startIndex,
                     intent.forward,
                   );
 
-                  if (nextIndex != null) _currentFocusedIndex = nextIndex;
+                  if (nextIndex != null) {
+                    _currentFocusedKey = rows[nextIndex].node.key;
+                  }
                   _onChangeSelectionRange(
-                    children,
-                    _startFocusedIndex!,
-                    _currentFocusedIndex!,
-                    recursiveSelection,
+                    rows,
+                    startIndex,
+                    nextIndex ?? currentIndex,
                   );
                   return null;
                 },
@@ -1321,19 +1741,34 @@ class _MyTreeState<T> extends State<MyTree<T>> {
             padding: widget.padding ?? const EdgeInsets.all(8),
             shrinkWrap: widget.shrinkWrap,
             controller: widget.controller,
-            itemCount: children.length,
+            itemCount: rows.length,
+            // Rows are keyed by node, so a row's state (and focus) follows
+            // its node when rows above it are shown or hidden.
+            findChildIndexCallback: (key) =>
+                key is _MyTreeRowKey ? _indexByKey[key.value] : null,
             itemBuilder: (context, index) {
-              final data = children[index];
-              return MyProvider<_MyTreeNodeData>(
-                data: data,
-                notifyUpdate: (oldWidget) => oldWidget.data != data,
-                child: Builder(
-                  builder: (context) {
-                    return widget.builder(
-                      context,
-                      data.node as MyTreeItemNode<T>,
-                    );
-                  },
+              final data = rows[index];
+              final key = data.node.key;
+              final leaving = !data.parentExpanded;
+              return _MyTreeRow(
+                key: _MyTreeRowKey(key),
+                leaving: leaving,
+                animation: leaving
+                    ? _removeAnimation
+                    : _insertedKeys.contains(key)
+                    ? _insertAnimation
+                    : kAlwaysCompleteAnimation,
+                child: MyProvider<_MyTreeNodeData>(
+                  data: data,
+                  notifyUpdate: (oldWidget) => oldWidget.data != data,
+                  child: Builder(
+                    builder: (context) {
+                      return widget.builder(
+                        context,
+                        data.node as MyTreeItemNode<T>,
+                      );
+                    },
+                  ),
                 ),
               );
             },
@@ -1732,20 +2167,15 @@ class _MyTreeItemState extends State<MyTreeItem> {
 
     final content = _buildFocusableItem(context, data!);
 
+    // A row whose parent was just collapsed stays in the tree while it
+    // shrinks out; it can't take focus meanwhile.
     return ExcludeFocus(
       excluding: !data.parentExpanded,
       child: DefaultTextStyle.merge(
         style: context.textTheme.bodyMedium,
         overflow: TextOverflow.ellipsis,
         maxLines: 1,
-        child: AnimatedSwitcher(
-          duration: kDefaultDuration,
-          switchInCurve: Curves.easeInOut,
-          switchOutCurve: Curves.easeInOut,
-          child: data.parentExpanded
-              ? content
-              : const SizedBox.shrink(key: ValueKey('hidden-tree-item')),
-        ),
+        child: content,
       ),
     );
   }
@@ -1757,7 +2187,6 @@ class _MyTreeItemState extends State<MyTreeItem> {
         (widget.onExpand != null && _isExpandable(data));
 
     return IntrinsicHeight(
-      key: ValueKey(data.node),
       child: Shortcuts(
         shortcuts: {
           if (widget.onExpand != null && _isExpandable(data))

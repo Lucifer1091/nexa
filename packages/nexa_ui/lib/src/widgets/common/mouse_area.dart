@@ -45,13 +45,56 @@ MouseRegionRegistry.of() was called with a context that does not contain a Mouse
 /// The render box that dispatches enter and exit events to the registered
 /// [MyMouseAreaRenderBox]es below it.
 ///
-/// Regions in the same group are treated as a single region.
+/// Regions in the same group are treated as a single region. Each region is
+/// told only about transitions: `onEnter` when a pointer starts being over it
+/// (or its group), `onExit` when it stops, including when the pointer leaves
+/// the surface altogether.
 class MouseAreaSurfaceRenderBox extends RenderProxyBoxWithHitTestBehavior
-    implements MyMouseAreaRegistry {
+    implements MyMouseAreaRegistry, MouseTrackerAnnotation {
   final Expando<BoxHitTestResult> _cachedResults = Expando<BoxHitTestResult>();
   final Set<MyMouseAreaRenderBox> _registeredRegions = <MyMouseAreaRenderBox>{};
   final Map<Object?, Set<MyMouseAreaRenderBox>> _groupIdToRegions =
       <Object?, Set<MyMouseAreaRenderBox>>{};
+
+  /// The regions each pointer device is currently inside of.
+  final Map<int, Set<MyMouseAreaRenderBox>> _insideByDevice = {};
+
+  bool _validForMouseTracker = false;
+
+  @override
+  MouseCursor get cursor => MouseCursor.defer;
+
+  @override
+  PointerEnterEventListener? get onEnter => null;
+
+  /// Called by the mouse tracker when a pointer leaves the surface: exits
+  /// every region the pointer was inside of.
+  @override
+  PointerExitEventListener? get onExit => _handleSurfaceExit;
+
+  @override
+  bool get validForMouseTracker => _validForMouseTracker;
+
+  @override
+  void attach(PipelineOwner owner) {
+    super.attach(owner);
+    _validForMouseTracker = true;
+  }
+
+  @override
+  void detach() {
+    _validForMouseTracker = false;
+    _insideByDevice.clear();
+    super.detach();
+  }
+
+  void _handleSurfaceExit(PointerExitEvent event) {
+    final inside = _insideByDevice.remove(event.device);
+    if (inside == null) return;
+    for (final region in inside) {
+      if (_registeredRegions.contains(region)) region.onExit?.call(event);
+    }
+  }
 
   @override
   void handleEvent(PointerEvent event, HitTestEntry entry) {
@@ -65,18 +108,17 @@ class MouseAreaSurfaceRenderBox extends RenderProxyBoxWithHitTestBehavior
       return true;
     }(), 'A MouseAreaRegion was registered when it was disabled.');
 
-    if (_registeredRegions.isEmpty) {
-      return;
-    }
-
     final result = _cachedResults[entry];
 
     if (result == null) {
       return;
     }
 
-    // A child was hit, so we need to call onExit for those regions or
-    // groups of regions that were not hit.
+    final previous = _insideByDevice[event.device] ?? const {};
+    if (_registeredRegions.isEmpty && previous.isEmpty) {
+      return;
+    }
+
     final hitRegions = _getRegionsHit(
       _registeredRegions,
       result.path,
@@ -90,62 +132,26 @@ class MouseAreaSurfaceRenderBox extends RenderProxyBoxWithHitTestBehavior
         else
           ..._groupIdToRegions[region.groupId]!,
     };
-    // If they're not inside, then they're outside.
-    final outsideRegions = _registeredRegions.difference(insideRegions);
-    for (final region in outsideRegions) {
-      region.onExit?.call(
-        PointerExitEvent(
-          viewId: event.viewId,
-          timeStamp: event.timeStamp,
-          pointer: event.pointer,
-          device: event.device,
-          position: event.position,
-          delta: event.delta,
-          buttons: event.buttons,
-          obscured: event.obscured,
-          pressureMin: event.pressureMin,
-          pressureMax: event.pressureMax,
-          distance: event.distance,
-          distanceMax: event.distanceMax,
-          size: event.size,
-          radiusMajor: event.radiusMajor,
-          radiusMinor: event.radiusMinor,
-          radiusMin: event.radiusMin,
-          radiusMax: event.radiusMax,
-          orientation: event.orientation,
-          tilt: event.tilt,
-          down: event.down,
-          synthesized: event.synthesized,
-          embedderId: event.embedderId,
-        ),
-      );
+
+    if (insideRegions.isEmpty) {
+      _insideByDevice.remove(event.device);
+    } else {
+      _insideByDevice[event.device] = insideRegions;
     }
+
+    // Only transitions are reported. Regions that were unregistered (disposed
+    // or disabled) since the last event are dropped silently.
+    PointerExitEvent? exitEvent;
+    for (final region in previous) {
+      if (insideRegions.contains(region)) continue;
+      if (!_registeredRegions.contains(region)) continue;
+      region.onExit?.call(exitEvent ??= PointerExitEvent.fromMouseEvent(event));
+    }
+    PointerEnterEvent? enterEvent;
     for (final region in insideRegions) {
+      if (previous.contains(region)) continue;
       region.onEnter?.call(
-        PointerEnterEvent(
-          viewId: event.viewId,
-          timeStamp: event.timeStamp,
-          pointer: event.pointer,
-          device: event.device,
-          position: event.position,
-          delta: event.delta,
-          buttons: event.buttons,
-          obscured: event.obscured,
-          pressureMin: event.pressureMin,
-          pressureMax: event.pressureMax,
-          distance: event.distance,
-          distanceMax: event.distanceMax,
-          size: event.size,
-          radiusMajor: event.radiusMajor,
-          radiusMinor: event.radiusMinor,
-          radiusMin: event.radiusMin,
-          radiusMax: event.radiusMax,
-          orientation: event.orientation,
-          tilt: event.tilt,
-          down: event.down,
-          synthesized: event.synthesized,
-          embedderId: event.embedderId,
-        ),
+        enterEvent ??= PointerEnterEvent.fromMouseEvent(event),
       );
     }
   }
@@ -323,7 +329,8 @@ class MyMouseArea extends SingleChildRenderObjectWidget {
       ..behavior = behavior
       ..groupId = groupId
       ..onEnter = onEnter
-      ..onExit = onExit;
+      ..onExit = onExit
+      ..cursor = cursor;
     if (!kReleaseMode) {
       renderObject.debugLabel = debugLabel;
     }
@@ -365,14 +372,31 @@ class MyMouseAreaRenderBox extends RenderProxyBoxWithHitTestBehavior {
   PointerExitEventListener? onExit;
 
   /// The mouse cursor shown over the region.
+  ///
+  /// [MouseCursor.defer] leaves the choice to the regions behind it.
   MouseCursor get cursor => _cursor;
   set cursor(MouseCursor value) {
     if (_cursor != value) {
       _cursor = value;
+      _cursorAnnotation.cursor = value;
       // A repaint is needed in order to trigger a device update of
       // [MouseTracker] so that this new value can be found.
       markNeedsPaint();
     }
+  }
+
+  /// Carries [cursor] to the [MouseTracker]. A separate object, so the
+  /// tracker does not call [onEnter] and [onExit] itself: those follow the
+  /// group semantics of the surface.
+  late final _cursorAnnotation = _MouseAreaCursorAnnotation(this, _cursor);
+
+  @override
+  bool hitTest(BoxHitTestResult result, {required Offset position}) {
+    final hit = super.hitTest(result, position: position);
+    if (hit && _cursor != MouseCursor.defer) {
+      result.add(HitTestEntry(_cursorAnnotation));
+    }
+    return hit;
   }
 
   /// Whether or not this region should participate in the composite region.
@@ -516,4 +540,28 @@ class MyMouseAreaSurface extends SingleChildRenderObjectWidget {
     BuildContext context,
     RenderProxyBoxWithHitTestBehavior renderObject,
   ) {}
+}
+
+/// The [MouseTrackerAnnotation] that makes [MyMouseArea.cursor] take effect.
+class _MouseAreaCursorAnnotation
+    with Diagnosticable
+    implements MouseTrackerAnnotation, HitTestTarget {
+  _MouseAreaCursorAnnotation(this._owner, this.cursor);
+
+  final MyMouseAreaRenderBox _owner;
+
+  @override
+  MouseCursor cursor;
+
+  @override
+  PointerEnterEventListener? get onEnter => null;
+
+  @override
+  PointerExitEventListener? get onExit => null;
+
+  @override
+  bool get validForMouseTracker => _owner.validForMouseTracker;
+
+  @override
+  void handleEvent(PointerEvent event, HitTestEntry entry) {}
 }

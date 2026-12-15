@@ -45,6 +45,36 @@ void main() {
     });
   }
 
+  for (final entry in {
+    'clock': MyLoaderIcon.clock,
+    'text': MyLoaderIcon.text,
+    'wobble': MyLoaderIcon.wobble,
+  }.entries) {
+    testWidgets('MyLoader ${entry.key} repaints without rebuilding', (
+      tester,
+    ) async {
+      await pumpApp(tester, Center(child: MyLoader(icon: entry.value)));
+      await tester.pump(const Duration(milliseconds: 16));
+
+      final rebuilt = <String>[];
+      final RebuildDirtyWidgetCallback? previous = debugOnRebuildDirtyWidget;
+      debugOnRebuildDirtyWidget = (element, builtOnce) =>
+          rebuilt.add(element.widget.runtimeType.toString());
+      addTearDown(() => debugOnRebuildDirtyWidget = previous);
+
+      for (var i = 0; i < 10; i++) {
+        await tester.pump(const Duration(milliseconds: 16));
+      }
+      // The painter listens to the animation (CustomPainter.repaint), so a
+      // frame repaints the indicator without marking any widget dirty.
+      expect(rebuilt, isEmpty);
+      expect(tester.binding.transientCallbackCount, 1);
+
+      debugOnRebuildDirtyWidget = previous;
+      await disposeApp(tester);
+    });
+  }
+
   testWidgets('MyLoader with text, axis, refresh widget and options', (
     tester,
   ) async {

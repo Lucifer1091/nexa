@@ -383,34 +383,33 @@ class MyChatGroup extends StatelessWidget {
             .resolve(Directionality.maybeOf(context) ?? TextDirection.ltr)
             .asVerticalAlignment(MyAxisAlignment.center);
 
-    final group = IntrinsicHeight(
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: avatarSpacing ?? 8,
-        children: [
-          if (avatarPrefix != null)
-            Align(alignment: avatarAlignment, child: avatarPrefix!),
-          Flexible(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              spacing: spacing ?? 2.0,
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                for (int i = 0; i < children.length; i++)
-                  MyProvider<MyChatBubbleData>(
-                    data: MyChatBubbleData(index: i, length: children.length),
-                    notifyUpdate: (oldWidget) =>
-                        oldWidget.data !=
-                        MyChatBubbleData(index: i, length: children.length),
-                    child: children[i],
-                  ),
-              ],
-            ),
-          ),
-          if (avatarSuffix != null)
-            Align(alignment: avatarAlignment, child: avatarSuffix!),
-        ],
-      ),
+    // Lays the avatars out beside the bubbles and aligns them vertically
+    // against the bubbles' height in a single pass (no IntrinsicHeight).
+    final group = _ChatGroupLayout(
+      hasPrefix: avatarPrefix != null,
+      hasSuffix: avatarSuffix != null,
+      spacing: avatarSpacing ?? 8,
+      avatarAlignment: avatarAlignment.y,
+      textDirection: Directionality.maybeOf(context) ?? TextDirection.ltr,
+      children: [
+        ?avatarPrefix,
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          spacing: spacing ?? 2.0,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            for (int i = 0; i < children.length; i++)
+              MyProvider<MyChatBubbleData>(
+                data: MyChatBubbleData(index: i, length: children.length),
+                notifyUpdate: (oldWidget) =>
+                    oldWidget.data !=
+                    MyChatBubbleData(index: i, length: children.length),
+                child: children[i],
+              ),
+          ],
+        ),
+        ?avatarSuffix,
+      ],
     );
 
     return MyProvider<MyChatTheme>(
@@ -419,6 +418,238 @@ class MyChatGroup extends StatelessWidget {
       child: group,
     );
   }
+}
+
+/// Lays out an optional prefix avatar, the bubbles and an optional suffix
+/// avatar in a row.
+///
+/// The bubbles take the width the avatars leave; the row is as tall as its
+/// tallest child, and each avatar is placed at [avatarAlignment] (-1 top,
+/// 1 bottom) of that height. This is the layout of a stretched [Row] inside
+/// an [IntrinsicHeight], without the extra intrinsic layout pass.
+class _ChatGroupLayout extends MultiChildRenderObjectWidget {
+  const _ChatGroupLayout({
+    required this.hasPrefix,
+    required this.hasSuffix,
+    required this.spacing,
+    required this.avatarAlignment,
+    required this.textDirection,
+    required super.children,
+  });
+
+  final bool hasPrefix;
+  final bool hasSuffix;
+  final double spacing;
+  final double avatarAlignment;
+  final TextDirection textDirection;
+
+  @override
+  _RenderChatGroupLayout createRenderObject(BuildContext context) =>
+      _RenderChatGroupLayout(
+        hasPrefix: hasPrefix,
+        hasSuffix: hasSuffix,
+        spacing: spacing,
+        avatarAlignment: avatarAlignment,
+        textDirection: textDirection,
+      );
+
+  @override
+  void updateRenderObject(
+    BuildContext context,
+    _RenderChatGroupLayout renderObject,
+  ) {
+    renderObject
+      ..hasPrefix = hasPrefix
+      ..hasSuffix = hasSuffix
+      ..spacing = spacing
+      ..avatarAlignment = avatarAlignment
+      ..textDirection = textDirection;
+  }
+}
+
+class _ChatGroupParentData extends ContainerBoxParentData<RenderBox> {}
+
+class _RenderChatGroupLayout extends RenderBox
+    with
+        ContainerRenderObjectMixin<RenderBox, _ChatGroupParentData>,
+        RenderBoxContainerDefaultsMixin<RenderBox, _ChatGroupParentData> {
+  _RenderChatGroupLayout({
+    required this._hasPrefix,
+    required this._hasSuffix,
+    required this._spacing,
+    required this._avatarAlignment,
+    required this._textDirection,
+  });
+
+  bool _hasPrefix;
+  set hasPrefix(bool value) {
+    if (_hasPrefix == value) return;
+    _hasPrefix = value;
+    markNeedsLayout();
+  }
+
+  bool _hasSuffix;
+  set hasSuffix(bool value) {
+    if (_hasSuffix == value) return;
+    _hasSuffix = value;
+    markNeedsLayout();
+  }
+
+  double _spacing;
+  set spacing(double value) {
+    if (_spacing == value) return;
+    _spacing = value;
+    markNeedsLayout();
+  }
+
+  double _avatarAlignment;
+  set avatarAlignment(double value) {
+    if (_avatarAlignment == value) return;
+    _avatarAlignment = value;
+    markNeedsLayout();
+  }
+
+  TextDirection _textDirection;
+  set textDirection(TextDirection value) {
+    if (_textDirection == value) return;
+    _textDirection = value;
+    markNeedsLayout();
+  }
+
+  RenderBox? get _prefix => _hasPrefix ? firstChild : null;
+
+  RenderBox? get _content {
+    final RenderBox? first = firstChild;
+    return _hasPrefix ? (first == null ? null : childAfter(first)) : first;
+  }
+
+  RenderBox? get _suffix => _hasSuffix ? lastChild : null;
+
+  int get _gaps => (_hasPrefix ? 1 : 0) + (_hasSuffix ? 1 : 0);
+
+  @override
+  void setupParentData(RenderBox child) {
+    if (child.parentData is! _ChatGroupParentData) {
+      child.parentData = _ChatGroupParentData();
+    }
+  }
+
+  double _avatarsWidth(double height) =>
+      (_prefix?.getMaxIntrinsicWidth(height) ?? 0) +
+      (_suffix?.getMaxIntrinsicWidth(height) ?? 0) +
+      _gaps * _spacing;
+
+  @override
+  double computeMinIntrinsicWidth(double height) =>
+      _avatarsWidth(height) + (_content?.getMinIntrinsicWidth(height) ?? 0);
+
+  @override
+  double computeMaxIntrinsicWidth(double height) =>
+      _avatarsWidth(height) + (_content?.getMaxIntrinsicWidth(height) ?? 0);
+
+  double _intrinsicHeight(double width, bool useMax) {
+    double height(RenderBox? child, double width) => child == null
+        ? 0
+        : useMax
+        ? child.getMaxIntrinsicHeight(width)
+        : child.getMinIntrinsicHeight(width);
+    final double contentWidth = width.isFinite
+        ? max(0, width - _avatarsWidth(double.infinity))
+        : width;
+    return [
+      height(_prefix, double.infinity),
+      height(_content, contentWidth),
+      height(_suffix, double.infinity),
+    ].reduce(max);
+  }
+
+  @override
+  double computeMinIntrinsicHeight(double width) =>
+      _intrinsicHeight(width, false);
+
+  @override
+  double computeMaxIntrinsicHeight(double width) =>
+      _intrinsicHeight(width, true);
+
+  @override
+  double? computeDistanceToActualBaseline(TextBaseline baseline) =>
+      defaultComputeDistanceToHighestActualBaseline(baseline);
+
+  @override
+  Size computeDryLayout(BoxConstraints constraints) =>
+      _layout(constraints, ChildLayoutHelper.dryLayoutChild);
+
+  @override
+  void performLayout() {
+    size = _layout(constraints, ChildLayoutHelper.layoutChild);
+  }
+
+  Size _layout(BoxConstraints constraints, ChildLayouter layoutChild) {
+    final bool dry = layoutChild == ChildLayoutHelper.dryLayoutChild;
+    final avatarConstraints = BoxConstraints(maxHeight: constraints.maxHeight);
+    final RenderBox? prefix = _prefix;
+    final RenderBox? suffix = _suffix;
+    final RenderBox? content = _content;
+    final Size prefixSize = prefix == null
+        ? Size.zero
+        : layoutChild(prefix, avatarConstraints);
+    final Size suffixSize = suffix == null
+        ? Size.zero
+        : layoutChild(suffix, avatarConstraints);
+    final double avatarsWidth =
+        prefixSize.width + suffixSize.width + _gaps * _spacing;
+    final double contentMaxWidth = constraints.maxWidth.isFinite
+        ? max(0, constraints.maxWidth - avatarsWidth)
+        : double.infinity;
+    final Size contentSize = content == null
+        ? Size.zero
+        : layoutChild(
+            content,
+            BoxConstraints(
+              maxWidth: contentMaxWidth,
+              maxHeight: constraints.maxHeight,
+            ),
+          );
+    final double width = avatarsWidth + contentSize.width;
+    final double height = [
+      prefixSize.height,
+      contentSize.height,
+      suffixSize.height,
+    ].reduce(max);
+    final Size size = constraints.constrain(
+      Size(
+        constraints.maxWidth.isFinite ? constraints.maxWidth : width,
+        height,
+      ),
+    );
+    if (dry) return size;
+
+    // Children in reading order, each followed by a gap.
+    final bool rtl = _textDirection == TextDirection.rtl;
+    double x = 0;
+    void place(RenderBox? child, Size childSize, {required bool avatar}) {
+      if (child == null) return;
+      final double y = avatar
+          ? (size.height - childSize.height) / 2 * (1 + _avatarAlignment)
+          : 0;
+      final double left = rtl ? size.width - x - childSize.width : x;
+      (child.parentData! as _ChatGroupParentData).offset = Offset(left, y);
+      x += childSize.width + _spacing;
+    }
+
+    place(prefix, prefixSize, avatar: true);
+    place(content, contentSize, avatar: false);
+    place(suffix, suffixSize, avatar: true);
+    return size;
+  }
+
+  @override
+  bool hitTestChildren(BoxHitTestResult result, {required Offset position}) =>
+      defaultHitTestChildren(result, position: position);
+
+  @override
+  void paint(PaintingContext context, Offset offset) =>
+      defaultPaint(context, offset);
 }
 
 /// Defines the type of a [MyChatBubble].

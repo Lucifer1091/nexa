@@ -400,4 +400,197 @@ void main() {
     expect(leftBorder('R2'), isNot(2));
     await disposeApp(tester);
   });
+
+  group('large tables', () {
+    final rows = [
+      for (var i = 0; i < 10000; i++) {'name': 'r$i', 'age': i},
+    ];
+
+    /// The data rows currently built, on or off stage.
+    int builtRows() => find
+        .textContaining(RegExp(r'^r\d+$'), skipOffstage: false)
+        .evaluate()
+        .length;
+
+    testWidgets('10,000 rows only build the rows in view', (tester) async {
+      final scrolled = <double>[];
+      await pumpApp(
+        tester,
+        MyTable(
+          height: 400,
+          columns: [
+            MyTableColumn(title: 'Name', field: 'name'),
+            MyTableColumn(title: 'Age', field: 'age'),
+          ],
+          data: rows,
+          onScroll: (c) => scrolled.add(c.offset),
+        ),
+      );
+      // 400 px of 38 px rows plus the list's cache extent, not 10,000.
+      expect(builtRows(), lessThan(40));
+      expect(find.text('r0'), findsOneWidget);
+
+      await tester.drag(find.text('r3'), const Offset(0, -3000));
+      await tester.pumpAndSettle();
+      expect(scrolled, isNotEmpty);
+      expect(find.text('r0', skipOffstage: false), findsNothing);
+      expect(builtRows(), lessThan(40));
+      await disposeApp(tester);
+    });
+
+    testWidgets('a parent with a bounded height bounds the body', (
+      tester,
+    ) async {
+      await pumpApp(
+        tester,
+        Align(
+          alignment: Alignment.topLeft,
+          child: SizedBox(
+            width: 300,
+            height: 300,
+            child: MyTable(
+              columns: [MyTableColumn(title: 'Name', field: 'name')],
+              data: rows,
+            ),
+          ),
+        ),
+      );
+      expect(tester.takeException(), isNull);
+      expect(builtRows(), lessThan(40));
+      // The width comes from the parent, not the 800 px screen.
+      expect(tester.getSize(find.byType(MyTable)), const Size(300, 300));
+      await disposeApp(tester);
+    });
+
+    testWidgets('a short table in a bounded parent keeps its own height', (
+      tester,
+    ) async {
+      await pumpApp(
+        tester,
+        Align(
+          alignment: Alignment.topLeft,
+          child: MyTable(
+            columns: [MyTableColumn(title: 'Name', field: 'name')],
+            data: _rows(),
+          ),
+        ),
+      );
+      // Header plus three 38 px rows.
+      expect(tester.getSize(find.byType(MyTable)).height, 4 * 38);
+      await disposeApp(tester);
+    });
+
+    testWidgets('pinned columns build lazily and scroll in sync', (
+      tester,
+    ) async {
+      final scrolled = <double>[];
+      await pumpApp(
+        tester,
+        MyTable(
+          width: 400,
+          height: 400,
+          columns: [
+            MyTableColumn(
+              title: 'Name',
+              field: 'name',
+              fixed: MyTableColumnFixed.left,
+              width: 100,
+            ),
+            MyTableColumn(title: 'Age', field: 'age', width: 200),
+            MyTableColumn(title: 'Age2', field: 'age', width: 200),
+            MyTableColumn(
+              title: 'Op',
+              field: 'name',
+              fixed: MyTableColumnFixed.right,
+              width: 80,
+              cellBuilder: (context, index) => Text('op $index'),
+            ),
+          ],
+          data: rows,
+          onScroll: (c) => scrolled.add(c.offset),
+        ),
+      );
+      expect(tester.takeException(), isNull);
+      expect(builtRows(), lessThan(40));
+      expect(
+        find.textContaining('op ', skipOffstage: false).evaluate().length,
+        lessThan(40),
+      );
+      // The body honours height: header plus 400 px.
+      expect(tester.getSize(find.byType(MyTable)).height, 38 + 400);
+
+      List<double> offsets() => [
+        for (final state in tester.stateList<ScrollableState>(
+          find.descendant(
+            of: find.byType(MyTable),
+            matching: find.byType(Scrollable),
+          ),
+        ))
+          if (state.position.axis == Axis.vertical) state.position.pixels,
+      ];
+
+      // Dragging the left-pinned column scrolls the body and the right one.
+      await tester.drag(find.text('r2'), const Offset(0, -500));
+      await tester.pumpAndSettle();
+      expect(scrolled, isNotEmpty);
+      final afterLeft = offsets();
+      expect(afterLeft, hasLength(3));
+      expect(afterLeft.first, greaterThan(0));
+      expect(afterLeft.toSet(), hasLength(1));
+
+      // Dragging the right-pinned column moves the others back.
+      await tester.drag(find.textContaining('op ').at(3), const Offset(0, 300));
+      await tester.pumpAndSettle();
+      final afterRight = offsets();
+      expect(afterRight.first, lessThan(afterLeft.first));
+      expect(afterRight.toSet(), hasLength(1));
+      await disposeApp(tester);
+    });
+
+    testWidgets('pinned mode honours showHeader', (tester) async {
+      await pumpApp(
+        tester,
+        MyTable(
+          showHeader: false,
+          height: 200,
+          columns: [
+            MyTableColumn(
+              title: 'Pinned',
+              field: 'name',
+              fixed: MyTableColumnFixed.left,
+              width: 100,
+            ),
+            MyTableColumn(title: 'Age', field: 'age'),
+          ],
+          data: _rows(),
+        ),
+      );
+      expect(find.text('Pinned'), findsNothing);
+      expect(find.text('Carol'), findsOneWidget);
+      await disposeApp(tester);
+    });
+  });
+
+  testWidgets('cells only get a tap detector with onCellTap', (tester) async {
+    Widget table({MyOnCellTap? onCellTap}) => MyTable(
+      columns: [
+        MyTableColumn(title: 'Name', field: 'name'),
+        MyTableColumn(title: 'Age', field: 'age'),
+      ],
+      data: _rows(),
+      onCellTap: onCellTap,
+    );
+    Finder detectors() => find.descendant(
+      of: find.byType(MyTable),
+      matching: find.byType(GestureDetector),
+    );
+
+    await pumpApp(tester, table());
+    expect(detectors(), findsNothing);
+
+    await tester.pumpWidget(buildTestApp(table(onCellTap: (_, _, _) {})));
+    // One per data cell; the header cells have none.
+    expect(detectors(), findsNWidgets(6));
+    await disposeApp(tester);
+  });
 }

@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:nexa_ui/nexa_ui.dart';
+import 'package:nexa_ui/src/widgets/components/skeleton/my_skeleton_shimmer.dart';
 
 import '../support/pump.dart';
 
@@ -210,6 +211,157 @@ void main() {
       await tester.pump(const Duration(milliseconds: 100));
       setState(() => enabled = true);
       await tester.pump(const Duration(milliseconds: 100));
+      await disposeApp(tester);
+    });
+  });
+
+  group('MySkeleton performance', () {
+    // 20 rows of 4 placeholders: the list the old per-skeleton controller
+    // and per-item ShaderMask were measured with.
+    Widget rows({double indent = 0, List<Widget> more = const []}) => Column(
+      children: [
+        ...more,
+        // A one-row skeleton returns a Flexible, so it sits directly in the
+        // Column; a transparent spacer shifts every third row sideways.
+        for (var i = 0; i < 20; i++)
+          MySkeleton.fromRowCol(
+            rowCol: MySkeletonRowCol(
+              objects: [
+                [
+                  MySkeletonItem.spacer(width: indent * (i % 3), flex: null),
+                  const MySkeletonItem.circle(width: 16, height: 16),
+                  const MySkeletonItem.text(flex: 2),
+                  const MySkeletonItem.text(),
+                  const MySkeletonItem.rect(width: 24, flex: null),
+                ],
+              ],
+            ),
+          ),
+      ],
+    );
+
+    List<MySkeletonItemRenderBox> itemBoxes(WidgetTester tester) => tester
+        .renderObjectList<MySkeletonItemRenderBox>(
+          find.byType(MySkeletonItemBox),
+        )
+        .toList();
+
+    for (final scoped in [true, false]) {
+      testWidgets('80 placeholders run on one ticker without ShaderMask '
+          '(${scoped ? 'in a MySkeletonScope' : 'app-wide clock'})', (
+        tester,
+      ) async {
+        await pumpApp(
+          tester,
+          scoped ? MySkeletonScope(child: rows()) : rows(),
+          size: _wide,
+        );
+        await tester.pump(const Duration(milliseconds: 100));
+
+        expect(find.byType(MySkeleton), findsNWidgets(20));
+        expect(itemBoxes(tester), hasLength(80));
+        // One shared clock instead of one AnimationController per skeleton.
+        expect(tester.binding.transientCallbackCount, 1);
+        // No saveLayer per placeholder.
+        expect(find.byType(ShaderMask), findsNothing);
+        // At most one repaint boundary (layer) per skeleton.
+        expect(
+          find.descendant(
+            of: find.byType(MySkeleton),
+            matching: find.byType(RepaintBoundary),
+          ),
+          findsNWidgets(20),
+        );
+
+        await disposeApp(tester);
+        expect(tester.binding.transientCallbackCount, 0);
+        expect(MySkeletonClock.root.isTicking, isFalse);
+      });
+    }
+
+    testWidgets('bands line up across skeletons in a scope', (tester) async {
+      await pumpApp(
+        tester,
+        MySkeletonScope(
+          child: rows(
+            indent: 37,
+            more: [
+              MySkeleton.lines(
+                style: const MySkeletonStyle(curve: Curves.easeIn),
+              ),
+            ],
+          ),
+        ),
+        size: const Size(1000, 2400),
+      );
+
+      Set<Rect?> gradientRects() =>
+          itemBoxes(tester).map((box) => box.debugGradientRect).toSet();
+
+      await tester.pump(const Duration(milliseconds: 300));
+      final Set<Rect?> early = gradientRects();
+      // Rows of different widths and offsets share one gradient position;
+      // the eased skeleton has its own curve but the same clock and space.
+      expect(early.whereType<Rect>(), hasLength(2));
+      expect(early, isNot(contains(null)));
+
+      await tester.pump(const Duration(milliseconds: 300));
+      final Set<Rect?> later = gradientRects();
+      expect(later.whereType<Rect>(), hasLength(2));
+      expect(later.intersection(early), isEmpty, reason: 'the band moves');
+
+      await disposeApp(tester);
+    });
+
+    testWidgets('reduced motion shows static placeholders', (tester) async {
+      await pumpApp(
+        tester,
+        Builder(
+          builder: (context) => MediaQuery(
+            data: MediaQuery.of(context).copyWith(disableAnimations: true),
+            child: MySkeletonScope(child: rows()),
+          ),
+        ),
+        size: _wide,
+      );
+      await tester.pump(const Duration(milliseconds: 100));
+
+      expect(tester.binding.transientCallbackCount, 0);
+      expect(find.byType(RepaintBoundary).evaluate(), isNotEmpty);
+      expect(
+        itemBoxes(tester).every((box) => box.debugGradientRect == null),
+        isTrue,
+      );
+      expect(itemBoxes(tester).every((box) => box.shimmer == null), isTrue);
+      await disposeApp(tester);
+    });
+
+    testWidgets('a skeleton under a disabled TickerMode stops the clock', (
+      tester,
+    ) async {
+      var enabled = true;
+      late StateSetter setState;
+      await pumpApp(
+        tester,
+        StatefulBuilder(
+          builder: (context, set) {
+            setState = set;
+            return TickerMode(enabled: enabled, child: rows());
+          },
+        ),
+        size: _wide,
+      );
+      await tester.pump();
+      expect(MySkeletonClock.root.isTicking, isTrue);
+
+      setState(() => enabled = false);
+      await tester.pump();
+      expect(MySkeletonClock.root.isTicking, isFalse);
+      expect(tester.binding.transientCallbackCount, 0);
+
+      setState(() => enabled = true);
+      await tester.pump();
+      expect(MySkeletonClock.root.isTicking, isTrue);
       await disposeApp(tester);
     });
   });

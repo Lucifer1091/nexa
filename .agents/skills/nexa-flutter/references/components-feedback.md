@@ -1863,7 +1863,7 @@ import 'package:nexa_ui/components/feedback.dart';
 
 ### Related public symbols
 
-`MySkeleton`, `MySkeletonAnimation`, `MySkeletonDirection`, `MySkeletonItem`, `MySkeletonItemStyle`, `MySkeletonRowCol`, `MySkeletonRowColStyle`, `MySkeletonStyle`, `MySkeletonTheme`
+`MySkeleton`, `MySkeletonAnimation`, `MySkeletonDirection`, `MySkeletonItem`, `MySkeletonItemStyle`, `MySkeletonRowCol`, `MySkeletonRowColStyle`, `MySkeletonScope`, `MySkeletonStyle`, `MySkeletonTheme`
 
 ### `MySkeleton`
 
@@ -1882,6 +1882,11 @@ The default constructor builds one of the presets of [MySkeletonTheme];
 ```dart
 MySkeleton.card(mediaHeight: 120)
 ```
+
+All skeletons share one animation clock and lay the highlight out in a
+shared space, so the bands line up across placeholders. Wrap a loading
+layout in a [MySkeletonScope] to use its bounds as that space; without a
+scope the screen is used.
 
 Owned public members:
 - `State<MySkeleton> createState ()`
@@ -1991,6 +1996,40 @@ The layout style of a [MySkeletonRowCol].
 Owned public members:
 - `const MySkeletonRowColStyle ({this.rowSpacing = _defaultRowSpacing})`
 - `final double Function(BuildContext) rowSpacing;`
+
+### `MySkeletonScope`
+
+- Kind: class
+- Import: `package:nexa_ui/components/feedback.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/skeleton/my_skeleton_shimmer.dart`
+- Signature: `class MySkeletonScope extends StatefulWidget`
+
+Shares one shimmer animation among the [MySkeleton]s below it.
+
+Every skeleton in the subtree reads its highlight position from a single
+ticker owned by the scope, and the highlight is laid out across the bounds
+of the scope instead of each placeholder. The bands of all placeholders
+therefore line up and move together, like one sheet of light passing over
+the whole loading layout.
+
+Wrap a loading list or page in a scope:
+
+```dart
+MySkeletonScope(
+  child: ListView(
+    children: [for (var i = 0; i < 20; i++) MySkeleton.lines()],
+  ),
+)
+```
+
+Skeletons without a scope share an app-wide clock and lay the highlight
+out across the screen, so they stay in step as well. The ticker only runs
+while at least one animated skeleton is shown.
+
+Owned public members:
+- `State<MySkeletonScope> createState ()`
+- `const MySkeletonScope ({required this.child, super.key})`
+- `final Widget child;`
 
 ### `MySkeletonStyle`
 
@@ -2264,8 +2303,8 @@ Pass it to `MyToast.show` or configure it for the whole app with
 `MyToast.init`.
 
 Owned public members:
-- `MySlidingToastSetting copyWith ({double? maxWidth, double? maxHeight, Curve? curve, Duration? animationDuration, Duration? displayDuration, bool? showReverseAnimation, double? progressBarHeight, bool? showProgressBar, bool? disableMultiTapping, bool? pauseOnHover, bool? dismissible, bool? expandOnHover, MyToastPosition? toastStartPosition, Alignment? toastAlignment, EdgeInsets? padding})`
-- `const MySlidingToastSetting ({this.maxWidth, this.maxHeight, this.curve = Curves.easeOutCubic, this.animationDuration = const Duration(milliseconds: 500), this.displayDuration = const Duration(seconds: 3), this.showReverseAnimation = true, this.showProgressBar = true, this.progressBarHeight = 3, this.disableMultiTapping = false, this.pauseOnHover = false, this.dismissible = true, this.expandOnHover = false, this.toastStartPosition = MyToastPosition.bottom, this.toastAlignment = Alignment.bottomCenter, this.padding = const EdgeInsets.all(10)})`
+- `MySlidingToastSetting copyWith ({double? maxWidth, double? maxHeight, Curve? curve, Duration? animationDuration, Duration? displayDuration, bool? showReverseAnimation, double? progressBarHeight, bool? showProgressBar, bool? disableMultiTapping, bool? pauseOnHover, bool? dismissible, bool? expandOnHover, MyToastPosition? toastStartPosition, Alignment? toastAlignment, EdgeInsets? padding, int? maxVisible})`
+- `const MySlidingToastSetting ({this.maxWidth, this.maxHeight, this.curve = Curves.easeOutCubic, this.animationDuration = const Duration(milliseconds: 500), this.displayDuration = const Duration(seconds: 3), this.showReverseAnimation = true, this.showProgressBar = true, this.progressBarHeight = 3, this.disableMultiTapping = false, this.pauseOnHover = false, this.dismissible = true, this.expandOnHover = false, this.toastStartPosition = MyToastPosition.bottom, this.toastAlignment = Alignment.bottomCenter, this.padding = const EdgeInsets.all(10), this.maxVisible = defaultMaxVisible})`
 - `final Alignment toastAlignment;`
 - `final Curve curve;`
 - `final Duration animationDuration;`
@@ -2281,6 +2320,8 @@ Owned public members:
 - `final double progressBarHeight;`
 - `final double? maxHeight;`
 - `final double? maxWidth;`
+- `final int? maxVisible;`
+- `static const int defaultMaxVisible;`
 
 ### `MyToast`
 

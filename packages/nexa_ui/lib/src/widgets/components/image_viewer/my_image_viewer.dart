@@ -344,6 +344,13 @@ class _MyImageViewerState extends State<MyImageViewer> {
               reverse: widget.reverse,
               controller: _thumbnailScrollController,
               scrollDirection: isVertical ? Axis.vertical : Axis.horizontal,
+              // Matches the item size used by _scrollThumbnailToSelected and
+              // lets the list skip laying out off-screen thumbnails.
+              itemExtent:
+                  (isVertical
+                      ? widget.thumbnailHeight
+                      : widget.thumbnailWidth) +
+                  _paddingOfBorder,
               itemCount: widget.images.length,
               physics: const ClampingScrollPhysics(),
               padding: isVertical ? null : EdgeInsets.symmetric(horizontal: 4),

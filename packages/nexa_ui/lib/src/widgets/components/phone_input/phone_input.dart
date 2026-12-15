@@ -446,10 +446,16 @@ class _MyPhoneInputState extends State<MyPhoneInput> {
           final countries = _effectiveCountries
               .where((country) => _matchesCountry(country, searchQuery))
               .toList(growable: false);
-          return MySelectItemList([
-            for (final country in countries)
-              _buildCountryOption(context, country),
-          ]);
+          // Lazily built: each search keystroke only builds the visible
+          // options, not one per country.
+          return MySelectItemBuilder(
+            itemCount: countries.length,
+            shrinkWrap: true,
+            indexOfValue: (value) =>
+                value is MyCountry ? countries.indexOf(value) : null,
+            builder: (context, index) =>
+                _buildCountryOption(context, countries[index]),
+          );
         },
         onChanged: (country) {
           _setSelectedCountry(country, emitChanged: true);

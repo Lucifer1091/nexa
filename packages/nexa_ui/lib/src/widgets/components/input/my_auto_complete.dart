@@ -255,12 +255,33 @@ class MyAutoComplete extends StatefulWidget {
   final ScrollController? scrollController;
   final bool _usesInternalFiltering;
 
+  static var _debugKeyHandlerCount = 0;
+
+  /// How many [MyAutoComplete]s currently have a global
+  /// [HardwareKeyboard] handler registered.
+  ///
+  /// An instance registers one only while its input has focus and its
+  /// suggestions are open, so this is at most 1 in a typical app.
+  @visibleForTesting
+  static int get debugKeyHandlerCount => _debugKeyHandlerCount;
+
   @override
   State<MyAutoComplete> createState() => _MyAutoCompleteState();
 }
 
 class _MyAutoCompleteState extends State<MyAutoComplete> {
   final MyPopoverController _popoverController = MyPopoverController();
+
+  /// Reports when focus enters or leaves the input below this widget,
+  /// without taking focus itself. Replaces a global FocusManager listener
+  /// that walked the ancestors of the focused element on every focus change
+  /// for every instance.
+  final _focusWithin = FocusNode(
+    debugLabel: 'MyAutoComplete',
+    canRequestFocus: false,
+    skipTraversal: true,
+  );
+  var _keyHandlerAttached = false;
   final Map<(int, String), GlobalKey> _itemKeys = {};
   ScrollController? _scrollController;
   late List<String> _visibleSuggestions;
@@ -278,10 +299,9 @@ class _MyAutoCompleteState extends State<MyAutoComplete> {
     _visibleSuggestions = _resolveSuggestions();
     widget.controller?.addListener(_handleControllerChanged);
     _popoverController.addListener(_handlePopoverChanged);
-    FocusManager.instance.addListener(_handlePrimaryFocusChanged);
-    HardwareKeyboard.instance.addHandler(_handleKeyEvent);
+    // The input may already have focus (autofocus) before the first frame.
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted) _handlePrimaryFocusChanged();
+      if (mounted) _handleFocusChanged(_focusWithin.hasFocus);
     });
   }
 
@@ -307,8 +327,8 @@ class _MyAutoCompleteState extends State<MyAutoComplete> {
   @override
   void dispose() {
     widget.controller?.removeListener(_handleControllerChanged);
-    FocusManager.instance.removeListener(_handlePrimaryFocusChanged);
-    HardwareKeyboard.instance.removeHandler(_handleKeyEvent);
+    _detachKeyHandler();
+    _focusWithin.dispose();
     _popoverController
       ..removeListener(_handlePopoverChanged)
       ..dispose();
@@ -336,7 +356,28 @@ class _MyAutoCompleteState extends State<MyAutoComplete> {
   }
 
   void _handlePopoverChanged() {
+    _syncKeyHandler();
     if (mounted) setState(() {});
+  }
+
+  /// Keeps the global key handler registered only while the input has focus
+  /// and the suggestions are open: the only time it handles keys.
+  void _syncKeyHandler() {
+    if (mounted && _hasFocus && _popoverController.isOpen) {
+      if (_keyHandlerAttached) return;
+      _keyHandlerAttached = true;
+      MyAutoComplete._debugKeyHandlerCount++;
+      HardwareKeyboard.instance.addHandler(_handleKeyEvent);
+    } else {
+      _detachKeyHandler();
+    }
+  }
+
+  void _detachKeyHandler() {
+    if (!_keyHandlerAttached) return;
+    _keyHandlerAttached = false;
+    MyAutoComplete._debugKeyHandlerCount--;
+    HardwareKeyboard.instance.removeHandler(_handleKeyEvent);
   }
 
   void _refreshSuggestions({required bool allowOpen}) {
@@ -360,14 +401,7 @@ class _MyAutoCompleteState extends State<MyAutoComplete> {
     }
   }
 
-  void _handlePrimaryFocusChanged() {
-    final focusedContext = FocusManager.instance.primaryFocus?.context;
-    var focused = focusedContext == context;
-    focusedContext?.visitAncestorElements((ancestor) {
-      focused = ancestor == context;
-      return !focused;
-    });
-
+  void _handleFocusChanged(bool focused) {
     if (_hasFocus == focused) return;
     setState(() => _hasFocus = focused);
     if (focused) {
@@ -375,6 +409,7 @@ class _MyAutoCompleteState extends State<MyAutoComplete> {
     } else {
       _popoverController.hide();
     }
+    _syncKeyHandler();
   }
 
   bool _handleKeyEvent(KeyEvent event) {
@@ -574,7 +609,14 @@ class _MyAutoCompleteState extends State<MyAutoComplete> {
           filter: widget.filter,
           reverseDuration: widget.reverseDuration,
           popover: (context) => _buildPopover(context, constraints),
-          child: widget.child,
+          child: Focus(
+            focusNode: _focusWithin,
+            canRequestFocus: false,
+            skipTraversal: true,
+            includeSemantics: false,
+            onFocusChange: _handleFocusChanged,
+            child: widget.child,
+          ),
         );
       },
     );

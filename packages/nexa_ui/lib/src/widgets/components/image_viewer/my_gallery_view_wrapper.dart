@@ -82,6 +82,10 @@ class GalleryImageViewWrapper extends StatefulWidget {
 }
 
 class _GalleryImageViewWrapperState extends State<GalleryImageViewWrapper> {
+  /// The size of a thumbnail slot: the selected thumbnail (70) plus its
+  /// horizontal padding (5 on each side).
+  static const double _thumbnailExtent = 80;
+
   late final PageController _controller = PageController(
     initialPage: widget.initialIndex ?? 0,
   );
@@ -146,14 +150,15 @@ class _GalleryImageViewWrapperState extends State<GalleryImageViewWrapper> {
               ),
               if (widget.showListInGalley)
                 SizedBox(
-                  height: 80,
-                  child: SingleChildScrollView(
+                  height: _thumbnailExtent,
+                  // Built lazily, so only the visible thumbnails are built
+                  // and decoded, however long the gallery is.
+                  child: ListView.builder(
                     scrollDirection: Axis.horizontal,
-                    child: Row(
-                      children: widget.galleryItems
-                          .map(_buildLitImage)
-                          .toList(),
-                    ),
+                    itemExtent: _thumbnailExtent,
+                    itemCount: widget.galleryItems.length,
+                    itemBuilder: (context, index) =>
+                        _buildLitImage(widget.galleryItems[index]),
                   ),
                 ),
             ],
@@ -187,8 +192,9 @@ class _GalleryImageViewWrapperState extends State<GalleryImageViewWrapper> {
 
   // build image with zooming
   Widget _buildLitImage(MyImageModel item) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 5),
+    // Centered so the unselected thumbnails keep their smaller size in the
+    // fixed-extent slot.
+    return Center(
       child: GestureDetector(
         onTap: () {
           setState(() {

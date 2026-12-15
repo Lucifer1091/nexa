@@ -41,8 +41,10 @@ class _HoverBuilderState extends State<MyHoverBuilder> {
   bool isHovering = false;
 
   void onEvent(bool value) {
-    isHovering = value;
-    setState(() {});
+    // Pointer moves inside the region report hover again: only a change of
+    // the hovered state rebuilds.
+    if (isHovering == value) return;
+    setState(() => isHovering = value);
   }
 
   @override

@@ -135,7 +135,13 @@ Owned public members:
 
 Manages the check state of the [MyCheckbox]es below it.
 
-Only checkboxes that have an [MyCheckbox.id] take part. Use [controller] to
+Only checkboxes that have an [MyCheckbox.id] take part. The group holds the
+check state of every id, independently of which checkboxes are currently
+built: in a lazily built list (such as a `ListView.builder`), pass every
+id as [ids] so that [MyCheckboxGroupController.toggleAll],
+[MyCheckboxGroupController.allChecked] and
+[MyCheckboxGroupController.hasUnchecked] cover the checkboxes that are
+not built, and give initial values through [checkedIds]. Use [controller] to
 change the state from code and [onChangeGroup] to observe it. The [child]
 can
 be any widget tree containing checkboxes. For example:
@@ -154,8 +160,9 @@ MyCheckboxGroup(
 
 Owned public members:
 - `State<StatefulWidget> createState ()`
-- `const MyCheckboxGroup ({required this.child, super.key, this.onChangeGroup, this.controller, this.checkedIds, this.maxChecked, this.titleMaxLine, this.customContentBuilder, this.contentDirection, this.shape, this.spacing, this.customIconBuilder, this.onOverloadChecked})`
+- `const MyCheckboxGroup ({required this.child, super.key, this.onChangeGroup, this.controller, this.checkedIds, this.ids, this.maxChecked, this.titleMaxLine, this.customContentBuilder, this.contentDirection, this.shape, this.spacing, this.customIconBuilder, this.onOverloadChecked})`
 - `final List<String>? checkedIds;`
+- `final List<String>? ids;`
 - `final MyCheckboxGroupController? controller;`
 - `final MyCheckboxShape? shape;`
 - `final MyContentBuilder? customContentBuilder;`
@@ -211,7 +218,7 @@ Owned public members:
 - `List<String> allChecked ()`
 - `List<String> allUnChecked ()`
 - `bool checked (String id)`
-- `bool hasUnchecked (int total)`
+- `bool hasUnchecked ([int? total])`
 - `void deselectWhere (List<String> ids)`
 - `void reverseAll ()`
 - `void selectWhere (List<String> ids)`
@@ -223,15 +230,22 @@ Owned public members:
 - Kind: class
 - Import: `package:nexa_ui/components/forms.dart`
 - Source: `packages/nexa_ui/lib/src/widgets/components/checkbox/my_check_box_group.dart`
-- Signature: `class MyCheckboxGroupInherited extends InheritedWidget`
+- Signature: `class MyCheckboxGroupInherited extends InheritedModel<String>`
 
 Exposes the [MyCheckboxGroupState] to the checkboxes below a group.
 
+A checkbox that depends on it with its id as the aspect (see [of]) is
+rebuilt only when its own check state, or the group's configuration,
+changes.
+
 Owned public members:
+- `MyCheckboxGroupInherited (this.state, Widget child, {super.key})`
 - `bool updateShouldNotify (covariant MyCheckboxGroupInherited oldWidget)`
-- `const MyCheckboxGroupInherited (this.state, Widget child, {super.key})`
+- `bool updateShouldNotifyDependent (covariant MyCheckboxGroupInherited oldWidget, Set<String> dependencies)`
+- `final Map<String, bool?> states;`
+- `final MyCheckboxGroup group;`
 - `final MyCheckboxGroupState state;`
-- `static MyCheckboxGroupInherited? of (BuildContext context)`
+- `static MyCheckboxGroupInherited? of (BuildContext context, {String? id})`
 
 ### `MyCheckboxGroupState`
 
@@ -246,10 +260,12 @@ Owned public members:
 - `Map<String, bool?> checkBoxStates;`
 - `Widget build (BuildContext context)`
 - `bool toggle (String id, bool? check, [bool notify = false])`
+- `bool? checkStateOf (String id, [bool? fallback])`
 - `bool? getCheckBoxStateById (String id, bool? checked)`
 - `void didUpdateWidget (MyCheckboxGroup oldWidget)`
 - `void dispose ()`
 - `void initState ()`
+- `void register (String id, bool? checked)`
 - `void toggleAll (bool check, [bool notify = true])`
 
 ### `MyCheckboxShape`
@@ -293,6 +309,7 @@ Owned public members:
 - `Widget build (BuildContext context)`
 - `bool canNotCancel;`
 - `bool? checked;`
+- `void didChangeDependencies ()`
 - `void didUpdateWidget (MyCheckbox oldWidget)`
 - `void dispose ()`
 - `void initState ()`
@@ -1186,6 +1203,7 @@ Owned public members:
 - `final Widget child;`
 - `final bool closeOnTapOutside;`
 - `final bool matchInputWidth;`
+- `static int get debugKeyHandlerCount`
 
 ### `MyAutoCompleteCompleter`
 
@@ -2655,11 +2673,21 @@ Owned public members:
 
 Delegate backed by an indexed widget builder.
 
+Items are built lazily, only when they scroll into view, so prefer it to
+[MySelectItemList] for long lists such as a country picker: rebuilding the
+popup (for example on each search keystroke) then builds only the visible
+options.
+
 Owned public members:
 - `Widget? build (BuildContext context, int index)`
-- `const MySelectItemBuilder ({required this.builder, this.itemCount})`
+- `bool get preferShrinkWrap`
+- `const MySelectItemBuilder ({required this.builder, this.itemCount, this.itemExtent, this.indexOfValue, this.shrinkWrap = false})`
 - `final Widget? Function(BuildContext context, int index) builder;`
+- `final bool shrinkWrap;`
+- `final double? itemExtent;`
+- `final int? Function(Object? value)? indexOfValue;`
 - `final int? itemCount;`
+- `int? indexOf (Object? value)`
 
 ### `MySelectItemDelegate`
 
@@ -2674,7 +2702,9 @@ Owned public members:
 - `Widget? build (BuildContext context, int index)`
 - `bool get preferShrinkWrap`
 - `const MySelectItemDelegate ()`
+- `double? get itemExtent`
 - `int? get itemCount`
+- `int? indexOf (Object? value)`
 - `static const empty;`
 
 ### `MySelectItemList`
@@ -2686,12 +2716,16 @@ Owned public members:
 
 Delegate backed by a static list of widgets.
 
+Every widget of the list is created up front, each time the delegate is
+created; for long lists prefer [MySelectItemBuilder].
+
 Owned public members:
 - `Widget build (BuildContext context, int index)`
 - `bool get preferShrinkWrap`
 - `const MySelectItemList (this.children)`
 - `final List<Widget> children;`
 - `int get itemCount`
+- `int? indexOf (Object? value)`
 
 ### `MySelectItemsBuilder`
 

@@ -11,11 +11,16 @@ enum MyTrimMode {
   line,
 }
 
-/// Selectable text that is collapsed when it is long and can be expanded
-/// with a trailing "read more" link.
+/// Text that is collapsed when it is long and can be expanded with a
+/// trailing "read more" link.
 ///
 /// The text is collapsed by [trimLength] characters or [trimLines] lines,
-/// depending on [trimMode]. It needs a bounded width.
+/// depending on [trimMode]. [MyTrimMode.line] needs a bounded width; its
+/// measurement is cached while the text, style, width and line count stay the
+/// same, so rebuilds and toggling the link don't measure again.
+///
+/// The text is selectable by default; set [selectable] to false to render a
+/// lighter [Text.rich], for example in long lists.
 ///
 /// ```dart
 /// MyReadMoreText(longText, trimMode: MyTrimMode.line, trimLines: 3)
@@ -37,6 +42,7 @@ class MyReadMoreText extends StatefulWidget {
     this.locale,
     this.textScaleFactor,
     this.semanticsLabel,
+    this.selectable = true,
   });
 
   /// The full text.
@@ -95,6 +101,13 @@ class MyReadMoreText extends StatefulWidget {
   /// An alternative semantics label for the text.
   final String? semanticsLabel;
 
+  /// Whether the text can be selected.
+  ///
+  /// When true (the default) the text is a [SelectableText]; when false it is
+  /// a [Text.rich], which is cheaper to build and lay out. The link is
+  /// tappable either way.
+  final bool selectable;
+
   @override
   MyReadMoreTextState createState() => MyReadMoreTextState();
 }
@@ -103,11 +116,43 @@ const String _kEllipsis = '\u2026';
 
 const String _kLineSeparator = '\u2028';
 
+/// What a [MyTrimMode.line] measurement depends on.
+typedef _MeasureKey = ({
+  String data,
+  TextStyle? style,
+  TextSpan link,
+  TextAlign textAlign,
+  TextDirection textDirection,
+  TextScaler textScaler,
+  int maxLines,
+  String? ellipsis,
+  Locale? locale,
+  double minWidth,
+  double maxWidth,
+});
+
+/// Where [MyTrimMode.line] cuts the text.
+typedef _Measurement = ({
+  int? endIndex,
+  bool linkLongerThanLine,
+  bool didExceedMaxLines,
+});
+
 /// The state of a [MyReadMoreText].
 class MyReadMoreTextState extends State<MyReadMoreText> {
   bool _readMore = true;
   late final TapGestureRecognizer _linkRecognizer = TapGestureRecognizer()
     ..onTap = _onTapLink;
+
+  _MeasureKey? _measureKey;
+  _Measurement? _measurement;
+
+  static int _measureCount = 0;
+
+  /// How many times any [MyReadMoreText] measured its text with
+  /// [TextPainter]s.
+  @visibleForTesting
+  static int get debugMeasureCount => _measureCount;
 
   @override
   void dispose() {
@@ -117,6 +162,61 @@ class MyReadMoreTextState extends State<MyReadMoreText> {
 
   void _onTapLink() {
     setState(() => _readMore = !_readMore);
+  }
+
+  /// Finds where to cut the text so the collapsed link fits on the last
+  /// line, reusing the last result while [key] is unchanged.
+  _Measurement _measure(_MeasureKey key) {
+    final _Measurement? cached = _measurement;
+    if (cached != null && _measureKey == key) return cached;
+    _measureCount++;
+
+    // Layout and measure link
+    final TextPainter textPainter = TextPainter(
+      text: key.link,
+      textAlign: key.textAlign,
+      textDirection: key.textDirection,
+      textScaler: key.textScaler,
+      maxLines: key.maxLines,
+      ellipsis: key.ellipsis,
+      locale: key.locale,
+    )..layout(minWidth: key.minWidth, maxWidth: key.maxWidth);
+
+    final linkSize = textPainter.size;
+
+    // Layout and measure text
+    textPainter
+      ..text = TextSpan(style: key.style, text: key.data)
+      ..layout(minWidth: key.minWidth, maxWidth: key.maxWidth);
+
+    final textSize = textPainter.size;
+
+    // Get the endIndex of data
+    bool linkLongerThanLine = false;
+    int? endIndex;
+
+    if (linkSize.width < key.maxWidth) {
+      final pos = textPainter.getPositionForOffset(
+        Offset(textSize.width - linkSize.width, textSize.height),
+      );
+      endIndex = textPainter.getOffsetBefore(pos.offset);
+    } else {
+      final pos = textPainter.getPositionForOffset(
+        textSize.bottomLeft(Offset.zero),
+      );
+      endIndex = pos.offset;
+      linkLongerThanLine = true;
+    }
+
+    final didExceedMaxLines = textPainter.didExceedMaxLines;
+    textPainter.dispose();
+
+    _measureKey = key;
+    return _measurement = (
+      endIndex: endIndex,
+      linkLongerThanLine: linkLongerThanLine,
+      didExceedMaxLines: didExceedMaxLines,
+    );
   }
 
   @override
@@ -138,101 +238,24 @@ class MyReadMoreTextState extends State<MyReadMoreText> {
 
     final colorClickableText =
         widget.colorClickableText ?? Theme.of(context).colorScheme.secondary;
+    final TextStyle linkStyle = effectiveTextStyle!.copyWith(
+      color: colorClickableText,
+    );
+    final String collapsedText =
+        widget.trimCollapsedText ??
+        ' ...${MyTranslations.of(context).readMore}';
 
     final TextSpan link = TextSpan(
       text: _readMore
-          ? widget.trimCollapsedText ??
-                ' ...${MyTranslations.of(context).readMore}'
+          ? collapsedText
           : widget.trimExpandedText ??
                 ' ${MyTranslations.of(context).readLess}',
-      style: effectiveTextStyle!.copyWith(color: colorClickableText),
+      style: linkStyle,
       recognizer: _linkRecognizer,
     );
 
-    Widget result = LayoutBuilder(
-      builder: (BuildContext context, BoxConstraints constraints) {
-        assert(
-          constraints.hasBoundedWidth,
-          'ReadMoreText requires a bounded width to properly calculate text layout.',
-        );
-        final double maxWidth = constraints.maxWidth;
-
-        // Create a TextSpan with data
-        final text = TextSpan(style: effectiveTextStyle, text: widget.data);
-
-        // Layout and measure link
-        final TextPainter textPainter = TextPainter(
-          text: link,
-          textAlign: textAlign,
-          textDirection: textDirection,
-          textScaler: textScaleFactor ?? TextScaler.noScaling,
-          maxLines: widget.trimLines,
-          ellipsis: overflow == TextOverflow.ellipsis ? _kEllipsis : null,
-          locale: locale,
-        )..layout(minWidth: constraints.minWidth, maxWidth: maxWidth);
-
-        final linkSize = textPainter.size;
-
-        // Layout and measure text
-        textPainter
-          ..text = text
-          ..layout(minWidth: constraints.minWidth, maxWidth: maxWidth);
-
-        final textSize = textPainter.size;
-
-        // Get the endIndex of data
-        bool linkLongerThanLine = false;
-        int? endIndex;
-
-        if (linkSize.width < maxWidth) {
-          final pos = textPainter.getPositionForOffset(
-            Offset(textSize.width - linkSize.width, textSize.height),
-          );
-          endIndex = textPainter.getOffsetBefore(pos.offset);
-        } else {
-          final pos = textPainter.getPositionForOffset(
-            textSize.bottomLeft(Offset.zero),
-          );
-          endIndex = pos.offset;
-          linkLongerThanLine = true;
-        }
-
-        final didExceedMaxLines = textPainter.didExceedMaxLines;
-        textPainter.dispose();
-
-        final TextSpan textSpan;
-
-        switch (widget.trimMode) {
-          case MyTrimMode.length:
-            // Count and cut whole characters (grapheme clusters), so an emoji
-            // or other surrogate pair is never split in half.
-            final Characters characters = widget.data.characters;
-            if (widget.trimLength < characters.length) {
-              textSpan = TextSpan(
-                style: effectiveTextStyle,
-                text: _readMore
-                    ? characters.take(widget.trimLength).toString()
-                    : widget.data,
-                children: <TextSpan>[link],
-              );
-            } else {
-              textSpan = TextSpan(style: effectiveTextStyle, text: widget.data);
-            }
-          case MyTrimMode.line:
-            if (didExceedMaxLines) {
-              textSpan = TextSpan(
-                style: effectiveTextStyle,
-                text: _readMore
-                    ? widget.data.substring(0, endIndex) +
-                          (linkLongerThanLine ? _kLineSeparator : '')
-                    : widget.data,
-                children: <TextSpan>[link],
-              );
-            } else {
-              textSpan = TextSpan(style: effectiveTextStyle, text: widget.data);
-            }
-        }
-
+    Widget display(TextSpan textSpan) {
+      if (widget.selectable) {
         return SelectableText.rich(
           textSpan,
           textAlign: textAlign,
@@ -240,8 +263,81 @@ class MyReadMoreTextState extends State<MyReadMoreText> {
           // The scaler the trim point was measured with.
           textScaler: textScaleFactor,
         );
-      },
-    );
+      }
+      return Text.rich(
+        textSpan,
+        textAlign: textAlign,
+        textDirection: textDirection,
+        locale: locale,
+        // The scaler the trim point was measured with.
+        textScaler: textScaleFactor,
+      );
+    }
+
+    Widget result;
+    switch (widget.trimMode) {
+      case MyTrimMode.length:
+        // No measuring needed. Count and cut whole characters (grapheme
+        // clusters), so an emoji or other surrogate pair is never split in
+        // half.
+        final Characters characters = widget.data.characters;
+        if (widget.trimLength < characters.length) {
+          result = display(
+            TextSpan(
+              style: effectiveTextStyle,
+              text: _readMore
+                  ? characters.take(widget.trimLength).toString()
+                  : widget.data,
+              children: <TextSpan>[link],
+            ),
+          );
+        } else {
+          result = display(
+            TextSpan(style: effectiveTextStyle, text: widget.data),
+          );
+        }
+      case MyTrimMode.line:
+        result = LayoutBuilder(
+          builder: (BuildContext context, BoxConstraints constraints) {
+            assert(
+              constraints.hasBoundedWidth,
+              'ReadMoreText requires a bounded width to properly calculate text layout.',
+            );
+            // Always measured with the collapsed link: only the collapsed
+            // text is cut, so expanding and collapsing reuse the result.
+            final _Measurement measurement = _measure((
+              data: widget.data,
+              style: effectiveTextStyle,
+              link: TextSpan(text: collapsedText, style: linkStyle),
+              textAlign: textAlign,
+              textDirection: textDirection,
+              textScaler: textScaleFactor ?? TextScaler.noScaling,
+              maxLines: widget.trimLines,
+              ellipsis: overflow == TextOverflow.ellipsis ? _kEllipsis : null,
+              locale: locale,
+              minWidth: constraints.minWidth,
+              maxWidth: constraints.maxWidth,
+            ));
+            if (!measurement.didExceedMaxLines) {
+              return display(
+                TextSpan(style: effectiveTextStyle, text: widget.data),
+              );
+            }
+            return display(
+              TextSpan(
+                style: effectiveTextStyle,
+                text: _readMore
+                    ? widget.data.substring(0, measurement.endIndex) +
+                          (measurement.linkLongerThanLine
+                              ? _kLineSeparator
+                              : '')
+                    : widget.data,
+                children: <TextSpan>[link],
+              ),
+            );
+          },
+        );
+    }
 
     if (widget.semanticsLabel != null) {
       result = Semantics(

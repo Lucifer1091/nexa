@@ -24,7 +24,9 @@ class MyCheckboxGroupController {
     _state?.toggle(id, check, true);
   }
 
-  /// Checks or unchecks every checkbox known to the group.
+  /// Checks or unchecks every checkbox known to the group: the
+  /// [MyCheckboxGroup.ids], the [MyCheckboxGroup.checkedIds] and every
+  /// checkbox that has been built or toggled.
   ///
   /// Stops at the first checkbox that cannot be checked because of
   /// [MyCheckboxGroup.maxChecked].
@@ -68,9 +70,12 @@ class MyCheckboxGroupController {
   }
 
   /// Returns whether the number of checked checkboxes differs from [total].
-  bool hasUnchecked(int total) {
-    final list = allChecked();
-    return list.length != total;
+  ///
+  /// When [total] is omitted, returns whether any checkbox known to the group
+  /// (see [toggleAll]) is unchecked.
+  bool hasUnchecked([int? total]) {
+    final checked = allChecked().length;
+    return checked != (total ?? _state?.checkBoxStates.length ?? 0);
   }
 
   /// Returns whether the checkbox with the given [id] is checked.
@@ -81,7 +86,13 @@ class MyCheckboxGroupController {
 
 /// Manages the check state of the [MyCheckbox]es below it.
 ///
-/// Only checkboxes that have an [MyCheckbox.id] take part. Use [controller] to
+/// Only checkboxes that have an [MyCheckbox.id] take part. The group holds the
+/// check state of every id, independently of which checkboxes are currently
+/// built: in a lazily built list (such as a `ListView.builder`), pass every
+/// id as [ids] so that [MyCheckboxGroupController.toggleAll],
+/// [MyCheckboxGroupController.allChecked] and
+/// [MyCheckboxGroupController.hasUnchecked] cover the checkboxes that are
+/// not built, and give initial values through [checkedIds]. Use [controller] to
 /// change the state from code and [onChangeGroup] to observe it. The [child]
 /// can
 /// be any widget tree containing checkboxes. For example:
@@ -105,6 +116,7 @@ class MyCheckboxGroup extends StatefulWidget {
     this.onChangeGroup,
     this.controller,
     this.checkedIds,
+    this.ids,
     this.maxChecked,
     this.titleMaxLine,
     this.customContentBuilder,
@@ -135,6 +147,14 @@ class MyCheckboxGroup extends StatefulWidget {
   /// The group's state is reset when the contents of this list change
   /// (compared by value).
   final List<String>? checkedIds;
+
+  /// The ids of every checkbox of the group, including ones that are not
+  /// built (for example off-screen in a lazily built list).
+  ///
+  /// Optional. When given, the group knows all of them up front (unchecked
+  /// unless in [checkedIds]), so batch operations and queries do not depend
+  /// on which checkboxes have been built. Compared by value.
+  final List<String>? ids;
 
   /// Called when the user tries to check more than [maxChecked] checkboxes.
   final VoidCallback? onOverloadChecked;
@@ -168,9 +188,12 @@ class MyCheckboxGroup extends StatefulWidget {
 
 /// The state of a [MyCheckboxGroup].
 class MyCheckboxGroupState extends State<MyCheckboxGroup> {
+  /// The check state of every checkbox known to the group, by id.
   ///
-  /// Manage the status of all child CheckBoxes
-  ///
+  /// This is the source of truth for the checkboxes of the group. It is
+  /// seeded from [MyCheckboxGroup.ids] and [MyCheckboxGroup.checkedIds], and
+  /// a checkbox that is not in it yet adds its own [MyCheckbox.checked] when
+  /// it is first inserted into the tree (never during build).
   Map<String, bool?> checkBoxStates = {};
 
   /// Whether a batch operation such as [toggleAll] is running, so that
@@ -183,7 +206,16 @@ class MyCheckboxGroupState extends State<MyCheckboxGroup> {
     // If there is a controller, set the state to the controller
     widget.controller?._state = this;
 
+    _syncIds(widget.ids);
     _syncCheckState(widget.checkedIds);
+  }
+
+  /// Adds the [ids] the group does not know yet, unchecked.
+  void _syncIds(List<String>? ids) {
+    if (ids == null) return;
+    for (final id in ids) {
+      checkBoxStates.putIfAbsent(id, () => false);
+    }
   }
 
   /// Synchronize the default selected id configured in the group to the status
@@ -203,6 +235,7 @@ class MyCheckboxGroupState extends State<MyCheckboxGroup> {
   @override
   void didUpdateWidget(MyCheckboxGroup oldWidget) {
     super.didUpdateWidget(oldWidget);
+    if (!listEquals(oldWidget.ids, widget.ids)) _syncIds(widget.ids);
     final oldCheckIds = oldWidget.checkedIds;
     final newCheckIds = widget.checkedIds;
     // Compare by value: callers (and MyRadioGroup) often build a fresh list
@@ -224,17 +257,36 @@ class MyCheckboxGroupState extends State<MyCheckboxGroup> {
     super.dispose();
   }
 
+  /// Returns the check state of the checkbox with the given [id], or
+  /// [fallback] when the group does not know the id.
   ///
-  /// Get the check status of a CheckBox based on its ID
-  ///
-  ///
-  bool? getCheckBoxStateById(String id, bool? checked) {
-    if (!checkBoxStates.containsKey(id)) checkBoxStates[id] = checked;
+  /// Does not change the group.
+  bool? checkStateOf(String id, [bool? fallback]) =>
+      checkBoxStates.containsKey(id) ? checkBoxStates[id] : fallback;
 
+  /// Adds the checkbox with the given [id] with its own [checked] value when
+  /// the group does not know it yet. Does not rebuild or notify.
+  ///
+  /// Called by [MyCheckbox] when it is inserted into the tree.
+  void register(String id, bool? checked) {
+    checkBoxStates.putIfAbsent(id, () => checked);
+  }
+
+  /// Returns the check state of the checkbox with the given [id], first
+  /// registering [checked] for it when the group does not know it yet.
+  @Deprecated(
+    'Use checkStateOf to read and register to add a checkbox; '
+    'this registers as a side effect.',
+  )
+  bool? getCheckBoxStateById(String id, bool? checked) {
+    register(id, checked);
     return checkBoxStates[id];
   }
 
   /// Check a single Checkbox
+  ///
+  /// The group rebuilds, which rebuilds only the checkboxes whose state
+  /// changed; [notify] is kept for compatibility and no longer matters.
   bool toggle(String id, bool? check, [bool notify = false]) {
     // Check whether the maximum number of check boxes set by the user is exceeded
     if (widget.maxChecked != null && (check ?? false)) {
@@ -248,17 +300,23 @@ class MyCheckboxGroupState extends State<MyCheckboxGroup> {
 
     if (_batching) return true;
 
-    if (notify) setState(() {});
+    _markChanged();
 
     _notifyChange();
 
     return true;
   }
 
+  void _markChanged() {
+    if (mounted) setState(() {});
+  }
+
   /// Toggle all CheckBox
   ///
-  /// [MyCheckboxGroup.onChangeGroup] is called once when anything changed;
-  /// [notify] controls whether the group rebuilds.
+  /// Covers every checkbox known to the group (see [MyCheckboxGroup.ids]),
+  /// built or not. [MyCheckboxGroup.onChangeGroup] is called once when
+  /// anything changed; [notify] is kept for compatibility and no longer
+  /// matters.
   void toggleAll(bool check, [bool notify = true]) {
     var isChanged = false;
     _batching = true;
@@ -273,7 +331,7 @@ class MyCheckboxGroupState extends State<MyCheckboxGroup> {
     }
 
     if (isChanged) {
-      if (notify) setState(() {});
+      _markChanged();
       _notifyChange();
     }
   }
@@ -297,7 +355,7 @@ class MyCheckboxGroupState extends State<MyCheckboxGroup> {
       _batching = false;
     }
 
-    setState(() {});
+    _markChanged();
     _notifyChange();
   }
 
@@ -319,25 +377,59 @@ class MyCheckboxGroupState extends State<MyCheckboxGroup> {
 }
 
 /// Exposes the [MyCheckboxGroupState] to the checkboxes below a group.
-class MyCheckboxGroupInherited extends InheritedWidget {
+///
+/// A checkbox that depends on it with its id as the aspect (see [of]) is
+/// rebuilt only when its own check state, or the group's configuration,
+/// changes.
+class MyCheckboxGroupInherited extends InheritedModel<String> {
   /// Creates an inherited widget that exposes [state] to [child].
-  const MyCheckboxGroupInherited(this.state, Widget child, {super.key})
-    : super(child: child);
+  MyCheckboxGroupInherited(this.state, Widget child, {super.key})
+    : group = state.widget,
+      states = Map.of(state.checkBoxStates),
+      super(child: child);
 
   /// The state of the enclosing group.
   final MyCheckboxGroupState state;
 
+  /// The group configuration when this widget was built.
+  final MyCheckboxGroup group;
+
+  /// A snapshot of [MyCheckboxGroupState.checkBoxStates] when this widget was
+  /// built.
+  final Map<String, bool?> states;
+
   ///
   /// Get the Group node on the tree
   ///
-  static MyCheckboxGroupInherited? of(BuildContext context) {
-    return context
-        .dependOnInheritedWidgetOfExactType<MyCheckboxGroupInherited>();
+  /// With an [id], the caller is rebuilt only when the check state of that id
+  /// or the group configuration changes; without one, on every change.
+  static MyCheckboxGroupInherited? of(BuildContext context, {String? id}) {
+    return InheritedModel.inheritFrom<MyCheckboxGroupInherited>(
+      context,
+      aspect: id,
+    );
   }
 
   @override
   bool updateShouldNotify(covariant MyCheckboxGroupInherited oldWidget) {
-    return true;
+    return state != oldWidget.state ||
+        group != oldWidget.group ||
+        !mapEquals(states, oldWidget.states);
+  }
+
+  @override
+  bool updateShouldNotifyDependent(
+    covariant MyCheckboxGroupInherited oldWidget,
+    Set<String> dependencies,
+  ) {
+    if (state != oldWidget.state || group != oldWidget.group) return true;
+    for (final id in dependencies) {
+      if (states[id] != oldWidget.states[id] ||
+          states.containsKey(id) != oldWidget.states.containsKey(id)) {
+        return true;
+      }
+    }
+    return false;
   }
 }
 

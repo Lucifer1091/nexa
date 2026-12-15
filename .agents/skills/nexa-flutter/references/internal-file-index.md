@@ -457,6 +457,7 @@ Files under `packages/*/lib/src/` are implementation details. Navigate them when
 | `packages/nexa_ui/lib/src/widgets/components/skeleton/index.dart` | internal export index | components / skeleton | 0 | no |
 | `packages/nexa_ui/lib/src/widgets/components/skeleton/my_skeleton.dart` | internal implementation | components / skeleton | 4 | no |
 | `packages/nexa_ui/lib/src/widgets/components/skeleton/my_skeleton_rowcol.dart` | internal implementation | components / skeleton | 5 | no |
+| `packages/nexa_ui/lib/src/widgets/components/skeleton/my_skeleton_shimmer.dart` | internal implementation | components / skeleton | 1 | no |
 | `packages/nexa_ui/lib/src/widgets/components/slider/index.dart` | internal export index | components / slider | 0 | no |
 | `packages/nexa_ui/lib/src/widgets/components/slider/my_slider.dart` | internal implementation | components / slider | 4 | no |
 | `packages/nexa_ui/lib/src/widgets/components/slider/my_slider_theme.dart` | internal implementation | components / slider | 17 | no |

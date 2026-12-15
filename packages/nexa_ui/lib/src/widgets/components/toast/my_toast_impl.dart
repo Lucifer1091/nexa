@@ -55,8 +55,19 @@ class _MyToastImpl {
     final alignedToasts = _alignedToasts(toast);
     final int toastIndex = alignedToasts.indexOf(toast);
     if (toastIndex == -1) return const _ToastStackTransform();
+    return _stackTransformAt(
+      alignedToasts,
+      toastIndex,
+      isExpanded: _isStackExpanded(alignedToasts),
+    );
+  }
 
-    final bool isExpanded = _isStackExpanded(alignedToasts);
+  static _ToastStackTransform _stackTransformAt(
+    List<_ActiveToastOverlay> alignedToasts,
+    int toastIndex, {
+    required bool isExpanded,
+  }) {
+    final toast = alignedToasts[toastIndex];
     final double direction = toast.alignment.y < 0 ? 1 : -1;
     final double offsetY =
         direction *
@@ -98,9 +109,36 @@ class _MyToastImpl {
     );
   }
 
+  /// Rebuilds the toasts at the alignment of [toast] whose place in the stack
+  /// differs from the one they were last built with; the others are left
+  /// alone.
   static void _rebuildAlignedToasts(_ActiveToastOverlay toast) {
-    for (final other in _alignedToasts(toast)) {
-      if (other.overlayEntry.mounted) other.overlayEntry.markNeedsBuild();
+    final alignedToasts = _alignedToasts(toast);
+    final bool isExpanded = _isStackExpanded(alignedToasts);
+    for (int index = 0; index < alignedToasts.length; index++) {
+      final other = alignedToasts[index];
+      if (!other.overlayEntry.mounted) continue;
+      final transform = _stackTransformAt(
+        alignedToasts,
+        index,
+        isExpanded: isExpanded,
+      );
+      if (transform != other.builtTransform) {
+        other.overlayEntry.markNeedsBuild();
+      }
+    }
+  }
+
+  /// Closes the oldest toasts at the alignment of [toast] until at most
+  /// [maxVisible] are left.
+  static void _enforceMaxVisible(_ActiveToastOverlay toast, int? maxVisible) {
+    if (maxVisible == null) return;
+    final alignedToasts = _alignedToasts(toast);
+    final int excess = alignedToasts.length - maxVisible;
+    for (int index = 0; index < excess; index++) {
+      final oldest = alignedToasts[index];
+      if (identical(oldest, toast)) break;
+      oldest.close?.call();
     }
   }
 
@@ -122,9 +160,11 @@ class _MyToastImpl {
   static MyToastHandle _showToast({
     required Alignment alignment,
     required bool expandOnHover,
+    required int? maxVisible,
     required Widget Function({
       required MyToastHandle controller,
       required _ActiveToastOverlay toast,
+      required _ToastStackTransform stackTransform,
     })
     builder,
     BuildContext? context,
@@ -175,13 +215,27 @@ class _MyToastImpl {
 
     overlayEntry = OverlayEntry(
       builder: (overlayContext) {
-        Widget child = builder(controller: toastController, toast: activeToast);
+        // The Overlay rebuilds every entry whenever an entry is inserted or
+        // removed. Reuse the widget built for this toast while its place in
+        // the stack is unchanged, so its subtree is not rebuilt.
+        final stackTransform = _resolveStackTransform(activeToast);
+        final Widget? cached = activeToast.builtChild;
+        if (cached != null && stackTransform == activeToast.builtTransform) {
+          return cached;
+        }
+        activeToast.builtTransform = stackTransform;
+
+        Widget child = builder(
+          controller: toastController,
+          toast: activeToast,
+          stackTransform: stackTransform,
+        );
 
         if (capturedThemes != null) {
           child = capturedThemes.wrap(child);
         }
 
-        return _ToastEntryLifecycle(
+        return activeToast.builtChild = _ToastEntryLifecycle(
           // The toast widget can be disposed without close() running, when
           // the Overlay itself is torn down before the toast times out.
           // Release the entry then instead of keeping it registered forever.
@@ -200,10 +254,12 @@ class _MyToastImpl {
       overlayState: resolvedOverlayState,
       overlayEntry: overlayEntry,
       expandOnHover: expandOnHover,
-    );
+    )..close = toastController.close;
     _activeToasts(resolvedOverlayState).add(activeToast);
 
     resolvedOverlayState.insert(overlayEntry);
+    // Closing the oldest toasts restacks the remaining ones as well.
+    _enforceMaxVisible(activeToast, maxVisible);
     _rebuildAlignedToasts(activeToast);
 
     return toastController;
@@ -226,23 +282,25 @@ class _MyToastImpl {
       overlayState: overlayState,
       alignment: toastSetting.toastAlignment,
       expandOnHover: toastSetting.expandOnHover,
+      maxVisible: toastSetting.maxVisible,
       onDisposed: onDisposed,
-      builder: ({required controller, required toast}) {
-        final stackTransform = _resolveStackTransform(toast);
-        return ToastSlider(
-          toastController: controller,
-          leading: leading,
-          title: title,
-          trailing: trailing,
-          toastSetting: toastSetting,
-          toastStyle: toastStyle,
-          stackOffsetY: stackTransform.offsetY,
-          stackScale: stackTransform.scale,
-          onHeightChanged: (height) => _updateToastHeight(toast, height),
-          onHoverChanged: (isHovering) => _updateToastHover(toast, isHovering),
-          onTapped: onTapped,
-        );
-      },
+      builder:
+          ({required controller, required toast, required stackTransform}) {
+            return ToastSlider(
+              toastController: controller,
+              leading: leading,
+              title: title,
+              trailing: trailing,
+              toastSetting: toastSetting,
+              toastStyle: toastStyle,
+              stackOffsetY: stackTransform.offsetY,
+              stackScale: stackTransform.scale,
+              onHeightChanged: (height) => _updateToastHeight(toast, height),
+              onHoverChanged: (isHovering) =>
+                  _updateToastHover(toast, isHovering),
+              onTapped: onTapped,
+            );
+          },
     );
   }
 }
@@ -261,13 +319,34 @@ class _ActiveToastOverlay {
   final bool expandOnHover;
   bool isHovering = false;
   double height = 0;
+
+  /// Closes this toast; set right after the toast is created.
+  VoidCallback? close;
+
+  /// The stack transform this toast was last built with, or null before its
+  /// first build.
+  _ToastStackTransform? builtTransform;
+
+  /// The widget last built for [builtTransform], reused while the transform
+  /// stays the same.
+  Widget? builtChild;
 }
 
+@immutable
 class _ToastStackTransform {
   const _ToastStackTransform({this.offsetY = 0, this.scale = 1});
 
   final double offsetY;
   final double scale;
+
+  @override
+  bool operator ==(Object other) =>
+      other is _ToastStackTransform &&
+      other.offsetY == offsetY &&
+      other.scale == scale;
+
+  @override
+  int get hashCode => Object.hash(offsetY, scale);
 }
 
 /// Calls [onDisposed] after the frame in which this widget is disposed, so

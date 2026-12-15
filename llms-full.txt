@@ -18,7 +18,7 @@ Never import `package:nexa_*/src/...`.
 
 ## Public entrypoints
 
-- `package:nexa/nexa.dart` — 951 symbols
+- `package:nexa/nexa.dart` — 952 symbols
 - `package:nexa_core/date.dart` — 13 symbols
 - `package:nexa_core/duration.dart` — 1 symbols
 - `package:nexa_core/iterable.dart` — 21 symbols
@@ -35,10 +35,10 @@ Never import `package:nexa_*/src/...`.
 - `package:nexa_theme/localization.dart` — 4 symbols
 - `package:nexa_theme/nexa_theme.dart` — 54 symbols
 - `package:nexa_theme/themes.dart` — 41 symbols
-- `package:nexa_ui/components.dart` — 652 symbols
+- `package:nexa_ui/components.dart` — 653 symbols
 - `package:nexa_ui/components/actions.dart` — 33 symbols
 - `package:nexa_ui/components/data_display.dart` — 111 symbols
-- `package:nexa_ui/components/feedback.dart` — 98 symbols
+- `package:nexa_ui/components/feedback.dart` — 99 symbols
 - `package:nexa_ui/components/forms.dart` — 165 symbols
 - `package:nexa_ui/components/media.dart` — 23 symbols
 - `package:nexa_ui/components/navigation.dart` — 108 symbols
@@ -48,7 +48,7 @@ Never import `package:nexa_*/src/...`.
 - `package:nexa_ui/extensions/widget.dart` — 9 symbols
 - `package:nexa_ui/files.dart` — 1 symbols
 - `package:nexa_ui/layout.dart` — 11 symbols
-- `package:nexa_ui/nexa_ui.dart` — 881 symbols
+- `package:nexa_ui/nexa_ui.dart` — 882 symbols
 - `package:nexa_ui/theme.dart` — 49 symbols
 - `package:nexa_ui/utilities.dart` — 151 symbols
 
@@ -2771,7 +2771,13 @@ Owned public members:
 
 Manages the check state of the [MyCheckbox]es below it.
 
-Only checkboxes that have an [MyCheckbox.id] take part. Use [controller] to
+Only checkboxes that have an [MyCheckbox.id] take part. The group holds the
+check state of every id, independently of which checkboxes are currently
+built: in a lazily built list (such as a `ListView.builder`), pass every
+id as [ids] so that [MyCheckboxGroupController.toggleAll],
+[MyCheckboxGroupController.allChecked] and
+[MyCheckboxGroupController.hasUnchecked] cover the checkboxes that are
+not built, and give initial values through [checkedIds]. Use [controller] to
 change the state from code and [onChangeGroup] to observe it. The [child]
 can
 be any widget tree containing checkboxes. For example:
@@ -2790,8 +2796,9 @@ MyCheckboxGroup(
 
 Owned public members:
 - `State<StatefulWidget> createState ()`
-- `const MyCheckboxGroup ({required this.child, super.key, this.onChangeGroup, this.controller, this.checkedIds, this.maxChecked, this.titleMaxLine, this.customContentBuilder, this.contentDirection, this.shape, this.spacing, this.customIconBuilder, this.onOverloadChecked})`
+- `const MyCheckboxGroup ({required this.child, super.key, this.onChangeGroup, this.controller, this.checkedIds, this.ids, this.maxChecked, this.titleMaxLine, this.customContentBuilder, this.contentDirection, this.shape, this.spacing, this.customIconBuilder, this.onOverloadChecked})`
 - `final List<String>? checkedIds;`
+- `final List<String>? ids;`
 - `final MyCheckboxGroupController? controller;`
 - `final MyCheckboxShape? shape;`
 - `final MyContentBuilder? customContentBuilder;`
@@ -2847,7 +2854,7 @@ Owned public members:
 - `List<String> allChecked ()`
 - `List<String> allUnChecked ()`
 - `bool checked (String id)`
-- `bool hasUnchecked (int total)`
+- `bool hasUnchecked ([int? total])`
 - `void deselectWhere (List<String> ids)`
 - `void reverseAll ()`
 - `void selectWhere (List<String> ids)`
@@ -2859,15 +2866,22 @@ Owned public members:
 - Kind: class
 - Import: `package:nexa_ui/components/forms.dart`
 - Source: `packages/nexa_ui/lib/src/widgets/components/checkbox/my_check_box_group.dart`
-- Signature: `class MyCheckboxGroupInherited extends InheritedWidget`
+- Signature: `class MyCheckboxGroupInherited extends InheritedModel<String>`
 
 Exposes the [MyCheckboxGroupState] to the checkboxes below a group.
 
+A checkbox that depends on it with its id as the aspect (see [of]) is
+rebuilt only when its own check state, or the group's configuration,
+changes.
+
 Owned public members:
+- `MyCheckboxGroupInherited (this.state, Widget child, {super.key})`
 - `bool updateShouldNotify (covariant MyCheckboxGroupInherited oldWidget)`
-- `const MyCheckboxGroupInherited (this.state, Widget child, {super.key})`
+- `bool updateShouldNotifyDependent (covariant MyCheckboxGroupInherited oldWidget, Set<String> dependencies)`
+- `final Map<String, bool?> states;`
+- `final MyCheckboxGroup group;`
 - `final MyCheckboxGroupState state;`
-- `static MyCheckboxGroupInherited? of (BuildContext context)`
+- `static MyCheckboxGroupInherited? of (BuildContext context, {String? id})`
 
 ### `MyCheckboxGroupState`
 
@@ -2882,10 +2896,12 @@ Owned public members:
 - `Map<String, bool?> checkBoxStates;`
 - `Widget build (BuildContext context)`
 - `bool toggle (String id, bool? check, [bool notify = false])`
+- `bool? checkStateOf (String id, [bool? fallback])`
 - `bool? getCheckBoxStateById (String id, bool? checked)`
 - `void didUpdateWidget (MyCheckboxGroup oldWidget)`
 - `void dispose ()`
 - `void initState ()`
+- `void register (String id, bool? checked)`
 - `void toggleAll (bool check, [bool notify = true])`
 
 ### `MyCheckboxShape`
@@ -2929,6 +2945,7 @@ Owned public members:
 - `Widget build (BuildContext context)`
 - `bool canNotCancel;`
 - `bool? checked;`
+- `void didChangeDependencies ()`
 - `void didUpdateWidget (MyCheckbox oldWidget)`
 - `void dispose ()`
 - `void initState ()`
@@ -3822,6 +3839,7 @@ Owned public members:
 - `final Widget child;`
 - `final bool closeOnTapOutside;`
 - `final bool matchInputWidth;`
+- `static int get debugKeyHandlerCount`
 
 ### `MyAutoCompleteCompleter`
 
@@ -5291,11 +5309,21 @@ Owned public members:
 
 Delegate backed by an indexed widget builder.
 
+Items are built lazily, only when they scroll into view, so prefer it to
+[MySelectItemList] for long lists such as a country picker: rebuilding the
+popup (for example on each search keystroke) then builds only the visible
+options.
+
 Owned public members:
 - `Widget? build (BuildContext context, int index)`
-- `const MySelectItemBuilder ({required this.builder, this.itemCount})`
+- `bool get preferShrinkWrap`
+- `const MySelectItemBuilder ({required this.builder, this.itemCount, this.itemExtent, this.indexOfValue, this.shrinkWrap = false})`
 - `final Widget? Function(BuildContext context, int index) builder;`
+- `final bool shrinkWrap;`
+- `final double? itemExtent;`
+- `final int? Function(Object? value)? indexOfValue;`
 - `final int? itemCount;`
+- `int? indexOf (Object? value)`
 
 ### `MySelectItemDelegate`
 
@@ -5310,7 +5338,9 @@ Owned public members:
 - `Widget? build (BuildContext context, int index)`
 - `bool get preferShrinkWrap`
 - `const MySelectItemDelegate ()`
+- `double? get itemExtent`
 - `int? get itemCount`
+- `int? indexOf (Object? value)`
 - `static const empty;`
 
 ### `MySelectItemList`
@@ -5322,12 +5352,16 @@ Owned public members:
 
 Delegate backed by a static list of widgets.
 
+Every widget of the list is created up front, each time the delegate is
+created; for long lists prefer [MySelectItemBuilder].
+
 Owned public members:
 - `Widget build (BuildContext context, int index)`
 - `bool get preferShrinkWrap`
 - `const MySelectItemList (this.children)`
 - `final List<Widget> children;`
 - `int get itemCount`
+- `int? indexOf (Object? value)`
 
 ### `MySelectItemsBuilder`
 
@@ -8653,7 +8687,7 @@ import 'package:nexa_ui/components/feedback.dart';
 
 ### Related public symbols
 
-`MySkeleton`, `MySkeletonAnimation`, `MySkeletonDirection`, `MySkeletonItem`, `MySkeletonItemStyle`, `MySkeletonRowCol`, `MySkeletonRowColStyle`, `MySkeletonStyle`, `MySkeletonTheme`
+`MySkeleton`, `MySkeletonAnimation`, `MySkeletonDirection`, `MySkeletonItem`, `MySkeletonItemStyle`, `MySkeletonRowCol`, `MySkeletonRowColStyle`, `MySkeletonScope`, `MySkeletonStyle`, `MySkeletonTheme`
 
 ### `MySkeleton`
 
@@ -8672,6 +8706,11 @@ The default constructor builds one of the presets of [MySkeletonTheme];
 ```dart
 MySkeleton.card(mediaHeight: 120)
 ```
+
+All skeletons share one animation clock and lay the highlight out in a
+shared space, so the bands line up across placeholders. Wrap a loading
+layout in a [MySkeletonScope] to use its bounds as that space; without a
+scope the screen is used.
 
 Owned public members:
 - `State<MySkeleton> createState ()`
@@ -8781,6 +8820,40 @@ The layout style of a [MySkeletonRowCol].
 Owned public members:
 - `const MySkeletonRowColStyle ({this.rowSpacing = _defaultRowSpacing})`
 - `final double Function(BuildContext) rowSpacing;`
+
+### `MySkeletonScope`
+
+- Kind: class
+- Import: `package:nexa_ui/components/feedback.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/skeleton/my_skeleton_shimmer.dart`
+- Signature: `class MySkeletonScope extends StatefulWidget`
+
+Shares one shimmer animation among the [MySkeleton]s below it.
+
+Every skeleton in the subtree reads its highlight position from a single
+ticker owned by the scope, and the highlight is laid out across the bounds
+of the scope instead of each placeholder. The bands of all placeholders
+therefore line up and move together, like one sheet of light passing over
+the whole loading layout.
+
+Wrap a loading list or page in a scope:
+
+```dart
+MySkeletonScope(
+  child: ListView(
+    children: [for (var i = 0; i < 20; i++) MySkeleton.lines()],
+  ),
+)
+```
+
+Skeletons without a scope share an app-wide clock and lay the highlight
+out across the screen, so they stay in step as well. The ticker only runs
+while at least one animated skeleton is shown.
+
+Owned public members:
+- `State<MySkeletonScope> createState ()`
+- `const MySkeletonScope ({required this.child, super.key})`
+- `final Widget child;`
 
 ### `MySkeletonStyle`
 
@@ -9054,8 +9127,8 @@ Pass it to `MyToast.show` or configure it for the whole app with
 `MyToast.init`.
 
 Owned public members:
-- `MySlidingToastSetting copyWith ({double? maxWidth, double? maxHeight, Curve? curve, Duration? animationDuration, Duration? displayDuration, bool? showReverseAnimation, double? progressBarHeight, bool? showProgressBar, bool? disableMultiTapping, bool? pauseOnHover, bool? dismissible, bool? expandOnHover, MyToastPosition? toastStartPosition, Alignment? toastAlignment, EdgeInsets? padding})`
-- `const MySlidingToastSetting ({this.maxWidth, this.maxHeight, this.curve = Curves.easeOutCubic, this.animationDuration = const Duration(milliseconds: 500), this.displayDuration = const Duration(seconds: 3), this.showReverseAnimation = true, this.showProgressBar = true, this.progressBarHeight = 3, this.disableMultiTapping = false, this.pauseOnHover = false, this.dismissible = true, this.expandOnHover = false, this.toastStartPosition = MyToastPosition.bottom, this.toastAlignment = Alignment.bottomCenter, this.padding = const EdgeInsets.all(10)})`
+- `MySlidingToastSetting copyWith ({double? maxWidth, double? maxHeight, Curve? curve, Duration? animationDuration, Duration? displayDuration, bool? showReverseAnimation, double? progressBarHeight, bool? showProgressBar, bool? disableMultiTapping, bool? pauseOnHover, bool? dismissible, bool? expandOnHover, MyToastPosition? toastStartPosition, Alignment? toastAlignment, EdgeInsets? padding, int? maxVisible})`
+- `const MySlidingToastSetting ({this.maxWidth, this.maxHeight, this.curve = Curves.easeOutCubic, this.animationDuration = const Duration(milliseconds: 500), this.displayDuration = const Duration(seconds: 3), this.showReverseAnimation = true, this.showProgressBar = true, this.progressBarHeight = 3, this.disableMultiTapping = false, this.pauseOnHover = false, this.dismissible = true, this.expandOnHover = false, this.toastStartPosition = MyToastPosition.bottom, this.toastAlignment = Alignment.bottomCenter, this.padding = const EdgeInsets.all(10), this.maxVisible = defaultMaxVisible})`
 - `final Alignment toastAlignment;`
 - `final Curve curve;`
 - `final Duration animationDuration;`
@@ -9071,6 +9144,8 @@ Owned public members:
 - `final double progressBarHeight;`
 - `final double? maxHeight;`
 - `final double? maxWidth;`
+- `final int? maxVisible;`
+- `static const int defaultMaxVisible;`
 
 ### `MyToast`
 
@@ -10476,26 +10551,42 @@ strip of index letters.
 
 Tapping or dragging on the strip scrolls to the matching section.
 
+[builder] builds each section's whole content as one widget, and every
+section is built up front. For long lists (a contacts list with thousands
+of rows) use [itemCount] + [itemBuilder] instead: rows are built lazily,
+so only the rows near the viewport (plus the first row of each section)
+are built. Give [itemExtent] when rows share a height.
+
 ```dart
 MyIndexes(
   indexList: const ['A', 'B', 'C'],
   builder: (context, index) => Text('Items for $index'),
 )
+
+MyIndexes(
+  indexList: letters,
+  itemCount: (index) => contacts[index]!.length,
+  itemExtent: 48,
+  itemBuilder: (context, index, i) => Text(contacts[index]![i]),
+)
 ```
 
 Owned public members:
 - `State<MyIndexes> createState ()`
-- `const MyIndexes ({required this.builder, super.key, this.indexList, this.indexListMaxHeight = 0.8, this.sticky = true, this.stickyOffset = 0, this.capsuleTheme = false, this.reverse = false, this.scrollController, this.onChange, this.onSelect, this.anchorBuilder, this.indexBuilder})`
+- `const MyIndexes ({super.key, this.builder, this.itemCount, this.itemBuilder, this.itemExtent, this.indexList, this.indexListMaxHeight = 0.8, this.sticky = true, this.stickyOffset = 0, this.capsuleTheme = false, this.reverse = false, this.scrollController, this.onChange, this.onSelect, this.anchorBuilder, this.indexBuilder})`
 - `final List<String>? indexList;`
 - `final ScrollController? scrollController;`
 - `final Widget Function(BuildContext context, String index, bool isActive)? indexBuilder;`
-- `final Widget? Function(BuildContext context, String index) builder;`
+- `final Widget Function(BuildContext context, String index, int itemIndex)? itemBuilder;`
+- `final Widget? Function(BuildContext context, String index)? builder;`
 - `final Widget? Function(BuildContext context, String index, bool isPinnedToTop)? anchorBuilder;`
 - `final bool? capsuleTheme;`
 - `final bool? reverse;`
 - `final bool? sticky;`
 - `final double? indexListMaxHeight;`
+- `final double? itemExtent;`
 - `final double? stickyOffset;`
+- `final int Function(String index)? itemCount;`
 - `final void Function(String index)? onChange;`
 - `final void Function(String index)? onSelect;`
 
@@ -11280,11 +11371,16 @@ Owned public members:
 - Source: `packages/nexa_ui/lib/src/widgets/components/text/read_more_text.dart`
 - Signature: `class MyReadMoreText extends StatefulWidget`
 
-Selectable text that is collapsed when it is long and can be expanded
-with a trailing "read more" link.
+Text that is collapsed when it is long and can be expanded with a
+trailing "read more" link.
 
 The text is collapsed by [trimLength] characters or [trimLines] lines,
-depending on [trimMode]. It needs a bounded width.
+depending on [trimMode]. [MyTrimMode.line] needs a bounded width; its
+measurement is cached while the text, style, width and line count stay the
+same, so rebuilds and toggling the link don't measure again.
+
+The text is selectable by default; set [selectable] to false to render a
+lighter [Text.rich], for example in long lists.
 
 ```dart
 MyReadMoreText(longText, trimMode: MyTrimMode.line, trimLines: 3)
@@ -11292,7 +11388,7 @@ MyReadMoreText(longText, trimMode: MyTrimMode.line, trimLines: 3)
 
 Owned public members:
 - `MyReadMoreTextState createState ()`
-- `const MyReadMoreText (this.data, {super.key, this.trimExpandedText, this.trimCollapsedText, this.colorClickableText, this.trimLength = 240, this.trimLines = 2, this.trimMode = MyTrimMode.length, this.style, this.textAlign, this.textDirection, this.locale, this.textScaleFactor, this.semanticsLabel})`
+- `const MyReadMoreText (this.data, {super.key, this.trimExpandedText, this.trimCollapsedText, this.colorClickableText, this.trimLength = 240, this.trimLines = 2, this.trimMode = MyTrimMode.length, this.style, this.textAlign, this.textDirection, this.locale, this.textScaleFactor, this.semanticsLabel, this.selectable = true})`
 - `final Color? colorClickableText;`
 - `final Locale? locale;`
 - `final MyTrimMode trimMode;`
@@ -11304,6 +11400,7 @@ Owned public members:
 - `final TextDirection? textDirection;`
 - `final TextScaler? textScaleFactor;`
 - `final TextStyle? style;`
+- `final bool selectable;`
 - `final int trimLength;`
 - `final int trimLines;`
 
@@ -11318,6 +11415,7 @@ The state of a [MyReadMoreText].
 
 Owned public members:
 - `Widget build (BuildContext context)`
+- `static int get debugMeasureCount`
 - `void dispose ()`
 
 ### `MyStartAngleAlignment`
@@ -11461,7 +11559,8 @@ MyTimeCounter(
 
 Owned public members:
 - `State<MyTimeCounter> createState ()`
-- `const MyTimeCounter ({required this.time, super.key, this.autoStart = true, this.content, this.format = 'HH:mm:ss', this.millisecond = false, this.size = MyTimeCounterSize.medium, this.splitWithUnit = false, this.theme = MyTimeCounterTheme.defaultTheme, this.style, this.onChange, this.onFinish, this.direction = MyTimeCounterDirection.down, this.controller})`
+- `const MyTimeCounter ({required this.time, super.key, this.autoStart = true, this.content, this.format = 'HH:mm:ss', this.millisecond = false, this.size = MyTimeCounterSize.medium, this.splitWithUnit = false, this.theme = MyTimeCounterTheme.defaultTheme, this.style, this.onChange, this.onFinish, this.direction = MyTimeCounterDirection.down, this.controller, this.updateInterval})`
+- `final Duration? updateInterval;`
 - `final MyTimeCounterController? controller;`
 - `final MyTimeCounterDirection direction;`
 - `final MyTimeCounterSize size;`
@@ -11869,11 +11968,12 @@ A [MyTreeNode] that holds a [data] item and is shown as a row of a
 [MyTree].
 
 Owned public members:
-- `MyTreeItemNode ({required this.data, this.children = const [], this.expanded = false, this.selected = false})`
+- `MyTreeItemNode ({required this.data, this.children = const [], this.expanded = false, this.selected = false, Object? key})`
 - `MyTreeItemNode<T> updateChildren (List<MyTreeNode<T>> children)`
 - `MyTreeItemNode<T> updateState ({bool? expanded, bool? selected})`
 - `bool operator == (Object other)`
 - `final List<MyTreeNode<T>> children;`
+- `final Object key;`
 - `final T data;`
 - `final bool expanded;`
 - `final bool selected;`
@@ -11889,8 +11989,8 @@ Owned public members:
 A node of a [MyTree].
 
 A node knows its [children] and whether it is [expanded] or [selected].
-Nodes
-are immutable, [updateState] and [updateChildren] return changed copies.
+Nodes are immutable, [updateState] and [updateChildren] return changed
+copies that keep the node's [key].
 
 Use [MyTreeItemNode] for the nodes that are shown and [MyTreeRootNode] to
 group nodes without showing the group.
@@ -11899,7 +11999,9 @@ Owned public members:
 - `List<MyTreeNode<T>> get children`
 - `MyTreeNode<T> updateChildren (List<MyTreeNode<T>> children)`
 - `MyTreeNode<T> updateState ({bool? expanded, bool? selected})`
+- `Object get key`
 - `bool get expanded`
+- `bool get indeterminate`
 - `bool get leaf`
 - `bool get selected`
 
@@ -12012,13 +12114,14 @@ A [MyTreeNode] that groups [children] without being shown itself.
 It is always expanded and never selected.
 
 Owned public members:
-- `MyTreeRootNode ({required this.children})`
+- `MyTreeRootNode ({required this.children, Object? key})`
 - `MyTreeRootNode<T> updateChildren (List<MyTreeNode<T>> children)`
 - `MyTreeRootNode<T> updateState ({bool? expanded, bool? selected})`
 - `bool get expanded`
 - `bool get selected`
 - `bool operator == (Object other)`
 - `final List<MyTreeNode<T>> children;`
+- `final Object key;`
 - `int get hashCode`
 
 ### `MyTreeSelectionDefaultHandler`
@@ -16199,6 +16302,7 @@ Owned public members:
 - `String? debugLabel;`
 - `bool get enabled`
 - `bool get validForMouseTracker`
+- `bool hitTest (BoxHitTestResult result, {required Offset position})`
 - `set cursor (MouseCursor value)`
 - `set enabled (bool value)`
 - `set groupId (Object? value)`
@@ -24539,6 +24643,7 @@ Files under `packages/*/lib/src/` are implementation details. Navigate them when
 | `packages/nexa_ui/lib/src/widgets/components/skeleton/index.dart` | internal export index | components / skeleton | 0 | no |
 | `packages/nexa_ui/lib/src/widgets/components/skeleton/my_skeleton.dart` | internal implementation | components / skeleton | 4 | no |
 | `packages/nexa_ui/lib/src/widgets/components/skeleton/my_skeleton_rowcol.dart` | internal implementation | components / skeleton | 5 | no |
+| `packages/nexa_ui/lib/src/widgets/components/skeleton/my_skeleton_shimmer.dart` | internal implementation | components / skeleton | 1 | no |
 | `packages/nexa_ui/lib/src/widgets/components/slider/index.dart` | internal export index | components / slider | 0 | no |
 | `packages/nexa_ui/lib/src/widgets/components/slider/my_slider.dart` | internal implementation | components / slider | 4 | no |
 | `packages/nexa_ui/lib/src/widgets/components/slider/my_slider_theme.dart` | internal implementation | components / slider | 17 | no |

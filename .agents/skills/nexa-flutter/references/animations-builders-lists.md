@@ -1415,6 +1415,7 @@ Owned public members:
 - `String? debugLabel;`
 - `bool get enabled`
 - `bool get validForMouseTracker`
+- `bool hitTest (BoxHitTestResult result, {required Offset position})`
 - `set cursor (MouseCursor value)`
 - `set enabled (bool value)`
 - `set groupId (Object? value)`

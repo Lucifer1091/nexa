@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:math';
 
+import 'package:clock/clock.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:nexa_core/nexa_core.dart';
@@ -50,6 +51,7 @@ class MyTimeCounter extends StatefulWidget {
     this.onFinish,
     this.direction = MyTimeCounterDirection.down,
     this.controller,
+    this.updateInterval,
   });
 
   /// Whether the timer starts on its own once it is built or reset.
@@ -99,7 +101,8 @@ class MyTimeCounter extends StatefulWidget {
   /// [splitWithUnit].
   final MyTimeCounterStyle? style;
 
-  /// Called with the current time in milliseconds on every tick.
+  /// Called with the current time in milliseconds on every update, see
+  /// [updateInterval].
   final void Function(int time)? onChange;
 
   /// Called when the timer reaches its end.
@@ -113,6 +116,18 @@ class MyTimeCounter extends StatefulWidget {
   /// Controls the timer from outside.
   final MyTimeCounterController? controller;
 
+  /// How often the counter rebuilds and calls [onChange] while it runs.
+  ///
+  /// By default it updates when the displayed text changes: every second for
+  /// `HH:mm:ss`, every minute for `HH:mm`, and every frame when milliseconds
+  /// are shown or [content] is set (its resolution is unknown). Updates are
+  /// aligned to the displayed unit, so a value changes exactly when the time
+  /// crosses it. A duration under a millisecond updates every frame.
+  ///
+  /// The time is measured against the wall clock, so it stays right when
+  /// updates are delayed, for example while the app is suspended.
+  final Duration? updateInterval;
+
   @override
   State<MyTimeCounter> createState() => _MyTimeCounterState();
 }
@@ -121,10 +136,46 @@ class _MyTimeCounterState extends State<MyTimeCounter>
     with SingleTickerProviderStateMixin {
   late MyTimeCounterStyle _style;
   late Map<String, String> timeUnitMap;
+
+  // Drives per-frame updates; [_timer] drives the others.
   Ticker? _ticker;
+  Timer? _timer;
+
+  // The time shown, in milliseconds.
   int _time = 0;
-  int _tempMilliseconds = 0;
   int _maxTime = 0;
+
+  // When the current run started (wall clock) and [_time] at that moment;
+  // null while stopped.
+  DateTime? _runStart;
+  int _runStartTime = 0;
+
+  bool get _running => _runStart != null;
+
+  bool get _isDown => widget.direction == MyTimeCounterDirection.down;
+
+  bool get _finished => _isDown ? _time <= 0 : _time >= _maxTime;
+
+  String get _format => widget.millisecond
+      ? '${widget.format.replaceAll(RegExp(r':S+$'), '')}:SSS'
+      : widget.format;
+
+  /// The time between updates in milliseconds, or null to update every
+  /// frame.
+  int? get _unit {
+    final Duration? interval = widget.updateInterval;
+    if (interval != null) {
+      return interval.inMilliseconds > 0 ? interval.inMilliseconds : null;
+    }
+    if (widget.content != null) return null;
+    final String format = _format;
+    if (format.contains('S')) return null;
+    if (format.contains('s')) return Duration.millisecondsPerSecond;
+    if (format.contains('m')) return Duration.millisecondsPerMinute;
+    if (format.contains('H')) return Duration.millisecondsPerHour;
+    if (format.contains('D')) return Duration.millisecondsPerDay;
+    return Duration.millisecondsPerSecond;
+  }
 
   @override
   void initState() {
@@ -173,50 +224,103 @@ class _MyTimeCounterState extends State<MyTimeCounter>
     }
     if (widget.time != oldWidget.time) {
       resetTimer(widget.time, false);
+    } else if (_running &&
+        (widget.format != oldWidget.format ||
+            widget.millisecond != oldWidget.millisecond ||
+            (widget.content == null) != (oldWidget.content == null) ||
+            widget.updateInterval != oldWidget.updateInterval)) {
+      // The update rate may have changed.
+      _cancelUpdates();
+      _scheduleUpdate();
     }
   }
 
   @override
   void dispose() {
+    _timer?.cancel();
     _ticker?.dispose();
     widget.controller?.removeListener(_onControllerChanged);
     super.dispose();
   }
 
+  /// The time now, measured from the wall clock while running.
+  int _currentTime() {
+    final DateTime? runStart = _runStart;
+    if (runStart == null) return _time;
+    // A wall clock set backwards must not run the counter backwards.
+    final int elapsed = max(0, clock.now().difference(runStart).inMilliseconds);
+    return _isDown
+        ? max(_runStartTime - elapsed, 0)
+        : min(_runStartTime + elapsed, _maxTime);
+  }
+
+  /// Whether [a] and [b] are shown the same.
+  bool _sameDisplay(int a, int b) {
+    final int? unit = _unit;
+    return unit == null ? a == b : a ~/ unit == b ~/ unit;
+  }
+
+  void _cancelUpdates() {
+    _timer?.cancel();
+    _timer = null;
+    _ticker?.stop();
+  }
+
+  /// Schedules the next update: the next frame, or the moment the shown
+  /// value changes (or the counter finishes).
+  void _scheduleUpdate() {
+    final int? unit = _unit;
+    if (unit == null) {
+      _ticker ??= createTicker((_) => _update());
+      if (!_ticker!.isActive) unawaited(_ticker!.start());
+      return;
+    }
+    final int delay;
+    if (_isDown) {
+      // The display truncates, so it changes once the time drops below the
+      // current multiple of [unit].
+      delay = min(_time % unit + 1, _time);
+    } else {
+      delay = min(unit - _time % unit, _maxTime - _time);
+    }
+    _timer = Timer(Duration(milliseconds: max(delay, 0)), _update);
+  }
+
+  void _update() {
+    _timer = null;
+    if (!mounted || !_running) return;
+    final int time = _currentTime();
+    if (!_sameDisplay(time, _time) || _unit == null) {
+      setState(() => _time = time);
+      widget.onChange?.call(time);
+    } else {
+      _time = time;
+    }
+    if (_finished) {
+      pauseTimer();
+      widget.onFinish?.call();
+      return;
+    }
+    if (_timer == null && !(_ticker?.isActive ?? false)) _scheduleUpdate();
+  }
+
   void startTimer() {
-    if (_ticker?.isActive ?? false) return;
-
-    _tempMilliseconds = 0;
-    _ticker ??= createTicker((Duration elapsed) {
-      if ((widget.direction == MyTimeCounterDirection.down && _time > 0) ||
-          widget.direction == MyTimeCounterDirection.up && _time < _maxTime) {
-        setState(() {
-          if (widget.direction == MyTimeCounterDirection.down) {
-            _time = max(
-              _time - (elapsed.inMilliseconds - _tempMilliseconds),
-              0,
-            );
-          } else {
-            _time = min(
-              _time + (elapsed.inMilliseconds - _tempMilliseconds),
-              _maxTime,
-            );
-          }
-        });
-        _tempMilliseconds = elapsed.inMilliseconds;
-        widget.onChange?.call(_time);
-      } else {
-        pauseTimer();
-        widget.onFinish?.call();
-      }
-      setState(() {});
-    });
-
-    unawaited(_ticker!.start());
+    if (_running) return;
+    _runStart = clock.now();
+    _runStartTime = _time;
+    _scheduleUpdate();
   }
 
   void pauseTimer() {
-    _ticker?.stop();
+    if (!_running) return;
+    final int time = _currentTime();
+    _runStart = null;
+    _cancelUpdates();
+    if (!_sameDisplay(time, _time)) {
+      setState(() => _time = time);
+    } else {
+      _time = time;
+    }
   }
 
   void resumeTimer() {
@@ -224,7 +328,8 @@ class _MyTimeCounterState extends State<MyTimeCounter>
   }
 
   void resetTimer([int? time, bool update = true]) {
-    _ticker?.stop();
+    _runStart = null;
+    _cancelUpdates();
     if (widget.direction == MyTimeCounterDirection.down) {
       _time = time ?? widget.time;
     } else {
@@ -269,9 +374,7 @@ class _MyTimeCounterState extends State<MyTimeCounter>
   }
 
   List<Widget> _buildTimeWidget(BuildContext context) {
-    final format = widget.millisecond
-        ? '${widget.format.replaceAll(RegExp(r':S+$'), '')}:SSS'
-        : widget.format;
+    final format = _format;
     final matches = _timeReg.allMatches(format);
     final timeMap = _getTimeMap(matches.map((e) => e.group(0) ?? '').toList());
     return matches

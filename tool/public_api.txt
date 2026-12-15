@@ -691,6 +691,7 @@ MySkeletonItem	packages/nexa_ui/lib/src/widgets/components/skeleton/my_skeleton_
 MySkeletonItemStyle	packages/nexa_ui/lib/src/widgets/components/skeleton/my_skeleton_rowcol.dart
 MySkeletonRowCol	packages/nexa_ui/lib/src/widgets/components/skeleton/my_skeleton_rowcol.dart
 MySkeletonRowColStyle	packages/nexa_ui/lib/src/widgets/components/skeleton/my_skeleton_rowcol.dart
+MySkeletonScope	packages/nexa_ui/lib/src/widgets/components/skeleton/my_skeleton_shimmer.dart
 MySkeletonStyle	packages/nexa_ui/lib/src/widgets/components/skeleton/my_skeleton_rowcol.dart
 MySkeletonTheme	packages/nexa_ui/lib/src/widgets/components/skeleton/my_skeleton.dart
 MySkyColorScheme	packages/nexa_theme/lib/src/themes/color_schemes/sky.dart

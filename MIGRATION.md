@@ -160,8 +160,27 @@ To depend on less, map each old entrypoint to its new library:
   - `MySlidePopupRoute.startFocusListener` / `stopFocusListener` take an
     optional (unused) `BuildContext`; only subclasses that override them
     need updating.
-  - `MyAnchorAuto.followTargetOnResize` no longer does anything: popups
-    always follow their target.
+  - `MyAnchorAuto.followTargetOnResize` is removed: popups always follow
+    their target.
+  - New for long lists: `MyIndexes(itemCount:, itemBuilder:, itemExtent:)`
+    builds rows lazily (`builder` is now optional), and
+    `MySelectItemBuilder(itemExtent:, indexOfValue:, shrinkWrap:)`.
+  - `MyCheckboxGroup(ids:)` lists every id, so `toggleAll` and
+    `controller.hasUnchecked()` cover checkboxes that aren't built yet
+    (`hasUnchecked`'s count argument is now optional).
+    `MyCheckboxGroupInherited` is an `InheritedModel<String>` and no longer
+    `const`; `getCheckBoxStateById` is deprecated in favour of
+    `checkStateOf`. The `notify` argument of `toggle` / `toggleAll` is
+    ignored.
+  - `MyTreeItemNode` / `MyTreeRootNode` take an optional `key`, and
+    `MyTreeNode` has `key` and `indeterminate` getters. Nodes compare by key
+    and state, not by their whole subtree, and the tree helpers
+    (`selectNode`, `expandNode`, `replaceNode`, ...) match nodes by key: a
+    freshly built lookalike node no longer matches, a stale copy of the same
+    node does. Give nodes keys when you rebuild them from data.
+  - New optional parameters: `MySlidingToastSetting.maxVisible`,
+    `MyTimeCounter(updateInterval:)`, `MyReadMoreText(selectable:)`; new
+    `MySkeletonScope`. nexa_ui now depends on `package:clock`.
 - **`LifecycleEventHandler.isPaused`** can no longer be assigned; it, and
   `stateCurrent`, now read the binding's real lifecycle state.
 - **`List.replaceWhere(predicate, newElement: / replaceWith:)`**, which
@@ -1421,6 +1440,36 @@ To depend on less, map each old entrypoint to its new library:
     - `MyRefreshTrigger` refreshes when you release past the threshold;
       pulling back below it before releasing cancels. Its physics apply only
       to the main scrollable, so nested lists keep the app's physics.
+    - Long lists and big data:
+      - `MyImage` decodes images at the size they're shown (times the device
+        pixel ratio, never upscaled). Pass `cacheWidth` / `cacheHeight` when
+        you need full resolution. Cached network images are an `Image` with a
+        `CachedNetworkImageProvider`, so `semanticLabel`, `opacity`,
+        `frameBuilder`, `repeat` and the other options now apply to them.
+      - `MyTable` builds only the rows in view, including with pinned
+        columns, which now honour `height` and `showHeader`, scroll together
+        and fire `onScroll`. Its width comes from the parent, not the screen,
+        and without `height` the body scrolls inside a bounded parent instead
+        of overflowing. Cells get a tap detector only with `onCellTap`.
+      - `MyTree` builds only visible rows; collapsed children aren't in the
+        list. Rows keep their state and focus when rows above them change,
+        and selecting or expanding no longer remounts them. In
+        `recursiveSelection` mode a parent is selected exactly when all its
+        children are, and `onSelectionChanged` can include ancestors.
+      - The phone input's country list, image-viewer thumbnails and
+        `MyIndexes(itemBuilder:)` build lazily; index-bar jumps land at once.
+      - `MyTimeCounter` rebuilds and calls `onChange` once per displayed unit
+        (once a second for `HH:mm:ss`), not every frame, and counts against
+        the wall clock, so it stays right after the app is suspended.
+      - Skeletons share one shimmer clock and their bands line up across a
+        `MySkeletonScope` (or the screen); they're static with reduced
+        motion.
+      - At most 5 toasts show per position by default; older ones close.
+        Pass `maxVisible: null` for no limit.
+      - `MyAutoComplete` listens to the keyboard only while its suggestions
+        are open. `MyMouseArea` calls `onEnter` / `onExit` only when the
+        pointer crosses a region (and on leaving the surface), and its
+        `cursor` works. `MyHoverBuilder` rebuilds only when hover changes.
 
 The sections below are the history of `common_tools` itself.
 

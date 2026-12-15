@@ -17,6 +17,8 @@ Future<void> _runOut(WidgetTester tester) async {
 }
 
 void main() {
+  group('toast stack performance', _toastPerformanceTests);
+
   testWidgets('MyToast.simple shows and auto-dismisses', (tester) async {
     final context = await pumpNavContext(tester);
     MyToast.simple(context: context, title: 'Saved', subtitle: 'All good');
@@ -353,5 +355,131 @@ void main() {
       expect(p.tween().end, Offset.zero);
       expect(p.dismissDirection(), isNotNull);
     }
+  });
+}
+
+void _toastPerformanceTests() {
+  Map<String, ToastSlider> sliders(WidgetTester tester) => {
+    for (final slider in tester.widgetList<ToastSlider>(
+      find.byType(ToastSlider),
+    ))
+      slider.toastController.id: slider,
+  };
+
+  testWidgets('a burst of toasts keeps at most maxVisible per stack', (
+    tester,
+  ) async {
+    final context = await pumpNavContext(tester, size: const Size(800, 1200));
+    final overlay = Overlay.of(context, rootOverlay: true);
+    var disposed = 0;
+    final handles = [
+      for (var i = 0; i < 30; i++)
+        MyToast.show(
+          context: context,
+          title: Text('burst $i'),
+          onDisposed: () => disposed++,
+        ),
+    ];
+    // A different alignment is a separate stack with its own limit.
+    MyToast.show(
+      context: context,
+      title: const Text('bottom'),
+      toastSetting: const MySlidingToastSetting(maxVisible: 1),
+    );
+    await tester.pump();
+
+    expect(
+      MySlidingToastSetting.defaultMaxVisible,
+      5,
+      reason: 'the documented default',
+    );
+    expect(find.byType(ToastSlider), findsNWidgets(6));
+    expect(MyToast.debugActiveToastCount(overlay), 6);
+    expect(disposed, 25, reason: 'the 25 oldest were closed');
+    for (var i = 25; i < 30; i++) {
+      expect(find.text('burst $i'), findsOneWidget);
+    }
+    expect(find.text('burst 24'), findsNothing);
+    expect(find.text('bottom'), findsOneWidget);
+    // Closing a trimmed toast again is harmless.
+    handles.first.close();
+    expect(disposed, 25);
+
+    await _runOut(tester);
+    expect(MyToast.debugActiveToastCount(overlay), 0);
+  });
+
+  testWidgets('maxVisible null keeps every toast', (tester) async {
+    final context = await pumpNavContext(tester);
+    for (var i = 0; i < 8; i++) {
+      MyToast.show(
+        context: context,
+        title: Text('unlimited $i'),
+        toastSetting: const MySlidingToastSetting(maxVisible: null),
+      );
+    }
+    await tester.pump();
+    expect(find.byType(ToastSlider), findsNWidgets(8));
+    await _runOut(tester);
+  });
+
+  testWidgets('MyToast.init sets the limit for the app', (tester) async {
+    final context = await pumpNavContext(tester);
+    MyToast.init(
+      context: context,
+      setting: MyToast.defaultSetting.copyWith(maxVisible: 2),
+    );
+    for (var i = 0; i < 4; i++) {
+      MyToast.error(context: context, title: 'error $i');
+    }
+    await tester.pump();
+    expect(find.byType(ToastSlider), findsNWidgets(2));
+    expect(find.text('error 3'), findsOneWidget);
+    expect(find.text('error 1'), findsNothing);
+    await _runOut(tester);
+  });
+
+  testWidgets('restacking rebuilds only toasts whose place changed', (
+    tester,
+  ) async {
+    final context = await pumpNavContext(tester);
+    final handles = [
+      for (var i = 0; i < 4; i++)
+        MyToast.show(context: context, title: Text('stack $i')),
+    ];
+    await tester.pump();
+    final before = sliders(tester);
+    expect(before, hasLength(4));
+
+    // The oldest toast sits at the back of a collapsed stack: the toasts in
+    // front of it keep their offset and scale, so none of them is rebuilt.
+    handles.first.close();
+    await tester.pump();
+    final afterOldest = sliders(tester);
+    expect(afterOldest, hasLength(3));
+    for (final handle in handles.skip(1)) {
+      expect(
+        identical(afterOldest[handle.id], before[handle.id]),
+        isTrue,
+        reason: '${handle.id} kept its place and was not rebuilt',
+      );
+    }
+
+    // Closing the newest moves every other toast forward: all are rebuilt
+    // with their new place.
+    handles.last.close();
+    await tester.pump();
+    final afterNewest = sliders(tester);
+    expect(afterNewest, hasLength(2));
+    for (final handle in handles.sublist(1, 3)) {
+      expect(
+        identical(afterNewest[handle.id], afterOldest[handle.id]),
+        isFalse,
+      );
+    }
+    expect(afterNewest[handles[2].id]!.stackOffsetY, 0);
+    expect(afterNewest[handles[2].id]!.stackScale, 1);
+
+    await _runOut(tester);
   });
 }

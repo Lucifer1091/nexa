@@ -93,7 +93,10 @@ class MyRadioState extends MyCheckboxState {
   @override
   Widget build(BuildContext context) {
     // Check if it is contained in MyCheckboxGroup, if so, the state is managed by the Group
-    final groupState = MyCheckboxGroupInherited.of(context)?.state;
+    final groupState = MyCheckboxGroupInherited.of(
+      context,
+      id: widget.id,
+    )?.state;
     if (groupState is MyRadioGroupState) {
       final strictMode = (groupState.widget as MyRadioGroup).strictMode;
       // In strict mode, you cannot cancel the option, you can only switch it

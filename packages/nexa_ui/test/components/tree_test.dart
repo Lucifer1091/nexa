@@ -184,19 +184,77 @@ void main() {
       expect(nodes, hasLength(4));
     });
 
-    test('nodes compare by value', () {
-      expect(MyTreeItemNode(data: 'a'), MyTreeItemNode(data: 'a'));
+    test('nodes compare by key and state', () {
       expect(
-        MyTreeItemNode(data: 'a').hashCode,
-        MyTreeItemNode(data: 'a').hashCode,
+        MyTreeItemNode(key: 1, data: 'a'),
+        MyTreeItemNode(key: 1, data: 'a'),
       );
-      expect(MyTreeItemNode(data: 'a'), isNot(MyTreeItemNode(data: 'b')));
+      expect(
+        MyTreeItemNode(key: 1, data: 'a').hashCode,
+        MyTreeItemNode(key: 1, data: 'a').hashCode,
+      );
+      expect(
+        MyTreeItemNode(key: 1, data: 'a'),
+        isNot(MyTreeItemNode(key: 1, data: 'b')),
+      );
+      // Nodes created without a key are distinct even when equal in value.
+      expect(MyTreeItemNode(data: 'a'), isNot(MyTreeItemNode(data: 'a')));
+      final node = MyTreeItemNode(data: 'a');
+      expect(node.updateState(), node);
+      expect(node.updateState(selected: true).key, same(node.key));
+      expect(node.updateChildren(const []).key, same(node.key));
+      expect(node.updateState(selected: true), isNot(node));
+
       final root = MyTreeRootNode<String>(children: const []);
       expect(root.updateState(expanded: true), same(root));
-      expect(root.updateChildren([MyTreeItemNode(data: 'x')]).children, [
-        MyTreeItemNode(data: 'x'),
-      ]);
+      final child = MyTreeItemNode(data: 'x');
+      expect(root.updateChildren([child]).children, [child]);
+      expect(root.updateChildren(const []), root);
       expect(const MyTreeNodeDepth(1, 2), const MyTreeNodeDepth(1, 2));
+    });
+
+    test('helpers find nodes by key, not by value', () {
+      List<MyTreeNode<String>> nodes = [
+        MyTreeItemNode(data: 'x'),
+        MyTreeItemNode(data: 'x'),
+      ];
+      nodes = nodes.selectNode(nodes[1]);
+      expect([for (final n in nodes) n.selected], [false, true]);
+
+      // A node captured before an update still finds its updated copy.
+      final stale = nodes[1];
+      nodes = nodes.toggleSelectNode(stale).expandNode(stale);
+      expect(nodes[1].selected, isFalse);
+      expect(nodes[1].expanded, isTrue);
+      nodes = nodes.setSelectedNodes([stale]);
+      expect([for (final n in nodes) n.selected], [false, true]);
+    });
+
+    test('updateRecursiveSelection makes parents reflect children', () {
+      List<MyTreeNode<String>> nodes = [
+        MyTreeItemNode(
+          data: 'p',
+          children: [
+            MyTreeItemNode(data: 'a', selected: true),
+            MyTreeRootNode(children: [MyTreeItemNode(data: 'b')]),
+          ],
+        ),
+        MyTreeItemNode(
+          data: 'q',
+          children: [MyTreeItemNode(data: 'c', selected: true)],
+        ),
+      ];
+      nodes = nodes.updateRecursiveSelection();
+      // p has a selected and an unselected child, q's only child is selected.
+      expect(MyTree.getSelectedItems(nodes), ['a', 'q', 'c']);
+      expect(nodes[0].indeterminate, isTrue);
+      expect(nodes[1].indeterminate, isFalse);
+      expect(nodes[1].selected, isTrue);
+
+      // A selected parent still selects its subtree.
+      nodes = nodes.selectItem('p').updateRecursiveSelection();
+      expect(MyTree.getSelectedItems(nodes), ['p', 'a', 'b', 'q', 'c']);
+      expect(nodes[0].indeterminate, isFalse);
     });
   });
 
@@ -374,5 +432,308 @@ void main() {
       await gesture.removePointer();
       await disposeApp(tester);
     });
+  }
+
+  group('large trees', () {
+    /// A parent with [count] leaf children, then 'Tail'.
+    List<MyTreeNode<String>> bigTree(int count, {bool expanded = false}) => [
+      MyTreeItemNode(
+        data: 'Parent',
+        expanded: expanded,
+        children: [
+          for (var i = 0; i < count; i++) MyTreeItemNode(data: 'Leaf $i'),
+        ],
+      ),
+      MyTreeItemNode(data: 'Tail'),
+    ];
+
+    int builtRows() =>
+        find.byType(MyTreeItem, skipOffstage: false).evaluate().length;
+
+    testWidgets('10,000 collapsed descendants build no rows', (tester) async {
+      var builds = 0;
+      await pumpApp(
+        tester,
+        _BigTree(nodes: bigTree(10000), onBuild: (_) => builds++),
+      );
+      expect(builtRows(), 2);
+      expect(builds, 2);
+      await disposeApp(tester);
+    });
+
+    testWidgets('expanding 10,000 children only builds the rows in view', (
+      tester,
+    ) async {
+      var builds = 0;
+      await pumpApp(
+        tester,
+        _BigTree(nodes: bigTree(10000), onBuild: (_) => builds++),
+      );
+      builds = 0;
+      final state = tester.state<_BigTreeState>(find.byType(_BigTree));
+      state.set(state.nodes.expandItem('Parent'));
+      await tester.pumpAndSettle();
+      expect(find.text('Leaf 0'), findsOneWidget);
+      // A 600 px view of 36 px rows plus the cache extent, not 10,000.
+      expect(builtRows(), lessThan(40));
+      expect(builds, lessThan(80));
+
+      // Selecting a row rebuilds the rows in view, not the whole tree.
+      builds = 0;
+      state.set(state.nodes.selectItem('Leaf 3'));
+      await tester.pumpAndSettle();
+      expect(builds, lessThan(40));
+      await disposeApp(tester);
+    });
+
+    testWidgets('expanding one of 10,000 nodes builds a viewport of rows', (
+      tester,
+    ) async {
+      var builds = 0;
+      final nodes = <MyTreeNode<String>>[
+        for (var i = 0; i < 10000; i++)
+          MyTreeItemNode(
+            data: 'Node $i',
+            children: [MyTreeItemNode(data: 'Child $i')],
+          ),
+      ];
+      await pumpApp(tester, _BigTree(nodes: nodes, onBuild: (_) => builds++));
+      expect(builtRows(), lessThan(40));
+      builds = 0;
+      final state = tester.state<_BigTreeState>(find.byType(_BigTree));
+      state.set(state.nodes.expandItem('Node 2'));
+      await tester.pumpAndSettle();
+      expect(find.text('Child 2'), findsOneWidget);
+      expect(builds, lessThan(40));
+      await disposeApp(tester);
+    });
+
+    testWidgets('collapsing a large subtree drops its rows at once', (
+      tester,
+    ) async {
+      await pumpApp(tester, _BigTree(nodes: bigTree(10000, expanded: true)));
+      final state = tester.state<_BigTreeState>(find.byType(_BigTree));
+      state.set(state.nodes.collapseItem('Parent'));
+      await tester.pump();
+      expect(find.text('Leaf 0', skipOffstage: false), findsNothing);
+      expect(find.text('Tail'), findsOneWidget);
+      await disposeApp(tester);
+    });
+  });
+
+  group('row identity', () {
+    State rowState(WidgetTester tester, String label) => tester.state(
+      find.ancestor(of: find.text(label), matching: find.byType(MyTreeItem)),
+    );
+
+    testWidgets('focus and state follow the node when rows above change', (
+      tester,
+    ) async {
+      await pumpApp(tester, const _TreeHarness(recursive: false));
+      await tester.tap(find.text('Date'));
+      await tester.pump(kDoubleTapTimeout);
+      await tester.pumpAndSettle();
+      final before = rowState(tester, 'Date');
+
+      bool dateFocused() {
+        final focused = FocusManager.instance.primaryFocus?.context;
+        if (focused == null) return false;
+        return find
+            .descendant(
+              of: find.byElementPredicate((e) => e == focused),
+              matching: find.text('Date'),
+            )
+            .evaluate()
+            .isNotEmpty;
+      }
+
+      expect(dateFocused(), isTrue);
+
+      // Expanding Banana inserts a row above Date.
+      _state(tester)._set(_state(tester).nodes.expandItem('Banana'));
+      await tester.pumpAndSettle();
+      expect(find.text('Yellow Banana'), findsOneWidget);
+      expect(rowState(tester, 'Date'), same(before));
+      expect(dateFocused(), isTrue);
+
+      // Collapsing Apple removes rows above it.
+      _state(tester)._set(_state(tester).nodes.collapseItem('Apple'));
+      await tester.pumpAndSettle();
+      expect(rowState(tester, 'Date'), same(before));
+      expect(dateFocused(), isTrue);
+
+      // The keyboard selection follows the node too.
+      await tester.sendKeyDownEvent(LogicalKeyboardKey.controlLeft);
+      await tester.sendKeyEvent(LogicalKeyboardKey.space);
+      await tester.sendKeyUpEvent(LogicalKeyboardKey.controlLeft);
+      await tester.pumpAndSettle();
+      expect(MyTree.getSelectedItems(_state(tester).nodes), isEmpty);
+      await disposeApp(tester);
+    });
+
+    testWidgets('selecting and expanding do not remount rows', (tester) async {
+      await pumpApp(tester, const _TreeHarness(recursive: false));
+      final banana = rowState(tester, 'Banana');
+      final date = rowState(tester, 'Date');
+      await tester.tap(find.text('Banana'));
+      await tester.pump(kDoubleTapTimeout);
+      await tester.pumpAndSettle();
+      expect(MyTree.getSelectedItems(_state(tester).nodes), ['Banana']);
+      expect(rowState(tester, 'Banana'), same(banana));
+      // No cross-fade: the row is shown once.
+      expect(find.text('Banana'), findsOneWidget);
+
+      _state(tester)._set(_state(tester).nodes.expandItem('Banana'));
+      await tester.pumpAndSettle();
+      expect(rowState(tester, 'Banana'), same(banana));
+      expect(rowState(tester, 'Date'), same(date));
+      await disposeApp(tester);
+    });
+
+    testWidgets('shown rows grow in and hidden rows shrink out', (
+      tester,
+    ) async {
+      await pumpApp(tester, const _TreeHarness());
+      double sizeOf(String label) => tester
+          .widget<SizeTransition>(
+            find
+                .ancestor(
+                  of: find.text(label),
+                  matching: find.byType(SizeTransition),
+                )
+                .first,
+          )
+          .sizeFactor
+          .value;
+
+      _state(tester)._set(_state(tester).nodes.expandItem('Banana'));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 60));
+      expect(sizeOf('Yellow Banana'), inExclusiveRange(0, 1));
+      await tester.pumpAndSettle();
+      expect(sizeOf('Yellow Banana'), 1);
+
+      _state(tester)._set(_state(tester).nodes.collapseItem('Banana'));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 60));
+      expect(find.text('Yellow Banana'), findsOneWidget);
+      expect(sizeOf('Yellow Banana'), inExclusiveRange(0, 1));
+      await tester.pumpAndSettle();
+      expect(find.text('Yellow Banana'), findsNothing);
+      await disposeApp(tester);
+    });
+  });
+
+  group('recursive selection', () {
+    Future<void> tapRow(WidgetTester tester, String label) async {
+      await tester.tap(find.text(label));
+      await tester.pump(kDoubleTapTimeout);
+      await tester.pumpAndSettle();
+    }
+
+    Future<void> controlTapRow(WidgetTester tester, String label) async {
+      await tester.sendKeyDownEvent(LogicalKeyboardKey.controlLeft);
+      await tester.tap(find.text(label));
+      // Rows that expand on double tap report the tap after the timeout.
+      await tester.pump(kDoubleTapTimeout);
+      await tester.sendKeyUpEvent(LogicalKeyboardKey.controlLeft);
+      await tester.pumpAndSettle();
+    }
+
+    MyTreeNode<String> apple(WidgetTester tester) => _state(tester).nodes.first;
+
+    testWidgets('a parent reflects its children', (tester) async {
+      await pumpApp(tester, const _TreeHarness(recursive: true));
+      await tapRow(tester, 'Apple');
+      expect(
+        MyTree.getSelectedItems(_state(tester).nodes),
+        unorderedEquals([
+          'Apple',
+          'Red Apple',
+          'Red Apple 1',
+          'Red Apple 2',
+          'Green Apple',
+        ]),
+      );
+
+      // Deselecting a child deselects the parent, which is now partial.
+      await controlTapRow(tester, 'Green Apple');
+      expect(
+        MyTree.getSelectedItems(_state(tester).nodes),
+        unorderedEquals(['Red Apple', 'Red Apple 1', 'Red Apple 2']),
+      );
+      expect(apple(tester).selected, isFalse);
+      expect(apple(tester).indeterminate, isTrue);
+
+      // Pushing the selection down no longer re-selects the child.
+      _state(tester)._set(_state(tester).nodes.updateRecursiveSelection());
+      await tester.pumpAndSettle();
+      expect(
+        MyTree.getSelectedItems(_state(tester).nodes),
+        isNot(contains('Green Apple')),
+      );
+
+      // Selecting the last child selects the parent again.
+      await controlTapRow(tester, 'Green Apple');
+      expect(apple(tester).selected, isTrue);
+      expect(apple(tester).indeterminate, isFalse);
+
+      // Deselecting all children leaves the parent unselected.
+      await controlTapRow(tester, 'Red Apple');
+      await controlTapRow(tester, 'Green Apple');
+      expect(MyTree.getSelectedItems(_state(tester).nodes), isEmpty);
+      expect(apple(tester).indeterminate, isFalse);
+      await disposeApp(tester);
+    });
+
+    testWidgets('selecting every child selects the parent', (tester) async {
+      await pumpApp(tester, const _TreeHarness(recursive: true));
+      _state(tester)._set(_state(tester).nodes.expandItem('Red Apple'));
+      await tester.pumpAndSettle();
+      await tapRow(tester, 'Red Apple 1');
+      expect(MyTree.getSelectedItems(_state(tester).nodes), ['Red Apple 1']);
+      await controlTapRow(tester, 'Red Apple 2');
+      expect(
+        MyTree.getSelectedItems(_state(tester).nodes),
+        unorderedEquals(['Red Apple', 'Red Apple 1', 'Red Apple 2']),
+      );
+      expect(apple(tester).indeterminate, isTrue);
+      await disposeApp(tester);
+    });
+  });
+}
+
+class _BigTree extends StatefulWidget {
+  const _BigTree({required this.nodes, this.onBuild});
+
+  final List<MyTreeNode<String>> nodes;
+  final ValueChanged<String>? onBuild;
+
+  @override
+  State<_BigTree> createState() => _BigTreeState();
+}
+
+class _BigTreeState extends State<_BigTree> {
+  late List<MyTreeNode<String>> nodes = widget.nodes;
+
+  void set(List<MyTreeNode<String>> value) => setState(() => nodes = value);
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      width: 400,
+      height: 600,
+      child: MyTree<String>(
+        nodes: nodes,
+        onSelectionChanged: MyTree.defaultSelectionHandler(nodes, set),
+        builder: (context, node) {
+          widget.onBuild?.call(node.data);
+          return MyTreeItem(
+            onExpand: MyTree.defaultItemExpandHandler(nodes, node, set),
+            child: Text(node.data),
+          );
+        },
+      ),
+    );
   }
 }

@@ -15,9 +15,6 @@ class _TextLoaderState extends State<_TextLoader>
     with SingleTickerProviderStateMixin {
   late AnimationController _animationController;
   late Animation<double> animation;
-  late Animation<double> animationOp;
-
-  bool _firstAnimation = true;
 
   @override
   void initState() {
@@ -27,20 +24,19 @@ class _TextLoaderState extends State<_TextLoader>
         AnimationController(duration: widget.options.duration, vsync: this)
           ..addStatusListener((status) {
             if (status == AnimationStatus.completed) {
-              _firstAnimation = false;
               _animationController.reset();
             }
             if (status == AnimationStatus.dismissed) {
-              _firstAnimation = true;
               unawaited(_animationController.forward());
             }
           });
 
-    animation =
-        Tween<double>(begin: 0, end: 2 * pi).animate(_animationController)
-          ..addListener(() {
-            setState(() {});
-          });
+    // Only the arc painter listens to the animation, so the texts around it
+    // are not rebuilt on every frame.
+    animation = Tween<double>(
+      begin: 0,
+      end: 2 * pi,
+    ).animate(_animationController);
 
     unawaited(_animationController.forward());
   }
@@ -82,12 +78,7 @@ class _TextLoaderState extends State<_TextLoader>
           ),
           CustomPaint(
             size: Size.square(size),
-            painter: _TextLoaderPainter(
-              _firstAnimation ? animation.value : animationOp.value,
-              size / 2.9,
-              main,
-              secondary,
-            ),
+            painter: _TextLoaderPainter(animation, size / 2.9, main, secondary),
           ),
           Text(
             'ADING',
@@ -126,18 +117,20 @@ class _TextLoaderState extends State<_TextLoader>
 
 class _TextLoaderPainter extends CustomPainter {
   _TextLoaderPainter(
-    this.angle,
+    this.animation,
     this.size,
     this.mainColor,
     this.secondaryColor,
-  );
-  late double size;
-  late double angle;
-  late Color mainColor;
-  late Color secondaryColor;
+  ) : super(repaint: animation);
+
+  final Animation<double> animation;
+  final double size;
+  final Color mainColor;
+  final Color secondaryColor;
 
   @override
   void paint(Canvas canvas, Size size) {
+    final double angle = animation.value;
     final painter = Paint()..style = PaintingStyle.fill;
 
     final Offset c = Offset(size.width / 2, size.height / 2);
@@ -168,7 +161,10 @@ class _TextLoaderPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) {
-    return true;
+  bool shouldRepaint(covariant _TextLoaderPainter oldDelegate) {
+    return oldDelegate.animation != animation ||
+        oldDelegate.size != size ||
+        oldDelegate.mainColor != mainColor ||
+        oldDelegate.secondaryColor != secondaryColor;
   }
 }

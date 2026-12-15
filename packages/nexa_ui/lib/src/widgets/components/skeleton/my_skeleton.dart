@@ -1,8 +1,7 @@
-import 'dart:async';
-
 import 'package:material_ui/material_ui.dart';
 
 import './my_skeleton_rowcol.dart';
+import './my_skeleton_shimmer.dart';
 
 /// The animation played by a [MySkeleton].
 enum MySkeletonAnimation {
@@ -53,6 +52,11 @@ enum MySkeletonDirection {
 /// ```dart
 /// MySkeleton.card(mediaHeight: 120)
 /// ```
+///
+/// All skeletons share one animation clock and lay the highlight out in a
+/// shared space, so the bands line up across placeholders. Wrap a loading
+/// layout in a [MySkeletonScope] to use its bounds as that space; without a
+/// scope the screen is used.
 class MySkeleton extends StatefulWidget {
   /// Creates a [MySkeleton] with the preset layout of [theme].
   factory MySkeleton({
@@ -199,8 +203,10 @@ class MySkeleton extends StatefulWidget {
 
   /// Whether a highlight sweeps across the placeholders.
   ///
-  /// No animation runs when this is [MySkeletonAnimation.none] or when
-  /// [MySkeletonStyle.enabled] is false.
+  /// No animation runs when this is [MySkeletonAnimation.none], when
+  /// [MySkeletonStyle.enabled] is false or when the platform asks to reduce
+  /// motion ([MediaQueryData.disableAnimations]); the placeholders are then
+  /// drawn in their plain background color.
   final MySkeletonAnimation animation;
 
   /// The timing, direction and colors of the highlight.
@@ -213,73 +219,62 @@ class MySkeleton extends StatefulWidget {
   State<MySkeleton> createState() => _MySkeletonState();
 }
 
-// TickerProviderStateMixin: a style/animation change replaces the controller,
-// which needs a new ticker.
-class _MySkeletonState extends State<MySkeleton> with TickerProviderStateMixin {
-  AnimationController? _controller;
-  CurvedAnimation? _animation;
+class _MySkeletonState extends State<MySkeleton> {
+  MySkeletonClock? _clock;
+  bool _tickerEnabled = true;
+  bool _disableAnimations = false;
+
+  /// Whether the highlight is shown. With reduced motion the placeholders
+  /// are static.
+  bool get _animates =>
+      widget.animation == MySkeletonAnimation.gradient &&
+      widget.style.enabled &&
+      !_disableAnimations;
 
   @override
-  void initState() {
-    super.initState();
-    _syncAnimationController();
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final MySkeletonClock clock = MySkeletonClock.of(context);
+    if (!identical(clock, _clock)) {
+      _clock?.setActive(this, active: false);
+      _clock = clock;
+    }
+    _tickerEnabled = TickerMode.valuesOf(context).enabled;
+    _disableAnimations = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
+    _syncClock();
   }
 
   @override
   void didUpdateWidget(covariant MySkeleton oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (oldWidget.animation != widget.animation ||
-        oldWidget.style != widget.style) {
-      _syncAnimationController();
-    }
+    _syncClock();
   }
 
-  void _syncAnimationController() {
-    _animation?.dispose();
-    _controller?.dispose();
-    _controller = null;
-    _animation = null;
-
-    if (widget.animation == MySkeletonAnimation.none || !widget.style.enabled) {
-      return;
-    }
-
-    final controller = AnimationController(
-      duration: widget.style.duration,
-      vsync: this,
-    );
-    _controller = controller;
-    _animation = CurvedAnimation(parent: controller, curve: widget.style.curve);
-    unawaited(controller.repeat());
+  void _syncClock() {
+    _clock?.setActive(this, active: _animates && _tickerEnabled);
   }
 
   Widget _buildObj(
     BuildContext context,
     MySkeletonItem obj,
-    List<Color> shimmerColors,
+    MySkeletonShimmer? shimmer,
   ) {
     final baseColor = obj.style.background(context);
-    final borderRadius = BorderRadius.circular(obj.style.borderRadius(context));
-    final animation = _animation;
 
-    Widget skeletonObj = Container(
-      width: obj.width,
-      height: obj.height,
-      margin: obj.margin,
-      decoration: BoxDecoration(color: baseColor, borderRadius: borderRadius),
-    );
-
-    if (widget.animation == MySkeletonAnimation.gradient &&
-        widget.style.enabled &&
-        animation != null &&
-        baseColor.a > 0) {
-      skeletonObj = _AnimatedSkeletonMask(
-        animation: animation,
-        colors: shimmerColors,
-        stops: widget.style.stops,
-        direction: widget.style.direction,
+    // A childless Container (unlike a SizedBox) expands to fill a flexible
+    // slot when it has no width, which is how text lines get their length.
+    // ignore: sized_box_for_whitespace
+    Widget skeletonObj = Container(width: obj.width, height: obj.height);
+    if (baseColor.a > 0) {
+      skeletonObj = MySkeletonItemBox(
+        color: baseColor,
+        borderRadius: BorderRadius.circular(obj.style.borderRadius(context)),
+        shimmer: shimmer,
         child: skeletonObj,
       );
+    }
+    if (obj.margin != EdgeInsets.zero) {
+      skeletonObj = Padding(padding: obj.margin, child: skeletonObj);
     }
 
     return obj.flex == null
@@ -289,16 +284,29 @@ class _MySkeletonState extends State<MySkeleton> with TickerProviderStateMixin {
 
   @override
   Widget build(BuildContext context) {
-    final shimmerColors = widget.style.resolveColors(context);
+    final MySkeletonShimmer? shimmer = _animates
+        ? MySkeletonShimmer(
+            clock: _clock!,
+            style: widget.style,
+            colors: widget.style.resolveColors(context),
+            screenSize: MediaQuery.sizeOf(context),
+          )
+        : null;
+    // One repaint boundary per animated skeleton keeps the per-frame repaint
+    // of its placeholders from repainting the page around it.
+    Widget isolate(Widget child) =>
+        shimmer == null ? child : RepaintBoundary(child: child);
 
     if (widget.rowCol.objects.length == 1) {
       return widget.rowCol.objects.first.length == 1
-          ? _buildObj(context, widget.rowCol.objects.first.first, shimmerColors)
+          ? _buildObj(context, widget.rowCol.objects.first.first, shimmer)
           : Flexible(
-              child: Row(
-                children: widget.rowCol.objects.first
-                    .map((obj) => _buildObj(context, obj, shimmerColors))
-                    .toList(),
+              child: isolate(
+                Row(
+                  children: widget.rowCol.objects.first
+                      .map((obj) => _buildObj(context, obj, shimmer))
+                      .toList(),
+                ),
               ),
             );
     }
@@ -308,7 +316,7 @@ class _MySkeletonState extends State<MySkeleton> with TickerProviderStateMixin {
         .map(
           (row) => Row(
             children: row
-                .map((obj) => _buildObj(context, obj, shimmerColors))
+                .map((obj) => _buildObj(context, obj, shimmer))
                 .toList(),
           ),
         )
@@ -320,7 +328,7 @@ class _MySkeletonState extends State<MySkeleton> with TickerProviderStateMixin {
               .toList()
             ..removeLast();
     }
-    final skeletonRowCol = Column(children: skeletonRows);
+    final skeletonRowCol = isolate(Column(children: skeletonRows));
 
     return widget.rowCol.objects.any(
           (row) => row.any((obj) => obj.flex != null),
@@ -338,93 +346,7 @@ class _MySkeletonState extends State<MySkeleton> with TickerProviderStateMixin {
 
   @override
   void dispose() {
-    _animation?.dispose();
-    _controller?.dispose();
+    _clock?.setActive(this, active: false);
     super.dispose();
-  }
-}
-
-class _AnimatedSkeletonMask extends StatelessWidget {
-  const _AnimatedSkeletonMask({
-    required this.animation,
-    required this.colors,
-    required this.stops,
-    required this.direction,
-    required this.child,
-  });
-
-  final Animation<double> animation;
-  final List<Color> colors;
-  final List<double> stops;
-  final MySkeletonDirection direction;
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context) {
-    return AnimatedBuilder(
-      animation: animation,
-      child: RepaintBoundary(child: child),
-      builder: (BuildContext context, Widget? child) {
-        final percent = animation.value;
-        return ShaderMask(
-          blendMode: BlendMode.srcIn,
-          shaderCallback: (Rect bounds) {
-            final rect = _shaderRect(bounds, percent);
-            return LinearGradient(
-              begin: _gradientBegin(direction),
-              end: _gradientEnd(direction),
-              colors: colors,
-              stops: stops,
-            ).createShader(rect);
-          },
-          child: child,
-        );
-      },
-    );
-  }
-
-  Rect _shaderRect(Rect bounds, double percent) {
-    final width = bounds.width;
-    final height = bounds.height;
-    switch (direction) {
-      case MySkeletonDirection.rtl:
-        final dx = _offset(width, -width, percent);
-        return Rect.fromLTWH(dx - width, 0, 3 * width, height);
-      case MySkeletonDirection.ttb:
-        final dy = _offset(-height, height, percent);
-        return Rect.fromLTWH(0, dy - height, width, 3 * height);
-      case MySkeletonDirection.btt:
-        final dy = _offset(height, -height, percent);
-        return Rect.fromLTWH(0, dy - height, width, 3 * height);
-      case MySkeletonDirection.ltr:
-        final dx = _offset(-width, width, percent);
-        return Rect.fromLTWH(dx - width, 0, 3 * width, height);
-    }
-  }
-
-  Alignment _gradientBegin(MySkeletonDirection direction) {
-    switch (direction) {
-      case MySkeletonDirection.ttb:
-      case MySkeletonDirection.btt:
-        return Alignment.topCenter;
-      case MySkeletonDirection.ltr:
-      case MySkeletonDirection.rtl:
-        return Alignment.centerLeft;
-    }
-  }
-
-  Alignment _gradientEnd(MySkeletonDirection direction) {
-    switch (direction) {
-      case MySkeletonDirection.ttb:
-      case MySkeletonDirection.btt:
-        return Alignment.bottomCenter;
-      case MySkeletonDirection.ltr:
-      case MySkeletonDirection.rtl:
-        return Alignment.centerRight;
-    }
-  }
-
-  double _offset(double start, double end, double percent) {
-    return start + (end - start) * percent;
   }
 }
