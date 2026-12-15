@@ -1,10 +1,85 @@
+// Derived from flutter_swiper (https://github.com/best-flutter/flutter_swiper),
+// MIT License. See the LICENSE file of this package.
+
 import 'package:material_ui/material_ui.dart';
 
-import 'flutter_swiper/src/transformer_page_view/transformer_page_view.dart';
+/// Describes the position and state of one page, passed to
+/// [MyPageTransformerBase.transform].
+class MyPageTransformInfo {
+  /// Creates a [MyPageTransformInfo].
+  const MyPageTransformInfo({
+    this.index = 0,
+    this.position = 0,
+    this.width = double.infinity,
+    this.height = double.infinity,
+    this.activeIndex = 0,
+    this.fromIndex = 0,
+    this.forward = false,
+    this.done = false,
+    this.viewportFraction = 0,
+    this.scrollDirection,
+  });
 
-/// A [PageTransformer] that scales and fades pages and adds a horizontal
-/// margin around them.
-class MyPageTransformer extends PageTransformer {
+  /// The width of the page view.
+  final double? width;
+
+  /// The height of the page view.
+  final double? height;
+
+  /// How visible the page is, clamped to the range -1 to 1.
+  ///
+  /// A page that is fully visible in the center has a position of 0. Pages to
+  /// the left (or above) have a negative position, reaching -1 when they are
+  /// out of view. Pages to the right (or below) are positive, reaching 1 when
+  /// out of view.
+  final double position;
+
+  /// The index of the page being transformed.
+  final int index;
+
+  /// The index of the active page.
+  final int activeIndex;
+
+  /// The index of the active page when the current drag started; it changes
+  /// when the drag ends.
+  final int fromIndex;
+
+  /// Whether the pages are scrolling towards higher indexes.
+  final bool forward;
+
+  /// Whether the user finished dragging.
+  final bool done;
+
+  /// The fraction of the viewport that each page occupies.
+  final double viewportFraction;
+
+  /// The axis along which the pages scroll.
+  final Axis? scrollDirection;
+}
+
+/// Transforms the pages of a `MySwiper` as they scroll.
+///
+/// Extend it and implement [transform] to wrap each page in the widgets that
+/// produce the desired effect, using the page position in
+/// [MyPageTransformInfo.position]. [MyPageTransformer] covers scaling, fading
+/// and margins.
+abstract class MyPageTransformerBase {
+  /// Creates a [MyPageTransformerBase].
+  ///
+  /// Set [reverse] to lay the pages out in reverse order.
+  MyPageTransformerBase({this.reverse = false});
+
+  /// Whether the pages are laid out, and their position computed, in reverse
+  /// order.
+  final bool reverse;
+
+  /// Returns [child] wrapped in the transform described by [info].
+  Widget transform(Widget child, MyPageTransformInfo info);
+}
+
+/// A [MyPageTransformerBase] that scales and fades pages and adds a
+/// horizontal margin around them.
+class MyPageTransformer extends MyPageTransformerBase {
   /// Creates a [MyPageTransformer] with the given [fade], [scale] and [margin].
   ///
   /// A null value disables that effect.
@@ -29,28 +104,30 @@ class MyPageTransformer extends PageTransformer {
   final double? margin;
 
   @override
-  Widget transform(Widget item, TransformInfo info) {
-    final position = info.position;
-
-    var child = item;
+  Widget transform(Widget child, MyPageTransformInfo info) {
+    final distance = info.position.abs();
+    var result = child;
+    final scale = this.scale;
     if (scale != null) {
-      final scaleFactor = (1 - position.abs()) * (1 - scale!);
-      final rawScale = scale! + scaleFactor;
-
-      child = Transform.scale(scale: rawScale, child: item);
-    }
-
-    if (fade != null) {
-      final fadeFactor = (1 - position.abs()) * (1 - fade!);
-      final opacity = fade! + fadeFactor;
-      child = Opacity(opacity: opacity, child: child);
-    }
-    if (margin != null) {
-      child = Container(
-        margin: EdgeInsets.only(left: margin!, right: margin!),
-        child: child,
+      result = Transform.scale(
+        scale: scale + (1 - distance) * (1 - scale),
+        child: result,
       );
     }
-    return child;
+    final fade = this.fade;
+    if (fade != null) {
+      result = Opacity(
+        opacity: fade + (1 - distance) * (1 - fade),
+        child: result,
+      );
+    }
+    final margin = this.margin;
+    if (margin != null) {
+      result = Padding(
+        padding: EdgeInsets.symmetric(horizontal: margin),
+        child: result,
+      );
+    }
+    return result;
   }
 }

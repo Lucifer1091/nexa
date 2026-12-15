@@ -1,4 +1,7 @@
-part of 'swiper.dart';
+// Derived from flutter_swiper (https://github.com/best-flutter/flutter_swiper),
+// MIT License. See the LICENSE file of this package.
+
+part of '../my_swiper.dart';
 
 abstract class _CustomLayoutStateBase<T extends _SubSwiper> extends State<T>
     with SingleTickerProviderStateMixin {
@@ -179,32 +182,32 @@ abstract class _CustomLayoutStateBase<T extends _SubSwiper> extends State<T>
   }
 
   void _onController() {
-    if (widget.itemCount == 0) return widget.controller.complete();
-    switch (widget.controller.event) {
-      case IndexController.PREVIOUS:
-        final int prevIndex = _prevIndex();
-        if (prevIndex == _currentIndex) return widget.controller.complete();
+    final MySwiperController controller = widget.controller;
+    final SwiperRequest? request = swiperRequestOf(controller);
+    if (request == null) return;
+    switch (request.command) {
+      case SwiperCommand.startAutoplay:
+      case SwiperCommand.stopAutoplay:
+        return;
+      case SwiperCommand.move:
+        if (widget.itemCount > 0) _jumpTo(request.index);
+        completeSwiperRequest(controller);
+      case SwiperCommand.previous:
+      case SwiperCommand.next:
+        final int target = request.command == SwiperCommand.next
+            ? _nextIndex()
+            : _prevIndex();
+        if (widget.itemCount == 0 || target == _currentIndex) {
+          completeSwiperRequest(controller);
+          return;
+        }
+        final double position = request.command == SwiperCommand.next ? 0 : 1;
         unawaited(
           _move(
-            1,
-            nextIndex: prevIndex,
-          ).whenComplete(widget.controller.complete),
+            position,
+            nextIndex: target,
+          ).whenComplete(() => completeSwiperRequest(controller)),
         );
-      case IndexController.NEXT:
-        final int nextIndex = _nextIndex();
-        if (nextIndex == _currentIndex) return widget.controller.complete();
-        unawaited(
-          _move(
-            0,
-            nextIndex: nextIndex,
-          ).whenComplete(widget.controller.complete),
-        );
-      case IndexController.MOVE:
-        _jumpTo(widget.controller.index);
-        widget.controller.complete();
-      case MySwiperController.STOP_AUTOPLAY:
-      case MySwiperController.START_AUTOPLAY:
-        break;
     }
   }
 
@@ -262,7 +265,7 @@ abstract class _CustomLayoutStateBase<T extends _SubSwiper> extends State<T>
     double value =
         (_currentValue ?? 0.5) +
         (position - (_currentPos ?? position)) / extent / 2;
-    // no loop ?
+    // Without loop, the first and last items cannot be dragged past.
     if (!widget.loop) {
       if (_currentIndex >= widget.itemCount - 1) {
         if (value < 0.5) {
@@ -314,6 +317,8 @@ Offset _getOffsetValue(List<Offset> values, double animationValue, int index) {
 }
 
 /// Builds a transform around a swiper item from a list of keyframe [values].
+///
+/// Internal to [MySwiperCustomLayout]; not exported.
 ///
 /// The item at position `i` interpolates between neighbouring entries of
 /// [values] as the swipe animation progresses.
@@ -385,16 +390,32 @@ class TranslateTransformBuilder extends TransformBuilder<Offset> {
   }
 }
 
-/// Describes how a custom swiper layout transforms its visible items.
+/// Describes how the [MySwiperLayout.custom] layout of a [MySwiper]
+/// transforms its visible items.
 ///
-/// Transforms are registered with the `add*` methods and applied in the order
-/// they were added.
-class CustomLayoutOption {
-  /// Creates a [CustomLayoutOption].
-  CustomLayoutOption({required this.stateCount, required this.startIndex});
+/// [stateCount] items are laid out at the same time, starting [startIndex]
+/// items from the current one. Each `add*` method takes one value per laid
+/// out item, and the values are interpolated while the user swipes.
+/// Transforms are applied in the order they were added.
+///
+/// ```dart
+/// MySwiper(
+///   layout: MySwiperLayout.custom,
+///   itemWidth: 300,
+///   itemHeight: 200,
+///   itemCount: 5,
+///   itemBuilder: (context, index) => Text('\$index'),
+///   customLayout: MySwiperCustomLayout(startIndex: -1, stateCount: 3)
+///       .addTranslate([const Offset(-300, 0), Offset.zero, const Offset(300, 0)])
+///       .addOpacity([0.5, 1, 0.5]),
+/// )
+/// ```
+class MySwiperCustomLayout {
+  /// Creates a [MySwiperCustomLayout].
+  MySwiperCustomLayout({required this.stateCount, required this.startIndex});
 
-  /// The registered transform builders.
-  final List<TransformBuilder<void>> builders = [];
+  /// The registered transforms.
+  final List<TransformBuilder<Object>> _builders = [];
 
   /// The index offset, relative to the current item, of the first laid out
   /// item.
@@ -404,29 +425,29 @@ class CustomLayoutOption {
   final int stateCount;
 
   /// Adds an opacity transform with the given [values] and returns this.
-  CustomLayoutOption addOpacity(List<double> values) {
-    builders.add(OpacityTransformBuilder(values: values));
+  MySwiperCustomLayout addOpacity(List<double> values) {
+    _builders.add(OpacityTransformBuilder(values: values));
     return this;
   }
 
   /// Adds a translate transform with the given offset [values] and returns
   /// this.
-  CustomLayoutOption addTranslate(List<Offset> values) {
-    builders.add(TranslateTransformBuilder(values: values));
+  MySwiperCustomLayout addTranslate(List<Offset> values) {
+    _builders.add(TranslateTransformBuilder(values: values));
     return this;
   }
 
   /// Adds a scale transform with the given [values] around [alignment] and
   /// returns this.
-  CustomLayoutOption addScale(List<double> values, Alignment alignment) {
-    builders.add(ScaleTransformBuilder(values: values, alignment: alignment));
+  MySwiperCustomLayout addScale(List<double> values, Alignment alignment) {
+    _builders.add(ScaleTransformBuilder(values: values, alignment: alignment));
     return this;
   }
 
   /// Adds a rotate transform with the given angles in radians and returns
   /// this.
-  CustomLayoutOption addRotate(List<double> values) {
-    builders.add(RotateTransformBuilder(values: values));
+  MySwiperCustomLayout addRotate(List<double> values) {
+    _builders.add(RotateTransformBuilder(values: values));
     return this;
   }
 }
@@ -447,7 +468,7 @@ class _CustomLayoutSwiper extends _SubSwiper {
     super.scrollDirection = null,
   });
 
-  final CustomLayoutOption? option;
+  final MySwiperCustomLayout? option;
 
   @override
   State<StatefulWidget> createState() {
@@ -472,7 +493,7 @@ class _CustomLayoutState extends _CustomLayoutStateBase<_CustomLayoutSwiper> {
 
   @override
   Widget _buildItem(int index, int realIndex, double animationValue) {
-    final List<TransformBuilder<void>>? builders = widget.option?.builders;
+    final List<TransformBuilder<Object>>? builders = widget.option?._builders;
 
     Widget child = SizedBox(
       width: widget.itemWidth,
@@ -481,7 +502,7 @@ class _CustomLayoutState extends _CustomLayoutStateBase<_CustomLayoutSwiper> {
     );
     if (builders != null) {
       for (int i = builders.length - 1; i >= 0; --i) {
-        final TransformBuilder<void> builder = builders[i];
+        final TransformBuilder<Object> builder = builders[i];
         child = builder.build(index, animationValue, child);
       }
     }

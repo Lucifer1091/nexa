@@ -91,7 +91,7 @@ class MySwiperPage extends StatelessWidget {
         loop: true,
         autoplay: true,
         itemCount: 6,
-        pagination: const SwiperPagination(builder: MySwiperPagination.dots),
+        pagination: const MySwiperPagination(builder: MySwiperPagination.dots),
         itemBuilder: builder,
       ),
     );
@@ -103,7 +103,7 @@ class MySwiperPage extends StatelessWidget {
         loop: true,
         autoplay: true,
         itemCount: 6,
-        pagination: const SwiperPagination(
+        pagination: const MySwiperPagination(
           alignment: Alignment.bottomCenter,
           builder: MySwiperPagination.dotsBar,
         ),
@@ -118,7 +118,7 @@ class MySwiperPage extends StatelessWidget {
         loop: true,
         autoplay: true,
         itemCount: 6,
-        pagination: const SwiperPagination(
+        pagination: const MySwiperPagination(
           alignment: Alignment.bottomCenter,
           builder: MySwiperPagination.fraction,
         ),
@@ -132,7 +132,7 @@ class MySwiperPage extends StatelessWidget {
       MySwiper(
         loop: true,
         itemCount: 6,
-        pagination: const SwiperPagination(
+        pagination: const MySwiperPagination(
           alignment: Alignment.center,
           builder: MySwiperPagination.controls,
         ),
@@ -150,7 +150,7 @@ class MySwiperPage extends StatelessWidget {
         itemCount: 6,
         viewportFraction: 0.75,
         transformer: MyPageTransformer.margin(),
-        pagination: const SwiperPagination(
+        pagination: const MySwiperPagination(
           alignment: Alignment.center,
           builder: MySwiperPagination.dots,
         ),
@@ -168,7 +168,7 @@ class MySwiperPage extends StatelessWidget {
         itemCount: 6,
         viewportFraction: 0.75,
         transformer: MyPageTransformer.scaleAndFade(),
-        pagination: const SwiperPagination(
+        pagination: const MySwiperPagination(
           alignment: Alignment.center,
           builder: MySwiperPagination.dots,
         ),
@@ -184,7 +184,7 @@ class MySwiperPage extends StatelessWidget {
         itemCount: 6,
         loop: true,
         outer: true,
-        pagination: const SwiperPagination(
+        pagination: const MySwiperPagination(
           alignment: Alignment.bottomCenter,
           builder: MySwiperPagination.dotsBar,
         ),
@@ -200,7 +200,7 @@ class MySwiperPage extends StatelessWidget {
         itemCount: 6,
         loop: true,
         scrollDirection: Axis.vertical,
-        pagination: const SwiperPagination(
+        pagination: const MySwiperPagination(
           alignment: Alignment.centerRight,
           builder: MySwiperPagination.dots,
         ),
@@ -218,7 +218,7 @@ class MySwiperPage extends StatelessWidget {
         autoplay: true,
         itemCount: 2,
         loop: false,
-        pagination: const SwiperPagination(
+        pagination: const MySwiperPagination(
           alignment: Alignment.center,
           builder: MySwiperPagination.dots,
         ),
@@ -233,7 +233,7 @@ class MySwiperPage extends StatelessWidget {
         autoplay: true,
         itemCount: 6,
         loop: true,
-        pagination: const SwiperPagination(
+        pagination: const MySwiperPagination(
           alignment: Alignment.bottomRight,
           builder: MySwiperPagination.fraction,
         ),
@@ -249,7 +249,7 @@ class MySwiperPage extends StatelessWidget {
         itemCount: 6,
         loop: true,
         scrollDirection: Axis.vertical,
-        pagination: const SwiperPagination(
+        pagination: const MySwiperPagination(
           alignment: Alignment.bottomRight,
           builder: MySwiperPagination.dotsBar,
         ),

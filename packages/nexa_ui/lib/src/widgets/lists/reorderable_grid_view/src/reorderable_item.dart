@@ -4,6 +4,7 @@
 import 'dart:async';
 
 import 'package:flutter/gestures.dart';
+import 'package:flutter/semantics.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'reorderable_grid_mixin.dart';
@@ -15,10 +16,15 @@ class ReorderableItemView extends StatefulWidget {
     required this.child,
     required this.index,
     this.indexInAll,
+    this.itemCount,
   }) : super(key: key);
 
   final Widget child;
   final int index;
+
+  /// The number of reorderable items, or null when unknown (an unbounded
+  /// builder). Used by the semantics move actions.
+  final int? itemCount;
   // not good!!
   final int? indexInAll;
 
@@ -45,6 +51,7 @@ class ReorderableItemView extends StatefulWidget {
           key: child.key!,
           index: i,
           indexInAll: i + (header?.length ?? 0),
+          itemCount: children.length,
           child: child,
         ),
       );
@@ -60,7 +67,7 @@ class ReorderableItemView extends StatefulWidget {
 }
 
 class ReorderableItemViewState extends State<ReorderableItemView>
-    with TickerProviderStateMixin {
+    with TickerProviderStateMixin, AutomaticKeepAliveClientMixin {
   late ReorderableGridStateMixin _listState;
   bool _dragging = false;
   // final repaintKey = GlobalKey();
@@ -90,8 +97,14 @@ class ReorderableItemViewState extends State<ReorderableItemView>
       setState(() {
         _dragging = dragging;
       });
+      // The dragged item stays alive while it is scrolled out of view, so
+      // its disposal always means it was removed from the grid.
+      updateKeepAlive();
     }
   }
+
+  @override
+  bool get wantKeepAlive => _dragging;
 
   Offset getRelativePos(Offset dragPosition) {
     final parentRenderBox = _listState.context.findRenderObject() as RenderBox;
@@ -224,7 +237,7 @@ class ReorderableItemViewState extends State<ReorderableItemView>
   void dispose() {
     _offsetAnimation?.dispose();
     _offsetAnimation = null;
-    _listState.unRegisterItem(index, this);
+    _listState.itemDisposed(this);
     super.dispose();
   }
 
@@ -232,9 +245,7 @@ class ReorderableItemViewState extends State<ReorderableItemView>
   void didUpdateWidget(covariant ReorderableItemView oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.index != widget.index) {
-      _listState
-        ..unRegisterItem(oldWidget.index, this)
-        ..registerItem(this);
+      _listState.itemIndexChanged(oldWidget.index, this);
     }
   }
 
@@ -258,40 +269,103 @@ class ReorderableItemViewState extends State<ReorderableItemView>
     return _listState.dragEnableConfig(index);
   }
 
+  /// The nearest index before ([step] < 0) or after ([step] > 0) [index]
+  /// whose item can be dragged, or null.
+  int? _nearestMovable(int from, int step) {
+    final count = widget.itemCount;
+    for (var i = from; i >= 0 && (count == null || i < count); i += step) {
+      if (i != index && _listState.dragEnableConfig(i)) return i;
+      // Without a known count only the next item is offered after [index].
+      if (count == null && step > 0 && i > index) return null;
+    }
+    return null;
+  }
+
+  /// "Move …" semantics actions, so the grid can be reordered without
+  /// dragging (screen readers, switch access).
+  Map<CustomSemanticsAction, VoidCallback> _moveActions(BuildContext context) {
+    if (!_listState.dragEnabled || !_canDrag()) return const {};
+    final l10n =
+        Localizations.of<WidgetsLocalizations>(context, WidgetsLocalizations) ??
+        const DefaultWidgetsLocalizations();
+    final axisDirection =
+        Scrollable.maybeOf(context)?.axisDirection ?? AxisDirection.down;
+    final rtl = Directionality.maybeOf(context) == TextDirection.rtl;
+    // Items fill the cross axis first, so the previous item is beside this
+    // one in a vertical grid and above it in a horizontal one.
+    final String before;
+    final String after;
+    if (axisDirectionToAxis(axisDirection) == Axis.vertical) {
+      before = rtl ? l10n.reorderItemRight : l10n.reorderItemLeft;
+      after = rtl ? l10n.reorderItemLeft : l10n.reorderItemRight;
+    } else {
+      before = l10n.reorderItemUp;
+      after = l10n.reorderItemDown;
+    }
+
+    final actions = <CustomSemanticsAction, VoidCallback>{};
+    void add(String label, int? target) {
+      if (target == null || target == index) return;
+      actions[CustomSemanticsAction(label: label)] = () =>
+          _listState.moveItem(index, target);
+    }
+
+    final first = _nearestMovable(0, 1);
+    if (first != null && first < index) {
+      add(l10n.reorderItemToStart, first);
+    }
+    add(before, index > 0 ? _nearestMovable(index - 1, -1) : null);
+    add(after, _nearestMovable(index + 1, 1));
+    final count = widget.itemCount;
+    if (count != null) {
+      final last = _nearestMovable(count - 1, -1);
+      if (last != null && last > index) add(l10n.reorderItemToEnd, last);
+    }
+    return actions;
+  }
+
   // what do you think of this?
   @override
   Widget build(BuildContext context) {
+    super.build(context);
+    final actions = _moveActions(context);
+    // The RepaintBoundary stays the outermost render object: screenshots are
+    // taken from it.
     return RepaintBoundary(
-      child: Listener(
-        onPointerDown: (PointerDownEvent e) {
-          final listState = ReorderableGridStateMixin.of(context);
-          if (_listState.dragEnabled && _canDrag()) {
-            listState.startDragRecognizer(index, e, _createDragRecognizer());
-          }
-        },
-        child: LayoutBuilder(
-          builder: (context, constraint) {
-            return Transform(
-              transform: _canDrag()
-                  ? Matrix4.translationValues(offset.dx, offset.dy, 0)
-                  : Matrix4.identity(),
-              child: Stack(
-                children: [
-                  Offstage(
-                    offstage: !_dragging,
-                    child: Container(
-                      constraints: constraint,
-                      child: _buildPlaceHolder(),
-                    ),
-                  ),
-                  Offstage(
-                    offstage: _dragging,
-                    child: Container(constraints: constraint, child: child),
-                  ),
-                ],
-              ),
-            );
+      child: Semantics(
+        container: actions.isNotEmpty,
+        customSemanticsActions: actions.isEmpty ? null : actions,
+        child: Listener(
+          onPointerDown: (PointerDownEvent e) {
+            final listState = ReorderableGridStateMixin.of(context);
+            if (_listState.dragEnabled && _canDrag()) {
+              listState.startDragRecognizer(index, e, _createDragRecognizer());
+            }
           },
+          child: LayoutBuilder(
+            builder: (context, constraint) {
+              return Transform(
+                transform: _canDrag()
+                    ? Matrix4.translationValues(offset.dx, offset.dy, 0)
+                    : Matrix4.identity(),
+                child: Stack(
+                  children: [
+                    Offstage(
+                      offstage: !_dragging,
+                      child: Container(
+                        constraints: constraint,
+                        child: _buildPlaceHolder(),
+                      ),
+                    ),
+                    Offstage(
+                      offstage: _dragging,
+                      child: Container(constraints: constraint, child: child),
+                    ),
+                  ],
+                ),
+              );
+            },
+          ),
         ),
       ),
     );

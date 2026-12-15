@@ -10,7 +10,8 @@ import 'sliver_grid_with_reorderable_pos_delegate.dart';
 /// A sliver grid whose items can be reordered by dragging them.
 ///
 /// Use it inside a [CustomScrollView]. Every item needs a key. Dropping an item
-/// calls [onReorder] with its old and new index.
+/// calls [onReorder] with its old and new index. Items also offer "Move …"
+/// semantics actions that call [onReorder], see [MyReorderableGridView].
 class MyReorderableSliverGridView extends StatelessWidget {
   /// Creates a [MyReorderableSliverGridView] with a fixed number of columns.
   const MyReorderableSliverGridView({

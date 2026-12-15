@@ -1,109 +1,19 @@
+// Derived from flutter_swiper (https://github.com/best-flutter/flutter_swiper),
+// MIT License. See the LICENSE file of this package.
+
 import 'dart:async';
 
 import 'package:flutter/widgets.dart';
 
-import 'index_controller.dart';
+import '../my_page_transform.dart';
+import '../my_swiper_controller.dart';
 
 /// The number of extra pages added to the item count in loop mode.
-const int kMaxValue = 2000000000;
+const int _kMaxValue = 2000000000;
 
 /// The real page index that item zero maps to in loop mode, so the view can
 /// be scrolled backwards as well as forwards.
-const int kMiddleValue = 1000000000;
-
-/// The default duration of page transitions, in milliseconds.
-const int kDefaultTransactionDuration = 300;
-
-/// Describes the position and state of one page, passed to
-/// [PageTransformer.transform].
-class TransformInfo {
-  /// Creates a [TransformInfo].
-  TransformInfo({
-    this.index = 0,
-    this.position = 0,
-    this.width = double.infinity,
-    this.height = double.infinity,
-    this.activeIndex = 0,
-    this.fromIndex = 0,
-    this.forward = false,
-    this.done = false,
-    this.viewportFraction = 0,
-    this.scrollDirection,
-  });
-
-  /// The `width` of the `TransformerPageView`
-  final double? width;
-
-  /// The `height` of the `TransformerPageView`
-  final double? height;
-
-  /// How visible the page is, clamped to the range -1 to 1.
-  ///
-  /// A page that is fully visible in the center has a position of 0. Pages to
-  /// the left (or above) have a negative position, reaching -1 when they are
-  /// out of view. Pages to the right (or below) are positive, reaching 1 when
-  /// out of view.
-  final double position;
-
-  /// The `index` of the widget pass to [PageTransformer.transform]
-  final int index;
-
-  /// The `activeIndex` of the PageView
-  final int activeIndex;
-
-  /// The `activeIndex` of the PageView, from user start to swipe
-  /// It will change when user end drag
-  final int fromIndex;
-
-  /// Next `index` is greater than this `index`
-  final bool forward;
-
-  /// User drag is done.
-  final bool done;
-
-  /// Same as [TransformerPageView.viewportFraction]
-  final double viewportFraction;
-
-  /// Copy from [TransformerPageView.scrollDirection]
-  final Axis? scrollDirection;
-}
-
-/// Transforms pages of a [TransformerPageView] as they scroll.
-///
-/// Implement [transform] to wrap each page in the widgets that produce the
-/// desired effect, using the page position in [TransformInfo.position].
-abstract class PageTransformer {
-  /// Creates a [PageTransformer].
-  ///
-  /// Set [reverse] when the page view scrolls in reverse.
-  PageTransformer({this.reverse = false});
-
-  /// Whether the position of the pages is computed in reverse.
-  final bool reverse;
-
-  /// Returns [child] wrapped in the transform described by [info].
-  Widget transform(Widget child, TransformInfo info);
-}
-
-/// Signature of a function that transforms [child] using [info].
-typedef PageTransformerBuilderCallback = Widget Function(
-  Widget child,
-  TransformInfo info,
-);
-
-/// A [PageTransformer] that delegates to a [builder] function.
-class PageTransformerBuilder extends PageTransformer {
-  /// Creates a [PageTransformerBuilder] that transforms with [builder].
-  PageTransformerBuilder({required this.builder, super.reverse});
-
-  /// The function called to transform each page.
-  final PageTransformerBuilderCallback builder;
-
-  @override
-  Widget transform(Widget child, TransformInfo info) {
-    return builder(child, info);
-  }
-}
+const int _kMiddleValue = 1000000000;
 
 /// A [PageController] that maps real page indices to render indices.
 ///
@@ -149,7 +59,7 @@ class TransformerPageController extends PageController {
   int getRealItemCount() {
     if (itemCount == 0) return 0;
 
-    return loop ? itemCount + kMaxValue : itemCount;
+    return loop ? itemCount + _kMaxValue : itemCount;
   }
 
   static int _getRenderIndexFromRealIndex(
@@ -161,7 +71,7 @@ class TransformerPageController extends PageController {
     if (itemCount == 0) return 0;
     int renderIndex;
     if (loop) {
-      renderIndex = index - kMiddleValue;
+      renderIndex = index - _kMiddleValue;
       renderIndex = renderIndex % itemCount;
       if (renderIndex < 0) {
         renderIndex += itemCount;
@@ -190,7 +100,7 @@ class TransformerPageController extends PageController {
     double? renderPage;
 
     if (loop) {
-      renderPage = (page ?? 0) - kMiddleValue;
+      renderPage = (page ?? 0) - _kMiddleValue;
       renderPage = renderPage % itemCount;
       if (renderPage < 0) {
         renderPage += itemCount;
@@ -225,14 +135,16 @@ class TransformerPageController extends PageController {
   ) {
     int result = reverse ? (itemCount - index - 1) : index;
     if (loop) {
-      result += kMiddleValue;
+      result += _kMiddleValue;
     }
     return result;
   }
 }
 
-/// A page view that lets a [PageTransformer] transform each page while it
-/// scrolls.
+/// A page view that lets a [MyPageTransformerBase] transform each page while
+/// it scrolls.
+///
+/// Internal to `MySwiper`; not exported.
 class TransformerPageView extends StatefulWidget {
   /// Creates a scrollable list that works page by page using widgets that are
   /// created on demand.
@@ -246,13 +158,13 @@ class TransformerPageView extends StatefulWidget {
   ///
   /// [itemBuilder] will be called only with indices greater than or equal to
   /// zero and less than [itemCount].
-  TransformerPageView({
+  const TransformerPageView({
     required this.transformer,
     required this.itemBuilder,
     required this.itemCount,
     super.key,
     this.index = 0,
-    Duration? duration,
+    this.duration = const Duration(milliseconds: 300),
     this.curve = Curves.ease,
     this.viewportFraction = 1.0,
     this.loop = false,
@@ -262,51 +174,12 @@ class TransformerPageView extends StatefulWidget {
     this.onPageChanged,
     this.controller,
     this.pageController,
-  }) : duration =
-           duration ?? Duration(milliseconds: kDefaultTransactionDuration);
-
-  /// Creates a [TransformerPageView] from a list of [children].
-  factory TransformerPageView.children({
-    required PageTransformer transformer,
-    required List<Widget> children,
-    Key? key,
-    int index = 0,
-    Duration? duration,
-    Curve curve = Curves.ease,
-    double viewportFraction = 1.0,
-    bool loop = false,
-    Axis scrollDirection = Axis.horizontal,
-    ScrollPhysics? physics,
-    bool pageSnapping = true,
-    ValueChanged<int>? onPageChanged,
-    IndexController? controller,
-    TransformerPageController? pageController,
-  }) {
-    return TransformerPageView(
-      itemCount: children.length,
-      itemBuilder: (BuildContext context, int index) {
-        return children[index];
-      },
-      loop: loop,
-      pageController: pageController,
-      transformer: transformer,
-      pageSnapping: pageSnapping,
-      key: key,
-      index: index,
-      duration: duration,
-      curve: curve,
-      viewportFraction: viewportFraction,
-      scrollDirection: scrollDirection,
-      physics: physics,
-      onPageChanged: onPageChanged,
-      controller: controller,
-    );
-  }
+  });
 
   /// Transforms each page while it scrolls.
   ///
-  /// See [PageTransformer] and [TransformInfo].
-  final PageTransformer? transformer;
+  /// See [MyPageTransformerBase] and [MyPageTransformInfo].
+  final MyPageTransformerBase? transformer;
 
   /// Same as [PageView.scrollDirection]
   ///
@@ -328,9 +201,11 @@ class TransformerPageView extends StatefulWidget {
   final IndexedWidgetBuilder itemBuilder;
 
   /// The controller used to move to another page programmatically.
-  final IndexController? controller;
+  final MySwiperController? controller;
 
-  /// Animation duration
+  /// The duration of programmatic page changes.
+  ///
+  /// [Duration.zero] jumps to the page instead of animating.
   final Duration duration;
 
   /// Animation curve
@@ -362,42 +237,6 @@ class TransformerPageView extends StatefulWidget {
   State<StatefulWidget> createState() {
     return _TransformerPageViewState();
   }
-
-  /// Returns the real page index for the render index [index].
-  ///
-  /// The result accounts for [reverse] and, in [loop] mode, for the offset of
-  /// `kMiddleValue`.
-  static int getRealIndexFromRenderIndex({
-    bool reverse = false,
-    int index = 0,
-    int itemCount = 0,
-    bool loop = false,
-  }) {
-    int initPage = reverse ? (itemCount - index - 1) : index;
-    if (loop) {
-      initPage += kMiddleValue;
-    }
-    return initPage;
-  }
-
-  /// Creates a [PageController] that starts at the real index of [index].
-  static PageController createPageController({
-    bool reverse = false,
-    int index = 0,
-    int itemCount = 0,
-    bool loop = false,
-    double viewportFraction = 0,
-  }) {
-    return PageController(
-      initialPage: getRealIndexFromRenderIndex(
-        reverse: reverse,
-        index: index,
-        itemCount: itemCount,
-        loop: loop,
-      ),
-      viewportFraction: viewportFraction,
-    );
-  }
 }
 
 class _TransformerPageViewState extends State<TransformerPageView> {
@@ -406,10 +245,10 @@ class _TransformerPageViewState extends State<TransformerPageView> {
   double _currentPixels = 0;
   bool _done = false;
 
-  ///This value will not change until user end drag.
+  /// The active index when the current drag started.
   int _fromIndex = 0;
 
-  PageTransformer? _transformer;
+  MyPageTransformerBase? _transformer;
 
   late TransformerPageController _pageController;
 
@@ -442,7 +281,7 @@ class _TransformerPageViewState extends State<TransformerPageView> {
         }
         position *= widget.viewportFraction;
 
-        final TransformInfo info = TransformInfo(
+        final info = MyPageTransformInfo(
           index: renderIndex,
           width: _size?.width,
           height: _size?.height,
@@ -521,27 +360,18 @@ class _TransformerPageViewState extends State<TransformerPageView> {
         size = bounds.size;
       }
       _calcCurrentPixels();
-      onGetSize(size);
+      setState(() => _size = size);
     }
-  }
-
-  void onGetSize(Size? size) {
-    if (mounted) setState(() => _size = size);
   }
 
   @override
   void initState() {
     _transformer = widget.transformer;
-    //  int index = widget.index ?? 0;
-
     _pageController = widget.pageController ?? _createPageController();
-    // int initPage = _getRealIndexFromRenderIndex(index);
-    // _pageController = new PageController(initialPage: initPage,viewportFraction: widget.viewportFraction);
     _fromIndex = _activeIndex = _pageController.initialPage;
 
-    _controller = getNotifier();
-
-    if (_controller != null) _controller?.addListener(onChangeNotifier);
+    _controller = widget.controller;
+    _controller?.addListener(_onController);
 
     super.initState();
   }
@@ -588,26 +418,31 @@ class _TransformerPageViewState extends State<TransformerPageView> {
           : index - current;
       final int target = _activeIndex + delta;
       _fromIndex = _activeIndex;
-      unawaited(
-        _pageController.animateToPage(
-          target,
-          duration: widget.duration,
-          curve: widget.curve,
-        ),
-      );
+      if (widget.duration > Duration.zero) {
+        unawaited(
+          _pageController.animateToPage(
+            target,
+            duration: widget.duration,
+            curve: widget.curve,
+          ),
+        );
+      } else {
+        // Jumping changes the page, and so the parent's state, at once, so
+        // wait for the end of this build.
+        final TransformerPageController controller = _pageController;
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (mounted && controller.hasClients) controller.jumpToPage(target);
+        });
+      }
     }
     if (_transformer != null) {
       WidgetsBinding.instance.addPostFrameCallback(_onGetSize);
     }
 
-    if (_controller != getNotifier()) {
-      if (_controller != null) {
-        _controller!.removeListener(onChangeNotifier);
-      }
-      _controller = getNotifier();
-      if (_controller != null) {
-        _controller!.addListener(onChangeNotifier);
-      }
+    if (_controller != widget.controller) {
+      _controller?.removeListener(_onController);
+      _controller = widget.controller;
+      _controller?.addListener(_onController);
     }
     super.didUpdateWidget(oldWidget);
   }
@@ -618,10 +453,6 @@ class _TransformerPageViewState extends State<TransformerPageView> {
       WidgetsBinding.instance.addPostFrameCallback(_onGetSize);
     }
     super.didChangeDependencies();
-  }
-
-  ChangeNotifier? getNotifier() {
-    return widget.controller;
   }
 
   int _calcNextIndex(bool next) {
@@ -651,25 +482,25 @@ class _TransformerPageViewState extends State<TransformerPageView> {
     return currentIndex;
   }
 
-  void onChangeNotifier() {
-    final int? event = widget.controller?.event;
-    int index;
-    switch (event) {
-      case IndexController.MOVE:
-        {
-          index = _pageController.getRealIndexFromRenderIndex(
-            widget.controller?.index ?? 0,
-          );
-        }
-      case IndexController.PREVIOUS:
-      case IndexController.NEXT:
-        {
-          index = _calcNextIndex(event == IndexController.NEXT);
-        }
-      default:
+  void _onController() {
+    final MySwiperController? controller = _controller;
+    final SwiperRequest? request = controller == null
+        ? null
+        : swiperRequestOf(controller);
+    if (controller == null || request == null) return;
+    final int index;
+    switch (request.command) {
+      case SwiperCommand.move:
+        index = _pageController.getRealIndexFromRenderIndex(request.index);
+      case SwiperCommand.previous:
+        index = _calcNextIndex(false);
+      case SwiperCommand.next:
+        index = _calcNextIndex(true);
+      case SwiperCommand.startAutoplay:
+      case SwiperCommand.stopAutoplay:
         return;
     }
-    if (widget.controller != null && widget.controller!.animation) {
+    if (request.animate && widget.duration > Duration.zero) {
       unawaited(
         _pageController
             .animateToPage(
@@ -677,15 +508,15 @@ class _TransformerPageViewState extends State<TransformerPageView> {
               duration: widget.duration,
               curve: widget.curve,
             )
-            .whenComplete(widget.controller!.complete),
+            .whenComplete(() => completeSwiperRequest(controller)),
       );
     } else {
       _pageController.jumpToPage(index);
-      widget.controller?.complete();
+      completeSwiperRequest(controller);
     }
   }
 
-  ChangeNotifier? _controller;
+  MySwiperController? _controller;
 
   /// The controller this state created because none was passed in.
   TransformerPageController? _ownedPageController;
@@ -701,7 +532,7 @@ class _TransformerPageViewState extends State<TransformerPageView> {
 
   @override
   void dispose() {
-    _controller?.removeListener(onChangeNotifier);
+    _controller?.removeListener(_onController);
     _ownedPageController?.dispose();
     super.dispose();
   }

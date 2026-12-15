@@ -29,7 +29,7 @@ MySwiper _stack({
   required List<int> indexes,
   int itemCount = 5,
   int? index,
-  SwiperLayout layout = SwiperLayout.STACK,
+  MySwiperLayout layout = MySwiperLayout.stack,
   Axis scrollDirection = Axis.horizontal,
   bool loop = true,
 }) {
@@ -43,7 +43,7 @@ MySwiper _stack({
     scrollDirection: scrollDirection,
     controller: controller,
     onIndexChanged: indexes.add,
-    customLayoutOption: CustomLayoutOption(
+    customLayout: MySwiperCustomLayout(
       startIndex: -1,
       stateCount: 3,
     )..addTranslate([const Offset(-300, 0), Offset.zero, const Offset(300, 0)]),
@@ -54,9 +54,9 @@ MySwiper _stack({
 void main() {
   group('custom layouts', () {
     for (final layout in [
-      SwiperLayout.STACK,
-      SwiperLayout.TINDER,
-      SwiperLayout.CUSTOM,
+      MySwiperLayout.stack,
+      MySwiperLayout.tinder,
+      MySwiperLayout.custom,
     ]) {
       testWidgets('$layout starts at and follows index', (tester) async {
         final controller = MySwiperController();
@@ -178,7 +178,7 @@ void main() {
           _stack(
             controller: controller,
             indexes: [],
-            layout: SwiperLayout.TINDER,
+            layout: MySwiperLayout.tinder,
           ),
         ),
       );

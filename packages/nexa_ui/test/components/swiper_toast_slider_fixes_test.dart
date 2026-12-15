@@ -1,8 +1,9 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:nexa_ui/nexa_ui.dart';
-import 'package:nexa_ui/src/widgets/components/swiper/flutter_swiper/src/transformer_page_view/transformer_page_view.dart'
-    show TransformInfo;
+import 'package:nexa_ui/src/widgets/components/swiper/my_swiper.dart'
+    show ScaleTransformBuilder;
+import 'package:nexa_ui/src/widgets/components/swiper/src/page_indicator.dart';
 import 'package:nexa_ui/src/widgets/components/toast/widgets/toast_position_widget.dart';
 
 import '../support/pump.dart';
@@ -14,7 +15,7 @@ class _MarkingTransformer extends MyPageTransformer {
   final Key key;
 
   @override
-  Widget transform(Widget child, TransformInfo info) =>
+  Widget transform(Widget child, MyPageTransformInfo info) =>
       KeyedSubtree(key: key, child: child);
 }
 
@@ -55,7 +56,7 @@ void main() {
           MySwiper.list(
             list: const ['a', 'b'],
             transformer: _MarkingTransformer(marker),
-            builder: (context, data, index) => Text('$data'),
+            builder: (context, data, index) => Text(data),
           ),
         ),
       );
@@ -223,25 +224,46 @@ void main() {
     expect(transform.alignment, Alignment.topLeft);
   });
 
-  test('CustomLayoutOption.addScale passes its alignment on', () {
-    final option = CustomLayoutOption(
-      startIndex: 0,
-      stateCount: 1,
-    ).addScale([0.5], Alignment.bottomRight);
-    final transform =
-        option.builders.single.build(0, 0.5, const SizedBox()) as Transform;
-    expect(transform.alignment, Alignment.bottomRight);
+  testWidgets('MySwiperCustomLayout.addScale passes its alignment on', (
+    tester,
+  ) async {
+    await pumpApp(
+      tester,
+      _box(
+        MySwiper(
+          itemCount: 3,
+          layout: MySwiperLayout.custom,
+          itemWidth: 300,
+          itemHeight: 150,
+          customLayout: MySwiperCustomLayout(
+            startIndex: 0,
+            stateCount: 1,
+          ).addScale([0.5], Alignment.bottomRight),
+          itemBuilder: _page,
+        ),
+      ),
+    );
+    // The custom layout measures itself after the first frame.
+    await tester.pump();
+    expect(
+      find.byWidgetPredicate(
+        (widget) =>
+            widget is Transform && widget.alignment == Alignment.bottomRight,
+      ),
+      findsOneWidget,
+    );
+    await disposeApp(tester);
   });
 
-  group('PageIndicator.activeSize', () {
+  group('SwiperPageIndicator.activeSize', () {
     Future<void> pumpIndicator(
       WidgetTester tester,
-      PageIndicatorLayout layout, {
+      MyPageIndicatorLayout layout, {
       double? activeSize,
     }) => pumpApp(
       tester,
       Center(
-        child: PageIndicator(
+        child: SwiperPageIndicator(
           count: 3,
           size: 6,
           space: 4,
@@ -252,15 +274,15 @@ void main() {
     );
 
     Finder painter() => find.descendant(
-      of: find.byType(PageIndicator),
+      of: find.byType(SwiperPageIndicator),
       matching: find.byType(CustomPaint),
     );
 
     for (final layout in [
-      PageIndicatorLayout.NONE,
-      PageIndicatorLayout.SLIDE,
-      PageIndicatorLayout.COLOR,
-      PageIndicatorLayout.SCALE,
+      MyPageIndicatorLayout.none,
+      MyPageIndicatorLayout.slide,
+      MyPageIndicatorLayout.color,
+      MyPageIndicatorLayout.scale,
     ]) {
       testWidgets('draws the active dot larger in $layout', (tester) async {
         await pumpIndicator(tester, layout, activeSize: 12);
@@ -275,14 +297,14 @@ void main() {
     }
 
     testWidgets('makes room for a larger active dot', (tester) async {
-      await pumpIndicator(tester, PageIndicatorLayout.SLIDE, activeSize: 12);
+      await pumpIndicator(tester, MyPageIndicatorLayout.slide, activeSize: 12);
       // 3 dots of 6 with 2 gaps of 4, plus 6 for the larger dot.
       expect(tester.getSize(painter()), const Size(32, 12));
       await disposeApp(tester);
     });
 
     testWidgets('defaults to size', (tester) async {
-      await pumpIndicator(tester, PageIndicatorLayout.SLIDE);
+      await pumpIndicator(tester, MyPageIndicatorLayout.slide);
       expect(tester.getSize(painter()), const Size(26, 6));
       expect(painter(), paints..circle(radius: 3));
       await disposeApp(tester);

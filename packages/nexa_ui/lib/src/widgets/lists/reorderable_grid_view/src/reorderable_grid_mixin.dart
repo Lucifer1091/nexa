@@ -3,11 +3,11 @@
 
 import 'dart:async';
 import 'dart:math';
-import 'dart:typed_data';
-import 'dart:ui' as ui show Image, ImageByteFormat;
+import 'dart:ui' as ui show Image;
 
 import 'package:flutter/gestures.dart';
 import 'package:flutter/rendering.dart';
+import 'package:flutter/scheduler.dart';
 import 'package:flutter/widgets.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -141,11 +141,16 @@ mixin ReorderableGridStateMixin<T extends ReorderableGridWidgetMixin>
       final SliverGridGeometry gridGeometry = layout.getGeometryForChildIndex(
         fixedIndex,
       );
-      final rst = Offset(
-        gridGeometry.crossAxisOffset,
-        gridGeometry.scrollOffset,
-      );
-      return rst;
+      return switch (constraints.axis) {
+        Axis.vertical => Offset(
+          gridGeometry.crossAxisOffset,
+          gridGeometry.scrollOffset,
+        ),
+        Axis.horizontal => Offset(
+          gridGeometry.scrollOffset,
+          gridGeometry.crossAxisOffset,
+        ),
+      };
     }
 
     final renderObject = child?.context.findRenderObject();
@@ -229,6 +234,7 @@ mixin ReorderableGridStateMixin<T extends ReorderableGridWidgetMixin>
   }
 
   int _findNextCanDrag(int start) {
+    if (__items.isEmpty) return -1;
     final max = __items.keys.reduce((a, b) => a > b ? a : b);
     for (var i = start + 1; i <= max; i++) {
       if (dragEnableConfig(i)) {
@@ -252,12 +258,16 @@ mixin ReorderableGridStateMixin<T extends ReorderableGridWidgetMixin>
   }
 
   // position is the global position
-  Drag _onDragStart(Offset position) {
+  Drag? _onDragStart(Offset position) {
     // how can I delay for take snapshot?
     assert(_dragInfo == null);
+    final ReorderableItemViewState? item = __items[_dragIndex];
+    if (item == null || !item.mounted) {
+      // The pressed item went away before the drag started.
+      _dragIndex = null;
+      return null;
+    }
     widget.onDragStart?.call(_dragIndex!);
-
-    final ReorderableItemViewState item = __items[_dragIndex!]!;
 
     _dropIndex = _dragIndex;
 
@@ -293,27 +303,28 @@ mixin ReorderableGridStateMixin<T extends ReorderableGridWidgetMixin>
   }
 
   Future<void> _startDrag(ReorderableItemViewState item) async {
-    if (_dragInfo == null) return;
+    final DragInfo? info = _dragInfo;
+    if (info == null) return;
 
+    // Only capture when the builder asked for a screenshot; otherwise the
+    // proxy is built from the item's widget. The captured image is shown
+    // as is (no PNG round trip) and disposed with the drag.
     if (widget.dragWidgetBuilder?.takeScreenshot ?? false) {
-      final ui.Image? screenshot = await takeScreenShot(item);
-
-      final ByteData? byteData;
-      try {
-        byteData = await screenshot?.toByteData(format: ui.ImageByteFormat.png);
-      } finally {
-        // The PNG bytes are all that is kept; release the GPU image.
+      final double pixelRatio = MediaQuery.devicePixelRatioOf(item.context);
+      final ui.Image? screenshot = await takeScreenShot(
+        item,
+        pixelRatio: pixelRatio,
+      );
+      if (!mounted || !identical(_dragInfo, info) || info.hasEnd) {
+        // The drag ended (or the grid went away) while capturing.
         screenshot?.dispose();
-      }
-      if (!mounted) return;
-
-      if (byteData != null) {
-        _dragInfo?.startDrag(MemoryImage(byteData.buffer.asUint8List()));
         return;
       }
+      info.startDrag(screenshot, pixelRatio: pixelRatio);
+      return;
     }
 
-    _dragInfo?.startDrag(null);
+    info.startDrag(null);
   }
 
   void _onDragUpdate(DragInfo item, Offset position, Offset delta) {
@@ -327,7 +338,15 @@ mixin ReorderableGridStateMixin<T extends ReorderableGridWidgetMixin>
   }
 
   void _onDragEnd(DragInfo item) {
-    widget.onReorder(_dragIndex!, _dropIndex!);
+    final int? from = _dragIndex;
+    int? to = _dropIndex;
+    if (from != null && to != null && __items.isNotEmpty) {
+      // The children may have changed during the drag; never report an
+      // index that no longer exists.
+      final int maxIndex = __items.keys.reduce(max);
+      to = to.clamp(0, max(maxIndex, from));
+      widget.onReorder(from, to);
+    }
     _dragReset();
   }
 
@@ -385,13 +404,12 @@ mixin ReorderableGridStateMixin<T extends ReorderableGridWidgetMixin>
 
   DragInfo? _dragInfo;
 
+  /// Whether [item] is the item being dragged right now.
+  bool isDragged(ReorderableItemViewState item) =>
+      identical(_dragInfo?.item, item);
+
   void registerItem(ReorderableItemViewState item) {
     __items[item.index] = item;
-    if (item.index == _dragInfo?.index) {
-      item
-        ..dragging = true
-        ..rebuild();
-    }
   }
 
   void unRegisterItem(int index, ReorderableItemViewState item) {
@@ -400,6 +418,43 @@ mixin ReorderableGridStateMixin<T extends ReorderableGridWidgetMixin>
     if (current == item) {
       __items.remove(index);
     }
+  }
+
+  /// Called when the index of [item] changed, for example because an item
+  /// before it was removed while dragging.
+  void itemIndexChanged(int oldIndex, ReorderableItemViewState item) {
+    unRegisterItem(oldIndex, item);
+    registerItem(item);
+    final info = _dragInfo;
+    if (info != null && identical(info.item, item)) {
+      if (_dropIndex == _dragIndex) _dropIndex = item.index;
+      _dragIndex = item.index;
+      info.index = item.index;
+    }
+  }
+
+  /// Called when [item] is disposed.
+  ///
+  /// The dragged item is kept alive while it is dragged, so it is only
+  /// disposed when it was removed from the grid: the drag is cancelled then.
+  void itemDisposed(ReorderableItemViewState item) {
+    unRegisterItem(item.index, item);
+    final info = _dragInfo;
+    if (info == null || !identical(info.item, item)) return;
+    // Disposal runs while the tree is locked; cancel after this frame.
+    SchedulerBinding.instance.addPostFrameCallback((_) {
+      if (mounted && identical(_dragInfo, info)) {
+        _dragReset();
+        setState(() {});
+      }
+    });
+  }
+
+  /// Moves the item at [from] to [to] without dragging, as the semantics
+  /// actions do. [to] is clamped by the caller.
+  void moveItem(int from, int to) {
+    if (_dragInfo != null || from == to) return;
+    widget.onReorder(from, to);
   }
 
   Future<void> updateDragTarget() async {

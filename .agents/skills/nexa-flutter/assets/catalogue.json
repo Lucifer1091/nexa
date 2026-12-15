@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "source": "packages/*/lib/**/*.dart",
   "generatedBy": "dart run tool/generate_catalog.dart",
-  "fileCount": 591,
-  "publicSymbolCount": 952,
+  "fileCount": 584,
+  "publicSymbolCount": 937,
   "entrypointCount": 33,
   "entrypoints": [
     "package:nexa/nexa.dart",
@@ -260,37 +260,6 @@
       "directImportAllowed": true
     },
     {
-      "name": "CustomLayoutOption",
-      "kind": "class",
-      "signature": "class CustomLayoutOption",
-      "documentation": "Describes how a custom swiper layout transforms its visible items.\n\nTransforms are registered with the `add*` methods and applied in the order\nthey were added.",
-      "members": [
-        "CustomLayoutOption ({required this.stateCount, required this.startIndex})",
-        "CustomLayoutOption addOpacity (List<double> values)",
-        "CustomLayoutOption addRotate (List<double> values)",
-        "CustomLayoutOption addScale (List<double> values, Alignment alignment)",
-        "CustomLayoutOption addTranslate (List<Offset> values)",
-        "final List<TransformBuilder<void>> builders;",
-        "final int startIndex;",
-        "final int stateCount;"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/custom_layout.dart",
-      "domain": "components",
-      "family": "swiper",
-      "reference": "references/components-media.md",
-      "imports": [
-        "package:nexa_ui/components/navigation.dart",
-        "package:nexa_ui/components.dart",
-        "package:nexa_ui/nexa_ui.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_ui/components/navigation.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
       "name": "DisableScrollbar",
       "kind": "class",
       "signature": "class DisableScrollbar extends StatelessWidget",
@@ -314,37 +283,6 @@
         "package:nexa/nexa.dart"
       ],
       "recommendedImport": "package:nexa_theme/nexa_theme.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "DotSwiperPaginationBuilder",
-      "kind": "class",
-      "signature": "class DotSwiperPaginationBuilder extends SwiperPlugin",
-      "documentation": "Shows one dot per slide, with the active one highlighted.\n\nWhen a page indicator layout other than [PageIndicatorLayout.NONE] is set\nand the swiper uses [SwiperLayout.DEFAULT], a [PageIndicator] is built\ninstead.",
-      "members": [
-        "Widget build (BuildContext context, SwiperPluginConfig config)",
-        "const DotSwiperPaginationBuilder ({this.activeColor, this.color, this.key, this.size = 10.0, this.activeSize = 10.0, this.space = 3.0})",
-        "final Color? activeColor;",
-        "final Color? color;",
-        "final Key? key;",
-        "final double activeSize;",
-        "final double size;",
-        "final double space;"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/swiper_pagination.dart",
-      "domain": "components",
-      "family": "swiper",
-      "reference": "references/components-media.md",
-      "imports": [
-        "package:nexa_ui/components/navigation.dart",
-        "package:nexa_ui/components.dart",
-        "package:nexa_ui/nexa_ui.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_ui/components/navigation.dart",
       "internal": false,
       "directImportAllowed": true
     },
@@ -459,36 +397,6 @@
         "package:nexa/nexa.dart"
       ],
       "recommendedImport": "package:nexa_core/nexa_core.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "FractionPaginationBuilder",
-      "kind": "class",
-      "signature": "class FractionPaginationBuilder extends SwiperPlugin",
-      "documentation": "Shows the active slide number and the total as a fraction, such as `2 / 5`.",
-      "members": [
-        "Widget build (BuildContext context, SwiperPluginConfig config)",
-        "const FractionPaginationBuilder ({this.color, this.fontSize = 20.0, this.key, this.activeColor, this.activeFontSize = 35.0})",
-        "final Color? activeColor;",
-        "final Color? color;",
-        "final Key? key;",
-        "final double activeFontSize;",
-        "final double fontSize;"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/swiper_pagination.dart",
-      "domain": "components",
-      "family": "swiper",
-      "reference": "references/components-media.md",
-      "imports": [
-        "package:nexa_ui/components/navigation.dart",
-        "package:nexa_ui/components.dart",
-        "package:nexa_ui/nexa_ui.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_ui/components/navigation.dart",
       "internal": false,
       "directImportAllowed": true
     },
@@ -633,39 +541,6 @@
       "directImportAllowed": true
     },
     {
-      "name": "IndexController",
-      "kind": "class",
-      "signature": "class IndexController extends ChangeNotifier",
-      "documentation": "A controller that moves a swiper or page view to another page.\n\nCall [move], [next] or [previous]; the returned futures complete when the\nanimation ends.",
-      "members": [
-        "Future<void> move (int index, {bool animation = true})",
-        "Future<void> next ({bool animation = true})",
-        "Future<void> previous ({bool animation = true})",
-        "bool animation;",
-        "int event;",
-        "int index;",
-        "static const int MOVE;",
-        "static const int NEXT;",
-        "static const int PREVIOUS;",
-        "void complete ()"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/transformer_page_view/index_controller.dart",
-      "domain": "components",
-      "family": "swiper",
-      "reference": "references/components-media.md",
-      "imports": [
-        "package:nexa_ui/components/navigation.dart",
-        "package:nexa_ui/components.dart",
-        "package:nexa_ui/nexa_ui.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_ui/components/navigation.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
       "name": "IndexedPredicate",
       "kind": "typedef",
       "signature": "typedef IndexedPredicate<T> = bool Function(int index, T element);",
@@ -779,50 +654,6 @@
       "directImportAllowed": true
     },
     {
-      "name": "kDefaultAutoplayDelayMs",
-      "kind": "variable",
-      "signature": "const int kDefaultAutoplayDelayMs;",
-      "documentation": "The default delay between automatic slide changes, in milliseconds.",
-      "members": [],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/swiper.dart",
-      "domain": "components",
-      "family": "swiper",
-      "reference": "references/components-media.md",
-      "imports": [
-        "package:nexa_ui/components/navigation.dart",
-        "package:nexa_ui/components.dart",
-        "package:nexa_ui/nexa_ui.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_ui/components/navigation.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "kDefaultAutoplayTransactionDuration",
-      "kind": "variable",
-      "signature": "const int kDefaultAutoplayTransactionDuration;",
-      "documentation": "The default duration of a slide transition, in milliseconds.",
-      "members": [],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/swiper.dart",
-      "domain": "components",
-      "family": "swiper",
-      "reference": "references/components-media.md",
-      "imports": [
-        "package:nexa_ui/components/navigation.dart",
-        "package:nexa_ui/components.dart",
-        "package:nexa_ui/nexa_ui.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_ui/components/navigation.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
       "name": "kDefaultDuration",
       "kind": "variable",
       "signature": "const kDefaultDuration;",
@@ -928,50 +759,6 @@
         "package:nexa/nexa.dart"
       ],
       "recommendedImport": "package:nexa_ui/components/forms.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "kMaxValue",
-      "kind": "variable",
-      "signature": "const int kMaxValue;",
-      "documentation": "The number of extra slides a looping swiper adds to the item count.",
-      "members": [],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/swiper.dart",
-      "domain": "components",
-      "family": "swiper",
-      "reference": "references/components-media.md",
-      "imports": [
-        "package:nexa_ui/components/navigation.dart",
-        "package:nexa_ui/components.dart",
-        "package:nexa_ui/nexa_ui.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_ui/components/navigation.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "kMiddleValue",
-      "kind": "variable",
-      "signature": "const int kMiddleValue;",
-      "documentation": "The index a looping swiper starts counting from, so it can scroll in both\ndirections.",
-      "members": [],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/swiper.dart",
-      "domain": "components",
-      "family": "swiper",
-      "reference": "references/components-media.md",
-      "imports": [
-        "package:nexa_ui/components/navigation.dart",
-        "package:nexa_ui/components.dart",
-        "package:nexa_ui/nexa_ui.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_ui/components/navigation.dart",
       "internal": false,
       "directImportAllowed": true
     },
@@ -10698,10 +10485,10 @@
     {
       "name": "MyFractionPagination",
       "kind": "class",
-      "signature": "class MyFractionPagination extends SwiperPlugin",
+      "signature": "class MyFractionPagination extends MySwiperPlugin",
       "documentation": "A pagination that shows the active slide and the total as text, such as\n`2 / 5`, on a rounded translucent background.",
       "members": [
-        "Widget build (BuildContext context, SwiperPluginConfig config)",
+        "Widget build (BuildContext context, MySwiperPluginConfig config)",
         "const MyFractionPagination ({this.width, this.height, this.borderRadius, this.backgroundColor, this.color, this.textStyle, this.activeTextStyle, this.key, this.activeColor})",
         "final Color? activeColor;",
         "final Color? backgroundColor;",
@@ -10715,7 +10502,7 @@
       ],
       "deprecation": "",
       "platforms": [],
-      "source": "packages/nexa_ui/lib/src/widgets/components/swiper/my_swiper.dart",
+      "source": "packages/nexa_ui/lib/src/widgets/components/swiper/my_swiper_pagination.dart",
       "domain": "components",
       "family": "swiper",
       "reference": "references/components-media.md",
@@ -16912,6 +16699,35 @@
       "directImportAllowed": true
     },
     {
+      "name": "MyPageIndicatorLayout",
+      "kind": "enum",
+      "signature": "enum MyPageIndicatorLayout",
+      "documentation": "The animation of the dot pagination of a `MySwiper` in the\n[MySwiperLayout.defaultLayout] layout.",
+      "members": [
+        "color",
+        "drop",
+        "none",
+        "scale",
+        "slide",
+        "worm"
+      ],
+      "deprecation": "",
+      "platforms": [],
+      "source": "packages/nexa_ui/lib/src/widgets/components/swiper/my_swiper_plugin.dart",
+      "domain": "components",
+      "family": "swiper",
+      "reference": "references/components-media.md",
+      "imports": [
+        "package:nexa_ui/components/navigation.dart",
+        "package:nexa_ui/components.dart",
+        "package:nexa_ui/nexa_ui.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_ui/components/navigation.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
       "name": "MyPageRoute",
       "kind": "class",
       "signature": "abstract final class MyPageRoute<T>",
@@ -16965,16 +16781,76 @@
     {
       "name": "MyPageTransformer",
       "kind": "class",
-      "signature": "class MyPageTransformer extends PageTransformer",
-      "documentation": "A [PageTransformer] that scales and fades pages and adds a horizontal\nmargin around them.",
+      "signature": "class MyPageTransformer extends MyPageTransformerBase",
+      "documentation": "A [MyPageTransformerBase] that scales and fades pages and adds a\nhorizontal margin around them.",
       "members": [
         "MyPageTransformer ({this.fade, this.scale, this.margin})",
         "MyPageTransformer.margin ({this.margin = 6.0})",
         "MyPageTransformer.scaleAndFade ({this.fade = 1, this.scale = 0.8})",
-        "Widget transform (Widget item, TransformInfo info)",
+        "Widget transform (Widget child, MyPageTransformInfo info)",
         "final double? fade;",
         "final double? margin;",
         "final double? scale;"
+      ],
+      "deprecation": "",
+      "platforms": [],
+      "source": "packages/nexa_ui/lib/src/widgets/components/swiper/my_page_transform.dart",
+      "domain": "components",
+      "family": "swiper",
+      "reference": "references/components-media.md",
+      "imports": [
+        "package:nexa_ui/components/navigation.dart",
+        "package:nexa_ui/components.dart",
+        "package:nexa_ui/nexa_ui.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_ui/components/navigation.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
+      "name": "MyPageTransformerBase",
+      "kind": "class",
+      "signature": "abstract class MyPageTransformerBase",
+      "documentation": "Transforms the pages of a `MySwiper` as they scroll.\n\nExtend it and implement [transform] to wrap each page in the widgets that\nproduce the desired effect, using the page position in\n[MyPageTransformInfo.position]. [MyPageTransformer] covers scaling, fading\nand margins.",
+      "members": [
+        "MyPageTransformerBase ({this.reverse = false})",
+        "Widget transform (Widget child, MyPageTransformInfo info)",
+        "final bool reverse;"
+      ],
+      "deprecation": "",
+      "platforms": [],
+      "source": "packages/nexa_ui/lib/src/widgets/components/swiper/my_page_transform.dart",
+      "domain": "components",
+      "family": "swiper",
+      "reference": "references/components-media.md",
+      "imports": [
+        "package:nexa_ui/components/navigation.dart",
+        "package:nexa_ui/components.dart",
+        "package:nexa_ui/nexa_ui.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_ui/components/navigation.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
+      "name": "MyPageTransformInfo",
+      "kind": "class",
+      "signature": "class MyPageTransformInfo",
+      "documentation": "Describes the position and state of one page, passed to\n[MyPageTransformerBase.transform].",
+      "members": [
+        "const MyPageTransformInfo ({this.index = 0, this.position = 0, this.width = double.infinity, this.height = double.infinity, this.activeIndex = 0, this.fromIndex = 0, this.forward = false, this.done = false, this.viewportFraction = 0, this.scrollDirection})",
+        "final Axis? scrollDirection;",
+        "final bool done;",
+        "final bool forward;",
+        "final double position;",
+        "final double viewportFraction;",
+        "final double? height;",
+        "final double? width;",
+        "final int activeIndex;",
+        "final int fromIndex;",
+        "final int index;"
       ],
       "deprecation": "",
       "platforms": [],
@@ -19120,12 +18996,13 @@
       "name": "MyReorderableGridView",
       "kind": "class",
       "signature": "class MyReorderableGridView extends StatelessWidget",
-      "documentation": "A grid whose items can be reordered by dragging them.\n\nEvery item needs a key. Dropping an item calls [onReorder] with its old and\nnew index; the caller is responsible for updating the data.\n\n```dart\nMyReorderableGridView.count(\n  crossAxisCount: 3,\n  children: [for (final e in data) buildItem(e)],\n  onReorder: (oldIndex, newIndex) {\n    setState(() {\n      final element = data.removeAt(oldIndex);\n      data.insert(newIndex, element);\n    });\n  },\n)\n```",
+      "documentation": "A grid whose items can be reordered by dragging them.\n\nEvery item needs a key. Dropping an item calls [onReorder] with its old and\nnew index; the caller is responsible for updating the data.\n\nDragging an item past the edge of the viewport scrolls the grid along its\nscroll axis, vertical or horizontal, also when it is reversed. If the\ndragged item is removed from the grid during the drag, the drag is\ncancelled and [onReorder] is not called.\n\nEach draggable item also offers \"Move …\" semantics actions (to the start,\nbefore, after and to the end, labelled with [WidgetsLocalizations]) so it\ncan be reordered without dragging, for example with a screen reader. They\ncall [onReorder] like a drop does.\n\n```dart\nMyReorderableGridView.count(\n  crossAxisCount: 3,\n  children: [for (final e in data) buildItem(e)],\n  onReorder: (oldIndex, newIndex) {\n    setState(() {\n      final element = data.removeAt(oldIndex);\n      data.insert(newIndex, element);\n    });\n  },\n)\n```",
       "members": [
-        "MyReorderableGridView.builder ({required ReorderCallback onReorder, required SliverGridDelegate gridDelegate, required IndexedWidgetBuilder itemBuilder, Key? key, MyScrollSpeedController? scrollSpeedController, MyDragWidgetBuilder? dragWidgetBuilder, MyPlaceholderBuilder? placeholderBuilder, MyOnDragStart? onDragStart, MyOnDragUpdate? onDragUpdate, bool reverse = false, ScrollController? controller, bool? primary, ScrollPhysics? physics, bool shrinkWrap = false, EdgeInsetsGeometry? padding, int? itemCount, bool addAutomaticKeepAlives = true, bool addRepaintBoundaries = true, bool addSemanticIndexes = true, double? cacheExtent, int? semanticChildCount, DragStartBehavior dragStartBehavior = DragStartBehavior.start, ScrollViewKeyboardDismissBehavior keyboardDismissBehavior = ScrollViewKeyboardDismissBehavior.manual, String? restorationId, Clip clipBehavior = Clip.hardEdge, Duration? dragStartDelay, bool? dragEnabled, bool restrictDragScope = false, MyDragEnableConfig? dragEnableConfig,...",
+        "MyReorderableGridView.builder ({required ReorderCallback onReorder, required SliverGridDelegate gridDelegate, required IndexedWidgetBuilder itemBuilder, Key? key, MyScrollSpeedController? scrollSpeedController, MyDragWidgetBuilder? dragWidgetBuilder, MyPlaceholderBuilder? placeholderBuilder, MyOnDragStart? onDragStart, MyOnDragUpdate? onDragUpdate, Axis scrollDirection = Axis.vertical, bool reverse = false, ScrollController? controller, bool? primary, ScrollPhysics? physics, bool shrinkWrap = false, EdgeInsetsGeometry? padding, int? itemCount, bool addAutomaticKeepAlives = true, bool addRepaintBoundaries = true, bool addSemanticIndexes = true, double? cacheExtent, int? semanticChildCount, DragStartBehavior dragStartBehavior = DragStartBehavior.start, ScrollViewKeyboardDismissBehavior keyboardDismissBehavior = ScrollViewKeyboardDismissBehavior.manual, String? restorationId, Clip clipBehavior = Clip.hardEdge, Duration? dragStartDelay, bool? dragEnabled, bool restrictDragScope = false,...",
         "Widget build (BuildContext context)",
-        "const MyReorderableGridView ({required this.onReorder, required this.gridDelegate, required this.childrenDelegate, super.key, this.dragWidgetBuilder, this.dragEnableConfig, this.scrollSpeedController, this.placeholderBuilder, this.onDragStart, this.onDragUpdate, this.restrictDragScope = false, this.reverse = false, this.primary, this.physics, this.shrinkWrap = false, this.padding, this.cacheExtent, this.semanticChildCount, this.keyboardDismissBehavior = ScrollViewKeyboardDismissBehavior.manual, this.restorationId, this.clipBehavior = Clip.hardEdge, this.controller, this.dragStartBehavior = DragStartBehavior.start, this.dragStartDelay, this.dragEnabled, this.onDropIndexChange})",
-        "factory MyReorderableGridView.count ({required ReorderCallback onReorder, required int crossAxisCount, Key? key, MyDragEnableConfig? dragEnableConfig, MyDragWidgetBuilder? dragWidgetBuilder, MyScrollSpeedController? scrollSpeedController, MyPlaceholderBuilder? placeholderBuilder, MyOnDragStart? onDragStart, MyOnDragUpdate? onDragUpdate, List<Widget>? footer, List<Widget>? header, double mainAxisSpacing = 0.0, double crossAxisSpacing = 0.0, double childAspectRatio = 1.0, double? mainAxisExtent, bool reverse = false, ScrollController? controller, bool? primary, ScrollPhysics? physics, bool shrinkWrap = false, EdgeInsetsGeometry? padding, bool addAutomaticKeepAlives = true, bool addRepaintBoundaries = true, bool addSemanticIndexes = true, double? cacheExtent, List<Widget> children = const <Widget>[], int? semanticChildCount, DragStartBehavior dragStartBehavior = DragStartBehavior.start, ScrollViewKeyboardDismissBehavior keyboardDismissBehavior = ScrollViewKeyboardDismissBehavior.manual...",
+        "const MyReorderableGridView ({required this.onReorder, required this.gridDelegate, required this.childrenDelegate, super.key, this.dragWidgetBuilder, this.dragEnableConfig, this.scrollSpeedController, this.placeholderBuilder, this.onDragStart, this.onDragUpdate, this.restrictDragScope = false, this.scrollDirection = Axis.vertical, this.reverse = false, this.primary, this.physics, this.shrinkWrap = false, this.padding, this.cacheExtent, this.semanticChildCount, this.keyboardDismissBehavior = ScrollViewKeyboardDismissBehavior.manual, this.restorationId, this.clipBehavior = Clip.hardEdge, this.controller, this.dragStartBehavior = DragStartBehavior.start, this.dragStartDelay, this.dragEnabled, this.onDropIndexChange})",
+        "factory MyReorderableGridView.count ({required ReorderCallback onReorder, required int crossAxisCount, Key? key, MyDragEnableConfig? dragEnableConfig, MyDragWidgetBuilder? dragWidgetBuilder, MyScrollSpeedController? scrollSpeedController, MyPlaceholderBuilder? placeholderBuilder, MyOnDragStart? onDragStart, MyOnDragUpdate? onDragUpdate, List<Widget>? footer, List<Widget>? header, double mainAxisSpacing = 0.0, double crossAxisSpacing = 0.0, double childAspectRatio = 1.0, double? mainAxisExtent, Axis scrollDirection = Axis.vertical, bool reverse = false, ScrollController? controller, bool? primary, ScrollPhysics? physics, bool shrinkWrap = false, EdgeInsetsGeometry? padding, bool addAutomaticKeepAlives = true, bool addRepaintBoundaries = true, bool addSemanticIndexes = true, double? cacheExtent, List<Widget> children = const <Widget>[], int? semanticChildCount, DragStartBehavior dragStartBehavior = DragStartBehavior.start, ScrollViewKeyboardDismissBehavior keyboardDismissBehavior = Sc...",
+        "final Axis scrollDirection;",
         "final Clip clipBehavior;",
         "final DragStartBehavior dragStartBehavior;",
         "final Duration? dragStartDelay;",
@@ -19172,7 +19049,7 @@
       "name": "MyReorderableSliverGridView",
       "kind": "class",
       "signature": "class MyReorderableSliverGridView extends StatelessWidget",
-      "documentation": "A sliver grid whose items can be reordered by dragging them.\n\nUse it inside a [CustomScrollView]. Every item needs a key. Dropping an item\ncalls [onReorder] with its old and new index.",
+      "documentation": "A sliver grid whose items can be reordered by dragging them.\n\nUse it inside a [CustomScrollView]. Every item needs a key. Dropping an item\ncalls [onReorder] with its old and new index. Items also offer \"Move …\"\nsemantics actions that call [onReorder], see [MyReorderableGridView].",
       "members": [
         "Widget build (BuildContext context)",
         "const MyReorderableSliverGridView ({required this.crossAxisCount, required this.mainAxisSpacing, required this.crossAxisSpacing, required this.childAspectRatio, required this.onReorder, super.key, this.children = const <Widget>[], this.dragWidgetBuilder, this.header, this.footer, this.dragStartDelay = kLongPressTimeout, this.scrollSpeedController, this.placeholderBuilder, this.onDragStart, this.onDragUpdate, this.dragEnabled = true, this.dragEnableConfig})",
@@ -23020,26 +22897,26 @@
       "name": "MySwiper",
       "kind": "class",
       "signature": "class MySwiper extends StatefulWidget",
-      "documentation": "A swiper that shows slides one after another with optional autoplay,\npagination and controls.\n\nThe slides are built by [itemBuilder]. Use the [MySwiper.children] and\n[MySwiper.list] factories for static widgets or data lists.\n\n```dart\nMySwiper(\n  itemCount: 3,\n  itemBuilder: (context, index) => Center(child: Text('Slide \\$index')),\n  pagination: const SwiperPagination(),\n  autoplay: true,\n)\n```",
+      "documentation": "A swiper that shows slides one after another with optional autoplay,\npagination and controls.\n\nThe slides are built by [itemBuilder]. Use [MySwiper.children] for a list\nof widgets and [MySwiper.list] for a list of data.\n\n```dart\nMySwiper(\n  itemCount: 3,\n  itemBuilder: (context, index) => Center(child: Text('Slide \\$index')),\n  pagination: const MySwiperPagination(),\n  autoplay: true,\n)\n```\n\nEach slide is announced to screen readers as \"Slide 2 of 5\"; see\n[slideSemanticsLabel].",
       "members": [
         "State<StatefulWidget> createState ()",
-        "const MySwiper ({required this.itemBuilder, required this.itemCount, this.indicatorLayout = PageIndicatorLayout.NONE, this.transformer, this.autoplay = false, this.layout = SwiperLayout.DEFAULT, this.autoplayDelay = kDefaultAutoplayDelayMs, this.autoplayDisableOnInteraction = true, this.duration = kDefaultAutoplayTransactionDuration, this.onIndexChanged, this.index, this.onTap, this.control, this.loop = true, this.curve = Curves.ease, this.scrollDirection = Axis.horizontal, this.pagination, this.plugins, this.physics, super.key, this.controller, this.customLayoutOption, this.containerHeight, this.containerWidth, this.viewportFraction = 1.0, this.itemHeight = double.infinity, this.itemWidth = double.infinity, this.outer = false, this.scale, this.fade})",
-        "factory MySwiper.children ({required List<Widget> children, bool autoplay = false, PageTransformer? transformer, int autoplayDelay = kDefaultAutoplayDelayMs, bool autoplayDisableOnInteraction = true, int duration = kDefaultAutoplayTransactionDuration, ValueChanged<int>? onIndexChanged, int index = 0, SwiperOnTap? onTap, bool loop = true, Curve curve = Curves.ease, Axis scrollDirection = Axis.horizontal, SwiperPlugin? pagination, SwiperPlugin? control, List<SwiperPlugin>? plugins, MySwiperController? controller, Key? key, CustomLayoutOption? customLayoutOption, ScrollPhysics? physics, double? containerHeight, double? containerWidth, double viewportFraction = 1.0, double itemHeight = double.infinity, double itemWidth = double.infinity, bool outer = false, double? scale, double? fade})",
-        "factory MySwiper.list ({required List<dynamic> list, required SwiperDataBuilder<dynamic> builder, PageTransformer? transformer, CustomLayoutOption? customLayoutOption, bool autoplay = false, int autoplayDelay = kDefaultAutoplayDelayMs, bool autoplayDisableOnInteraction = true, int duration = kDefaultAutoplayTransactionDuration, ValueChanged<int>? onIndexChanged, int index = 0, SwiperOnTap? onTap, bool loop = true, Curve curve = Curves.ease, Axis scrollDirection = Axis.horizontal, SwiperPlugin? pagination, SwiperPlugin? control, List<SwiperPlugin>? plugins, MySwiperController? controller, Key? key, ScrollPhysics? physics, double? containerHeight, double? containerWidth, double viewportFraction = 1.0, double itemHeight = double.infinity, double itemWidth = double.infinity, bool outer = false, double? scale, double? fade})",
+        "const MySwiper ({required this.itemBuilder, required this.itemCount, this.indicatorLayout = MyPageIndicatorLayout.none, this.transformer, this.autoplay = false, this.layout = MySwiperLayout.defaultLayout, this.autoplayDelay = _kDefaultAutoplayDelayMs, this.autoplayDisableOnInteraction = true, this.duration = _kDefaultDurationMs, this.onIndexChanged, this.index, this.onTap, this.control, this.loop = true, this.curve = Curves.ease, this.scrollDirection = Axis.horizontal, this.pagination, this.plugins, this.physics, super.key, this.controller, this.customLayout, this.containerHeight, this.containerWidth, this.viewportFraction = 1.0, this.itemHeight = double.infinity, this.itemWidth = double.infinity, this.outer = false, this.scale, this.fade, this.slideSemanticsLabel})",
+        "factory MySwiper.children ({required List<Widget> children, bool autoplay = false, MyPageTransformerBase? transformer, int autoplayDelay = _kDefaultAutoplayDelayMs, bool autoplayDisableOnInteraction = true, int duration = _kDefaultDurationMs, ValueChanged<int>? onIndexChanged, int index = 0, ValueChanged<int>? onTap, bool loop = true, Curve curve = Curves.ease, Axis scrollDirection = Axis.horizontal, MySwiperPlugin? pagination, MySwiperPlugin? control, List<MySwiperPlugin>? plugins, MySwiperController? controller, Key? key, MySwiperCustomLayout? customLayout, ScrollPhysics? physics, double? containerHeight, double? containerWidth, double viewportFraction = 1.0, double itemHeight = double.infinity, double itemWidth = double.infinity, bool outer = false, double? scale, double? fade, String Function(int index, int itemCount)? slideSemanticsLabel})",
         "final Axis scrollDirection;",
         "final Curve curve;",
-        "final CustomLayoutOption? customLayoutOption;",
         "final IndexedWidgetBuilder itemBuilder;",
-        "final List<SwiperPlugin>? plugins;",
+        "final List<MySwiperPlugin>? plugins;",
+        "final MyPageIndicatorLayout indicatorLayout;",
+        "final MyPageTransformerBase? transformer;",
         "final MySwiperController? controller;",
-        "final PageIndicatorLayout indicatorLayout;",
-        "final PageTransformer? transformer;",
+        "final MySwiperCustomLayout? customLayout;",
+        "final MySwiperLayout? layout;",
+        "final MySwiperPlugin? control;",
+        "final MySwiperPlugin? pagination;",
         "final ScrollPhysics? physics;",
-        "final SwiperLayout? layout;",
-        "final SwiperOnTap? onTap;",
-        "final SwiperPlugin? control;",
-        "final SwiperPlugin? pagination;",
+        "final String Function(int index, int itemCount)? slideSemanticsLabel;",
         "final ValueChanged<int>? onIndexChanged;",
+        "final ValueChanged<int>? onTap;",
         "final bool autoplay;",
         "final bool autoplayDisableOnInteraction;",
         "final bool loop;",
@@ -23054,11 +22931,12 @@
         "final int autoplayDelay;",
         "final int duration;",
         "final int itemCount;",
-        "final int? index;"
+        "final int? index;",
+        "static MySwiper list <T> ({required List<T> list, required MySwiperDataBuilder<T> builder, MyPageTransformerBase? transformer, MySwiperCustomLayout? customLayout, bool autoplay = false, int autoplayDelay = _kDefaultAutoplayDelayMs, bool autoplayDisableOnInteraction = true, int duration = _kDefaultDurationMs, ValueChanged<int>? onIndexChanged, int index = 0, ValueChanged<int>? onTap, bool loop = true, Curve curve = Curves.ease, Axis scrollDirection = Axis.horizontal, MySwiperPlugin? pagination, MySwiperPlugin? control, List<MySwiperPlugin>? plugins, MySwiperController? controller, Key? key, ScrollPhysics? physics, double? containerHeight, double? containerWidth, double viewportFraction = 1.0, double itemHeight = double.infinity, double itemWidth = double.infinity, bool outer = false, double? scale, double? fade, String Function(int index, int itemCount)? slideSemanticsLabel})"
       ],
       "deprecation": "",
       "platforms": [],
-      "source": "packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/swiper.dart",
+      "source": "packages/nexa_ui/lib/src/widgets/components/swiper/my_swiper.dart",
       "domain": "components",
       "family": "swiper",
       "reference": "references/components-media.md",
@@ -23075,10 +22953,10 @@
     {
       "name": "MySwiperArrowPagination",
       "kind": "class",
-      "signature": "class MySwiperArrowPagination extends SwiperPlugin",
-      "documentation": "A pagination that shows previous and next arrow buttons.\n\nThe buttons call `previous` and `next` on the swiper controller. When the\nswiper does not loop, the previous button is hidden (or disabled, see\n[autoHideWhenAtBoundary]) on the first slide and the next button on the\nlast slide.",
+      "signature": "class MySwiperArrowPagination extends MySwiperPlugin",
+      "documentation": "A pagination that shows previous and next arrow buttons.\n\nThe buttons call `previous` and `next` on the swiper controller. When the\nswiper does not loop, the previous button is hidden (or disabled, see\n[autoHideWhenAtBoundary]) on the first slide and the next button on the\nlast slide.\n\nThe buttons are announced as \"Previous\" and \"Next\" (from\n[MyTranslations]) and take at least a 48 by 48 tap area around their\nvisible circle.",
       "members": [
-        "Widget build (BuildContext context, SwiperPluginConfig config)",
+        "Widget build (BuildContext context, MySwiperPluginConfig config)",
         "const MySwiperArrowPagination ({this.radius, this.backgroundColor, this.backArrow, this.forwardArrow, this.autoHideWhenAtBoundary = true})",
         "final Color? backgroundColor;",
         "final Widget? backArrow;",
@@ -23088,7 +22966,7 @@
       ],
       "deprecation": "",
       "platforms": [],
-      "source": "packages/nexa_ui/lib/src/widgets/components/swiper/my_swiper.dart",
+      "source": "packages/nexa_ui/lib/src/widgets/components/swiper/my_swiper_pagination.dart",
       "domain": "components",
       "family": "swiper",
       "reference": "references/components-media.md",
@@ -23105,11 +22983,10 @@
     {
       "name": "MySwiperControl",
       "kind": "class",
-      "signature": "class MySwiperControl extends SwiperPlugin",
-      "documentation": "Navigation arrows for a swiper that move to the previous or next slide.\n\nWhen the swiper does not loop, the arrow that cannot be used is drawn in\n[disableColor].",
+      "signature": "class MySwiperControl extends MySwiperPlugin",
+      "documentation": "Navigation arrows for a `MySwiper` that move to the previous or next\nslide.\n\nPass it to `MySwiper.control`. The arrows are announced as \"Previous\" and\n\"Next\" buttons (from [MyTranslations]) and take at least a 48 by 48 tap\narea. When the swiper does not loop, the arrow that cannot be used is\ndrawn in [disableColor].",
       "members": [
-        "Widget build (BuildContext context, SwiperPluginConfig config)",
-        "Widget buildButton (BuildContext context, SwiperPluginConfig config, Color color, IconData iconDaga, int quarterTurns, bool previous)",
+        "Widget build (BuildContext context, MySwiperPluginConfig config)",
         "const MySwiperControl ({this.iconPrevious = Icons.arrow_back_ios, this.iconNext = Icons.arrow_forward_ios, this.color, this.disableColor, this.key, this.size = 30.0, this.padding = const EdgeInsets.all(5)})",
         "final Color? color;",
         "final Color? disableColor;",
@@ -23121,7 +22998,7 @@
       ],
       "deprecation": "",
       "platforms": [],
-      "source": "packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/swiper_control.dart",
+      "source": "packages/nexa_ui/lib/src/widgets/components/swiper/my_swiper_control.dart",
       "domain": "components",
       "family": "swiper",
       "reference": "references/components-media.md",
@@ -23138,23 +23015,98 @@
     {
       "name": "MySwiperController",
       "kind": "class",
-      "signature": "class MySwiperController extends IndexController",
-      "documentation": "A [IndexController] that can also start and stop autoplay.\n\nThe swiper shares it with its plugins through [SwiperPluginConfig].",
+      "signature": "class MySwiperController extends ChangeNotifier",
+      "documentation": "Moves a `MySwiper` to another slide and starts or stops its autoplay.\n\nPass it to `MySwiper.controller`; the swiper also hands it to its plugins\nthrough `MySwiperPluginConfig.controller`. Dispose a controller you\ncreated when you no longer need it.\n\n```dart\nfinal controller = MySwiperController();\n// ...\nawait controller.next();\ncontroller.stopAutoplay();\n```",
       "members": [
+        "Future<void> move (int index, {bool animation = true})",
+        "Future<void> next ({bool animation = true})",
+        "Future<void> previous ({bool animation = true})",
         "MySwiperController ()",
-        "SwiperPluginConfig? config;",
-        "bool? autoplay;",
-        "double? pos;",
-        "static const int BUILD;",
-        "static const int START_AUTOPLAY;",
-        "static const int STOP_AUTOPLAY;",
-        "static const int SWIPE;",
+        "bool? get autoplay",
         "void startAutoplay ()",
         "void stopAutoplay ()"
       ],
       "deprecation": "",
       "platforms": [],
-      "source": "packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/swiper_controller.dart",
+      "source": "packages/nexa_ui/lib/src/widgets/components/swiper/my_swiper_controller.dart",
+      "domain": "components",
+      "family": "swiper",
+      "reference": "references/components-media.md",
+      "imports": [
+        "package:nexa_ui/components/navigation.dart",
+        "package:nexa_ui/components.dart",
+        "package:nexa_ui/nexa_ui.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_ui/components/navigation.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
+      "name": "MySwiperCustomLayout",
+      "kind": "class",
+      "signature": "class MySwiperCustomLayout",
+      "documentation": "Describes how the [MySwiperLayout.custom] layout of a [MySwiper]\ntransforms its visible items.\n\n[stateCount] items are laid out at the same time, starting [startIndex]\nitems from the current one. Each `add*` method takes one value per laid\nout item, and the values are interpolated while the user swipes.\nTransforms are applied in the order they were added.\n\n```dart\nMySwiper(\n  layout: MySwiperLayout.custom,\n  itemWidth: 300,\n  itemHeight: 200,\n  itemCount: 5,\n  itemBuilder: (context, index) => Text('\\$index'),\n  customLayout: MySwiperCustomLayout(startIndex: -1, stateCount: 3)\n      .addTranslate([const Offset(-300, 0), Offset.zero, const Offset(300, 0)])\n      .addOpacity([0.5, 1, 0.5]),\n)\n```",
+      "members": [
+        "MySwiperCustomLayout ({required this.stateCount, required this.startIndex})",
+        "MySwiperCustomLayout addOpacity (List<double> values)",
+        "MySwiperCustomLayout addRotate (List<double> values)",
+        "MySwiperCustomLayout addScale (List<double> values, Alignment alignment)",
+        "MySwiperCustomLayout addTranslate (List<Offset> values)",
+        "final int startIndex;",
+        "final int stateCount;"
+      ],
+      "deprecation": "",
+      "platforms": [],
+      "source": "packages/nexa_ui/lib/src/widgets/components/swiper/src/custom_layout.dart",
+      "domain": "components",
+      "family": "swiper",
+      "reference": "references/components-media.md",
+      "imports": [
+        "package:nexa_ui/components/navigation.dart",
+        "package:nexa_ui/components.dart",
+        "package:nexa_ui/nexa_ui.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_ui/components/navigation.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
+      "name": "MySwiperCustomPagination",
+      "kind": "class",
+      "signature": "class MySwiperCustomPagination extends MySwiperPlugin",
+      "documentation": "A pagination that delegates building to a [builder] function.\n\n```dart\nMySwiper(\n  itemCount: 3,\n  itemBuilder: (context, index) => Text('\\$index'),\n  pagination: MySwiperCustomPagination(\n    builder: (context, config) => Text('\\${config.activeIndex + 1}'),\n  ),\n)\n```",
+      "members": [
+        "Widget build (BuildContext context, MySwiperPluginConfig config)",
+        "const MySwiperCustomPagination ({required this.builder})",
+        "final MySwiperPaginationBuilder builder;"
+      ],
+      "deprecation": "",
+      "platforms": [],
+      "source": "packages/nexa_ui/lib/src/widgets/components/swiper/my_swiper_pagination.dart",
+      "domain": "components",
+      "family": "swiper",
+      "reference": "references/components-media.md",
+      "imports": [
+        "package:nexa_ui/components/navigation.dart",
+        "package:nexa_ui/components.dart",
+        "package:nexa_ui/nexa_ui.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_ui/components/navigation.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
+      "name": "MySwiperDataBuilder",
+      "kind": "typedef",
+      "signature": "typedef MySwiperDataBuilder<T> = Widget Function(BuildContext context, T data, int index);",
+      "documentation": "Signature of a function that builds the slide for [data] at [index].",
+      "members": [],
+      "deprecation": "",
+      "platforms": [],
+      "source": "packages/nexa_ui/lib/src/widgets/components/swiper/my_swiper.dart",
       "domain": "components",
       "family": "swiper",
       "reference": "references/components-media.md",
@@ -23171,10 +23123,10 @@
     {
       "name": "MySwiperDotsPagination",
       "kind": "class",
-      "signature": "class MySwiperDotsPagination extends SwiperPlugin",
-      "documentation": "A row or column of dots that shows the active slide.\n\nWhen the swiper's indicator layout is not `PageIndicatorLayout.NONE` and it\nuses the default layout, an animated page indicator is built instead.",
+      "signature": "class MySwiperDotsPagination extends MySwiperPlugin",
+      "documentation": "A row or column of dots that shows the active slide.\n\nWhen the swiper's `indicatorLayout` is not [MyPageIndicatorLayout.none]\nand it uses [MySwiperLayout.defaultLayout], the dots are animated by that\nindicator layout instead.",
       "members": [
-        "Widget build (BuildContext context, SwiperPluginConfig config)",
+        "Widget build (BuildContext context, MySwiperPluginConfig config)",
         "const MySwiperDotsPagination ({this.activeColor, this.color, this.key, this.size = 6.0, this.activeSize = 6.0, this.space = 4.0, this.roundedRectangleWidth, this.animationDuration})",
         "final Color? activeColor;",
         "final Color? color;",
@@ -23187,7 +23139,34 @@
       ],
       "deprecation": "",
       "platforms": [],
-      "source": "packages/nexa_ui/lib/src/widgets/components/swiper/my_swiper.dart",
+      "source": "packages/nexa_ui/lib/src/widgets/components/swiper/my_swiper_pagination.dart",
+      "domain": "components",
+      "family": "swiper",
+      "reference": "references/components-media.md",
+      "imports": [
+        "package:nexa_ui/components/navigation.dart",
+        "package:nexa_ui/components.dart",
+        "package:nexa_ui/nexa_ui.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_ui/components/navigation.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
+      "name": "MySwiperLayout",
+      "kind": "enum",
+      "signature": "enum MySwiperLayout",
+      "documentation": "The built-in layouts of a `MySwiper`.",
+      "members": [
+        "custom",
+        "defaultLayout",
+        "stack",
+        "tinder"
+      ],
+      "deprecation": "",
+      "platforms": [],
+      "source": "packages/nexa_ui/lib/src/widgets/components/swiper/my_swiper_plugin.dart",
       "domain": "components",
       "family": "swiper",
       "reference": "references/components-media.md",
@@ -23204,23 +23183,103 @@
     {
       "name": "MySwiperPagination",
       "kind": "class",
-      "signature": "class MySwiperPagination extends SwiperPlugin",
-      "documentation": "Pagination for a `MySwiper` that positions one of the built-in styles\n([dots], [dotsBar], [fraction], [controls]) over or beside the swiper.\n\n```dart\nMySwiper(\n  itemCount: 3,\n  itemBuilder: (context, index) => Center(child: Text('\\$index')),\n  pagination: const MySwiperPagination(),\n)\n```",
+      "signature": "class MySwiperPagination extends MySwiperPlugin",
+      "documentation": "Pagination for a `MySwiper` that positions one of the built-in styles\n([dots], [dotsBar], [fraction], [controls]), or any other\n[MySwiperPlugin], over or beside the swiper.\n\n```dart\nMySwiper(\n  itemCount: 3,\n  itemBuilder: (context, index) => Center(child: Text('\\$index')),\n  pagination: const MySwiperPagination(),\n)\n```",
       "members": [
-        "Widget build (BuildContext context, SwiperPluginConfig config)",
+        "Widget build (BuildContext context, MySwiperPluginConfig config)",
         "const MySwiperPagination ({this.alignment, this.key, this.margin = const EdgeInsets.all(10), this.builder = MySwiperPagination.dots})",
         "final Alignment? alignment;",
         "final EdgeInsetsGeometry margin;",
         "final Key? key;",
-        "final SwiperPlugin builder;",
-        "static const SwiperPlugin controls;",
-        "static const SwiperPlugin dots;",
-        "static const SwiperPlugin dotsBar;",
-        "static const SwiperPlugin fraction;"
+        "final MySwiperPlugin builder;",
+        "static const MySwiperPlugin controls;",
+        "static const MySwiperPlugin dots;",
+        "static const MySwiperPlugin dotsBar;",
+        "static const MySwiperPlugin fraction;"
       ],
       "deprecation": "",
       "platforms": [],
-      "source": "packages/nexa_ui/lib/src/widgets/components/swiper/my_swiper.dart",
+      "source": "packages/nexa_ui/lib/src/widgets/components/swiper/my_swiper_pagination.dart",
+      "domain": "components",
+      "family": "swiper",
+      "reference": "references/components-media.md",
+      "imports": [
+        "package:nexa_ui/components/navigation.dart",
+        "package:nexa_ui/components.dart",
+        "package:nexa_ui/nexa_ui.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_ui/components/navigation.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
+      "name": "MySwiperPaginationBuilder",
+      "kind": "typedef",
+      "signature": "typedef MySwiperPaginationBuilder = Widget Function(BuildContext context, MySwiperPluginConfig config);",
+      "documentation": "Signature of a function that builds a custom pagination widget for\n[config].",
+      "members": [],
+      "deprecation": "",
+      "platforms": [],
+      "source": "packages/nexa_ui/lib/src/widgets/components/swiper/my_swiper_pagination.dart",
+      "domain": "components",
+      "family": "swiper",
+      "reference": "references/components-media.md",
+      "imports": [
+        "package:nexa_ui/components/navigation.dart",
+        "package:nexa_ui/components.dart",
+        "package:nexa_ui/nexa_ui.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_ui/components/navigation.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
+      "name": "MySwiperPlugin",
+      "kind": "class",
+      "signature": "abstract class MySwiperPlugin",
+      "documentation": "Builds an additional widget, such as pagination or controls, that is shown\nover or beside a `MySwiper`.\n\nPass plugins to `MySwiper.pagination`, `MySwiper.control` or\n`MySwiper.plugins`. Use `MySwiperCustomPagination` for a one-off builder\nfunction.",
+      "members": [
+        "Widget build (BuildContext context, MySwiperPluginConfig config)",
+        "const MySwiperPlugin ()"
+      ],
+      "deprecation": "",
+      "platforms": [],
+      "source": "packages/nexa_ui/lib/src/widgets/components/swiper/my_swiper_plugin.dart",
+      "domain": "components",
+      "family": "swiper",
+      "reference": "references/components-media.md",
+      "imports": [
+        "package:nexa_ui/components/navigation.dart",
+        "package:nexa_ui/components.dart",
+        "package:nexa_ui/nexa_ui.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "recommendedImport": "package:nexa_ui/components/navigation.dart",
+      "internal": false,
+      "directImportAllowed": true
+    },
+    {
+      "name": "MySwiperPluginConfig",
+      "kind": "class",
+      "signature": "class MySwiperPluginConfig",
+      "documentation": "Describes the swiper state that is passed to a [MySwiperPlugin].",
+      "members": [
+        "const MySwiperPluginConfig ({required this.scrollDirection, required this.controller, this.activeIndex = 0, this.itemCount = 0, this.indicatorLayout, this.outer = false, this.pageController, this.layout, this.loop = false})",
+        "final Axis scrollDirection;",
+        "final MyPageIndicatorLayout? indicatorLayout;",
+        "final MySwiperController controller;",
+        "final MySwiperLayout? layout;",
+        "final PageController? pageController;",
+        "final bool loop;",
+        "final bool outer;",
+        "final int activeIndex;",
+        "final int itemCount;"
+      ],
+      "deprecation": "",
+      "platforms": [],
+      "source": "packages/nexa_ui/lib/src/widgets/components/swiper/my_swiper_plugin.dart",
       "domain": "components",
       "family": "swiper",
       "reference": "references/components-media.md",
@@ -27459,95 +27518,6 @@
       "directImportAllowed": true
     },
     {
-      "name": "OpacityTransformBuilder",
-      "kind": "class",
-      "signature": "class OpacityTransformBuilder extends TransformBuilder<double>",
-      "documentation": "A [TransformBuilder] that changes the opacity of items.",
-      "members": [
-        "OpacityTransformBuilder ({required super.values})",
-        "Widget build (int i, double animationValue, Widget widget)"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/custom_layout.dart",
-      "domain": "components",
-      "family": "swiper",
-      "reference": "references/components-media.md",
-      "imports": [
-        "package:nexa_ui/components/navigation.dart",
-        "package:nexa_ui/components.dart",
-        "package:nexa_ui/nexa_ui.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_ui/components/navigation.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "PageIndicator",
-      "kind": "class",
-      "signature": "class PageIndicator extends StatefulWidget",
-      "documentation": "Dots that show the progress of a [PageController] using an animated\n[PageIndicatorLayout].",
-      "members": [
-        "State<StatefulWidget> createState ()",
-        "const PageIndicator ({super.key, this.size = 20.0, this.space = 5.0, this.count = 0, this.activeSize, this.controller, this.color = Colors.white30, this.layout = PageIndicatorLayout.SLIDE, this.activeColor = Colors.white, this.scale = 0.6, this.dropHeight = 20.0})",
-        "final Color activeColor;",
-        "final Color color;",
-        "final PageController? controller;",
-        "final PageIndicatorLayout? layout;",
-        "final double dropHeight;",
-        "final double scale;",
-        "final double size;",
-        "final double space;",
-        "final double? activeSize;",
-        "final int count;"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/flutter_page_indicator/flutter_page_indicator.dart",
-      "domain": "components",
-      "family": "swiper",
-      "reference": "references/components-media.md",
-      "imports": [
-        "package:nexa_ui/components/navigation.dart",
-        "package:nexa_ui/components.dart",
-        "package:nexa_ui/nexa_ui.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_ui/components/navigation.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "PageIndicatorLayout",
-      "kind": "enum",
-      "signature": "enum PageIndicatorLayout",
-      "documentation": "The animation style of a [PageIndicator].",
-      "members": [
-        "COLOR",
-        "DROP",
-        "NONE",
-        "SCALE",
-        "SLIDE",
-        "WARM"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/flutter_page_indicator/flutter_page_indicator.dart",
-      "domain": "components",
-      "family": "swiper",
-      "reference": "references/components-media.md",
-      "imports": [
-        "package:nexa_ui/components/navigation.dart",
-        "package:nexa_ui/components.dart",
-        "package:nexa_ui/nexa_ui.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_ui/components/navigation.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
       "name": "Predicate",
       "kind": "typedef",
       "signature": "typedef Predicate<T> = bool Function(T value);",
@@ -27566,37 +27536,6 @@
         "package:nexa/nexa.dart"
       ],
       "recommendedImport": "package:nexa_core/nexa_core.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "RectSwiperPaginationBuilder",
-      "kind": "class",
-      "signature": "class RectSwiperPaginationBuilder extends SwiperPlugin",
-      "documentation": "Shows one small rectangle per slide, with the active one highlighted.",
-      "members": [
-        "Widget build (BuildContext context, SwiperPluginConfig config)",
-        "const RectSwiperPaginationBuilder ({this.activeColor, this.color, this.key, this.size = const Size(10, 2), this.activeSize = const Size(10, 2), this.space = 3.0})",
-        "final Color? activeColor;",
-        "final Color? color;",
-        "final Key? key;",
-        "final Size activeSize;",
-        "final Size size;",
-        "final double space;"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/swiper_pagination.dart",
-      "domain": "components",
-      "family": "swiper",
-      "reference": "references/components-media.md",
-      "imports": [
-        "package:nexa_ui/components/navigation.dart",
-        "package:nexa_ui/components.dart",
-        "package:nexa_ui/nexa_ui.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_ui/components/navigation.dart",
       "internal": false,
       "directImportAllowed": true
     },
@@ -27625,31 +27564,6 @@
         "package:nexa/nexa.dart"
       ],
       "recommendedImport": "package:nexa_core/nexa_core.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "RotateTransformBuilder",
-      "kind": "class",
-      "signature": "class RotateTransformBuilder extends TransformBuilder<double>",
-      "documentation": "A [TransformBuilder] that rotates items.",
-      "members": [
-        "RotateTransformBuilder ({required super.values})",
-        "Widget build (int i, double animationValue, Widget widget)"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/custom_layout.dart",
-      "domain": "components",
-      "family": "swiper",
-      "reference": "references/components-media.md",
-      "imports": [
-        "package:nexa_ui/components/navigation.dart",
-        "package:nexa_ui/components.dart",
-        "package:nexa_ui/nexa_ui.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_ui/components/navigation.dart",
       "internal": false,
       "directImportAllowed": true
     },
@@ -27694,57 +27608,6 @@
         "package:nexa/nexa.dart"
       ],
       "recommendedImport": "package:nexa_core/nexa_core.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "ScaleAndFadeTransformer",
-      "kind": "class",
-      "signature": "class ScaleAndFadeTransformer extends PageTransformer",
-      "documentation": "A page transformer that scales and fades the pages that are off-center.",
-      "members": [
-        "ScaleAndFadeTransformer ({this._fade = 0.3, this._scale = 0.8})",
-        "Widget transform (Widget item, TransformInfo info)"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/swiper.dart",
-      "domain": "components",
-      "family": "swiper",
-      "reference": "references/components-media.md",
-      "imports": [
-        "package:nexa_ui/components/navigation.dart",
-        "package:nexa_ui/components.dart",
-        "package:nexa_ui/nexa_ui.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_ui/components/navigation.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "ScaleTransformBuilder",
-      "kind": "class",
-      "signature": "class ScaleTransformBuilder extends TransformBuilder<double>",
-      "documentation": "A [TransformBuilder] that scales items.",
-      "members": [
-        "ScaleTransformBuilder ({required super.values, this.alignment = Alignment.center})",
-        "Widget build (int i, double animationValue, Widget widget)",
-        "final Alignment alignment;"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/custom_layout.dart",
-      "domain": "components",
-      "family": "swiper",
-      "reference": "references/components-media.md",
-      "imports": [
-        "package:nexa_ui/components/navigation.dart",
-        "package:nexa_ui/components.dart",
-        "package:nexa_ui/nexa_ui.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_ui/components/navigation.dart",
       "internal": false,
       "directImportAllowed": true
     },
@@ -28120,241 +27983,6 @@
       "directImportAllowed": true
     },
     {
-      "name": "SwiperCustomPagination",
-      "kind": "class",
-      "signature": "class SwiperCustomPagination extends SwiperPlugin",
-      "documentation": "A pagination that delegates building to a [builder] function.",
-      "members": [
-        "SwiperCustomPagination ({required this.builder})",
-        "Widget build (BuildContext context, SwiperPluginConfig config)",
-        "final SwiperPaginationBuilder builder;"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/swiper_pagination.dart",
-      "domain": "components",
-      "family": "swiper",
-      "reference": "references/components-media.md",
-      "imports": [
-        "package:nexa_ui/components/navigation.dart",
-        "package:nexa_ui/components.dart",
-        "package:nexa_ui/nexa_ui.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_ui/components/navigation.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "SwiperDataBuilder",
-      "kind": "typedef",
-      "signature": "typedef SwiperDataBuilder<T> = Widget Function(BuildContext context, T data, int index);",
-      "documentation": "Signature of a function that builds the slide for [data] at [index].",
-      "members": [],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/swiper.dart",
-      "domain": "components",
-      "family": "swiper",
-      "reference": "references/components-media.md",
-      "imports": [
-        "package:nexa_ui/components/navigation.dart",
-        "package:nexa_ui/components.dart",
-        "package:nexa_ui/nexa_ui.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_ui/components/navigation.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "SwiperLayout",
-      "kind": "enum",
-      "signature": "enum SwiperLayout",
-      "documentation": "The built-in layouts of a [MySwiper].",
-      "members": [
-        "CUSTOM",
-        "DEFAULT",
-        "STACK",
-        "TINDER"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/swiper.dart",
-      "domain": "components",
-      "family": "swiper",
-      "reference": "references/components-media.md",
-      "imports": [
-        "package:nexa_ui/components/navigation.dart",
-        "package:nexa_ui/components.dart",
-        "package:nexa_ui/nexa_ui.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_ui/components/navigation.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "SwiperOnTap",
-      "kind": "typedef",
-      "signature": "typedef SwiperOnTap = void Function(int index);",
-      "documentation": "Signature of a callback that is called with the [index] of a tapped slide.",
-      "members": [],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/swiper.dart",
-      "domain": "components",
-      "family": "swiper",
-      "reference": "references/components-media.md",
-      "imports": [
-        "package:nexa_ui/components/navigation.dart",
-        "package:nexa_ui/components.dart",
-        "package:nexa_ui/nexa_ui.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_ui/components/navigation.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "SwiperPagination",
-      "kind": "class",
-      "signature": "class SwiperPagination extends SwiperPlugin",
-      "documentation": "Positions a pagination widget over, or outside of, a swiper.\n\nUse [dots], [fraction] or [rect] for the built-in styles.",
-      "members": [
-        "Widget build (BuildContext context, SwiperPluginConfig config)",
-        "const SwiperPagination ({this.alignment, this.key, this.margin = const EdgeInsets.all(10), this.builder = SwiperPagination.dots})",
-        "final Alignment? alignment;",
-        "final EdgeInsetsGeometry margin;",
-        "final Key? key;",
-        "final SwiperPlugin builder;",
-        "static const SwiperPlugin dots;",
-        "static const SwiperPlugin fraction;",
-        "static const SwiperPlugin rect;"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/swiper_pagination.dart",
-      "domain": "components",
-      "family": "swiper",
-      "reference": "references/components-media.md",
-      "imports": [
-        "package:nexa_ui/components/navigation.dart",
-        "package:nexa_ui/components.dart",
-        "package:nexa_ui/nexa_ui.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_ui/components/navigation.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "SwiperPaginationBuilder",
-      "kind": "typedef",
-      "signature": "typedef SwiperPaginationBuilder = Widget Function(BuildContext context, SwiperPluginConfig config);",
-      "documentation": "Signature of a function that builds a custom pagination widget for [config].",
-      "members": [],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/swiper_pagination.dart",
-      "domain": "components",
-      "family": "swiper",
-      "reference": "references/components-media.md",
-      "imports": [
-        "package:nexa_ui/components/navigation.dart",
-        "package:nexa_ui/components.dart",
-        "package:nexa_ui/nexa_ui.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_ui/components/navigation.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "SwiperPlugin",
-      "kind": "class",
-      "signature": "abstract class SwiperPlugin",
-      "documentation": "Builds an additional widget, such as pagination or controls, that is shown\nover or beside the swiper.\n\nImplemented by pagination and control builders.",
-      "members": [
-        "Widget build (BuildContext context, SwiperPluginConfig config)",
-        "const SwiperPlugin ()"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/swiper_plugin.dart",
-      "domain": "components",
-      "family": "swiper",
-      "reference": "references/components-media.md",
-      "imports": [
-        "package:nexa_ui/components/navigation.dart",
-        "package:nexa_ui/components.dart",
-        "package:nexa_ui/nexa_ui.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_ui/components/navigation.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "SwiperPluginConfig",
-      "kind": "class",
-      "signature": "class SwiperPluginConfig",
-      "documentation": "Describes the swiper state that is passed to a [SwiperPlugin].",
-      "members": [
-        "const SwiperPluginConfig ({required this.scrollDirection, required this.controller, this.activeIndex = 0, this.itemCount = 0, this.indicatorLayout, this.outer = false, this.pageController, this.layout, this.loop = false})",
-        "final Axis scrollDirection;",
-        "final MySwiperController controller;",
-        "final PageController? pageController;",
-        "final PageIndicatorLayout? indicatorLayout;",
-        "final SwiperLayout? layout;",
-        "final bool loop;",
-        "final bool outer;",
-        "final int activeIndex;",
-        "final int itemCount;"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/swiper_plugin.dart",
-      "domain": "components",
-      "family": "swiper",
-      "reference": "references/components-media.md",
-      "imports": [
-        "package:nexa_ui/components/navigation.dart",
-        "package:nexa_ui/components.dart",
-        "package:nexa_ui/nexa_ui.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_ui/components/navigation.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "TransformBuilder",
-      "kind": "class",
-      "signature": "abstract class TransformBuilder<T>",
-      "documentation": "Builds a transform around a swiper item from a list of keyframe [values].\n\nThe item at position `i` interpolates between neighbouring entries of\n[values] as the swipe animation progresses.",
-      "members": [
-        "List<T> values;",
-        "TransformBuilder ({required this.values})",
-        "Widget build (int i, double animationValue, Widget widget)"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/custom_layout.dart",
-      "domain": "components",
-      "family": "swiper",
-      "reference": "references/components-media.md",
-      "imports": [
-        "package:nexa_ui/components/navigation.dart",
-        "package:nexa_ui/components.dart",
-        "package:nexa_ui/nexa_ui.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_ui/components/navigation.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
       "name": "Transformer",
       "kind": "typedef",
       "signature": "typedef Transformer<E, T> = T Function(E element);",
@@ -28373,31 +28001,6 @@
         "package:nexa/nexa.dart"
       ],
       "recommendedImport": "package:nexa_core/nexa_core.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "TranslateTransformBuilder",
-      "kind": "class",
-      "signature": "class TranslateTransformBuilder extends TransformBuilder<Offset>",
-      "documentation": "A [TransformBuilder] that translates items.",
-      "members": [
-        "TranslateTransformBuilder ({required super.values})",
-        "Widget build (int i, double animationValue, Widget widget)"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/custom_layout.dart",
-      "domain": "components",
-      "family": "swiper",
-      "reference": "references/components-media.md",
-      "imports": [
-        "package:nexa_ui/components/navigation.dart",
-        "package:nexa_ui/components.dart",
-        "package:nexa_ui/nexa_ui.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_ui/components/navigation.dart",
       "internal": false,
       "directImportAllowed": true
     },
@@ -43072,417 +42675,6 @@
       "platforms": []
     },
     {
-      "path": "packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/flutter_swiper.dart",
-      "role": "internal export index",
-      "domain": "components",
-      "family": "swiper",
-      "internal": true,
-      "directImportAllowed": false,
-      "declarations": [],
-      "exportedDeclarations": [],
-      "exposedBy": [],
-      "relatedFiles": [
-        "packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/index.dart"
-      ],
-      "privateDeclarationCount": 0,
-      "platforms": []
-    },
-    {
-      "path": "packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/index.dart",
-      "role": "internal export index",
-      "domain": "components",
-      "family": "swiper",
-      "internal": true,
-      "directImportAllowed": false,
-      "declarations": [],
-      "exportedDeclarations": [],
-      "exposedBy": [],
-      "relatedFiles": [
-        "packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/flutter_swiper.dart"
-      ],
-      "privateDeclarationCount": 0,
-      "platforms": []
-    },
-    {
-      "path": "packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/custom_layout.dart",
-      "role": "part file",
-      "domain": "components",
-      "family": "swiper",
-      "internal": true,
-      "directImportAllowed": false,
-      "declarations": [
-        "CustomLayoutOption",
-        "OpacityTransformBuilder",
-        "RotateTransformBuilder",
-        "ScaleTransformBuilder",
-        "TransformBuilder",
-        "TranslateTransformBuilder"
-      ],
-      "exportedDeclarations": [
-        "CustomLayoutOption",
-        "OpacityTransformBuilder",
-        "RotateTransformBuilder",
-        "ScaleTransformBuilder",
-        "TransformBuilder",
-        "TranslateTransformBuilder"
-      ],
-      "exposedBy": [
-        "package:nexa_ui/components/navigation.dart",
-        "package:nexa_ui/components.dart",
-        "package:nexa_ui/nexa_ui.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "relatedFiles": [
-        "packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/index.dart",
-        "packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/swiper.dart",
-        "packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/swiper_control.dart",
-        "packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/swiper_controller.dart",
-        "packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/swiper_pagination.dart",
-        "packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/swiper_plugin.dart"
-      ],
-      "privateDeclarationCount": 6,
-      "platforms": []
-    },
-    {
-      "path": "packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/flutter_page_indicator/flutter_page_indicator.dart",
-      "role": "internal implementation",
-      "domain": "components",
-      "family": "swiper",
-      "internal": true,
-      "directImportAllowed": false,
-      "declarations": [
-        "PageIndicator",
-        "PageIndicatorLayout"
-      ],
-      "exportedDeclarations": [
-        "PageIndicator",
-        "PageIndicatorLayout"
-      ],
-      "exposedBy": [
-        "package:nexa_ui/components/navigation.dart",
-        "package:nexa_ui/components.dart",
-        "package:nexa_ui/nexa_ui.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "relatedFiles": [
-        "packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/flutter_page_indicator/index.dart"
-      ],
-      "privateDeclarationCount": 9,
-      "platforms": []
-    },
-    {
-      "path": "packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/flutter_page_indicator/index.dart",
-      "role": "internal export index",
-      "domain": "components",
-      "family": "swiper",
-      "internal": true,
-      "directImportAllowed": false,
-      "declarations": [],
-      "exportedDeclarations": [],
-      "exposedBy": [],
-      "relatedFiles": [
-        "packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/flutter_page_indicator/flutter_page_indicator.dart"
-      ],
-      "privateDeclarationCount": 0,
-      "platforms": []
-    },
-    {
-      "path": "packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/index.dart",
-      "role": "internal export index",
-      "domain": "components",
-      "family": "swiper",
-      "internal": true,
-      "directImportAllowed": false,
-      "declarations": [],
-      "exportedDeclarations": [],
-      "exposedBy": [],
-      "relatedFiles": [
-        "packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/custom_layout.dart",
-        "packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/swiper.dart",
-        "packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/swiper_control.dart",
-        "packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/swiper_controller.dart",
-        "packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/swiper_pagination.dart",
-        "packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/swiper_plugin.dart"
-      ],
-      "privateDeclarationCount": 0,
-      "platforms": []
-    },
-    {
-      "path": "packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/swiper.dart",
-      "role": "internal implementation",
-      "domain": "components",
-      "family": "swiper",
-      "internal": true,
-      "directImportAllowed": false,
-      "declarations": [
-        "MySwiper",
-        "ScaleAndFadeTransformer",
-        "SwiperDataBuilder",
-        "SwiperLayout",
-        "SwiperOnTap",
-        "kDefaultAutoplayDelayMs",
-        "kDefaultAutoplayTransactionDuration",
-        "kMaxValue",
-        "kMiddleValue"
-      ],
-      "exportedDeclarations": [
-        "MySwiper",
-        "ScaleAndFadeTransformer",
-        "SwiperDataBuilder",
-        "SwiperLayout",
-        "SwiperOnTap",
-        "kDefaultAutoplayDelayMs",
-        "kDefaultAutoplayTransactionDuration",
-        "kMaxValue",
-        "kMiddleValue"
-      ],
-      "exposedBy": [
-        "package:nexa_ui/components/navigation.dart",
-        "package:nexa_ui/components.dart",
-        "package:nexa_ui/nexa_ui.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "relatedFiles": [
-        "packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/custom_layout.dart",
-        "packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/index.dart",
-        "packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/swiper_control.dart",
-        "packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/swiper_controller.dart",
-        "packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/swiper_pagination.dart",
-        "packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/swiper_plugin.dart"
-      ],
-      "privateDeclarationCount": 7,
-      "platforms": []
-    },
-    {
-      "path": "packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/swiper_control.dart",
-      "role": "internal implementation",
-      "domain": "components",
-      "family": "swiper",
-      "internal": true,
-      "directImportAllowed": false,
-      "declarations": [
-        "MySwiperControl"
-      ],
-      "exportedDeclarations": [
-        "MySwiperControl"
-      ],
-      "exposedBy": [
-        "package:nexa_ui/components/navigation.dart",
-        "package:nexa_ui/components.dart",
-        "package:nexa_ui/nexa_ui.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "relatedFiles": [
-        "packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/custom_layout.dart",
-        "packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/index.dart",
-        "packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/swiper.dart",
-        "packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/swiper_controller.dart",
-        "packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/swiper_pagination.dart",
-        "packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/swiper_plugin.dart"
-      ],
-      "privateDeclarationCount": 0,
-      "platforms": []
-    },
-    {
-      "path": "packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/swiper_controller.dart",
-      "role": "internal implementation",
-      "domain": "components",
-      "family": "swiper",
-      "internal": true,
-      "directImportAllowed": false,
-      "declarations": [
-        "MySwiperController"
-      ],
-      "exportedDeclarations": [
-        "MySwiperController"
-      ],
-      "exposedBy": [
-        "package:nexa_ui/components/navigation.dart",
-        "package:nexa_ui/components.dart",
-        "package:nexa_ui/nexa_ui.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "relatedFiles": [
-        "packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/custom_layout.dart",
-        "packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/index.dart",
-        "packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/swiper.dart",
-        "packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/swiper_control.dart",
-        "packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/swiper_pagination.dart",
-        "packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/swiper_plugin.dart"
-      ],
-      "privateDeclarationCount": 0,
-      "platforms": []
-    },
-    {
-      "path": "packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/swiper_pagination.dart",
-      "role": "internal implementation",
-      "domain": "components",
-      "family": "swiper",
-      "internal": true,
-      "directImportAllowed": false,
-      "declarations": [
-        "DotSwiperPaginationBuilder",
-        "FractionPaginationBuilder",
-        "RectSwiperPaginationBuilder",
-        "SwiperCustomPagination",
-        "SwiperPagination",
-        "SwiperPaginationBuilder"
-      ],
-      "exportedDeclarations": [
-        "DotSwiperPaginationBuilder",
-        "FractionPaginationBuilder",
-        "RectSwiperPaginationBuilder",
-        "SwiperCustomPagination",
-        "SwiperPagination",
-        "SwiperPaginationBuilder"
-      ],
-      "exposedBy": [
-        "package:nexa_ui/components/navigation.dart",
-        "package:nexa_ui/components.dart",
-        "package:nexa_ui/nexa_ui.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "relatedFiles": [
-        "packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/custom_layout.dart",
-        "packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/index.dart",
-        "packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/swiper.dart",
-        "packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/swiper_control.dart",
-        "packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/swiper_controller.dart",
-        "packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/swiper_plugin.dart"
-      ],
-      "privateDeclarationCount": 0,
-      "platforms": []
-    },
-    {
-      "path": "packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/swiper_plugin.dart",
-      "role": "internal implementation",
-      "domain": "components",
-      "family": "swiper",
-      "internal": true,
-      "directImportAllowed": false,
-      "declarations": [
-        "SwiperPlugin",
-        "SwiperPluginConfig"
-      ],
-      "exportedDeclarations": [
-        "SwiperPlugin",
-        "SwiperPluginConfig"
-      ],
-      "exposedBy": [
-        "package:nexa_ui/components/navigation.dart",
-        "package:nexa_ui/components.dart",
-        "package:nexa_ui/nexa_ui.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "relatedFiles": [
-        "packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/custom_layout.dart",
-        "packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/index.dart",
-        "packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/swiper.dart",
-        "packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/swiper_control.dart",
-        "packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/swiper_controller.dart",
-        "packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/swiper_pagination.dart"
-      ],
-      "privateDeclarationCount": 0,
-      "platforms": []
-    },
-    {
-      "path": "packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/transformer_page_view/index.dart",
-      "role": "internal export index",
-      "domain": "components",
-      "family": "swiper",
-      "internal": true,
-      "directImportAllowed": false,
-      "declarations": [],
-      "exportedDeclarations": [],
-      "exposedBy": [],
-      "relatedFiles": [
-        "packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/transformer_page_view/index_controller.dart",
-        "packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/transformer_page_view/parallax.dart",
-        "packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/transformer_page_view/transformer_page_view.dart"
-      ],
-      "privateDeclarationCount": 0,
-      "platforms": []
-    },
-    {
-      "path": "packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/transformer_page_view/index_controller.dart",
-      "role": "internal implementation",
-      "domain": "components",
-      "family": "swiper",
-      "internal": true,
-      "directImportAllowed": false,
-      "declarations": [
-        "IndexController"
-      ],
-      "exportedDeclarations": [
-        "IndexController"
-      ],
-      "exposedBy": [
-        "package:nexa_ui/components/navigation.dart",
-        "package:nexa_ui/components.dart",
-        "package:nexa_ui/nexa_ui.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "relatedFiles": [
-        "packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/transformer_page_view/index.dart",
-        "packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/transformer_page_view/parallax.dart",
-        "packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/transformer_page_view/transformer_page_view.dart"
-      ],
-      "privateDeclarationCount": 0,
-      "platforms": []
-    },
-    {
-      "path": "packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/transformer_page_view/parallax.dart",
-      "role": "internal implementation",
-      "domain": "components",
-      "family": "swiper",
-      "internal": true,
-      "directImportAllowed": false,
-      "declarations": [
-        "ColorPainter",
-        "PaintCallback",
-        "ParallaxColor",
-        "ParallaxContainer",
-        "ParallaxImage"
-      ],
-      "exportedDeclarations": [],
-      "exposedBy": [],
-      "relatedFiles": [
-        "packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/transformer_page_view/index.dart",
-        "packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/transformer_page_view/index_controller.dart",
-        "packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/transformer_page_view/transformer_page_view.dart"
-      ],
-      "privateDeclarationCount": 1,
-      "platforms": []
-    },
-    {
-      "path": "packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/transformer_page_view/transformer_page_view.dart",
-      "role": "internal implementation",
-      "domain": "components",
-      "family": "swiper",
-      "internal": true,
-      "directImportAllowed": false,
-      "declarations": [
-        "PageTransformer",
-        "PageTransformerBuilder",
-        "PageTransformerBuilderCallback",
-        "TransformInfo",
-        "TransformerPageController",
-        "TransformerPageView",
-        "kDefaultTransactionDuration",
-        "kMaxValue",
-        "kMiddleValue"
-      ],
-      "exportedDeclarations": [],
-      "exposedBy": [],
-      "relatedFiles": [
-        "packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/transformer_page_view/index.dart",
-        "packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/transformer_page_view/index_controller.dart",
-        "packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/transformer_page_view/parallax.dart"
-      ],
-      "privateDeclarationCount": 1,
-      "platforms": []
-    },
-    {
       "path": "packages/nexa_ui/lib/src/widgets/components/swiper/index.dart",
       "role": "internal export index",
       "domain": "components",
@@ -43494,7 +42686,11 @@
       "exposedBy": [],
       "relatedFiles": [
         "packages/nexa_ui/lib/src/widgets/components/swiper/my_page_transform.dart",
-        "packages/nexa_ui/lib/src/widgets/components/swiper/my_swiper.dart"
+        "packages/nexa_ui/lib/src/widgets/components/swiper/my_swiper.dart",
+        "packages/nexa_ui/lib/src/widgets/components/swiper/my_swiper_control.dart",
+        "packages/nexa_ui/lib/src/widgets/components/swiper/my_swiper_controller.dart",
+        "packages/nexa_ui/lib/src/widgets/components/swiper/my_swiper_pagination.dart",
+        "packages/nexa_ui/lib/src/widgets/components/swiper/my_swiper_plugin.dart"
       ],
       "privateDeclarationCount": 0,
       "platforms": []
@@ -43507,10 +42703,14 @@
       "internal": true,
       "directImportAllowed": false,
       "declarations": [
-        "MyPageTransformer"
+        "MyPageTransformInfo",
+        "MyPageTransformer",
+        "MyPageTransformerBase"
       ],
       "exportedDeclarations": [
-        "MyPageTransformer"
+        "MyPageTransformInfo",
+        "MyPageTransformer",
+        "MyPageTransformerBase"
       ],
       "exposedBy": [
         "package:nexa_ui/components/navigation.dart",
@@ -43520,7 +42720,11 @@
       ],
       "relatedFiles": [
         "packages/nexa_ui/lib/src/widgets/components/swiper/index.dart",
-        "packages/nexa_ui/lib/src/widgets/components/swiper/my_swiper.dart"
+        "packages/nexa_ui/lib/src/widgets/components/swiper/my_swiper.dart",
+        "packages/nexa_ui/lib/src/widgets/components/swiper/my_swiper_control.dart",
+        "packages/nexa_ui/lib/src/widgets/components/swiper/my_swiper_controller.dart",
+        "packages/nexa_ui/lib/src/widgets/components/swiper/my_swiper_pagination.dart",
+        "packages/nexa_ui/lib/src/widgets/components/swiper/my_swiper_plugin.dart"
       ],
       "privateDeclarationCount": 0,
       "platforms": []
@@ -43533,16 +42737,12 @@
       "internal": true,
       "directImportAllowed": false,
       "declarations": [
-        "MyFractionPagination",
-        "MySwiperArrowPagination",
-        "MySwiperDotsPagination",
-        "MySwiperPagination"
+        "MySwiper",
+        "MySwiperDataBuilder"
       ],
       "exportedDeclarations": [
-        "MyFractionPagination",
-        "MySwiperArrowPagination",
-        "MySwiperDotsPagination",
-        "MySwiperPagination"
+        "MySwiper",
+        "MySwiperDataBuilder"
       ],
       "exposedBy": [
         "package:nexa_ui/components/navigation.dart",
@@ -43552,9 +42752,246 @@
       ],
       "relatedFiles": [
         "packages/nexa_ui/lib/src/widgets/components/swiper/index.dart",
-        "packages/nexa_ui/lib/src/widgets/components/swiper/my_page_transform.dart"
+        "packages/nexa_ui/lib/src/widgets/components/swiper/my_page_transform.dart",
+        "packages/nexa_ui/lib/src/widgets/components/swiper/my_swiper_control.dart",
+        "packages/nexa_ui/lib/src/widgets/components/swiper/my_swiper_controller.dart",
+        "packages/nexa_ui/lib/src/widgets/components/swiper/my_swiper_pagination.dart",
+        "packages/nexa_ui/lib/src/widgets/components/swiper/my_swiper_plugin.dart"
+      ],
+      "privateDeclarationCount": 10,
+      "platforms": []
+    },
+    {
+      "path": "packages/nexa_ui/lib/src/widgets/components/swiper/my_swiper_control.dart",
+      "role": "internal implementation",
+      "domain": "components",
+      "family": "swiper",
+      "internal": true,
+      "directImportAllowed": false,
+      "declarations": [
+        "MySwiperControl"
+      ],
+      "exportedDeclarations": [
+        "MySwiperControl"
+      ],
+      "exposedBy": [
+        "package:nexa_ui/components/navigation.dart",
+        "package:nexa_ui/components.dart",
+        "package:nexa_ui/nexa_ui.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "relatedFiles": [
+        "packages/nexa_ui/lib/src/widgets/components/swiper/index.dart",
+        "packages/nexa_ui/lib/src/widgets/components/swiper/my_page_transform.dart",
+        "packages/nexa_ui/lib/src/widgets/components/swiper/my_swiper.dart",
+        "packages/nexa_ui/lib/src/widgets/components/swiper/my_swiper_controller.dart",
+        "packages/nexa_ui/lib/src/widgets/components/swiper/my_swiper_pagination.dart",
+        "packages/nexa_ui/lib/src/widgets/components/swiper/my_swiper_plugin.dart"
+      ],
+      "privateDeclarationCount": 0,
+      "platforms": []
+    },
+    {
+      "path": "packages/nexa_ui/lib/src/widgets/components/swiper/my_swiper_controller.dart",
+      "role": "internal implementation",
+      "domain": "components",
+      "family": "swiper",
+      "internal": true,
+      "directImportAllowed": false,
+      "declarations": [
+        "MySwiperController",
+        "SwiperCommand",
+        "SwiperRequest",
+        "completeSwiperRequest",
+        "swiperRequestOf"
+      ],
+      "exportedDeclarations": [
+        "MySwiperController"
+      ],
+      "exposedBy": [
+        "package:nexa_ui/components/navigation.dart",
+        "package:nexa_ui/components.dart",
+        "package:nexa_ui/nexa_ui.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "relatedFiles": [
+        "packages/nexa_ui/lib/src/widgets/components/swiper/index.dart",
+        "packages/nexa_ui/lib/src/widgets/components/swiper/my_page_transform.dart",
+        "packages/nexa_ui/lib/src/widgets/components/swiper/my_swiper.dart",
+        "packages/nexa_ui/lib/src/widgets/components/swiper/my_swiper_control.dart",
+        "packages/nexa_ui/lib/src/widgets/components/swiper/my_swiper_pagination.dart",
+        "packages/nexa_ui/lib/src/widgets/components/swiper/my_swiper_plugin.dart"
+      ],
+      "privateDeclarationCount": 0,
+      "platforms": []
+    },
+    {
+      "path": "packages/nexa_ui/lib/src/widgets/components/swiper/my_swiper_pagination.dart",
+      "role": "internal implementation",
+      "domain": "components",
+      "family": "swiper",
+      "internal": true,
+      "directImportAllowed": false,
+      "declarations": [
+        "MyFractionPagination",
+        "MySwiperArrowPagination",
+        "MySwiperCustomPagination",
+        "MySwiperDotsPagination",
+        "MySwiperPagination",
+        "MySwiperPaginationBuilder"
+      ],
+      "exportedDeclarations": [
+        "MyFractionPagination",
+        "MySwiperArrowPagination",
+        "MySwiperCustomPagination",
+        "MySwiperDotsPagination",
+        "MySwiperPagination",
+        "MySwiperPaginationBuilder"
+      ],
+      "exposedBy": [
+        "package:nexa_ui/components/navigation.dart",
+        "package:nexa_ui/components.dart",
+        "package:nexa_ui/nexa_ui.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "relatedFiles": [
+        "packages/nexa_ui/lib/src/widgets/components/swiper/index.dart",
+        "packages/nexa_ui/lib/src/widgets/components/swiper/my_page_transform.dart",
+        "packages/nexa_ui/lib/src/widgets/components/swiper/my_swiper.dart",
+        "packages/nexa_ui/lib/src/widgets/components/swiper/my_swiper_control.dart",
+        "packages/nexa_ui/lib/src/widgets/components/swiper/my_swiper_controller.dart",
+        "packages/nexa_ui/lib/src/widgets/components/swiper/my_swiper_plugin.dart"
       ],
       "privateDeclarationCount": 1,
+      "platforms": []
+    },
+    {
+      "path": "packages/nexa_ui/lib/src/widgets/components/swiper/my_swiper_plugin.dart",
+      "role": "internal implementation",
+      "domain": "components",
+      "family": "swiper",
+      "internal": true,
+      "directImportAllowed": false,
+      "declarations": [
+        "MyPageIndicatorLayout",
+        "MySwiperLayout",
+        "MySwiperPlugin",
+        "MySwiperPluginConfig"
+      ],
+      "exportedDeclarations": [
+        "MyPageIndicatorLayout",
+        "MySwiperLayout",
+        "MySwiperPlugin",
+        "MySwiperPluginConfig"
+      ],
+      "exposedBy": [
+        "package:nexa_ui/components/navigation.dart",
+        "package:nexa_ui/components.dart",
+        "package:nexa_ui/nexa_ui.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "relatedFiles": [
+        "packages/nexa_ui/lib/src/widgets/components/swiper/index.dart",
+        "packages/nexa_ui/lib/src/widgets/components/swiper/my_page_transform.dart",
+        "packages/nexa_ui/lib/src/widgets/components/swiper/my_swiper.dart",
+        "packages/nexa_ui/lib/src/widgets/components/swiper/my_swiper_control.dart",
+        "packages/nexa_ui/lib/src/widgets/components/swiper/my_swiper_controller.dart",
+        "packages/nexa_ui/lib/src/widgets/components/swiper/my_swiper_pagination.dart"
+      ],
+      "privateDeclarationCount": 0,
+      "platforms": []
+    },
+    {
+      "path": "packages/nexa_ui/lib/src/widgets/components/swiper/src/custom_layout.dart",
+      "role": "part file",
+      "domain": "components",
+      "family": "swiper",
+      "internal": true,
+      "directImportAllowed": false,
+      "declarations": [
+        "MySwiperCustomLayout",
+        "OpacityTransformBuilder",
+        "RotateTransformBuilder",
+        "ScaleTransformBuilder",
+        "TransformBuilder",
+        "TranslateTransformBuilder"
+      ],
+      "exportedDeclarations": [
+        "MySwiperCustomLayout"
+      ],
+      "exposedBy": [
+        "package:nexa_ui/components/navigation.dart",
+        "package:nexa_ui/components.dart",
+        "package:nexa_ui/nexa_ui.dart",
+        "package:nexa/nexa.dart"
+      ],
+      "relatedFiles": [
+        "packages/nexa_ui/lib/src/widgets/components/swiper/src/page_indicator.dart",
+        "packages/nexa_ui/lib/src/widgets/components/swiper/src/tap_target.dart",
+        "packages/nexa_ui/lib/src/widgets/components/swiper/src/transformer_page_view.dart"
+      ],
+      "privateDeclarationCount": 6,
+      "platforms": []
+    },
+    {
+      "path": "packages/nexa_ui/lib/src/widgets/components/swiper/src/page_indicator.dart",
+      "role": "internal implementation",
+      "domain": "components",
+      "family": "swiper",
+      "internal": true,
+      "directImportAllowed": false,
+      "declarations": [
+        "SwiperPageIndicator"
+      ],
+      "exportedDeclarations": [],
+      "exposedBy": [],
+      "relatedFiles": [
+        "packages/nexa_ui/lib/src/widgets/components/swiper/src/custom_layout.dart",
+        "packages/nexa_ui/lib/src/widgets/components/swiper/src/tap_target.dart",
+        "packages/nexa_ui/lib/src/widgets/components/swiper/src/transformer_page_view.dart"
+      ],
+      "privateDeclarationCount": 9,
+      "platforms": []
+    },
+    {
+      "path": "packages/nexa_ui/lib/src/widgets/components/swiper/src/tap_target.dart",
+      "role": "internal implementation",
+      "domain": "components",
+      "family": "swiper",
+      "internal": true,
+      "directImportAllowed": false,
+      "declarations": [
+        "SwiperTapTarget"
+      ],
+      "exportedDeclarations": [],
+      "exposedBy": [],
+      "relatedFiles": [
+        "packages/nexa_ui/lib/src/widgets/components/swiper/src/custom_layout.dart",
+        "packages/nexa_ui/lib/src/widgets/components/swiper/src/page_indicator.dart",
+        "packages/nexa_ui/lib/src/widgets/components/swiper/src/transformer_page_view.dart"
+      ],
+      "privateDeclarationCount": 0,
+      "platforms": []
+    },
+    {
+      "path": "packages/nexa_ui/lib/src/widgets/components/swiper/src/transformer_page_view.dart",
+      "role": "internal implementation",
+      "domain": "components",
+      "family": "swiper",
+      "internal": true,
+      "directImportAllowed": false,
+      "declarations": [
+        "TransformerPageController",
+        "TransformerPageView"
+      ],
+      "exportedDeclarations": [],
+      "exposedBy": [],
+      "relatedFiles": [
+        "packages/nexa_ui/lib/src/widgets/components/swiper/src/custom_layout.dart",
+        "packages/nexa_ui/lib/src/widgets/components/swiper/src/page_indicator.dart",
+        "packages/nexa_ui/lib/src/widgets/components/swiper/src/tap_target.dart"
+      ],
+      "privateDeclarationCount": 3,
       "platforms": []
     },
     {
@@ -45811,6 +45248,7 @@
         "DragInfo",
         "DragItemCallback",
         "DragItemUpdate",
+        "DragScreenshotImage",
         "DragWidgetReadyCallback"
       ],
       "exportedDeclarations": [],
@@ -45823,7 +45261,7 @@
         "packages/nexa_ui/lib/src/widgets/lists/reorderable_grid_view/src/sliver_grid_with_reorderable_pos_delegate.dart",
         "packages/nexa_ui/lib/src/widgets/lists/reorderable_grid_view/src/util.dart"
       ],
-      "privateDeclarationCount": 2,
+      "privateDeclarationCount": 0,
       "platforms": []
     },
     {

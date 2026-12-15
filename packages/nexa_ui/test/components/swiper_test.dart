@@ -79,7 +79,9 @@ void main() {
           autoplay: true,
           autoplayDelay: 1000,
           onIndexChanged: indexes.add,
-          pagination: const SwiperPagination(builder: MySwiperPagination.dots),
+          pagination: const MySwiperPagination(
+            builder: MySwiperPagination.dots,
+          ),
           itemBuilder: _page,
         ),
       ),
@@ -191,7 +193,7 @@ void main() {
         MySwiper(
           itemCount: 3,
           loop: false,
-          pagination: const SwiperPagination(
+          pagination: const MySwiperPagination(
             alignment: Alignment.center,
             builder: MySwiperPagination.controls,
           ),
@@ -215,7 +217,7 @@ void main() {
       _box(
         MySwiper(
           itemCount: 5,
-          pagination: const SwiperPagination(
+          pagination: const MySwiperPagination(
             builder: MyFractionPagination(width: 80),
           ),
           itemBuilder: _page,
@@ -230,17 +232,16 @@ void main() {
     await disposeApp(tester);
   });
 
-  final paginations = <String, SwiperPlugin>{
-    'dots': const SwiperPagination(),
-    'dotsBar': const SwiperPagination(builder: MySwiperPagination.dotsBar),
-    'fraction': const SwiperPagination(builder: SwiperPagination.fraction),
-    'rect': const SwiperPagination(builder: SwiperPagination.rect),
+  final paginations = <String, MySwiperPlugin>{
+    'dots': const MySwiperPagination(),
+    'dotsBar': const MySwiperPagination(builder: MySwiperPagination.dotsBar),
+    'controls': const MySwiperPagination(builder: MySwiperPagination.controls),
     'my pagination': const MySwiperPagination(),
     // The test font is wider than real fonts, so give the box room.
     'my fraction': const MySwiperPagination(
       builder: MyFractionPagination(width: 80),
     ),
-    'custom': SwiperCustomPagination(
+    'custom': MySwiperCustomPagination(
       builder: (context, config) => Text('custom ${config.activeIndex}'),
     ),
   };
@@ -283,7 +284,7 @@ void main() {
           outer: true,
           viewportFraction: 0.75,
           transformer: MyPageTransformer.margin(),
-          pagination: const SwiperPagination(
+          pagination: const MySwiperPagination(
             alignment: Alignment.center,
             builder: MySwiperPagination.dots,
           ),
@@ -334,7 +335,7 @@ void main() {
       itemBuilder: _page,
     ),
     'children factory': () => MySwiper.children(
-      pagination: const SwiperPagination(),
+      pagination: const MySwiperPagination(),
       children: const [Text('Page 0'), Text('Page 1'), Text('Page 2')],
     ),
     'list factory': () => MySwiper.list(
@@ -343,24 +344,24 @@ void main() {
     ),
     'stack layout': () => MySwiper(
       itemCount: 4,
-      layout: SwiperLayout.STACK,
+      layout: MySwiperLayout.stack,
       itemWidth: 300,
       itemHeight: 150,
       itemBuilder: _page,
     ),
     'tinder layout': () => MySwiper(
       itemCount: 4,
-      layout: SwiperLayout.TINDER,
+      layout: MySwiperLayout.tinder,
       itemWidth: 300,
       itemHeight: 150,
       itemBuilder: _page,
     ),
     'custom layout': () => MySwiper(
       itemCount: 4,
-      layout: SwiperLayout.CUSTOM,
+      layout: MySwiperLayout.custom,
       itemWidth: 300,
       itemHeight: 150,
-      customLayoutOption: CustomLayoutOption(startIndex: -1, stateCount: 3)
+      customLayout: MySwiperCustomLayout(startIndex: -1, stateCount: 3)
           .addRotate([-0.5, 0.0, 0.5])
           .addTranslate([
             const Offset(-300, 0),
@@ -374,7 +375,7 @@ void main() {
     'vertical stack layout': () => MySwiper(
       itemCount: 4,
       loop: false,
-      layout: SwiperLayout.STACK,
+      layout: MySwiperLayout.stack,
       scrollDirection: Axis.vertical,
       itemWidth: 300,
       itemHeight: 150,
@@ -402,7 +403,7 @@ void main() {
     final controller = MySwiperController();
     addTearDown(controller.dispose);
     final indexes = <int>[];
-    for (final layout in [SwiperLayout.STACK, SwiperLayout.TINDER]) {
+    for (final layout in [MySwiperLayout.stack, MySwiperLayout.tinder]) {
       await pumpApp(
         tester,
         _box(
@@ -433,12 +434,12 @@ void main() {
   });
 
   for (final layout in [
-    PageIndicatorLayout.SLIDE,
-    PageIndicatorLayout.WARM,
-    PageIndicatorLayout.COLOR,
-    PageIndicatorLayout.SCALE,
-    PageIndicatorLayout.DROP,
-    PageIndicatorLayout.NONE,
+    MyPageIndicatorLayout.slide,
+    MyPageIndicatorLayout.worm,
+    MyPageIndicatorLayout.color,
+    MyPageIndicatorLayout.scale,
+    MyPageIndicatorLayout.drop,
+    MyPageIndicatorLayout.none,
   ]) {
     testWidgets('page indicator ${layout.name} follows the pages', (
       tester,
@@ -450,7 +451,7 @@ void main() {
             itemCount: 3,
             loop: false,
             indicatorLayout: layout,
-            pagination: const SwiperPagination(
+            pagination: const MySwiperPagination(
               builder: MySwiperPagination.dots,
             ),
             itemBuilder: _page,
@@ -480,7 +481,7 @@ void main() {
           MySwiper(
             itemCount: 5,
             index: 2,
-            layout: SwiperLayout.STACK,
+            layout: MySwiperLayout.stack,
             itemWidth: 300,
             itemHeight: 150,
             itemBuilder: _page,

@@ -1,9 +1,14 @@
+// Derived from flutter_swiper (https://github.com/best-flutter/flutter_swiper),
+// MIT License. See the LICENSE file of this package.
+
 import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
 
-class _WarmPainter extends _BasePainter {
-  _WarmPainter(super.widget, super.page, super.index, super._paint);
+import '../my_swiper_plugin.dart';
+
+class _WormPainter extends _BasePainter {
+  _WormPainter(super.widget, super.page, super.index, super._paint);
 
   @override
   void draw(Canvas canvas, _Metrics m) {
@@ -153,9 +158,9 @@ class _ColorPainter extends _BasePainter {
   }
 }
 
-/// The geometry shared by the painters of a [PageIndicator].
+/// The geometry shared by the painters of a [SwiperPageIndicator].
 class _Metrics {
-  _Metrics(PageIndicator widget)
+  _Metrics(SwiperPageIndicator widget)
     : size = widget.size,
       space = widget.space,
       radius = widget.size / 2,
@@ -183,7 +188,7 @@ class _Metrics {
 
 abstract class _BasePainter extends CustomPainter {
   _BasePainter(this.widget, this.page, this.index, this._paint);
-  final PageIndicator widget;
+  final SwiperPageIndicator widget;
   final double page;
   final int index;
   final Paint _paint;
@@ -227,57 +232,20 @@ abstract class _BasePainter extends CustomPainter {
   }
 }
 
-class _PageIndicatorState extends State<PageIndicator> {
+class _SwiperPageIndicatorState extends State<SwiperPageIndicator> {
   int index = 0;
   final Paint _paint = Paint();
 
-  _BasePainter _createPainer() {
-    switch (widget.layout) {
-      case PageIndicatorLayout.NONE:
-        return _NonePainter(
-          widget,
-          widget.controller?.page ?? 0.0,
-          index,
-          _paint,
-        );
-      case PageIndicatorLayout.SLIDE:
-        return _SlidePainter(
-          widget,
-          widget.controller?.page ?? 0.0,
-          index,
-          _paint,
-        );
-      case PageIndicatorLayout.WARM:
-        return _WarmPainter(
-          widget,
-          widget.controller?.page ?? 0.0,
-          index,
-          _paint,
-        );
-      case PageIndicatorLayout.COLOR:
-        return _ColorPainter(
-          widget,
-          widget.controller?.page ?? 0.0,
-          index,
-          _paint,
-        );
-      case PageIndicatorLayout.SCALE:
-        return _ScalePainter(
-          widget,
-          widget.controller?.page ?? 0.0,
-          index,
-          _paint,
-        );
-      case PageIndicatorLayout.DROP:
-        return _DropPainter(
-          widget,
-          widget.controller?.page ?? 0.0,
-          index,
-          _paint,
-        );
-      case null:
-        throw Exception('Not a valid layout');
-    }
+  _BasePainter _createPainter() {
+    final double page = widget.controller?.page ?? 0.0;
+    return switch (widget.layout) {
+      MyPageIndicatorLayout.none => _NonePainter(widget, page, index, _paint),
+      MyPageIndicatorLayout.slide => _SlidePainter(widget, page, index, _paint),
+      MyPageIndicatorLayout.worm => _WormPainter(widget, page, index, _paint),
+      MyPageIndicatorLayout.color => _ColorPainter(widget, page, index, _paint),
+      MyPageIndicatorLayout.scale => _ScalePainter(widget, page, index, _paint),
+      MyPageIndicatorLayout.drop => _DropPainter(widget, page, index, _paint),
+    };
   }
 
   @override
@@ -290,11 +258,11 @@ class _PageIndicatorState extends State<PageIndicator> {
           (widget.count - 1) * widget.space +
           overflow,
       height: math.max(widget.size, activeSize),
-      child: CustomPaint(painter: _createPainer()),
+      child: CustomPaint(painter: _createPainter()),
     );
 
-    if (widget.layout == PageIndicatorLayout.SCALE ||
-        widget.layout == PageIndicatorLayout.COLOR) {
+    if (widget.layout == MyPageIndicatorLayout.scale ||
+        widget.layout == MyPageIndicatorLayout.color) {
       child = ClipRect(child: child);
     }
 
@@ -315,7 +283,7 @@ class _PageIndicatorState extends State<PageIndicator> {
   }
 
   @override
-  void didUpdateWidget(PageIndicator oldWidget) {
+  void didUpdateWidget(SwiperPageIndicator oldWidget) {
     if (widget.controller != oldWidget.controller) {
       oldWidget.controller?.removeListener(_onController);
       widget.controller?.addListener(_onController);
@@ -330,35 +298,13 @@ class _PageIndicatorState extends State<PageIndicator> {
   }
 }
 
-/// The animation style of a [PageIndicator].
-enum PageIndicatorLayout {
-  /// The active dot jumps to the next dot once the page is halfway.
-  NONE,
-
-  /// A single active dot slides between the dots.
-  SLIDE,
-
-  /// The active dot stretches towards the next dot like a worm and then
-  /// shrinks back.
-  WARM,
-
-  /// The active and next dot cross-fade between the active and normal color.
-  COLOR,
-
-  /// Dots are scaled down by [PageIndicator.scale] and the active and next dot
-  /// scale and cross-fade between sizes and colors.
-  SCALE,
-
-  /// The active dot drops and rises by [PageIndicator.dropHeight] while it
-  /// moves to the next dot.
-  DROP,
-}
-
 /// Dots that show the progress of a [PageController] using an animated
-/// [PageIndicatorLayout].
-class PageIndicator extends StatefulWidget {
-  /// Creates a [PageIndicator].
-  const PageIndicator({
+/// [MyPageIndicatorLayout].
+///
+/// Internal to `MySwiperDotsPagination`; not exported.
+class SwiperPageIndicator extends StatefulWidget {
+  /// Creates a [SwiperPageIndicator].
+  const SwiperPageIndicator({
     super.key,
     this.size = 20.0,
     this.space = 5.0,
@@ -366,7 +312,7 @@ class PageIndicator extends StatefulWidget {
     this.activeSize,
     this.controller,
     this.color = Colors.white30,
-    this.layout = PageIndicatorLayout.SLIDE,
+    this.layout = MyPageIndicatorLayout.slide,
     this.activeColor = Colors.white,
     this.scale = 0.6,
     this.dropHeight = 20.0,
@@ -381,23 +327,23 @@ class PageIndicator extends StatefulWidget {
   /// The number of dots.
   final int count;
 
-  /// active color
+  /// The color of the active dot.
   final Color activeColor;
 
-  /// normal color
+  /// The color of the inactive dots.
   final Color color;
 
-  /// layout of the dots,default is [PageIndicatorLayout.SLIDE]
-  final PageIndicatorLayout? layout;
+  /// The animation of the dots; defaults to [MyPageIndicatorLayout.slide].
+  final MyPageIndicatorLayout layout;
 
   /// The scale of the inactive dots.
   ///
-  /// Only used when [layout] is [PageIndicatorLayout.SCALE].
+  /// Only used when [layout] is [MyPageIndicatorLayout.scale].
   final double scale;
 
   /// The height the active dot drops by while moving.
   ///
-  /// Only used when [layout] is [PageIndicatorLayout.DROP].
+  /// Only used when [layout] is [MyPageIndicatorLayout.drop].
   final double dropHeight;
 
   /// The page controller whose page the indicator follows.
@@ -411,6 +357,6 @@ class PageIndicator extends StatefulWidget {
 
   @override
   State<StatefulWidget> createState() {
-    return _PageIndicatorState();
+    return _SwiperPageIndicatorState();
   }
 }

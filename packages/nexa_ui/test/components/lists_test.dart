@@ -1,6 +1,8 @@
+import 'package:flutter/semantics.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:nexa_ui/nexa_ui.dart';
+import 'package:nexa_ui/src/widgets/lists/reorderable_grid_view/src/drag_info.dart';
 
 import '../support/pump.dart';
 
@@ -67,6 +69,69 @@ class _ReorderDemoState extends State<_ReorderDemo> {
 /// that insert overlay entries (drag proxies) find an [Overlay].
 Future<void> _pumpRouted(WidgetTester tester, Widget child) =>
     pumpApp(tester, child, size: const Size(800, 800));
+
+/// A [MyReorderableGridView.builder] over [items]; changing [items] rebuilds
+/// the grid (also mid-drag).
+Widget _notifierGrid(
+  ValueNotifier<List<String>> items, {
+  required ReorderCallback onReorder,
+  Axis scrollDirection = Axis.vertical,
+  int crossAxisCount = 2,
+  ScrollController? controller,
+  MyDragWidgetBuilder? dragWidgetBuilder,
+  bool count = false,
+}) {
+  Widget item(String label) => Container(
+    key: ValueKey(label),
+    color: const Color(0xFF2196F3),
+    child: Center(child: Text(label)),
+  );
+  return Align(
+    alignment: Alignment.topLeft,
+    child: SizedBox(
+      width: 400,
+      height: 400,
+      child: ValueListenableBuilder<List<String>>(
+        valueListenable: items,
+        builder: (context, list, _) => count
+            ? MyReorderableGridView.count(
+                crossAxisCount: crossAxisCount,
+                dragStartDelay: Duration.zero,
+                onReorder: onReorder,
+                children: [for (final label in list) item(label)],
+              )
+            : MyReorderableGridView.builder(
+                itemCount: list.length,
+                dragStartDelay: Duration.zero,
+                scrollDirection: scrollDirection,
+                controller: controller,
+                dragWidgetBuilder: dragWidgetBuilder,
+                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: crossAxisCount,
+                ),
+                onReorder: onReorder,
+                itemBuilder: (context, index) => item(list[index]),
+              ),
+      ),
+    ),
+  );
+}
+
+/// Starts a drag on [from] and moves it by [by] in [steps] steps.
+Future<TestGesture> _dragBy(
+  WidgetTester tester,
+  Offset from,
+  Offset by, {
+  int steps = 5,
+}) async {
+  final gesture = await tester.startGesture(from);
+  await tester.pump(const Duration(milliseconds: 50));
+  for (var i = 1; i <= steps; i++) {
+    await gesture.moveTo(from + by * (i / steps));
+    await tester.pump(const Duration(milliseconds: 50));
+  }
+  return gesture;
+}
 
 void main() {
   group('MyBulletList', () {
@@ -625,6 +690,198 @@ void main() {
       await gesture.up();
       await tester.pumpAndSettle();
       expect(calls, isNotEmpty);
+      await disposeApp(tester);
+    });
+
+    testWidgets('screenshot proxy shows the captured image without encoding '
+        'it and disposes it after the drop', (tester) async {
+      final items = ValueNotifier(List.generate(4, (i) => 'Card $i'));
+      addTearDown(items.dispose);
+      final shots = <ImageProvider?>[];
+      await _pumpRouted(
+        tester,
+        _notifierGrid(
+          items,
+          onReorder: (_, _) {},
+          dragWidgetBuilder: MyDragWidgetBuilder(
+            takeScreenshot: true,
+            builder: (index, child, screenshot) {
+              shots.add(screenshot);
+              return screenshot == null ? child : Image(image: screenshot);
+            },
+          ),
+        ),
+      );
+      final gesture = await tester.startGesture(
+        tester.getCenter(find.text('Card 0')),
+      );
+      await tester.pump(const Duration(milliseconds: 50));
+      await gesture.moveBy(const Offset(0, 30));
+      // Lets the real (engine) capture complete.
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 100)),
+      );
+      await tester.pump();
+
+      expect(shots, isNotEmpty);
+      // The captured ui.Image is shown as is: no PNG MemoryImage.
+      expect(shots.every((s) => s is DragScreenshotImage), isTrue);
+      final shot = shots.last! as DragScreenshotImage;
+      expect(
+        find.byWidgetPredicate((w) => w is Image && w.image == shot),
+        findsOneWidget,
+      );
+      expect(shot.image.debugDisposed, isFalse);
+
+      await gesture.up();
+      await tester.pumpAndSettle();
+      expect(shot.image.debugDisposed, isTrue);
+      await disposeApp(tester);
+    });
+
+    testWidgets('a horizontal grid auto-scrolls when dragging near its '
+        'trailing edge', (tester) async {
+      final items = ValueNotifier(List.generate(40, (i) => 'Card $i'));
+      addTearDown(items.dispose);
+      final controller = ScrollController();
+      addTearDown(controller.dispose);
+      await _pumpRouted(
+        tester,
+        _notifierGrid(
+          items,
+          onReorder: (_, _) {},
+          scrollDirection: Axis.horizontal,
+          controller: controller,
+        ),
+      );
+      expect(controller.offset, 0);
+      // Items are 200x200: drag the first one over the right edge (x = 400).
+      final gesture = await _dragBy(
+        tester,
+        tester.getCenter(find.text('Card 0')),
+        const Offset(250, 0),
+      );
+      for (var i = 0; i < 20; i++) {
+        await tester.pump(const Duration(milliseconds: 16));
+      }
+      expect(controller.offset, greaterThan(0));
+      await gesture.up();
+      await tester.pumpAndSettle();
+      await disposeApp(tester);
+    });
+
+    testWidgets('removing the dragged item mid-drag cancels the drag', (
+      tester,
+    ) async {
+      final items = ValueNotifier(List.generate(4, (i) => 'Card $i'));
+      addTearDown(items.dispose);
+      final calls = <(int, int)>[];
+      await _pumpRouted(
+        tester,
+        _notifierGrid(items, onReorder: (a, b) => calls.add((a, b))),
+      );
+      final gesture = await _dragBy(
+        tester,
+        tester.getCenter(find.text('Card 0')),
+        const Offset(100, 100),
+      );
+      // The proxy shows the dragged item.
+      expect(find.text('Card 0'), findsWidgets);
+
+      items.value = ['Card 1', 'Card 2', 'Card 3'];
+      await tester.pump();
+      await tester.pump();
+      expect(tester.takeException(), isNull);
+      // Neither the grid nor the drag proxy shows it any more.
+      expect(find.text('Card 0'), findsNothing);
+      // The item that took index 0 is shown, not hidden as if dragged.
+      expect(find.text('Card 1'), findsOneWidget);
+
+      await gesture.moveBy(const Offset(10, 10));
+      await gesture.up();
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+      expect(calls, isEmpty);
+      await disposeApp(tester);
+    });
+
+    testWidgets('removing an item before the dragged one keeps its index '
+        'right', (tester) async {
+      final items = ValueNotifier(List.generate(4, (i) => 'Card $i'));
+      addTearDown(items.dispose);
+      final calls = <(int, int)>[];
+      await _pumpRouted(
+        tester,
+        // The list delegate matches items by key, so "Card 2" keeps its
+        // state when an item before it goes away.
+        _notifierGrid(
+          items,
+          count: true,
+          onReorder: (a, b) => calls.add((a, b)),
+        ),
+      );
+      final gesture = await _dragBy(
+        tester,
+        tester.getCenter(find.text('Card 2')),
+        const Offset(0, 40),
+        steps: 2,
+      );
+      items.value = ['Card 1', 'Card 2', 'Card 3'];
+      await tester.pump();
+      await gesture.up();
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+      // "Card 2" is now at index 1 and was dropped where it is.
+      expect(calls.single.$1, 1);
+      expect(calls.single.$2, inInclusiveRange(0, 2));
+      await disposeApp(tester);
+    });
+
+    testWidgets('semantics move actions call onReorder', (tester) async {
+      final handle = tester.ensureSemantics();
+      final calls = <(int, int)>[];
+      await _pumpRouted(
+        tester,
+        Align(
+          alignment: Alignment.topLeft,
+          child: _ReorderDemo(onReorder: (a, b) => calls.add((a, b))),
+        ),
+      );
+
+      Future<void> perform(String card, String label) async {
+        final node = tester.getSemantics(find.text(card));
+        final id = CustomSemanticsAction.getIdentifier(
+          CustomSemanticsAction(label: label),
+        );
+        expect(node.getSemanticsData().customSemanticsActionIds, contains(id));
+        node.owner!.performAction(node.id, SemanticsAction.customAction, id);
+        await tester.pumpAndSettle();
+      }
+
+      // Order: Card 0, 1, 2, 3 in a vertical, left-to-right grid.
+      await perform('Card 1', 'Move right');
+      expect(calls.last, (1, 2));
+      // Now: Card 0, 2, 1, 3.
+      await perform('Card 1', 'Move left');
+      expect(calls.last, (2, 1));
+      await perform('Card 3', 'Move to the start');
+      expect(calls.last, (3, 0));
+      await perform('Card 3', 'Move to the end');
+      expect(calls.last, (0, 3));
+
+      // The first item cannot move further to the start.
+      final first = tester.getSemantics(find.text('Card 0'));
+      expect(
+        first.getSemanticsData().customSemanticsActionIds,
+        isNot(
+          contains(
+            CustomSemanticsAction.getIdentifier(
+              const CustomSemanticsAction(label: 'Move left'),
+            ),
+          ),
+        ),
+      );
+      handle.dispose();
       await disposeApp(tester);
     });
   });

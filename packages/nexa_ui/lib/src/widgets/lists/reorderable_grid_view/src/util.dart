@@ -3,15 +3,13 @@
 
 import 'dart:ui' as ui show Image;
 
-import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:flutter/rendering.dart';
+import 'package:flutter/widgets.dart';
 
-Future<ui.Image?> takeScreenShot(State state) async {
+Future<ui.Image?> takeScreenShot(State state, {required double pixelRatio}) {
   final renderObject = state.context.findRenderObject();
   if (renderObject is RenderRepaintBoundary) {
-    final RenderRepaintBoundary renderRepaintBoundary = renderObject;
-    final devicePixelRatio = MediaQuery.of(state.context).devicePixelRatio;
-    return renderRepaintBoundary.toImage(pixelRatio: devicePixelRatio);
+    return renderObject.toImage(pixelRatio: pixelRatio);
   }
-  return null;
+  return Future<ui.Image?>.value();
 }

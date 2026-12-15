@@ -369,6 +369,32 @@ To depend on less, map each old entrypoint to its new library:
     `MyRandomImageBackground`, `MyRandomImageColor`, `MyRandomImageFormat`,
     `MyRandomImageSet`, `MySystem`, `MyTimeRange`,
     `MyUpperCaseTextInputFormatter`, `MyVibration`.
+- **`MySwiper` is first-party code.** The copied `flutter_swiper` folder is
+  gone and its second, unprefixed API is renamed or removed:
+
+  | common_tools / before | nexa_ui |
+  | --- | --- |
+  | `SwiperLayout.DEFAULT` / `STACK` / `TINDER` / `CUSTOM` | `MySwiperLayout.defaultLayout` / `stack` / `tinder` / `custom` |
+  | `PageIndicatorLayout.NONE` / `SLIDE` / `WARM` / `COLOR` / `SCALE` / `DROP` | `MyPageIndicatorLayout.none` / `slide` / `worm` / `color` / `scale` / `drop` |
+  | `SwiperPlugin`, `SwiperPluginConfig` | `MySwiperPlugin`, `MySwiperPluginConfig` |
+  | `SwiperCustomPagination`, `SwiperPaginationBuilder` | `MySwiperCustomPagination`, `MySwiperPaginationBuilder` |
+  | `SwiperDataBuilder<T>` | `MySwiperDataBuilder<T>` |
+  | `SwiperOnTap` | `ValueChanged<int>` |
+  | `CustomLayoutOption`, `MySwiper(customLayoutOption:)` | `MySwiperCustomLayout`, `MySwiper(customLayout:)` (use the `add*` methods; `builders` is private) |
+  | `PageTransformer`, `TransformInfo` | `MyPageTransformerBase`, `MyPageTransformInfo` |
+  | `SwiperPagination`, `SwiperPagination.dots` / `.fraction` | `MySwiperPagination`, `MySwiperPagination.dots` / `.fraction` (the fraction is now a pill) |
+  | `DotSwiperPaginationBuilder`, `FractionPaginationBuilder` | `MySwiperDotsPagination`, `MyFractionPagination` |
+  | `RectSwiperPaginationBuilder` / `SwiperPagination.rect` | `MySwiperDotsPagination(roundedRectangleWidth:)` or `MySwiperCustomPagination` |
+  | `ScaleAndFadeTransformer` | `MyPageTransformer(scale:, fade:)` |
+  | `IndexController` | `MySwiperController` |
+
+  `PageIndicator`, the `TransformBuilder` family, the `k*` constants and the
+  unused parallax helpers are no longer exported. `MySwiperController` keeps
+  `next`, `previous`, `move`, `startAutoplay` and `stopAutoplay`; its event
+  constants and `event` / `index` / `animation` / `config` / `pos` /
+  `complete()` are gone, and `autoplay` is read-only.
+  `MySwiperControl.buildButton` is private. `MySwiper.list` is generic:
+  `MySwiper.list<T>(list: ..., builder: (context, item, index) => ...)`.
 - **`nexa_ui` `BuildContext` size members are renamed.** `context.size`
   never reached the extension (Flutter's own `BuildContext.size`, the size of
   the render box, always wins), and the short names clashed with other
@@ -1470,6 +1496,22 @@ To depend on less, map each old entrypoint to its new library:
         are open. `MyMouseArea` calls `onEnter` / `onExit` only when the
         pointer crosses a region (and on leaving the surface), and its
         `cursor` works. `MyHoverBuilder` rebuilds only when hover changes.
+    - `MySwiper` autoplay pauses while the swiper is offstage (`TickerMode`)
+      or the app isn't in the foreground, and resumes afterwards unless
+      `stopAutoplay()` was called. With reduced motion (`disableAnimations`
+      or `accessibleNavigation`) it never autoplays, and page changes jump
+      instead of animating. Slides are announced as "Slide 2 of 5"
+      (`slideSemanticsLabel` changes the text). The arrows of
+      `MySwiperArrowPagination` and `MySwiperControl` are labelled
+      Previous / Next buttons with 48×48 tap areas, disabled at the ends when
+      not looping, and `MySwiperControl` uses the theme's primary and muted
+      colours instead of Material's.
+    - `MyReorderableGridView` takes `scrollDirection:` (horizontal grids
+      auto-scroll too), no longer encodes a PNG when a drag starts, and
+      offers screen-reader actions (move to start / up / down / end) that
+      call `onReorder`. The `screenshot` passed to
+      `MyDragWidgetBuilder.builder` is only valid during the drag. Removing
+      the dragged item cancels the drag without calling `onReorder`.
 
 The sections below are the history of `common_tools` itself.
 

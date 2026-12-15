@@ -2293,6 +2293,16 @@ A grid whose items can be reordered by dragging them.
 Every item needs a key. Dropping an item calls [onReorder] with its old and
 new index; the caller is responsible for updating the data.
 
+Dragging an item past the edge of the viewport scrolls the grid along its
+scroll axis, vertical or horizontal, also when it is reversed. If the
+dragged item is removed from the grid during the drag, the drag is
+cancelled and [onReorder] is not called.
+
+Each draggable item also offers "Move …" semantics actions (to the start,
+before, after and to the end, labelled with [WidgetsLocalizations]) so it
+can be reordered without dragging, for example with a screen reader. They
+call [onReorder] like a drop does.
+
 ```dart
 MyReorderableGridView.count(
   crossAxisCount: 3,
@@ -2307,10 +2317,11 @@ MyReorderableGridView.count(
 ```
 
 Owned public members:
-- `MyReorderableGridView.builder ({required ReorderCallback onReorder, required SliverGridDelegate gridDelegate, required IndexedWidgetBuilder itemBuilder, Key? key, MyScrollSpeedController? scrollSpeedController, MyDragWidgetBuilder? dragWidgetBuilder, MyPlaceholderBuilder? placeholderBuilder, MyOnDragStart? onDragStart, MyOnDragUpdate? onDragUpdate, bool reverse = false, ScrollController? controller, bool? primary, ScrollPhysics? physics, bool shrinkWrap = false, EdgeInsetsGeometry? padding, int? itemCount, bool addAutomaticKeepAlives = true, bool addRepaintBoundaries = true, bool addSemanticIndexes = true, double? cacheExtent, int? semanticChildCount, DragStartBehavior dragStartBehavior = DragStartBehavior.start, ScrollViewKeyboardDismissBehavior keyboardDismissBehavior = ScrollViewKeyboardDismissBehavior.manual, String? restorationId, Clip clipBehavior = Clip.hardEdge, Duration? dragStartDelay, bool? dragEnabled, bool restrictDragScope = false, MyDragEnableConfig? dragEnableConfig,...`
+- `MyReorderableGridView.builder ({required ReorderCallback onReorder, required SliverGridDelegate gridDelegate, required IndexedWidgetBuilder itemBuilder, Key? key, MyScrollSpeedController? scrollSpeedController, MyDragWidgetBuilder? dragWidgetBuilder, MyPlaceholderBuilder? placeholderBuilder, MyOnDragStart? onDragStart, MyOnDragUpdate? onDragUpdate, Axis scrollDirection = Axis.vertical, bool reverse = false, ScrollController? controller, bool? primary, ScrollPhysics? physics, bool shrinkWrap = false, EdgeInsetsGeometry? padding, int? itemCount, bool addAutomaticKeepAlives = true, bool addRepaintBoundaries = true, bool addSemanticIndexes = true, double? cacheExtent, int? semanticChildCount, DragStartBehavior dragStartBehavior = DragStartBehavior.start, ScrollViewKeyboardDismissBehavior keyboardDismissBehavior = ScrollViewKeyboardDismissBehavior.manual, String? restorationId, Clip clipBehavior = Clip.hardEdge, Duration? dragStartDelay, bool? dragEnabled, bool restrictDragScope = false,...`
 - `Widget build (BuildContext context)`
-- `const MyReorderableGridView ({required this.onReorder, required this.gridDelegate, required this.childrenDelegate, super.key, this.dragWidgetBuilder, this.dragEnableConfig, this.scrollSpeedController, this.placeholderBuilder, this.onDragStart, this.onDragUpdate, this.restrictDragScope = false, this.reverse = false, this.primary, this.physics, this.shrinkWrap = false, this.padding, this.cacheExtent, this.semanticChildCount, this.keyboardDismissBehavior = ScrollViewKeyboardDismissBehavior.manual, this.restorationId, this.clipBehavior = Clip.hardEdge, this.controller, this.dragStartBehavior = DragStartBehavior.start, this.dragStartDelay, this.dragEnabled, this.onDropIndexChange})`
-- `factory MyReorderableGridView.count ({required ReorderCallback onReorder, required int crossAxisCount, Key? key, MyDragEnableConfig? dragEnableConfig, MyDragWidgetBuilder? dragWidgetBuilder, MyScrollSpeedController? scrollSpeedController, MyPlaceholderBuilder? placeholderBuilder, MyOnDragStart? onDragStart, MyOnDragUpdate? onDragUpdate, List<Widget>? footer, List<Widget>? header, double mainAxisSpacing = 0.0, double crossAxisSpacing = 0.0, double childAspectRatio = 1.0, double? mainAxisExtent, bool reverse = false, ScrollController? controller, bool? primary, ScrollPhysics? physics, bool shrinkWrap = false, EdgeInsetsGeometry? padding, bool addAutomaticKeepAlives = true, bool addRepaintBoundaries = true, bool addSemanticIndexes = true, double? cacheExtent, List<Widget> children = const <Widget>[], int? semanticChildCount, DragStartBehavior dragStartBehavior = DragStartBehavior.start, ScrollViewKeyboardDismissBehavior keyboardDismissBehavior = ScrollViewKeyboardDismissBehavior.manual...`
+- `const MyReorderableGridView ({required this.onReorder, required this.gridDelegate, required this.childrenDelegate, super.key, this.dragWidgetBuilder, this.dragEnableConfig, this.scrollSpeedController, this.placeholderBuilder, this.onDragStart, this.onDragUpdate, this.restrictDragScope = false, this.scrollDirection = Axis.vertical, this.reverse = false, this.primary, this.physics, this.shrinkWrap = false, this.padding, this.cacheExtent, this.semanticChildCount, this.keyboardDismissBehavior = ScrollViewKeyboardDismissBehavior.manual, this.restorationId, this.clipBehavior = Clip.hardEdge, this.controller, this.dragStartBehavior = DragStartBehavior.start, this.dragStartDelay, this.dragEnabled, this.onDropIndexChange})`
+- `factory MyReorderableGridView.count ({required ReorderCallback onReorder, required int crossAxisCount, Key? key, MyDragEnableConfig? dragEnableConfig, MyDragWidgetBuilder? dragWidgetBuilder, MyScrollSpeedController? scrollSpeedController, MyPlaceholderBuilder? placeholderBuilder, MyOnDragStart? onDragStart, MyOnDragUpdate? onDragUpdate, List<Widget>? footer, List<Widget>? header, double mainAxisSpacing = 0.0, double crossAxisSpacing = 0.0, double childAspectRatio = 1.0, double? mainAxisExtent, Axis scrollDirection = Axis.vertical, bool reverse = false, ScrollController? controller, bool? primary, ScrollPhysics? physics, bool shrinkWrap = false, EdgeInsetsGeometry? padding, bool addAutomaticKeepAlives = true, bool addRepaintBoundaries = true, bool addSemanticIndexes = true, double? cacheExtent, List<Widget> children = const <Widget>[], int? semanticChildCount, DragStartBehavior dragStartBehavior = DragStartBehavior.start, ScrollViewKeyboardDismissBehavior keyboardDismissBehavior = Sc...`
+- `final Axis scrollDirection;`
 - `final Clip clipBehavior;`
 - `final DragStartBehavior dragStartBehavior;`
 - `final Duration? dragStartDelay;`
@@ -2347,7 +2358,8 @@ Owned public members:
 A sliver grid whose items can be reordered by dragging them.
 
 Use it inside a [CustomScrollView]. Every item needs a key. Dropping an item
-calls [onReorder] with its old and new index.
+calls [onReorder] with its old and new index. Items also offer "Move …"
+semantics actions that call [onReorder], see [MyReorderableGridView].
 
 Owned public members:
 - `Widget build (BuildContext context)`

@@ -471,24 +471,17 @@ Files under `packages/*/lib/src/` are implementation details. Navigate them when
 | `packages/nexa_ui/lib/src/widgets/components/swipe_cell/my_swipe_cell_action.dart` | internal implementation | components / swipe_cell | 1 | no |
 | `packages/nexa_ui/lib/src/widgets/components/swipe_cell/my_swipe_cell_inherited.dart` | internal implementation | components / swipe_cell | 0 | no |
 | `packages/nexa_ui/lib/src/widgets/components/swipe_cell/my_swipe_cell_panel.dart` | internal implementation | components / swipe_cell | 2 | no |
-| `packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/flutter_swiper.dart` | internal export index | components / swiper | 0 | no |
-| `packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/index.dart` | internal export index | components / swiper | 0 | no |
-| `packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/custom_layout.dart` | part file | components / swiper | 6 | no |
-| `packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/flutter_page_indicator/flutter_page_indicator.dart` | internal implementation | components / swiper | 2 | no |
-| `packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/flutter_page_indicator/index.dart` | internal export index | components / swiper | 0 | no |
-| `packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/index.dart` | internal export index | components / swiper | 0 | no |
-| `packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/swiper.dart` | internal implementation | components / swiper | 9 | no |
-| `packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/swiper_control.dart` | internal implementation | components / swiper | 1 | no |
-| `packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/swiper_controller.dart` | internal implementation | components / swiper | 1 | no |
-| `packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/swiper_pagination.dart` | internal implementation | components / swiper | 6 | no |
-| `packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/swiper_plugin.dart` | internal implementation | components / swiper | 2 | no |
-| `packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/transformer_page_view/index.dart` | internal export index | components / swiper | 0 | no |
-| `packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/transformer_page_view/index_controller.dart` | internal implementation | components / swiper | 1 | no |
-| `packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/transformer_page_view/parallax.dart` | internal implementation | components / swiper | 0 | no |
-| `packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/transformer_page_view/transformer_page_view.dart` | internal implementation | components / swiper | 0 | no |
 | `packages/nexa_ui/lib/src/widgets/components/swiper/index.dart` | internal export index | components / swiper | 0 | no |
-| `packages/nexa_ui/lib/src/widgets/components/swiper/my_page_transform.dart` | internal implementation | components / swiper | 1 | no |
-| `packages/nexa_ui/lib/src/widgets/components/swiper/my_swiper.dart` | internal implementation | components / swiper | 4 | no |
+| `packages/nexa_ui/lib/src/widgets/components/swiper/my_page_transform.dart` | internal implementation | components / swiper | 3 | no |
+| `packages/nexa_ui/lib/src/widgets/components/swiper/my_swiper.dart` | internal implementation | components / swiper | 2 | no |
+| `packages/nexa_ui/lib/src/widgets/components/swiper/my_swiper_control.dart` | internal implementation | components / swiper | 1 | no |
+| `packages/nexa_ui/lib/src/widgets/components/swiper/my_swiper_controller.dart` | internal implementation | components / swiper | 1 | no |
+| `packages/nexa_ui/lib/src/widgets/components/swiper/my_swiper_pagination.dart` | internal implementation | components / swiper | 6 | no |
+| `packages/nexa_ui/lib/src/widgets/components/swiper/my_swiper_plugin.dart` | internal implementation | components / swiper | 4 | no |
+| `packages/nexa_ui/lib/src/widgets/components/swiper/src/custom_layout.dart` | part file | components / swiper | 1 | no |
+| `packages/nexa_ui/lib/src/widgets/components/swiper/src/page_indicator.dart` | internal implementation | components / swiper | 0 | no |
+| `packages/nexa_ui/lib/src/widgets/components/swiper/src/tap_target.dart` | internal implementation | components / swiper | 0 | no |
+| `packages/nexa_ui/lib/src/widgets/components/swiper/src/transformer_page_view.dart` | internal implementation | components / swiper | 0 | no |
 | `packages/nexa_ui/lib/src/widgets/components/switch/index.dart` | internal export index | components / switch | 0 | no |
 | `packages/nexa_ui/lib/src/widgets/components/switch/my_cupertino_switch.dart` | internal implementation | components / switch | 1 | no |
 | `packages/nexa_ui/lib/src/widgets/components/switch/my_switch.dart` | internal implementation | components / switch | 5 | no |

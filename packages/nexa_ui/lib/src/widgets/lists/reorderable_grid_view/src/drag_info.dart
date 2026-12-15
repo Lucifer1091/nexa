@@ -3,11 +3,10 @@
 
 import 'dart:async';
 import 'dart:math';
-import 'dart:typed_data';
 import 'dart:ui' as ui;
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
-import 'package:flutter/rendering.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../reorderable_grid_view.dart';
@@ -54,11 +53,11 @@ class DragInfo extends Drag {
 
     final RenderBox renderBox = item.context.findRenderObject()! as RenderBox;
     dragOffset = renderBox.globalToLocal(dragPosition);
-    dragExtent = renderBox.size.height;
     dragSize = renderBox.size;
 
     // you can not delete !, because in some flutter version is option.
     scrollable = Scrollable.of(item.context);
+    dragExtent = _mainAxisOf(dragSize);
   }
   late int index;
   final DragItemUpdate? onUpdate;
@@ -82,7 +81,7 @@ class DragInfo extends Drag {
   // how to get the center of dragInfo in global.
   late Offset dragOffset;
 
-  // = renderBox.size.height
+  /// The size of the dragged item along the scroll axis.
   late double dragExtent;
   late Size dragSize;
   late ReorderableItemViewState item;
@@ -99,7 +98,12 @@ class DragInfo extends Drag {
   // Fix issue #49
   Offset? zeroOffset;
 
+  /// The screenshot handed to [MyDragWidgetBuilder.builder], when one was
+  /// taken. It shows [_screenshot] directly, without encoding it.
   ImageProvider? dragWidgetScreenShot;
+
+  // Owned by this drag; disposed in [dispose].
+  ui.Image? _screenshot;
 
   NavigatorState? findNavigator(BuildContext context) {
     NavigatorState? navigator;
@@ -128,6 +132,10 @@ class DragInfo extends Drag {
 
     _proxyAnimationController?.dispose();
     _proxyAnimationController = null;
+
+    _screenshot?.dispose();
+    _screenshot = null;
+    dragWidgetScreenShot = null;
   }
 
   Widget createProxy(BuildContext context) {
@@ -157,9 +165,16 @@ class DragInfo extends Drag {
     return overlay ?? Overlay.of(context);
   }
 
-  void startDrag(ImageProvider? screenshot) {
+  /// Shows the drag proxy.
+  ///
+  /// [screenshot], when given, becomes owned by this drag and is disposed in
+  /// [dispose]. [pixelRatio] is the ratio it was captured with.
+  void startDrag(ui.Image? screenshot, {double pixelRatio = 1}) {
     readyCallback();
-    dragWidgetScreenShot = screenshot;
+    if (screenshot != null) {
+      _screenshot = screenshot;
+      dragWidgetScreenShot = DragScreenshotImage(screenshot, scale: pixelRatio);
+    }
     _overlayEntry = OverlayEntry(builder: createProxy);
 
     // Can you give the overlay to _Drag?
@@ -190,49 +205,57 @@ class DragInfo extends Drag {
     if (hasEnd) return;
 
     if (!_autoScrolling) {
+      if (!scrollable.mounted) return;
       double? newOffset;
       bool needScroll = false;
       final ScrollPosition position = scrollable.position;
       final RenderObject? renderObject = scrollable.context.findRenderObject();
-      if (renderObject == null) {
+      if (renderObject is! RenderBox || !renderObject.attached) {
         return;
       }
-      final RenderBox scrollRenderBox = renderObject as RenderBox;
+      final RenderBox scrollRenderBox = renderObject;
 
-      final scrollOrigin = scrollRenderBox.localToGlobal(Offset.zero);
-      final scrollStart = scrollOrigin.dy;
+      // Everything below is measured along the scroll axis, in global
+      // coordinates, so "start" is the top (vertical) or left (horizontal)
+      // edge on screen.
+      final scrollStart = _mainAxisOf(
+        scrollRenderBox.localToGlobal(Offset.zero),
+      );
+      final scrollEnd = scrollStart + _mainAxisOf(scrollRenderBox.size);
 
-      final scrollEnd = scrollStart + scrollRenderBox.size.height;
-
-      final dragInfoStart = getPosInGlobal().dy;
+      final dragInfoStart = _mainAxisOf(getPosInGlobal());
       final dragInfoEnd = dragInfoStart + dragExtent;
 
-      // scroll bottom
-      final overBottom = dragInfoEnd > scrollEnd;
-      final overTop = dragInfoStart < scrollStart;
+      final overScreenEnd = dragInfoEnd > scrollEnd;
+      final overScreenStart = dragInfoStart < scrollStart;
 
-      final needScrollBottom =
-          overBottom && position.pixels < position.maxScrollExtent;
-      final needScrollTop =
-          overTop && position.pixels > position.minScrollExtent;
+      // When the axis is reversed (up / left) growing pixels reveal content
+      // at the screen start instead of the screen end.
+      final reversed = axisDirectionIsReversed(scrollable.axisDirection);
+      final overForward = reversed ? overScreenStart : overScreenEnd;
+      final overBackward = reversed ? overScreenEnd : overScreenStart;
+
+      final needScrollForward =
+          overForward && position.pixels < position.maxScrollExtent;
+      final needScrollBackward =
+          overBackward && position.pixels > position.minScrollExtent;
 
       const double oneStepMax = 5;
       double scroll = oneStepMax;
 
       double overSize = 0;
 
-      if (needScrollBottom) {
-        overSize = dragInfoEnd - scrollEnd;
-        scroll = min(overSize, oneStepMax);
-      } else if (needScrollTop) {
-        overSize = scrollStart - dragInfoStart;
+      if (needScrollForward || needScrollBackward) {
+        overSize = overScreenEnd
+            ? dragInfoEnd - scrollEnd
+            : scrollStart - dragInfoStart;
         scroll = min(overSize, oneStepMax);
       }
 
       void calcOffset() {
-        if (needScrollBottom) {
+        if (needScrollForward) {
           newOffset = min(position.maxScrollExtent, position.pixels + scroll);
-        } else if (needScrollTop) {
+        } else if (needScrollBackward) {
           newOffset = max(position.minScrollExtent, position.pixels - scroll);
         }
         needScroll =
@@ -249,7 +272,7 @@ class DragInfo extends Drag {
         scroll = scrollSpeedController!(
           DateTime.now().millisecondsSinceEpoch - _scrollBeginTime,
           overSize,
-          itemSize.height,
+          dragExtent,
         );
 
         calcOffset();
@@ -266,12 +289,23 @@ class DragInfo extends Drag {
 
         _autoScrolling = false;
 
+        // Stops here once the drag ended or the grid was disposed.
         unawaited(_scrollIfNeed());
       } else {
         // don't need scroll
         _scrollBeginTime = 0;
       }
     }
+  }
+
+  double _mainAxisOf(Object value) {
+    final vertical =
+        axisDirectionToAxis(scrollable.axisDirection) == Axis.vertical;
+    return switch (value) {
+      final Offset o => vertical ? o.dy : o.dx,
+      final Size s => vertical ? s.height : s.width,
+      _ => throw ArgumentError.value(value),
+    };
   }
 
   @override
@@ -291,61 +325,48 @@ class DragInfo extends Drag {
   }
 }
 
-class _ScreenshotWidget extends StatefulWidget {
-  const _ScreenshotWidget({
-    required this.renderRepaintBoundary,
-    required this.dragWidgetCallback,
-    required this.devicePixelRatio,
-  });
-  final RenderRepaintBoundary renderRepaintBoundary;
-  final DragWidgetReadyCallback dragWidgetCallback;
-  final double devicePixelRatio;
+/// Shows an already captured [ui.Image] as an [ImageProvider].
+///
+/// Unlike a [MemoryImage] of PNG bytes nothing is encoded or decoded, and the
+/// image bypasses the global [ImageCache]: every stream gets a clone of
+/// [image] that is released together with that stream. [image] itself stays
+/// owned by whoever created this provider.
+@visibleForTesting
+class DragScreenshotImage extends ImageProvider<DragScreenshotImage> {
+  DragScreenshotImage(this.image, {this.scale = 1});
+
+  final ui.Image image;
+  final double scale;
 
   @override
-  State<_ScreenshotWidget> createState() => _ScreenshotWidgetState();
-}
-
-class _ScreenshotWidgetState extends State<_ScreenshotWidget> {
-  _ScreenshotWidgetState();
-  ImageProvider? imageProvider;
-
-  @override
-  void initState() {
-    super.initState();
-    unawaited(_load());
+  Future<DragScreenshotImage> obtainKey(ImageConfiguration configuration) {
+    return SynchronousFuture<DragScreenshotImage>(this);
   }
 
-  Future<void> _load() async {
-    if (widget.renderRepaintBoundary.debugNeedsPaint) {
-      Timer(const Duration(microseconds: 1), _load);
-      return;
-    }
-
-    final image = await widget.renderRepaintBoundary.toImage(
-      pixelRatio: widget.devicePixelRatio,
+  @override
+  void resolveStreamForKey(
+    ImageConfiguration configuration,
+    ImageStream stream,
+    DragScreenshotImage key,
+    ImageErrorListener handleError,
+  ) {
+    if (stream.completer != null) return;
+    stream.setCompleter(
+      loadImage(key, (buffer, {getTargetSize}) {
+        throw UnsupportedError('DragScreenshotImage never decodes.');
+      }),
     );
-
-    final ByteData? byteData;
-    try {
-      byteData = await image.toByteData(format: ui.ImageByteFormat.png);
-    } finally {
-      image.dispose();
-    }
-    if (!mounted) return;
-
-    widget.dragWidgetCallback();
-
-    setState(() {
-      if (byteData != null) {
-        imageProvider = MemoryImage(Uint8List.view(byteData.buffer));
-      }
-    });
   }
 
   @override
-  Widget build(BuildContext context) {
-    if (imageProvider == null) return const SizedBox.shrink();
-
-    return Image(image: imageProvider!);
+  ImageStreamCompleter loadImage(
+    DragScreenshotImage key,
+    ImageDecoderCallback decode,
+  ) {
+    return OneFrameImageStreamCompleter(
+      SynchronousFuture<ImageInfo>(
+        ImageInfo(image: key.image.clone(), scale: key.scale),
+      ),
+    );
   }
 }

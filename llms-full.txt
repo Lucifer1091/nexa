@@ -18,7 +18,7 @@ Never import `package:nexa_*/src/...`.
 
 ## Public entrypoints
 
-- `package:nexa/nexa.dart` — 952 symbols
+- `package:nexa/nexa.dart` — 937 symbols
 - `package:nexa_core/date.dart` — 13 symbols
 - `package:nexa_core/duration.dart` — 1 symbols
 - `package:nexa_core/iterable.dart` — 21 symbols
@@ -35,20 +35,20 @@ Never import `package:nexa_*/src/...`.
 - `package:nexa_theme/localization.dart` — 4 symbols
 - `package:nexa_theme/nexa_theme.dart` — 54 symbols
 - `package:nexa_theme/themes.dart` — 41 symbols
-- `package:nexa_ui/components.dart` — 653 symbols
+- `package:nexa_ui/components.dart` — 638 symbols
 - `package:nexa_ui/components/actions.dart` — 33 symbols
 - `package:nexa_ui/components/data_display.dart` — 111 symbols
 - `package:nexa_ui/components/feedback.dart` — 99 symbols
 - `package:nexa_ui/components/forms.dart` — 165 symbols
 - `package:nexa_ui/components/media.dart` — 23 symbols
-- `package:nexa_ui/components/navigation.dart` — 108 symbols
+- `package:nexa_ui/components/navigation.dart` — 93 symbols
 - `package:nexa_ui/extensions/context.dart` — 5 symbols
 - `package:nexa_ui/extensions/date.dart` — 22 symbols
 - `package:nexa_ui/extensions/iterable.dart` — 22 symbols
 - `package:nexa_ui/extensions/widget.dart` — 9 symbols
 - `package:nexa_ui/files.dart` — 1 symbols
 - `package:nexa_ui/layout.dart` — 11 symbols
-- `package:nexa_ui/nexa_ui.dart` — 882 symbols
+- `package:nexa_ui/nexa_ui.dart` — 867 symbols
 - `package:nexa_ui/theme.dart` — 49 symbols
 - `package:nexa_ui/utilities.dart` — 151 symbols
 
@@ -13728,7 +13728,7 @@ Owned public members:
 
 ### Purpose
 
-Describes how a custom swiper layout transforms its visible items.
+A pagination that shows the active slide and the total as text, such as `2 / 5`, on a rounded translucent background.
 
 ### Setup and platform
 
@@ -13745,9 +13745,9 @@ import 'package:nexa_ui/components/navigation.dart';
 
 ### State, callbacks, and async
 
-- Controller types: `IndexController`, `MySwiperController`.
+- Controller types: `MySwiperController`.
 - Callback-bearing types: `MySwiper`.
-- Async-bearing types: `IndexController`.
+- Async-bearing types: `MySwiperController`.
 
 ### Common mistakes
 
@@ -13756,107 +13756,20 @@ import 'package:nexa_ui/components/navigation.dart';
 
 ### Related public symbols
 
-`CustomLayoutOption`, `DotSwiperPaginationBuilder`, `FractionPaginationBuilder`, `IndexController`, `MyFractionPagination`, `MyPageTransformer`, `MySwiper`, `MySwiperArrowPagination`, `MySwiperControl`, `MySwiperController`, `MySwiperDotsPagination`, `MySwiperPagination`, `OpacityTransformBuilder`, `PageIndicator`, `PageIndicatorLayout`, `RectSwiperPaginationBuilder`, `RotateTransformBuilder`, `ScaleAndFadeTransformer`, `ScaleTransformBuilder`, `SwiperCustomPagination`, `SwiperDataBuilder`, `SwiperLayout`, `SwiperOnTap`, `SwiperPagination`, `SwiperPaginationBuilder`, `SwiperPlugin`, `SwiperPluginConfig`, `TransformBuilder`, `TranslateTransformBuilder`, `kDefaultAutoplayDelayMs`, `kDefaultAutoplayTransactionDuration`, `kMaxValue`, `kMiddleValue`
-
-### `CustomLayoutOption`
-
-- Kind: class
-- Import: `package:nexa_ui/components/navigation.dart`
-- Source: `packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/custom_layout.dart`
-- Signature: `class CustomLayoutOption`
-
-Describes how a custom swiper layout transforms its visible items.
-
-Transforms are registered with the `add*` methods and applied in the order
-they were added.
-
-Owned public members:
-- `CustomLayoutOption ({required this.stateCount, required this.startIndex})`
-- `CustomLayoutOption addOpacity (List<double> values)`
-- `CustomLayoutOption addRotate (List<double> values)`
-- `CustomLayoutOption addScale (List<double> values, Alignment alignment)`
-- `CustomLayoutOption addTranslate (List<Offset> values)`
-- `final List<TransformBuilder<void>> builders;`
-- `final int startIndex;`
-- `final int stateCount;`
-
-### `DotSwiperPaginationBuilder`
-
-- Kind: class
-- Import: `package:nexa_ui/components/navigation.dart`
-- Source: `packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/swiper_pagination.dart`
-- Signature: `class DotSwiperPaginationBuilder extends SwiperPlugin`
-
-Shows one dot per slide, with the active one highlighted.
-
-When a page indicator layout other than [PageIndicatorLayout.NONE] is set
-and the swiper uses [SwiperLayout.DEFAULT], a [PageIndicator] is built
-instead.
-
-Owned public members:
-- `Widget build (BuildContext context, SwiperPluginConfig config)`
-- `const DotSwiperPaginationBuilder ({this.activeColor, this.color, this.key, this.size = 10.0, this.activeSize = 10.0, this.space = 3.0})`
-- `final Color? activeColor;`
-- `final Color? color;`
-- `final Key? key;`
-- `final double activeSize;`
-- `final double size;`
-- `final double space;`
-
-### `FractionPaginationBuilder`
-
-- Kind: class
-- Import: `package:nexa_ui/components/navigation.dart`
-- Source: `packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/swiper_pagination.dart`
-- Signature: `class FractionPaginationBuilder extends SwiperPlugin`
-
-Shows the active slide number and the total as a fraction, such as `2 / 5`.
-
-Owned public members:
-- `Widget build (BuildContext context, SwiperPluginConfig config)`
-- `const FractionPaginationBuilder ({this.color, this.fontSize = 20.0, this.key, this.activeColor, this.activeFontSize = 35.0})`
-- `final Color? activeColor;`
-- `final Color? color;`
-- `final Key? key;`
-- `final double activeFontSize;`
-- `final double fontSize;`
-
-### `IndexController`
-
-- Kind: class
-- Import: `package:nexa_ui/components/navigation.dart`
-- Source: `packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/transformer_page_view/index_controller.dart`
-- Signature: `class IndexController extends ChangeNotifier`
-
-A controller that moves a swiper or page view to another page.
-
-Call [move], [next] or [previous]; the returned futures complete when the
-animation ends.
-
-Owned public members:
-- `Future<void> move (int index, {bool animation = true})`
-- `Future<void> next ({bool animation = true})`
-- `Future<void> previous ({bool animation = true})`
-- `bool animation;`
-- `int event;`
-- `int index;`
-- `static const int MOVE;`
-- `static const int NEXT;`
-- `static const int PREVIOUS;`
-- `void complete ()`
+`MyFractionPagination`, `MyPageIndicatorLayout`, `MyPageTransformInfo`, `MyPageTransformer`, `MyPageTransformerBase`, `MySwiper`, `MySwiperArrowPagination`, `MySwiperControl`, `MySwiperController`, `MySwiperCustomLayout`, `MySwiperCustomPagination`, `MySwiperDataBuilder`, `MySwiperDotsPagination`, `MySwiperLayout`, `MySwiperPagination`, `MySwiperPaginationBuilder`, `MySwiperPlugin`, `MySwiperPluginConfig`
 
 ### `MyFractionPagination`
 
 - Kind: class
 - Import: `package:nexa_ui/components/navigation.dart`
-- Source: `packages/nexa_ui/lib/src/widgets/components/swiper/my_swiper.dart`
-- Signature: `class MyFractionPagination extends SwiperPlugin`
+- Source: `packages/nexa_ui/lib/src/widgets/components/swiper/my_swiper_pagination.dart`
+- Signature: `class MyFractionPagination extends MySwiperPlugin`
 
 A pagination that shows the active slide and the total as text, such as
 `2 / 5`, on a rounded translucent background.
 
 Owned public members:
-- `Widget build (BuildContext context, SwiperPluginConfig config)`
+- `Widget build (BuildContext context, MySwiperPluginConfig config)`
 - `const MyFractionPagination ({this.width, this.height, this.borderRadius, this.backgroundColor, this.color, this.textStyle, this.activeTextStyle, this.key, this.activeColor})`
 - `final Color? activeColor;`
 - `final Color? backgroundColor;`
@@ -13868,66 +13781,129 @@ Owned public members:
 - `final double? height;`
 - `final double? width;`
 
+### `MyPageIndicatorLayout`
+
+- Kind: enum
+- Import: `package:nexa_ui/components/navigation.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/swiper/my_swiper_plugin.dart`
+- Signature: `enum MyPageIndicatorLayout`
+
+The animation of the dot pagination of a `MySwiper` in the
+[MySwiperLayout.defaultLayout] layout.
+
+Owned public members:
+- `color`
+- `drop`
+- `none`
+- `scale`
+- `slide`
+- `worm`
+
+### `MyPageTransformInfo`
+
+- Kind: class
+- Import: `package:nexa_ui/components/navigation.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/swiper/my_page_transform.dart`
+- Signature: `class MyPageTransformInfo`
+
+Describes the position and state of one page, passed to
+[MyPageTransformerBase.transform].
+
+Owned public members:
+- `const MyPageTransformInfo ({this.index = 0, this.position = 0, this.width = double.infinity, this.height = double.infinity, this.activeIndex = 0, this.fromIndex = 0, this.forward = false, this.done = false, this.viewportFraction = 0, this.scrollDirection})`
+- `final Axis? scrollDirection;`
+- `final bool done;`
+- `final bool forward;`
+- `final double position;`
+- `final double viewportFraction;`
+- `final double? height;`
+- `final double? width;`
+- `final int activeIndex;`
+- `final int fromIndex;`
+- `final int index;`
+
 ### `MyPageTransformer`
 
 - Kind: class
 - Import: `package:nexa_ui/components/navigation.dart`
 - Source: `packages/nexa_ui/lib/src/widgets/components/swiper/my_page_transform.dart`
-- Signature: `class MyPageTransformer extends PageTransformer`
+- Signature: `class MyPageTransformer extends MyPageTransformerBase`
 
-A [PageTransformer] that scales and fades pages and adds a horizontal
-margin around them.
+A [MyPageTransformerBase] that scales and fades pages and adds a
+horizontal margin around them.
 
 Owned public members:
 - `MyPageTransformer ({this.fade, this.scale, this.margin})`
 - `MyPageTransformer.margin ({this.margin = 6.0})`
 - `MyPageTransformer.scaleAndFade ({this.fade = 1, this.scale = 0.8})`
-- `Widget transform (Widget item, TransformInfo info)`
+- `Widget transform (Widget child, MyPageTransformInfo info)`
 - `final double? fade;`
 - `final double? margin;`
 - `final double? scale;`
+
+### `MyPageTransformerBase`
+
+- Kind: class
+- Import: `package:nexa_ui/components/navigation.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/swiper/my_page_transform.dart`
+- Signature: `abstract class MyPageTransformerBase`
+
+Transforms the pages of a `MySwiper` as they scroll.
+
+Extend it and implement [transform] to wrap each page in the widgets that
+produce the desired effect, using the page position in
+[MyPageTransformInfo.position]. [MyPageTransformer] covers scaling, fading
+and margins.
+
+Owned public members:
+- `MyPageTransformerBase ({this.reverse = false})`
+- `Widget transform (Widget child, MyPageTransformInfo info)`
+- `final bool reverse;`
 
 ### `MySwiper`
 
 - Kind: class
 - Import: `package:nexa_ui/components/navigation.dart`
-- Source: `packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/swiper.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/swiper/my_swiper.dart`
 - Signature: `class MySwiper extends StatefulWidget`
 
 A swiper that shows slides one after another with optional autoplay,
 pagination and controls.
 
-The slides are built by [itemBuilder]. Use the [MySwiper.children] and
-[MySwiper.list] factories for static widgets or data lists.
+The slides are built by [itemBuilder]. Use [MySwiper.children] for a list
+of widgets and [MySwiper.list] for a list of data.
 
 ```dart
 MySwiper(
   itemCount: 3,
   itemBuilder: (context, index) => Center(child: Text('Slide \$index')),
-  pagination: const SwiperPagination(),
+  pagination: const MySwiperPagination(),
   autoplay: true,
 )
 ```
 
+Each slide is announced to screen readers as "Slide 2 of 5"; see
+[slideSemanticsLabel].
+
 Owned public members:
 - `State<StatefulWidget> createState ()`
-- `const MySwiper ({required this.itemBuilder, required this.itemCount, this.indicatorLayout = PageIndicatorLayout.NONE, this.transformer, this.autoplay = false, this.layout = SwiperLayout.DEFAULT, this.autoplayDelay = kDefaultAutoplayDelayMs, this.autoplayDisableOnInteraction = true, this.duration = kDefaultAutoplayTransactionDuration, this.onIndexChanged, this.index, this.onTap, this.control, this.loop = true, this.curve = Curves.ease, this.scrollDirection = Axis.horizontal, this.pagination, this.plugins, this.physics, super.key, this.controller, this.customLayoutOption, this.containerHeight, this.containerWidth, this.viewportFraction = 1.0, this.itemHeight = double.infinity, this.itemWidth = double.infinity, this.outer = false, this.scale, this.fade})`
-- `factory MySwiper.children ({required List<Widget> children, bool autoplay = false, PageTransformer? transformer, int autoplayDelay = kDefaultAutoplayDelayMs, bool autoplayDisableOnInteraction = true, int duration = kDefaultAutoplayTransactionDuration, ValueChanged<int>? onIndexChanged, int index = 0, SwiperOnTap? onTap, bool loop = true, Curve curve = Curves.ease, Axis scrollDirection = Axis.horizontal, SwiperPlugin? pagination, SwiperPlugin? control, List<SwiperPlugin>? plugins, MySwiperController? controller, Key? key, CustomLayoutOption? customLayoutOption, ScrollPhysics? physics, double? containerHeight, double? containerWidth, double viewportFraction = 1.0, double itemHeight = double.infinity, double itemWidth = double.infinity, bool outer = false, double? scale, double? fade})`
-- `factory MySwiper.list ({required List<dynamic> list, required SwiperDataBuilder<dynamic> builder, PageTransformer? transformer, CustomLayoutOption? customLayoutOption, bool autoplay = false, int autoplayDelay = kDefaultAutoplayDelayMs, bool autoplayDisableOnInteraction = true, int duration = kDefaultAutoplayTransactionDuration, ValueChanged<int>? onIndexChanged, int index = 0, SwiperOnTap? onTap, bool loop = true, Curve curve = Curves.ease, Axis scrollDirection = Axis.horizontal, SwiperPlugin? pagination, SwiperPlugin? control, List<SwiperPlugin>? plugins, MySwiperController? controller, Key? key, ScrollPhysics? physics, double? containerHeight, double? containerWidth, double viewportFraction = 1.0, double itemHeight = double.infinity, double itemWidth = double.infinity, bool outer = false, double? scale, double? fade})`
+- `const MySwiper ({required this.itemBuilder, required this.itemCount, this.indicatorLayout = MyPageIndicatorLayout.none, this.transformer, this.autoplay = false, this.layout = MySwiperLayout.defaultLayout, this.autoplayDelay = _kDefaultAutoplayDelayMs, this.autoplayDisableOnInteraction = true, this.duration = _kDefaultDurationMs, this.onIndexChanged, this.index, this.onTap, this.control, this.loop = true, this.curve = Curves.ease, this.scrollDirection = Axis.horizontal, this.pagination, this.plugins, this.physics, super.key, this.controller, this.customLayout, this.containerHeight, this.containerWidth, this.viewportFraction = 1.0, this.itemHeight = double.infinity, this.itemWidth = double.infinity, this.outer = false, this.scale, this.fade, this.slideSemanticsLabel})`
+- `factory MySwiper.children ({required List<Widget> children, bool autoplay = false, MyPageTransformerBase? transformer, int autoplayDelay = _kDefaultAutoplayDelayMs, bool autoplayDisableOnInteraction = true, int duration = _kDefaultDurationMs, ValueChanged<int>? onIndexChanged, int index = 0, ValueChanged<int>? onTap, bool loop = true, Curve curve = Curves.ease, Axis scrollDirection = Axis.horizontal, MySwiperPlugin? pagination, MySwiperPlugin? control, List<MySwiperPlugin>? plugins, MySwiperController? controller, Key? key, MySwiperCustomLayout? customLayout, ScrollPhysics? physics, double? containerHeight, double? containerWidth, double viewportFraction = 1.0, double itemHeight = double.infinity, double itemWidth = double.infinity, bool outer = false, double? scale, double? fade, String Function(int index, int itemCount)? slideSemanticsLabel})`
 - `final Axis scrollDirection;`
 - `final Curve curve;`
-- `final CustomLayoutOption? customLayoutOption;`
 - `final IndexedWidgetBuilder itemBuilder;`
-- `final List<SwiperPlugin>? plugins;`
+- `final List<MySwiperPlugin>? plugins;`
+- `final MyPageIndicatorLayout indicatorLayout;`
+- `final MyPageTransformerBase? transformer;`
 - `final MySwiperController? controller;`
-- `final PageIndicatorLayout indicatorLayout;`
-- `final PageTransformer? transformer;`
+- `final MySwiperCustomLayout? customLayout;`
+- `final MySwiperLayout? layout;`
+- `final MySwiperPlugin? control;`
+- `final MySwiperPlugin? pagination;`
 - `final ScrollPhysics? physics;`
-- `final SwiperLayout? layout;`
-- `final SwiperOnTap? onTap;`
-- `final SwiperPlugin? control;`
-- `final SwiperPlugin? pagination;`
+- `final String Function(int index, int itemCount)? slideSemanticsLabel;`
 - `final ValueChanged<int>? onIndexChanged;`
+- `final ValueChanged<int>? onTap;`
 - `final bool autoplay;`
 - `final bool autoplayDisableOnInteraction;`
 - `final bool loop;`
@@ -13943,13 +13919,14 @@ Owned public members:
 - `final int duration;`
 - `final int itemCount;`
 - `final int? index;`
+- `static MySwiper list <T> ({required List<T> list, required MySwiperDataBuilder<T> builder, MyPageTransformerBase? transformer, MySwiperCustomLayout? customLayout, bool autoplay = false, int autoplayDelay = _kDefaultAutoplayDelayMs, bool autoplayDisableOnInteraction = true, int duration = _kDefaultDurationMs, ValueChanged<int>? onIndexChanged, int index = 0, ValueChanged<int>? onTap, bool loop = true, Curve curve = Curves.ease, Axis scrollDirection = Axis.horizontal, MySwiperPlugin? pagination, MySwiperPlugin? control, List<MySwiperPlugin>? plugins, MySwiperController? controller, Key? key, ScrollPhysics? physics, double? containerHeight, double? containerWidth, double viewportFraction = 1.0, double itemHeight = double.infinity, double itemWidth = double.infinity, bool outer = false, double? scale, double? fade, String Function(int index, int itemCount)? slideSemanticsLabel})`
 
 ### `MySwiperArrowPagination`
 
 - Kind: class
 - Import: `package:nexa_ui/components/navigation.dart`
-- Source: `packages/nexa_ui/lib/src/widgets/components/swiper/my_swiper.dart`
-- Signature: `class MySwiperArrowPagination extends SwiperPlugin`
+- Source: `packages/nexa_ui/lib/src/widgets/components/swiper/my_swiper_pagination.dart`
+- Signature: `class MySwiperArrowPagination extends MySwiperPlugin`
 
 A pagination that shows previous and next arrow buttons.
 
@@ -13958,8 +13935,12 @@ swiper does not loop, the previous button is hidden (or disabled, see
 [autoHideWhenAtBoundary]) on the first slide and the next button on the
 last slide.
 
+The buttons are announced as "Previous" and "Next" (from
+[MyTranslations]) and take at least a 48 by 48 tap area around their
+visible circle.
+
 Owned public members:
-- `Widget build (BuildContext context, SwiperPluginConfig config)`
+- `Widget build (BuildContext context, MySwiperPluginConfig config)`
 - `const MySwiperArrowPagination ({this.radius, this.backgroundColor, this.backArrow, this.forwardArrow, this.autoHideWhenAtBoundary = true})`
 - `final Color? backgroundColor;`
 - `final Widget? backArrow;`
@@ -13971,17 +13952,19 @@ Owned public members:
 
 - Kind: class
 - Import: `package:nexa_ui/components/navigation.dart`
-- Source: `packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/swiper_control.dart`
-- Signature: `class MySwiperControl extends SwiperPlugin`
+- Source: `packages/nexa_ui/lib/src/widgets/components/swiper/my_swiper_control.dart`
+- Signature: `class MySwiperControl extends MySwiperPlugin`
 
-Navigation arrows for a swiper that move to the previous or next slide.
+Navigation arrows for a `MySwiper` that move to the previous or next
+slide.
 
-When the swiper does not loop, the arrow that cannot be used is drawn in
-[disableColor].
+Pass it to `MySwiper.control`. The arrows are announced as "Previous" and
+"Next" buttons (from [MyTranslations]) and take at least a 48 by 48 tap
+area. When the swiper does not loop, the arrow that cannot be used is
+drawn in [disableColor].
 
 Owned public members:
-- `Widget build (BuildContext context, SwiperPluginConfig config)`
-- `Widget buildButton (BuildContext context, SwiperPluginConfig config, Color color, IconData iconDaga, int quarterTurns, bool previous)`
+- `Widget build (BuildContext context, MySwiperPluginConfig config)`
 - `const MySwiperControl ({this.iconPrevious = Icons.arrow_back_ios, this.iconNext = Icons.arrow_forward_ios, this.color, this.disableColor, this.key, this.size = 30.0, this.padding = const EdgeInsets.all(5)})`
 - `final Color? color;`
 - `final Color? disableColor;`
@@ -13995,39 +13978,116 @@ Owned public members:
 
 - Kind: class
 - Import: `package:nexa_ui/components/navigation.dart`
-- Source: `packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/swiper_controller.dart`
-- Signature: `class MySwiperController extends IndexController`
+- Source: `packages/nexa_ui/lib/src/widgets/components/swiper/my_swiper_controller.dart`
+- Signature: `class MySwiperController extends ChangeNotifier`
 
-A [IndexController] that can also start and stop autoplay.
+Moves a `MySwiper` to another slide and starts or stops its autoplay.
 
-The swiper shares it with its plugins through [SwiperPluginConfig].
+Pass it to `MySwiper.controller`; the swiper also hands it to its plugins
+through `MySwiperPluginConfig.controller`. Dispose a controller you
+created when you no longer need it.
+
+```dart
+final controller = MySwiperController();
+// ...
+await controller.next();
+controller.stopAutoplay();
+```
 
 Owned public members:
+- `Future<void> move (int index, {bool animation = true})`
+- `Future<void> next ({bool animation = true})`
+- `Future<void> previous ({bool animation = true})`
 - `MySwiperController ()`
-- `SwiperPluginConfig? config;`
-- `bool? autoplay;`
-- `double? pos;`
-- `static const int BUILD;`
-- `static const int START_AUTOPLAY;`
-- `static const int STOP_AUTOPLAY;`
-- `static const int SWIPE;`
+- `bool? get autoplay`
 - `void startAutoplay ()`
 - `void stopAutoplay ()`
+
+### `MySwiperCustomLayout`
+
+- Kind: class
+- Import: `package:nexa_ui/components/navigation.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/swiper/src/custom_layout.dart`
+- Signature: `class MySwiperCustomLayout`
+
+Describes how the [MySwiperLayout.custom] layout of a [MySwiper]
+transforms its visible items.
+
+[stateCount] items are laid out at the same time, starting [startIndex]
+items from the current one. Each `add*` method takes one value per laid
+out item, and the values are interpolated while the user swipes.
+Transforms are applied in the order they were added.
+
+```dart
+MySwiper(
+  layout: MySwiperLayout.custom,
+  itemWidth: 300,
+  itemHeight: 200,
+  itemCount: 5,
+  itemBuilder: (context, index) => Text('\$index'),
+  customLayout: MySwiperCustomLayout(startIndex: -1, stateCount: 3)
+      .addTranslate([const Offset(-300, 0), Offset.zero, const Offset(300, 0)])
+      .addOpacity([0.5, 1, 0.5]),
+)
+```
+
+Owned public members:
+- `MySwiperCustomLayout ({required this.stateCount, required this.startIndex})`
+- `MySwiperCustomLayout addOpacity (List<double> values)`
+- `MySwiperCustomLayout addRotate (List<double> values)`
+- `MySwiperCustomLayout addScale (List<double> values, Alignment alignment)`
+- `MySwiperCustomLayout addTranslate (List<Offset> values)`
+- `final int startIndex;`
+- `final int stateCount;`
+
+### `MySwiperCustomPagination`
+
+- Kind: class
+- Import: `package:nexa_ui/components/navigation.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/swiper/my_swiper_pagination.dart`
+- Signature: `class MySwiperCustomPagination extends MySwiperPlugin`
+
+A pagination that delegates building to a [builder] function.
+
+```dart
+MySwiper(
+  itemCount: 3,
+  itemBuilder: (context, index) => Text('\$index'),
+  pagination: MySwiperCustomPagination(
+    builder: (context, config) => Text('\${config.activeIndex + 1}'),
+  ),
+)
+```
+
+Owned public members:
+- `Widget build (BuildContext context, MySwiperPluginConfig config)`
+- `const MySwiperCustomPagination ({required this.builder})`
+- `final MySwiperPaginationBuilder builder;`
+
+### `MySwiperDataBuilder`
+
+- Kind: typedef
+- Import: `package:nexa_ui/components/navigation.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/swiper/my_swiper.dart`
+- Signature: `typedef MySwiperDataBuilder<T> = Widget Function(BuildContext context, T data, int index);`
+
+Signature of a function that builds the slide for [data] at [index].
 
 ### `MySwiperDotsPagination`
 
 - Kind: class
 - Import: `package:nexa_ui/components/navigation.dart`
-- Source: `packages/nexa_ui/lib/src/widgets/components/swiper/my_swiper.dart`
-- Signature: `class MySwiperDotsPagination extends SwiperPlugin`
+- Source: `packages/nexa_ui/lib/src/widgets/components/swiper/my_swiper_pagination.dart`
+- Signature: `class MySwiperDotsPagination extends MySwiperPlugin`
 
 A row or column of dots that shows the active slide.
 
-When the swiper's indicator layout is not `PageIndicatorLayout.NONE` and it
-uses the default layout, an animated page indicator is built instead.
+When the swiper's `indicatorLayout` is not [MyPageIndicatorLayout.none]
+and it uses [MySwiperLayout.defaultLayout], the dots are animated by that
+indicator layout instead.
 
 Owned public members:
-- `Widget build (BuildContext context, SwiperPluginConfig config)`
+- `Widget build (BuildContext context, MySwiperPluginConfig config)`
 - `const MySwiperDotsPagination ({this.activeColor, this.color, this.key, this.size = 6.0, this.activeSize = 6.0, this.space = 4.0, this.roundedRectangleWidth, this.animationDuration})`
 - `final Color? activeColor;`
 - `final Color? color;`
@@ -14038,15 +14098,31 @@ Owned public members:
 - `final double? roundedRectangleWidth;`
 - `final int? animationDuration;`
 
+### `MySwiperLayout`
+
+- Kind: enum
+- Import: `package:nexa_ui/components/navigation.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/swiper/my_swiper_plugin.dart`
+- Signature: `enum MySwiperLayout`
+
+The built-in layouts of a `MySwiper`.
+
+Owned public members:
+- `custom`
+- `defaultLayout`
+- `stack`
+- `tinder`
+
 ### `MySwiperPagination`
 
 - Kind: class
 - Import: `package:nexa_ui/components/navigation.dart`
-- Source: `packages/nexa_ui/lib/src/widgets/components/swiper/my_swiper.dart`
-- Signature: `class MySwiperPagination extends SwiperPlugin`
+- Source: `packages/nexa_ui/lib/src/widgets/components/swiper/my_swiper_pagination.dart`
+- Signature: `class MySwiperPagination extends MySwiperPlugin`
 
 Pagination for a `MySwiper` that positions one of the built-in styles
-([dots], [dotsBar], [fraction], [controls]) over or beside the swiper.
+([dots], [dotsBar], [fraction], [controls]), or any other
+[MySwiperPlugin], over or beside the swiper.
 
 ```dart
 MySwiper(
@@ -14057,311 +14133,65 @@ MySwiper(
 ```
 
 Owned public members:
-- `Widget build (BuildContext context, SwiperPluginConfig config)`
+- `Widget build (BuildContext context, MySwiperPluginConfig config)`
 - `const MySwiperPagination ({this.alignment, this.key, this.margin = const EdgeInsets.all(10), this.builder = MySwiperPagination.dots})`
 - `final Alignment? alignment;`
 - `final EdgeInsetsGeometry margin;`
 - `final Key? key;`
-- `final SwiperPlugin builder;`
-- `static const SwiperPlugin controls;`
-- `static const SwiperPlugin dots;`
-- `static const SwiperPlugin dotsBar;`
-- `static const SwiperPlugin fraction;`
+- `final MySwiperPlugin builder;`
+- `static const MySwiperPlugin controls;`
+- `static const MySwiperPlugin dots;`
+- `static const MySwiperPlugin dotsBar;`
+- `static const MySwiperPlugin fraction;`
 
-### `OpacityTransformBuilder`
-
-- Kind: class
-- Import: `package:nexa_ui/components/navigation.dart`
-- Source: `packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/custom_layout.dart`
-- Signature: `class OpacityTransformBuilder extends TransformBuilder<double>`
-
-A [TransformBuilder] that changes the opacity of items.
-
-Owned public members:
-- `OpacityTransformBuilder ({required super.values})`
-- `Widget build (int i, double animationValue, Widget widget)`
-
-### `PageIndicator`
-
-- Kind: class
-- Import: `package:nexa_ui/components/navigation.dart`
-- Source: `packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/flutter_page_indicator/flutter_page_indicator.dart`
-- Signature: `class PageIndicator extends StatefulWidget`
-
-Dots that show the progress of a [PageController] using an animated
-[PageIndicatorLayout].
-
-Owned public members:
-- `State<StatefulWidget> createState ()`
-- `const PageIndicator ({super.key, this.size = 20.0, this.space = 5.0, this.count = 0, this.activeSize, this.controller, this.color = Colors.white30, this.layout = PageIndicatorLayout.SLIDE, this.activeColor = Colors.white, this.scale = 0.6, this.dropHeight = 20.0})`
-- `final Color activeColor;`
-- `final Color color;`
-- `final PageController? controller;`
-- `final PageIndicatorLayout? layout;`
-- `final double dropHeight;`
-- `final double scale;`
-- `final double size;`
-- `final double space;`
-- `final double? activeSize;`
-- `final int count;`
-
-### `PageIndicatorLayout`
-
-- Kind: enum
-- Import: `package:nexa_ui/components/navigation.dart`
-- Source: `packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/flutter_page_indicator/flutter_page_indicator.dart`
-- Signature: `enum PageIndicatorLayout`
-
-The animation style of a [PageIndicator].
-
-Owned public members:
-- `COLOR`
-- `DROP`
-- `NONE`
-- `SCALE`
-- `SLIDE`
-- `WARM`
-
-### `RectSwiperPaginationBuilder`
-
-- Kind: class
-- Import: `package:nexa_ui/components/navigation.dart`
-- Source: `packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/swiper_pagination.dart`
-- Signature: `class RectSwiperPaginationBuilder extends SwiperPlugin`
-
-Shows one small rectangle per slide, with the active one highlighted.
-
-Owned public members:
-- `Widget build (BuildContext context, SwiperPluginConfig config)`
-- `const RectSwiperPaginationBuilder ({this.activeColor, this.color, this.key, this.size = const Size(10, 2), this.activeSize = const Size(10, 2), this.space = 3.0})`
-- `final Color? activeColor;`
-- `final Color? color;`
-- `final Key? key;`
-- `final Size activeSize;`
-- `final Size size;`
-- `final double space;`
-
-### `RotateTransformBuilder`
-
-- Kind: class
-- Import: `package:nexa_ui/components/navigation.dart`
-- Source: `packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/custom_layout.dart`
-- Signature: `class RotateTransformBuilder extends TransformBuilder<double>`
-
-A [TransformBuilder] that rotates items.
-
-Owned public members:
-- `RotateTransformBuilder ({required super.values})`
-- `Widget build (int i, double animationValue, Widget widget)`
-
-### `ScaleAndFadeTransformer`
-
-- Kind: class
-- Import: `package:nexa_ui/components/navigation.dart`
-- Source: `packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/swiper.dart`
-- Signature: `class ScaleAndFadeTransformer extends PageTransformer`
-
-A page transformer that scales and fades the pages that are off-center.
-
-Owned public members:
-- `ScaleAndFadeTransformer ({this._fade = 0.3, this._scale = 0.8})`
-- `Widget transform (Widget item, TransformInfo info)`
-
-### `ScaleTransformBuilder`
-
-- Kind: class
-- Import: `package:nexa_ui/components/navigation.dart`
-- Source: `packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/custom_layout.dart`
-- Signature: `class ScaleTransformBuilder extends TransformBuilder<double>`
-
-A [TransformBuilder] that scales items.
-
-Owned public members:
-- `ScaleTransformBuilder ({required super.values, this.alignment = Alignment.center})`
-- `Widget build (int i, double animationValue, Widget widget)`
-- `final Alignment alignment;`
-
-### `SwiperCustomPagination`
-
-- Kind: class
-- Import: `package:nexa_ui/components/navigation.dart`
-- Source: `packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/swiper_pagination.dart`
-- Signature: `class SwiperCustomPagination extends SwiperPlugin`
-
-A pagination that delegates building to a [builder] function.
-
-Owned public members:
-- `SwiperCustomPagination ({required this.builder})`
-- `Widget build (BuildContext context, SwiperPluginConfig config)`
-- `final SwiperPaginationBuilder builder;`
-
-### `SwiperDataBuilder`
+### `MySwiperPaginationBuilder`
 
 - Kind: typedef
 - Import: `package:nexa_ui/components/navigation.dart`
-- Source: `packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/swiper.dart`
-- Signature: `typedef SwiperDataBuilder<T> = Widget Function(BuildContext context, T data, int index);`
+- Source: `packages/nexa_ui/lib/src/widgets/components/swiper/my_swiper_pagination.dart`
+- Signature: `typedef MySwiperPaginationBuilder = Widget Function(BuildContext context, MySwiperPluginConfig config);`
 
-Signature of a function that builds the slide for [data] at [index].
+Signature of a function that builds a custom pagination widget for
+[config].
 
-### `SwiperLayout`
-
-- Kind: enum
-- Import: `package:nexa_ui/components/navigation.dart`
-- Source: `packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/swiper.dart`
-- Signature: `enum SwiperLayout`
-
-The built-in layouts of a [MySwiper].
-
-Owned public members:
-- `CUSTOM`
-- `DEFAULT`
-- `STACK`
-- `TINDER`
-
-### `SwiperOnTap`
-
-- Kind: typedef
-- Import: `package:nexa_ui/components/navigation.dart`
-- Source: `packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/swiper.dart`
-- Signature: `typedef SwiperOnTap = void Function(int index);`
-
-Signature of a callback that is called with the [index] of a tapped slide.
-
-### `SwiperPagination`
+### `MySwiperPlugin`
 
 - Kind: class
 - Import: `package:nexa_ui/components/navigation.dart`
-- Source: `packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/swiper_pagination.dart`
-- Signature: `class SwiperPagination extends SwiperPlugin`
-
-Positions a pagination widget over, or outside of, a swiper.
-
-Use [dots], [fraction] or [rect] for the built-in styles.
-
-Owned public members:
-- `Widget build (BuildContext context, SwiperPluginConfig config)`
-- `const SwiperPagination ({this.alignment, this.key, this.margin = const EdgeInsets.all(10), this.builder = SwiperPagination.dots})`
-- `final Alignment? alignment;`
-- `final EdgeInsetsGeometry margin;`
-- `final Key? key;`
-- `final SwiperPlugin builder;`
-- `static const SwiperPlugin dots;`
-- `static const SwiperPlugin fraction;`
-- `static const SwiperPlugin rect;`
-
-### `SwiperPaginationBuilder`
-
-- Kind: typedef
-- Import: `package:nexa_ui/components/navigation.dart`
-- Source: `packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/swiper_pagination.dart`
-- Signature: `typedef SwiperPaginationBuilder = Widget Function(BuildContext context, SwiperPluginConfig config);`
-
-Signature of a function that builds a custom pagination widget for [config].
-
-### `SwiperPlugin`
-
-- Kind: class
-- Import: `package:nexa_ui/components/navigation.dart`
-- Source: `packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/swiper_plugin.dart`
-- Signature: `abstract class SwiperPlugin`
+- Source: `packages/nexa_ui/lib/src/widgets/components/swiper/my_swiper_plugin.dart`
+- Signature: `abstract class MySwiperPlugin`
 
 Builds an additional widget, such as pagination or controls, that is shown
-over or beside the swiper.
+over or beside a `MySwiper`.
 
-Implemented by pagination and control builders.
+Pass plugins to `MySwiper.pagination`, `MySwiper.control` or
+`MySwiper.plugins`. Use `MySwiperCustomPagination` for a one-off builder
+function.
 
 Owned public members:
-- `Widget build (BuildContext context, SwiperPluginConfig config)`
-- `const SwiperPlugin ()`
+- `Widget build (BuildContext context, MySwiperPluginConfig config)`
+- `const MySwiperPlugin ()`
 
-### `SwiperPluginConfig`
+### `MySwiperPluginConfig`
 
 - Kind: class
 - Import: `package:nexa_ui/components/navigation.dart`
-- Source: `packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/swiper_plugin.dart`
-- Signature: `class SwiperPluginConfig`
+- Source: `packages/nexa_ui/lib/src/widgets/components/swiper/my_swiper_plugin.dart`
+- Signature: `class MySwiperPluginConfig`
 
-Describes the swiper state that is passed to a [SwiperPlugin].
+Describes the swiper state that is passed to a [MySwiperPlugin].
 
 Owned public members:
-- `const SwiperPluginConfig ({required this.scrollDirection, required this.controller, this.activeIndex = 0, this.itemCount = 0, this.indicatorLayout, this.outer = false, this.pageController, this.layout, this.loop = false})`
+- `const MySwiperPluginConfig ({required this.scrollDirection, required this.controller, this.activeIndex = 0, this.itemCount = 0, this.indicatorLayout, this.outer = false, this.pageController, this.layout, this.loop = false})`
 - `final Axis scrollDirection;`
+- `final MyPageIndicatorLayout? indicatorLayout;`
 - `final MySwiperController controller;`
+- `final MySwiperLayout? layout;`
 - `final PageController? pageController;`
-- `final PageIndicatorLayout? indicatorLayout;`
-- `final SwiperLayout? layout;`
 - `final bool loop;`
 - `final bool outer;`
 - `final int activeIndex;`
 - `final int itemCount;`
-
-### `TransformBuilder`
-
-- Kind: class
-- Import: `package:nexa_ui/components/navigation.dart`
-- Source: `packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/custom_layout.dart`
-- Signature: `abstract class TransformBuilder<T>`
-
-Builds a transform around a swiper item from a list of keyframe [values].
-
-The item at position `i` interpolates between neighbouring entries of
-[values] as the swipe animation progresses.
-
-Owned public members:
-- `List<T> values;`
-- `TransformBuilder ({required this.values})`
-- `Widget build (int i, double animationValue, Widget widget)`
-
-### `TranslateTransformBuilder`
-
-- Kind: class
-- Import: `package:nexa_ui/components/navigation.dart`
-- Source: `packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/custom_layout.dart`
-- Signature: `class TranslateTransformBuilder extends TransformBuilder<Offset>`
-
-A [TransformBuilder] that translates items.
-
-Owned public members:
-- `TranslateTransformBuilder ({required super.values})`
-- `Widget build (int i, double animationValue, Widget widget)`
-
-### `kDefaultAutoplayDelayMs`
-
-- Kind: variable
-- Import: `package:nexa_ui/components/navigation.dart`
-- Source: `packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/swiper.dart`
-- Signature: `const int kDefaultAutoplayDelayMs;`
-
-The default delay between automatic slide changes, in milliseconds.
-
-### `kDefaultAutoplayTransactionDuration`
-
-- Kind: variable
-- Import: `package:nexa_ui/components/navigation.dart`
-- Source: `packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/swiper.dart`
-- Signature: `const int kDefaultAutoplayTransactionDuration;`
-
-The default duration of a slide transition, in milliseconds.
-
-### `kMaxValue`
-
-- Kind: variable
-- Import: `package:nexa_ui/components/navigation.dart`
-- Source: `packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/swiper.dart`
-- Signature: `const int kMaxValue;`
-
-The number of extra slides a looping swiper adds to the item count.
-
-### `kMiddleValue`
-
-- Kind: variable
-- Import: `package:nexa_ui/components/navigation.dart`
-- Source: `packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/swiper.dart`
-- Signature: `const int kMiddleValue;`
-
-The index a looping swiper starts counting from, so it can scroll in both
-directions.
 
 
 ---
@@ -17180,6 +17010,16 @@ A grid whose items can be reordered by dragging them.
 Every item needs a key. Dropping an item calls [onReorder] with its old and
 new index; the caller is responsible for updating the data.
 
+Dragging an item past the edge of the viewport scrolls the grid along its
+scroll axis, vertical or horizontal, also when it is reversed. If the
+dragged item is removed from the grid during the drag, the drag is
+cancelled and [onReorder] is not called.
+
+Each draggable item also offers "Move …" semantics actions (to the start,
+before, after and to the end, labelled with [WidgetsLocalizations]) so it
+can be reordered without dragging, for example with a screen reader. They
+call [onReorder] like a drop does.
+
 ```dart
 MyReorderableGridView.count(
   crossAxisCount: 3,
@@ -17194,10 +17034,11 @@ MyReorderableGridView.count(
 ```
 
 Owned public members:
-- `MyReorderableGridView.builder ({required ReorderCallback onReorder, required SliverGridDelegate gridDelegate, required IndexedWidgetBuilder itemBuilder, Key? key, MyScrollSpeedController? scrollSpeedController, MyDragWidgetBuilder? dragWidgetBuilder, MyPlaceholderBuilder? placeholderBuilder, MyOnDragStart? onDragStart, MyOnDragUpdate? onDragUpdate, bool reverse = false, ScrollController? controller, bool? primary, ScrollPhysics? physics, bool shrinkWrap = false, EdgeInsetsGeometry? padding, int? itemCount, bool addAutomaticKeepAlives = true, bool addRepaintBoundaries = true, bool addSemanticIndexes = true, double? cacheExtent, int? semanticChildCount, DragStartBehavior dragStartBehavior = DragStartBehavior.start, ScrollViewKeyboardDismissBehavior keyboardDismissBehavior = ScrollViewKeyboardDismissBehavior.manual, String? restorationId, Clip clipBehavior = Clip.hardEdge, Duration? dragStartDelay, bool? dragEnabled, bool restrictDragScope = false, MyDragEnableConfig? dragEnableConfig,...`
+- `MyReorderableGridView.builder ({required ReorderCallback onReorder, required SliverGridDelegate gridDelegate, required IndexedWidgetBuilder itemBuilder, Key? key, MyScrollSpeedController? scrollSpeedController, MyDragWidgetBuilder? dragWidgetBuilder, MyPlaceholderBuilder? placeholderBuilder, MyOnDragStart? onDragStart, MyOnDragUpdate? onDragUpdate, Axis scrollDirection = Axis.vertical, bool reverse = false, ScrollController? controller, bool? primary, ScrollPhysics? physics, bool shrinkWrap = false, EdgeInsetsGeometry? padding, int? itemCount, bool addAutomaticKeepAlives = true, bool addRepaintBoundaries = true, bool addSemanticIndexes = true, double? cacheExtent, int? semanticChildCount, DragStartBehavior dragStartBehavior = DragStartBehavior.start, ScrollViewKeyboardDismissBehavior keyboardDismissBehavior = ScrollViewKeyboardDismissBehavior.manual, String? restorationId, Clip clipBehavior = Clip.hardEdge, Duration? dragStartDelay, bool? dragEnabled, bool restrictDragScope = false,...`
 - `Widget build (BuildContext context)`
-- `const MyReorderableGridView ({required this.onReorder, required this.gridDelegate, required this.childrenDelegate, super.key, this.dragWidgetBuilder, this.dragEnableConfig, this.scrollSpeedController, this.placeholderBuilder, this.onDragStart, this.onDragUpdate, this.restrictDragScope = false, this.reverse = false, this.primary, this.physics, this.shrinkWrap = false, this.padding, this.cacheExtent, this.semanticChildCount, this.keyboardDismissBehavior = ScrollViewKeyboardDismissBehavior.manual, this.restorationId, this.clipBehavior = Clip.hardEdge, this.controller, this.dragStartBehavior = DragStartBehavior.start, this.dragStartDelay, this.dragEnabled, this.onDropIndexChange})`
-- `factory MyReorderableGridView.count ({required ReorderCallback onReorder, required int crossAxisCount, Key? key, MyDragEnableConfig? dragEnableConfig, MyDragWidgetBuilder? dragWidgetBuilder, MyScrollSpeedController? scrollSpeedController, MyPlaceholderBuilder? placeholderBuilder, MyOnDragStart? onDragStart, MyOnDragUpdate? onDragUpdate, List<Widget>? footer, List<Widget>? header, double mainAxisSpacing = 0.0, double crossAxisSpacing = 0.0, double childAspectRatio = 1.0, double? mainAxisExtent, bool reverse = false, ScrollController? controller, bool? primary, ScrollPhysics? physics, bool shrinkWrap = false, EdgeInsetsGeometry? padding, bool addAutomaticKeepAlives = true, bool addRepaintBoundaries = true, bool addSemanticIndexes = true, double? cacheExtent, List<Widget> children = const <Widget>[], int? semanticChildCount, DragStartBehavior dragStartBehavior = DragStartBehavior.start, ScrollViewKeyboardDismissBehavior keyboardDismissBehavior = ScrollViewKeyboardDismissBehavior.manual...`
+- `const MyReorderableGridView ({required this.onReorder, required this.gridDelegate, required this.childrenDelegate, super.key, this.dragWidgetBuilder, this.dragEnableConfig, this.scrollSpeedController, this.placeholderBuilder, this.onDragStart, this.onDragUpdate, this.restrictDragScope = false, this.scrollDirection = Axis.vertical, this.reverse = false, this.primary, this.physics, this.shrinkWrap = false, this.padding, this.cacheExtent, this.semanticChildCount, this.keyboardDismissBehavior = ScrollViewKeyboardDismissBehavior.manual, this.restorationId, this.clipBehavior = Clip.hardEdge, this.controller, this.dragStartBehavior = DragStartBehavior.start, this.dragStartDelay, this.dragEnabled, this.onDropIndexChange})`
+- `factory MyReorderableGridView.count ({required ReorderCallback onReorder, required int crossAxisCount, Key? key, MyDragEnableConfig? dragEnableConfig, MyDragWidgetBuilder? dragWidgetBuilder, MyScrollSpeedController? scrollSpeedController, MyPlaceholderBuilder? placeholderBuilder, MyOnDragStart? onDragStart, MyOnDragUpdate? onDragUpdate, List<Widget>? footer, List<Widget>? header, double mainAxisSpacing = 0.0, double crossAxisSpacing = 0.0, double childAspectRatio = 1.0, double? mainAxisExtent, Axis scrollDirection = Axis.vertical, bool reverse = false, ScrollController? controller, bool? primary, ScrollPhysics? physics, bool shrinkWrap = false, EdgeInsetsGeometry? padding, bool addAutomaticKeepAlives = true, bool addRepaintBoundaries = true, bool addSemanticIndexes = true, double? cacheExtent, List<Widget> children = const <Widget>[], int? semanticChildCount, DragStartBehavior dragStartBehavior = DragStartBehavior.start, ScrollViewKeyboardDismissBehavior keyboardDismissBehavior = Sc...`
+- `final Axis scrollDirection;`
 - `final Clip clipBehavior;`
 - `final DragStartBehavior dragStartBehavior;`
 - `final Duration? dragStartDelay;`
@@ -17234,7 +17075,8 @@ Owned public members:
 A sliver grid whose items can be reordered by dragging them.
 
 Use it inside a [CustomScrollView]. Every item needs a key. Dropping an item
-calls [onReorder] with its old and new index.
+calls [onReorder] with its old and new index. Items also offer "Move …"
+semantics actions that call [onReorder], see [MyReorderableGridView].
 
 Owned public members:
 - `Widget build (BuildContext context)`
@@ -24657,24 +24499,17 @@ Files under `packages/*/lib/src/` are implementation details. Navigate them when
 | `packages/nexa_ui/lib/src/widgets/components/swipe_cell/my_swipe_cell_action.dart` | internal implementation | components / swipe_cell | 1 | no |
 | `packages/nexa_ui/lib/src/widgets/components/swipe_cell/my_swipe_cell_inherited.dart` | internal implementation | components / swipe_cell | 0 | no |
 | `packages/nexa_ui/lib/src/widgets/components/swipe_cell/my_swipe_cell_panel.dart` | internal implementation | components / swipe_cell | 2 | no |
-| `packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/flutter_swiper.dart` | internal export index | components / swiper | 0 | no |
-| `packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/index.dart` | internal export index | components / swiper | 0 | no |
-| `packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/custom_layout.dart` | part file | components / swiper | 6 | no |
-| `packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/flutter_page_indicator/flutter_page_indicator.dart` | internal implementation | components / swiper | 2 | no |
-| `packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/flutter_page_indicator/index.dart` | internal export index | components / swiper | 0 | no |
-| `packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/index.dart` | internal export index | components / swiper | 0 | no |
-| `packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/swiper.dart` | internal implementation | components / swiper | 9 | no |
-| `packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/swiper_control.dart` | internal implementation | components / swiper | 1 | no |
-| `packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/swiper_controller.dart` | internal implementation | components / swiper | 1 | no |
-| `packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/swiper_pagination.dart` | internal implementation | components / swiper | 6 | no |
-| `packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/swiper_plugin.dart` | internal implementation | components / swiper | 2 | no |
-| `packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/transformer_page_view/index.dart` | internal export index | components / swiper | 0 | no |
-| `packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/transformer_page_view/index_controller.dart` | internal implementation | components / swiper | 1 | no |
-| `packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/transformer_page_view/parallax.dart` | internal implementation | components / swiper | 0 | no |
-| `packages/nexa_ui/lib/src/widgets/components/swiper/flutter_swiper/src/transformer_page_view/transformer_page_view.dart` | internal implementation | components / swiper | 0 | no |
 | `packages/nexa_ui/lib/src/widgets/components/swiper/index.dart` | internal export index | components / swiper | 0 | no |
-| `packages/nexa_ui/lib/src/widgets/components/swiper/my_page_transform.dart` | internal implementation | components / swiper | 1 | no |
-| `packages/nexa_ui/lib/src/widgets/components/swiper/my_swiper.dart` | internal implementation | components / swiper | 4 | no |
+| `packages/nexa_ui/lib/src/widgets/components/swiper/my_page_transform.dart` | internal implementation | components / swiper | 3 | no |
+| `packages/nexa_ui/lib/src/widgets/components/swiper/my_swiper.dart` | internal implementation | components / swiper | 2 | no |
+| `packages/nexa_ui/lib/src/widgets/components/swiper/my_swiper_control.dart` | internal implementation | components / swiper | 1 | no |
+| `packages/nexa_ui/lib/src/widgets/components/swiper/my_swiper_controller.dart` | internal implementation | components / swiper | 1 | no |
+| `packages/nexa_ui/lib/src/widgets/components/swiper/my_swiper_pagination.dart` | internal implementation | components / swiper | 6 | no |
+| `packages/nexa_ui/lib/src/widgets/components/swiper/my_swiper_plugin.dart` | internal implementation | components / swiper | 4 | no |
+| `packages/nexa_ui/lib/src/widgets/components/swiper/src/custom_layout.dart` | part file | components / swiper | 1 | no |
+| `packages/nexa_ui/lib/src/widgets/components/swiper/src/page_indicator.dart` | internal implementation | components / swiper | 0 | no |
+| `packages/nexa_ui/lib/src/widgets/components/swiper/src/tap_target.dart` | internal implementation | components / swiper | 0 | no |
+| `packages/nexa_ui/lib/src/widgets/components/swiper/src/transformer_page_view.dart` | internal implementation | components / swiper | 0 | no |
 | `packages/nexa_ui/lib/src/widgets/components/switch/index.dart` | internal export index | components / switch | 0 | no |
 | `packages/nexa_ui/lib/src/widgets/components/switch/my_cupertino_switch.dart` | internal implementation | components / switch | 1 | no |
 | `packages/nexa_ui/lib/src/widgets/components/switch/my_switch.dart` | internal implementation | components / switch | 5 | no |

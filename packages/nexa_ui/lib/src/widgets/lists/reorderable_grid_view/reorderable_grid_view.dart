@@ -19,11 +19,18 @@ class MyDragWidgetBuilder {
 
   /// Whether a screenshot of the dragged widget is taken and passed to
   /// [builder].
+  ///
+  /// Leave it false unless the proxy really needs pixels: the default proxy
+  /// builds the item's widget again and needs no capture.
   final bool takeScreenshot;
 
   /// Builds the widget shown under the finger while dragging.
   ///
-  /// The screenshot is only non-null when [takeScreenshot] is true.
+  /// The screenshot is only non-null when [takeScreenshot] is true. It wraps
+  /// the captured image directly (nothing is encoded), is not added to the
+  /// image cache and is only valid until the drag ends: show it, for example
+  /// with an `Image`, but do not keep it. Until the capture finishes the
+  /// proxy is not shown.
   final Widget Function(int index, Widget child, ImageProvider? screenshot)
   builder;
 }
@@ -82,6 +89,16 @@ typedef MyOnDragUpdate = void Function(
 /// Every item needs a key. Dropping an item calls [onReorder] with its old and
 /// new index; the caller is responsible for updating the data.
 ///
+/// Dragging an item past the edge of the viewport scrolls the grid along its
+/// scroll axis, vertical or horizontal, also when it is reversed. If the
+/// dragged item is removed from the grid during the drag, the drag is
+/// cancelled and [onReorder] is not called.
+///
+/// Each draggable item also offers "Move …" semantics actions (to the start,
+/// before, after and to the end, labelled with [WidgetsLocalizations]) so it
+/// can be reordered without dragging, for example with a screen reader. They
+/// call [onReorder] like a drop does.
+///
 /// ```dart
 /// MyReorderableGridView.count(
 ///   crossAxisCount: 3,
@@ -113,6 +130,7 @@ class MyReorderableGridView extends StatelessWidget {
     this.onDragStart,
     this.onDragUpdate,
     this.restrictDragScope = false,
+    this.scrollDirection = Axis.vertical,
     this.reverse = false,
     this.primary,
     this.physics,
@@ -134,6 +152,10 @@ class MyReorderableGridView extends StatelessWidget {
   /// [itemBuilder].
   ///
   /// The items need keys. The other parameters match [MyReorderableGridView.new].
+  ///
+  /// Built items are matched to their state by index, so removing an item
+  /// before the dragged one during a drag disposes the dragged item and
+  /// cancels the drag; [MyReorderableGridView.count] matches them by key.
   MyReorderableGridView.builder({
     required ReorderCallback onReorder,
     required SliverGridDelegate gridDelegate,
@@ -144,6 +166,7 @@ class MyReorderableGridView extends StatelessWidget {
     MyPlaceholderBuilder? placeholderBuilder,
     MyOnDragStart? onDragStart,
     MyOnDragUpdate? onDragUpdate,
+    Axis scrollDirection = Axis.vertical,
     bool reverse = false,
     ScrollController? controller,
     bool? primary,
@@ -190,6 +213,7 @@ class MyReorderableGridView extends StatelessWidget {
              return ReorderableItemView(
                key: child.key!,
                index: index,
+               itemCount: itemCount,
                child: child,
              );
            },
@@ -200,6 +224,7 @@ class MyReorderableGridView extends StatelessWidget {
          ),
 
          gridDelegate: gridDelegate,
+         scrollDirection: scrollDirection,
          reverse: reverse,
          controller: controller,
          primary: primary,
@@ -240,6 +265,7 @@ class MyReorderableGridView extends StatelessWidget {
     double crossAxisSpacing = 0.0,
     double childAspectRatio = 1.0,
     double? mainAxisExtent,
+    Axis scrollDirection = Axis.vertical,
     bool reverse = false,
     ScrollController? controller,
     bool? primary,
@@ -288,6 +314,7 @@ class MyReorderableGridView extends StatelessWidget {
         childAspectRatio: childAspectRatio,
         mainAxisExtent: mainAxisExtent,
       ),
+      scrollDirection: scrollDirection,
       reverse: reverse,
       controller: controller,
       primary: primary,
@@ -363,6 +390,12 @@ class MyReorderableGridView extends StatelessWidget {
   /// How the grid responds to user input, see [ScrollView.physics].
   final ScrollPhysics? physics;
 
+  /// The axis along which the grid scrolls, see [ScrollView.scrollDirection].
+  ///
+  /// Dragging an item past either edge of the grid auto-scrolls along this
+  /// axis.
+  final Axis scrollDirection;
+
   /// Whether the grid scrolls in the reading direction, see
   /// [ScrollView.reverse].
   final bool reverse;
@@ -424,6 +457,7 @@ class MyReorderableGridView extends StatelessWidget {
         gridDelegate: gridDelegate,
         childrenDelegate: childrenDelegate,
         controller: controller,
+        scrollDirection: scrollDirection,
         reverse: reverse,
         primary: primary,
         physics: physics,

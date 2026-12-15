@@ -2,8 +2,8 @@
 # Common Tools catalogue
 
 - Source boundary: `packages/*/lib/**/*.dart`
-- Inventoried Dart files: 591
-- Supported public symbols: 952
+- Inventoried Dart files: 584
+- Supported public symbols: 937
 
 ## Domains
 
@@ -14,7 +14,7 @@
 - [Feedback components](components-feedback.md) — 90 symbols
 - [Data-display components](components-data-display.md) — 117 symbols
 - [Navigation components](components-navigation.md) — 37 symbols
-- [Media components](components-media.md) — 44 symbols
+- [Media components](components-media.md) — 29 symbols
 - [Other components](components-other.md) — 14 symbols
 - [Animations, builders, and lists](animations-builders-lists.md) — 119 symbols
 - [Form foundations and validation](forms-and-validation.md) — 13 symbols
