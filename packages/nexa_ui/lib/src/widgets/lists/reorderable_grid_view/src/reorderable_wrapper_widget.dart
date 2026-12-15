@@ -26,27 +26,27 @@ class ReorderableWrapperWidget extends StatefulWidget
     this.onDropIndexChange,
   });
   @override
-  final DragEnableConfig? dragEnableConfig;
+  final MyDragEnableConfig? dragEnableConfig;
 
   @override
   final ReorderCallback onReorder;
 
   @override
-  final DragWidgetBuilder? dragWidgetBuilder;
+  final MyDragWidgetBuilder? dragWidgetBuilder;
 
   @override
-  final ScrollSpeedController? scrollSpeedController;
+  final MyScrollSpeedController? scrollSpeedController;
 
   @override
-  final PlaceholderBuilder? placeholderBuilder;
+  final MyPlaceholderBuilder? placeholderBuilder;
 
   final ReorderableChildPosDelegate? posDelegate;
 
   @override
-  final OnDragStart? onDragStart;
+  final MyOnDragStart? onDragStart;
 
   @override
-  final OnDragUpdate? onDragUpdate;
+  final MyOnDragUpdate? onDragUpdate;
 
   @override
   final Widget child;
@@ -65,7 +65,7 @@ class ReorderableWrapperWidget extends StatefulWidget
 
   @override
   // every time an animation occurs begin
-  final OnDropIndexChange? onDropIndexChange;
+  final MyOnDropIndexChange? onDropIndexChange;
 
   @override
   State<ReorderableWrapperWidget> createState() {

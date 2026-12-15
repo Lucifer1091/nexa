@@ -1034,7 +1034,7 @@ Owned public members:
 
 ### Purpose
 
-{@template modalDrawerHandle} A customizable 'handle' intended for use with modal [BottomSheet] widgets. {@endtemplate}
+Shows a [popover] next to [child], above the other content.
 
 ### Setup and platform
 
@@ -1062,27 +1062,7 @@ import 'package:nexa_ui/components/feedback.dart';
 
 ### Related public symbols
 
-`ModalDrawerHandle`, `MyPopover`, `MyPopoverController`
-
-### `ModalDrawerHandle`
-
-- Kind: class
-- Import: `package:nexa_ui/components/feedback.dart`
-- Source: `packages/nexa_ui/lib/src/widgets/components/popover/modal_drawer_handle.dart`
-- Signature: `class ModalDrawerHandle extends StatelessWidget`
-
-{@template modalDrawerHandle}
-A customizable 'handle' intended for use with modal [BottomSheet] widgets.
-{@endtemplate}
-
-Owned public members:
-- `Widget build (BuildContext context)`
-- `const ModalDrawerHandle ({super.key, this.rowAlignment = MainAxisAlignment.center, this.height = 5.0, this.width = 25.0, this.color, this.borderRadius = const BorderRadius.all(Radius.circular(10))})`
-- `final BorderRadius borderRadius;`
-- `final Color? color;`
-- `final MainAxisAlignment rowAlignment;`
-- `final double height;`
-- `final double width;`
+`MyPopover`, `MyPopoverController`
 
 ### `MyPopover`
 
@@ -1177,7 +1157,7 @@ import 'package:nexa_ui/components/feedback.dart';
 
 ### Related public symbols
 
-`MyPopupBottomConfirmPanel`, `MyPopupBottomDisplayPanel`, `MyPopupCenterPanel`, `MySlideFrom`, `MySlidePopupRoute`, `PopupClick`, `slideTransitionFromToAlignment`
+`MyPopupBottomConfirmPanel`, `MyPopupBottomDisplayPanel`, `MyPopupCenterPanel`, `MyPopupClick`, `MySlideFrom`, `MySlidePopupRoute`, `slideTransitionFromToAlignment`
 
 ### `MyPopupBottomConfirmPanel`
 
@@ -1201,8 +1181,8 @@ Owned public members:
 - `const MyPopupBottomConfirmPanel ({required super.child, super.key, super.title, super.titleColor, this.leftText, this.leftTextColor, this.leftClick, this.rightText, this.rightTextColor, this.rightClick, this.titleFontSize, this.leftTextFontSize, this.rightTextFontSize, super.backgroundColor, super.radius, super.draggable, super.maxHeightRatio, super.minHeightRatio})`
 - `final Color? leftTextColor;`
 - `final Color? rightTextColor;`
-- `final PopupClick? leftClick;`
-- `final PopupClick? rightClick;`
+- `final MyPopupClick? leftClick;`
+- `final MyPopupClick? rightClick;`
 - `final String? leftText;`
 - `final String? rightText;`
 - `final double? leftTextFontSize;`
@@ -1229,7 +1209,7 @@ Owned public members:
 - `State<MyPopupBottomDisplayPanel> createState ()`
 - `const MyPopupBottomDisplayPanel ({required super.child, super.key, super.title, super.titleColor, this.titleFontSize, this.titleLeft = false, this.hideClose = false, this.closeColor, this.closeSize, this.closeClick, super.backgroundColor, super.radius, super.draggable, super.maxHeightRatio, super.minHeightRatio})`
 - `final Color? closeColor;`
-- `final PopupClick? closeClick;`
+- `final MyPopupClick? closeClick;`
 - `final bool hideClose;`
 - `final bool titleLeft;`
 - `final double? closeSize;`
@@ -1253,11 +1233,20 @@ Owned public members:
 - `const MyPopupCenterPanel ({required this.child, super.key, this.closeUnderBottom = false, this.closeColor, this.closeClick, this.backgroundColor, this.radius, this.closeSize})`
 - `final Color? backgroundColor;`
 - `final Color? closeColor;`
-- `final PopupClick? closeClick;`
+- `final MyPopupClick? closeClick;`
 - `final Widget child;`
 - `final bool closeUnderBottom;`
 - `final double? closeSize;`
 - `final double? radius;`
+
+### `MyPopupClick`
+
+- Kind: typedef
+- Import: `package:nexa_ui/components/feedback.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/popup/my_popup_panel.dart`
+- Signature: `typedef MyPopupClick = VoidCallback;`
+
+Signature of the tap callbacks used by the popup panels.
 
 ### `MySlideFrom`
 
@@ -1314,15 +1303,6 @@ Owned public members:
 - `void startFocusListener ([BuildContext? context])`
 - `void stopFocusListener ([BuildContext? context])`
 
-### `PopupClick`
-
-- Kind: typedef
-- Import: `package:nexa_ui/components/feedback.dart`
-- Source: `packages/nexa_ui/lib/src/widgets/components/popup/my_popup_panel.dart`
-- Signature: `typedef PopupClick = VoidCallback;`
-
-Signature of the tap callbacks used by the popup panels.
-
 ### `slideTransitionFromToAlignment`
 
 - Kind: function
@@ -1355,7 +1335,7 @@ import 'package:nexa_ui/components/feedback.dart';
 ### State, callbacks, and async
 
 - No public controller type is declared in this family.
-- Callback-bearing types: `MyProgress`, `ProgressIndicator`.
+- Callback-bearing types: `MyProgress`, `MyProgressIndicator`.
 - No public `Future` or `Stream` signature was detected.
 
 ### Common mistakes
@@ -1365,7 +1345,7 @@ import 'package:nexa_ui/components/feedback.dart';
 
 ### Related public symbols
 
-`MyIconLabel`, `MyLabelWidget`, `MyProgress`, `MyProgressCircular`, `MyProgressLabelPosition`, `MyProgressStatus`, `MyProgressType`, `MyTextLabel`, `ProgressIndicator`
+`MyIconLabel`, `MyLabelWidget`, `MyProgress`, `MyProgressCircular`, `MyProgressIndicator`, `MyProgressLabelPosition`, `MyProgressStatus`, `MyProgressType`, `MyTextLabel`
 
 ### `MyIconLabel`
 
@@ -1454,6 +1434,39 @@ Owned public members:
 - `final double circleRadius;`
 - `final double strokeWidth;`
 
+### `MyProgressIndicator`
+
+- Kind: class
+- Import: `package:nexa_ui/components/feedback.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/progress/my_progress.dart`
+- Signature: `class MyProgressIndicator extends StatefulWidget`
+
+The widget behind [MyProgress] that draws and animates the indicator.
+
+Prefer [MyProgress], which fills in the default sizes and colors.
+
+Owned public members:
+- `State<MyProgressIndicator> createState ()`
+- `const MyProgressIndicator ({required this.strokeWidth, required this.linearBorderRadius, required this.circleRadius, required this.backgroundColor, required this.type, super.key, this.value, this.label, this.progressLabelPosition = MyProgressLabelPosition.inside, this.color, this.progressStatus = MyProgressStatus.primary, this.showLabel = true, this.customProgressLabel, this.labelWidgetWidth, this.labelWidgetAlignment, this.onTap, this.onLongPress, this.animationDuration = 300, this.context})`
+- `final Alignment? labelWidgetAlignment;`
+- `final BorderRadiusGeometry linearBorderRadius;`
+- `final BuildContext? context;`
+- `final Color backgroundColor;`
+- `final Color? color;`
+- `final MyLabelWidget? label;`
+- `final MyProgressLabelPosition progressLabelPosition;`
+- `final MyProgressStatus progressStatus;`
+- `final MyProgressType type;`
+- `final VoidCallback? onLongPress;`
+- `final VoidCallback? onTap;`
+- `final Widget? customProgressLabel;`
+- `final bool showLabel;`
+- `final double circleRadius;`
+- `final double strokeWidth;`
+- `final double? labelWidgetWidth;`
+- `final double? value;`
+- `final int animationDuration;`
+
 ### `MyProgressLabelPosition`
 
 - Kind: enum
@@ -1509,44 +1522,11 @@ A text label for a [MyProgress].
 Owned public members:
 - `const MyTextLabel (super.text, {super.key, super.style})`
 
-### `ProgressIndicator`
-
-- Kind: class
-- Import: `package:nexa_ui/components/feedback.dart`
-- Source: `packages/nexa_ui/lib/src/widgets/components/progress/my_progress.dart`
-- Signature: `class ProgressIndicator extends StatefulWidget`
-
-The widget behind [MyProgress] that draws and animates the indicator.
-
-Prefer [MyProgress], which fills in the default sizes and colors.
-
-Owned public members:
-- `State<ProgressIndicator> createState ()`
-- `const ProgressIndicator ({required this.strokeWidth, required this.linearBorderRadius, required this.circleRadius, required this.backgroundColor, required this.type, super.key, this.value, this.label, this.progressLabelPosition = MyProgressLabelPosition.inside, this.color, this.progressStatus = MyProgressStatus.primary, this.showLabel = true, this.customProgressLabel, this.labelWidgetWidth, this.labelWidgetAlignment, this.onTap, this.onLongPress, this.animationDuration = 300, this.context})`
-- `final Alignment? labelWidgetAlignment;`
-- `final BorderRadiusGeometry linearBorderRadius;`
-- `final BuildContext? context;`
-- `final Color backgroundColor;`
-- `final Color? color;`
-- `final MyLabelWidget? label;`
-- `final MyProgressLabelPosition progressLabelPosition;`
-- `final MyProgressStatus progressStatus;`
-- `final MyProgressType type;`
-- `final VoidCallback? onLongPress;`
-- `final VoidCallback? onTap;`
-- `final Widget? customProgressLabel;`
-- `final bool showLabel;`
-- `final double circleRadius;`
-- `final double strokeWidth;`
-- `final double? labelWidgetWidth;`
-- `final double? value;`
-- `final int animationDuration;`
-
 ## Refresh
 
 ### Purpose
 
-A widget that provides a cross-fade transition between two child widgets.
+Default refresh indicator widget with platform-appropriate styling.
 
 ### Setup and platform
 
@@ -1565,7 +1545,7 @@ import 'package:nexa_ui/components.dart';
 
 - No public controller type is declared in this family.
 - Callback-bearing types: `MyRefreshTrigger`, `MyRefreshTriggerState`.
-- Async-bearing types: `FutureVoidCallback`, `MyRefreshTriggerState`.
+- Async-bearing types: `MyFutureVoidCallback`, `MyRefreshTriggerState`.
 
 ### Common mistakes
 
@@ -1574,44 +1554,14 @@ import 'package:nexa_ui/components.dart';
 
 ### Related public symbols
 
-`CrossFadedTransition`, `DefaultRefreshIndicator`, `FutureVoidCallback`, `MyRefreshTrigger`, `MyRefreshTriggerState`, `RefreshIndicatorBuilder`, `RefreshTriggerPhysics`, `RefreshTriggerStage`, `TriggerStage`
+`MyDefaultRefreshIndicator`, `MyFutureVoidCallback`, `MyRefreshIndicatorBuilder`, `MyRefreshTrigger`, `MyRefreshTriggerPhysics`, `MyRefreshTriggerStage`, `MyRefreshTriggerState`, `MyTriggerStage`
 
-### `CrossFadedTransition`
-
-- Kind: class
-- Import: `package:nexa_ui/components.dart`
-- Source: `packages/nexa_ui/lib/src/widgets/components/refresh/my_refresh_trigger.dart`
-- Signature: `class CrossFadedTransition extends StatefulWidget`
-
-A widget that provides a cross-fade transition between two child widgets.
-
-This widget is a [StatefulWidget] that manages the animation state and
-allows for smooth transitions between two widgets. It is useful for
-scenarios where you want to visually transition between two different
-UI elements with a fade effect.
-
-When [child] is replaced by a widget with a different runtime type or key
-(see [Widget.canUpdate]), the old and new children are cross-faded with
-[lerp] over [duration]. Otherwise, as with unkeyed children of the same
-type, the new child replaces the old one in place without a fade: give the
-children distinct keys to animate between them.
-
-Owned public members:
-- `State<CrossFadedTransition> createState ()`
-- `const CrossFadedTransition ({super.key, required this.child, this.duration = const Duration(milliseconds: 300), this.alignment = Alignment.center, this.lerp = lerpOpacity})`
-- `final AlignmentGeometry alignment;`
-- `final Duration duration;`
-- `final Widget Function(Widget a, Widget b, double t, {AlignmentGeometry alignment}) lerp;`
-- `final Widget child;`
-- `static Widget lerpOpacity (Widget a, Widget b, double t, {AlignmentGeometry alignment = Alignment.center})`
-- `static Widget lerpStep (Widget a, Widget b, double t, {AlignmentGeometry alignment = Alignment.center})`
-
-### `DefaultRefreshIndicator`
+### `MyDefaultRefreshIndicator`
 
 - Kind: class
 - Import: `package:nexa_ui/components.dart`
 - Source: `packages/nexa_ui/lib/src/widgets/components/refresh/my_refresh_trigger.dart`
-- Signature: `class DefaultRefreshIndicator extends StatefulWidget`
+- Signature: `class MyDefaultRefreshIndicator extends StatefulWidget`
 
 Default refresh indicator widget with platform-appropriate styling.
 
@@ -1619,20 +1569,35 @@ Displays a circular progress indicator that responds to pull gestures
 and animates during the refresh lifecycle stages.
 
 Owned public members:
-- `State<DefaultRefreshIndicator> createState ()`
-- `const DefaultRefreshIndicator ({super.key, required this.stage})`
-- `final RefreshTriggerStage stage;`
+- `State<MyDefaultRefreshIndicator> createState ()`
+- `const MyDefaultRefreshIndicator ({super.key, required this.stage})`
+- `final MyRefreshTriggerStage stage;`
 
-### `FutureVoidCallback`
+### `MyFutureVoidCallback`
 
 - Kind: typedef
 - Import: `package:nexa_ui/components.dart`
 - Source: `packages/nexa_ui/lib/src/widgets/components/refresh/my_refresh_trigger.dart`
-- Signature: `typedef FutureVoidCallback = Future<void> Function();`
+- Signature: `typedef MyFutureVoidCallback = Future<void> Function();`
 
 Callback for async refresh operations.
 
 Returns a Future that completes when the refresh operation finishes.
+
+### `MyRefreshIndicatorBuilder`
+
+- Kind: typedef
+- Import: `package:nexa_ui/components.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/refresh/my_refresh_trigger.dart`
+- Signature: `typedef MyRefreshIndicatorBuilder = Widget Function(BuildContext context, MyRefreshTriggerStage stage);`
+
+Builder function for custom refresh indicators.
+
+Parameters:
+- [context]: The build context
+- [stage]: Current refresh trigger stage with progress information
+
+Returns a widget that visualizes the refresh state.
 
 ### `MyRefreshTrigger`
 
@@ -1698,15 +1663,52 @@ Owned public members:
 - `final Axis direction;`
 - `final Curve? curve;`
 - `final Duration? completeDuration;`
-- `final FutureVoidCallback? onRefresh;`
-- `final RefreshIndicatorBuilder? indicatorBuilder;`
+- `final MyFutureVoidCallback? onRefresh;`
+- `final MyRefreshIndicatorBuilder? indicatorBuilder;`
 - `final ScrollPhysics? physics;`
 - `final Set<PointerDeviceKind>? dragDevices;`
 - `final Widget child;`
 - `final bool reverse;`
 - `final double? maxExtent;`
 - `final double? minExtent;`
-- `static Widget defaultIndicatorBuilder (BuildContext context, RefreshTriggerStage stage)`
+- `static Widget defaultIndicatorBuilder (BuildContext context, MyRefreshTriggerStage stage)`
+
+### `MyRefreshTriggerPhysics`
+
+- Kind: class
+- Import: `package:nexa_ui/components.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/refresh/my_refresh_trigger.dart`
+- Signature: `class MyRefreshTriggerPhysics extends BouncingScrollPhysics`
+
+Custom scroll physics for refresh trigger behavior.
+
+Enables over-scroll to allow pulling beyond content bounds for refresh.
+Applied automatically by [MyRefreshTrigger] to its child scrollable.
+
+Owned public members:
+- `MyRefreshTriggerPhysics applyTo (ScrollPhysics? ancestor)`
+- `bool shouldAcceptUserOffset (ScrollMetrics position)`
+- `const MyRefreshTriggerPhysics ({super.parent})`
+
+### `MyRefreshTriggerStage`
+
+- Kind: class
+- Import: `package:nexa_ui/components.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/refresh/my_refresh_trigger.dart`
+- Signature: `class MyRefreshTriggerStage`
+
+Immutable snapshot of refresh trigger state.
+
+Provides information about the current refresh stage and pull extent
+to indicator builders for rendering appropriate UI.
+
+Owned public members:
+- `const MyRefreshTriggerStage (this.stage, this.extent, this.direction, this.reverse)`
+- `double get extentValue`
+- `final Animation<double> extent;`
+- `final Axis direction;`
+- `final MyTriggerStage stage;`
+- `final bool reverse;`
 
 ### `MyRefreshTriggerState`
 
@@ -1721,70 +1723,18 @@ Manages the refresh lifecycle, gesture detection, and animation coordination
 for pull-to-refresh functionality.
 
 Owned public members:
-- `Future<void> refresh ([FutureVoidCallback? refreshCallback])`
+- `Future<void> refresh ([MyFutureVoidCallback? refreshCallback])`
 - `Widget build (BuildContext context)`
 - `void didChangeDependencies ()`
 - `void didUpdateWidget (MyRefreshTrigger oldWidget)`
 - `void dispose ()`
 
-### `RefreshIndicatorBuilder`
-
-- Kind: typedef
-- Import: `package:nexa_ui/components.dart`
-- Source: `packages/nexa_ui/lib/src/widgets/components/refresh/my_refresh_trigger.dart`
-- Signature: `typedef RefreshIndicatorBuilder = Widget Function(BuildContext context, RefreshTriggerStage stage);`
-
-Builder function for custom refresh indicators.
-
-Parameters:
-- [context]: The build context
-- [stage]: Current refresh trigger stage with progress information
-
-Returns a widget that visualizes the refresh state.
-
-### `RefreshTriggerPhysics`
-
-- Kind: class
-- Import: `package:nexa_ui/components.dart`
-- Source: `packages/nexa_ui/lib/src/widgets/components/refresh/my_refresh_trigger.dart`
-- Signature: `class RefreshTriggerPhysics extends BouncingScrollPhysics`
-
-Custom scroll physics for refresh trigger behavior.
-
-Enables over-scroll to allow pulling beyond content bounds for refresh.
-Applied automatically by [MyRefreshTrigger] to its child scrollable.
-
-Owned public members:
-- `RefreshTriggerPhysics applyTo (ScrollPhysics? ancestor)`
-- `bool shouldAcceptUserOffset (ScrollMetrics position)`
-- `const RefreshTriggerPhysics ({super.parent})`
-
-### `RefreshTriggerStage`
-
-- Kind: class
-- Import: `package:nexa_ui/components.dart`
-- Source: `packages/nexa_ui/lib/src/widgets/components/refresh/my_refresh_trigger.dart`
-- Signature: `class RefreshTriggerStage`
-
-Immutable snapshot of refresh trigger state.
-
-Provides information about the current refresh stage and pull extent
-to indicator builders for rendering appropriate UI.
-
-Owned public members:
-- `const RefreshTriggerStage (this.stage, this.extent, this.direction, this.reverse)`
-- `double get extentValue`
-- `final Animation<double> extent;`
-- `final Axis direction;`
-- `final TriggerStage stage;`
-- `final bool reverse;`
-
-### `TriggerStage`
+### `MyTriggerStage`
 
 - Kind: enum
 - Import: `package:nexa_ui/components.dart`
 - Source: `packages/nexa_ui/lib/src/widgets/components/refresh/my_refresh_trigger.dart`
-- Signature: `enum TriggerStage`
+- Signature: `enum MyTriggerStage`
 
 Lifecycle stages of a refresh trigger.
 
@@ -2112,7 +2062,7 @@ import 'package:nexa_ui/components/actions.dart';
 
 ### Related public symbols
 
-`MySwipeCell`, `MySwipeCellAction`, `MySwipeCellController`, `MySwipeCellPanel`, `MySwipeDirection`, `SwipeMotion`
+`MySwipeCell`, `MySwipeCellAction`, `MySwipeCellController`, `MySwipeCellPanel`, `MySwipeDirection`, `MySwipeMotion`
 
 ### `MySwipeCell`
 
@@ -2230,7 +2180,7 @@ Owned public members:
 - `final Future<bool> Function(BuildContext context)? confirmDismiss;`
 - `final List<MySwipeCellAction> children;`
 - `final List<MySwipeCellAction>? confirms;`
-- `final SwipeMotion? motionType;`
+- `final MySwipeMotion? motionType;`
 - `final bool? closeOnCancel;`
 - `final bool? dragDismissible;`
 - `final double? closeThreshold;`
@@ -2252,12 +2202,12 @@ Owned public members:
 - `left`
 - `right`
 
-### `SwipeMotion`
+### `MySwipeMotion`
 
 - Kind: enum
 - Import: `package:nexa_ui/components/actions.dart`
 - Source: `packages/nexa_ui/lib/src/widgets/components/swipe_cell/my_swipe_cell_panel.dart`
-- Signature: `enum SwipeMotion`
+- Signature: `enum MySwipeMotion`
 
 How the actions of a [MySwipeCellPanel] move while the cell is swiped.
 
@@ -2271,7 +2221,7 @@ Owned public members:
 
 ### Purpose
 
-Shows toast messages that slide in over the app.
+The settings of the sliding animation and the behavior of a toast.
 
 ### Setup and platform
 
@@ -2288,8 +2238,8 @@ import 'package:nexa_ui/components/feedback.dart';
 
 ### State, callbacks, and async
 
-- Controller types: `MyToastController`, `ToastController`.
-- Callback-bearing types: `MyToast`, `MyToastController`, `ToastController`.
+- Controller types: `MyToastController`.
+- Callback-bearing types: `MyToast`, `MyToastController`, `MyToastHandle`.
 - No public `Future` or `Stream` signature was detected.
 
 ### Common mistakes
@@ -2299,7 +2249,38 @@ import 'package:nexa_ui/components/feedback.dart';
 
 ### Related public symbols
 
-`MyToast`, `MyToastController`, `SlidingToastSetting`, `ToastController`, `ToastPosition`, `ToastStyle`
+`MySlidingToastSetting`, `MyToast`, `MyToastController`, `MyToastHandle`, `MyToastPosition`, `MyToastStyle`
+
+### `MySlidingToastSetting`
+
+- Kind: class
+- Import: `package:nexa_ui/components/feedback.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/toast/models/sliding_toast_setting.dart`
+- Signature: `class MySlidingToastSetting`
+
+The settings of the sliding animation and the behavior of a toast.
+
+Pass it to `MyToast.show` or configure it for the whole app with
+`MyToast.init`.
+
+Owned public members:
+- `MySlidingToastSetting copyWith ({double? maxWidth, double? maxHeight, Curve? curve, Duration? animationDuration, Duration? displayDuration, bool? showReverseAnimation, double? progressBarHeight, bool? showProgressBar, bool? disableMultiTapping, bool? pauseOnHover, bool? dismissible, bool? expandOnHover, MyToastPosition? toastStartPosition, Alignment? toastAlignment, EdgeInsets? padding})`
+- `const MySlidingToastSetting ({this.maxWidth, this.maxHeight, this.curve = Curves.easeOutCubic, this.animationDuration = const Duration(milliseconds: 500), this.displayDuration = const Duration(seconds: 3), this.showReverseAnimation = true, this.showProgressBar = true, this.progressBarHeight = 3, this.disableMultiTapping = false, this.pauseOnHover = false, this.dismissible = true, this.expandOnHover = false, this.toastStartPosition = MyToastPosition.bottom, this.toastAlignment = Alignment.bottomCenter, this.padding = const EdgeInsets.all(10)})`
+- `final Alignment toastAlignment;`
+- `final Curve curve;`
+- `final Duration animationDuration;`
+- `final Duration displayDuration;`
+- `final EdgeInsets padding;`
+- `final MyToastPosition toastStartPosition;`
+- `final bool disableMultiTapping;`
+- `final bool dismissible;`
+- `final bool expandOnHover;`
+- `final bool pauseOnHover;`
+- `final bool showProgressBar;`
+- `final bool showReverseAnimation;`
+- `final double progressBarHeight;`
+- `final double? maxHeight;`
+- `final double? maxWidth;`
 
 ### `MyToast`
 
@@ -2318,14 +2299,14 @@ MyToast.success(context: context, title: 'Saved')
 ```
 
 Owned public members:
-- `static ToastController show ({required Widget title, BuildContext? context, OverlayState? overlayState, Widget? leading, Widget? trailing, SlidingToastSetting? toastSetting, ToastStyle? toastStyle, void Function()? onDisposed, void Function()? onTapped})`
-- `static const SlidingToastSetting defaultSetting;`
-- `static const ToastStyle defaultStyle;`
+- `static MyToastHandle show ({required Widget title, BuildContext? context, OverlayState? overlayState, Widget? leading, Widget? trailing, MySlidingToastSetting? toastSetting, MyToastStyle? toastStyle, void Function()? onDisposed, void Function()? onTapped})`
+- `static const MySlidingToastSetting defaultSetting;`
+- `static const MyToastStyle defaultStyle;`
 - `static int debugActiveToastCount (OverlayState overlayState)`
 - `static void closeAll (BuildContext context)`
 - `static void error ({BuildContext? context, String? title, String? subtitle, Duration? duration, Widget? action, Alignment? toastAlignment})`
 - `static void info ({BuildContext? context, String? title, String? subtitle, Duration? duration, Widget? action, Alignment? toastAlignment})`
-- `static void init ({required BuildContext context, SlidingToastSetting? setting, ToastStyle? style})`
+- `static void init ({required BuildContext context, MySlidingToastSetting? setting, MyToastStyle? style})`
 - `static void simple ({BuildContext? context, String? title, String? subtitle, Duration? duration, Widget? action, Alignment? toastAlignment})`
 - `static void success ({BuildContext? context, String? title, String? subtitle, Duration? duration, Widget? action, Alignment? toastAlignment})`
 - `static void warning ({BuildContext? context, String? title, String? subtitle, Duration? duration, Widget? action, Alignment? toastAlignment})`
@@ -2340,67 +2321,36 @@ Owned public members:
 App-root-scoped owner for toast configuration and overlay entries.
 
 Owned public members:
+- `MySlidingToastSetting get setting`
 - `MyToastController ({this._setting = MyToast.defaultSetting, this._style = MyToast.defaultStyle})`
-- `SlidingToastSetting get setting`
-- `ToastController show ({required BuildContext context, required Widget title, OverlayState? overlayState, Widget? leading, Widget? trailing, SlidingToastSetting? toastSetting, ToastStyle? toastStyle, VoidCallback? onDisposed, VoidCallback? onTapped})`
-- `ToastStyle get style`
+- `MyToastHandle show ({required BuildContext context, required Widget title, OverlayState? overlayState, Widget? leading, Widget? trailing, MySlidingToastSetting? toastSetting, MyToastStyle? toastStyle, VoidCallback? onDisposed, VoidCallback? onTapped})`
+- `MyToastStyle get style`
 - `void closeAll ()`
-- `void configure ({SlidingToastSetting? setting, ToastStyle? style})`
+- `void configure ({MySlidingToastSetting? setting, MyToastStyle? style})`
 - `void dispose ()`
 
-### `SlidingToastSetting`
-
-- Kind: class
-- Import: `package:nexa_ui/components/feedback.dart`
-- Source: `packages/nexa_ui/lib/src/widgets/components/toast/models/sliding_toast_setting.dart`
-- Signature: `class SlidingToastSetting`
-
-The settings of the sliding animation and the behavior of a toast.
-
-Pass it to `MyToast.show` or configure it for the whole app with
-`MyToast.init`.
-
-Owned public members:
-- `SlidingToastSetting copyWith ({double? maxWidth, double? maxHeight, Curve? curve, Duration? animationDuration, Duration? displayDuration, bool? showReverseAnimation, double? progressBarHeight, bool? showProgressBar, bool? disableMultiTapping, bool? pauseOnHover, bool? dismissible, bool? expandOnHover, ToastPosition? toastStartPosition, Alignment? toastAlignment, EdgeInsets? padding})`
-- `const SlidingToastSetting ({this.maxWidth, this.maxHeight, this.curve = Curves.easeOutCubic, this.animationDuration = const Duration(milliseconds: 500), this.displayDuration = const Duration(seconds: 3), this.showReverseAnimation = true, this.showProgressBar = true, this.progressBarHeight = 3, this.disableMultiTapping = false, this.pauseOnHover = false, this.dismissible = true, this.expandOnHover = false, this.toastStartPosition = ToastPosition.bottom, this.toastAlignment = Alignment.bottomCenter, this.padding = const EdgeInsets.all(10)})`
-- `final Alignment toastAlignment;`
-- `final Curve curve;`
-- `final Duration animationDuration;`
-- `final Duration displayDuration;`
-- `final EdgeInsets padding;`
-- `final ToastPosition toastStartPosition;`
-- `final bool disableMultiTapping;`
-- `final bool dismissible;`
-- `final bool expandOnHover;`
-- `final bool pauseOnHover;`
-- `final bool showProgressBar;`
-- `final bool showReverseAnimation;`
-- `final double progressBarHeight;`
-- `final double? maxHeight;`
-- `final double? maxWidth;`
-
-### `ToastController`
+### `MyToastHandle`
 
 - Kind: class
 - Import: `package:nexa_ui/components/feedback.dart`
 - Source: `packages/nexa_ui/lib/src/widgets/components/toast/models/toast_controller.dart`
-- Signature: `@immutable class ToastController`
+- Signature: `@immutable class MyToastHandle`
 
 A handle to a shown toast that can be used to close it.
 
 Owned public members:
 - `String toString ()`
-- `const ToastController ({required this.id, required this.close})`
-- `factory ToastController.empty ()`
+- `const MyToastHandle ({required this.id, required this.close})`
+- `factory MyToastHandle.empty ()`
 - `final String id;`
 - `final VoidCallback close;`
 
-### `ToastPosition`
+### `MyToastPosition`
 
 - Kind: enum
 - Import: `package:nexa_ui/components/feedback.dart`
 - Source: `packages/nexa_ui/lib/src/widgets/components/toast/enums/toast_position.dart`
-- Signature: `enum ToastPosition`
+- Signature: `enum MyToastPosition`
 
 The toast will start sliding from this direction
 
@@ -2412,18 +2362,18 @@ Owned public members:
 - `right`
 - `top`
 
-### `ToastStyle`
+### `MyToastStyle`
 
 - Kind: class
 - Import: `package:nexa_ui/components/feedback.dart`
 - Source: `packages/nexa_ui/lib/src/widgets/components/toast/models/toast_style.dart`
-- Signature: `@immutable class ToastStyle`
+- Signature: `@immutable class MyToastStyle`
 
 The look of the container of a toast.
 
 Owned public members:
-- `ToastStyle copyWith ({EdgeInsets? padding, double? titleLeadingGap, double? titleTrailingGap, Color? backgroundColor, Gradient? gradient, DecorationImage? image, double? glassBlur, double? backgroundColorOpacity, List<BoxShadow>? boxShadow, BorderRadius? borderRadius, Border? border, Color? progressBarColor, bool? expandedTitle, CrossAxisAlignment? widgetCrossAxisAlignment})`
-- `const ToastStyle ({this.padding, this.titleLeadingGap = 5, this.titleTrailingGap = 5, this.backgroundColor, this.gradient, this.image, this.glassBlur, this.backgroundColorOpacity, this.boxShadow = const [BoxShadow(color: Color(0x10000000), blurRadius: 5, spreadRadius: 3, offset: Offset(2, 2))], this.borderRadius = const BorderRadius.all(Radius.circular(8)), this.border, this.progressBarColor, this.expandedTitle = true, this.widgetCrossAxisAlignment = CrossAxisAlignment.center})`
+- `MyToastStyle copyWith ({EdgeInsets? padding, double? titleLeadingGap, double? titleTrailingGap, Color? backgroundColor, Gradient? gradient, DecorationImage? image, double? glassBlur, double? backgroundColorOpacity, List<BoxShadow>? boxShadow, BorderRadius? borderRadius, Border? border, Color? progressBarColor, bool? expandedTitle, CrossAxisAlignment? widgetCrossAxisAlignment})`
+- `const MyToastStyle ({this.padding, this.titleLeadingGap = 5, this.titleTrailingGap = 5, this.backgroundColor, this.gradient, this.image, this.glassBlur, this.backgroundColorOpacity, this.boxShadow = const [BoxShadow(color: Color(0x10000000), blurRadius: 5, spreadRadius: 3, offset: Offset(2, 2))], this.borderRadius = const BorderRadius.all(Radius.circular(8)), this.border, this.progressBarColor, this.expandedTitle = true, this.widgetCrossAxisAlignment = CrossAxisAlignment.center})`
 - `final Border? border;`
 - `final BorderRadius borderRadius;`
 - `final Color? backgroundColor;`

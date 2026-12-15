@@ -18,13 +18,13 @@ class MyBuildersPage extends StatelessWidget {
       children: [
         _buildModule('Async & Refresh', [
           BuilderDemoEntry(
-            title: 'AutoRefreshBuilder',
+            title: 'MyAutoRefreshBuilder',
             subtitle: 'Periodic rebuilds and scheduled callbacks.',
             pageDescription: 'Runs a timer-driven builder or callback on a fixed interval. This demo shows a live ticker you can pause, resume, and reset.',
             demoBuilder: _buildAutoRefreshDemo,
           ),
           BuilderDemoEntry(
-            title: 'FutureOrBuilder',
+            title: 'MyFutureOrBuilder',
             subtitle: 'One API for immediate values and Futures.',
             pageDescription: 'Accepts either a synchronous value or a Future and normalizes them into the same loading and success flow.',
             demoBuilder: _buildFutureOrDemo,
@@ -45,13 +45,13 @@ class MyBuildersPage extends StatelessWidget {
         ]),
         _buildModule('Focus & Interaction', [
           BuilderDemoEntry(
-            title: 'HoverBuilder',
+            title: 'MyHoverBuilder',
             subtitle: 'Boolean hover state for desktop and web interactions.',
             pageDescription: 'Exposes a simple hover boolean so widgets can react to pointer entry and exit without managing MouseRegion state directly.',
             demoBuilder: _buildHoverDemo,
           ),
           BuilderDemoEntry(
-            title: 'FocusableControlBuilder',
+            title: 'MyFocusableControlBuilder',
             subtitle:
                 'Hover, focus, press, and keyboard activation in one builder.',
             pageDescription: 'Combines gesture handling and FocusableActionDetector so a control can render directly from its current interaction state.',
@@ -60,19 +60,19 @@ class MyBuildersPage extends StatelessWidget {
         ]),
         _buildModule('State & Lifecycle', [
           BuilderDemoEntry(
-            title: 'KeepAliveWrapper',
+            title: 'MyKeepAliveWrapper',
             subtitle: 'Preserve child state across tab and page switches.',
             pageDescription: 'Keeps a subtree alive when it would otherwise be disposed, which is handy for tab views and lazily built pages.',
             demoBuilder: _buildKeepAliveDemo,
           ),
           BuilderDemoEntry(
-            title: 'LifecycleEventHandler',
+            title: 'MyLifecycleEventHandler',
             subtitle: 'Listen to app lifecycle changes with current and previous state.',
             pageDescription: 'Provides app lifecycle notifications and shared current and previous state access. Background the app and return to see it update.',
             demoBuilder: _buildLifecycleDemo,
           ),
           BuilderDemoEntry(
-            title: 'ListenablesBuilder',
+            title: 'MyListenablesBuilder',
             subtitle: 'Rebuild from multiple Listenable sources at once.',
             pageDescription: 'Listens to several ValueNotifier or ChangeNotifier sources and rebuilds once whenever any of them change.',
             demoBuilder: _buildListenablesDemo,
@@ -80,13 +80,13 @@ class MyBuildersPage extends StatelessWidget {
         ]),
         _buildModule('Scroll & Layout', [
           BuilderDemoEntry(
-            title: 'ScrollControllerBuilder',
+            title: 'MyScrollControllerBuilder',
             subtitle: 'Expose and own a ScrollController declaratively.',
             pageDescription: 'Creates a ScrollController and hands it to the builder, keeping controller setup inside the widget tree.',
             demoBuilder: _buildScrollControllerDemo,
           ),
           BuilderDemoEntry(
-            title: 'ValueLayoutBuilder',
+            title: 'MyValueLayoutBuilder',
             subtitle:
                 'LayoutBuilder plus an extra injected value in constraints.',
             pageDescription: 'A lower-level layout builder that receives both box constraints and a custom value. This demo feeds it a slider-controlled value directly.',
@@ -97,11 +97,11 @@ class MyBuildersPage extends StatelessWidget {
           title: 'Basic',
           children: [
             ExampleItem(
-              desc: 'DelayedBuilder',
+              desc: 'MyDelayedBuilder',
               builder: (context) => const _DelayedBuilderDemo(),
             ),
             ExampleItem(
-              desc: 'ValueBuilder',
+              desc: 'MyValueBuilder',
               builder: (context) => const _ValueBuilderDemo(),
             ),
           ],
@@ -435,7 +435,7 @@ class _AutoRefreshBuilderDemoState extends State<AutoRefreshBuilderDemo> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           DemoCard(
-            child: AutoRefreshBuilder(
+            child: MyAutoRefreshBuilder(
               key: ValueKey(_seed),
               duration: const Duration(seconds: 1),
               enableTimer: _enabled,
@@ -491,7 +491,7 @@ class _AutoRefreshBuilderDemoState extends State<AutoRefreshBuilderDemo> {
               },
             ),
           ),
-          const Gap(16),
+          const MyGap(16),
           Wrap(
             spacing: 12,
             runSpacing: 12,
@@ -561,7 +561,7 @@ class _FutureOrBuilderDemoState extends State<FutureOrBuilderDemo> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           DemoCard(
-            child: FutureOrBuilder<_AsyncSample>(
+            child: MyFutureOrBuilder<_AsyncSample>(
               future: _buildRequest(),
               inProgress: const LoadingPanel(
                 title: 'Preparing result',
@@ -579,7 +579,7 @@ class _FutureOrBuilderDemoState extends State<FutureOrBuilderDemo> {
               },
             ),
           ),
-          const Gap(16),
+          const MyGap(16),
           Wrap(
             spacing: 12,
             runSpacing: 12,
@@ -693,7 +693,7 @@ class _EnhancedFutureBuilderDemoState extends State<EnhancedFutureBuilderDemo> {
               },
             ),
           ),
-          const Gap(16),
+          const MyGap(16),
           Wrap(
             spacing: 12,
             runSpacing: 12,
@@ -800,7 +800,7 @@ class _EnhancedStreamBuilderDemoState extends State<EnhancedStreamBuilderDemo> {
               },
             ),
           ),
-          const Gap(16),
+          const MyGap(16),
           Wrap(
             spacing: 12,
             runSpacing: 12,
@@ -864,7 +864,7 @@ class HoverBuilderDemo extends StatelessWidget {
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16),
-      child: HoverBuilder(
+      child: MyHoverBuilder(
         cursor: SystemMouseCursors.click,
         builder: (context, hovering) {
           final accent = hovering
@@ -900,7 +900,7 @@ class HoverBuilderDemo extends StatelessWidget {
                 ),
                 const SizedBox(height: 6),
                 Text(
-                  'HoverBuilder keeps the interaction model down to one boolean.',
+                  'MyHoverBuilder keeps the interaction model down to one boolean.',
                   style: context.textTheme.bodyMedium.copyWith(
                     color: context.colorScheme.secondaryForeground,
                   ),
@@ -934,7 +934,7 @@ class _FocusableControlBuilderDemoState
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          FocusableControlBuilder(
+          MyFocusableControlBuilder(
             semanticButtonLabel: 'Focusable control demo',
             onPressed: () {
               setState(() {
@@ -1024,7 +1024,7 @@ class _FocusableControlBuilderDemoState
               );
             },
           ),
-          const Gap(16),
+          const MyGap(16),
           Wrap(
             spacing: 8,
             runSpacing: 8,
@@ -1070,8 +1070,8 @@ class KeepAliveWrapperDemo extends StatelessWidget {
                 height: 280,
                 child: TabBarView(
                   children: [
-                    KeepAliveWrapper(child: _KeepAliveTab(label: 'Profile')),
-                    KeepAliveWrapper(child: _KeepAliveTab(label: 'Settings')),
+                    MyKeepAliveWrapper(child: _KeepAliveTab(label: 'Profile')),
+                    MyKeepAliveWrapper(child: _KeepAliveTab(label: 'Settings')),
                   ],
                 ),
               ),
@@ -1152,8 +1152,10 @@ class LifecycleEventHandlerDemo extends StatefulWidget {
 }
 
 class _LifecycleEventHandlerDemoState extends State<LifecycleEventHandlerDemo>
-    with LifecycleMixin<LifecycleEventHandlerDemo> {
-  final List<AppLifecycleState> _history = [LifecycleEventHandler.stateCurrent];
+    with MyLifecycleMixin<LifecycleEventHandlerDemo> {
+  final List<AppLifecycleState> _history = [
+    MyLifecycleEventHandler.stateCurrent,
+  ];
 
   @override
   void onChangeLifecycleState(AppLifecycleState lifecycleState) {
@@ -1186,12 +1188,12 @@ class _LifecycleEventHandlerDemoState extends State<LifecycleEventHandlerDemo>
               runSpacing: 8,
               children: [
                 StateBadge(
-                  'Current: ${LifecycleEventHandler.stateCurrent.name}',
+                  'Current: ${MyLifecycleEventHandler.stateCurrent.name}',
                   active: true,
                   color: context.colorScheme.primary,
                 ),
                 StateBadge(
-                  'Previous: ${LifecycleEventHandler.statePrevious.name}',
+                  'Previous: ${MyLifecycleEventHandler.statePrevious.name}',
                   active: true,
                   color: MyColors.blue,
                 ),
@@ -1263,7 +1265,7 @@ class _ListenablesBuilderDemoState extends State<ListenablesBuilderDemo> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          ListenablesBuilder(
+          MyListenablesBuilder(
             listenables: [_count, _progress, _accent],
             builder: (context) {
               return DemoCard(
@@ -1310,7 +1312,7 @@ class _ListenablesBuilderDemoState extends State<ListenablesBuilderDemo> {
               );
             },
           ),
-          const Gap(16),
+          const MyGap(16),
           Wrap(
             spacing: 12,
             runSpacing: 12,
@@ -1359,7 +1361,7 @@ class _ScrollControllerBuilderDemoState
       child: SizedBox(
         height: 360,
         child: DemoCard(
-          child: ScrollControllerBuilder(
+          child: MyScrollControllerBuilder(
             listener: (controller) {
               if (!mounted || !controller.hasClients) return;
               setState(() {
@@ -1477,7 +1479,7 @@ class _ValueLayoutBuilderDemoState extends State<ValueLayoutBuilderDemo> {
                   height: 190,
                   child: _ValueConstraintHost<double>(
                     value: _progress,
-                    child: ValueLayoutBuilder<double>(
+                    child: MyValueLayoutBuilder<double>(
                       builder: (context, constraints) {
                         final alignmentX = -1 + (constraints.value * 2);
                         final bubbleSize =
@@ -1543,7 +1545,7 @@ class _ValueLayoutBuilderDemoState extends State<ValueLayoutBuilderDemo> {
               ],
             ),
           ),
-          const Gap(16),
+          const MyGap(16),
           Text(
             'Injected value ${(100 * _progress).round()}%',
             style: context.textTheme.bodyMedium.copyWith(
@@ -1604,7 +1606,7 @@ class _RenderValueConstraintHost<T> extends RenderProxyBox {
     }
 
     child.layout(
-      BoxValueConstraints<T>(value: _value, constraints: constraints),
+      MyBoxValueConstraints<T>(value: _value, constraints: constraints),
       parentUsesSize: true,
     );
     size = constraints.constrain(child.size);
@@ -1618,7 +1620,7 @@ class _ValueBuilderDemo extends StatelessWidget {
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16),
-      child: ValueBuilder<int>(
+      child: MyValueBuilder<int>(
         initialValue: 1,
         builder: (context, setValue, value) {
           final count = value ?? 0;
@@ -1701,7 +1703,7 @@ class _DelayedBuilderDemoState extends State<_DelayedBuilderDemo> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            DelayedBuilder(
+            MyDelayedBuilder(
               key: ValueKey(_run),
               delay: const Duration(milliseconds: 700),
               fadeDuration: const Duration(milliseconds: 250),

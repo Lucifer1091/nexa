@@ -214,23 +214,22 @@ Files under `packages/*/lib/src/` are implementation details. Navigate them when
 | `packages/nexa_ui/lib/src/extensions/date/date_flutter.dart` | internal implementation | extensions / date | 3 | no |
 | `packages/nexa_ui/lib/src/extensions/date/range.dart` | internal implementation | extensions / date | 4 | no |
 | `packages/nexa_ui/lib/src/extensions/date/time.dart` | internal implementation | extensions / date | 2 | no |
-| `packages/nexa_ui/lib/src/extensions/form.dart` | internal implementation | extensions / form | 0 | no |
-| `packages/nexa_ui/lib/src/extensions/generic/function_extension.dart` | internal implementation | extensions / generic | 0 | no |
-| `packages/nexa_ui/lib/src/extensions/global_keys.dart` | internal implementation | extensions / global_keys | 0 | no |
+| `packages/nexa_ui/lib/src/extensions/form.dart` | internal implementation | extensions / form | 1 | no |
+| `packages/nexa_ui/lib/src/extensions/generic/function_extension.dart` | internal implementation | extensions / generic | 1 | no |
+| `packages/nexa_ui/lib/src/extensions/global_keys.dart` | internal implementation | extensions / global_keys | 1 | no |
 | `packages/nexa_ui/lib/src/extensions/index.dart` | internal export index | extensions / index | 0 | no |
 | `packages/nexa_ui/lib/src/extensions/iterable/widgets.dart` | internal implementation | extensions / iterable | 1 | no |
-| `packages/nexa_ui/lib/src/extensions/misc/async.dart` | internal implementation | extensions / misc | 0 | no |
+| `packages/nexa_ui/lib/src/extensions/misc/async.dart` | internal implementation | extensions / misc | 1 | no |
 | `packages/nexa_ui/lib/src/extensions/misc/index.dart` | internal export index | extensions / misc | 0 | no |
 | `packages/nexa_ui/lib/src/extensions/scaffold_messenger_extension.dart` | internal implementation | extensions / scaffold_messenger_extension | 1 | no |
-| `packages/nexa_ui/lib/src/extensions/state_extensions.dart` | internal implementation | extensions / state_extensions | 0 | no |
+| `packages/nexa_ui/lib/src/extensions/state_extensions.dart` | internal implementation | extensions / state_extensions | 1 | no |
 | `packages/nexa_ui/lib/src/extensions/widget.dart` | internal implementation | extensions / widget | 4 | no |
-| `packages/nexa_ui/lib/src/network/ui/data_handler.dart` | internal implementation | networking / ui | 0 | no |
-| `packages/nexa_ui/lib/src/network/ui/index.dart` | internal export index | networking / ui | 0 | no |
 | `packages/nexa_ui/lib/src/overlays/bottom_sheets.dart` | internal implementation | overlays / bottom_sheets | 3 | no |
 | `packages/nexa_ui/lib/src/overlays/index.dart` | internal export index | overlays / index | 0 | no |
 | `packages/nexa_ui/lib/src/overlays/my_overlay_scope.dart` | internal implementation | overlays / my_overlay_scope | 2 | no |
 | `packages/nexa_ui/lib/src/themes/index.dart` | internal export index | theme / index | 0 | no |
 | `packages/nexa_ui/lib/src/themes/my_theme_picker.dart` | internal implementation | theme / my_theme_picker | 3 | no |
+| `packages/nexa_ui/lib/src/themes/my_ui_defaults.dart` | internal implementation | theme / my_ui_defaults | 2 | no |
 | `packages/nexa_ui/lib/src/themes/my_ui_layer.dart` | internal implementation | theme / my_ui_layer | 3 | no |
 | `packages/nexa_ui/lib/src/utilities/_io_file.dart` | conditional platform implementation | utilities / utilities | 0 | no |
 | `packages/nexa_ui/lib/src/utilities/_io_file_stub.dart` | internal implementation | utilities / utilities | 0 | no |
@@ -250,7 +249,7 @@ Files under `packages/*/lib/src/` are implementation details. Navigate them when
 | `packages/nexa_ui/lib/src/widgets/animations/animated_ripple.dart` | internal implementation | widgets / animations | 1 | no |
 | `packages/nexa_ui/lib/src/widgets/animations/animated_shake.dart` | internal implementation | widgets / animations | 1 | no |
 | `packages/nexa_ui/lib/src/widgets/animations/animated_text.dart` | internal implementation | widgets / animations | 4 | no |
-| `packages/nexa_ui/lib/src/widgets/animations/animated_value_builder.dart` | internal implementation | widgets / animations | 7 | no |
+| `packages/nexa_ui/lib/src/widgets/animations/animated_value_builder.dart` | internal implementation | widgets / animations | 6 | no |
 | `packages/nexa_ui/lib/src/widgets/animations/index.dart` | internal export index | widgets / animations | 0 | no |
 | `packages/nexa_ui/lib/src/widgets/animations/page_route_animation.dart` | internal implementation | widgets / animations | 2 | no |
 | `packages/nexa_ui/lib/src/widgets/animations/repeated_animation_builder.dart` | internal implementation | widgets / animations | 2 | no |
@@ -268,7 +267,7 @@ Files under `packages/*/lib/src/` are implementation details. Navigate them when
 | `packages/nexa_ui/lib/src/widgets/builders/value_builder.dart` | internal implementation | widgets / builders | 2 | no |
 | `packages/nexa_ui/lib/src/widgets/builders/value_layout_builder.dart` | internal implementation | widgets / builders | 3 | no |
 | `packages/nexa_ui/lib/src/widgets/common/index.dart` | internal export index | widgets / common | 0 | no |
-| `packages/nexa_ui/lib/src/widgets/common/mouse_area.dart` | internal implementation | widgets / common | 5 | no |
+| `packages/nexa_ui/lib/src/widgets/common/mouse_area.dart` | internal implementation | widgets / common | 4 | no |
 | `packages/nexa_ui/lib/src/widgets/common/my_border.dart` | internal implementation | widgets / common | 6 | no |
 | `packages/nexa_ui/lib/src/widgets/common/my_decoration.dart` | internal implementation | widgets / common | 1 | no |
 | `packages/nexa_ui/lib/src/widgets/common/my_decorator.dart` | internal implementation | widgets / common | 1 | no |
@@ -319,6 +318,8 @@ Files under `packages/*/lib/src/` are implementation details. Navigate them when
 | `packages/nexa_ui/lib/src/widgets/components/collapse/my_nonanimated_expand_icon.dart` | internal implementation | components / collapse | 1 | no |
 | `packages/nexa_ui/lib/src/widgets/components/color_picker/index.dart` | internal export index | components / color_picker | 0 | no |
 | `packages/nexa_ui/lib/src/widgets/components/color_picker/my_color_picker.dart` | internal implementation | components / color_picker | 10 | no |
+| `packages/nexa_ui/lib/src/widgets/components/data_handler/index.dart` | internal export index | components / data_handler | 0 | no |
+| `packages/nexa_ui/lib/src/widgets/components/data_handler/my_data_handler.dart` | internal implementation | components / data_handler | 4 | no |
 | `packages/nexa_ui/lib/src/widgets/components/date_time_picker/date_field.dart` | internal implementation | components / date_time_picker | 3 | no |
 | `packages/nexa_ui/lib/src/widgets/components/date_time_picker/date_form_field.dart` | internal implementation | components / date_time_picker | 1 | no |
 | `packages/nexa_ui/lib/src/widgets/components/date_time_picker/date_picker.dart` | internal implementation | components / date_time_picker | 1 | no |
@@ -360,7 +361,7 @@ Files under `packages/*/lib/src/` are implementation details. Navigate them when
 | `packages/nexa_ui/lib/src/widgets/components/image/my_image.dart` | internal implementation | components / image | 2 | no |
 | `packages/nexa_ui/lib/src/widgets/components/image/my_image_provider.dart` | conditional platform implementation | components / image | 3 | no |
 | `packages/nexa_ui/lib/src/widgets/components/image_viewer/index.dart` | internal export index | components / image_viewer | 0 | no |
-| `packages/nexa_ui/lib/src/widgets/components/image_viewer/my_gallery_view_wrapper.dart` | internal implementation | components / image_viewer | 1 | no |
+| `packages/nexa_ui/lib/src/widgets/components/image_viewer/my_gallery_view_wrapper.dart` | internal implementation | components / image_viewer | 0 | no |
 | `packages/nexa_ui/lib/src/widgets/components/image_viewer/my_image_grid.dart` | internal implementation | components / image_viewer | 1 | no |
 | `packages/nexa_ui/lib/src/widgets/components/image_viewer/my_image_model.dart` | internal implementation | components / image_viewer | 1 | no |
 | `packages/nexa_ui/lib/src/widgets/components/image_viewer/my_image_viewer.dart` | internal implementation | components / image_viewer | 4 | no |
@@ -371,7 +372,7 @@ Files under `packages/*/lib/src/` are implementation details. Navigate them when
 | `packages/nexa_ui/lib/src/widgets/components/indexes/my_indexes_list.dart` | internal implementation | components / indexes | 1 | no |
 | `packages/nexa_ui/lib/src/widgets/components/indexes/sticky_header/index.dart` | internal export index | components / indexes | 0 | no |
 | `packages/nexa_ui/lib/src/widgets/components/indexes/sticky_header/sticky_header_render.dart` | internal implementation | components / indexes | 0 | no |
-| `packages/nexa_ui/lib/src/widgets/components/indexes/sticky_header/sticky_header_widget.dart` | internal implementation | components / indexes | 5 | no |
+| `packages/nexa_ui/lib/src/widgets/components/indexes/sticky_header/sticky_header_widget.dart` | internal implementation | components / indexes | 4 | no |
 | `packages/nexa_ui/lib/src/widgets/components/input/controllers/index.dart` | internal export index | components / input | 0 | no |
 | `packages/nexa_ui/lib/src/widgets/components/input/controllers/num_edit_controller.dart` | internal implementation | components / input | 1 | no |
 | `packages/nexa_ui/lib/src/widgets/components/input/controllers/text_edit_controller.dart` | internal implementation | components / input | 1 | no |
@@ -429,7 +430,7 @@ Files under `packages/*/lib/src/` are implementation details. Navigate them when
 | `packages/nexa_ui/lib/src/widgets/components/picker/my_picker_item.dart` | internal implementation | components / picker | 3 | no |
 | `packages/nexa_ui/lib/src/widgets/components/picker/no_wave_behavior.dart` | internal implementation | components / picker | 1 | no |
 | `packages/nexa_ui/lib/src/widgets/components/popover/index.dart` | internal export index | components / popover | 0 | no |
-| `packages/nexa_ui/lib/src/widgets/components/popover/modal_drawer_handle.dart` | internal implementation | components / popover | 1 | no |
+| `packages/nexa_ui/lib/src/widgets/components/popover/modal_drawer_handle.dart` | internal implementation | components / popover | 0 | no |
 | `packages/nexa_ui/lib/src/widgets/components/popover/popover.dart` | internal implementation | components / popover | 2 | no |
 | `packages/nexa_ui/lib/src/widgets/components/popup/index.dart` | internal export index | components / popup | 0 | no |
 | `packages/nexa_ui/lib/src/widgets/components/popup/my_popup_panel.dart` | internal implementation | components / popup | 4 | no |
@@ -442,7 +443,7 @@ Files under `packages/*/lib/src/` are implementation details. Navigate them when
 | `packages/nexa_ui/lib/src/widgets/components/rating_bar/index.dart` | internal export index | components / rating_bar | 0 | no |
 | `packages/nexa_ui/lib/src/widgets/components/rating_bar/my_rating_bar.dart` | internal implementation | components / rating_bar | 1 | no |
 | `packages/nexa_ui/lib/src/widgets/components/refresh/index.dart` | internal export index | components / refresh | 0 | no |
-| `packages/nexa_ui/lib/src/widgets/components/refresh/my_refresh_trigger.dart` | internal implementation | components / refresh | 9 | no |
+| `packages/nexa_ui/lib/src/widgets/components/refresh/my_refresh_trigger.dart` | internal implementation | components / refresh | 8 | no |
 | `packages/nexa_ui/lib/src/widgets/components/result/index.dart` | internal export index | components / result | 0 | no |
 | `packages/nexa_ui/lib/src/widgets/components/result/my_result.dart` | internal implementation | components / result | 2 | no |
 | `packages/nexa_ui/lib/src/widgets/components/select/index.dart` | internal export index | components / select | 0 | no |
@@ -549,12 +550,11 @@ Files under `packages/*/lib/src/` are implementation details. Navigate them when
 | `packages/nexa_ui/lib/src/widgets/form/focusable.dart` | internal implementation | forms / focusable | 3 | no |
 | `packages/nexa_ui/lib/src/widgets/form/form.dart` | internal implementation | forms / form | 5 | no |
 | `packages/nexa_ui/lib/src/widgets/form/index.dart` | internal export index | forms / index | 0 | no |
-| `packages/nexa_ui/lib/src/widgets/form/input_decorator.dart` | internal implementation | forms / input_decorator | 2 | no |
+| `packages/nexa_ui/lib/src/widgets/form/input_decorator.dart` | internal implementation | forms / input_decorator | 1 | no |
 | `packages/nexa_ui/lib/src/widgets/form/keyboard_toolbar.dart` | internal implementation | forms / keyboard_toolbar | 1 | no |
 | `packages/nexa_ui/lib/src/widgets/index.dart` | internal export index | core / general | 0 | no |
 | `packages/nexa_ui/lib/src/widgets/layout/adaptive_ui.dart` | internal implementation | layout / adaptive_ui | 7 | no |
 | `packages/nexa_ui/lib/src/widgets/layout/adaptive_widget.dart` | internal implementation | layout / adaptive_widget | 1 | no |
-| `packages/nexa_ui/lib/src/widgets/layout/alignments.dart` | internal implementation | layout / alignments | 8 | no |
 | `packages/nexa_ui/lib/src/widgets/layout/index.dart` | internal export index | layout / index | 0 | no |
 | `packages/nexa_ui/lib/src/widgets/layout/responsive.dart` | internal implementation | layout / responsive | 1 | no |
 | `packages/nexa_ui/lib/src/widgets/layout/responsive_visibility.dart` | internal implementation | layout / responsive_visibility | 1 | no |

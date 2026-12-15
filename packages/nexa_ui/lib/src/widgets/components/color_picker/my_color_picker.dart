@@ -403,7 +403,7 @@ class MyEyeDropperLayerState extends State<MyEyeDropperLayer> {
             ),
           ),
         ),
-        const Gap(8),
+        const MyGap(8),
         DecoratedBox(
           decoration: BoxDecoration(
             color: context.colorScheme.popover,
@@ -773,7 +773,7 @@ class _MyColorPickerState extends State<MyColorPicker> {
                                       MyTranslations.of(context).selectColor,
                                     ),
                               ),
-                              const Gap(16),
+                              const MyGap(16),
                               _MyColorPickerPanel(
                                 value: draft,
                                 initialMode: widget.initialMode,
@@ -796,7 +796,7 @@ class _MyColorPickerState extends State<MyColorPicker> {
                                   setDialogState(() => draft = color);
                                 },
                               ),
-                              const Gap(16),
+                              const MyGap(16),
                               Row(
                                 children: [
                                   if (widget.enableEyeDropper)
@@ -811,7 +811,7 @@ class _MyColorPickerState extends State<MyColorPicker> {
                                         _ColorPickerDialogResult.pick(draft),
                                       ),
                                     ),
-                                  if (widget.enableEyeDropper) const Gap(8),
+                                  if (widget.enableEyeDropper) const MyGap(8),
                                   if (widget.showHistory)
                                     MyButton(
                                       key: const Key(
@@ -836,7 +836,7 @@ class _MyColorPickerState extends State<MyColorPicker> {
                                     type: MyButtonType.outline,
                                     onTap: () => Navigator.of(context).pop(),
                                   ),
-                                  const Gap(8),
+                                  const MyGap(8),
                                   MyButton(
                                     key: const Key(
                                       'my-color-picker-dialog-save',
@@ -1046,7 +1046,7 @@ class _ColorPickerTrigger extends StatelessWidget {
                       overflow: TextOverflow.ellipsis,
                     ),
               ),
-              const Gap(10),
+              const MyGap(10),
               swatch,
             ],
           )
@@ -1233,7 +1233,7 @@ class _MyColorPickerPanelState extends State<_MyColorPickerPanel> {
                   child: AspectRatio(aspectRatio: 1, child: _buildPlane()),
                 ),
               ),
-              const Gap(12),
+              const MyGap(12),
               SizedBox(
                 width: 24,
                 child: RepaintBoundary(
@@ -1247,7 +1247,7 @@ class _MyColorPickerPanelState extends State<_MyColorPickerPanel> {
                 ),
               ),
               if (widget.showAlpha) ...[
-                const Gap(8),
+                const MyGap(8),
                 SizedBox(
                   width: 24,
                   child: RepaintBoundary(
@@ -1261,7 +1261,7 @@ class _MyColorPickerPanelState extends State<_MyColorPickerPanel> {
                 ),
               ],
               if (widget.showHistory && history != null) ...[
-                const Gap(12),
+                const MyGap(12),
                 SizedBox(
                   width: 68,
                   child: _ColorHistoryGrid(
@@ -1277,7 +1277,7 @@ class _MyColorPickerPanelState extends State<_MyColorPickerPanel> {
             ],
           ),
         ),
-        const Gap(12),
+        const MyGap(12),
         _buildControlRow(history, showHistoryButton: false),
       ],
     );
@@ -1297,7 +1297,7 @@ class _MyColorPickerPanelState extends State<_MyColorPickerPanel> {
           )
         else ...[
           AspectRatio(aspectRatio: 1, child: _buildPlane()),
-          const Gap(12),
+          const MyGap(12),
           SizedBox(
             height: 24,
             child: RepaintBoundary(
@@ -1311,7 +1311,7 @@ class _MyColorPickerPanelState extends State<_MyColorPickerPanel> {
             ),
           ),
           if (widget.showAlpha) ...[
-            const Gap(8),
+            const MyGap(8),
             SizedBox(
               height: 24,
               child: RepaintBoundary(
@@ -1325,7 +1325,7 @@ class _MyColorPickerPanelState extends State<_MyColorPickerPanel> {
             ),
           ],
         ],
-        const Gap(12),
+        const MyGap(12),
         _buildControlRow(history, showHistoryButton: true),
       ],
     );

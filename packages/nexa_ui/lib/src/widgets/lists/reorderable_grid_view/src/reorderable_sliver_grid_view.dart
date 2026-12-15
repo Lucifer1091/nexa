@@ -11,9 +11,9 @@ import 'sliver_grid_with_reorderable_pos_delegate.dart';
 ///
 /// Use it inside a [CustomScrollView]. Every item needs a key. Dropping an item
 /// calls [onReorder] with its old and new index.
-class ReorderableSliverGridView extends StatelessWidget {
-  /// Creates a [ReorderableSliverGridView] with a fixed number of columns.
-  const ReorderableSliverGridView({
+class MyReorderableSliverGridView extends StatelessWidget {
+  /// Creates a [MyReorderableSliverGridView] with a fixed number of columns.
+  const MyReorderableSliverGridView({
     required this.crossAxisCount,
     required this.mainAxisSpacing,
     required this.crossAxisSpacing,
@@ -33,26 +33,26 @@ class ReorderableSliverGridView extends StatelessWidget {
     this.dragEnableConfig,
   });
 
-  /// Creates a [ReorderableSliverGridView] with [crossAxisCount] columns and
+  /// Creates a [MyReorderableSliverGridView] with [crossAxisCount] columns and
   /// default spacing and aspect ratio.
-  const ReorderableSliverGridView.count({
+  const MyReorderableSliverGridView.count({
     required int crossAxisCount,
     required ReorderCallback onReorder,
     Key? key,
-    DragWidgetBuilder? dragWidgetBuilder,
-    ScrollSpeedController? scrollSpeedController,
-    PlaceholderBuilder? placeholderBuilder,
+    MyDragWidgetBuilder? dragWidgetBuilder,
+    MyScrollSpeedController? scrollSpeedController,
+    MyPlaceholderBuilder? placeholderBuilder,
     List<Widget>? footer,
     List<Widget>? header,
-    OnDragStart? onDragStart,
-    OnDragUpdate? onDragUpdate,
+    MyOnDragStart? onDragStart,
+    MyOnDragUpdate? onDragUpdate,
     double mainAxisSpacing = 0.0,
     double crossAxisSpacing = 0.0,
     double childAspectRatio = 1.0,
     Duration dragStartDelay = kLongPressTimeout,
     List<Widget> children = const <Widget>[],
     bool dragEnabled = true,
-    DragEnableConfig? dragEnableConfig,
+    MyDragEnableConfig? dragEnableConfig,
   }) : this(
          key: key,
          onReorder: onReorder,
@@ -97,7 +97,7 @@ class ReorderableSliverGridView extends StatelessWidget {
   /// Decides for each item whether it can be dragged.
   ///
   /// All items can be dragged when null.
-  final DragEnableConfig? dragEnableConfig;
+  final MyDragEnableConfig? dragEnableConfig;
 
   /// Called when an item is dropped at a new position.
   ///
@@ -105,20 +105,20 @@ class ReorderableSliverGridView extends StatelessWidget {
   final ReorderCallback onReorder;
 
   /// Builds the widget shown under the finger while dragging.
-  final DragWidgetBuilder? dragWidgetBuilder;
+  final MyDragWidgetBuilder? dragWidgetBuilder;
 
   /// Controls how fast the view scrolls while an item is dragged over its
   /// boundary.
-  final ScrollSpeedController? scrollSpeedController;
+  final MyScrollSpeedController? scrollSpeedController;
 
   /// Builds the placeholder shown where the dragged item would be dropped.
-  final PlaceholderBuilder? placeholderBuilder;
+  final MyPlaceholderBuilder? placeholderBuilder;
 
   /// Called when an item starts being dragged, with its index.
-  final OnDragStart? onDragStart;
+  final MyOnDragStart? onDragStart;
 
   /// Called when the position of the dragged item changes.
-  final OnDragUpdate? onDragUpdate;
+  final MyOnDragUpdate? onDragUpdate;
 
   /// The time a pointer must be held down on an item before dragging starts.
   final Duration dragStartDelay;

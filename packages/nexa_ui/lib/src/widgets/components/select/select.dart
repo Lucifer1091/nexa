@@ -1997,7 +1997,7 @@ class _MyOptionState<T> extends State<MyOption<T>> {
     super.initState();
     focusNode.addListener(_onFocusChange);
 
-    final inherited = context.read<_MySelectScope<T>>();
+    final inherited = context.readMy<_MySelectScope<T>>();
     final selected = inherited.controller.value.contains(widget.value);
     final session = context
         .findAncestorStateOfType<_MySelectOpenSessionState>();
@@ -2033,7 +2033,7 @@ class _MyOptionState<T> extends State<MyOption<T>> {
   @override
   Widget build(BuildContext context) {
     final theme = MyTheme.of(context);
-    final inheritedSelect = context.read<_MySelectScope<T>>();
+    final inheritedSelect = context.readMy<_MySelectScope<T>>();
 
     final effectiveHoveredBackgroundColor =
         widget.hoveredBackgroundColor ?? theme.colorScheme.accent;

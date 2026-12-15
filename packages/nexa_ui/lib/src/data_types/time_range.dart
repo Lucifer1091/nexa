@@ -6,7 +6,7 @@ import '../extensions/date/date_flutter.dart';
 
 /// Represents a daily time-of-day interval.
 ///
-/// A [TimeRange] can be:
+/// A [MyTimeRange] can be:
 /// - same-day (for example `09:00 -> 17:00`)
 /// - overnight (for example `22:00 -> 06:00`)
 /// - single-moment (`start == end`)
@@ -15,7 +15,7 @@ import '../extensions/date/date_flutter.dart';
 ///
 /// Example:
 /// ```dart
-/// final officeHours = TimeRange(
+/// final officeHours = MyTimeRange(
 ///   start: const TimeOfDay(hour: 9, minute: 0),
 ///   end: const TimeOfDay(hour: 17, minute: 0),
 /// );
@@ -23,9 +23,9 @@ import '../extensions/date/date_flutter.dart';
 /// print(officeHours.includes(DateTime(2026, 3, 8, 10, 30))); // true
 /// print(officeHours.includes(DateTime(2026, 3, 8, 20, 0)));  // false
 /// ```
-class TimeRange {
-  /// Creates a [TimeRange] from [start] to [end].
-  const TimeRange({required this.start, required this.end});
+class MyTimeRange {
+  /// Creates a [MyTimeRange] from [start] to [end].
+  const MyTimeRange({required this.start, required this.end});
 
   /// Start time-of-day of the range.
   final TimeOfDay start;
@@ -49,11 +49,11 @@ class TimeRange {
   ///
   /// Example:
   /// ```dart
-  /// final timeRange = TimeRange(
+  /// final timeRange = MyTimeRange(
   ///   start: TimeOfDay(hour: 9, minute: 0),
   ///   end: TimeOfDay(hour: 17, minute: 0),
   /// );
-  /// final nightRange = TimeRange(
+  /// final nightRange = MyTimeRange(
   ///   start: TimeOfDay(hour: 22, minute: 0),
   ///   end: TimeOfDay(hour: 6, minute: 0),
   /// );
@@ -69,7 +69,7 @@ class TimeRange {
   /// // Returns: 2023-06-12 22:00 to 2023-06-13 06:00
   ///
   /// // Same start/end: single-moment range on the same day
-  /// final pointRange = TimeRange(
+  /// final pointRange = MyTimeRange(
   ///   start: TimeOfDay(hour: 9, minute: 0),
   ///   end: TimeOfDay(hour: 9, minute: 0),
   /// ).toDateRange(monday);
@@ -96,7 +96,7 @@ class TimeRange {
   ///
   /// Example:
   /// ```dart
-  /// final workHours = TimeRange(
+  /// final workHours = MyTimeRange(
   ///   start: TimeOfDay(hour: 9, minute: 0),
   ///   end: TimeOfDay(hour: 17, minute: 0),
   /// );
@@ -108,7 +108,7 @@ class TimeRange {
   /// workHours.includes(evening);  // false
   ///
   /// // Works with midnight-crossing ranges
-  /// final nightShift = TimeRange(
+  /// final nightShift = MyTimeRange(
   ///   start: TimeOfDay(hour: 22, minute: 0),
   ///   end: TimeOfDay(hour: 6, minute: 0),
   /// );
@@ -139,7 +139,7 @@ class TimeRange {
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
-        (other is TimeRange && start == other.start && end == other.end);
+        (other is MyTimeRange && start == other.start && end == other.end);
   }
 
   @override

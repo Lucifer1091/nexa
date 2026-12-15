@@ -14,7 +14,7 @@ Use only the public imports shown below. Search exact APIs with `scripts/query_c
 
 ### Purpose
 
-A single action in a [MyActionSheet].
+A bottom sheet that offers a set of actions to pick from.
 
 ### Setup and platform
 
@@ -42,26 +42,7 @@ import 'package:nexa_ui/components/actions.dart';
 
 ### Related public symbols
 
-`ActionSheetItem`, `MyActionSheet`, `MyActionSheetAlign`, `MyActionSheetGrid`, `MyActionSheetGroup`, `MyActionSheetItemCallback`, `MyActionSheetItemWidget`, `MyActionSheetList`, `MyActionSheetTheme`, `buildCancelButton`, `getMainAxisAlignment`
-
-### `ActionSheetItem`
-
-- Kind: class
-- Import: `package:nexa_ui/components/actions.dart`
-- Source: `packages/nexa_ui/lib/src/widgets/components/action_sheet/my_action_sheet_item.dart`
-- Signature: `class ActionSheetItem`
-
-A single action in a [MyActionSheet].
-
-Owned public members:
-- `ActionSheetItem ({required this.label, this.textStyle, this.icon, this.badge, this.disabled = false, this.iconSize, this.group})`
-- `final MyBadge? badge;`
-- `final String label;`
-- `final String? group;`
-- `final TextStyle? textStyle;`
-- `final Widget? icon;`
-- `final bool disabled;`
-- `final double? iconSize;`
+`MyActionSheet`, `MyActionSheetAlign`, `MyActionSheetGrid`, `MyActionSheetGroup`, `MyActionSheetItem`, `MyActionSheetItemCallback`, `MyActionSheetItemWidget`, `MyActionSheetList`, `MyActionSheetTheme`, `buildCancelButton`, `getMainAxisAlignment`
 
 ### `MyActionSheet`
 
@@ -82,8 +63,8 @@ helpers to show a sheet without keeping an instance.
 MyActionSheet.showListActionSheet(
   context,
   items: [
-    ActionSheetItem(label: 'Edit'),
-    ActionSheetItem(label: 'Delete', disabled: true),
+    MyActionSheetItem(label: 'Edit'),
+    MyActionSheetItem(label: 'Delete', disabled: true),
   ],
   onSelected: (item, index) => debugPrint(item.label),
 );
@@ -92,7 +73,7 @@ MyActionSheet.showListActionSheet(
 Owned public members:
 - `MyActionSheet (this.context, {required this.items, this.align = MyActionSheetAlign.center, this.cancelText, this.count = 8, this.rows = 2, this.itemHeight = 96.0, this.itemMinWidth = 80.0, this.description, this.showCancel = true, this.showPagination = false, this.scrollable = false, this.theme = MyActionSheetTheme.list, this.visible = false, this.onCancel, this.onClose, this.onSelected, this.showOverlay = true, this.closeOnOverlayClick = true, this.useSafeArea = true})`
 - `final BuildContext context;`
-- `final List<ActionSheetItem> items;`
+- `final List<MyActionSheetItem> items;`
 - `final MyActionSheetAlign align;`
 - `final MyActionSheetItemCallback? onSelected;`
 - `final MyActionSheetTheme theme;`
@@ -111,9 +92,9 @@ Owned public members:
 - `final double itemMinWidth;`
 - `final int count;`
 - `final int rows;`
-- `static void showGridActionSheet (BuildContext context, {required List<ActionSheetItem> items, MyActionSheetAlign align = MyActionSheetAlign.center, String? cancelText, bool showCancel = true, MyActionSheetItemCallback? onSelected, bool showOverlay = true, bool closeOnOverlayClick = true, int count = 8, int rows = 2, double itemHeight = 96.0, double itemMinWidth = 80.0, bool scrollable = false, bool showPagination = false, VoidCallback? onCancel, String? description, VoidCallback? onClose, bool useSafeArea = true})`
-- `static void showGroupActionSheet (BuildContext context, {required List<ActionSheetItem> items, MyActionSheetAlign align = MyActionSheetAlign.left, String? cancelText, bool showCancel = true, MyActionSheetItemCallback? onSelected, bool showOverlay = true, bool closeOnOverlayClick = true, double itemHeight = 96.0, double itemMinWidth = 80.0, VoidCallback? onCancel, VoidCallback? onClose, bool useSafeArea = true})`
-- `static void showListActionSheet (BuildContext context, {required List<ActionSheetItem> items, MyActionSheetAlign align = MyActionSheetAlign.center, String? cancelText, bool showCancel = true, VoidCallback? onCancel, MyActionSheetItemCallback? onSelected, bool showOverlay = true, bool closeOnOverlayClick = true, VoidCallback? onClose, bool useSafeArea = true})`
+- `static void showGridActionSheet (BuildContext context, {required List<MyActionSheetItem> items, MyActionSheetAlign align = MyActionSheetAlign.center, String? cancelText, bool showCancel = true, MyActionSheetItemCallback? onSelected, bool showOverlay = true, bool closeOnOverlayClick = true, int count = 8, int rows = 2, double itemHeight = 96.0, double itemMinWidth = 80.0, bool scrollable = false, bool showPagination = false, VoidCallback? onCancel, String? description, VoidCallback? onClose, bool useSafeArea = true})`
+- `static void showGroupActionSheet (BuildContext context, {required List<MyActionSheetItem> items, MyActionSheetAlign align = MyActionSheetAlign.left, String? cancelText, bool showCancel = true, MyActionSheetItemCallback? onSelected, bool showOverlay = true, bool closeOnOverlayClick = true, double itemHeight = 96.0, double itemMinWidth = 80.0, VoidCallback? onCancel, VoidCallback? onClose, bool useSafeArea = true})`
+- `static void showListActionSheet (BuildContext context, {required List<MyActionSheetItem> items, MyActionSheetAlign align = MyActionSheetAlign.center, String? cancelText, bool showCancel = true, VoidCallback? onCancel, MyActionSheetItemCallback? onSelected, bool showOverlay = true, bool closeOnOverlayClick = true, VoidCallback? onClose, bool useSafeArea = true})`
 - `void close ()`
 - `void open ()`
 - `void show ()`
@@ -148,7 +129,7 @@ true.
 Owned public members:
 - `State<MyActionSheetGrid> createState ()`
 - `const MyActionSheetGrid ({required this.items, super.key, this.description, this.align = MyActionSheetAlign.center, this.count = 8, this.rows = 2, this.cancelText, this.showCancel = true, this.showPagination = false, this.scrollable = false, this.onCancel, this.onSelected, this.itemHeight = 96.0, this.itemMinWidth = 80.0, this.useSafeArea = true})`
-- `final List<ActionSheetItem> items;`
+- `final List<MyActionSheetItem> items;`
 - `final MyActionSheetAlign align;`
 - `final MyActionSheetItemCallback? onSelected;`
 - `final String? cancelText;`
@@ -172,12 +153,12 @@ Owned public members:
 
 The group layout of a [MyActionSheet]: one titled row of items per group.
 
-Items whose [ActionSheetItem.group] is null are not shown.
+Items whose [MyActionSheetItem.group] is null are not shown.
 
 Owned public members:
 - `Widget build (BuildContext context)`
 - `const MyActionSheetGroup ({required this.items, super.key, this.align = MyActionSheetAlign.left, this.cancelText, this.showCancel = true, this.onCancel, this.onSelected, this.itemHeight = 96.0, this.itemMinWidth = 80.0, this.radius = 32.0, this.useSafeArea = true})`
-- `final List<ActionSheetItem> items;`
+- `final List<MyActionSheetItem> items;`
 - `final MyActionSheetAlign align;`
 - `final MyActionSheetItemCallback? onSelected;`
 - `final String? cancelText;`
@@ -188,12 +169,31 @@ Owned public members:
 - `final double itemMinWidth;`
 - `final double radius;`
 
+### `MyActionSheetItem`
+
+- Kind: class
+- Import: `package:nexa_ui/components/actions.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/action_sheet/my_action_sheet_item.dart`
+- Signature: `class MyActionSheetItem`
+
+A single action in a [MyActionSheet].
+
+Owned public members:
+- `MyActionSheetItem ({required this.label, this.textStyle, this.icon, this.badge, this.disabled = false, this.iconSize, this.group})`
+- `final MyBadge? badge;`
+- `final String label;`
+- `final String? group;`
+- `final TextStyle? textStyle;`
+- `final Widget? icon;`
+- `final bool disabled;`
+- `final double? iconSize;`
+
 ### `MyActionSheetItemCallback`
 
 - Kind: typedef
 - Import: `package:nexa_ui/components/actions.dart`
 - Source: `packages/nexa_ui/lib/src/widgets/components/action_sheet/my_action_sheet.dart`
-- Signature: `typedef MyActionSheetItemCallback = void Function(ActionSheetItem item, int index);`
+- Signature: `typedef MyActionSheetItemCallback = void Function(MyActionSheetItem item, int index);`
 
 Signature of the callback invoked when an item is selected.
 
@@ -214,7 +214,7 @@ route.
 Owned public members:
 - `State<MyActionSheetItemWidget> createState ()`
 - `const MyActionSheetItemWidget ({required this.index, super.key, this.item, this.onSelected})`
-- `final ActionSheetItem? item;`
+- `final MyActionSheetItem? item;`
 - `final MyActionSheetItemCallback? onSelected;`
 - `final int index;`
 
@@ -230,7 +230,7 @@ The list layout of a [MyActionSheet]: one tappable row per item.
 Owned public members:
 - `Widget build (BuildContext context)`
 - `const MyActionSheetList ({required this.items, super.key, this.align = MyActionSheetAlign.center, this.cancelText, this.description, this.showCancel = true, this.onCancel, this.onSelected, this.useSafeArea = true, this.radius = 32})`
-- `final List<ActionSheetItem> items;`
+- `final List<MyActionSheetItem> items;`
 - `final MyActionSheetAlign align;`
 - `final MyActionSheetItemCallback? onSelected;`
 - `final String? cancelText;`

@@ -7,7 +7,7 @@ import 'package:nexa_theme/nexa_theme.dart';
 import '../models/toast_style.dart';
 
 /// A container that lays out the leading, title and trailing widgets of a
-/// toast with the background, border and shadow of a [ToastStyle].
+/// toast with the background, border and shadow of a [MyToastStyle].
 class ToastContainerWidget extends StatelessWidget {
   /// Creates a [ToastContainerWidget].
   const ToastContainerWidget({
@@ -16,7 +16,7 @@ class ToastContainerWidget extends StatelessWidget {
     required this.trailing,
     required this.expandTitleWidth,
     super.key,
-    this.toastStyle = const ToastStyle(),
+    this.toastStyle = const MyToastStyle(),
   });
 
   /// The widget to display at the start of the message
@@ -30,7 +30,7 @@ class ToastContainerWidget extends StatelessWidget {
   final Widget? trailing;
 
   /// Styling of the toast
-  final ToastStyle toastStyle;
+  final MyToastStyle toastStyle;
 
   /// Expand the width of the title
   final bool expandTitleWidth;

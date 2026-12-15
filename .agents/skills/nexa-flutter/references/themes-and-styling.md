@@ -9,6 +9,7 @@ Use only the public imports shown below. Search exact APIs with `scripts/query_c
 - [Color Schemes](#color-schemes)
 - [Material Theme](#material-theme)
 - [My Theme Picker](#my-theme-picker)
+- [My Ui Defaults](#my-ui-defaults)
 - [My Ui Layer](#my-ui-layer)
 - [Scroll Wrapper](#scroll-wrapper)
 - [Theme](#theme)
@@ -746,6 +747,97 @@ Owned public members:
 - `final ThemeMode mode;`
 - `int get hashCode`
 
+## My Ui Defaults
+
+### Purpose
+
+App-wide defaults for nexa_ui components, provided to a subtree.
+
+### Setup and platform
+
+No conditional platform restriction is declared for this family under `packages/*/lib/`.
+
+### Minimal supported import
+
+Preferred imports:
+- `package:nexa_ui/nexa_ui.dart`
+
+```dart
+import 'package:nexa_ui/nexa_ui.dart';
+```
+
+### State, callbacks, and async
+
+- No public controller type is declared in this family.
+- No callback-bearing public type was detected.
+- No public `Future` or `Stream` signature was detected.
+
+### Common mistakes
+
+- Do not import the defining `lib/src/` file.
+- Do not infer parameters or defaults beyond the signatures below.
+
+### Related public symbols
+
+`MyUIDefaults`, `MyUIDefaultsScope`
+
+### `MyUIDefaults`
+
+- Kind: class
+- Import: `package:nexa_ui/nexa_ui.dart`
+- Source: `packages/nexa_ui/lib/src/themes/my_ui_defaults.dart`
+- Signature: `@immutable class MyUIDefaults with Diagnosticable`
+
+App-wide defaults for nexa_ui components, provided to a subtree.
+
+Pass one to `MyUILayer(defaults: ...)`, or wrap a subtree in
+[MyUIDefaultsScope] to override it there. Components read it with
+[MyUIDefaults.of], and an argument passed to a component always takes
+precedence over these defaults. Without a scope, `const MyUIDefaults()` is
+used.
+
+Example:
+```dart
+MyUILayer(
+  theme: MyColorScheme.fromName('blue'),
+  defaults: const MyUIDefaults(
+    delayedBuilderDelay: Duration(milliseconds: 100),
+  ),
+  child: child,
+)
+```
+
+Owned public members:
+- `MyUIDefaults copyWith ({MyDataHandlerConfig? dataHandler, Duration? delayedBuilderDelay, Duration? delayedBuilderFadeDuration, Widget? delayedBuilderPlaceholder})`
+- `bool operator == (Object other)`
+- `const MyUIDefaults ({this.dataHandler = const MyDataHandlerConfig(), this.delayedBuilderDelay = const Duration(milliseconds: 200), this.delayedBuilderFadeDuration = const Duration(milliseconds: 300), this.delayedBuilderPlaceholder})`
+- `final Duration delayedBuilderDelay;`
+- `final Duration delayedBuilderFadeDuration;`
+- `final MyDataHandlerConfig dataHandler;`
+- `final Widget? delayedBuilderPlaceholder;`
+- `int get hashCode`
+- `static MyUIDefaults of (BuildContext context, {bool listen = true})`
+- `static MyUIDefaults? maybeOf (BuildContext context, {bool listen = true})`
+- `void debugFillProperties (DiagnosticPropertiesBuilder properties)`
+
+### `MyUIDefaultsScope`
+
+- Kind: class
+- Import: `package:nexa_ui/nexa_ui.dart`
+- Source: `packages/nexa_ui/lib/src/themes/my_ui_defaults.dart`
+- Signature: `class MyUIDefaultsScope extends InheritedWidget`
+
+Provides [MyUIDefaults] to the components below it.
+
+`MyUILayer` inserts one when its `defaults` argument is given. Nest another
+scope to change the defaults for part of the app, for example with
+`MyUIDefaults.of(context).copyWith(...)`.
+
+Owned public members:
+- `bool updateShouldNotify (MyUIDefaultsScope oldWidget)`
+- `const MyUIDefaultsScope ({required this.defaults, required super.child, super.key})`
+- `final MyUIDefaults defaults;`
+
 ## My Ui Layer
 
 ### Purpose
@@ -811,17 +903,19 @@ The root widget of a nexa_ui application.
 Place it above the app content, for example in `MaterialApp.builder`. It
 provides the [MyTheme] (selected from [theme] and [darkTheme] by
 [themeMode]), the translations, a [MyOverlayScope] with the toast and
-loading controllers, and scroll behavior for the subtree.
+loading controllers, the component [MyUIDefaults], and scroll behavior for
+the subtree.
 
 Owned public members:
 - `Widget build (BuildContext context)`
-- `const MyUILayer ({required this.theme, super.key, this.child, this.builder, this.darkTheme, this.themeMode = ThemeMode.system, this.typography, this.enableThemeAnimation = true, this.enableFocusOutline = true, this.duration, this.translationsResolver, this.platform})`
+- `const MyUILayer ({required this.theme, super.key, this.child, this.builder, this.darkTheme, this.themeMode = ThemeMode.system, this.typography, this.enableThemeAnimation = true, this.enableFocusOutline = true, this.duration, this.translationsResolver, this.platform, this.defaults})`
 - `final Duration? duration;`
 - `final MyColorScheme theme;`
 - `final MyColorScheme? darkTheme;`
 - `final MyPlatformDelegate? platform;`
 - `final MyTranslationsResolver? translationsResolver;`
 - `final MyTypography? typography;`
+- `final MyUIDefaults? defaults;`
 - `final ThemeMode themeMode;`
 - `final Widget Function(BuildContext context, Widget? child)? builder;`
 - `final Widget? child;`

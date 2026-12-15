@@ -83,7 +83,7 @@ void main() {
               child: Text('dotted'),
             ),
             const MyDottedBorder(color: Color(0xFFFF0000), child: Text('d2')),
-            const GradientBorder(
+            const MyGradientBorder(
               gradient: LinearGradient(
                 colors: [Color(0xFFFF0000), Color(0xFF0000FF)],
               ),
@@ -92,7 +92,7 @@ void main() {
               borderRadius: 6,
               child: Text('gradient border'),
             ),
-            const GradientWidget(
+            const MyGradientWidget(
               gradient: LinearGradient(
                 colors: [Color(0xFFFF0000), Color(0xFF0000FF)],
               ),

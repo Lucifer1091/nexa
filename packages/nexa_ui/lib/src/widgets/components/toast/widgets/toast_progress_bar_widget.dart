@@ -22,10 +22,10 @@ class ToastProgressBarWidget extends StatelessWidget {
   /// The style that provides the color of the bar.
   ///
   /// The color defaults to the theme primary color.
-  final ToastStyle toastStyle;
+  final MyToastStyle toastStyle;
 
   /// The setting that provides the height of the bar, clamped between 2 and 8.
-  final SlidingToastSetting toastSetting;
+  final MySlidingToastSetting toastSetting;
 
   @override
   Widget build(BuildContext context) {

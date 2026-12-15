@@ -14,16 +14,22 @@ class MyAnimationsPage extends StatefulWidget {
 
 class _MyAnimationsPageState extends State<MyAnimationsPage> {
   static const List<_RouteAnimationOption> _routeOptions = [
-    _RouteAnimationOption(label: 'Fade', animation: PageRouteAnimation.Fade),
-    _RouteAnimationOption(label: 'Scale', animation: PageRouteAnimation.Scale),
+    _RouteAnimationOption(label: 'Fade', animation: MyPageRouteAnimation.Fade),
+    _RouteAnimationOption(
+      label: 'Scale',
+      animation: MyPageRouteAnimation.Scale,
+    ),
     _RouteAnimationOption(
       label: 'Rotate',
-      animation: PageRouteAnimation.Rotate,
+      animation: MyPageRouteAnimation.Rotate,
     ),
-    _RouteAnimationOption(label: 'Slide', animation: PageRouteAnimation.Slide),
+    _RouteAnimationOption(
+      label: 'Slide',
+      animation: MyPageRouteAnimation.Slide,
+    ),
     _RouteAnimationOption(
       label: 'Bottom Top',
-      animation: PageRouteAnimation.SlideBottomTop,
+      animation: MyPageRouteAnimation.SlideBottomTop,
     ),
   ];
 
@@ -148,7 +154,7 @@ class _MyAnimationsPageState extends State<MyAnimationsPage> {
   Widget _buildRippleDemo(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16),
-      child: RippleWave(
+      child: MyRippleWave(
         color: context.colorScheme.primary,
         child: MyAvatar(type: MyAvatarType.initials, initials: 'AA'),
       ).sizedBox(height: 200, width: 200),
@@ -176,15 +182,15 @@ class _MyAnimationsPageState extends State<MyAnimationsPage> {
             color: context.colorScheme.secondaryForeground,
             fontWeight: FontWeight.w600,
           ),
-          child: AnimatedTextKit(
+          child: MyAnimatedTextKit(
             repeatForever: true,
             pause: Duration(milliseconds: 650),
             displayFullTextOnTap: true,
             stopPauseOnTap: true,
             texts: [
-              AnimatedTypewriter('Syncing animation tokens...'),
-              AnimatedTypewriter('Preparing mock route previews...'),
-              AnimatedTypewriter('Animations now live in Base section.'),
+              MyAnimatedTypewriter('Syncing animation tokens...'),
+              MyAnimatedTypewriter('Preparing mock route previews...'),
+              MyAnimatedTypewriter('Animations now live in Base section.'),
             ],
           ),
         ),
@@ -204,21 +210,21 @@ class _MyAnimationsPageState extends State<MyAnimationsPage> {
                 fontWeight: FontWeight.w700,
                 letterSpacing: 0.5,
               ),
-          child: AnimatedTextKit(
+          child: MyAnimatedTextKit(
             repeatForever: true,
             pause: const Duration(milliseconds: 800),
             texts: [
-              AnimatedTextReveal(
+              MyAnimatedTextReveal(
                 'SECURING CONNECTION',
                 duration: const Duration(milliseconds: 1400),
                 characters: '01',
               ),
-              AnimatedTextReveal(
+              MyAnimatedTextReveal(
                 'DEPLOYMENT READY',
                 duration: const Duration(milliseconds: 1200),
                 characters: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789',
               ),
-              AnimatedTextReveal(
+              MyAnimatedTextReveal(
                 'COMMON TOOLS ONLINE',
                 duration: const Duration(milliseconds: 1300),
                 characters: '#%&@!?ABCDEFGHIJKLMNOPQRSTUVWXYZ',
@@ -242,7 +248,7 @@ class _MyAnimationsPageState extends State<MyAnimationsPage> {
         children: [
           SizedBox(
             height: 160,
-            child: AnimatedHover(
+            child: MyAnimatedHover(
               shadow: MyBoxShadows.md.first,
               builder: (context, hovering) {
                 return Container(
@@ -254,7 +260,7 @@ class _MyAnimationsPageState extends State<MyAnimationsPage> {
           ).expanded(),
           SizedBox(
             height: 160,
-            child: AnimatedHover(
+            child: MyAnimatedHover(
               shadow: MyBoxShadows.md.first,
               depth: 10,
               depthColor: Colors.red,
@@ -338,7 +344,7 @@ class _FadeScaleDemoState extends State<_FadeScaleDemo> {
             children: items.mapIndexed((index, item) {
               return SizedBox(
                 width: 200,
-                child: AnimatedFadeScale(
+                child: MyAnimatedFadeScale(
                   key: ValueKey('fade-card-$index-$_fadeScaleSeed'),
                   delay: Duration(milliseconds: 120 * index),
                   child: _FeatureCard(card: item),
@@ -398,7 +404,7 @@ class _BounceDemoState extends State<_BounceDemo> {
             children: items.mapIndexed((index, item) {
               return SizedBox(
                 width: 200,
-                child: AnimatedBounce(
+                child: MyAnimatedBounce(
                   key: ValueKey('bounce-$index-$_bounceSeed'),
                   child: _FeatureCard(card: item),
                 ),
@@ -447,7 +453,7 @@ class _AnimatedValueDemoState extends State<_AnimatedValueDemo> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           _SurfaceCard(
-            child: AnimatedValueBuilder<double>(
+            child: MyAnimatedValueBuilder<double>(
               initialValue: _metrics.first.value.toDouble(),
               value: selectedMetric.value.toDouble(),
               duration: const Duration(milliseconds: 500),
@@ -539,7 +545,7 @@ class _RepeatedAnimationDemoState extends State<_RepeatedAnimationDemo> {
               height: 140,
               child: ClipRect(
                 child: Center(
-                  child: RepeatedAnimationBuilder<Offset>(
+                  child: MyRepeatedAnimationBuilder<Offset>(
                     play: _play,
                     start: const Offset(-100, 0),
                     end: const Offset(100, 0),
@@ -561,7 +567,7 @@ class _RepeatedAnimationDemoState extends State<_RepeatedAnimationDemo> {
               ),
             ),
           ),
-          const Gap(24),
+          const MyGap(24),
           MyButton(
             text: _play ? 'Stop' : 'Play',
             type: MyButtonType.outline,
@@ -619,7 +625,7 @@ class _FadeSlideDemoState extends State<_FadeSlideDemo> {
         children: [
           SizedBox(
             width: 360,
-            child: AnimatedFadeSlide(
+            child: MyAnimatedFadeSlide(
               transitionKey: ValueKey(_storyIndex),
               child: _FeatureCard(card: items[_storyIndex]),
             ),
@@ -630,7 +636,7 @@ class _FadeSlideDemoState extends State<_FadeSlideDemo> {
             type: MyButtonType.outline,
             onTap: () {
               setState(() {
-                _storyIndex = CommonUtils.randomInt(3);
+                _storyIndex = MyCommonUtils.randomInt(3);
               });
             },
           ),
@@ -683,7 +689,7 @@ class _ShakeDemoState extends State<_ShakeDemo> {
             spacing: 16,
             runSpacing: 16,
             children: _shakeIcons.mapIndexed((index, item) {
-              return AnimatedShake(
+              return MyAnimatedShake(
                 enabled: _isShaking,
                 delay: Duration(milliseconds: index * 70),
                 child: _ShakeDemoIcon(item: item, showRemoveBadge: _isShaking),
@@ -720,7 +726,7 @@ class _OnTapScalerDemoState extends State<_OnTapScalerDemo> {
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16),
-      child: AnimatedOnTap(
+      child: MyAnimatedOnTap(
         onTap: () {
           setState(() {
             _tapCount++;
@@ -998,7 +1004,7 @@ class _RouteAnimationOption {
   const _RouteAnimationOption({required this.label, required this.animation});
 
   final String label;
-  final PageRouteAnimation animation;
+  final MyPageRouteAnimation animation;
 }
 
 class _MockAppIcon {
@@ -1042,7 +1048,7 @@ class _BlurredCardState extends State<_BlurredCard> {
         color: Color(0x1FFFFFFF),
         borderRadius: MyBorderRadius.large,
       ),
-      child: AnimatedBlur(
+      child: MyAnimatedBlur(
         blur: _isBlurred ? maxBlurAmount : minBlurAmount,
         duration: Duration(milliseconds: 200),
         curve: Curves.linear,

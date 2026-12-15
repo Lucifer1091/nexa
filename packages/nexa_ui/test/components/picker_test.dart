@@ -222,9 +222,9 @@ void main() {
     });
   });
 
-  group('MultiLinkedPickerModel', () {
+  group('MyMultiLinkedPickerModel', () {
     test('handles leaf values and short paths', () {
-      final model = MultiLinkedPickerModel(
+      final model = MyMultiLinkedPickerModel(
         data: const {
           'a': {
             'x': 'leaf',

@@ -8,12 +8,12 @@ import 'package:nexa_theme/nexa_theme.dart';
 /// This widget allows users to navigate back by pressing the back button
 /// twice within a 2-second window. It displays a customizable message
 /// prompting the user for the second press.
-class DoublePressBackWidget extends StatefulWidget {
-  /// Creates a [DoublePressBackWidget] around [child].
+class MyDoublePressBackWidget extends StatefulWidget {
+  /// Creates a [MyDoublePressBackWidget] around [child].
   ///
   /// The first back press shows [message] in a SnackBar, a second press within
   /// two seconds pops the route and calls [onWillPop].
-  const DoublePressBackWidget({
+  const MyDoublePressBackWidget({
     required this.child,
     super.key,
     this.message,
@@ -32,10 +32,10 @@ class DoublePressBackWidget extends StatefulWidget {
   final VoidCallback? onWillPop;
 
   @override
-  State<DoublePressBackWidget> createState() => _DoublePressBackWidgetState();
+  State<MyDoublePressBackWidget> createState() => _DoublePressBackWidgetState();
 }
 
-class _DoublePressBackWidgetState extends State<DoublePressBackWidget> {
+class _DoublePressBackWidgetState extends State<MyDoublePressBackWidget> {
   DateTime? _currentBackPressTime;
   Timer? _resetTimer;
 

@@ -238,10 +238,10 @@ class MyToastPage extends StatelessWidget {
       onTap: () {
         MyToast.init(
           context: context,
-          setting: SlidingToastSetting(
+          setting: MySlidingToastSetting(
             expandOnHover: true,
             toastAlignment: Alignment.topCenter,
-            toastStartPosition: ToastPosition.top,
+            toastStartPosition: MyToastPosition.top,
           ),
         );
         MyToast.simple(
@@ -261,10 +261,10 @@ class MyToastPage extends StatelessWidget {
       onTap: () {
         MyToast.init(
           context: context,
-          setting: SlidingToastSetting(
+          setting: MySlidingToastSetting(
             pauseOnHover: true,
             toastAlignment: Alignment.topCenter,
-            toastStartPosition: ToastPosition.top,
+            toastStartPosition: MyToastPosition.top,
           ),
         );
 

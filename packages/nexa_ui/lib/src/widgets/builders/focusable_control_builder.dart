@@ -4,13 +4,13 @@ import 'package:material_ui/material_ui.dart';
 /// Builds a focusable, hoverable and pressable control.
 ///
 /// Wraps the widget returned by [builder] with a [FocusableActionDetector] and
-/// a gesture detector, and passes the current [FocusableControlState] so the
+/// a gesture detector, and passes the current [MyFocusableControlState] so the
 /// content can react to hover, focus and press changes. Pressing is also
 /// triggered by the keyboard through [ActivateIntent] (usually space and
 /// enter).
-class FocusableControlBuilder extends StatefulWidget {
-  /// Creates a [FocusableControlBuilder].
-  const FocusableControlBuilder({
+class MyFocusableControlBuilder extends StatefulWidget {
+  /// Creates a [MyFocusableControlBuilder].
+  const MyFocusableControlBuilder({
     required this.builder,
     super.key,
     this.onPressed,
@@ -29,8 +29,8 @@ class FocusableControlBuilder extends StatefulWidget {
     this.descendantsAreTraversable = true,
   });
 
-  /// Return a widget representing the control based on the current [FocusableControlState]
-  final Widget Function(BuildContext context, FocusableControlState control)
+  /// Return a widget representing the control based on the current [MyFocusableControlState]
+  final Widget Function(BuildContext context, MyFocusableControlState control)
   builder;
 
   /// Called when the control is pressed.
@@ -40,11 +40,11 @@ class FocusableControlBuilder extends StatefulWidget {
   final VoidCallback? onLongPressed;
 
   /// Called after the hover state has changed.
-  final void Function(BuildContext context, FocusableControlState control)?
+  final void Function(BuildContext context, MyFocusableControlState control)?
   onHoverChanged;
 
   /// Called after the focus state has changed.
-  final void Function(BuildContext context, FocusableControlState control)?
+  final void Function(BuildContext context, MyFocusableControlState control)?
   onFocusChanged;
 
   /// Optional: If not null, the control will be marked as a semantic button and given a label.
@@ -78,12 +78,12 @@ class FocusableControlBuilder extends StatefulWidget {
   final bool descendantsAreTraversable;
 
   @override
-  State<FocusableControlBuilder> createState() => FocusableControlState();
+  State<MyFocusableControlBuilder> createState() => MyFocusableControlState();
 }
 
-/// The state of a [FocusableControlBuilder] widget.
+/// The state of a [MyFocusableControlBuilder] widget.
 /// This is passed to the builder function, and can be used to determine the current state of the control.
-class FocusableControlState extends State<FocusableControlBuilder> {
+class MyFocusableControlState extends State<MyFocusableControlBuilder> {
   final FocusNode _focusNode = FocusNode();
 
   /// The focus node of the control.
@@ -110,14 +110,14 @@ class FocusableControlState extends State<FocusableControlBuilder> {
   /// Whether the control is currently being pressed.
   bool get isPressed => _isPressed;
 
-  /// Whether [FocusableControlBuilder.onPressed] is set.
+  /// Whether [MyFocusableControlBuilder.onPressed] is set.
   bool get hasPressHandler => widget.onPressed != null;
 
   bool _wasHovered = false;
 
   /// Whether the control was hovered before the latest hover change.
   ///
-  /// The value is updated after [FocusableControlBuilder.onHoverChanged] runs,
+  /// The value is updated after [MyFocusableControlBuilder.onHoverChanged] runs,
   /// so inside that callback it still holds the previous state.
   bool get wasHovered => _wasHovered;
 
@@ -125,7 +125,7 @@ class FocusableControlState extends State<FocusableControlBuilder> {
 
   /// Whether the control was focused before the latest focus change.
   ///
-  /// The value is updated after [FocusableControlBuilder.onFocusChanged] runs,
+  /// The value is updated after [MyFocusableControlBuilder.onFocusChanged] runs,
   /// so inside that callback it still holds the previous state.
   bool get wasFocused => _wasFocused;
 

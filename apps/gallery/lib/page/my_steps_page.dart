@@ -35,15 +35,15 @@ class _MyStepsPageState extends State<MyStepsPage> {
         //       builder: (context) {
         //         return Row(
         //           children: [
-        //             Gap(16),
+        //             MyGap(16),
         //             MyButton(
         //               text: 'Previous',
         //               type: MyButtonType.outline,
         //               onTap: controller.previous,
         //             ),
-        //             Gap(16),
+        //             MyGap(16),
         //             MyButton(text: 'Next', onTap: controller.next),
-        //             Gap(16),
+        //             MyGap(16),
         //           ],
         //         );
         //       },

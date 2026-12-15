@@ -33,7 +33,7 @@ class ToastSlider extends StatefulWidget {
   });
 
   /// The toast controller for removing the overlay
-  final ToastController toastController;
+  final MyToastHandle toastController;
 
   /// The widget to display at the start of the message
   final Widget? leading;
@@ -46,10 +46,10 @@ class ToastSlider extends StatefulWidget {
   final Widget? trailing;
 
   /// The setting for the sliding animation
-  final SlidingToastSetting toastSetting;
+  final MySlidingToastSetting toastSetting;
 
   /// The style of the toast
-  final ToastStyle toastStyle;
+  final MyToastStyle toastStyle;
 
   /// Vertical stack offset for concurrent toasts.
   final double stackOffsetY;
@@ -72,8 +72,8 @@ class ToastSlider extends StatefulWidget {
 
 class _ToastSliderState extends State<ToastSlider>
     with TickerProviderStateMixin {
-  late final SlidingToastSetting toastSetting;
-  late final ToastStyle toastStyle;
+  late final MySlidingToastSetting toastSetting;
+  late final MyToastStyle toastStyle;
   late final AnimationController slideController;
   late final AnimationController sizeController;
   late final Animation<Offset> slideAnimation;

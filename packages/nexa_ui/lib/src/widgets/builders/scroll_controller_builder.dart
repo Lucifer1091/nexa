@@ -1,12 +1,12 @@
 import 'package:material_ui/material_ui.dart';
 
-/// {@template ScrollControllerBuilder}
+/// {@template MyScrollControllerBuilder}
 /// A widget that exposes a ScrollController to the child, thereby allowing
 /// widgets that require a ScrollController to be fully declarative.
 /// {@endtemplate}
-class ScrollControllerBuilder extends StatefulWidget {
-  /// {@macro ScrollControllerBuilder}
-  const ScrollControllerBuilder({
+class MyScrollControllerBuilder extends StatefulWidget {
+  /// {@macro MyScrollControllerBuilder}
+  const MyScrollControllerBuilder({
     required this.builder,
     super.key,
     this.listener,
@@ -20,11 +20,11 @@ class ScrollControllerBuilder extends StatefulWidget {
   final void Function(ScrollController controller)? listener;
 
   @override
-  State<ScrollControllerBuilder> createState() =>
+  State<MyScrollControllerBuilder> createState() =>
       _ScrollControllerBuilderState();
 }
 
-class _ScrollControllerBuilderState extends State<ScrollControllerBuilder> {
+class _ScrollControllerBuilderState extends State<MyScrollControllerBuilder> {
   late ScrollController controller;
 
   @override

@@ -3,6 +3,8 @@ import 'dart:async';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:nexa_ui/nexa_ui.dart';
+import 'package:nexa_ui/src/widgets/components/refresh/my_refresh_trigger.dart'
+    show CrossFadedTransition;
 
 import '../support/pump.dart';
 
@@ -38,7 +40,7 @@ void main() {
       await gesture.moveBy(const Offset(0, 30));
       await tester.pump();
     }
-    expect(find.byType(DefaultRefreshIndicator), findsOneWidget);
+    expect(find.byType(MyDefaultRefreshIndicator), findsOneWidget);
     await gesture.up();
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 300));
@@ -179,10 +181,10 @@ void main() {
       return types;
     }
 
-    expect(physicsOf('primary'), contains(RefreshTriggerPhysics));
+    expect(physicsOf('primary'), contains(MyRefreshTriggerPhysics));
     for (final nested in ['nested horizontal', 'nested vertical']) {
       expect(physicsOf(nested), contains(ClampingScrollPhysics));
-      expect(physicsOf(nested), isNot(contains(RefreshTriggerPhysics)));
+      expect(physicsOf(nested), isNot(contains(MyRefreshTriggerPhysics)));
     }
     await disposeApp(tester);
   });
@@ -212,7 +214,7 @@ void main() {
 
   testWidgets('refresh() can be triggered programmatically', (tester) async {
     final key = GlobalKey<MyRefreshTriggerState>();
-    final stages = <TriggerStage>{};
+    final stages = <MyTriggerStage>{};
     var calls = 0;
     await pumpApp(
       tester,
@@ -243,7 +245,9 @@ void main() {
     expect(find.text('stage idle'), findsOneWidget);
     expect(
       stages,
-      containsAll(TriggerStage.values.toSet()..remove(TriggerStage.pulling)),
+      containsAll(
+        MyTriggerStage.values.toSet()..remove(MyTriggerStage.pulling),
+      ),
     );
     await disposeApp(tester);
   });

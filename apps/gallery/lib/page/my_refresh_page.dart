@@ -40,7 +40,7 @@ class _MyPullDownRefreshPageState extends State<MyPullDownRefreshPage> {
       child: SingleChildScrollView(
         child: Column(
           children: [
-            const Gap(16),
+            const MyGap(16),
             Container(
               height: 200,
               alignment: Alignment.center,

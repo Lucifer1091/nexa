@@ -169,9 +169,9 @@ class MyLinkPage extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           _buildLinkWithSizeAndStyle(MyLinkStyle.defaults, MyLinkSize.small),
-          const Gap(40),
+          const MyGap(40),
           _buildLinkWithSizeAndStyle(MyLinkStyle.defaults, MyLinkSize.medium),
-          const Gap(40),
+          const MyGap(40),
           _buildLinkWithSizeAndStyle(MyLinkStyle.defaults, MyLinkSize.large),
         ],
       ),

@@ -72,7 +72,7 @@ class MyDateRangeFormField extends MyFormBuilderField<DateTimeRange?> {
                    >;
 
            return MyDateField(
-             mode: DateTimeFieldPickerMode.range,
+             mode: MyDateTimeFieldPickerMode.range,
              placeholder: placeholder,
              // selected value comes from the form field state
              selectedRange: state.value,

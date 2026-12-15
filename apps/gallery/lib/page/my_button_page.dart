@@ -109,14 +109,14 @@ class MyButtonPage extends StatelessWidget {
                           type: MyButtonType.outline,
                           onChanged: (value) {},
                         ),
-                        const Gap.horizontal(16),
+                        const MyGap.horizontal(16),
                         MyFavoriteButton(
                           size: MyButtonSize.extraLarge,
                           icon: Icons.star_border_rounded,
                           selectedIcon: Icons.star_rounded,
                           onChanged: (value) {},
                         ),
-                        const Gap.horizontal(16),
+                        const MyGap.horizontal(16),
                         MyFavoriteButton(
                           size: MyButtonSize.extraLarge,
                           icon: Icons.thumb_up_alt_outlined,
@@ -142,14 +142,14 @@ class MyButtonPage extends StatelessWidget {
                           size: MyButtonSize.large,
                           icon: Icons.add,
                         ),
-                        Gap(16),
+                        MyGap(16),
                         MyButton(
                           isFloating: true,
                           shape: MyButtonShape.square,
                           size: MyButtonSize.large,
                           icon: Icons.add,
                         ),
-                        Gap(16),
+                        MyGap(16),
                         MyButton(
                           isFloating: true,
                           text: 'Floating',

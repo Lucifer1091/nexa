@@ -5,7 +5,7 @@ import 'package:nexa_ui/nexa_ui.dart';
 import '../support/pump.dart';
 import '../support/state_probe.dart';
 
-class _Adaptive extends AdaptiveWidget {
+class _Adaptive extends MyAdaptiveWidget {
   const _Adaptive();
 
   @override
@@ -15,58 +15,61 @@ class _Adaptive extends AdaptiveWidget {
   Widget? buildExpanded(BuildContext context) => const Text('expanded');
 }
 
-/// Pumps [child] below a [BreakpointProvider] on a surface [width] wide.
+/// Pumps [child] below a [MyBreakpointProvider] on a surface [width] wide.
 Future<void> _pumpAt(WidgetTester tester, double width, Widget child) async {
   await pumpApp(
     tester,
-    BreakpointProvider(child: child),
+    MyBreakpointProvider(child: child),
     size: Size(width, 800),
   );
 }
 
 void main() {
-  group('Breakpoint', () {
+  group('MyBreakpoint', () {
     test('forWidth picks the highest breakpoint starting below width', () {
-      expect(Breakpoint.forWidth(0).type, BreakpointType.compact);
-      expect(Breakpoint.forWidth(700).type, BreakpointType.medium);
-      expect(Breakpoint.forWidth(900).type, BreakpointType.expanded);
-      expect(Breakpoint.forWidth(1300).type, BreakpointType.large);
-      expect(Breakpoint.forWidth(5000).type, BreakpointType.extraLarge);
+      expect(MyBreakpoint.forWidth(0).type, MyBreakpointType.compact);
+      expect(MyBreakpoint.forWidth(700).type, MyBreakpointType.medium);
+      expect(MyBreakpoint.forWidth(900).type, MyBreakpointType.expanded);
+      expect(MyBreakpoint.forWidth(1300).type, MyBreakpointType.large);
+      expect(MyBreakpoint.forWidth(5000).type, MyBreakpointType.extraLarge);
     });
 
     test('comparisons and resolve fallbacks', () {
-      const compact = Breakpoint.compact();
-      const medium = Breakpoint.medium();
-      const large = Breakpoint.large();
+      const compact = MyBreakpoint.compact();
+      const medium = MyBreakpoint.medium();
+      const large = MyBreakpoint.large();
       expect(medium > compact, isTrue);
       expect(medium >= medium, isTrue);
       expect(compact < medium, isTrue);
       expect(compact <= compact, isTrue);
       expect(medium.isBetween(compact, large), isTrue);
-      expect(medium.isEqualTo(const Breakpoint.medium()), isTrue);
+      expect(medium.isEqualTo(const MyBreakpoint.medium()), isTrue);
       expect(medium.isNotEqualTo(compact), isTrue);
-      expect(medium.isAtLeast(BreakpointType.compact), isTrue);
-      expect(medium.isAtMost(BreakpointType.compact), isFalse);
+      expect(medium.isAtLeast(MyBreakpointType.compact), isTrue);
+      expect(medium.isAtMost(MyBreakpointType.compact), isFalse);
       expect(
-        medium.isBetweenTypes(BreakpointType.compact, BreakpointType.large),
+        medium.isBetweenTypes(MyBreakpointType.compact, MyBreakpointType.large),
         isTrue,
       );
       expect(medium.match('MEDIUM'), isTrue);
       expect(compact.isCompact, isTrue);
       expect(medium.isMedium, isTrue);
-      expect(const Breakpoint.expanded().isExpanded, isTrue);
+      expect(const MyBreakpoint.expanded().isExpanded, isTrue);
       expect(large.isLarge, isTrue);
-      expect(const Breakpoint.extraLarge().isExtraLarge, isTrue);
+      expect(const MyBreakpoint.extraLarge().isExtraLarge, isTrue);
       expect(medium.toString(), 'medium');
       expect(medium.toPrettyString(), 'medium: 600.0, 840.0');
       expect(
-        medium.copyWith(type: BreakpointType.large, start: 700).start,
+        medium.copyWith(type: MyBreakpointType.large, start: 700).start,
         700,
       );
-      expect(medium.hashCode, const Breakpoint.medium().hashCode);
+      expect(medium.hashCode, const MyBreakpoint.medium().hashCode);
 
       expect(large.resolve(compact: 1, medium: 2), 2);
-      expect(const Breakpoint.extraLarge().resolve(compact: 1, expanded: 3), 3);
+      expect(
+        const MyBreakpoint.extraLarge().resolve(compact: 1, expanded: 3),
+        3,
+      );
       expect(compact.resolve(compact: 1, medium: 2), 1);
     });
   });
@@ -79,7 +82,7 @@ void main() {
       (1400.0, 'l'),
       (1800.0, 'xl'),
     ]) {
-      testWidgets('Responsive shows "$expected" at width $width', (
+      testWidgets('MyResponsive shows "$expected" at width $width', (
         tester,
       ) async {
         String? fromValue;
@@ -89,25 +92,25 @@ void main() {
           width,
           Column(
             children: [
-              const Responsive(
+              const MyResponsive(
                 compact: Text('c'),
                 medium: Text('m'),
                 expanded: Text('e'),
                 large: Text('l'),
                 extraLarge: Text('xl'),
               ),
-              Responsive.builder(
+              MyResponsive.builder(
                 compact: (_) => const Text('bc'),
                 large: (_) => const Text('bl'),
               ),
               Builder(
                 builder: (context) {
-                  fromValue = Responsive.value<String>(
+                  fromValue = MyResponsive.value<String>(
                     context,
                     compact: 'vc',
                     medium: 'vm',
                   );
-                  Responsive.callback(
+                  MyResponsive.callback(
                     context,
                     compact: () => callbacks = 'compact',
                     expanded: () => callbacks = 'expanded',
@@ -126,7 +129,7 @@ void main() {
       });
     }
 
-    testWidgets('AdaptiveWidget falls back to a smaller layout', (
+    testWidgets('MyAdaptiveWidget falls back to a smaller layout', (
       tester,
     ) async {
       await _pumpAt(tester, 700, const _Adaptive());
@@ -137,7 +140,7 @@ void main() {
       await disposeApp(tester);
     });
 
-    testWidgets('ResponsiveVisibility hides content on other breakpoints', (
+    testWidgets('MyResponsiveVisibility hides content on other breakpoints', (
       tester,
     ) async {
       await _pumpAt(
@@ -145,17 +148,21 @@ void main() {
         400,
         Column(
           children: [
-            ResponsiveVisibility.compact(builder: (_) => const Text('only c')),
-            ResponsiveVisibility.medium(
+            MyResponsiveVisibility.compact(
+              builder: (_) => const Text('only c'),
+            ),
+            MyResponsiveVisibility.medium(
               builder: (_) => const Text('only m'),
               replacement: (_) => const Text('not m'),
             ),
-            ResponsiveVisibility.expanded(builder: (_) => const Text('only e')),
-            ResponsiveVisibility.large(builder: (_) => const Text('only l')),
-            ResponsiveVisibility.extraLarge(
+            MyResponsiveVisibility.expanded(
+              builder: (_) => const Text('only e'),
+            ),
+            MyResponsiveVisibility.large(builder: (_) => const Text('only l')),
+            MyResponsiveVisibility.extraLarge(
               builder: (_) => const Text('only xl'),
             ),
-            ResponsiveVisibility(
+            MyResponsiveVisibility(
               showCompact: false,
               builder: (_) => const Text('not compact'),
             ),
@@ -172,19 +179,19 @@ void main() {
 
     testWidgets('context extensions and layout builders', (tester) async {
       late BuildContext inner;
-      PlatformSizeInfo? info;
+      MyPlatformSizeInfo? info;
       await _pumpAt(
         tester,
         1000,
         Column(
           children: [
-            PlatformInfoLayoutBuilder(
+            MyPlatformInfoLayoutBuilder(
               builder: (context, i) {
                 info = i;
                 return const SizedBox();
               },
             ),
-            BreakpointLayoutBuilder(
+            MyBreakpointLayoutBuilder(
               builder: (context, breakpoint) {
                 inner = context;
                 return Text('bp ${breakpoint.type.name}');
@@ -199,11 +206,11 @@ void main() {
       expect(inner.readBreakpoint.isExpanded, isTrue);
       expect(inner.maybeReadBreakpoint, isNotNull);
       expect(inner.maybeWatchBreakpoint, isNotNull);
-      expect(const Breakpoint.expanded().isActive(inner), isTrue);
+      expect(const MyBreakpoint.expanded().isActive(inner), isTrue);
       await disposeApp(tester);
     });
 
-    testWidgets('Breakpoint.of without provider throws', (tester) async {
+    testWidgets('MyBreakpoint.of without provider throws', (tester) async {
       late BuildContext inner;
       await pumpApp(
         tester,
@@ -214,8 +221,8 @@ void main() {
           },
         ),
       );
-      expect(Breakpoint.maybeOf(inner), isNull);
-      expect(() => Breakpoint.of(inner), throwsFlutterError);
+      expect(MyBreakpoint.maybeOf(inner), isNull);
+      expect(() => MyBreakpoint.of(inner), throwsFlutterError);
       await disposeApp(tester);
     });
 
@@ -223,12 +230,12 @@ void main() {
       setSurface(tester, const Size(500, 800));
       await tester.pumpWidget(
         buildTestApp(
-          BreakpointProvider(
+          MyBreakpointProvider(
             breakpoints: const [
-              Breakpoint(start: 400, type: BreakpointType.large),
-              Breakpoint(start: 0, type: BreakpointType.compact),
+              MyBreakpoint(start: 400, type: MyBreakpointType.large),
+              MyBreakpoint(start: 0, type: MyBreakpointType.compact),
             ],
-            child: BreakpointLayoutBuilder(
+            child: MyBreakpointLayoutBuilder(
               builder: (context, bp) => Text('bp ${bp.type.name}'),
             ),
           ),
@@ -240,9 +247,9 @@ void main() {
     });
   });
 
-  group('SplitView', () {
+  group('MySplitView', () {
     testWidgets('shows navigation beside content when wide', (tester) async {
-      Widget view() => SplitView(
+      Widget view() => MySplitView(
         navigationBuilder: (_) => const Text('nav'),
         contentBuilder: (_) => const Text('content'),
       );
@@ -258,32 +265,7 @@ void main() {
     });
   });
 
-  group('alignments', () {
-    testWidgets('align their child to the named corner', (tester) async {
-      await pumpApp(
-        tester,
-        const Stack(
-          children: [
-            TopLeft(child: Text('tl')),
-            TopCenter(child: Text('tc')),
-            TopRight(child: Text('tr')),
-            CenterLeft(child: Text('cl')),
-            CenterRight(child: Text('cr')),
-            BottomLeft(child: Text('bl')),
-            BottomCenter(child: Text('bc')),
-            BottomRight(child: Text('br')),
-          ],
-        ),
-        size: const Size(400, 400),
-      );
-      expect(tester.getTopLeft(find.text('tl')), Offset.zero);
-      expect(tester.getBottomRight(find.text('br')), const Offset(400, 400));
-      expect(tester.getCenter(find.text('cl')).dy, closeTo(200, 1));
-      await disposeApp(tester);
-    });
-  });
-
-  group('SplitView state', () {
+  group('MySplitView state', () {
     testWidgets('content keeps its state across the breakpoint', (
       tester,
     ) async {
@@ -295,7 +277,7 @@ void main() {
           valueListenable: width,
           builder: (context, value, _) => SizedBox(
             width: value,
-            child: SplitView(
+            child: MySplitView(
               navigationBuilder: (_) => const Text('nav'),
               contentBuilder: (_) => const StateProbe(),
             ),

@@ -3,24 +3,24 @@
 
 - Source boundary: `packages/*/lib/**/*.dart`
 - Inventoried Dart files: 590
-- Supported public symbols: 955
+- Supported public symbols: 951
 
 ## Domains
 
-- [Themes and styling](themes-and-styling.md) — 47 symbols
-- [Layout and responsive APIs](layout-and-responsive.md) — 19 symbols
+- [Themes and styling](themes-and-styling.md) — 49 symbols
+- [Layout and responsive APIs](layout-and-responsive.md) — 11 symbols
 - [Action components](components-actions.md) — 35 symbols
 - [Form components](components-forms.md) — 173 symbols
-- [Feedback components](components-feedback.md) — 91 symbols
-- [Data-display components](components-data-display.md) — 118 symbols
+- [Feedback components](components-feedback.md) — 89 symbols
+- [Data-display components](components-data-display.md) — 117 symbols
 - [Navigation components](components-navigation.md) — 37 symbols
-- [Media components](components-media.md) — 45 symbols
-- [Other components](components-other.md) — 10 symbols
-- [Animations, builders, and lists](animations-builders-lists.md) — 121 symbols
-- [Form foundations and validation](forms-and-validation.md) — 14 symbols
+- [Media components](components-media.md) — 44 symbols
+- [Other components](components-other.md) — 14 symbols
+- [Animations, builders, and lists](animations-builders-lists.md) — 119 symbols
+- [Form foundations and validation](forms-and-validation.md) — 13 symbols
 - [Overlay foundations](overlays-and-feedback.md) — 5 symbols
 - [Context and widget extensions](extensions-context-widget.md) — 8 symbols
-- [Value extensions](extensions-values.md) — 84 symbols
+- [Value extensions](extensions-values.md) — 89 symbols
 - [Networking](networking.md) — 0 symbols
 - [Files and services](files-and-services.md) — 18 symbols
 - [Utilities and data types](utilities-and-data-types.md) — 126 symbols

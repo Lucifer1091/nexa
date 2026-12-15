@@ -15,7 +15,7 @@ class _MyTextPageState extends State<MyTextPage> {
   final exampleTxt = 'Example Text';
 
   int _number = 0;
-  final NumEditController _controller = NumEditController();
+  final MyNumEditController _controller = MyNumEditController();
 
   final _readMoreCopy =
       'Display widgets cover a lot of ground: banners, notes, blur effects, '
@@ -107,7 +107,7 @@ class _MyTextPageState extends State<MyTextPage> {
             return number.compact;
           },
         ),
-        const Gap(24),
+        const MyGap(24),
         MyInput(
           controller: _controller,
           placeholder: 'Enter a number here',
@@ -216,7 +216,7 @@ class _MyTextPageState extends State<MyTextPage> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'TrimMode.Length',
+            'MyTrimMode.length',
             style: context.textTheme.titleSmall.copyWith(
               fontWeight: FontWeight.w700,
               color: context.colorScheme.secondaryForeground,
@@ -227,7 +227,7 @@ class _MyTextPageState extends State<MyTextPage> {
             width: double.infinity,
             child: MyReadMoreText(
               _readMoreCopy,
-              trimMode: TrimMode.Length,
+              trimMode: MyTrimMode.length,
               trimLength: 120,
               style: context.textTheme.bodyMedium.copyWith(
                 color: context.colorScheme.secondaryForeground,
@@ -237,7 +237,7 @@ class _MyTextPageState extends State<MyTextPage> {
           ),
           const SizedBox(height: 16),
           Text(
-            'TrimMode.Line',
+            'MyTrimMode.line',
             style: context.textTheme.titleSmall.copyWith(
               fontWeight: FontWeight.w700,
               color: context.colorScheme.secondaryForeground,
@@ -248,7 +248,7 @@ class _MyTextPageState extends State<MyTextPage> {
             width: double.infinity,
             child: MyReadMoreText(
               _readMoreCopy,
-              trimMode: TrimMode.Line,
+              trimMode: MyTrimMode.line,
               trimLines: 2,
               style: context.textTheme.bodyMedium.copyWith(
                 color: context.colorScheme.secondaryForeground,

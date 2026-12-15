@@ -579,57 +579,57 @@ import 'package:nexa_ui/components.dart';
 
 ### Related public symbols
 
-`AxisAlignment`, `AxisAlignmentDirectional`, `AxisAlignmentGeometry`, `AxisDirectional`, `AxisInsets`, `AxisInsetsDirectional`, `AxisInsetsGeometry`, `MyChatBubble`, `MyChatBubbleCorner`, `MyChatBubbleCornerDirectional`, `MyChatBubbleData`, `MyChatBubbleType`, `MyChatCollapsible`, `MyChatGroup`, `MyChatReaction`, `MyChatReactionContainer`, `MyChatTheme`, `MyPlainChatBubbleType`, `MySharpCornerChatBubbleType`, `MyTailBehavior`, `MyTailChatBubbleType`
+`MyAxisAlignment`, `MyAxisAlignmentDirectional`, `MyAxisAlignmentGeometry`, `MyAxisDirectional`, `MyAxisInsets`, `MyAxisInsetsDirectional`, `MyAxisInsetsGeometry`, `MyChatBubble`, `MyChatBubbleCorner`, `MyChatBubbleCornerDirectional`, `MyChatBubbleData`, `MyChatBubbleType`, `MyChatCollapsible`, `MyChatGroup`, `MyChatReaction`, `MyChatReactionContainer`, `MyChatTheme`, `MyPlainChatBubbleType`, `MySharpCornerChatBubbleType`, `MyTailBehavior`, `MyTailChatBubbleType`
 
-### `AxisAlignment`
+### `MyAxisAlignment`
 
 - Kind: class
 - Import: `package:nexa_ui/components.dart`
 - Source: `packages/nexa_ui/lib/src/widgets/components/chat/axis_direction.dart`
-- Signature: `class AxisAlignment extends AxisAlignmentGeometry`
+- Signature: `class MyAxisAlignment extends MyAxisAlignmentGeometry`
 
 Alignment along an axis.
 
 Values range from -1.0 (start/left/top) to 1.0 (end/right/bottom).
 
 Owned public members:
-- `Alignment asHorizontalAlignment (AxisAlignment crossAxisAlignment)`
-- `Alignment asVerticalAlignment (AxisAlignment crossAxisAlignment)`
-- `AxisAlignment resolve (TextDirection textDirection)`
-- `const AxisAlignment (this.value)`
+- `Alignment asHorizontalAlignment (MyAxisAlignment crossAxisAlignment)`
+- `Alignment asVerticalAlignment (MyAxisAlignment crossAxisAlignment)`
+- `MyAxisAlignment resolve (TextDirection textDirection)`
+- `const MyAxisAlignment (this.value)`
 - `double alongValue (Axis axis, double size)`
 - `double resolveValue (Axis axis)`
 - `final TextDirection? direction;`
 - `final double value;`
-- `static const AxisAlignment center;`
-- `static const AxisAlignment left;`
-- `static const AxisAlignment right;`
+- `static const MyAxisAlignment center;`
+- `static const MyAxisAlignment left;`
+- `static const MyAxisAlignment right;`
 
-### `AxisAlignmentDirectional`
+### `MyAxisAlignmentDirectional`
 
 - Kind: class
 - Import: `package:nexa_ui/components.dart`
 - Source: `packages/nexa_ui/lib/src/widgets/components/chat/axis_direction.dart`
-- Signature: `class AxisAlignmentDirectional extends AxisAlignmentGeometry`
+- Signature: `class MyAxisAlignmentDirectional extends MyAxisAlignmentGeometry`
 
 Directional alignment along an axis.
 
 Values range from -1.0 (start) to 1.0 (end).
 
 Owned public members:
-- `AxisAlignment resolve (TextDirection textDirection)`
-- `const AxisAlignmentDirectional (this.value)`
+- `MyAxisAlignment resolve (TextDirection textDirection)`
+- `const MyAxisAlignmentDirectional (this.value)`
 - `final double value;`
-- `static const AxisAlignmentDirectional center;`
-- `static const AxisAlignmentDirectional end;`
-- `static const AxisAlignmentDirectional start;`
+- `static const MyAxisAlignmentDirectional center;`
+- `static const MyAxisAlignmentDirectional end;`
+- `static const MyAxisAlignmentDirectional start;`
 
-### `AxisAlignmentGeometry`
+### `MyAxisAlignmentGeometry`
 
 - Kind: class
 - Import: `package:nexa_ui/components.dart`
 - Source: `packages/nexa_ui/lib/src/widgets/components/chat/axis_direction.dart`
-- Signature: `abstract class AxisAlignmentGeometry`
+- Signature: `abstract class MyAxisAlignmentGeometry`
 
 Base class for axis-based alignment.
 
@@ -637,15 +637,15 @@ This allows defining alignment along a single axis which can be
 resolved to concrete values based on [TextDirection].
 
 Owned public members:
-- `AxisAlignment resolve (TextDirection textDirection)`
-- `const AxisAlignmentGeometry ()`
+- `MyAxisAlignment resolve (TextDirection textDirection)`
+- `const MyAxisAlignmentGeometry ()`
 
-### `AxisDirectional`
+### `MyAxisDirectional`
 
 - Kind: enum
 - Import: `package:nexa_ui/components.dart`
 - Source: `packages/nexa_ui/lib/src/widgets/components/chat/axis_direction.dart`
-- Signature: `enum AxisDirectional`
+- Signature: `enum MyAxisDirectional`
 
 Defines a direction along an axis, either vertical or horizontal.
 
@@ -654,35 +654,35 @@ values (start/end) that resolve based on [TextDirection].
 
 Owned public members:
 - `AxisDirection resolve (TextDirection textDirection)`
-- `AxisDirectional get reversed`
+- `MyAxisDirectional get reversed`
 - `down`
 - `end`
 - `start`
 - `up`
 
-### `AxisInsets`
+### `MyAxisInsets`
 
 - Kind: class
 - Import: `package:nexa_ui/components.dart`
 - Source: `packages/nexa_ui/lib/src/widgets/components/chat/axis_direction.dart`
-- Signature: `class AxisInsets extends AxisInsetsGeometry`
+- Signature: `class MyAxisInsets extends MyAxisInsetsGeometry`
 
 Insets along an axis with support for directionality.
 
 Owned public members:
 - `({double start, double end}) resolveValue (Axis axis)`
-- `AxisInsets resolve (TextDirection textDirection)`
-- `const AxisInsets ({required this.start, required this.end})`
+- `MyAxisInsets resolve (TextDirection textDirection)`
+- `const MyAxisInsets ({required this.start, required this.end})`
 - `final TextDirection? direction;`
 - `final double end;`
 - `final double start;`
 
-### `AxisInsetsDirectional`
+### `MyAxisInsetsDirectional`
 
 - Kind: class
 - Import: `package:nexa_ui/components.dart`
 - Source: `packages/nexa_ui/lib/src/widgets/components/chat/axis_direction.dart`
-- Signature: `class AxisInsetsDirectional extends AxisInsetsGeometry`
+- Signature: `class MyAxisInsetsDirectional extends MyAxisInsetsGeometry`
 
 Directional insets along an axis.
 
@@ -690,17 +690,17 @@ These insets are defined as start and end, and resolve to left/right or
 right/left based on the [TextDirection].
 
 Owned public members:
-- `AxisInsets resolve (TextDirection textDirection)`
-- `const AxisInsetsDirectional ({required this.start, required this.end})`
+- `MyAxisInsets resolve (TextDirection textDirection)`
+- `const MyAxisInsetsDirectional ({required this.start, required this.end})`
 - `final double end;`
 - `final double start;`
 
-### `AxisInsetsGeometry`
+### `MyAxisInsetsGeometry`
 
 - Kind: class
 - Import: `package:nexa_ui/components.dart`
 - Source: `packages/nexa_ui/lib/src/widgets/components/chat/axis_direction.dart`
-- Signature: `abstract class AxisInsetsGeometry`
+- Signature: `abstract class MyAxisInsetsGeometry`
 
 Base class for axis-based insets.
 
@@ -708,8 +708,8 @@ This allows defining insets along a single axis (start/end) which can be
 resolved to concrete values based on [TextDirection].
 
 Owned public members:
-- `AxisInsets resolve (TextDirection textDirection)`
-- `const AxisInsetsGeometry ()`
+- `MyAxisInsets resolve (TextDirection textDirection)`
+- `const MyAxisInsetsGeometry ()`
 
 ### `MyChatBubble`
 
@@ -727,27 +727,27 @@ Example:
 ```dart
 ChatBubble(
   child: Text('Hello World'),
-  alignment: AxisAlignment.right,
+  alignment: MyAxisAlignment.right,
   color: Colors.blue,
 )
 ```
 
 Owned public members:
-- `AxisAlignmentGeometry effectiveAlignment (BuildContext context)`
 - `BorderRadiusGeometry effectiveBorderRadius (BuildContext context, BorderRadiusGeometry? typeBorderRadius)`
 - `BorderSide? effectiveBorder (BuildContext context, BorderSide? typeBorder)`
 - `Color effectiveColor (BuildContext context)`
 - `EdgeInsetsGeometry effectivePadding (BuildContext context, EdgeInsetsGeometry? typePadding)`
+- `MyAxisAlignmentGeometry effectiveAlignment (BuildContext context)`
 - `MyChatBubbleType effectiveType (BuildContext context)`
 - `TextStyle? effectiveTextStyle (BuildContext context)`
 - `Widget build (BuildContext context)`
 - `const MyChatBubble ({super.key, required this.child, this.type, this.color, this.alignment, this.border, this.padding, this.borderRadius, this.widthFactor, this.textStyle})`
 - `double effectiveWidthFactor (BuildContext context)`
-- `final AxisAlignmentGeometry? alignment;`
 - `final BorderRadiusGeometry? borderRadius;`
 - `final BorderSide? border;`
 - `final Color? color;`
 - `final EdgeInsetsGeometry? padding;`
+- `final MyAxisAlignmentGeometry? alignment;`
 - `final MyChatBubbleType? type;`
 - `final TextStyle? textStyle;`
 - `final Widget child;`
@@ -872,13 +872,13 @@ ChatGroup(
 Owned public members:
 - `Widget build (BuildContext context)`
 - `const MyChatGroup ({super.key, required this.children, this.alignment, this.color, this.type, this.borderRadius, this.padding, this.border, this.spacing, this.avatarPrefix, this.avatarSuffix, this.avatarAlignment, this.avatarSpacing, this.textStyle})`
-- `final AxisAlignmentGeometry? alignment;`
-- `final AxisAlignmentGeometry? avatarAlignment;`
 - `final BorderRadiusGeometry? borderRadius;`
 - `final BorderSide? border;`
 - `final Color? color;`
 - `final EdgeInsetsGeometry? padding;`
 - `final List<Widget> children;`
+- `final MyAxisAlignmentGeometry? alignment;`
+- `final MyAxisAlignmentGeometry? avatarAlignment;`
 - `final MyChatBubbleType? type;`
 - `final TextStyle? textStyle;`
 - `final Widget? avatarPrefix;`
@@ -903,7 +903,7 @@ reaction is wider than it.
 Owned public members:
 - `Widget build (BuildContext context)`
 - `const MyChatReaction ({super.key, this.alignment, this.corner, this.extraWidth, required this.reaction, required this.child})`
-- `final AxisAlignmentGeometry? alignment;`
+- `final MyAxisAlignmentGeometry? alignment;`
 - `final MyChatBubbleCornerDirectional? corner;`
 - `final Widget child;`
 - `final Widget reaction;`
@@ -939,15 +939,15 @@ same
 property directly.
 
 Owned public members:
-- `MyChatTheme copyWith ({ValueGetter<AxisAlignmentGeometry?>? alignment, ValueGetter<Color?>? color, ValueGetter<MyChatBubbleType?>? type, ValueGetter<BorderRadiusGeometry?>? borderRadius, ValueGetter<EdgeInsetsGeometry?>? padding, ValueGetter<BorderSide?>? border, ValueGetter<double?>? widthFactor, ValueGetter<TextStyle?>? textStyle})`
+- `MyChatTheme copyWith ({ValueGetter<MyAxisAlignmentGeometry?>? alignment, ValueGetter<Color?>? color, ValueGetter<MyChatBubbleType?>? type, ValueGetter<BorderRadiusGeometry?>? borderRadius, ValueGetter<EdgeInsetsGeometry?>? padding, ValueGetter<BorderSide?>? border, ValueGetter<double?>? widthFactor, ValueGetter<TextStyle?>? textStyle})`
 - `MyChatTheme merge (MyChatTheme theme)`
 - `bool operator == (Object other)`
 - `const MyChatTheme ({this.alignment, this.color, this.type, this.borderRadius, this.padding, this.border, this.widthFactor, this.textStyle})`
-- `final AxisAlignmentGeometry? alignment;`
 - `final BorderRadiusGeometry? borderRadius;`
 - `final BorderSide? border;`
 - `final Color? color;`
 - `final EdgeInsetsGeometry? padding;`
+- `final MyAxisAlignmentGeometry? alignment;`
 - `final MyChatBubbleType? type;`
 - `final TextStyle? textStyle;`
 - `final double? widthFactor;`
@@ -1015,13 +1015,13 @@ Owned public members:
 A [MyChatBubbleType] that draws an external triangular tail.
 
 Owned public members:
-- `MyTailChatBubbleType copyWith ({ValueGetter<AxisAlignmentGeometry>? tailAlignment, ValueGetter<AxisDirectional>? position, ValueGetter<Size>? size, ValueGetter<BorderRadiusGeometry>? borderRadius, ValueGetter<double>? tailRadius, ValueGetter<MyTailBehavior>? tailBehavior, ValueGetter<EdgeInsetsGeometry>? padding})`
+- `MyTailChatBubbleType copyWith ({ValueGetter<MyAxisAlignmentGeometry>? tailAlignment, ValueGetter<MyAxisDirectional>? position, ValueGetter<Size>? size, ValueGetter<BorderRadiusGeometry>? borderRadius, ValueGetter<double>? tailRadius, ValueGetter<MyTailBehavior>? tailBehavior, ValueGetter<EdgeInsetsGeometry>? padding})`
 - `Widget wrap (BuildContext context, Widget child, MyChatBubbleData data, MyChatBubble chat)`
 - `const MyTailChatBubbleType ({this.tailAlignment, this.position, this.size, this.borderRadius, this.tailRadius, this.tailBehavior, this.padding})`
-- `final AxisAlignmentGeometry? tailAlignment;`
-- `final AxisDirectional? position;`
 - `final BorderRadiusGeometry? borderRadius;`
 - `final EdgeInsetsGeometry? padding;`
+- `final MyAxisAlignmentGeometry? tailAlignment;`
+- `final MyAxisDirectional? position;`
 - `final MyTailBehavior? tailBehavior;`
 - `final Size? size;`
 - `final double? tailRadius;`
@@ -1251,7 +1251,7 @@ Owned public members:
 
 ### Purpose
 
-The [StickyHeaderController] for descendant widgets that don't specify one explicitly.
+A scrolling list divided into sections with sticky headers and a side strip of index letters.
 
 ### Setup and platform
 
@@ -1268,7 +1268,7 @@ import 'package:nexa_ui/components/data_display.dart';
 
 ### State, callbacks, and async
 
-- Controller types: `DefaultStickyHeaderController`, `StickyHeaderController`.
+- Controller types: `MyStickyHeaderController`.
 - Callback-bearing types: `MyIndexes`, `MyIndexesList`.
 - No public `Future` or `Stream` signature was detected.
 
@@ -1279,29 +1279,7 @@ import 'package:nexa_ui/components/data_display.dart';
 
 ### Related public symbols
 
-`DefaultStickyHeaderController`, `MyIndexes`, `MyIndexesAnchor`, `MyIndexesList`, `SliverStickyHeader`, `SliverStickyHeaderState`, `SliverStickyHeaderWidgetBuilder`, `StickyHeaderController`
-
-### `DefaultStickyHeaderController`
-
-- Kind: class
-- Import: `package:nexa_ui/components/data_display.dart`
-- Source: `packages/nexa_ui/lib/src/widgets/components/indexes/sticky_header/sticky_header_widget.dart`
-- Signature: `class DefaultStickyHeaderController extends StatefulWidget`
-
-The [StickyHeaderController] for descendant widgets that don't specify one
-explicitly.
-
-[DefaultStickyHeaderController] is an inherited widget that is used to share a
-[StickyHeaderController] with [SliverStickyHeader]s. It's used when sharing an
-explicitly created [StickyHeaderController] isn't convenient because the sticky
-headers are created by a stateless parent widget or by different parent
-widgets.
-
-Owned public members:
-- `State<DefaultStickyHeaderController> createState ()`
-- `const DefaultStickyHeaderController ({required this.child, super.key})`
-- `final Widget child;`
-- `static StickyHeaderController? of (BuildContext context)`
+`MyIndexes`, `MyIndexesAnchor`, `MyIndexesList`, `MySliverStickyHeader`, `MySliverStickyHeaderState`, `MySliverStickyHeaderWidgetBuilder`, `MyStickyHeaderController`
 
 ### `MyIndexes`
 
@@ -1378,12 +1356,12 @@ Owned public members:
 - `final double indexListMaxHeight;`
 - `final void Function(String newIndex, String oldIndex) onSelect;`
 
-### `SliverStickyHeader`
+### `MySliverStickyHeader`
 
 - Kind: class
 - Import: `package:nexa_ui/components/data_display.dart`
 - Source: `packages/nexa_ui/lib/src/widgets/components/indexes/sticky_header/sticky_header_widget.dart`
-- Signature: `class SliverStickyHeader extends RenderObjectWidget`
+- Signature: `class MySliverStickyHeader extends RenderObjectWidget`
 
 A sliver that displays a header before its sliver.
 The header scrolls off the viewport only when the sliver does.
@@ -1391,11 +1369,11 @@ The header scrolls off the viewport only when the sliver does.
 Place this widget inside a [CustomScrollView] or similar.
 
 Owned public members:
+- `MySliverStickyHeader.builder ({required MySliverStickyHeaderWidgetBuilder builder, Key? key, Widget? sliver, bool overlapsContent = false, bool sticky = true, double pinnedOffset = 0.0, MyStickyHeaderController? controller})`
 - `RenderObjectElement createElement ()`
 - `RenderSliverStickyHeader createRenderObject (BuildContext context)`
-- `SliverStickyHeader.builder ({required SliverStickyHeaderWidgetBuilder builder, Key? key, Widget? sliver, bool overlapsContent = false, bool sticky = true, double pinnedOffset = 0.0, StickyHeaderController? controller})`
-- `const SliverStickyHeader ({super.key, this.header, this.sliver, this.overlapsContent = false, this.sticky = true, this.pinnedOffset = 0.0, this.controller})`
-- `final StickyHeaderController? controller;`
+- `const MySliverStickyHeader ({super.key, this.header, this.sliver, this.overlapsContent = false, this.sticky = true, this.pinnedOffset = 0.0, this.controller})`
+- `final MyStickyHeaderController? controller;`
 - `final Widget? header;`
 - `final Widget? sliver;`
 - `final bool overlapsContent;`
@@ -1403,39 +1381,39 @@ Owned public members:
 - `final double pinnedOffset;`
 - `void updateRenderObject (BuildContext context, RenderSliverStickyHeader renderObject)`
 
-### `SliverStickyHeaderState`
+### `MySliverStickyHeaderState`
 
 - Kind: class
 - Import: `package:nexa_ui/components/data_display.dart`
 - Source: `packages/nexa_ui/lib/src/widgets/components/indexes/sticky_header/sticky_header_widget.dart`
-- Signature: `@immutable class SliverStickyHeaderState`
+- Signature: `@immutable class MySliverStickyHeaderState`
 
 State describing how a sticky header is rendered.
 How far a sticky header has been scrolled and whether it is pinned.
 
 Owned public members:
 - `bool operator == (Object other)`
-- `const SliverStickyHeaderState (this.scrollPercentage, this.isPinned)`
+- `const MySliverStickyHeaderState (this.scrollPercentage, this.isPinned)`
 - `final bool isPinned;`
 - `final double scrollPercentage;`
 - `int get hashCode`
 
-### `SliverStickyHeaderWidgetBuilder`
+### `MySliverStickyHeaderWidgetBuilder`
 
 - Kind: typedef
 - Import: `package:nexa_ui/components/data_display.dart`
 - Source: `packages/nexa_ui/lib/src/widgets/components/indexes/sticky_header/sticky_header_widget.dart`
-- Signature: `typedef SliverStickyHeaderWidgetBuilder = Widget Function(BuildContext context, SliverStickyHeaderState state);`
+- Signature: `typedef MySliverStickyHeaderWidgetBuilder = Widget Function(BuildContext context, MySliverStickyHeaderState state);`
 
-Signature used by [SliverStickyHeader.builder] to build the header
+Signature used by [MySliverStickyHeader.builder] to build the header
 when the sticky header state has changed.
 
-### `StickyHeaderController`
+### `MyStickyHeaderController`
 
 - Kind: class
 - Import: `package:nexa_ui/components/data_display.dart`
 - Source: `packages/nexa_ui/lib/src/widgets/components/indexes/sticky_header/sticky_header_widget.dart`
-- Signature: `class StickyHeaderController with ChangeNotifier`
+- Signature: `class MyStickyHeaderController with ChangeNotifier`
 
 Notifies listeners about the scroll offset of the current sticky header.
 
@@ -1475,7 +1453,7 @@ import 'package:nexa_ui/components/data_display.dart';
 
 ### Related public symbols
 
-`MyNumberTicker`, `NumberTickerBuilder`
+`MyNumberTicker`, `MyNumberTickerBuilder`
 
 ### `MyNumberTicker`
 
@@ -1503,19 +1481,19 @@ Owned public members:
 - `const MyNumberTicker.builder ({required this.number, required this.builder, super.key, this.initialNumber, this.child, this.duration, this.curve})`
 - `final Curve? curve;`
 - `final Duration? duration;`
-- `final NumberTickerBuilder? builder;`
+- `final MyNumberTickerBuilder? builder;`
 - `final TextStyle? style;`
 - `final Transformer<num, String>? formatter;`
 - `final Widget? child;`
 - `final num number;`
 - `final num? initialNumber;`
 
-### `NumberTickerBuilder`
+### `MyNumberTickerBuilder`
 
 - Kind: typedef
 - Import: `package:nexa_ui/components/data_display.dart`
 - Source: `packages/nexa_ui/lib/src/widgets/components/numbers/my_number_ticker.dart`
-- Signature: `typedef NumberTickerBuilder = Widget Function(BuildContext context, num number, Widget? child);`
+- Signature: `typedef MyNumberTickerBuilder = Widget Function(BuildContext context, num number, Widget? child);`
 
 Builds the widget for the current, animated [number], with the optional
 [child] that was passed to [MyNumberTicker.builder].
@@ -1524,7 +1502,7 @@ Builds the widget for the current, animated [number], with the optional
 
 ### Purpose
 
-A table with a header, optional sorting, selection, fixed columns and a loading and empty state.
+Signature of a callback that is called when the cell of [col] in row [rowIndex] is tapped, with the data of that [row].
 
 ### Setup and platform
 
@@ -1552,7 +1530,64 @@ import 'package:nexa_ui/components/data_display.dart';
 
 ### Related public symbols
 
-`MyTable`, `MyTableColumn`, `MyTableColumnAlign`, `MyTableColumnFixed`, `MyTableEmpty`, `MyTableState`, `OnCellTap`, `OnRowSelect`, `OnScroll`, `OnSelect`, `RowCheckFunc`, `SelectableFunc`
+`MyOnCellTap`, `MyOnRowSelect`, `MyOnScroll`, `MyOnSelect`, `MyRowCheckFunc`, `MySelectableFunc`, `MyTable`, `MyTableColumn`, `MyTableColumnAlign`, `MyTableColumnFixed`, `MyTableEmpty`, `MyTableState`
+
+### `MyOnCellTap`
+
+- Kind: typedef
+- Import: `package:nexa_ui/components/data_display.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/table/my_table.dart`
+- Signature: `typedef MyOnCellTap = void Function(int rowIndex, Json? row, MyTableColumn col);`
+
+Signature of a callback that is called when the cell of [col] in row
+[rowIndex] is tapped, with the data of that [row].
+
+### `MyOnRowSelect`
+
+- Kind: typedef
+- Import: `package:nexa_ui/components/data_display.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/table/my_table.dart`
+- Signature: `typedef MyOnRowSelect = void Function(int index, bool checked);`
+
+Signature of a callback that is called when the row at [index] is checked
+or unchecked.
+
+### `MyOnScroll`
+
+- Kind: typedef
+- Import: `package:nexa_ui/components/data_display.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/table/my_table.dart`
+- Signature: `typedef MyOnScroll = void Function(ScrollController controller);`
+
+Signature of a callback that is called when the table body scrolls.
+
+### `MyOnSelect`
+
+- Kind: typedef
+- Import: `package:nexa_ui/components/data_display.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/table/my_table.dart`
+- Signature: `typedef MyOnSelect = void Function(List<dynamic>? data);`
+
+Signature of a callback that receives the currently selected rows.
+
+### `MyRowCheckFunc`
+
+- Kind: typedef
+- Import: `package:nexa_ui/components/data_display.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/table/my_table.dart`
+- Signature: `typedef MyRowCheckFunc = bool Function(int index, Json row);`
+
+Signature of a function that tells whether the row at [index] is selected.
+
+### `MySelectableFunc`
+
+- Kind: typedef
+- Import: `package:nexa_ui/components/data_display.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/table/my_table.dart`
+- Signature: `typedef MySelectableFunc = bool Function(int index, Json? row);`
+
+Signature of a function that tells whether the row at [index] can be
+selected.
 
 ### `MyTable`
 
@@ -1586,10 +1621,10 @@ Owned public members:
 - `final Color? backgroundColor;`
 - `final List<Json>? data;`
 - `final List<MyTableColumn> columns;`
-- `final OnCellTap? onCellTap;`
-- `final OnRowSelect? onRowSelect;`
-- `final OnScroll? onScroll;`
-- `final OnSelect? onSelect;`
+- `final MyOnCellTap? onCellTap;`
+- `final MyOnRowSelect? onRowSelect;`
+- `final MyOnScroll? onScroll;`
+- `final MyOnSelect? onSelect;`
 - `final String? defaultSort;`
 - `final Widget? empty;`
 - `final Widget? loadingWidget;`
@@ -1612,11 +1647,11 @@ Describes one column of a [MyTable].
 
 Owned public members:
 - `IndexedWidgetBuilder? cellBuilder;`
+- `MyRowCheckFunc? checked;`
+- `MySelectableFunc? selectable;`
 - `MyTableColumn ({this.title, this.field, this.width, this.fixed = MyTableColumnFixed.none, this.ellipsis, this.ellipsisTitle, this.cellBuilder, this.align = MyTableColumnAlign.left, this.sortable = false, this.selection, this.selectable, this.checked})`
 - `MyTableColumnAlign? align;`
 - `MyTableColumnFixed? fixed;`
-- `RowCheckFunc? checked;`
-- `SelectableFunc? selectable;`
 - `String? field;`
 - `String? title;`
 - `bool? ellipsis;`
@@ -1683,63 +1718,6 @@ Owned public members:
 - `void didUpdateWidget (covariant MyTable oldWidget)`
 - `void dispose ()`
 - `void initState ()`
-
-### `OnCellTap`
-
-- Kind: typedef
-- Import: `package:nexa_ui/components/data_display.dart`
-- Source: `packages/nexa_ui/lib/src/widgets/components/table/my_table.dart`
-- Signature: `typedef OnCellTap = void Function(int rowIndex, Json? row, MyTableColumn col);`
-
-Signature of a callback that is called when the cell of [col] in row
-[rowIndex] is tapped, with the data of that [row].
-
-### `OnRowSelect`
-
-- Kind: typedef
-- Import: `package:nexa_ui/components/data_display.dart`
-- Source: `packages/nexa_ui/lib/src/widgets/components/table/my_table.dart`
-- Signature: `typedef OnRowSelect = void Function(int index, bool checked);`
-
-Signature of a callback that is called when the row at [index] is checked
-or unchecked.
-
-### `OnScroll`
-
-- Kind: typedef
-- Import: `package:nexa_ui/components/data_display.dart`
-- Source: `packages/nexa_ui/lib/src/widgets/components/table/my_table.dart`
-- Signature: `typedef OnScroll = void Function(ScrollController controller);`
-
-Signature of a callback that is called when the table body scrolls.
-
-### `OnSelect`
-
-- Kind: typedef
-- Import: `package:nexa_ui/components/data_display.dart`
-- Source: `packages/nexa_ui/lib/src/widgets/components/table/my_table.dart`
-- Signature: `typedef OnSelect = void Function(List<dynamic>? data);`
-
-Signature of a callback that receives the currently selected rows.
-
-### `RowCheckFunc`
-
-- Kind: typedef
-- Import: `package:nexa_ui/components/data_display.dart`
-- Source: `packages/nexa_ui/lib/src/widgets/components/table/my_table.dart`
-- Signature: `typedef RowCheckFunc = bool Function(int index, Json row);`
-
-Signature of a function that tells whether the row at [index] is selected.
-
-### `SelectableFunc`
-
-- Kind: typedef
-- Import: `package:nexa_ui/components/data_display.dart`
-- Source: `packages/nexa_ui/lib/src/widgets/components/table/my_table.dart`
-- Signature: `typedef SelectableFunc = bool Function(int index, Json? row);`
-
-Signature of a function that tells whether the row at [index] can be
-selected.
 
 ## Tag
 
@@ -1966,7 +1944,7 @@ import 'package:nexa_ui/components/data_display.dart';
 
 ### Related public symbols
 
-`MyCircularText`, `MyCircularTextDirection`, `MyCircularTextItem`, `MyCircularTextPosition`, `MyDropCap`, `MyDropCapMode`, `MyDropCapPosition`, `MyDropCapText`, `MyReadMoreText`, `MyReadMoreTextState`, `MyStartAngleAlignment`, `MyText`, `MyTextSpan`, `TrimMode`
+`MyCircularText`, `MyCircularTextDirection`, `MyCircularTextItem`, `MyCircularTextPosition`, `MyDropCap`, `MyDropCapMode`, `MyDropCapPosition`, `MyDropCapText`, `MyReadMoreText`, `MyReadMoreTextState`, `MyStartAngleAlignment`, `MyText`, `MyTextSpan`, `MyTrimMode`
 
 ### `MyCircularText`
 
@@ -2126,14 +2104,15 @@ The text is collapsed by [trimLength] characters or [trimLines] lines,
 depending on [trimMode]. It needs a bounded width.
 
 ```dart
-MyReadMoreText(longText, trimMode: TrimMode.Line, trimLines: 3)
+MyReadMoreText(longText, trimMode: MyTrimMode.line, trimLines: 3)
 ```
 
 Owned public members:
 - `MyReadMoreTextState createState ()`
-- `const MyReadMoreText (this.data, {super.key, this.trimExpandedText, this.trimCollapsedText, this.colorClickableText, this.trimLength = 240, this.trimLines = 2, this.trimMode = TrimMode.Length, this.style, this.textAlign, this.textDirection, this.locale, this.textScaleFactor, this.semanticsLabel})`
+- `const MyReadMoreText (this.data, {super.key, this.trimExpandedText, this.trimCollapsedText, this.colorClickableText, this.trimLength = 240, this.trimLines = 2, this.trimMode = MyTrimMode.length, this.style, this.textAlign, this.textDirection, this.locale, this.textScaleFactor, this.semanticsLabel})`
 - `final Color? colorClickableText;`
 - `final Locale? locale;`
+- `final MyTrimMode trimMode;`
 - `final String data;`
 - `final String? semanticsLabel;`
 - `final String? trimCollapsedText;`
@@ -2142,7 +2121,6 @@ Owned public members:
 - `final TextDirection? textDirection;`
 - `final TextScaler? textScaleFactor;`
 - `final TextStyle? style;`
-- `final TrimMode trimMode;`
 - `final int trimLength;`
 - `final int trimLines;`
 
@@ -2230,18 +2208,18 @@ Extension of TextSpan, flattens some parameters in TextStyle.
 Owned public members:
 - `MyTextSpan ({BuildContext? context, double? fontSize, FontWeight? fontWeight, String? fontFamily, Color? textColor, bool isTextThrough = false, Color? lineThroughColor, super.text, super.children, TextStyle? style, super.recognizer, super.mouseCursor, super.onEnter, super.onExit, super.semanticsLabel})`
 
-### `TrimMode`
+### `MyTrimMode`
 
 - Kind: enum
 - Import: `package:nexa_ui/components/data_display.dart`
 - Source: `packages/nexa_ui/lib/src/widgets/components/text/read_more_text.dart`
-- Signature: `enum TrimMode`
+- Signature: `enum MyTrimMode`
 
 How [MyReadMoreText] decides where to cut the collapsed text.
 
 Owned public members:
-- `Length`
-- `Line`
+- `length`
+- `line`
 
 ## Time Counter
 

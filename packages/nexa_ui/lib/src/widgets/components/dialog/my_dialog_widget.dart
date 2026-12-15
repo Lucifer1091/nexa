@@ -338,7 +338,7 @@ class MyDialogShrinkButtons extends StatelessWidget {
                 }
               },
             ),
-          const Gap(12),
+          const MyGap(12),
           MyDialogButton(
             buttonText: rightBtn.title,
             buttonTextColor: rightBtn.titleColor,
@@ -408,7 +408,7 @@ class MyDialogExpandedButtons extends StatelessWidget {
               },
             ),
           ),
-          const Gap(12),
+          const MyGap(12),
           Expanded(
             child: MyDialogButton(
               buttonText: rightBtn.title,

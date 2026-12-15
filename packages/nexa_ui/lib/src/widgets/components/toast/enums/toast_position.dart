@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 /// The toast will start sliding from this direction
-enum ToastPosition {
+enum MyToastPosition {
   /// The toast slides in from the top edge.
   top,
 
@@ -17,13 +17,13 @@ enum ToastPosition {
   /// Tween with start and end offsets based on the toast start position
   Tween<Offset> tween() {
     switch (this) {
-      case ToastPosition.top:
+      case MyToastPosition.top:
         return Tween(begin: const Offset(0, -1), end: Offset.zero);
-      case ToastPosition.right:
+      case MyToastPosition.right:
         return Tween(begin: const Offset(1, 0), end: Offset.zero);
-      case ToastPosition.bottom:
+      case MyToastPosition.bottom:
         return Tween(begin: const Offset(0, 1), end: Offset.zero);
-      case ToastPosition.left:
+      case MyToastPosition.left:
         return Tween(begin: const Offset(-1, 0), end: Offset.zero);
     }
   }
@@ -31,13 +31,13 @@ enum ToastPosition {
   /// Dismiss direction according to the toast start position
   DismissDirection dismissDirection() {
     switch (this) {
-      case ToastPosition.top:
+      case MyToastPosition.top:
         return DismissDirection.up;
-      case ToastPosition.right:
+      case MyToastPosition.right:
         return DismissDirection.horizontal;
-      case ToastPosition.bottom:
+      case MyToastPosition.bottom:
         return DismissDirection.down;
-      case ToastPosition.left:
+      case MyToastPosition.left:
         return DismissDirection.horizontal;
     }
   }

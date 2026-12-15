@@ -11,16 +11,16 @@ sealed class MyAnchorBase {
 /// its child, adjusting according to the [offset], [followerAnchor] and
 /// [targetAnchor] properties.
 ///
-/// The overlay follows the child while it is visible (e.g. when the child
-/// scrolls) and is flipped and clamped to stay within the safe viewport: the
-/// overlay bounds minus the keyboard (`viewInsets`), the system padding
-/// (`viewPadding`) and [viewportPadding].
+/// The overlay is laid out against the child's current position every frame,
+/// so it follows the child while it is visible (when it scrolls, the window
+/// resizes or the layout changes). It is flipped and clamped to stay within
+/// the safe viewport: the overlay bounds minus the keyboard (`viewInsets`),
+/// the system padding (`viewPadding`) and [viewportPadding].
 @immutable
 class MyAnchorAuto extends MyAnchorBase {
   /// Creates a [MyAnchorAuto].
   const MyAnchorAuto({
     this.offset = Offset.zero,
-    this.followTargetOnResize = true,
     this.followerAnchor = Alignment.topCenter,
     this.targetAnchor = Alignment.bottomCenter,
     this.allowHorizontalFlip = true,
@@ -30,13 +30,6 @@ class MyAnchorAuto extends MyAnchorBase {
 
   /// The offset of the overlay from the target widget.
   final Offset offset;
-
-  /// Kept for compatibility; it no longer has any effect.
-  ///
-  /// The overlay is laid out against the target's current position every
-  /// frame, so it always follows the target when it moves (scrolling, window
-  /// resize, layout changes), regardless of this value.
-  final bool followTargetOnResize;
 
   /// The coordinates of the overlay from which the overlay starts, which
   /// is calculated from the initial [targetAnchor].
@@ -60,7 +53,6 @@ class MyAnchorAuto extends MyAnchorBase {
 
     return other is MyAnchorAuto &&
         other.offset == offset &&
-        other.followTargetOnResize == followTargetOnResize &&
         other.followerAnchor == followerAnchor &&
         other.targetAnchor == targetAnchor &&
         other.allowHorizontalFlip == allowHorizontalFlip &&
@@ -71,7 +63,6 @@ class MyAnchorAuto extends MyAnchorBase {
   @override
   int get hashCode =>
       offset.hashCode ^
-      followTargetOnResize.hashCode ^
       followerAnchor.hashCode ^
       targetAnchor.hashCode ^
       allowHorizontalFlip.hashCode ^

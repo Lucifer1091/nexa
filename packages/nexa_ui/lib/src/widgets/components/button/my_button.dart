@@ -413,7 +413,7 @@ class _MyButtonState extends State<MyButton> {
     }
 
     if (children.length == 2) {
-      children.insert(1, Gap(widget.iconTextSpacing ?? 8));
+      children.insert(1, MyGap(widget.iconTextSpacing ?? 8));
     }
 
     return Row(

@@ -2,14 +2,14 @@ import 'package:material_ui/material_ui.dart';
 
 /// A handle to a shown toast that can be used to close it.
 @immutable
-class ToastController {
-  /// Creates a [ToastController] with the toast [id] and a [close] callback.
-  const ToastController({required this.id, required this.close});
+class MyToastHandle {
+  /// Creates a [MyToastHandle] with the toast [id] and a [close] callback.
+  const MyToastHandle({required this.id, required this.close});
 
   /// Creates a controller that is not attached to any toast.
   ///
   /// Closing it does nothing.
-  factory ToastController.empty() => ToastController(id: '', close: () {});
+  factory MyToastHandle.empty() => MyToastHandle(id: '', close: () {});
 
   /// The identifier of the toast.
   ///
@@ -20,5 +20,5 @@ class ToastController {
   final VoidCallback close;
 
   @override
-  String toString() => 'ToastController(id: $id, closeToast: $close)';
+  String toString() => 'MyToastHandle(id: $id, closeToast: $close)';
 }

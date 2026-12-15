@@ -477,8 +477,8 @@ void main() {
   });
 
   group('edit controllers', () {
-    test('NumEditController parses and formats numbers', () {
-      final decimal = NumEditController<double>(value: 1.5, dp: 2);
+    test('MyNumEditController parses and formats numbers', () {
+      final decimal = MyNumEditController<double>(value: 1.5, dp: 2);
       addTearDown(decimal.dispose);
       expect(decimal.text, '1.50');
       expect(decimal.number, 1.5);
@@ -498,18 +498,18 @@ void main() {
       decimal.selectAll();
       expect(decimal.selection.extentOffset, 4);
 
-      final integer = NumEditController<int>.int(value: 3);
+      final integer = MyNumEditController<int>.int(value: 3);
       addTearDown(integer.dispose);
       expect(integer.text, '3');
       integer.text = '12';
       expect(integer.number, 12);
-      final widened = NumEditController<int>(value: 4);
+      final widened = MyNumEditController<int>(value: 4);
       addTearDown(widened.dispose);
       expect(widened.number, 4);
     });
 
-    test('TextEditController remembers the previous value', () {
-      final controller = TextEditController(text: 'a');
+    test('MyTextEditController remembers the previous value', () {
+      final controller = MyTextEditController(text: 'a');
       addTearDown(controller.dispose);
       expect(controller.isNotEmpty, isTrue);
       controller.append('b');
@@ -522,7 +522,7 @@ void main() {
       expect(controller.selection.extentOffset, 4);
       controller.clear();
       expect(controller.isEmpty, isTrue);
-      final fromValue = TextEditController.fromValue(
+      final fromValue = MyTextEditController.fromValue(
         const TextEditingValue(text: 'x'),
       );
       addTearDown(fromValue.dispose);

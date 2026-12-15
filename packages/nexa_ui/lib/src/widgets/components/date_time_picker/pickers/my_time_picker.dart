@@ -1647,7 +1647,7 @@ class _MyTimePickerDialogState extends State<MyTimePickerDialog>
               restorationId: 'time_picker',
             ),
           ),
-          const Gap(24),
+          const MyGap(24),
           MyDialogShrinkButtons(leftBtn: left, rightBtn: right),
         ],
       ),
@@ -1839,7 +1839,7 @@ class _TimePickerState extends State<_TimePicker> with RestorationMixin {
     picker = Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: <Widget>[const Gap(16), _TimePickerHeader(), dial],
+      children: <Widget>[const MyGap(16), _TimePickerHeader(), dial],
     );
 
     return _TimePickerModel(

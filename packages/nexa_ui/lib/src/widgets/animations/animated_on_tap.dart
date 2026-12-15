@@ -6,11 +6,11 @@ import 'package:flutter/widgets.dart';
 ///
 /// The press animation also runs when the widget is activated with the
 /// keyboard. Nothing happens while [enabled] is false.
-class AnimatedOnTap extends StatefulWidget {
-  /// Creates an [AnimatedOnTap].
+class MyAnimatedOnTap extends StatefulWidget {
+  /// Creates an [MyAnimatedOnTap].
   ///
   /// [scale] must be greater than zero.
-  const AnimatedOnTap({
+  const MyAnimatedOnTap({
     required this.onTap,
     required this.child,
     super.key,
@@ -57,10 +57,10 @@ class AnimatedOnTap extends StatefulWidget {
   final HitTestBehavior behavior;
 
   @override
-  State<AnimatedOnTap> createState() => _AnimatedOnTapState();
+  State<MyAnimatedOnTap> createState() => _AnimatedOnTapState();
 }
 
-class _AnimatedOnTapState extends State<AnimatedOnTap>
+class _AnimatedOnTapState extends State<MyAnimatedOnTap>
     with SingleTickerProviderStateMixin {
   late final AnimationController _controller = AnimationController(
     vsync: this,
@@ -76,7 +76,7 @@ class _AnimatedOnTapState extends State<AnimatedOnTap>
   }
 
   @override
-  void didUpdateWidget(covariant AnimatedOnTap oldWidget) {
+  void didUpdateWidget(covariant MyAnimatedOnTap oldWidget) {
     super.didUpdateWidget(oldWidget);
 
     if (widget.duration != oldWidget.duration) {

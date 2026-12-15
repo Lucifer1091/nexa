@@ -3,7 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:nexa_core/nexa_core.dart';
 
 /// The transition used by [MyPageRoute.build].
-enum PageRouteAnimation {
+enum MyPageRouteAnimation {
   /// Fades the page in.
   Fade,
 
@@ -21,9 +21,7 @@ enum PageRouteAnimation {
 }
 
 /// Builds page routes with a selectable transition animation.
-class MyPageRoute<T> {
-  MyPageRoute._();
-
+abstract final class MyPageRoute<T> {
   /// App-wide default transition duration for [build], used when no
   /// duration is passed. Set it once at startup, before `runApp`.
   static Duration kDefaultTransitionDuration = 400.milliseconds;
@@ -31,11 +29,11 @@ class MyPageRoute<T> {
   /// Builds a page route with the specified animation.
   static Route<T> build<T>(
     Widget child,
-    PageRouteAnimation? animation,
+    MyPageRouteAnimation? animation,
     Duration? duration,
   ) {
     if (animation != null) {
-      if (animation == PageRouteAnimation.Fade) {
+      if (animation == MyPageRouteAnimation.Fade) {
         // Fade animation for page route.
         return PageRouteBuilder(
           pageBuilder: (c, a1, a2) => child,
@@ -44,7 +42,7 @@ class MyPageRoute<T> {
           },
           transitionDuration: duration ?? kDefaultTransitionDuration,
         );
-      } else if (animation == PageRouteAnimation.Rotate) {
+      } else if (animation == MyPageRouteAnimation.Rotate) {
         // Rotation animation for page route.
         return PageRouteBuilder(
           pageBuilder: (c, a1, a2) => child,
@@ -56,7 +54,7 @@ class MyPageRoute<T> {
           },
           transitionDuration: duration ?? kDefaultTransitionDuration,
         );
-      } else if (animation == PageRouteAnimation.Scale) {
+      } else if (animation == MyPageRouteAnimation.Scale) {
         // Scale animation for page route.
         return PageRouteBuilder(
           pageBuilder: (c, a1, a2) => child,
@@ -65,7 +63,7 @@ class MyPageRoute<T> {
           },
           transitionDuration: duration ?? kDefaultTransitionDuration,
         );
-      } else if (animation == PageRouteAnimation.Slide) {
+      } else if (animation == MyPageRouteAnimation.Slide) {
         // Slide animation for page route.
         return PageRouteBuilder(
           pageBuilder: (c, a1, a2) => child,
@@ -80,7 +78,7 @@ class MyPageRoute<T> {
           },
           transitionDuration: duration ?? kDefaultTransitionDuration,
         );
-      } else if (animation == PageRouteAnimation.SlideBottomTop) {
+      } else if (animation == MyPageRouteAnimation.SlideBottomTop) {
         // Slide from bottom to top animation for page route.
         return PageRouteBuilder(
           pageBuilder: (c, a1, a2) => child,

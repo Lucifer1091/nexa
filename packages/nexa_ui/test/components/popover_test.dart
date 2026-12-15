@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:nexa_ui/nexa_ui.dart';
+import 'package:nexa_ui/src/widgets/components/popover/modal_drawer_handle.dart';
 
 import '../support/pump.dart';
 

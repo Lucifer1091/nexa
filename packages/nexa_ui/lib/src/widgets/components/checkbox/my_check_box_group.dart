@@ -8,7 +8,7 @@ import './my_check_box.dart';
 
 /// Signature of the callback that reports the ids of the checked checkboxes of
 /// a [MyCheckboxGroup].
-typedef OnGroupChange = void Function(List<String> checkedIds);
+typedef MyOnGroupChange = void Function(List<String> checkedIds);
 
 /// Controls the checkboxes of a [MyCheckboxGroup] programmatically.
 ///
@@ -119,7 +119,7 @@ class MyCheckboxGroup extends StatefulWidget {
   final Widget child;
 
   /// Called with the ids of all checked checkboxes whenever the state changes.
-  final OnGroupChange? onChangeGroup;
+  final MyOnGroupChange? onChangeGroup;
 
   /// Controls the group programmatically.
   final MyCheckboxGroupController? controller;
@@ -143,7 +143,7 @@ class MyCheckboxGroup extends StatefulWidget {
   final int? titleMaxLine;
 
   /// The default content builder for the checkboxes in the group.
-  final ContentBuilder? customContentBuilder;
+  final MyContentBuilder? customContentBuilder;
 
   /// The default space between indicator and content for the checkboxes in the
   /// group.
@@ -158,7 +158,7 @@ class MyCheckboxGroup extends StatefulWidget {
   final MyContentDirection? contentDirection;
 
   /// The default indicator builder for the checkboxes in the group.
-  final IconBuilder? customIconBuilder;
+  final MyIconBuilder? customIconBuilder;
 
   @override
   State<StatefulWidget> createState() {
@@ -371,7 +371,7 @@ class MyCheckboxGroupContainer extends MyCheckboxGroup {
     super.customContentBuilder,
     super.spacing, // The distance between icon and text
     super.contentDirection,
-    OnCheckBoxGroupChange? onCheckBoxGroupChange,
+    MyOnCheckBoxGroupChange? onCheckBoxGroupChange,
     super.onOverloadChecked,
   }) : assert(() {
          // If you use the direction attribute, you must use directional MyCheckboxes, and the child field is invalid.
@@ -500,4 +500,4 @@ class MyCheckboxGroupContainerState extends MyCheckboxGroupState {}
 
 /// Signature of the callback that reports the ids of the checked checkboxes of
 /// a [MyCheckboxGroupContainer].
-typedef OnCheckBoxGroupChange = void Function(List<String> ids);
+typedef MyOnCheckBoxGroupChange = void Function(List<String> ids);

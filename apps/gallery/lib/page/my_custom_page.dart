@@ -50,7 +50,7 @@ class MyCustomPage extends StatelessWidget {
   }
 
   Widget _buildGradientText(BuildContext context) {
-    return GradientWidget(
+    return MyGradientWidget(
       gradient: const LinearGradient(
         colors: [Color(0xFF38BDF8), Color(0xFF8B5CF6), Color(0xFFF43F5E)],
       ),
@@ -65,7 +65,7 @@ class MyCustomPage extends StatelessWidget {
   }
 
   Widget _buildGradientBorder(BuildContext context) {
-    return GradientBorder(
+    return MyGradientBorder(
       gradient: const LinearGradient(
         colors: [Color(0xFF38BDF8), Color(0xFF8B5CF6), Color(0xFFF43F5E)],
       ),
@@ -257,7 +257,7 @@ class _CustomPlaygroundLinks extends StatelessWidget {
             .copyWith(cardPadding: EdgeInsets.zero),
         cells: [
           MyCell(
-            title: 'DoublePressBackWidget',
+            title: 'MyDoublePressBackWidget',
             description: 'Requires a route to demonstrate back handling.',
             arrow: true,
             onTap: (_) {
@@ -279,10 +279,10 @@ class _DoublePressBackDemoPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return DoublePressBackWidget(
+    return MyDoublePressBackWidget(
       message: 'Press back again to leave this demo',
       child: ExamplePage(
-        title: 'DoublePressBackWidget',
+        title: 'MyDoublePressBackWidget',
         desc: 'Use the app-bar back button or system back. The first press shows a prompt, and the second press within two seconds exits.',
         exampleCodeGroup: 'custom',
         children: [
@@ -300,7 +300,7 @@ class _DoublePressBackDemoPage extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            'This whole route is wrapped with DoublePressBackWidget.',
+                            'This whole route is wrapped with MyDoublePressBackWidget.',
                             style: context.textTheme.titleMedium.copyWith(
                               fontWeight: FontWeight.w700,
                               color: context.colorScheme.secondaryForeground,
@@ -387,10 +387,10 @@ class _LimitTextScaleDemo extends StatelessWidget {
             panel(
               context: context,
               title: 'Capped - 1.2x',
-              child: LimitTextScaleWidget(
+              child: MyLimitTextScaleWidget(
                 maxTextScaleFactor: 1.2,
                 child: Text(
-                  'This copy is clamped by LimitTextScaleWidget.',
+                  'This copy is clamped by MyLimitTextScaleWidget.',
                   style: context.textTheme.bodyMedium.copyWith(
                     color: context.colorScheme.foreground,
                   ),

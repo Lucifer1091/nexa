@@ -49,7 +49,7 @@ void main() {
     MyToast.show(
       context: context,
       title: const Text('glass'),
-      toastStyle: const ToastStyle(
+      toastStyle: const MyToastStyle(
         glassBlur: 4,
         backgroundColor: Color(0xFFFF0000),
         backgroundColorOpacity: .5,

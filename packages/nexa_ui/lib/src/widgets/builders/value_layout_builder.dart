@@ -1,17 +1,17 @@
 import 'package:flutter/rendering.dart';
 import 'package:flutter/widgets.dart';
 
-/// Signature for the [ValueLayoutBuilder] builder function.
-typedef ValueLayoutWidgetBuilder<T> = Widget Function(
+/// Signature for the [MyValueLayoutBuilder] builder function.
+typedef MyValueLayoutWidgetBuilder<T> = Widget Function(
   BuildContext context,
-  BoxValueConstraints<T> constraints,
+  MyBoxValueConstraints<T> constraints,
 );
 
 /// Constraints with an extra value.
-class BoxValueConstraints<T> extends BoxConstraints {
+class MyBoxValueConstraints<T> extends BoxConstraints {
   /// Creates constraints with the size limits of [constraints] and an extra
   /// [value].
-  BoxValueConstraints({
+  MyBoxValueConstraints({
     required this.value,
     required BoxConstraints constraints,
   }) : super(
@@ -26,9 +26,9 @@ class BoxValueConstraints<T> extends BoxConstraints {
 
   @override
   bool operator ==(Object other) {
-    assert(debugAssertIsValid(), 'BoxValueConstraints are not valid.');
+    assert(debugAssertIsValid(), 'MyBoxValueConstraints are not valid.');
     if (identical(this, other)) return true;
-    if (other is! BoxValueConstraints<T>) return false;
+    if (other is! MyBoxValueConstraints<T>) return false;
     return value == other.value &&
         minWidth == other.minWidth &&
         maxWidth == other.maxWidth &&
@@ -38,35 +38,35 @@ class BoxValueConstraints<T> extends BoxConstraints {
 
   @override
   int get hashCode {
-    assert(debugAssertIsValid(), 'BoxValueConstraints are not valid.');
+    assert(debugAssertIsValid(), 'MyBoxValueConstraints are not valid.');
     return Object.hash(minWidth, maxWidth, minHeight, maxHeight, value);
   }
 }
 
 /// Builds a widget tree that can depend on the parent widget's size and an extra value.
 /// Similar to [LayoutBuilder], but the constraints contain an extra value.
-class ValueLayoutBuilder<T>
-    extends ConstrainedLayoutBuilder<BoxValueConstraints<T>> {
+class MyValueLayoutBuilder<T>
+    extends ConstrainedLayoutBuilder<MyBoxValueConstraints<T>> {
   /// Creates a widget that defers its building until layout.
-  const ValueLayoutBuilder({required super.builder, super.key});
+  const MyValueLayoutBuilder({required super.builder, super.key});
 
   @override
   ValueLayoutRenderObject<T> createRenderObject(BuildContext context) =>
       ValueLayoutRenderObject<T>();
 }
 
-/// The render object used by [ValueLayoutBuilder].
+/// The render object used by [MyValueLayoutBuilder].
 class ValueLayoutRenderObject<T> extends RenderBox
     with
         RenderObjectWithChildMixin<RenderBox>,
         RenderObjectWithLayoutCallbackMixin,
-        RenderAbstractLayoutBuilderMixin<BoxValueConstraints<T>, RenderBox> {
+        RenderAbstractLayoutBuilderMixin<MyBoxValueConstraints<T>, RenderBox> {
   @override
   double computeMinIntrinsicWidth(double height) {
     assert(() {
       _debugThrowIfNotCheckingIntrinsics();
       return true;
-    }(), 'ValueLayoutBuilder does not support computeMinIntrinsicWidth.');
+    }(), 'MyValueLayoutBuilder does not support computeMinIntrinsicWidth.');
     return 0;
   }
 
@@ -75,7 +75,7 @@ class ValueLayoutRenderObject<T> extends RenderBox
     assert(() {
       _debugThrowIfNotCheckingIntrinsics();
       return true;
-    }(), 'ValueLayoutBuilder does not support computeMaxIntrinsicWidth.');
+    }(), 'MyValueLayoutBuilder does not support computeMaxIntrinsicWidth.');
     return 0;
   }
 
@@ -84,7 +84,7 @@ class ValueLayoutRenderObject<T> extends RenderBox
     assert(() {
       _debugThrowIfNotCheckingIntrinsics();
       return true;
-    }(), 'ValueLayoutBuilder does not support computeMinIntrinsicHeight.');
+    }(), 'MyValueLayoutBuilder does not support computeMinIntrinsicHeight.');
     return 0;
   }
 
@@ -93,7 +93,7 @@ class ValueLayoutRenderObject<T> extends RenderBox
     assert(() {
       _debugThrowIfNotCheckingIntrinsics();
       return true;
-    }(), 'ValueLayoutBuilder does not support computeMaxIntrinsicHeight.');
+    }(), 'MyValueLayoutBuilder does not support computeMaxIntrinsicHeight.');
     return 0;
   }
 
@@ -126,14 +126,14 @@ class ValueLayoutRenderObject<T> extends RenderBox
       () {
         if (!RenderObject.debugCheckingIntrinsics) {
           throw FlutterError(
-            'ValueLayoutBuilder does not support returning intrinsic dimensions.\n'
+            'MyValueLayoutBuilder does not support returning intrinsic dimensions.\n'
             'Calculating the intrinsic dimensions would require running the layout '
             'callback speculatively, which might mutate the live render object tree.',
           );
         }
         return true;
       }(),
-      'ValueLayoutBuilder does not support returning intrinsic dimensions.\n'
+      'MyValueLayoutBuilder does not support returning intrinsic dimensions.\n'
       'Calculating the intrinsic dimensions would require running the layout '
       'callback speculatively, which might mutate the live render object tree.',
     );

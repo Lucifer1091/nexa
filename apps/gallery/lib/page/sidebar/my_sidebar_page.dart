@@ -62,7 +62,7 @@ class MySideBarPageState extends State<MySideBarPage> {
       child: Column(
         children: [
           getCustomButton(context, 'SideBar Anchor', 'SideBarAnchor'),
-          const Gap(16),
+          const MyGap(16),
           getCustomButton(context, 'SideBar Pagination', 'SideBarPagination'),
         ],
       ),

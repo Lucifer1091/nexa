@@ -3,11 +3,11 @@ import 'dart:math' as math;
 import 'package:flutter/services.dart';
 
 /// A list of [TextInputFormatter]s, as accepted by `TextField.inputFormatters`.
-typedef Formatters = List<TextInputFormatter>;
+typedef MyFormatters = List<TextInputFormatter>;
 
 /// A utility class for creating various input formatters for text fields.
 ///
-/// The `InputFormat` class provides static methods to create formatters
+/// The `MyInputFormat` class provides static methods to create formatters
 /// that restrict input to specific formats such as numbers, decimals,
 /// alphabets, etc. Each method returns a list of [TextInputFormatter]
 /// which can be applied to text fields.
@@ -15,16 +15,14 @@ typedef Formatters = List<TextInputFormatter>;
 /// Example usage:
 /// ```dart
 /// // Apply number formatter with a maximum length of 8 characters
-/// inputFormatters: InputFormat.number(max: 8);
+/// inputFormatters: MyInputFormat.number(max: 8);
 ///
 /// // Apply email formatter with a maximum length of 100 characters
-/// inputFormatters: InputFormat.email(max: 100);
+/// inputFormatters: MyInputFormat.email(max: 100);
 /// ```
 /// Remember Input Formatters can be chained so their order matters
 /// means output of 1st formatter is used in 2nd formatter.
-class InputFormat {
-  InputFormat._();
-
+abstract final class MyInputFormat {
   /// Formatters that accept only a number from 0 to 100 with at most two
   /// decimal places.
   ///
@@ -57,7 +55,7 @@ class InputFormat {
   ///
   /// Example usage:
   /// ```dart
-  /// inputFormatters: InputFormat.number(max: 8);
+  /// inputFormatters: MyInputFormat.number(max: 8);
   /// ```
   static List<TextInputFormatter> number({int max = 8}) => <TextInputFormatter>[
     FilteringTextInputFormatter.digitsOnly,
@@ -73,7 +71,7 @@ class InputFormat {
   ///
   /// Example usage:
   /// ```dart
-  /// inputFormatters: InputFormat.decimal(max: 15);
+  /// inputFormatters: MyInputFormat.decimal(max: 15);
   /// ```
   static List<TextInputFormatter> decimal({int max = 15}) =>
       <TextInputFormatter>[
@@ -92,7 +90,7 @@ class InputFormat {
   ///
   /// Example usage:
   /// ```dart
-  /// inputFormatters: InputFormat.decimalWithDp(max: 15, dp: 2);
+  /// inputFormatters: MyInputFormat.decimalWithDp(max: 15, dp: 2);
   /// ```
   static List<TextInputFormatter> decimalWithDp({int max = 15, int dp = 2}) =>
       <TextInputFormatter>[
@@ -117,7 +115,7 @@ class InputFormat {
   ///
   /// Example usage:
   /// ```dart
-  /// inputFormatters: InputFormat.signNumber(max: 15, dp: 2);
+  /// inputFormatters: MyInputFormat.signNumber(max: 15, dp: 2);
   /// ```
   static List<TextInputFormatter> signNumber({int max = 15, int dp = 2}) =>
       <TextInputFormatter>[
@@ -141,7 +139,7 @@ class InputFormat {
   ///
   /// Example usage:
   /// ```dart
-  /// inputFormatters: InputFormat.alphabets(max: 30);
+  /// inputFormatters: MyInputFormat.alphabets(max: 30);
   /// ```
   static List<TextInputFormatter> alphabets({int max = 30}) =>
       <TextInputFormatter>[
@@ -158,7 +156,7 @@ class InputFormat {
   ///
   /// Example usage:
   /// ```dart
-  /// inputFormatters: InputFormat.alphaNumeric(max: 30);
+  /// inputFormatters: MyInputFormat.alphaNumeric(max: 30);
   /// ```
   static List<TextInputFormatter> alphaNumeric({int max = 30}) =>
       <TextInputFormatter>[
@@ -175,7 +173,7 @@ class InputFormat {
   ///
   /// Example usage:
   /// ```dart
-  /// inputFormatters: InputFormat.phoneNo(max: 10);
+  /// inputFormatters: MyInputFormat.phoneNo(max: 10);
   /// ```
   static List<TextInputFormatter> phoneNo({int max = 10}) =>
       <TextInputFormatter>[
@@ -192,7 +190,7 @@ class InputFormat {
   ///
   /// Example usage:
   /// ```dart
-  /// inputFormatters: InputFormat.email(max: 100);
+  /// inputFormatters: MyInputFormat.email(max: 100);
   /// ```
   static List<TextInputFormatter> email({int max = 100}) =>
       <TextInputFormatter>[
@@ -209,7 +207,7 @@ class InputFormat {
   ///
   /// Example usage:
   /// ```dart
-  /// inputFormatters: InputFormat.numeral(max: 15);
+  /// inputFormatters: MyInputFormat.numeral(max: 15);
   /// ```
   static List<TextInputFormatter> numeral({int max = 15}) =>
       <TextInputFormatter>[
@@ -225,7 +223,7 @@ class InputFormat {
   ///
   /// Example usage:
   /// ```dart
-  /// inputFormatters: InputFormat.denySpace;
+  /// inputFormatters: MyInputFormat.denySpace;
   /// ```
   static final List<TextInputFormatter> denySpace = <TextInputFormatter>[
     FilteringTextInputFormatter.deny(RegExp(r'\s')),
@@ -235,10 +233,10 @@ class InputFormat {
   ///
   /// Example usage:
   /// ```dart
-  /// inputFormatters: InputFormat.denyStartSpace;
+  /// inputFormatters: MyInputFormat.denyStartSpace;
   /// ```
   static final List<TextInputFormatter> denyStartSpace = <TextInputFormatter>[
-    NoLeadingSpaceFormatter(),
+    MyNoLeadingSpaceFormatter(),
   ];
 }
 
@@ -251,7 +249,7 @@ class InputFormat {
 /// ```dart
 /// TextField(
 ///   inputFormatters: [
-///     NoLeadingSpaceFormatter(),
+///     MyNoLeadingSpaceFormatter(),
 ///   ],
 /// )
 /// ```
@@ -269,7 +267,7 @@ TextInputFormatter _allowWhole(RegExp pattern) {
 }
 
 /// A [TextInputFormatter] that removes whitespace at the start of the text.
-class NoLeadingSpaceFormatter extends TextInputFormatter {
+class MyNoLeadingSpaceFormatter extends TextInputFormatter {
   @override
   TextEditingValue formatEditUpdate(
     TextEditingValue oldValue,
@@ -306,11 +304,11 @@ class NoLeadingSpaceFormatter extends TextInputFormatter {
 /// ```dart
 /// TextField(
 ///   inputFormatters: [
-///     NoSpaceFormatter(),
+///     MyNoSpaceFormatter(),
 ///   ],
 /// )
 /// ```
-class NoSpaceFormatter extends TextInputFormatter {
+class MyNoSpaceFormatter extends TextInputFormatter {
   static final RegExp _whiteSpace = RegExp(r'\s+');
 
   @override
@@ -344,7 +342,7 @@ class NoSpaceFormatter extends TextInputFormatter {
 /// ```dart
 /// TextField(
 ///   inputFormatters: [
-///     IpAddressInputFormatter(),
+///     MyIpAddressInputFormatter(),
 ///   ],
 ///   keyboardType: TextInputType.number,
 ///   decoration: InputDecoration(
@@ -352,7 +350,7 @@ class NoSpaceFormatter extends TextInputFormatter {
 ///   ),
 /// )
 /// ```
-class IpAddressInputFormatter extends TextInputFormatter {
+class MyIpAddressInputFormatter extends TextInputFormatter {
   @override
   TextEditingValue formatEditUpdate(
     TextEditingValue oldValue,
@@ -419,9 +417,9 @@ class IpAddressInputFormatter extends TextInputFormatter {
 }
 
 /// A [TextInputFormatter] that converts the text to upper case.
-class UpperCaseTextInputFormatter extends TextInputFormatter {
+class MyUpperCaseTextInputFormatter extends TextInputFormatter {
   /// Creates a formatter that converts the text to upper case.
-  const UpperCaseTextInputFormatter();
+  const MyUpperCaseTextInputFormatter();
 
   @override
   TextEditingValue formatEditUpdate(
@@ -436,9 +434,9 @@ class UpperCaseTextInputFormatter extends TextInputFormatter {
 }
 
 /// A [TextInputFormatter] that converts the text to lower case.
-class LowerCaseTextInputFormatter extends TextInputFormatter {
+class MyLowerCaseTextInputFormatter extends TextInputFormatter {
   /// Creates a formatter that converts the text to lower case.
-  const LowerCaseTextInputFormatter();
+  const MyLowerCaseTextInputFormatter();
 
   @override
   TextEditingValue formatEditUpdate(

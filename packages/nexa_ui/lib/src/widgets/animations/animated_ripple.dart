@@ -6,11 +6,11 @@ import 'package:material_ui/material_ui.dart';
 import 'package:nexa_theme/nexa_theme.dart';
 
 /// Paints expanding ripple waves behind a centered child widget.
-class RippleWave extends StatefulWidget {
-  /// Creates a [RippleWave].
+class MyRippleWave extends StatefulWidget {
+  /// Creates a [MyRippleWave].
   ///
   /// [waveCount] must be greater than zero.
-  const RippleWave({
+  const MyRippleWave({
     required this.child,
     super.key,
     this.color,
@@ -48,11 +48,11 @@ class RippleWave extends StatefulWidget {
   final int waveCount;
 
   @override
-  State<RippleWave> createState() => _RippleWaveState();
+  State<MyRippleWave> createState() => _RippleWaveState();
 }
 
-/// State for [RippleWave].
-class _RippleWaveState extends State<RippleWave>
+/// State for [MyRippleWave].
+class _RippleWaveState extends State<MyRippleWave>
     with SingleTickerProviderStateMixin {
   static final Tween<double> _defaultChildTween = Tween<double>(
     begin: 0.9,
@@ -72,7 +72,7 @@ class _RippleWaveState extends State<RippleWave>
   void initState() {
     super.initState();
     // Checked here: comparing Durations is not allowed in a const
-    // constructor's initializer, which made `const RippleWave(...)` fail.
+    // constructor's initializer, which made `const MyRippleWave(...)` fail.
     assert(
       widget.duration > Duration.zero,
       'duration must be greater than zero.',
@@ -83,7 +83,7 @@ class _RippleWaveState extends State<RippleWave>
   }
 
   @override
-  void didUpdateWidget(covariant RippleWave oldWidget) {
+  void didUpdateWidget(covariant MyRippleWave oldWidget) {
     super.didUpdateWidget(oldWidget);
 
     final controllerChanged =

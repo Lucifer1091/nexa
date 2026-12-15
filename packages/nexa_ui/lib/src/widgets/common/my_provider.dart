@@ -1,25 +1,25 @@
 import 'package:flutter/widgets.dart';
 
-/// Adds [read] and [maybeRead] to [BuildContext].
-extension ProviderReadExt on BuildContext {
+/// Adds [readMy] and [maybeRead] to [BuildContext].
+extension MyProviderReadExtension on BuildContext {
   /// Returns the `T` provided by the nearest [MyProvider], without listening to
   /// changes.
   ///
   /// Throws a [FlutterError] if there is none.
-  T read<T>() => MyProvider.of<T>(this, listen: false);
+  T readMy<T>() => MyProvider.of<T>(this, listen: false);
 
   /// Returns the `T` provided by the nearest [MyProvider] without listening to
   /// changes, or null if there is none.
   T? maybeRead<T>() => MyProvider.maybeOf<T>(this, listen: false);
 }
 
-/// Adds [watch] and [maybeWatch] to [BuildContext].
-extension ProviderWatchExt on BuildContext {
+/// Adds [watchMy] and [maybeWatch] to [BuildContext].
+extension MyProviderWatchExtension on BuildContext {
   /// Returns the `T` provided by the nearest [MyProvider] and rebuilds when it
   /// notifies.
   ///
   /// Throws a [FlutterError] if there is none.
-  T watch<T>() => MyProvider.of<T>(this);
+  T watchMy<T>() => MyProvider.of<T>(this);
 
   /// Returns the `T` provided by the nearest [MyProvider] and rebuilds when it
   /// notifies, or null if there is none.
@@ -28,7 +28,7 @@ extension ProviderWatchExt on BuildContext {
 
 /// Provides a value of type `T` to the widgets below it.
 ///
-/// Read it with `context.read` or `context.watch`. Dependents are
+/// Read it with `context.readMy` or `context.watchMy`. Dependents are
 /// rebuilt only when [notifyUpdate] returns true.
 class MyProvider<T> extends InheritedWidget {
   /// Creates a [MyProvider] that makes [data] available to [child].

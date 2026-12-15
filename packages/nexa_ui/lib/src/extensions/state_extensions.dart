@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 /// Extensions for [State] classes to provide safe widget operations.
-extension StateExtensions<T extends StatefulWidget> on State<T> {
+extension MyStateExtension<T extends StatefulWidget> on State<T> {
   /// Safely calls [setState] only if the widget is still mounted.
   ///
   /// This prevents calling `setState` after disposal.

@@ -2,7 +2,7 @@ import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Nullable-safe conversions for [TimeOfDay].
-extension TimeConversions on TimeOfDay? {
+extension MyTimeConversions on TimeOfDay? {
   /// Checks if the [TimeOfDay] value is null.
   bool get isNull => this == null;
 
@@ -31,7 +31,7 @@ extension TimeConversions on TimeOfDay? {
 }
 
 /// Comparison and convenience helpers for non-null [TimeOfDay].
-extension RTimeOfDay on TimeOfDay {
+extension MyRTimeOfDay on TimeOfDay {
   /// Returns `true` when this time is before `12:00`.
   bool get isAm => hour < 12;
 

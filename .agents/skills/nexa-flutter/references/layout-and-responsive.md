@@ -7,7 +7,6 @@ Use only the public imports shown below. Search exact APIs with `scripts/query_c
 
 - [Adaptive Ui](#adaptive-ui)
 - [Adaptive Widget](#adaptive-widget)
-- [Alignments](#alignments)
 - [Responsive](#responsive)
 - [Responsive Visibility](#responsive-visibility)
 - [Split View](#split-view)
@@ -44,14 +43,14 @@ import 'package:nexa_ui/components.dart';
 
 ### Related public symbols
 
-`Breakpoint`, `BreakpointLayoutBuilder`, `BreakpointProvider`, `BreakpointType`, `BuildContextPlatformExtension`, `PlatformInfoLayoutBuilder`, `PlatformSizeInfo`
+`MyBreakpoint`, `MyBreakpointLayoutBuilder`, `MyBreakpointProvider`, `MyBreakpointType`, `MyContextPlatformExtension`, `MyPlatformInfoLayoutBuilder`, `MyPlatformSizeInfo`
 
-### `Breakpoint`
+### `MyBreakpoint`
 
 - Kind: class
 - Import: `package:nexa_ui/components.dart`
 - Source: `packages/nexa_ui/lib/src/widgets/layout/adaptive_ui.dart`
-- Signature: `@immutable class Breakpoint`
+- Signature: `@immutable class MyBreakpoint`
 
 Material 3 adaptive layout breakpoint.
 
@@ -59,7 +58,7 @@ Breakpoints are selected by the highest [start] value that is less than or
 equal to the current logical screen width.
 
 Owned public members:
-- `Breakpoint copyWith ({required BreakpointType type, double? start, double? end})`
+- `MyBreakpoint copyWith ({required MyBreakpointType type, double? start, double? end})`
 - `String toPrettyString ()`
 - `String toString ()`
 - `T resolve <T> ({required T compact, T? medium, T? expanded, T? large, T? extraLarge})`
@@ -69,66 +68,66 @@ Owned public members:
 - `bool get isLarge`
 - `bool get isMedium`
 - `bool isActive (BuildContext context)`
-- `bool isAtLeast (BreakpointType type)`
-- `bool isAtMost (BreakpointType type)`
-- `bool isBetween (Breakpoint lower, Breakpoint upper)`
-- `bool isBetweenTypes (BreakpointType lower, BreakpointType upper)`
-- `bool isEqualTo (Breakpoint other)`
-- `bool isLargerThan (Breakpoint other)`
-- `bool isLargerThanOrEqual (Breakpoint other)`
-- `bool isNotEqualTo (Breakpoint other)`
-- `bool isSmallerThan (Breakpoint other)`
-- `bool isSmallerThanOrEqual (Breakpoint other)`
+- `bool isAtLeast (MyBreakpointType type)`
+- `bool isAtMost (MyBreakpointType type)`
+- `bool isBetween (MyBreakpoint lower, MyBreakpoint upper)`
+- `bool isBetweenTypes (MyBreakpointType lower, MyBreakpointType upper)`
+- `bool isEqualTo (MyBreakpoint other)`
+- `bool isLargerThan (MyBreakpoint other)`
+- `bool isLargerThanOrEqual (MyBreakpoint other)`
+- `bool isNotEqualTo (MyBreakpoint other)`
+- `bool isSmallerThan (MyBreakpoint other)`
+- `bool isSmallerThanOrEqual (MyBreakpoint other)`
 - `bool match (String name)`
-- `bool operator < (Breakpoint other)`
-- `bool operator <= (Breakpoint other)`
+- `bool operator < (MyBreakpoint other)`
+- `bool operator <= (MyBreakpoint other)`
 - `bool operator == (Object other)`
-- `bool operator > (Breakpoint other)`
-- `bool operator >= (Breakpoint other)`
-- `const Breakpoint ({required this.start, required this.type, this.end})`
-- `const Breakpoint.compact ({this.start = 0, this.end = 600, this.type = BreakpointType.compact})`
-- `const Breakpoint.expanded ({this.start = 840, this.end = 1200, this.type = BreakpointType.expanded})`
-- `const Breakpoint.extraLarge ({this.start = 1600, this.end = double.maxFinite, this.type = BreakpointType.extraLarge})`
-- `const Breakpoint.large ({this.start = 1200, this.end = 1600, this.type = BreakpointType.large})`
-- `const Breakpoint.medium ({this.start = 600, this.end = 840, this.type = BreakpointType.medium})`
-- `final BreakpointType type;`
+- `bool operator > (MyBreakpoint other)`
+- `bool operator >= (MyBreakpoint other)`
+- `const MyBreakpoint ({required this.start, required this.type, this.end})`
+- `const MyBreakpoint.compact ({this.start = 0, this.end = 600, this.type = MyBreakpointType.compact})`
+- `const MyBreakpoint.expanded ({this.start = 840, this.end = 1200, this.type = MyBreakpointType.expanded})`
+- `const MyBreakpoint.extraLarge ({this.start = 1600, this.end = double.maxFinite, this.type = MyBreakpointType.extraLarge})`
+- `const MyBreakpoint.large ({this.start = 1200, this.end = 1600, this.type = MyBreakpointType.large})`
+- `const MyBreakpoint.medium ({this.start = 600, this.end = 840, this.type = MyBreakpointType.medium})`
+- `final MyBreakpointType type;`
 - `final double start;`
 - `final double? end;`
 - `int get hashCode`
-- `static Breakpoint forWidth (double width, {List<Breakpoint> breakpoints = defaults})`
-- `static Breakpoint of (BuildContext context, {bool listen = true})`
-- `static Breakpoint? maybeOf (BuildContext context, {bool listen = true})`
-- `static const List<Breakpoint> defaults;`
+- `static MyBreakpoint forWidth (double width, {List<MyBreakpoint> breakpoints = defaults})`
+- `static MyBreakpoint of (BuildContext context, {bool listen = true})`
+- `static MyBreakpoint? maybeOf (BuildContext context, {bool listen = true})`
+- `static const List<MyBreakpoint> defaults;`
 
-### `BreakpointLayoutBuilder`
+### `MyBreakpointLayoutBuilder`
 
 - Kind: class
 - Import: `package:nexa_ui/components.dart`
 - Source: `packages/nexa_ui/lib/src/widgets/layout/adaptive_ui.dart`
-- Signature: `class BreakpointLayoutBuilder extends StatelessWidget`
+- Signature: `class MyBreakpointLayoutBuilder extends StatelessWidget`
 
-Builds a widget from the current [Breakpoint] and rebuilds when it changes.
+Builds a widget from the current [MyBreakpoint] and rebuilds when it changes.
 
 Owned public members:
 - `Widget build (BuildContext context)`
-- `const BreakpointLayoutBuilder ({required this.builder, super.key})`
-- `final Widget Function(BuildContext, Breakpoint) builder;`
+- `const MyBreakpointLayoutBuilder ({required this.builder, super.key})`
+- `final Widget Function(BuildContext, MyBreakpoint) builder;`
 
-### `BreakpointProvider`
+### `MyBreakpointProvider`
 
 - Kind: class
 - Import: `package:nexa_ui/components.dart`
 - Source: `packages/nexa_ui/lib/src/widgets/layout/adaptive_ui.dart`
-- Signature: `class BreakpointProvider extends StatefulWidget`
+- Signature: `class MyBreakpointProvider extends StatefulWidget`
 
-Provides the active [Breakpoint] to descendants.
+Provides the active [MyBreakpoint] to descendants.
 
 Place this below a [MediaQuery], for example in [MaterialApp.builder]:
 
 ```dart
 MaterialApp(
   builder: (context, child) {
-    return BreakpointProvider(
+    return MyBreakpointProvider(
       child: child ?? const SizedBox.shrink(),
     );
   },
@@ -136,17 +135,17 @@ MaterialApp(
 ```
 
 Owned public members:
-- `State<BreakpointProvider> createState ()`
-- `const BreakpointProvider ({required this.child, this.breakpoints = Breakpoint.defaults, super.key})`
-- `final List<Breakpoint> breakpoints;`
+- `State<MyBreakpointProvider> createState ()`
+- `const MyBreakpointProvider ({required this.child, this.breakpoints = MyBreakpoint.defaults, super.key})`
+- `final List<MyBreakpoint> breakpoints;`
 - `final Widget child;`
 
-### `BreakpointType`
+### `MyBreakpointType`
 
 - Kind: enum
 - Import: `package:nexa_ui/components.dart`
 - Source: `packages/nexa_ui/lib/src/widgets/layout/adaptive_ui.dart`
-- Signature: `enum BreakpointType`
+- Signature: `enum MyBreakpointType`
 
 The size classes of the Material 3 adaptive layout guidelines.
 
@@ -157,48 +156,48 @@ Owned public members:
 - `large`
 - `medium`
 
-### `BuildContextPlatformExtension`
+### `MyContextPlatformExtension`
 
 - Kind: extension
 - Import: `package:nexa_ui/components.dart`
 - Source: `packages/nexa_ui/lib/src/widgets/layout/adaptive_ui.dart`
-- Signature: `extension BuildContextPlatformExtension on BuildContext`
+- Signature: `extension MyContextPlatformExtension on BuildContext`
 
 Extension methods on [BuildContext] for breakpoint and platform info.
 
 Owned public members:
-- `Breakpoint get readBreakpoint`
-- `Breakpoint get watchBreakpoint`
-- `Breakpoint? get maybeReadBreakpoint`
-- `Breakpoint? get maybeWatchBreakpoint`
-- `PlatformSizeInfo get platformSizeInfo`
+- `MyBreakpoint get readBreakpoint`
+- `MyBreakpoint get watchBreakpoint`
+- `MyBreakpoint? get maybeReadBreakpoint`
+- `MyBreakpoint? get maybeWatchBreakpoint`
+- `MyPlatformSizeInfo get platformSizeInfo`
 
-### `PlatformInfoLayoutBuilder`
+### `MyPlatformInfoLayoutBuilder`
 
 - Kind: class
 - Import: `package:nexa_ui/components.dart`
 - Source: `packages/nexa_ui/lib/src/widgets/layout/adaptive_ui.dart`
-- Signature: `class PlatformInfoLayoutBuilder extends StatelessWidget`
+- Signature: `class MyPlatformInfoLayoutBuilder extends StatelessWidget`
 
-Builds a widget from the current [PlatformSizeInfo].
+Builds a widget from the current [MyPlatformSizeInfo].
 
 Owned public members:
 - `Widget build (BuildContext context)`
-- `const PlatformInfoLayoutBuilder ({required this.builder, super.key})`
-- `final Widget Function(BuildContext, PlatformSizeInfo) builder;`
+- `const MyPlatformInfoLayoutBuilder ({required this.builder, super.key})`
+- `final Widget Function(BuildContext, MyPlatformSizeInfo) builder;`
 
-### `PlatformSizeInfo`
+### `MyPlatformSizeInfo`
 
 - Kind: class
 - Import: `package:nexa_ui/components.dart`
 - Source: `packages/nexa_ui/lib/src/widgets/layout/adaptive_ui.dart`
-- Signature: `class PlatformSizeInfo`
+- Signature: `class MyPlatformSizeInfo`
 
 Provides information about the current platform size and orientation.
 
 Owned public members:
-- `const PlatformSizeInfo ({required this.platform, required this.breakpoint, required this.orientation, this.screenSize = Size.zero})`
-- `final Breakpoint breakpoint;`
+- `const MyPlatformSizeInfo ({required this.platform, required this.breakpoint, required this.orientation, this.screenSize = Size.zero})`
+- `final MyBreakpoint breakpoint;`
 - `final Orientation orientation;`
 - `final Size screenSize;`
 - `final TargetPlatform platform;`
@@ -207,7 +206,7 @@ Owned public members:
 
 ### Purpose
 
-Base class for building different widgets at each [BreakpointType].
+Base class for building different widgets at each [MyBreakpointType].
 
 ### Setup and platform
 
@@ -235,16 +234,16 @@ import 'package:nexa_ui/components.dart';
 
 ### Related public symbols
 
-`AdaptiveWidget`
+`MyAdaptiveWidget`
 
-### `AdaptiveWidget`
+### `MyAdaptiveWidget`
 
 - Kind: class
 - Import: `package:nexa_ui/components.dart`
 - Source: `packages/nexa_ui/lib/src/widgets/layout/adaptive_widget.dart`
-- Signature: `abstract class AdaptiveWidget extends StatelessWidget`
+- Signature: `abstract class MyAdaptiveWidget extends StatelessWidget`
 
-Base class for building different widgets at each [BreakpointType].
+Base class for building different widgets at each [MyBreakpointType].
 
 Owned public members:
 - `Widget build (BuildContext context)`
@@ -253,137 +252,7 @@ Owned public members:
 - `Widget? buildExtraLarge (BuildContext context)`
 - `Widget? buildLarge (BuildContext context)`
 - `Widget? buildMedium (BuildContext context)`
-- `const AdaptiveWidget ({super.key})`
-
-## Alignments
-
-### Purpose
-
-An [Align] that positions its child at [Alignment.bottomCenter].
-
-### Setup and platform
-
-No conditional platform restriction is declared for this family under `packages/*/lib/`.
-
-### Minimal supported import
-
-Preferred imports:
-- `package:nexa_ui/components.dart`
-
-```dart
-import 'package:nexa_ui/components.dart';
-```
-
-### State, callbacks, and async
-
-- No public controller type is declared in this family.
-- No callback-bearing public type was detected.
-- No public `Future` or `Stream` signature was detected.
-
-### Common mistakes
-
-- Do not import the defining `lib/src/` file.
-- Do not infer parameters or defaults beyond the signatures below.
-
-### Related public symbols
-
-`BottomCenter`, `BottomLeft`, `BottomRight`, `CenterLeft`, `CenterRight`, `TopCenter`, `TopLeft`, `TopRight`
-
-### `BottomCenter`
-
-- Kind: class
-- Import: `package:nexa_ui/components.dart`
-- Source: `packages/nexa_ui/lib/src/widgets/layout/alignments.dart`
-- Signature: `class BottomCenter extends Align`
-
-An [Align] that positions its child at [Alignment.bottomCenter].
-
-Owned public members:
-- `const BottomCenter ({super.key, super.widthFactor, super.heightFactor, super.child})`
-
-### `BottomLeft`
-
-- Kind: class
-- Import: `package:nexa_ui/components.dart`
-- Source: `packages/nexa_ui/lib/src/widgets/layout/alignments.dart`
-- Signature: `class BottomLeft extends Align`
-
-An [Align] that positions its child at [Alignment.bottomLeft].
-
-Owned public members:
-- `const BottomLeft ({super.key, super.widthFactor, super.heightFactor, super.child})`
-
-### `BottomRight`
-
-- Kind: class
-- Import: `package:nexa_ui/components.dart`
-- Source: `packages/nexa_ui/lib/src/widgets/layout/alignments.dart`
-- Signature: `class BottomRight extends Align`
-
-An [Align] that positions its child at [Alignment.bottomRight].
-
-Owned public members:
-- `const BottomRight ({super.key, super.widthFactor, super.heightFactor, super.child})`
-
-### `CenterLeft`
-
-- Kind: class
-- Import: `package:nexa_ui/components.dart`
-- Source: `packages/nexa_ui/lib/src/widgets/layout/alignments.dart`
-- Signature: `class CenterLeft extends Align`
-
-An [Align] that positions its child at [Alignment.centerLeft].
-
-Owned public members:
-- `const CenterLeft ({super.key, super.widthFactor, super.heightFactor, super.child})`
-
-### `CenterRight`
-
-- Kind: class
-- Import: `package:nexa_ui/components.dart`
-- Source: `packages/nexa_ui/lib/src/widgets/layout/alignments.dart`
-- Signature: `class CenterRight extends Align`
-
-An [Align] that positions its child at [Alignment.centerRight].
-
-Owned public members:
-- `const CenterRight ({super.key, super.widthFactor, super.heightFactor, super.child})`
-
-### `TopCenter`
-
-- Kind: class
-- Import: `package:nexa_ui/components.dart`
-- Source: `packages/nexa_ui/lib/src/widgets/layout/alignments.dart`
-- Signature: `class TopCenter extends Align`
-
-An [Align] that positions its child at [Alignment.topCenter].
-
-Owned public members:
-- `const TopCenter ({super.key, super.widthFactor, super.heightFactor, super.child})`
-
-### `TopLeft`
-
-- Kind: class
-- Import: `package:nexa_ui/components.dart`
-- Source: `packages/nexa_ui/lib/src/widgets/layout/alignments.dart`
-- Signature: `class TopLeft extends Align`
-
-An [Align] that positions its child at [Alignment.topLeft].
-
-Owned public members:
-- `const TopLeft ({super.key, super.widthFactor, super.heightFactor, super.child})`
-
-### `TopRight`
-
-- Kind: class
-- Import: `package:nexa_ui/components.dart`
-- Source: `packages/nexa_ui/lib/src/widgets/layout/alignments.dart`
-- Signature: `class TopRight extends Align`
-
-An [Align] that positions its child at [Alignment.topRight].
-
-Owned public members:
-- `const TopRight ({super.key, super.widthFactor, super.heightFactor, super.child})`
+- `const MyAdaptiveWidget ({super.key})`
 
 ## Responsive
 
@@ -407,7 +276,7 @@ import 'package:nexa_ui/components.dart';
 ### State, callbacks, and async
 
 - No public controller type is declared in this family.
-- Callback-bearing types: `Responsive`.
+- Callback-bearing types: `MyResponsive`.
 - No public `Future` or `Stream` signature was detected.
 
 ### Common mistakes
@@ -417,14 +286,14 @@ import 'package:nexa_ui/components.dart';
 
 ### Related public symbols
 
-`Responsive`
+`MyResponsive`
 
-### `Responsive`
+### `MyResponsive`
 
 - Kind: class
 - Import: `package:nexa_ui/components.dart`
 - Source: `packages/nexa_ui/lib/src/widgets/layout/responsive.dart`
-- Signature: `class Responsive extends AdaptiveWidget`
+- Signature: `class MyResponsive extends MyAdaptiveWidget`
 
 Renders the nearest matching widget for the active breakpoint.
 
@@ -434,7 +303,7 @@ Owned public members:
 - `Widget? buildExtraLarge (BuildContext context)`
 - `Widget? buildLarge (BuildContext context)`
 - `Widget? buildMedium (BuildContext context)`
-- `const Responsive ({required this.compact, this.medium, this.expanded, this.large, this.extraLarge, super.key})`
+- `const MyResponsive ({required this.compact, this.medium, this.expanded, this.large, this.extraLarge, super.key})`
 - `final Widget compact;`
 - `final Widget? expanded;`
 - `final Widget? extraLarge;`
@@ -476,25 +345,25 @@ import 'package:nexa_ui/components.dart';
 
 ### Related public symbols
 
-`ResponsiveVisibility`
+`MyResponsiveVisibility`
 
-### `ResponsiveVisibility`
+### `MyResponsiveVisibility`
 
 - Kind: class
 - Import: `package:nexa_ui/components.dart`
 - Source: `packages/nexa_ui/lib/src/widgets/layout/responsive_visibility.dart`
-- Signature: `class ResponsiveVisibility extends StatelessWidget`
+- Signature: `class MyResponsiveVisibility extends StatelessWidget`
 
 Lazily shows a widget for selected adaptive breakpoints.
 
 Owned public members:
 - `Widget build (BuildContext context)`
-- `const ResponsiveVisibility ({required this.builder, super.key, this.replacement, this.showCompact = true, this.showMedium = true, this.showExpanded = true, this.showLarge = true, this.showExtraLarge = true})`
-- `const ResponsiveVisibility.compact ({required this.builder, super.key, this.replacement})`
-- `const ResponsiveVisibility.expanded ({required this.builder, super.key, this.replacement})`
-- `const ResponsiveVisibility.extraLarge ({required this.builder, super.key, this.replacement})`
-- `const ResponsiveVisibility.large ({required this.builder, super.key, this.replacement})`
-- `const ResponsiveVisibility.medium ({required this.builder, super.key, this.replacement})`
+- `const MyResponsiveVisibility ({required this.builder, super.key, this.replacement, this.showCompact = true, this.showMedium = true, this.showExpanded = true, this.showLarge = true, this.showExtraLarge = true})`
+- `const MyResponsiveVisibility.compact ({required this.builder, super.key, this.replacement})`
+- `const MyResponsiveVisibility.expanded ({required this.builder, super.key, this.replacement})`
+- `const MyResponsiveVisibility.extraLarge ({required this.builder, super.key, this.replacement})`
+- `const MyResponsiveVisibility.large ({required this.builder, super.key, this.replacement})`
+- `const MyResponsiveVisibility.medium ({required this.builder, super.key, this.replacement})`
 - `final WidgetBuilder builder;`
 - `final WidgetBuilder? replacement;`
 - `final bool showCompact;`
@@ -535,20 +404,20 @@ import 'package:nexa_ui/components.dart';
 
 ### Related public symbols
 
-`SplitView`
+`MySplitView`
 
-### `SplitView`
+### `MySplitView`
 
 - Kind: class
 - Import: `package:nexa_ui/components.dart`
 - Source: `packages/nexa_ui/lib/src/widgets/layout/split_view.dart`
-- Signature: `class SplitView extends StatelessWidget`
+- Signature: `class MySplitView extends StatelessWidget`
 
 Shows navigation beside content when enough width is available.
 
 Owned public members:
 - `Widget build (BuildContext context)`
-- `const SplitView ({required this.navigationBuilder, required this.contentBuilder, super.key, this.breakpoint = 600, this.navigationWidth = 300})`
+- `const MySplitView ({required this.navigationBuilder, required this.contentBuilder, super.key, this.breakpoint = 600, this.navigationWidth = 300})`
 - `final WidgetBuilder contentBuilder;`
 - `final WidgetBuilder navigationBuilder;`
 - `final double breakpoint;`

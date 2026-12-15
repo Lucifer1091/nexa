@@ -16,7 +16,7 @@ import 'axis_direction.dart';
 /// property directly.
 class MyChatTheme {
   /// Default alignment for chat bubbles.
-  final AxisAlignmentGeometry? alignment;
+  final MyAxisAlignmentGeometry? alignment;
 
   /// Default background color for chat bubbles.
   final Color? color;
@@ -53,7 +53,7 @@ class MyChatTheme {
 
   /// Creates a copy with selected values replaced.
   MyChatTheme copyWith({
-    ValueGetter<AxisAlignmentGeometry?>? alignment,
+    ValueGetter<MyAxisAlignmentGeometry?>? alignment,
     ValueGetter<Color?>? color,
     ValueGetter<MyChatBubbleType?>? type,
     ValueGetter<BorderRadiusGeometry?>? borderRadius,
@@ -137,7 +137,7 @@ Border? _borderFromSide(BorderSide? side) {
 /// Parameters:
 /// - [widthFactor] (`double`, required): The fraction of the available width
 /// that the child should occupy.
-/// - [alignment] (`AxisAlignmentGeometry`, required): The alignment of the
+/// - [alignment] (`MyAxisAlignmentGeometry`, required): The alignment of the
 /// child within the available space.
 /// - [child] (`Widget`, required): The widget below this widget in the tree.
 class _ChatConstrainedBox extends SingleChildRenderObjectWidget {
@@ -145,7 +145,7 @@ class _ChatConstrainedBox extends SingleChildRenderObjectWidget {
   final double widthFactor;
 
   /// The alignment of the child within the available space.
-  final AxisAlignmentGeometry alignment;
+  final MyAxisAlignmentGeometry alignment;
 
   /// Creates a [_ChatConstrainedBox].
   const _ChatConstrainedBox({
@@ -182,14 +182,14 @@ class _ChatConstrainedBox extends SingleChildRenderObjectWidget {
 /// This render object implements the layout logic for [_ChatConstrainedBox].
 class _RenderChatConstrainedBox extends RenderShiftedBox {
   double _widthFactor;
-  AxisAlignment _alignment;
+  MyAxisAlignment _alignment;
 
   /// Creates a [_RenderChatConstrainedBox].
   ///
   /// Parameters:
   /// - [_widthFactor] (`double`, required): The fraction of the available width
   /// that the child should occupy.
-  /// - [_alignment] (`AxisAlignment`, required): The alignment of the child
+  /// - [_alignment] (`MyAxisAlignment`, required): The alignment of the child
   /// within the available space.
   /// - [child] (`RenderBox?`, optional): The child render object.
   _RenderChatConstrainedBox({
@@ -202,7 +202,7 @@ class _RenderChatConstrainedBox extends RenderShiftedBox {
   double get widthFactor => _widthFactor;
 
   /// The alignment of the child within the available space.
-  AxisAlignment get alignment => _alignment;
+  MyAxisAlignment get alignment => _alignment;
 
   /// Sets the width factor.
   set widthFactor(double value) {
@@ -213,7 +213,7 @@ class _RenderChatConstrainedBox extends RenderShiftedBox {
   }
 
   /// Sets the alignment.
-  set alignment(AxisAlignment value) {
+  set alignment(MyAxisAlignment value) {
     if (_alignment != value) {
       _alignment = value;
       markNeedsLayout();
@@ -292,7 +292,7 @@ class MyChatGroup extends StatelessWidget {
   final List<Widget> children;
 
   /// The alignment of the chat bubbles within the group.
-  final AxisAlignmentGeometry? alignment;
+  final MyAxisAlignmentGeometry? alignment;
 
   /// The background color of the chat bubbles.
   final Color? color;
@@ -313,7 +313,7 @@ class MyChatGroup extends StatelessWidget {
   final double? spacing;
 
   /// The alignment of the avatar.
-  final AxisAlignmentGeometry? avatarAlignment;
+  final MyAxisAlignmentGeometry? avatarAlignment;
 
   /// The spacing between the avatar and the chat bubbles.
   final double? avatarSpacing;
@@ -326,7 +326,7 @@ class MyChatGroup extends StatelessWidget {
   /// Parameters:
   /// - [children] (`List<Widget>`, required): The list of chat bubbles to
   /// display.
-  /// - [alignment] (`AxisAlignmentGeometry?`, optional): The alignment of the
+  /// - [alignment] (`MyAxisAlignmentGeometry?`, optional): The alignment of the
   /// chat bubbles within the group.
   /// - [color] (`Color?`, optional): The background color of the chat bubbles.
   /// - [type] (`ChatBubbleType?`, optional): The type of the chat bubbles.
@@ -340,7 +340,7 @@ class MyChatGroup extends StatelessWidget {
   /// chat bubbles.
   /// - [avatarSuffix] (`Widget?`, optional): The widget to display after the
   /// chat bubbles.
-  /// - [avatarAlignment] (`AxisAlignmentGeometry?`, optional): The alignment of
+  /// - [avatarAlignment] (`MyAxisAlignmentGeometry?`, optional): The alignment of
   /// the avatar.
   /// - [avatarSpacing] (`double?`, optional): The spacing between the avatar
   /// and the chat bubbles.
@@ -379,9 +379,9 @@ class MyChatGroup extends StatelessWidget {
       ),
     );
     final avatarAlignment =
-        (this.avatarAlignment ?? AxisAlignmentDirectional.end)
+        (this.avatarAlignment ?? MyAxisAlignmentDirectional.end)
             .resolve(Directionality.maybeOf(context) ?? TextDirection.ltr)
-            .asVerticalAlignment(AxisAlignment.center);
+            .asVerticalAlignment(MyAxisAlignment.center);
 
     final group = IntrinsicHeight(
       child: Row(
@@ -595,7 +595,7 @@ class MySharpCornerChatBubbleType extends MyChatBubbleType {
     if (tailBehavior.wrapWithTail(data)) {
       MyChatBubbleCorner? corner = this.corner?.resolve(textDirection);
       if (corner == null) {
-        final alignment = (chat.alignment ?? AxisAlignmentDirectional.end)
+        final alignment = (chat.alignment ?? MyAxisAlignmentDirectional.end)
             .resolve(textDirection);
         if (alignment.value > 0) {
           corner = MyChatBubbleCorner.bottomRight;
@@ -703,12 +703,12 @@ class _ChatTailBehavior implements MyTailBehavior {
 /// A [MyChatBubbleType] that draws an external triangular tail.
 class MyTailChatBubbleType extends MyChatBubbleType {
   /// The alignment of the tail along the bubble's edge.
-  final AxisAlignmentGeometry? tailAlignment;
+  final MyAxisAlignmentGeometry? tailAlignment;
 
   /// The position of the tail relative to the bubble.
   ///
-  /// Defaults to [AxisDirectional.end].
-  final AxisDirectional? position;
+  /// Defaults to [MyAxisDirectional.end].
+  final MyAxisDirectional? position;
 
   /// The size of the tail.
   final Size? size;
@@ -728,9 +728,9 @@ class MyTailChatBubbleType extends MyChatBubbleType {
   /// Creates a [MyTailChatBubbleType].
   ///
   /// Parameters:
-  /// - [tailAlignment] (`AxisAlignmentGeometry?`, optional): The alignment of
+  /// - [tailAlignment] (`MyAxisAlignmentGeometry?`, optional): The alignment of
   /// the tail along the bubble's edge.
-  /// - [position] (`AxisDirectional?`, optional): The position of the tail
+  /// - [position] (`MyAxisDirectional?`, optional): The position of the tail
   /// relative to the bubble.
   /// - [size] (`Size?`, optional): The size of the tail.
   /// - [borderRadius] (`BorderRadiusGeometry?`, optional): The border radius of
@@ -754,9 +754,9 @@ class MyTailChatBubbleType extends MyChatBubbleType {
   /// new values.
   ///
   /// Parameters:
-  /// - [tailAlignment] (`ValueGetter<AxisAlignmentGeometry>?`, optional): New
+  /// - [tailAlignment] (`ValueGetter<MyAxisAlignmentGeometry>?`, optional): New
   /// tail alignment value.
-  /// - [position] (`ValueGetter<AxisDirectional>?`, optional): New position
+  /// - [position] (`ValueGetter<MyAxisDirectional>?`, optional): New position
   /// value.
   /// - [size] (`ValueGetter<Size>?`, optional): New size value.
   /// - [borderRadius] (`ValueGetter<BorderRadiusGeometry>?`, optional): New
@@ -770,8 +770,8 @@ class MyTailChatBubbleType extends MyChatBubbleType {
   /// Returns:
   /// A new [MyTailChatBubbleType] with the specified values updated.
   MyTailChatBubbleType copyWith({
-    ValueGetter<AxisAlignmentGeometry>? tailAlignment,
-    ValueGetter<AxisDirectional>? position,
+    ValueGetter<MyAxisAlignmentGeometry>? tailAlignment,
+    ValueGetter<MyAxisDirectional>? position,
     ValueGetter<Size>? size,
     ValueGetter<BorderRadiusGeometry>? borderRadius,
     ValueGetter<double>? tailRadius,
@@ -819,7 +819,7 @@ class MyTailChatBubbleType extends MyChatBubbleType {
     double topPadding;
     double bottomPadding;
     final size = this.size ?? const Size(8, 8);
-    final position = (this.position ?? AxisDirectional.end).resolve(
+    final position = (this.position ?? MyAxisDirectional.end).resolve(
       textDirection,
     );
     final bool wrapWithTail = tailBehavior.wrapWithTail(data);
@@ -859,8 +859,10 @@ class MyTailChatBubbleType extends MyChatBubbleType {
     if (tailBehavior.wrapWithTail(data)) {
       final tailSize = size;
       final tailRadius = this.tailRadius ?? MyRadius.small;
-      final tailAlignment = (this.tailAlignment ?? AxisAlignmentDirectional.end)
-          .resolve(textDirection);
+      final tailAlignment =
+          (this.tailAlignment ?? MyAxisAlignmentDirectional.end).resolve(
+            textDirection,
+          );
       child = CustomPaint(
         painter: _TailPainter(
           color: color,
@@ -890,7 +892,7 @@ class _TailPainter extends CustomPainter {
   final BorderRadius radius;
   final Size tailSize;
   final AxisDirection position;
-  final AxisAlignment tailAlignment;
+  final MyAxisAlignment tailAlignment;
   final double tailRadius;
 
   const _TailPainter({
@@ -1063,7 +1065,7 @@ class MyChatBubbleData {
 /// ```dart
 /// ChatBubble(
 ///   child: Text('Hello World'),
-///   alignment: AxisAlignment.right,
+///   alignment: MyAxisAlignment.right,
 ///   color: Colors.blue,
 /// )
 /// ```
@@ -1078,7 +1080,7 @@ class MyChatBubble extends StatelessWidget {
   final Color? color;
 
   /// The alignment of the chat bubble.
-  final AxisAlignmentGeometry? alignment;
+  final MyAxisAlignmentGeometry? alignment;
 
   /// The border of the chat bubble.
   final BorderSide? border;
@@ -1101,7 +1103,7 @@ class MyChatBubble extends StatelessWidget {
   /// - [child] (`Widget`, required): The content of the chat bubble.
   /// - [type] (`ChatBubbleType?`, optional): The type of the chat bubble.
   /// - [color] (`Color?`, optional): The background color of the chat bubble.
-  /// - [alignment] (`AxisAlignmentGeometry?`, optional): The alignment of the
+  /// - [alignment] (`MyAxisAlignmentGeometry?`, optional): The alignment of the
   /// chat bubble.
   /// - [border] (`BorderSide?`, optional): The border of the chat bubble.
   /// - [padding] (`EdgeInsetsGeometry?`, optional): The padding inside the chat
@@ -1150,10 +1152,10 @@ class MyChatBubble extends StatelessWidget {
 
   /// Resolves the bubble alignment using direct values, scoped defaults, then
   /// the built-in fallback.
-  AxisAlignmentGeometry effectiveAlignment(BuildContext context) {
+  MyAxisAlignmentGeometry effectiveAlignment(BuildContext context) {
     return alignment ??
         context.maybeWatch<MyChatTheme>()?.alignment ??
-        AxisAlignmentDirectional.end;
+        MyAxisAlignmentDirectional.end;
   }
 
   /// Resolves the bubble type using direct values, scoped defaults, then the
@@ -1221,7 +1223,7 @@ class MyChatReaction extends StatelessWidget {
   final Widget child;
 
   /// The alignment used to infer the reaction corner when [corner] is not set.
-  final AxisAlignmentGeometry? alignment;
+  final MyAxisAlignmentGeometry? alignment;
 
   /// The bubble corner that holds the reaction.
   ///
@@ -1255,7 +1257,7 @@ class MyChatReaction extends StatelessWidget {
 
     // The bubble's alignment within the chat row (defaults to end/right).
     final resolvedAlignment =
-        (alignment ?? chatTheme.alignment ?? AxisAlignmentDirectional.end)
+        (alignment ?? chatTheme.alignment ?? MyAxisAlignmentDirectional.end)
             .resolve(textDirection);
     final alignmentValue = resolvedAlignment.resolveValue(Axis.horizontal);
 
@@ -1343,7 +1345,7 @@ class _ChatReaction extends MultiChildRenderObjectWidget {
   final MyChatBubbleCorner corner;
   final EdgeInsets padding;
   final double extraWidth;
-  final AxisAlignment alignment;
+  final MyAxisAlignment alignment;
   const _ChatReaction({
     required this.corner,
     required this.padding,
@@ -1405,7 +1407,7 @@ class _ChatReactionRenderObject extends RenderBox
   MyChatBubbleCorner corner;
   EdgeInsets padding;
   double extraWidth;
-  AxisAlignment alignment;
+  MyAxisAlignment alignment;
   _ChatReactionRenderObject({
     required this.corner,
     required this.padding,

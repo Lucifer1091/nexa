@@ -195,14 +195,14 @@ class MyThemePicker extends StatelessWidget {
               if (onClose != null) _CloseButton(onTap: onClose!),
             ],
           ),
-          const Gap(8),
+          const MyGap(8),
           Text(
             t.themePickerDescription,
             style: context.textTheme.bodyMedium.copyWith(
               color: colors.mutedForeground,
             ),
           ),
-          const Gap(12),
+          const MyGap(12),
           _ThemePreview(
             scheme: previewScheme,
             baseLabel: _enumLabel(selectedBaseColor),
@@ -210,18 +210,18 @@ class MyThemePicker extends StatelessWidget {
                 ? t.sameAsBase
                 : _enumLabel(selectedAccentColor!),
           ),
-          const Gap(12),
+          const MyGap(12),
           const MyDivider(),
-          const Gap(12),
+          const MyGap(12),
           _SectionTitle(
             title: t.themeMode,
             caption: _modeCaption(t, selectedMode),
           ),
-          const Gap(12),
+          const MyGap(12),
           _ModeSelector(selectedMode: selectedMode, onChanged: onModeChanged),
-          const Gap(16),
+          const MyGap(16),
           _SectionTitle(title: t.baseColor, caption: t.baseColorDescription),
-          const Gap(12),
+          const MyGap(12),
           _ColorChoiceGrid(
             itemCount: MyColorScheme.baseColors.length,
             maxCrossAxisExtent: 56,
@@ -246,12 +246,12 @@ class MyThemePicker extends StatelessWidget {
               );
             },
           ),
-          const Gap(18),
+          const MyGap(18),
           _SectionTitle(
             title: t.accentColor,
             caption: t.accentColorDescription,
           ),
-          const Gap(12),
+          const MyGap(12),
           _ColorChoiceGrid(
             itemCount: explicitAccentColors.length + 1,
             maxCrossAxisExtent: 42,
@@ -354,7 +354,7 @@ class _MyThemePickerDialogState extends State<MyThemePickerDialog> {
                 ),
               ),
             ),
-            const Gap(8),
+            const MyGap(8),
             MyDialogShrinkButtons(
               leftBtn: MyDialogButtonOptions(
                 title: MyTranslations.of(context).cancel,
@@ -435,7 +435,7 @@ class _ModeOption extends StatelessWidget {
       selected: selected,
       label: MyTranslations.of(context).themeModeLabel
           .replaceAll('{mode}', _modeLabel(MyTranslations.of(context), mode)),
-      child: AnimatedOnTap(
+      child: MyAnimatedOnTap(
         onTap: onTap,
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 150),
@@ -459,7 +459,7 @@ class _ModeOption extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               Icon(_modeIcon(mode), size: 17, color: foreground),
-              const Gap(8),
+              const MyGap(8),
               Flexible(
                 child: Text(
                   _modeLabel(MyTranslations.of(context), mode),
@@ -535,7 +535,7 @@ class _ColorChoice extends StatelessWidget {
       label: semanticLabel,
       child: Tooltip(
         message: tooltip ?? label,
-        child: AnimatedOnTap(
+        child: MyAnimatedOnTap(
           onTap: onTap,
           child: AnimatedContainer(
             duration: const Duration(milliseconds: 150),
@@ -618,7 +618,7 @@ class _ThemePreview extends StatelessWidget {
                 ),
               ],
             ),
-            const Gap(14),
+            const MyGap(14),
             DecoratedBox(
               decoration: BoxDecoration(
                 color: scheme.card,
@@ -641,7 +641,7 @@ class _ThemePreview extends StatelessWidget {
                               borderRadius: BorderRadius.circular(999),
                             ),
                           ),
-                          const Gap(8),
+                          const MyGap(8),
                           Container(
                             width: 146,
                             height: 8,
@@ -706,7 +706,7 @@ class _SectionTitle extends StatelessWidget {
             fontWeight: FontWeight.w700,
           ),
         ),
-        const Gap(4),
+        const MyGap(4),
         Text(
           caption,
           style: context.textTheme.bodySmall.copyWith(
@@ -730,7 +730,7 @@ class _CloseButton extends StatelessWidget {
     return Semantics(
       button: true,
       label: MyTranslations.of(context).closeThemePicker,
-      child: AnimatedOnTap(
+      child: MyAnimatedOnTap(
         onTap: onTap,
         child: SizedBox.square(
           dimension: 34,

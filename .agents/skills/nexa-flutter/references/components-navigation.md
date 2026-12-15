@@ -294,7 +294,7 @@ import 'package:nexa_ui/components/navigation.dart';
 
 ### Related public symbols
 
-`MyDrawer`, `MyDrawerItem`, `MyDrawerPlacement`, `MyDrawerWidget`, `OnTapMyDrawerItem`
+`MyDrawer`, `MyDrawerItem`, `MyDrawerPlacement`, `MyDrawerWidget`, `MyOnTapMyDrawerItem`
 
 ### `MyDrawer`
 
@@ -327,7 +327,7 @@ Owned public members:
 - `final List<MyDrawerItem>? items;`
 - `final MyCellStyle? style;`
 - `final MyDrawerPlacement? placement;`
-- `final OnTapMyDrawerItem? onItemTap;`
+- `final MyOnTapMyDrawerItem? onItemTap;`
 - `final String? title;`
 - `final VoidCallback? onClose;`
 - `final Widget? content;`
@@ -389,7 +389,7 @@ Owned public members:
 - `final Color? backgroundColor;`
 - `final List<MyDrawerItem>? items;`
 - `final MyCellStyle? style;`
-- `final OnTapMyDrawerItem? onItemTap;`
+- `final MyOnTapMyDrawerItem? onItemTap;`
 - `final String? title;`
 - `final Widget? content;`
 - `final Widget? footer;`
@@ -399,12 +399,12 @@ Owned public members:
 - `final bool? showLastBorder;`
 - `final double? width;`
 
-### `OnTapMyDrawerItem`
+### `MyOnTapMyDrawerItem`
 
 - Kind: typedef
 - Import: `package:nexa_ui/components/navigation.dart`
 - Source: `packages/nexa_ui/lib/src/widgets/components/drawer/my_drawer_widget.dart`
-- Signature: `typedef OnTapMyDrawerItem = void Function(int index, MyDrawerItem item);`
+- Signature: `typedef MyOnTapMyDrawerItem = void Function(int index, MyDrawerItem item);`
 
 Signature of the callback invoked when a [MyDrawerItem] is tapped.
 

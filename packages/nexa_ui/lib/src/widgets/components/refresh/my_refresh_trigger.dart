@@ -20,15 +20,15 @@ import '../../index.dart';
 /// - [stage]: Current refresh trigger stage with progress information
 ///
 /// Returns a widget that visualizes the refresh state.
-typedef RefreshIndicatorBuilder = Widget Function(
+typedef MyRefreshIndicatorBuilder = Widget Function(
   BuildContext context,
-  RefreshTriggerStage stage,
+  MyRefreshTriggerStage stage,
 );
 
 /// Callback for async refresh operations.
 ///
 /// Returns a Future that completes when the refresh operation finishes.
-typedef FutureVoidCallback = Future<void> Function();
+typedef MyFutureVoidCallback = Future<void> Function();
 
 /// A widget that provides pull-to-refresh functionality.
 ///
@@ -87,9 +87,9 @@ class MyRefreshTrigger extends StatefulWidget {
   /// based on pull extent and animates during refresh.
   static Widget defaultIndicatorBuilder(
     BuildContext context,
-    RefreshTriggerStage stage,
+    MyRefreshTriggerStage stage,
   ) {
-    return DefaultRefreshIndicator(stage: stage);
+    return MyDefaultRefreshIndicator(stage: stage);
   }
 
   /// Minimum pull extent required to trigger refresh.
@@ -108,7 +108,7 @@ class MyRefreshTrigger extends StatefulWidget {
   ///
   /// Should return a Future that completes when the refresh operation finishes.
   /// While the Future is pending, the refresh indicator shows loading state.
-  final FutureVoidCallback? onRefresh;
+  final MyFutureVoidCallback? onRefresh;
 
   /// The scrollable child widget being refreshed.
   final Widget child;
@@ -126,7 +126,7 @@ class MyRefreshTrigger extends StatefulWidget {
   /// Custom builder for the refresh indicator.
   ///
   /// If null, uses [defaultIndicatorBuilder].
-  final RefreshIndicatorBuilder? indicatorBuilder;
+  final MyRefreshIndicatorBuilder? indicatorBuilder;
 
   /// Animation curve for extent changes.
   ///
@@ -152,12 +152,12 @@ class MyRefreshTrigger extends StatefulWidget {
   ///
   /// Parameters:
   /// - [child] (Widget, required): Scrollable content to wrap with refresh capability
-  /// - [onRefresh] (FutureVoidCallback?, optional): Async callback triggered on refresh
+  /// - [onRefresh] (MyFutureVoidCallback?, optional): Async callback triggered on refresh
   /// - [direction] (Axis, default: Axis.vertical): Pull gesture direction
   /// - [reverse] (bool, default: false): Whether to trigger from opposite direction
   /// - [minExtent] (double?, optional): Minimum pull distance to trigger refresh
   /// - [maxExtent] (double?, optional): Maximum allowed pull distance
-  /// - [indicatorBuilder] (RefreshIndicatorBuilder?, optional): Custom indicator widget builder
+  /// - [indicatorBuilder] (MyRefreshIndicatorBuilder?, optional): Custom indicator widget builder
   /// - [curve] (Curve?, optional): Animation curve for refresh transitions
   /// - [completeDuration] (Duration?, optional): Duration of completion animation
   /// - [physics] (ScrollPhysics?, optional): Default physics for child scrollables
@@ -201,19 +201,19 @@ class MyRefreshTrigger extends StatefulWidget {
 ///
 /// Displays a circular progress indicator that responds to pull gestures
 /// and animates during the refresh lifecycle stages.
-class DefaultRefreshIndicator extends StatefulWidget {
+class MyDefaultRefreshIndicator extends StatefulWidget {
   /// Current refresh trigger stage.
-  final RefreshTriggerStage stage;
+  final MyRefreshTriggerStage stage;
 
   /// Creates a default refresh indicator.
-  const DefaultRefreshIndicator({super.key, required this.stage});
+  const MyDefaultRefreshIndicator({super.key, required this.stage});
 
   @override
-  State<DefaultRefreshIndicator> createState() =>
+  State<MyDefaultRefreshIndicator> createState() =>
       _DefaultRefreshIndicatorState();
 }
 
-class _DefaultRefreshIndicatorState extends State<DefaultRefreshIndicator> {
+class _DefaultRefreshIndicatorState extends State<MyDefaultRefreshIndicator> {
   Widget buildRefreshingContent(BuildContext context) {
     final densityGap = 8.0;
     return Row(
@@ -294,23 +294,23 @@ class _DefaultRefreshIndicatorState extends State<DefaultRefreshIndicator> {
   Widget build(BuildContext context) {
     Widget child;
     switch (widget.stage.stage) {
-      case TriggerStage.refreshing:
+      case MyTriggerStage.refreshing:
         child = buildRefreshingContent(context);
         break;
-      case TriggerStage.completed:
+      case MyTriggerStage.completed:
         child = buildCompletedContent(context);
         break;
-      case TriggerStage.pulling:
+      case MyTriggerStage.pulling:
         child = buildPullingContent(context);
         break;
-      case TriggerStage.idle:
+      case MyTriggerStage.idle:
         child = buildIdleContent(context);
         break;
     }
     final densityGap = 8.0;
     return Center(
       child: Container(
-        padding: widget.stage.stage == TriggerStage.pulling
+        padding: widget.stage.stage == MyTriggerStage.pulling
             ? EdgeInsets.all(densityGap * 0.5)
             : EdgeInsets.symmetric(
                 horizontal: densityGap * 1.5,
@@ -347,7 +347,7 @@ class MyRefreshTriggerState extends State<MyRefreshTrigger>
     with SingleTickerProviderStateMixin {
   double _currentExtent = 0;
   bool _scrolling = false;
-  TriggerStage _stage = TriggerStage.idle;
+  MyTriggerStage _stage = MyTriggerStage.idle;
   Future<void>? _currentFuture;
   int _currentFutureCount = 0;
   Timer? _completeTimer;
@@ -355,7 +355,7 @@ class MyRefreshTriggerState extends State<MyRefreshTrigger>
   // Computed theme values
   late double _minExtent;
   late double _maxExtent;
-  late RefreshIndicatorBuilder _indicatorBuilder;
+  late MyRefreshIndicatorBuilder _indicatorBuilder;
   late Curve _curve;
   late Duration _completeDuration;
   late ScrollPhysics _physics;
@@ -383,7 +383,7 @@ class MyRefreshTriggerState extends State<MyRefreshTrigger>
     _curve = widget.curve ?? Curves.easeOutSine;
     _completeDuration =
         widget.completeDuration ?? const Duration(milliseconds: 500);
-    _physics = widget.physics ?? const RefreshTriggerPhysics();
+    _physics = widget.physics ?? const MyRefreshTriggerPhysics();
     _dragDevices =
         widget.dragDevices ??
         const <PointerDeviceKind>{
@@ -450,7 +450,7 @@ class MyRefreshTriggerState extends State<MyRefreshTrigger>
       setState(() {
         _scrolling = false;
         if (!shouldRefresh) {
-          _stage = TriggerStage.idle;
+          _stage = MyTriggerStage.idle;
           _currentExtent = 0;
         }
       });
@@ -465,9 +465,9 @@ class MyRefreshTriggerState extends State<MyRefreshTrigger>
           delta,
           notification.dragDetails,
         );
-        if (_stage == TriggerStage.pulling) {
+        if (_stage == MyTriggerStage.pulling) {
           _handlePullingDelta(pullDelta, notification.dragDetails);
-        } else if (_stage == TriggerStage.idle &&
+        } else if (_stage == MyTriggerStage.idle &&
             _isAtRefreshEdge(notification.metrics) &&
             pullDelta > 0) {
           _applyPullDelta(pullDelta);
@@ -479,9 +479,9 @@ class MyRefreshTriggerState extends State<MyRefreshTrigger>
         notification.overscroll,
         notification.dragDetails,
       );
-      if (_stage == TriggerStage.pulling) {
+      if (_stage == MyTriggerStage.pulling) {
         _handlePullingDelta(pullDelta, notification.dragDetails);
-      } else if (_stage == TriggerStage.idle && pullDelta > 0) {
+      } else if (_stage == MyTriggerStage.idle && pullDelta > 0) {
         _applyPullDelta(pullDelta);
       }
     }
@@ -534,8 +534,8 @@ class MyRefreshTriggerState extends State<MyRefreshTrigger>
   }
 
   void _applyPullDelta(double pullDelta) {
-    if (_stage == TriggerStage.refreshing ||
-        _stage == TriggerStage.completed ||
+    if (_stage == MyTriggerStage.refreshing ||
+        _stage == MyTriggerStage.completed ||
         pullDelta == 0) {
       return;
     }
@@ -544,10 +544,10 @@ class MyRefreshTriggerState extends State<MyRefreshTrigger>
       _currentExtent = max(0.0, _currentExtent + pullDelta);
       if (_currentExtent == 0) {
         _scrolling = false;
-        _stage = TriggerStage.idle;
+        _stage = MyTriggerStage.idle;
       } else {
         _scrolling = true;
-        _stage = TriggerStage.pulling;
+        _stage = MyTriggerStage.pulling;
       }
     });
   }
@@ -567,7 +567,7 @@ class MyRefreshTriggerState extends State<MyRefreshTrigger>
   /// than rethrown, and end the refresh without the completed stage.
   ///
   /// Overlapping calls run one after another.
-  Future<void> refresh([FutureVoidCallback? refreshCallback]) async {
+  Future<void> refresh([MyFutureVoidCallback? refreshCallback]) async {
     _scrolling = false;
     final int count = ++_currentFutureCount;
     _completeTimer?.cancel();
@@ -596,17 +596,17 @@ class MyRefreshTriggerState extends State<MyRefreshTrigger>
     setState(() {
       _currentFuture = null;
       if (!succeeded) {
-        _stage = TriggerStage.idle;
+        _stage = MyTriggerStage.idle;
         _currentExtent = 0;
         return;
       }
-      _stage = TriggerStage.completed;
+      _stage = MyTriggerStage.completed;
       _completeTimer = Timer(_completeDuration, () {
         if (!mounted) {
           return;
         }
         setState(() {
-          _stage = TriggerStage.idle;
+          _stage = MyTriggerStage.idle;
           _currentExtent = 0;
         });
       });
@@ -614,16 +614,16 @@ class MyRefreshTriggerState extends State<MyRefreshTrigger>
   }
 
   void _setRefreshing() {
-    if (_stage == TriggerStage.refreshing) {
+    if (_stage == MyTriggerStage.refreshing) {
       return;
     }
     setState(() {
-      _stage = TriggerStage.refreshing;
+      _stage = MyTriggerStage.refreshing;
     });
   }
 
   /// Runs the refresh callback; completes with whether it succeeded.
-  Future<bool> _refresh([FutureVoidCallback? refresh]) async {
+  Future<bool> _refresh([MyFutureVoidCallback? refresh]) async {
     refresh ??= widget.onRefresh;
     try {
       await refresh?.call();
@@ -652,10 +652,10 @@ class MyRefreshTriggerState extends State<MyRefreshTrigger>
     final tween = _RefreshTriggerTween(_minExtent);
     return NotificationListener<ScrollNotification>(
       onNotification: _handleScrollNotification,
-      child: AnimatedValueBuilder.animation(
+      child: MyAnimatedValueBuilder.animation(
         value:
-            _stage == TriggerStage.refreshing ||
-                _stage == TriggerStage.completed
+            _stage == MyTriggerStage.refreshing ||
+                _stage == MyTriggerStage.completed
             ? _minExtent
             : _currentExtent,
         duration: _scrolling ? Duration.zero : kDefaultDuration,
@@ -677,7 +677,7 @@ class MyRefreshTriggerState extends State<MyRefreshTrigger>
                 animation: animation,
                 child: _indicatorBuilder(
                   context,
-                  RefreshTriggerStage(
+                  MyRefreshTriggerStage(
                     _stage,
                     tween.animate(animation),
                     widget.direction,
@@ -822,7 +822,7 @@ class _RefreshTriggerScrollBehavior extends ScrollBehavior {
 /// - [pulling]: User is pulling but hasn't reached min extent
 /// - [refreshing]: Refresh callback is executing
 /// - [completed]: Refresh completed, showing completion state
-enum TriggerStage {
+enum MyTriggerStage {
   /// Idle state, no refresh in progress.
   idle,
 
@@ -840,9 +840,9 @@ enum TriggerStage {
 ///
 /// Provides information about the current refresh stage and pull extent
 /// to indicator builders for rendering appropriate UI.
-class RefreshTriggerStage {
+class MyRefreshTriggerStage {
   /// Current stage of the refresh lifecycle.
-  final TriggerStage stage;
+  final MyTriggerStage stage;
 
   /// Animated pull extent value.
   ///
@@ -857,7 +857,7 @@ class RefreshTriggerStage {
   final bool reverse;
 
   /// Creates a refresh trigger stage snapshot.
-  const RefreshTriggerStage(
+  const MyRefreshTriggerStage(
     this.stage,
     this.extent,
     this.direction,
@@ -874,13 +874,13 @@ class RefreshTriggerStage {
 ///
 /// Enables over-scroll to allow pulling beyond content bounds for refresh.
 /// Applied automatically by [MyRefreshTrigger] to its child scrollable.
-class RefreshTriggerPhysics extends BouncingScrollPhysics {
+class MyRefreshTriggerPhysics extends BouncingScrollPhysics {
   /// Creates scroll physics that bounce and always accept user offset.
-  const RefreshTriggerPhysics({super.parent});
+  const MyRefreshTriggerPhysics({super.parent});
 
   @override
-  RefreshTriggerPhysics applyTo(ScrollPhysics? ancestor) {
-    return RefreshTriggerPhysics(parent: buildParent(ancestor));
+  MyRefreshTriggerPhysics applyTo(ScrollPhysics? ancestor) {
+    return MyRefreshTriggerPhysics(parent: buildParent(ancestor));
   }
 
   @override

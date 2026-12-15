@@ -4,16 +4,16 @@ import 'package:material_ui/material_ui.dart';
 import '../../../builders/value_layout_builder.dart';
 import 'sticky_header_render.dart';
 
-/// Signature used by [SliverStickyHeader.builder] to build the header
+/// Signature used by [MySliverStickyHeader.builder] to build the header
 /// when the sticky header state has changed.
-typedef SliverStickyHeaderWidgetBuilder = Widget Function(
+typedef MySliverStickyHeaderWidgetBuilder = Widget Function(
   BuildContext context,
-  SliverStickyHeaderState state,
+  MySliverStickyHeaderState state,
 );
 
 // ignore: prefer_mixin
 /// Notifies listeners about the scroll offset of the current sticky header.
-class StickyHeaderController with ChangeNotifier {
+class MyStickyHeaderController with ChangeNotifier {
   /// The offset to use in order to jump to the first item
   /// of current the sticky header.
   ///
@@ -30,12 +30,12 @@ class StickyHeaderController with ChangeNotifier {
   }
 }
 
-/// The [StickyHeaderController] for descendant widgets that don't specify one
+/// The [MyStickyHeaderController] for descendant widgets that don't specify one
 /// explicitly.
 ///
 /// [DefaultStickyHeaderController] is an inherited widget that is used to share a
-/// [StickyHeaderController] with [SliverStickyHeader]s. It's used when sharing an
-/// explicitly created [StickyHeaderController] isn't convenient because the sticky
+/// [MyStickyHeaderController] with [MySliverStickyHeader]s. It's used when sharing an
+/// explicitly created [MyStickyHeaderController] isn't convenient because the sticky
 /// headers are created by a stateless parent widget or by different parent
 /// widgets.
 class DefaultStickyHeaderController extends StatefulWidget {
@@ -53,9 +53,9 @@ class DefaultStickyHeaderController extends StatefulWidget {
   /// Typical usage:
   ///
   /// ```dart
-  /// StickyHeaderController controller = DefaultStickyHeaderController.of(context);
+  /// MyStickyHeaderController controller = DefaultStickyHeaderController.of(context);
   /// ```
-  static StickyHeaderController? of(BuildContext context) {
+  static MyStickyHeaderController? of(BuildContext context) {
     final scope = context
         .dependOnInheritedWidgetOfExactType<_StickyHeaderControllerScope>();
     return scope?.controller;
@@ -68,12 +68,12 @@ class DefaultStickyHeaderController extends StatefulWidget {
 
 class _DefaultStickyHeaderControllerState
     extends State<DefaultStickyHeaderController> {
-  StickyHeaderController? _controller;
+  MyStickyHeaderController? _controller;
 
   @override
   void initState() {
     super.initState();
-    _controller = StickyHeaderController();
+    _controller = MyStickyHeaderController();
   }
 
   @override
@@ -94,7 +94,7 @@ class _DefaultStickyHeaderControllerState
 class _StickyHeaderControllerScope extends InheritedWidget {
   const _StickyHeaderControllerScope({required super.child, this.controller});
 
-  final StickyHeaderController? controller;
+  final MyStickyHeaderController? controller;
 
   @override
   bool updateShouldNotify(_StickyHeaderControllerScope old) {
@@ -105,9 +105,9 @@ class _StickyHeaderControllerScope extends InheritedWidget {
 /// State describing how a sticky header is rendered.
 /// How far a sticky header has been scrolled and whether it is pinned.
 @immutable
-class SliverStickyHeaderState {
-  /// Creates a [SliverStickyHeaderState].
-  const SliverStickyHeaderState(this.scrollPercentage, this.isPinned);
+class MySliverStickyHeaderState {
+  /// Creates a [MySliverStickyHeaderState].
+  const MySliverStickyHeaderState(this.scrollPercentage, this.isPinned);
 
   /// How far the header has scrolled out of view, from 0 (fully visible) to 1
   /// (fully scrolled away).
@@ -120,7 +120,7 @@ class SliverStickyHeaderState {
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
 
-    if (other is! SliverStickyHeaderState) return false;
+    if (other is! MySliverStickyHeaderState) return false;
 
     final typedOther = other;
 
@@ -138,7 +138,7 @@ class SliverStickyHeaderState {
 /// The header scrolls off the viewport only when the sliver does.
 ///
 /// Place this widget inside a [CustomScrollView] or similar.
-class SliverStickyHeader extends RenderObjectWidget {
+class MySliverStickyHeader extends RenderObjectWidget {
   /// Creates a sliver that displays the [header] before its [sliver], unless
   /// [overlapsContent] it's true.
   /// The [header] stays pinned when it hits the start of the viewport until
@@ -146,9 +146,9 @@ class SliverStickyHeader extends RenderObjectWidget {
   ///
   /// The [overlapsContent] and [sticky] arguments must not be null.
   ///
-  /// If a [StickyHeaderController] is not provided, then the value of
+  /// If a [MyStickyHeaderController] is not provided, then the value of
   /// [DefaultStickyHeaderController.of] will be used.
-  const SliverStickyHeader({
+  const MySliverStickyHeader({
     super.key,
     this.header,
     this.sliver,
@@ -158,24 +158,24 @@ class SliverStickyHeader extends RenderObjectWidget {
     this.controller,
   });
 
-  /// Creates a widget that builds the header of a [SliverStickyHeader]
+  /// Creates a widget that builds the header of a [MySliverStickyHeader]
   /// each time its scroll percentage changes.
   ///
   /// The [builder], [overlapsContent] and [sticky] arguments must not be null.
   ///
-  /// If a [StickyHeaderController] is not provided, then the value of
+  /// If a [MyStickyHeaderController] is not provided, then the value of
   /// [DefaultStickyHeaderController.of] will be used.
-  SliverStickyHeader.builder({
-    required SliverStickyHeaderWidgetBuilder builder,
+  MySliverStickyHeader.builder({
+    required MySliverStickyHeaderWidgetBuilder builder,
     Key? key,
     Widget? sliver,
     bool overlapsContent = false,
     bool sticky = true,
     double pinnedOffset = 0.0,
-    StickyHeaderController? controller,
+    MyStickyHeaderController? controller,
   }) : this(
          key: key,
-         header: ValueLayoutBuilder<SliverStickyHeaderState>(
+         header: MyValueLayoutBuilder<MySliverStickyHeaderState>(
            builder: (context, constraints) =>
                builder(context, constraints.value),
          ),
@@ -206,9 +206,9 @@ class SliverStickyHeader extends RenderObjectWidget {
 
   /// The controller used to interact with this sliver.
   ///
-  /// If a [StickyHeaderController] is not provided, then the value of [DefaultStickyHeaderController.of]
+  /// If a [MyStickyHeaderController] is not provided, then the value of [DefaultStickyHeaderController.of]
   /// will be used.
-  final StickyHeaderController? controller;
+  final MyStickyHeaderController? controller;
 
   @override
   RenderSliverStickyHeader createRenderObject(BuildContext context) {
@@ -239,10 +239,10 @@ class SliverStickyHeader extends RenderObjectWidget {
 
 class _SliverStickyHeaderRenderObjectElement extends RenderObjectElement {
   /// Creates an element that uses the given widget as its configuration.
-  _SliverStickyHeaderRenderObjectElement(SliverStickyHeader super.widget);
+  _SliverStickyHeaderRenderObjectElement(MySliverStickyHeader super.widget);
 
   @override
-  SliverStickyHeader get widget => super.widget as SliverStickyHeader;
+  MySliverStickyHeader get widget => super.widget as MySliverStickyHeader;
 
   Element? _header;
 
@@ -277,7 +277,7 @@ class _SliverStickyHeaderRenderObjectElement extends RenderObjectElement {
   }
 
   @override
-  void update(SliverStickyHeader newWidget) {
+  void update(MySliverStickyHeader newWidget) {
     super.update(newWidget);
     assert(widget == newWidget);
     _header = updateChild(_header, widget.header, 0);

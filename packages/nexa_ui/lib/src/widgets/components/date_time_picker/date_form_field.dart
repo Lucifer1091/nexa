@@ -28,7 +28,7 @@ class MyDateFormField extends MyFormBuilderField<DateTime?> {
     super.focusNode,
 
     // MyDateField params
-    DateTimeFieldPickerMode mode = DateTimeFieldPickerMode.date,
+    MyDateTimeFieldPickerMode mode = MyDateTimeFieldPickerMode.date,
     String? placeholder,
     ValueChanged<DateTime?>? onChanged,
     String Function(DateTime)? formatDate,

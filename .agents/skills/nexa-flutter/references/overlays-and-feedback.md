@@ -7,7 +7,7 @@ Use only the public imports shown below. Search exact APIs with `scripts/query_c
 
 ### Purpose
 
-Enum representing types of bottom sheet dialogs.
+Helpers for showing bottom sheets.
 
 ### Setup and platform
 
@@ -35,43 +35,14 @@ import 'package:nexa_ui/components/feedback.dart';
 
 ### Related public symbols
 
-`BottomSheetDialog`, `BottomSheetRoute`, `MyBottomSheet`
-
-### `BottomSheetDialog`
-
-- Kind: enum
-- Import: `package:nexa_ui/components/feedback.dart`
-- Source: `packages/nexa_ui/lib/src/overlays/bottom_sheets.dart`
-- Signature: `enum BottomSheetDialog`
-
-Enum representing types of bottom sheet dialogs.
-
-Owned public members:
-- `bottomSheet`
-- `dialog`
-
-### `BottomSheetRoute`
-
-- Kind: class
-- Import: `package:nexa_ui/components/feedback.dart`
-- Source: `packages/nexa_ui/lib/src/overlays/bottom_sheets.dart`
-- Signature: `class BottomSheetRoute<T> extends ModalBottomSheetRoute<T>`
-
-A modal bottom sheet route with a transparent background and a themed,
-fading barrier.
-
-It is the route pushed by [MyBottomSheet.floating].
-
-Owned public members:
-- `BottomSheetRoute ({required super.builder, required super.isScrollControlled, super.capturedThemes, super.barrierLabel, super.barrierOnTapHint, super.shape, super.clipBehavior, super.constraints, super.isDismissible = true, super.enableDrag = true, super.useSafeArea = false, super.settings})`
-- `Widget buildModalBarrier ()`
+`MyBottomSheet`, `MyBottomSheetDialog`, `MyBottomSheetRoute`
 
 ### `MyBottomSheet`
 
 - Kind: class
 - Import: `package:nexa_ui/components/feedback.dart`
 - Source: `packages/nexa_ui/lib/src/overlays/bottom_sheets.dart`
-- Signature: `class MyBottomSheet`
+- Signature: `abstract final class MyBottomSheet`
 
 Helpers for showing bottom sheets.
 
@@ -79,7 +50,36 @@ Owned public members:
 - `static ClipRRect buildBottomSheetContent (BuildContext context, {required Widget bottomSheet, Widget? header, String? title, bool showDivider = true, bool showTopBar = true, Color? color})`
 - `static Future<T?> floating <T> ({required BuildContext context, required WidgetBuilder builder, String? barrierLabel, ShapeBorder? shape, Clip? clipBehavior, BoxConstraints? constraints, bool isScrollControlled = false, bool useRootNavigator = false, bool isDismissible = true, bool enableDrag = true, bool useSafeArea = false, RouteSettings? routeSettings})`
 - `static Future<T?> show <T> (BuildContext context, {required Widget bottomSheet, String? title, Widget? header, Color? color, Duration? duration, bool isScrollControlled = false, double? maxHeight, double? maxWidth, bool showDivider = true, bool isDismissible = true, bool showTopBar = true})`
-- `static Future<dynamic> showBottomSheetOrDialog ({required BuildContext context, required Widget child, BottomSheetDialog bottomSheetDialog = BottomSheetDialog.dialog, bool floating = false})`
+- `static Future<dynamic> showBottomSheetOrDialog ({required BuildContext context, required Widget child, MyBottomSheetDialog bottomSheetDialog = MyBottomSheetDialog.dialog, bool floating = false})`
+
+### `MyBottomSheetDialog`
+
+- Kind: enum
+- Import: `package:nexa_ui/components/feedback.dart`
+- Source: `packages/nexa_ui/lib/src/overlays/bottom_sheets.dart`
+- Signature: `enum MyBottomSheetDialog`
+
+Enum representing types of bottom sheet dialogs.
+
+Owned public members:
+- `bottomSheet`
+- `dialog`
+
+### `MyBottomSheetRoute`
+
+- Kind: class
+- Import: `package:nexa_ui/components/feedback.dart`
+- Source: `packages/nexa_ui/lib/src/overlays/bottom_sheets.dart`
+- Signature: `class MyBottomSheetRoute<T> extends ModalBottomSheetRoute<T>`
+
+A modal bottom sheet route with a transparent background and a themed,
+fading barrier.
+
+It is the route pushed by [MyBottomSheet.floating].
+
+Owned public members:
+- `MyBottomSheetRoute ({required super.builder, required super.isScrollControlled, super.capturedThemes, super.barrierLabel, super.barrierOnTapHint, super.shape, super.clipBehavior, super.constraints, super.isDismissible = true, super.enableDrag = true, super.useSafeArea = false, super.settings})`
+- `Widget buildModalBarrier ()`
 
 ## My Overlay Scope
 

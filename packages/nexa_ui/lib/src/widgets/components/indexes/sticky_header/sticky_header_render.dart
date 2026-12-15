@@ -26,7 +26,7 @@ class RenderSliverStickyHeader extends RenderSliver with RenderSliverHelpers {
     this.child = child;
   }
 
-  SliverStickyHeaderState? _oldState;
+  MySliverStickyHeaderState? _oldState;
   double? _headerExtent;
   late bool _isPinned;
 
@@ -63,10 +63,10 @@ class RenderSliverStickyHeader extends RenderSliver with RenderSliverHelpers {
     markNeedsLayout();
   }
 
-  StickyHeaderController? get controller => _controller;
-  StickyHeaderController? _controller;
+  MyStickyHeaderController? get controller => _controller;
+  MyStickyHeaderController? _controller;
 
-  set controller(StickyHeaderController? value) {
+  set controller(MyStickyHeaderController? value) {
     if (_controller == value) {
       return;
     }
@@ -195,8 +195,8 @@ class RenderSliverStickyHeader extends RenderSliver with RenderSliverHelpers {
 
     if (header != null) {
       header!.layout(
-        BoxValueConstraints<SliverStickyHeaderState>(
-          value: _oldState ?? const SliverStickyHeaderState(0, false),
+        MyBoxValueConstraints<MySliverStickyHeaderState>(
+          value: _oldState ?? const MySliverStickyHeaderState(0, false),
           constraints: constraints.asBoxConstraints(),
         ),
         parentUsesSize: true,
@@ -327,19 +327,19 @@ class RenderSliverStickyHeader extends RenderSliver with RenderSliverHelpers {
       // RenderStickyHeaderLayoutBuilder.
       if (header
           is RenderConstrainedLayoutBuilder<
-            BoxValueConstraints<SliverStickyHeaderState>,
+            MyBoxValueConstraints<MySliverStickyHeaderState>,
             RenderBox
           >) {
         final headerScrollRatioClamped = headerScrollRatio.clamp(0.0, 1.0);
 
-        final state = SliverStickyHeaderState(
+        final state = MySliverStickyHeaderState(
           headerScrollRatioClamped,
           _isPinned,
         );
         if (_oldState != state) {
           _oldState = state;
           header!.layout(
-            BoxValueConstraints<SliverStickyHeaderState>(
+            MyBoxValueConstraints<MySliverStickyHeaderState>(
               value: _oldState!,
               constraints: constraints.asBoxConstraints(),
             ),

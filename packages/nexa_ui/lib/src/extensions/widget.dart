@@ -6,7 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import '../widgets/common/my_gesture_detector.dart';
 
 /// Fluent widget wrappers for quick composition.
-extension WidgetExtensions on Widget {
+extension MyWidgetExtension on Widget {
   /// Wraps this widget with [RepaintBoundary].
   RepaintBoundary get repaintBoundary => RepaintBoundary(child: this);
 
@@ -373,7 +373,7 @@ class _RenderToggleableCenter extends RenderPositionedBox {
 }
 
 /// Extra text-style helpers.
-extension TextStyleX on TextStyle {
+extension MyTextStyleExtension on TextStyle {
   /// A method to underline a text with a customizable [distance] between the text
   /// and underline. The [color], [thickness] and [style] can be set
   /// as the decorations of a [TextStyle].
@@ -400,10 +400,77 @@ extension TextStyleX on TextStyle {
           )
         : this;
   }
+
+  /// Returns a new TextStyle where any null property is replaced by the
+  /// corresponding property if passed as a parameter. If both are null, the
+  /// property remains null.
+  TextStyle fallback({
+    Color? color,
+    Color? backgroundColor,
+    double? fontSize,
+    FontWeight? fontWeight,
+    FontStyle? fontStyle,
+    double? letterSpacing,
+    double? wordSpacing,
+    TextBaseline? textBaseline,
+    double? height,
+    TextLeadingDistribution? leadingDistribution,
+    Locale? locale,
+    Paint? foreground,
+    Paint? background,
+    List<Shadow>? shadows,
+    List<FontFeature>? fontFeatures,
+    List<FontVariation>? fontVariations,
+    TextDecoration? decoration,
+    Color? decorationColor,
+    TextDecorationStyle? decorationStyle,
+    double? decorationThickness,
+    String? debugLabel,
+    String? fontFamily,
+    List<String>? fontFamilyFallback,
+    TextOverflow? overflow,
+  }) {
+    T? fallback<T>(T? currentValue, T? newValue) {
+      return currentValue == null && newValue != null ? newValue : currentValue;
+    }
+
+    return TextStyle(
+      color: fallback(this.color, color),
+      backgroundColor: fallback(this.backgroundColor, backgroundColor),
+      fontSize: fallback(this.fontSize, fontSize),
+      fontWeight: fallback(this.fontWeight, fontWeight),
+      fontStyle: fallback(this.fontStyle, fontStyle),
+      letterSpacing: fallback(this.letterSpacing, letterSpacing),
+      wordSpacing: fallback(this.wordSpacing, wordSpacing),
+      textBaseline: fallback(this.textBaseline, textBaseline),
+      height: fallback(this.height, height),
+      leadingDistribution: fallback(
+        this.leadingDistribution,
+        leadingDistribution,
+      ),
+      locale: fallback(this.locale, locale),
+      foreground: fallback(this.foreground, foreground),
+      background: fallback(this.background, background),
+      shadows: fallback(this.shadows, shadows),
+      fontFeatures: fallback(this.fontFeatures, fontFeatures),
+      fontVariations: fallback(this.fontVariations, fontVariations),
+      decoration: fallback(this.decoration, decoration),
+      decorationColor: fallback(this.decorationColor, decorationColor),
+      decorationStyle: fallback(this.decorationStyle, decorationStyle),
+      decorationThickness: fallback(
+        this.decorationThickness,
+        decorationThickness,
+      ),
+      debugLabel: fallback(this.debugLabel, debugLabel),
+      fontFamily: fallback(this.fontFamily, fontFamily),
+      fontFamilyFallback: fallback(this.fontFamilyFallback, fontFamilyFallback),
+      overflow: fallback(this.overflow, overflow),
+    );
+  }
 }
 
 /// Helper to create an [Icon] directly from [IconData].
-extension IconExtension on IconData {
+extension MyIconExtension on IconData {
   /// Creates an Icon widget using the current IconData with optional size and color.
   ///
   /// This extension simplifies the creation of Icon widgets with the given IconData, size, and color.
@@ -422,7 +489,7 @@ extension IconExtension on IconData {
 }
 
 /// EdgeInsets copy helper with selective overrides.
-extension EdgeInsetsX on EdgeInsets {
+extension MyEdgeInsetsExtension on EdgeInsets {
   /// Returns a copy with selected side/axis values replaced.
   ///
   /// Axis values ([vertical]/[horizontal]) take precedence over side values.

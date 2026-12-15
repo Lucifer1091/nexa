@@ -38,24 +38,24 @@ enum MyTableColumnAlign {
 
 /// Signature of a callback that is called when the cell of [col] in row
 /// [rowIndex] is tapped, with the data of that [row].
-typedef OnCellTap = void Function(int rowIndex, Json? row, MyTableColumn col);
+typedef MyOnCellTap = void Function(int rowIndex, Json? row, MyTableColumn col);
 
 /// Signature of a callback that is called when the table body scrolls.
-typedef OnScroll = void Function(ScrollController controller);
+typedef MyOnScroll = void Function(ScrollController controller);
 
 /// Signature of a callback that receives the currently selected rows.
-typedef OnSelect = void Function(List<dynamic>? data);
+typedef MyOnSelect = void Function(List<dynamic>? data);
 
 /// Signature of a callback that is called when the row at [index] is checked
 /// or unchecked.
-typedef OnRowSelect = void Function(int index, bool checked);
+typedef MyOnRowSelect = void Function(int index, bool checked);
 
 /// Signature of a function that tells whether the row at [index] can be
 /// selected.
-typedef SelectableFunc = bool Function(int index, Json? row);
+typedef MySelectableFunc = bool Function(int index, Json? row);
 
 /// Signature of a function that tells whether the row at [index] is selected.
-typedef RowCheckFunc = bool Function(int index, Json row);
+typedef MyRowCheckFunc = bool Function(int index, Json row);
 
 /// Describes one column of a [MyTable].
 class MyTableColumn {
@@ -122,10 +122,10 @@ class MyTableColumn {
   /// Whether the row at an index can be selected.
   ///
   /// Only used when [selection] is true. Rows are selectable by default.
-  SelectableFunc? selectable;
+  MySelectableFunc? selectable;
 
   /// Whether the row at an index is initially selected.
-  RowCheckFunc? checked;
+  MyRowCheckFunc? checked;
 
   /// The width of the column in logical pixels, or null if it has none.
   double? get widthPx => width;
@@ -247,17 +247,17 @@ class MyTable extends StatefulWidget {
   final String? defaultSort;
 
   /// Called with the row index, row data and column when a data cell is tapped.
-  final OnCellTap? onCellTap;
+  final MyOnCellTap? onCellTap;
 
   /// Called with the controller of the table body when it scrolls.
-  final OnScroll? onScroll;
+  final MyOnScroll? onScroll;
 
   /// Called with the selected rows whenever the selection changes.
-  final OnSelect? onSelect;
+  final MyOnSelect? onSelect;
 
   /// Called with the row index and its new state when a row is checked or
   /// unchecked.
-  final OnRowSelect? onRowSelect;
+  final MyOnRowSelect? onRowSelect;
 
   @override
   State<MyTable> createState() => MyTableState();

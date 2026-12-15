@@ -5,31 +5,31 @@ import 'package:nexa_ui/nexa_ui.dart';
 import '../support/pump.dart';
 
 void main() {
-  testWidgets('Gap takes its extent along the flex axis', (tester) async {
+  testWidgets('MyGap takes its extent along the flex axis', (tester) async {
     await pumpApp(
       tester,
       Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Gap(20, key: Key('v'), color: Color(0xFFFF0000)),
-          const Gap.expand(10, key: Key('expand')),
+          const MyGap(20, key: Key('v'), color: Color(0xFFFF0000)),
+          const MyGap.expand(10, key: Key('expand')),
           Row(
             mainAxisSize: MainAxisSize.min,
             children: const [
-              Gap(30, key: Key('h'), crossAxisExtent: 5),
-              Gap.horizontal(12, key: Key('hz')),
+              MyGap(30, key: Key('h'), crossAxisExtent: 5),
+              MyGap.horizontal(12, key: Key('hz')),
             ],
           ),
-          const Gap.vertical(14, key: Key('vt')),
+          const MyGap.vertical(14, key: Key('vt')),
           const SizedBox(
             height: 100,
             child: Row(
               children: [
-                MaxGap(40, key: Key('max')),
-                MinGap(15, key: Key('min')),
-                MaxGap.expand(10),
-                MinGap.expand(10),
+                MyMaxGap(40, key: Key('max')),
+                MyMinGap(15, key: Key('min')),
+                MyMaxGap.expand(10),
+                MyMinGap.expand(10),
               ],
             ),
           ),
@@ -50,22 +50,24 @@ void main() {
     await disposeApp(tester);
   });
 
-  testWidgets('Gap inside a scroll view uses the scroll axis', (tester) async {
+  testWidgets('MyGap inside a scroll view uses the scroll axis', (
+    tester,
+  ) async {
     await pumpApp(
       tester,
       ListView(
         scrollDirection: Axis.horizontal,
-        children: const [Gap(25, key: Key('g'))],
+        children: const [MyGap(25, key: Key('g'))],
       ),
     );
     expect(tester.getSize(find.byKey(const Key('g'))).width, 25);
     await disposeApp(tester);
   });
 
-  testWidgets('AnimatedGap animates its extent', (tester) async {
+  testWidgets('MyAnimatedGap animates its extent', (tester) async {
     Widget build(double e) => Column(
       children: [
-        AnimatedGap(
+        MyAnimatedGap(
           e,
           key: const Key('a'),
           crossAxisExtent: 10,
@@ -84,14 +86,14 @@ void main() {
     await disposeApp(tester);
   });
 
-  testWidgets('SliverGap and SliverAnimatedGap add scroll extent', (
+  testWidgets('MySliverGap and MySliverAnimatedGap add scroll extent', (
     tester,
   ) async {
     Widget build(double e) => CustomScrollView(
       slivers: [
         const SliverToBoxAdapter(child: Text('top')),
-        SliverGap(e, color: const Color(0xFF0000FF)),
-        SliverAnimatedGap(e, duration: const Duration(milliseconds: 100)),
+        MySliverGap(e, color: const Color(0xFF0000FF)),
+        MySliverAnimatedGap(e, duration: const Duration(milliseconds: 100)),
         const SliverToBoxAdapter(child: Text('bottom')),
       ],
     );
@@ -107,12 +109,12 @@ void main() {
   test('list extensions insert gaps between items', () {
     final withGaps = [const Text('a'), const Text('b'), const Text('c')].gap(8);
     expect(withGaps.length, 5);
-    expect(withGaps[1], isA<Gap>());
+    expect(withGaps[1], isA<MyGap>());
     final slivers = [
       const SliverToBoxAdapter(),
       const SliverToBoxAdapter(),
     ].sliverGap(4);
     expect(slivers.length, 3);
-    expect(slivers[1], isA<SliverGap>());
+    expect(slivers[1], isA<MySliverGap>());
   });
 }

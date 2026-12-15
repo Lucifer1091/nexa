@@ -2,30 +2,28 @@ import 'package:flutter/services.dart';
 
 /// A utility class for triggering haptic feedback.
 ///
-/// The `Vibration` class provides static methods to trigger different types of
+/// The `MyVibration` class provides static methods to trigger different types of
 /// haptic feedback. This can be used to provide tactile feedback to users for
 /// various actions, such as selecting an item or indicating a sound.
 ///
 /// Example usage:
 /// ```dart
 /// // Trigger a heavy impact vibration
-/// await Vibration.select();
+/// await MyVibration.select();
 ///
 /// // Trigger a standard vibration
-/// await Vibration.sound();
+/// await MyVibration.sound();
 ///
 /// // Trigger a light impact vibration
-/// await Vibration.lightImpact();
+/// await MyVibration.lightImpact();
 ///
 /// // Trigger a medium impact vibration
-/// await Vibration.mediumImpact();
+/// await MyVibration.mediumImpact();
 ///
 /// // Trigger a selection click vibration
-/// await Vibration.selectionClick();
+/// await MyVibration.selectionClick();
 /// ```
-class Vibration {
-  Vibration._();
-
+abstract final class MyVibration {
   /// Triggers a heavy impact haptic feedback.
   ///
   /// Use case: Provide feedback for a significant user action,

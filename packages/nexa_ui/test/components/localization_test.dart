@@ -60,7 +60,7 @@ void main() {
     final context = await _pumpFrench(tester);
     MyActionSheet.showListActionSheet(
       context,
-      items: [ActionSheetItem(label: 'Option')],
+      items: [MyActionSheetItem(label: 'Option')],
     );
     await tester.pumpAndSettle();
     expect(find.text('Annuler'), findsOneWidget);
@@ -75,7 +75,7 @@ void main() {
     MyActionSheet.showListActionSheet(
       context,
       cancelText: 'Close sheet',
-      items: [ActionSheetItem(label: 'Option')],
+      items: [MyActionSheetItem(label: 'Option')],
     );
     await tester.pumpAndSettle();
     expect(find.text('Close sheet'), findsOneWidget);

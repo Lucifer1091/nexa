@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
-/// A [GradientWidget] applies a gradient effect to its child widget
+/// A [MyGradientWidget] applies a gradient effect to its child widget
 /// and offers extensive customization options for blending, alignment,
 /// and opacity.
 ///
@@ -10,7 +10,7 @@ import 'package:material_ui/material_ui.dart';
 ///
 /// Example usage:
 /// ```dart
-/// GradientWidget(
+/// MyGradientWidget(
 ///   gradient: LinearGradient(
 ///     colors: [Colors.blue, Colors.purple, Colors.pink],
 ///     begin: AlignmentDirectional.topStart,
@@ -27,10 +27,10 @@ import 'package:material_ui/material_ui.dart';
 ///
 /// The gradient can be customized with any [Gradient], and the child can
 /// be any widget, not limited to just text.
-class GradientWidget extends StatelessWidget {
-  /// Creates a [GradientWidget] with customizable gradient, blend mode, opacity,
+class MyGradientWidget extends StatelessWidget {
+  /// Creates a [MyGradientWidget] with customizable gradient, blend mode, opacity,
   /// and alignments for both the gradient and the child.
-  const GradientWidget({
+  const MyGradientWidget({
     required this.child,
     required this.gradient,
     this.blendMode = BlendMode.srcIn,

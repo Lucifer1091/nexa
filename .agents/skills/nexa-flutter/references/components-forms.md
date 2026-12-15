@@ -25,7 +25,7 @@ Use only the public imports shown below. Search exact APIs with `scripts/query_c
 
 ### Purpose
 
-Signature of a function that builds the content of a [MyCheckbox].
+A checkbox with an optional title and subtitle.
 
 ### Setup and platform
 
@@ -53,29 +53,7 @@ import 'package:nexa_ui/components/forms.dart';
 
 ### Related public symbols
 
-`ContentBuilder`, `IconBuilder`, `MyCheckbox`, `MyCheckboxFormField`, `MyCheckboxGroup`, `MyCheckboxGroupContainer`, `MyCheckboxGroupContainerState`, `MyCheckboxGroupController`, `MyCheckboxGroupInherited`, `MyCheckboxGroupState`, `MyCheckboxShape`, `MyCheckboxSize`, `MyCheckboxState`, `MyContentDirection`, `OnCheckBoxGroupChange`, `OnGroupChange`, `RadioCorner`, `RadioCornerIcon`
-
-### `ContentBuilder`
-
-- Kind: typedef
-- Import: `package:nexa_ui/components/forms.dart`
-- Source: `packages/nexa_ui/lib/src/widgets/components/checkbox/my_check_box.dart`
-- Signature: `typedef ContentBuilder = Widget Function(BuildContext context, bool? checked, String? content);`
-
-Signature of a function that builds the content of a [MyCheckbox].
-
-[checked] is the current value and [content] the checkbox's title.
-
-### `IconBuilder`
-
-- Kind: typedef
-- Import: `package:nexa_ui/components/forms.dart`
-- Source: `packages/nexa_ui/lib/src/widgets/components/checkbox/my_check_box.dart`
-- Signature: `typedef IconBuilder = Widget? Function(BuildContext context, bool? checked);`
-
-Signature of a function that builds the indicator of a [MyCheckbox].
-
-[checked] is the current value; a null result hides the indicator.
+`MyCheckbox`, `MyCheckboxFormField`, `MyCheckboxGroup`, `MyCheckboxGroupContainer`, `MyCheckboxGroupContainerState`, `MyCheckboxGroupController`, `MyCheckboxGroupInherited`, `MyCheckboxGroupState`, `MyCheckboxShape`, `MyCheckboxSize`, `MyCheckboxState`, `MyContentBuilder`, `MyContentDirection`, `MyIconBuilder`, `MyOnCheckBoxGroupChange`, `MyOnGroupChange`, `MyRadioCorner`, `MyRadioCornerIcon`
 
 ### `MyCheckbox`
 
@@ -107,15 +85,15 @@ Owned public members:
 - `final Color? selectedColor;`
 - `final Color? subtitleColor;`
 - `final Color? titleColor;`
-- `final ContentBuilder? customContentBuilder;`
 - `final Duration? duration;`
 - `final EdgeInsets? margin;`
 - `final EdgeInsets? subtitlePadding;`
-- `final IconBuilder? customIconBuilder;`
 - `final MyCheckboxShape? shape;`
 - `final MyCheckboxSize size;`
+- `final MyContentBuilder? customContentBuilder;`
 - `final MyContentDirection contentDirection;`
 - `final MyFocusableParams focus;`
+- `final MyIconBuilder? customIconBuilder;`
 - `final String? id;`
 - `final String? subtitle;`
 - `final String? title;`
@@ -177,13 +155,13 @@ MyCheckboxGroup(
 Owned public members:
 - `State<StatefulWidget> createState ()`
 - `const MyCheckboxGroup ({required this.child, super.key, this.onChangeGroup, this.controller, this.checkedIds, this.maxChecked, this.titleMaxLine, this.customContentBuilder, this.contentDirection, this.shape, this.spacing, this.customIconBuilder, this.onOverloadChecked})`
-- `final ContentBuilder? customContentBuilder;`
-- `final IconBuilder? customIconBuilder;`
 - `final List<String>? checkedIds;`
 - `final MyCheckboxGroupController? controller;`
 - `final MyCheckboxShape? shape;`
+- `final MyContentBuilder? customContentBuilder;`
 - `final MyContentDirection? contentDirection;`
-- `final OnGroupChange? onChangeGroup;`
+- `final MyIconBuilder? customIconBuilder;`
+- `final MyOnGroupChange? onChangeGroup;`
 - `final VoidCallback? onOverloadChecked;`
 - `final Widget child;`
 - `final double? spacing;`
@@ -205,7 +183,7 @@ Either pass an arbitrary [child], or a `direction` together with
 In `cardMode` every checkbox must itself be in card mode.
 
 Owned public members:
-- `MyCheckboxGroupContainer ({super.key, Widget? child, Axis? direction, List<MyCheckbox>? directionalMyCheckboxes, List<String>? selectIds, bool? passThrough, bool cardMode = false, super.titleMaxLine, int? maxSelected, super.shape, super.controller, super.customIconBuilder, super.customContentBuilder, super.spacing, super.contentDirection, OnCheckBoxGroupChange? onCheckBoxGroupChange, super.onOverloadChecked})`
+- `MyCheckboxGroupContainer ({super.key, Widget? child, Axis? direction, List<MyCheckbox>? directionalMyCheckboxes, List<String>? selectIds, bool? passThrough, bool cardMode = false, super.titleMaxLine, int? maxSelected, super.shape, super.controller, super.customIconBuilder, super.customContentBuilder, super.spacing, super.contentDirection, MyOnCheckBoxGroupChange? onCheckBoxGroupChange, super.onOverloadChecked})`
 - `State<StatefulWidget> createState ()`
 
 ### `MyCheckboxGroupContainerState`
@@ -320,6 +298,17 @@ Owned public members:
 - `void initState ()`
 - `void onValueChange (String? id, bool? value, MyCheckboxGroupState? groupState)`
 
+### `MyContentBuilder`
+
+- Kind: typedef
+- Import: `package:nexa_ui/components/forms.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/checkbox/my_check_box.dart`
+- Signature: `typedef MyContentBuilder = Widget Function(BuildContext context, bool? checked, String? content);`
+
+Signature of a function that builds the content of a [MyCheckbox].
+
+[checked] is the current value and [content] the checkbox's title.
+
 ### `MyContentDirection`
 
 - Kind: enum
@@ -333,57 +322,68 @@ Owned public members:
 - `left`
 - `right`
 
-### `OnCheckBoxGroupChange`
+### `MyIconBuilder`
+
+- Kind: typedef
+- Import: `package:nexa_ui/components/forms.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/checkbox/my_check_box.dart`
+- Signature: `typedef MyIconBuilder = Widget? Function(BuildContext context, bool? checked);`
+
+Signature of a function that builds the indicator of a [MyCheckbox].
+
+[checked] is the current value; a null result hides the indicator.
+
+### `MyOnCheckBoxGroupChange`
 
 - Kind: typedef
 - Import: `package:nexa_ui/components/forms.dart`
 - Source: `packages/nexa_ui/lib/src/widgets/components/checkbox/my_check_box_group.dart`
-- Signature: `typedef OnCheckBoxGroupChange = void Function(List<String> ids);`
+- Signature: `typedef MyOnCheckBoxGroupChange = void Function(List<String> ids);`
 
 Signature of the callback that reports the ids of the checked checkboxes of
 a [MyCheckboxGroupContainer].
 
-### `OnGroupChange`
+### `MyOnGroupChange`
 
 - Kind: typedef
 - Import: `package:nexa_ui/components/forms.dart`
 - Source: `packages/nexa_ui/lib/src/widgets/components/checkbox/my_check_box_group.dart`
-- Signature: `typedef OnGroupChange = void Function(List<String> checkedIds);`
+- Signature: `typedef MyOnGroupChange = void Function(List<String> checkedIds);`
 
 Signature of the callback that reports the ids of the checked checkboxes of
 a [MyCheckboxGroup].
 
-### `RadioCorner`
+### `MyRadioCorner`
 
 - Kind: class
 - Import: `package:nexa_ui/components/forms.dart`
 - Source: `packages/nexa_ui/lib/src/widgets/components/checkbox/my_check_box.dart`
-- Signature: `class RadioCorner extends CustomPainter`
+- Signature: `class MyRadioCorner extends CustomPainter`
 
 A painter that draws the filled triangular corner shape of a
-[RadioCornerIcon].
+[MyRadioCornerIcon].
 
 Owned public members:
-- `RadioCorner ({required this.length, required this.radius, required this.fillColor})`
+- `MyRadioCorner ({required this.length, required this.radius, required this.fillColor})`
 - `bool shouldRepaint (covariant CustomPainter oldDelegate)`
 - `final Color fillColor;`
 - `final double length;`
 - `final double radius;`
 - `void paint (Canvas canvas, Size size)`
 
-### `RadioCornerIcon`
+### `MyRadioCornerIcon`
 
 - Kind: class
 - Import: `package:nexa_ui/components/forms.dart`
 - Source: `packages/nexa_ui/lib/src/widgets/components/checkbox/my_check_box.dart`
-- Signature: `class RadioCornerIcon extends StatelessWidget`
+- Signature: `class MyRadioCornerIcon extends StatelessWidget`
 
 The check mark painted in the top-left corner of a selected card-mode
 checkbox.
 
 Owned public members:
 - `Widget build (BuildContext context)`
-- `const RadioCornerIcon ({required this.length, required this.radius, required this.selectColor, super.key})`
+- `const MyRadioCornerIcon ({required this.length, required this.radius, required this.selectColor, super.key})`
 - `final Color? selectColor;`
 - `final double length;`
 - `final double radius;`
@@ -650,14 +650,14 @@ import 'package:nexa_ui/components/forms.dart';
 
 ### Related public symbols
 
-`BaseUnit`, `CalendarValue`, `DateTimeFieldPickerMode`, `MultiCalendarValue`, `MyCalendarPickerDialog`, `MyCalendarSelectionMode`, `MyCalendarViewType`, `MyDateField`, `MyDateFormField`, `MyDatePicker`, `MyDateRangeFormField`, `MyDateRangePickerDialog`, `MyDateState`, `MyDateStateBuilder`, `MyDurationPickerDialog`, `MyMonthPickerDialog`, `MyQuickDateRange`, `MyQuickSelectorWidget`, `MyTimePickerDialog`, `MyTimeRangeDialog`, `MyYearPickerDialog`, `OnDateTimeSelect`, `SingleCalendarValue`, `TimeRangeViewType`
+`MyBaseUnit`, `MyCalendarPickerDialog`, `MyCalendarSelectionMode`, `MyCalendarValue`, `MyCalendarViewType`, `MyDateField`, `MyDateFormField`, `MyDatePicker`, `MyDateRangeFormField`, `MyDateRangePickerDialog`, `MyDateState`, `MyDateStateBuilder`, `MyDateTimeFieldPickerMode`, `MyDurationPickerDialog`, `MyMonthPickerDialog`, `MyMultiCalendarValue`, `MyOnDateTimeSelect`, `MyQuickDateRange`, `MyQuickSelectorWidget`, `MySingleCalendarValue`, `MyTimePickerDialog`, `MyTimeRangeDialog`, `MyTimeRangeViewType`, `MyYearPickerDialog`
 
-### `BaseUnit`
+### `MyBaseUnit`
 
 - Kind: enum
 - Import: `package:nexa_ui/components/forms.dart`
 - Source: `packages/nexa_ui/lib/src/widgets/components/date_time_picker/pickers/my_duration_picker.dart`
-- Signature: `enum BaseUnit`
+- Signature: `enum MyBaseUnit`
 
 Units for the DurationPicker.
 
@@ -666,61 +666,6 @@ Owned public members:
 - `millisecond`
 - `minute`
 - `second`
-
-### `CalendarValue`
-
-- Kind: class
-- Import: `package:nexa_ui/components/forms.dart`
-- Source: `packages/nexa_ui/lib/src/widgets/components/date_time_picker/pickers/my_calendar_picker.dart`
-- Signature: `abstract class CalendarValue`
-
-The value selected in a calendar: either one date or a list of dates.
-
-Create instances with [CalendarValue.single] or [CalendarValue.multi].
-
-Owned public members:
-- `MultiCalendarValue toMulti ()`
-- `SingleCalendarValue toSingle ()`
-- `const CalendarValue ()`
-- `static MultiCalendarValue multi (List<DateTime> dates)`
-- `static SingleCalendarValue single (DateTime date)`
-
-### `DateTimeFieldPickerMode`
-
-- Kind: enum
-- Import: `package:nexa_ui/components/forms.dart`
-- Source: `packages/nexa_ui/lib/src/widgets/components/date_time_picker/date_field.dart`
-- Signature: `enum DateTimeFieldPickerMode`
-
-The kind of value a [MyDateField] lets the user pick.
-
-Owned public members:
-- `DateFormat format ()`
-- `date`
-- `dateTime`
-- `month`
-- `monthYear`
-- `range`
-- `time`
-- `year`
-
-### `MultiCalendarValue`
-
-- Kind: class
-- Import: `package:nexa_ui/components/forms.dart`
-- Source: `packages/nexa_ui/lib/src/widgets/components/date_time_picker/pickers/my_calendar_picker.dart`
-- Signature: `class MultiCalendarValue extends CalendarValue`
-
-A [CalendarValue] holding a list of dates.
-
-Owned public members:
-- `MultiCalendarValue (this.dates)`
-- `MultiCalendarValue toMulti ()`
-- `SingleCalendarValue toSingle ()`
-- `String toString ()`
-- `bool operator == (Object other)`
-- `final List<DateTime> dates;`
-- `int get hashCode`
 
 ### `MyCalendarPickerDialog`
 
@@ -731,18 +676,18 @@ Owned public members:
 
 A dialog with a calendar that lets the user pick one or several dates.
 
-Pops with the chosen [CalendarValue]. Usually shown through
+Pops with the chosen [MyCalendarValue]. Usually shown through
 `MyDatePicker.date` and `MyDatePicker.dates`.
 
 Owned public members:
 - `State<MyCalendarPickerDialog> createState ()`
 - `const MyCalendarPickerDialog ({required this.selectionMode, super.key, this.initial, this.onChanged, this.stateBuilder, this.min, this.max, this.firstDate, this.lastDate, this.showOutsideDays = true})`
-- `final CalendarValue? initial;`
 - `final DateTime? firstDate;`
 - `final DateTime? lastDate;`
 - `final MyCalendarSelectionMode selectionMode;`
+- `final MyCalendarValue? initial;`
 - `final MyDateStateBuilder? stateBuilder;`
-- `final ValueChanged<CalendarValue?>? onChanged;`
+- `final ValueChanged<MyCalendarValue?>? onChanged;`
 - `final bool showOutsideDays;`
 - `final int? max;`
 - `final int? min;`
@@ -760,6 +705,24 @@ Owned public members:
 - `multi`
 - `none`
 - `single`
+
+### `MyCalendarValue`
+
+- Kind: class
+- Import: `package:nexa_ui/components/forms.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/date_time_picker/pickers/my_calendar_picker.dart`
+- Signature: `abstract class MyCalendarValue`
+
+The value selected in a calendar: either one date or a list of dates.
+
+Create instances with [MyCalendarValue.single] or [MyCalendarValue.multi].
+
+Owned public members:
+- `MyMultiCalendarValue toMulti ()`
+- `MySingleCalendarValue toSingle ()`
+- `const MyCalendarValue ()`
+- `static MyMultiCalendarValue multi (List<DateTime> dates)`
+- `static MySingleCalendarValue single (DateTime date)`
 
 ### `MyCalendarViewType`
 
@@ -789,11 +752,10 @@ allowing users to select a single date or a date range.
 
 Owned public members:
 - `State<MyDateField> createState ()`
-- `const MyDateField ({super.key, this.mode = DateTimeFieldPickerMode.date, this.placeholder, this.selected, this.selectedRange, this.formatDate, this.formatDateRange, this.onChanged, this.onRangeChanged, this.showOutsideDays, this.firstDate, this.lastDate, this.min, this.max, this.selectableDayPredicate, this.onTap, this.onLongPress, this.leading, this.trailing, this.child, this.type, this.size, this.width, this.height, this.margin, this.padding, this.autofocus = false, this.focusNode, this.shadows, this.gradient, this.enabled = true, this.gap, this.mainAxisAlignment, this.shape, this.onFocusChange, this.expands, this.textStyle})`
+- `const MyDateField ({super.key, this.mode = MyDateTimeFieldPickerMode.date, this.placeholder, this.selected, this.selectedRange, this.formatDate, this.formatDateRange, this.onChanged, this.onRangeChanged, this.showOutsideDays, this.firstDate, this.lastDate, this.min, this.max, this.selectableDayPredicate, this.onTap, this.onLongPress, this.leading, this.trailing, this.child, this.type, this.size, this.width, this.height, this.margin, this.padding, this.autofocus = false, this.focusNode, this.shadows, this.gradient, this.enabled = true, this.gap, this.mainAxisAlignment, this.shape, this.onFocusChange, this.expands, this.textStyle})`
 - `final DateTime? firstDate;`
 - `final DateTime? lastDate;`
 - `final DateTime? selected;`
-- `final DateTimeFieldPickerMode mode;`
 - `final DateTimeRange? selectedRange;`
 - `final EdgeInsetsGeometry? margin;`
 - `final EdgeInsetsGeometry? padding;`
@@ -804,6 +766,7 @@ Owned public members:
 - `final MyButtonShape? shape;`
 - `final MyButtonSize? size;`
 - `final MyButtonType? type;`
+- `final MyDateTimeFieldPickerMode mode;`
 - `final String Function(DateTime)? formatDate;`
 - `final String Function(DateTimeRange)? formatDateRange;`
 - `final String? placeholder;`
@@ -838,7 +801,7 @@ A form field that wraps [MyDateField], integrating it with the form
 infrastructure (MyFormBuilderField).
 
 Owned public members:
-- `MyDateFormField ({super.initialValue, super.id, super.key, super.onSaved, super.forceErrorText, super.label, super.error, super.description, super.valueTransformer, super.onReset, super.enabled, super.autovalidateMode, super.restorationId, super.focusNode, DateTimeFieldPickerMode mode = DateTimeFieldPickerMode.date, String? placeholder, ValueChanged<DateTime?>? onChanged, String Function(DateTime)? formatDate, bool? showOutsideDays, DateTime? firstDate, DateTime? lastDate, int? min, int? max, bool Function(DateTime day)? selectableDayPredicate, VoidCallback? onTap, VoidCallback? onLongPress, Widget? leading, Widget? trailing, Widget? child, MyButtonType? type, MyButtonSize? size, double? width, double? height, EdgeInsetsGeometry? margin, EdgeInsetsGeometry? padding, bool autofocus = false, List<BoxShadow>? shadows, Gradient? gradient, double? gap, MainAxisAlignment? mainAxisAlignment, MyButtonShape? shape, ValueChanged<bool>? onFocusChange, bool? expands, TextStyle? textStyle, Strin...`
+- `MyDateFormField ({super.initialValue, super.id, super.key, super.onSaved, super.forceErrorText, super.label, super.error, super.description, super.valueTransformer, super.onReset, super.enabled, super.autovalidateMode, super.restorationId, super.focusNode, MyDateTimeFieldPickerMode mode = MyDateTimeFieldPickerMode.date, String? placeholder, ValueChanged<DateTime?>? onChanged, String Function(DateTime)? formatDate, bool? showOutsideDays, DateTime? firstDate, DateTime? lastDate, int? min, int? max, bool Function(DateTime day)? selectableDayPredicate, VoidCallback? onTap, VoidCallback? onLongPress, Widget? leading, Widget? trailing, Widget? child, MyButtonType? type, MyButtonSize? size, double? width, double? height, EdgeInsetsGeometry? margin, EdgeInsetsGeometry? padding, bool autofocus = false, List<BoxShadow>? shadows, Gradient? gradient, double? gap, MainAxisAlignment? mainAxisAlignment, MyButtonShape? shape, ValueChanged<bool>? onFocusChange, bool? expands, TextStyle? textStyle, S...`
 - `MyFormBuilderFieldState<MyDateFormField, DateTime?> createState ()`
 
 ### `MyDatePicker`
@@ -864,10 +827,10 @@ Owned public members:
 - `static Future<DateTime?> dateTime ({required BuildContext context, DateTime? initial, DateTime? firstDate, DateTime? lastDate, bool showOutsideDays = true, bool use24HrFormat = false, MyDateStateBuilder? stateBuilder, bool barrierDismissible = true})`
 - `static Future<DateTime?> month ({required BuildContext context, DateTime? initialMonth, DateTime? firstDate, DateTime? lastDate, bool barrierDismissible = true, MyDateStateBuilder? stateBuilder})`
 - `static Future<DateTimeRange?> range ({required BuildContext context, DateTime? firstDate, DateTime? lastDate, DateTimeRange? initialDateRange, DateTime? currentDate, bool barrierDismissible = true, SelectableDayForRangePredicate? selectableDayPredicate, bool? showQuickSelector, int? minRangeDays, int? maxRangeDays, List<MyQuickDateRange>? ranges})`
-- `static Future<Duration?> duration ({required BuildContext context, Duration? initial, BaseUnit baseUnit = BaseUnit.minute, BoxDecoration? decoration, Duration? upperBound, Duration? lowerBound, int? snapTo})`
+- `static Future<Duration?> duration ({required BuildContext context, Duration? initial, MyBaseUnit baseUnit = MyBaseUnit.minute, BoxDecoration? decoration, Duration? upperBound, Duration? lowerBound, int? snapTo})`
 - `static Future<List<DateTime>?> dates ({required BuildContext context, List<DateTime>? initial, bool barrierDismissible = true, int? min, int? max, DateTime? firstDate, DateTime? lastDate, bool showOutsideDays = true, MyDateStateBuilder? stateBuilder})`
+- `static Future<MyTimeRange?> timeRange ({required BuildContext context, TimeOfDay? startTime, TimeOfDay? endTime, bool? autoAdjust, bool use24HrFormat = false, bool barrierDismissible = true})`
 - `static Future<TimeOfDay?> time ({required BuildContext context, TimeOfDay? initial, bool use24HrFormat = false, bool barrierDismissible = true})`
-- `static Future<TimeRange?> timeRange ({required BuildContext context, TimeOfDay? startTime, TimeOfDay? endTime, bool? autoAdjust, bool use24HrFormat = false, bool barrierDismissible = true})`
 - `static Future<int?> year ({required BuildContext context, int? initialYear, DateTime? firstDate, DateTime? lastDate, bool barrierDismissible = true, MyDateStateBuilder? stateBuilder})`
 
 ### `MyDateRangeFormField`
@@ -931,6 +894,25 @@ Owned public members:
 
 Returns whether a given [DateTime] is enabled or disabled in a calendar.
 
+### `MyDateTimeFieldPickerMode`
+
+- Kind: enum
+- Import: `package:nexa_ui/components/forms.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/date_time_picker/date_field.dart`
+- Signature: `enum MyDateTimeFieldPickerMode`
+
+The kind of value a [MyDateField] lets the user pick.
+
+Owned public members:
+- `DateFormat format ()`
+- `date`
+- `dateTime`
+- `month`
+- `monthYear`
+- `range`
+- `time`
+- `year`
+
 ### `MyDurationPickerDialog`
 
 - Kind: class
@@ -945,12 +927,12 @@ Pops with the chosen [Duration] when confirmed. Usually shown through
 
 Owned public members:
 - `State<MyDurationPickerDialog> createState ()`
-- `const MyDurationPickerDialog ({required this.initialTime, super.key, this.baseUnit = BaseUnit.minute, this.decoration, this.upperBound, this.lowerBound, this.snapTo})`
-- `final BaseUnit baseUnit;`
+- `const MyDurationPickerDialog ({required this.initialTime, super.key, this.baseUnit = MyBaseUnit.minute, this.decoration, this.upperBound, this.lowerBound, this.snapTo})`
 - `final BoxDecoration? decoration;`
 - `final Duration initialTime;`
 - `final Duration? lowerBound;`
 - `final Duration? upperBound;`
+- `final MyBaseUnit baseUnit;`
 - `final int? snapTo;`
 
 ### `MyMonthPickerDialog`
@@ -972,6 +954,35 @@ Owned public members:
 - `final DateTime? firstDate;`
 - `final DateTime? lastDate;`
 - `final MyDateStateBuilder? stateBuilder;`
+
+### `MyMultiCalendarValue`
+
+- Kind: class
+- Import: `package:nexa_ui/components/forms.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/date_time_picker/pickers/my_calendar_picker.dart`
+- Signature: `class MyMultiCalendarValue extends MyCalendarValue`
+
+A [MyCalendarValue] holding a list of dates.
+
+Owned public members:
+- `MyMultiCalendarValue (this.dates)`
+- `MyMultiCalendarValue toMulti ()`
+- `MySingleCalendarValue toSingle ()`
+- `String toString ()`
+- `bool operator == (Object other)`
+- `final List<DateTime> dates;`
+- `int get hashCode`
+
+### `MyOnDateTimeSelect`
+
+- Kind: typedef
+- Import: `package:nexa_ui/components/forms.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/date_time_picker/date_field.dart`
+- Signature: `typedef MyOnDateTimeSelect = void Function(DateTime? dateTime, TimeOfDay? time);`
+
+Callback invoked when a date and/or time has been selected.
+
+Either argument is `null` when the corresponding part was not chosen.
 
 ### `MyQuickDateRange`
 
@@ -1012,6 +1023,24 @@ Owned public members:
 - `final ValueChanged<DateTimeRange?> onChanged;`
 - `final bool showChips;`
 
+### `MySingleCalendarValue`
+
+- Kind: class
+- Import: `package:nexa_ui/components/forms.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/date_time_picker/pickers/my_calendar_picker.dart`
+- Signature: `class MySingleCalendarValue extends MyCalendarValue`
+
+A [MyCalendarValue] holding exactly one date.
+
+Owned public members:
+- `MyMultiCalendarValue toMulti ()`
+- `MySingleCalendarValue (this.date)`
+- `MySingleCalendarValue toSingle ()`
+- `String toString ()`
+- `bool operator == (Object other)`
+- `final DateTime date;`
+- `int get hashCode`
+
 ### `MyTimePickerDialog`
 
 - Kind: class
@@ -1043,7 +1072,7 @@ Owned public members:
 
 A dialog that lets the user pick a start and an end time on two tabs.
 
-Pops with a [TimeRange] when confirmed. Usually shown through
+Pops with a [MyTimeRange] when confirmed. Usually shown through
 `MyDatePicker.timeRange`.
 
 Owned public members:
@@ -1052,6 +1081,19 @@ Owned public members:
 - `final TimeOfDay? endTime;`
 - `final TimeOfDay? startTime;`
 - `final bool autoAdjust;`
+
+### `MyTimeRangeViewType`
+
+- Kind: enum
+- Import: `package:nexa_ui/components/forms.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/date_time_picker/pickers/my_time_range_picker.dart`
+- Signature: `enum MyTimeRangeViewType`
+
+Which end of a time range a view edits.
+
+Owned public members:
+- `end`
+- `start`
 
 ### `MyYearPickerDialog`
 
@@ -1072,48 +1114,6 @@ Owned public members:
 - `final DateTime? lastDate;`
 - `final MyDateStateBuilder? stateBuilder;`
 - `final int initialYear;`
-
-### `OnDateTimeSelect`
-
-- Kind: typedef
-- Import: `package:nexa_ui/components/forms.dart`
-- Source: `packages/nexa_ui/lib/src/widgets/components/date_time_picker/date_field.dart`
-- Signature: `typedef OnDateTimeSelect = void Function(DateTime? dateTime, TimeOfDay? time);`
-
-Callback invoked when a date and/or time has been selected.
-
-Either argument is `null` when the corresponding part was not chosen.
-
-### `SingleCalendarValue`
-
-- Kind: class
-- Import: `package:nexa_ui/components/forms.dart`
-- Source: `packages/nexa_ui/lib/src/widgets/components/date_time_picker/pickers/my_calendar_picker.dart`
-- Signature: `class SingleCalendarValue extends CalendarValue`
-
-A [CalendarValue] holding exactly one date.
-
-Owned public members:
-- `MultiCalendarValue toMulti ()`
-- `SingleCalendarValue (this.date)`
-- `SingleCalendarValue toSingle ()`
-- `String toString ()`
-- `bool operator == (Object other)`
-- `final DateTime date;`
-- `int get hashCode`
-
-### `TimeRangeViewType`
-
-- Kind: enum
-- Import: `package:nexa_ui/components/forms.dart`
-- Source: `packages/nexa_ui/lib/src/widgets/components/date_time_picker/pickers/my_time_range_picker.dart`
-- Signature: `enum TimeRangeViewType`
-
-Which end of a time range a view edits.
-
-Owned public members:
-- `end`
-- `start`
 
 ## Input
 
@@ -1136,7 +1136,7 @@ import 'package:nexa_ui/components/forms.dart';
 
 ### State, callbacks, and async
 
-- Controller types: `MyAutoCompleteTextEditingController`, `MyChipEditingController`, `NumEditController`, `TextEditController`.
+- Controller types: `MyAutoCompleteTextEditingController`, `MyChipEditingController`, `MyNumEditController`, `MyTextEditController`.
 - Callback-bearing types: `MyAutoComplete`, `MyChipEditingController`, `MyChipInput`, `MyInput`, `MyInputFormField`.
 - No public `Future` or `Stream` signature was detected.
 
@@ -1147,7 +1147,7 @@ import 'package:nexa_ui/components/forms.dart';
 
 ### Related public symbols
 
-`MyAutoComplete`, `MyAutoCompleteCompleter`, `MyAutoCompleteFilter`, `MyAutoCompleteIntent`, `MyAutoCompleteItemBuilder`, `MyAutoCompleteMode`, `MyAutoCompleteTextEditingController`, `MyChipClipboardHandler`, `MyChipEditingController`, `MyChipInput`, `MyChipInputWrapperBuilder`, `MyChipSpan`, `MyChipSubmissionCallback`, `MyChipSubmitIntent`, `MyChipWidgetBuilder`, `MyDecoratedChipClipboardHandler`, `MyDefaultChipClipboardHandler`, `MyInput`, `MyInputFormField`, `MyInputState`, `NumEditController`, `TextEditController`, `currentWordRange`
+`MyAutoComplete`, `MyAutoCompleteCompleter`, `MyAutoCompleteFilter`, `MyAutoCompleteIntent`, `MyAutoCompleteItemBuilder`, `MyAutoCompleteMode`, `MyAutoCompleteTextEditingController`, `MyChipClipboardHandler`, `MyChipEditingController`, `MyChipInput`, `MyChipInputWrapperBuilder`, `MyChipSpan`, `MyChipSubmissionCallback`, `MyChipSubmitIntent`, `MyChipWidgetBuilder`, `MyDecoratedChipClipboardHandler`, `MyDefaultChipClipboardHandler`, `MyInput`, `MyInputFormField`, `MyInputState`, `MyNumEditController`, `MyTextEditController`, `currentWordRange`
 
 ### `MyAutoComplete`
 
@@ -1634,12 +1634,12 @@ Owned public members:
 - `void initState ()`
 - `void restoreState (RestorationBucket? oldBucket, bool initialRestore)`
 
-### `NumEditController`
+### `MyNumEditController`
 
 - Kind: class
 - Import: `package:nexa_ui/components/forms.dart`
 - Source: `packages/nexa_ui/lib/src/widgets/components/input/controllers/num_edit_controller.dart`
-- Signature: `class NumEditController<T extends num> extends TextEditingController`
+- Signature: `class MyNumEditController<T extends num> extends TextEditingController`
 
 A [TextEditingController] that keeps a numeric value in sync with its text.
 
@@ -1648,8 +1648,8 @@ number yields a null [number]. Numbers set programmatically are shown with
 [dp] decimal places.
 
 Owned public members:
-- `NumEditController ({T? value, this.dp = 4})`
-- `NumEditController.int ({T? value})`
+- `MyNumEditController ({T? value, this.dp = 4})`
+- `MyNumEditController.int ({T? value})`
 - `T? get number`
 - `T? previous;`
 - `final int dp;`
@@ -1659,18 +1659,18 @@ Owned public members:
 - `void selectAll ()`
 - `void setValue (T? newValue)`
 
-### `TextEditController`
+### `MyTextEditController`
 
 - Kind: class
 - Import: `package:nexa_ui/components/forms.dart`
 - Source: `packages/nexa_ui/lib/src/widgets/components/input/controllers/text_edit_controller.dart`
-- Signature: `class TextEditController extends TextEditingController`
+- Signature: `class MyTextEditController extends TextEditingController`
 
 An extension of [TextEditingController] that stores the previous value.
 
 Owned public members:
-- `TextEditController ({super.text})`
-- `TextEditController.fromValue (TextEditingValue super.value)`
+- `MyTextEditController ({super.text})`
+- `MyTextEditController.fromValue (TextEditingValue super.value)`
 - `TextEditingValue? previous;`
 - `bool get isEmpty`
 - `bool get isNotEmpty`
@@ -1809,8 +1809,8 @@ Owned public members:
 - `final FocusNode? focusNode;`
 - `final List<TextInputFormatter>? inputFormatters;`
 - `final MyDecoration? decoration;`
+- `final MyTextEditController? controller;`
 - `final String? initialValue;`
-- `final TextEditController? controller;`
 - `final TextInputAction? textInputAction;`
 - `final TextInputType? keyboardType;`
 - `final TextStyle? style;`
@@ -1896,20 +1896,20 @@ import 'package:nexa_ui/components/forms.dart';
 
 ### Related public symbols
 
-`Country`, `CountryData`, `CurrencyInfo`, `MyPhoneInput`, `MyPhoneNumber`
+`MyCountry`, `MyCountryData`, `MyCurrencyInfo`, `MyPhoneInput`, `MyPhoneNumber`
 
-### `Country`
+### `MyCountry`
 
 - Kind: class
 - Import: `package:nexa_ui/components/forms.dart`
 - Source: `packages/nexa_ui/lib/src/widgets/components/phone_input/countries/models/country.dart`
-- Signature: `class Country`
+- Signature: `class MyCountry`
 
 A country with its codes, dial code and other reference data.
 
 Owned public members:
-- `const Country ({required this.name, required this.iso2, required this.iso3, required this.region, required this.flagEmoji, required this.dialCode, this.areaCodes = const <String>[], required this.currencies, required this.languages, required this.timezones})`
-- `final List<CurrencyInfo> currencies;`
+- `const MyCountry ({required this.name, required this.iso2, required this.iso3, required this.region, required this.flagEmoji, required this.dialCode, this.areaCodes = const <String>[], required this.currencies, required this.languages, required this.timezones})`
+- `final List<MyCurrencyInfo> currencies;`
 - `final List<String> areaCodes;`
 - `final List<String> languages;`
 - `final List<String> timezones;`
@@ -1919,31 +1919,31 @@ Owned public members:
 - `final String iso3;`
 - `final String name;`
 - `final String region;`
-- `static Country? fromCountryCode (String? code)`
+- `static MyCountry? fromCountryCode (String? code)`
 
-### `CountryData`
+### `MyCountryData`
 
 - Kind: class
 - Import: `package:nexa_ui/components/forms.dart`
 - Source: `packages/nexa_ui/lib/src/widgets/components/phone_input/countries/country_data.dart`
-- Signature: `class CountryData`
+- Signature: `class MyCountryData`
 
 The built-in list of countries.
 
 Owned public members:
-- `static const List<Country> all;`
+- `static const List<MyCountry> all;`
 
-### `CurrencyInfo`
+### `MyCurrencyInfo`
 
 - Kind: class
 - Import: `package:nexa_ui/components/forms.dart`
 - Source: `packages/nexa_ui/lib/src/widgets/components/phone_input/countries/models/currency_info.dart`
-- Signature: `class CurrencyInfo`
+- Signature: `class MyCurrencyInfo`
 
-A currency used by a [Country].
+A currency used by a [MyCountry].
 
 Owned public members:
-- `const CurrencyInfo ({required this.code, required this.name, required this.symbol})`
+- `const MyCurrencyInfo ({required this.code, required this.name, required this.symbol})`
 - `final String code;`
 - `final String name;`
 - `final String symbol;`
@@ -1965,7 +1965,7 @@ text changes.
 
 ```dart
 MyPhoneInput(
-  initialCountry: Country.fromCountryCode('GB'),
+  initialCountry: MyCountry.fromCountryCode('GB'),
   onChanged: (number) => debugPrint(number?.value),
 )
 ```
@@ -1973,11 +1973,11 @@ MyPhoneInput(
 Owned public members:
 - `State<MyPhoneInput> createState ()`
 - `const MyPhoneInput ({super.key, this.initialCountry, this.initialValue, this.controller, this.countries, this.enabled = true, this.readOnly = false, this.placeholder, this.searchPlaceholder, this.onChanged, this.focusNode, this.textInputAction, this.autofillHints, this.inputFormatters, this.decoration, this.keyboardToolbarBuilder})`
-- `final Country? initialCountry;`
 - `final FocusNode? focusNode;`
 - `final Iterable<String>? autofillHints;`
-- `final List<Country>? countries;`
+- `final List<MyCountry>? countries;`
 - `final List<TextInputFormatter>? inputFormatters;`
+- `final MyCountry? initialCountry;`
 - `final MyDecoration? decoration;`
 - `final MyPhoneNumber? initialValue;`
 - `final String? placeholder;`
@@ -2001,13 +2001,13 @@ A phone number made of a [country] and a [nationalNumber].
 See [value] for the number in international format.
 
 Owned public members:
-- `MyPhoneNumber copyWith ({Country? country, String? nationalNumber})`
+- `MyPhoneNumber copyWith ({MyCountry? country, String? nationalNumber})`
 - `String get internationalNumber`
 - `String toString ()`
 - `String? get value`
 - `bool operator == (Object other)`
 - `const MyPhoneNumber ({required this.country, required this.nationalNumber})`
-- `final Country? country;`
+- `final MyCountry? country;`
 - `final String nationalNumber;`
 - `int get hashCode`
 
@@ -2043,14 +2043,14 @@ import 'package:nexa_ui/components/forms.dart';
 
 ### Related public symbols
 
-`ItemDistanceCalculator`, `MultiLinkedPickerModel`, `MultiPickerCallback`, `MyMultiLinkedPicker`, `MyMultiPicker`, `MyPicker`, `MyPickerItem`, `MyPickerItemBuilder`, `NoWaveBehavior`
+`MyItemDistanceCalculator`, `MyMultiLinkedPicker`, `MyMultiLinkedPickerModel`, `MyMultiPicker`, `MyMultiPickerCallback`, `MyNoWaveBehavior`, `MyPicker`, `MyPickerItem`, `MyPickerItemBuilder`
 
-### `ItemDistanceCalculator`
+### `MyItemDistanceCalculator`
 
 - Kind: class
 - Import: `package:nexa_ui/components/forms.dart`
 - Source: `packages/nexa_ui/lib/src/widgets/components/picker/my_picker_item.dart`
-- Signature: `class ItemDistanceCalculator`
+- Signature: `class MyItemDistanceCalculator`
 
 Computes the text style of a picker row from its distance to the selected
 row.
@@ -2061,41 +2061,8 @@ change the look of unselected rows.
 Owned public members:
 - `Color calculateColor (BuildContext context, double distance)`
 - `FontWeight calculateFontWeight (BuildContext context, double distance)`
-- `ItemDistanceCalculator ()`
+- `MyItemDistanceCalculator ()`
 - `double calculateFont (BuildContext context, double distance)`
-
-### `MultiLinkedPickerModel`
-
-- Kind: class
-- Import: `package:nexa_ui/components/forms.dart`
-- Source: `packages/nexa_ui/lib/src/widgets/components/picker/my_multi_picker.dart`
-- Signature: `class MultiLinkedPickerModel`
-
-The state behind a [MyMultiLinkedPicker]: the selected values and the
-options of each column.
-
-Owned public members:
-- `List findColumnData (int position)`
-- `MultiLinkedPickerModel ({required this.data, required this.columnNum, required List initialData})`
-- `dynamic findNextData (int position)`
-- `late List selectedData;`
-- `late List<FixedExtentScrollController> controllers;`
-- `late List<List> presentData;`
-- `late List<int> selectedIndexes;`
-- `late Map data;`
-- `late int columnNum;`
-- `static const placeData;`
-- `void dispose ()`
-- `void refreshPresentDataAndController (int position, int selectedIndex, bool jump)`
-
-### `MultiPickerCallback`
-
-- Kind: typedef
-- Import: `package:nexa_ui/components/forms.dart`
-- Source: `packages/nexa_ui/lib/src/widgets/components/picker/my_multi_picker.dart`
-- Signature: `typedef MultiPickerCallback = void Function(List selected);`
-
-Called with the picker's selection, one entry per column.
 
 ### `MyMultiLinkedPicker`
 
@@ -2115,11 +2082,11 @@ Owned public members:
 - `final Color? backgroundColor;`
 - `final Color? titleDividerColor;`
 - `final EdgeInsets? padding;`
-- `final ItemDistanceCalculator? itemDistanceCalculator;`
 - `final List selectedData;`
 - `final Map data;`
-- `final MultiPickerCallback? onCancel;`
-- `final MultiPickerCallback? onConfirm;`
+- `final MyItemDistanceCalculator? itemDistanceCalculator;`
+- `final MyMultiPickerCallback? onCancel;`
+- `final MyMultiPickerCallback? onConfirm;`
 - `final MyPickerItemBuilder? itemBuilder;`
 - `final String? leftText;`
 - `final String? rightText;`
@@ -2134,6 +2101,30 @@ Owned public members:
 - `final double? topRadius;`
 - `final int columnNum;`
 - `final int pickerItemCount;`
+
+### `MyMultiLinkedPickerModel`
+
+- Kind: class
+- Import: `package:nexa_ui/components/forms.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/picker/my_multi_picker.dart`
+- Signature: `class MyMultiLinkedPickerModel`
+
+The state behind a [MyMultiLinkedPicker]: the selected values and the
+options of each column.
+
+Owned public members:
+- `List findColumnData (int position)`
+- `MyMultiLinkedPickerModel ({required this.data, required this.columnNum, required List initialData})`
+- `dynamic findNextData (int position)`
+- `late List selectedData;`
+- `late List<FixedExtentScrollController> controllers;`
+- `late List<List> presentData;`
+- `late List<int> selectedIndexes;`
+- `late Map data;`
+- `late int columnNum;`
+- `static const placeData;`
+- `void dispose ()`
+- `void refreshPresentDataAndController (int position, int selectedIndex, bool jump)`
 
 ### `MyMultiPicker`
 
@@ -2154,11 +2145,11 @@ Owned public members:
 - `final Color? backgroundColor;`
 - `final Color? titleDividerColor;`
 - `final EdgeInsets? padding;`
-- `final ItemDistanceCalculator? itemDistanceCalculator;`
 - `final List<List<String>> data;`
 - `final List<int>? initialIndexes;`
-- `final MultiPickerCallback? onCancel;`
-- `final MultiPickerCallback? onConfirm;`
+- `final MyItemDistanceCalculator? itemDistanceCalculator;`
+- `final MyMultiPickerCallback? onCancel;`
+- `final MyMultiPickerCallback? onConfirm;`
 - `final MyPickerItemBuilder? itemBuilder;`
 - `final String? leftText;`
 - `final String? rightText;`
@@ -2173,6 +2164,32 @@ Owned public members:
 - `final double? topRadius;`
 - `final int pickerItemCount;`
 
+### `MyMultiPickerCallback`
+
+- Kind: typedef
+- Import: `package:nexa_ui/components/forms.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/picker/my_multi_picker.dart`
+- Signature: `typedef MyMultiPickerCallback = void Function(List selected);`
+
+Called with the picker's selection, one entry per column.
+
+### `MyNoWaveBehavior`
+
+- Kind: class
+- Import: `package:nexa_ui/components/forms.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/picker/no_wave_behavior.dart`
+- Signature: `class MyNoWaveBehavior extends ScrollBehavior`
+
+A [ScrollBehavior] without the glow overscroll indicator on Android and
+Fuchsia.
+
+It also lets scrollables be dragged with every pointer device, including the
+mouse.
+
+Owned public members:
+- `Set<PointerDeviceKind> get dragDevices`
+- `Widget buildOverscrollIndicator (BuildContext context, Widget child, ScrollableDetails details)`
+
 ### `MyPicker`
 
 - Kind: class
@@ -2183,8 +2200,8 @@ Owned public members:
 Helpers that show picker sheets.
 
 Owned public members:
-- `static Future<T?> showMultiPicker <T> (BuildContext context, {required MultiPickerCallback? onConfirm, required List<List<String>> data, String? title, MultiPickerCallback? onCancel, List<int>? initialIndexes, Duration? duration, Color? barrierColor, double pickerHeight = 200, String? rightText, String? leftText, TextStyle? centerTextStyle, Color? titleDividerColor, double? topPadding, int pickerItemCount = 5, Widget? customSelectWidget, MyPickerItemBuilder? itemBuilder})`
-- `static Future<void> showMultiLinkedPicker (BuildContext context, {required MultiPickerCallback? onConfirm, required Map data, required int columnNum, required List initialData, String? title, MultiPickerCallback? onCancel, Duration? duration, Color? barrierColor, String? rightText, String? leftText, TextStyle? centerTextStyle, double pickerHeight = 200, Color? titleDividerColor, Widget? customSelectWidget, double? topPadding, int pickerItemCount = 5})`
+- `static Future<T?> showMultiPicker <T> (BuildContext context, {required MyMultiPickerCallback? onConfirm, required List<List<String>> data, String? title, MyMultiPickerCallback? onCancel, List<int>? initialIndexes, Duration? duration, Color? barrierColor, double pickerHeight = 200, String? rightText, String? leftText, TextStyle? centerTextStyle, Color? titleDividerColor, double? topPadding, int pickerItemCount = 5, Widget? customSelectWidget, MyPickerItemBuilder? itemBuilder})`
+- `static Future<void> showMultiLinkedPicker (BuildContext context, {required MyMultiPickerCallback? onConfirm, required Map data, required int columnNum, required List initialData, String? title, MyMultiPickerCallback? onCancel, Duration? duration, Color? barrierColor, String? rightText, String? leftText, TextStyle? centerTextStyle, double pickerHeight = 200, Color? titleDividerColor, Widget? customSelectWidget, double? topPadding, int pickerItemCount = 5})`
 
 ### `MyPickerItem`
 
@@ -2199,7 +2216,7 @@ Owned public members:
 - `State<MyPickerItem> createState ()`
 - `const MyPickerItem ({required this.fixedExtentScrollController, required this.colIndex, required this.index, required this.content, required this.itemHeight, this.itemDistanceCalculator, this.itemBuilder, super.key})`
 - `final FixedExtentScrollController fixedExtentScrollController;`
-- `final ItemDistanceCalculator? itemDistanceCalculator;`
+- `final MyItemDistanceCalculator? itemDistanceCalculator;`
 - `final MyPickerItemBuilder? itemBuilder;`
 - `final String content;`
 - `final double itemHeight;`
@@ -2211,7 +2228,7 @@ Owned public members:
 - Kind: typedef
 - Import: `package:nexa_ui/components/forms.dart`
 - Source: `packages/nexa_ui/lib/src/widgets/components/picker/my_picker_item.dart`
-- Signature: `typedef MyPickerItemBuilder = Widget? Function(BuildContext context, String content, int colIndex, int index, ItemDistanceCalculator itemDistanceCalculator, double distance);`
+- Signature: `typedef MyPickerItemBuilder = Widget? Function(BuildContext context, String content, int colIndex, int index, MyItemDistanceCalculator itemDistanceCalculator, double distance);`
 
 Builds a custom row for a picker column.
 
@@ -2220,28 +2237,11 @@ Returns null to use the default text row. [content] is the text of the row,
 rows it is from the selected row (0 when centered). [itemDistanceCalculator]
 computes the default style for that distance.
 
-### `NoWaveBehavior`
-
-- Kind: class
-- Import: `package:nexa_ui/components/forms.dart`
-- Source: `packages/nexa_ui/lib/src/widgets/components/picker/no_wave_behavior.dart`
-- Signature: `class NoWaveBehavior extends ScrollBehavior`
-
-A [ScrollBehavior] without the glow overscroll indicator on Android and
-Fuchsia.
-
-It also lets scrollables be dragged with every pointer device, including the
-mouse.
-
-Owned public members:
-- `Set<PointerDeviceKind> get dragDevices`
-- `Widget buildOverscrollIndicator (BuildContext context, Widget child, ScrollableDetails details)`
-
 ## Radio
 
 ### Purpose
 
-A radio button; a [MyCheckbox] that draws a radio indicator.
+Signature of the callback invoked when the selection of a [MyRadioGroup] changes.
 
 ### Setup and platform
 
@@ -2269,7 +2269,19 @@ import 'package:nexa_ui/components/forms.dart';
 
 ### Related public symbols
 
-`MyRadio`, `MyRadioGroup`, `MyRadioGroupState`, `MyRadioState`, `MyRadioStyle`, `OnRadioGroupChange`, `horizontalChild`
+`MyOnRadioGroupChange`, `MyRadio`, `MyRadioGroup`, `MyRadioGroupState`, `MyRadioState`, `MyRadioStyle`, `horizontalChild`
+
+### `MyOnRadioGroupChange`
+
+- Kind: typedef
+- Import: `package:nexa_ui/components/forms.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/radio/my_radio.dart`
+- Signature: `typedef MyOnRadioGroupChange = void Function(String? selectedId);`
+
+Signature of the callback invoked when the selection of a [MyRadioGroup]
+changes.
+
+`selectedId` is the id of the selected radio, or null if none is selected.
 
 ### `MyRadio`
 
@@ -2309,7 +2321,7 @@ own `cardMode` to true. Violations of these rules throw a [FlutterError]
 in debug builds.
 
 Owned public members:
-- `MyRadioGroup ({super.key, Widget? child, Axis? direction, List<MyRadio>? radios, String? selectId, bool? passThrough, bool cardMode = false, EdgeInsets? margin, this.strictMode = false, this.radioCheckStyle, super.titleMaxLine, super.customIconBuilder, super.customContentBuilder, super.spacing, this.rowCount = 1, super.contentDirection, OnRadioGroupChange? onRadioGroupChange, this.showDivider = false, this.divider})`
+- `MyRadioGroup ({super.key, Widget? child, Axis? direction, List<MyRadio>? radios, String? selectId, bool? passThrough, bool cardMode = false, EdgeInsets? margin, this.strictMode = false, this.radioCheckStyle, super.titleMaxLine, super.customIconBuilder, super.customContentBuilder, super.spacing, this.rowCount = 1, super.contentDirection, MyOnRadioGroupChange? onRadioGroupChange, this.showDivider = false, this.divider})`
 - `State<StatefulWidget> createState ()`
 - `final MyRadioStyle? radioCheckStyle;`
 - `final Widget? divider;`
@@ -2358,18 +2370,6 @@ The shape of the indicator drawn by a [MyRadio].
 Owned public members:
 - `circle`
 - `square`
-
-### `OnRadioGroupChange`
-
-- Kind: typedef
-- Import: `package:nexa_ui/components/forms.dart`
-- Source: `packages/nexa_ui/lib/src/widgets/components/radio/my_radio.dart`
-- Signature: `typedef OnRadioGroupChange = void Function(String? selectedId);`
-
-Signature of the callback invoked when the selection of a [MyRadioGroup]
-changes.
-
-`selectedId` is the id of the selected radio, or null if none is selected.
 
 ### `horizontalChild`
 
@@ -2866,7 +2866,7 @@ import 'package:nexa_ui/components/forms.dart';
 
 ### Related public symbols
 
-`MyCapsuleRangeSliderThumbShape`, `MyCapsuleRangeSliderTickMarkShape`, `MyCapsuleRectRangeSliderTrackShape`, `MyCapsuleRectSliderTrackShape`, `MyCapsuleSliderThumbShape`, `MyCapsuleSliderTickMarkShape`, `MyNoOverlayShape`, `MyRangeSlider`, `MyRoundRangeSliderThumbShape`, `MyRoundRangeSliderTickMarkShape`, `MyRoundSliderThumbShape`, `MyRoundSliderTickMarkShape`, `MyRoundedRectRangeSliderTrackShape`, `MyRoundedRectSliderTrackShape`, `MyScaleFormatter`, `MySlider`, `MySliderState`, `MySliderThemeData`, `MySliderThumb`, `OnSliderThemeDataUpdate`, `SliderMeasureData`
+`MyCapsuleRangeSliderThumbShape`, `MyCapsuleRangeSliderTickMarkShape`, `MyCapsuleRectRangeSliderTrackShape`, `MyCapsuleRectSliderTrackShape`, `MyCapsuleSliderThumbShape`, `MyCapsuleSliderTickMarkShape`, `MyNoOverlayShape`, `MyOnSliderThemeDataUpdate`, `MyRangeSlider`, `MyRoundRangeSliderThumbShape`, `MyRoundRangeSliderTickMarkShape`, `MyRoundSliderThumbShape`, `MyRoundSliderTickMarkShape`, `MyRoundedRectRangeSliderTrackShape`, `MyRoundedRectSliderTrackShape`, `MyScaleFormatter`, `MySlider`, `MySliderMeasureData`, `MySliderState`, `MySliderThemeData`, `MySliderThumb`
 
 ### `MyCapsuleRangeSliderThumbShape`
 
@@ -3048,6 +3048,16 @@ Owned public members:
 - `Size getPreferredSize (bool isEnabled, bool isDiscrete)`
 - `const MyNoOverlayShape ()`
 - `void paint (PaintingContext context, Offset center, {required Animation<double> activationAnimation, required Animation<double> enableAnimation, required bool isDiscrete, required TextPainter labelPainter, required RenderBox parentBox, required SliderThemeData sliderTheme, required TextDirection textDirection, required double value, required double textScaleFactor, required Size sizeWithOverflow})`
+
+### `MyOnSliderThemeDataUpdate`
+
+- Kind: typedef
+- Import: `package:nexa_ui/components/forms.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/slider/my_slider_theme.dart`
+- Signature: `typedef MyOnSliderThemeDataUpdate = SliderThemeData Function(SliderThemeData sliderThemeData);`
+
+Signature of a function that returns a modified copy of a
+[SliderThemeData].
 
 ### `MyRangeSlider`
 
@@ -3296,6 +3306,24 @@ Owned public members:
 - `final void Function(Offset offset, double value)? onTap;`
 - `final void Function(Offset offset, double value)? onThumbTextTap;`
 
+### `MySliderMeasureData`
+
+- Kind: class
+- Import: `package:nexa_ui/components/forms.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/slider/my_slider_theme.dart`
+- Signature: `class MySliderMeasureData`
+
+Positions recorded by the slider shapes while they paint.
+
+Used to find out whether a tap hit the thumb value text.
+
+Owned public members:
+- `Offset? thumbCenter;`
+- `Rect? endRangeThumbTextRect;`
+- `Rect? startRangeThumbTextRect;`
+- `Rect? thumbTextRect;`
+- `Rect? trackerRect;`
+
 ### `MySliderState`
 
 - Kind: class
@@ -3341,7 +3369,7 @@ Owned public members:
 - `final Color? activeTrackColor;`
 - `final Color? inactiveTrackColor;`
 - `final MyScaleFormatter? scaleFormatter;`
-- `final SliderMeasureData sliderMeasureData;`
+- `final MySliderMeasureData sliderMeasureData;`
 - `final TextStyle disabledScaleTextStyle;`
 - `final TextStyle disabledThumbTextStyle;`
 - `final TextStyle? scaleTextStyle;`
@@ -3351,7 +3379,7 @@ Owned public members:
 - `final double max;`
 - `final double min;`
 - `final int? divisions;`
-- `void updateSliderThemeData (OnSliderThemeDataUpdate onSliderThemeDataUpdate)`
+- `void updateSliderThemeData (MyOnSliderThemeDataUpdate onSliderThemeDataUpdate)`
 
 ### `MySliderThumb`
 
@@ -3365,34 +3393,6 @@ Identifies one of the two thumbs of a [MyRangeSlider].
 Owned public members:
 - `end`
 - `start`
-
-### `OnSliderThemeDataUpdate`
-
-- Kind: typedef
-- Import: `package:nexa_ui/components/forms.dart`
-- Source: `packages/nexa_ui/lib/src/widgets/components/slider/my_slider_theme.dart`
-- Signature: `typedef OnSliderThemeDataUpdate = SliderThemeData Function(SliderThemeData sliderThemeData);`
-
-Signature of a function that returns a modified copy of a
-[SliderThemeData].
-
-### `SliderMeasureData`
-
-- Kind: class
-- Import: `package:nexa_ui/components/forms.dart`
-- Source: `packages/nexa_ui/lib/src/widgets/components/slider/my_slider_theme.dart`
-- Signature: `class SliderMeasureData`
-
-Positions recorded by the slider shapes while they paint.
-
-Used to find out whether a tap hit the thumb value text.
-
-Owned public members:
-- `Offset? thumbCenter;`
-- `Rect? endRangeThumbTextRect;`
-- `Rect? startRangeThumbTextRect;`
-- `Rect? thumbTextRect;`
-- `Rect? trackerRect;`
 
 ## Stepper
 
@@ -3612,7 +3612,7 @@ import 'package:nexa_ui/components/forms.dart';
 
 ### Related public symbols
 
-`MyCupertinoSwitch`, `MySwitch`, `MySwitchSize`, `MySwitchState`, `MySwitchType`, `OnSwitchChanged`
+`MyCupertinoSwitch`, `MyOnSwitchChanged`, `MySwitch`, `MySwitchSize`, `MySwitchState`, `MySwitchType`
 
 ### `MyCupertinoSwitch`
 
@@ -3674,6 +3674,19 @@ Owned public members:
 - `final bool value;`
 - `void debugFillProperties (DiagnosticPropertiesBuilder properties)`
 
+### `MyOnSwitchChanged`
+
+- Kind: typedef
+- Import: `package:nexa_ui/components/forms.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/switch/my_switch.dart`
+- Signature: `typedef MyOnSwitchChanged = bool Function(bool value);`
+
+Signature of the callback invoked when a [MySwitch] is toggled.
+
+`value` is the requested new state. Return true if the change was handled
+externally (for example by rebuilding with a new `isOn`), or false to let
+the switch update itself.
+
 ### `MySwitch`
 
 - Kind: class
@@ -3704,9 +3717,9 @@ Owned public members:
 - `final Color? thumbContentOnColor;`
 - `final Color? trackOffColor;`
 - `final Color? trackOnColor;`
+- `final MyOnSwitchChanged? onChanged;`
 - `final MySwitchSize? size;`
 - `final MySwitchType? type;`
-- `final OnSwitchChanged? onChanged;`
 - `final String? closeText;`
 - `final String? openText;`
 - `final TextStyle? thumbContentOffFont;`
@@ -3757,19 +3770,6 @@ Owned public members:
 - `icon`
 - `loading`
 - `text`
-
-### `OnSwitchChanged`
-
-- Kind: typedef
-- Import: `package:nexa_ui/components/forms.dart`
-- Source: `packages/nexa_ui/lib/src/widgets/components/switch/my_switch.dart`
-- Signature: `typedef OnSwitchChanged = bool Function(bool value);`
-
-Signature of the callback invoked when a [MySwitch] is toggled.
-
-`value` is the requested new state. Return true if the change was handled
-externally (for example by rebuilding with a new `isOn`), or false to let
-the switch update itself.
 
 ## Text Area
 

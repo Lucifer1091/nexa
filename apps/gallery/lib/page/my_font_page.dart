@@ -154,7 +154,7 @@ TextStyle(fontFamily: MyTypography.kDefaultFontFamilyMono);
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const _SectionLabel('Preferred package API'),
-          const Gap(12),
+          const MyGap(12),
           Text(
             code.trimRight(),
             style: MyTypography.geistMonoStyle.copyWith(
@@ -240,7 +240,7 @@ class _SpecimenPanel extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           _SectionLabel(label),
-          const Gap(12),
+          const MyGap(12),
           Text(
             title,
             style: style.copyWith(
@@ -298,7 +298,7 @@ class _WeightRamp extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           _SectionLabel(familyLabel),
-          const Gap(12),
+          const MyGap(12),
           Text(
             'Weights 100-900 are bundled in nexa_theme.',
             style: MyTypography.geistSansStyle.copyWith(
@@ -387,7 +387,7 @@ class _ProductTypeExample extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const _SectionLabel('Interface scale'),
-          const Gap(12),
+          const MyGap(12),
           Text(
             'Review deployment',
             style: style.copyWith(
@@ -436,7 +436,7 @@ class _TechnicalTypeExample extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const _SectionLabel('Code and data'),
-          const Gap(12),
+          const MyGap(12),
           Text(
             'GET /v1/releases',
             style: style.copyWith(
@@ -446,11 +446,11 @@ class _TechnicalTypeExample extends StatelessWidget {
               height: 28 / 20,
             ),
           ),
-          const Gap(12),
+          const MyGap(12),
           _DataRow(label: 'status', value: '200 OK'),
           _DataRow(label: 'latency', value: '42 ms'),
           _DataRow(label: 'commit', value: '7e42eff'),
-          const Gap(12),
+          const MyGap(12),
           Text(
             'const font = MyTypography.geistMonoStyle;',
             style: style.copyWith(

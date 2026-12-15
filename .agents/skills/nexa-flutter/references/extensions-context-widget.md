@@ -25,7 +25,7 @@ import 'package:nexa_ui/extensions/context.dart';
 ### State, callbacks, and async
 
 - No public controller type is declared in this family.
-- Callback-bearing types: `ContextSizeExtension`.
+- Callback-bearing types: `MyContextSizeExtension`.
 - No public `Future` or `Stream` signature was detected.
 
 ### Common mistakes
@@ -35,14 +35,14 @@ import 'package:nexa_ui/extensions/context.dart';
 
 ### Related public symbols
 
-`ContextSizeExtension`, `ContextStateExtension`, `MyContextTheme`, `MyContextTypography`
+`MyContextSizeExtension`, `MyContextStateExtension`, `MyContextTheme`, `MyContextTypography`
 
-### `ContextSizeExtension`
+### `MyContextSizeExtension`
 
 - Kind: extension
 - Import: `package:nexa_ui/extensions/context.dart`
 - Source: `packages/nexa_ui/lib/src/extensions/context/size.dart`
-- Signature: `extension ContextSizeExtension on BuildContext`
+- Signature: `extension MyContextSizeExtension on BuildContext`
 
 Convenience accessors for common size and breakpoint operations on
 [BuildContext].
@@ -52,7 +52,7 @@ into concise getters/methods.
 
 Example:
 ```dart
-final double cardWidth = context.value<double>(
+final double cardWidth = context.responsiveValue<double>(
   compact: context.pw(92),
   medium: 500,
   expanded: 640,
@@ -60,14 +60,14 @@ final double cardWidth = context.value<double>(
 ```
 
 Owned public members:
-- `EdgeInsets get padding`
+- `EdgeInsets get safePadding`
 - `EdgeInsets get viewInsets`
 - `EdgeInsets get viewPadding`
 - `MediaQueryData get mediaQuery`
 - `NavigatorState? get navigator`
 - `Orientation get orientation`
-- `Size get size`
-- `T value <T> ({required T compact, T? medium, T? expanded, T? large, T? extraLarge, bool listen = true})`
+- `Size get screenSize`
+- `T responsiveValue <T> ({required T compact, T? medium, T? expanded, T? large, T? extraLarge, bool listen = true})`
 - `TextScaler get textScaler`
 - `bool get isCompact`
 - `bool get isExpanded`
@@ -78,19 +78,19 @@ Owned public members:
 - `bool get isMedium`
 - `bool get isPortrait`
 - `double get appBarHeight`
-- `double get height`
 - `double get pixelRatio`
-- `double get width`
+- `double get screenHeight`
+- `double get screenWidth`
 - `double ph (double percent)`
 - `double pw (double percent)`
-- `void callback ({required VoidCallback compact, VoidCallback? medium, VoidCallback? expanded, VoidCallback? large, VoidCallback? extraLarge, bool listen = false})`
+- `void responsiveCallback ({required VoidCallback compact, VoidCallback? medium, VoidCallback? expanded, VoidCallback? large, VoidCallback? extraLarge, bool listen = false})`
 
-### `ContextStateExtension`
+### `MyContextStateExtension`
 
 - Kind: extension
 - Import: `package:nexa_ui/extensions/context.dart`
 - Source: `packages/nexa_ui/lib/src/extensions/context/state.dart`
-- Signature: `extension ContextStateExtension on BuildContext`
+- Signature: `extension MyContextStateExtension on BuildContext`
 
 Convenience accessors for focus, form, scaffold, and overlay state
 retrieval from [BuildContext].
@@ -190,7 +190,7 @@ import 'package:nexa_ui/extensions/widget.dart';
 ### State, callbacks, and async
 
 - No public controller type is declared in this family.
-- Callback-bearing types: `WidgetExtensions`.
+- Callback-bearing types: `MyWidgetExtension`.
 - No public `Future` or `Stream` signature was detected.
 
 ### Common mistakes
@@ -200,50 +200,51 @@ import 'package:nexa_ui/extensions/widget.dart';
 
 ### Related public symbols
 
-`EdgeInsetsX`, `IconExtension`, `TextStyleX`, `WidgetExtensions`
+`MyEdgeInsetsExtension`, `MyIconExtension`, `MyTextStyleExtension`, `MyWidgetExtension`
 
-### `EdgeInsetsX`
+### `MyEdgeInsetsExtension`
 
 - Kind: extension
 - Import: `package:nexa_ui/extensions/widget.dart`
 - Source: `packages/nexa_ui/lib/src/extensions/widget.dart`
-- Signature: `extension EdgeInsetsX on EdgeInsets`
+- Signature: `extension MyEdgeInsetsExtension on EdgeInsets`
 
 EdgeInsets copy helper with selective overrides.
 
 Owned public members:
 - `EdgeInsets except ({double? left, double? top, double? right, double? bottom, double? vertical, double? horizontal})`
 
-### `IconExtension`
+### `MyIconExtension`
 
 - Kind: extension
 - Import: `package:nexa_ui/extensions/widget.dart`
 - Source: `packages/nexa_ui/lib/src/extensions/widget.dart`
-- Signature: `extension IconExtension on IconData`
+- Signature: `extension MyIconExtension on IconData`
 
 Helper to create an [Icon] directly from [IconData].
 
 Owned public members:
 - `Icon edit ({double? size, Color? color})`
 
-### `TextStyleX`
+### `MyTextStyleExtension`
 
 - Kind: extension
 - Import: `package:nexa_ui/extensions/widget.dart`
 - Source: `packages/nexa_ui/lib/src/extensions/widget.dart`
-- Signature: `extension TextStyleX on TextStyle`
+- Signature: `extension MyTextStyleExtension on TextStyle`
 
 Extra text-style helpers.
 
 Owned public members:
+- `TextStyle fallback ({Color? color, Color? backgroundColor, double? fontSize, FontWeight? fontWeight, FontStyle? fontStyle, double? letterSpacing, double? wordSpacing, TextBaseline? textBaseline, double? height, TextLeadingDistribution? leadingDistribution, Locale? locale, Paint? foreground, Paint? background, List<Shadow>? shadows, List<FontFeature>? fontFeatures, List<FontVariation>? fontVariations, TextDecoration? decoration, Color? decorationColor, TextDecorationStyle? decorationStyle, double? decorationThickness, String? debugLabel, String? fontFamily, List<String>? fontFamilyFallback, TextOverflow? overflow})`
 - `TextStyle underlined ({bool enabled = true, Color? color, double distance = 1, double thickness = 1, TextDecorationStyle style = TextDecorationStyle.solid})`
 
-### `WidgetExtensions`
+### `MyWidgetExtension`
 
 - Kind: extension
 - Import: `package:nexa_ui/extensions/widget.dart`
 - Source: `packages/nexa_ui/lib/src/extensions/widget.dart`
-- Signature: `extension WidgetExtensions on Widget`
+- Signature: `extension MyWidgetExtension on Widget`
 
 Fluent widget wrappers for quick composition.
 

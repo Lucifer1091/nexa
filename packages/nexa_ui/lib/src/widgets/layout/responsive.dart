@@ -4,13 +4,13 @@ import 'adaptive_ui.dart';
 import 'adaptive_widget.dart';
 
 /// Renders the nearest matching widget for the active breakpoint.
-class Responsive extends AdaptiveWidget {
-  /// Creates a [Responsive] widget.
+class MyResponsive extends MyAdaptiveWidget {
+  /// Creates a [MyResponsive] widget.
   ///
   /// Only [compact] is required. Missing larger layouts fall back to the
   /// nearest
   /// smaller one.
-  const Responsive({
+  const MyResponsive({
     required this.compact,
     this.medium,
     this.expanded,
@@ -61,7 +61,7 @@ class Responsive extends AdaptiveWidget {
     T? extraLarge,
     bool listen = true,
   }) {
-    final breakpoint = Breakpoint.of(context, listen: listen);
+    final breakpoint = MyBreakpoint.of(context, listen: listen);
     return breakpoint.resolve<T>(
       compact: compact,
       medium: medium,
@@ -81,7 +81,7 @@ class Responsive extends AdaptiveWidget {
     VoidCallback? extraLarge,
     bool listen = false,
   }) {
-    final breakpoint = Breakpoint.of(context, listen: listen);
+    final breakpoint = MyBreakpoint.of(context, listen: listen);
     breakpoint
         .resolve<VoidCallback>(
           compact: compact,
@@ -109,7 +109,7 @@ class Responsive extends AdaptiveWidget {
   Widget? buildExtraLarge(BuildContext context) => extraLarge;
 }
 
-class _ResponsiveBuilder extends AdaptiveWidget {
+class _ResponsiveBuilder extends MyAdaptiveWidget {
   const _ResponsiveBuilder({
     required this.compact,
     this.medium,

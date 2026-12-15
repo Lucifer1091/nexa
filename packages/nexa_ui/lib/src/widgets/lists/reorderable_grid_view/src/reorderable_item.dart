@@ -34,7 +34,7 @@ class ReorderableItemView extends StatefulWidget {
       assert(() {
         if (child.key == null) {
           throw FlutterError(
-            'Every item of ReorderableGridView must have a key.',
+            'Every item of MyReorderableGridView must have a key.',
           );
         }
         return true;

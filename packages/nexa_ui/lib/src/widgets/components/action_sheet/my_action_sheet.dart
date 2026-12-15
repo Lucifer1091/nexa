@@ -15,7 +15,7 @@ export 'my_action_sheet_item.dart';
 ///
 /// Receives the selected [item] and its [index] in the list of items.
 typedef MyActionSheetItemCallback = void Function(
-  ActionSheetItem item,
+  MyActionSheetItem item,
   int index,
 );
 
@@ -27,7 +27,7 @@ enum MyActionSheetTheme {
   /// A grid of icon items, optionally paginated or horizontally scrollable.
   grid,
 
-  /// Items split into labelled rows according to [ActionSheetItem.group].
+  /// Items split into labelled rows according to [MyActionSheetItem.group].
   group,
 }
 
@@ -55,8 +55,8 @@ enum MyActionSheetAlign {
 /// MyActionSheet.showListActionSheet(
 ///   context,
 ///   items: [
-///     ActionSheetItem(label: 'Edit'),
-///     ActionSheetItem(label: 'Delete', disabled: true),
+///     MyActionSheetItem(label: 'Edit'),
+///     MyActionSheetItem(label: 'Delete', disabled: true),
 ///   ],
 ///   onSelected: (item, index) => debugPrint(item.label),
 /// );
@@ -128,7 +128,7 @@ class MyActionSheet {
   final String? description;
 
   /// The actions offered by the sheet.
-  final List<ActionSheetItem> items;
+  final List<MyActionSheetItem> items;
 
   /// Whether a cancel button is shown below the items.
   final bool showCancel;
@@ -193,7 +193,7 @@ class MyActionSheet {
   /// argument.
   static void showListActionSheet(
     BuildContext context, {
-    required List<ActionSheetItem> items,
+    required List<MyActionSheetItem> items,
     MyActionSheetAlign align = MyActionSheetAlign.center,
     String? cancelText,
     bool showCancel = true,
@@ -227,7 +227,7 @@ class MyActionSheet {
   /// argument.
   static void showGridActionSheet(
     BuildContext context, {
-    required List<ActionSheetItem> items,
+    required List<MyActionSheetItem> items,
     MyActionSheetAlign align = MyActionSheetAlign.center,
     String? cancelText,
     bool showCancel = true,
@@ -275,7 +275,7 @@ class MyActionSheet {
   /// argument.
   static void showGroupActionSheet(
     BuildContext context, {
-    required List<ActionSheetItem> items,
+    required List<MyActionSheetItem> items,
     MyActionSheetAlign align = MyActionSheetAlign.left,
     String? cancelText,
     bool showCancel = true,
@@ -354,7 +354,7 @@ class MyActionSheet {
   static void _createRoute(
     BuildContext context, {
     required MyActionSheetTheme theme,
-    required List<ActionSheetItem> items,
+    required List<MyActionSheetItem> items,
     MyActionSheetAlign align = MyActionSheetAlign.center,
     String? cancelText,
     bool showCancel = true,

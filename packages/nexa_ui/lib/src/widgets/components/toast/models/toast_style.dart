@@ -2,9 +2,9 @@ import 'package:material_ui/material_ui.dart';
 
 /// The look of the container of a toast.
 @immutable
-class ToastStyle {
-  /// Creates a [ToastStyle].
-  const ToastStyle({
+class MyToastStyle {
+  /// Creates a [MyToastStyle].
+  const MyToastStyle({
     this.padding,
     this.titleLeadingGap = 5,
     this.titleTrailingGap = 5,
@@ -98,7 +98,7 @@ class ToastStyle {
   final CrossAxisAlignment widgetCrossAxisAlignment;
 
   /// Returns a copy of this style with the given fields replaced.
-  ToastStyle copyWith({
+  MyToastStyle copyWith({
     EdgeInsets? padding,
     double? titleLeadingGap,
     double? titleTrailingGap,
@@ -114,7 +114,7 @@ class ToastStyle {
     bool? expandedTitle,
     CrossAxisAlignment? widgetCrossAxisAlignment,
   }) {
-    return ToastStyle(
+    return MyToastStyle(
       padding: padding ?? this.padding,
       titleLeadingGap: titleLeadingGap ?? this.titleLeadingGap,
       titleTrailingGap: titleTrailingGap ?? this.titleTrailingGap,

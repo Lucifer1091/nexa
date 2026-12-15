@@ -5,7 +5,7 @@ import 'package:nexa_theme/nexa_theme.dart';
 import '../widgets/components/dialog/my_dialog.dart';
 
 /// Enum representing types of bottom sheet dialogs.
-enum BottomSheetDialog {
+enum MyBottomSheetDialog {
   /// Shows the content in a dialog.
   dialog,
 
@@ -14,9 +14,7 @@ enum BottomSheetDialog {
 }
 
 /// Helpers for showing bottom sheets.
-class MyBottomSheet {
-  MyBottomSheet._();
-
+abstract final class MyBottomSheet {
   /// Shows a modal bottom sheet with [bottomSheet] as its body and returns the
   /// value it is popped with.
   ///
@@ -127,10 +125,10 @@ class MyBottomSheet {
   static Future<dynamic> showBottomSheetOrDialog({
     required BuildContext context,
     required Widget child,
-    BottomSheetDialog bottomSheetDialog = BottomSheetDialog.dialog,
+    MyBottomSheetDialog bottomSheetDialog = MyBottomSheetDialog.dialog,
     bool floating = false,
   }) {
-    if (bottomSheetDialog == BottomSheetDialog.bottomSheet) {
+    if (bottomSheetDialog == MyBottomSheetDialog.bottomSheet) {
       if (floating) {
         return MyBottomSheet.floating(context: context, builder: (_) => child);
       }
@@ -165,7 +163,7 @@ class MyBottomSheet {
     final localizations = MaterialLocalizations.of(context);
 
     return navigator.push(
-      BottomSheetRoute<T>(
+      MyBottomSheetRoute<T>(
         builder: builder,
         capturedThemes: InheritedTheme.capture(
           from: context,
@@ -192,9 +190,9 @@ class MyBottomSheet {
 /// fading barrier.
 ///
 /// It is the route pushed by [MyBottomSheet.floating].
-class BottomSheetRoute<T> extends ModalBottomSheetRoute<T> {
-  /// Creates a [BottomSheetRoute] that shows the sheet built by [builder].
-  BottomSheetRoute({
+class MyBottomSheetRoute<T> extends ModalBottomSheetRoute<T> {
+  /// Creates a [MyBottomSheetRoute] that shows the sheet built by [builder].
+  MyBottomSheetRoute({
     required super.builder,
     required super.isScrollControlled,
     super.capturedThemes,

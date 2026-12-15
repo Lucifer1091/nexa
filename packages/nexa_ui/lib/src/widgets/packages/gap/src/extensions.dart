@@ -3,9 +3,9 @@ import 'package:material_ui/material_ui.dart';
 import 'widgets/gap.dart';
 import 'widgets/sliver_gap.dart';
 
-/// Inserts [Gap]s between the widgets of a list.
-extension GapPackageListExtension<T extends Widget> on List<T> {
-  /// Inserts a [Gap] between each widget in the list.
+/// Inserts [MyGap]s between the widgets of a list.
+extension MyGapListExtension<T extends Widget> on List<T> {
+  /// Inserts a [MyGap] between each widget in the list.
   List<Widget> gap(
     double mainAxisExtent, {
     double? crossAxisExtent,
@@ -30,7 +30,7 @@ extension GapPackageListExtension<T extends Widget> on List<T> {
     for (var i = 0; i <= maxIndex; i++) {
       yield elementAt(i);
       if (i != maxIndex) {
-        yield Gap(
+        yield MyGap(
           mainAxisExtent,
           crossAxisExtent: crossAxisExtent,
           color: color,
@@ -41,9 +41,9 @@ extension GapPackageListExtension<T extends Widget> on List<T> {
   }
 }
 
-/// Inserts [SliverGap]s between the slivers of a list.
-extension SliverGapPackageListExtension<T extends Widget> on List<T> {
-  /// Inserts a [SliverGap] between each sliver in the list.
+/// Inserts [MySliverGap]s between the slivers of a list.
+extension MySliverGapListExtension<T extends Widget> on List<T> {
+  /// Inserts a [MySliverGap] between each sliver in the list.
   List<Widget> sliverGap(double mainAxisExtent, {Color? color}) {
     return _sliverGap(mainAxisExtent, color: color).toList();
   }
@@ -53,7 +53,7 @@ extension SliverGapPackageListExtension<T extends Widget> on List<T> {
     for (var i = 0; i <= maxIndex; i++) {
       yield elementAt(i);
       if (i != maxIndex) {
-        yield SliverGap(mainAxisExtent, color: color);
+        yield MySliverGap(mainAxisExtent, color: color);
       }
     }
   }

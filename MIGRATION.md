@@ -242,6 +242,194 @@ To depend on less, map each old entrypoint to its new library:
   `MyContextTypography`, `NoThumbScrollBehavior` →
   `MyNoThumbScrollBehavior`. Only code that names an extension explicitly
   (or hides it in an import) needs to change.
+- **`nexa_ui` types take the `My` prefix.** Add `My` to every exported
+  class, enum, typedef, mixin and extension (`Gap` → `MyGap`, `ToastStyle` →
+  `MyToastStyle`, `Clipboard` → `MyClipboard`, `ProgressIndicator` →
+  `MyProgressIndicator`, and so on), except:
+
+  | common_tools | nexa_ui |
+  |---|---|
+  | `GapPackageListExtension` | `MyGapListExtension` |
+  | `SliverGapPackageListExtension` | `MySliverGapListExtension` |
+  | `ToastController` | `MyToastHandle` (the value `MyToast.show` returns) |
+  | `ImageBg` | `MyRandomImageBackground` |
+  | `ImageColor` | `MyRandomImageColor` |
+  | `ImageSet` | `MyRandomImageSet` |
+  | `ImageType` | `MyRandomImageFormat` |
+  | `TextStyleX` | `MyTextStyleExtension` (also takes `fallback` from the former `TextStyleExtension`) |
+  | `WidgetExtensions` | `MyWidgetExtension` |
+  | `WidgetListMapping` | `MyWidgetListExtension` |
+  | `EdgeInsetsX` | `MyEdgeInsetsExtension` |
+  | `FHUScaffoldMessengerExtension` | `MyScaffoldMessengerExtension` |
+  | `BuildContextPlatformExtension` | `MyContextPlatformExtension` |
+  | `AppLifecycleStateExt` | `MyAppLifecycleStateExtension` |
+  | `ProviderReadExt` | `MyProviderReadExtension` |
+  | `ProviderWatchExt` | `MyProviderWatchExtension` |
+  | `FormStateX` | `MyFormKeyExtension` |
+  | `GlobalKeyExt` | `MyGlobalKeyExtension` |
+  | `StateExtensions` | `MyStateExtension` |
+  | `AsyncSnapshotExt` | `MyAsyncSnapshotExtension` |
+  | `TextStyleExtension` | merged into `MyTextStyleExtension` |
+  | `TrimMode.Length` / `TrimMode.Line` | `MyTrimMode.length` / `MyTrimMode.line` |
+
+  Only code that names an extension explicitly (or hides it in an import)
+  needs to change for the extension renames. Four internals that appear in
+  public signatures were renamed too: `SliverStickyHeaderState` →
+  `MySliverStickyHeaderState`, `ScrollSpeedController` →
+  `MyScrollSpeedController`, `SliderMeasureData` → `MySliderMeasureData` and
+  `MouseAreaRegistry` → `MyMouseAreaRegistry`. The full list, by area:
+
+  - Gap: `MyAnimatedGap`, `MyGap`, `MyMaxGap`, `MyMinGap`,
+    `MySliverAnimatedGap`, `MySliverGap`.
+  - Layout and responsive: `MyAdaptiveWidget`, `MyBreakpoint`,
+    `MyBreakpointLayoutBuilder`, `MyBreakpointProvider`, `MyBreakpointType`,
+    `MyPlatformInfoLayoutBuilder`, `MyPlatformSizeInfo`, `MyResponsive`,
+    `MyResponsiveVisibility`, `MySplitView`.
+  - Animations: `MyAnimatedBlur`, `MyAnimatedBounce`, `MyAnimatedChildBuilder`,
+    `MyAnimatedChildValueBuilder`, `MyAnimatedFadeScale`, `MyAnimatedFadeSlide`,
+    `MyAnimatedHover`, `MyAnimatedOnTap`, `MyAnimatedShake`, `MyAnimatedText`,
+    `MyAnimatedTextKit`, `MyAnimatedTextReveal`, `MyAnimatedTypewriter`,
+    `MyAnimatedValueBuilder`, `MyPageRouteAnimation`,
+    `MyRepeatedAnimationBuilder`, `MyRippleWave`, `MyValueLerp`.
+  - Builders: `MyAutoRefreshBuilder`, `MyBoolWidgetBuilder`,
+    `MyBoxValueConstraints`, `MyDelayedBuilder`, `MyFocusableControlBuilder`,
+    `MyFocusableControlState`, `MyFutureOrBuilder`, `MyHoverBuilder`,
+    `MyKeepAliveWrapper`, `MyLifecycleEventHandler`, `MyLifecycleMixin`,
+    `MyListenablesBuilder`, `MyScrollControllerBuilder`, `MyValueBuilder`,
+    `MyValueBuilderCallback`, `MyValueLayoutBuilder`,
+    `MyValueLayoutWidgetBuilder`.
+  - Components: `MyActionSheetItem`, `MyAxisAlignment`,
+    `MyAxisAlignmentDirectional`, `MyAxisAlignmentGeometry`,
+    `MyAxisDirectional`, `MyAxisInsets`, `MyAxisInsetsDirectional`,
+    `MyAxisInsetsGeometry`, `MyBaseUnit`, `MyBottomSheetDialog`,
+    `MyBottomSheetRoute`, `MyCalendarValue`, `MyContentBuilder`, `MyCountry`,
+    `MyCountryData`, `MyCurrencyInfo`, `MyCustomRectTween`, `MyDataHandler`,
+    `MyDataHandlerConfig`, `MyDataHandlerList`, `MyDataState`,
+    `MyDateTimeFieldPickerMode`, `MyDefaultRefreshIndicator`,
+    `MyDismissKeyboard`, `MyDoublePressBackWidget`, `MyDragEnableConfig`,
+    `MyDragWidgetBuilder`, `MyFocusWidgetBuilder`, `MyFutureVoidCallback`,
+    `MyGradientBorder`, `MyGradientWidget`, `MyHeroDialogRoute`,
+    `MyIconBuilder`, `MyItemDistanceCalculator`,
+    `MyKeyboardDismissalNavigatorObserver`, `MyLimitTextScaleWidget`,
+    `MyMouseAreaRegistry`, `MyMultiCalendarValue`, `MyMultiLinkedPickerModel`,
+    `MyMultiPickerCallback`, `MyNoWaveBehavior`, `MyNumEditController`,
+    `MyNumberTickerBuilder`, `MyOnCellTap`, `MyOnCheckBoxGroupChange`,
+    `MyOnDateTimeSelect`, `MyOnDragStart`, `MyOnDragUpdate`,
+    `MyOnDropIndexChange`, `MyOnGroupChange`, `MyOnRadioGroupChange`,
+    `MyOnRowSelect`, `MyOnScroll`, `MyOnSelect`, `MyOnSliderThemeDataUpdate`,
+    `MyOnSwitchChanged`, `MyOnTapMyDrawerItem`, `MyOverflowableStack`,
+    `MyPlaceholderBuilder`, `MyPopupClick`, `MyProgressIndicator`,
+    `MyRadioCorner`, `MyRadioCornerIcon`, `MyRefreshIndicatorBuilder`,
+    `MyRefreshTriggerPhysics`, `MyRefreshTriggerStage`, `MyReorderableGridView`,
+    `MyReorderableSliverGridView`, `MyRowCheckFunc`, `MyScrollSpeedController`,
+    `MySelectableFunc`, `MySingleCalendarValue`, `MySliderMeasureData`,
+    `MySlidingToastSetting`, `MySliverStickyHeader`,
+    `MySliverStickyHeaderState`, `MySliverStickyHeaderWidgetBuilder`,
+    `MyStickyHeaderController`, `MySwipeMotion`, `MyTextEditController`,
+    `MyTimeRangeViewType`, `MyToastHandle`, `MyToastPosition`, `MyToastStyle`,
+    `MyTriggerStage`, `MyTrimMode`, `MyValueTransformer`.
+  - Extensions: `MyAppLifecycleStateExtension`, `MyAsyncSnapshotExtension`,
+    `MyContextPlatformExtension`, `MyContextSizeExtension`,
+    `MyContextStateExtension`, `MyDateRange`, `MyDateRangeConversions`,
+    `MyDateRangeOperators`, `MyDateRangeValidators`,
+    `MyDateTimeFlutterConversions`, `MyDateTimeWithinRange`,
+    `MyEdgeInsetsExtension`, `MyFormKeyExtension`, `MyFunctionExtension`,
+    `MyGapListExtension`, `MyGlobalKeyExtension`, `MyIconExtension`,
+    `MyLongPressDownDetailsExtension`, `MyLongPressEndDetailsExtension`,
+    `MyLongPressMoveUpdateDetailsExtension`, `MyLongPressStartDetailsExtension`,
+    `MyParseTimeOfDay`, `MyProviderReadExtension`, `MyProviderWatchExtension`,
+    `MyRTimeOfDay`, `MyScaffoldMessengerExtension`, `MySliverGapListExtension`,
+    `MyStateExtension`, `MyTapDownDetailsExtension`, `MyTapUpDetailsExtension`,
+    `MyTextStyleExtension`, `MyTimeConversions`, `MyWidgetExtension`,
+    `MyWidgetListExtension`.
+  - Utilities, input formatters and data types: `MyBottomSheetBuilder`,
+    `MyClipboard`, `MyCommonUtils`, `MyContextCallback`,
+    `MyContextValueChanged`, `MyFormatters`, `MyInputFormat`,
+    `MyIpAddressInputFormatter`, `MyLowerCaseTextInputFormatter`,
+    `MyNoLeadingSpaceFormatter`, `MyNoSpaceFormatter`,
+    `MyRandomImageBackground`, `MyRandomImageColor`, `MyRandomImageFormat`,
+    `MyRandomImageSet`, `MySystem`, `MyTimeRange`,
+    `MyUpperCaseTextInputFormatter`, `MyVibration`.
+- **`nexa_ui` `BuildContext` size members are renamed.** `context.size`
+  never reached the extension (Flutter's own `BuildContext.size`, the size of
+  the render box, always wins), and the short names clashed with other
+  packages:
+
+  | common_tools | nexa_ui |
+  |---|---|
+  | `context.size` (screen size) | `context.screenSize` |
+  | `context.width` / `context.height` | `context.screenWidth` / `context.screenHeight` |
+  | `context.padding` | `context.safePadding` |
+  | `context.value(compact: ...)` | `context.responsiveValue(compact: ...)` |
+  | `context.callback(compact: ...)` | `context.responsiveCallback(compact: ...)` |
+
+  A `context.size` that meant the render box size keeps working; it was
+  Flutter's getter all along.
+- **`MyProvider` lookups are `context.readMy<T>()` and
+  `context.watchMy<T>()`** (were `read` / `watch`, which clashed with
+  `package:provider`). `maybeRead` and `maybeWatch` are unchanged.
+- **The alignment widgets are removed.** Use `Align` with an
+  `AlignmentDirectional`:
+
+  | common_tools | nexa_ui |
+  |---|---|
+  | `TopLeft(child: c)` | `Align(alignment: AlignmentDirectional.topStart, child: c)` |
+  | `TopCenter`, `TopRight` | `AlignmentDirectional.topCenter`, `.topEnd` |
+  | `CenterLeft`, `CenterRight` | `AlignmentDirectional.centerStart`, `.centerEnd` |
+  | `BottomLeft`, `BottomCenter`, `BottomRight` | `AlignmentDirectional.bottomStart`, `.bottomCenter`, `.bottomEnd` |
+
+  The directional values mirror in right-to-left locales; use `Alignment.topLeft`
+  and so on to keep the old fixed placement.
+- **App-wide component defaults are scoped instead of global.** The static
+  setters of `DataHandlerConfig` and `DelayedBuilder.defaultDelay`,
+  `defaultDuration` and `defaultPlaceholder` are removed. Pass a
+  `MyUIDefaults` to `MyUILayer` (or wrap a subtree in `MyUIDefaultsScope`);
+  arguments passed to a widget still take precedence:
+
+  ```dart
+  // Before
+  DataHandlerConfig.setGlobalWidgets(loadingWidget: () => const MyLoading());
+  DelayedBuilder.defaultDelay = const Duration(milliseconds: 100);
+
+  // After
+  MyUILayer(
+    theme: theme,
+    defaults: MyUIDefaults(
+      dataHandler: MyDataHandlerConfig(loadingWidget: () => const MyLoading()),
+      delayedBuilderDelay: const Duration(milliseconds: 100),
+    ),
+    child: child,
+  )
+  ```
+
+  `MyDataHandlerConfig` is now an immutable value (`loadingWidget`,
+  `errorWidget`, `emptyWidget`), and the `useGlobalWidgets:` argument of
+  `MyDataHandler.when`, `whenSliverList` and `whenList` is
+  `useDefaultWidgets:`. `MyDataHandler.whenList` without `onEmptyList` now
+  falls back to the scoped empty widget too. `MyPageRoute.kDefaultTransitionDuration`
+  stays a static: `MyPageRoute.build` has no `BuildContext` to read a scope
+  from.
+- **More `nexa_ui` removals and renames:**
+  - No longer exported (internal): `CrossFadedTransition`,
+    `DefaultStickyHeaderController`, `GalleryImageViewWrapper`,
+    `LerpedAnimatable`, `ModalDrawerHandle` and `MouseAreaSurfaceRenderBox`.
+  - `MyInputFormat`, `MyCommonUtils`, `MyPlatform`, `MySystem`,
+    `MyVibration`, `MyClipboard`, `MyRandomImage`, `MyBottomSheet` and
+    `MyPageRoute` are `abstract final` classes of static members; they can't
+    be implemented or extended. `CommonUtils.timer`, an instance method of a
+    class that couldn't be instantiated, is removed; use `Timer.periodic`.
+  - `MyAnchorAuto.followTargetOnResize` is removed; popups always follow
+    their target. Delete the argument.
+  - `MyGestureDetector.correctGlobalPosition` is renamed
+    `overlayLocalPosition`. Its behaviour is unchanged: the `globalPosition`
+    passed to the detector's callbacks is local to the nearest navigator's
+    overlay when that navigator is nested, and the screen position otherwise.
+  - `MyDataHandler`, `MyDataHandlerConfig`, `MyDataHandlerList` and
+    `MyDataState` are exported from `package:nexa_ui/components/data_display.dart`;
+    `MyFormKeyExtension`, `MyGlobalKeyExtension`, `MyStateExtension`,
+    `MyFunctionExtension` and `MyAsyncSnapshotExtension` from
+    `package:nexa_ui/extensions/widget.dart`. Both are also in
+    `package:nexa_ui/nexa_ui.dart`.
 
 - **Internals are no longer exported:** `TDPopupBasePanel`, the slider's
   `TDCapsule*` track shapes, `TDLoadingPainter` (unused, removed), the page

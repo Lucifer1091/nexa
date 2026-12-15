@@ -10,7 +10,8 @@ import './sticky_header/sticky_header_widget.dart';
 
 export 'my_indexes_anchor.dart';
 export 'my_indexes_list.dart';
-export 'sticky_header/sticky_header_widget.dart';
+export 'sticky_header/sticky_header_widget.dart'
+    hide DefaultStickyHeaderController;
 
 /// A scrolling list divided into sections with sticky headers and a side
 /// strip of index letters.
@@ -186,7 +187,7 @@ class _MyIndexesState extends State<MyIndexes> {
 
   Widget _sliver(String index, bool isPinnedOffset, double stickyOffset) {
     final capsuleTheme = widget.capsuleTheme ?? false;
-    return SliverStickyHeader.builder(
+    return MySliverStickyHeader.builder(
       sticky: widget.sticky ?? true,
       pinnedOffset: isPinnedOffset ? 8 + stickyOffset : stickyOffset,
       builder: (context, state) {

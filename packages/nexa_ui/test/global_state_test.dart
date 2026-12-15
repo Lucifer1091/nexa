@@ -23,27 +23,27 @@ Future<BuildContext> _pumpApp(WidgetTester tester) async {
 }
 
 void main() {
-  group('LifecycleEventHandler', () {
+  group('MyLifecycleEventHandler', () {
     testWidgets('statePrevious stays correct with several handlers', (
       tester,
     ) async {
       final seen = <AppLifecycleState>[];
       final handlers = [
         for (var i = 0; i < 2; i++)
-          LifecycleEventHandler.listenLifecycle(onChangeState: seen.add),
+          MyLifecycleEventHandler.listenLifecycle(onChangeState: seen.add),
       ];
       addTearDown(
-        () => handlers.forEach(LifecycleEventHandler.unlistenLifecycle),
+        () => handlers.forEach(MyLifecycleEventHandler.unlistenLifecycle),
       );
 
       tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
       tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.hidden);
 
-      expect(LifecycleEventHandler.stateCurrent, AppLifecycleState.hidden);
+      expect(MyLifecycleEventHandler.stateCurrent, AppLifecycleState.hidden);
       // Each handler used to overwrite the shared previous state, so with two
       // handlers statePrevious ended up equal to stateCurrent.
-      expect(LifecycleEventHandler.statePrevious, AppLifecycleState.inactive);
-      expect(LifecycleEventHandler.isPaused, isTrue);
+      expect(MyLifecycleEventHandler.statePrevious, AppLifecycleState.inactive);
+      expect(MyLifecycleEventHandler.isPaused, isTrue);
       expect(seen, [
         AppLifecycleState.inactive,
         AppLifecycleState.inactive,
@@ -53,7 +53,7 @@ void main() {
 
       tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
       tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
-      expect(LifecycleEventHandler.isPaused, isFalse);
+      expect(MyLifecycleEventHandler.isPaused, isFalse);
     });
   });
 
@@ -64,7 +64,7 @@ void main() {
       final context = await _pumpApp(tester);
       final sheet = MyActionSheet(
         context,
-        items: [ActionSheetItem(label: 'Share')],
+        items: [MyActionSheetItem(label: 'Share')],
       )..show();
       await tester.pumpAndSettle();
       expect(find.text('Share'), findsOneWidget);
@@ -90,7 +90,7 @@ void main() {
       final context = await _pumpApp(tester);
       MyActionSheet.showListActionSheet(
         context,
-        items: [ActionSheetItem(label: 'First')],
+        items: [MyActionSheetItem(label: 'First')],
       );
       await tester.pumpAndSettle();
 
@@ -102,7 +102,7 @@ void main() {
 
       MyActionSheet.showListActionSheet(
         context,
-        items: [ActionSheetItem(label: 'Second')],
+        items: [MyActionSheetItem(label: 'Second')],
       );
       await tester.pumpAndSettle();
 

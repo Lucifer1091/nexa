@@ -9,9 +9,9 @@ import 'package:material_ui/material_ui.dart';
 /// subtle continuous shake. The default motion mirrors the classic iOS icon
 /// jiggle: a very small alternating rotation with optional per-item delay so
 /// a grid can feel slightly staggered instead of perfectly synchronized.
-class AnimatedShake extends StatefulWidget {
-  /// Creates an [AnimatedShake].
-  const AnimatedShake({
+class MyAnimatedShake extends StatefulWidget {
+  /// Creates an [MyAnimatedShake].
+  const MyAnimatedShake({
     required this.child,
     super.key,
     this.enabled = true,
@@ -63,10 +63,10 @@ class AnimatedShake extends StatefulWidget {
   final Alignment alignment;
 
   @override
-  State<AnimatedShake> createState() => _AnimatedShakeState();
+  State<MyAnimatedShake> createState() => _AnimatedShakeState();
 }
 
-class _AnimatedShakeState extends State<AnimatedShake>
+class _AnimatedShakeState extends State<MyAnimatedShake>
     with SingleTickerProviderStateMixin {
   late final AnimationController _controller;
   late CurvedAnimation _curvedAnimation;
@@ -81,14 +81,14 @@ class _AnimatedShakeState extends State<AnimatedShake>
     _controller = AnimationController(
       vsync: this,
       duration: widget.duration,
-      debugLabel: 'AnimatedShake',
+      debugLabel: 'MyAnimatedShake',
     );
     _createAnimations();
     _syncAnimation();
   }
 
   @override
-  void didUpdateWidget(covariant AnimatedShake oldWidget) {
+  void didUpdateWidget(covariant MyAnimatedShake oldWidget) {
     super.didUpdateWidget(oldWidget);
 
     if (oldWidget.duration != widget.duration) {

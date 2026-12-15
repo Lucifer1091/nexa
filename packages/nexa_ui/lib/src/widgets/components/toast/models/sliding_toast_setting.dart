@@ -6,11 +6,11 @@ import '../enums/toast_position.dart';
 ///
 /// Pass it to `MyToast.show` or configure it for the whole app with
 /// `MyToast.init`.
-class SlidingToastSetting {
-  /// Creates a [SlidingToastSetting].
+class MySlidingToastSetting {
+  /// Creates a [MySlidingToastSetting].
   ///
   /// The [animationDuration] and [displayDuration] must not be zero.
-  const SlidingToastSetting({
+  const MySlidingToastSetting({
     this.maxWidth,
     this.maxHeight,
     this.curve = Curves.easeOutCubic,
@@ -23,7 +23,7 @@ class SlidingToastSetting {
     this.pauseOnHover = false,
     this.dismissible = true,
     this.expandOnHover = false,
-    this.toastStartPosition = ToastPosition.bottom,
+    this.toastStartPosition = MyToastPosition.bottom,
     this.toastAlignment = Alignment.bottomCenter,
     this.padding = const EdgeInsets.all(10),
   }) : assert(
@@ -101,8 +101,8 @@ class SlidingToastSetting {
 
   /// The edge the toast slides in from.
   ///
-  /// Defaults to [ToastPosition.bottom].
-  final ToastPosition toastStartPosition;
+  /// Defaults to [MyToastPosition.bottom].
+  final MyToastPosition toastStartPosition;
 
   /// The alignment on the screen where the toast comes to rest.
   ///
@@ -118,7 +118,7 @@ class SlidingToastSetting {
   final EdgeInsets padding;
 
   /// Returns a copy of this setting with the given fields replaced.
-  SlidingToastSetting copyWith({
+  MySlidingToastSetting copyWith({
     double? maxWidth,
     double? maxHeight,
     Curve? curve,
@@ -131,11 +131,11 @@ class SlidingToastSetting {
     bool? pauseOnHover,
     bool? dismissible,
     bool? expandOnHover,
-    ToastPosition? toastStartPosition,
+    MyToastPosition? toastStartPosition,
     Alignment? toastAlignment,
     EdgeInsets? padding,
   }) {
-    return SlidingToastSetting(
+    return MySlidingToastSetting(
       maxWidth: maxWidth ?? this.maxWidth,
       maxHeight: maxHeight ?? this.maxHeight,
       curve: curve ?? this.curve,

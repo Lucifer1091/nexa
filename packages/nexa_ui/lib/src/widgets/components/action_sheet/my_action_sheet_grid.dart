@@ -34,7 +34,7 @@ class MyActionSheetGrid extends StatefulWidget {
   });
 
   /// The actions to show.
-  final List<ActionSheetItem> items;
+  final List<MyActionSheetItem> items;
 
   /// Optional text shown above the grid.
   final String? description;
@@ -106,7 +106,7 @@ class _MyActionSheetGridState extends State<MyActionSheetGrid> {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          const Gap(8),
+          const MyGap(8),
           if (widget.description != null) _buildDescription(context),
           if (widget.showPagination) ...[
             _buildPaginationGrid(context),
@@ -206,7 +206,7 @@ class _MyActionSheetGridState extends State<MyActionSheetGrid> {
 
   Widget _buildGrid(
     BuildContext context, {
-    List<ActionSheetItem>? items,
+    List<MyActionSheetItem>? items,
     int pageIndex = 0,
   }) {
     final itemsPerRow = widget.count ~/ widget.rows;

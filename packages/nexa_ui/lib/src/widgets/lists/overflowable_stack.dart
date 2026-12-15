@@ -2,9 +2,9 @@ import 'package:flutter/rendering.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// A [Stack] that lets overflowing children receive pointer events.
-class OverflowableStack extends Stack {
-  /// Creates an [OverflowableStack].
-  const OverflowableStack({
+class MyOverflowableStack extends Stack {
+  /// Creates an [MyOverflowableStack].
+  const MyOverflowableStack({
     super.key,
     super.alignment,
     super.textDirection,

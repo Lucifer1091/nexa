@@ -25,21 +25,21 @@ class MyToastController {
     this._style = MyToast.defaultStyle,
   });
 
-  SlidingToastSetting _setting;
-  ToastStyle _style;
-  final Set<ToastController> _ownedToasts = <ToastController>{};
+  MySlidingToastSetting _setting;
+  MyToastStyle _style;
+  final Set<MyToastHandle> _ownedToasts = <MyToastHandle>{};
   bool _disposed = false;
 
   /// The default sliding setting used by toasts shown through this controller.
-  SlidingToastSetting get setting => _setting;
+  MySlidingToastSetting get setting => _setting;
 
   /// The default style used by toasts shown through this controller.
-  ToastStyle get style => _style;
+  MyToastStyle get style => _style;
 
   /// Replaces the default [setting] and [style] when they are not null.
   ///
   /// Does nothing after the controller is disposed.
-  void configure({SlidingToastSetting? setting, ToastStyle? style}) {
+  void configure({MySlidingToastSetting? setting, MyToastStyle? style}) {
     if (_disposed) return;
     _setting = setting ?? _setting;
     _style = style ?? _style;
@@ -54,21 +54,21 @@ class MyToastController {
   ///
   /// The toast is shown in [overlayState], or in the root overlay found from
   /// [context]. When no overlay is found, or the controller is disposed,
-  /// nothing is shown and an empty [ToastController] is returned.
-  ToastController show({
+  /// nothing is shown and an empty [MyToastHandle] is returned.
+  MyToastHandle show({
     required BuildContext context,
     required Widget title,
     OverlayState? overlayState,
     Widget? leading,
     Widget? trailing,
-    SlidingToastSetting? toastSetting,
-    ToastStyle? toastStyle,
+    MySlidingToastSetting? toastSetting,
+    MyToastStyle? toastStyle,
     VoidCallback? onDisposed,
     VoidCallback? onTapped,
   }) {
-    if (_disposed) return ToastController.empty();
+    if (_disposed) return MyToastHandle.empty();
 
-    late final ToastController controller;
+    late final MyToastHandle controller;
     controller = _MyToastImpl.slide(
       title: title,
       context: context,
@@ -124,16 +124,16 @@ class MyToast {
   /// defaults of that controller are used for [toastSetting] and [toastStyle],
   /// otherwise [defaultSetting] and [defaultStyle]. The toast is shown in
   /// [overlayState], or in the root overlay found from [context]. When no
-  /// overlay is found, nothing is shown and an empty [ToastController] is
+  /// overlay is found, nothing is shown and an empty [MyToastHandle] is
   /// returned.
-  static ToastController show({
+  static MyToastHandle show({
     required Widget title,
     BuildContext? context,
     OverlayState? overlayState,
     Widget? leading,
     Widget? trailing,
-    SlidingToastSetting? toastSetting,
-    ToastStyle? toastStyle,
+    MySlidingToastSetting? toastSetting,
+    MyToastStyle? toastStyle,
     void Function()? onDisposed,
     void Function()? onTapped,
   }) {
@@ -339,13 +339,13 @@ class MyToast {
   /// The sliding setting used when no other setting is given.
   ///
   /// Toasts appear at the top center.
-  static const SlidingToastSetting defaultSetting = SlidingToastSetting(
+  static const MySlidingToastSetting defaultSetting = MySlidingToastSetting(
     toastAlignment: Alignment.topCenter,
-    toastStartPosition: ToastPosition.top,
+    toastStartPosition: MyToastPosition.top,
   );
 
   /// The style used when no other style is given.
-  static const ToastStyle defaultStyle = ToastStyle();
+  static const MyToastStyle defaultStyle = MyToastStyle();
 
   /// Changes the default [setting] and [style] of the toasts of the app that
   /// contains [context].
@@ -353,23 +353,23 @@ class MyToast {
   /// Only the values that are not null are replaced.
   static void init({
     required BuildContext context,
-    SlidingToastSetting? setting,
-    ToastStyle? style,
+    MySlidingToastSetting? setting,
+    MyToastStyle? style,
   }) {
     MyOverlayScope.of(context).toast.configure(setting: setting, style: style);
   }
 
-  static ToastPosition _getStartPosition(Alignment? align) {
+  static MyToastPosition _getStartPosition(Alignment? align) {
     return switch (align) {
       Alignment.bottomLeft ||
       Alignment.bottomRight ||
-      Alignment.bottomCenter => ToastPosition.bottom,
+      Alignment.bottomCenter => MyToastPosition.bottom,
       Alignment.topLeft ||
       Alignment.topRight ||
-      Alignment.topCenter => ToastPosition.top,
-      Alignment.centerLeft => ToastPosition.left,
-      Alignment.centerRight => ToastPosition.right,
-      _ => ToastPosition.top,
+      Alignment.topCenter => MyToastPosition.top,
+      Alignment.centerLeft => MyToastPosition.left,
+      Alignment.centerRight => MyToastPosition.right,
+      _ => MyToastPosition.top,
     };
   }
 }

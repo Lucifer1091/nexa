@@ -98,12 +98,12 @@ class MyLoader extends StatelessWidget {
     } else if (axis == Axis.vertical) {
       return Column(
         mainAxisSize: MainAxisSize.min,
-        children: [indicator, Gap(_gap()), textWidget(context)],
+        children: [indicator, MyGap(_gap()), textWidget(context)],
       );
     } else {
       return Row(
         mainAxisSize: MainAxisSize.min,
-        children: [indicator, Gap(_gap()), textWidget(context)],
+        children: [indicator, MyGap(_gap()), textWidget(context)],
       );
     }
   }
@@ -145,7 +145,7 @@ class MyLoader extends StatelessWidget {
     if (refreshWidget != null) {
       result = Row(
         mainAxisSize: MainAxisSize.min,
-        children: [result, const Gap(4), refreshWidget!],
+        children: [result, const MyGap(4), refreshWidget!],
       );
     }
 

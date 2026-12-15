@@ -5,17 +5,17 @@ import 'package:material_ui/material_ui.dart';
 import 'src/reorderable_item.dart';
 import 'src/reorderable_wrapper_widget.dart';
 
-export 'src/reorderable_sliver_grid_view.dart' show ReorderableSliverGridView;
+export 'src/reorderable_sliver_grid_view.dart' show MyReorderableSliverGridView;
 
 /// Build the drag widget under finger when dragging.
 /// The index here represents the index of current dragging widget
 /// The child here represents the current index widget
 /// [takeScreenshot] If you pass true, then it will take a screenshot of the
 /// drag widget.
-class DragWidgetBuilder {
-  /// Creates a [DragWidgetBuilder] that builds the widget under the finger with
+class MyDragWidgetBuilder {
+  /// Creates a [MyDragWidgetBuilder] that builds the widget under the finger with
   /// [builder].
-  DragWidgetBuilder({required this.builder, this.takeScreenshot = false});
+  MyDragWidgetBuilder({required this.builder, this.takeScreenshot = false});
 
   /// Whether a screenshot of the dragged widget is taken and passed to
   /// [builder].
@@ -36,7 +36,7 @@ class DragWidgetBuilder {
 ///
 /// Returns how many pixels to scroll in about 14 ms (roughly one frame). The
 /// default speed is 5.
-typedef ScrollSpeedController = double Function(
+typedef MyScrollSpeedController = double Function(
   int timeInMilliSecond,
   double overSize,
   double itemSize,
@@ -47,23 +47,23 @@ typedef ScrollSpeedController = double Function(
 ///
 /// [index] is the new drop index. [old] is the previous one, or null when the
 /// drag has just started.
-typedef OnDropIndexChange = void Function(int index, int? old);
+typedef MyOnDropIndexChange = void Function(int index, int? old);
 
 /// Builds the placeholder shown where the dragged item would be dropped.
 ///
 /// The first argument is the index of the item the placeholder belongs to, the
 /// second one is the current drop index and [dragWidget] is the item.
-typedef PlaceholderBuilder = Widget Function(
+typedef MyPlaceholderBuilder = Widget Function(
   int dropIndex,
   int dropInddex,
   Widget dragWidget,
 );
 
 /// Called when an item starts being dragged, with the index of that item.
-typedef OnDragStart = void Function(int dragIndex);
+typedef MyOnDragStart = void Function(int dragIndex);
 
 /// Returns whether the item at [index] can be dragged.
-typedef DragEnableConfig = bool Function(int index);
+typedef MyDragEnableConfig = bool Function(int index);
 
 /// Called when the position of the dragged widget changes.
 ///
@@ -71,7 +71,7 @@ typedef DragEnableConfig = bool Function(int index);
 /// [position] is the current position of the pointer in the
 /// global coordinate system. [delta] is the offset of the current
 /// position relative to the position of the last drag update call.
-typedef OnDragUpdate = void Function(
+typedef MyOnDragUpdate = void Function(
   int dragIndex,
   Offset position,
   Offset delta,
@@ -83,7 +83,7 @@ typedef OnDragUpdate = void Function(
 /// new index; the caller is responsible for updating the data.
 ///
 /// ```dart
-/// ReorderableGridView.count(
+/// MyReorderableGridView.count(
 ///   crossAxisCount: 3,
 ///   children: [for (final e in data) buildItem(e)],
 ///   onReorder: (oldIndex, newIndex) {
@@ -94,14 +94,14 @@ typedef OnDragUpdate = void Function(
 ///   },
 /// )
 /// ```
-class ReorderableGridView extends StatelessWidget {
-  /// Creates a [ReorderableGridView] from a [gridDelegate] and a
+class MyReorderableGridView extends StatelessWidget {
+  /// Creates a [MyReorderableGridView] from a [gridDelegate] and a
   /// [childrenDelegate].
   ///
   /// Every child built by [childrenDelegate] needs a key. See
-  /// [ReorderableGridView.builder] and [ReorderableGridView.count] for
+  /// [MyReorderableGridView.builder] and [MyReorderableGridView.count] for
   /// convenience constructors.
-  const ReorderableGridView({
+  const MyReorderableGridView({
     required this.onReorder,
     required this.gridDelegate,
     required this.childrenDelegate,
@@ -130,20 +130,20 @@ class ReorderableGridView extends StatelessWidget {
     this.onDropIndexChange,
   });
 
-  /// Creates a [ReorderableGridView] whose items are built lazily by
+  /// Creates a [MyReorderableGridView] whose items are built lazily by
   /// [itemBuilder].
   ///
-  /// The items need keys. The other parameters match [ReorderableGridView.new].
-  ReorderableGridView.builder({
+  /// The items need keys. The other parameters match [MyReorderableGridView.new].
+  MyReorderableGridView.builder({
     required ReorderCallback onReorder,
     required SliverGridDelegate gridDelegate,
     required IndexedWidgetBuilder itemBuilder,
     Key? key,
-    ScrollSpeedController? scrollSpeedController,
-    DragWidgetBuilder? dragWidgetBuilder,
-    PlaceholderBuilder? placeholderBuilder,
-    OnDragStart? onDragStart,
-    OnDragUpdate? onDragUpdate,
+    MyScrollSpeedController? scrollSpeedController,
+    MyDragWidgetBuilder? dragWidgetBuilder,
+    MyPlaceholderBuilder? placeholderBuilder,
+    MyOnDragStart? onDragStart,
+    MyOnDragUpdate? onDragUpdate,
     bool reverse = false,
     ScrollController? controller,
     bool? primary,
@@ -164,8 +164,8 @@ class ReorderableGridView extends StatelessWidget {
     Duration? dragStartDelay,
     bool? dragEnabled,
     bool restrictDragScope = false,
-    DragEnableConfig? dragEnableConfig,
-    OnDropIndexChange? onDropIndexChange,
+    MyDragEnableConfig? dragEnableConfig,
+    MyOnDropIndexChange? onDropIndexChange,
   }) : this(
          key: key,
          onReorder: onReorder,
@@ -182,7 +182,7 @@ class ReorderableGridView extends StatelessWidget {
              assert(() {
                if (child.key == null) {
                  throw FlutterError(
-                   'Every item of ReorderableGridView must have a key.',
+                   'Every item of MyReorderableGridView must have a key.',
                  );
                }
                return true;
@@ -218,22 +218,22 @@ class ReorderableGridView extends StatelessWidget {
          onDropIndexChange: onDropIndexChange,
        );
 
-  /// Creates a [ReorderableGridView] with a fixed number of columns showing
+  /// Creates a [MyReorderableGridView] with a fixed number of columns showing
   /// [children].
   ///
   /// Every child needs a key. [header] and [footer] children are shown before
   /// and
   /// after [children] and cannot be dragged.
-  factory ReorderableGridView.count({
+  factory MyReorderableGridView.count({
     required ReorderCallback onReorder,
     required int crossAxisCount,
     Key? key,
-    DragEnableConfig? dragEnableConfig,
-    DragWidgetBuilder? dragWidgetBuilder,
-    ScrollSpeedController? scrollSpeedController,
-    PlaceholderBuilder? placeholderBuilder,
-    OnDragStart? onDragStart,
-    OnDragUpdate? onDragUpdate,
+    MyDragEnableConfig? dragEnableConfig,
+    MyDragWidgetBuilder? dragWidgetBuilder,
+    MyScrollSpeedController? scrollSpeedController,
+    MyPlaceholderBuilder? placeholderBuilder,
+    MyOnDragStart? onDragStart,
+    MyOnDragUpdate? onDragUpdate,
     List<Widget>? footer,
     List<Widget>? header,
     double mainAxisSpacing = 0.0,
@@ -260,13 +260,13 @@ class ReorderableGridView extends StatelessWidget {
     Duration? dragStartDelay,
     bool? dragEnabled,
     bool restrictDragScope = false,
-    OnDropIndexChange? onDropIndexChange,
+    MyOnDropIndexChange? onDropIndexChange,
   }) {
     assert(
       children.every((Widget w) => w.key != null),
       'All children of this widget must have a key.',
     );
-    return ReorderableGridView(
+    return MyReorderableGridView(
       key: key,
       onReorder: onReorder,
       dragEnableConfig: dragEnableConfig,
@@ -317,35 +317,35 @@ class ReorderableGridView extends StatelessWidget {
   /// Builds the widget shown under the finger while dragging.
   ///
   /// When null, the dragged item itself is shown.
-  final DragWidgetBuilder? dragWidgetBuilder;
+  final MyDragWidgetBuilder? dragWidgetBuilder;
 
   /// Controls how fast the grid scrolls while an item is dragged over its
   /// boundary.
-  final ScrollSpeedController? scrollSpeedController;
+  final MyScrollSpeedController? scrollSpeedController;
 
   /// Builds the placeholder shown at the position where the item would be
   /// dropped.
   ///
   /// When null, nothing is shown there.
-  final PlaceholderBuilder? placeholderBuilder;
+  final MyPlaceholderBuilder? placeholderBuilder;
 
   /// Called when an item starts being dragged, with its index.
-  final OnDragStart? onDragStart;
+  final MyOnDragStart? onDragStart;
 
   /// Called when the position of the dragged item changes.
-  final OnDragUpdate? onDragUpdate;
+  final MyOnDragUpdate? onDragUpdate;
 
   /// Called whenever the index at which the dragged item would be dropped
   /// changes.
   ///
   /// The second argument is the previous drop index, or null when the drag
   /// starts.
-  final OnDropIndexChange? onDropIndexChange;
+  final MyOnDropIndexChange? onDropIndexChange;
 
   /// Decides for each item whether it can be dragged.
   ///
   /// All items can be dragged when null.
-  final DragEnableConfig? dragEnableConfig;
+  final MyDragEnableConfig? dragEnableConfig;
 
   /// Whether this is the primary scroll view, see [ScrollView.primary].
   final bool? primary;

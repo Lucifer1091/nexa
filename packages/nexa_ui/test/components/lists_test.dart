@@ -36,7 +36,7 @@ class _ReorderDemoState extends State<_ReorderDemo> {
     if (widget.sliver) {
       return CustomScrollView(
         slivers: [
-          ReorderableSliverGridView.count(
+          MyReorderableSliverGridView.count(
             crossAxisCount: 2,
             dragStartDelay: Duration.zero,
             onReorder: _reorder,
@@ -50,7 +50,7 @@ class _ReorderDemoState extends State<_ReorderDemo> {
     return SizedBox(
       width: 400,
       height: 400,
-      child: ReorderableGridView.builder(
+      child: MyReorderableGridView.builder(
         itemCount: items.length,
         dragStartDelay: Duration.zero,
         gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
@@ -516,14 +516,14 @@ void main() {
     });
   });
 
-  group('OverflowableStack', () {
+  group('MyOverflowableStack', () {
     testWidgets('overflowing child still receives taps', (tester) async {
       var taps = 0;
       await pumpApp(
         tester,
         Align(
           alignment: Alignment.topLeft,
-          child: OverflowableStack(
+          child: MyOverflowableStack(
             children: [
               const SizedBox(width: 50, height: 50),
               Positioned(
@@ -546,7 +546,7 @@ void main() {
     });
   });
 
-  group('ReorderableGridView', () {
+  group('MyReorderableGridView', () {
     testWidgets('dragging a card reorders and calls onReorder', (tester) async {
       final calls = <(int, int)>[];
       await _pumpRouted(

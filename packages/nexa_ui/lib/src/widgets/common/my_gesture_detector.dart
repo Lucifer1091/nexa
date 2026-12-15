@@ -287,9 +287,7 @@ class MyGestureDetector extends StatelessWidget {
   /// The mapping uses [RenderBox.globalToLocal] of the overlay, so it also
   /// accounts for transforms (scale, rotation) between the screen and the
   /// overlay.
-  // TODO(api): `globalPosition` is a misnomer here; revisit in the API pass
-  // (e.g. expose the overlay-local position separately).
-  Offset correctGlobalPosition(BuildContext context, Offset globalPosition) {
+  Offset overlayLocalPosition(BuildContext context, Offset globalPosition) {
     // Get the root navigator's overlay (screen coordinates)
     final rootNavigator = Navigator.maybeOf(context, rootNavigator: true);
     final rootOverlay = rootNavigator?.overlay;
@@ -356,31 +354,18 @@ class MyGestureDetector extends StatelessWidget {
 
     void effectiveOnTapDown(TapDownDetails d) {
       setHover(MyHoverStrategy.onTapDown);
-      final correctedGlobalPosition = correctGlobalPosition(
-        context,
-        d.globalPosition,
-      );
-      onTapDown?.call(d.copyWith(globalPosition: correctedGlobalPosition));
+      final overlayPosition = overlayLocalPosition(context, d.globalPosition);
+      onTapDown?.call(d.copyWith(globalPosition: overlayPosition));
     }
 
     void effectiveOnSecondaryTapDown(TapDownDetails d) {
-      final correctedGlobalPosition = correctGlobalPosition(
-        context,
-        d.globalPosition,
-      );
-      onSecondaryTapDown?.call(
-        d.copyWith(globalPosition: correctedGlobalPosition),
-      );
+      final overlayPosition = overlayLocalPosition(context, d.globalPosition);
+      onSecondaryTapDown?.call(d.copyWith(globalPosition: overlayPosition));
     }
 
     void effectiveOnSecondaryTapUp(TapUpDetails d) {
-      final correctedGlobalPosition = correctGlobalPosition(
-        context,
-        d.globalPosition,
-      );
-      onSecondaryTapUp?.call(
-        d.copyWith(globalPosition: correctedGlobalPosition),
-      );
+      final overlayPosition = overlayLocalPosition(context, d.globalPosition);
+      onSecondaryTapUp?.call(d.copyWith(globalPosition: overlayPosition));
     }
 
     void effectiveOnSecondaryTapCancel() {
@@ -393,11 +378,8 @@ class MyGestureDetector extends StatelessWidget {
 
     void effectiveOnTapUp(TapUpDetails d) {
       setHover(MyHoverStrategy.onTapUp);
-      final correctedGlobalPosition = correctGlobalPosition(
-        context,
-        d.globalPosition,
-      );
-      onTapUp?.call(d.copyWith(globalPosition: correctedGlobalPosition));
+      final overlayPosition = overlayLocalPosition(context, d.globalPosition);
+      onTapUp?.call(d.copyWith(globalPosition: overlayPosition));
     }
 
     void effectiveOnTapCancel() {
@@ -407,13 +389,8 @@ class MyGestureDetector extends StatelessWidget {
 
     void effectiveOnDoubleTapDown(TapDownDetails d) {
       setHover(MyHoverStrategy.onDoubleTapDown);
-      final correctedGlobalPosition = correctGlobalPosition(
-        context,
-        d.globalPosition,
-      );
-      onDoubleTapDown?.call(
-        d.copyWith(globalPosition: correctedGlobalPosition),
-      );
+      final overlayPosition = overlayLocalPosition(context, d.globalPosition);
+      onDoubleTapDown?.call(d.copyWith(globalPosition: overlayPosition));
     }
 
     void effectiveOnDoubleTapCancel() {
@@ -423,13 +400,8 @@ class MyGestureDetector extends StatelessWidget {
 
     void effectiveOnLongPressStart(LongPressStartDetails d) {
       setHover(MyHoverStrategy.onLongPressStart);
-      final correctedGlobalPosition = correctGlobalPosition(
-        context,
-        d.globalPosition,
-      );
-      onLongPressStart?.call(
-        d.copyWith(globalPosition: correctedGlobalPosition),
-      );
+      final overlayPosition = overlayLocalPosition(context, d.globalPosition);
+      onLongPressStart?.call(d.copyWith(globalPosition: overlayPosition));
     }
 
     void effectiveOnLongPressCancel() {
@@ -444,22 +416,14 @@ class MyGestureDetector extends StatelessWidget {
 
     void effectiveOnLongPressDown(LongPressDownDetails d) {
       setHover(MyHoverStrategy.onLongPressDown);
-      final correctedGlobalPosition = correctGlobalPosition(
-        context,
-        d.globalPosition,
-      );
-      onLongPressDown?.call(
-        d.copyWith(globalPosition: correctedGlobalPosition),
-      );
+      final overlayPosition = overlayLocalPosition(context, d.globalPosition);
+      onLongPressDown?.call(d.copyWith(globalPosition: overlayPosition));
     }
 
     void effectiveOnLongPressEnd(LongPressEndDetails d) {
       setHover(MyHoverStrategy.onLongPressEnd);
-      final correctedGlobalPosition = correctGlobalPosition(
-        context,
-        d.globalPosition,
-      );
-      onLongPressEnd?.call(d.copyWith(globalPosition: correctedGlobalPosition));
+      final overlayPosition = overlayLocalPosition(context, d.globalPosition);
+      onLongPressEnd?.call(d.copyWith(globalPosition: overlayPosition));
     }
 
     // Only join the gesture arena for taps when a tap callback is set;
@@ -598,7 +562,7 @@ class MyGestureDetector extends StatelessWidget {
 }
 
 /// Adds [copyWith] to [TapDownDetails].
-extension TapDownDetailsExtension on TapDownDetails {
+extension MyTapDownDetailsExtension on TapDownDetails {
   /// Returns a copy of these details with the given fields replaced.
   TapDownDetails copyWith({
     Offset? globalPosition,
@@ -614,7 +578,7 @@ extension TapDownDetailsExtension on TapDownDetails {
 }
 
 /// Adds [copyWith] to [TapUpDetails].
-extension TapUpDetailsExtension on TapUpDetails {
+extension MyTapUpDetailsExtension on TapUpDetails {
   /// Returns a copy of these details with the given fields replaced.
   TapUpDetails copyWith({
     Offset? globalPosition,
@@ -630,7 +594,7 @@ extension TapUpDetailsExtension on TapUpDetails {
 }
 
 /// Adds [copyWith] to [LongPressStartDetails].
-extension LongPressStartDetailsExtension on LongPressStartDetails {
+extension MyLongPressStartDetailsExtension on LongPressStartDetails {
   /// Returns a copy of these details with the given fields replaced.
   LongPressStartDetails copyWith({
     Offset? globalPosition,
@@ -644,7 +608,7 @@ extension LongPressStartDetailsExtension on LongPressStartDetails {
 }
 
 /// Adds [copyWith] to [LongPressMoveUpdateDetails].
-extension LongPressMoveUpdateDetailsExtension on LongPressMoveUpdateDetails {
+extension MyLongPressMoveUpdateDetailsExtension on LongPressMoveUpdateDetails {
   /// Returns a copy of these details with the given fields replaced.
   LongPressMoveUpdateDetails copyWith({
     Offset? globalPosition,
@@ -663,7 +627,7 @@ extension LongPressMoveUpdateDetailsExtension on LongPressMoveUpdateDetails {
 }
 
 /// Adds [copyWith] to [LongPressEndDetails].
-extension LongPressEndDetailsExtension on LongPressEndDetails {
+extension MyLongPressEndDetailsExtension on LongPressEndDetails {
   /// Returns a copy of these details with the given fields replaced.
   LongPressEndDetails copyWith({
     Velocity? velocity,
@@ -679,7 +643,7 @@ extension LongPressEndDetailsExtension on LongPressEndDetails {
 }
 
 /// Adds [copyWith] to [LongPressDownDetails].
-extension LongPressDownDetailsExtension on LongPressDownDetails {
+extension MyLongPressDownDetailsExtension on LongPressDownDetails {
   /// Returns a copy of these details with the given fields replaced.
   LongPressDownDetails copyWith({
     Offset? globalPosition,

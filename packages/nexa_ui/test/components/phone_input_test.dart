@@ -6,7 +6,7 @@ import '../support/pump.dart';
 
 void main() {
   test('MyPhoneNumber value and equality', () {
-    final us = Country.fromCountryCode('US')!;
+    final us = MyCountry.fromCountryCode('US')!;
     final number = MyPhoneNumber(country: us, nationalNumber: '5551234');
     expect(number.value, '${us.dialCode}5551234');
     expect(number.toString(), number.value);
@@ -20,10 +20,10 @@ void main() {
       ).internationalNumber,
       '1',
     );
-    expect(Country.fromCountryCode('usa'), us);
-    expect(Country.fromCountryCode(''), isNull);
-    expect(Country.fromCountryCode(null), isNull);
-    expect(CountryData.all, isNotEmpty);
+    expect(MyCountry.fromCountryCode('usa'), us);
+    expect(MyCountry.fromCountryCode(''), isNull);
+    expect(MyCountry.fromCountryCode(null), isNull);
+    expect(MyCountryData.all, isNotEmpty);
   });
 
   testWidgets('typing keeps digits and reports the number', (tester) async {
@@ -34,14 +34,14 @@ void main() {
         child: SizedBox(
           width: 320,
           child: MyPhoneInput(
-            initialCountry: Country.fromCountryCode('ID'),
+            initialCountry: MyCountry.fromCountryCode('ID'),
             placeholder: 'Phone',
             onChanged: changes.add,
           ),
         ),
       ),
     );
-    final id = Country.fromCountryCode('ID')!;
+    final id = MyCountry.fromCountryCode('ID')!;
     expect(find.text(id.dialCode), findsOneWidget);
 
     await tester.enterText(find.byType(EditableText), '81a2-3');
@@ -82,13 +82,13 @@ void main() {
           width: 320,
           child: MyPhoneInput(
             initialValue: MyPhoneNumber(
-              country: Country.fromCountryCode('US'),
+              country: MyCountry.fromCountryCode('US'),
               nationalNumber: '555',
             ),
             countries: [
-              Country.fromCountryCode('US')!,
-              Country.fromCountryCode('FR')!,
-              Country.fromCountryCode('DE')!,
+              MyCountry.fromCountryCode('US')!,
+              MyCountry.fromCountryCode('FR')!,
+              MyCountry.fromCountryCode('DE')!,
             ],
             searchPlaceholder: 'Search country',
             onChanged: changes.add,
@@ -99,7 +99,7 @@ void main() {
     await tester.tap(find.byKey(const Key('my-phone-input-country-selector')));
     await tester.pumpAndSettle();
     expect(find.text('Search country'), findsOneWidget);
-    final fr = Country.fromCountryCode('FR')!;
+    final fr = MyCountry.fromCountryCode('FR')!;
     await tester.enterText(find.byType(EditableText).last, 'fra');
     await tester.pumpAndSettle();
     expect(find.text('Germany'), findsNothing);
@@ -124,14 +124,14 @@ void main() {
       warnIfMissed: false,
     );
     await tester.pumpAndSettle();
-    expect(find.byType(MyOption<Country>), findsNothing);
+    expect(find.byType(MyOption<MyCountry>), findsNothing);
     await disposeApp(tester);
   });
 
   group('shared dial codes', () {
     test('Dominican Republic and Puerto Rico use +1 with area codes', () {
-      final dominican = Country.fromCountryCode('DO')!;
-      final puertoRico = Country.fromCountryCode('PR')!;
+      final dominican = MyCountry.fromCountryCode('DO')!;
+      final puertoRico = MyCountry.fromCountryCode('PR')!;
       expect(dominican.dialCode, '+1');
       expect(dominican.areaCodes, ['809', '829', '849']);
       expect(puertoRico.dialCode, '+1');
@@ -154,7 +154,7 @@ void main() {
             child: MyPhoneInput(
               // Start on a country that is not a candidate for the pasted
               // number, so detection must switch to the right one.
-              initialCountry: Country.fromCountryCode('FR'),
+              initialCountry: MyCountry.fromCountryCode('FR'),
               controller: controller,
               onChanged: changes.add,
             ),

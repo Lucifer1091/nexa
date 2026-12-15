@@ -8,22 +8,22 @@ import 'sliver_gap.dart';
 ///
 /// It only works in the following cases:
 /// - It is a descendant of a [Row], [Column], or [Flex],
-/// and the path from the [Gap] widget to its enclosing [Row], [Column], or
+/// and the path from the [MyGap] widget to its enclosing [Row], [Column], or
 /// [Flex] must contain only [StatelessWidget]s or [StatefulWidget]s (not other
 /// kinds of widgets, like [RenderObjectWidget]s).
 /// - It is a descendant of a [Scrollable].
 ///
 /// See also:
 ///
-///  * [MaxGap], a gap that can take, at most, the amount of space specified.
-///  * [SliverGap], the sliver version of this widget.
-class Gap extends StatelessWidget {
+///  * [MyMaxGap], a gap that can take, at most, the amount of space specified.
+///  * [MySliverGap], the sliver version of this widget.
+class MyGap extends StatelessWidget {
   /// Creates a widget that takes a fixed [mainAxisExtent] of space in the
   /// direction of its parent.
   ///
   /// The [mainAxisExtent] must not be null and must be positive.
   /// The [crossAxisExtent] must be either null or positive.
-  const Gap(
+  const MyGap(
     this.mainAxisExtent, {
     super.key,
     this.crossAxisExtent,
@@ -42,7 +42,7 @@ class Gap extends StatelessWidget {
   /// direction of its parent and expands in the cross axis direction.
   ///
   /// The [mainAxisExtent] must not be null and must be positive.
-  const Gap.expand(double mainAxisExtent, {Key? key, Color? color})
+  const MyGap.expand(double mainAxisExtent, {Key? key, Color? color})
     : this(
         mainAxisExtent,
         key: key,
@@ -54,7 +54,7 @@ class Gap extends StatelessWidget {
   /// [Axis.horizontal] direction of its parent and expands in the cross axis direction.
   ///
   /// The [mainAxisExtent] must not be null and must be positive.
-  const Gap.horizontal(double mainAxisExtent, {Key? key, Color? color})
+  const MyGap.horizontal(double mainAxisExtent, {Key? key, Color? color})
     : this(
         mainAxisExtent,
         key: key,
@@ -67,7 +67,7 @@ class Gap extends StatelessWidget {
   /// [Axis.vertical] direction of its parent and expands in the cross axis direction.
   ///
   /// The [mainAxisExtent] must not be null and must be positive.
-  const Gap.vertical(double mainAxisExtent, {Key? key, Color? color})
+  const MyGap.vertical(double mainAxisExtent, {Key? key, Color? color})
     : this(
         mainAxisExtent,
         key: key,
@@ -131,21 +131,21 @@ class Gap extends StatelessWidget {
 /// A widget that takes, at most, an amount of space in a [Row], [Column],
 /// or [Flex] widget.
 ///
-/// A [MaxGap] widget must be a descendant of a [Row], [Column], or [Flex],
-/// and the path from the [MaxGap] widget to its enclosing [Row], [Column], or
+/// A [MyMaxGap] widget must be a descendant of a [Row], [Column], or [Flex],
+/// and the path from the [MyMaxGap] widget to its enclosing [Row], [Column], or
 /// [Flex] must contain only [StatelessWidget]s or [StatefulWidget]s (not other
 /// kinds of widgets, like [RenderObjectWidget]s).
 ///
 /// See also:
 ///
-///  * [Gap], the unflexible version of this widget.
-class MaxGap extends StatelessWidget {
+///  * [MyGap], the unflexible version of this widget.
+class MyMaxGap extends StatelessWidget {
   /// Creates a widget that takes, at most, the specified [mainAxisExtent] of
   /// space in a [Row], [Column], or [Flex] widget.
   ///
   /// The [mainAxisExtent] must not be null and must be positive.
   /// The [crossAxisExtent] must be either null or positive.
-  const MaxGap(
+  const MyMaxGap(
     this.mainAxisExtent, {
     super.key,
     this.crossAxisExtent,
@@ -159,7 +159,7 @@ class MaxGap extends StatelessWidget {
   ///
   /// The [mainAxisExtent] must not be null and must be positive.
   /// The [crossAxisExtent] must be either null or positive.
-  const MaxGap.expand(double mainAxisExtent, {Key? key, Color? color})
+  const MyMaxGap.expand(double mainAxisExtent, {Key? key, Color? color})
     : this(
         mainAxisExtent,
         key: key,
@@ -191,7 +191,7 @@ class MaxGap extends StatelessWidget {
 
   /// The flex factor to use in determining how much space to take up.
   ///
-  /// The amount of space the [MaxGap] can occupy in the main axis is determined
+  /// The amount of space the [MyMaxGap] can occupy in the main axis is determined
   /// by dividing the free space proportionately, after placing the inflexible
   /// children, according to the flex factors of the flexible children.
   ///
@@ -215,13 +215,13 @@ class MaxGap extends StatelessWidget {
 /// parent flex.
 ///
 /// It can grow to share free space, see [flex].
-class MinGap extends StatelessWidget {
+class MyMinGap extends StatelessWidget {
   /// Creates a widget that takes, at least, the specified [mainAxisExtent]
   /// of space in a [Row], [Column], or [Flex] widget.
   ///
   /// The [mainAxisExtent] must not be null and must be positive.
   /// The [crossAxisExtent] must be either null or positive.
-  const MinGap(
+  const MyMinGap(
     this.mainAxisExtent, {
     super.key,
     this.crossAxisExtent,
@@ -238,7 +238,7 @@ class MinGap extends StatelessWidget {
 
   /// Creates a widget that takes, at least, the specified [mainAxisExtent]
   /// and expands in the cross axis direction.
-  const MinGap.expand(double mainAxisExtent, {Key? key, Color? color})
+  const MyMinGap.expand(double mainAxisExtent, {Key? key, Color? color})
     : this(
         mainAxisExtent,
         key: key,
@@ -257,7 +257,7 @@ class MinGap extends StatelessWidget {
 
   /// The flex factor to use in determining how much space to take up.
   ///
-  /// The amount of space the [MinGap] can occupy in the main axis is determined
+  /// The amount of space the [MyMinGap] can occupy in the main axis is determined
   /// by dividing the free space proportionately, after placing the inflexible
   /// children, according to the flex factors of the flexible children.
   ///
@@ -353,20 +353,20 @@ class _RawGap extends LeafRenderObjectWidget {
   }
 }
 
-/// Animated version of [Gap] that gradually changes its values over a period of time.
+/// Animated version of [MyGap] that gradually changes its values over a period of time.
 ///
-/// The [AnimatedGap] will automatically animate between the old and
+/// The [MyAnimatedGap] will automatically animate between the old and
 /// new values of properties when they change using the provided curve and
 /// duration. Properties that are null are not animated.
 ///
 /// See also:
 ///
-///  * [SliverAnimatedGap], the [RenderSliver] version of this widget.
-class AnimatedGap extends ImplicitlyAnimatedWidget {
-  /// Creates a [Gap] that animates its parameters implicitly.
+///  * [MySliverAnimatedGap], the [RenderSliver] version of this widget.
+class MyAnimatedGap extends ImplicitlyAnimatedWidget {
+  /// Creates a [MyGap] that animates its parameters implicitly.
   ///
   /// The [curve] and [duration] arguments must not be null.
-  const AnimatedGap(
+  const MyAnimatedGap(
     this.mainAxisExtent, {
     required super.duration,
     super.key,
@@ -394,7 +394,7 @@ class AnimatedGap extends ImplicitlyAnimatedWidget {
   final Color? color;
 
   @override
-  AnimatedWidgetBaseState<AnimatedGap> createState() => _AnimatedGapState();
+  AnimatedWidgetBaseState<MyAnimatedGap> createState() => _AnimatedGapState();
 
   @override
   void debugFillProperties(DiagnosticPropertiesBuilder properties) {
@@ -408,7 +408,7 @@ class AnimatedGap extends ImplicitlyAnimatedWidget {
   }
 }
 
-class _AnimatedGapState extends AnimatedWidgetBaseState<AnimatedGap> {
+class _AnimatedGapState extends AnimatedWidgetBaseState<MyAnimatedGap> {
   Tween<double>? _mainAxisExtent;
   Tween<double>? _crossAxisExtent;
   ColorTween? _color;
@@ -446,7 +446,7 @@ class _AnimatedGapState extends AnimatedWidgetBaseState<AnimatedGap> {
 
     final color = _color?.evaluate(animation);
 
-    return Gap(
+    return MyGap(
       mainAxisExtent ?? 0,
       crossAxisExtent: crossAxisExtent,
       color: color,

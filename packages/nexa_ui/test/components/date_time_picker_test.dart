@@ -643,7 +643,7 @@ void main() {
         (context) => MyDatePicker.duration(
           context: context,
           initial: const Duration(hours: 1, minutes: 10),
-          baseUnit: BaseUnit.second,
+          baseUnit: MyBaseUnit.second,
           upperBound: const Duration(minutes: 90),
           lowerBound: const Duration(minutes: 1),
           snapTo: 5,
@@ -658,7 +658,7 @@ void main() {
       await disposeApp(tester);
     });
 
-    for (final unit in [BaseUnit.millisecond, BaseUnit.hour]) {
+    for (final unit in [MyBaseUnit.millisecond, MyBaseUnit.hour]) {
       testWidgets('renders base unit $unit', (tester) async {
         final result = await _pumpLauncher(
           tester,
@@ -931,7 +931,7 @@ void main() {
       await _pumpRouted(
         tester,
         MyDateField(
-          mode: DateTimeFieldPickerMode.time,
+          mode: MyDateTimeFieldPickerMode.time,
           selected: DateTime(2024, 1, 1, 9, 30),
           onChanged: changes.add,
         ),
@@ -951,7 +951,7 @@ void main() {
       await _pumpRouted(
         tester,
         MyDateField(
-          mode: DateTimeFieldPickerMode.dateTime,
+          mode: MyDateTimeFieldPickerMode.dateTime,
           selected: DateTime(2024, 3, 10, 8, 15),
           onChanged: changes.add,
         ),
@@ -973,17 +973,17 @@ void main() {
         Column(
           children: [
             MyDateField(
-              mode: DateTimeFieldPickerMode.month,
+              mode: MyDateTimeFieldPickerMode.month,
               selected: DateTime(2024, 3),
               onChanged: changes.add,
             ),
             MyDateField(
-              mode: DateTimeFieldPickerMode.monthYear,
+              mode: MyDateTimeFieldPickerMode.monthYear,
               selected: DateTime(2024, 5),
               onChanged: changes.add,
             ),
             MyDateField(
-              mode: DateTimeFieldPickerMode.year,
+              mode: MyDateTimeFieldPickerMode.year,
               selected: DateTime(2024),
               onChanged: changes.add,
             ),
@@ -1023,7 +1023,7 @@ void main() {
       await _pumpRouted(
         tester,
         MyDateField(
-          mode: DateTimeFieldPickerMode.range,
+          mode: MyDateTimeFieldPickerMode.range,
           placeholder: 'From - To',
           firstDate: DateTime(2024, 3),
           lastDate: DateTime(2024, 4, 30),
@@ -1204,14 +1204,14 @@ void main() {
     testWidgets('multi selection copies the value and deselects by day', (
       tester,
     ) async {
-      final changes = <CalendarValue?>[];
+      final changes = <MyCalendarValue?>[];
       // An unmodifiable list, with a selected date that isn't midnight.
-      final initial = CalendarValue.multi(
+      final initial = MyCalendarValue.multi(
         List.unmodifiable([DateTime(2024, 3, 1), DateTime(2024, 3, 5, 10, 30)]),
       );
       await _pumpLauncher(
         tester,
-        (context) => MyDialog.show<CalendarValue?>(
+        (context) => MyDialog.show<MyCalendarValue?>(
           context: context,
           builder: (_) => MyCalendarPickerDialog(
             selectionMode: MyCalendarSelectionMode.multi,
@@ -1225,7 +1225,7 @@ void main() {
       expect(initial.dates, hasLength(2));
       expect(changes.last, isNot(initial));
       await _tapDay(tester, 5);
-      expect((changes.last! as MultiCalendarValue).dates, [
+      expect((changes.last! as MyMultiCalendarValue).dates, [
         DateTime(2024, 3, 1),
         DateTime(2024, 3, 7),
       ]);
@@ -1234,8 +1234,8 @@ void main() {
     });
 
     test('equal multi values have equal hash codes', () {
-      final a = CalendarValue.multi([DateTime(2024, 3, 1)]);
-      final b = CalendarValue.multi([DateTime(2024, 3, 1)]);
+      final a = MyCalendarValue.multi([DateTime(2024, 3, 1)]);
+      final b = MyCalendarValue.multi([DateTime(2024, 3, 1)]);
       expect(a, b);
       expect(a.hashCode, b.hashCode);
     });
@@ -1538,7 +1538,7 @@ void main() {
 
     testWidgets('MyDateField follows a changed selectedRange', (tester) async {
       Widget build(DateTimeRange? range) => MyDateField(
-        mode: DateTimeFieldPickerMode.range,
+        mode: MyDateTimeFieldPickerMode.range,
         placeholder: 'Pick range',
         selectedRange: range,
         formatDateRange: (range) => 'range ${range.start.day}',

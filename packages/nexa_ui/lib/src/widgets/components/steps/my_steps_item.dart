@@ -438,7 +438,7 @@ class _MyStepsItems extends StatelessWidget {
                           ),
                       ],
                     ),
-                    if (type == MyStepType.timeline) Gap(iconMargin * 1.75),
+                    if (type == MyStepType.timeline) MyGap(iconMargin * 1.75),
                   ],
                 ),
               ),

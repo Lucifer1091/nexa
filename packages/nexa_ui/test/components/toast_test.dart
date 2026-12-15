@@ -83,8 +83,8 @@ void main() {
       title: const Text('tap me'),
       leading: const Icon(Icons.star),
       trailing: const Text('trail'),
-      toastSetting: const SlidingToastSetting(disableMultiTapping: true),
-      toastStyle: const ToastStyle(
+      toastSetting: const MySlidingToastSetting(disableMultiTapping: true),
+      toastStyle: const MyToastStyle(
         backgroundColor: Colors.white,
         glassBlur: 4,
         backgroundColorOpacity: .5,
@@ -112,7 +112,7 @@ void main() {
     MyToast.show(
       context: context,
       title: const Text('hold'),
-      toastSetting: const SlidingToastSetting(
+      toastSetting: const MySlidingToastSetting(
         displayDuration: Duration(seconds: 1),
         animationDuration: Duration(milliseconds: 100),
       ),
@@ -138,9 +138,9 @@ void main() {
     MyToast.show(
       context: context,
       title: const Text('swipe'),
-      toastSetting: const SlidingToastSetting(
+      toastSetting: const MySlidingToastSetting(
         toastAlignment: Alignment.bottomCenter,
-        toastStartPosition: ToastPosition.bottom,
+        toastStartPosition: MyToastPosition.bottom,
       ),
       onDisposed: () => disposed++,
     );
@@ -156,15 +156,15 @@ void main() {
     final context = await pumpNavContext(tester);
     MyToast.init(
       context: context,
-      setting: const SlidingToastSetting(
+      setting: const MySlidingToastSetting(
         expandOnHover: true,
         pauseOnHover: true,
         dismissible: false,
         showReverseAnimation: false,
         toastAlignment: Alignment.topCenter,
-        toastStartPosition: ToastPosition.top,
+        toastStartPosition: MyToastPosition.top,
       ),
-      style: const ToastStyle(progressBarColor: Colors.red),
+      style: const MyToastStyle(progressBarColor: Colors.red),
     );
     MyToast.simple(context: context, title: 'first');
     MyToast.simple(context: context, title: 'second');
@@ -211,7 +211,7 @@ void main() {
     final controller = MyToast.show(title: const Text('nowhere'));
     expect(controller.id, isEmpty);
     controller.close();
-    expect(controller.toString(), contains('ToastController'));
+    expect(controller.toString(), contains('MyToastHandle'));
   });
 
   testWidgets('a toast shown on an explicit overlay state', (tester) async {
@@ -239,7 +239,7 @@ void main() {
       MyToast.show(
         overlayState: oldOverlay,
         title: const Text('orphan'),
-        toastSetting: SlidingToastSetting(toastAlignment: alignment),
+        toastSetting: MySlidingToastSetting(toastAlignment: alignment),
         onDisposed: () => disposed++,
       );
     }
@@ -272,9 +272,9 @@ void main() {
       final controller = MyToast.show(
         context: context,
         title: const Text('above keys'),
-        toastSetting: const SlidingToastSetting(
+        toastSetting: const MySlidingToastSetting(
           toastAlignment: Alignment.bottomCenter,
-          toastStartPosition: ToastPosition.bottom,
+          toastStartPosition: MyToastPosition.bottom,
           padding: EdgeInsets.zero,
         ),
       );
@@ -299,9 +299,9 @@ void main() {
     MyToast.show(
       context: context,
       title: const Text('top'),
-      toastSetting: const SlidingToastSetting(
+      toastSetting: const MySlidingToastSetting(
         toastAlignment: Alignment.topCenter,
-        toastStartPosition: ToastPosition.top,
+        toastStartPosition: MyToastPosition.top,
         padding: EdgeInsets.zero,
       ),
     );
@@ -312,7 +312,7 @@ void main() {
   });
 
   test('settings and styles copy', () {
-    const setting = SlidingToastSetting();
+    const setting = MySlidingToastSetting();
     final copy = setting.copyWith(
       maxWidth: 300,
       maxHeight: 100,
@@ -326,13 +326,13 @@ void main() {
       pauseOnHover: true,
       dismissible: false,
       expandOnHover: true,
-      toastStartPosition: ToastPosition.left,
+      toastStartPosition: MyToastPosition.left,
       toastAlignment: Alignment.centerLeft,
       padding: EdgeInsets.zero,
     );
     expect(copy.maxWidth, 300);
-    expect(copy.toastStartPosition, ToastPosition.left);
-    const style = ToastStyle();
+    expect(copy.toastStartPosition, MyToastPosition.left);
+    const style = MyToastStyle();
     final styled = style.copyWith(
       padding: EdgeInsets.zero,
       titleLeadingGap: 1,
@@ -349,7 +349,7 @@ void main() {
       widgetCrossAxisAlignment: CrossAxisAlignment.start,
     );
     expect(styled.backgroundColor, Colors.red);
-    for (final p in ToastPosition.values) {
+    for (final p in MyToastPosition.values) {
       expect(p.tween().end, Offset.zero);
       expect(p.dismissDirection(), isNotNull);
     }

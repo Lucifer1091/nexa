@@ -6,7 +6,7 @@ import 'range.dart';
 
 /// Conversions between [DateTime] and Flutter's [TimeOfDay] and
 /// [DateTimeRange].
-extension DateTimeFlutterConversions on DateTime {
+extension MyDateTimeFlutterConversions on DateTime {
   /// Converts the [DateTime] value to a [TimeOfDay] object.
   ///
   /// Returns the [TimeOfDay] object.
@@ -37,7 +37,7 @@ extension DateTimeFlutterConversions on DateTime {
 }
 
 /// [DateTimeRange] checks for nullable [DateTime] values.
-extension DateTimeWithinRange on DateTime? {
+extension MyDateTimeWithinRange on DateTime? {
   /// Checks if a [DateTime] is within a given [DateTimeRange].
   ///
   /// Returns `true` if this [DateTime] is not null and falls within the provided
@@ -58,7 +58,7 @@ extension DateTimeWithinRange on DateTime? {
 }
 
 /// Parses strings into Flutter's [TimeOfDay].
-extension ParseTimeOfDay on String? {
+extension MyParseTimeOfDay on String? {
   /// Converts the string to a [TimeOfDay] object using the 'hh:mm a' format.
   ///
   /// The string must be in the format 'hh:mm a', for example, '02:30 PM'.

@@ -7,7 +7,7 @@ import '../text/my_text.dart';
 
 /// Builds the widget for the current, animated [number], with the optional
 /// [child] that was passed to [MyNumberTicker.builder].
-typedef NumberTickerBuilder = Widget Function(
+typedef MyNumberTickerBuilder = Widget Function(
   BuildContext context,
   num number,
   Widget? child,
@@ -63,7 +63,7 @@ class MyNumberTicker extends StatelessWidget {
   /// Builds the content from the animated number.
   ///
   /// Only set by [MyNumberTicker.builder].
-  final NumberTickerBuilder? builder;
+  final MyNumberTickerBuilder? builder;
 
   /// A subtree passed to [builder] that does not depend on the animated number.
   final Widget? child;
@@ -91,7 +91,7 @@ class MyNumberTicker extends StatelessWidget {
 
     if (formatter != null) {
       final textStyle = style;
-      return AnimatedValueBuilder(
+      return MyAnimatedValueBuilder(
         value: number.toDouble(),
         duration: duration,
         curve: curve,
@@ -102,7 +102,7 @@ class MyNumberTicker extends StatelessWidget {
       );
     }
 
-    return AnimatedValueBuilder(
+    return MyAnimatedValueBuilder(
       value: number.toDouble(),
       duration: duration,
       curve: curve,

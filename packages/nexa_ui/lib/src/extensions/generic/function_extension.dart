@@ -14,7 +14,7 @@ import 'package:material_ui/material_ui.dart';
 ///   debugPrint('Executed after current frame');
 /// }).schedulerBinding;
 /// ```
-extension FunctionExtension on void Function() {
+extension MyFunctionExtension on void Function() {
   /// Schedules this callback using [SchedulerBinding.addPostFrameCallback].
   ///
   /// The callback runs once after the current frame is rendered.

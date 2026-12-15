@@ -58,9 +58,9 @@ class MyChatPage extends StatelessWidget {
             color: context.colorScheme.primaryForeground,
           ),
           type: MyChatBubbleType.tail.copyWith(
-            position: () => AxisDirectional.end,
+            position: () => MyAxisDirectional.end,
           ),
-          alignment: AxisAlignmentDirectional.end,
+          alignment: MyAxisAlignmentDirectional.end,
           children: [
             MyChatBubble(
               child: Text(
@@ -80,10 +80,10 @@ class MyChatPage extends StatelessWidget {
             initials: 'JO',
             size: MyAvatarSize.small,
           ),
-          alignment: AxisAlignmentDirectional.start,
+          alignment: MyAxisAlignmentDirectional.start,
           type: MyChatBubbleType.tail.copyWith(
-            position: () => AxisDirectional.start,
-            tailAlignment: () => AxisAlignmentDirectional.end,
+            position: () => MyAxisDirectional.start,
+            tailAlignment: () => MyAxisAlignmentDirectional.end,
           ),
           children: const [
             MyChatBubble(child: Text('Around 6 or 7?')),
@@ -95,9 +95,9 @@ class MyChatPage extends StatelessWidget {
           textStyle: context.textTheme.bodyMedium.copyWith(
             color: context.colorScheme.primaryForeground,
           ),
-          alignment: AxisAlignmentDirectional.end,
+          alignment: MyAxisAlignmentDirectional.end,
           type: MyChatBubbleType.tail.copyWith(
-            position: () => AxisDirectional.end,
+            position: () => MyAxisDirectional.end,
           ),
           child: const Text('SIX SEVENNN \u{1F924}\u{1F92A}'),
         ),
@@ -111,10 +111,10 @@ class MyChatPage extends StatelessWidget {
             initials: 'JO',
             size: MyAvatarSize.small,
           ),
-          alignment: AxisAlignmentDirectional.start,
+          alignment: MyAxisAlignmentDirectional.start,
           type: MyChatBubbleType.tail.copyWith(
-            position: () => AxisDirectional.start,
-            tailAlignment: () => AxisAlignmentDirectional.end,
+            position: () => MyAxisDirectional.start,
+            tailAlignment: () => MyAxisAlignmentDirectional.end,
           ),
           children: const [
             MyChatBubble(child: Text('?')),
@@ -135,9 +135,9 @@ class MyChatPage extends StatelessWidget {
             color: context.colorScheme.primaryForeground,
           ),
           type: MyChatBubbleType.tail.copyWith(
-            position: () => AxisDirectional.end,
+            position: () => MyAxisDirectional.end,
           ),
-          alignment: AxisAlignmentDirectional.end,
+          alignment: MyAxisAlignmentDirectional.end,
           children: const [
             MyChatBubble(
               child: Text(
@@ -157,10 +157,10 @@ class MyChatPage extends StatelessWidget {
             initials: 'JO',
             size: MyAvatarSize.small,
           ),
-          alignment: AxisAlignmentDirectional.start,
+          alignment: MyAxisAlignmentDirectional.start,
           type: MyChatBubbleType.tail.copyWith(
-            position: () => AxisDirectional.start,
-            tailAlignment: () => AxisAlignmentDirectional.end,
+            position: () => MyAxisDirectional.start,
+            tailAlignment: () => MyAxisAlignmentDirectional.end,
           ),
           children: const [
             MyChatBubble(child: Text('Around 6 or 7?')),
@@ -168,7 +168,7 @@ class MyChatPage extends StatelessWidget {
           ],
         ),
         MyChatReaction(
-          alignment: AxisAlignmentDirectional.end,
+          alignment: MyAxisAlignmentDirectional.end,
           reaction: MyChatReactionContainer(
             child: Row(
               mainAxisSize: MainAxisSize.min,
@@ -181,9 +181,9 @@ class MyChatPage extends StatelessWidget {
             textStyle: context.textTheme.bodyMedium.copyWith(
               color: context.colorScheme.primaryForeground,
             ),
-            alignment: AxisAlignmentDirectional.end,
+            alignment: MyAxisAlignmentDirectional.end,
             type: MyChatBubbleType.tail.copyWith(
-              position: () => AxisDirectional.end,
+              position: () => MyAxisDirectional.end,
             ),
             child: const Text('SIX SEVENNN \u{1F924}\u{1F92A}'),
           ),
@@ -198,10 +198,10 @@ class MyChatPage extends StatelessWidget {
             initials: 'JO',
             size: MyAvatarSize.small,
           ),
-          alignment: AxisAlignmentDirectional.start,
+          alignment: MyAxisAlignmentDirectional.start,
           type: MyChatBubbleType.tail.copyWith(
-            position: () => AxisDirectional.start,
-            tailAlignment: () => AxisAlignmentDirectional.end,
+            position: () => MyAxisDirectional.start,
+            tailAlignment: () => MyAxisAlignmentDirectional.end,
           ),
           children: [
             const MyChatBubble(child: Text('?')),
@@ -247,18 +247,18 @@ class _ChatPlaygroundExampleState extends State<_ChatPlaygroundExample> {
     (label: 'Sharp Corner', value: _ChatPlaygroundType.sharpCorner),
   ];
 
-  static const _positionOptions = <({String label, AxisDirectional value})>[
-    (label: 'Start', value: AxisDirectional.start),
-    (label: 'End', value: AxisDirectional.end),
-    (label: 'Up', value: AxisDirectional.up),
-    (label: 'Down', value: AxisDirectional.down),
+  static const _positionOptions = <({String label, MyAxisDirectional value})>[
+    (label: 'Start', value: MyAxisDirectional.start),
+    (label: 'End', value: MyAxisDirectional.end),
+    (label: 'Up', value: MyAxisDirectional.up),
+    (label: 'Down', value: MyAxisDirectional.down),
   ];
 
   static const _alignmentOptions =
-      <({String label, AxisAlignmentDirectional value})>[
-        (label: 'Start', value: AxisAlignmentDirectional.start),
-        (label: 'Center', value: AxisAlignmentDirectional.center),
-        (label: 'End', value: AxisAlignmentDirectional.end),
+      <({String label, MyAxisAlignmentDirectional value})>[
+        (label: 'Start', value: MyAxisAlignmentDirectional.start),
+        (label: 'Center', value: MyAxisAlignmentDirectional.center),
+        (label: 'End', value: MyAxisAlignmentDirectional.end),
       ];
 
   static const _tailBehaviorOptions = <({String label, MyTailBehavior value})>[
@@ -267,12 +267,13 @@ class _ChatPlaygroundExampleState extends State<_ChatPlaygroundExample> {
     (label: 'Last', value: MyTailBehavior.last),
   ];
 
-  AxisDirectional selfPosition = AxisDirectional.end;
-  AxisDirectional otherPosition = AxisDirectional.start;
-  AxisAlignmentDirectional selfAlignment = AxisAlignmentDirectional.end;
-  AxisAlignmentDirectional otherAlignment = AxisAlignmentDirectional.start;
-  AxisAlignmentDirectional selfTailAlignment = AxisAlignmentDirectional.end;
-  AxisAlignmentDirectional otherTailAlignment = AxisAlignmentDirectional.end;
+  MyAxisDirectional selfPosition = MyAxisDirectional.end;
+  MyAxisDirectional otherPosition = MyAxisDirectional.start;
+  MyAxisAlignmentDirectional selfAlignment = MyAxisAlignmentDirectional.end;
+  MyAxisAlignmentDirectional otherAlignment = MyAxisAlignmentDirectional.start;
+  MyAxisAlignmentDirectional selfTailAlignment = MyAxisAlignmentDirectional.end;
+  MyAxisAlignmentDirectional otherTailAlignment =
+      MyAxisAlignmentDirectional.end;
   MyTailBehavior selfBehavior = MyTailBehavior.last;
   MyTailBehavior otherBehavior = MyTailBehavior.last;
   _ChatPlaygroundType type = _ChatPlaygroundType.tail;
@@ -307,12 +308,12 @@ class _ChatPlaygroundExampleState extends State<_ChatPlaygroundExample> {
 
   void _reset() {
     setState(() {
-      selfPosition = AxisDirectional.end;
-      otherPosition = AxisDirectional.start;
-      selfAlignment = AxisAlignmentDirectional.end;
-      otherAlignment = AxisAlignmentDirectional.start;
-      selfTailAlignment = AxisAlignmentDirectional.end;
-      otherTailAlignment = AxisAlignmentDirectional.end;
+      selfPosition = MyAxisDirectional.end;
+      otherPosition = MyAxisDirectional.start;
+      selfAlignment = MyAxisAlignmentDirectional.end;
+      otherAlignment = MyAxisAlignmentDirectional.start;
+      selfTailAlignment = MyAxisAlignmentDirectional.end;
+      otherTailAlignment = MyAxisAlignmentDirectional.end;
       selfBehavior = MyTailBehavior.last;
       otherBehavior = MyTailBehavior.last;
       type = _ChatPlaygroundType.tail;
@@ -388,7 +389,7 @@ class _ChatPlaygroundExampleState extends State<_ChatPlaygroundExample> {
             ),
           ],
         ),
-        const Gap(8),
+        const MyGap(8),
         _ChatPlaygroundControls(
           children: [
             _select<_ChatPlaygroundType>(
@@ -398,42 +399,42 @@ class _ChatPlaygroundExampleState extends State<_ChatPlaygroundExample> {
               options: _typeOptions,
               onChanged: (value) => setState(() => type = value),
             ),
-            _select<AxisDirectional>(
+            _select<MyAxisDirectional>(
               context: context,
               label: 'Self Position',
               value: selfPosition,
               options: _positionOptions,
               onChanged: (value) => setState(() => selfPosition = value),
             ),
-            _select<AxisDirectional>(
+            _select<MyAxisDirectional>(
               context: context,
               label: 'Other Position',
               value: otherPosition,
               options: _positionOptions,
               onChanged: (value) => setState(() => otherPosition = value),
             ),
-            _select<AxisAlignmentDirectional>(
+            _select<MyAxisAlignmentDirectional>(
               context: context,
               label: 'Self Alignment',
               value: selfAlignment,
               options: _alignmentOptions,
               onChanged: (value) => setState(() => selfAlignment = value),
             ),
-            _select<AxisAlignmentDirectional>(
+            _select<MyAxisAlignmentDirectional>(
               context: context,
               label: 'Other Alignment',
               value: otherAlignment,
               options: _alignmentOptions,
               onChanged: (value) => setState(() => otherAlignment = value),
             ),
-            _select<AxisAlignmentDirectional>(
+            _select<MyAxisAlignmentDirectional>(
               context: context,
               label: 'Self Tail Align',
               value: selfTailAlignment,
               options: _alignmentOptions,
               onChanged: (value) => setState(() => selfTailAlignment = value),
             ),
-            _select<AxisAlignmentDirectional>(
+            _select<MyAxisAlignmentDirectional>(
               context: context,
               label: 'Other Tail Align',
               value: otherTailAlignment,

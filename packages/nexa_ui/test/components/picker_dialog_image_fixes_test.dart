@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:nexa_ui/nexa_ui.dart';
+import 'package:nexa_ui/src/widgets/components/image_viewer/my_gallery_view_wrapper.dart';
 
 import '../support/pump.dart';
 

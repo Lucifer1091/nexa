@@ -15,7 +15,7 @@ class MyHomePage extends StatefulWidget {
 }
 
 class _MyHomePageState extends State<MyHomePage> {
-  TextEditController controller = TextEditController();
+  MyTextEditController controller = MyTextEditController();
 
   @override
   Widget build(BuildContext context) {

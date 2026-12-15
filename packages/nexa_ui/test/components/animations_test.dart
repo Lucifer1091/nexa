@@ -10,11 +10,11 @@ const _box = SizedBox(width: 40, height: 40, child: Text('box'));
 
 void main() {
   group('one-shot animations', () {
-    testWidgets('AnimatedBlur animates between blur values', (tester) async {
-      await pumpApp(tester, const AnimatedBlur(blur: 0, child: _box));
+    testWidgets('MyAnimatedBlur animates between blur values', (tester) async {
+      await pumpApp(tester, const MyAnimatedBlur(blur: 0, child: _box));
       await tester.pumpWidget(
         buildTestApp(
-          const AnimatedBlur(
+          const MyAnimatedBlur(
             blur: 10,
             clipToBounds: true,
             duration: Duration(milliseconds: 200),
@@ -25,19 +25,19 @@ void main() {
       await tester.pump(const Duration(milliseconds: 100));
       await tester.pump(const Duration(milliseconds: 200));
       await tester.pumpWidget(
-        buildTestApp(const AnimatedBlur(enabled: false, child: _box)),
+        buildTestApp(const MyAnimatedBlur(enabled: false, child: _box)),
       );
       await tester.pumpAndSettle();
       expect(find.text('box'), findsOneWidget);
       await disposeApp(tester);
     });
 
-    testWidgets('AnimatedBounce bounces in and settles at endScale', (
+    testWidgets('MyAnimatedBounce bounces in and settles at endScale', (
       tester,
     ) async {
       await pumpApp(
         tester,
-        const AnimatedBounce(
+        const MyAnimatedBounce(
           duration: Duration(milliseconds: 300),
           child: _box,
         ),
@@ -53,7 +53,7 @@ void main() {
       await disposeApp(tester);
     });
 
-    testWidgets('AnimatedFadeScale fades in after its delay', (tester) async {
+    testWidgets('MyAnimatedFadeScale fades in after its delay', (tester) async {
       double opacity() => tester
           .widget<FadeTransition>(
             find
@@ -68,7 +68,7 @@ void main() {
 
       await pumpApp(
         tester,
-        const AnimatedFadeScale(
+        const MyAnimatedFadeScale(
           delay: Duration(milliseconds: 100),
           reverseCurve: Curves.easeIn,
           child: _box,
@@ -82,7 +82,7 @@ void main() {
       // A driven value overrides the automatic animation.
       await tester.pumpWidget(
         buildTestApp(
-          const AnimatedFadeScale(
+          const MyAnimatedFadeScale(
             value: 0.5,
             curve: Curves.linear,
             child: _box,
@@ -94,11 +94,11 @@ void main() {
       await disposeApp(tester);
     });
 
-    testWidgets('AnimatedFadeSlide reports completion on key change', (
+    testWidgets('MyAnimatedFadeSlide reports completion on key change', (
       tester,
     ) async {
       var done = 0;
-      Widget build(Object key) => AnimatedFadeSlide(
+      Widget build(Object key) => MyAnimatedFadeSlide(
         transitionKey: key,
         onTransitionComplete: () => done++,
         child: Text('slide $key'),
@@ -116,9 +116,9 @@ void main() {
         buildTestApp(
           Column(
             children: [
-              AnimatedFadeSlide.fast(child: const Text('fast')),
-              AnimatedFadeSlide.slow(child: const Text('slow')),
-              const AnimatedFadeSlide(
+              MyAnimatedFadeSlide.fast(child: const Text('fast')),
+              MyAnimatedFadeSlide.slow(child: const Text('slow')),
+              const MyAnimatedFadeSlide(
                 animateOnInitialBuild: false,
                 child: Text('static'),
               ),
@@ -131,12 +131,12 @@ void main() {
       await disposeApp(tester);
     });
 
-    testWidgets('AnimatedOnTap scales down and calls onTap', (tester) async {
+    testWidgets('MyAnimatedOnTap scales down and calls onTap', (tester) async {
       var taps = 0;
       await pumpApp(
         tester,
         Center(
-          child: AnimatedOnTap(onTap: () => taps++, child: _box),
+          child: MyAnimatedOnTap(onTap: () => taps++, child: _box),
         ),
       );
       final gesture = await tester.startGesture(
@@ -149,12 +149,12 @@ void main() {
       await disposeApp(tester);
     });
 
-    testWidgets('disabled AnimatedOnTap ignores taps', (tester) async {
+    testWidgets('disabled MyAnimatedOnTap ignores taps', (tester) async {
       var taps = 0;
       await pumpApp(
         tester,
         Center(
-          child: AnimatedOnTap(
+          child: MyAnimatedOnTap(
             enabled: false,
             onTap: () => taps++,
             child: _box,
@@ -167,14 +167,14 @@ void main() {
       await disposeApp(tester);
     });
 
-    testWidgets('AnimatedValueBuilder interpolates to the new value', (
+    testWidgets('MyAnimatedValueBuilder interpolates to the new value', (
       tester,
     ) async {
       final values = <double>[];
       var ended = 0;
       Widget build(double v) => Column(
         children: [
-          AnimatedValueBuilder<double>(
+          MyAnimatedValueBuilder<double>(
             value: v,
             initialValue: 0,
             duration: const Duration(milliseconds: 200),
@@ -184,12 +184,12 @@ void main() {
               return Text('v=${value.toStringAsFixed(1)}');
             },
           ),
-          AnimatedValueBuilder<double>.raw(
+          MyAnimatedValueBuilder<double>.raw(
             value: v,
             duration: const Duration(milliseconds: 200),
             builder: (context, a, b, t, child) => Text('raw $a $b'),
           ),
-          AnimatedValueBuilder<double>.animation(
+          MyAnimatedValueBuilder<double>.animation(
             value: v,
             duration: const Duration(milliseconds: 200),
             builder: (context, animation) => Text('anim ${animation.value}'),
@@ -209,12 +209,12 @@ void main() {
     });
 
     testWidgets(
-      'AnimatedValueBuilder does not call onEnd for the start value',
+      'MyAnimatedValueBuilder does not call onEnd for the start value',
       (tester) async {
         var ended = 0;
         await pumpApp(
           tester,
-          AnimatedValueBuilder<double>(
+          MyAnimatedValueBuilder<double>(
             value: 1,
             duration: const Duration(milliseconds: 200),
             onEnd: (_) => ended++,
@@ -227,10 +227,10 @@ void main() {
       },
     );
 
-    testWidgets('AnimatedShake shakes when enabled and settles when not', (
+    testWidgets('MyAnimatedShake shakes when enabled and settles when not', (
       tester,
     ) async {
-      Widget build(bool enabled) => AnimatedShake(
+      Widget build(bool enabled) => MyAnimatedShake(
         enabled: enabled,
         delay: const Duration(milliseconds: 50),
         child: _box,
@@ -245,7 +245,7 @@ void main() {
     });
   });
 
-  group('AnimatedHover', () {
+  group('MyAnimatedHover', () {
     testWidgets('reports hover state and taps', (tester) async {
       var taps = 0;
       final states = <bool>[];
@@ -255,7 +255,7 @@ void main() {
           child: SizedBox(
             width: 200,
             height: 200,
-            child: AnimatedHover(
+            child: MyAnimatedHover(
               depth: 8,
               shadow: const BoxShadow(blurRadius: 4),
               onTap: () => taps++,
@@ -270,7 +270,7 @@ void main() {
           ),
         ),
       );
-      final center = tester.getCenter(find.byType(AnimatedHover));
+      final center = tester.getCenter(find.byType(MyAnimatedHover));
       final mouse = await tester.createGesture(kind: PointerDeviceKind.mouse);
       addTearDown(mouse.removePointer);
       await mouse.addPointer(location: Offset.zero);
@@ -283,7 +283,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(states.last, isFalse);
 
-      await tester.tap(find.byType(AnimatedHover));
+      await tester.tap(find.byType(MyAnimatedHover));
       await tester.pumpAndSettle();
       expect(taps, 1);
       await disposeApp(tester);
@@ -291,11 +291,11 @@ void main() {
   });
 
   group('repeating animations', () {
-    testWidgets('RippleWave repeats and stops when removed', (tester) async {
+    testWidgets('MyRippleWave repeats and stops when removed', (tester) async {
       await pumpApp(
         tester,
         const Center(
-          child: RippleWave(
+          child: MyRippleWave(
             color: Color(0xFF2196F3),
             duration: Duration(milliseconds: 300),
             waveCount: 3,
@@ -309,7 +309,7 @@ void main() {
       await disposeApp(tester);
     });
 
-    testWidgets('RippleWave with an external controller', (tester) async {
+    testWidgets('MyRippleWave with an external controller', (tester) async {
       final controller = AnimationController(
         vsync: const TestVSync(),
         duration: const Duration(milliseconds: 300),
@@ -318,7 +318,7 @@ void main() {
       await pumpApp(
         tester,
         Center(
-          child: RippleWave(
+          child: MyRippleWave(
             animationController: controller,
             childTween: Tween(begin: 0.5, end: 1),
             child: _box,
@@ -329,7 +329,7 @@ void main() {
       await tester.pump();
       await tester.pumpWidget(
         buildTestApp(
-          const Center(child: RippleWave(repeat: false, child: _box)),
+          const Center(child: MyRippleWave(repeat: false, child: _box)),
         ),
       );
       await tester.pumpAndSettle();
@@ -337,13 +337,13 @@ void main() {
     });
 
     for (final mode in MyRepeatMode.values) {
-      testWidgets('RepeatedAnimationBuilder $mode cycles values', (
+      testWidgets('MyRepeatedAnimationBuilder $mode cycles values', (
         tester,
       ) async {
         final seen = <double>{};
         await pumpApp(
           tester,
-          RepeatedAnimationBuilder<double>(
+          MyRepeatedAnimationBuilder<double>(
             start: 0,
             end: 100,
             mode: mode,
@@ -363,7 +363,7 @@ void main() {
         // Pausing stops value changes.
         await tester.pumpWidget(
           buildTestApp(
-            RepeatedAnimationBuilder<double>.animation(
+            MyRepeatedAnimationBuilder<double>.animation(
               start: 0,
               end: 100,
               mode: mode,
@@ -386,17 +386,17 @@ void main() {
       final nexts = <int>[];
       await pumpApp(
         tester,
-        AnimatedTextKit(
+        MyAnimatedTextKit(
           isRepeatingAnimation: false,
           pause: const Duration(milliseconds: 100),
           onFinished: () => finished++,
           onNext: (i, last) => nexts.add(i),
           texts: [
-            AnimatedTypewriter(
+            MyAnimatedTypewriter(
               'hello',
               speed: const Duration(milliseconds: 10),
             ),
-            AnimatedTextReveal(
+            MyAnimatedTextReveal(
               'world',
               duration: const Duration(milliseconds: 100),
             ),
@@ -415,7 +415,7 @@ void main() {
     });
 
     test('typewriter remaining time scales with the animation progress', () {
-      final typewriter = AnimatedTypewriter(
+      final typewriter = MyAnimatedTypewriter(
         'abcd',
         speed: const Duration(milliseconds: 10),
       );
@@ -436,12 +436,12 @@ void main() {
     testWidgets('a shorter texts list restarts from the first text', (
       tester,
     ) async {
-      Widget build(List<String> texts) => AnimatedTextKit(
+      Widget build(List<String> texts) => MyAnimatedTextKit(
         repeatForever: true,
         pause: const Duration(milliseconds: 10),
         texts: [
           for (final text in texts)
-            AnimatedTextReveal(
+            MyAnimatedTextReveal(
               text,
               duration: const Duration(milliseconds: 20),
             ),
@@ -462,13 +462,13 @@ void main() {
       var taps = 0;
       await pumpApp(
         tester,
-        AnimatedTextKit(
+        MyAnimatedTextKit(
           repeatForever: true,
           displayFullTextOnTap: true,
           stopPauseOnTap: true,
           onTap: () => taps++,
           texts: [
-            AnimatedTypewriter(
+            MyAnimatedTypewriter(
               'abcdefgh',
               speed: const Duration(milliseconds: 50),
             ),
@@ -476,18 +476,18 @@ void main() {
         ),
       );
       await tester.pump(const Duration(milliseconds: 60));
-      await tester.tap(find.byType(AnimatedTextKit));
+      await tester.tap(find.byType(MyAnimatedTextKit));
       await tester.pump();
       expect(taps, 1);
       expect(find.textContaining('abcdefgh', findRichText: true), findsWidgets);
-      await tester.tap(find.byType(AnimatedTextKit));
+      await tester.tap(find.byType(MyAnimatedTextKit));
       await tester.pump(const Duration(milliseconds: 100));
       await disposeApp(tester);
     });
   });
 
   group('MyPageRoute', () {
-    for (final animation in [...PageRouteAnimation.values, null]) {
+    for (final animation in [...MyPageRouteAnimation.values, null]) {
       testWidgets('builds a $animation route that pushes and pops', (
         tester,
       ) async {
@@ -513,7 +513,7 @@ void main() {
   });
 
   group('state preservation', () {
-    testWidgets('AnimatedBlur keeps child state when the blur toggles', (
+    testWidgets('MyAnimatedBlur keeps child state when the blur toggles', (
       tester,
     ) async {
       final enabled = ValueNotifier(true);
@@ -522,7 +522,7 @@ void main() {
         tester,
         ValueListenableBuilder<bool>(
           valueListenable: enabled,
-          builder: (context, value, _) => AnimatedBlur(
+          builder: (context, value, _) => MyAnimatedBlur(
             enabled: value,
             clipToBounds: true,
             child: const StateProbe(),
@@ -547,7 +547,7 @@ void main() {
       await disposeApp(tester);
     });
 
-    testWidgets('AnimatedBounce does not replay for an equal child', (
+    testWidgets('MyAnimatedBounce does not replay for an equal child', (
       tester,
     ) async {
       final tick = ValueNotifier(0);
@@ -559,7 +559,7 @@ void main() {
         ListenableBuilder(
           listenable: Listenable.merge([tick, childKey]),
           // A new, non-const child on every rebuild.
-          builder: (context, _) => AnimatedBounce(
+          builder: (context, _) => MyAnimatedBounce(
             duration: const Duration(milliseconds: 300),
             child: SizedBox(key: childKey.value, width: 10, height: 10),
           ),
@@ -568,7 +568,7 @@ void main() {
       double scale() => tester
           .widget<ScaleTransition>(
             find.descendant(
-              of: find.byType(AnimatedBounce),
+              of: find.byType(MyAnimatedBounce),
               matching: find.byType(ScaleTransition),
             ),
           )
@@ -590,7 +590,7 @@ void main() {
       await disposeApp(tester);
     });
 
-    testWidgets('AnimatedFadeScale does not replay for an equal child', (
+    testWidgets('MyAnimatedFadeScale does not replay for an equal child', (
       tester,
     ) async {
       final tick = ValueNotifier(0);
@@ -601,7 +601,7 @@ void main() {
         tester,
         ListenableBuilder(
           listenable: Listenable.merge([tick, childKey]),
-          builder: (context, _) => AnimatedFadeScale(
+          builder: (context, _) => MyAnimatedFadeScale(
             duration: const Duration(milliseconds: 300),
             child: SizedBox(key: childKey.value, width: 10, height: 10),
           ),
@@ -610,7 +610,7 @@ void main() {
       double opacity() => tester
           .widget<FadeTransition>(
             find.descendant(
-              of: find.byType(AnimatedFadeScale),
+              of: find.byType(MyAnimatedFadeScale),
               matching: find.byType(FadeTransition),
             ),
           )

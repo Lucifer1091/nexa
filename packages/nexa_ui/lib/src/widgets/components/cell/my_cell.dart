@@ -279,7 +279,7 @@ class _MyCellState extends State<MyCell> {
                                 size: 24,
                                 color: style.leftIconColor,
                               ),
-                          const Gap(12),
+                          const MyGap(12),
                         ],
                         Expanded(
                           child: Column(
@@ -304,7 +304,7 @@ class _MyCellState extends State<MyCell> {
                                       widget.title != null) &&
                                   (widget.descriptionWidget != null ||
                                       widget.description.isNotBlank))
-                                const Gap(4),
+                                const MyGap(4),
                               if (widget.descriptionWidget != null)
                                 widget.descriptionWidget!
                               else if (widget.description.isNotBlank)

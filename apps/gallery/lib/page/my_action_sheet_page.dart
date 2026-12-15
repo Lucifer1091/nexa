@@ -31,43 +31,43 @@ class IconWithBackground extends StatelessWidget {
 
 const _nums = ['1', '2', '3', '4'];
 
-List<ActionSheetItem> _gridItems = [
-  ActionSheetItem(
+List<MyActionSheetItem> _gridItems = [
+  MyActionSheetItem(
     label: 'WeChat',
     icon: Image.asset('assets/img/td_action_sheet_1.png'),
     group: 'Share to',
   ),
-  ActionSheetItem(
+  MyActionSheetItem(
     label: 'Moments',
     icon: Image.asset('assets/img/td_action_sheet_2.png'),
     group: 'Share to',
   ),
-  ActionSheetItem(
+  MyActionSheetItem(
     label: 'QQ',
     icon: Image.asset('assets/img/td_action_sheet_3.png'),
     group: 'Share to',
   ),
-  ActionSheetItem(
+  MyActionSheetItem(
     label: 'WeChat',
     icon: Image.asset('assets/img/td_action_sheet_4.png'),
     group: 'Share to',
   ),
-  ActionSheetItem(
+  MyActionSheetItem(
     label: 'Favorites',
     icon: const IconWithBackground(icon: LucideIcons.star),
     group: 'Share to',
   ),
-  ActionSheetItem(
+  MyActionSheetItem(
     label: 'Refresh',
     icon: const IconWithBackground(icon: LucideIcons.refreshCcw),
     group: 'Share to',
   ),
-  ActionSheetItem(
+  MyActionSheetItem(
     label: 'Download',
     icon: const IconWithBackground(icon: LucideIcons.download),
     group: 'Share to',
   ),
-  ActionSheetItem(
+  MyActionSheetItem(
     label: 'Copy',
     icon: const IconWithBackground(icon: LucideIcons.copy),
     group: 'Share to',
@@ -170,7 +170,9 @@ Widget _buildBaseListActionSheet(BuildContext context) {
       MyActionSheet(
         context,
         visible: true,
-        items: _nums.map((e) => ActionSheetItem(label: 'Options $e')).toList(),
+        items: _nums
+            .map((e) => MyActionSheetItem(label: 'Options $e'))
+            .toList(),
       );
     },
   );
@@ -187,7 +189,9 @@ Widget _buildDescListActionSheet(BuildContext context) {
         context,
         visible: true,
         description: 'Action Panel',
-        items: _nums.map((e) => ActionSheetItem(label: 'Options $e')).toList(),
+        items: _nums
+            .map((e) => MyActionSheetItem(label: 'Options $e'))
+            .toList(),
       );
     },
   );
@@ -205,7 +209,7 @@ Widget _buildIconListActionSheet(BuildContext context) {
         visible: true,
         items: _nums
             .map(
-              (e) => ActionSheetItem(
+              (e) => MyActionSheetItem(
                 label: 'Options $e',
                 icon: const Icon(LucideIcons.layoutDashboard),
               ),
@@ -227,19 +231,19 @@ Widget _buildBadgeListActionSheet(BuildContext context) {
         context,
         visible: true,
         items: [
-          ActionSheetItem(
+          MyActionSheetItem(
             label: 'Options 1',
             badge: const MyBadge(MyBadgeType.redPoint),
           ),
-          ActionSheetItem(
+          MyActionSheetItem(
             label: 'Options 2',
             badge: const MyBadge(MyBadgeType.message, count: 8),
           ),
-          ActionSheetItem(
+          MyActionSheetItem(
             label: 'Options 3',
             badge: const MyBadge(MyBadgeType.message, count: 99),
           ),
-          ActionSheetItem(
+          MyActionSheetItem(
             label: 'Options 4',
             badge: const MyBadge(MyBadgeType.message, message: '99+'),
           ),
@@ -301,19 +305,19 @@ Widget _buildPaginationGridActionSheet(BuildContext context) {
         showPagination: true,
         items: [
           ..._gridItems,
-          ActionSheetItem(
+          MyActionSheetItem(
             label: 'Android',
             icon: const IconWithBackground(icon: LucideIcons.play),
           ),
-          ActionSheetItem(
+          MyActionSheetItem(
             label: 'Apple',
             icon: const IconWithBackground(icon: LucideIcons.apple),
           ),
-          ActionSheetItem(
+          MyActionSheetItem(
             label: 'Chrome',
             icon: const IconWithBackground(icon: LucideIcons.globe),
           ),
-          ActionSheetItem(
+          MyActionSheetItem(
             label: 'Github',
             icon: const IconWithBackground(icon: LucideIcons.star),
           ),
@@ -338,23 +342,23 @@ Widget _buildScrollGridActionSheet(BuildContext context) {
         scrollable: true,
         items: [
           ..._gridItems,
-          ActionSheetItem(
+          MyActionSheetItem(
             label: 'Android',
             icon: const IconWithBackground(icon: LucideIcons.play),
           ),
-          ActionSheetItem(
+          MyActionSheetItem(
             label: 'Apple',
             icon: const IconWithBackground(icon: LucideIcons.apple),
           ),
-          ActionSheetItem(
+          MyActionSheetItem(
             label: 'Chrome',
             icon: const IconWithBackground(icon: LucideIcons.globe),
           ),
-          ActionSheetItem(
+          MyActionSheetItem(
             label: 'Github',
             icon: const IconWithBackground(icon: LucideIcons.star),
           ),
-          ActionSheetItem(
+          MyActionSheetItem(
             label: 'Github',
             icon: const IconWithBackground(icon: LucideIcons.gitFork),
           ),
@@ -374,32 +378,32 @@ Widget _buildMultiScrollGridActionSheet(BuildContext context) {
       MyActionSheet.showGroupActionSheet(
         context,
         items: [
-          ActionSheetItem(
+          MyActionSheetItem(
             label: 'Allen',
             icon: Image.asset('assets/img/td_action_sheet_5.png'),
             group: 'Share with friends',
           ),
-          ActionSheetItem(
+          MyActionSheetItem(
             label: 'Nick',
             icon: Image.asset('assets/img/td_action_sheet_6.png'),
             group: 'Share with friends',
           ),
-          ActionSheetItem(
+          MyActionSheetItem(
             label: 'Jacky',
             icon: Image.asset('assets/img/td_action_sheet_7.png'),
             group: 'Share with friends',
           ),
-          ActionSheetItem(
+          MyActionSheetItem(
             label: 'Eric',
             icon: Image.asset('assets/img/td_action_sheet_8.png'),
             group: 'Share with friends',
           ),
-          ActionSheetItem(
+          MyActionSheetItem(
             label: 'Johnsc',
             icon: Image.asset('assets/img/td_action_sheet_5.png'),
             group: 'Share with friends',
           ),
-          ActionSheetItem(
+          MyActionSheetItem(
             label: 'Kevin',
             icon: Image.asset('assets/img/td_action_sheet_6.png'),
             group: 'Share with friends',
@@ -421,38 +425,38 @@ Widget _buildBadgeGridActionSheet(BuildContext context) {
       MyActionSheet.showGridActionSheet(
         context,
         items: [
-          ActionSheetItem(
+          MyActionSheetItem(
             label: 'WeChat',
             icon: Image.asset('assets/img/td_action_sheet_1.png'),
             badge: const MyBadge(MyBadgeType.message, message: 'NEW'),
           ),
-          ActionSheetItem(
+          MyActionSheetItem(
             label: 'Friends Circle',
             icon: Image.asset('assets/img/td_action_sheet_2.png'),
           ),
-          ActionSheetItem(
+          MyActionSheetItem(
             label: 'QQ',
             icon: Image.asset('assets/img/td_action_sheet_3.png'),
           ),
-          ActionSheetItem(
+          MyActionSheetItem(
             label: 'Enterprise WeChat',
             icon: Image.asset('assets/img/td_action_sheet_4.png'),
           ),
-          ActionSheetItem(
+          MyActionSheetItem(
             label: 'Collection',
             icon: const IconWithBackground(icon: LucideIcons.star),
             badge: const MyBadge(MyBadgeType.redPoint),
           ),
-          ActionSheetItem(
+          MyActionSheetItem(
             label: 'Refresh',
             icon: const IconWithBackground(icon: LucideIcons.refreshCcw),
           ),
-          ActionSheetItem(
+          MyActionSheetItem(
             label: 'Download',
             icon: const IconWithBackground(icon: LucideIcons.download),
             badge: const MyBadge(MyBadgeType.message, count: 8),
           ),
-          ActionSheetItem(
+          MyActionSheetItem(
             label: 'Copy',
             icon: const IconWithBackground(icon: LucideIcons.copy),
           ),
@@ -473,13 +477,13 @@ Widget _buildBaseListStateActionSheet(BuildContext context) {
         context,
         visible: true,
         items: [
-          ActionSheetItem(label: 'Default Options'),
-          ActionSheetItem(
+          MyActionSheetItem(label: 'Default Options'),
+          MyActionSheetItem(
             label: 'Custom Options',
             textStyle: TextStyle(color: context.colorScheme.primary),
           ),
-          ActionSheetItem(label: 'Disabled Options', disabled: true),
-          ActionSheetItem(
+          MyActionSheetItem(label: 'Disabled Options', disabled: true),
+          MyActionSheetItem(
             label: 'Warning Options',
             textStyle: TextStyle(color: context.colorScheme.destructive),
           ),
@@ -503,21 +507,21 @@ Widget _buildIconListStateActionSheet(BuildContext context) {
         context,
         visible: true,
         items: [
-          ActionSheetItem(
+          MyActionSheetItem(
             label: 'Default Options',
             icon: const Icon(LucideIcons.layoutDashboard),
           ),
-          ActionSheetItem(
+          MyActionSheetItem(
             label: 'Custom Options',
             icon: const Icon(LucideIcons.layoutDashboard),
             textStyle: TextStyle(color: context.colorScheme.primary),
           ),
-          ActionSheetItem(
+          MyActionSheetItem(
             label: 'Invalid Options',
             icon: const Icon(LucideIcons.layoutDashboard),
             disabled: true,
           ),
-          ActionSheetItem(
+          MyActionSheetItem(
             label: 'Warning Options',
             icon: const Icon(LucideIcons.layoutDashboard),
             textStyle: const TextStyle(color: Colors.red),
@@ -543,15 +547,15 @@ Widget _buildBadgeListCenterActionSheet(BuildContext context) {
         visible: true,
         description: 'Action Sheet',
         items: [
-          ActionSheetItem(
+          MyActionSheetItem(
             label: 'Options One',
             badge: const MyBadge(MyBadgeType.redPoint),
           ),
-          ActionSheetItem(
+          MyActionSheetItem(
             label: 'Options Two',
             badge: const MyBadge(MyBadgeType.message, count: 8),
           ),
-          ActionSheetItem(
+          MyActionSheetItem(
             label: 'Options Three',
             badge: const MyBadge(MyBadgeType.message, message: '99'),
           ),
@@ -574,7 +578,7 @@ Widget _buildIconListCenterActionSheet(BuildContext context) {
         description: 'Action Panel',
         items: _nums
             .map(
-              (e) => ActionSheetItem(
+              (e) => MyActionSheetItem(
                 label: 'Options $e',
                 icon: const Icon(LucideIcons.layoutDashboard),
               ),
@@ -599,7 +603,7 @@ Widget _buildBadgeListLeftActionSheet(BuildContext context) {
         align: MyActionSheetAlign.left,
         items: _nums
             .map(
-              (e) => ActionSheetItem(
+              (e) => MyActionSheetItem(
                 label: 'Options $e',
                 badge: const MyBadge(MyBadgeType.redPoint),
               ),
@@ -624,7 +628,7 @@ Widget _buildIconListLeftActionSheet(BuildContext context) {
         align: MyActionSheetAlign.left,
         items: _nums
             .map(
-              (e) => ActionSheetItem(
+              (e) => MyActionSheetItem(
                 label: 'Options $e',
                 icon: const Icon(LucideIcons.layoutDashboard),
               ),

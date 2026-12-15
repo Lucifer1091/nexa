@@ -125,7 +125,7 @@ class MyQuickSelectorWidget extends StatelessWidget {
             padding: const EdgeInsets.symmetric(vertical: 4),
             child: _buildButton(context, ranges.first),
           ),
-          const Gap(16),
+          const MyGap(16),
         ],
       ),
     );

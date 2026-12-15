@@ -9,9 +9,9 @@ import '../../extensions/misc/async.dart';
 /// If [future] is a [Future], this behaves like [MyFutureBuilder]. If it is
 /// already a value, [onSuccess] is called with it right away, or [onError] (or
 /// [inProgress]) when the value is null.
-class FutureOrBuilder<T> extends StatelessWidget {
-  /// Creates a [FutureOrBuilder].
-  const FutureOrBuilder({
+class MyFutureOrBuilder<T> extends StatelessWidget {
+  /// Creates a [MyFutureOrBuilder].
+  const MyFutureOrBuilder({
     required this.future,
     required this.onSuccess,
     required this.inProgress,

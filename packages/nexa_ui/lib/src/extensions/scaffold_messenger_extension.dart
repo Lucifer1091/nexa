@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 /// Convenience accessors for [ScaffoldMessenger] operations from [BuildContext].
-extension FHUScaffoldMessengerExtension on BuildContext {
+extension MyScaffoldMessengerExtension on BuildContext {
   /// The state from the closest instance of this class that encloses the given
   /// context.
   ScaffoldMessengerState get scaffoldMessenger => ScaffoldMessenger.of(this);

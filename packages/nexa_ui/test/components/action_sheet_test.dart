@@ -6,9 +6,9 @@ import 'package:nexa_ui/nexa_ui.dart';
 
 import '../support/pump.dart';
 
-List<ActionSheetItem> _items(int n, {bool icons = false, String? group}) => [
+List<MyActionSheetItem> _items(int n, {bool icons = false, String? group}) => [
   for (var i = 0; i < n; i++)
-    ActionSheetItem(
+    MyActionSheetItem(
       label: 'Option $i',
       icon: icons ? const Icon(Icons.star) : null,
       group: group,
@@ -57,12 +57,12 @@ void main() {
       align: MyActionSheetAlign.left,
       cancelText: 'Nope',
       items: [
-        ActionSheetItem(
+        MyActionSheetItem(
           label: 'Off',
           disabled: true,
           icon: const Icon(Icons.close),
         ),
-        ActionSheetItem(
+        MyActionSheetItem(
           label: 'Badge',
           icon: const Icon(Icons.mail),
           badge: const MyBadge(MyBadgeType.message, count: 3),
@@ -111,11 +111,11 @@ void main() {
     final context = await pumpNavContext(tester, size: _tall);
     MyActionSheet.showListActionSheet(
       context,
-      items: [ActionSheetItem(label: 'A')],
+      items: [MyActionSheetItem(label: 'A')],
     );
     MyActionSheet.showListActionSheet(
       context,
-      items: [ActionSheetItem(label: 'B')],
+      items: [MyActionSheetItem(label: 'B')],
     );
     await tester.pumpAndSettle();
     expect(find.text('A'), findsOneWidget);
@@ -165,7 +165,7 @@ void main() {
       context,
       items: [
         ..._items(10, icons: true),
-        ActionSheetItem(
+        MyActionSheetItem(
           label: 'Badged',
           icon: const Icon(Icons.mail),
           badge: const MyBadge(MyBadgeType.redPoint),
@@ -189,12 +189,12 @@ void main() {
       context,
       items: [
         ..._items(3, icons: true, group: 'Share'),
-        ActionSheetItem(
+        MyActionSheetItem(
           label: 'Copy',
           icon: const Icon(Icons.copy),
           group: 'Edit',
         ),
-        ActionSheetItem(label: 'Hidden'),
+        MyActionSheetItem(label: 'Hidden'),
       ],
       onSelected: (item, _) => selected.add(item.label),
     );

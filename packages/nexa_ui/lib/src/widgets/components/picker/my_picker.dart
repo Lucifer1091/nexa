@@ -28,10 +28,10 @@ class MyPicker {
   /// the Material bottom sheet default is used.
   static Future<T?> showMultiPicker<T>(
     BuildContext context, {
-    required MultiPickerCallback? onConfirm,
+    required MyMultiPickerCallback? onConfirm,
     required List<List<String>> data,
     String? title,
-    MultiPickerCallback? onCancel,
+    MyMultiPickerCallback? onCancel,
     List<int>? initialIndexes,
     Duration? duration,
     Color? barrierColor,
@@ -87,12 +87,12 @@ class MyPicker {
   /// the Material bottom sheet default is used.
   static Future<void> showMultiLinkedPicker(
     BuildContext context, {
-    required MultiPickerCallback? onConfirm,
+    required MyMultiPickerCallback? onConfirm,
     required Map data,
     required int columnNum,
     required List initialData,
     String? title,
-    MultiPickerCallback? onCancel,
+    MyMultiPickerCallback? onCancel,
     Duration? duration,
     Color? barrierColor,
     String? rightText,

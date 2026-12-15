@@ -58,7 +58,7 @@ class MyDividerPage extends StatelessWidget {
       child: Row(
         spacing: 16,
         children: [
-          Gap(4),
+          MyGap(4),
           MyText('Hello', textColor: context.colorScheme.mutedForeground),
           const MyDivider(direction: Axis.vertical),
           MyText('World', textColor: context.colorScheme.mutedForeground),

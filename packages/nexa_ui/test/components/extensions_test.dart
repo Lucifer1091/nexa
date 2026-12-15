@@ -90,7 +90,7 @@ void main() {
       late BuildContext ctx;
       await pumpApp(
         tester,
-        BreakpointProvider(
+        MyBreakpointProvider(
           child: Builder(
             builder: (context) {
               ctx = context;
@@ -100,11 +100,11 @@ void main() {
         ),
         size: const Size(700, 1000),
       );
-      expect(ctx.width, 700);
-      expect(ctx.height, 1000);
+      expect(ctx.screenWidth, 700);
+      expect(ctx.screenHeight, 1000);
       // BuildContext.size (the render box size) shadows the extension's
       // getter, so it must be called explicitly.
-      expect(ContextSizeExtension(ctx).size, const Size(700, 1000));
+      expect(MyContextSizeExtension(ctx).screenSize, const Size(700, 1000));
       expect(ctx.pw(10), 70);
       expect(ctx.ph(10), 100);
       expect(ctx.isPortrait, isTrue);
@@ -112,7 +112,7 @@ void main() {
       expect(ctx.isKeyboardShowing, isFalse);
       expect(ctx.pixelRatio, 1);
       expect(ctx.appBarHeight, kToolbarHeight);
-      expect(ctx.padding, EdgeInsets.zero);
+      expect(ctx.safePadding, EdgeInsets.zero);
       expect(ctx.viewPadding, EdgeInsets.zero);
       expect(ctx.mediaQuery, isA<MediaQueryData>());
       expect(ctx.textScaler.scale(1), 1);
@@ -122,9 +122,12 @@ void main() {
       expect(ctx.isExpanded, isFalse);
       expect(ctx.isLarge, isFalse);
       expect(ctx.isExtraLarge, isFalse);
-      expect(ctx.value(compact: 1, medium: 2), 2);
+      expect(ctx.responsiveValue(compact: 1, medium: 2), 2);
       var called = '';
-      ctx.callback(compact: () => called = 'c', medium: () => called = 'm');
+      ctx.responsiveCallback(
+        compact: () => called = 'c',
+        medium: () => called = 'm',
+      );
       expect(called, 'm');
       await disposeApp(tester);
     });
@@ -298,7 +301,7 @@ void main() {
       expect(a <= b, isTrue);
       expect(b > a, isTrue);
       expect(b >= a, isTrue);
-      expect(DateRange.set(jan1, jan5), a);
+      expect(MyDateRange.set(jan1, jan5), a);
       expect(a.setStart(DateTime(2024, 1, 2)).start, DateTime(2024, 1, 2));
       expect(a.setEnd(jan10).end, jan10);
       expect(
@@ -332,16 +335,16 @@ void main() {
       expect(a.toPrint(), contains('|'));
     });
 
-    test('TimeRange', () {
-      const day = TimeRange(
+    test('MyTimeRange', () {
+      const day = MyTimeRange(
         start: TimeOfDay(hour: 9, minute: 0),
         end: TimeOfDay(hour: 17, minute: 0),
       );
-      const night = TimeRange(
+      const night = MyTimeRange(
         start: TimeOfDay(hour: 22, minute: 0),
         end: TimeOfDay(hour: 6, minute: 0),
       );
-      const moment = TimeRange(
+      const moment = MyTimeRange(
         start: TimeOfDay(hour: 12, minute: 0),
         end: TimeOfDay(hour: 12, minute: 0),
       );
@@ -364,7 +367,7 @@ void main() {
       );
       expect(
         day,
-        const TimeRange(
+        const MyTimeRange(
           start: TimeOfDay(hour: 9, minute: 0),
           end: TimeOfDay(hour: 17, minute: 0),
         ),
@@ -468,7 +471,7 @@ void main() {
       await disposeApp(tester);
     });
 
-    testWidgets('context.width reads MediaQuery, not the render box', (
+    testWidgets('context.screenWidth reads MediaQuery, not the render box', (
       tester,
     ) async {
       late BuildContext ctx;
@@ -489,8 +492,8 @@ void main() {
         ),
         size: const Size(700, 1000),
       );
-      expect(ctx.width, 700);
-      expect(ctx.height, 1000);
+      expect(ctx.screenWidth, 700);
+      expect(ctx.screenHeight, 1000);
       // The instance member wins: this is the render box size.
       expect(ctx.size, const Size(100, 50));
       await disposeApp(tester);

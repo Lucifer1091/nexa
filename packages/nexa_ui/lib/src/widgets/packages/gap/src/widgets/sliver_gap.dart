@@ -8,12 +8,12 @@ import 'gap.dart';
 ///
 /// See also:
 ///
-///  * [Gap], the render box version of this widget.
-class SliverGap extends LeafRenderObjectWidget {
+///  * [MyGap], the render box version of this widget.
+class MySliverGap extends LeafRenderObjectWidget {
   /// Creates a sliver that takes a fixed [mainAxisExtent] of space.
   ///
   /// The [mainAxisExtent] must not be null and must be positive.
-  const SliverGap(this.mainAxisExtent, {super.key, this.color})
+  const MySliverGap(this.mainAxisExtent, {super.key, this.color})
     : assert(
         mainAxisExtent >= 0 && mainAxisExtent < double.infinity,
         'mainAxisExtent must be non-negative and less than infinity',
@@ -48,20 +48,20 @@ class SliverGap extends LeafRenderObjectWidget {
   }
 }
 
-/// Animated version of [SliverGap] that gradually changes its values over a period of time.
+/// Animated version of [MySliverGap] that gradually changes its values over a period of time.
 ///
-/// The [SliverAnimatedGap] will automatically animate between the old and
+/// The [MySliverAnimatedGap] will automatically animate between the old and
 /// new values of properties when they change using the provided curve and
 /// duration. Properties that are null are not animated.
 ///
 /// See also:
 ///
-///  * [AnimatedGap], the [RenderBox] version of this widget.
-class SliverAnimatedGap extends ImplicitlyAnimatedWidget {
-  /// Creates a [SliverGap] that animates its parameters implicitly.
+///  * [MyAnimatedGap], the [RenderBox] version of this widget.
+class MySliverAnimatedGap extends ImplicitlyAnimatedWidget {
+  /// Creates a [MySliverGap] that animates its parameters implicitly.
   ///
   /// The [curve] and [duration] arguments must not be null.
-  const SliverAnimatedGap(
+  const MySliverAnimatedGap(
     this.mainAxisExtent, {
     required super.duration,
     super.key,
@@ -80,7 +80,7 @@ class SliverAnimatedGap extends ImplicitlyAnimatedWidget {
   final Color? color;
 
   @override
-  AnimatedWidgetBaseState<SliverAnimatedGap> createState() =>
+  AnimatedWidgetBaseState<MySliverAnimatedGap> createState() =>
       _SliverAnimatedGapState();
 
   @override
@@ -93,7 +93,7 @@ class SliverAnimatedGap extends ImplicitlyAnimatedWidget {
 }
 
 class _SliverAnimatedGapState
-    extends AnimatedWidgetBaseState<SliverAnimatedGap> {
+    extends AnimatedWidgetBaseState<MySliverAnimatedGap> {
   Tween<double>? _mainAxisExtent;
   ColorTween? _color;
 
@@ -120,6 +120,6 @@ class _SliverAnimatedGapState
 
     final color = _color?.evaluate(animation);
 
-    return SliverGap(mainAxisExtent ?? 0, color: color);
+    return MySliverGap(mainAxisExtent ?? 0, color: color);
   }
 }

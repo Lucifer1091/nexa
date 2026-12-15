@@ -9,7 +9,7 @@ import '../../../utilities/my_platform.dart';
 ///
 /// It also lets scrollables be dragged with every pointer device, including the
 /// mouse.
-class NoWaveBehavior extends ScrollBehavior {
+class MyNoWaveBehavior extends ScrollBehavior {
   @override
   Widget buildOverscrollIndicator(
     BuildContext context,

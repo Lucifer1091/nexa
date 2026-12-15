@@ -4,7 +4,7 @@ import 'package:material_ui/material_ui.dart';
 ///
 /// This is similar to [AxisDirection] but includes support for directional
 /// values (start/end) that resolve based on [TextDirection].
-enum AxisDirectional {
+enum MyAxisDirectional {
   /// Up direction.
   up,
 
@@ -28,21 +28,21 @@ enum AxisDirectional {
   /// An [AxisDirection] corresponding to the resolved direction.
   AxisDirection resolve(TextDirection textDirection) {
     return switch ((this, textDirection)) {
-      (AxisDirectional.up, _) => AxisDirection.up,
-      (AxisDirectional.down, _) => AxisDirection.down,
-      (AxisDirectional.start, TextDirection.ltr) => AxisDirection.left,
-      (AxisDirectional.start, TextDirection.rtl) => AxisDirection.right,
-      (AxisDirectional.end, TextDirection.ltr) => AxisDirection.right,
-      (AxisDirectional.end, TextDirection.rtl) => AxisDirection.left,
+      (MyAxisDirectional.up, _) => AxisDirection.up,
+      (MyAxisDirectional.down, _) => AxisDirection.down,
+      (MyAxisDirectional.start, TextDirection.ltr) => AxisDirection.left,
+      (MyAxisDirectional.start, TextDirection.rtl) => AxisDirection.right,
+      (MyAxisDirectional.end, TextDirection.ltr) => AxisDirection.right,
+      (MyAxisDirectional.end, TextDirection.rtl) => AxisDirection.left,
     };
   }
 
   /// Returns the reversed direction.
-  AxisDirectional get reversed => switch (this) {
-    AxisDirectional.up => AxisDirectional.down,
-    AxisDirectional.down => AxisDirectional.up,
-    AxisDirectional.start => AxisDirectional.end,
-    AxisDirectional.end => AxisDirectional.start,
+  MyAxisDirectional get reversed => switch (this) {
+    MyAxisDirectional.up => MyAxisDirectional.down,
+    MyAxisDirectional.down => MyAxisDirectional.up,
+    MyAxisDirectional.start => MyAxisDirectional.end,
+    MyAxisDirectional.end => MyAxisDirectional.start,
   };
 }
 
@@ -50,11 +50,11 @@ enum AxisDirectional {
 ///
 /// This allows defining insets along a single axis (start/end) which can be
 /// resolved to concrete values based on [TextDirection].
-abstract class AxisInsetsGeometry {
-  /// Creates an [AxisInsetsGeometry].
-  const AxisInsetsGeometry();
+abstract class MyAxisInsetsGeometry {
+  /// Creates an [MyAxisInsetsGeometry].
+  const MyAxisInsetsGeometry();
 
-  /// Resolves the insets to a concrete [AxisInsets] based on the text
+  /// Resolves the insets to a concrete [MyAxisInsets] based on the text
   /// direction.
   ///
   /// Parameters:
@@ -62,12 +62,12 @@ abstract class AxisInsetsGeometry {
   /// resolve against.
   ///
   /// Returns:
-  /// An [AxisInsets] with resolved start/end values.
-  AxisInsets resolve(TextDirection textDirection);
+  /// An [MyAxisInsets] with resolved start/end values.
+  MyAxisInsets resolve(TextDirection textDirection);
 }
 
 /// Insets along an axis with support for directionality.
-class AxisInsets extends AxisInsetsGeometry {
+class MyAxisInsets extends MyAxisInsetsGeometry {
   /// The text direction, if any.
   final TextDirection? direction;
 
@@ -77,13 +77,14 @@ class AxisInsets extends AxisInsetsGeometry {
   /// The end value.
   final double end;
 
-  /// Creates an [AxisInsets].
+  /// Creates an [MyAxisInsets].
   ///
   /// Parameters:
   /// - [start] (`double`, required): The start value.
   /// - [end] (`double`, required): The end value.
-  const AxisInsets({required this.start, required this.end}) : direction = null;
-  const AxisInsets._(this.start, this.end, this.direction);
+  const MyAxisInsets({required this.start, required this.end})
+    : direction = null;
+  const MyAxisInsets._(this.start, this.end, this.direction);
 
   /// Resolves the start and end values for a specific axis.
   ///
@@ -101,8 +102,8 @@ class AxisInsets extends AxisInsetsGeometry {
   }
 
   @override
-  AxisInsets resolve(TextDirection textDirection) {
-    return AxisInsets._(start, end, textDirection);
+  MyAxisInsets resolve(TextDirection textDirection) {
+    return MyAxisInsets._(start, end, textDirection);
   }
 }
 
@@ -110,23 +111,23 @@ class AxisInsets extends AxisInsetsGeometry {
 ///
 /// These insets are defined as start and end, and resolve to left/right or
 /// right/left based on the [TextDirection].
-class AxisInsetsDirectional extends AxisInsetsGeometry {
+class MyAxisInsetsDirectional extends MyAxisInsetsGeometry {
   /// The start value.
   final double start;
 
   /// The end value.
   final double end;
 
-  /// Creates an [AxisInsetsDirectional].
+  /// Creates an [MyAxisInsetsDirectional].
   ///
   /// Parameters:
   /// - [start] (`double`, required): The start value.
   /// - [end] (`double`, required): The end value.
-  const AxisInsetsDirectional({required this.start, required this.end});
+  const MyAxisInsetsDirectional({required this.start, required this.end});
 
   @override
-  AxisInsets resolve(TextDirection textDirection) {
-    return AxisInsets._(start, end, textDirection);
+  MyAxisInsets resolve(TextDirection textDirection) {
+    return MyAxisInsets._(start, end, textDirection);
   }
 }
 
@@ -134,11 +135,11 @@ class AxisInsetsDirectional extends AxisInsetsGeometry {
 ///
 /// This allows defining alignment along a single axis which can be
 /// resolved to concrete values based on [TextDirection].
-abstract class AxisAlignmentGeometry {
-  /// Creates an [AxisAlignmentGeometry].
-  const AxisAlignmentGeometry();
+abstract class MyAxisAlignmentGeometry {
+  /// Creates an [MyAxisAlignmentGeometry].
+  const MyAxisAlignmentGeometry();
 
-  /// Resolves the alignment to a concrete [AxisAlignment] based on the text
+  /// Resolves the alignment to a concrete [MyAxisAlignment] based on the text
   /// direction.
   ///
   /// Parameters:
@@ -146,22 +147,22 @@ abstract class AxisAlignmentGeometry {
   /// resolve against.
   ///
   /// Returns:
-  /// An [AxisAlignment] corresponding to the resolved alignment.
-  AxisAlignment resolve(TextDirection textDirection);
+  /// An [MyAxisAlignment] corresponding to the resolved alignment.
+  MyAxisAlignment resolve(TextDirection textDirection);
 }
 
 /// Alignment along an axis.
 ///
 /// Values range from -1.0 (start/left/top) to 1.0 (end/right/bottom).
-class AxisAlignment extends AxisAlignmentGeometry {
+class MyAxisAlignment extends MyAxisAlignmentGeometry {
   /// Alignment to the left (-1.0).
-  static const AxisAlignment left = AxisAlignment(-1.0);
+  static const MyAxisAlignment left = MyAxisAlignment(-1.0);
 
   /// Alignment to the right (1.0).
-  static const AxisAlignment right = AxisAlignment(1.0);
+  static const MyAxisAlignment right = MyAxisAlignment(1.0);
 
   /// Alignment to the center (0.0).
-  static const AxisAlignment center = AxisAlignment(0.0);
+  static const MyAxisAlignment center = MyAxisAlignment(0.0);
 
   /// The text direction, if any.
   final TextDirection? direction;
@@ -169,13 +170,13 @@ class AxisAlignment extends AxisAlignmentGeometry {
   /// The alignment value.
   final double value;
 
-  const AxisAlignment._(this.direction, this.value);
+  const MyAxisAlignment._(this.direction, this.value);
 
-  /// Creates an [AxisAlignment].
+  /// Creates an [MyAxisAlignment].
   ///
   /// Parameters:
   /// - [value] (`double`, required): The alignment value (-1.0 to 1.0).
-  const AxisAlignment(this.value) : direction = null;
+  const MyAxisAlignment(this.value) : direction = null;
 
   /// Resolves the alignment value for a specific axis.
   ///
@@ -209,13 +210,13 @@ class AxisAlignment extends AxisAlignmentGeometry {
   /// horizontal component.
   ///
   /// Parameters:
-  /// - [crossAxisAlignment] (`AxisAlignment`, required): The vertical alignment
+  /// - [crossAxisAlignment] (`MyAxisAlignment`, required): The vertical alignment
   /// component.
   ///
   /// Returns:
   /// An [Alignment] combining this horizontal alignment with the given vertical
   /// alignment.
-  Alignment asHorizontalAlignment(AxisAlignment crossAxisAlignment) {
+  Alignment asHorizontalAlignment(MyAxisAlignment crossAxisAlignment) {
     return Alignment(resolveValue(Axis.horizontal), crossAxisAlignment.value);
   }
 
@@ -223,46 +224,50 @@ class AxisAlignment extends AxisAlignmentGeometry {
   /// vertical component.
   ///
   /// Parameters:
-  /// - [crossAxisAlignment] (`AxisAlignment`, required): The horizontal
+  /// - [crossAxisAlignment] (`MyAxisAlignment`, required): The horizontal
   /// alignment component.
   ///
   /// Returns:
   /// An [Alignment] combining this vertical alignment with the given horizontal
   /// alignment.
-  Alignment asVerticalAlignment(AxisAlignment crossAxisAlignment) {
+  Alignment asVerticalAlignment(MyAxisAlignment crossAxisAlignment) {
     return Alignment(crossAxisAlignment.value, resolveValue(Axis.vertical));
   }
 
   @override
-  AxisAlignment resolve(TextDirection textDirection) {
-    return AxisAlignment._(textDirection, value);
+  MyAxisAlignment resolve(TextDirection textDirection) {
+    return MyAxisAlignment._(textDirection, value);
   }
 }
 
 /// Directional alignment along an axis.
 ///
 /// Values range from -1.0 (start) to 1.0 (end).
-class AxisAlignmentDirectional extends AxisAlignmentGeometry {
+class MyAxisAlignmentDirectional extends MyAxisAlignmentGeometry {
   /// Alignment to the start (-1.0).
-  static const AxisAlignmentDirectional start = AxisAlignmentDirectional(-1.0);
+  static const MyAxisAlignmentDirectional start = MyAxisAlignmentDirectional(
+    -1.0,
+  );
 
   /// Alignment to the end (1.0).
-  static const AxisAlignmentDirectional end = AxisAlignmentDirectional(1.0);
+  static const MyAxisAlignmentDirectional end = MyAxisAlignmentDirectional(1.0);
 
   /// Alignment to the center (0.0).
-  static const AxisAlignmentDirectional center = AxisAlignmentDirectional(0.0);
+  static const MyAxisAlignmentDirectional center = MyAxisAlignmentDirectional(
+    0.0,
+  );
 
   /// The alignment value.
   final double value;
 
-  /// Creates an [AxisAlignmentDirectional].
+  /// Creates an [MyAxisAlignmentDirectional].
   ///
   /// Parameters:
   /// - [value] (`double`, required): The alignment value (-1.0 to 1.0).
-  const AxisAlignmentDirectional(this.value);
+  const MyAxisAlignmentDirectional(this.value);
 
   @override
-  AxisAlignment resolve(TextDirection textDirection) {
-    return AxisAlignment._(textDirection, value);
+  MyAxisAlignment resolve(TextDirection textDirection) {
+    return MyAxisAlignment._(textDirection, value);
   }
 }

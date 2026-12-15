@@ -153,9 +153,9 @@ class FullScreenImageViewer extends StatelessWidget {
           return Column(
             children: [
               Expanded(child: viewer),
-              const Gap(8),
+              const MyGap(8),
               thumbnails,
-              const Gap(16),
+              const MyGap(16),
             ],
           );
         },

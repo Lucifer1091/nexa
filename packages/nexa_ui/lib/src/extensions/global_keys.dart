@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 /// Geometry helpers for a mounted widget referenced by a [GlobalKey].
-extension GlobalKeyExt on GlobalKey<State<StatefulWidget>> {
+extension MyGlobalKeyExtension on GlobalKey<State<StatefulWidget>> {
   /// Returns the global offset of the widget attached to this key.
   ///
   /// Returns `null` when:

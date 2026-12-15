@@ -12,7 +12,7 @@ import './my_cupertino_switch.dart';
 /// `value` is the requested new state. Return true if the change was handled
 /// externally (for example by rebuilding with a new `isOn`), or false to let
 /// the switch update itself.
-typedef OnSwitchChanged = bool Function(bool value);
+typedef MyOnSwitchChanged = bool Function(bool value);
 
 /// The size of a [MySwitch].
 enum MySwitchSize {
@@ -113,8 +113,8 @@ class MySwitch extends StatefulWidget {
 
   /// Called when the user toggles the switch.
   ///
-  /// See [OnSwitchChanged] for the meaning of the return value.
-  final OnSwitchChanged? onChanged;
+  /// See [MyOnSwitchChanged] for the meaning of the return value.
+  final MyOnSwitchChanged? onChanged;
 
   /// The thumb text shown when on; defaults to
   /// [MyTranslations.switchOn].

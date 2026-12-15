@@ -86,13 +86,13 @@ class MyResult extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         displayIcon,
-        const Gap(16),
+        const MyGap(16),
         MyText(
           title,
           style: titleStyle ?? context.textTheme.titleLarge,
           textAlign: TextAlign.center,
         ),
-        const Gap(4),
+        const MyGap(4),
         if (subtitle != null) ...[
           MyText(
             subtitle,

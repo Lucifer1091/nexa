@@ -56,7 +56,7 @@ class MyFocusableParams {
 ///
 /// [focused] is true while the widget has focus. [child] is the optional
 /// subtree passed to the builder.
-typedef FocusWidgetBuilder = Widget Function(
+typedef MyFocusWidgetBuilder = Widget Function(
   BuildContext context,
   bool focused,
   Widget? child,
@@ -85,7 +85,7 @@ class MyFocusable extends StatefulWidget {
   final MyFocusableParams params;
 
   /// Builds the content for the current focus state.
-  final FocusWidgetBuilder builder;
+  final MyFocusWidgetBuilder builder;
 
   /// A subtree that does not depend on the focus state and is passed to
   /// [builder].

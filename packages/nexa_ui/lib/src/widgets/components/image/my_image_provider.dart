@@ -544,7 +544,7 @@ class MyImageProvider extends StatelessWidget {
     );
 
     if (enableScaleAnimation) {
-      imageContent = HoverBuilder(
+      imageContent = MyHoverBuilder(
         builder: (context, hover) {
           return AnimatedScale(
             duration: kDefaultDuration,

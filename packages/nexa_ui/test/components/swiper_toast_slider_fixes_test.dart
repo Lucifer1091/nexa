@@ -320,12 +320,14 @@ void main() {
     });
   });
 
-  testWidgets('MyToast honours SlidingToastSetting.maxHeight', (tester) async {
+  testWidgets('MyToast honours MySlidingToastSetting.maxHeight', (
+    tester,
+  ) async {
     final context = await pumpNavContext(tester, size: const Size(800, 600));
     MyToast.show(
       context: context,
       title: const SizedBox(key: Key('tall'), height: 1000),
-      toastSetting: const SlidingToastSetting(maxHeight: 120),
+      toastSetting: const MySlidingToastSetting(maxHeight: 120),
     );
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 600));

@@ -43,7 +43,7 @@ import 'package:nexa_ui/components/forms.dart';
 
 ### Related public symbols
 
-`MyFormBuilderField`, `MyFormBuilderFieldState`, `ValueTransformer`
+`MyFormBuilderField`, `MyFormBuilderFieldState`, `MyValueTransformer`
 
 ### `MyFormBuilderField`
 
@@ -65,9 +65,9 @@ Owned public members:
 - `MyFormBuilderFieldState<MyFormBuilderField<T>, T> createState ()`
 - `final FocusNode? focusNode;`
 - `final MyDecoration? Function(BuildContext context)? decorationBuilder;`
+- `final MyValueTransformer<T?>? valueTransformer;`
 - `final Object? id;`
 - `final ValueChanged<T?>? onChanged;`
-- `final ValueTransformer<T?>? valueTransformer;`
 - `final VoidCallback? onReset;`
 - `final Widget Function(String error)? error;`
 - `final Widget? description;`
@@ -109,12 +109,12 @@ Owned public members:
 - `void setInternalError (String? error)`
 - `void setValue (T? value, {bool populateForm = true})`
 
-### `ValueTransformer`
+### `MyValueTransformer`
 
 - Kind: typedef
 - Import: `package:nexa_ui/components/forms.dart`
 - Source: `packages/nexa_ui/lib/src/widgets/form/field.dart`
-- Signature: `typedef ValueTransformer<T> = dynamic Function(T value);`
+- Signature: `typedef MyValueTransformer<T> = dynamic Function(T value);`
 
 A function that transforms the value of a form field into a different
 format.
@@ -155,14 +155,14 @@ import 'package:nexa_ui/components/actions.dart';
 
 ### Related public symbols
 
-`FocusWidgetBuilder`, `MyFocusable`, `MyFocusableParams`
+`MyFocusWidgetBuilder`, `MyFocusable`, `MyFocusableParams`
 
-### `FocusWidgetBuilder`
+### `MyFocusWidgetBuilder`
 
 - Kind: typedef
 - Import: `package:nexa_ui/components/forms.dart`
 - Source: `packages/nexa_ui/lib/src/widgets/form/focusable.dart`
-- Signature: `typedef FocusWidgetBuilder = Widget Function(BuildContext context, bool focused, Widget? child);`
+- Signature: `typedef MyFocusWidgetBuilder = Widget Function(BuildContext context, bool focused, Widget? child);`
 
 Builds a widget for the current focus state.
 
@@ -185,7 +185,7 @@ Owned public members:
 - `State<MyFocusable> createState ()`
 - `const MyFocusable ({required this.builder, super.key, this.params = const MyFocusableParams(), this.child, this.onKeyEvent, this.skipTraversal, this.descendantsAreFocusable, this.descendantsAreTraversable, this.includeSemantics = true, this.debugLabel})`
 - `final FocusOnKeyEventCallback? onKeyEvent;`
-- `final FocusWidgetBuilder builder;`
+- `final MyFocusWidgetBuilder builder;`
 - `final MyFocusableParams params;`
 - `final String? debugLabel;`
 - `final Widget? child;`
@@ -370,7 +370,7 @@ import 'package:nexa_ui/components/forms.dart';
 
 ### Related public symbols
 
-`MyInputDecorator`, `TextStyleExtension`
+`MyInputDecorator`
 
 ### `MyInputDecorator`
 
@@ -392,18 +392,6 @@ Owned public members:
 - `final Widget? description;`
 - `final Widget? error;`
 - `final Widget? label;`
-
-### `TextStyleExtension`
-
-- Kind: extension
-- Import: `package:nexa_ui/components/forms.dart`
-- Source: `packages/nexa_ui/lib/src/widgets/form/input_decorator.dart`
-- Signature: `extension TextStyleExtension on TextStyle`
-
-Adds [fallback] to [TextStyle].
-
-Owned public members:
-- `TextStyle fallback ({Color? color, Color? backgroundColor, double? fontSize, FontWeight? fontWeight, FontStyle? fontStyle, double? letterSpacing, double? wordSpacing, TextBaseline? textBaseline, double? height, TextLeadingDistribution? leadingDistribution, Locale? locale, Paint? foreground, Paint? background, List<Shadow>? shadows, List<FontFeature>? fontFeatures, List<FontVariation>? fontVariations, TextDecoration? decoration, Color? decorationColor, TextDecorationStyle? decorationStyle, double? decorationThickness, String? debugLabel, String? fontFamily, List<String>? fontFamilyFallback, TextOverflow? overflow})`
 
 ## Keyboard Toolbar
 

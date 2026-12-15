@@ -19,7 +19,7 @@ const _kPiByTwo = math.pi / 2; // 90 degrees in radians
 const _kCircleTop = _kPiByTwo;
 
 /// Units for the DurationPicker.
-enum BaseUnit {
+enum MyBaseUnit {
   /// One full turn of the dial is one second, counted in milliseconds.
   millisecond,
 
@@ -64,7 +64,7 @@ class _DialPainter extends CustomPainter {
   /// e.g. minutes 0..59 if baseUnit == minute (the hand within current revolution)
   final int baseUnitHand;
 
-  final BaseUnit baseUnit;
+  final MyBaseUnit baseUnit;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -106,26 +106,26 @@ class _DialPainter extends CustomPainter {
     // Unit labels shown in the center
     String baseUnitLabel() {
       switch (baseUnit) {
-        case BaseUnit.millisecond:
+        case MyBaseUnit.millisecond:
           return translations.millisecondsUnit;
-        case BaseUnit.second:
+        case MyBaseUnit.second:
           return translations.secondsUnit;
-        case BaseUnit.minute:
+        case MyBaseUnit.minute:
           return translations.minutesUnit;
-        case BaseUnit.hour:
+        case MyBaseUnit.hour:
           return translations.hoursUnit;
       }
     }
 
     String secondaryUnitLabel() {
       switch (baseUnit) {
-        case BaseUnit.millisecond:
+        case MyBaseUnit.millisecond:
           return translations.secondsSymbol;
-        case BaseUnit.second:
+        case MyBaseUnit.second:
           return translations.minutesSymbol;
-        case BaseUnit.minute:
+        case MyBaseUnit.minute:
           return translations.hoursSymbol;
-        case BaseUnit.hour:
+        case MyBaseUnit.hour:
           return translations.daysSymbol;
       }
     }
@@ -221,7 +221,7 @@ class _Dial extends StatefulWidget {
   const _Dial({
     required this.duration,
     required this.onChanged,
-    this.baseUnit = BaseUnit.minute,
+    this.baseUnit = MyBaseUnit.minute,
     this.upperBound,
     this.lowerBound,
     this.snapTo, // generic snapping step in the selected base unit
@@ -229,7 +229,7 @@ class _Dial extends StatefulWidget {
 
   final Duration duration;
   final ValueChanged<Duration> onChanged;
-  final BaseUnit baseUnit;
+  final MyBaseUnit baseUnit;
   final Duration? upperBound;
   final Duration? lowerBound;
 
@@ -255,7 +255,7 @@ class _DialState extends State<_Dial> with SingleTickerProviderStateMixin {
   // the state.
   List<TextPainter>? _labels;
   MyTypography? _labelsTypography;
-  BaseUnit? _labelsBaseUnit;
+  MyBaseUnit? _labelsBaseUnit;
   int? _labelsSnapTo;
 
   // Cumulative angle (math coordinates). Can exceed a single turn.
@@ -351,41 +351,41 @@ class _DialState extends State<_Dial> with SingleTickerProviderStateMixin {
 
   // ===== Helpers: unit math =====
 
-  int _inBaseUnits(Duration d, BaseUnit u) {
+  int _inBaseUnits(Duration d, MyBaseUnit u) {
     switch (u) {
-      case BaseUnit.millisecond:
+      case MyBaseUnit.millisecond:
         return d.inMilliseconds;
-      case BaseUnit.second:
+      case MyBaseUnit.second:
         return d.inSeconds;
-      case BaseUnit.minute:
+      case MyBaseUnit.minute:
         return d.inMinutes;
-      case BaseUnit.hour:
+      case MyBaseUnit.hour:
         return d.inHours;
     }
   }
 
-  int _inSecondaryUnits(Duration d, BaseUnit u) {
+  int _inSecondaryUnits(Duration d, MyBaseUnit u) {
     switch (u) {
-      case BaseUnit.millisecond:
+      case MyBaseUnit.millisecond:
         return d.inSeconds;
-      case BaseUnit.second:
+      case MyBaseUnit.second:
         return d.inMinutes;
-      case BaseUnit.minute:
+      case MyBaseUnit.minute:
         return d.inHours;
-      case BaseUnit.hour:
+      case MyBaseUnit.hour:
         return d.inDays;
     }
   }
 
-  int _baseToSecondaryFactor(BaseUnit u) {
+  int _baseToSecondaryFactor(MyBaseUnit u) {
     switch (u) {
-      case BaseUnit.millisecond:
+      case MyBaseUnit.millisecond:
         return Duration.millisecondsPerSecond; // 1000
-      case BaseUnit.second:
+      case MyBaseUnit.second:
         return Duration.secondsPerMinute; // 60
-      case BaseUnit.minute:
+      case MyBaseUnit.minute:
         return Duration.minutesPerHour; // 60
-      case BaseUnit.hour:
+      case MyBaseUnit.hour:
         return Duration.hoursPerDay; // 24
     }
   }
@@ -402,7 +402,7 @@ class _DialState extends State<_Dial> with SingleTickerProviderStateMixin {
     return (baseUnitValue / s).round() * s;
   }
 
-  double _getThetaForDuration(Duration d, BaseUnit u) {
+  double _getThetaForDuration(Duration d, MyBaseUnit u) {
     final baseUnits = _inBaseUnits(d, u);
     final factor = _baseToSecondaryFactor(u);
     return (_kPiByTwo - (baseUnits % factor) / factor.toDouble() * _kTwoPi) %
@@ -425,13 +425,13 @@ class _DialState extends State<_Dial> with SingleTickerProviderStateMixin {
     final minor = (baseUnitValue % factor.toDouble()).toInt();
 
     switch (widget.baseUnit) {
-      case BaseUnit.millisecond:
+      case MyBaseUnit.millisecond:
         return Duration(seconds: major, milliseconds: minor);
-      case BaseUnit.second:
+      case MyBaseUnit.second:
         return Duration(minutes: major, seconds: minor);
-      case BaseUnit.minute:
+      case MyBaseUnit.minute:
         return Duration(hours: major, minutes: minor);
-      case BaseUnit.hour:
+      case MyBaseUnit.hour:
         return Duration(days: major, hours: minor);
     }
   }
@@ -576,13 +576,13 @@ class _DialState extends State<_Dial> with SingleTickerProviderStateMixin {
 
   String _durationToBaseUnitString(Duration duration) {
     switch (widget.baseUnit) {
-      case BaseUnit.millisecond:
+      case MyBaseUnit.millisecond:
         return duration.inMilliseconds.toString();
-      case BaseUnit.second:
+      case MyBaseUnit.second:
         return duration.inSeconds.toString();
-      case BaseUnit.minute:
+      case MyBaseUnit.minute:
         return duration.inMinutes.toString();
-      case BaseUnit.hour:
+      case MyBaseUnit.hour:
         return duration.inHours.toString();
     }
   }
@@ -604,28 +604,28 @@ class _DialState extends State<_Dial> with SingleTickerProviderStateMixin {
     late final List<Duration> ticks;
 
     switch (widget.baseUnit) {
-      case BaseUnit.millisecond:
+      case MyBaseUnit.millisecond:
         final intervalMs = _tickInterval(100);
         const factorMs = Duration.millisecondsPerSecond; // 1000
         ticks = List.generate(
           factorMs ~/ intervalMs,
           (i) => Duration(milliseconds: i * intervalMs),
         );
-      case BaseUnit.second:
+      case MyBaseUnit.second:
         final intervalS = _tickInterval(5);
         const factorS = Duration.secondsPerMinute; // 60
         ticks = List.generate(
           factorS ~/ intervalS,
           (i) => Duration(seconds: i * intervalS),
         );
-      case BaseUnit.minute:
+      case MyBaseUnit.minute:
         final intervalM = _tickInterval(5);
         const factorM = Duration.minutesPerHour; // 60
         ticks = List.generate(
           factorM ~/ intervalM,
           (i) => Duration(minutes: i * intervalM),
         );
-      case BaseUnit.hour:
+      case MyBaseUnit.hour:
         final intervalH = _tickInterval(3); // default 3h
         const factorH = Duration.hoursPerDay; // 24
         ticks = List.generate(
@@ -687,7 +687,7 @@ class MyDurationPickerDialog extends StatefulWidget {
   const MyDurationPickerDialog({
     required this.initialTime,
     super.key,
-    this.baseUnit = BaseUnit.minute,
+    this.baseUnit = MyBaseUnit.minute,
     this.decoration,
     this.upperBound,
     this.lowerBound,
@@ -697,8 +697,8 @@ class MyDurationPickerDialog extends StatefulWidget {
   /// The duration the dial starts at.
   final Duration initialTime;
 
-  /// The unit counted by the dial, defaults to [BaseUnit.minute].
-  final BaseUnit baseUnit;
+  /// The unit counted by the dial, defaults to [MyBaseUnit.minute].
+  final MyBaseUnit baseUnit;
 
   /// A decoration painted behind the dial, for example a background color or
   /// a border. No decoration is painted when null.
@@ -762,7 +762,7 @@ class _MyDurationPickerDialogState extends State<MyDurationPickerDialog> {
             titleAlignment: Alignment.centerLeft,
             contentWidget: picker,
           ),
-          const Gap(16),
+          const MyGap(16),
           _horizontalButtons(context),
         ],
       ),

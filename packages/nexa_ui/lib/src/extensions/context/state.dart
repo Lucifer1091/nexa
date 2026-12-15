@@ -12,7 +12,7 @@ import 'package:material_ui/material_ui.dart';
 ///   context.hideKeyboard();
 /// }
 /// ```
-extension ContextStateExtension on BuildContext {
+extension MyContextStateExtension on BuildContext {
   /// Returns `true` if this context currently has focus.
   ///
   /// This checks both [FocusScopeNode.hasFocus] and

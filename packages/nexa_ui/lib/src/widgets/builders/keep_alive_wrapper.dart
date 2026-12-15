@@ -4,22 +4,22 @@ import 'package:material_ui/material_ui.dart';
 ///
 /// This widget ensures that its child widget stays alive even when it's not visible
 /// on the screen, preserving its state across different tab views or screen changes.
-class KeepAliveWrapper extends StatefulWidget {
-  /// Creates a [KeepAliveWrapper] around [child].
-  const KeepAliveWrapper({required this.child, super.key});
+class MyKeepAliveWrapper extends StatefulWidget {
+  /// Creates a [MyKeepAliveWrapper] around [child].
+  const MyKeepAliveWrapper({required this.child, super.key});
 
   /// The widget that is kept alive.
   final Widget child;
 
   @override
-  State<KeepAliveWrapper> createState() => _KeepAliveWrapperState();
+  State<MyKeepAliveWrapper> createState() => _KeepAliveWrapperState();
 }
 
-/// State class for [KeepAliveWrapper], implementing [AutomaticKeepAliveClientMixin].
+/// State class for [MyKeepAliveWrapper], implementing [AutomaticKeepAliveClientMixin].
 ///
-/// This state class ensures that the [KeepAliveWrapper.child] remains alive and its state
+/// This state class ensures that the [MyKeepAliveWrapper.child] remains alive and its state
 /// is preserved across different tab views or screen changes.
-class _KeepAliveWrapperState extends State<KeepAliveWrapper>
+class _KeepAliveWrapperState extends State<MyKeepAliveWrapper>
     with AutomaticKeepAliveClientMixin {
   @override
   Widget build(BuildContext context) {

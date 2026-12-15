@@ -66,7 +66,7 @@ class MyDatePicker {
 
     final dialog = MyCalendarPickerDialog(
       selectionMode: MyCalendarSelectionMode.single,
-      initial: CalendarValue.single(
+      initial: MyCalendarValue.single(
         _clampDay(initial ?? DateTime.now(), firstDate, lastDate),
       ),
       firstDate: firstDate,
@@ -75,7 +75,7 @@ class MyDatePicker {
       stateBuilder: stateBuilder,
     );
 
-    final CalendarValue? result = await MyDialog.show<CalendarValue?>(
+    final MyCalendarValue? result = await MyDialog.show<MyCalendarValue?>(
       context: context,
       barrierDismissible: barrierDismissible,
       builder: (ctx) => dialog,
@@ -103,7 +103,7 @@ class MyDatePicker {
 
     final dialog = MyCalendarPickerDialog(
       selectionMode: MyCalendarSelectionMode.multi,
-      initial: CalendarValue.multi(List<DateTime>.from(initial ?? const [])),
+      initial: MyCalendarValue.multi(List<DateTime>.from(initial ?? const [])),
       min: min,
       max: max,
       firstDate: firstDate,
@@ -112,7 +112,7 @@ class MyDatePicker {
       stateBuilder: stateBuilder,
     );
 
-    final CalendarValue? result = await MyDialog.show<CalendarValue?>(
+    final MyCalendarValue? result = await MyDialog.show<MyCalendarValue?>(
       context: context,
       barrierDismissible: barrierDismissible,
       builder: (ctx) => dialog,
@@ -362,7 +362,7 @@ class MyDatePicker {
   /// [startTime] and [endTime] are the initial values. [autoAdjust] defaults
   /// to `true` and is forwarded to the dialog. When [use24HrFormat] is `true`
   /// a 24 hour clock is used.
-  static Future<TimeRange?> timeRange({
+  static Future<MyTimeRange?> timeRange({
     required BuildContext context,
     TimeOfDay? startTime,
     TimeOfDay? endTime,
@@ -378,7 +378,7 @@ class MyDatePicker {
       endTime: endTime,
     );
 
-    return MyDialog.show<TimeRange>(
+    return MyDialog.show<MyTimeRange>(
       context: context,
       barrierDismissible: barrierDismissible,
       builder: (BuildContext context) {
@@ -410,7 +410,7 @@ class MyDatePicker {
   static Future<Duration?> duration({
     required BuildContext context,
     Duration? initial,
-    BaseUnit baseUnit = BaseUnit.minute,
+    MyBaseUnit baseUnit = MyBaseUnit.minute,
     BoxDecoration? decoration,
     Duration? upperBound,
     Duration? lowerBound,

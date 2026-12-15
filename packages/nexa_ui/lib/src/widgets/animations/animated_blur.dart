@@ -7,9 +7,9 @@ import 'package:material_ui/material_ui.dart';
 /// Whenever [blur] changes, the blur sigma is tweened over [duration] using
 /// [curve]. While [enabled] is false, or the animated sigma is close to zero,
 /// no filter is applied (the child stays mounted either way).
-class AnimatedBlur extends ImplicitlyAnimatedWidget {
-  /// Creates an [AnimatedBlur].
-  const AnimatedBlur({
+class MyAnimatedBlur extends ImplicitlyAnimatedWidget {
+  /// Creates an [MyAnimatedBlur].
+  const MyAnimatedBlur({
     this.enabled = true,
     this.blur = 8,
     this.child,
@@ -40,10 +40,10 @@ class AnimatedBlur extends ImplicitlyAnimatedWidget {
   final bool clipToBounds;
 
   @override
-  AnimatedWidgetBaseState<AnimatedBlur> createState() => _AnimatedBlurState();
+  AnimatedWidgetBaseState<MyAnimatedBlur> createState() => _AnimatedBlurState();
 }
 
-class _AnimatedBlurState extends AnimatedWidgetBaseState<AnimatedBlur> {
+class _AnimatedBlurState extends AnimatedWidgetBaseState<MyAnimatedBlur> {
   Tween<double>? _blurTween;
 
   @override

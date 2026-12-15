@@ -3,7 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:nexa_theme/nexa_theme.dart';
 
 /// The robohash image set, see [MyRandomImage.randomImage].
-enum ImageSet {
+enum MyRandomImageSet {
   /// Any set.
   any,
 
@@ -24,7 +24,7 @@ enum ImageSet {
 }
 
 /// The file type of a generated image URL.
-enum ImageType {
+enum MyRandomImageFormat {
   /// PNG image.
   png,
 
@@ -45,7 +45,7 @@ enum ImageType {
 }
 
 /// The robohash background set, see [MyRandomImage.randomImage].
-enum ImageBg {
+enum MyRandomImageBackground {
   /// The first background set.
   bg1,
 
@@ -57,7 +57,7 @@ enum ImageBg {
 }
 
 /// The color of a robohash image, see [MyRandomImage.randomImage].
-enum ImageColor {
+enum MyRandomImageColor {
   /// Red.
   red,
 
@@ -93,9 +93,7 @@ enum ImageColor {
 }
 
 /// Builds URLs of random placeholder images from public image services.
-class MyRandomImage {
-  MyRandomImage._();
-
+abstract final class MyRandomImage {
   /// Get a random image from Picsum with the specified dimensions.
   ///
   /// Returns a URL string pointing to a random image on Picsum with the given [width] and [height].
@@ -122,11 +120,11 @@ class MyRandomImage {
   static String randomImage({
     String slug = 'my',
     Size size = const Size(300, 300),
-    ImageSet set = ImageSet.any,
-    ImageBg bg = ImageBg.any,
-    ImageType imageType = ImageType.png,
+    MyRandomImageSet set = MyRandomImageSet.any,
+    MyRandomImageBackground bg = MyRandomImageBackground.any,
+    MyRandomImageFormat imageType = MyRandomImageFormat.png,
     String category = 'photo',
-    ImageColor? color,
+    MyRandomImageColor? color,
   }) {
     final imageColor = color != null ? '&color=${color.name}' : '';
     final data =
@@ -140,7 +138,7 @@ class MyRandomImage {
   static String dummyImage({
     String? text,
     Size size = const Size(300, 300),
-    ImageType imageType = ImageType.png,
+    MyRandomImageFormat imageType = MyRandomImageFormat.png,
     Color bgColor = Colors.grey,
     Color fgColor = Colors.black,
   }) {

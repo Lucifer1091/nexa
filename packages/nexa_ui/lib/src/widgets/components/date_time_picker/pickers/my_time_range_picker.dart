@@ -1,7 +1,7 @@
 part of 'my_time_picker.dart';
 
 /// Which end of a time range a view edits.
-enum TimeRangeViewType {
+enum MyTimeRangeViewType {
   /// The start of the range.
   start,
 
@@ -11,7 +11,7 @@ enum TimeRangeViewType {
 
 /// A dialog that lets the user pick a start and an end time on two tabs.
 ///
-/// Pops with a [TimeRange] when confirmed. Usually shown through
+/// Pops with a [MyTimeRange] when confirmed. Usually shown through
 /// `MyDatePicker.timeRange`.
 class MyTimeRangeDialog extends StatefulWidget {
   /// Creates a [MyTimeRangeDialog].
@@ -144,13 +144,13 @@ class _MyTimeRangeDialogState extends State<MyTimeRangeDialog>
           onTimeChanged: (start) => _updateTime(startTime: start),
           restorationId: 'start_time_picker',
         ),
-        const Gap(24),
+        const MyGap(24),
         MyDialogShrinkButtons(
           leftBtn: left,
           rightBtn: right,
           padding: EdgeInsets.zero,
         ),
-        const Gap(24),
+        const MyGap(24),
       ],
     );
   }
@@ -178,13 +178,13 @@ class _MyTimeRangeDialogState extends State<MyTimeRangeDialog>
           onTimeChanged: (end) => _updateTime(endTime: end),
           restorationId: 'end_time_picker',
         ),
-        const Gap(24),
+        const MyGap(24),
         MyDialogShrinkButtons(
           leftBtn: left,
           rightBtn: right,
           padding: EdgeInsets.zero,
         ),
-        const Gap(24),
+        const MyGap(24),
       ],
     );
   }
@@ -204,7 +204,7 @@ class _MyTimeRangeDialogState extends State<MyTimeRangeDialog>
   void _handleOk() {
     Navigator.pop(
       context,
-      TimeRange(start: _effectiveStart, end: _effectiveEnd),
+      MyTimeRange(start: _effectiveStart, end: _effectiveEnd),
     );
   }
 }

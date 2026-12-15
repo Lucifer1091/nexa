@@ -9,7 +9,7 @@ import './my_action_sheet_item_widget.dart';
 
 /// The group layout of a [MyActionSheet]: one titled row of items per group.
 ///
-/// Items whose [ActionSheetItem.group] is null are not shown.
+/// Items whose [MyActionSheetItem.group] is null are not shown.
 class MyActionSheetGroup extends StatelessWidget {
   /// Creates the group layout for [items].
   const MyActionSheetGroup({
@@ -26,8 +26,8 @@ class MyActionSheetGroup extends StatelessWidget {
     this.useSafeArea = true,
   });
 
-  /// The actions to show, grouped by [ActionSheetItem.group].
-  final List<ActionSheetItem> items;
+  /// The actions to show, grouped by [MyActionSheetItem.group].
+  final List<MyActionSheetItem> items;
 
   /// How the group titles are aligned.
   final MyActionSheetAlign align;
@@ -61,7 +61,7 @@ class MyActionSheetGroup extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final borderRadius = Radius.circular(radius);
-    final groupItems = items.groupBy<String?, ActionSheetItem>(
+    final groupItems = items.groupBy<String?, MyActionSheetItem>(
       (item) => item.group,
     );
     final groupKeys = groupItems.keys.where(

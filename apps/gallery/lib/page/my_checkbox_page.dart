@@ -237,7 +237,7 @@ class MyCheckboxPageState extends State<MyCheckboxPage> {
           selectIds: const ['index:0'],
           child: const MyCheckbox(id: 'index:0', title: 'Multiple-select '),
         ),
-        const Gap(17),
+        const MyGap(17),
         MyCheckboxGroupContainer(
           shape: MyCheckboxShape.square,
           selectIds: const ['index:0'],

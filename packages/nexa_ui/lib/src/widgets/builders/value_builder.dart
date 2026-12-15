@@ -6,28 +6,28 @@ import 'package:material_ui/material_ui.dart';
 /// [setValue] stores the new value and rebuilds; when called during a build,
 /// the rebuild happens once the current frame ends. It returns the value it
 /// was given.
-typedef ValueBuilderCallback<T> = Widget Function(
+typedef MyValueBuilderCallback<T> = Widget Function(
   BuildContext context,
   T? Function(T? value) setValue,
   T? value,
 );
 
 /// Owns a small local value and exposes a setter to [builder].
-class ValueBuilder<T> extends StatefulWidget {
-  /// Creates a [ValueBuilder].
-  const ValueBuilder({required this.builder, super.key, this.initialValue});
+class MyValueBuilder<T> extends StatefulWidget {
+  /// Creates a [MyValueBuilder].
+  const MyValueBuilder({required this.builder, super.key, this.initialValue});
 
   /// The value used on first build and whenever it changes.
   final T? initialValue;
 
   /// Builds the content from the stored value and its setter.
-  final ValueBuilderCallback<T> builder;
+  final MyValueBuilderCallback<T> builder;
 
   @override
-  State<ValueBuilder<T>> createState() => _ValueBuilderState<T>();
+  State<MyValueBuilder<T>> createState() => _ValueBuilderState<T>();
 }
 
-class _ValueBuilderState<T> extends State<ValueBuilder<T>> {
+class _ValueBuilderState<T> extends State<MyValueBuilder<T>> {
   T? _value;
   bool _rebuildScheduled = false;
 
@@ -38,7 +38,7 @@ class _ValueBuilderState<T> extends State<ValueBuilder<T>> {
   }
 
   @override
-  void didUpdateWidget(covariant ValueBuilder<T> oldWidget) {
+  void didUpdateWidget(covariant MyValueBuilder<T> oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.initialValue != widget.initialValue) {
       _value = widget.initialValue;

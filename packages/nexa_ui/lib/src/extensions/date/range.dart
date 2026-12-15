@@ -3,7 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:nexa_core/nexa_core.dart';
 
 /// Nullable-safe validation helpers for [DateTimeRange].
-extension DateRangeValidators on DateTimeRange? {
+extension MyDateRangeValidators on DateTimeRange? {
   /// Checks if the [DateTimeRange] value is null.
   bool get isNull => this == null;
 
@@ -45,7 +45,7 @@ extension DateRangeValidators on DateTimeRange? {
 }
 
 /// Comparison operators for [DateTimeRange].
-extension DateRangeOperators on DateTimeRange {
+extension MyDateRangeOperators on DateTimeRange {
   /// Compares if this range starts before [other].
   ///
   /// Returns `true` if the start of this range is before the start of [other].
@@ -70,7 +70,7 @@ extension DateRangeOperators on DateTimeRange {
 }
 
 /// Factory and mutation-like helpers for [DateTimeRange].
-extension DateRange on DateTimeRange {
+extension MyDateRange on DateTimeRange {
   /// Creates a new [DateTimeRange] with the specified [start] and [end] dates.
   ///
   /// Returns a [DateTimeRange] starting at [start] and ending at [end].
@@ -99,7 +99,7 @@ extension DateRange on DateTimeRange {
 ///
 /// These helpers provide union/intersection/difference behavior similar to
 /// interval arithmetic.
-extension DateRangeConversions on DateTimeRange {
+extension MyDateRangeConversions on DateTimeRange {
   /// Returns the union of this [DateTimeRange] and another [DateTimeRange].
   ///
   /// If the ranges overlap or touch, the result is a [DateTimeRange] from the earliest
@@ -110,7 +110,7 @@ extension DateRangeConversions on DateTimeRange {
     final DateTime unionStart = MyDate.min(start, other.start);
     final DateTime unionEnd = MyDate.max(end, other.end);
 
-    return DateRange.set(unionStart, unionEnd);
+    return MyDateRange.set(unionStart, unionEnd);
   }
 
   /// Returns the intersection of this [DateTimeRange] and another [DateTimeRange].
@@ -123,7 +123,7 @@ extension DateRangeConversions on DateTimeRange {
     final intersectionStart = MyDate.max(start, other.start);
     final intersectionEnd = MyDate.min(end, other.end);
 
-    return DateRange.set(intersectionStart, intersectionEnd);
+    return MyDateRange.set(intersectionStart, intersectionEnd);
   }
 
   /// Returns the difference between this [DateTimeRange] and another [DateTimeRange].
@@ -142,8 +142,8 @@ extension DateRangeConversions on DateTimeRange {
     final bool otherCoversEnd = other.end.isAfterOrEqualTo(end);
 
     if (otherCoversStart && otherCoversEnd) return null;
-    if (otherCoversStart) return DateRange.set(other.end, end);
-    if (otherCoversEnd) return DateRange.set(start, other.start);
+    if (otherCoversStart) return MyDateRange.set(other.end, end);
+    if (otherCoversEnd) return MyDateRange.set(start, other.start);
 
     throw RangeError(
       'Difference has two disjoint results. this: $this; other: $other',

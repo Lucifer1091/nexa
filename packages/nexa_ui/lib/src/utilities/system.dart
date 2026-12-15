@@ -10,9 +10,7 @@ import 'package:nexa_theme/nexa_theme.dart';
 ///
 /// Provides methods to manipulate system UI elements such as status bar, navigation bar,
 /// screen orientation, and invoking native methods.
-class System {
-  System._();
-
+abstract final class MySystem {
   /// Change status bar Color and Brightness.
   ///
   /// This method sets the status bar color, system navigation bar color, status bar brightness,

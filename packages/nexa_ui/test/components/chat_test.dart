@@ -23,11 +23,11 @@ List<MyChatBubbleType> _types() => [
       padding: () => const EdgeInsets.all(6),
       borderRadius: () => BorderRadius.circular(6),
     ),
-  for (final position in AxisDirectional.values)
+  for (final position in MyAxisDirectional.values)
     for (final tail in const [
-      AxisAlignmentDirectional.start,
-      AxisAlignmentDirectional.center,
-      AxisAlignmentDirectional.end,
+      MyAxisAlignmentDirectional.start,
+      MyAxisAlignmentDirectional.center,
+      MyAxisAlignmentDirectional.end,
     ])
       MyChatBubbleType.tail.copyWith(
         position: () => position,
@@ -44,8 +44,8 @@ Widget _conversation() {
       children: [
         for (final type in _types())
           for (final alignment in const [
-            AxisAlignmentDirectional.start,
-            AxisAlignmentDirectional.end,
+            MyAxisAlignmentDirectional.start,
+            MyAxisAlignmentDirectional.end,
           ])
             MyChatGroup(
               color: Colors.blue,
@@ -53,18 +53,18 @@ Widget _conversation() {
               alignment: alignment,
               spacing: 4,
               avatarSpacing: 8,
-              avatarAlignment: AxisAlignmentDirectional.end,
+              avatarAlignment: MyAxisAlignmentDirectional.end,
               border: const BorderSide(color: Colors.black),
               padding: const EdgeInsets.all(8),
               textStyle: const TextStyle(color: Colors.white),
-              avatarPrefix: alignment == AxisAlignmentDirectional.start
+              avatarPrefix: alignment == MyAxisAlignmentDirectional.start
                   ? const MyAvatar(
                       type: MyAvatarType.initials,
                       initials: 'JO',
                       size: MyAvatarSize.small,
                     )
                   : null,
-              avatarSuffix: alignment == AxisAlignmentDirectional.end
+              avatarSuffix: alignment == MyAxisAlignmentDirectional.end
                   ? const SizedBox(width: 20, height: 20)
                   : null,
               children: const [
@@ -85,7 +85,7 @@ Widget _conversation() {
           MyChatReaction(
             corner: corner,
             extraWidth: 8,
-            alignment: AxisAlignmentDirectional.start,
+            alignment: MyAxisAlignmentDirectional.start,
             reaction: const MyChatReactionContainer(child: Text('?')),
             child: const MyChatBubble(child: Text('corner')),
           ),
@@ -128,7 +128,7 @@ void main() {
       Column(
         children: [
           MyChatBubble(
-            alignment: AxisAlignmentDirectional.start,
+            alignment: MyAxisAlignmentDirectional.start,
             borderRadius: BorderRadius.circular(2),
             padding: const EdgeInsets.all(2),
             border: const BorderSide(),
@@ -190,22 +190,31 @@ void main() {
 
   test('axis helpers resolve directions', () {
     expect(
-      AxisDirectional.start.resolve(TextDirection.ltr),
+      MyAxisDirectional.start.resolve(TextDirection.ltr),
       AxisDirection.left,
     );
     expect(
-      AxisDirectional.start.resolve(TextDirection.rtl),
+      MyAxisDirectional.start.resolve(TextDirection.rtl),
       AxisDirection.right,
     );
-    expect(AxisDirectional.end.resolve(TextDirection.ltr), AxisDirection.right);
-    expect(AxisDirectional.end.resolve(TextDirection.rtl), AxisDirection.left);
-    expect(AxisDirectional.up.resolve(TextDirection.rtl), AxisDirection.up);
-    expect(AxisDirectional.down.resolve(TextDirection.ltr), AxisDirection.down);
-    for (final d in AxisDirectional.values) {
+    expect(
+      MyAxisDirectional.end.resolve(TextDirection.ltr),
+      AxisDirection.right,
+    );
+    expect(
+      MyAxisDirectional.end.resolve(TextDirection.rtl),
+      AxisDirection.left,
+    );
+    expect(MyAxisDirectional.up.resolve(TextDirection.rtl), AxisDirection.up);
+    expect(
+      MyAxisDirectional.down.resolve(TextDirection.ltr),
+      AxisDirection.down,
+    );
+    for (final d in MyAxisDirectional.values) {
       expect(d.reversed.reversed, d);
     }
 
-    final insets = const AxisInsetsDirectional(start: 1, end: 2);
+    final insets = const MyAxisInsetsDirectional(start: 1, end: 2);
     expect(insets.resolve(TextDirection.rtl).resolveValue(Axis.horizontal), (
       start: 2.0,
       end: 1.0,
@@ -215,25 +224,25 @@ void main() {
       end: 2.0,
     ));
     expect(
-      const AxisInsets(
+      const MyAxisInsets(
         start: 3,
         end: 4,
       ).resolve(TextDirection.rtl).resolveValue(Axis.vertical),
       (start: 3.0, end: 4.0),
     );
 
-    final end = AxisAlignmentDirectional.end.resolve(TextDirection.rtl);
+    final end = MyAxisAlignmentDirectional.end.resolve(TextDirection.rtl);
     expect(end.resolveValue(Axis.horizontal), -1);
     expect(end.resolveValue(Axis.vertical), 1);
     expect(end.alongValue(Axis.horizontal, 100), 0);
     expect(
-      AxisAlignment.right
+      MyAxisAlignment.right
           .resolve(TextDirection.ltr)
-          .asHorizontalAlignment(AxisAlignment.center),
+          .asHorizontalAlignment(MyAxisAlignment.center),
       Alignment.centerRight,
     );
     expect(
-      AxisAlignment.left.asVerticalAlignment(AxisAlignment.right),
+      MyAxisAlignment.left.asVerticalAlignment(MyAxisAlignment.right),
       const Alignment(1, -1),
     );
 

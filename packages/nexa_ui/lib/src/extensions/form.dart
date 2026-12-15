@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 /// Convenience helpers for nullable [GlobalKey] of [FormState].
-extension FormStateX on GlobalKey<FormState>? {
+extension MyFormKeyExtension on GlobalKey<FormState>? {
   /// Validates the form and returns whether it is valid.
   ///
   /// Returns `false` when this key is `null` or when no [FormState] is attached.

@@ -23,7 +23,7 @@ typedef MyPickerItemBuilder = Widget? Function(
   int index,
 
   /// Calculate font color, transparency, thickness based on distance
-  ItemDistanceCalculator itemDistanceCalculator,
+  MyItemDistanceCalculator itemDistanceCalculator,
 
   /// The distance of the subitem from the center at this time
   double distance,
@@ -62,8 +62,8 @@ class MyPickerItem extends StatefulWidget {
 
   /// Computes the style of the row from its distance to the selected row.
   ///
-  /// If null, a default [ItemDistanceCalculator] is used.
-  final ItemDistanceCalculator? itemDistanceCalculator;
+  /// If null, a default [MyItemDistanceCalculator] is used.
+  final MyItemDistanceCalculator? itemDistanceCalculator;
 
   /// Builds the row instead of the default text.
   ///
@@ -77,7 +77,7 @@ class MyPickerItem extends StatefulWidget {
 class _MyPickerItemState extends State<MyPickerItem> {
   /// The child item listens to scrolling to refresh its own color
   VoidCallback? listener;
-  ItemDistanceCalculator? _itemDistanceCalculator;
+  MyItemDistanceCalculator? _itemDistanceCalculator;
 
   @override
   void initState() {
@@ -114,7 +114,7 @@ class _MyPickerItemState extends State<MyPickerItem> {
                 widget.index)
             .abs();
 
-    _itemDistanceCalculator ??= ItemDistanceCalculator();
+    _itemDistanceCalculator ??= MyItemDistanceCalculator();
 
     return widget.itemBuilder?.call(
           context,
@@ -152,9 +152,9 @@ class _MyPickerItemState extends State<MyPickerItem> {
 ///
 /// The distance is measured in rows, so 0 is the selected row. Subclass it to
 /// change the look of unselected rows.
-class ItemDistanceCalculator {
+class MyItemDistanceCalculator {
   /// Creates a calculator with the default style.
-  ItemDistanceCalculator();
+  MyItemDistanceCalculator();
 
   /// Returns the text color for a row at [distance] rows from the center.
   ///

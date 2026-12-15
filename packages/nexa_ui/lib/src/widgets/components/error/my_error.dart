@@ -220,14 +220,14 @@ class MyError extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
         icon ?? _getIcon(context),
-        const Gap(16),
+        const MyGap(16),
         if (title != null) ...[
           MyText(
             title,
             style: titleStyle ?? context.textTheme.titleMedium,
             textAlign: TextAlign.center,
           ),
-          const Gap(4),
+          const MyGap(4),
         ],
         if (subtitle != null) ...[
           MyText(
@@ -237,7 +237,7 @@ class MyError extends StatelessWidget {
           ),
         ],
         if (action != null || onAction != null) ...[
-          const Gap(24),
+          const MyGap(24),
           action ??
               MyButton(
                 text: buttonText ?? t.tryAgain,

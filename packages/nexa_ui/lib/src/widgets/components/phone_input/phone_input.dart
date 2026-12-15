@@ -18,7 +18,7 @@ class MyPhoneNumber {
 
   /// The country whose dial code prefixes the number, or null if none is
   /// selected.
-  final Country? country;
+  final MyCountry? country;
 
   /// The digits of the number without the country's dial code.
   final String nationalNumber;
@@ -41,7 +41,7 @@ class MyPhoneNumber {
   }
 
   /// Returns a copy with the given values replaced.
-  MyPhoneNumber copyWith({Country? country, String? nationalNumber}) {
+  MyPhoneNumber copyWith({MyCountry? country, String? nationalNumber}) {
     return MyPhoneNumber(
       country: country ?? this.country,
       nationalNumber: nationalNumber ?? this.nationalNumber,
@@ -72,7 +72,7 @@ class MyPhoneNumber {
 ///
 /// ```dart
 /// MyPhoneInput(
-///   initialCountry: Country.fromCountryCode('GB'),
+///   initialCountry: MyCountry.fromCountryCode('GB'),
 ///   onChanged: (number) => debugPrint(number?.value),
 /// )
 /// ```
@@ -101,7 +101,7 @@ class MyPhoneInput extends StatefulWidget {
   ///
   /// Used if [initialValue] has no country. If neither is set, or the country
   /// is not in [countries], the United States is selected.
-  final Country? initialCountry;
+  final MyCountry? initialCountry;
 
   /// The initial country and national number.
   ///
@@ -115,8 +115,8 @@ class MyPhoneInput extends StatefulWidget {
 
   /// The countries that can be selected.
   ///
-  /// Defaults to [CountryData.all]. Countries without a dial code are skipped.
-  final List<Country>? countries;
+  /// Defaults to [MyCountryData.all]. Countries without a dial code are skipped.
+  final List<MyCountry>? countries;
 
   /// Whether the input and the country selector can be used. Defaults to true.
   final bool enabled;
@@ -159,11 +159,11 @@ class MyPhoneInput extends StatefulWidget {
 }
 
 class _MyPhoneInputState extends State<MyPhoneInput> {
-  late List<Country> _effectiveCountries;
-  late MySelectController<Country> _countryController;
+  late List<MyCountry> _effectiveCountries;
+  late MySelectController<MyCountry> _countryController;
   late TextEditingController _controller;
   TextEditingController? _internalController;
-  Country? _selectedCountry;
+  MyCountry? _selectedCountry;
   bool _updatingController = false;
   String _lastText = '';
 
@@ -173,7 +173,7 @@ class _MyPhoneInputState extends State<MyPhoneInput> {
     _effectiveCountries = _resolveCountries(widget.countries);
     _selectedCountry = _resolveInitialCountry();
     _controller = widget.controller ?? _createInternalController();
-    _countryController = MySelectController<Country>(
+    _countryController = MySelectController<MyCountry>(
       initialValue: {?_selectedCountry},
     );
     _controller.addListener(_handleControllerChanged);
@@ -220,24 +220,24 @@ class _MyPhoneInputState extends State<MyPhoneInput> {
     );
   }
 
-  List<Country> _resolveCountries(List<Country>? countries) {
-    final source = countries ?? CountryData.all;
+  List<MyCountry> _resolveCountries(List<MyCountry>? countries) {
+    final source = countries ?? MyCountryData.all;
     return source
         .where((country) => country.dialCode.trim().isNotEmpty)
         .toList(growable: false);
   }
 
-  Country? _resolveInitialCountry() {
+  MyCountry? _resolveInitialCountry() {
     final preferred =
         widget.initialValue?.country ??
         widget.initialCountry ??
-        Country.fromCountryCode('US');
+        MyCountry.fromCountryCode('US');
     return _countryFromEffective(preferred) ??
         _countryByCode('US') ??
         (_effectiveCountries.isEmpty ? null : _effectiveCountries.first);
   }
 
-  Country? _countryFromEffective(Country? country) {
+  MyCountry? _countryFromEffective(MyCountry? country) {
     if (country == null) return null;
     for (final candidate in _effectiveCountries) {
       if (identical(candidate, country) ||
@@ -249,7 +249,7 @@ class _MyPhoneInputState extends State<MyPhoneInput> {
     return null;
   }
 
-  Country? _countryByCode(String code) {
+  MyCountry? _countryByCode(String code) {
     final query = code.toUpperCase();
     for (final country in _effectiveCountries) {
       if (country.iso2.toUpperCase() == query ||
@@ -267,9 +267,9 @@ class _MyPhoneInputState extends State<MyPhoneInput> {
     '+7': 'RU',
   };
 
-  Country? _countryByDialCode(String text) {
+  MyCountry? _countryByDialCode(String text) {
     final normalized = text.startsWith('+') ? text : '+$text';
-    Country? best;
+    MyCountry? best;
     var bestLength = 0;
     var bestIsPrimary = false;
 
@@ -299,7 +299,7 @@ class _MyPhoneInputState extends State<MyPhoneInput> {
     return best;
   }
 
-  bool _matchesCountry(Country country, String? searchQuery) {
+  bool _matchesCountry(MyCountry country, String? searchQuery) {
     final query = searchQuery?.trim().toLowerCase();
     if (query == null || query.isEmpty) return true;
     return country.name.toLowerCase().contains(query) ||
@@ -320,7 +320,7 @@ class _MyPhoneInputState extends State<MyPhoneInput> {
     final current = _controller.value;
     final rawText = current.text;
     final pastedInternationalNumber = rawText.startsWith('+');
-    Country? detectedCountry;
+    MyCountry? detectedCountry;
     var nationalNumber = rawText;
 
     if (pastedInternationalNumber) {
@@ -358,7 +358,7 @@ class _MyPhoneInputState extends State<MyPhoneInput> {
     }
   }
 
-  void _setSelectedCountry(Country? country, {required bool emitChanged}) {
+  void _setSelectedCountry(MyCountry? country, {required bool emitChanged}) {
     if (country == _selectedCountry) return;
     setState(() {
       _selectedCountry = country;
@@ -376,7 +376,7 @@ class _MyPhoneInputState extends State<MyPhoneInput> {
     );
   }
 
-  Widget _buildSelectedCountry(BuildContext context, Country country) {
+  Widget _buildSelectedCountry(BuildContext context, MyCountry country) {
     return SizedBox(
       width: 24,
       child: Text(
@@ -387,8 +387,8 @@ class _MyPhoneInputState extends State<MyPhoneInput> {
     );
   }
 
-  Widget _buildCountryOption(BuildContext context, Country country) {
-    return MyOption<Country>(
+  Widget _buildCountryOption(BuildContext context, MyCountry country) {
+    return MyOption<MyCountry>(
       value: country,
       key: ValueKey(country.iso2),
       child: Row(
@@ -420,7 +420,7 @@ class _MyPhoneInputState extends State<MyPhoneInput> {
       key: const Key('my-phone-input-country-selector'),
       width: 28,
       height: 28,
-      child: MySelect<Country>.withSearch(
+      child: MySelect<MyCountry>.withSearch(
         controller: _countryController,
         enabled: widget.enabled && !widget.readOnly,
         initialValue: _selectedCountry,

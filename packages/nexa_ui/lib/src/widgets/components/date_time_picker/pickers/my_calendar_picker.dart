@@ -147,7 +147,7 @@ class _MyYearPickerDialogState extends State<MyYearPickerDialog> {
             contentWidget: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                const Gap(16),
+                const MyGap(16),
                 Row(
                   children: [
                     MyButton(
@@ -156,7 +156,7 @@ class _MyYearPickerDialogState extends State<MyYearPickerDialog> {
                       icon: LucideIcons.arrowLeft,
                       onTap: _prev,
                     ),
-                    const Gap(16),
+                    const MyGap(16),
                     Expanded(
                       child: MyButton(
                         type: MyButtonType.ghost,
@@ -164,7 +164,7 @@ class _MyYearPickerDialogState extends State<MyYearPickerDialog> {
                         text: '$_yearSelectStart – ${_yearSelectStart + 15}',
                       ),
                     ),
-                    const Gap(16),
+                    const MyGap(16),
                     MyButton(
                       type: MyButtonType.secondary,
                       shape: MyButtonShape.square,
@@ -173,7 +173,7 @@ class _MyYearPickerDialogState extends State<MyYearPickerDialog> {
                     ),
                   ],
                 ),
-                const Gap(16),
+                const MyGap(16),
                 _YearCalendar(
                   value: _focusYear,
                   now: DateTime.now(),
@@ -189,7 +189,7 @@ class _MyYearPickerDialogState extends State<MyYearPickerDialog> {
               ],
             ),
           ),
-          const Gap(24),
+          const MyGap(24),
           MyDialogShrinkButtons(
             leftBtn: MyDialogButtonOptions(
               title: MyTranslations.of(context).cancel,
@@ -292,7 +292,7 @@ class _MyMonthPickerDialogState extends State<MyMonthPickerDialog> {
             contentWidget: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                const Gap(16),
+                const MyGap(16),
                 Row(
                   children: [
                     MyButton(
@@ -301,7 +301,7 @@ class _MyMonthPickerDialogState extends State<MyMonthPickerDialog> {
                       icon: LucideIcons.arrowLeft,
                       onTap: _prev,
                     ),
-                    const Gap(16),
+                    const MyGap(16),
                     Expanded(
                       child: MyButton(
                         type: MyButtonType.ghost,
@@ -309,7 +309,7 @@ class _MyMonthPickerDialogState extends State<MyMonthPickerDialog> {
                         text: '${_view.year}',
                       ),
                     ),
-                    const Gap(16),
+                    const MyGap(16),
                     MyButton(
                       type: MyButtonType.secondary,
                       shape: MyButtonShape.square,
@@ -318,7 +318,7 @@ class _MyMonthPickerDialogState extends State<MyMonthPickerDialog> {
                     ),
                   ],
                 ),
-                const Gap(16),
+                const MyGap(16),
                 _MonthCalendar(
                   value: _view,
                   calendarValue: DateTime(
@@ -336,7 +336,7 @@ class _MyMonthPickerDialogState extends State<MyMonthPickerDialog> {
               ],
             ),
           ),
-          const Gap(24),
+          const MyGap(24),
           MyDialogShrinkButtons(
             leftBtn: MyDialogButtonOptions(
               title: MyTranslations.of(context).cancel,
@@ -360,7 +360,7 @@ class _MyMonthPickerDialogState extends State<MyMonthPickerDialog> {
 
 /// A dialog with a calendar that lets the user pick one or several dates.
 ///
-/// Pops with the chosen [CalendarValue]. Usually shown through
+/// Pops with the chosen [MyCalendarValue]. Usually shown through
 /// `MyDatePicker.date` and `MyDatePicker.dates`.
 class MyCalendarPickerDialog extends StatefulWidget {
   /// Creates a [MyCalendarPickerDialog].
@@ -381,10 +381,10 @@ class MyCalendarPickerDialog extends StatefulWidget {
   final MyCalendarSelectionMode selectionMode;
 
   /// The value that is selected when the dialog opens.
-  final CalendarValue? initial;
+  final MyCalendarValue? initial;
 
   /// Called whenever the selection changes, before the dialog is confirmed.
-  final ValueChanged<CalendarValue?>? onChanged;
+  final ValueChanged<MyCalendarValue?>? onChanged;
 
   /// Decides whether each date is enabled; all are enabled when `null`.
   final MyDateStateBuilder? stateBuilder;
@@ -409,7 +409,7 @@ class MyCalendarPickerDialog extends StatefulWidget {
 }
 
 class _MyCalendarPickerDialogState extends State<MyCalendarPickerDialog> {
-  late CalendarValue? _value;
+  late MyCalendarValue? _value;
 
   @override
   void initState() {
@@ -417,7 +417,7 @@ class _MyCalendarPickerDialogState extends State<MyCalendarPickerDialog> {
     _value = widget.initial;
   }
 
-  void _handleChanged(CalendarValue? value) {
+  void _handleChanged(MyCalendarValue? value) {
     setState(() => _value = value);
     widget.onChanged?.call(value);
   }
@@ -440,7 +440,7 @@ class _MyCalendarPickerDialogState extends State<MyCalendarPickerDialog> {
     // An empty multi selection is a valid answer, unlike `null` (cancel).
     Navigator.pop(
       context,
-      _value ?? (_isMulti ? CalendarValue.multi(<DateTime>[]) : null),
+      _value ?? (_isMulti ? MyCalendarValue.multi(<DateTime>[]) : null),
     );
   }
 
@@ -470,7 +470,7 @@ class _MyCalendarPickerDialogState extends State<MyCalendarPickerDialog> {
             titleAlignment: Alignment.centerLeft,
             contentWidget: picker,
           ),
-          const Gap(24),
+          const MyGap(24),
           _horizontalButtons(),
         ],
       ),
@@ -509,9 +509,9 @@ class _DatePickerDialog extends StatefulWidget {
     this.showOutsideDays = true,
   });
 
-  final CalendarValue? initialValue;
+  final MyCalendarValue? initialValue;
   final MyCalendarSelectionMode selectionMode;
-  final ValueChanged<CalendarValue?>? onChanged;
+  final ValueChanged<MyCalendarValue?>? onChanged;
   final MyDateStateBuilder? stateBuilder;
   final int? min;
   final int? max;
@@ -525,7 +525,7 @@ class _DatePickerDialog extends StatefulWidget {
 
 class _DatePickerDialogState extends State<_DatePickerDialog> {
   late _CalendarView _view;
-  late CalendarValue? _value;
+  late MyCalendarValue? _value;
   late MyCalendarViewType _viewType;
   late int _yearSelectStart;
 
@@ -632,7 +632,7 @@ class _DatePickerDialogState extends State<_DatePickerDialog> {
     });
   }
 
-  void _handleCalendarChanged(CalendarValue? value) {
+  void _handleCalendarChanged(MyCalendarValue? value) {
     setState(() => _value = value);
     widget.onChanged?.call(value);
   }
@@ -651,7 +651,7 @@ class _DatePickerDialogState extends State<_DatePickerDialog> {
               icon: LucideIcons.arrowLeft,
               shape: MyButtonShape.square,
             ),
-            const Gap(16),
+            const MyGap(16),
             Expanded(
               child: MyButton(
                 enabled: _viewType != MyCalendarViewType.year,
@@ -661,7 +661,7 @@ class _DatePickerDialogState extends State<_DatePickerDialog> {
                 textStyle: context.textTheme.bodyLarge,
               ),
             ),
-            const Gap(16),
+            const MyGap(16),
             MyButton(
               type: MyButtonType.secondary,
               onTap: _goNext,
@@ -670,7 +670,7 @@ class _DatePickerDialogState extends State<_DatePickerDialog> {
             ),
           ],
         ),
-        const Gap(16),
+        const MyGap(16),
         _buildView(
           yearSelectStart: _yearSelectStart,
           view: _view,
@@ -748,30 +748,30 @@ class _DatePickerDialogState extends State<_DatePickerDialog> {
 
 /// The value selected in a calendar: either one date or a list of dates.
 ///
-/// Create instances with [CalendarValue.single] or [CalendarValue.multi].
-abstract class CalendarValue {
-  /// Creates a [CalendarValue].
-  const CalendarValue();
+/// Create instances with [MyCalendarValue.single] or [MyCalendarValue.multi].
+abstract class MyCalendarValue {
+  /// Creates a [MyCalendarValue].
+  const MyCalendarValue();
 
   _CalendarValueLookup _lookup(int year, [int? month = 1, int? day = 1]);
 
   /// Creates a value holding exactly one [date].
-  static SingleCalendarValue single(DateTime date) {
-    return SingleCalendarValue(date);
+  static MySingleCalendarValue single(DateTime date) {
+    return MySingleCalendarValue(date);
   }
 
   /// Creates a value holding the given [dates].
-  static MultiCalendarValue multi(List<DateTime> dates) {
-    return MultiCalendarValue(dates);
+  static MyMultiCalendarValue multi(List<DateTime> dates) {
+    return MyMultiCalendarValue(dates);
   }
 
-  /// Returns this value as a [SingleCalendarValue].
+  /// Returns this value as a [MySingleCalendarValue].
   ///
-  /// For a [MultiCalendarValue] this is its first date.
-  SingleCalendarValue toSingle();
+  /// For a [MyMultiCalendarValue] this is its first date.
+  MySingleCalendarValue toSingle();
 
-  /// Returns this value as a [MultiCalendarValue].
-  MultiCalendarValue toMulti();
+  /// Returns this value as a [MyMultiCalendarValue].
+  MyMultiCalendarValue toMulti();
 
   _CalendarView get _view;
 }
@@ -784,10 +784,10 @@ DateTime _convertNecessary(DateTime from, int year, [int? month, int? date]) {
   return DateTime(from.year, from.month, from.day);
 }
 
-/// A [CalendarValue] holding exactly one date.
-class SingleCalendarValue extends CalendarValue {
-  /// Creates a [SingleCalendarValue] for [date].
-  SingleCalendarValue(this.date);
+/// A [MyCalendarValue] holding exactly one date.
+class MySingleCalendarValue extends MyCalendarValue {
+  /// Creates a [MySingleCalendarValue] for [date].
+  MySingleCalendarValue(this.date);
 
   /// The selected date.
   final DateTime date;
@@ -806,34 +806,34 @@ class SingleCalendarValue extends CalendarValue {
 
   @override
   String toString() {
-    return 'SingleCalendarValue($date)';
+    return 'MySingleCalendarValue($date)';
   }
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
 
-    return other is SingleCalendarValue && other.date == date;
+    return other is MySingleCalendarValue && other.date == date;
   }
 
   @override
   int get hashCode => date.hashCode;
 
   @override
-  SingleCalendarValue toSingle() {
+  MySingleCalendarValue toSingle() {
     return this;
   }
 
   @override
-  MultiCalendarValue toMulti() {
-    return CalendarValue.multi([date]);
+  MyMultiCalendarValue toMulti() {
+    return MyCalendarValue.multi([date]);
   }
 }
 
-/// A [CalendarValue] holding a list of dates.
-class MultiCalendarValue extends CalendarValue {
-  /// Creates a [MultiCalendarValue] for [dates].
-  MultiCalendarValue(this.dates);
+/// A [MyCalendarValue] holding a list of dates.
+class MyMultiCalendarValue extends MyCalendarValue {
+  /// Creates a [MyMultiCalendarValue] for [dates].
+  MyMultiCalendarValue(this.dates);
 
   /// The selected dates.
   final List<DateTime> dates;
@@ -860,26 +860,26 @@ class MultiCalendarValue extends CalendarValue {
 
   @override
   String toString() {
-    return 'MultiCalendarValue($dates)';
+    return 'MyMultiCalendarValue($dates)';
   }
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
 
-    return other is MultiCalendarValue && listEquals(other.dates, dates);
+    return other is MyMultiCalendarValue && listEquals(other.dates, dates);
   }
 
   @override
   int get hashCode => Object.hashAll(dates);
 
   @override
-  SingleCalendarValue toSingle() {
-    return CalendarValue.single(dates.first);
+  MySingleCalendarValue toSingle() {
+    return MyCalendarValue.single(dates.first);
   }
 
   @override
-  MultiCalendarValue toMulti() {
+  MyMultiCalendarValue toMulti() {
     return this;
   }
 }
@@ -957,7 +957,7 @@ class _CalendarView {
 
 extension _DateHelpers on DateTime {
   _CalendarView toCalendarView() => _CalendarView.fromDateTime(this);
-  CalendarValue toCalendarValue() => CalendarValue.single(this);
+  MyCalendarValue toCalendarValue() => MyCalendarValue.single(this);
 
   bool isBeforeMonth(DateTime other) =>
       year < other.year || (year == other.year && month < other.month);
@@ -1012,11 +1012,11 @@ class _Calendar extends StatefulWidget {
     this.showOutsideDays = true,
   });
 
-  final CalendarValue? value;
+  final MyCalendarValue? value;
   final _CalendarView view;
   final DateTime? now;
   final MyCalendarSelectionMode selectionMode;
-  final ValueChanged<CalendarValue?>? onChanged;
+  final ValueChanged<MyCalendarValue?>? onChanged;
   final MyDateStateBuilder? stateBuilder;
   final int? min;
   final int? max;
@@ -1066,7 +1066,7 @@ class _CalendarState extends State<_Calendar> {
     // MULTI: cap logic – if at cap, only allow toggling already selected.
     if (widget.selectionMode == MyCalendarSelectionMode.multi &&
         widget.max != null &&
-        widget.value is MultiCalendarValue) {
+        widget.value is MyMultiCalendarValue) {
       final multi = widget.value!.toMulti();
       final atCap = multi.dates.length >= widget.max!;
       if (atCap) {
@@ -1094,18 +1094,18 @@ class _CalendarState extends State<_Calendar> {
     if (widget.selectionMode == MyCalendarSelectionMode.single) {
       if (!_enabled(date)) return;
 
-      if (calendarValue is SingleCalendarValue &&
+      if (calendarValue is MySingleCalendarValue &&
           date.isSameDate(calendarValue.date)) {
         if (_canDeselectSingle(date)) widget.onChanged?.call(null);
         return;
       }
-      widget.onChanged?.call(CalendarValue.single(date));
+      widget.onChanged?.call(MyCalendarValue.single(date));
       return;
     }
 
     if (widget.selectionMode == MyCalendarSelectionMode.multi) {
       if (calendarValue == null) {
-        widget.onChanged?.call(CalendarValue.single(date));
+        widget.onChanged?.call(MyCalendarValue.single(date));
         return;
       }
 
@@ -1120,7 +1120,7 @@ class _CalendarState extends State<_Calendar> {
         final dates = [...calendarValue.toMulti().dates, date];
         // Prevent exceeding max explicitly (safety in case _enabled path changes)
         if (widget.max != null && dates.length > widget.max!) return;
-        widget.onChanged?.call(CalendarValue.multi(dates));
+        widget.onChanged?.call(MyCalendarValue.multi(dates));
         return;
       } else {
         // Match by calendar day, like the lookup: selected dates may carry a
@@ -1132,7 +1132,7 @@ class _CalendarState extends State<_Calendar> {
         if (!_canDeselectMulti(dates.length)) return;
 
         // An empty selection stays a (multi) value: null means cancelled.
-        widget.onChanged?.call(CalendarValue.multi(dates));
+        widget.onChanged?.call(MyCalendarValue.multi(dates));
         return;
       }
     }
@@ -1204,7 +1204,7 @@ class _MonthCalendar extends StatelessWidget {
   final _CalendarView value;
   final ValueChanged<_CalendarView> onChanged;
   final DateTime? now;
-  final CalendarValue? calendarValue;
+  final MyCalendarValue? calendarValue;
   final MyDateStateBuilder? stateBuilder;
   final DateTime? firstDate;
   final DateTime? lastDate;
@@ -1269,7 +1269,7 @@ class _MonthCalendar extends StatelessWidget {
 
     for (int i = 0; i < months.length; i += 4) {
       rows
-        ..add(const Gap(8))
+        ..add(const MyGap(8))
         ..add(
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -1297,7 +1297,7 @@ class _YearCalendar extends StatelessWidget {
   final int value;
   final DateTime? now;
   final ValueChanged<int> onChanged;
-  final CalendarValue? calendarValue;
+  final MyCalendarValue? calendarValue;
   final MyDateStateBuilder? stateBuilder;
   final DateTime? firstDate;
   final DateTime? lastDate;
@@ -1354,7 +1354,7 @@ class _YearCalendar extends StatelessWidget {
 
     for (int i = 0; i < years.length; i += 4) {
       rows
-        ..add(const Gap(8))
+        ..add(const MyGap(8))
         ..add(
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,

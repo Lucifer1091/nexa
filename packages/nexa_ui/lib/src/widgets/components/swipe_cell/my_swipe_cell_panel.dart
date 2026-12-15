@@ -5,7 +5,7 @@ import 'my_swipe_cell.dart';
 import 'my_swipe_cell_action.dart';
 
 /// How the actions of a [MySwipeCellPanel] move while the cell is swiped.
-enum SwipeMotion {
+enum MySwipeMotion {
   /// The actions scroll in together with the cell.
   scroll,
 
@@ -67,8 +67,8 @@ class MySwipeCellPanel {
   final double? closeThreshold;
 
   /// How the panel moves while the cell is swiped; defaults to
-  /// [SwipeMotion.scroll].
-  final SwipeMotion? motionType;
+  /// [MySwipeMotion.scroll].
+  final MySwipeMotion? motionType;
 
   /// The actions of the panel, in order.
   final List<MySwipeCellAction> children;
@@ -152,13 +152,13 @@ class MySwipeCellPanel {
   /// Returns the motion widget matching [motionType].
   Widget getMotionWidget() {
     switch (motionType) {
-      case SwipeMotion.scroll:
+      case MySwipeMotion.scroll:
         return const ScrollMotion();
-      case SwipeMotion.behind:
+      case MySwipeMotion.behind:
         return const BehindMotion();
-      case SwipeMotion.drawer:
+      case MySwipeMotion.drawer:
         return const DrawerMotion();
-      case SwipeMotion.stretch:
+      case MySwipeMotion.stretch:
         return const StretchMotion();
       case null:
         return const ScrollMotion();

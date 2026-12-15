@@ -7,7 +7,7 @@ import 'package:flutter/widgets.dart';
 /// - `true` for [ConnectionState.none] and [ConnectionState.done]
 /// - `false` for [ConnectionState.active], and for [ConnectionState.waiting]
 ///   when the snapshot already holds data (for example `initialData`)
-extension AsyncSnapshotExt<T> on AsyncSnapshot<T> {
+extension MyAsyncSnapshotExtension<T> on AsyncSnapshot<T> {
   /// Returns `true` when no asynchronous computation is connected.
   bool get isNone => connectionState == ConnectionState.none;
 

@@ -10,37 +10,34 @@ import '../../widgets/layout/adaptive_ui.dart';
 ///
 /// Example:
 /// ```dart
-/// final double cardWidth = context.value<double>(
+/// final double cardWidth = context.responsiveValue<double>(
 ///   compact: context.pw(92),
 ///   medium: 500,
 ///   expanded: 640,
 /// );
 /// ```
-extension ContextSizeExtension on BuildContext {
+extension MyContextSizeExtension on BuildContext {
   /// Returns the nearest [NavigatorState] if found else null.
   NavigatorState? get navigator => Navigator.maybeOf(this);
 
-  /// Returns the current logical screen size from [MediaQuery].
+  /// Returns the current logical screen size from [MediaQuery.sizeOf].
   ///
-  /// Note: `context.size` does not reach this getter. [BuildContext.size] is an
-  /// instance member, and instance members always win over extension members,
-  /// so `context.size` returns the size of the context's render box instead.
-  /// Call `MediaQuery.sizeOf(context)` (or use [width] / [height]) for the
-  /// screen size. This getter is due to be renamed.
-  Size get size => MediaQuery.sizeOf(this);
+  /// Unlike [BuildContext.size], which is the size of this context's render
+  /// box, this is the size of the whole screen.
+  Size get screenSize => MediaQuery.sizeOf(this);
 
   /// Returns the screen width from [MediaQuery.sizeOf].
-  double get width => MediaQuery.sizeOf(this).width;
+  double get screenWidth => MediaQuery.sizeOf(this).width;
 
   /// Returns the screen height from [MediaQuery.sizeOf].
-  double get height => MediaQuery.sizeOf(this).height;
+  double get screenHeight => MediaQuery.sizeOf(this).height;
 
   /// Returns the nearest [MediaQueryData].
   MediaQueryData get mediaQuery => MediaQuery.of(this);
 
   /// Returns padding for the nearest MediaQuery ancestor or
   /// throws an exception, if no such ancestor exists.
-  EdgeInsets get padding => MediaQuery.paddingOf(this);
+  EdgeInsets get safePadding => MediaQuery.paddingOf(this);
 
   /// Returns the [TextScaler] from [MediaQuery].
   TextScaler get textScaler => MediaQuery.textScalerOf(this);
@@ -75,7 +72,7 @@ extension ContextSizeExtension on BuildContext {
   /// Returns `true` when [orientation] is [Orientation.portrait].
   bool get isPortrait => orientation == Orientation.portrait;
 
-  /// Returns the active adaptive [Breakpoint].
+  /// Returns the active adaptive [MyBreakpoint].
 
   /// Returns `true` when the active breakpoint is compact.
   bool get isCompact => watchBreakpoint.isCompact;
@@ -103,13 +100,13 @@ extension ContextSizeExtension on BuildContext {
   ///
   /// Example:
   /// ```dart
-  /// final int columns = context.value<int>(
+  /// final int columns = context.responsiveValue<int>(
   ///   compact: 1,
   ///   medium: 2,
   ///   expanded: 3,
   /// );
   /// ```
-  T value<T>({
+  T responsiveValue<T>({
     required T compact,
     T? medium,
     T? expanded,
@@ -117,7 +114,7 @@ extension ContextSizeExtension on BuildContext {
     T? extraLarge,
     bool listen = true,
   }) {
-    final breakpoint = Breakpoint.of(this, listen: listen);
+    final breakpoint = MyBreakpoint.of(this, listen: listen);
     return breakpoint.resolve<T>(
       compact: compact,
       medium: medium,
@@ -129,16 +126,16 @@ extension ContextSizeExtension on BuildContext {
 
   /// Executes a callback chosen by the current adaptive breakpoint.
   ///
-  /// Uses the same fallback chain as [value].
+  /// Uses the same fallback chain as [responsiveValue].
   ///
   /// Example:
   /// ```dart
-  /// context.callback(
+  /// context.responsiveCallback(
   ///   compact: () => debugPrint('mobile'),
   ///   expanded: () => debugPrint('desktop'),
   /// );
   /// ```
-  void callback({
+  void responsiveCallback({
     required VoidCallback compact,
     VoidCallback? medium,
     VoidCallback? expanded,
@@ -146,7 +143,7 @@ extension ContextSizeExtension on BuildContext {
     VoidCallback? extraLarge,
     bool listen = false,
   }) {
-    final breakpoint = Breakpoint.of(this, listen: listen);
+    final breakpoint = MyBreakpoint.of(this, listen: listen);
     breakpoint
         .resolve<VoidCallback>(
           compact: compact,
@@ -160,11 +157,11 @@ extension ContextSizeExtension on BuildContext {
 
   /// Returns [percent] of the current screen width.
   ///
-  /// For example, `pw(50)` returns half of [width].
-  double pw(double percent) => width * (percent / 100);
+  /// For example, `pw(50)` returns half of [screenWidth].
+  double pw(double percent) => screenWidth * (percent / 100);
 
   /// Returns [percent] of the current screen height.
   ///
-  /// For example, `ph(50)` returns half of [height].
-  double ph(double percent) => height * (percent / 100);
+  /// For example, `ph(50)` returns half of [screenHeight].
+  double ph(double percent) => screenHeight * (percent / 100);
 }

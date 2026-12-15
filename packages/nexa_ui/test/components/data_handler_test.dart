@@ -2,13 +2,13 @@ import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:nexa_ui/src/network/ui/data_handler.dart';
+import 'package:nexa_ui/nexa_ui.dart';
 
 import '../support/pump.dart';
 
 void main() {
   test('refresh keeps the result of the latest call', () async {
-    final handler = DataHandler<String>();
+    final handler = MyDataHandler<String>();
     addTearDown(handler.dispose);
     final slow = Completer<String>();
     final fast = Completer<String>();
@@ -25,7 +25,7 @@ void main() {
   });
 
   test('refresh completing after dispose does not notify', () async {
-    final handler = DataHandler<String>();
+    final handler = MyDataHandler<String>();
     final pending = Completer<String>();
     final refreshing = handler.refresh(() => pending.future);
     handler.dispose();
@@ -36,7 +36,7 @@ void main() {
   testWidgets('whenList shows the empty state for an empty list', (
     tester,
   ) async {
-    final handler = DataHandler<List<int>>(const []);
+    final handler = MyDataHandler<List<int>>(const []);
     addTearDown(handler.dispose);
     await pumpApp(
       tester,

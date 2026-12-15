@@ -8,7 +8,7 @@ import 'package:nexa_theme/nexa_theme.dart';
 import '../text/my_text.dart';
 
 /// Signature of the tap callbacks used by the popup panels.
-typedef PopupClick = VoidCallback;
+typedef MyPopupClick = VoidCallback;
 
 abstract class _MyPopupBasePanel extends StatefulWidget {
   const _MyPopupBasePanel({
@@ -358,7 +358,7 @@ class MyPopupBottomDisplayPanel extends _MyPopupBasePanel {
   /// Called when the close button is tapped.
   ///
   /// The panel does not pop itself, so this callback must close the popup.
-  final PopupClick? closeClick;
+  final MyPopupClick? closeClick;
 
   @override
   State<MyPopupBottomDisplayPanel> createState() =>
@@ -477,7 +477,7 @@ class MyPopupBottomConfirmPanel extends _MyPopupBasePanel {
   /// Called when the left button is tapped.
   ///
   /// The panel does not pop itself, so this callback must close the popup.
-  final PopupClick? leftClick;
+  final MyPopupClick? leftClick;
 
   /// Label of the right button; defaults to [MyTranslations.confirm].
   final String? rightText;
@@ -491,7 +491,7 @@ class MyPopupBottomConfirmPanel extends _MyPopupBasePanel {
   /// Called when the right button is tapped.
   ///
   /// The panel does not pop itself, so this callback must close the popup.
-  final PopupClick? rightClick;
+  final MyPopupClick? rightClick;
 
   @override
   State<MyPopupBottomConfirmPanel> createState() =>
@@ -620,7 +620,7 @@ class MyPopupCenterPanel extends StatelessWidget {
   /// Called when the close button is tapped.
   ///
   /// The panel does not pop itself, so this callback must close the popup.
-  final PopupClick? closeClick;
+  final MyPopupClick? closeClick;
 
   /// Background color of the panel; defaults to white.
   final Color? backgroundColor;

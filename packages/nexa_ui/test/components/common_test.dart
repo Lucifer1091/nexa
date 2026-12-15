@@ -296,8 +296,8 @@ void main() {
           ),
         ),
       );
-      expect(MouseAreaRegistry.maybeOf(inner), isNotNull);
-      expect(MouseAreaRegistry.of(inner), isNotNull);
+      expect(MyMouseAreaRegistry.maybeOf(inner), isNotNull);
+      expect(MyMouseAreaRegistry.of(inner), isNotNull);
       await disposeApp(tester);
     });
   });
@@ -474,16 +474,16 @@ void main() {
           builder: (context) {
             inner = context;
             builds++;
-            return Text('v ${context.watch<int>()}');
+            return Text('v ${context.watchMy<int>()}');
           },
         ),
       );
       await pumpApp(tester, build(1));
       expect(find.text('v 1'), findsOneWidget);
-      expect(inner.read<int>(), 1);
+      expect(inner.readMy<int>(), 1);
       expect(inner.maybeRead<String>(), isNull);
       expect(inner.maybeWatch<int>(), 1);
-      expect(() => inner.read<String>(), throwsFlutterError);
+      expect(() => inner.readMy<String>(), throwsFlutterError);
       await tester.pumpWidget(buildTestApp(build(2)));
       expect(find.text('v 2'), findsOneWidget);
       expect(builds, greaterThan(1));

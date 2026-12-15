@@ -22,7 +22,7 @@ class MyActionSheetItemWidget extends StatefulWidget {
   });
 
   /// The item to display; nothing is shown when null.
-  final ActionSheetItem? item;
+  final MyActionSheetItem? item;
 
   /// The position of [item], passed to [onSelected].
   final int index;
@@ -43,7 +43,7 @@ class _MyActionSheetItemWidgetState extends State<MyActionSheetItemWidget> {
   ]);
   final GlobalKey offsetKey = GlobalKey();
 
-  ActionSheetItem? get item => widget.item;
+  MyActionSheetItem? get item => widget.item;
   int get index => widget.index;
   MyActionSheetItemCallback? get onSelected => widget.onSelected;
 
@@ -94,7 +94,7 @@ class _MyActionSheetItemWidgetState extends State<MyActionSheetItemWidget> {
                   ),
               ],
             ),
-            const Gap(8),
+            const MyGap(8),
           ],
           MyText(
             item!.label,

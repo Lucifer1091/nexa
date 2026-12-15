@@ -66,7 +66,7 @@ class _MyDatePickerPageState extends State<MyDatePickerPage> {
         color: context.colorScheme.mutedForeground,
         size: 18,
       ),
-      mode: DateTimeFieldPickerMode.dateTime,
+      mode: MyDateTimeFieldPickerMode.dateTime,
     );
   }
 
@@ -79,7 +79,7 @@ class _MyDatePickerPageState extends State<MyDatePickerPage> {
         color: context.colorScheme.mutedForeground,
         size: 18,
       ),
-      mode: DateTimeFieldPickerMode.date,
+      mode: MyDateTimeFieldPickerMode.date,
     );
   }
 
@@ -91,7 +91,7 @@ class _MyDatePickerPageState extends State<MyDatePickerPage> {
         spacing: 16,
         children: [
           MyDateFormField(
-            mode: DateTimeFieldPickerMode.date,
+            mode: MyDateTimeFieldPickerMode.date,
             placeholder: 'Select date',
             leading: Icon(
               LucideIcons.calendar,
@@ -122,7 +122,7 @@ class _MyDatePickerPageState extends State<MyDatePickerPage> {
 
   Widget _dateRangeField(BuildContext context) {
     return MyDateField(
-      mode: DateTimeFieldPickerMode.range,
+      mode: MyDateTimeFieldPickerMode.range,
       margin: EdgeInsets.symmetric(horizontal: 16),
       placeholder: 'Select From & To Date',
       leading: Icon(
@@ -171,7 +171,7 @@ class _MyDatePickerPageState extends State<MyDatePickerPage> {
   Widget _timeField(BuildContext context) {
     return MyDateField(
       margin: EdgeInsets.symmetric(horizontal: 16),
-      mode: DateTimeFieldPickerMode.time,
+      mode: MyDateTimeFieldPickerMode.time,
       selected: DateTime.now(),
       leading: Icon(
         LucideIcons.clock,
@@ -184,7 +184,7 @@ class _MyDatePickerPageState extends State<MyDatePickerPage> {
   Widget _monthField(BuildContext context) {
     return MyDateField(
       margin: EdgeInsets.symmetric(horizontal: 16),
-      mode: DateTimeFieldPickerMode.month,
+      mode: MyDateTimeFieldPickerMode.month,
       selected: DateTime.now(),
       leading: Icon(
         LucideIcons.clock,
@@ -197,7 +197,7 @@ class _MyDatePickerPageState extends State<MyDatePickerPage> {
   Widget _yearField(BuildContext context) {
     return MyDateField(
       margin: EdgeInsets.symmetric(horizontal: 16),
-      mode: DateTimeFieldPickerMode.year,
+      mode: MyDateTimeFieldPickerMode.year,
       selected: DateTime.now(),
       leading: Icon(
         LucideIcons.clock,

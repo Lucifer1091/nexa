@@ -11,7 +11,7 @@ import './input_decorator.dart';
 ///
 /// Takes a value of type [T] and returns a transformed value of any type.
 /// Used to convert field values before saving or processing
-typedef ValueTransformer<T> = dynamic Function(T value);
+typedef MyValueTransformer<T> = dynamic Function(T value);
 
 /// A customizable form field widget with built-in decoration and state
 /// management.
@@ -105,7 +105,7 @@ class MyFormBuilderField<T> extends FormField<T> {
   /// Useful for formatting or converting data; defaults to null
   /// (no transformation).
   /// {@endtemplate}
-  final ValueTransformer<T?>? valueTransformer;
+  final MyValueTransformer<T?>? valueTransformer;
 
   /// {@template MyFormBuilderField.onReset}
   /// Callback invoked when the field is reset to its initial value.

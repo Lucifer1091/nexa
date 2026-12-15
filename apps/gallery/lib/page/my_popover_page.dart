@@ -61,7 +61,7 @@ class _TDPopoverPage extends State<MyPopoverPage> {
               'Set the dimensions for the layer.',
               style: context.textTheme.bodyMedium,
             ),
-            const Gap(8),
+            const MyGap(8),
             ...layer.map(
               (e) => Row(
                 mainAxisAlignment: MainAxisAlignment.start,
@@ -74,11 +74,12 @@ class _TDPopoverPage extends State<MyPopoverPage> {
                 ],
               ).padding(bottom: 8),
             ),
-            const Gap(8),
-            CenterRight(
+            const MyGap(8),
+            Align(
+              alignment: AlignmentDirectional.centerEnd,
               child: MyButton(text: 'Submit', onTap: popoverController.toggle),
             ),
-            const Gap(8),
+            const MyGap(8),
           ],
         ),
       ),

@@ -1,10 +1,10 @@
 import 'package:material_ui/material_ui.dart';
 
-// GradientBorder
+// MyGradientBorder
 /// Draws a border painted with a [Gradient] around [child].
-class GradientBorder extends StatelessWidget {
-  /// Creates a [GradientBorder].
-  const GradientBorder({
+class MyGradientBorder extends StatelessWidget {
+  /// Creates a [MyGradientBorder].
+  const MyGradientBorder({
     required this.gradient,
     required this.child,
     this.strokeWidth = 1,

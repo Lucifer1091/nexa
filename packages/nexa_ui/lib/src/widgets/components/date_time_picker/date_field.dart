@@ -7,8 +7,8 @@ import 'package:nexa_theme/nexa_theme.dart';
 
 import '../../../extensions/date/date_flutter.dart';
 import '../../../extensions/date/time.dart';
+import '../../../extensions/widget.dart';
 import '../../form/focusable.dart';
-import '../../form/input_decorator.dart';
 import '../../packages/gap/src/widgets/gap.dart';
 import '../button/my_button.dart';
 import '../text/my_text.dart';
@@ -18,10 +18,10 @@ import './pickers/my_calendar_picker.dart';
 /// Callback invoked when a date and/or time has been selected.
 ///
 /// Either argument is `null` when the corresponding part was not chosen.
-typedef OnDateTimeSelect = void Function(DateTime? dateTime, TimeOfDay? time);
+typedef MyOnDateTimeSelect = void Function(DateTime? dateTime, TimeOfDay? time);
 
 /// The kind of value a [MyDateField] lets the user pick.
-enum DateTimeFieldPickerMode {
+enum MyDateTimeFieldPickerMode {
   /// Picks a calendar date.
   date,
 
@@ -48,12 +48,12 @@ enum DateTimeFieldPickerMode {
   /// [range] has no dedicated format and falls back to the default
   /// [DateFormat] of the current locale.
   DateFormat format() => switch (this) {
-    DateTimeFieldPickerMode.date => DateFormat('MMM dd, yyyy'),
-    DateTimeFieldPickerMode.time => DateFormat('hh:mm a'),
-    DateTimeFieldPickerMode.dateTime => DateFormat('MMM dd, yyyy hh:mm a'),
-    DateTimeFieldPickerMode.month => DateFormat('MMMM'),
-    DateTimeFieldPickerMode.year => DateFormat('yyyy'),
-    DateTimeFieldPickerMode.monthYear => DateFormat('MMMM, yyyy'),
+    MyDateTimeFieldPickerMode.date => DateFormat('MMM dd, yyyy'),
+    MyDateTimeFieldPickerMode.time => DateFormat('hh:mm a'),
+    MyDateTimeFieldPickerMode.dateTime => DateFormat('MMM dd, yyyy hh:mm a'),
+    MyDateTimeFieldPickerMode.month => DateFormat('MMMM'),
+    MyDateTimeFieldPickerMode.year => DateFormat('yyyy'),
+    MyDateTimeFieldPickerMode.monthYear => DateFormat('MMMM, yyyy'),
     _ => DateFormat(),
   };
 }
@@ -66,7 +66,7 @@ class MyDateField extends StatefulWidget {
   /// Creates a single-date picker widget with a button and popover calendar.
   const MyDateField({
     super.key,
-    this.mode = DateTimeFieldPickerMode.date,
+    this.mode = MyDateTimeFieldPickerMode.date,
     this.placeholder,
     this.selected,
     this.selectedRange,
@@ -106,9 +106,9 @@ class MyDateField extends StatefulWidget {
 
   /// {@template MyDateField.variant}
   /// The kind of value the field picks, defaults to
-  /// [DateTimeFieldPickerMode.date].
+  /// [MyDateTimeFieldPickerMode.date].
   /// {@endtemplate}
-  final DateTimeFieldPickerMode mode;
+  final MyDateTimeFieldPickerMode mode;
 
   /// {@template MyDateField.placeholder}
   /// The placeholder of the date picker, shown when no date is selected.
@@ -140,7 +140,7 @@ class MyDateField extends StatefulWidget {
   final ValueChanged<DateTime?>? onChanged;
 
   /// Called with the new range when the user picks one in
-  /// [DateTimeFieldPickerMode.range] mode.
+  /// [MyDateTimeFieldPickerMode.range] mode.
   final ValueChanged<DateTimeRange?>? onRangeChanged;
 
   /// Whether days from adjacent months are shown in the calendar.
@@ -290,7 +290,7 @@ class _MyDateFieldState extends State<MyDateField> {
   @override
   Widget build(BuildContext context) {
     final isSelected = switch (widget.mode) {
-      DateTimeFieldPickerMode.range => selectedRange != null,
+      MyDateTimeFieldPickerMode.range => selectedRange != null,
       _ => selected != null,
     };
 
@@ -308,7 +308,7 @@ class _MyDateFieldState extends State<MyDateField> {
 
     final text = (isSelected
         ? MyText(switch (widget.mode) {
-            DateTimeFieldPickerMode.range => rangeFormat(selectedRange!),
+            MyDateTimeFieldPickerMode.range => rangeFormat(selectedRange!),
             _ => dateFormat(selected!),
           }, style: effectiveButtonTextStyle)
         : DefaultTextStyle(
@@ -346,7 +346,7 @@ class _MyDateFieldState extends State<MyDateField> {
             children: [
               if (widget.leading != null) ...[
                 widget.leading!,
-                Gap(widget.gap ?? 8),
+                MyGap(widget.gap ?? 8),
               ],
               text,
               if (widget.trailing != null) ...[
@@ -366,7 +366,7 @@ class _MyDateFieldState extends State<MyDateField> {
   }
 
   Future<void> _openPicker(BuildContext context) async {
-    if (widget.mode == DateTimeFieldPickerMode.range) {
+    if (widget.mode == MyDateTimeFieldPickerMode.range) {
       final range = await MyDatePicker.range(
         context: context,
         firstDate: widget.firstDate,
@@ -384,7 +384,7 @@ class _MyDateFieldState extends State<MyDateField> {
     }
 
     switch (widget.mode) {
-      case DateTimeFieldPickerMode.date:
+      case MyDateTimeFieldPickerMode.date:
         if (!mounted) return;
 
         final date = await MyDatePicker.date(
@@ -401,7 +401,7 @@ class _MyDateFieldState extends State<MyDateField> {
           setState(() => selected = date);
           widget.onChanged?.call(selected);
         }
-      case DateTimeFieldPickerMode.time:
+      case MyDateTimeFieldPickerMode.time:
         if (!mounted) return;
 
         final date = (await MyDatePicker.time(
@@ -415,7 +415,7 @@ class _MyDateFieldState extends State<MyDateField> {
           widget.onChanged?.call(selected);
         }
 
-      case DateTimeFieldPickerMode.dateTime:
+      case MyDateTimeFieldPickerMode.dateTime:
         if (!mounted) return;
 
         final date = await MyDatePicker.dateTime(
@@ -431,7 +431,7 @@ class _MyDateFieldState extends State<MyDateField> {
           setState(() => selected = date);
           widget.onChanged?.call(selected);
         }
-      case DateTimeFieldPickerMode.month:
+      case MyDateTimeFieldPickerMode.month:
         if (!mounted) return;
 
         final date = await MyDatePicker.month(
@@ -446,7 +446,7 @@ class _MyDateFieldState extends State<MyDateField> {
           setState(() => selected = date);
           widget.onChanged?.call(selected);
         }
-      case DateTimeFieldPickerMode.year:
+      case MyDateTimeFieldPickerMode.year:
         if (!mounted) return;
 
         final year = await MyDatePicker.year(
@@ -463,7 +463,7 @@ class _MyDateFieldState extends State<MyDateField> {
           widget.onChanged?.call(selected);
         }
 
-      case DateTimeFieldPickerMode.monthYear:
+      case MyDateTimeFieldPickerMode.monthYear:
         if (!mounted) return;
 
         final date = await MyDatePicker.month(
@@ -479,7 +479,7 @@ class _MyDateFieldState extends State<MyDateField> {
           widget.onChanged?.call(selected);
         }
 
-      case DateTimeFieldPickerMode.range:
+      case MyDateTimeFieldPickerMode.range:
         break;
     }
   }

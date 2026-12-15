@@ -48,12 +48,12 @@ enum MyCheckboxSize {
 /// Signature of a function that builds the indicator of a [MyCheckbox].
 ///
 /// [checked] is the current value; a null result hides the indicator.
-typedef IconBuilder = Widget? Function(BuildContext context, bool? checked);
+typedef MyIconBuilder = Widget? Function(BuildContext context, bool? checked);
 
 /// Signature of a function that builds the content of a [MyCheckbox].
 ///
 /// [checked] is the current value and [content] the checkbox's title.
-typedef ContentBuilder = Widget Function(
+typedef MyContentBuilder = Widget Function(
   BuildContext context,
   bool? checked,
   String? content,
@@ -199,12 +199,12 @@ class MyCheckbox extends StatefulWidget {
   /// Builds a custom indicator in place of the default one.
   ///
   /// Defaults to the builder of the enclosing [MyCheckboxGroup].
-  final IconBuilder? customIconBuilder;
+  final MyIconBuilder? customIconBuilder;
 
   /// Builds a custom content widget in place of [title].
   ///
   /// Defaults to the builder of the enclosing [MyCheckboxGroup].
-  final ContentBuilder? customContentBuilder;
+  final MyContentBuilder? customContentBuilder;
 
   /// How long the default indicator takes to animate its fill and border
   /// colors when the value changes.
@@ -400,7 +400,7 @@ class MyCheckboxState extends State<MyCheckbox> {
                               child: content,
                             ),
                           ),
-                          Gap(spacing),
+                          MyGap(spacing),
                           Padding(
                             padding: const EdgeInsets.only(right: 16),
                             child: icon,
@@ -523,7 +523,7 @@ class MyCheckboxState extends State<MyCheckbox> {
               Positioned(
                 top: 0,
                 left: 0,
-                child: RadioCornerIcon(
+                child: MyRadioCornerIcon(
                   length: 30,
                   radius: 4,
                   selectColor:
@@ -644,9 +644,9 @@ class MyCheckboxState extends State<MyCheckbox> {
 
 /// The check mark painted in the top-left corner of a selected card-mode
 /// checkbox.
-class RadioCornerIcon extends StatelessWidget {
+class MyRadioCornerIcon extends StatelessWidget {
   /// Creates a corner mark of the given [length] and [radius].
-  const RadioCornerIcon({
+  const MyRadioCornerIcon({
     required this.length,
     required this.radius,
     required this.selectColor,
@@ -676,7 +676,7 @@ class RadioCornerIcon extends StatelessWidget {
             left: -1,
             child: CustomPaint(
               size: Size(length, length),
-              painter: RadioCorner(
+              painter: MyRadioCorner(
                 length: length,
                 radius: radius,
                 fillColor: selectColor ?? context.colorScheme.primary,
@@ -699,10 +699,10 @@ class RadioCornerIcon extends StatelessWidget {
 }
 
 /// A painter that draws the filled triangular corner shape of a
-/// [RadioCornerIcon].
-class RadioCorner extends CustomPainter {
+/// [MyRadioCornerIcon].
+class MyRadioCorner extends CustomPainter {
   /// Creates a painter for a corner of the given [length] and [radius].
-  RadioCorner({
+  MyRadioCorner({
     required this.length,
     required this.radius,
     required this.fillColor,

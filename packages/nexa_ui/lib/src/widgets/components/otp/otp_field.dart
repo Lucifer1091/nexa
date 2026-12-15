@@ -388,7 +388,7 @@ class MyOtpGroup extends StatefulWidget {
 }
 
 class _MyOtpGroupState extends State<MyOtpGroup> {
-  late final otpProvider = context.read<MyOtpState>();
+  late final otpProvider = context.readMy<MyOtpState>();
 
   @override
   void initState() {
@@ -446,7 +446,7 @@ class MyOtpSlot extends StatefulWidget {
   /// {@template MyOtpSlot.controller}
   /// The controller for the input of the slot
   /// {@endtemplate}
-  final TextEditController? controller;
+  final MyTextEditController? controller;
 
   /// {@template MyOtpSlot.inputFormatters}
   /// The input formatters for the input of the slot
@@ -524,15 +524,15 @@ class MyOtpSlot extends StatefulWidget {
 }
 
 class _MyOtpSlotState extends State<MyOtpSlot> {
-  late final otpProvider = context.read<MyOtpState>();
+  late final otpProvider = context.readMy<MyOtpState>();
 
   FocusNode? _focusNode;
   FocusNode get focusNode => widget.focusNode ?? _focusNode!;
-  TextEditController? _controller;
-  TextEditController get controller => widget.controller ?? _controller!;
+  MyTextEditController? _controller;
+  MyTextEditController get controller => widget.controller ?? _controller!;
 
   /// The controller this slot registered with, used to unregister it.
-  TextEditController? _registeredController;
+  MyTextEditController? _registeredController;
 
   /// The position of this slot in its OTP.
   int get index {
@@ -563,7 +563,7 @@ class _MyOtpSlotState extends State<MyOtpSlot> {
       );
     }
     if (widget.controller == null) {
-      _controller = TextEditController();
+      _controller = MyTextEditController();
     }
 
     controller.text = widget.initialValue ?? kInvisibleCharCode;
@@ -587,7 +587,7 @@ class _MyOtpSlotState extends State<MyOtpSlot> {
     final theme = MyTheme.of(context);
 
     // Watching the OTP provider for changes
-    final otpProvider = context.watch<MyOtpState>();
+    final otpProvider = context.watchMy<MyOtpState>();
 
     final defaultStyle =
         widget.style ??

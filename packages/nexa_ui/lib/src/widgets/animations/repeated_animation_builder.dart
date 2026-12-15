@@ -4,7 +4,7 @@ import 'package:flutter/widgets.dart';
 
 import './animated_value_builder.dart';
 
-/// How [RepeatedAnimationBuilder] loops its animation.
+/// How [MyRepeatedAnimationBuilder] loops its animation.
 enum MyRepeatMode {
   /// Runs from start to end, then jumps back to start.
   repeat,
@@ -23,11 +23,11 @@ enum MyRepeatMode {
 /// interpolated value.
 ///
 /// How the loop restarts is controlled by [mode]. Playback can be paused with
-/// [play]. Values are interpolated like in [AnimatedValueBuilder].
-class RepeatedAnimationBuilder<T> extends StatefulWidget {
-  /// Creates a [RepeatedAnimationBuilder] that calls [builder] with the
+/// [play]. Values are interpolated like in [MyAnimatedValueBuilder].
+class MyRepeatedAnimationBuilder<T> extends StatefulWidget {
+  /// Creates a [MyRepeatedAnimationBuilder] that calls [builder] with the
   /// interpolated value.
-  const RepeatedAnimationBuilder({
+  const MyRepeatedAnimationBuilder({
     required this.start,
     required this.end,
     required this.duration,
@@ -42,9 +42,9 @@ class RepeatedAnimationBuilder<T> extends StatefulWidget {
     this.reverseDuration,
   }) : animationBuilder = null;
 
-  /// Creates a [RepeatedAnimationBuilder] whose [animationBuilder] receives
+  /// Creates a [MyRepeatedAnimationBuilder] whose [animationBuilder] receives
   /// the [Animation] driving the value.
-  const RepeatedAnimationBuilder.animation({
+  const MyRepeatedAnimationBuilder.animation({
     required this.start,
     required this.end,
     required this.duration,
@@ -99,7 +99,7 @@ class RepeatedAnimationBuilder<T> extends StatefulWidget {
   /// Interpolates between [start] and [end].
   ///
   /// When null, [lerpValue] picks a built-in interpolation for the type.
-  final ValueLerp<T>? lerp;
+  final MyValueLerp<T>? lerp;
 
   /// Whether the animation is running.
   ///
@@ -107,12 +107,12 @@ class RepeatedAnimationBuilder<T> extends StatefulWidget {
   final bool play;
 
   @override
-  State<RepeatedAnimationBuilder<T>> createState() =>
+  State<MyRepeatedAnimationBuilder<T>> createState() =>
       _RepeatedAnimationBuilderState<T>();
 }
 
 class _RepeatedAnimationBuilderState<T>
-    extends State<RepeatedAnimationBuilder<T>>
+    extends State<MyRepeatedAnimationBuilder<T>>
     with SingleTickerProviderStateMixin {
   late final AnimationController _controller;
   late CurvedAnimation _curvedAnimation;
@@ -140,7 +140,7 @@ class _RepeatedAnimationBuilderState<T>
   }
 
   @override
-  void didUpdateWidget(covariant RepeatedAnimationBuilder<T> oldWidget) {
+  void didUpdateWidget(covariant MyRepeatedAnimationBuilder<T> oldWidget) {
     super.didUpdateWidget(oldWidget);
 
     final animationConfigChanged =

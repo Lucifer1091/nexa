@@ -173,7 +173,7 @@ void main() {
     tester,
   ) async {
     final changes = <String>[];
-    final external = TextEditController();
+    final external = MyTextEditController();
     addTearDown(external.dispose);
 
     Widget build({required Key lastKey, bool withExternal = true}) {

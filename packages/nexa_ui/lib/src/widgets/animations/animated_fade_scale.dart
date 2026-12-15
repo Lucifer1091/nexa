@@ -12,9 +12,9 @@ import 'package:material_ui/material_ui.dart';
 /// [child] is replaced by a widget of a different type or key. Rebuilding with
 /// an equal child (same type and key) does not replay it; give [child] a new
 /// [Key] to replay it.
-class AnimatedFadeScale extends StatefulWidget {
-  /// Creates an [AnimatedFadeScale].
-  const AnimatedFadeScale({
+class MyAnimatedFadeScale extends StatefulWidget {
+  /// Creates an [MyAnimatedFadeScale].
+  const MyAnimatedFadeScale({
     required this.child,
     super.key,
     this.duration = const Duration(milliseconds: 300),
@@ -68,10 +68,10 @@ class AnimatedFadeScale extends StatefulWidget {
   final double? value;
 
   @override
-  State<AnimatedFadeScale> createState() => _AnimatedFadeScaleState();
+  State<MyAnimatedFadeScale> createState() => _AnimatedFadeScaleState();
 }
 
-class _AnimatedFadeScaleState extends State<AnimatedFadeScale>
+class _AnimatedFadeScaleState extends State<MyAnimatedFadeScale>
     with SingleTickerProviderStateMixin {
   late AnimationController _controller;
   late CurvedAnimation _curvedAnimation;
@@ -86,7 +86,7 @@ class _AnimatedFadeScaleState extends State<AnimatedFadeScale>
     _controller = AnimationController(
       vsync: this,
       duration: widget.duration,
-      debugLabel: 'AnimatedFadeScale',
+      debugLabel: 'MyAnimatedFadeScale',
     );
 
     _createAnimations();
@@ -94,7 +94,7 @@ class _AnimatedFadeScaleState extends State<AnimatedFadeScale>
   }
 
   @override
-  void didUpdateWidget(AnimatedFadeScale oldWidget) {
+  void didUpdateWidget(MyAnimatedFadeScale oldWidget) {
     super.didUpdateWidget(oldWidget);
 
     if (oldWidget.duration != widget.duration) {

@@ -84,7 +84,7 @@ class _MyInputViewPageState extends State<MyInputViewPage> {
                 return MyInputFormField(
                   label: Text('Email'),
                   placeholder: 'abs@gmail.com',
-                  controller: TextEditController(),
+                  controller: MyTextEditController(),
                 ).padding(horizontal: 16);
               },
             ),
@@ -107,7 +107,7 @@ class _MyInputViewPageState extends State<MyInputViewPage> {
                             },
                           ),
                         ).expanded(),
-                        Gap(16),
+                        MyGap(16),
                         MyCell(
                           title: 'Obscure',
                           hover: false,
@@ -207,7 +207,7 @@ class _MyInputViewPageState extends State<MyInputViewPage> {
                     SizedBox(
                       width: 300,
                       child: MyPhoneInput(
-                        initialCountry: Country.fromCountryCode('ID'),
+                        initialCountry: MyCountry.fromCountryCode('ID'),
                         onChanged: (value) {
                           setState(() {
                             _phoneNumber = value;
@@ -215,7 +215,7 @@ class _MyInputViewPageState extends State<MyInputViewPage> {
                         },
                       ),
                     ),
-                    const Gap(24),
+                    const MyGap(24),
                     Text(_phoneNumber?.value ?? '(No value)'),
                   ],
                 ).padding(horizontal: 16);
@@ -442,7 +442,7 @@ class _MyInputViewPageState extends State<MyInputViewPage> {
                     size: 16,
                     color: context.colorScheme.mutedForeground,
                   ),
-                  const Gap(8),
+                  const MyGap(8),
                   Text(suggestion),
                   const Spacer(),
                   if (highlighted)
@@ -465,7 +465,7 @@ class _MyInputViewPageState extends State<MyInputViewPage> {
             ),
           ),
         ),
-        const Gap(300),
+        const MyGap(300),
       ],
     );
   }

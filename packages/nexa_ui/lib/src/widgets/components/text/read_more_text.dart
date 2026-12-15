@@ -3,12 +3,12 @@ import 'package:material_ui/material_ui.dart';
 import 'package:nexa_theme/nexa_theme.dart';
 
 /// How [MyReadMoreText] decides where to cut the collapsed text.
-enum TrimMode {
+enum MyTrimMode {
   /// Cut after [MyReadMoreText.trimLength] characters.
-  Length,
+  length,
 
   /// Cut after [MyReadMoreText.trimLines] lines.
-  Line,
+  line,
 }
 
 /// Selectable text that is collapsed when it is long and can be expanded
@@ -18,7 +18,7 @@ enum TrimMode {
 /// depending on [trimMode]. It needs a bounded width.
 ///
 /// ```dart
-/// MyReadMoreText(longText, trimMode: TrimMode.Line, trimLines: 3)
+/// MyReadMoreText(longText, trimMode: MyTrimMode.line, trimLines: 3)
 /// ```
 class MyReadMoreText extends StatefulWidget {
   /// Creates a [MyReadMoreText] for [data].
@@ -30,7 +30,7 @@ class MyReadMoreText extends StatefulWidget {
     this.colorClickableText,
     this.trimLength = 240,
     this.trimLines = 2,
-    this.trimMode = TrimMode.Length,
+    this.trimMode = MyTrimMode.length,
     this.style,
     this.textAlign,
     this.textDirection,
@@ -57,20 +57,20 @@ class MyReadMoreText extends StatefulWidget {
   /// Defaults to the theme secondary color.
   final Color? colorClickableText;
 
-  /// The number of characters shown when collapsed, for [TrimMode.Length].
+  /// The number of characters shown when collapsed, for [MyTrimMode.length].
   ///
   /// Defaults to 240.
   final int trimLength;
 
-  /// The number of lines shown when collapsed, for [TrimMode.Line].
+  /// The number of lines shown when collapsed, for [MyTrimMode.line].
   ///
   /// Defaults to 2.
   final int trimLines;
 
   /// How the collapsed text is cut.
   ///
-  /// Defaults to [TrimMode.Length].
-  final TrimMode trimMode;
+  /// Defaults to [MyTrimMode.length].
+  final MyTrimMode trimMode;
 
   /// The text style, merged with the ambient [DefaultTextStyle] when it
   /// inherits.
@@ -203,7 +203,7 @@ class MyReadMoreTextState extends State<MyReadMoreText> {
         final TextSpan textSpan;
 
         switch (widget.trimMode) {
-          case TrimMode.Length:
+          case MyTrimMode.length:
             // Count and cut whole characters (grapheme clusters), so an emoji
             // or other surrogate pair is never split in half.
             final Characters characters = widget.data.characters;
@@ -218,7 +218,7 @@ class MyReadMoreTextState extends State<MyReadMoreText> {
             } else {
               textSpan = TextSpan(style: effectiveTextStyle, text: widget.data);
             }
-          case TrimMode.Line:
+          case MyTrimMode.line:
             if (didExceedMaxLines) {
               textSpan = TextSpan(
                 style: effectiveTextStyle,

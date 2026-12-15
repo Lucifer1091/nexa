@@ -281,7 +281,7 @@ class _CalendarRangePickerDialog extends StatelessWidget {
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: <Widget>[
-                    const Gap(8),
+                    const MyGap(8),
                     Row(
                       children: <Widget>[
                         MyText(
@@ -301,7 +301,7 @@ class _CalendarRangePickerDialog extends StatelessWidget {
                         ),
                       ],
                     ),
-                    const Gap(16),
+                    const MyGap(16),
                   ],
                 ),
                 Expanded(
@@ -471,13 +471,13 @@ class _QuickSelectorWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return buildTablet(context);
-    // return Responsive(
+    // return MyResponsive(
     //   mobile: (context) => buildMobile(),
     //   tabletSmall: (context) => buildTablet(context),
     //   tablet: (context) => buildTablet(context),
     // );
     // return buildMobile();
-    // return Responsive(
+    // return MyResponsive(
     //   mobile: (context) => buildMobile(),
     //   tabletSmall: (context) => buildTablet(context),
     //   tablet: (context) => buildTablet(context),

@@ -49,7 +49,7 @@ void main() {
     await result;
   });
 
-  for (final type in BottomSheetDialog.values) {
+  for (final type in MyBottomSheetDialog.values) {
     for (final floating in [false, true]) {
       testWidgets('showBottomSheetOrDialog ${type.name} floating=$floating', (
         tester,

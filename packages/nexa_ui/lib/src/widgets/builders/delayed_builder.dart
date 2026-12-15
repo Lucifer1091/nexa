@@ -2,10 +2,15 @@ import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
 
+import '../../themes/my_ui_defaults.dart';
+
 /// Delays showing [builder] and fades from [placeholder] to the built content.
-class DelayedBuilder extends StatefulWidget {
-  /// Creates a [DelayedBuilder].
-  const DelayedBuilder({
+///
+/// [delay], [fadeDuration] and [placeholder] default to the
+/// `delayedBuilder...` fields of the nearest [MyUIDefaults].
+class MyDelayedBuilder extends StatefulWidget {
+  /// Creates a [MyDelayedBuilder].
+  const MyDelayedBuilder({
     required this.builder,
     super.key,
     this.delay,
@@ -15,31 +20,23 @@ class DelayedBuilder extends StatefulWidget {
     this.alwaysTransition = false,
   });
 
-  /// App-wide default for [delay]. Set it once at startup, before `runApp`.
-  static Duration defaultDelay = const Duration(milliseconds: 200);
-
-  /// App-wide default for [fadeDuration]. Set it once at startup.
-  static Duration defaultDuration = const Duration(milliseconds: 300);
-
-  /// App-wide default for [placeholder]. Set it once at startup.
-  static Widget? defaultPlaceholder;
-
   /// Builds the content that is shown once the delay has passed.
   final WidgetBuilder builder;
 
   /// How long to show [placeholder] before showing the content.
   ///
-  /// Defaults to [defaultDelay].
+  /// Defaults to [MyUIDefaults.delayedBuilderDelay] (200 ms).
   final Duration? delay;
 
   /// The duration of the cross-fade between placeholder and content.
   ///
-  /// Defaults to [defaultDuration].
+  /// Defaults to [MyUIDefaults.delayedBuilderFadeDuration] (300 ms).
   final Duration? fadeDuration;
 
   /// The widget shown until the content is ready.
   ///
-  /// Defaults to [defaultPlaceholder], or an empty box if that is null.
+  /// Defaults to [MyUIDefaults.delayedBuilderPlaceholder], or an empty box if
+  /// that is null.
   final Widget? placeholder;
 
   /// Whether to keep showing [placeholder] regardless of the delay.
@@ -51,10 +48,10 @@ class DelayedBuilder extends StatefulWidget {
   final bool alwaysTransition;
 
   @override
-  State<DelayedBuilder> createState() => _DelayedBuilderState();
+  State<MyDelayedBuilder> createState() => _DelayedBuilderState();
 }
 
-class _DelayedBuilderState extends State<DelayedBuilder> {
+class _DelayedBuilderState extends State<MyDelayedBuilder> {
   Timer? _delayTimer;
   bool _showContent = false;
 
@@ -66,7 +63,7 @@ class _DelayedBuilderState extends State<DelayedBuilder> {
   }
 
   @override
-  void didUpdateWidget(covariant DelayedBuilder oldWidget) {
+  void didUpdateWidget(covariant MyDelayedBuilder oldWidget) {
     super.didUpdateWidget(oldWidget);
 
     if (widget.stillLoading) return;
@@ -85,14 +82,15 @@ class _DelayedBuilderState extends State<DelayedBuilder> {
   @override
   Widget build(BuildContext context) {
     final showPlaceholder = widget.stillLoading || !_showContent;
+    final defaults = MyUIDefaults.of(context);
     final child = showPlaceholder
         ? widget.placeholder ??
-              DelayedBuilder.defaultPlaceholder ??
+              defaults.delayedBuilderPlaceholder ??
               const SizedBox.shrink()
         : Builder(builder: widget.builder);
 
     return AnimatedSwitcher(
-      duration: widget.fadeDuration ?? DelayedBuilder.defaultDuration,
+      duration: widget.fadeDuration ?? defaults.delayedBuilderFadeDuration,
       transitionBuilder: _fadeTransition,
       layoutBuilder: _asLayoutBuilder,
       child: child,
@@ -102,7 +100,9 @@ class _DelayedBuilderState extends State<DelayedBuilder> {
   void _startDelay() {
     _delayTimer?.cancel();
 
-    final delay = widget.delay ?? DelayedBuilder.defaultDelay;
+    final delay =
+        widget.delay ??
+        MyUIDefaults.of(context, listen: false).delayedBuilderDelay;
     if (delay <= Duration.zero) {
       _showDelayedContent();
       return;

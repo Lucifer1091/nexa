@@ -4,10 +4,10 @@ import 'package:nexa_theme/nexa_theme.dart';
 /// Custom [PageRoute] that creates an overlay dialog (popup effect).
 ///
 /// Best used with a [Hero] animation.
-class HeroDialogRoute<T> extends PageRoute<T> {
+class MyHeroDialogRoute<T> extends PageRoute<T> {
   /// Creates a route that shows the widget built by `builder` over a
   /// dimmed barrier, so a [Hero] can fly from the page into the dialog.
-  HeroDialogRoute({
+  MyHeroDialogRoute({
     required this._builder,
     super.settings,
     super.fullscreenDialog,

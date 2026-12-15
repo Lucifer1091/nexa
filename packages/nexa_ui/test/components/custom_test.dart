@@ -7,7 +7,7 @@ import 'package:nexa_ui/nexa_ui.dart';
 import '../support/pump.dart';
 
 void main() {
-  group('DismissKeyboard', () {
+  group('MyDismissKeyboard', () {
     testWidgets('tapping outside unfocuses the text field', (tester) async {
       final focusNode = FocusNode();
       addTearDown(focusNode.dispose);
@@ -15,7 +15,7 @@ void main() {
       await tester.pumpWidget(
         MaterialApp(
           home: Scaffold(
-            body: DismissKeyboard(
+            body: MyDismissKeyboard(
               child: Column(
                 children: [
                   TextField(focusNode: focusNode),
@@ -35,7 +35,7 @@ void main() {
 
       focusNode.requestFocus();
       await tester.pump();
-      DismissKeyboard.hideKeyboard(tester.element(find.byType(TextField)));
+      MyDismissKeyboard.hideKeyboard(tester.element(find.byType(TextField)));
       await tester.pump();
       expect(focusNode.hasFocus, isFalse);
       await disposeApp(tester);
@@ -48,7 +48,7 @@ void main() {
       await tester.pumpWidget(
         MaterialApp(
           navigatorKey: navKey,
-          navigatorObservers: [KeyboardDismissalNavigatorObserver()],
+          navigatorObservers: [MyKeyboardDismissalNavigatorObserver()],
           home: Scaffold(body: TextField(focusNode: focusNode)),
         ),
       );
@@ -66,7 +66,7 @@ void main() {
     });
   });
 
-  testWidgets('DoublePressBackWidget needs two back presses', (tester) async {
+  testWidgets('MyDoublePressBackWidget needs two back presses', (tester) async {
     final navKey = GlobalKey<NavigatorState>();
     var popped = 0;
     await tester.pumpWidget(
@@ -75,7 +75,7 @@ void main() {
     final route = navKey.currentState!.push(
       MaterialPageRoute<void>(
         builder: (_) => Scaffold(
-          body: DoublePressBackWidget(
+          body: MyDoublePressBackWidget(
             message: 'again',
             onWillPop: () => popped++,
             child: const Text('guarded'),
@@ -98,7 +98,9 @@ void main() {
     await tester.pump(const Duration(seconds: 3));
   });
 
-  testWidgets('DoublePressBackWidget resets after the timeout', (tester) async {
+  testWidgets('MyDoublePressBackWidget resets after the timeout', (
+    tester,
+  ) async {
     final navKey = GlobalKey<NavigatorState>();
     await tester.pumpWidget(
       MaterialApp(navigatorKey: navKey, home: const Text('home')),
@@ -107,7 +109,7 @@ void main() {
       navKey.currentState!.push(
         MaterialPageRoute<void>(
           builder: (_) =>
-              const Scaffold(body: DoublePressBackWidget(child: Text('g'))),
+              const Scaffold(body: MyDoublePressBackWidget(child: Text('g'))),
         ),
       ),
     );
@@ -122,12 +124,12 @@ void main() {
     await tester.pump(const Duration(seconds: 3));
   });
 
-  testWidgets('LimitTextScaleWidget caps the text scale', (tester) async {
+  testWidgets('MyLimitTextScaleWidget caps the text scale', (tester) async {
     late double scale;
     await tester.pumpWidget(
       MediaQuery(
         data: const MediaQueryData(textScaler: TextScaler.linear(2)),
-        child: LimitTextScaleWidget(
+        child: MyLimitTextScaleWidget(
           maxTextScaleFactor: 1.3,
           child: Builder(
             builder: (context) {
@@ -142,7 +144,7 @@ void main() {
     await tester.pumpWidget(
       MediaQuery(
         data: const MediaQueryData(textScaler: TextScaler.linear(2)),
-        child: LimitTextScaleWidget(
+        child: MyLimitTextScaleWidget(
           child: Builder(
             builder: (context) {
               scale = MediaQuery.textScalerOf(context).scale(1);
@@ -156,13 +158,15 @@ void main() {
   });
 
   group('hero page widget', () {
-    testWidgets('HeroDialogRoute shows a dismissible overlay', (tester) async {
+    testWidgets('MyHeroDialogRoute shows a dismissible overlay', (
+      tester,
+    ) async {
       final navKey = GlobalKey<NavigatorState>();
       await tester.pumpWidget(
         MaterialApp(navigatorKey: navKey, home: const Text('home')),
       );
       final result = navKey.currentState!.push(
-        HeroDialogRoute<String>(
+        MyHeroDialogRoute<String>(
           builder: (context) => const Center(child: Text('dialog')),
         ),
       );
@@ -175,8 +179,8 @@ void main() {
       expect(await result, 'done');
     });
 
-    test('CustomRectTween interpolates between rects', () {
-      final tween = CustomRectTween(
+    test('MyCustomRectTween interpolates between rects', () {
+      final tween = MyCustomRectTween(
         begin: const Rect.fromLTWH(0, 0, 10, 10),
         end: const Rect.fromLTWH(100, 100, 50, 50),
       );

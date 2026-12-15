@@ -1,7 +1,7 @@
-/// A currency used by a [Country].
-class CurrencyInfo {
+/// A currency used by a [MyCountry].
+class MyCurrencyInfo {
   /// Creates a currency.
-  const CurrencyInfo({
+  const MyCurrencyInfo({
     required this.code,
     required this.name,
     required this.symbol,

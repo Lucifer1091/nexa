@@ -36,7 +36,7 @@ import 'package:nexa_core/nexa_core.dart';
 
 - No public controller type is declared in this family.
 - No callback-bearing public type was detected.
-- Async-bearing types: `BottomSheetBuilder`.
+- Async-bearing types: `MyBottomSheetBuilder`.
 
 ### Common mistakes
 
@@ -45,7 +45,7 @@ import 'package:nexa_core/nexa_core.dart';
 
 ### Related public symbols
 
-`BinaryOperator`, `BoolCallback`, `BottomSheetBuilder`, `ContextCallback`, `ContextValueChanged`, `DoubleCallback`, `DynamicMap`, `Formatters`, `FutureOrCallback`, `FuturePredicate`, `IndexedPredicate`, `InputFormat`, `IntCallback`, `IpAddressInputFormatter`, `IsEqual`, `Json`, `LowerCaseTextInputFormatter`, `MapIndexedValue`, `MyBorderRadius`, `MyBoxShadows`, `MyColors`, `MyFileType`, `MyRadi`, `MyRadius`, `MyRegex`, `MyRegexMatcher`, `NoLeadingSpaceFormatter`, `NoSpaceFormatter`, `NumCallback`, `Predicate`, `SearchPredicate`, `StringCallback`, `StringMap`, `Transformer`, `UnaryOperator`, `UpperCaseTextInputFormatter`
+`BinaryOperator`, `BoolCallback`, `DoubleCallback`, `DynamicMap`, `FutureOrCallback`, `FuturePredicate`, `IndexedPredicate`, `IntCallback`, `IsEqual`, `Json`, `MapIndexedValue`, `MyBorderRadius`, `MyBottomSheetBuilder`, `MyBoxShadows`, `MyColors`, `MyContextCallback`, `MyContextValueChanged`, `MyFileType`, `MyFormatters`, `MyInputFormat`, `MyIpAddressInputFormatter`, `MyLowerCaseTextInputFormatter`, `MyNoLeadingSpaceFormatter`, `MyNoSpaceFormatter`, `MyRadi`, `MyRadius`, `MyRegex`, `MyRegexMatcher`, `MyUpperCaseTextInputFormatter`, `NumCallback`, `Predicate`, `SearchPredicate`, `StringCallback`, `StringMap`, `Transformer`, `UnaryOperator`
 
 ### `BinaryOperator`
 
@@ -70,45 +70,6 @@ final BinaryOperator<int> sum = (a, b) => a + b;
 
 Callback that emits a [bool] value.
 
-### `BottomSheetBuilder`
-
-- Kind: typedef
-- Import: `package:nexa_ui/nexa_ui.dart`
-- Source: `packages/nexa_ui/lib/src/constants/flutter_types.dart`
-- Signature: `typedef BottomSheetBuilder = Future<T?> Function<T>(Widget child);`
-
-Builder signature for showing a bottom sheet with a custom child.
-
-Example:
-```dart
-final BottomSheetBuilder builder = <T>(Widget child) {
-  return showModalBottomSheet<T>(
-    context: context,
-    builder: (_) => child,
-  );
-};
-```
-
-### `ContextCallback`
-
-- Kind: typedef
-- Import: `package:nexa_ui/nexa_ui.dart`
-- Source: `packages/nexa_ui/lib/src/constants/flutter_types.dart`
-- Signature: `typedef ContextCallback = ValueChanged<BuildContext>;`
-
-Callback that emits a [BuildContext].
-
-### `ContextValueChanged`
-
-- Kind: typedef
-- Import: `package:nexa_ui/nexa_ui.dart`
-- Source: `packages/nexa_ui/lib/src/constants/flutter_types.dart`
-- Signature: `typedef ContextValueChanged<T> = void Function(BuildContext context, T value);`
-
-Callback that receives a [BuildContext] and a value.
-
-Useful in widgets where both context and payload are required.
-
 ### `DoubleCallback`
 
 - Kind: typedef
@@ -128,15 +89,6 @@ Callback that emits a [double] value.
 A dynamic key/value map for loosely typed payloads.
 
 Prefer [Json] when possible to keep keys strongly typed.
-
-### `Formatters`
-
-- Kind: typedef
-- Import: `package:nexa_ui/nexa_ui.dart`
-- Source: `packages/nexa_ui/lib/src/constants/input_format.dart`
-- Signature: `typedef Formatters = List<TextInputFormatter>;`
-
-A list of [TextInputFormatter]s, as accepted by `TextField.inputFormatters`.
 
 ### `FutureOrCallback`
 
@@ -180,45 +132,6 @@ final IndexedPredicate<int> isEvenIndexAndValueEven =
     (index, element) => index.isEven && element.isEven;
 ```
 
-### `InputFormat`
-
-- Kind: class
-- Import: `package:nexa_ui/nexa_ui.dart`
-- Source: `packages/nexa_ui/lib/src/constants/input_format.dart`
-- Signature: `class InputFormat`
-
-A utility class for creating various input formatters for text fields.
-
-The `InputFormat` class provides static methods to create formatters
-that restrict input to specific formats such as numbers, decimals,
-alphabets, etc. Each method returns a list of [TextInputFormatter]
-which can be applied to text fields.
-
-Example usage:
-```dart
-// Apply number formatter with a maximum length of 8 characters
-inputFormatters: InputFormat.number(max: 8);
-
-// Apply email formatter with a maximum length of 100 characters
-inputFormatters: InputFormat.email(max: 100);
-```
-Remember Input Formatters can be chained so their order matters
-means output of 1st formatter is used in 2nd formatter.
-
-Owned public members:
-- `static List<TextInputFormatter> alphaNumeric ({int max = 30})`
-- `static List<TextInputFormatter> alphabets ({int max = 30})`
-- `static List<TextInputFormatter> decimal ({int max = 15})`
-- `static List<TextInputFormatter> decimalWithDp ({int max = 15, int dp = 2})`
-- `static List<TextInputFormatter> email ({int max = 100})`
-- `static List<TextInputFormatter> number ({int max = 8})`
-- `static List<TextInputFormatter> numeral ({int max = 15})`
-- `static List<TextInputFormatter> phoneNo ({int max = 10})`
-- `static List<TextInputFormatter> signNumber ({int max = 15, int dp = 2})`
-- `static final List<TextInputFormatter> denySpace;`
-- `static final List<TextInputFormatter> denyStartSpace;`
-- `static final percentage;`
-
 ### `IntCallback`
 
 - Kind: typedef
@@ -227,35 +140,6 @@ Owned public members:
 - Signature: `typedef IntCallback = void Function(int value);`
 
 Callback that emits an [int] value.
-
-### `IpAddressInputFormatter`
-
-- Kind: class
-- Import: `package:nexa_ui/nexa_ui.dart`
-- Source: `packages/nexa_ui/lib/src/constants/input_format.dart`
-- Signature: `class IpAddressInputFormatter extends TextInputFormatter`
-
-A text input formatter for formatting IP address input.
-
-This formatter ensures that the input text adheres to the format of an IPv4 address,
-allowing only valid characters and ensuring correct placement of dots ('.') to separate
-IP address octets. It also limits each octet to values between 0 and 255.
-
-Example usage:
-```dart
-TextField(
-  inputFormatters: [
-    IpAddressInputFormatter(),
-  ],
-  keyboardType: TextInputType.number,
-  decoration: InputDecoration(
-    labelText: 'Enter IP Address',
-  ),
-)
-```
-
-Owned public members:
-- `TextEditingValue formatEditUpdate (TextEditingValue oldValue, TextEditingValue newValue)`
 
 ### `IsEqual`
 
@@ -276,19 +160,6 @@ Compares two values for equality.
 A JSON-like map with [String] keys and dynamic values.
 
 This is the most common shape used for serialized API payloads.
-
-### `LowerCaseTextInputFormatter`
-
-- Kind: class
-- Import: `package:nexa_ui/nexa_ui.dart`
-- Source: `packages/nexa_ui/lib/src/constants/input_format.dart`
-- Signature: `class LowerCaseTextInputFormatter extends TextInputFormatter`
-
-A [TextInputFormatter] that converts the text to lower case.
-
-Owned public members:
-- `TextEditingValue formatEditUpdate (TextEditingValue oldValue, TextEditingValue newValue)`
-- `const LowerCaseTextInputFormatter ()`
 
 ### `MapIndexedValue`
 
@@ -320,6 +191,25 @@ Owned public members:
 - `static const medium;`
 - `static const round;`
 - `static const small;`
+
+### `MyBottomSheetBuilder`
+
+- Kind: typedef
+- Import: `package:nexa_ui/nexa_ui.dart`
+- Source: `packages/nexa_ui/lib/src/constants/flutter_types.dart`
+- Signature: `typedef MyBottomSheetBuilder = Future<T?> Function<T>(Widget child);`
+
+Builder signature for showing a bottom sheet with a custom child.
+
+Example:
+```dart
+final MyBottomSheetBuilder builder = <T>(Widget child) {
+  return showModalBottomSheet<T>(
+    context: context,
+    builder: (_) => child,
+  );
+};
+```
 
 ### `MyBoxShadows`
 
@@ -394,6 +284,26 @@ Owned public members:
 - `static const yellow;`
 - `static const zinc;`
 
+### `MyContextCallback`
+
+- Kind: typedef
+- Import: `package:nexa_ui/nexa_ui.dart`
+- Source: `packages/nexa_ui/lib/src/constants/flutter_types.dart`
+- Signature: `typedef MyContextCallback = ValueChanged<BuildContext>;`
+
+Callback that emits a [BuildContext].
+
+### `MyContextValueChanged`
+
+- Kind: typedef
+- Import: `package:nexa_ui/nexa_ui.dart`
+- Source: `packages/nexa_ui/lib/src/constants/flutter_types.dart`
+- Signature: `typedef MyContextValueChanged<T> = void Function(BuildContext context, T value);`
+
+Callback that receives a [BuildContext] and a value.
+
+Useful in widgets where both context and payload are required.
+
 ### `MyFileType`
 
 - Kind: enum
@@ -417,6 +327,132 @@ Owned public members:
 - `txt`
 - `video`
 - `xml`
+
+### `MyFormatters`
+
+- Kind: typedef
+- Import: `package:nexa_ui/nexa_ui.dart`
+- Source: `packages/nexa_ui/lib/src/constants/input_format.dart`
+- Signature: `typedef MyFormatters = List<TextInputFormatter>;`
+
+A list of [TextInputFormatter]s, as accepted by `TextField.inputFormatters`.
+
+### `MyInputFormat`
+
+- Kind: class
+- Import: `package:nexa_ui/nexa_ui.dart`
+- Source: `packages/nexa_ui/lib/src/constants/input_format.dart`
+- Signature: `abstract final class MyInputFormat`
+
+A utility class for creating various input formatters for text fields.
+
+The `MyInputFormat` class provides static methods to create formatters
+that restrict input to specific formats such as numbers, decimals,
+alphabets, etc. Each method returns a list of [TextInputFormatter]
+which can be applied to text fields.
+
+Example usage:
+```dart
+// Apply number formatter with a maximum length of 8 characters
+inputFormatters: MyInputFormat.number(max: 8);
+
+// Apply email formatter with a maximum length of 100 characters
+inputFormatters: MyInputFormat.email(max: 100);
+```
+Remember Input Formatters can be chained so their order matters
+means output of 1st formatter is used in 2nd formatter.
+
+Owned public members:
+- `static List<TextInputFormatter> alphaNumeric ({int max = 30})`
+- `static List<TextInputFormatter> alphabets ({int max = 30})`
+- `static List<TextInputFormatter> decimal ({int max = 15})`
+- `static List<TextInputFormatter> decimalWithDp ({int max = 15, int dp = 2})`
+- `static List<TextInputFormatter> email ({int max = 100})`
+- `static List<TextInputFormatter> number ({int max = 8})`
+- `static List<TextInputFormatter> numeral ({int max = 15})`
+- `static List<TextInputFormatter> phoneNo ({int max = 10})`
+- `static List<TextInputFormatter> signNumber ({int max = 15, int dp = 2})`
+- `static final List<TextInputFormatter> denySpace;`
+- `static final List<TextInputFormatter> denyStartSpace;`
+- `static final percentage;`
+
+### `MyIpAddressInputFormatter`
+
+- Kind: class
+- Import: `package:nexa_ui/nexa_ui.dart`
+- Source: `packages/nexa_ui/lib/src/constants/input_format.dart`
+- Signature: `class MyIpAddressInputFormatter extends TextInputFormatter`
+
+A text input formatter for formatting IP address input.
+
+This formatter ensures that the input text adheres to the format of an IPv4 address,
+allowing only valid characters and ensuring correct placement of dots ('.') to separate
+IP address octets. It also limits each octet to values between 0 and 255.
+
+Example usage:
+```dart
+TextField(
+  inputFormatters: [
+    MyIpAddressInputFormatter(),
+  ],
+  keyboardType: TextInputType.number,
+  decoration: InputDecoration(
+    labelText: 'Enter IP Address',
+  ),
+)
+```
+
+Owned public members:
+- `TextEditingValue formatEditUpdate (TextEditingValue oldValue, TextEditingValue newValue)`
+
+### `MyLowerCaseTextInputFormatter`
+
+- Kind: class
+- Import: `package:nexa_ui/nexa_ui.dart`
+- Source: `packages/nexa_ui/lib/src/constants/input_format.dart`
+- Signature: `class MyLowerCaseTextInputFormatter extends TextInputFormatter`
+
+A [TextInputFormatter] that converts the text to lower case.
+
+Owned public members:
+- `TextEditingValue formatEditUpdate (TextEditingValue oldValue, TextEditingValue newValue)`
+- `const MyLowerCaseTextInputFormatter ()`
+
+### `MyNoLeadingSpaceFormatter`
+
+- Kind: class
+- Import: `package:nexa_ui/nexa_ui.dart`
+- Source: `packages/nexa_ui/lib/src/constants/input_format.dart`
+- Signature: `class MyNoLeadingSpaceFormatter extends TextInputFormatter`
+
+A [TextInputFormatter] that removes whitespace at the start of the text.
+
+Owned public members:
+- `TextEditingValue formatEditUpdate (TextEditingValue oldValue, TextEditingValue newValue)`
+
+### `MyNoSpaceFormatter`
+
+- Kind: class
+- Import: `package:nexa_ui/nexa_ui.dart`
+- Source: `packages/nexa_ui/lib/src/constants/input_format.dart`
+- Signature: `class MyNoSpaceFormatter extends TextInputFormatter`
+
+A text input formatter that does not allow spaces.
+
+This formatter ensures that any input text does not contain whitespace
+by removing all whitespace characters when detected.
+
+Example usage:
+```dart
+TextField(
+  inputFormatters: [
+    MyNoSpaceFormatter(),
+  ],
+)
+```
+
+Owned public members:
+- `TextEditingValue formatEditUpdate (TextEditingValue oldValue, TextEditingValue newValue)`
 
 ### `MyRadi`
 
@@ -532,41 +568,18 @@ Owned public members:
 - `static bool matchFile (String? input, MyFileType type)`
 - `static bool matchMultiple (String? input, Iterable<RegExp> patterns)`
 
-### `NoLeadingSpaceFormatter`
+### `MyUpperCaseTextInputFormatter`
 
 - Kind: class
 - Import: `package:nexa_ui/nexa_ui.dart`
 - Source: `packages/nexa_ui/lib/src/constants/input_format.dart`
-- Signature: `class NoLeadingSpaceFormatter extends TextInputFormatter`
+- Signature: `class MyUpperCaseTextInputFormatter extends TextInputFormatter`
 
-A [TextInputFormatter] that removes whitespace at the start of the text.
-
-Owned public members:
-- `TextEditingValue formatEditUpdate (TextEditingValue oldValue, TextEditingValue newValue)`
-
-### `NoSpaceFormatter`
-
-- Kind: class
-- Import: `package:nexa_ui/nexa_ui.dart`
-- Source: `packages/nexa_ui/lib/src/constants/input_format.dart`
-- Signature: `class NoSpaceFormatter extends TextInputFormatter`
-
-A text input formatter that does not allow spaces.
-
-This formatter ensures that any input text does not contain whitespace
-by removing all whitespace characters when detected.
-
-Example usage:
-```dart
-TextField(
-  inputFormatters: [
-    NoSpaceFormatter(),
-  ],
-)
-```
+A [TextInputFormatter] that converts the text to upper case.
 
 Owned public members:
 - `TextEditingValue formatEditUpdate (TextEditingValue oldValue, TextEditingValue newValue)`
+- `const MyUpperCaseTextInputFormatter ()`
 
 ### `NumCallback`
 
@@ -655,19 +668,6 @@ Example:
 final UnaryOperator<int> square = (value) => value * value;
 ```
 
-### `UpperCaseTextInputFormatter`
-
-- Kind: class
-- Import: `package:nexa_ui/nexa_ui.dart`
-- Source: `packages/nexa_ui/lib/src/constants/input_format.dart`
-- Signature: `class UpperCaseTextInputFormatter extends TextInputFormatter`
-
-A [TextInputFormatter] that converts the text to upper case.
-
-Owned public members:
-- `TextEditingValue formatEditUpdate (TextEditingValue oldValue, TextEditingValue newValue)`
-- `const UpperCaseTextInputFormatter ()`
-
 ## Data Types
 
 ### Purpose
@@ -701,7 +701,7 @@ import 'package:nexa_core/nexa_core.dart';
 
 ### Related public symbols
 
-`AsFutureEitherExtension`, `BoundedStack`, `Either`, `ErrorMapper`, `FutureEither`, `Left`, `LifoStack`, `Right`, `StackOperationException`, `TimeRange`, `UnboundedStack`
+`AsFutureEitherExtension`, `BoundedStack`, `Either`, `ErrorMapper`, `FutureEither`, `Left`, `LifoStack`, `MyTimeRange`, `Right`, `StackOperationException`, `UnboundedStack`
 
 ### `AsFutureEitherExtension`
 
@@ -879,6 +879,45 @@ Owned public members:
 - `void push (T value)`
 - `void pushAll (Iterable<T> values)`
 
+### `MyTimeRange`
+
+- Kind: class
+- Import: `package:nexa_ui/nexa_ui.dart`
+- Source: `packages/nexa_ui/lib/src/data_types/time_range.dart`
+- Signature: `class MyTimeRange`
+
+Represents a daily time-of-day interval.
+
+A [MyTimeRange] can be:
+- same-day (for example `09:00 -> 17:00`)
+- overnight (for example `22:00 -> 06:00`)
+- single-moment (`start == end`)
+
+Range boundaries are inclusive in [includes].
+
+Example:
+```dart
+final officeHours = MyTimeRange(
+  start: const TimeOfDay(hour: 9, minute: 0),
+  end: const TimeOfDay(hour: 17, minute: 0),
+);
+
+print(officeHours.includes(DateTime(2026, 3, 8, 10, 30))); // true
+print(officeHours.includes(DateTime(2026, 3, 8, 20, 0)));  // false
+```
+
+Owned public members:
+- `DateTimeRange toDateRange (DateTime date)`
+- `String toString ()`
+- `bool get isSingleMoment`
+- `bool get spansMidnight`
+- `bool includes (DateTime date)`
+- `bool operator == (Object other)`
+- `const MyTimeRange ({required this.start, required this.end})`
+- `final TimeOfDay end;`
+- `final TimeOfDay start;`
+- `int get hashCode`
+
 ### `Right`
 
 - Kind: class
@@ -908,45 +947,6 @@ Owned public members:
 - `String toString ()`
 - `const StackOperationException (this.message)`
 - `final String message;`
-
-### `TimeRange`
-
-- Kind: class
-- Import: `package:nexa_ui/nexa_ui.dart`
-- Source: `packages/nexa_ui/lib/src/data_types/time_range.dart`
-- Signature: `class TimeRange`
-
-Represents a daily time-of-day interval.
-
-A [TimeRange] can be:
-- same-day (for example `09:00 -> 17:00`)
-- overnight (for example `22:00 -> 06:00`)
-- single-moment (`start == end`)
-
-Range boundaries are inclusive in [includes].
-
-Example:
-```dart
-final officeHours = TimeRange(
-  start: const TimeOfDay(hour: 9, minute: 0),
-  end: const TimeOfDay(hour: 17, minute: 0),
-);
-
-print(officeHours.includes(DateTime(2026, 3, 8, 10, 30))); // true
-print(officeHours.includes(DateTime(2026, 3, 8, 20, 0)));  // false
-```
-
-Owned public members:
-- `DateTimeRange toDateRange (DateTime date)`
-- `String toString ()`
-- `bool get isSingleMoment`
-- `bool get spansMidnight`
-- `bool includes (DateTime date)`
-- `bool operator == (Object other)`
-- `const TimeRange ({required this.start, required this.end})`
-- `final TimeOfDay end;`
-- `final TimeOfDay start;`
-- `int get hashCode`
 
 ### `UnboundedStack`
 
@@ -1744,7 +1744,7 @@ Owned public members:
 
 ### Purpose
 
-A utility class for handling clipboard operations.
+Statistics from [MyStopwatch.benchmark].
 
 ### Setup and platform
 
@@ -1764,8 +1764,8 @@ import 'package:nexa_core/nexa_core.dart';
 ### State, callbacks, and async
 
 - No public controller type is declared in this family.
-- Callback-bearing types: `Clipboard`, `CommonUtils`, `MyCancelableRetry`, `MyDebouncer`, `MyThrottler`.
-- Async-bearing types: `Clipboard`, `MyCache`, `MyCancelableRetry`, `MyDebouncer`, `MyFutureCatching`, `MyStopwatch`, `MyThrottler`, `MyUrlLauncher`, `System`, `Vibration`, `runCatchingAsync`.
+- Callback-bearing types: `MyCancelableRetry`, `MyClipboard`, `MyCommonUtils`, `MyDebouncer`, `MyThrottler`.
+- Async-bearing types: `MyCache`, `MyCancelableRetry`, `MyClipboard`, `MyDebouncer`, `MyFutureCatching`, `MyStopwatch`, `MySystem`, `MyThrottler`, `MyUrlLauncher`, `MyVibration`, `runCatchingAsync`.
 
 ### Common mistakes
 
@@ -1774,126 +1774,7 @@ import 'package:nexa_core/nexa_core.dart';
 
 ### Related public symbols
 
-`Clipboard`, `CommonUtils`, `ImageBg`, `ImageColor`, `ImageSet`, `ImageType`, `MyBenchmark`, `MyBrowserConfiguration`, `MyCache`, `MyCallCanceled`, `MyCancelableRetry`, `MyDebouncer`, `MyFaker`, `MyFutureCatching`, `MyGuid`, `MyLaunchMode`, `MyLogLevel`, `MyLogRecord`, `MyLogSink`, `MyLogger`, `MyPlatform`, `MyRandomImage`, `MyRetryCallback`, `MyStopwatch`, `MyThrottler`, `MyTimeAgo`, `MyTimeAgoFutureMessages`, `MyTimeAgoMessages`, `MyTimeUnit`, `MyUrlLauncher`, `MyWebViewConfiguration`, `System`, `Vibration`, `logs`, `runCatching`, `runCatchingAsync`
-
-### `Clipboard`
-
-- Kind: class
-- Import: `package:nexa_ui/nexa_ui.dart`
-- Source: `packages/nexa_ui/lib/src/utilities/clipboard.dart`
-- Signature: `sealed class Clipboard`
-
-A utility class for handling clipboard operations.
-
-The `Clipboard` class provides static methods to copy text to the clipboard
-and paste text from the clipboard. It includes an optional callback for the
-copy operation.
-
-Example usage:
-```dart
-// Copying text to the clipboard
-Clipboard.copy('Hello, World!', onCopy: () {
-  print('Text copied to clipboard');
-});
-
-// Pasting text from the clipboard
-Future<void> pasteText() async {
-  String text = await Clipboard.paste();
-  print('Pasted text: $text');
-}
-```
-
-Owned public members:
-- `static Future<String> paste ()`
-- `static Future<void> copy (String text, {VoidCallback? onCopy})`
-
-### `CommonUtils`
-
-- Kind: class
-- Import: `package:nexa_ui/nexa_ui.dart`
-- Source: `packages/nexa_ui/lib/src/utilities/common.dart`
-- Signature: `class CommonUtils`
-
-Small helpers for timing, post-frame callbacks and random values.
-
-Owned public members:
-- `static String randomString (int length, [int? seed])`
-- `static T? makeNullable <T> (T? value)`
-- `static bool randomBool ([int? seed])`
-- `static double randomDouble ([double? max, double? min, int? seed])`
-- `static int randomInt (int max, [int? min, int? seed])`
-- `static void afterBuildCreated (VoidCallback? onCreated)`
-- `void timer ({required Duration duration, required void Function(Duration time) onTick, VoidCallback? onDone})`
-
-### `ImageBg`
-
-- Kind: enum
-- Import: `package:nexa_ui/nexa_ui.dart`
-- Source: `packages/nexa_ui/lib/src/utilities/random_image.dart`
-- Signature: `enum ImageBg`
-
-The robohash background set, see [MyRandomImage.randomImage].
-
-Owned public members:
-- `any`
-- `bg1`
-- `bgt2`
-
-### `ImageColor`
-
-- Kind: enum
-- Import: `package:nexa_ui/nexa_ui.dart`
-- Source: `packages/nexa_ui/lib/src/utilities/random_image.dart`
-- Signature: `enum ImageColor`
-
-The color of a robohash image, see [MyRandomImage.randomImage].
-
-Owned public members:
-- `black`
-- `blue`
-- `brown`
-- `green`
-- `grey`
-- `orange`
-- `pink`
-- `purple`
-- `red`
-- `white`
-- `yellow`
-
-### `ImageSet`
-
-- Kind: enum
-- Import: `package:nexa_ui/nexa_ui.dart`
-- Source: `packages/nexa_ui/lib/src/utilities/random_image.dart`
-- Signature: `enum ImageSet`
-
-The robohash image set, see [MyRandomImage.randomImage].
-
-Owned public members:
-- `any`
-- `set1`
-- `set2`
-- `set3`
-- `set4`
-- `set5`
-
-### `ImageType`
-
-- Kind: enum
-- Import: `package:nexa_ui/nexa_ui.dart`
-- Source: `packages/nexa_ui/lib/src/utilities/random_image.dart`
-- Signature: `enum ImageType`
-
-The file type of a generated image URL.
-
-Owned public members:
-- `bmp`
-- `gif`
-- `jpeg`
-- `jpg`
-- `png`
-- `ppm`
+`MyBenchmark`, `MyBrowserConfiguration`, `MyCache`, `MyCallCanceled`, `MyCancelableRetry`, `MyClipboard`, `MyCommonUtils`, `MyDebouncer`, `MyFaker`, `MyFutureCatching`, `MyGuid`, `MyLaunchMode`, `MyLogLevel`, `MyLogRecord`, `MyLogSink`, `MyLogger`, `MyPlatform`, `MyRandomImage`, `MyRandomImageBackground`, `MyRandomImageColor`, `MyRandomImageFormat`, `MyRandomImageSet`, `MyRetryCallback`, `MyStopwatch`, `MySystem`, `MyThrottler`, `MyTimeAgo`, `MyTimeAgoFutureMessages`, `MyTimeAgoMessages`, `MyTimeUnit`, `MyUrlLauncher`, `MyVibration`, `MyWebViewConfiguration`, `logs`, `runCatching`, `runCatchingAsync`
 
 ### `MyBenchmark`
 
@@ -2014,6 +1895,54 @@ Owned public members:
 - `final double randomizationFactor;`
 - `final int maxAttempts;`
 - `void cancel ()`
+
+### `MyClipboard`
+
+- Kind: class
+- Import: `package:nexa_ui/nexa_ui.dart`
+- Source: `packages/nexa_ui/lib/src/utilities/clipboard.dart`
+- Signature: `abstract final class MyClipboard`
+
+A utility class for handling clipboard operations.
+
+The `MyClipboard` class provides static methods to copy text to the clipboard
+and paste text from the clipboard. It includes an optional callback for the
+copy operation.
+
+Example usage:
+```dart
+// Copying text to the clipboard
+MyClipboard.copy('Hello, World!', onCopy: () {
+  print('Text copied to clipboard');
+});
+
+// Pasting text from the clipboard
+Future<void> pasteText() async {
+  String text = await MyClipboard.paste();
+  print('Pasted text: $text');
+}
+```
+
+Owned public members:
+- `static Future<String> paste ()`
+- `static Future<void> copy (String text, {VoidCallback? onCopy})`
+
+### `MyCommonUtils`
+
+- Kind: class
+- Import: `package:nexa_ui/nexa_ui.dart`
+- Source: `packages/nexa_ui/lib/src/utilities/common.dart`
+- Signature: `abstract final class MyCommonUtils`
+
+Small helpers for post-frame callbacks and random values.
+
+Owned public members:
+- `static String randomString (int length, [int? seed])`
+- `static T? makeNullable <T> (T? value)`
+- `static bool randomBool ([int? seed])`
+- `static double randomDouble ([double? max, double? min, int? seed])`
+- `static int randomInt (int max, [int? min, int? seed])`
+- `static void afterBuildCreated (VoidCallback? onCreated)`
 
 ### `MyDebouncer`
 
@@ -2244,7 +2173,7 @@ Owned public members:
 - Kind: class
 - Import: `package:nexa_ui/nexa_ui.dart`
 - Source: `packages/nexa_ui/lib/src/utilities/my_platform.dart`
-- Signature: `class MyPlatform`
+- Signature: `abstract final class MyPlatform`
 
 A class to check all platforms supported by Flutter.
 
@@ -2269,14 +2198,84 @@ Owned public members:
 - Kind: class
 - Import: `package:nexa_ui/nexa_ui.dart`
 - Source: `packages/nexa_ui/lib/src/utilities/random_image.dart`
-- Signature: `class MyRandomImage`
+- Signature: `abstract final class MyRandomImage`
 
 Builds URLs of random placeholder images from public image services.
 
 Owned public members:
-- `static String dummyImage ({String? text, Size size = const Size(300, 300), ImageType imageType = ImageType.png, Color bgColor = Colors.grey, Color fgColor = Colors.black})`
+- `static String dummyImage ({String? text, Size size = const Size(300, 300), MyRandomImageFormat imageType = MyRandomImageFormat.png, Color bgColor = Colors.grey, Color fgColor = Colors.black})`
 - `static String picsumImage ([int width = 200, int height = 200])`
-- `static String randomImage ({String slug = 'my', Size size = const Size(300, 300), ImageSet set = ImageSet.any, ImageBg bg = ImageBg.any, ImageType imageType = ImageType.png, String category = 'photo', ImageColor? color})`
+- `static String randomImage ({String slug = 'my', Size size = const Size(300, 300), MyRandomImageSet set = MyRandomImageSet.any, MyRandomImageBackground bg = MyRandomImageBackground.any, MyRandomImageFormat imageType = MyRandomImageFormat.png, String category = 'photo', MyRandomImageColor? color})`
+
+### `MyRandomImageBackground`
+
+- Kind: enum
+- Import: `package:nexa_ui/nexa_ui.dart`
+- Source: `packages/nexa_ui/lib/src/utilities/random_image.dart`
+- Signature: `enum MyRandomImageBackground`
+
+The robohash background set, see [MyRandomImage.randomImage].
+
+Owned public members:
+- `any`
+- `bg1`
+- `bgt2`
+
+### `MyRandomImageColor`
+
+- Kind: enum
+- Import: `package:nexa_ui/nexa_ui.dart`
+- Source: `packages/nexa_ui/lib/src/utilities/random_image.dart`
+- Signature: `enum MyRandomImageColor`
+
+The color of a robohash image, see [MyRandomImage.randomImage].
+
+Owned public members:
+- `black`
+- `blue`
+- `brown`
+- `green`
+- `grey`
+- `orange`
+- `pink`
+- `purple`
+- `red`
+- `white`
+- `yellow`
+
+### `MyRandomImageFormat`
+
+- Kind: enum
+- Import: `package:nexa_ui/nexa_ui.dart`
+- Source: `packages/nexa_ui/lib/src/utilities/random_image.dart`
+- Signature: `enum MyRandomImageFormat`
+
+The file type of a generated image URL.
+
+Owned public members:
+- `bmp`
+- `gif`
+- `jpeg`
+- `jpg`
+- `png`
+- `ppm`
+
+### `MyRandomImageSet`
+
+- Kind: enum
+- Import: `package:nexa_ui/nexa_ui.dart`
+- Source: `packages/nexa_ui/lib/src/utilities/random_image.dart`
+- Signature: `enum MyRandomImageSet`
+
+The robohash image set, see [MyRandomImage.randomImage].
+
+Owned public members:
+- `any`
+- `set1`
+- `set2`
+- `set3`
+- `set4`
+- `set5`
 
 ### `MyRetryCallback`
 
@@ -2313,6 +2312,31 @@ Owned public members:
 - `static Future<(T, Duration)> measure <T> (FutureOr<T> Function() task, {String? label})`
 - `static Future<MyBenchmark> benchmark (FutureOr<void> Function() task, {int runs = 10, int warmup = 2})`
 - `static String formatDuration (Duration duration)`
+
+### `MySystem`
+
+- Kind: class
+- Import: `package:nexa_ui/nexa_ui.dart`
+- Source: `packages/nexa_ui/lib/src/utilities/system.dart`
+- Signature: `abstract final class MySystem`
+
+Utility class for system-level operations in a Flutter application.
+
+Provides methods to manipulate system UI elements such as status bar, navigation bar,
+screen orientation, and invoking native methods.
+
+Owned public members:
+- `static Future<T?> invokeNativeMethod <T> (String channel, String method, [Object? arguments])`
+- `static Future<void> hideStatusBar ()`
+- `static Future<void> setStatusBarColor (Color statusBarColor, {Color? systemNavigationBarColor, Brightness? statusBarBrightness, Brightness? statusBarIconBrightness, int delayInMilliSeconds = 200})`
+- `static Future<void> showStatusBar ()`
+- `static void enableRotation ()`
+- `static void enterFullScreen ()`
+- `static void exitFullScreen ()`
+- `static void setDarkStatusBar ()`
+- `static void setLightStatusBar ()`
+- `static void setOrientationLandscape ()`
+- `static void setOrientationPortrait ()`
 
 ### `MyThrottler`
 
@@ -2488,6 +2512,44 @@ Owned public members:
 - `static Future<bool> launchWithFeedback (BuildContext? context, String? url, {String? errorMessage, MyLaunchMode mode = MyLaunchMode.platformDefault, MyLaunchMode? fallbackMode, MyWebViewConfiguration webViewConfiguration = const MyWebViewConfiguration(), MyBrowserConfiguration browserConfiguration = const MyBrowserConfiguration(), String? webOnlyWindowName, bool checkCanLaunch = false})`
 - `static Future<bool> supportsMode (MyLaunchMode mode)`
 
+### `MyVibration`
+
+- Kind: class
+- Import: `package:nexa_ui/nexa_ui.dart`
+- Source: `packages/nexa_ui/lib/src/utilities/vibration.dart`
+- Signature: `abstract final class MyVibration`
+
+A utility class for triggering haptic feedback.
+
+The `MyVibration` class provides static methods to trigger different types of
+haptic feedback. This can be used to provide tactile feedback to users for
+various actions, such as selecting an item or indicating a sound.
+
+Example usage:
+```dart
+// Trigger a heavy impact vibration
+await MyVibration.select();
+
+// Trigger a standard vibration
+await MyVibration.sound();
+
+// Trigger a light impact vibration
+await MyVibration.lightImpact();
+
+// Trigger a medium impact vibration
+await MyVibration.mediumImpact();
+
+// Trigger a selection click vibration
+await MyVibration.selectionClick();
+```
+
+Owned public members:
+- `static Future<void> heavyImpact ()`
+- `static Future<void> lightImpact ()`
+- `static Future<void> mediumImpact ()`
+- `static Future<void> selectionClick ()`
+- `static Future<void> vibrate ()`
+
 ### `MyWebViewConfiguration`
 
 - Kind: class
@@ -2502,69 +2564,6 @@ Owned public members:
 - `final Map<String, String> headers;`
 - `final bool enableDomStorage;`
 - `final bool enableJavaScript;`
-
-### `System`
-
-- Kind: class
-- Import: `package:nexa_ui/nexa_ui.dart`
-- Source: `packages/nexa_ui/lib/src/utilities/system.dart`
-- Signature: `class System`
-
-Utility class for system-level operations in a Flutter application.
-
-Provides methods to manipulate system UI elements such as status bar, navigation bar,
-screen orientation, and invoking native methods.
-
-Owned public members:
-- `static Future<T?> invokeNativeMethod <T> (String channel, String method, [Object? arguments])`
-- `static Future<void> hideStatusBar ()`
-- `static Future<void> setStatusBarColor (Color statusBarColor, {Color? systemNavigationBarColor, Brightness? statusBarBrightness, Brightness? statusBarIconBrightness, int delayInMilliSeconds = 200})`
-- `static Future<void> showStatusBar ()`
-- `static void enableRotation ()`
-- `static void enterFullScreen ()`
-- `static void exitFullScreen ()`
-- `static void setDarkStatusBar ()`
-- `static void setLightStatusBar ()`
-- `static void setOrientationLandscape ()`
-- `static void setOrientationPortrait ()`
-
-### `Vibration`
-
-- Kind: class
-- Import: `package:nexa_ui/nexa_ui.dart`
-- Source: `packages/nexa_ui/lib/src/utilities/vibration.dart`
-- Signature: `class Vibration`
-
-A utility class for triggering haptic feedback.
-
-The `Vibration` class provides static methods to trigger different types of
-haptic feedback. This can be used to provide tactile feedback to users for
-various actions, such as selecting an item or indicating a sound.
-
-Example usage:
-```dart
-// Trigger a heavy impact vibration
-await Vibration.select();
-
-// Trigger a standard vibration
-await Vibration.sound();
-
-// Trigger a light impact vibration
-await Vibration.lightImpact();
-
-// Trigger a medium impact vibration
-await Vibration.mediumImpact();
-
-// Trigger a selection click vibration
-await Vibration.selectionClick();
-```
-
-Owned public members:
-- `static Future<void> heavyImpact ()`
-- `static Future<void> lightImpact ()`
-- `static Future<void> mediumImpact ()`
-- `static Future<void> selectionClick ()`
-- `static Future<void> vibrate ()`
 
 ### `logs`
 

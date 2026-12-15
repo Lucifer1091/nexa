@@ -1,12 +1,12 @@
 import 'package:flutter/widgets.dart';
 
 /// An extension of [TextEditingController] that stores the previous value.
-class TextEditController extends TextEditingController {
+class MyTextEditController extends TextEditingController {
   /// Creates a controller with the initial [text].
-  TextEditController({super.text});
+  MyTextEditController({super.text});
 
   /// Creates a controller from an existing [TextEditingValue].
-  TextEditController.fromValue(TextEditingValue super.value)
+  MyTextEditController.fromValue(TextEditingValue super.value)
     : super.fromValue();
 
   /// The value held before the most recent change, or null if it has not

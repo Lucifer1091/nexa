@@ -6,11 +6,11 @@ import 'package:material_ui/material_ui.dart';
 ///
 /// Every [duration] the widget calls [run] and, when [builder] is given,
 /// rebuilds with the current tick count. Without a [builder] it shows [child].
-class AutoRefreshBuilder extends StatefulWidget {
-  /// Creates an [AutoRefreshBuilder].
+class MyAutoRefreshBuilder extends StatefulWidget {
+  /// Creates an [MyAutoRefreshBuilder].
   ///
   /// Either [builder] or [child] must be provided.
-  const AutoRefreshBuilder({
+  const MyAutoRefreshBuilder({
     super.key,
     this.run,
     this.builder,
@@ -46,10 +46,10 @@ class AutoRefreshBuilder extends StatefulWidget {
   final bool enableTimer;
 
   @override
-  State<AutoRefreshBuilder> createState() => _AutoRefreshBuilderState();
+  State<MyAutoRefreshBuilder> createState() => _AutoRefreshBuilderState();
 }
 
-class _AutoRefreshBuilderState extends State<AutoRefreshBuilder>
+class _AutoRefreshBuilderState extends State<MyAutoRefreshBuilder>
     with WidgetsBindingObserver {
   Timer? _timer;
   int _tick = 0;
@@ -87,7 +87,7 @@ class _AutoRefreshBuilderState extends State<AutoRefreshBuilder>
   }
 
   @override
-  void didUpdateWidget(covariant AutoRefreshBuilder oldWidget) {
+  void didUpdateWidget(covariant MyAutoRefreshBuilder oldWidget) {
     super.didUpdateWidget(oldWidget);
 
     if (oldWidget.duration != widget.duration ||

@@ -27,13 +27,13 @@ abstract class ReorderableChildPosDelegate {
 }
 
 mixin ReorderableGridWidgetMixin on StatefulWidget {
-  DragEnableConfig? get dragEnableConfig;
+  MyDragEnableConfig? get dragEnableConfig;
   ReorderCallback get onReorder;
-  DragWidgetBuilder? get dragWidgetBuilder;
-  ScrollSpeedController? get scrollSpeedController;
-  PlaceholderBuilder? get placeholderBuilder;
-  OnDragStart? get onDragStart;
-  OnDragUpdate? get onDragUpdate;
+  MyDragWidgetBuilder? get dragWidgetBuilder;
+  MyScrollSpeedController? get scrollSpeedController;
+  MyPlaceholderBuilder? get placeholderBuilder;
+  MyOnDragStart? get onDragStart;
+  MyOnDragUpdate? get onDragUpdate;
 
   Widget get child;
   Duration? get dragStartDelay;
@@ -44,14 +44,14 @@ mixin ReorderableGridWidgetMixin on StatefulWidget {
   bool? get restrictDragScope;
 
   // every time an animation occurs begin
-  OnDropIndexChange? get onDropIndexChange;
+  MyOnDropIndexChange? get onDropIndexChange;
 }
 
 // What I want is I can call setState and get those properties.
 // So I want my widget to on The ReorderableGridWidgetMixin
 mixin ReorderableGridStateMixin<T extends ReorderableGridWidgetMixin>
     on State<T>, TickerProviderStateMixin<T> {
-  DragEnableConfig get dragEnableConfig =>
+  MyDragEnableConfig get dragEnableConfig =>
       widget.dragEnableConfig ?? (index) => true;
   MultiDragGestureRecognizer? _recognizer;
   GlobalKey<OverlayState> overlayKey = GlobalKey<OverlayState>();
@@ -82,7 +82,7 @@ mixin ReorderableGridStateMixin<T extends ReorderableGridWidgetMixin>
 
   int get dropIndex => _dropIndex ?? -1;
 
-  PlaceholderBuilder? get placeholderBuilder => widget.placeholderBuilder;
+  MyPlaceholderBuilder? get placeholderBuilder => widget.placeholderBuilder;
 
   OverlayState? getOverlay() {
     return overlayKey.currentState;

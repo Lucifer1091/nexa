@@ -9,7 +9,7 @@ import '../cell/my_cell_style.dart';
 /// Signature of the callback invoked when a [MyDrawerItem] is tapped.
 ///
 /// Receives the zero-based index of the tapped item and the item itself.
-typedef OnTapMyDrawerItem = void Function(int index, MyDrawerItem item);
+typedef MyOnTapMyDrawerItem = void Function(int index, MyDrawerItem item);
 
 /// Drawer content component
 /// Can be used for drawer properties in Scaffold
@@ -47,7 +47,7 @@ class MyDrawerWidget extends StatelessWidget {
   final Widget? titleWidget;
 
   /// Called with the index and the item when an item is tapped.
-  final OnTapMyDrawerItem? onItemTap;
+  final MyOnTapMyDrawerItem? onItemTap;
 
   /// The width of the drawer, defaults to 280.
   final double? width;

@@ -5,9 +5,169 @@ Use only the public imports shown below. Search exact APIs with `scripts/query_c
 
 ## Contents
 
+- [Data Handler](#data-handler)
 - [Divider](#divider)
 - [Hover Card](#hover-card)
 - [Link](#link)
+
+## Data Handler
+
+### Purpose
+
+Holds a value of type [T] together with its loading state, and builds the matching widget for each state.
+
+### Setup and platform
+
+No conditional platform restriction is declared for this family under `packages/*/lib/`.
+
+### Minimal supported import
+
+Preferred imports:
+- `package:nexa_ui/components/data_display.dart`
+
+```dart
+import 'package:nexa_ui/components/data_display.dart';
+```
+
+### State, callbacks, and async
+
+- No public controller type is declared in this family.
+- No callback-bearing public type was detected.
+- Async-bearing types: `MyDataHandler`.
+
+### Common mistakes
+
+- Do not import the defining `lib/src/` file.
+- Do not infer parameters or defaults beyond the signatures below.
+
+### Related public symbols
+
+`MyDataHandler`, `MyDataHandlerConfig`, `MyDataHandlerList`, `MyDataState`
+
+### `MyDataHandler`
+
+- Kind: class
+- Import: `package:nexa_ui/components/data_display.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/data_handler/my_data_handler.dart`
+- Signature: `class MyDataHandler<T> extends ChangeNotifier`
+
+Holds a value of type [T] together with its loading state, and builds the
+matching widget for each state.
+
+The state is one of [MyDataState]. Call [startLoading], [onSuccess],
+[onError] and [onEmpty] (or [refresh], which calls them for you), and build
+the UI with [when] or [whenSliverList]. Listeners are notified only when
+the state or data actually changes.
+
+Example:
+```dart
+class UserController {
+  final users = MyDataHandler<List<User>>();
+
+  Future<void> loadUsers() => users.refresh(userService.getUsers);
+}
+
+// In build:
+controller.users.when(
+  onSuccess: (users) => UserList(users),
+  onError: (error) => Text(error),
+);
+```
+
+Owned public members:
+- `Future<void> refresh (Future<T> Function() dataFetcher)`
+- `MyDataHandler ([T? initialData])`
+- `MyDataState get state`
+- `String get errorMessage`
+- `T? get data`
+- `Widget when ({required Widget Function(T data) onSuccess, Widget Function()? onLoading, Widget Function(String error)? onError, Widget Function(String message)? onEmpty, bool enabled = true, bool useDefaultWidgets = true})`
+- `Widget whenSliverList ({required Widget Function(T data, int index) itemBuilder, required int Function(T data) itemCount, Widget Function()? onLoading, Widget Function(String error)? onError, Widget Function(String message)? onEmpty, bool enabled = true, bool useDefaultWidgets = true})`
+- `bool get hasError`
+- `bool get hasSuccess`
+- `bool get isEmpty`
+- `bool get isLoading`
+- `void clear ()`
+- `void dispose ()`
+- `void onEmpty ([String message = ''])`
+- `void onError (String errorMessage)`
+- `void onSuccess (T newData)`
+- `void startLoading ()`
+- `void updateData (T newData)`
+
+### `MyDataHandlerConfig`
+
+- Kind: class
+- Import: `package:nexa_ui/components/data_display.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/data_handler/my_data_handler.dart`
+- Signature: `@immutable class MyDataHandlerConfig`
+
+Default loading, error and empty widgets for [MyDataHandler].
+
+Provide one for a subtree through [MyUIDefaults.dataHandler], usually with
+`MyUILayer(defaults: ...)`. A widget passed to [MyDataHandler.when] (or
+another builder) takes precedence over these defaults.
+
+Example:
+```dart
+MyUILayer(
+  theme: MyColorScheme.fromName('blue'),
+  defaults: MyUIDefaults(
+    dataHandler: MyDataHandlerConfig(
+      loadingWidget: () => const MyLoading(),
+      errorWidget: (error) => Text('Failed: $error'),
+    ),
+  ),
+  child: child,
+)
+```
+
+Owned public members:
+- `MyDataHandlerConfig copyWith ({Widget Function()? loadingWidget, Widget Function(String error)? errorWidget, Widget Function(String message)? emptyWidget})`
+- `bool operator == (Object other)`
+- `const MyDataHandlerConfig ({this.loadingWidget, this.errorWidget, this.emptyWidget})`
+- `final Widget Function()? loadingWidget;`
+- `final Widget Function(String error)? errorWidget;`
+- `final Widget Function(String message)? emptyWidget;`
+- `int get hashCode`
+
+### `MyDataHandlerList`
+
+- Kind: extension
+- Import: `package:nexa_ui/components/data_display.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/data_handler/my_data_handler.dart`
+- Signature: `extension MyDataHandlerList<T extends List<R>, R> on MyDataHandler<T>`
+
+List helpers for a [MyDataHandler] whose data is a [List].
+
+Example:
+```dart
+final names = MyDataHandler<List<String>>();
+
+names.whenList(
+  onSuccess: (list) => ListView(children: [for (final n in list) Text(n)]),
+  onEmptyList: (message) => const Text('No names yet'),
+);
+```
+
+Owned public members:
+- `Widget whenList ({required Widget Function(T data) onSuccess, Widget Function()? onLoading, Widget Function(String error)? onError, Widget Function(String message)? onEmptyList, bool enabled = true, bool useDefaultWidgets = true})`
+- `bool get isListEmpty`
+- `int get listLength`
+
+### `MyDataState`
+
+- Kind: enum
+- Import: `package:nexa_ui/components/data_display.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/data_handler/my_data_handler.dart`
+- Signature: `enum MyDataState`
+
+The state of the data held by a [MyDataHandler].
+
+Owned public members:
+- `empty`
+- `error`
+- `loading`
+- `success`
 
 ## Divider
 

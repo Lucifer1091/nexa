@@ -64,13 +64,13 @@ class DragInfo extends Drag {
   final DragItemUpdate? onUpdate;
   final DragItemCallback? onCancel;
   final DragItemCallback? onEnd;
-  final ScrollSpeedController? scrollSpeedController;
+  final MyScrollSpeedController? scrollSpeedController;
   final DragWidgetReadyCallback readyCallback;
 
   final TickerProvider tickerProvider;
   final GestureMultiDragStartCallback onStart;
 
-  final DragWidgetBuilder? dragWidgetBuilder;
+  final MyDragWidgetBuilder? dragWidgetBuilder;
   late Size itemSize;
   late Widget child;
   late ScrollableState scrollable;

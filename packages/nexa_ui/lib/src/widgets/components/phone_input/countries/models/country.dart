@@ -2,9 +2,9 @@ import '../country_data.dart';
 import 'currency_info.dart';
 
 /// A country with its codes, dial code and other reference data.
-class Country {
+class MyCountry {
   /// Creates a country.
-  const Country({
+  const MyCountry({
     required this.name,
     required this.iso2,
     required this.iso3,
@@ -45,7 +45,7 @@ class Country {
   final List<String> areaCodes;
 
   /// The currencies used in the country.
-  final List<CurrencyInfo> currencies;
+  final List<MyCurrencyInfo> currencies;
 
   /// The names of the languages spoken in the country.
   final List<String> languages;
@@ -57,13 +57,13 @@ class Country {
   ///
   /// The comparison ignores case and surrounding whitespace. Returns null if
   /// [code] is null, empty or unknown.
-  static Country? fromCountryCode(String? code) {
+  static MyCountry? fromCountryCode(String? code) {
     if (code == null) return null;
 
     final query = code.trim().toUpperCase();
     if (query.isEmpty) return null;
 
-    for (final country in CountryData.all) {
+    for (final country in MyCountryData.all) {
       if (country.iso2.toUpperCase() == query ||
           country.iso3.toUpperCase() == query) {
         return country;

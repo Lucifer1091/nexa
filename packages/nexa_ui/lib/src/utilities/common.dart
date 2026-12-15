@@ -1,32 +1,9 @@
-import 'dart:async';
 import 'dart:math';
 
 import 'package:flutter/scheduler.dart';
 
-/// Small helpers for timing, post-frame callbacks and random values.
-class CommonUtils {
-  CommonUtils._();
-
-  /// Counts down [duration] in one second steps.
-  ///
-  /// [onTick] is called every second with the remaining time, and [onDone] once
-  /// when the countdown reaches zero.
-  void timer({
-    required Duration duration,
-    required void Function(Duration time) onTick,
-    VoidCallback? onDone,
-  }) {
-    Timer.periodic(Duration(seconds: 1), (timer) {
-      if (duration.inSeconds == 0) {
-        timer.cancel();
-        onDone?.call();
-      } else {
-        duration = duration - Duration(seconds: 1);
-        onTick.call(duration);
-      }
-    });
-  }
-
+/// Small helpers for post-frame callbacks and random values.
+abstract final class MyCommonUtils {
   /// Utility function to make a value nullable.
   ///
   /// This function is used to ensure that the provided value is nullable.

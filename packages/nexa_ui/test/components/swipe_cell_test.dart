@@ -9,7 +9,7 @@ import '../support/pump.dart';
 MySwipeCellPanel _panel(
   List<String> labels,
   List<String> pressed, {
-  SwipeMotion? motion,
+  MySwipeMotion? motion,
   List<MySwipeCellAction>? confirms,
 }) {
   return MySwipeCellPanel(
@@ -41,7 +41,7 @@ void main() {
           MySwipeCell(
             onChange: (direction, open) => changes.add((direction, open)),
             right: _panel(['Delete'], pressed),
-            left: _panel(['Select'], pressed, motion: SwipeMotion.behind),
+            left: _panel(['Select'], pressed, motion: MySwipeMotion.behind),
             cell: const MyCell(title: 'Row'),
           ),
         ],
@@ -96,8 +96,8 @@ void main() {
           MySwipeCell(
             controller: controller,
             opened: const [false, true],
-            right: _panel(['End'], [], motion: SwipeMotion.drawer),
-            left: _panel(['Start'], [], motion: SwipeMotion.stretch),
+            right: _panel(['End'], [], motion: MySwipeMotion.drawer),
+            left: _panel(['Start'], [], motion: MySwipeMotion.stretch),
             cell: const MyCell(title: 'Row'),
           ),
         ],

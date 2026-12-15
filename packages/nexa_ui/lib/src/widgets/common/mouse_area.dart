@@ -7,24 +7,24 @@ import 'package:flutter/widgets.dart';
 /// A registry that tracks [MyMouseAreaRenderBox]es so they can be treated as
 /// one
 /// hover region.
-abstract class MouseAreaRegistry {
+abstract class MyMouseAreaRegistry {
   /// Register the given [MyMouseAreaRenderBox] with the registry.
   void registerMouseArea(MyMouseAreaRenderBox region);
 
   /// Unregister the given [MyMouseAreaRenderBox] with the registry.
   void unregisterMouseArea(MyMouseAreaRenderBox region);
 
-  /// Allows finding of the nearest [MouseAreaRegistry], such as a
+  /// Allows finding of the nearest [MyMouseAreaRegistry], such as a
   /// [MouseAreaSurfaceRenderBox].
-  static MouseAreaRegistry? maybeOf(BuildContext context) {
+  static MyMouseAreaRegistry? maybeOf(BuildContext context) {
     return context.findAncestorRenderObjectOfType<MouseAreaSurfaceRenderBox>();
   }
 
-  /// Allows finding of the nearest [MouseAreaRegistry], such as a
+  /// Allows finding of the nearest [MyMouseAreaRegistry], such as a
   /// [MouseAreaSurfaceRenderBox].
   ///
-  /// Will throw if a [MouseAreaRegistry] isn't found.
-  static MouseAreaRegistry of(BuildContext context) {
+  /// Will throw if a [MyMouseAreaRegistry] isn't found.
+  static MyMouseAreaRegistry of(BuildContext context) {
     final registry = maybeOf(context);
     assert(() {
       if (registry == null) {
@@ -47,7 +47,7 @@ MouseRegionRegistry.of() was called with a context that does not contain a Mouse
 ///
 /// Regions in the same group are treated as a single region.
 class MouseAreaSurfaceRenderBox extends RenderProxyBoxWithHitTestBehavior
-    implements MouseAreaRegistry {
+    implements MyMouseAreaRegistry {
   final Expando<BoxHitTestResult> _cachedResults = Expando<BoxHitTestResult>();
   final Set<MyMouseAreaRenderBox> _registeredRegions = <MyMouseAreaRenderBox>{};
   final Map<Object?, Set<MyMouseAreaRenderBox>> _groupIdToRegions =
@@ -207,7 +207,7 @@ class MouseAreaSurfaceRenderBox extends RenderProxyBoxWithHitTestBehavior
 /// A region that reports pointer enter and exit events, optionally grouped
 /// with other regions.
 ///
-/// It must be below a surface that implements [MouseAreaRegistry] to be
+/// It must be below a surface that implements [MyMouseAreaRegistry] to be
 /// notified.
 class MyMouseArea extends SingleChildRenderObjectWidget {
   /// Creates a const [MyMouseArea].
@@ -270,7 +270,7 @@ class MyMouseArea extends SingleChildRenderObjectWidget {
   @override
   RenderObject createRenderObject(BuildContext context) {
     return MyMouseAreaRenderBox(
-      registry: MouseAreaRegistry.maybeOf(context),
+      registry: MyMouseAreaRegistry.maybeOf(context),
       enabled: enabled,
       behavior: behavior,
       groupId: groupId,
@@ -318,7 +318,7 @@ class MyMouseArea extends SingleChildRenderObjectWidget {
     covariant MyMouseAreaRenderBox renderObject,
   ) {
     renderObject
-      ..registry = MouseAreaRegistry.maybeOf(context)
+      ..registry = MyMouseAreaRegistry.maybeOf(context)
       ..enabled = enabled
       ..behavior = behavior
       ..groupId = groupId
@@ -353,7 +353,7 @@ class MyMouseAreaRenderBox extends RenderProxyBoxWithHitTestBehavior {
   bool _enabled;
 
   Object? _groupId;
-  MouseAreaRegistry? _registry;
+  MyMouseAreaRegistry? _registry;
   bool _validForMouseTracker;
 
   MouseCursor _cursor;
@@ -411,10 +411,10 @@ class MyMouseAreaRenderBox extends RenderProxyBoxWithHitTestBehavior {
   /// If the [registry] is null, then this region will not be registered
   /// anywhere, and will not do any tap detection.
   ///
-  /// A [MouseAreaSurfaceRenderBox] is a [MouseAreaRegistry].
-  MouseAreaRegistry? get registry => _registry;
+  /// A [MouseAreaSurfaceRenderBox] is a [MyMouseAreaRegistry].
+  MyMouseAreaRegistry? get registry => _registry;
 
-  set registry(MouseAreaRegistry? value) {
+  set registry(MyMouseAreaRegistry? value) {
     if (_registry != value) {
       if (_isRegistered) {
         _registry!.unregisterMouseArea(this);

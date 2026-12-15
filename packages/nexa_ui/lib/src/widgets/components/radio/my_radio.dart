@@ -137,7 +137,7 @@ class MyRadioGroup extends MyCheckboxGroup {
     super.spacing, // Distance between icon and text
     this.rowCount = 1,
     super.contentDirection,
-    OnRadioGroupChange? onRadioGroupChange, // Toggle listener
+    MyOnRadioGroupChange? onRadioGroupChange, // Toggle listener
     this.showDivider = false,
     this.divider,
   }) : assert(() {
@@ -322,7 +322,7 @@ class MyRadioGroupState extends MyCheckboxGroupState {
 /// changes.
 ///
 /// `selectedId` is the id of the selected radio, or null if none is selected.
-typedef OnRadioGroupChange = void Function(String? selectedId);
+typedef MyOnRadioGroupChange = void Function(String? selectedId);
 
 // Horizontal card radio buttons, according to the designer's requirement of
 // 'maintain consistent spacing and adapt width'. The implementation method is

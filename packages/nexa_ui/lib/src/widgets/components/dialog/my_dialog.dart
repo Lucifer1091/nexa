@@ -54,7 +54,7 @@ class MyDialog {
     bool useRootNavigator = true,
     RouteSettings? routeSettings,
   }) async {
-    if (hideSoftKeyboard) DismissKeyboard.hideKeyboard(context);
+    if (hideSoftKeyboard) MyDismissKeyboard.hideKeyboard(context);
 
     return showGeneralDialog<T>(
       context: context,

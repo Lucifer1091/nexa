@@ -5,34 +5,34 @@ import 'package:material_ui/material_ui.dart';
 import 'package:nexa_ui/nexa_ui.dart';
 
 void main() {
-  group('CommonUtils', () {
+  group('MyCommonUtils', () {
     test('random helpers stay within bounds', () {
       for (var seed = 0; seed < 50; seed++) {
-        final i = CommonUtils.randomInt(10, 5, seed);
+        final i = MyCommonUtils.randomInt(10, 5, seed);
         expect(i, inInclusiveRange(5, 9));
-        final d = CommonUtils.randomDouble(10, 8, seed);
+        final d = MyCommonUtils.randomDouble(10, 8, seed);
         expect(d, inInclusiveRange(8, 10));
         expect(
-          CommonUtils.randomDouble(null, null, seed),
+          MyCommonUtils.randomDouble(null, null, seed),
           inInclusiveRange(0, 1),
         );
       }
-      expect(CommonUtils.randomInt(3), inInclusiveRange(0, 2));
-      expect(CommonUtils.randomBool(1), CommonUtils.randomBool(1));
-      expect(CommonUtils.makeNullable(3), 3);
+      expect(MyCommonUtils.randomInt(3), inInclusiveRange(0, 2));
+      expect(MyCommonUtils.randomBool(1), MyCommonUtils.randomBool(1));
+      expect(MyCommonUtils.makeNullable(3), 3);
     });
 
     test('randomString is deterministic per seed but varied', () {
-      final s = CommonUtils.randomString(20, 42);
+      final s = MyCommonUtils.randomString(20, 42);
       expect(s, hasLength(20));
-      expect(s, CommonUtils.randomString(20, 42));
+      expect(s, MyCommonUtils.randomString(20, 42));
       expect(s.split('').toSet().length, greaterThan(1));
-      expect(CommonUtils.randomString(5), hasLength(5));
+      expect(MyCommonUtils.randomString(5), hasLength(5));
     });
 
     testWidgets('afterBuildCreated runs after the frame', (tester) async {
       var ran = false;
-      CommonUtils.afterBuildCreated(() => ran = true);
+      MyCommonUtils.afterBuildCreated(() => ran = true);
       expect(ran, isFalse);
       await tester.pumpWidget(const SizedBox());
       expect(ran, isTrue);
@@ -77,7 +77,7 @@ void main() {
       calls = [];
     });
 
-    testWidgets('System, Vibration and Clipboard reach the platform', (
+    testWidgets('MySystem, MyVibration and MyClipboard reach the platform', (
       tester,
     ) async {
       String? clipboard;
@@ -102,31 +102,31 @@ void main() {
       );
 
       var copied = 0;
-      await Clipboard.copy('hello', onCopy: () => copied++);
+      await MyClipboard.copy('hello', onCopy: () => copied++);
       expect(copied, 1);
-      expect(await Clipboard.paste(), 'hello');
+      expect(await MyClipboard.paste(), 'hello');
 
-      await Vibration.heavyImpact();
-      await Vibration.vibrate();
-      await Vibration.lightImpact();
-      await Vibration.mediumImpact();
-      await Vibration.selectionClick();
+      await MyVibration.heavyImpact();
+      await MyVibration.vibrate();
+      await MyVibration.lightImpact();
+      await MyVibration.mediumImpact();
+      await MyVibration.selectionClick();
       expect(
         calls.where((c) => c.method.startsWith('HapticFeedback')).length,
         5,
       );
 
-      System.setDarkStatusBar();
-      System.setLightStatusBar();
-      await System.showStatusBar();
-      await System.hideStatusBar();
-      System.enterFullScreen();
-      System.exitFullScreen();
-      System.setOrientationPortrait();
-      System.setOrientationLandscape();
-      System.enableRotation();
+      MySystem.setDarkStatusBar();
+      MySystem.setLightStatusBar();
+      await MySystem.showStatusBar();
+      await MySystem.hideStatusBar();
+      MySystem.enterFullScreen();
+      MySystem.exitFullScreen();
+      MySystem.setOrientationPortrait();
+      MySystem.setOrientationLandscape();
+      MySystem.enableRotation();
       await tester.runAsync(
-        () => System.setStatusBarColor(
+        () => MySystem.setStatusBarColor(
           const Color(0xFF000000),
           delayInMilliSeconds: 0,
         ),
@@ -154,7 +154,7 @@ void main() {
         ),
       );
       expect(
-        await System.invokeNativeMethod<String>('nexa.test', 'ping', 1),
+        await MySystem.invokeNativeMethod<String>('nexa.test', 'ping', 1),
         'ping:1',
       );
     });
@@ -163,7 +163,7 @@ void main() {
   test('MyRandomImage builds URLs', () {
     expect(MyRandomImage.picsumImage(10, 20), 'https://picsum.photos/10/20');
     expect(
-      MyRandomImage.randomImage(slug: 'a', color: ImageColor.red),
+      MyRandomImage.randomImage(slug: 'a', color: MyRandomImageColor.red),
       contains('robohash.org/a.png?size=300x300'),
     );
     expect(MyRandomImage.randomImage(), isNot(contains('color=')));

@@ -26,7 +26,7 @@ class MyActionSheetList extends StatelessWidget {
   });
 
   /// The actions to list.
-  final List<ActionSheetItem> items;
+  final List<MyActionSheetItem> items;
 
   /// How the row content and description are aligned.
   final MyActionSheetAlign align;
@@ -152,7 +152,7 @@ class MyActionSheetList extends StatelessWidget {
                         child: item.icon,
                       ),
                     ),
-                    const Gap(8),
+                    const MyGap(8),
                   ],
                   MyText(
                     item.label,
@@ -163,7 +163,7 @@ class MyActionSheetList extends StatelessWidget {
                               context.colorScheme.foreground),
                     style: item.textStyle,
                   ),
-                  if (item.badge != null) ...[const Gap(8), item.badge!],
+                  if (item.badge != null) ...[const MyGap(8), item.badge!],
                 ],
               ),
             ),
@@ -177,7 +177,7 @@ class MyActionSheetList extends StatelessWidget {
     final route = ModalRoute.of(context);
     return Column(
       children: [
-        const Gap(8),
+        const MyGap(8),
         MyGestureDetector(
           onTap: () {
             closeActionSheetRoute(route);

@@ -100,7 +100,7 @@ class MyDrawer {
   final VoidCallback? onClose;
 
   /// Called with the index and the item when an item is tapped.
-  final OnTapMyDrawerItem? onItemTap;
+  final MyOnTapMyDrawerItem? onItemTap;
 
   /// The width of the drawer, defaults to 280.
   final double? width;

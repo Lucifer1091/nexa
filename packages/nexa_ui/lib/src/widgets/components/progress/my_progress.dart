@@ -202,7 +202,7 @@ class MyProgress extends StatelessWidget {
   Widget build(BuildContext context) {
     final defaultValues = _getDefaultValues(context, type);
 
-    return ProgressIndicator(
+    return MyProgressIndicator(
       value: value,
       label: label,
       progressStatus: progressStatus,
@@ -269,9 +269,9 @@ class _DefaultValues {
 /// The widget behind [MyProgress] that draws and animates the indicator.
 ///
 /// Prefer [MyProgress], which fills in the default sizes and colors.
-class ProgressIndicator extends StatefulWidget {
-  /// Creates a [ProgressIndicator].
-  const ProgressIndicator({
+class MyProgressIndicator extends StatefulWidget {
+  /// Creates a [MyProgressIndicator].
+  const MyProgressIndicator({
     required this.strokeWidth,
     required this.linearBorderRadius,
     required this.circleRadius,
@@ -354,10 +354,10 @@ class ProgressIndicator extends StatefulWidget {
   final BuildContext? context;
 
   @override
-  State<ProgressIndicator> createState() => _ProgressIndicatorState();
+  State<MyProgressIndicator> createState() => _ProgressIndicatorState();
 }
 
-class _ProgressIndicatorState extends State<ProgressIndicator>
+class _ProgressIndicatorState extends State<MyProgressIndicator>
     with SingleTickerProviderStateMixin {
   late AnimationController _animationController;
   late Animation<double> _animation;
@@ -376,7 +376,7 @@ class _ProgressIndicatorState extends State<ProgressIndicator>
   }
 
   @override
-  void didUpdateWidget(ProgressIndicator oldWidget) {
+  void didUpdateWidget(MyProgressIndicator oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.value != widget.value) {
       _updateAnimation(oldWidgetValue: oldWidget.value);

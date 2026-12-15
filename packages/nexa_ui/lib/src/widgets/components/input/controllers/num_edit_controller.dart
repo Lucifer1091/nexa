@@ -5,19 +5,19 @@ import 'package:material_ui/material_ui.dart';
 /// The parsed value is available from [number]. Text that cannot be parsed as a
 /// number yields a null [number]. Numbers set programmatically are shown with
 /// [dp] decimal places.
-class NumEditController<T extends num> extends TextEditingController {
+class MyNumEditController<T extends num> extends TextEditingController {
   /// Creates a controller with an optional initial [value].
   ///
   /// [dp] is the number of decimal places used when formatting the value as
   /// text and defaults to 4.
-  NumEditController({T? value, this.dp = 4}) {
+  MyNumEditController({T? value, this.dp = 4}) {
     if (value != null) setValue(value);
   }
 
   /// Creates a controller for integers with an optional initial [value].
   ///
   /// Numbers are formatted with no decimal places.
-  NumEditController.int({T? value}) : dp = 0 {
+  MyNumEditController.int({T? value}) : dp = 0 {
     if (value != null) setValue(value);
   }
 
@@ -81,7 +81,7 @@ class NumEditController<T extends num> extends TextEditingController {
   void _parseAndStore(String inputText) {
     final parsed = num.tryParse(inputText);
     // num.tryParse returns an int for '3' and a double for '3.0', so a plain
-    // cast threw for NumEditController<double> and <int>; convert instead.
+    // cast threw for MyNumEditController<double> and <int>; convert instead.
     _value = switch (parsed) {
       null => null,
       final T number => number,

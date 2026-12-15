@@ -4,8 +4,8 @@ import 'package:material_ui/material_ui.dart';
 ///
 /// Override [onChangeLifecycleState] to be notified. The listener is registered
 /// in `initState` and removed in `dispose`.
-mixin LifecycleMixin<T extends StatefulWidget> on State<T> {
-  LifecycleEventHandler? _lifecycleHandler;
+mixin MyLifecycleMixin<T extends StatefulWidget> on State<T> {
+  MyLifecycleEventHandler? _lifecycleHandler;
 
   /// Called when the app lifecycle state changes to [lifecycleState].
   void onChangeLifecycleState(AppLifecycleState lifecycleState) {}
@@ -14,7 +14,7 @@ mixin LifecycleMixin<T extends StatefulWidget> on State<T> {
   void initState() {
     super.initState();
 
-    _lifecycleHandler = LifecycleEventHandler.listenLifecycle(
+    _lifecycleHandler = MyLifecycleEventHandler.listenLifecycle(
       onChangeState: onChangeLifecycleState,
     );
   }
@@ -23,7 +23,7 @@ mixin LifecycleMixin<T extends StatefulWidget> on State<T> {
   void dispose() {
     final handler = _lifecycleHandler;
     if (handler != null) {
-      LifecycleEventHandler.unlistenLifecycle(handler);
+      MyLifecycleEventHandler.unlistenLifecycle(handler);
       _lifecycleHandler = null;
     }
     super.dispose();
@@ -32,11 +32,11 @@ mixin LifecycleMixin<T extends StatefulWidget> on State<T> {
 
 /// Calls [onChangeState] when the app lifecycle state changes.
 ///
-/// Register one with [listenLifecycle] (or use [LifecycleMixin]), and read the
+/// Register one with [listenLifecycle] (or use [MyLifecycleMixin]), and read the
 /// app-wide state with [stateCurrent], [statePrevious] and [isPaused].
-class LifecycleEventHandler extends WidgetsBindingObserver {
-  /// Creates a [LifecycleEventHandler] that reports changes to [onChangeState].
-  LifecycleEventHandler({required this.onChangeState});
+class MyLifecycleEventHandler extends WidgetsBindingObserver {
+  /// Creates a [MyLifecycleEventHandler] that reports changes to [onChangeState].
+  MyLifecycleEventHandler({required this.onChangeState});
 
   /// Called with the new state whenever the app lifecycle state changes.
   final void Function(AppLifecycleState) onChangeState;
@@ -46,21 +46,21 @@ class LifecycleEventHandler extends WidgetsBindingObserver {
     onChangeState(state);
   }
 
-  /// Creates a [LifecycleEventHandler], registers it with the widgets binding
+  /// Creates a [MyLifecycleEventHandler], registers it with the widgets binding
   /// and returns it.
   ///
   /// Pass the result to [unlistenLifecycle] to stop listening.
-  static LifecycleEventHandler listenLifecycle({
+  static MyLifecycleEventHandler listenLifecycle({
     required void Function(AppLifecycleState) onChangeState,
   }) {
     _LifecycleTracker.ensureInstalled();
-    final observer = LifecycleEventHandler(onChangeState: onChangeState);
+    final observer = MyLifecycleEventHandler(onChangeState: onChangeState);
     WidgetsBinding.instance.addObserver(observer);
     return observer;
   }
 
   /// Stops [observer] from receiving lifecycle changes.
-  static void unlistenLifecycle(LifecycleEventHandler observer) {
+  static void unlistenLifecycle(MyLifecycleEventHandler observer) {
     WidgetsBinding.instance.removeObserver(observer);
   }
 
@@ -101,7 +101,7 @@ final class _LifecycleTracker with WidgetsBindingObserver {
 }
 
 /// Convenience getters for [AppLifecycleState].
-extension AppLifecycleStateExt on AppLifecycleState {
+extension MyAppLifecycleStateExtension on AppLifecycleState {
   /// Whether this is [AppLifecycleState.inactive].
   bool get isInactive => this == AppLifecycleState.inactive;
 

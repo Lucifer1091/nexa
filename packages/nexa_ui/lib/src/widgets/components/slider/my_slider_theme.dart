@@ -14,7 +14,7 @@ typedef MyScaleFormatter = String Function(double value);
 
 /// Signature of a function that returns a modified copy of a
 /// [SliderThemeData].
-typedef OnSliderThemeDataUpdate = SliderThemeData Function(
+typedef MyOnSliderThemeDataUpdate = SliderThemeData Function(
   SliderThemeData sliderThemeData,
 );
 
@@ -159,13 +159,13 @@ class MySliderThemeData {
   /// The positions recorded by the slider shapes while painting.
   ///
   /// Used to detect taps on the thumb value text.
-  final SliderMeasureData sliderMeasureData = SliderMeasureData();
+  final MySliderMeasureData sliderMeasureData = MySliderMeasureData();
 
   /// The slider theme passed to the constructor, if any.
   final SliderThemeData? _baseSliderThemeData;
 
   /// The updates applied by [updateSliderThemeData], in order.
-  final List<OnSliderThemeDataUpdate> _updates = [];
+  final List<MyOnSliderThemeDataUpdate> _updates = [];
 
   /// The resolved [sliderThemeData], created on first access.
   SliderThemeData? _sliderThemeData;
@@ -198,7 +198,9 @@ class MySliderThemeData {
   /// [onSliderThemeDataUpdate], which receives the current value.
   ///
   /// The update is also applied to copies made by [copyWith].
-  void updateSliderThemeData(OnSliderThemeDataUpdate onSliderThemeDataUpdate) {
+  void updateSliderThemeData(
+    MyOnSliderThemeDataUpdate onSliderThemeDataUpdate,
+  ) {
     final current = sliderThemeData;
     _updates.add(onSliderThemeDataUpdate);
     _sliderThemeData = onSliderThemeDataUpdate(current);
@@ -324,7 +326,7 @@ class MySliderThemeData {
 /// Positions recorded by the slider shapes while they paint.
 ///
 /// Used to find out whether a tap hit the thumb value text.
-class SliderMeasureData {
+class MySliderMeasureData {
   /// The bounds of the track.
   Rect? trackerRect;
 

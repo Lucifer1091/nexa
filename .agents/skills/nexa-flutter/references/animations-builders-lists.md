@@ -36,7 +36,7 @@ import 'package:nexa_ui/components.dart';
 ### State, callbacks, and async
 
 - No public controller type is declared in this family.
-- Callback-bearing types: `AnimatedFadeSlide`, `AnimatedHover`, `AnimatedOnTap`, `AnimatedTextKit`, `AnimatedValueBuilder`.
+- Callback-bearing types: `MyAnimatedFadeSlide`, `MyAnimatedHover`, `MyAnimatedOnTap`, `MyAnimatedTextKit`, `MyAnimatedValueBuilder`.
 - No public `Future` or `Stream` signature was detected.
 
 ### Common mistakes
@@ -46,14 +46,14 @@ import 'package:nexa_ui/components.dart';
 
 ### Related public symbols
 
-`AnimatedBlur`, `AnimatedBounce`, `AnimatedChildBuilder`, `AnimatedChildValueBuilder`, `AnimatedFadeScale`, `AnimatedFadeSlide`, `AnimatedHover`, `AnimatedOnTap`, `AnimatedShake`, `AnimatedText`, `AnimatedTextKit`, `AnimatedTextReveal`, `AnimatedTypewriter`, `AnimatedValueBuilder`, `LerpedAnimatable`, `MyAnimationBuilder`, `MyPageRoute`, `MyRepeatMode`, `PageRouteAnimation`, `RepeatedAnimationBuilder`, `RippleWave`, `ValueLerp`, `lerpValue`
+`MyAnimatedBlur`, `MyAnimatedBounce`, `MyAnimatedChildBuilder`, `MyAnimatedChildValueBuilder`, `MyAnimatedFadeScale`, `MyAnimatedFadeSlide`, `MyAnimatedHover`, `MyAnimatedOnTap`, `MyAnimatedShake`, `MyAnimatedText`, `MyAnimatedTextKit`, `MyAnimatedTextReveal`, `MyAnimatedTypewriter`, `MyAnimatedValueBuilder`, `MyAnimationBuilder`, `MyPageRoute`, `MyPageRouteAnimation`, `MyRepeatMode`, `MyRepeatedAnimationBuilder`, `MyRippleWave`, `MyValueLerp`, `lerpValue`
 
-### `AnimatedBlur`
+### `MyAnimatedBlur`
 
 - Kind: class
 - Import: `package:nexa_ui/components.dart`
 - Source: `packages/nexa_ui/lib/src/widgets/animations/animated_blur.dart`
-- Signature: `class AnimatedBlur extends ImplicitlyAnimatedWidget`
+- Signature: `class MyAnimatedBlur extends ImplicitlyAnimatedWidget`
 
 Implicitly animates a backdrop blur applied behind [child].
 
@@ -62,20 +62,20 @@ Whenever [blur] changes, the blur sigma is tweened over [duration] using
 no filter is applied (the child stays mounted either way).
 
 Owned public members:
-- `AnimatedWidgetBaseState<AnimatedBlur> createState ()`
-- `const AnimatedBlur ({this.enabled = true, this.blur = 8, this.child, super.duration = const Duration(milliseconds: 200), super.key, this.blendMode = BlendMode.srcOver, this.clipToBounds = false, super.curve, super.onEnd})`
+- `AnimatedWidgetBaseState<MyAnimatedBlur> createState ()`
+- `const MyAnimatedBlur ({this.enabled = true, this.blur = 8, this.child, super.duration = const Duration(milliseconds: 200), super.key, this.blendMode = BlendMode.srcOver, this.clipToBounds = false, super.curve, super.onEnd})`
 - `final BlendMode blendMode;`
 - `final Widget? child;`
 - `final bool clipToBounds;`
 - `final bool enabled;`
 - `final double blur;`
 
-### `AnimatedBounce`
+### `MyAnimatedBounce`
 
 - Kind: class
 - Import: `package:nexa_ui/components.dart`
 - Source: `packages/nexa_ui/lib/src/widgets/animations/animated_bounce.dart`
-- Signature: `class AnimatedBounce extends StatefulWidget`
+- Signature: `class MyAnimatedBounce extends StatefulWidget`
 
 Plays a one-shot scale bounce on [child] when it is first built, when the
 animation configuration changes, and when [child] is replaced by a widget of
@@ -89,8 +89,8 @@ The child scales from [beginScale] (or a value derived from [value]) to
 curve.
 
 Owned public members:
-- `State<AnimatedBounce> createState ()`
-- `const AnimatedBounce ({required this.child, super.key, this.duration = const Duration(milliseconds: 1000), this.curve = Curves.elasticOut, this.value = 0.2, this.beginScale, this.endScale = 1.0, this.alignment = Alignment.center})`
+- `State<MyAnimatedBounce> createState ()`
+- `const MyAnimatedBounce ({required this.child, super.key, this.duration = const Duration(milliseconds: 1000), this.curve = Curves.elasticOut, this.value = 0.2, this.beginScale, this.endScale = 1.0, this.alignment = Alignment.center})`
 - `final Alignment alignment;`
 - `final Curve curve;`
 - `final Duration duration;`
@@ -99,32 +99,32 @@ Owned public members:
 - `final double value;`
 - `final double? beginScale;`
 
-### `AnimatedChildBuilder`
+### `MyAnimatedChildBuilder`
 
 - Kind: typedef
 - Import: `package:nexa_ui/components.dart`
 - Source: `packages/nexa_ui/lib/src/widgets/animations/animated_value_builder.dart`
-- Signature: `typedef AnimatedChildBuilder<T> = Widget Function(BuildContext context, T value, Widget? child);`
+- Signature: `typedef MyAnimatedChildBuilder<T> = Widget Function(BuildContext context, T value, Widget? child);`
 
 Builds a widget for the current animated [value] and an optional
 pre-built [child].
 
-### `AnimatedChildValueBuilder`
+### `MyAnimatedChildValueBuilder`
 
 - Kind: typedef
 - Import: `package:nexa_ui/components.dart`
 - Source: `packages/nexa_ui/lib/src/widgets/animations/animated_value_builder.dart`
-- Signature: `typedef AnimatedChildValueBuilder<T> = Widget Function(BuildContext context, T oldValue, T newValue, double t, Widget? child);`
+- Signature: `typedef MyAnimatedChildValueBuilder<T> = Widget Function(BuildContext context, T oldValue, T newValue, double t, Widget? child);`
 
 Builds a widget from the previous value, the target value and the eased
 progress [t] of the transition.
 
-### `AnimatedFadeScale`
+### `MyAnimatedFadeScale`
 
 - Kind: class
 - Import: `package:nexa_ui/components.dart`
 - Source: `packages/nexa_ui/lib/src/widgets/animations/animated_fade_scale.dart`
-- Signature: `class AnimatedFadeScale extends StatefulWidget`
+- Signature: `class MyAnimatedFadeScale extends StatefulWidget`
 
 A convenience wrapper around Flutter's built-in [FadeTransition] and
 [ScaleTransition].
@@ -138,8 +138,8 @@ an equal child (same type and key) does not replay it; give [child] a new
 [Key] to replay it.
 
 Owned public members:
-- `State<AnimatedFadeScale> createState ()`
-- `const AnimatedFadeScale ({required this.child, super.key, this.duration = const Duration(milliseconds: 300), this.delay = Duration.zero, this.curve = Curves.easeInOut, this.beginScale = 0.92, this.endScale = 1.0, this.beginOpacity = 0.0, this.endOpacity = 1.0, this.alignment = Alignment.center, this.reverseCurve, this.value})`
+- `State<MyAnimatedFadeScale> createState ()`
+- `const MyAnimatedFadeScale ({required this.child, super.key, this.duration = const Duration(milliseconds: 300), this.delay = Duration.zero, this.curve = Curves.easeInOut, this.beginScale = 0.92, this.endScale = 1.0, this.beginOpacity = 0.0, this.endOpacity = 1.0, this.alignment = Alignment.center, this.reverseCurve, this.value})`
 - `final Alignment alignment;`
 - `final Curve curve;`
 - `final Curve? reverseCurve;`
@@ -152,19 +152,19 @@ Owned public members:
 - `final double endScale;`
 - `final double? value;`
 
-### `AnimatedFadeSlide`
+### `MyAnimatedFadeSlide`
 
 - Kind: class
 - Import: `package:nexa_ui/components.dart`
 - Source: `packages/nexa_ui/lib/src/widgets/animations/animated_fade_slide.dart`
-- Signature: `class AnimatedFadeSlide extends StatefulWidget`
+- Signature: `class MyAnimatedFadeSlide extends StatefulWidget`
 
 Animates a child replacement by fading the old child out, swapping content,
 then fading and sliding the new child in.
 
 Owned public members:
-- `State<AnimatedFadeSlide> createState ()`
-- `const AnimatedFadeSlide ({required this.child, super.key, this.duration = const Duration(milliseconds: 350), this.fadeCurve = Curves.easeOut, this.slideCurve = Curves.easeOutCubic, this.initialSlideOffset = const Offset(0.05, 0), this.transitionKey, this.animateOnInitialBuild = true, this.onTransitionComplete})`
+- `State<MyAnimatedFadeSlide> createState ()`
+- `const MyAnimatedFadeSlide ({required this.child, super.key, this.duration = const Duration(milliseconds: 350), this.fadeCurve = Curves.easeOut, this.slideCurve = Curves.easeOutCubic, this.initialSlideOffset = const Offset(0.05, 0), this.transitionKey, this.animateOnInitialBuild = true, this.onTransitionComplete})`
 - `final Curve fadeCurve;`
 - `final Curve slideCurve;`
 - `final Duration duration;`
@@ -173,33 +173,33 @@ Owned public members:
 - `final VoidCallback? onTransitionComplete;`
 - `final Widget child;`
 - `final bool animateOnInitialBuild;`
-- `static AnimatedFadeSlide fast ({required Widget child, Key? key, Object? transitionKey})`
-- `static AnimatedFadeSlide slow ({required Widget child, Key? key, Object? transitionKey})`
+- `static MyAnimatedFadeSlide fast ({required Widget child, Key? key, Object? transitionKey})`
+- `static MyAnimatedFadeSlide slow ({required Widget child, Key? key, Object? transitionKey})`
 
-### `AnimatedHover`
+### `MyAnimatedHover`
 
 - Kind: class
 - Import: `package:nexa_ui/components.dart`
 - Source: `packages/nexa_ui/lib/src/widgets/animations/animated_hover.dart`
-- Signature: `class AnimatedHover extends StatefulWidget`
+- Signature: `class MyAnimatedHover extends StatefulWidget`
 
 Adds a tilt-and-depth hover effect around a custom child.
 
 Owned public members:
-- `State<AnimatedHover> createState ()`
-- `const AnimatedHover ({required this.builder, super.key, this.onTap, this.depth = 0, this.depthColor = Colors.transparent, this.shadow})`
+- `State<MyAnimatedHover> createState ()`
+- `const MyAnimatedHover ({required this.builder, super.key, this.onTap, this.depth = 0, this.depthColor = Colors.transparent, this.shadow})`
 - `final BoxShadow? shadow;`
 - `final Color depthColor;`
 - `final GestureTapCallback? onTap;`
 - `final Widget Function(BuildContext context, bool isHovered) builder;`
 - `final double depth;`
 
-### `AnimatedOnTap`
+### `MyAnimatedOnTap`
 
 - Kind: class
 - Import: `package:nexa_ui/components.dart`
 - Source: `packages/nexa_ui/lib/src/widgets/animations/animated_on_tap.dart`
-- Signature: `class AnimatedOnTap extends StatefulWidget`
+- Signature: `class MyAnimatedOnTap extends StatefulWidget`
 
 Scales [child] down while it is pressed and calls [onTap] on release.
 
@@ -207,8 +207,8 @@ The press animation also runs when the widget is activated with the
 keyboard. Nothing happens while [enabled] is false.
 
 Owned public members:
-- `State<AnimatedOnTap> createState ()`
-- `const AnimatedOnTap ({required this.onTap, required this.child, super.key, this.scale = 0.95, this.duration = const Duration(milliseconds: 125), this.curve = Curves.easeOutSine, this.reverseCurve, this.alignment = Alignment.center, this.cursor = SystemMouseCursors.click, this.enabled = true, this.behavior = HitTestBehavior.deferToChild})`
+- `State<MyAnimatedOnTap> createState ()`
+- `const MyAnimatedOnTap ({required this.onTap, required this.child, super.key, this.scale = 0.95, this.duration = const Duration(milliseconds: 125), this.curve = Curves.easeOutSine, this.reverseCurve, this.alignment = Alignment.center, this.cursor = SystemMouseCursors.click, this.enabled = true, this.behavior = HitTestBehavior.deferToChild})`
 - `final Alignment alignment;`
 - `final Curve curve;`
 - `final Curve? reverseCurve;`
@@ -220,12 +220,12 @@ Owned public members:
 - `final bool enabled;`
 - `final double scale;`
 
-### `AnimatedShake`
+### `MyAnimatedShake`
 
 - Kind: class
 - Import: `package:nexa_ui/components.dart`
 - Source: `packages/nexa_ui/lib/src/widgets/animations/animated_shake.dart`
-- Signature: `class AnimatedShake extends StatefulWidget`
+- Signature: `class MyAnimatedShake extends StatefulWidget`
 
 An iOS-style home-screen wiggle animation.
 
@@ -235,8 +235,8 @@ jiggle: a very small alternating rotation with optional per-item delay so
 a grid can feel slightly staggered instead of perfectly synchronized.
 
 Owned public members:
-- `State<AnimatedShake> createState ()`
-- `const AnimatedShake ({required this.child, super.key, this.enabled = true, this.duration = const Duration(milliseconds: 400), this.delay = Duration.zero, this.curve = Curves.linear, this.settleDuration = const Duration(milliseconds: 120), this.settleCurve = Curves.easeOut, this.rotationDegrees = 2, this.horizontalOffset = 0.4, this.verticalOffset = 0.6, this.alignment = Alignment.center})`
+- `State<MyAnimatedShake> createState ()`
+- `const MyAnimatedShake ({required this.child, super.key, this.enabled = true, this.duration = const Duration(milliseconds: 400), this.delay = Duration.zero, this.curve = Curves.linear, this.settleDuration = const Duration(milliseconds: 120), this.settleCurve = Curves.easeOut, this.rotationDegrees = 2, this.horizontalOffset = 0.4, this.verticalOffset = 0.6, this.alignment = Alignment.center})`
 - `final Alignment alignment;`
 - `final Curve curve;`
 - `final Curve settleCurve;`
@@ -249,18 +249,18 @@ Owned public members:
 - `final double rotationDegrees;`
 - `final double verticalOffset;`
 
-### `AnimatedText`
+### `MyAnimatedText`
 
 - Kind: class
 - Import: `package:nexa_ui/components.dart`
 - Source: `packages/nexa_ui/lib/src/widgets/animations/animated_text.dart`
-- Signature: `abstract class AnimatedText`
+- Signature: `abstract class MyAnimatedText`
 
 Abstract base class for text animations.
 
 Owned public members:
-- `AnimatedText ({required this.text, required this.duration, this.textAlign = TextAlign.start, this.textStyle})`
 - `Duration? get remaining`
+- `MyAnimatedText ({required this.text, required this.duration, this.textAlign = TextAlign.start, this.textStyle})`
 - `Widget animatedBuilder (BuildContext context, Widget? child)`
 - `Widget completeText (BuildContext context)`
 - `Widget textWidget (String data)`
@@ -271,20 +271,20 @@ Owned public members:
 - `final TextStyle? textStyle;`
 - `void initAnimation (AnimationController controller)`
 
-### `AnimatedTextKit`
+### `MyAnimatedTextKit`
 
 - Kind: class
 - Import: `package:nexa_ui/components.dart`
 - Source: `packages/nexa_ui/lib/src/widgets/animations/animated_text.dart`
-- Signature: `class AnimatedTextKit extends StatefulWidget`
+- Signature: `class MyAnimatedTextKit extends StatefulWidget`
 
 Base class for Animated Text widgets.
 
 Owned public members:
-- `State<AnimatedTextKit> createState ()`
-- `const AnimatedTextKit ({required this.texts, super.key, this.pause = const Duration(milliseconds: 1000), this.displayFullTextOnTap = false, this.stopPauseOnTap = false, this.onTap, this.onNext, this.onNextBeforePause, this.onFinished, this.isRepeatingAnimation = true, this.totalRepeatCount = 3, this.repeatForever = false})`
+- `State<MyAnimatedTextKit> createState ()`
+- `const MyAnimatedTextKit ({required this.texts, super.key, this.pause = const Duration(milliseconds: 1000), this.displayFullTextOnTap = false, this.stopPauseOnTap = false, this.onTap, this.onNext, this.onNextBeforePause, this.onFinished, this.isRepeatingAnimation = true, this.totalRepeatCount = 3, this.repeatForever = false})`
 - `final Duration pause;`
-- `final List<AnimatedText> texts;`
+- `final List<MyAnimatedText> texts;`
 - `final VoidCallback? onFinished;`
 - `final VoidCallback? onTap;`
 - `final bool displayFullTextOnTap;`
@@ -295,40 +295,40 @@ Owned public members:
 - `final void Function(int, bool)? onNext;`
 - `final void Function(int, bool)? onNextBeforePause;`
 
-### `AnimatedTextReveal`
+### `MyAnimatedTextReveal`
 
 - Kind: class
 - Import: `package:nexa_ui/components.dart`
 - Source: `packages/nexa_ui/lib/src/widgets/animations/animated_text.dart`
-- Signature: `class AnimatedTextReveal extends AnimatedText`
+- Signature: `class MyAnimatedTextReveal extends MyAnimatedText`
 
 Animated text that scrambles unrevealed characters and gradually resolves
 them into the final message.
 
 Owned public members:
-- `AnimatedTextReveal (String text, {super.textAlign, super.textStyle, this.curve = Curves.linear, this.characters = _defaultRevealCharacters, this.keepWhitespace = true, super.duration = const Duration(milliseconds: 800)})`
 - `Duration get remaining`
+- `MyAnimatedTextReveal (String text, {super.textAlign, super.textStyle, this.curve = Curves.linear, this.characters = _defaultRevealCharacters, this.keepWhitespace = true, super.duration = const Duration(milliseconds: 800)})`
 - `Widget animatedBuilder (BuildContext context, Widget? child)`
 - `final Curve curve;`
 - `final String characters;`
 - `final bool keepWhitespace;`
 - `void initAnimation (AnimationController controller)`
 
-### `AnimatedTypewriter`
+### `MyAnimatedTypewriter`
 
 - Kind: class
 - Import: `package:nexa_ui/components.dart`
 - Source: `packages/nexa_ui/lib/src/widgets/animations/animated_text.dart`
-- Signature: `class AnimatedTypewriter extends AnimatedText`
+- Signature: `class MyAnimatedTypewriter extends MyAnimatedText`
 
 Animated Text that displays a [Text] element as if it is being typed one
-character at a time. Similar to [AnimatedTypewriter], but shows a cursor.
+character at a time. Similar to [MyAnimatedTypewriter], but shows a cursor.
 
 ![Typewriter example](https://raw.githubusercontent.com/aagarwal1012/Animated-Text-Kit/master/display/typewriter.gif)
 
 Owned public members:
-- `AnimatedTypewriter (String text, {super.textAlign, super.textStyle, this.speed = const Duration(milliseconds: 30), this.curve = Curves.linear, this.cursor = '_'})`
 - `Duration get remaining`
+- `MyAnimatedTypewriter (String text, {super.textAlign, super.textStyle, this.speed = const Duration(milliseconds: 30), this.curve = Curves.linear, this.cursor = '_'})`
 - `Widget animatedBuilder (BuildContext context, Widget? child)`
 - `Widget completeText (BuildContext context)`
 - `final Curve curve;`
@@ -337,12 +337,12 @@ Owned public members:
 - `static const extraLengthForBlinks;`
 - `void initAnimation (AnimationController controller)`
 
-### `AnimatedValueBuilder`
+### `MyAnimatedValueBuilder`
 
 - Kind: class
 - Import: `package:nexa_ui/components.dart`
 - Source: `packages/nexa_ui/lib/src/widgets/animations/animated_value_builder.dart`
-- Signature: `class AnimatedValueBuilder<T> extends StatefulWidget`
+- Signature: `class MyAnimatedValueBuilder<T> extends StatefulWidget`
 
 Animates from the current value to [value] whenever [value] changes and
 rebuilds with the interpolated value.
@@ -353,38 +353,19 @@ edge insets. Other types need a custom [lerp].
 
 Owned public members:
 - `State<StatefulWidget> createState ()`
-- `const AnimatedValueBuilder ({required this.value, required this.duration, required AnimatedChildBuilder<T> this.builder, super.key, this.initialValue, this.onEnd, this.curve = Curves.linear, this.lerp, this.child})`
-- `const AnimatedValueBuilder.animation ({required this.value, required this.duration, required MyAnimationBuilder<T> builder, super.key, this.initialValue, this.onEnd, this.curve = Curves.linear, this.lerp})`
-- `const AnimatedValueBuilder.raw ({required this.value, required this.duration, required AnimatedChildValueBuilder<T> builder, super.key, this.initialValue, this.onEnd, this.curve = Curves.linear, this.child, this.lerp})`
-- `final AnimatedChildBuilder<T>? builder;`
-- `final AnimatedChildValueBuilder<T>? rawBuilder;`
+- `const MyAnimatedValueBuilder ({required this.value, required this.duration, required MyAnimatedChildBuilder<T> this.builder, super.key, this.initialValue, this.onEnd, this.curve = Curves.linear, this.lerp, this.child})`
+- `const MyAnimatedValueBuilder.animation ({required this.value, required this.duration, required MyAnimationBuilder<T> builder, super.key, this.initialValue, this.onEnd, this.curve = Curves.linear, this.lerp})`
+- `const MyAnimatedValueBuilder.raw ({required this.value, required this.duration, required MyAnimatedChildValueBuilder<T> builder, super.key, this.initialValue, this.onEnd, this.curve = Curves.linear, this.child, this.lerp})`
 - `final Curve curve;`
 - `final Duration duration;`
+- `final MyAnimatedChildBuilder<T>? builder;`
+- `final MyAnimatedChildValueBuilder<T>? rawBuilder;`
 - `final MyAnimationBuilder<T>? animationBuilder;`
+- `final MyValueLerp<T>? lerp;`
 - `final T value;`
 - `final T? initialValue;`
-- `final ValueLerp<T>? lerp;`
 - `final Widget? child;`
 - `final void Function(T value)? onEnd;`
-
-### `LerpedAnimatable`
-
-- Kind: class
-- Import: `package:nexa_ui/components.dart`
-- Source: `packages/nexa_ui/lib/src/widgets/animations/animated_value_builder.dart`
-- Signature: `class LerpedAnimatable<T> extends Animatable<T>`
-
-An [Animatable] that interpolates from [start] to [end] with [lerp].
-
-Owned public members:
-- `LerpedAnimatable ({required this.start, required this.end, required this.lerp})`
-- `String toString ()`
-- `T transform (double t)`
-- `bool operator == (Object other)`
-- `final T end;`
-- `final T start;`
-- `final ValueLerp<T> lerp;`
-- `int get hashCode`
 
 ### `MyAnimationBuilder`
 
@@ -400,35 +381,20 @@ Builds a widget from the [animation] that drives the value.
 - Kind: class
 - Import: `package:nexa_ui/components.dart`
 - Source: `packages/nexa_ui/lib/src/widgets/animations/page_route_animation.dart`
-- Signature: `class MyPageRoute<T>`
+- Signature: `abstract final class MyPageRoute<T>`
 
 Builds page routes with a selectable transition animation.
 
 Owned public members:
 - `static Duration kDefaultTransitionDuration;`
-- `static Route<T> build <T> (Widget child, PageRouteAnimation? animation, Duration? duration)`
+- `static Route<T> build <T> (Widget child, MyPageRouteAnimation? animation, Duration? duration)`
 
-### `MyRepeatMode`
-
-- Kind: enum
-- Import: `package:nexa_ui/components.dart`
-- Source: `packages/nexa_ui/lib/src/widgets/animations/repeated_animation_builder.dart`
-- Signature: `enum MyRepeatMode`
-
-How [RepeatedAnimationBuilder] loops its animation.
-
-Owned public members:
-- `pingPong`
-- `pingPongReverse`
-- `repeat`
-- `reverse`
-
-### `PageRouteAnimation`
+### `MyPageRouteAnimation`
 
 - Kind: enum
 - Import: `package:nexa_ui/components.dart`
 - Source: `packages/nexa_ui/lib/src/widgets/animations/page_route_animation.dart`
-- Signature: `enum PageRouteAnimation`
+- Signature: `enum MyPageRouteAnimation`
 
 The transition used by [MyPageRoute.build].
 
@@ -439,48 +405,63 @@ Owned public members:
 - `Slide`
 - `SlideBottomTop`
 
-### `RepeatedAnimationBuilder`
+### `MyRepeatMode`
+
+- Kind: enum
+- Import: `package:nexa_ui/components.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/animations/repeated_animation_builder.dart`
+- Signature: `enum MyRepeatMode`
+
+How [MyRepeatedAnimationBuilder] loops its animation.
+
+Owned public members:
+- `pingPong`
+- `pingPongReverse`
+- `repeat`
+- `reverse`
+
+### `MyRepeatedAnimationBuilder`
 
 - Kind: class
 - Import: `package:nexa_ui/components.dart`
 - Source: `packages/nexa_ui/lib/src/widgets/animations/repeated_animation_builder.dart`
-- Signature: `class RepeatedAnimationBuilder<T> extends StatefulWidget`
+- Signature: `class MyRepeatedAnimationBuilder<T> extends StatefulWidget`
 
 Repeatedly animates a value from [start] to [end] and rebuilds with the
 interpolated value.
 
 How the loop restarts is controlled by [mode]. Playback can be paused with
-[play]. Values are interpolated like in [AnimatedValueBuilder].
+[play]. Values are interpolated like in [MyAnimatedValueBuilder].
 
 Owned public members:
-- `State<RepeatedAnimationBuilder<T>> createState ()`
-- `const RepeatedAnimationBuilder ({required this.start, required this.end, required this.duration, required this.builder, super.key, this.curve = Curves.linear, this.reverseCurve, this.mode = MyRepeatMode.repeat, this.child, this.lerp, this.play = true, this.reverseDuration})`
-- `const RepeatedAnimationBuilder.animation ({required this.start, required this.end, required this.duration, required this.animationBuilder, super.key, this.curve = Curves.linear, this.reverseCurve, this.mode = MyRepeatMode.repeat, this.child, this.lerp, this.play = true, this.reverseDuration})`
+- `State<MyRepeatedAnimationBuilder<T>> createState ()`
+- `const MyRepeatedAnimationBuilder ({required this.start, required this.end, required this.duration, required this.builder, super.key, this.curve = Curves.linear, this.reverseCurve, this.mode = MyRepeatMode.repeat, this.child, this.lerp, this.play = true, this.reverseDuration})`
+- `const MyRepeatedAnimationBuilder.animation ({required this.start, required this.end, required this.duration, required this.animationBuilder, super.key, this.curve = Curves.linear, this.reverseCurve, this.mode = MyRepeatMode.repeat, this.child, this.lerp, this.play = true, this.reverseDuration})`
 - `final Curve curve;`
 - `final Curve? reverseCurve;`
 - `final Duration duration;`
 - `final Duration? reverseDuration;`
 - `final MyRepeatMode mode;`
+- `final MyValueLerp<T>? lerp;`
 - `final T end;`
 - `final T start;`
-- `final ValueLerp<T>? lerp;`
 - `final Widget Function(BuildContext context, Animation<T> animation)? animationBuilder;`
 - `final Widget Function(BuildContext context, T value, Widget? child)? builder;`
 - `final Widget? child;`
 - `final bool play;`
 
-### `RippleWave`
+### `MyRippleWave`
 
 - Kind: class
 - Import: `package:nexa_ui/components.dart`
 - Source: `packages/nexa_ui/lib/src/widgets/animations/animated_ripple.dart`
-- Signature: `class RippleWave extends StatefulWidget`
+- Signature: `class MyRippleWave extends StatefulWidget`
 
 Paints expanding ripple waves behind a centered child widget.
 
 Owned public members:
-- `State<RippleWave> createState ()`
-- `const RippleWave ({required this.child, super.key, this.color, this.duration = const Duration(milliseconds: 1500), this.repeat = true, this.childTween, this.animationController, this.waveCount = 5})`
+- `State<MyRippleWave> createState ()`
+- `const MyRippleWave ({required this.child, super.key, this.color, this.duration = const Duration(milliseconds: 1500), this.repeat = true, this.childTween, this.animationController, this.waveCount = 5})`
 - `final AnimationController? animationController;`
 - `final Color? color;`
 - `final Duration duration;`
@@ -489,12 +470,12 @@ Owned public members:
 - `final bool repeat;`
 - `final int waveCount;`
 
-### `ValueLerp`
+### `MyValueLerp`
 
 - Kind: typedef
 - Import: `package:nexa_ui/components.dart`
 - Source: `packages/nexa_ui/lib/src/widgets/animations/animated_value_builder.dart`
-- Signature: `typedef ValueLerp<T> = T Function(T a, T b, double t);`
+- Signature: `typedef MyValueLerp<T> = T Function(T a, T b, double t);`
 
 Interpolates between [a] and [b] at position [t], where [t] is from 0 to 1.
 
@@ -503,7 +484,7 @@ Interpolates between [a] and [b] at position [t], where [t] is from 0 to 1.
 - Kind: function
 - Import: `package:nexa_ui/components.dart`
 - Source: `packages/nexa_ui/lib/src/widgets/animations/animated_value_builder.dart`
-- Signature: `T lerpValue<T>(T a, T b, double t, {ValueLerp<T>? lerp})`
+- Signature: `T lerpValue<T>(T a, T b, double t, {MyValueLerp<T>? lerp})`
 
 Interpolates between [a] and [b] at position [t].
 
@@ -533,9 +514,9 @@ import 'package:nexa_ui/components.dart';
 
 ### State, callbacks, and async
 
-- Controller types: `ScrollControllerBuilder`.
-- Callback-bearing types: `AutoRefreshBuilder`, `FocusableControlBuilder`, `LifecycleEventHandler`, `ScrollControllerBuilder`, `ValueBuilder`.
-- Async-bearing types: `LifecycleEventHandler`, `MyFutureBuilder`, `MyStreamBuilder`.
+- Controller types: `MyScrollControllerBuilder`.
+- Callback-bearing types: `MyAutoRefreshBuilder`, `MyFocusableControlBuilder`, `MyLifecycleEventHandler`, `MyScrollControllerBuilder`, `MyValueBuilder`.
+- Async-bearing types: `MyFutureBuilder`, `MyLifecycleEventHandler`, `MyStreamBuilder`.
 
 ### Common mistakes
 
@@ -544,14 +525,14 @@ import 'package:nexa_ui/components.dart';
 
 ### Related public symbols
 
-`AppLifecycleStateExt`, `AutoRefreshBuilder`, `BoolWidgetBuilder`, `BoxValueConstraints`, `DelayedBuilder`, `FocusableControlBuilder`, `FocusableControlState`, `FutureOrBuilder`, `HoverBuilder`, `KeepAliveWrapper`, `LifecycleEventHandler`, `LifecycleMixin`, `ListenablesBuilder`, `MyFutureBuilder`, `MyStreamBuilder`, `ScrollControllerBuilder`, `ValueBuilder`, `ValueBuilderCallback`, `ValueLayoutBuilder`, `ValueLayoutWidgetBuilder`
+`MyAppLifecycleStateExtension`, `MyAutoRefreshBuilder`, `MyBoolWidgetBuilder`, `MyBoxValueConstraints`, `MyDelayedBuilder`, `MyFocusableControlBuilder`, `MyFocusableControlState`, `MyFutureBuilder`, `MyFutureOrBuilder`, `MyHoverBuilder`, `MyKeepAliveWrapper`, `MyLifecycleEventHandler`, `MyLifecycleMixin`, `MyListenablesBuilder`, `MyScrollControllerBuilder`, `MyStreamBuilder`, `MyValueBuilder`, `MyValueBuilderCallback`, `MyValueLayoutBuilder`, `MyValueLayoutWidgetBuilder`
 
-### `AppLifecycleStateExt`
+### `MyAppLifecycleStateExtension`
 
 - Kind: extension
 - Import: `package:nexa_ui/components.dart`
 - Source: `packages/nexa_ui/lib/src/widgets/builders/lifecycle_event_handler.dart`
-- Signature: `extension AppLifecycleStateExt on AppLifecycleState`
+- Signature: `extension MyAppLifecycleStateExtension on AppLifecycleState`
 
 Convenience getters for [AppLifecycleState].
 
@@ -560,12 +541,12 @@ Owned public members:
 - `bool get isPause`
 - `bool get isResume`
 
-### `AutoRefreshBuilder`
+### `MyAutoRefreshBuilder`
 
 - Kind: class
 - Import: `package:nexa_ui/components.dart`
 - Source: `packages/nexa_ui/lib/src/widgets/builders/auto_refresh_builder.dart`
-- Signature: `class AutoRefreshBuilder extends StatefulWidget`
+- Signature: `class MyAutoRefreshBuilder extends StatefulWidget`
 
 Runs a callback and/or rebuilds periodically on a timer.
 
@@ -573,8 +554,8 @@ Every [duration] the widget calls [run] and, when [builder] is given,
 rebuilds with the current tick count. Without a [builder] it shows [child].
 
 Owned public members:
-- `State<AutoRefreshBuilder> createState ()`
-- `const AutoRefreshBuilder ({super.key, this.run, this.builder, this.child, this.duration = const Duration(seconds: 10), this.initialDelay, this.enableWidgetBindingObserver = false, this.enableTimer = true})`
+- `State<MyAutoRefreshBuilder> createState ()`
+- `const MyAutoRefreshBuilder ({super.key, this.run, this.builder, this.child, this.duration = const Duration(seconds: 10), this.initialDelay, this.enableWidgetBindingObserver = false, this.enableTimer = true})`
 - `final Duration duration;`
 - `final VoidCallback? run;`
 - `final Widget Function(int tick)? builder;`
@@ -583,72 +564,72 @@ Owned public members:
 - `final bool enableWidgetBindingObserver;`
 - `final int? initialDelay;`
 
-### `BoolWidgetBuilder`
+### `MyBoolWidgetBuilder`
 
 - Kind: typedef
 - Import: `package:nexa_ui/components.dart`
 - Source: `packages/nexa_ui/lib/src/widgets/builders/hover_builder.dart`
-- Signature: `typedef BoolWidgetBuilder = Widget Function(BuildContext context, bool isHovering);`
+- Signature: `typedef MyBoolWidgetBuilder = Widget Function(BuildContext context, bool isHovering);`
 
 Builds a widget for the current hover state.
 
 [isHovering] is true while a pointer is over the widget.
 
-### `BoxValueConstraints`
+### `MyBoxValueConstraints`
 
 - Kind: class
 - Import: `package:nexa_ui/components.dart`
 - Source: `packages/nexa_ui/lib/src/widgets/builders/value_layout_builder.dart`
-- Signature: `class BoxValueConstraints<T> extends BoxConstraints`
+- Signature: `class MyBoxValueConstraints<T> extends BoxConstraints`
 
 Constraints with an extra value.
 
 Owned public members:
-- `BoxValueConstraints ({required this.value, required BoxConstraints constraints})`
+- `MyBoxValueConstraints ({required this.value, required BoxConstraints constraints})`
 - `bool operator == (Object other)`
 - `final T value;`
 - `int get hashCode`
 
-### `DelayedBuilder`
+### `MyDelayedBuilder`
 
 - Kind: class
 - Import: `package:nexa_ui/components.dart`
 - Source: `packages/nexa_ui/lib/src/widgets/builders/delayed_builder.dart`
-- Signature: `class DelayedBuilder extends StatefulWidget`
+- Signature: `class MyDelayedBuilder extends StatefulWidget`
 
 Delays showing [builder] and fades from [placeholder] to the built content.
 
+[delay], [fadeDuration] and [placeholder] default to the
+`delayedBuilder...` fields of the nearest [MyUIDefaults].
+
 Owned public members:
-- `State<DelayedBuilder> createState ()`
-- `const DelayedBuilder ({required this.builder, super.key, this.delay, this.placeholder, this.fadeDuration, this.stillLoading = false, this.alwaysTransition = false})`
+- `State<MyDelayedBuilder> createState ()`
+- `const MyDelayedBuilder ({required this.builder, super.key, this.delay, this.placeholder, this.fadeDuration, this.stillLoading = false, this.alwaysTransition = false})`
 - `final Duration? delay;`
 - `final Duration? fadeDuration;`
 - `final Widget? placeholder;`
 - `final WidgetBuilder builder;`
 - `final bool alwaysTransition;`
 - `final bool stillLoading;`
-- `static Duration defaultDelay;`
-- `static Duration defaultDuration;`
-- `static Widget? defaultPlaceholder;`
 
-### `FocusableControlBuilder`
+### `MyFocusableControlBuilder`
 
 - Kind: class
 - Import: `package:nexa_ui/components.dart`
 - Source: `packages/nexa_ui/lib/src/widgets/builders/focusable_control_builder.dart`
-- Signature: `class FocusableControlBuilder extends StatefulWidget`
+- Signature: `class MyFocusableControlBuilder extends StatefulWidget`
 
 Builds a focusable, hoverable and pressable control.
 
 Wraps the widget returned by [builder] with a [FocusableActionDetector] and
-a gesture detector, and passes the current [FocusableControlState] so the
+a gesture detector, and passes the current [MyFocusableControlState] so the
 content can react to hover, focus and press changes. Pressing is also
 triggered by the keyboard through [ActivateIntent] (usually space and
 enter).
 
 Owned public members:
-- `State<FocusableControlBuilder> createState ()`
-- `const FocusableControlBuilder ({required this.builder, super.key, this.onPressed, this.onLongPressed, this.onHoverChanged, this.onFocusChanged, this.semanticButtonLabel, this.enabled = true, this.requestFocusOnPress = true, this.cursor, this.actions, this.shortcuts, this.hitTestBehavior, this.autoFocus = false, this.descendantsAreFocusable = true, this.descendantsAreTraversable = true})`
+- `State<MyFocusableControlBuilder> createState ()`
+- `const MyFocusableControlBuilder ({required this.builder, super.key, this.onPressed, this.onLongPressed, this.onHoverChanged, this.onFocusChanged, this.semanticButtonLabel, this.enabled = true, this.requestFocusOnPress = true, this.cursor, this.actions, this.shortcuts, this.hitTestBehavior, this.autoFocus = false, this.descendantsAreFocusable = true, this.descendantsAreTraversable = true})`
 - `final HitTestBehavior? hitTestBehavior;`
 - `final Map<ShortcutActivator, Intent>? shortcuts;`
 - `final Map<Type, Action<Intent>>? actions;`
@@ -656,23 +637,23 @@ Owned public members:
 - `final SystemMouseCursor? cursor;`
 - `final VoidCallback? onLongPressed;`
 - `final VoidCallback? onPressed;`
-- `final Widget Function(BuildContext context, FocusableControlState control) builder;`
+- `final Widget Function(BuildContext context, MyFocusableControlState control) builder;`
 - `final bool autoFocus;`
 - `final bool descendantsAreFocusable;`
 - `final bool descendantsAreTraversable;`
 - `final bool enabled;`
 - `final bool requestFocusOnPress;`
-- `final void Function(BuildContext context, FocusableControlState control)? onFocusChanged;`
-- `final void Function(BuildContext context, FocusableControlState control)? onHoverChanged;`
+- `final void Function(BuildContext context, MyFocusableControlState control)? onFocusChanged;`
+- `final void Function(BuildContext context, MyFocusableControlState control)? onHoverChanged;`
 
-### `FocusableControlState`
+### `MyFocusableControlState`
 
 - Kind: class
 - Import: `package:nexa_ui/components.dart`
 - Source: `packages/nexa_ui/lib/src/widgets/builders/focusable_control_builder.dart`
-- Signature: `class FocusableControlState extends State<FocusableControlBuilder>`
+- Signature: `class MyFocusableControlState extends State<MyFocusableControlBuilder>`
 
-The state of a [FocusableControlBuilder] widget.
+The state of a [MyFocusableControlBuilder] widget.
 This is passed to the builder function, and can be used to determine the current state of the control.
 
 Owned public members:
@@ -686,144 +667,6 @@ Owned public members:
 - `bool get wasFocused`
 - `bool get wasHovered`
 - `void dispose ()`
-
-### `FutureOrBuilder`
-
-- Kind: class
-- Import: `package:nexa_ui/components.dart`
-- Source: `packages/nexa_ui/lib/src/widgets/builders/future_builder.dart`
-- Signature: `class FutureOrBuilder<T> extends StatelessWidget`
-
-Builds from a [FutureOr], resolving it with a [FutureBuilder] when needed.
-
-If [future] is a [Future], this behaves like [MyFutureBuilder]. If it is
-already a value, [onSuccess] is called with it right away, or [onError] (or
-[inProgress]) when the value is null.
-
-Owned public members:
-- `Widget build (BuildContext context)`
-- `const FutureOrBuilder ({required this.future, required this.onSuccess, required this.inProgress, super.key, this.rememberFutureResult = false, this.initialData, this.onLoading, this.onError})`
-- `final FutureOr<T> future;`
-- `final T? initialData;`
-- `final Widget Function(Object? error)? onError;`
-- `final Widget Function(T snapshotData) onSuccess;`
-- `final Widget inProgress;`
-- `final Widget? onLoading;`
-- `final bool rememberFutureResult;`
-
-### `HoverBuilder`
-
-- Kind: class
-- Import: `package:nexa_ui/components.dart`
-- Source: `packages/nexa_ui/lib/src/widgets/builders/hover_builder.dart`
-- Signature: `class HoverBuilder extends StatefulWidget`
-
-Rebuilds its content when a pointer enters or leaves its area.
-
-Mainly useful on platforms with a mouse, such as web and desktop.
-
-Owned public members:
-- `State<HoverBuilder> createState ()`
-- `const HoverBuilder ({required this.builder, this.opaque, this.cursor, super.key})`
-- `final BoolWidgetBuilder builder;`
-- `final MouseCursor? cursor;`
-- `final bool? opaque;`
-
-### `KeepAliveWrapper`
-
-- Kind: class
-- Import: `package:nexa_ui/components.dart`
-- Source: `packages/nexa_ui/lib/src/widgets/builders/keep_alive_wrapper.dart`
-- Signature: `class KeepAliveWrapper extends StatefulWidget`
-
-A wrapper widget that keeps its child alive using [AutomaticKeepAliveClientMixin].
-
-This widget ensures that its child widget stays alive even when it's not visible
-on the screen, preserving its state across different tab views or screen changes.
-
-Owned public members:
-- `State<KeepAliveWrapper> createState ()`
-- `const KeepAliveWrapper ({required this.child, super.key})`
-- `final Widget child;`
-
-### `LifecycleEventHandler`
-
-- Kind: class
-- Import: `package:nexa_ui/components.dart`
-- Source: `packages/nexa_ui/lib/src/widgets/builders/lifecycle_event_handler.dart`
-- Signature: `class LifecycleEventHandler extends WidgetsBindingObserver`
-
-Calls [onChangeState] when the app lifecycle state changes.
-
-Register one with [listenLifecycle] (or use [LifecycleMixin]), and read the
-app-wide state with [stateCurrent], [statePrevious] and [isPaused].
-
-Owned public members:
-- `Future<void> didChangeAppLifecycleState (AppLifecycleState state)`
-- `LifecycleEventHandler ({required this.onChangeState})`
-- `final void Function(AppLifecycleState) onChangeState;`
-- `static AppLifecycleState get stateCurrent`
-- `static AppLifecycleState get statePrevious`
-- `static LifecycleEventHandler listenLifecycle ({required void Function(AppLifecycleState) onChangeState})`
-- `static bool get isPaused`
-- `static void unlistenLifecycle (LifecycleEventHandler observer)`
-
-### `LifecycleMixin`
-
-- Kind: mixin
-- Import: `package:nexa_ui/components.dart`
-- Source: `packages/nexa_ui/lib/src/widgets/builders/lifecycle_event_handler.dart`
-- Signature: `mixin LifecycleMixin<T extends StatefulWidget> on State<T>`
-
-A mixin for [State] objects that reacts to app lifecycle changes.
-
-Override [onChangeLifecycleState] to be notified. The listener is registered
-in `initState` and removed in `dispose`.
-
-Owned public members:
-- `void dispose ()`
-- `void initState ()`
-- `void onChangeLifecycleState (AppLifecycleState lifecycleState)`
-
-### `ListenablesBuilder`
-
-- Kind: class
-- Import: `package:nexa_ui/components.dart`
-- Source: `packages/nexa_ui/lib/src/widgets/builders/listenables_builder.dart`
-- Signature: `class ListenablesBuilder extends StatefulWidget`
-
-[ListenablesBuilder]
-
-A widget that rebuilds itself when any of the provided [Listenable] objects notify their listeners.
-This allows for responsive and dynamic UI updates based on changes in multiple [Listenable] sources.
-
-The `ListenablesBuilder` widget is designed to listen to a collection of [Listenable] objects,
-such as [ValueNotifier], [ChangeNotifier], or custom [Listenable] instances. When any of the
-specified `listenables` notify their listeners of changes, the widget will trigger a rebuild,
-ensuring that the UI reflects the latest state.
-
-This widget offers flexibility in its configuration:
-- You can provide a list of [Listenable] objects to listen to.
-- You can define a custom `builder` function to specify the UI.
-- You can optionally provide a `buildWhen` callback to control when the widget should rebuild,
-  optimizing performance by preventing unnecessary rebuilds.
-- You can also specify a `threshold` duration to limit the frequency of rebuilds during rapid
-  state changes, helping to avoid performance issues and UI flickering.
-**Example:**
-```dart
-ListenablesBuilder(
-  listenables: [myValueNotifier1, myChangeNotifier],
-  builder: (context) => Text('Value 1: ${myValueNotifier1.value}, Value 2: ${myChangeNotifier.someProperty}'),
-);
-```
-
-Owned public members:
-- `State<ListenablesBuilder> createState ()`
-- `const ListenablesBuilder ({required this.listenables, required this.builder, this.buildWhen, this.threshold, super.key})`
-- `final Duration? threshold;`
-- `final List<Listenable?> listenables;`
-- `final Widget Function(BuildContext context) builder;`
-- `final bool Function()? buildWhen;`
 
 ### `MyFutureBuilder`
 
@@ -849,6 +692,162 @@ Owned public members:
 - `final Widget? onLoading;`
 - `final bool rememberFutureResult;`
 
+### `MyFutureOrBuilder`
+
+- Kind: class
+- Import: `package:nexa_ui/components.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/builders/future_builder.dart`
+- Signature: `class MyFutureOrBuilder<T> extends StatelessWidget`
+
+Builds from a [FutureOr], resolving it with a [FutureBuilder] when needed.
+
+If [future] is a [Future], this behaves like [MyFutureBuilder]. If it is
+already a value, [onSuccess] is called with it right away, or [onError] (or
+[inProgress]) when the value is null.
+
+Owned public members:
+- `Widget build (BuildContext context)`
+- `const MyFutureOrBuilder ({required this.future, required this.onSuccess, required this.inProgress, super.key, this.rememberFutureResult = false, this.initialData, this.onLoading, this.onError})`
+- `final FutureOr<T> future;`
+- `final T? initialData;`
+- `final Widget Function(Object? error)? onError;`
+- `final Widget Function(T snapshotData) onSuccess;`
+- `final Widget inProgress;`
+- `final Widget? onLoading;`
+- `final bool rememberFutureResult;`
+
+### `MyHoverBuilder`
+
+- Kind: class
+- Import: `package:nexa_ui/components.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/builders/hover_builder.dart`
+- Signature: `class MyHoverBuilder extends StatefulWidget`
+
+Rebuilds its content when a pointer enters or leaves its area.
+
+Mainly useful on platforms with a mouse, such as web and desktop.
+
+Owned public members:
+- `State<MyHoverBuilder> createState ()`
+- `const MyHoverBuilder ({required this.builder, this.opaque, this.cursor, super.key})`
+- `final MouseCursor? cursor;`
+- `final MyBoolWidgetBuilder builder;`
+- `final bool? opaque;`
+
+### `MyKeepAliveWrapper`
+
+- Kind: class
+- Import: `package:nexa_ui/components.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/builders/keep_alive_wrapper.dart`
+- Signature: `class MyKeepAliveWrapper extends StatefulWidget`
+
+A wrapper widget that keeps its child alive using [AutomaticKeepAliveClientMixin].
+
+This widget ensures that its child widget stays alive even when it's not visible
+on the screen, preserving its state across different tab views or screen changes.
+
+Owned public members:
+- `State<MyKeepAliveWrapper> createState ()`
+- `const MyKeepAliveWrapper ({required this.child, super.key})`
+- `final Widget child;`
+
+### `MyLifecycleEventHandler`
+
+- Kind: class
+- Import: `package:nexa_ui/components.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/builders/lifecycle_event_handler.dart`
+- Signature: `class MyLifecycleEventHandler extends WidgetsBindingObserver`
+
+Calls [onChangeState] when the app lifecycle state changes.
+
+Register one with [listenLifecycle] (or use [MyLifecycleMixin]), and read the
+app-wide state with [stateCurrent], [statePrevious] and [isPaused].
+
+Owned public members:
+- `Future<void> didChangeAppLifecycleState (AppLifecycleState state)`
+- `MyLifecycleEventHandler ({required this.onChangeState})`
+- `final void Function(AppLifecycleState) onChangeState;`
+- `static AppLifecycleState get stateCurrent`
+- `static AppLifecycleState get statePrevious`
+- `static MyLifecycleEventHandler listenLifecycle ({required void Function(AppLifecycleState) onChangeState})`
+- `static bool get isPaused`
+- `static void unlistenLifecycle (MyLifecycleEventHandler observer)`
+
+### `MyLifecycleMixin`
+
+- Kind: mixin
+- Import: `package:nexa_ui/components.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/builders/lifecycle_event_handler.dart`
+- Signature: `mixin MyLifecycleMixin<T extends StatefulWidget> on State<T>`
+
+A mixin for [State] objects that reacts to app lifecycle changes.
+
+Override [onChangeLifecycleState] to be notified. The listener is registered
+in `initState` and removed in `dispose`.
+
+Owned public members:
+- `void dispose ()`
+- `void initState ()`
+- `void onChangeLifecycleState (AppLifecycleState lifecycleState)`
+
+### `MyListenablesBuilder`
+
+- Kind: class
+- Import: `package:nexa_ui/components.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/builders/listenables_builder.dart`
+- Signature: `class MyListenablesBuilder extends StatefulWidget`
+
+[MyListenablesBuilder]
+
+A widget that rebuilds itself when any of the provided [Listenable] objects notify their listeners.
+This allows for responsive and dynamic UI updates based on changes in multiple [Listenable] sources.
+
+The `MyListenablesBuilder` widget is designed to listen to a collection of [Listenable] objects,
+such as [ValueNotifier], [ChangeNotifier], or custom [Listenable] instances. When any of the
+specified `listenables` notify their listeners of changes, the widget will trigger a rebuild,
+ensuring that the UI reflects the latest state.
+
+This widget offers flexibility in its configuration:
+- You can provide a list of [Listenable] objects to listen to.
+- You can define a custom `builder` function to specify the UI.
+- You can optionally provide a `buildWhen` callback to control when the widget should rebuild,
+  optimizing performance by preventing unnecessary rebuilds.
+- You can also specify a `threshold` duration to limit the frequency of rebuilds during rapid
+  state changes, helping to avoid performance issues and UI flickering.
+**Example:**
+```dart
+MyListenablesBuilder(
+  listenables: [myValueNotifier1, myChangeNotifier],
+  builder: (context) => Text('Value 1: ${myValueNotifier1.value}, Value 2: ${myChangeNotifier.someProperty}'),
+);
+```
+
+Owned public members:
+- `State<MyListenablesBuilder> createState ()`
+- `const MyListenablesBuilder ({required this.listenables, required this.builder, this.buildWhen, this.threshold, super.key})`
+- `final Duration? threshold;`
+- `final List<Listenable?> listenables;`
+- `final Widget Function(BuildContext context) builder;`
+- `final bool Function()? buildWhen;`
+
+### `MyScrollControllerBuilder`
+
+- Kind: class
+- Import: `package:nexa_ui/components.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/builders/scroll_controller_builder.dart`
+- Signature: `class MyScrollControllerBuilder extends StatefulWidget`
+
+{@template MyScrollControllerBuilder}
+A widget that exposes a ScrollController to the child, thereby allowing
+widgets that require a ScrollController to be fully declarative.
+{@endtemplate}
+
+Owned public members:
+- `State<MyScrollControllerBuilder> createState ()`
+- `const MyScrollControllerBuilder ({required this.builder, super.key, this.listener})`
+- `final Widget Function(BuildContext context, ScrollController controller) builder;`
+- `final void Function(ScrollController controller)? listener;`
+
 ### `MyStreamBuilder`
 
 - Kind: class
@@ -871,45 +870,27 @@ Owned public members:
 - `final Widget inProgress;`
 - `final Widget? onLoading;`
 
-### `ScrollControllerBuilder`
-
-- Kind: class
-- Import: `package:nexa_ui/components.dart`
-- Source: `packages/nexa_ui/lib/src/widgets/builders/scroll_controller_builder.dart`
-- Signature: `class ScrollControllerBuilder extends StatefulWidget`
-
-{@template ScrollControllerBuilder}
-A widget that exposes a ScrollController to the child, thereby allowing
-widgets that require a ScrollController to be fully declarative.
-{@endtemplate}
-
-Owned public members:
-- `State<ScrollControllerBuilder> createState ()`
-- `const ScrollControllerBuilder ({required this.builder, super.key, this.listener})`
-- `final Widget Function(BuildContext context, ScrollController controller) builder;`
-- `final void Function(ScrollController controller)? listener;`
-
-### `ValueBuilder`
+### `MyValueBuilder`
 
 - Kind: class
 - Import: `package:nexa_ui/components.dart`
 - Source: `packages/nexa_ui/lib/src/widgets/builders/value_builder.dart`
-- Signature: `class ValueBuilder<T> extends StatefulWidget`
+- Signature: `class MyValueBuilder<T> extends StatefulWidget`
 
 Owns a small local value and exposes a setter to [builder].
 
 Owned public members:
-- `State<ValueBuilder<T>> createState ()`
-- `const ValueBuilder ({required this.builder, super.key, this.initialValue})`
+- `State<MyValueBuilder<T>> createState ()`
+- `const MyValueBuilder ({required this.builder, super.key, this.initialValue})`
+- `final MyValueBuilderCallback<T> builder;`
 - `final T? initialValue;`
-- `final ValueBuilderCallback<T> builder;`
 
-### `ValueBuilderCallback`
+### `MyValueBuilderCallback`
 
 - Kind: typedef
 - Import: `package:nexa_ui/components.dart`
 - Source: `packages/nexa_ui/lib/src/widgets/builders/value_builder.dart`
-- Signature: `typedef ValueBuilderCallback<T> = Widget Function(BuildContext context, T? Function(T? value) setValue, T? value);`
+- Signature: `typedef MyValueBuilderCallback<T> = Widget Function(BuildContext context, T? Function(T? value) setValue, T? value);`
 
 Builds a widget from the current [value] and a function that updates it.
 
@@ -917,34 +898,34 @@ Builds a widget from the current [value] and a function that updates it.
 the rebuild happens once the current frame ends. It returns the value it
 was given.
 
-### `ValueLayoutBuilder`
+### `MyValueLayoutBuilder`
 
 - Kind: class
 - Import: `package:nexa_ui/components.dart`
 - Source: `packages/nexa_ui/lib/src/widgets/builders/value_layout_builder.dart`
-- Signature: `class ValueLayoutBuilder<T> extends ConstrainedLayoutBuilder<BoxValueConstraints<T>>`
+- Signature: `class MyValueLayoutBuilder<T> extends ConstrainedLayoutBuilder<MyBoxValueConstraints<T>>`
 
 Builds a widget tree that can depend on the parent widget's size and an extra value.
 Similar to [LayoutBuilder], but the constraints contain an extra value.
 
 Owned public members:
 - `ValueLayoutRenderObject<T> createRenderObject (BuildContext context)`
-- `const ValueLayoutBuilder ({required super.builder, super.key})`
+- `const MyValueLayoutBuilder ({required super.builder, super.key})`
 
-### `ValueLayoutWidgetBuilder`
+### `MyValueLayoutWidgetBuilder`
 
 - Kind: typedef
 - Import: `package:nexa_ui/components.dart`
 - Source: `packages/nexa_ui/lib/src/widgets/builders/value_layout_builder.dart`
-- Signature: `typedef ValueLayoutWidgetBuilder<T> = Widget Function(BuildContext context, BoxValueConstraints<T> constraints);`
+- Signature: `typedef MyValueLayoutWidgetBuilder<T> = Widget Function(BuildContext context, MyBoxValueConstraints<T> constraints);`
 
-Signature for the [ValueLayoutBuilder] builder function.
+Signature for the [MyValueLayoutBuilder] builder function.
 
 ## Common
 
 ### Purpose
 
-Adds [copyWith] to [LongPressDownDetails].
+Manually specifies the position of the [MyPortal] in the global coordinate system.
 
 ### Setup and platform
 
@@ -972,90 +953,7 @@ import 'package:nexa_ui/components.dart';
 
 ### Related public symbols
 
-`LongPressDownDetailsExtension`, `LongPressEndDetailsExtension`, `LongPressMoveUpdateDetailsExtension`, `LongPressStartDetailsExtension`, `MouseAreaRegistry`, `MouseAreaSurfaceRenderBox`, `MyAnchor`, `MyAnchorAuto`, `MyAnchorBase`, `MyBorder`, `MyBorderSide`, `MyBorderSideToBorderSide`, `MyBorderToBorder`, `MyDecoration`, `MyDecorator`, `MyDisabled`, `MyGestureDetector`, `MyGlobalAnchor`, `MyHoverStrategies`, `MyHoverStrategy`, `MyMouseArea`, `MyMouseAreaRenderBox`, `MyMouseAreaSurface`, `MyPlatformDelegate`, `MyPlatformScope`, `MyPortal`, `MyPositionDelegate`, `MyProvider`, `MyRoundedSuperellipseBorder`, `MyRoundedSuperellipseBorderExt`, `ProviderReadExt`, `ProviderWatchExt`, `TapDownDetailsExtension`, `TapUpDetailsExtension`
-
-### `LongPressDownDetailsExtension`
-
-- Kind: extension
-- Import: `package:nexa_ui/components.dart`
-- Source: `packages/nexa_ui/lib/src/widgets/common/my_gesture_detector.dart`
-- Signature: `extension LongPressDownDetailsExtension on LongPressDownDetails`
-
-Adds [copyWith] to [LongPressDownDetails].
-
-Owned public members:
-- `LongPressDownDetails copyWith ({Offset? globalPosition, Offset? localPosition, PointerDeviceKind? kind})`
-
-### `LongPressEndDetailsExtension`
-
-- Kind: extension
-- Import: `package:nexa_ui/components.dart`
-- Source: `packages/nexa_ui/lib/src/widgets/common/my_gesture_detector.dart`
-- Signature: `extension LongPressEndDetailsExtension on LongPressEndDetails`
-
-Adds [copyWith] to [LongPressEndDetails].
-
-Owned public members:
-- `LongPressEndDetails copyWith ({Velocity? velocity, Offset? globalPosition, Offset? localPosition})`
-
-### `LongPressMoveUpdateDetailsExtension`
-
-- Kind: extension
-- Import: `package:nexa_ui/components.dart`
-- Source: `packages/nexa_ui/lib/src/widgets/common/my_gesture_detector.dart`
-- Signature: `extension LongPressMoveUpdateDetailsExtension on LongPressMoveUpdateDetails`
-
-Adds [copyWith] to [LongPressMoveUpdateDetails].
-
-Owned public members:
-- `LongPressMoveUpdateDetails copyWith ({Offset? globalPosition, Offset? localPosition, Offset? offsetFromOrigin, Offset? localOffsetFromOrigin})`
-
-### `LongPressStartDetailsExtension`
-
-- Kind: extension
-- Import: `package:nexa_ui/components.dart`
-- Source: `packages/nexa_ui/lib/src/widgets/common/my_gesture_detector.dart`
-- Signature: `extension LongPressStartDetailsExtension on LongPressStartDetails`
-
-Adds [copyWith] to [LongPressStartDetails].
-
-Owned public members:
-- `LongPressStartDetails copyWith ({Offset? globalPosition, Offset? localPosition})`
-
-### `MouseAreaRegistry`
-
-- Kind: class
-- Import: `package:nexa_ui/components.dart`
-- Source: `packages/nexa_ui/lib/src/widgets/common/mouse_area.dart`
-- Signature: `abstract class MouseAreaRegistry`
-
-A registry that tracks [MyMouseAreaRenderBox]es so they can be treated as
-one
-hover region.
-
-Owned public members:
-- `static MouseAreaRegistry of (BuildContext context)`
-- `static MouseAreaRegistry? maybeOf (BuildContext context)`
-- `void registerMouseArea (MyMouseAreaRenderBox region)`
-- `void unregisterMouseArea (MyMouseAreaRenderBox region)`
-
-### `MouseAreaSurfaceRenderBox`
-
-- Kind: class
-- Import: `package:nexa_ui/components.dart`
-- Source: `packages/nexa_ui/lib/src/widgets/common/mouse_area.dart`
-- Signature: `class MouseAreaSurfaceRenderBox extends RenderProxyBoxWithHitTestBehavior implements MouseAreaRegistry`
-
-The render box that dispatches enter and exit events to the registered
-[MyMouseAreaRenderBox]es below it.
-
-Regions in the same group are treated as a single region.
-
-Owned public members:
-- `bool hitTest (BoxHitTestResult result, {required Offset position})`
-- `void handleEvent (PointerEvent event, HitTestEntry entry)`
-- `void registerMouseArea (MyMouseAreaRenderBox region)`
-- `void unregisterMouseArea (MyMouseAreaRenderBox region)`
+`MyAnchor`, `MyAnchorAuto`, `MyAnchorBase`, `MyBorder`, `MyBorderSide`, `MyBorderSideToBorderSide`, `MyBorderToBorder`, `MyDecoration`, `MyDecorator`, `MyDisabled`, `MyGestureDetector`, `MyGlobalAnchor`, `MyHoverStrategies`, `MyHoverStrategy`, `MyLongPressDownDetailsExtension`, `MyLongPressEndDetailsExtension`, `MyLongPressMoveUpdateDetailsExtension`, `MyLongPressStartDetailsExtension`, `MyMouseArea`, `MyMouseAreaRegistry`, `MyMouseAreaRenderBox`, `MyMouseAreaSurface`, `MyPlatformDelegate`, `MyPlatformScope`, `MyPortal`, `MyPositionDelegate`, `MyProvider`, `MyProviderReadExtension`, `MyProviderWatchExtension`, `MyRoundedSuperellipseBorder`, `MyRoundedSuperellipseBorderExt`, `MyTapDownDetailsExtension`, `MyTapUpDetailsExtension`
 
 ### `MyAnchor`
 
@@ -1088,21 +986,21 @@ Automatically infers the position of the [MyPortal] from the position of
 its child, adjusting according to the [offset], [followerAnchor] and
 [targetAnchor] properties.
 
-The overlay follows the child while it is visible (e.g. when the child
-scrolls) and is flipped and clamped to stay within the safe viewport: the
-overlay bounds minus the keyboard (`viewInsets`), the system padding
-(`viewPadding`) and [viewportPadding].
+The overlay is laid out against the child's current position every frame,
+so it follows the child while it is visible (when it scrolls, the window
+resizes or the layout changes). It is flipped and clamped to stay within
+the safe viewport: the overlay bounds minus the keyboard (`viewInsets`),
+the system padding (`viewPadding`) and [viewportPadding].
 
 Owned public members:
 - `bool operator == (Object other)`
-- `const MyAnchorAuto ({this.offset = Offset.zero, this.followTargetOnResize = true, this.followerAnchor = Alignment.topCenter, this.targetAnchor = Alignment.bottomCenter, this.allowHorizontalFlip = true, this.allowVerticalFlip = true, this.viewportPadding = const EdgeInsets.all(8)})`
+- `const MyAnchorAuto ({this.offset = Offset.zero, this.followerAnchor = Alignment.topCenter, this.targetAnchor = Alignment.bottomCenter, this.allowHorizontalFlip = true, this.allowVerticalFlip = true, this.viewportPadding = const EdgeInsets.all(8)})`
 - `final Alignment followerAnchor;`
 - `final Alignment targetAnchor;`
 - `final EdgeInsets viewportPadding;`
 - `final Offset offset;`
 - `final bool allowHorizontalFlip;`
 - `final bool allowVerticalFlip;`
-- `final bool followTargetOnResize;`
 - `int get hashCode`
 
 ### `MyAnchorBase`
@@ -1309,7 +1207,7 @@ If the device supports mouse, the [hoverStrategies] will be ignored and
 [MouseRegion] will be used instead.
 
 Owned public members:
-- `Offset correctGlobalPosition (BuildContext context, Offset globalPosition)`
+- `Offset overlayLocalPosition (BuildContext context, Offset globalPosition)`
 - `Widget build (BuildContext context)`
 - `const MyGestureDetector ({this.child, super.key, this.cursor = SystemMouseCursors.click, this.hoverStrategies, this.behavior, this.onHover, this.onTap, this.onTapDown, this.onTapUp, this.onTapCancel, this.onSecondaryTap, this.onSecondaryTapDown, this.onSecondaryTapUp, this.onSecondaryTapCancel, this.onLongPress, this.onLongPressStart, this.onLongPressCancel, this.onLongPressMoveUpdate, this.onLongPressUp, this.onLongPressDown, this.onLongPressEnd, this.onDoubleTap, this.onDoubleTapDown, this.onDoubleTapCancel, this.longPressDuration, this.supportedDevices, this.onForcePressStart, this.onForcePressPeak, this.onForcePressUpdate, this.onForcePressEnd, this.forceStartPressure = 0.4, this.forcePeakPressure = 0.85, this.excludeFromSemantics = false})`
 - `final Duration? longPressDuration;`
@@ -1406,6 +1304,54 @@ Owned public members:
 - `onTapDown`
 - `onTapUp`
 
+### `MyLongPressDownDetailsExtension`
+
+- Kind: extension
+- Import: `package:nexa_ui/components.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/common/my_gesture_detector.dart`
+- Signature: `extension MyLongPressDownDetailsExtension on LongPressDownDetails`
+
+Adds [copyWith] to [LongPressDownDetails].
+
+Owned public members:
+- `LongPressDownDetails copyWith ({Offset? globalPosition, Offset? localPosition, PointerDeviceKind? kind})`
+
+### `MyLongPressEndDetailsExtension`
+
+- Kind: extension
+- Import: `package:nexa_ui/components.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/common/my_gesture_detector.dart`
+- Signature: `extension MyLongPressEndDetailsExtension on LongPressEndDetails`
+
+Adds [copyWith] to [LongPressEndDetails].
+
+Owned public members:
+- `LongPressEndDetails copyWith ({Velocity? velocity, Offset? globalPosition, Offset? localPosition})`
+
+### `MyLongPressMoveUpdateDetailsExtension`
+
+- Kind: extension
+- Import: `package:nexa_ui/components.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/common/my_gesture_detector.dart`
+- Signature: `extension MyLongPressMoveUpdateDetailsExtension on LongPressMoveUpdateDetails`
+
+Adds [copyWith] to [LongPressMoveUpdateDetails].
+
+Owned public members:
+- `LongPressMoveUpdateDetails copyWith ({Offset? globalPosition, Offset? localPosition, Offset? offsetFromOrigin, Offset? localOffsetFromOrigin})`
+
+### `MyLongPressStartDetailsExtension`
+
+- Kind: extension
+- Import: `package:nexa_ui/components.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/common/my_gesture_detector.dart`
+- Signature: `extension MyLongPressStartDetailsExtension on LongPressStartDetails`
+
+Adds [copyWith] to [LongPressStartDetails].
+
+Owned public members:
+- `LongPressStartDetails copyWith ({Offset? globalPosition, Offset? localPosition})`
+
 ### `MyMouseArea`
 
 - Kind: class
@@ -1416,7 +1362,7 @@ Owned public members:
 A region that reports pointer enter and exit events, optionally grouped
 with other regions.
 
-It must be below a surface that implements [MouseAreaRegistry] to be
+It must be below a surface that implements [MyMouseAreaRegistry] to be
 notified.
 
 Owned public members:
@@ -1432,6 +1378,23 @@ Owned public members:
 - `void debugFillProperties (DiagnosticPropertiesBuilder properties)`
 - `void updateRenderObject (BuildContext context, covariant MyMouseAreaRenderBox renderObject)`
 
+### `MyMouseAreaRegistry`
+
+- Kind: class
+- Import: `package:nexa_ui/components.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/common/mouse_area.dart`
+- Signature: `abstract class MyMouseAreaRegistry`
+
+A registry that tracks [MyMouseAreaRenderBox]es so they can be treated as
+one
+hover region.
+
+Owned public members:
+- `static MyMouseAreaRegistry of (BuildContext context)`
+- `static MyMouseAreaRegistry? maybeOf (BuildContext context)`
+- `void registerMouseArea (MyMouseAreaRenderBox region)`
+- `void unregisterMouseArea (MyMouseAreaRenderBox region)`
+
 ### `MyMouseAreaRenderBox`
 
 - Kind: class
@@ -1442,8 +1405,8 @@ Owned public members:
 The render box of a [MyMouseArea].
 
 Owned public members:
-- `MouseAreaRegistry? get registry`
 - `MouseCursor get cursor`
+- `MyMouseAreaRegistry? get registry`
 - `MyMouseAreaRenderBox ({this.onEnter, this.onExit, this._registry, this._enabled = true, super.behavior = HitTestBehavior.deferToChild, this._validForMouseTracker = true, this._groupId, String? debugLabel, this._cursor = MouseCursor.defer})`
 - `Object? get groupId`
 - `PointerEnterEventListener? onEnter;`
@@ -1455,7 +1418,7 @@ Owned public members:
 - `set cursor (MouseCursor value)`
 - `set enabled (bool value)`
 - `set groupId (Object? value)`
-- `set registry (MouseAreaRegistry? value)`
+- `set registry (MyMouseAreaRegistry? value)`
 - `void attach (PipelineOwner owner)`
 - `void debugFillProperties (DiagnosticPropertiesBuilder properties)`
 - `void detach ()`
@@ -1565,7 +1528,7 @@ Owned public members:
 
 Provides a value of type `T` to the widgets below it.
 
-Read it with `context.read` or `context.watch`. Dependents are
+Read it with `context.readMy` or `context.watchMy`. Dependents are
 rebuilt only when [notifyUpdate] returns true.
 
 Owned public members:
@@ -1575,6 +1538,32 @@ Owned public members:
 - `final bool Function(MyProvider<T> oldWidget)? notifyUpdate;`
 - `static T of <T> (BuildContext context, {bool listen = true})`
 - `static T? maybeOf <T> (BuildContext context, {bool listen = true})`
+
+### `MyProviderReadExtension`
+
+- Kind: extension
+- Import: `package:nexa_ui/components.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/common/my_provider.dart`
+- Signature: `extension MyProviderReadExtension on BuildContext`
+
+Adds [readMy] and [maybeRead] to [BuildContext].
+
+Owned public members:
+- `T readMy <T> ()`
+- `T? maybeRead <T> ()`
+
+### `MyProviderWatchExtension`
+
+- Kind: extension
+- Import: `package:nexa_ui/components.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/common/my_provider.dart`
+- Signature: `extension MyProviderWatchExtension on BuildContext`
+
+Adds [watchMy] and [maybeWatch] to [BuildContext].
+
+Owned public members:
+- `T watchMy <T> ()`
+- `T? maybeWatch <T> ()`
 
 ### `MyRoundedSuperellipseBorder`
 
@@ -1605,50 +1594,24 @@ Adds [toBorder] to [MyRoundedSuperellipseBorder].
 Owned public members:
 - `ShapeBorder toBorder ({TextDirection? textDirection, BorderRadius defaultRadius = BorderRadius.zero})`
 
-### `ProviderReadExt`
-
-- Kind: extension
-- Import: `package:nexa_ui/components.dart`
-- Source: `packages/nexa_ui/lib/src/widgets/common/my_provider.dart`
-- Signature: `extension ProviderReadExt on BuildContext`
-
-Adds [read] and [maybeRead] to [BuildContext].
-
-Owned public members:
-- `T read <T> ()`
-- `T? maybeRead <T> ()`
-
-### `ProviderWatchExt`
-
-- Kind: extension
-- Import: `package:nexa_ui/components.dart`
-- Source: `packages/nexa_ui/lib/src/widgets/common/my_provider.dart`
-- Signature: `extension ProviderWatchExt on BuildContext`
-
-Adds [watch] and [maybeWatch] to [BuildContext].
-
-Owned public members:
-- `T watch <T> ()`
-- `T? maybeWatch <T> ()`
-
-### `TapDownDetailsExtension`
+### `MyTapDownDetailsExtension`
 
 - Kind: extension
 - Import: `package:nexa_ui/components.dart`
 - Source: `packages/nexa_ui/lib/src/widgets/common/my_gesture_detector.dart`
-- Signature: `extension TapDownDetailsExtension on TapDownDetails`
+- Signature: `extension MyTapDownDetailsExtension on TapDownDetails`
 
 Adds [copyWith] to [TapDownDetails].
 
 Owned public members:
 - `TapDownDetails copyWith ({Offset? globalPosition, Offset? localPosition, PointerDeviceKind? kind})`
 
-### `TapUpDetailsExtension`
+### `MyTapUpDetailsExtension`
 
 - Kind: extension
 - Import: `package:nexa_ui/components.dart`
 - Source: `packages/nexa_ui/lib/src/widgets/common/my_gesture_detector.dart`
-- Signature: `extension TapUpDetailsExtension on TapUpDetails`
+- Signature: `extension MyTapUpDetailsExtension on TapUpDetails`
 
 Adds [copyWith] to [TapUpDetails].
 
@@ -1677,7 +1640,7 @@ import 'package:nexa_ui/components.dart';
 ### State, callbacks, and async
 
 - No public controller type is declared in this family.
-- Callback-bearing types: `DoublePressBackWidget`.
+- Callback-bearing types: `MyDoublePressBackWidget`.
 - No public `Future` or `Stream` signature was detected.
 
 ### Common mistakes
@@ -1687,14 +1650,14 @@ import 'package:nexa_ui/components.dart';
 
 ### Related public symbols
 
-`DismissKeyboard`, `DoublePressBackWidget`, `KeyboardDismissalNavigatorObserver`, `LimitTextScaleWidget`
+`MyDismissKeyboard`, `MyDoublePressBackWidget`, `MyKeyboardDismissalNavigatorObserver`, `MyLimitTextScaleWidget`
 
-### `DismissKeyboard`
+### `MyDismissKeyboard`
 
 - Kind: class
 - Import: `package:nexa_ui/components.dart`
 - Source: `packages/nexa_ui/lib/src/widgets/custom/dismiss_keyboard.dart`
-- Signature: `class DismissKeyboard extends StatelessWidget`
+- Signature: `class MyDismissKeyboard extends StatelessWidget`
 
 Dismisses the keyboard when the area of [child] is tapped.
 
@@ -1703,16 +1666,16 @@ the focused input.
 
 Owned public members:
 - `Widget build (BuildContext context)`
-- `const DismissKeyboard ({required this.child, super.key})`
+- `const MyDismissKeyboard ({required this.child, super.key})`
 - `final Widget child;`
 - `static void hideKeyboard (BuildContext context)`
 
-### `DoublePressBackWidget`
+### `MyDoublePressBackWidget`
 
 - Kind: class
 - Import: `package:nexa_ui/components.dart`
 - Source: `packages/nexa_ui/lib/src/widgets/custom/double_press_back_widget.dart`
-- Signature: `class DoublePressBackWidget extends StatefulWidget`
+- Signature: `class MyDoublePressBackWidget extends StatefulWidget`
 
 A widget that handles double press back navigation.
 
@@ -1721,18 +1684,18 @@ twice within a 2-second window. It displays a customizable message
 prompting the user for the second press.
 
 Owned public members:
-- `State<DoublePressBackWidget> createState ()`
-- `const DoublePressBackWidget ({required this.child, super.key, this.message, this.onWillPop})`
+- `State<MyDoublePressBackWidget> createState ()`
+- `const MyDoublePressBackWidget ({required this.child, super.key, this.message, this.onWillPop})`
 - `final String? message;`
 - `final VoidCallback? onWillPop;`
 - `final Widget child;`
 
-### `KeyboardDismissalNavigatorObserver`
+### `MyKeyboardDismissalNavigatorObserver`
 
 - Kind: class
 - Import: `package:nexa_ui/components.dart`
 - Source: `packages/nexa_ui/lib/src/widgets/custom/dismiss_keyboard.dart`
-- Signature: `class KeyboardDismissalNavigatorObserver extends NavigatorObserver`
+- Signature: `class MyKeyboardDismissalNavigatorObserver extends NavigatorObserver`
 
 Example usage:
 
@@ -1741,7 +1704,7 @@ return Navigator(
   key: Get.nestedKey(AppStrings.GET_NESTED_KEY_1),
   onGenerateRoute: AppPages.onGenerateRoute,
   initialRoute: _initialRouteName,
-  observers: [KeyboardDismissalNavigatorObserver()],
+  observers: [MyKeyboardDismissalNavigatorObserver()],
 );
 ```
 
@@ -1749,18 +1712,18 @@ Owned public members:
 - `void didPop (Route<dynamic> route, Route<dynamic>? previousRoute)`
 - `void didPush (Route<dynamic> route, Route<dynamic>? previousRoute)`
 
-### `LimitTextScaleWidget`
+### `MyLimitTextScaleWidget`
 
 - Kind: class
 - Import: `package:nexa_ui/components.dart`
 - Source: `packages/nexa_ui/lib/src/widgets/custom/limit_text_scale_widget.dart`
-- Signature: `class LimitTextScaleWidget extends StatelessWidget`
+- Signature: `class MyLimitTextScaleWidget extends StatelessWidget`
 
 Limits the system text scale factor for [child] to [maxTextScaleFactor].
 
 Owned public members:
 - `Widget build (BuildContext context)`
-- `const LimitTextScaleWidget ({required this.child, super.key, this.maxTextScaleFactor})`
+- `const MyLimitTextScaleWidget ({required this.child, super.key, this.maxTextScaleFactor})`
 - `final Widget child;`
 - `final double? maxTextScaleFactor;`
 
@@ -1768,7 +1731,7 @@ Owned public members:
 
 ### Purpose
 
-Draws a border painted with a [Gradient] around [child].
+Applies a backdrop blur behind this widget's paint bounds.
 
 ### Setup and platform
 
@@ -1796,69 +1759,7 @@ import 'package:nexa_ui/components.dart';
 
 ### Related public symbols
 
-`GradientBorder`, `GradientWidget`, `MyBlur`, `MyBorderBeam`, `MyClipShadow`, `MyDottedBorder`
-
-### `GradientBorder`
-
-- Kind: class
-- Import: `package:nexa_ui/components.dart`
-- Source: `packages/nexa_ui/lib/src/widgets/display/gradient_border.dart`
-- Signature: `class GradientBorder extends StatelessWidget`
-
-Draws a border painted with a [Gradient] around [child].
-
-Owned public members:
-- `Widget build (BuildContext context)`
-- `const GradientBorder ({required this.gradient, required this.child, this.strokeWidth = 1, this.borderRadius, this.padding = 0, super.key})`
-- `final Gradient gradient;`
-- `final Widget child;`
-- `final double padding;`
-- `final double strokeWidth;`
-- `final double? borderRadius;`
-
-### `GradientWidget`
-
-- Kind: class
-- Import: `package:nexa_ui/components.dart`
-- Source: `packages/nexa_ui/lib/src/widgets/display/gradient_widget.dart`
-- Signature: `class GradientWidget extends StatelessWidget`
-
-A [GradientWidget] applies a gradient effect to its child widget
-and offers extensive customization options for blending, alignment,
-and opacity.
-
-This widget uses a [ShaderMask] to overlay the provided [gradient] on top
-of the [child] widget. Additionally, it provides options to control how the
-gradient interacts with the child, including blend mode, child alignment, and opacity.
-
-Example usage:
-```dart
-GradientWidget(
-  gradient: LinearGradient(
-    colors: [Colors.blue, Colors.purple, Colors.pink],
-    begin: AlignmentDirectional.topStart,
-    end: AlignmentDirectional.bottomEnd,
-  ),
-  blendMode: BlendMode.srcIn,
-  opacity: 0.8,
-  child: Text(
-    'Gradient Text!',
-    style: TextStyle(fontSize: 40, color: Colors.white),
-  ),
-)
-```
-
-The gradient can be customized with any [Gradient], and the child can
-be any widget, not limited to just text.
-
-Owned public members:
-- `Widget build (BuildContext context)`
-- `const GradientWidget ({required this.child, required this.gradient, this.blendMode = BlendMode.srcIn, this.opacity, this.alignment = AlignmentDirectional.center, super.key})`
-- `final AlignmentDirectional alignment;`
-- `final BlendMode blendMode;`
-- `final Gradient gradient;`
-- `final Widget child;`
-- `final double? opacity;`
+`MyBlur`, `MyBorderBeam`, `MyClipShadow`, `MyDottedBorder`, `MyGradientBorder`, `MyGradientWidget`
 
 ### `MyBlur`
 
@@ -1951,11 +1852,73 @@ Owned public members:
 - `final double radius;`
 - `final double strokeWidth;`
 
+### `MyGradientBorder`
+
+- Kind: class
+- Import: `package:nexa_ui/components.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/display/gradient_border.dart`
+- Signature: `class MyGradientBorder extends StatelessWidget`
+
+Draws a border painted with a [Gradient] around [child].
+
+Owned public members:
+- `Widget build (BuildContext context)`
+- `const MyGradientBorder ({required this.gradient, required this.child, this.strokeWidth = 1, this.borderRadius, this.padding = 0, super.key})`
+- `final Gradient gradient;`
+- `final Widget child;`
+- `final double padding;`
+- `final double strokeWidth;`
+- `final double? borderRadius;`
+
+### `MyGradientWidget`
+
+- Kind: class
+- Import: `package:nexa_ui/components.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/display/gradient_widget.dart`
+- Signature: `class MyGradientWidget extends StatelessWidget`
+
+A [MyGradientWidget] applies a gradient effect to its child widget
+and offers extensive customization options for blending, alignment,
+and opacity.
+
+This widget uses a [ShaderMask] to overlay the provided [gradient] on top
+of the [child] widget. Additionally, it provides options to control how the
+gradient interacts with the child, including blend mode, child alignment, and opacity.
+
+Example usage:
+```dart
+MyGradientWidget(
+  gradient: LinearGradient(
+    colors: [Colors.blue, Colors.purple, Colors.pink],
+    begin: AlignmentDirectional.topStart,
+    end: AlignmentDirectional.bottomEnd,
+  ),
+  blendMode: BlendMode.srcIn,
+  opacity: 0.8,
+  child: Text(
+    'Gradient Text!',
+    style: TextStyle(fontSize: 40, color: Colors.white),
+  ),
+)
+```
+
+The gradient can be customized with any [Gradient], and the child can
+be any widget, not limited to just text.
+
+Owned public members:
+- `Widget build (BuildContext context)`
+- `const MyGradientWidget ({required this.child, required this.gradient, this.blendMode = BlendMode.srcIn, this.opacity, this.alignment = AlignmentDirectional.center, super.key})`
+- `final AlignmentDirectional alignment;`
+- `final BlendMode blendMode;`
+- `final Gradient gradient;`
+- `final Widget child;`
+- `final double? opacity;`
+
 ## Lists
 
 ### Purpose
 
-Returns whether the item at [index] can be dragged.
+Shows widgets as a list with a symbol before each item.
 
 ### Setup and platform
 
@@ -1972,8 +1935,8 @@ import 'package:nexa_ui/components/navigation.dart';
 
 ### State, callbacks, and async
 
-- Controller types: `MyIndexedStackController`, `ScrollSpeedController`.
-- Callback-bearing types: `MyGridView`, `MyListView`, `MyPageIndicator`, `MyStoryboard`, `MyTimerPageIndicator`, `ReorderableGridView`, `ReorderableSliverGridView`.
+- Controller types: `MyIndexedStackController`, `MyScrollSpeedController`.
+- Callback-bearing types: `MyGridView`, `MyListView`, `MyPageIndicator`, `MyReorderableGridView`, `MyReorderableSliverGridView`, `MyStoryboard`, `MyTimerPageIndicator`.
 - No public `Future` or `Stream` signature was detected.
 
 ### Common mistakes
@@ -1983,34 +1946,7 @@ import 'package:nexa_ui/components/navigation.dart';
 
 ### Related public symbols
 
-`DragEnableConfig`, `DragWidgetBuilder`, `MyBulletList`, `MyGridView`, `MyGridViewBuilder`, `MyIndexedStack`, `MyIndexedStackController`, `MyListView`, `MyListViewBuilder`, `MyMarqueeDirection`, `MyMarqueeWidget`, `MyPageIndicator`, `MyStoryBuilder`, `MyStoryboard`, `MySymbolType`, `MyTimerPageIndicator`, `OnDragStart`, `OnDragUpdate`, `OnDropIndexChange`, `OverflowableStack`, `PlaceholderBuilder`, `ReorderableGridView`, `ReorderableSliverGridView`, `ScrollSpeedController`
-
-### `DragEnableConfig`
-
-- Kind: typedef
-- Import: `package:nexa_ui/components/navigation.dart`
-- Source: `packages/nexa_ui/lib/src/widgets/lists/reorderable_grid_view/reorderable_grid_view.dart`
-- Signature: `typedef DragEnableConfig = bool Function(int index);`
-
-Returns whether the item at [index] can be dragged.
-
-### `DragWidgetBuilder`
-
-- Kind: class
-- Import: `package:nexa_ui/components/navigation.dart`
-- Source: `packages/nexa_ui/lib/src/widgets/lists/reorderable_grid_view/reorderable_grid_view.dart`
-- Signature: `class DragWidgetBuilder`
-
-Build the drag widget under finger when dragging.
-The index here represents the index of current dragging widget
-The child here represents the current index widget
-[takeScreenshot] If you pass true, then it will take a screenshot of the
-drag widget.
-
-Owned public members:
-- `DragWidgetBuilder ({required this.builder, this.takeScreenshot = false})`
-- `final Widget Function(int index, Widget child, ImageProvider? screenshot) builder;`
-- `final bool takeScreenshot;`
+`MyBulletList`, `MyDragEnableConfig`, `MyDragWidgetBuilder`, `MyGridView`, `MyGridViewBuilder`, `MyIndexedStack`, `MyIndexedStackController`, `MyListView`, `MyListViewBuilder`, `MyMarqueeDirection`, `MyMarqueeWidget`, `MyOnDragStart`, `MyOnDragUpdate`, `MyOnDropIndexChange`, `MyOverflowableStack`, `MyPageIndicator`, `MyPlaceholderBuilder`, `MyReorderableGridView`, `MyReorderableSliverGridView`, `MyScrollSpeedController`, `MyStoryBuilder`, `MyStoryboard`, `MySymbolType`, `MyTimerPageIndicator`
 
 ### `MyBulletList`
 
@@ -2037,6 +1973,33 @@ Owned public members:
 - `final Widget? customSymbol;`
 - `final double padding;`
 - `final double spacing;`
+
+### `MyDragEnableConfig`
+
+- Kind: typedef
+- Import: `package:nexa_ui/components/navigation.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/lists/reorderable_grid_view/reorderable_grid_view.dart`
+- Signature: `typedef MyDragEnableConfig = bool Function(int index);`
+
+Returns whether the item at [index] can be dragged.
+
+### `MyDragWidgetBuilder`
+
+- Kind: class
+- Import: `package:nexa_ui/components/navigation.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/lists/reorderable_grid_view/reorderable_grid_view.dart`
+- Signature: `class MyDragWidgetBuilder`
+
+Build the drag widget under finger when dragging.
+The index here represents the index of current dragging widget
+The child here represents the current index widget
+[takeScreenshot] If you pass true, then it will take a screenshot of the
+drag widget.
+
+Owned public members:
+- `MyDragWidgetBuilder ({required this.builder, this.takeScreenshot = false})`
+- `final Widget Function(int index, Widget child, ImageProvider? screenshot) builder;`
+- `final bool takeScreenshot;`
 
 ### `MyGridView`
 
@@ -2224,6 +2187,55 @@ Owned public members:
 - `final TextDirection textDirection;`
 - `final Widget child;`
 
+### `MyOnDragStart`
+
+- Kind: typedef
+- Import: `package:nexa_ui/components/navigation.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/lists/reorderable_grid_view/reorderable_grid_view.dart`
+- Signature: `typedef MyOnDragStart = void Function(int dragIndex);`
+
+Called when an item starts being dragged, with the index of that item.
+
+### `MyOnDragUpdate`
+
+- Kind: typedef
+- Import: `package:nexa_ui/components/navigation.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/lists/reorderable_grid_view/reorderable_grid_view.dart`
+- Signature: `typedef MyOnDragUpdate = void Function(int dragIndex, Offset position, Offset delta);`
+
+Called when the position of the dragged widget changes.
+
+[dragIndex] is the index of the item that is dragged.
+[position] is the current position of the pointer in the
+global coordinate system. [delta] is the offset of the current
+position relative to the position of the last drag update call.
+
+### `MyOnDropIndexChange`
+
+- Kind: typedef
+- Import: `package:nexa_ui/components/navigation.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/lists/reorderable_grid_view/reorderable_grid_view.dart`
+- Signature: `typedef MyOnDropIndexChange = void Function(int index, int? old);`
+
+Called whenever the index at which the dragged item would be dropped
+changes.
+
+[index] is the new drop index. [old] is the previous one, or null when the
+drag has just started.
+
+### `MyOverflowableStack`
+
+- Kind: class
+- Import: `package:nexa_ui/components/navigation.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/lists/overflowable_stack.dart`
+- Signature: `class MyOverflowableStack extends Stack`
+
+A [Stack] that lets overflowing children receive pointer events.
+
+Owned public members:
+- `RenderStack createRenderObject (BuildContext context)`
+- `const MyOverflowableStack ({super.key, super.alignment, super.textDirection, super.fit, super.clipBehavior = Clip.none, super.children})`
+
 ### `MyPageIndicator`
 
 - Kind: class
@@ -2255,6 +2267,123 @@ Owned public members:
 - `final double? width;`
 - `final int currentIndex;`
 - `final int length;`
+
+### `MyPlaceholderBuilder`
+
+- Kind: typedef
+- Import: `package:nexa_ui/components/navigation.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/lists/reorderable_grid_view/reorderable_grid_view.dart`
+- Signature: `typedef MyPlaceholderBuilder = Widget Function(int dropIndex, int dropInddex, Widget dragWidget);`
+
+Builds the placeholder shown where the dragged item would be dropped.
+
+The first argument is the index of the item the placeholder belongs to, the
+second one is the current drop index and [dragWidget] is the item.
+
+### `MyReorderableGridView`
+
+- Kind: class
+- Import: `package:nexa_ui/components/navigation.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/lists/reorderable_grid_view/reorderable_grid_view.dart`
+- Signature: `class MyReorderableGridView extends StatelessWidget`
+
+A grid whose items can be reordered by dragging them.
+
+Every item needs a key. Dropping an item calls [onReorder] with its old and
+new index; the caller is responsible for updating the data.
+
+```dart
+MyReorderableGridView.count(
+  crossAxisCount: 3,
+  children: [for (final e in data) buildItem(e)],
+  onReorder: (oldIndex, newIndex) {
+    setState(() {
+      final element = data.removeAt(oldIndex);
+      data.insert(newIndex, element);
+    });
+  },
+)
+```
+
+Owned public members:
+- `MyReorderableGridView.builder ({required ReorderCallback onReorder, required SliverGridDelegate gridDelegate, required IndexedWidgetBuilder itemBuilder, Key? key, MyScrollSpeedController? scrollSpeedController, MyDragWidgetBuilder? dragWidgetBuilder, MyPlaceholderBuilder? placeholderBuilder, MyOnDragStart? onDragStart, MyOnDragUpdate? onDragUpdate, bool reverse = false, ScrollController? controller, bool? primary, ScrollPhysics? physics, bool shrinkWrap = false, EdgeInsetsGeometry? padding, int? itemCount, bool addAutomaticKeepAlives = true, bool addRepaintBoundaries = true, bool addSemanticIndexes = true, double? cacheExtent, int? semanticChildCount, DragStartBehavior dragStartBehavior = DragStartBehavior.start, ScrollViewKeyboardDismissBehavior keyboardDismissBehavior = ScrollViewKeyboardDismissBehavior.manual, String? restorationId, Clip clipBehavior = Clip.hardEdge, Duration? dragStartDelay, bool? dragEnabled, bool restrictDragScope = false, MyDragEnableConfig? dragEnableConfig,...`
+- `Widget build (BuildContext context)`
+- `const MyReorderableGridView ({required this.onReorder, required this.gridDelegate, required this.childrenDelegate, super.key, this.dragWidgetBuilder, this.dragEnableConfig, this.scrollSpeedController, this.placeholderBuilder, this.onDragStart, this.onDragUpdate, this.restrictDragScope = false, this.reverse = false, this.primary, this.physics, this.shrinkWrap = false, this.padding, this.cacheExtent, this.semanticChildCount, this.keyboardDismissBehavior = ScrollViewKeyboardDismissBehavior.manual, this.restorationId, this.clipBehavior = Clip.hardEdge, this.controller, this.dragStartBehavior = DragStartBehavior.start, this.dragStartDelay, this.dragEnabled, this.onDropIndexChange})`
+- `factory MyReorderableGridView.count ({required ReorderCallback onReorder, required int crossAxisCount, Key? key, MyDragEnableConfig? dragEnableConfig, MyDragWidgetBuilder? dragWidgetBuilder, MyScrollSpeedController? scrollSpeedController, MyPlaceholderBuilder? placeholderBuilder, MyOnDragStart? onDragStart, MyOnDragUpdate? onDragUpdate, List<Widget>? footer, List<Widget>? header, double mainAxisSpacing = 0.0, double crossAxisSpacing = 0.0, double childAspectRatio = 1.0, double? mainAxisExtent, bool reverse = false, ScrollController? controller, bool? primary, ScrollPhysics? physics, bool shrinkWrap = false, EdgeInsetsGeometry? padding, bool addAutomaticKeepAlives = true, bool addRepaintBoundaries = true, bool addSemanticIndexes = true, double? cacheExtent, List<Widget> children = const <Widget>[], int? semanticChildCount, DragStartBehavior dragStartBehavior = DragStartBehavior.start, ScrollViewKeyboardDismissBehavior keyboardDismissBehavior = ScrollViewKeyboardDismissBehavior.manual...`
+- `final Clip clipBehavior;`
+- `final DragStartBehavior dragStartBehavior;`
+- `final Duration? dragStartDelay;`
+- `final EdgeInsetsGeometry? padding;`
+- `final MyDragEnableConfig? dragEnableConfig;`
+- `final MyDragWidgetBuilder? dragWidgetBuilder;`
+- `final MyOnDragStart? onDragStart;`
+- `final MyOnDragUpdate? onDragUpdate;`
+- `final MyOnDropIndexChange? onDropIndexChange;`
+- `final MyPlaceholderBuilder? placeholderBuilder;`
+- `final MyScrollSpeedController? scrollSpeedController;`
+- `final ReorderCallback onReorder;`
+- `final ScrollController? controller;`
+- `final ScrollPhysics? physics;`
+- `final ScrollViewKeyboardDismissBehavior keyboardDismissBehavior;`
+- `final SliverChildDelegate childrenDelegate;`
+- `final SliverGridDelegate gridDelegate;`
+- `final String? restorationId;`
+- `final bool restrictDragScope;`
+- `final bool reverse;`
+- `final bool shrinkWrap;`
+- `final bool? dragEnabled;`
+- `final bool? primary;`
+- `final double? cacheExtent;`
+- `final int? semanticChildCount;`
+
+### `MyReorderableSliverGridView`
+
+- Kind: class
+- Import: `package:nexa_ui/components/navigation.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/lists/reorderable_grid_view/src/reorderable_sliver_grid_view.dart`
+- Signature: `class MyReorderableSliverGridView extends StatelessWidget`
+
+A sliver grid whose items can be reordered by dragging them.
+
+Use it inside a [CustomScrollView]. Every item needs a key. Dropping an item
+calls [onReorder] with its old and new index.
+
+Owned public members:
+- `Widget build (BuildContext context)`
+- `const MyReorderableSliverGridView ({required this.crossAxisCount, required this.mainAxisSpacing, required this.crossAxisSpacing, required this.childAspectRatio, required this.onReorder, super.key, this.children = const <Widget>[], this.dragWidgetBuilder, this.header, this.footer, this.dragStartDelay = kLongPressTimeout, this.scrollSpeedController, this.placeholderBuilder, this.onDragStart, this.onDragUpdate, this.dragEnabled = true, this.dragEnableConfig})`
+- `const MyReorderableSliverGridView.count ({required int crossAxisCount, required ReorderCallback onReorder, Key? key, MyDragWidgetBuilder? dragWidgetBuilder, MyScrollSpeedController? scrollSpeedController, MyPlaceholderBuilder? placeholderBuilder, List<Widget>? footer, List<Widget>? header, MyOnDragStart? onDragStart, MyOnDragUpdate? onDragUpdate, double mainAxisSpacing = 0.0, double crossAxisSpacing = 0.0, double childAspectRatio = 1.0, Duration dragStartDelay = kLongPressTimeout, List<Widget> children = const <Widget>[], bool dragEnabled = true, MyDragEnableConfig? dragEnableConfig})`
+- `final Duration dragStartDelay;`
+- `final List<Widget> children;`
+- `final List<Widget>? footer;`
+- `final List<Widget>? header;`
+- `final MyDragEnableConfig? dragEnableConfig;`
+- `final MyDragWidgetBuilder? dragWidgetBuilder;`
+- `final MyOnDragStart? onDragStart;`
+- `final MyOnDragUpdate? onDragUpdate;`
+- `final MyPlaceholderBuilder? placeholderBuilder;`
+- `final MyScrollSpeedController? scrollSpeedController;`
+- `final ReorderCallback onReorder;`
+- `final bool dragEnabled;`
+- `final double childAspectRatio;`
+- `final double crossAxisSpacing;`
+- `final double mainAxisSpacing;`
+- `final int crossAxisCount;`
+
+### `MyScrollSpeedController`
+
+- Kind: typedef
+- Import: `package:nexa_ui/components/navigation.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/lists/reorderable_grid_view/reorderable_grid_view.dart`
+- Signature: `typedef MyScrollSpeedController = double Function(int timeInMilliSecond, double overSize, double itemSize);`
+
+Controls the scroll speed while an item is dragged over the boundary.
+
+[timeInMilliSecond] is the time passed since the drag reached the boundary.
+[overSize] is the distance in pixels the drag is over the boundary.
+[itemSize] is the size of the dragged item.
+
+Returns how many pixels to scroll in about 14 ms (roughly one frame). The
+default speed is 5.
 
 ### `MyStoryBuilder`
 
@@ -2335,172 +2464,6 @@ Owned public members:
 - `final int durationInSeconds;`
 - `final int totalLength;`
 
-### `OnDragStart`
-
-- Kind: typedef
-- Import: `package:nexa_ui/components/navigation.dart`
-- Source: `packages/nexa_ui/lib/src/widgets/lists/reorderable_grid_view/reorderable_grid_view.dart`
-- Signature: `typedef OnDragStart = void Function(int dragIndex);`
-
-Called when an item starts being dragged, with the index of that item.
-
-### `OnDragUpdate`
-
-- Kind: typedef
-- Import: `package:nexa_ui/components/navigation.dart`
-- Source: `packages/nexa_ui/lib/src/widgets/lists/reorderable_grid_view/reorderable_grid_view.dart`
-- Signature: `typedef OnDragUpdate = void Function(int dragIndex, Offset position, Offset delta);`
-
-Called when the position of the dragged widget changes.
-
-[dragIndex] is the index of the item that is dragged.
-[position] is the current position of the pointer in the
-global coordinate system. [delta] is the offset of the current
-position relative to the position of the last drag update call.
-
-### `OnDropIndexChange`
-
-- Kind: typedef
-- Import: `package:nexa_ui/components/navigation.dart`
-- Source: `packages/nexa_ui/lib/src/widgets/lists/reorderable_grid_view/reorderable_grid_view.dart`
-- Signature: `typedef OnDropIndexChange = void Function(int index, int? old);`
-
-Called whenever the index at which the dragged item would be dropped
-changes.
-
-[index] is the new drop index. [old] is the previous one, or null when the
-drag has just started.
-
-### `OverflowableStack`
-
-- Kind: class
-- Import: `package:nexa_ui/components/navigation.dart`
-- Source: `packages/nexa_ui/lib/src/widgets/lists/overflowable_stack.dart`
-- Signature: `class OverflowableStack extends Stack`
-
-A [Stack] that lets overflowing children receive pointer events.
-
-Owned public members:
-- `RenderStack createRenderObject (BuildContext context)`
-- `const OverflowableStack ({super.key, super.alignment, super.textDirection, super.fit, super.clipBehavior = Clip.none, super.children})`
-
-### `PlaceholderBuilder`
-
-- Kind: typedef
-- Import: `package:nexa_ui/components/navigation.dart`
-- Source: `packages/nexa_ui/lib/src/widgets/lists/reorderable_grid_view/reorderable_grid_view.dart`
-- Signature: `typedef PlaceholderBuilder = Widget Function(int dropIndex, int dropInddex, Widget dragWidget);`
-
-Builds the placeholder shown where the dragged item would be dropped.
-
-The first argument is the index of the item the placeholder belongs to, the
-second one is the current drop index and [dragWidget] is the item.
-
-### `ReorderableGridView`
-
-- Kind: class
-- Import: `package:nexa_ui/components/navigation.dart`
-- Source: `packages/nexa_ui/lib/src/widgets/lists/reorderable_grid_view/reorderable_grid_view.dart`
-- Signature: `class ReorderableGridView extends StatelessWidget`
-
-A grid whose items can be reordered by dragging them.
-
-Every item needs a key. Dropping an item calls [onReorder] with its old and
-new index; the caller is responsible for updating the data.
-
-```dart
-ReorderableGridView.count(
-  crossAxisCount: 3,
-  children: [for (final e in data) buildItem(e)],
-  onReorder: (oldIndex, newIndex) {
-    setState(() {
-      final element = data.removeAt(oldIndex);
-      data.insert(newIndex, element);
-    });
-  },
-)
-```
-
-Owned public members:
-- `ReorderableGridView.builder ({required ReorderCallback onReorder, required SliverGridDelegate gridDelegate, required IndexedWidgetBuilder itemBuilder, Key? key, ScrollSpeedController? scrollSpeedController, DragWidgetBuilder? dragWidgetBuilder, PlaceholderBuilder? placeholderBuilder, OnDragStart? onDragStart, OnDragUpdate? onDragUpdate, bool reverse = false, ScrollController? controller, bool? primary, ScrollPhysics? physics, bool shrinkWrap = false, EdgeInsetsGeometry? padding, int? itemCount, bool addAutomaticKeepAlives = true, bool addRepaintBoundaries = true, bool addSemanticIndexes = true, double? cacheExtent, int? semanticChildCount, DragStartBehavior dragStartBehavior = DragStartBehavior.start, ScrollViewKeyboardDismissBehavior keyboardDismissBehavior = ScrollViewKeyboardDismissBehavior.manual, String? restorationId, Clip clipBehavior = Clip.hardEdge, Duration? dragStartDelay, bool? dragEnabled, bool restrictDragScope = false, DragEnableConfig? dragEnableConfig, OnDropIndexCh...`
-- `Widget build (BuildContext context)`
-- `const ReorderableGridView ({required this.onReorder, required this.gridDelegate, required this.childrenDelegate, super.key, this.dragWidgetBuilder, this.dragEnableConfig, this.scrollSpeedController, this.placeholderBuilder, this.onDragStart, this.onDragUpdate, this.restrictDragScope = false, this.reverse = false, this.primary, this.physics, this.shrinkWrap = false, this.padding, this.cacheExtent, this.semanticChildCount, this.keyboardDismissBehavior = ScrollViewKeyboardDismissBehavior.manual, this.restorationId, this.clipBehavior = Clip.hardEdge, this.controller, this.dragStartBehavior = DragStartBehavior.start, this.dragStartDelay, this.dragEnabled, this.onDropIndexChange})`
-- `factory ReorderableGridView.count ({required ReorderCallback onReorder, required int crossAxisCount, Key? key, DragEnableConfig? dragEnableConfig, DragWidgetBuilder? dragWidgetBuilder, ScrollSpeedController? scrollSpeedController, PlaceholderBuilder? placeholderBuilder, OnDragStart? onDragStart, OnDragUpdate? onDragUpdate, List<Widget>? footer, List<Widget>? header, double mainAxisSpacing = 0.0, double crossAxisSpacing = 0.0, double childAspectRatio = 1.0, double? mainAxisExtent, bool reverse = false, ScrollController? controller, bool? primary, ScrollPhysics? physics, bool shrinkWrap = false, EdgeInsetsGeometry? padding, bool addAutomaticKeepAlives = true, bool addRepaintBoundaries = true, bool addSemanticIndexes = true, double? cacheExtent, List<Widget> children = const <Widget>[], int? semanticChildCount, DragStartBehavior dragStartBehavior = DragStartBehavior.start, ScrollViewKeyboardDismissBehavior keyboardDismissBehavior = ScrollViewKeyboardDismissBehavior.manual, String? rest...`
-- `final Clip clipBehavior;`
-- `final DragEnableConfig? dragEnableConfig;`
-- `final DragStartBehavior dragStartBehavior;`
-- `final DragWidgetBuilder? dragWidgetBuilder;`
-- `final Duration? dragStartDelay;`
-- `final EdgeInsetsGeometry? padding;`
-- `final OnDragStart? onDragStart;`
-- `final OnDragUpdate? onDragUpdate;`
-- `final OnDropIndexChange? onDropIndexChange;`
-- `final PlaceholderBuilder? placeholderBuilder;`
-- `final ReorderCallback onReorder;`
-- `final ScrollController? controller;`
-- `final ScrollPhysics? physics;`
-- `final ScrollSpeedController? scrollSpeedController;`
-- `final ScrollViewKeyboardDismissBehavior keyboardDismissBehavior;`
-- `final SliverChildDelegate childrenDelegate;`
-- `final SliverGridDelegate gridDelegate;`
-- `final String? restorationId;`
-- `final bool restrictDragScope;`
-- `final bool reverse;`
-- `final bool shrinkWrap;`
-- `final bool? dragEnabled;`
-- `final bool? primary;`
-- `final double? cacheExtent;`
-- `final int? semanticChildCount;`
-
-### `ReorderableSliverGridView`
-
-- Kind: class
-- Import: `package:nexa_ui/components/navigation.dart`
-- Source: `packages/nexa_ui/lib/src/widgets/lists/reorderable_grid_view/src/reorderable_sliver_grid_view.dart`
-- Signature: `class ReorderableSliverGridView extends StatelessWidget`
-
-A sliver grid whose items can be reordered by dragging them.
-
-Use it inside a [CustomScrollView]. Every item needs a key. Dropping an item
-calls [onReorder] with its old and new index.
-
-Owned public members:
-- `Widget build (BuildContext context)`
-- `const ReorderableSliverGridView ({required this.crossAxisCount, required this.mainAxisSpacing, required this.crossAxisSpacing, required this.childAspectRatio, required this.onReorder, super.key, this.children = const <Widget>[], this.dragWidgetBuilder, this.header, this.footer, this.dragStartDelay = kLongPressTimeout, this.scrollSpeedController, this.placeholderBuilder, this.onDragStart, this.onDragUpdate, this.dragEnabled = true, this.dragEnableConfig})`
-- `const ReorderableSliverGridView.count ({required int crossAxisCount, required ReorderCallback onReorder, Key? key, DragWidgetBuilder? dragWidgetBuilder, ScrollSpeedController? scrollSpeedController, PlaceholderBuilder? placeholderBuilder, List<Widget>? footer, List<Widget>? header, OnDragStart? onDragStart, OnDragUpdate? onDragUpdate, double mainAxisSpacing = 0.0, double crossAxisSpacing = 0.0, double childAspectRatio = 1.0, Duration dragStartDelay = kLongPressTimeout, List<Widget> children = const <Widget>[], bool dragEnabled = true, DragEnableConfig? dragEnableConfig})`
-- `final DragEnableConfig? dragEnableConfig;`
-- `final DragWidgetBuilder? dragWidgetBuilder;`
-- `final Duration dragStartDelay;`
-- `final List<Widget> children;`
-- `final List<Widget>? footer;`
-- `final List<Widget>? header;`
-- `final OnDragStart? onDragStart;`
-- `final OnDragUpdate? onDragUpdate;`
-- `final PlaceholderBuilder? placeholderBuilder;`
-- `final ReorderCallback onReorder;`
-- `final ScrollSpeedController? scrollSpeedController;`
-- `final bool dragEnabled;`
-- `final double childAspectRatio;`
-- `final double crossAxisSpacing;`
-- `final double mainAxisSpacing;`
-- `final int crossAxisCount;`
-
-### `ScrollSpeedController`
-
-- Kind: typedef
-- Import: `package:nexa_ui/components/navigation.dart`
-- Source: `packages/nexa_ui/lib/src/widgets/lists/reorderable_grid_view/reorderable_grid_view.dart`
-- Signature: `typedef ScrollSpeedController = double Function(int timeInMilliSecond, double overSize, double itemSize);`
-
-Controls the scroll speed while an item is dragged over the boundary.
-
-[timeInMilliSecond] is the time passed since the drag reached the boundary.
-[overSize] is the distance in pixels the drag is over the boundary.
-[itemSize] is the size of the dragged item.
-
-Returns how many pixels to scroll in about 14 ms (roughly one frame). The
-default speed is 5.
-
 ## Misc
 
 ### Purpose
@@ -2533,14 +2496,14 @@ import 'package:nexa_ui/components.dart';
 
 ### Related public symbols
 
-`CustomRectTween`, `HeroDialogRoute`
+`MyCustomRectTween`, `MyHeroDialogRoute`
 
-### `CustomRectTween`
+### `MyCustomRectTween`
 
 - Kind: class
 - Import: `package:nexa_ui/components.dart`
 - Source: `packages/nexa_ui/lib/src/widgets/misc/hero_page_widget/custom_rect_tween.dart`
-- Signature: `class CustomRectTween extends RectTween`
+- Signature: `class MyCustomRectTween extends RectTween`
 
 {@template custom_rect_tween}
 Linear RectTween with a [Curves.easeOut] curve.
@@ -2549,15 +2512,15 @@ Less dramatic that the regular [RectTween] used in [Hero] animations.
 {@endtemplate}
 
 Owned public members:
-- `CustomRectTween ({required Rect begin, required Rect end})`
+- `MyCustomRectTween ({required Rect begin, required Rect end})`
 - `Rect lerp (double t)`
 
-### `HeroDialogRoute`
+### `MyHeroDialogRoute`
 
 - Kind: class
 - Import: `package:nexa_ui/components.dart`
 - Source: `packages/nexa_ui/lib/src/widgets/misc/hero_page_widget/hero_dialog_route.dart`
-- Signature: `class HeroDialogRoute<T> extends PageRoute<T>`
+- Signature: `class MyHeroDialogRoute<T> extends PageRoute<T>`
 
 Custom [PageRoute] that creates an overlay dialog (popup effect).
 
@@ -2566,7 +2529,7 @@ Best used with a [Hero] animation.
 Owned public members:
 - `Color get barrierColor`
 - `Duration get transitionDuration`
-- `HeroDialogRoute ({required this._builder, super.settings, super.fullscreenDialog})`
+- `MyHeroDialogRoute ({required this._builder, super.settings, super.fullscreenDialog})`
 - `String get barrierLabel`
 - `Widget buildPage (BuildContext context, Animation<double> animation, Animation<double> secondaryAnimation)`
 - `Widget buildTransitions (BuildContext context, Animation<double> animation, Animation<double> secondaryAnimation, Widget child)`
@@ -2578,7 +2541,7 @@ Owned public members:
 
 ### Purpose
 
-Animated version of [Gap] that gradually changes its values over a period of time.
+Animated version of [MyGap] that gradually changes its values over a period of time.
 
 ### Setup and platform
 
@@ -2606,111 +2569,111 @@ import 'package:nexa_ui/components.dart';
 
 ### Related public symbols
 
-`AnimatedGap`, `Gap`, `GapPackageListExtension`, `MaxGap`, `MinGap`, `SliverAnimatedGap`, `SliverGap`, `SliverGapPackageListExtension`
+`MyAnimatedGap`, `MyGap`, `MyGapListExtension`, `MyMaxGap`, `MyMinGap`, `MySliverAnimatedGap`, `MySliverGap`, `MySliverGapListExtension`
 
-### `AnimatedGap`
+### `MyAnimatedGap`
 
 - Kind: class
 - Import: `package:nexa_ui/components.dart`
 - Source: `packages/nexa_ui/lib/src/widgets/packages/gap/src/widgets/gap.dart`
-- Signature: `class AnimatedGap extends ImplicitlyAnimatedWidget`
+- Signature: `class MyAnimatedGap extends ImplicitlyAnimatedWidget`
 
-Animated version of [Gap] that gradually changes its values over a period of time.
+Animated version of [MyGap] that gradually changes its values over a period of time.
 
-The [AnimatedGap] will automatically animate between the old and
+The [MyAnimatedGap] will automatically animate between the old and
 new values of properties when they change using the provided curve and
 duration. Properties that are null are not animated.
 
 See also:
 
- * [SliverAnimatedGap], the [RenderSliver] version of this widget.
+ * [MySliverAnimatedGap], the [RenderSliver] version of this widget.
 
 Owned public members:
-- `AnimatedWidgetBaseState<AnimatedGap> createState ()`
-- `const AnimatedGap (this.mainAxisExtent, {required super.duration, super.key, this.crossAxisExtent, this.color, super.curve, super.onEnd})`
+- `AnimatedWidgetBaseState<MyAnimatedGap> createState ()`
+- `const MyAnimatedGap (this.mainAxisExtent, {required super.duration, super.key, this.crossAxisExtent, this.color, super.curve, super.onEnd})`
 - `final Color? color;`
 - `final double mainAxisExtent;`
 - `final double? crossAxisExtent;`
 - `void debugFillProperties (DiagnosticPropertiesBuilder properties)`
 
-### `Gap`
+### `MyGap`
 
 - Kind: class
 - Import: `package:nexa_ui/components.dart`
 - Source: `packages/nexa_ui/lib/src/widgets/packages/gap/src/widgets/gap.dart`
-- Signature: `class Gap extends StatelessWidget`
+- Signature: `class MyGap extends StatelessWidget`
 
 A widget that takes a fixed amount of space in the direction of its parent.
 
 It only works in the following cases:
 - It is a descendant of a [Row], [Column], or [Flex],
-and the path from the [Gap] widget to its enclosing [Row], [Column], or
+and the path from the [MyGap] widget to its enclosing [Row], [Column], or
 [Flex] must contain only [StatelessWidget]s or [StatefulWidget]s (not other
 kinds of widgets, like [RenderObjectWidget]s).
 - It is a descendant of a [Scrollable].
 
 See also:
 
- * [MaxGap], a gap that can take, at most, the amount of space specified.
- * [SliverGap], the sliver version of this widget.
+ * [MyMaxGap], a gap that can take, at most, the amount of space specified.
+ * [MySliverGap], the sliver version of this widget.
 
 Owned public members:
 - `Widget build (BuildContext context)`
-- `const Gap (this.mainAxisExtent, {super.key, this.crossAxisExtent, this.color, this.direction})`
-- `const Gap.expand (double mainAxisExtent, {Key? key, Color? color})`
-- `const Gap.horizontal (double mainAxisExtent, {Key? key, Color? color})`
-- `const Gap.vertical (double mainAxisExtent, {Key? key, Color? color})`
+- `const MyGap (this.mainAxisExtent, {super.key, this.crossAxisExtent, this.color, this.direction})`
+- `const MyGap.expand (double mainAxisExtent, {Key? key, Color? color})`
+- `const MyGap.horizontal (double mainAxisExtent, {Key? key, Color? color})`
+- `const MyGap.vertical (double mainAxisExtent, {Key? key, Color? color})`
 - `final Axis? direction;`
 - `final Color? color;`
 - `final double mainAxisExtent;`
 - `final double? crossAxisExtent;`
 
-### `GapPackageListExtension`
+### `MyGapListExtension`
 
 - Kind: extension
 - Import: `package:nexa_ui/components.dart`
 - Source: `packages/nexa_ui/lib/src/widgets/packages/gap/src/extensions.dart`
-- Signature: `extension GapPackageListExtension<T extends Widget> on List<T>`
+- Signature: `extension MyGapListExtension<T extends Widget> on List<T>`
 
-Inserts [Gap]s between the widgets of a list.
+Inserts [MyGap]s between the widgets of a list.
 
 Owned public members:
 - `List<Widget> gap (double mainAxisExtent, {double? crossAxisExtent, Color? color, Axis? direction})`
 
-### `MaxGap`
+### `MyMaxGap`
 
 - Kind: class
 - Import: `package:nexa_ui/components.dart`
 - Source: `packages/nexa_ui/lib/src/widgets/packages/gap/src/widgets/gap.dart`
-- Signature: `class MaxGap extends StatelessWidget`
+- Signature: `class MyMaxGap extends StatelessWidget`
 
 A widget that takes, at most, an amount of space in a [Row], [Column],
 or [Flex] widget.
 
-A [MaxGap] widget must be a descendant of a [Row], [Column], or [Flex],
-and the path from the [MaxGap] widget to its enclosing [Row], [Column], or
+A [MyMaxGap] widget must be a descendant of a [Row], [Column], or [Flex],
+and the path from the [MyMaxGap] widget to its enclosing [Row], [Column], or
 [Flex] must contain only [StatelessWidget]s or [StatefulWidget]s (not other
 kinds of widgets, like [RenderObjectWidget]s).
 
 See also:
 
- * [Gap], the unflexible version of this widget.
+ * [MyGap], the unflexible version of this widget.
 
 Owned public members:
 - `Widget build (BuildContext context)`
-- `const MaxGap (this.mainAxisExtent, {super.key, this.crossAxisExtent, this.color, this.flex = 1})`
-- `const MaxGap.expand (double mainAxisExtent, {Key? key, Color? color})`
+- `const MyMaxGap (this.mainAxisExtent, {super.key, this.crossAxisExtent, this.color, this.flex = 1})`
+- `const MyMaxGap.expand (double mainAxisExtent, {Key? key, Color? color})`
 - `final Color? color;`
 - `final double mainAxisExtent;`
 - `final double? crossAxisExtent;`
 - `final int flex;`
 
-### `MinGap`
+### `MyMinGap`
 
 - Kind: class
 - Import: `package:nexa_ui/components.dart`
 - Source: `packages/nexa_ui/lib/src/widgets/packages/gap/src/widgets/gap.dart`
-- Signature: `class MinGap extends StatelessWidget`
+- Signature: `class MyMinGap extends StatelessWidget`
 
 A widget that takes, at least, the given extent in the main axis of its
 parent flex.
@@ -2719,66 +2682,66 @@ It can grow to share free space, see [flex].
 
 Owned public members:
 - `Widget build (BuildContext context)`
-- `const MinGap (this.mainAxisExtent, {super.key, this.crossAxisExtent, this.color, this.flex = 1})`
-- `const MinGap.expand (double mainAxisExtent, {Key? key, Color? color})`
+- `const MyMinGap (this.mainAxisExtent, {super.key, this.crossAxisExtent, this.color, this.flex = 1})`
+- `const MyMinGap.expand (double mainAxisExtent, {Key? key, Color? color})`
 - `final Color? color;`
 - `final double mainAxisExtent;`
 - `final double? crossAxisExtent;`
 - `final int flex;`
 
-### `SliverAnimatedGap`
+### `MySliverAnimatedGap`
 
 - Kind: class
 - Import: `package:nexa_ui/components.dart`
 - Source: `packages/nexa_ui/lib/src/widgets/packages/gap/src/widgets/sliver_gap.dart`
-- Signature: `class SliverAnimatedGap extends ImplicitlyAnimatedWidget`
+- Signature: `class MySliverAnimatedGap extends ImplicitlyAnimatedWidget`
 
-Animated version of [SliverGap] that gradually changes its values over a period of time.
+Animated version of [MySliverGap] that gradually changes its values over a period of time.
 
-The [SliverAnimatedGap] will automatically animate between the old and
+The [MySliverAnimatedGap] will automatically animate between the old and
 new values of properties when they change using the provided curve and
 duration. Properties that are null are not animated.
 
 See also:
 
- * [AnimatedGap], the [RenderBox] version of this widget.
+ * [MyAnimatedGap], the [RenderBox] version of this widget.
 
 Owned public members:
-- `AnimatedWidgetBaseState<SliverAnimatedGap> createState ()`
-- `const SliverAnimatedGap (this.mainAxisExtent, {required super.duration, super.key, this.color, super.curve, super.onEnd})`
+- `AnimatedWidgetBaseState<MySliverAnimatedGap> createState ()`
+- `const MySliverAnimatedGap (this.mainAxisExtent, {required super.duration, super.key, this.color, super.curve, super.onEnd})`
 - `final Color? color;`
 - `final double mainAxisExtent;`
 - `void debugFillProperties (DiagnosticPropertiesBuilder properties)`
 
-### `SliverGap`
+### `MySliverGap`
 
 - Kind: class
 - Import: `package:nexa_ui/components.dart`
 - Source: `packages/nexa_ui/lib/src/widgets/packages/gap/src/widgets/sliver_gap.dart`
-- Signature: `class SliverGap extends LeafRenderObjectWidget`
+- Signature: `class MySliverGap extends LeafRenderObjectWidget`
 
 A sliver that takes a fixed amount of space.
 
 See also:
 
- * [Gap], the render box version of this widget.
+ * [MyGap], the render box version of this widget.
 
 Owned public members:
 - `RenderObject createRenderObject (BuildContext context)`
-- `const SliverGap (this.mainAxisExtent, {super.key, this.color})`
+- `const MySliverGap (this.mainAxisExtent, {super.key, this.color})`
 - `final Color? color;`
 - `final double mainAxisExtent;`
 - `void debugFillProperties (DiagnosticPropertiesBuilder properties)`
 - `void updateRenderObject (BuildContext context, RenderSliverGap renderObject)`
 
-### `SliverGapPackageListExtension`
+### `MySliverGapListExtension`
 
 - Kind: extension
 - Import: `package:nexa_ui/components.dart`
 - Source: `packages/nexa_ui/lib/src/widgets/packages/gap/src/extensions.dart`
-- Signature: `extension SliverGapPackageListExtension<T extends Widget> on List<T>`
+- Signature: `extension MySliverGapListExtension<T extends Widget> on List<T>`
 
-Inserts [SliverGap]s between the slivers of a list.
+Inserts [MySliverGap]s between the slivers of a list.
 
 Owned public members:
 - `List<Widget> sliverGap (double mainAxisExtent, {Color? color})`

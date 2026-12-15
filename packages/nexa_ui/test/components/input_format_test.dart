@@ -25,43 +25,43 @@ String _format(
 
 void main() {
   test('percentage accepts 0..100 with two decimals', () {
-    expect(_format(InputFormat.percentage, '42,5'), '42.5');
-    expect(_format(InputFormat.percentage, '100'), '100');
-    expect(_format(InputFormat.percentage, '100.00'), '100.00');
-    expect(_format(InputFormat.percentage, '101', old: '10'), '10');
-    expect(_format(InputFormat.percentage, '1.234', old: '1.23'), '1.23');
-    expect(_format(InputFormat.percentage, ''), '');
+    expect(_format(MyInputFormat.percentage, '42,5'), '42.5');
+    expect(_format(MyInputFormat.percentage, '100'), '100');
+    expect(_format(MyInputFormat.percentage, '100.00'), '100.00');
+    expect(_format(MyInputFormat.percentage, '101', old: '10'), '10');
+    expect(_format(MyInputFormat.percentage, '1.234', old: '1.23'), '1.23');
+    expect(_format(MyInputFormat.percentage, ''), '');
   });
 
   test('numeric formatters', () {
-    expect(_format(InputFormat.number(max: 4), 'a12345'), '1234');
-    expect(_format(InputFormat.decimal(), '1,5'), '1.5');
-    expect(_format(InputFormat.decimal(), '1.2.3', old: '1.2'), '1.2');
+    expect(_format(MyInputFormat.number(max: 4), 'a12345'), '1234');
+    expect(_format(MyInputFormat.decimal(), '1,5'), '1.5');
+    expect(_format(MyInputFormat.decimal(), '1.2.3', old: '1.2'), '1.2');
     expect(
-      _format(InputFormat.decimalWithDp(dp: 1), '1.25', old: '1.2'),
+      _format(MyInputFormat.decimalWithDp(dp: 1), '1.25', old: '1.2'),
       '1.2',
     );
-    expect(_format(InputFormat.signNumber(), '-3.14'), '-3.14');
-    expect(_format(InputFormat.signNumber(), '-3-', old: '-3'), '-3');
-    expect(_format(InputFormat.numeral(), '1+2*3,a'), '1+2*3');
+    expect(_format(MyInputFormat.signNumber(), '-3.14'), '-3.14');
+    expect(_format(MyInputFormat.signNumber(), '-3-', old: '-3'), '-3');
+    expect(_format(MyInputFormat.numeral(), '1+2*3,a'), '1+2*3');
   });
 
   test('text formatters', () {
-    expect(_format(InputFormat.alphabets(), 'ab1c!'), 'abc');
-    expect(_format(InputFormat.alphaNumeric(max: 5), 'a b1!c2'), 'a b1c');
-    expect(_format(InputFormat.phoneNo(), '+12345678901'), '+123456789');
-    expect(_format(InputFormat.email(), r'a/b\c@d.e'), 'abc@d.e');
-    expect(_format(InputFormat.denySpace, 'a b\tc'), 'abc');
-    expect(_format(InputFormat.denyStartSpace, '  hi there'), 'hi there');
-    expect(_format(InputFormat.denyStartSpace, 'hi there'), 'hi there');
-    expect(_format([NoSpaceFormatter()], 'a b  c'), 'abc');
-    expect(_format([NoSpaceFormatter()], 'abc'), 'abc');
-    expect(_format([const UpperCaseTextInputFormatter()], 'aBc'), 'ABC');
-    expect(_format([const LowerCaseTextInputFormatter()], 'aBc'), 'abc');
+    expect(_format(MyInputFormat.alphabets(), 'ab1c!'), 'abc');
+    expect(_format(MyInputFormat.alphaNumeric(max: 5), 'a b1!c2'), 'a b1c');
+    expect(_format(MyInputFormat.phoneNo(), '+12345678901'), '+123456789');
+    expect(_format(MyInputFormat.email(), r'a/b\c@d.e'), 'abc@d.e');
+    expect(_format(MyInputFormat.denySpace, 'a b\tc'), 'abc');
+    expect(_format(MyInputFormat.denyStartSpace, '  hi there'), 'hi there');
+    expect(_format(MyInputFormat.denyStartSpace, 'hi there'), 'hi there');
+    expect(_format([MyNoSpaceFormatter()], 'a b  c'), 'abc');
+    expect(_format([MyNoSpaceFormatter()], 'abc'), 'abc');
+    expect(_format([const MyUpperCaseTextInputFormatter()], 'aBc'), 'ABC');
+    expect(_format([const MyLowerCaseTextInputFormatter()], 'aBc'), 'abc');
   });
 
-  test('NoLeadingSpaceFormatter keeps the caret on the same character', () {
-    final result = NoLeadingSpaceFormatter().formatEditUpdate(
+  test('MyNoLeadingSpaceFormatter keeps the caret on the same character', () {
+    final result = MyNoLeadingSpaceFormatter().formatEditUpdate(
       TextEditingValue.empty,
       const TextEditingValue(
         text: '   hello',
@@ -72,7 +72,7 @@ void main() {
     expect(result.text, 'hello');
     expect(result.selection, const TextSelection.collapsed(offset: 2));
 
-    final atStart = NoLeadingSpaceFormatter().formatEditUpdate(
+    final atStart = MyNoLeadingSpaceFormatter().formatEditUpdate(
       TextEditingValue.empty,
       const TextEditingValue(
         text: '  ab',
@@ -82,8 +82,8 @@ void main() {
     expect(atStart.selection, const TextSelection.collapsed(offset: 0));
   });
 
-  test('IpAddressInputFormatter inserts dots between octets', () {
-    final ip = [IpAddressInputFormatter()];
+  test('MyIpAddressInputFormatter inserts dots between octets', () {
+    final ip = [MyIpAddressInputFormatter()];
     expect(_format(ip, '1921681'), '192.168.1');
     expect(_format(ip, '10.0.0.1'), '10.0.0.1');
     expect(_format(ip, '256'), '25.6');

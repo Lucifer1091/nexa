@@ -5,6 +5,7 @@ import 'package:nexa_theme/nexa_theme.dart';
 import '../overlays/my_overlay_scope.dart';
 import '../utilities/my_platform.dart';
 import '../widgets/common/my_platform_scope.dart';
+import 'my_ui_defaults.dart';
 
 /// The default duration of theme change animations.
 const kDefaultDuration = Duration(milliseconds: 150);
@@ -14,7 +15,8 @@ const kDefaultDuration = Duration(milliseconds: 150);
 /// Place it above the app content, for example in `MaterialApp.builder`. It
 /// provides the [MyTheme] (selected from [theme] and [darkTheme] by
 /// [themeMode]), the translations, a [MyOverlayScope] with the toast and
-/// loading controllers, and scroll behavior for the subtree.
+/// loading controllers, the component [MyUIDefaults], and scroll behavior for
+/// the subtree.
 class MyUILayer extends StatelessWidget {
   /// Creates a UI layer that applies [theme] to [child] or to the result of
   /// [builder].
@@ -31,6 +33,7 @@ class MyUILayer extends StatelessWidget {
     this.duration,
     this.translationsResolver,
     this.platform,
+    this.defaults,
   });
 
   /// The widget below the layer.
@@ -72,6 +75,13 @@ class MyUILayer extends StatelessWidget {
   /// `MyLinkText` and `MyUpload`. Use `MyPlatformServices` from nexa_services,
   /// or your own [MyPlatformDelegate].
   final MyPlatformDelegate? platform;
+
+  /// Defaults for components in the subtree, such as the loading widget of
+  /// `MyDataHandler` or the delay of `MyDelayedBuilder`.
+  ///
+  /// When `null`, the defaults of an enclosing [MyUIDefaultsScope] are kept,
+  /// or `const MyUIDefaults()` is used.
+  final MyUIDefaults? defaults;
 
   @override
   Widget build(BuildContext context) {
@@ -119,7 +129,11 @@ class MyUILayer extends StatelessWidget {
     return buildStableMyPlatformScope(
       context: context,
       delegate: platform,
-      child: layer,
+      // Always insert the scope so switching [defaults] keeps the app mounted.
+      child: MyUIDefaultsScope(
+        defaults: defaults ?? MyUIDefaults.of(context),
+        child: layer,
+      ),
     );
   }
 }

@@ -4,9 +4,9 @@ import 'package:flutter/widgets.dart';
 
 /// Animates a child replacement by fading the old child out, swapping content,
 /// then fading and sliding the new child in.
-class AnimatedFadeSlide extends StatefulWidget {
-  /// Creates an [AnimatedFadeSlide].
-  const AnimatedFadeSlide({
+class MyAnimatedFadeSlide extends StatefulWidget {
+  /// Creates an [MyAnimatedFadeSlide].
+  const MyAnimatedFadeSlide({
     required this.child,
     super.key,
     this.duration = const Duration(milliseconds: 350),
@@ -44,13 +44,13 @@ class AnimatedFadeSlide extends StatefulWidget {
   /// Called after the incoming child has finished animating in.
   final VoidCallback? onTransitionComplete;
 
-  /// Creates an [AnimatedFadeSlide] with a short (200 ms) [duration].
-  static AnimatedFadeSlide fast({
+  /// Creates an [MyAnimatedFadeSlide] with a short (200 ms) [duration].
+  static MyAnimatedFadeSlide fast({
     required Widget child,
     Key? key,
     Object? transitionKey,
   }) {
-    return AnimatedFadeSlide(
+    return MyAnimatedFadeSlide(
       key: key,
       transitionKey: transitionKey,
       duration: const Duration(milliseconds: 200),
@@ -58,13 +58,13 @@ class AnimatedFadeSlide extends StatefulWidget {
     );
   }
 
-  /// Creates an [AnimatedFadeSlide] with a long (500 ms) [duration].
-  static AnimatedFadeSlide slow({
+  /// Creates an [MyAnimatedFadeSlide] with a long (500 ms) [duration].
+  static MyAnimatedFadeSlide slow({
     required Widget child,
     Key? key,
     Object? transitionKey,
   }) {
-    return AnimatedFadeSlide(
+    return MyAnimatedFadeSlide(
       key: key,
       transitionKey: transitionKey,
       duration: const Duration(milliseconds: 500),
@@ -73,10 +73,10 @@ class AnimatedFadeSlide extends StatefulWidget {
   }
 
   @override
-  State<AnimatedFadeSlide> createState() => _AnimatedFadeSlideState();
+  State<MyAnimatedFadeSlide> createState() => _AnimatedFadeSlideState();
 }
 
-class _AnimatedFadeSlideState extends State<AnimatedFadeSlide>
+class _AnimatedFadeSlideState extends State<MyAnimatedFadeSlide>
     with SingleTickerProviderStateMixin {
   late final AnimationController _controller;
   late CurvedAnimation _fadeAnimation;
@@ -104,7 +104,7 @@ class _AnimatedFadeSlideState extends State<AnimatedFadeSlide>
   }
 
   @override
-  void didUpdateWidget(covariant AnimatedFadeSlide oldWidget) {
+  void didUpdateWidget(covariant MyAnimatedFadeSlide oldWidget) {
     super.didUpdateWidget(oldWidget);
 
     if (widget.duration != oldWidget.duration) {

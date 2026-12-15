@@ -7,6 +7,6 @@ export 'animated_on_tap.dart';
 export 'animated_ripple.dart';
 export 'animated_shake.dart';
 export 'animated_text.dart';
-export 'animated_value_builder.dart';
+export 'animated_value_builder.dart' hide LerpedAnimatable;
 export 'page_route_animation.dart';
 export 'repeated_animation_builder.dart';

@@ -6,19 +6,22 @@ Use only the public imports shown below. Search exact APIs with `scripts/query_c
 ## Contents
 
 - [Date](#date)
+- [Form](#form)
 - [Generic](#generic)
+- [Global Keys](#global-keys)
 - [Iterable](#iterable)
 - [Map](#map)
 - [Misc](#misc)
 - [Num](#num)
 - [Scaffold Messenger Extension](#scaffold-messenger-extension)
+- [State Extensions](#state-extensions)
 - [String](#string)
 
 ## Date
 
 ### Purpose
 
-Factory and mutation-like helpers for [DateTimeRange].
+Static helpers for common [DateTime] values, called on the extension name, such as `MyDate.tomorrow()`.
 
 ### Setup and platform
 
@@ -46,99 +49,7 @@ import 'package:nexa_ui/extensions/date.dart';
 
 ### Related public symbols
 
-`DateRange`, `DateRangeConversions`, `DateRangeOperators`, `DateRangeValidators`, `DateTimeFlutterConversions`, `DateTimeWithinRange`, `MyDate`, `MyDateAdjusters`, `MyDateArithmetic`, `MyDateConverters`, `MyDateFormats`, `MyDateIterable`, `MyDateNameStyle`, `MyDateOperators`, `MyDateParsing`, `MyDatePeriods`, `MyDateRanges`, `MyDateValidators`, `MyDayPeriod`, `ParseTimeOfDay`, `RTimeOfDay`, `TimeConversions`
-
-### `DateRange`
-
-- Kind: extension
-- Import: `package:nexa_ui/extensions/date.dart`
-- Source: `packages/nexa_ui/lib/src/extensions/date/range.dart`
-- Signature: `extension DateRange on DateTimeRange`
-
-Factory and mutation-like helpers for [DateTimeRange].
-
-Owned public members:
-- `DateTimeRange setDuration (Duration duration)`
-- `DateTimeRange setEnd (DateTime end)`
-- `DateTimeRange setStart (DateTime start)`
-- `static DateTimeRange set (DateTime start, DateTime end)`
-
-### `DateRangeConversions`
-
-- Kind: extension
-- Import: `package:nexa_ui/extensions/date.dart`
-- Source: `packages/nexa_ui/lib/src/extensions/date/range.dart`
-- Signature: `extension DateRangeConversions on DateTimeRange`
-
-Set-like operations for [DateTimeRange] values.
-
-These helpers provide union/intersection/difference behavior similar to
-interval arithmetic.
-
-Owned public members:
-- `DateTimeRange intersection (DateTimeRange other)`
-- `DateTimeRange union (DateTimeRange other)`
-- `DateTimeRange? difference (DateTimeRange other)`
-- `String toPrint ()`
-
-### `DateRangeOperators`
-
-- Kind: extension
-- Import: `package:nexa_ui/extensions/date.dart`
-- Source: `packages/nexa_ui/lib/src/extensions/date/range.dart`
-- Signature: `extension DateRangeOperators on DateTimeRange`
-
-Comparison operators for [DateTimeRange].
-
-Owned public members:
-- `bool operator < (DateTimeRange other)`
-- `bool operator <= (DateTimeRange other)`
-- `bool operator > (DateTimeRange other)`
-- `bool operator >= (DateTimeRange other)`
-
-### `DateRangeValidators`
-
-- Kind: extension
-- Import: `package:nexa_ui/extensions/date.dart`
-- Source: `packages/nexa_ui/lib/src/extensions/date/range.dart`
-- Signature: `extension DateRangeValidators on DateTimeRange?`
-
-Nullable-safe validation helpers for [DateTimeRange].
-
-Owned public members:
-- `bool contains (DateTimeRange range)`
-- `bool cross (DateTimeRange range)`
-- `bool equals (DateTimeRange range)`
-- `bool get isNotNull`
-- `bool get isNull`
-- `bool includes (DateTime date)`
-
-### `DateTimeFlutterConversions`
-
-- Kind: extension
-- Import: `package:nexa_ui/extensions/date.dart`
-- Source: `packages/nexa_ui/lib/src/extensions/date/date_flutter.dart`
-- Signature: `extension DateTimeFlutterConversions on DateTime`
-
-Conversions between [DateTime] and Flutter's [TimeOfDay] and
-[DateTimeRange].
-
-Owned public members:
-- `DateTime copyTime ([TimeOfDay? time])`
-- `DateTimeRange toRange (DateTime other)`
-- `TimeOfDay get timeOfDay`
-
-### `DateTimeWithinRange`
-
-- Kind: extension
-- Import: `package:nexa_ui/extensions/date.dart`
-- Source: `packages/nexa_ui/lib/src/extensions/date/date_flutter.dart`
-- Signature: `extension DateTimeWithinRange on DateTime?`
-
-[DateTimeRange] checks for nullable [DateTime] values.
-
-Owned public members:
-- `bool isWithinRange (DateTimeRange range)`
+`MyDate`, `MyDateAdjusters`, `MyDateArithmetic`, `MyDateConverters`, `MyDateFormats`, `MyDateIterable`, `MyDateNameStyle`, `MyDateOperators`, `MyDateParsing`, `MyDatePeriods`, `MyDateRange`, `MyDateRangeConversions`, `MyDateRangeOperators`, `MyDateRangeValidators`, `MyDateRanges`, `MyDateTimeFlutterConversions`, `MyDateTimeWithinRange`, `MyDateValidators`, `MyDayPeriod`, `MyParseTimeOfDay`, `MyRTimeOfDay`, `MyTimeConversions`
 
 ### `MyDate`
 
@@ -366,6 +277,71 @@ Owned public members:
 - `DateTime get startOfWeek`
 - `DateTime get startOfYear`
 
+### `MyDateRange`
+
+- Kind: extension
+- Import: `package:nexa_ui/extensions/date.dart`
+- Source: `packages/nexa_ui/lib/src/extensions/date/range.dart`
+- Signature: `extension MyDateRange on DateTimeRange`
+
+Factory and mutation-like helpers for [DateTimeRange].
+
+Owned public members:
+- `DateTimeRange setDuration (Duration duration)`
+- `DateTimeRange setEnd (DateTime end)`
+- `DateTimeRange setStart (DateTime start)`
+- `static DateTimeRange set (DateTime start, DateTime end)`
+
+### `MyDateRangeConversions`
+
+- Kind: extension
+- Import: `package:nexa_ui/extensions/date.dart`
+- Source: `packages/nexa_ui/lib/src/extensions/date/range.dart`
+- Signature: `extension MyDateRangeConversions on DateTimeRange`
+
+Set-like operations for [DateTimeRange] values.
+
+These helpers provide union/intersection/difference behavior similar to
+interval arithmetic.
+
+Owned public members:
+- `DateTimeRange intersection (DateTimeRange other)`
+- `DateTimeRange union (DateTimeRange other)`
+- `DateTimeRange? difference (DateTimeRange other)`
+- `String toPrint ()`
+
+### `MyDateRangeOperators`
+
+- Kind: extension
+- Import: `package:nexa_ui/extensions/date.dart`
+- Source: `packages/nexa_ui/lib/src/extensions/date/range.dart`
+- Signature: `extension MyDateRangeOperators on DateTimeRange`
+
+Comparison operators for [DateTimeRange].
+
+Owned public members:
+- `bool operator < (DateTimeRange other)`
+- `bool operator <= (DateTimeRange other)`
+- `bool operator > (DateTimeRange other)`
+- `bool operator >= (DateTimeRange other)`
+
+### `MyDateRangeValidators`
+
+- Kind: extension
+- Import: `package:nexa_ui/extensions/date.dart`
+- Source: `packages/nexa_ui/lib/src/extensions/date/range.dart`
+- Signature: `extension MyDateRangeValidators on DateTimeRange?`
+
+Nullable-safe validation helpers for [DateTimeRange].
+
+Owned public members:
+- `bool contains (DateTimeRange range)`
+- `bool cross (DateTimeRange range)`
+- `bool equals (DateTimeRange range)`
+- `bool get isNotNull`
+- `bool get isNull`
+- `bool includes (DateTime date)`
+
 ### `MyDateRanges`
 
 - Kind: extension
@@ -379,6 +355,33 @@ Owned public members:
 - `DateTime clamp ({DateTime? min, DateTime? max})`
 - `DateTime? closestTo (Iterable<DateTime> dates)`
 - `Iterable<DateTime> to (DateTime end, {Duration by = const Duration(days: 1), bool inclusive = true, bool forceIncludeLast = false})`
+
+### `MyDateTimeFlutterConversions`
+
+- Kind: extension
+- Import: `package:nexa_ui/extensions/date.dart`
+- Source: `packages/nexa_ui/lib/src/extensions/date/date_flutter.dart`
+- Signature: `extension MyDateTimeFlutterConversions on DateTime`
+
+Conversions between [DateTime] and Flutter's [TimeOfDay] and
+[DateTimeRange].
+
+Owned public members:
+- `DateTime copyTime ([TimeOfDay? time])`
+- `DateTimeRange toRange (DateTime other)`
+- `TimeOfDay get timeOfDay`
+
+### `MyDateTimeWithinRange`
+
+- Kind: extension
+- Import: `package:nexa_ui/extensions/date.dart`
+- Source: `packages/nexa_ui/lib/src/extensions/date/date_flutter.dart`
+- Signature: `extension MyDateTimeWithinRange on DateTime?`
+
+[DateTimeRange] checks for nullable [DateTime] values.
+
+Owned public members:
+- `bool isWithinRange (DateTimeRange range)`
 
 ### `MyDateValidators`
 
@@ -452,24 +455,24 @@ Owned public members:
 - `night`
 - `static MyDayPeriod fromHour (int hour)`
 
-### `ParseTimeOfDay`
+### `MyParseTimeOfDay`
 
 - Kind: extension
 - Import: `package:nexa_ui/extensions/date.dart`
 - Source: `packages/nexa_ui/lib/src/extensions/date/date_flutter.dart`
-- Signature: `extension ParseTimeOfDay on String?`
+- Signature: `extension MyParseTimeOfDay on String?`
 
 Parses strings into Flutter's [TimeOfDay].
 
 Owned public members:
 - `TimeOfDay? toTime ()`
 
-### `RTimeOfDay`
+### `MyRTimeOfDay`
 
 - Kind: extension
 - Import: `package:nexa_ui/extensions/date.dart`
 - Source: `packages/nexa_ui/lib/src/extensions/date/time.dart`
-- Signature: `extension RTimeOfDay on TimeOfDay`
+- Signature: `extension MyRTimeOfDay on TimeOfDay`
 
 Comparison and convenience helpers for non-null [TimeOfDay].
 
@@ -481,12 +484,12 @@ Owned public members:
 - `bool isBefore (TimeOfDay other)`
 - `bool isBetween (TimeOfDay start, TimeOfDay end)`
 
-### `TimeConversions`
+### `MyTimeConversions`
 
 - Kind: extension
 - Import: `package:nexa_ui/extensions/date.dart`
 - Source: `packages/nexa_ui/lib/src/extensions/date/time.dart`
-- Signature: `extension TimeConversions on TimeOfDay?`
+- Signature: `extension MyTimeConversions on TimeOfDay?`
 
 Nullable-safe conversions for [TimeOfDay].
 
@@ -496,11 +499,11 @@ Owned public members:
 - `bool get isNotNull`
 - `bool get isNull`
 
-## Generic
+## Form
 
 ### Purpose
 
-Combines predicates that take no arguments.
+Convenience helpers for nullable [GlobalKey] of [FormState].
 
 ### Setup and platform
 
@@ -509,16 +512,16 @@ No conditional platform restriction is declared for this family under `packages/
 ### Minimal supported import
 
 Preferred imports:
-- `package:nexa_core/nexa_core.dart`
+- `package:nexa_ui/extensions/widget.dart`
 
 ```dart
-import 'package:nexa_core/nexa_core.dart';
+import 'package:nexa_ui/extensions/widget.dart';
 ```
 
 ### State, callbacks, and async
 
 - No public controller type is declared in this family.
-- Callback-bearing types: `MyScopeFunctions`.
+- No callback-bearing public type was detected.
 - No public `Future` or `Stream` signature was detected.
 
 ### Common mistakes
@@ -528,7 +531,83 @@ import 'package:nexa_core/nexa_core.dart';
 
 ### Related public symbols
 
-`MyPredicate`, `MyScopeFunctions`, `MyUnaryPredicate`
+`MyFormKeyExtension`
+
+### `MyFormKeyExtension`
+
+- Kind: extension
+- Import: `package:nexa_ui/extensions/widget.dart`
+- Source: `packages/nexa_ui/lib/src/extensions/form.dart`
+- Signature: `extension MyFormKeyExtension on GlobalKey<FormState>?`
+
+Convenience helpers for nullable [GlobalKey] of [FormState].
+
+Owned public members:
+- `Set<FormFieldState<Object?>>? validateGranularly ()`
+- `bool isNotValid ()`
+- `bool isValid ()`
+- `void reset ()`
+- `void save ()`
+
+## Generic
+
+### Purpose
+
+Scheduling and error-handling helpers for zero-argument functions.
+
+### Setup and platform
+
+No conditional platform restriction is declared for this family under `packages/*/lib/`.
+
+### Minimal supported import
+
+Preferred imports:
+- `package:nexa_ui/extensions/widget.dart`
+- `package:nexa_core/nexa_core.dart`
+
+```dart
+import 'package:nexa_ui/extensions/widget.dart';
+```
+
+### State, callbacks, and async
+
+- No public controller type is declared in this family.
+- Callback-bearing types: `MyScopeFunctions`.
+- Async-bearing types: `MyFunctionExtension`.
+
+### Common mistakes
+
+- Do not import the defining `lib/src/` file.
+- Do not infer parameters or defaults beyond the signatures below.
+
+### Related public symbols
+
+`MyFunctionExtension`, `MyPredicate`, `MyScopeFunctions`, `MyUnaryPredicate`
+
+### `MyFunctionExtension`
+
+- Kind: extension
+- Import: `package:nexa_ui/extensions/widget.dart`
+- Source: `packages/nexa_ui/lib/src/extensions/generic/function_extension.dart`
+- Signature: `extension MyFunctionExtension on void Function()`
+
+Scheduling and error-handling helpers for zero-argument functions.
+
+These APIs are primarily useful in widget code where callbacks must run
+after a frame or at the end of the current frame.
+
+Example:
+```dart
+(() {
+  debugPrint('Executed after current frame');
+}).schedulerBinding;
+```
+
+Owned public members:
+- `Future<void> catchAll (FutureOr<void> Function(Object error, StackTrace stackTrace) onError)`
+- `void get endOfFrame`
+- `void get schedulerBinding`
+- `void widgetBindingWithDelay (Duration duration)`
 
 ### `MyPredicate`
 
@@ -609,6 +688,54 @@ Owned public members:
 - `bool Function(P) or (bool Function(P) other)`
 - `bool Function(P) xor (bool Function(P) other)`
 
+## Global Keys
+
+### Purpose
+
+Geometry helpers for a mounted widget referenced by a [GlobalKey].
+
+### Setup and platform
+
+No conditional platform restriction is declared for this family under `packages/*/lib/`.
+
+### Minimal supported import
+
+Preferred imports:
+- `package:nexa_ui/extensions/widget.dart`
+
+```dart
+import 'package:nexa_ui/extensions/widget.dart';
+```
+
+### State, callbacks, and async
+
+- No public controller type is declared in this family.
+- No callback-bearing public type was detected.
+- No public `Future` or `Stream` signature was detected.
+
+### Common mistakes
+
+- Do not import the defining `lib/src/` file.
+- Do not infer parameters or defaults beyond the signatures below.
+
+### Related public symbols
+
+`MyGlobalKeyExtension`
+
+### `MyGlobalKeyExtension`
+
+- Kind: extension
+- Import: `package:nexa_ui/extensions/widget.dart`
+- Source: `packages/nexa_ui/lib/src/extensions/global_keys.dart`
+- Signature: `extension MyGlobalKeyExtension on GlobalKey<State<StatefulWidget>>`
+
+Geometry helpers for a mounted widget referenced by a [GlobalKey].
+
+Owned public members:
+- `Offset? get offset`
+- `Rect? get rect`
+- `Size? get size`
+
 ## Iterable
 
 ### Purpose
@@ -641,7 +768,7 @@ import 'package:nexa_ui/extensions/iterable.dart';
 
 ### Related public symbols
 
-`MyEnumIterable`, `MyIterableAggregates`, `MyIterableConcat`, `MyIterableExtras`, `MyIterableGetters`, `MyIterableJoin`, `MyIterableMapping`, `MyIterableOperators`, `MyIterableRandom`, `MyIterableReplace`, `MyIterableSanitizers`, `MyIterableSlices`, `MyIterableSorting`, `MyIterableValidators`, `MyIterableWhere`, `MyListHelpers`, `MyListMutations`, `MyListUtils`, `MyNullableListHelpers`, `MyNumIterable`, `MySetHelpers`, `WidgetListMapping`
+`MyEnumIterable`, `MyIterableAggregates`, `MyIterableConcat`, `MyIterableExtras`, `MyIterableGetters`, `MyIterableJoin`, `MyIterableMapping`, `MyIterableOperators`, `MyIterableRandom`, `MyIterableReplace`, `MyIterableSanitizers`, `MyIterableSlices`, `MyIterableSorting`, `MyIterableValidators`, `MyIterableWhere`, `MyListHelpers`, `MyListMutations`, `MyListUtils`, `MyNullableListHelpers`, `MyNumIterable`, `MySetHelpers`, `MyWidgetListExtension`
 
 ### `MyEnumIterable`
 
@@ -1006,12 +1133,12 @@ Owned public members:
 - `bool isSubsetOf (Set<Object?>? other)`
 - `bool isSupersetOf (Set<Object?>? other)`
 
-### `WidgetListMapping`
+### `MyWidgetListExtension`
 
 - Kind: extension
 - Import: `package:nexa_ui/extensions/iterable.dart`
 - Source: `packages/nexa_ui/lib/src/extensions/iterable/widgets.dart`
-- Signature: `extension WidgetListMapping<T> on List<T>?`
+- Signature: `extension MyWidgetListExtension<T> on List<T>?`
 
 Builds widget lists from nullable lists.
 
@@ -1167,7 +1294,7 @@ tryJsonDecode('not json'); // null
 
 ### Purpose
 
-Helpers for nullable booleans.
+Convenience branching helpers for [AsyncSnapshot].
 
 ### Setup and platform
 
@@ -1176,12 +1303,13 @@ No conditional platform restriction is declared for this family under `packages/
 ### Minimal supported import
 
 Preferred imports:
+- `package:nexa_ui/extensions/widget.dart`
 - `package:nexa_core/duration.dart`
 - `package:nexa_core/nexa_core.dart`
 - `package:nexa_theme/color.dart`
 
 ```dart
-import 'package:nexa_core/duration.dart';
+import 'package:nexa_ui/extensions/widget.dart';
 ```
 
 ### State, callbacks, and async
@@ -1197,7 +1325,30 @@ import 'package:nexa_core/duration.dart';
 
 ### Related public symbols
 
-`MyBoolHelpers`, `MyColorExtension`, `MyDurationHelpers`, `MyPickedFileHelpers`, `MyStringToColor`
+`MyAsyncSnapshotExtension`, `MyBoolHelpers`, `MyColorExtension`, `MyDurationHelpers`, `MyPickedFileHelpers`, `MyStringToColor`
+
+### `MyAsyncSnapshotExtension`
+
+- Kind: extension
+- Import: `package:nexa_ui/extensions/widget.dart`
+- Source: `packages/nexa_ui/lib/src/extensions/misc/async.dart`
+- Signature: `extension MyAsyncSnapshotExtension<T> on AsyncSnapshot<T>`
+
+Convenience branching helpers for [AsyncSnapshot].
+
+These helpers map snapshot states to callbacks and expose an `isComplete`
+flag for data callbacks:
+- `true` for [ConnectionState.none] and [ConnectionState.done]
+- `false` for [ConnectionState.active], and for [ConnectionState.waiting]
+  when the snapshot already holds data (for example `initialData`)
+
+Owned public members:
+- `R maybeWhen <R> ({required R Function() loading, required R Function(Object error, StackTrace? stackTrace) error, R Function(T data, bool isComplete)? data})`
+- `R when <R> ({required R Function() loading, required R Function(T data, bool isComplete) data, required R Function(Object error, StackTrace? stackTrace) error})`
+- `bool get isActive`
+- `bool get isDone`
+- `bool get isNone`
+- `bool get isWaiting`
 
 ### `MyBoolHelpers`
 
@@ -1595,14 +1746,14 @@ import 'package:nexa_ui/extensions/context.dart';
 
 ### Related public symbols
 
-`FHUScaffoldMessengerExtension`
+`MyScaffoldMessengerExtension`
 
-### `FHUScaffoldMessengerExtension`
+### `MyScaffoldMessengerExtension`
 
 - Kind: extension
 - Import: `package:nexa_ui/extensions/context.dart`
 - Source: `packages/nexa_ui/lib/src/extensions/scaffold_messenger_extension.dart`
-- Signature: `extension FHUScaffoldMessengerExtension on BuildContext`
+- Signature: `extension MyScaffoldMessengerExtension on BuildContext`
 
 Convenience accessors for [ScaffoldMessenger] operations from [BuildContext].
 
@@ -1616,6 +1767,52 @@ Owned public members:
 - `void hideCurrentSnackBar ()`
 - `void removeCurrentMaterialBanner ()`
 - `void removeCurrentSnackBar ()`
+
+## State Extensions
+
+### Purpose
+
+Extensions for [State] classes to provide safe widget operations.
+
+### Setup and platform
+
+No conditional platform restriction is declared for this family under `packages/*/lib/`.
+
+### Minimal supported import
+
+Preferred imports:
+- `package:nexa_ui/extensions/widget.dart`
+
+```dart
+import 'package:nexa_ui/extensions/widget.dart';
+```
+
+### State, callbacks, and async
+
+- No public controller type is declared in this family.
+- Callback-bearing types: `MyStateExtension`.
+- No public `Future` or `Stream` signature was detected.
+
+### Common mistakes
+
+- Do not import the defining `lib/src/` file.
+- Do not infer parameters or defaults beyond the signatures below.
+
+### Related public symbols
+
+`MyStateExtension`
+
+### `MyStateExtension`
+
+- Kind: extension
+- Import: `package:nexa_ui/extensions/widget.dart`
+- Source: `packages/nexa_ui/lib/src/extensions/state_extensions.dart`
+- Signature: `extension MyStateExtension<T extends StatefulWidget> on State<T>`
+
+Extensions for [State] classes to provide safe widget operations.
+
+Owned public members:
+- `bool safeSetState (VoidCallback callback)`
 
 ## String
 

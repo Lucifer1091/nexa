@@ -83,7 +83,7 @@ class _MyFooterPageState extends State<MyFooterPage> {
 
     return Column(
       children: [
-        const Gap(12),
+        const MyGap(12),
         MyFooter(
           MyFooterType.link,
           links: links,

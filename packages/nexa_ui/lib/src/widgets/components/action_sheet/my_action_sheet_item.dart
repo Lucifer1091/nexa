@@ -4,9 +4,9 @@ import '../badge/my_badge.dart';
 import 'my_action_sheet.dart';
 
 /// A single action in a [MyActionSheet].
-class ActionSheetItem {
+class MyActionSheetItem {
   /// Creates an item labelled [label].
-  ActionSheetItem({
+  MyActionSheetItem({
     required this.label,
     this.textStyle,
     this.icon,
@@ -42,7 +42,7 @@ class ActionSheetItem {
   /// Group, used for multi-line scroll grid with description.
   /// Only effective when [MyActionSheet.theme] equals
   /// [MyActionSheetTheme.group].
-  /// If this value is not set, the entire [ActionSheetItem] will be ignored and
+  /// If this value is not set, the entire [MyActionSheetItem] will be ignored and
   /// not displayed.
   final String? group;
 }

@@ -4,15 +4,15 @@ import 'dart:math';
 import 'package:material_ui/material_ui.dart';
 
 /// Animated Text that displays a [Text] element as if it is being typed one
-/// character at a time. Similar to [AnimatedTypewriter], but shows a cursor.
+/// character at a time. Similar to [MyAnimatedTypewriter], but shows a cursor.
 ///
 /// ![Typewriter example](https://raw.githubusercontent.com/aagarwal1012/Animated-Text-Kit/master/display/typewriter.gif)
-class AnimatedTypewriter extends AnimatedText {
-  /// Creates an [AnimatedTypewriter] that types out [text].
+class MyAnimatedTypewriter extends MyAnimatedText {
+  /// Creates an [MyAnimatedTypewriter] that types out [text].
   ///
   /// The total duration is [speed] times the number of characters plus a few
   /// extra steps in which the cursor keeps blinking.
-  AnimatedTypewriter(
+  MyAnimatedTypewriter(
     String text, {
     super.textAlign,
     super.textStyle,
@@ -113,11 +113,11 @@ class AnimatedTypewriter extends AnimatedText {
 
 /// Animated text that scrambles unrevealed characters and gradually resolves
 /// them into the final message.
-class AnimatedTextReveal extends AnimatedText {
-  /// Creates an [AnimatedTextReveal] that resolves [text] over [duration].
+class MyAnimatedTextReveal extends MyAnimatedText {
+  /// Creates an [MyAnimatedTextReveal] that resolves [text] over [duration].
   ///
   /// [characters] must not be empty.
-  AnimatedTextReveal(
+  MyAnimatedTextReveal(
     String text, {
     super.textAlign,
     super.textStyle,
@@ -191,9 +191,9 @@ class AnimatedTextReveal extends AnimatedText {
 }
 
 /// Abstract base class for text animations.
-abstract class AnimatedText {
-  /// Creates an [AnimatedText] showing [text] for the given [duration].
-  AnimatedText({
+abstract class MyAnimatedText {
+  /// Creates an [MyAnimatedText] showing [text] for the given [duration].
+  MyAnimatedText({
     required this.text,
     required this.duration,
     this.textAlign = TextAlign.start,
@@ -244,12 +244,12 @@ abstract class AnimatedText {
 }
 
 /// Base class for Animated Text widgets.
-class AnimatedTextKit extends StatefulWidget {
-  /// Creates an [AnimatedTextKit] that plays [texts] one after the other.
+class MyAnimatedTextKit extends StatefulWidget {
+  /// Creates an [MyAnimatedTextKit] that plays [texts] one after the other.
   ///
   /// [texts] must not be empty. [onFinished] must be null when [repeatForever]
   /// is true.
-  const AnimatedTextKit({
+  const MyAnimatedTextKit({
     required this.texts,
     super.key,
     this.pause = const Duration(milliseconds: 1000),
@@ -272,8 +272,8 @@ class AnimatedTextKit extends StatefulWidget {
          'onFinished must be null if repeatForever is true',
        );
 
-  /// List of [AnimatedText] to display subsequently in the animation.
-  final List<AnimatedText> texts;
+  /// List of [MyAnimatedText] to display subsequently in the animation.
+  final List<MyAnimatedText> texts;
 
   /// Define the [Duration] of the pause between texts
   ///
@@ -325,14 +325,14 @@ class AnimatedTextKit extends StatefulWidget {
   final int totalRepeatCount;
 
   @override
-  State<AnimatedTextKit> createState() => _AnimatedTextKitState();
+  State<MyAnimatedTextKit> createState() => _AnimatedTextKitState();
 }
 
-class _AnimatedTextKitState extends State<AnimatedTextKit>
+class _AnimatedTextKitState extends State<MyAnimatedTextKit>
     with TickerProviderStateMixin {
   late AnimationController _controller;
 
-  late AnimatedText _currentAnimatedText;
+  late MyAnimatedText _currentAnimatedText;
 
   int _currentRepeatCount = 0;
 
@@ -349,7 +349,7 @@ class _AnimatedTextKitState extends State<AnimatedTextKit>
   }
 
   @override
-  void didUpdateWidget(AnimatedTextKit oldWidget) {
+  void didUpdateWidget(MyAnimatedTextKit oldWidget) {
     super.didUpdateWidget(oldWidget);
     // The list got shorter than the current position: start over from the
     // first text instead of indexing past the end.

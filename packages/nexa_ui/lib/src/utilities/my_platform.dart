@@ -3,9 +3,7 @@ import 'package:flutter/foundation.dart';
 import 'package:nexa_core/nexa_core.dart';
 
 /// A class to check all platforms supported by Flutter.
-class MyPlatform {
-  MyPlatform._();
-
+abstract final class MyPlatform {
   /// Returns `true` if the platform is Android.
   static bool get isAndroid =>
       !kIsWeb && defaultTargetPlatform == TargetPlatform.android;

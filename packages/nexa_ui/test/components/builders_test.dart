@@ -19,7 +19,7 @@ class _LifecycleProbe extends StatefulWidget {
 }
 
 class _LifecycleProbeState extends State<_LifecycleProbe>
-    with LifecycleMixin<_LifecycleProbe> {
+    with MyLifecycleMixin<_LifecycleProbe> {
   @override
   void onChangeLifecycleState(AppLifecycleState lifecycleState) {
     widget.states.add(lifecycleState);
@@ -29,7 +29,7 @@ class _LifecycleProbeState extends State<_LifecycleProbe>
   Widget build(BuildContext context) => const SizedBox();
 }
 
-/// Lays its child out with [BoxValueConstraints] carrying [value].
+/// Lays its child out with [MyBoxValueConstraints] carrying [value].
 class _ValueBox extends SingleChildRenderObjectWidget {
   const _ValueBox({required this.value, super.child});
 
@@ -58,7 +58,7 @@ class _RenderValueBox extends RenderProxyBox {
   @override
   void performLayout() {
     child!.layout(
-      BoxValueConstraints<int>(value: _value, constraints: constraints),
+      MyBoxValueConstraints<int>(value: _value, constraints: constraints),
       parentUsesSize: true,
     );
     size = child!.size;
@@ -66,11 +66,11 @@ class _RenderValueBox extends RenderProxyBox {
 }
 
 void main() {
-  testWidgets('AutoRefreshBuilder ticks on its period', (tester) async {
+  testWidgets('MyAutoRefreshBuilder ticks on its period', (tester) async {
     var runs = 0;
     await pumpApp(
       tester,
-      AutoRefreshBuilder(
+      MyAutoRefreshBuilder(
         duration: const Duration(seconds: 1),
         enableWidgetBindingObserver: true,
         run: () => runs++,
@@ -92,9 +92,11 @@ void main() {
     await disposeApp(tester);
   });
 
-  testWidgets('AutoRefreshBuilder waits for its initial delay', (tester) async {
+  testWidgets('MyAutoRefreshBuilder waits for its initial delay', (
+    tester,
+  ) async {
     var runs = 0;
-    Widget build(int delay) => AutoRefreshBuilder(
+    Widget build(int delay) => MyAutoRefreshBuilder(
       duration: const Duration(seconds: 1),
       initialDelay: delay,
       run: () => runs++,
@@ -113,12 +115,12 @@ void main() {
     expect(runs, 1);
   });
 
-  testWidgets('DelayedBuilder shows placeholder, then the content', (
+  testWidgets('MyDelayedBuilder shows placeholder, then the content', (
     tester,
   ) async {
     await pumpApp(
       tester,
-      DelayedBuilder(
+      MyDelayedBuilder(
         delay: const Duration(milliseconds: 200),
         fadeDuration: const Duration(milliseconds: 100),
         alwaysTransition: true,
@@ -134,7 +136,7 @@ void main() {
 
     await tester.pumpWidget(
       buildTestApp(
-        DelayedBuilder(
+        MyDelayedBuilder(
           stillLoading: true,
           builder: (context) => const Text('never'),
         ),
@@ -143,25 +145,25 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('never'), findsNothing);
     await tester.pumpWidget(
-      buildTestApp(DelayedBuilder(builder: (context) => const Text('now'))),
+      buildTestApp(MyDelayedBuilder(builder: (context) => const Text('now'))),
     );
     await tester.pumpAndSettle();
     expect(find.text('now'), findsOneWidget);
     await disposeApp(tester);
   });
 
-  testWidgets('FocusableControlBuilder reports press, hover and focus', (
+  testWidgets('MyFocusableControlBuilder reports press, hover and focus', (
     tester,
   ) async {
     var presses = 0;
     var longPresses = 0;
     var hoverChanges = 0;
     var focusChanges = 0;
-    late FocusableControlState state;
+    late MyFocusableControlState state;
     await pumpApp(
       tester,
       Center(
-        child: FocusableControlBuilder(
+        child: MyFocusableControlBuilder(
           semanticButtonLabel: 'control',
           onPressed: () => presses++,
           onLongPressed: () => longPresses++,
@@ -201,7 +203,7 @@ void main() {
     await disposeApp(tester);
   });
 
-  testWidgets('FocusableControlBuilder tracks focus and highlight apart', (
+  testWidgets('MyFocusableControlBuilder tracks focus and highlight apart', (
     tester,
   ) async {
     final manager = FocusManager.instance;
@@ -210,11 +212,11 @@ void main() {
     manager.highlightStrategy = FocusHighlightStrategy.alwaysTraditional;
 
     final focused = <bool>[];
-    late FocusableControlState state;
+    late MyFocusableControlState state;
     await pumpApp(
       tester,
       Center(
-        child: FocusableControlBuilder(
+        child: MyFocusableControlBuilder(
           onPressed: () {},
           onFocusChanged: (_, control) => focused.add(control.isFocused),
           builder: (context, control) {
@@ -244,14 +246,14 @@ void main() {
     await disposeApp(tester);
   });
 
-  testWidgets('disabled FocusableControlBuilder ignores presses', (
+  testWidgets('disabled MyFocusableControlBuilder ignores presses', (
     tester,
   ) async {
     var presses = 0;
     await pumpApp(
       tester,
       Center(
-        child: FocusableControlBuilder(
+        child: MyFocusableControlBuilder(
           enabled: false,
           onPressed: () => presses++,
           builder: (context, control) =>
@@ -368,24 +370,24 @@ void main() {
       await disposeApp(tester);
     });
 
-    testWidgets('FutureOrBuilder handles sync values and futures', (
+    testWidgets('MyFutureOrBuilder handles sync values and futures', (
       tester,
     ) async {
       await pumpApp(
         tester,
         Column(
           children: [
-            FutureOrBuilder<int>(
+            MyFutureOrBuilder<int>(
               future: 3,
               inProgress: const Text('progress'),
               onSuccess: (data) => Text('sync $data'),
             ),
-            FutureOrBuilder<int?>(
+            MyFutureOrBuilder<int?>(
               future: null,
               inProgress: const Text('empty'),
               onSuccess: (data) => Text('sync $data'),
             ),
-            FutureOrBuilder<int>(
+            MyFutureOrBuilder<int>(
               future: Future.value(4),
               inProgress: const Text('progress'),
               onSuccess: (data) => Text('async $data'),
@@ -425,11 +427,11 @@ void main() {
     });
   });
 
-  testWidgets('HoverBuilder rebuilds on hover', (tester) async {
+  testWidgets('MyHoverBuilder rebuilds on hover', (tester) async {
     await pumpApp(
       tester,
       Center(
-        child: HoverBuilder(
+        child: MyHoverBuilder(
           builder: (context, hovering) => SizedBox(
             width: 80,
             height: 40,
@@ -451,14 +453,14 @@ void main() {
     await disposeApp(tester);
   });
 
-  testWidgets('KeepAliveWrapper keeps an off-screen item alive', (
+  testWidgets('MyKeepAliveWrapper keeps an off-screen item alive', (
     tester,
   ) async {
     await pumpApp(
       tester,
       ListView(
         children: [
-          const KeepAliveWrapper(child: Text('kept')),
+          const MyKeepAliveWrapper(child: Text('kept')),
           for (var i = 0; i < 30; i++) SizedBox(height: 100, child: Text('$i')),
         ],
       ),
@@ -472,28 +474,28 @@ void main() {
   testWidgets('lifecycle handlers receive state changes', (tester) async {
     final mixinStates = <AppLifecycleState>[];
     final handlerStates = <AppLifecycleState>[];
-    final handler = LifecycleEventHandler.listenLifecycle(
+    final handler = MyLifecycleEventHandler.listenLifecycle(
       onChangeState: handlerStates.add,
     );
-    addTearDown(() => LifecycleEventHandler.unlistenLifecycle(handler));
+    addTearDown(() => MyLifecycleEventHandler.unlistenLifecycle(handler));
     await pumpApp(tester, _LifecycleProbe(mixinStates));
 
     tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
     tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.hidden);
     tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
-    expect(LifecycleEventHandler.isPaused, isTrue);
-    expect(LifecycleEventHandler.statePrevious, AppLifecycleState.hidden);
+    expect(MyLifecycleEventHandler.isPaused, isTrue);
+    expect(MyLifecycleEventHandler.statePrevious, AppLifecycleState.hidden);
     tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.hidden);
     tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
     tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
-    expect(LifecycleEventHandler.stateCurrent.isResume, isTrue);
+    expect(MyLifecycleEventHandler.stateCurrent.isResume, isTrue);
     expect(AppLifecycleState.inactive.isInactive, isTrue);
     expect(mixinStates, contains(AppLifecycleState.paused));
     expect(handlerStates.last, AppLifecycleState.resumed);
     await disposeApp(tester);
   });
 
-  testWidgets('ListenablesBuilder rebuilds when any listenable fires', (
+  testWidgets('MyListenablesBuilder rebuilds when any listenable fires', (
     tester,
   ) async {
     final a = ValueNotifier(0);
@@ -503,7 +505,7 @@ void main() {
     var builds = 0;
     await pumpApp(
       tester,
-      ListenablesBuilder(
+      MyListenablesBuilder(
         listenables: [a, b, null],
         buildWhen: () => a.value != 99,
         builder: (context) {
@@ -525,7 +527,7 @@ void main() {
 
     await tester.pumpWidget(
       buildTestApp(
-        ListenablesBuilder(
+        MyListenablesBuilder(
           listenables: [b],
           threshold: const Duration(hours: 1),
           builder: (context) => Text('only ${b.value}'),
@@ -539,14 +541,14 @@ void main() {
     await disposeApp(tester);
   });
 
-  testWidgets('ListenablesBuilder shows the last change after a threshold', (
+  testWidgets('MyListenablesBuilder shows the last change after a threshold', (
     tester,
   ) async {
     final a = ValueNotifier(0);
     addTearDown(a.dispose);
     await pumpApp(
       tester,
-      ListenablesBuilder(
+      MyListenablesBuilder(
         listenables: [a],
         threshold: const Duration(milliseconds: 200),
         builder: (context) => Text('v${a.value}'),
@@ -565,11 +567,11 @@ void main() {
     await disposeApp(tester);
   });
 
-  testWidgets('ScrollControllerBuilder reports scrolling', (tester) async {
+  testWidgets('MyScrollControllerBuilder reports scrolling', (tester) async {
     final offsets = <double>[];
     await pumpApp(
       tester,
-      ScrollControllerBuilder(
+      MyScrollControllerBuilder(
         listener: (controller) => offsets.add(controller.offset),
         builder: (context, controller) => ListView(
           controller: controller,
@@ -584,10 +586,10 @@ void main() {
     await disposeApp(tester);
   });
 
-  testWidgets('ValueBuilder updates its value', (tester) async {
+  testWidgets('MyValueBuilder updates its value', (tester) async {
     await pumpApp(
       tester,
-      ValueBuilder<int>(
+      MyValueBuilder<int>(
         initialValue: 1,
         builder: (context, setValue, value) => TextButton(
           onPressed: () => setValue((value ?? 0) + 1),
@@ -602,13 +604,13 @@ void main() {
     await disposeApp(tester);
   });
 
-  testWidgets('ValueBuilder setValue schedules a frame when idle', (
+  testWidgets('MyValueBuilder setValue schedules a frame when idle', (
     tester,
   ) async {
     late int? Function(int?) setter;
     await pumpApp(
       tester,
-      ValueBuilder<int>(
+      MyValueBuilder<int>(
         initialValue: 1,
         builder: (context, setValue, value) {
           setter = setValue;
@@ -625,14 +627,14 @@ void main() {
     await disposeApp(tester);
   });
 
-  testWidgets('ValueLayoutBuilder passes value and constraints', (
+  testWidgets('MyValueLayoutBuilder passes value and constraints', (
     tester,
   ) async {
-    final c1 = BoxValueConstraints<int>(
+    final c1 = MyBoxValueConstraints<int>(
       value: 1,
       constraints: const BoxConstraints(maxWidth: 10),
     );
-    final c2 = BoxValueConstraints<int>(
+    final c2 = MyBoxValueConstraints<int>(
       value: 1,
       constraints: const BoxConstraints(maxWidth: 10),
     );
@@ -647,7 +649,7 @@ void main() {
         height: 60,
         child: _ValueBox(
           value: value,
-          child: ValueLayoutBuilder<int>(
+          child: MyValueLayoutBuilder<int>(
             builder: (context, constraints) => GestureDetector(
               onTap: () => taps++,
               child: Text('w=${constraints.maxWidth} v=${constraints.value}'),
@@ -662,7 +664,7 @@ void main() {
     expect(find.text('w=120.0 v=2'), findsOneWidget);
     await tester.tap(find.text('w=120.0 v=2'));
     expect(taps, 1);
-    expect(find.byType(ValueLayoutBuilder<int>), findsOneWidget);
+    expect(find.byType(MyValueLayoutBuilder<int>), findsOneWidget);
     await disposeApp(tester);
   });
 }

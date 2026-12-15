@@ -3,27 +3,24 @@ import 'package:material_ui/material_ui.dart';
 
 /// A utility class for handling clipboard operations.
 ///
-/// The `Clipboard` class provides static methods to copy text to the clipboard
+/// The `MyClipboard` class provides static methods to copy text to the clipboard
 /// and paste text from the clipboard. It includes an optional callback for the
 /// copy operation.
 ///
 /// Example usage:
 /// ```dart
 /// // Copying text to the clipboard
-/// Clipboard.copy('Hello, World!', onCopy: () {
+/// MyClipboard.copy('Hello, World!', onCopy: () {
 ///   print('Text copied to clipboard');
 /// });
 ///
 /// // Pasting text from the clipboard
 /// Future<void> pasteText() async {
-///   String text = await Clipboard.paste();
+///   String text = await MyClipboard.paste();
 ///   print('Pasted text: $text');
 /// }
 /// ```
-sealed class Clipboard {
-  // Private constructor to prevent instantiation
-  Clipboard._();
-
+abstract final class MyClipboard {
   /// Copies the provided [text] to the clipboard.
   ///
   /// This method copies the given [text] to the clipboard and optionally calls
@@ -34,7 +31,7 @@ sealed class Clipboard {
   ///
   /// Example usage:
   /// ```dart
-  /// Clipboard.copy('Hello, World!', onCopy: () {
+  /// MyClipboard.copy('Hello, World!', onCopy: () {
   ///   print('Text copied to clipboard');
   /// });
   /// ```
@@ -52,7 +49,7 @@ sealed class Clipboard {
   /// Example usage:
   /// ```dart
   /// Future<void> pasteText() async {
-  ///   String text = await Clipboard.paste();
+  ///   String text = await MyClipboard.paste();
   ///   print('Pasted text: $text');
   /// }
   /// ```

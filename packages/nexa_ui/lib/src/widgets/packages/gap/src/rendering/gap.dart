@@ -3,7 +3,7 @@ import 'package:flutter/rendering.dart';
 /// A render object that takes a fixed extent in the main axis of its parent
 /// [RenderFlex].
 ///
-/// It is the render object behind [Gap].
+/// It is the render object behind [MyGap].
 class RenderGap extends RenderBox {
   /// Creates a render object with the given extents, optional [color] and the
   /// [fallbackDirection] used outside of a flex.
@@ -129,7 +129,7 @@ class RenderGap extends RenderBox {
       }
     } else {
       throw FlutterError(
-        'A Gap widget must be placed directly inside a Flex widget '
+        'A MyGap widget must be placed directly inside a Flex widget '
         'or its fallbackDirection must not be null',
       );
     }

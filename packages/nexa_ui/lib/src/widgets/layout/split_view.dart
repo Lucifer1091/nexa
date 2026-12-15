@@ -1,9 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 
 /// Shows navigation beside content when enough width is available.
-class SplitView extends StatelessWidget {
-  /// Creates a [SplitView].
-  const SplitView({
+class MySplitView extends StatelessWidget {
+  /// Creates a [MySplitView].
+  const MySplitView({
     required this.navigationBuilder,
     required this.contentBuilder,
     super.key,
@@ -33,7 +33,7 @@ class SplitView extends StatelessWidget {
 class _SplitViewBody extends StatefulWidget {
   const _SplitViewBody({required this.view});
 
-  final SplitView view;
+  final MySplitView view;
 
   @override
   State<_SplitViewBody> createState() => _SplitViewBodyState();
@@ -42,7 +42,7 @@ class _SplitViewBody extends StatefulWidget {
 class _SplitViewBodyState extends State<_SplitViewBody> {
   // Moves the content between the single and split layouts without
   // remounting it, so its state survives crossing the breakpoint.
-  final GlobalKey _contentKey = GlobalKey(debugLabel: 'SplitView.content');
+  final GlobalKey _contentKey = GlobalKey(debugLabel: 'MySplitView.content');
 
   @override
   Widget build(BuildContext context) {

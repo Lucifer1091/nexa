@@ -139,7 +139,7 @@ class MyImageDialog extends StatelessWidget {
           content: content,
           contentColor: contentColor,
         ),
-        const Gap(24),
+        const MyGap(24),
         _horizontalButtons(context),
       ],
     );
@@ -162,7 +162,7 @@ class MyImageDialog extends StatelessWidget {
           padding: const EdgeInsets.only(top: 24),
           child: ClipRRect(child: _buildImage(context)),
         ),
-        const Gap(24),
+        const MyGap(24),
         _horizontalButtons(context),
       ],
     );
@@ -181,7 +181,7 @@ class MyImageDialog extends StatelessWidget {
               ),
           child: _buildImage(context),
         ),
-        const Gap(24),
+        const MyGap(24),
         _horizontalButtons(context),
       ],
     );

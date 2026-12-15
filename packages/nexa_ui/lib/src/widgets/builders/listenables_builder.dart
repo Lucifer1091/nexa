@@ -2,12 +2,12 @@ import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
 
-/// [ListenablesBuilder]
+/// [MyListenablesBuilder]
 ///
 /// A widget that rebuilds itself when any of the provided [Listenable] objects notify their listeners.
 /// This allows for responsive and dynamic UI updates based on changes in multiple [Listenable] sources.
 ///
-/// The `ListenablesBuilder` widget is designed to listen to a collection of [Listenable] objects,
+/// The `MyListenablesBuilder` widget is designed to listen to a collection of [Listenable] objects,
 /// such as [ValueNotifier], [ChangeNotifier], or custom [Listenable] instances. When any of the
 /// specified `listenables` notify their listeners of changes, the widget will trigger a rebuild,
 /// ensuring that the UI reflects the latest state.
@@ -21,14 +21,14 @@ import 'package:material_ui/material_ui.dart';
 ///   state changes, helping to avoid performance issues and UI flickering.
 /// **Example:**
 /// ```dart
-/// ListenablesBuilder(
+/// MyListenablesBuilder(
 ///   listenables: [myValueNotifier1, myChangeNotifier],
 ///   builder: (context) => Text('Value 1: ${myValueNotifier1.value}, Value 2: ${myChangeNotifier.someProperty}'),
 /// );
 /// ```
-class ListenablesBuilder extends StatefulWidget {
-  /// Creates a [ListenablesBuilder].
-  const ListenablesBuilder({
+class MyListenablesBuilder extends StatefulWidget {
+  /// Creates a [MyListenablesBuilder].
+  const MyListenablesBuilder({
     required this.listenables,
     required this.builder,
     this.buildWhen,
@@ -55,15 +55,15 @@ class ListenablesBuilder extends StatefulWidget {
   final Duration? threshold;
 
   @override
-  State<ListenablesBuilder> createState() => _ListenablesBuilderState();
+  State<MyListenablesBuilder> createState() => _ListenablesBuilderState();
 }
 
-class _ListenablesBuilderState extends State<ListenablesBuilder> {
+class _ListenablesBuilderState extends State<MyListenablesBuilder> {
   DateTime? _lastBuildTime;
   final Set<Listenable> _activeListenables = {}; // Track active listeners
 
   /// A trailing rebuild scheduled for a change that arrived within
-  /// [ListenablesBuilder.threshold] of the previous rebuild.
+  /// [MyListenablesBuilder.threshold] of the previous rebuild.
   Timer? _trailing;
 
   @override
@@ -115,7 +115,7 @@ class _ListenablesBuilderState extends State<ListenablesBuilder> {
   }
 
   @override
-  void didUpdateWidget(ListenablesBuilder oldWidget) {
+  void didUpdateWidget(MyListenablesBuilder oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.listenables != widget.listenables) {
       _removeListeners();

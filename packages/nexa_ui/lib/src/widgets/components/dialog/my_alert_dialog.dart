@@ -175,7 +175,7 @@ class MyAlertDialog extends StatelessWidget {
             contentMaxHeight: contentMaxHeight,
             padding: padding,
           ),
-          const Gap(24),
+          const MyGap(24),
           if (_vertical)
             _verticalButtons(context)
           else
@@ -230,7 +230,7 @@ class MyAlertDialog extends StatelessWidget {
 
       widgets.add(btn);
       if (index < _buttons.length - 1) {
-        widgets.add(const Gap(12));
+        widgets.add(const MyGap(12));
       }
     });
 

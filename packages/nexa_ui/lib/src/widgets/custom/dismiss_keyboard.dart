@@ -4,9 +4,9 @@ import 'package:material_ui/material_ui.dart';
 ///
 /// Taps on any part of [child], including empty space, remove the focus from
 /// the focused input.
-class DismissKeyboard extends StatelessWidget {
+class MyDismissKeyboard extends StatelessWidget {
   /// Creates a widget that dismisses the keyboard when [child] is tapped.
-  const DismissKeyboard({required this.child, super.key});
+  const MyDismissKeyboard({required this.child, super.key});
 
   /// The widget to wrap.
   final Widget child;
@@ -45,10 +45,10 @@ class DismissKeyboard extends StatelessWidget {
 ///   key: Get.nestedKey(AppStrings.GET_NESTED_KEY_1),
 ///   onGenerateRoute: AppPages.onGenerateRoute,
 ///   initialRoute: _initialRouteName,
-///   observers: [KeyboardDismissalNavigatorObserver()],
+///   observers: [MyKeyboardDismissalNavigatorObserver()],
 /// );
 /// ```
-class KeyboardDismissalNavigatorObserver extends NavigatorObserver {
+class MyKeyboardDismissalNavigatorObserver extends NavigatorObserver {
   @override
   void didPush(Route<dynamic> route, Route<dynamic>? previousRoute) {
     FocusManager.instance.primaryFocus?.unfocus();

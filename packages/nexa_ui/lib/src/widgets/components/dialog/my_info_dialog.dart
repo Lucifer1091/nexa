@@ -130,7 +130,7 @@ class MyInfoDialog extends StatelessWidget {
                   ),
                 ),
               ),
-              const Gap(24),
+              const MyGap(24),
               _buildButton(context),
             ],
           );

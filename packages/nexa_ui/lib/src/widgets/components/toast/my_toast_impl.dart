@@ -119,11 +119,11 @@ class _MyToastImpl {
     if (_isStackExpanded(_alignedToasts(toast))) _rebuildAlignedToasts(toast);
   }
 
-  static ToastController _showToast({
+  static MyToastHandle _showToast({
     required Alignment alignment,
     required bool expandOnHover,
     required Widget Function({
-      required ToastController controller,
+      required MyToastHandle controller,
       required _ActiveToastOverlay toast,
     })
     builder,
@@ -136,7 +136,7 @@ class _MyToastImpl {
       overlayState: overlayState,
     );
 
-    if (resolvedOverlayState == null) return ToastController.empty();
+    if (resolvedOverlayState == null) return MyToastHandle.empty();
 
     final CapturedThemes? capturedThemes = (context?.mounted ?? false)
         ? InheritedTheme.capture(
@@ -150,7 +150,7 @@ class _MyToastImpl {
     late final _ActiveToastOverlay activeToast;
     var closed = false;
 
-    final toastController = ToastController(
+    final toastController = MyToastHandle(
       id: toastId,
       close: () {
         if (closed) return;
@@ -210,14 +210,14 @@ class _MyToastImpl {
   }
 
   /// If [overlayState] is provided, then [context] will not be used.
-  static ToastController slide({
+  static MyToastHandle slide({
     required Widget title,
     BuildContext? context,
     OverlayState? overlayState,
     Widget? leading,
     Widget? trailing,
-    SlidingToastSetting toastSetting = const SlidingToastSetting(),
-    ToastStyle toastStyle = const ToastStyle(),
+    MySlidingToastSetting toastSetting = const MySlidingToastSetting(),
+    MyToastStyle toastStyle = const MyToastStyle(),
     void Function()? onDisposed,
     void Function()? onTapped,
   }) {

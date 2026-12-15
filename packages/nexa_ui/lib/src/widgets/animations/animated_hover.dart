@@ -3,11 +3,11 @@ import 'dart:async' show unawaited;
 import 'package:material_ui/material_ui.dart';
 
 /// Adds a tilt-and-depth hover effect around a custom child.
-class AnimatedHover extends StatefulWidget {
-  /// Creates an [AnimatedHover].
+class MyAnimatedHover extends StatefulWidget {
+  /// Creates an [MyAnimatedHover].
   ///
   /// [depth] must be zero or greater.
-  const AnimatedHover({
+  const MyAnimatedHover({
     required this.builder,
     super.key,
     this.onTap,
@@ -32,11 +32,11 @@ class AnimatedHover extends StatefulWidget {
   final GestureTapCallback? onTap;
 
   @override
-  State<AnimatedHover> createState() => _AnimatedHoverState();
+  State<MyAnimatedHover> createState() => _AnimatedHoverState();
 }
 
-/// State for [AnimatedHover].
-class _AnimatedHoverState extends State<AnimatedHover>
+/// State for [MyAnimatedHover].
+class _AnimatedHoverState extends State<MyAnimatedHover>
     with SingleTickerProviderStateMixin {
   static const BorderRadius _outerBorderRadius = BorderRadius.all(
     Radius.circular(15),

@@ -12,7 +12,7 @@ import './my_picker_item.dart';
 import './no_wave_behavior.dart';
 
 /// Called with the picker's selection, one entry per column.
-typedef MultiPickerCallback = void Function(List selected);
+typedef MyMultiPickerCallback = void Function(List selected);
 
 /// A bottom-sheet style picker with one scrolling column for each list in
 /// [data].
@@ -52,12 +52,12 @@ class MyMultiPicker extends StatelessWidget {
   /// Called with the selected index of each column when confirm is pressed.
   ///
   /// The picker does not close itself.
-  final MultiPickerCallback? onConfirm;
+  final MyMultiPickerCallback? onConfirm;
 
   /// Called with the selected index of each column when cancel is pressed.
   ///
   /// If null, the picker pops the current route instead.
-  final MultiPickerCallback? onCancel;
+  final MyMultiPickerCallback? onCancel;
 
   /// The options of each column.
   final List<List<String>> data;
@@ -107,7 +107,7 @@ class MyMultiPicker extends StatelessWidget {
   final double? topRadius;
 
   /// Computes the text style of rows from their distance to the selected row.
-  final ItemDistanceCalculator? itemDistanceCalculator;
+  final MyItemDistanceCalculator? itemDistanceCalculator;
 
   /// The padding around the picker.
   ///
@@ -298,7 +298,7 @@ class MyMultiPicker extends StatelessWidget {
       context: context,
       removeTop: true,
       child: ScrollConfiguration(
-        behavior: NoWaveBehavior(),
+        behavior: MyNoWaveBehavior(),
         child: ListWheelScrollView.useDelegate(
           itemExtent: pickerHeight / pickerItemCount,
           diameterRatio: 100,
@@ -369,12 +369,12 @@ class MyMultiLinkedPicker extends StatefulWidget {
   /// Called with the selected value of each column when confirm is pressed.
   ///
   /// The picker does not close itself.
-  final MultiPickerCallback? onConfirm;
+  final MyMultiPickerCallback? onConfirm;
 
   /// Called with the selected value of each column when cancel is pressed.
   ///
   /// If null, the picker pops the current route instead.
-  final MultiPickerCallback? onCancel;
+  final MyMultiPickerCallback? onCancel;
 
   /// The initially selected value of each column.
   ///
@@ -441,7 +441,7 @@ class MyMultiLinkedPicker extends StatefulWidget {
   final double? topRadius;
 
   /// Computes the text style of rows from their distance to the selected row.
-  final ItemDistanceCalculator? itemDistanceCalculator;
+  final MyItemDistanceCalculator? itemDistanceCalculator;
 
   /// Builds a custom row; see [MyPickerItemBuilder].
   final MyPickerItemBuilder? itemBuilder;
@@ -451,7 +451,7 @@ class MyMultiLinkedPicker extends StatefulWidget {
 }
 
 class _MyMultiLinkedPickerState extends State<MyMultiLinkedPicker> {
-  late MultiLinkedPickerModel model;
+  late MyMultiLinkedPickerModel model;
 
   double pickerHeight = 0;
 
@@ -461,7 +461,7 @@ class _MyMultiLinkedPickerState extends State<MyMultiLinkedPicker> {
   void initState() {
     super.initState();
     pickerHeight = widget.pickerHeight;
-    model = MultiLinkedPickerModel(
+    model = MyMultiLinkedPickerModel(
       data: widget.data,
       columnNum: widget.columnNum,
       initialData: widget.selectedData,
@@ -573,7 +573,7 @@ class _MyMultiLinkedPickerState extends State<MyMultiLinkedPicker> {
       context: context,
       removeTop: true,
       child: ScrollConfiguration(
-        behavior: NoWaveBehavior(),
+        behavior: MyNoWaveBehavior(),
         child: ListWheelScrollView.useDelegate(
           itemExtent: pickerHeight / widget.pickerItemCount,
           diameterRatio: 100,
@@ -675,10 +675,10 @@ class _MyMultiLinkedPickerState extends State<MyMultiLinkedPicker> {
 
 /// The state behind a [MyMultiLinkedPicker]: the selected values and the
 /// options of each column.
-class MultiLinkedPickerModel {
+class MyMultiLinkedPickerModel {
   /// Creates the model for [columnNum] columns, selecting [initialData] where
   /// it matches the options.
-  MultiLinkedPickerModel({
+  MyMultiLinkedPickerModel({
     required this.data,
     required this.columnNum,
     required List initialData,

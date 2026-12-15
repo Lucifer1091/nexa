@@ -230,7 +230,7 @@ Owned public members:
 
 ### Purpose
 
-A full-screen page that shows a gallery of zoomable images.
+A grid of image thumbnails that reports taps.
 
 ### Setup and platform
 
@@ -258,38 +258,7 @@ import 'package:nexa_ui/components/media.dart';
 
 ### Related public symbols
 
-`GalleryImageViewWrapper`, `MyImageGrid`, `MyImageModel`, `MyImageViewer`, `MyThumbnailAlignment`, `MyThumbnailShape`, `MyThumbnailStyle`
-
-### `GalleryImageViewWrapper`
-
-- Kind: class
-- Import: `package:nexa_ui/components/media.dart`
-- Source: `packages/nexa_ui/lib/src/widgets/components/image_viewer/my_gallery_view_wrapper.dart`
-- Signature: `class GalleryImageViewWrapper extends StatefulWidget`
-
-A full-screen page that shows a gallery of zoomable images.
-
-The images are shown in a swipeable page view with an optional app bar and
-thumbnail strip, and it can be closed by swiping vertically. Push it as a
-route, for example from the `onTap` of a `MyImageGrid`.
-
-Owned public members:
-- `State<StatefulWidget> createState ()`
-- `const GalleryImageViewWrapper ({required this.galleryItems, required this.minScale, required this.maxScale, required this.radius, required this.reverse, required this.showListInGalley, required this.showAppBar, required this.closeWhenSwipeUp, required this.closeWhenSwipeDown, this.titleGallery, this.backgroundColor, this.initialIndex, this.loadingWidget, this.errorWidget, super.key})`
-- `final BorderRadius? radius;`
-- `final Color? backgroundColor;`
-- `final List<MyImageModel> galleryItems;`
-- `final String? titleGallery;`
-- `final Widget? errorWidget;`
-- `final Widget? loadingWidget;`
-- `final bool closeWhenSwipeDown;`
-- `final bool closeWhenSwipeUp;`
-- `final bool reverse;`
-- `final bool showAppBar;`
-- `final bool showListInGalley;`
-- `final double maxScale;`
-- `final double minScale;`
-- `final int? initialIndex;`
+`MyImageGrid`, `MyImageModel`, `MyImageViewer`, `MyThumbnailAlignment`, `MyThumbnailShape`, `MyThumbnailStyle`
 
 ### `MyImageGrid`
 

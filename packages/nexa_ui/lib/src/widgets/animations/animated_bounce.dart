@@ -13,9 +13,9 @@ import 'package:material_ui/material_ui.dart';
 /// The child scales from [beginScale] (or a value derived from [value]) to
 /// [endScale] over [duration] using [curve], which defaults to an elastic
 /// curve.
-class AnimatedBounce extends StatefulWidget {
-  /// Creates an [AnimatedBounce].
-  const AnimatedBounce({
+class MyAnimatedBounce extends StatefulWidget {
+  /// Creates an [MyAnimatedBounce].
+  const MyAnimatedBounce({
     required this.child,
     super.key,
     this.duration = const Duration(milliseconds: 1000),
@@ -53,10 +53,10 @@ class AnimatedBounce extends StatefulWidget {
   final Alignment alignment;
 
   @override
-  State<AnimatedBounce> createState() => _AnimatedBounceState();
+  State<MyAnimatedBounce> createState() => _AnimatedBounceState();
 }
 
-class _AnimatedBounceState extends State<AnimatedBounce>
+class _AnimatedBounceState extends State<MyAnimatedBounce>
     with SingleTickerProviderStateMixin {
   late AnimationController _controller;
   late CurvedAnimation _curvedAnimation;
@@ -71,7 +71,7 @@ class _AnimatedBounceState extends State<AnimatedBounce>
   }
 
   @override
-  void didUpdateWidget(covariant AnimatedBounce oldWidget) {
+  void didUpdateWidget(covariant MyAnimatedBounce oldWidget) {
     super.didUpdateWidget(oldWidget);
 
     if (oldWidget.duration != widget.duration) {
