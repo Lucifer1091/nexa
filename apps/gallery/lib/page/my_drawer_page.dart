@@ -134,7 +134,7 @@ Widget _buildTitleSimple(BuildContext context) {
         visible: true,
         drawerTop: renderBox?.size.height,
         title: 'Title',
-        placement: MyDrawerPlacement.left,
+        placement: MyDrawerPlacement.start,
         items: List.generate(
           10,
           (index) => MyDrawerItem(title: _nums[index]),
@@ -157,7 +157,7 @@ Widget _buildBottomSimple(BuildContext context) {
         visible: true,
         drawerTop: renderBox?.size.height,
         title: 'Title',
-        placement: MyDrawerPlacement.left,
+        placement: MyDrawerPlacement.start,
         items: List.generate(
           10,
           (index) => MyDrawerItem(title: _nums[index]),

@@ -91,7 +91,7 @@ curve.
 Owned public members:
 - `State<MyAnimatedBounce> createState ()`
 - `const MyAnimatedBounce ({required this.child, super.key, this.duration = const Duration(milliseconds: 1000), this.curve = Curves.elasticOut, this.value = 0.2, this.beginScale, this.endScale = 1.0, this.alignment = Alignment.center})`
-- `final Alignment alignment;`
+- `final AlignmentGeometry alignment;`
 - `final Curve curve;`
 - `final Duration duration;`
 - `final Widget child;`
@@ -140,7 +140,7 @@ an equal child (same type and key) does not replay it; give [child] a new
 Owned public members:
 - `State<MyAnimatedFadeScale> createState ()`
 - `const MyAnimatedFadeScale ({required this.child, super.key, this.duration = const Duration(milliseconds: 300), this.delay = Duration.zero, this.curve = Curves.easeInOut, this.beginScale = 0.92, this.endScale = 1.0, this.beginOpacity = 0.0, this.endOpacity = 1.0, this.alignment = Alignment.center, this.reverseCurve, this.value})`
-- `final Alignment alignment;`
+- `final AlignmentGeometry alignment;`
 - `final Curve curve;`
 - `final Curve? reverseCurve;`
 - `final Duration delay;`
@@ -209,7 +209,7 @@ keyboard. Nothing happens while [enabled] is false.
 Owned public members:
 - `State<MyAnimatedOnTap> createState ()`
 - `const MyAnimatedOnTap ({required this.onTap, required this.child, super.key, this.scale = 0.95, this.duration = const Duration(milliseconds: 125), this.curve = Curves.easeOutSine, this.reverseCurve, this.alignment = Alignment.center, this.cursor = SystemMouseCursors.click, this.enabled = true, this.behavior = HitTestBehavior.deferToChild})`
-- `final Alignment alignment;`
+- `final AlignmentGeometry alignment;`
 - `final Curve curve;`
 - `final Curve? reverseCurve;`
 - `final Duration duration;`
@@ -237,7 +237,7 @@ a grid can feel slightly staggered instead of perfectly synchronized.
 Owned public members:
 - `State<MyAnimatedShake> createState ()`
 - `const MyAnimatedShake ({required this.child, super.key, this.enabled = true, this.duration = const Duration(milliseconds: 400), this.delay = Duration.zero, this.curve = Curves.linear, this.settleDuration = const Duration(milliseconds: 120), this.settleCurve = Curves.easeOut, this.rotationDegrees = 2, this.horizontalOffset = 0.4, this.verticalOffset = 0.6, this.alignment = Alignment.center})`
-- `final Alignment alignment;`
+- `final AlignmentGeometry alignment;`
 - `final Curve curve;`
 - `final Curve settleCurve;`
 - `final Duration delay;`
@@ -965,12 +965,17 @@ import 'package:nexa_ui/components.dart';
 Manually specifies the position of the [MyPortal] in the global
 coordinate system.
 
+By default the top start corner of the overlay content is placed on the
+bottom start corner of the portal child: the left corners in left-to-right
+text and the right corners in right-to-left text. Directional alignments
+are resolved with the ambient [Directionality]; [offset] is physical.
+
 Owned public members:
-- `MyAnchor copyWith ({Alignment? childAlignment, Alignment? overlayAlignment, Offset? offset})`
+- `MyAnchor copyWith ({AlignmentGeometry? childAlignment, AlignmentGeometry? overlayAlignment, Offset? offset})`
 - `bool operator == (Object other)`
-- `const MyAnchor ({this.childAlignment = Alignment.topLeft, this.overlayAlignment = Alignment.bottomLeft, this.offset = Offset.zero})`
-- `final Alignment childAlignment;`
-- `final Alignment overlayAlignment;`
+- `const MyAnchor ({this.childAlignment = AlignmentDirectional.topStart, this.overlayAlignment = AlignmentDirectional.bottomStart, this.offset = Offset.zero})`
+- `final AlignmentGeometry childAlignment;`
+- `final AlignmentGeometry overlayAlignment;`
 - `final Offset offset;`
 - `int get hashCode`
 - `static const center;`
@@ -992,12 +997,17 @@ resizes or the layout changes). It is flipped and clamped to stay within
 the safe viewport: the overlay bounds minus the keyboard (`viewInsets`),
 the system padding (`viewPadding`) and [viewportPadding].
 
+[followerAnchor], [targetAnchor] and [viewportPadding] may be directional
+([AlignmentDirectional], [EdgeInsetsDirectional]); they are resolved with
+the ambient [Directionality] of the portal. [offset] is physical (a
+positive `dx` always moves the overlay to the right).
+
 Owned public members:
 - `bool operator == (Object other)`
 - `const MyAnchorAuto ({this.offset = Offset.zero, this.followerAnchor = Alignment.topCenter, this.targetAnchor = Alignment.bottomCenter, this.allowHorizontalFlip = true, this.allowVerticalFlip = true, this.viewportPadding = const EdgeInsets.all(8)})`
-- `final Alignment followerAnchor;`
-- `final Alignment targetAnchor;`
-- `final EdgeInsets viewportPadding;`
+- `final AlignmentGeometry followerAnchor;`
+- `final AlignmentGeometry targetAnchor;`
+- `final EdgeInsetsGeometry viewportPadding;`
 - `final Offset offset;`
 - `final bool allowHorizontalFlip;`
 - `final bool allowVerticalFlip;`
@@ -1027,20 +1037,20 @@ A wrapper around the [Border] class with a reasonable merge.
 {@endtemplate}
 
 Owned public members:
-- `MyBorder copyWith ({EdgeInsetsGeometry? padding, MyBorderSide? top, MyBorderSide? right, MyBorderSide? bottom, MyBorderSide? left, BorderRadiusGeometry? radius, double? offset})`
+- `MyBorder copyWith ({EdgeInsetsGeometry? padding, MyBorderSide? top, MyBorderSide? end, MyBorderSide? bottom, MyBorderSide? start, BorderRadiusGeometry? radius, double? offset})`
 - `MyBorder merge (MyBorder? other)`
 - `String toString ()`
 - `bool get hasBorder`
 - `bool operator == (Object other)`
-- `const MyBorder ({this.canMerge = true, this.padding, this.radius, this.top, this.right, this.bottom, this.left, this.offset})`
+- `const MyBorder ({this.canMerge = true, this.padding, this.radius, this.top, this.end, this.bottom, this.start, this.offset})`
 - `const MyBorder.fromBorderSide (MyBorderSide side, {this.canMerge = true, this.padding, this.radius, this.offset})`
 - `const MyBorder.symmetric ({MyBorderSide? vertical, MyBorderSide? horizontal, this.canMerge = true, this.padding, this.radius, this.offset})`
 - `factory MyBorder.all ({bool canMerge = true, Color? color, double? width, BorderStyle? style, double? strokeAlign, EdgeInsetsGeometry? padding, BorderRadiusGeometry? radius, double? offset})`
 - `final BorderRadiusGeometry? radius;`
 - `final EdgeInsetsGeometry? padding;`
 - `final MyBorderSide? bottom;`
-- `final MyBorderSide? left;`
-- `final MyBorderSide? right;`
+- `final MyBorderSide? end;`
+- `final MyBorderSide? start;`
 - `final MyBorderSide? top;`
 - `final bool canMerge;`
 - `final double? offset;`
@@ -1095,7 +1105,7 @@ Owned public members:
 Adds [toBorder] to [MyBorder].
 
 Owned public members:
-- `Border toBorder ()`
+- `Border toBorder ({TextDirection? textDirection})`
 
 ### `MyDecoration`
 
@@ -1255,9 +1265,9 @@ system.
 
 Owned public members:
 - `bool operator == (Object other)`
-- `const MyGlobalAnchor (this.offset, {this.followerAnchor = Alignment.topLeft, this.allowHorizontalFlip = true, this.allowVerticalFlip = true, this.viewportPadding = const EdgeInsets.all(8)})`
-- `final Alignment followerAnchor;`
-- `final EdgeInsets viewportPadding;`
+- `const MyGlobalAnchor (this.offset, {this.followerAnchor = AlignmentDirectional.topStart, this.allowHorizontalFlip = true, this.allowVerticalFlip = true, this.viewportPadding = const EdgeInsets.all(8)})`
+- `final AlignmentGeometry followerAnchor;`
+- `final EdgeInsetsGeometry viewportPadding;`
 - `final Offset offset;`
 - `final bool allowHorizontalFlip;`
 - `final bool allowVerticalFlip;`
@@ -2181,11 +2191,11 @@ different type or key. Rebuilding with an equal child does not restart it.
 
 Owned public members:
 - `State<MyMarqueeWidget> createState ()`
-- `const MyMarqueeWidget ({required this.child, super.key, this.direction = Axis.horizontal, this.textDirection = TextDirection.ltr, this.marqueedirection = MyMarqueeDirection.twoDirection, this.animationDuration = const Duration(milliseconds: 3000), this.backDuration = const Duration(milliseconds: 3000), this.pauseDuration = const Duration(milliseconds: 1200)})`
+- `const MyMarqueeWidget ({required this.child, super.key, this.direction = Axis.horizontal, this.textDirection, this.marqueedirection = MyMarqueeDirection.twoDirection, this.animationDuration = const Duration(milliseconds: 3000), this.backDuration = const Duration(milliseconds: 3000), this.pauseDuration = const Duration(milliseconds: 1200)})`
 - `final Axis direction;`
 - `final Duration animationDuration, backDuration, pauseDuration;`
 - `final MyMarqueeDirection marqueedirection;`
-- `final TextDirection textDirection;`
+- `final TextDirection? textDirection;`
 - `final Widget child;`
 
 ### `MyOnDragStart`
@@ -2420,6 +2430,10 @@ The `Storyboard` widget allows for the display of a series of stories,
 each represented by a custom widget. It provides functionality for
 auto-play, manual navigation between stories, and displaying
 an optional header.
+
+Tapping the reading-end half (the right half in left-to-right text, the
+left half in right-to-left text) shows the next story; the other half
+shows the previous one. The progress bars fill from the reading start.
 
 Owned public members:
 - `State<MyStoryboard> createState ()`

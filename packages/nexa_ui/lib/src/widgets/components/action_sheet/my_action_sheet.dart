@@ -36,11 +36,13 @@ enum MyActionSheetAlign {
   /// Content is centered.
   center,
 
-  /// Content is aligned to the start edge.
-  left,
+  /// Content is aligned to the reading-start edge (the left in a
+  /// left-to-right layout, the right in right-to-left).
+  start,
 
-  /// Content is aligned to the end edge.
-  right,
+  /// Content is aligned to the reading-end edge (the right in a
+  /// left-to-right layout, the left in right-to-left).
+  end,
 }
 
 /// A bottom sheet that offers a set of actions to pick from.
@@ -276,7 +278,7 @@ class MyActionSheet {
   static void showGroupActionSheet(
     BuildContext context, {
     required List<MyActionSheetItem> items,
-    MyActionSheetAlign align = MyActionSheetAlign.left,
+    MyActionSheetAlign align = MyActionSheetAlign.start,
     String? cancelText,
     bool showCancel = true,
     MyActionSheetItemCallback? onSelected,

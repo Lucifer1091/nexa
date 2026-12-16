@@ -356,12 +356,12 @@ class _MyThemePickerDialogState extends State<MyThemePickerDialog> {
             ),
             const MyGap(8),
             MyDialogShrinkButtons(
-              leftBtn: MyDialogButtonOptions(
+              leadingBtn: MyDialogButtonOptions(
                 title: MyTranslations.of(context).cancel,
                 type: MyButtonType.outline,
                 action: () => Navigator.pop(context),
               ),
-              rightBtn: MyDialogButtonOptions(
+              trailingBtn: MyDialogButtonOptions(
                 title: MyTranslations.of(context).apply,
                 titleColor: context.colorScheme.primaryForeground,
                 action: () => Navigator.pop(context, _value),
@@ -664,7 +664,7 @@ class _ThemePreview extends StatelessWidget {
                           scheme.chart5,
                         ])
                           Padding(
-                            padding: const EdgeInsets.only(left: 5),
+                            padding: const EdgeInsetsDirectional.only(start: 5),
                             child: DecoratedBox(
                               decoration: BoxDecoration(
                                 color: color,

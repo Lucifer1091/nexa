@@ -54,9 +54,9 @@ class MyCheckboxFormField extends MyFormBuilderField<bool> {
              subtitle: subtitle,
              shape: shape,
              showDivider: showDivider,
-             checkBoxLeftSpace: 0,
+             checkBoxStartSpace: 0,
              insetSpacing: 0,
-             subtitlePadding: EdgeInsets.only(right: 16, left: 32),
+             subtitlePadding: EdgeInsetsDirectional.only(end: 16, start: 32),
              margin: EdgeInsets.zero,
            );
          },

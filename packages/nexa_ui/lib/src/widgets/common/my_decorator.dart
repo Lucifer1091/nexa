@@ -113,7 +113,9 @@ class MyDecorator extends StatelessWidget {
         ),
       ),
       final MyBorder? border => BoxDecoration(
-        border: true == border?.hasBorder ? border?.toBorder() : null,
+        border: true == border?.hasBorder
+            ? border?.toBorder(textDirection: textDirection)
+            : null,
         borderRadius: effectiveDecoration.shape == BoxShape.circle
             ? null
             : border?.radius,
@@ -144,7 +146,7 @@ class MyDecorator extends StatelessWidget {
       child: CustomPaint(
         foregroundPainter: showSecondary
             ? _MyOutwardBorderPainter(
-                border: secondaryBorder.toBorder(),
+                border: secondaryBorder.toBorder(textDirection: textDirection),
                 offset: secondaryBorder.offset ?? 0,
                 radius:
                     secondaryBorder.radius?.resolve(textDirection) ??

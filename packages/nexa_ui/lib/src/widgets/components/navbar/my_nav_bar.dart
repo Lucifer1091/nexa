@@ -63,10 +63,14 @@ class MyNavBar extends StatelessWidget {
   final ShapeBorder itemShape;
 
   /// A convenience field for the margin surrounding the entire widget.
-  final EdgeInsets margin;
+  final EdgeInsetsGeometry margin;
 
   /// The padding of each item.
-  final EdgeInsets itemPadding;
+  ///
+  /// While an item is selected its title slides out after the icon, in
+  /// reading order: the start padding stays before the icon and the end
+  /// padding moves after the title.
+  final EdgeInsetsGeometry itemPadding;
 
   /// The transition duration
   final Duration duration;
@@ -80,11 +84,16 @@ class MyNavBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = MyTheme.of(context);
+    final TextDirection textDirection = Directionality.of(context);
+    final EdgeInsets padding = itemPadding.resolve(textDirection);
+    final bool ltr = textDirection == TextDirection.ltr;
+    final double startPadding = ltr ? padding.left : padding.right;
+    final double endPadding = ltr ? padding.right : padding.left;
 
     return ColoredBox(
       color: backgroundColor ?? context.colorScheme.secondary,
       child: SafeArea(
-        minimum: margin,
+        minimum: margin.resolve(textDirection),
         child: Row(
           /// Using a different alignment when there are 2 items or less
           /// so it behaves the same as BottomNavigationBar.
@@ -124,11 +133,13 @@ class MyNavBar extends StatelessWidget {
                       behavior: HitTestBehavior.opaque,
                       onTap: () => onTap?.call(index),
                       child: Padding(
-                        padding:
-                            itemPadding -
-                            (Directionality.of(context) == TextDirection.ltr
-                                ? EdgeInsets.only(right: itemPadding.right * t)
-                                : EdgeInsets.only(left: itemPadding.left * t)),
+                        // The end padding moves to the title as it opens.
+                        padding: EdgeInsetsDirectional.fromSTEB(
+                          startPadding,
+                          padding.top,
+                          endPadding * (1 - t),
+                          padding.bottom,
+                        ),
                         child: Row(
                           children: [
                             IconTheme(
@@ -146,20 +157,13 @@ class MyNavBar extends StatelessWidget {
                             ),
                             IntrinsicHeight(
                               child: Align(
-                                alignment: const Alignment(-0.2, 0),
+                                alignment: const AlignmentDirectional(-0.2, 0),
                                 widthFactor: t,
                                 child: Padding(
-                                  padding:
-                                      Directionality.of(context) ==
-                                          TextDirection.ltr
-                                      ? EdgeInsets.only(
-                                          left: itemPadding.left / 2,
-                                          right: itemPadding.right,
-                                        )
-                                      : EdgeInsets.only(
-                                          left: itemPadding.left,
-                                          right: itemPadding.right / 2,
-                                        ),
+                                  padding: EdgeInsetsDirectional.only(
+                                    start: startPadding / 2,
+                                    end: endPadding,
+                                  ),
                                   child: DefaultTextStyle.merge(
                                     style: context.textTheme.bodyMedium
                                         .copyWith(

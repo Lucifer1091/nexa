@@ -99,7 +99,7 @@ class _MyInputViewPageState extends State<MyInputViewPage> {
                         MyCell(
                           title: 'Enabled',
                           hover: false,
-                          rightIconWidget: MySwitch(
+                          trailingIconWidget: MySwitch(
                             isOn: enabled,
                             onChanged: (value) {
                               setState(() => enabled = value);
@@ -111,7 +111,7 @@ class _MyInputViewPageState extends State<MyInputViewPage> {
                         MyCell(
                           title: 'Obscure',
                           hover: false,
-                          rightIconWidget: MySwitch(
+                          trailingIconWidget: MySwitch(
                             isOn: obscure,
                             onChanged: (value) {
                               setState(() => obscure = value);

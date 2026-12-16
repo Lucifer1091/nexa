@@ -415,6 +415,9 @@ import 'package:nexa_ui/components.dart';
 
 Shows navigation beside content when enough width is available.
 
+The navigation pane sits on the reading-start side: the left in
+left-to-right text, the right in right-to-left text.
+
 Owned public members:
 - `Widget build (BuildContext context)`
 - `const MySplitView ({required this.navigationBuilder, required this.contentBuilder, super.key, this.breakpoint = 600, this.navigationWidth = 300})`

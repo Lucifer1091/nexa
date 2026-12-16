@@ -16,6 +16,11 @@ sealed class MyAnchorBase {
 /// resizes or the layout changes). It is flipped and clamped to stay within
 /// the safe viewport: the overlay bounds minus the keyboard (`viewInsets`),
 /// the system padding (`viewPadding`) and [viewportPadding].
+///
+/// [followerAnchor], [targetAnchor] and [viewportPadding] may be directional
+/// ([AlignmentDirectional], [EdgeInsetsDirectional]); they are resolved with
+/// the ambient [Directionality] of the portal. [offset] is physical (a
+/// positive `dx` always moves the overlay to the right).
 @immutable
 class MyAnchorAuto extends MyAnchorBase {
   /// Creates a [MyAnchorAuto].
@@ -28,15 +33,15 @@ class MyAnchorAuto extends MyAnchorBase {
     this.viewportPadding = const EdgeInsets.all(8),
   });
 
-  /// The offset of the overlay from the target widget.
+  /// The offset of the overlay from the target widget, in physical pixels.
   final Offset offset;
 
   /// The coordinates of the overlay from which the overlay starts, which
   /// is calculated from the initial [targetAnchor].
-  final Alignment followerAnchor;
+  final AlignmentGeometry followerAnchor;
 
   /// The coordinates of the target from which the overlay starts.
-  final Alignment targetAnchor;
+  final AlignmentGeometry targetAnchor;
 
   /// Whether the overlay may be mirrored horizontally to remain on screen.
   final bool allowHorizontalFlip;
@@ -45,7 +50,7 @@ class MyAnchorAuto extends MyAnchorBase {
   final bool allowVerticalFlip;
 
   /// Minimum distance kept between the overlay and the viewport edge.
-  final EdgeInsets viewportPadding;
+  final EdgeInsetsGeometry viewportPadding;
 
   @override
   bool operator ==(Object other) {
@@ -72,22 +77,27 @@ class MyAnchorAuto extends MyAnchorBase {
 
 /// Manually specifies the position of the [MyPortal] in the global
 /// coordinate system.
+///
+/// By default the top start corner of the overlay content is placed on the
+/// bottom start corner of the portal child: the left corners in left-to-right
+/// text and the right corners in right-to-left text. Directional alignments
+/// are resolved with the ambient [Directionality]; [offset] is physical.
 @immutable
 class MyAnchor extends MyAnchorBase {
   /// Creates a [MyAnchor].
   const MyAnchor({
-    this.childAlignment = Alignment.topLeft,
-    this.overlayAlignment = Alignment.bottomLeft,
+    this.childAlignment = AlignmentDirectional.topStart,
+    this.overlayAlignment = AlignmentDirectional.bottomStart,
     this.offset = Offset.zero,
   });
 
   /// The alignment of the overlay content that is placed on [overlayAlignment].
-  final Alignment childAlignment;
+  final AlignmentGeometry childAlignment;
 
   /// The alignment of the portal child to which [childAlignment] is attached.
-  final Alignment overlayAlignment;
+  final AlignmentGeometry overlayAlignment;
 
-  /// The offset of the overlay from the aligned position.
+  /// The offset of the overlay from the aligned position, in physical pixels.
   final Offset offset;
 
   /// An anchor that places the top center of the overlay content on the bottom
@@ -99,8 +109,8 @@ class MyAnchor extends MyAnchorBase {
 
   /// Returns a copy with the given fields replaced.
   MyAnchor copyWith({
-    Alignment? childAlignment,
-    Alignment? overlayAlignment,
+    AlignmentGeometry? childAlignment,
+    AlignmentGeometry? overlayAlignment,
     Offset? offset,
   }) {
     return MyAnchor(
@@ -135,7 +145,7 @@ class MyGlobalAnchor extends MyAnchorBase {
   /// Creates a [MyGlobalAnchor] at the global [offset].
   const MyGlobalAnchor(
     this.offset, {
-    this.followerAnchor = Alignment.topLeft,
+    this.followerAnchor = AlignmentDirectional.topStart,
     this.allowHorizontalFlip = true,
     this.allowVerticalFlip = true,
     this.viewportPadding = const EdgeInsets.all(8),
@@ -150,8 +160,12 @@ class MyGlobalAnchor extends MyAnchorBase {
   /// origin (e.g. a nested navigator next to a side bar).
   final Offset offset;
 
-  /// The coordinates of the overlay from which the overlay starts.
-  final Alignment followerAnchor;
+  /// The point of the overlay placed on [offset].
+  ///
+  /// Defaults to the top start corner: the overlay opens towards the reading
+  /// end of [offset] (to the right in left-to-right text, to the left in
+  /// right-to-left text).
+  final AlignmentGeometry followerAnchor;
 
   /// Whether the overlay may be mirrored horizontally to remain on screen.
   final bool allowHorizontalFlip;
@@ -160,7 +174,7 @@ class MyGlobalAnchor extends MyAnchorBase {
   final bool allowVerticalFlip;
 
   /// Minimum distance kept between the overlay and the viewport edge.
-  final EdgeInsets viewportPadding;
+  final EdgeInsetsGeometry viewportPadding;
 
   @override
   bool operator ==(Object other) {
@@ -297,15 +311,17 @@ class _MyPortalState extends State<MyPortal> with WidgetsBindingObserver {
       ),
     };
 
+    final textDirection = Directionality.maybeOf(context) ?? TextDirection.ltr;
     final viewportPadding = switch (anchor) {
       MyAnchorAuto(:final viewportPadding) => viewportPadding,
       MyGlobalAnchor(:final viewportPadding) => viewportPadding,
       MyAnchor() => EdgeInsets.zero,
-    };
+    }.resolve(textDirection);
 
     return CustomSingleChildLayout(
       delegate: _MyPortalLayoutDelegate(
         anchor: anchor,
+        textDirection: textDirection,
         target: targetRect,
         viewport: _safeViewport(
           context: context,
@@ -410,11 +426,15 @@ class _MyPortalState extends State<MyPortal> with WidgetsBindingObserver {
 class _MyPortalLayoutDelegate extends SingleChildLayoutDelegate {
   _MyPortalLayoutDelegate({
     required this.anchor,
+    required this.textDirection,
     required this.target,
     required this.viewport,
   });
 
   final MyAnchorBase anchor;
+
+  /// Resolves the directional alignments of [anchor].
+  final TextDirection textDirection;
 
   /// The target rect in the overlay's coordinate space. For a
   /// [MyGlobalAnchor] this is an empty rect at the anchor point.
@@ -434,16 +454,24 @@ class _MyPortalLayoutDelegate extends SingleChildLayoutDelegate {
       final MyGlobalAnchor anchor => _resolveGlobalPosition(childSize, anchor),
       final MyAnchor anchor =>
         target.topLeft +
-            _alignmentOffset(target.size, anchor.overlayAlignment) -
-            _alignmentOffset(childSize, anchor.childAlignment) +
+            _alignmentOffset(
+              target.size,
+              anchor.overlayAlignment.resolve(textDirection),
+            ) -
+            _alignmentOffset(
+              childSize,
+              anchor.childAlignment.resolve(textDirection),
+            ) +
             anchor.offset,
     };
   }
 
   Offset _resolveAutoPosition(Size overlaySize, MyAnchorAuto anchor) {
+    final anchorTarget = anchor.targetAnchor.resolve(textDirection);
+    final anchorFollower = anchor.followerAnchor.resolve(textDirection);
     final horizontalFirst =
-        (anchor.targetAnchor.x - anchor.followerAnchor.x).abs() >
-        (anchor.targetAnchor.y - anchor.followerAnchor.y).abs();
+        (anchorTarget.x - anchorFollower.x).abs() >
+        (anchorTarget.y - anchorFollower.y).abs();
     final candidates = <({bool flipX, bool flipY})>[
       (flipX: false, flipY: false),
       if (horizontalFirst && anchor.allowHorizontalFlip)
@@ -461,12 +489,12 @@ class _MyPortalLayoutDelegate extends SingleChildLayoutDelegate {
     Offset? preferred;
     for (final candidate in candidates) {
       final targetAnchor = _flipAlignment(
-        anchor.targetAnchor,
+        anchorTarget,
         flipX: candidate.flipX,
         flipY: candidate.flipY,
       );
       final followerAnchor = _flipAlignment(
-        anchor.followerAnchor,
+        anchorFollower,
         flipX: candidate.flipX,
         flipY: candidate.flipY,
       );
@@ -494,10 +522,11 @@ class _MyPortalLayoutDelegate extends SingleChildLayoutDelegate {
         (flipX: true, flipY: true),
     ];
 
+    final anchorFollower = anchor.followerAnchor.resolve(textDirection);
     Offset? preferred;
     for (final candidate in candidates) {
       final followerAnchor = _flipAlignment(
-        anchor.followerAnchor,
+        anchorFollower,
         flipX: candidate.flipX,
         flipY: candidate.flipY,
       );
@@ -544,6 +573,7 @@ class _MyPortalLayoutDelegate extends SingleChildLayoutDelegate {
   @override
   bool shouldRelayout(_MyPortalLayoutDelegate oldDelegate) {
     return anchor != oldDelegate.anchor ||
+        textDirection != oldDelegate.textDirection ||
         target != oldDelegate.target ||
         viewport != oldDelegate.viewport;
   }

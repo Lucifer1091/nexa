@@ -94,8 +94,8 @@ void main() {
       (_) => MyAlertDialog(
         title: 'Sure?',
         content: 'Really',
-        leftBtnAction: () => cancelled++,
-        rightBtnAction: () => confirmed++,
+        leadingBtnAction: () => cancelled++,
+        trailingBtnAction: () => confirmed++,
       ),
     );
     await tester.tap(find.text('Cancel'));
@@ -170,8 +170,8 @@ void main() {
         titleAlignment: Alignment.centerLeft,
         contentAlignment: Alignment.centerLeft,
         buttonWidget: MyDialogShrinkButtons(
-          leftBtn: MyDialogButtonOptions(title: 'No'),
-          rightBtn: MyDialogButtonOptions(title: 'Yes', action: () => ok++),
+          leadingBtn: MyDialogButtonOptions(title: 'No'),
+          trailingBtn: MyDialogButtonOptions(title: 'Yes', action: () => ok++),
         ),
       ),
     );
@@ -195,7 +195,7 @@ void main() {
         title: 'Name',
         content: 'Enter a name',
         hintText: 'hint',
-        rightBtnAction: () => confirmed = controller.text,
+        trailingBtnAction: () => confirmed = controller.text,
       ),
     );
     await tester.enterText(find.byType(TextField), 'nexa');
@@ -217,8 +217,8 @@ void main() {
         textEditingController: controller,
         title: 'Custom',
         customInputWidget: const Text('custom input'),
-        leftBtn: MyDialogButtonOptions(title: 'L'),
-        rightBtn: MyDialogButtonOptions(title: 'R'),
+        leadingBtn: MyDialogButtonOptions(title: 'L'),
+        trailingBtn: MyDialogButtonOptions(title: 'R'),
       ),
     );
     expect(find.text('custom input'), findsOneWidget);
@@ -239,7 +239,7 @@ void main() {
           imagePosition: position,
           title: 'Image',
           content: 'With picture',
-          rightBtnAction: () => confirmed++,
+          trailingBtnAction: () => confirmed++,
         ),
       );
       expect(find.byType(Image), findsOneWidget);
@@ -335,7 +335,7 @@ void main() {
       context,
       (_) => MyDraggableDialog(
         autoCenter: false,
-        dialogLeft: 10,
+        dialogStart: 10,
         dialogTop: 20,
         keepInBounds: false,
         onDrag: (x, y) => moves.add(Offset(x, y)),

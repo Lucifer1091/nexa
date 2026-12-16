@@ -242,7 +242,7 @@ class MyTablePage extends StatelessWidget {
         MyTableColumn(
           title: 'Title',
           field: 'title4',
-          fixed: MyTableColumnFixed.left,
+          fixed: MyTableColumnFixed.start,
         ),
       ],
       data: _getData(10),
@@ -258,7 +258,7 @@ class MyTablePage extends StatelessWidget {
         MyTableColumn(
           title: 'Actions',
           field: 'title4',
-          fixed: MyTableColumnFixed.right,
+          fixed: MyTableColumnFixed.end,
           cellBuilder: (BuildContext context, int index) {
             return Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -351,7 +351,7 @@ class MyTablePage extends StatelessWidget {
         MyTableColumn(
           title: 'Title',
           field: 'title4',
-          fixed: MyTableColumnFixed.right,
+          fixed: MyTableColumnFixed.end,
           cellBuilder: (BuildContext context, int index) {
             return Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,

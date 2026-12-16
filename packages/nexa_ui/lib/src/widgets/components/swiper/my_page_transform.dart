@@ -28,10 +28,12 @@ class MyPageTransformInfo {
 
   /// How visible the page is, clamped to the range -1 to 1.
   ///
-  /// A page that is fully visible in the center has a position of 0. Pages to
-  /// the left (or above) have a negative position, reaching -1 when they are
-  /// out of view. Pages to the right (or below) are positive, reaching 1 when
-  /// out of view.
+  /// A page that is fully visible in the center has a position of 0. Pages
+  /// before it (towards the reading start, or above) have a negative
+  /// position, reaching -1 when they are out of view. Pages after it (towards
+  /// the reading end, or below) are positive, reaching 1 when out of view. In
+  /// a right-to-left layout a horizontal swiper's later pages are on the left,
+  /// as in a [PageView].
   final double position;
 
   /// The index of the page being transformed.

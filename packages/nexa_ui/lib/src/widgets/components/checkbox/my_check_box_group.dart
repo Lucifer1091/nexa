@@ -549,7 +549,9 @@ class MyCheckboxGroupContainer extends MyCheckboxGroup {
                          margin: cardMode
                              ? EdgeInsets.symmetric(horizontal: 16)
                              : null,
-                         alignment: cardMode ? Alignment.topLeft : null,
+                         alignment: cardMode
+                             ? AlignmentDirectional.topStart
+                             : null,
                          child: cardMode
                              ? Wrap(
                                  spacing: 12,

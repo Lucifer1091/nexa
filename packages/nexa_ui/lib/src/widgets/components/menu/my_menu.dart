@@ -574,7 +574,7 @@ class _MyMenuButtonState extends State<MyMenuButton> {
                         _flexibleInGroup(
                           group,
                           widget.child ??
-                              MyText(widget.text!, textAlign: .left),
+                              MyText(widget.text!, textAlign: .start),
                         ),
                         if (widget.trailing != null) ...[
                           const SizedBox(width: 16),
@@ -840,7 +840,7 @@ class MyMenuCheckbox extends StatelessWidget implements MyMenuItem {
         autoClose: autoClose,
         focusNode: focusNode,
         onPressed: onChanged == null ? null : () => onChanged!(!value),
-        child: child ?? MyText(text!, textAlign: .left),
+        child: child ?? MyText(text!, textAlign: .start),
       ),
     );
   }
@@ -947,7 +947,7 @@ class MyMenuRadio<T> extends StatelessWidget {
         onPressed: group.onChanged == null
             ? null
             : () => group.onChanged!(value),
-        child: child ?? MyText(text!, textAlign: .left),
+        child: child ?? MyText(text!, textAlign: .start),
       ),
     );
   }

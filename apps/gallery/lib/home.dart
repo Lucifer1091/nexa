@@ -80,7 +80,7 @@ class _MyHomePageState extends State<MyHomePage> {
               },
               text: model.text,
               icon: Icons.arrow_right_alt_rounded,
-              iconPosition: MyButtonIconPosition.right,
+              iconPosition: MyButtonIconPosition.end,
             ),
           ),
         );

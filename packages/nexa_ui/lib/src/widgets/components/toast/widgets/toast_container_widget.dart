@@ -53,7 +53,9 @@ class ToastContainerWidget extends StatelessWidget {
       children: [
         if (leading != null)
           Padding(
-            padding: EdgeInsets.only(right: toastStyle.titleLeadingGap),
+            padding: EdgeInsetsDirectional.only(
+              end: toastStyle.titleLeadingGap,
+            ),
             child: leading,
           ),
         if (expandTitleWidth)
@@ -62,7 +64,9 @@ class ToastContainerWidget extends StatelessWidget {
           Flexible(child: title),
         if (trailing != null)
           Padding(
-            padding: EdgeInsets.only(left: toastStyle.titleTrailingGap),
+            padding: EdgeInsetsDirectional.only(
+              start: toastStyle.titleTrailingGap,
+            ),
             child: trailing,
           ),
       ],

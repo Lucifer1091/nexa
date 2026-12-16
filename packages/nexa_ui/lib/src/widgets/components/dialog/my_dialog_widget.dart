@@ -13,7 +13,7 @@ import './my_dialog_config.dart';
 /// The frame shared by the dialogs: a centered, bordered, rounded surface.
 ///
 /// The surface is 320 logical pixels wide unless [width] is set, and shows an
-/// optional close button in its top right corner.
+/// optional close button in its top end corner.
 ///
 /// The surface is kept clear of the on-screen keyboard: it is padded by
 /// [MediaQuery.viewInsetsOf], animated like Material's `Dialog`, and the view
@@ -54,7 +54,7 @@ class MyDialogScaffold extends StatelessWidget {
   /// The space around the dialog, defaults to 24 logical pixels on all sides.
   final EdgeInsetsGeometry? margin;
 
-  /// Whether a button that pops the dialog is shown in the top right corner.
+  /// Whether a button that pops the dialog is shown in the top end corner.
   ///
   /// Defaults to `false` when `null`.
   final bool? showCloseButton;
@@ -105,9 +105,9 @@ class MyDialogScaffold extends StatelessWidget {
               else
                 body,
               if (showCloseButton ?? false)
-                Positioned(
+                PositionedDirectional(
                   top: 6,
-                  right: 6,
+                  end: 6,
                   child: MyGestureDetector(
                     onTap: () => Navigator.pop(context),
                     child: SizedBox(
@@ -166,8 +166,10 @@ class MyDialogContent extends StatelessWidget {
 
   /// How the [content] is aligned.
   ///
-  /// Only [Alignment.centerLeft] and [Alignment.centerRight] change the text
-  /// alignment; anything else centers it.
+  /// [AlignmentDirectional.centerStart] and [AlignmentDirectional.centerEnd]
+  /// align the text to the reading start or end; [Alignment.centerLeft] and
+  /// [Alignment.centerRight] align it to a physical side. Anything else
+  /// centers it.
   final AlignmentGeometry? contentAlignment;
 
   /// The color of the [content].
@@ -183,6 +185,8 @@ class MyDialogContent extends StatelessWidget {
       textColor: contentColor,
       fontSize: 14,
       textAlign: switch (contentAlignment) {
+        AlignmentDirectional.centerStart => TextAlign.start,
+        AlignmentDirectional.centerEnd => TextAlign.end,
         Alignment.centerLeft => TextAlign.left,
         Alignment.centerRight => TextAlign.right,
         _ => TextAlign.center,
@@ -235,7 +239,7 @@ class MyDialogInfoWidget extends StatelessWidget {
 
   /// The padding around the block.
   ///
-  /// Defaults to 24 logical pixels on the left, top and right.
+  /// Defaults to 24 logical pixels on both sides and the top.
   final EdgeInsetsGeometry? padding;
 
   /// Whether the content expands to fill the available height.
@@ -296,21 +300,21 @@ class MyDialogInfoWidget extends StatelessWidget {
 class MyDialogShrinkButtons extends StatelessWidget {
   /// Creates a [MyDialogShrinkButtons] row.
   const MyDialogShrinkButtons({
-    required this.rightBtn,
-    this.leftBtn,
+    required this.trailingBtn,
+    this.leadingBtn,
     this.padding,
     super.key,
   });
 
-  /// The optional left button.
-  final MyDialogButtonOptions? leftBtn;
+  /// The optional leading (reading-start) button.
+  final MyDialogButtonOptions? leadingBtn;
 
-  /// The right button.
-  final MyDialogButtonOptions rightBtn;
+  /// The trailing (reading-end) button.
+  final MyDialogButtonOptions trailingBtn;
 
   /// The padding around the row.
   ///
-  /// Defaults to 24 logical pixels on the left, right and bottom.
+  /// Defaults to 24 logical pixels on both sides and the bottom.
   final EdgeInsetsGeometry? padding;
 
   @override
@@ -320,19 +324,19 @@ class MyDialogShrinkButtons extends StatelessWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.end,
         children: [
-          if (leftBtn != null)
+          if (leadingBtn != null)
             MyDialogButton(
-              buttonText: leftBtn!.title,
-              buttonTextColor: leftBtn!.titleColor,
-              buttonTextSize: leftBtn!.titleSize,
-              buttonStyle: leftBtn!.style,
-              buttonType: leftBtn!.type,
-              height: leftBtn!.height,
-              buttonTextFontWeight: leftBtn!.fontWeight,
+              buttonText: leadingBtn!.title,
+              buttonTextColor: leadingBtn!.titleColor,
+              buttonTextSize: leadingBtn!.titleSize,
+              buttonStyle: leadingBtn!.style,
+              buttonType: leadingBtn!.type,
+              height: leadingBtn!.height,
+              buttonTextFontWeight: leadingBtn!.fontWeight,
               isExpanded: false,
               onPressed: () {
-                if (leftBtn!.action != null) {
-                  leftBtn!.action!();
+                if (leadingBtn!.action != null) {
+                  leadingBtn!.action!();
                 } else {
                   Navigator.pop(context);
                 }
@@ -340,17 +344,17 @@ class MyDialogShrinkButtons extends StatelessWidget {
             ),
           const MyGap(12),
           MyDialogButton(
-            buttonText: rightBtn.title,
-            buttonTextColor: rightBtn.titleColor,
-            buttonTextSize: rightBtn.titleSize,
-            buttonStyle: rightBtn.style,
-            buttonType: rightBtn.type,
-            height: rightBtn.height,
-            buttonTextFontWeight: rightBtn.fontWeight,
+            buttonText: trailingBtn.title,
+            buttonTextColor: trailingBtn.titleColor,
+            buttonTextSize: trailingBtn.titleSize,
+            buttonStyle: trailingBtn.style,
+            buttonType: trailingBtn.type,
+            height: trailingBtn.height,
+            buttonTextFontWeight: trailingBtn.fontWeight,
             isExpanded: false,
             onPressed: () {
-              if (rightBtn.action != null) {
-                rightBtn.action!();
+              if (trailingBtn.action != null) {
+                trailingBtn.action!();
               } else {
                 Navigator.pop(context);
               }
@@ -366,21 +370,21 @@ class MyDialogShrinkButtons extends StatelessWidget {
 class MyDialogExpandedButtons extends StatelessWidget {
   /// Creates a [MyDialogExpandedButtons] row.
   const MyDialogExpandedButtons({
-    required this.leftBtn,
-    required this.rightBtn,
+    required this.leadingBtn,
+    required this.trailingBtn,
     this.padding,
     super.key,
   });
 
-  /// The left button.
-  final MyDialogButtonOptions leftBtn;
+  /// The leading (reading-start) button.
+  final MyDialogButtonOptions leadingBtn;
 
-  /// The right button.
-  final MyDialogButtonOptions rightBtn;
+  /// The trailing (reading-end) button.
+  final MyDialogButtonOptions trailingBtn;
 
   /// The padding around the row.
   ///
-  /// Defaults to 24 logical pixels on the left, right and bottom.
+  /// Defaults to 24 logical pixels on both sides and the bottom.
   final EdgeInsetsGeometry? padding;
 
   @override
@@ -392,16 +396,16 @@ class MyDialogExpandedButtons extends StatelessWidget {
         children: [
           Expanded(
             child: MyDialogButton(
-              buttonText: leftBtn.title,
-              buttonTextColor: leftBtn.titleColor,
-              buttonTextSize: leftBtn.titleSize,
-              buttonStyle: leftBtn.style,
-              buttonType: leftBtn.type,
-              height: leftBtn.height,
-              buttonTextFontWeight: leftBtn.fontWeight,
+              buttonText: leadingBtn.title,
+              buttonTextColor: leadingBtn.titleColor,
+              buttonTextSize: leadingBtn.titleSize,
+              buttonStyle: leadingBtn.style,
+              buttonType: leadingBtn.type,
+              height: leadingBtn.height,
+              buttonTextFontWeight: leadingBtn.fontWeight,
               onPressed: () {
-                if (leftBtn.action != null) {
-                  leftBtn.action!();
+                if (leadingBtn.action != null) {
+                  leadingBtn.action!();
                 } else {
                   Navigator.pop(context);
                 }
@@ -411,16 +415,16 @@ class MyDialogExpandedButtons extends StatelessWidget {
           const MyGap(12),
           Expanded(
             child: MyDialogButton(
-              buttonText: rightBtn.title,
-              buttonTextColor: rightBtn.titleColor,
-              buttonTextSize: rightBtn.titleSize,
-              buttonStyle: rightBtn.style,
-              buttonType: rightBtn.type,
-              height: rightBtn.height,
-              buttonTextFontWeight: rightBtn.fontWeight,
+              buttonText: trailingBtn.title,
+              buttonTextColor: trailingBtn.titleColor,
+              buttonTextSize: trailingBtn.titleSize,
+              buttonStyle: trailingBtn.style,
+              buttonType: trailingBtn.type,
+              height: trailingBtn.height,
+              buttonTextFontWeight: trailingBtn.fontWeight,
               onPressed: () {
-                if (rightBtn.action != null) {
-                  rightBtn.action!();
+                if (trailingBtn.action != null) {
+                  trailingBtn.action!();
                 } else {
                   Navigator.pop(context);
                 }

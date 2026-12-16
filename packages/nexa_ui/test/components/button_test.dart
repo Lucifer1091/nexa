@@ -101,7 +101,7 @@ void main() {
         MyButton(
           text: 'right',
           icon: Icons.add,
-          iconPosition: MyButtonIconPosition.right,
+          iconPosition: MyButtonIconPosition.end,
           isFloating: true,
           onTap: () {},
         ),

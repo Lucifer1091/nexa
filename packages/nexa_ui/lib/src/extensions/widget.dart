@@ -72,31 +72,34 @@ extension MyWidgetExtension on Widget {
   /// Wraps this widget in [Padding].
   ///
   /// You can provide [all], axis-level ([vertical]/[horizontal]), or side-level
-  /// values; more specific values override broader ones.
+  /// values; axis values override side values, which override [all].
+  ///
+  /// [start] and [end] follow the reading direction ([EdgeInsetsDirectional]):
+  /// [start] is the left in left-to-right text and the right in right-to-left
+  /// text.
   /// Applies no padding when [enabled] is `false`; the [Padding] stays in the
   /// tree so toggling [enabled] keeps this widget's state.
   Widget padding({
     double? all,
-    double? left,
+    double? start,
     double? top,
-    double? right,
+    double? end,
     double? bottom,
     double? vertical,
     double? horizontal,
     bool enabled = true,
     Key? key,
   }) {
+    final base = all ?? 0;
     return Padding(
       key: key,
       padding: !enabled
           ? EdgeInsets.zero
-          : EdgeInsets.all(all ?? 0).except(
-              left: left,
-              top: top,
-              right: right,
-              bottom: bottom,
-              vertical: vertical,
-              horizontal: horizontal,
+          : EdgeInsetsDirectional.fromSTEB(
+              horizontal ?? start ?? base,
+              vertical ?? top ?? base,
+              horizontal ?? end ?? base,
+              vertical ?? bottom ?? base,
             ),
       child: this,
     );
@@ -279,12 +282,20 @@ extension MyWidgetExtension on Widget {
   }
 
   /// Applies a [ShaderMask] with [gradient] to this widget.
-  Widget gradient(Gradient gradient, [BlendMode? blendMode]) => ShaderMask(
-    shaderCallback: (Rect bounds) {
-      return gradient.createShader(bounds);
-    },
-    blendMode: blendMode ?? BlendMode.dstIn,
-    child: this,
+  ///
+  /// Directional gradients (e.g. with [AlignmentDirectional] begin/end) are
+  /// resolved with the ambient [Directionality].
+  Widget gradient(Gradient gradient, [BlendMode? blendMode]) => Builder(
+    builder: (context) => ShaderMask(
+      shaderCallback: (Rect bounds) {
+        return gradient.createShader(
+          bounds,
+          textDirection: Directionality.maybeOf(context),
+        );
+      },
+      blendMode: blendMode ?? BlendMode.dstIn,
+      child: this,
+    ),
   );
 
   /// Wraps this widget in [SliverToBoxAdapter].

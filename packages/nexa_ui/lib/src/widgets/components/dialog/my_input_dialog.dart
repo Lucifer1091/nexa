@@ -27,10 +27,10 @@ class MyInputDialog extends StatelessWidget {
     this.content,
     this.hintText = '',
     this.contentColor,
-    this.leftBtn,
-    this.rightBtn,
-    this.leftBtnAction,
-    this.rightBtnAction,
+    this.leadingBtn,
+    this.trailingBtn,
+    this.leadingBtnAction,
+    this.trailingBtnAction,
     this.showCloseButton,
     this.padding,
     this.margin,
@@ -71,23 +71,23 @@ class MyInputDialog extends StatelessWidget {
   /// The controller of the built-in text input.
   final TextEditingController textEditingController;
 
-  /// The left button, an outlined [MyTranslations.cancel] button by default.
-  final MyDialogButtonOptions? leftBtn;
+  /// The leading (reading-start) button, an outlined [MyTranslations.cancel] button by default.
+  final MyDialogButtonOptions? leadingBtn;
 
-  /// The right button, a strong [MyTranslations.confirm] button by default.
-  final MyDialogButtonOptions? rightBtn;
+  /// The trailing (reading-end) button, a strong [MyTranslations.confirm] button by default.
+  final MyDialogButtonOptions? trailingBtn;
 
-  /// Called when the default left button is pressed.
+  /// Called when the default leading button is pressed.
   ///
-  /// Ignored when [leftBtn] is set.
-  final VoidCallback? leftBtnAction;
+  /// Ignored when [leadingBtn] is set.
+  final VoidCallback? leadingBtnAction;
 
-  /// Called when the default right button is pressed.
+  /// Called when the default trailing button is pressed.
   ///
-  /// Ignored when [rightBtn] is set.
-  final VoidCallback? rightBtnAction;
+  /// Ignored when [trailingBtn] is set.
+  final VoidCallback? trailingBtnAction;
 
-  /// Whether a close button is shown in the top right corner.
+  /// Whether a close button is shown in the top end corner.
   final bool? showCloseButton;
 
   /// The padding around the title and content.
@@ -166,23 +166,23 @@ class MyInputDialog extends StatelessWidget {
   Widget _horizontalButtons(BuildContext context) {
     if (buttonWidget != null) return buttonWidget!;
 
-    final left =
-        leftBtn ??
+    final leading =
+        leadingBtn ??
         MyDialogButtonOptions(
           title: MyTranslations.of(context).cancel,
           type: MyButtonType.outline,
           titleColor: context.colorScheme.popoverForeground,
-          action: leftBtnAction,
+          action: leadingBtnAction,
         );
 
-    final right =
-        rightBtn ??
+    final trailing =
+        trailingBtn ??
         MyDialogButtonOptions(
           title: MyTranslations.of(context).confirm,
           titleColor: context.colorScheme.primaryForeground,
-          action: rightBtnAction,
+          action: trailingBtnAction,
         );
 
-    return MyDialogExpandedButtons(leftBtn: left, rightBtn: right);
+    return MyDialogExpandedButtons(leadingBtn: leading, trailingBtn: trailing);
   }
 }

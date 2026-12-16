@@ -416,6 +416,11 @@ class _MyPhoneInputState extends State<MyPhoneInput> {
   }
 
   Widget _buildCountrySelector(BuildContext context) {
+    // The popup opens below the flag and extends towards the reading end, so
+    // its start edge lines up with the field's start edge (12px before the
+    // flag). MyAnchorAuto takes physical alignments, so pick them by
+    // direction.
+    final isRtl = Directionality.maybeOf(context) == TextDirection.rtl;
     return SizedBox(
       key: const Key('my-phone-input-country-selector'),
       width: 28,
@@ -429,12 +434,12 @@ class _MyPhoneInputState extends State<MyPhoneInput> {
         maxHeight: 300,
         popupWidth: MySelectPopupWidth.minTrigger,
         decoration: MyDecoration.none,
-        padding: const EdgeInsets.only(right: 4),
+        padding: const EdgeInsetsDirectional.only(end: 4),
         optionsPadding: const EdgeInsets.all(4),
-        anchor: const MyAnchorAuto(
-          followerAnchor: Alignment.topLeft,
-          targetAnchor: Alignment.bottomLeft,
-          offset: Offset(-12, 8),
+        anchor: MyAnchorAuto(
+          followerAnchor: isRtl ? Alignment.topRight : Alignment.topLeft,
+          targetAnchor: isRtl ? Alignment.bottomRight : Alignment.bottomLeft,
+          offset: Offset(isRtl ? 12 : -12, 8),
         ),
         showScrollToBottomChevron: false,
         showScrollToTopChevron: false,

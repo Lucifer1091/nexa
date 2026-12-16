@@ -12,7 +12,7 @@ class MySkeletonStyle {
   const MySkeletonStyle({
     this.duration = const Duration(milliseconds: 1500),
     this.curve = Curves.linear,
-    this.direction = MySkeletonDirection.ltr,
+    this.direction = MySkeletonDirection.startToEnd,
     this.enabled = true,
     this.lightColors = _defaultLightColors,
     this.darkColors = _defaultDarkColors,
@@ -44,7 +44,7 @@ class MySkeletonStyle {
   final Curve curve;
 
   /// The direction in which the highlight moves; defaults to
-  /// [MySkeletonDirection.ltr].
+  /// [MySkeletonDirection.startToEnd].
   final MySkeletonDirection direction;
 
   /// Whether the highlight animation runs.
@@ -267,11 +267,11 @@ class MySkeletonItem {
   final int? flex;
 
   /// The empty space around the item.
-  final EdgeInsets margin;
+  final EdgeInsetsGeometry margin;
 
   /// The colors and corner radius of the item.
   final MySkeletonItemStyle style;
 
   /// The height of the item including the vertical [margin].
-  double get visualHeight => (height ?? 0) + margin.top + margin.bottom;
+  double get visualHeight => (height ?? 0) + margin.vertical;
 }

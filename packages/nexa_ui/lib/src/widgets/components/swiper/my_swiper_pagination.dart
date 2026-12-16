@@ -47,9 +47,13 @@ class MySwiperPagination extends MySwiperPlugin {
   /// Arrow style
   static const MySwiperPlugin controls = MySwiperArrowPagination();
 
-  /// When [MySwiper.scrollDirection] == [Axis.horizontal], the default is [Alignment.bottomCenter]
-  /// When [MySwiper.scrollDirection] == [Axis.vertical], the default is [Alignment.centerRight]
-  final Alignment? alignment;
+  /// Where the pagination sits inside the swiper.
+  ///
+  /// When [MySwiper.scrollDirection] == [Axis.horizontal], the default is
+  /// [Alignment.bottomCenter]. When [MySwiper.scrollDirection] ==
+  /// [Axis.vertical], the default is [AlignmentDirectional.centerEnd] (the
+  /// right in a left-to-right layout, the left in right-to-left).
+  final AlignmentGeometry? alignment;
 
   /// The distance between the indicator and the container
   final EdgeInsetsGeometry margin;
@@ -66,7 +70,7 @@ class MySwiperPagination extends MySwiperPlugin {
         this.alignment ??
         (config.scrollDirection == Axis.horizontal
             ? Alignment.bottomCenter
-            : Alignment.centerRight);
+            : AlignmentDirectional.centerEnd);
 
     Widget child = Padding(
       padding: margin,
@@ -346,6 +350,10 @@ class MyFractionPagination extends MySwiperPlugin {
 /// The buttons are announced as "Previous" and "Next" (from
 /// [MyTranslations]) and take at least a 48 by 48 tap area around their
 /// visible circle.
+///
+/// The previous button comes first in reading order, so it is on the right in
+/// a right-to-left layout, and the default arrows point the mirrored way. A
+/// custom [backArrow] or [forwardArrow] is shown as given.
 class MySwiperArrowPagination extends MySwiperPlugin {
   /// Creates a [MySwiperArrowPagination].
   const MySwiperArrowPagination({

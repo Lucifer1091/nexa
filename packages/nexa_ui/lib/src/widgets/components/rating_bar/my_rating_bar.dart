@@ -150,6 +150,26 @@ class _MyRatingBarState extends State<MyRatingBar>
     super.dispose();
   }
 
+  /// Whether horizontal stars fill from the right (right-to-left reading).
+  bool get _fillsFromRight =>
+      widget.direction == Axis.horizontal &&
+      Directionality.maybeOf(context) == TextDirection.rtl;
+
+  /// The fraction (0 to 1) of a star at [globalPosition], measured from the
+  /// side the star fills from: the reading start for horizontal bars, the top
+  /// for vertical ones.
+  double _fractionInStar(
+    Offset globalPosition,
+    Offset starPosition,
+    Size starSize,
+  ) {
+    if (widget.direction != Axis.horizontal) {
+      return (globalPosition.dy - starPosition.dy) / starSize.height;
+    }
+    final fromLeft = (globalPosition.dx - starPosition.dx) / starSize.width;
+    return _fillsFromRight ? 1 - fromLeft : fromLeft;
+  }
+
   /// Accurately determine which star was touched and whether it was a half or full rating
   double _calculateRatingFromTouch(Offset globalPosition) {
     // Identify which star was touched by checking bounds of each star widget
@@ -170,18 +190,17 @@ class _MyRatingBarState extends State<MyRatingBar>
             globalPosition.dy <= starPosition.dy + starSize.height;
 
         if (touchWithinStarX && touchWithinStarY) {
-          // Calculate where within the star the touch occurred
-          final positionInStar = widget.direction == Axis.horizontal
-              ? (globalPosition.dx - starPosition.dx) / starSize.width
-              : (globalPosition.dy - starPosition.dy) / starSize.height;
+          // Calculate where within the star the touch occurred, from the
+          // side the star fills from.
+          final positionInStar = _fractionInStar(
+            globalPosition,
+            starPosition,
+            starSize,
+          );
 
           // Determine if it's a half or full rating
           if (widget.allowHalfRating) {
-            if (widget.direction == Axis.horizontal) {
-              return positionInStar < 0.5 ? i + 0.5 : i + 1.0;
-            } else {
-              return positionInStar < 0.5 ? i + 0.5 : i + 1.0;
-            }
+            return positionInStar < 0.5 ? i + 0.5 : i + 1.0;
           } else {
             return (i + 1).toDouble();
           }
@@ -217,20 +236,15 @@ class _MyRatingBarState extends State<MyRatingBar>
         if (distance < closestDistance) {
           closestDistance = distance;
 
-          // If we allow half ratings, check if we're in the left or right half
-          // of the closest star
+          // If we allow half ratings, check if we're in the first or second
+          // half of the closest star (from the side it fills from).
           if (widget.allowHalfRating) {
-            final positionRelativeToStar = widget.direction == Axis.horizontal
-                ? globalPosition.dx - starPosition.dx
-                : globalPosition.dy - starPosition.dy;
-
-            final halfPoint = widget.direction == Axis.horizontal
-                ? starSize.width / 2
-                : starSize.height / 2;
-
-            closestRating = positionRelativeToStar < halfPoint
-                ? i + 0.5
-                : i + 1.0;
+            final positionInStar = _fractionInStar(
+              globalPosition,
+              starPosition,
+              starSize,
+            );
+            closestRating = positionInStar < 0.5 ? i + 0.5 : i + 1.0;
           } else {
             closestRating = (i + 1).toDouble();
           }
@@ -374,7 +388,11 @@ class _MyRatingBarState extends State<MyRatingBar>
             color: widget.inactiveColor ?? context.colorScheme.border,
           ),
           ClipRect(
-            clipper: _RatingClipper(fillLevel, widget.direction),
+            clipper: _RatingClipper(
+              fillLevel,
+              widget.direction,
+              fromRight: _fillsFromRight,
+            ),
             child: Icon(
               widget.activeIcon,
               size: widget.iconSize,
@@ -388,15 +406,25 @@ class _MyRatingBarState extends State<MyRatingBar>
 }
 
 class _RatingClipper extends CustomClipper<Rect> {
-  _RatingClipper(this.fillLevel, this.direction);
+  _RatingClipper(this.fillLevel, this.direction, {this.fromRight = false});
 
   final double fillLevel;
   final Axis direction;
 
+  /// Whether a horizontal star fills from its right edge (RTL).
+  final bool fromRight;
+
   @override
   Rect getClip(Size size) {
     if (direction == Axis.horizontal) {
-      return Rect.fromLTRB(0, 0, size.width * fillLevel, size.height);
+      return fromRight
+          ? Rect.fromLTRB(
+              size.width * (1 - fillLevel),
+              0,
+              size.width,
+              size.height,
+            )
+          : Rect.fromLTRB(0, 0, size.width * fillLevel, size.height);
     } else {
       return Rect.fromLTRB(0, 0, size.width, size.height * fillLevel);
     }
@@ -405,6 +433,7 @@ class _RatingClipper extends CustomClipper<Rect> {
   @override
   bool shouldReclip(_RatingClipper oldClipper) {
     return fillLevel != oldClipper.fillLevel ||
-        direction != oldClipper.direction;
+        direction != oldClipper.direction ||
+        fromRight != oldClipper.fromRight;
   }
 }

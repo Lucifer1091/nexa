@@ -1,6 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 
 /// Shows navigation beside content when enough width is available.
+///
+/// The navigation pane sits on the reading-start side: the left in
+/// left-to-right text, the right in right-to-left text.
 class MySplitView extends StatelessWidget {
   /// Creates a [MySplitView].
   const MySplitView({

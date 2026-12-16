@@ -90,7 +90,7 @@ class MyTag extends StatelessWidget {
   /// The padding inside the tag.
   ///
   /// Defaults to a padding that depends on [size].
-  final EdgeInsets? padding;
+  final EdgeInsetsGeometry? padding;
 
   /// Whether the tag is drawn with a border and background of the page instead
   /// of being filled.
@@ -145,7 +145,7 @@ class MyTag extends StatelessWidget {
       if (innerIcon != null) {
         children.add(
           Container(
-            margin: const EdgeInsets.only(right: 4),
+            margin: const EdgeInsetsDirectional.only(end: 4),
             width: 14,
             height: 14,
             child: innerIcon,
@@ -158,7 +158,7 @@ class MyTag extends StatelessWidget {
           MyGestureDetector(
             onTap: onCloseTap,
             child: Container(
-              margin: const EdgeInsets.only(left: 4),
+              margin: const EdgeInsetsDirectional.only(start: 4),
               child: Icon(
                 Icons.close_rounded,
                 color: _getInnerStyle(context).textColor,
@@ -270,12 +270,7 @@ class MyTag extends StatelessWidget {
       vPadding = 0;
     }
 
-    return EdgeInsets.only(
-      left: hPadding,
-      right: hPadding,
-      top: vPadding,
-      bottom: vPadding,
-    );
+    return EdgeInsets.symmetric(horizontal: hPadding, vertical: vPadding);
   }
 
   double _getIconSize() {

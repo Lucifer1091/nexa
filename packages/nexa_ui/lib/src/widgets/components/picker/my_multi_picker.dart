@@ -29,13 +29,13 @@ class MyMultiPicker extends StatelessWidget {
     required this.pickerItemCount,
     this.onCancel,
     this.initialIndexes,
-    this.rightText,
-    this.leftText,
+    this.trailingText,
+    this.leadingText,
     this.centerTextStyle,
     this.titleHeight,
     this.topPadding,
-    this.leftPadding,
-    this.rightPadding,
+    this.startPadding,
+    this.endPadding,
     this.titleDividerColor,
     this.backgroundColor,
     this.topRadius,
@@ -73,11 +73,13 @@ class MyMultiPicker extends StatelessWidget {
   /// If null, a rounded highlight bar is used.
   final Widget? customSelectWidget;
 
-  /// The text of the confirm button. Defaults to [MyTranslations.confirm].
-  final String? rightText;
+  /// The text of the confirm button at the end of the header (the
+  /// right in LTR, the left in RTL). Defaults to [MyTranslations.confirm].
+  final String? trailingText;
 
-  /// The text of the cancel button. Defaults to [MyTranslations.cancel].
-  final String? leftText;
+  /// The text of the cancel button at the start of the header (the
+  /// left in LTR, the right in RTL). Defaults to [MyTranslations.cancel].
+  final String? leadingText;
 
   /// The text style of the [title], or null for the theme's medium title style.
   final TextStyle? centerTextStyle;
@@ -90,11 +92,13 @@ class MyMultiPicker extends StatelessWidget {
   /// The padding above the header buttons. Defaults to 0.
   final double? topPadding;
 
-  /// The padding to the left of the header buttons. Defaults to 12.
-  final double? leftPadding;
+  /// The padding before the header's leading button (the left in LTR, the
+  /// right in RTL). Defaults to 12.
+  final double? startPadding;
 
-  /// The padding to the right of the header buttons. Defaults to 12.
-  final double? rightPadding;
+  /// The padding after the header's trailing button (the right in LTR, the
+  /// left in RTL). Defaults to 12.
+  final double? endPadding;
 
   /// The color of the line below the header, or null for the theme's border
   /// color.
@@ -112,7 +116,7 @@ class MyMultiPicker extends StatelessWidget {
   /// The padding around the picker.
   ///
   /// If null, only the bottom safe-area inset is applied.
-  final EdgeInsets? padding;
+  final EdgeInsetsGeometry? padding;
 
   /// The initially selected row of each column.
   ///
@@ -156,7 +160,7 @@ class MyMultiPicker extends StatelessWidget {
             alignment: Alignment.center,
             children: [
               Padding(
-                padding: const EdgeInsets.only(left: 16, right: 16),
+                padding: const EdgeInsets.symmetric(horizontal: 16),
                 child:
                     customSelectWidget ??
                     Container(
@@ -168,7 +172,7 @@ class MyMultiPicker extends StatelessWidget {
                     ),
               ),
               Container(
-                padding: const EdgeInsets.only(left: 32, right: 32),
+                padding: const EdgeInsets.symmetric(horizontal: 32),
                 height: pickerHeight,
                 width: maxWidth,
                 child: Row(
@@ -228,9 +232,9 @@ class MyMultiPicker extends StatelessWidget {
     List<FixedExtentScrollController> controllers,
   ) {
     return Container(
-      padding: EdgeInsets.only(
-        left: leftPadding ?? 12,
-        right: rightPadding ?? 12,
+      padding: EdgeInsetsDirectional.only(
+        start: startPadding ?? 12,
+        end: endPadding ?? 12,
         top: topPadding ?? 0,
       ),
       decoration: BoxDecoration(
@@ -246,7 +250,7 @@ class MyMultiPicker extends StatelessWidget {
         children: [
           MyButton(
             type: MyButtonType.ghost,
-            text: leftText ?? MyTranslations.of(context).cancel,
+            text: leadingText ?? MyTranslations.of(context).cancel,
             onTap: () {
               if (onCancel != null) {
                 onCancel!([
@@ -270,7 +274,7 @@ class MyMultiPicker extends StatelessWidget {
           ),
           MyButton(
             type: MyButtonType.ghost,
-            text: rightText ?? MyTranslations.of(context).confirm,
+            text: trailingText ?? MyTranslations.of(context).confirm,
             textStyle: context.textTheme.titleSmall.copyWith(
               color: context.colorScheme.primary,
             ),
@@ -347,13 +351,13 @@ class MyMultiLinkedPicker extends StatefulWidget {
     this.pickerHeight = 200,
     this.pickerItemCount = 5,
     this.customSelectWidget,
-    this.rightText,
-    this.leftText,
+    this.trailingText,
+    this.leadingText,
     this.centerTextStyle,
     this.titleHeight,
     this.topPadding,
-    this.leftPadding,
-    this.rightPadding,
+    this.startPadding,
+    this.endPadding,
     this.titleDividerColor,
     this.backgroundColor,
     this.topRadius,
@@ -402,11 +406,13 @@ class MyMultiLinkedPicker extends StatefulWidget {
   /// If null, a rounded highlight bar is used.
   final Widget? customSelectWidget;
 
-  /// The text of the confirm button. Defaults to [MyTranslations.confirm].
-  final String? rightText;
+  /// The text of the confirm button at the end of the header (the
+  /// right in LTR, the left in RTL). Defaults to [MyTranslations.confirm].
+  final String? trailingText;
 
-  /// The text of the cancel button. Defaults to [MyTranslations.cancel].
-  final String? leftText;
+  /// The text of the cancel button at the start of the header (the
+  /// left in LTR, the right in RTL). Defaults to [MyTranslations.cancel].
+  final String? leadingText;
 
   /// The text style of the [title], or null for the theme's medium title style.
   final TextStyle? centerTextStyle;
@@ -414,7 +420,7 @@ class MyMultiLinkedPicker extends StatefulWidget {
   /// The padding around the picker.
   ///
   /// If null, only the bottom safe-area inset is applied.
-  final EdgeInsets? padding;
+  final EdgeInsetsGeometry? padding;
 
   /// The height of the header with the buttons.
   ///
@@ -424,11 +430,13 @@ class MyMultiLinkedPicker extends StatefulWidget {
   /// The padding above the header buttons. Defaults to 0.
   final double? topPadding;
 
-  /// The padding to the left of the header buttons. Defaults to 12.
-  final double? leftPadding;
+  /// The padding before the header's leading button (the left in LTR, the
+  /// right in RTL). Defaults to 12.
+  final double? startPadding;
 
-  /// The padding to the right of the header buttons. Defaults to 12.
-  final double? rightPadding;
+  /// The padding after the header's trailing button (the right in LTR, the
+  /// left in RTL). Defaults to 12.
+  final double? endPadding;
 
   /// The color of the line below the header, or null for the theme's border
   /// color.
@@ -499,7 +507,7 @@ class _MyMultiLinkedPickerState extends State<MyMultiLinkedPicker> {
               alignment: Alignment.center,
               children: [
                 Padding(
-                  padding: const EdgeInsets.only(left: 16, right: 16),
+                  padding: const EdgeInsets.symmetric(horizontal: 16),
                   child:
                       widget.customSelectWidget ??
                       Container(
@@ -511,7 +519,7 @@ class _MyMultiLinkedPickerState extends State<MyMultiLinkedPicker> {
                       ),
                 ),
                 Container(
-                  padding: const EdgeInsets.only(left: 32, right: 32),
+                  padding: const EdgeInsets.symmetric(horizontal: 32),
                   height: pickerHeight,
                   width: maxWidth,
                   child: Row(
@@ -616,9 +624,9 @@ class _MyMultiLinkedPickerState extends State<MyMultiLinkedPicker> {
 
   Widget _buildHeader(BuildContext context) {
     return Container(
-      padding: EdgeInsets.only(
-        left: widget.leftPadding ?? 12,
-        right: widget.rightPadding ?? 12,
+      padding: EdgeInsetsDirectional.only(
+        start: widget.startPadding ?? 12,
+        end: widget.endPadding ?? 12,
         top: widget.topPadding ?? 0,
       ),
       decoration: BoxDecoration(
@@ -634,7 +642,7 @@ class _MyMultiLinkedPickerState extends State<MyMultiLinkedPicker> {
         children: [
           MyButton(
             type: MyButtonType.ghost,
-            text: widget.leftText ?? MyTranslations.of(context).cancel,
+            text: widget.leadingText ?? MyTranslations.of(context).cancel,
             onTap: () {
               if (widget.onCancel != null) {
                 widget.onCancel!(model.selectedData);
@@ -657,7 +665,7 @@ class _MyMultiLinkedPickerState extends State<MyMultiLinkedPicker> {
           ),
           MyButton(
             type: MyButtonType.ghost,
-            text: widget.rightText ?? MyTranslations.of(context).confirm,
+            text: widget.trailingText ?? MyTranslations.of(context).confirm,
             textStyle: context.textTheme.titleSmall.copyWith(
               color: context.colorScheme.primary,
             ),

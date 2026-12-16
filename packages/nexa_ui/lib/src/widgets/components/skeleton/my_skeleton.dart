@@ -28,12 +28,15 @@ enum MySkeletonTheme {
 }
 
 /// The direction in which the highlight of a [MySkeleton] moves.
+///
+/// The horizontal directions follow the ambient [Directionality].
 enum MySkeletonDirection {
-  /// From left to right.
-  ltr,
+  /// From the reading start to the reading end (left to right in
+  /// left-to-right layouts, right to left in right-to-left layouts).
+  startToEnd,
 
-  /// From right to left.
-  rtl,
+  /// From the reading end to the reading start.
+  endToStart,
 
   /// From top to bottom.
   ttb,
@@ -290,6 +293,7 @@ class _MySkeletonState extends State<MySkeleton> {
             style: widget.style,
             colors: widget.style.resolveColors(context),
             screenSize: MediaQuery.sizeOf(context),
+            textDirection: Directionality.maybeOf(context) ?? TextDirection.ltr,
           )
         : null;
     // One repaint boundary per animated skeleton keeps the per-frame repaint

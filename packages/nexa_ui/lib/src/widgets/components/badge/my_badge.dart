@@ -203,7 +203,7 @@ class MyBadge extends StatelessWidget {
                 )
               : Container(
                   height: _getBadgeSize(),
-                  padding: const EdgeInsets.only(left: 5, right: 5),
+                  padding: const EdgeInsets.symmetric(horizontal: 5),
                   decoration: BoxDecoration(
                     color: background,
                     borderRadius: BorderRadius.circular(_getBadgeSize() / 2),
@@ -212,17 +212,22 @@ class MyBadge extends StatelessWidget {
                 ),
         );
       case MyBadgeType.subscript:
+        // The ribbon sits in the top-end corner: top-right in LTR and
+        // top-left in RTL.
+        final rtl = Directionality.maybeOf(context) == TextDirection.rtl;
         return ClipPath(
-          clipper: _TrapezoidPath(widthLarge, widthSmall),
+          clipper: _TrapezoidPath(widthLarge, widthSmall, mirrored: rtl),
           child: Container(
-            alignment: Alignment.topRight,
+            alignment: AlignmentDirectional.topEnd,
             color: background,
             height: 32,
             width: 32,
             child: Transform.rotate(
-              angle: pi / 4,
+              angle: rtl ? -pi / 4 : pi / 4,
               child: Padding(
-                padding: padding ?? const EdgeInsets.only(left: 4, bottom: 12),
+                padding:
+                    padding ??
+                    const EdgeInsetsDirectional.only(start: 4, bottom: 12),
                 child: child,
               ),
             ),
@@ -233,14 +238,14 @@ class MyBadge extends StatelessWidget {
           visible: _isVisible(),
           child: Container(
             height: 16,
-            padding: const EdgeInsets.only(left: 4, right: 4),
+            padding: const EdgeInsets.symmetric(horizontal: 4),
             decoration: BoxDecoration(
               color: background,
-              borderRadius: const BorderRadius.only(
-                topLeft: Radius.circular(10),
-                topRight: Radius.circular(10),
-                bottomRight: Radius.circular(10),
-                bottomLeft: Radius.circular(1),
+              borderRadius: const BorderRadiusDirectional.only(
+                topStart: Radius.circular(10),
+                topEnd: Radius.circular(10),
+                bottomEnd: Radius.circular(10),
+                bottomStart: Radius.circular(1),
               ),
             ),
             child: child,
@@ -252,7 +257,7 @@ class MyBadge extends StatelessWidget {
           child: IntrinsicWidth(
             child: Container(
               height: _getBadgeSize(),
-              padding: const EdgeInsets.only(left: 5, right: 5),
+              padding: const EdgeInsets.symmetric(horizontal: 5),
               decoration: BoxDecoration(
                 color: background,
                 borderRadius: border == MyBadgeBorder.large
@@ -268,30 +273,39 @@ class MyBadge extends StatelessWidget {
 }
 
 class _TrapezoidPath extends CustomClipper<Path> {
-  _TrapezoidPath(this.widthLarge, this.widthSmall);
+  _TrapezoidPath(this.widthLarge, this.widthSmall, {this.mirrored = false});
 
   final double widthLarge;
   final double widthSmall;
 
+  /// Whether the trapezoid is mirrored horizontally (for right-to-left).
+  final bool mirrored;
+
   @override
   Path getClip(Size size) {
+    double x(double value) => mirrored ? size.width - value : value;
     final path = Path()
-      ..moveTo(0, 0)
-      ..lineTo(widthLarge - widthSmall, 0)
-      ..lineTo(widthLarge, widthSmall)
-      ..lineTo(widthLarge, widthLarge)
-      ..lineTo(0, 0);
+      ..moveTo(x(0), 0)
+      ..lineTo(x(widthLarge - widthSmall), 0)
+      ..lineTo(x(widthLarge), widthSmall)
+      ..lineTo(x(widthLarge), widthLarge)
+      ..lineTo(x(0), 0);
     return path;
   }
 
   @override
-  bool shouldReclip(CustomClipper<Path> oldClipper) => true;
+  bool shouldReclip(_TrapezoidPath oldClipper) =>
+      oldClipper.widthLarge != widthLarge ||
+      oldClipper.widthSmall != widthSmall ||
+      oldClipper.mirrored != mirrored;
 }
 
 /// Overlays an optional [MyBadge] on a [child].
 ///
 /// When [badge] is null only [child] is built. The badge is positioned with
-/// [top], [right], [left] and [bottom] relative to the child's stack.
+/// [top], [end], [start] and [bottom] relative to the child's stack. [start]
+/// and [end] follow the ambient [Directionality]: in right-to-left layouts
+/// [end] measures from the left edge.
 class MyBadgeWrapper extends StatelessWidget {
   /// Creates a wrapper that overlays [badge] on [child].
   const MyBadgeWrapper({
@@ -299,8 +313,8 @@ class MyBadgeWrapper extends StatelessWidget {
     this.badge,
     super.key,
     this.top,
-    this.right,
-    this.left,
+    this.end,
+    this.start,
     this.bottom,
     this.height,
     this.width,
@@ -313,7 +327,10 @@ class MyBadgeWrapper extends StatelessWidget {
   final MyBadge? badge;
 
   /// The offsets of the badge from the edges of the stack.
-  final double? top, right, left, bottom, height, width;
+  ///
+  /// [start] and [end] are measured from the reading-start and reading-end
+  /// edges.
+  final double? top, end, start, bottom, height, width;
 
   @override
   Widget build(BuildContext context) {
@@ -323,10 +340,10 @@ class MyBadgeWrapper extends StatelessWidget {
       clipBehavior: Clip.none,
       children: [
         child,
-        Positioned(
+        PositionedDirectional(
           top: top,
-          right: right,
-          left: left,
+          end: end,
+          start: start,
           bottom: bottom,
           child: badge!,
         ),
@@ -348,12 +365,8 @@ class MyBadgeConfig {
   /// Creates a badge configuration.
   ///
   /// [badge] defaults to a red point.
-  const MyBadgeConfig({
-    this.enabled = true,
-    this.top,
-    this.right,
-    MyBadge? badge,
-  }) : badge = badge ?? const MyBadge(MyBadgeType.redPoint);
+  const MyBadgeConfig({this.enabled = true, this.top, this.end, MyBadge? badge})
+    : badge = badge ?? const MyBadge(MyBadgeType.redPoint);
 
   /// Whether the badge is shown.
   final bool enabled;
@@ -361,8 +374,9 @@ class MyBadgeConfig {
   /// The distance from the top edge of the host widget.
   final double? top;
 
-  /// The distance from the right edge of the host widget.
-  final double? right;
+  /// The distance from the reading-end edge of the host widget (the right
+  /// edge in left-to-right layouts, the left edge in right-to-left layouts).
+  final double? end;
 
   /// The badge to show.
   final MyBadge badge;

@@ -72,6 +72,9 @@ class MyBreadcrumb extends StatelessWidget {
 
   /// The direction in which the items are laid out; defaults to the ambient
   /// direction.
+  ///
+  /// In right-to-left the trail runs from the right and the chevron
+  /// separators point left.
   final TextDirection? textDirection;
 
   /// The direction in which wrapped lines are stacked.
@@ -108,7 +111,7 @@ class MyBreadcrumb extends StatelessWidget {
         separatorColor ?? context.colorScheme.mutedForeground;
     final effectiveSeparator = separator ?? arrowSeparator;
 
-    return Wrap(
+    final Widget trail = Wrap(
       alignment: alignment,
       crossAxisAlignment: crossAxisAlignment,
       spacing: 0,
@@ -145,6 +148,11 @@ class MyBreadcrumb extends StatelessWidget {
           ),
       ],
     );
+    // The items, separators and the separator's mirroring all follow
+    // [textDirection] when it is given.
+    final TextDirection? direction = textDirection;
+    if (direction == null) return trail;
+    return Directionality(textDirection: direction, child: trail);
   }
 }
 
@@ -270,6 +278,11 @@ class _MyBreadcrumbLinkState extends State<MyBreadcrumbLink> {
 ///
 /// Shows an icon (a chevron by default) or, with [MyBreadcrumbSeparator.slash],
 /// a slash character.
+///
+/// The icon points along the reading direction: under a right-to-left
+/// [Directionality] it is mirrored, so the default chevron points left.
+/// An [IconData] whose `matchTextDirection` is true is mirrored by [Icon]
+/// itself.
 class MyBreadcrumbSeparator extends StatelessWidget {
   /// Creates a separator showing [icon].
   const MyBreadcrumbSeparator({
@@ -307,7 +320,12 @@ class MyBreadcrumbSeparator extends StatelessWidget {
       );
     }
 
-    return Icon(icon, size: size, color: effectiveColor);
+    final Widget iconWidget = Icon(icon, size: size, color: effectiveColor);
+    if (Directionality.of(context) == TextDirection.rtl &&
+        !(icon?.matchTextDirection ?? false)) {
+      return Transform.flip(flipX: true, child: iconWidget);
+    }
+    return iconWidget;
   }
 }
 
@@ -364,7 +382,8 @@ class MyBreadcrumbDropdown extends StatefulWidget {
 
   /// Where the popover is placed relative to the trigger.
   ///
-  /// Defaults to just below the trigger, aligned to its left edge.
+  /// Defaults to just below the trigger, aligned to its reading-start edge
+  /// (the left in a left-to-right layout, the right in right-to-left).
   final MyAnchorBase? anchor;
 
   /// The padding inside the popover; defaults to 4 on all sides.
@@ -429,13 +448,20 @@ class _MyBreadcrumbDropdownState extends State<MyBreadcrumbDropdown> {
 
     return MyPopover(
       controller: controller,
+      // By default the menu hangs from the reading-start edge of the item.
       anchor:
           widget.anchor ??
-          const MyAnchorAuto(
-            offset: Offset(0, 4),
-            targetAnchor: Alignment.bottomLeft,
-            followerAnchor: Alignment.topLeft,
-          ),
+          (Directionality.of(context) == TextDirection.rtl
+              ? const MyAnchorAuto(
+                  offset: Offset(0, 4),
+                  targetAnchor: Alignment.bottomRight,
+                  followerAnchor: Alignment.topRight,
+                )
+              : const MyAnchorAuto(
+                  offset: Offset(0, 4),
+                  targetAnchor: Alignment.bottomLeft,
+                  followerAnchor: Alignment.topLeft,
+                )),
       padding: widget.padding ?? const EdgeInsets.all(4),
       popover: (context) => IntrinsicWidth(
         child: Column(

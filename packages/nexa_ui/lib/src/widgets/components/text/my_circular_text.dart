@@ -139,7 +139,7 @@ class MyCircularText extends StatelessWidget {
             children: children,
             position: position,
             backgroundPaint: backgroundPaint,
-            textDirection: Directionality.of(context),
+            textDirection: Directionality.maybeOf(context) ?? TextDirection.ltr,
           ),
         ),
       ),

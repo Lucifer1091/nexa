@@ -266,8 +266,8 @@ Where the text or widget of a [MyDivider] sits along the line.
 
 Owned public members:
 - `center`
-- `left`
-- `right`
+- `end`
+- `start`
 
 ## Hover Card
 

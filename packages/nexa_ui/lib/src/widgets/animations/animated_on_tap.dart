@@ -45,7 +45,7 @@ class MyAnimatedOnTap extends StatefulWidget {
   final Curve? reverseCurve;
 
   /// The point around which [child] is scaled.
-  final Alignment alignment;
+  final AlignmentGeometry alignment;
 
   /// The mouse cursor shown over the widget while it is [enabled].
   final MouseCursor cursor;
@@ -180,7 +180,9 @@ class _AnimatedOnTapState extends State<MyAnimatedOnTap>
         onTapCancel: widget.enabled ? () => unawaited(_pressOut()) : null,
         child: RepaintBoundary(
           child: ScaleTransition(
-            alignment: widget.alignment,
+            alignment: widget.alignment.resolve(
+              Directionality.maybeOf(context),
+            ),
             scale: _scaleAnimation,
             child: widget.child,
           ),

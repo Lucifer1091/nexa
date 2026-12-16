@@ -74,7 +74,7 @@ class MyDrawerWidget extends StatelessWidget {
     if (content == null) {
       var cellStyle = style;
       cellStyle ??= MyCellStyle.style(context)
-        ..leftIconColor = context.colorScheme.foreground;
+        ..leadingIconColor = context.colorScheme.foreground;
 
       final cells = items
           ?.asMap()
@@ -84,7 +84,7 @@ class MyDrawerWidget extends StatelessWidget {
               MyCell(
                 title: item.title,
                 titleWidget: item.content,
-                leftIconWidget: item.icon,
+                leadingIconWidget: item.icon,
                 hover: hover,
                 bordered: bordered,
                 onTap: (cell) {

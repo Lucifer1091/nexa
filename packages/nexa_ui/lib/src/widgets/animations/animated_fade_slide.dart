@@ -31,6 +31,10 @@ class MyAnimatedFadeSlide extends StatefulWidget {
   final Curve slideCurve;
 
   /// The starting offset of the incoming child, as a fraction of its size.
+  ///
+  /// The x component follows the reading direction: a positive `dx` starts
+  /// the child towards the end side (the right in left-to-right text, the
+  /// left in right-to-left text), so the child slides in towards the start.
   final Offset initialSlideOffset;
 
   /// Identity that forces a transition when it changes.
@@ -253,7 +257,11 @@ class _AnimatedFadeSlideState extends State<MyAnimatedFadeSlide>
   Widget build(BuildContext context) {
     return FadeTransition(
       opacity: _fadeAnimation,
-      child: SlideTransition(position: _slideAnimation, child: _displayedChild),
+      child: SlideTransition(
+        position: _slideAnimation,
+        textDirection: Directionality.maybeOf(context),
+        child: _displayedChild,
+      ),
     );
   }
 }

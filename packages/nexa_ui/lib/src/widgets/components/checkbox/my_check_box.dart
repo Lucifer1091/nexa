@@ -28,12 +28,17 @@ enum MyCheckboxShape {
 }
 
 /// Where the content of a [MyCheckbox] is placed relative to its indicator.
+///
+/// The values follow the reading direction: in a right-to-left
+/// [Directionality] the start is on the right.
 enum MyContentDirection {
-  /// The content is on the left and the indicator on the right.
-  left,
+  /// The content is at the start and the indicator at the end (content on the
+  /// left in LTR, on the right in RTL).
+  start,
 
-  /// The indicator is on the left and the content on the right.
-  right,
+  /// The indicator is at the start and the content at the end (indicator on
+  /// the left in LTR, on the right in RTL).
+  end,
 }
 
 /// The size preset of a [MyCheckbox].
@@ -102,9 +107,9 @@ class MyCheckbox extends StatefulWidget {
     this.size = MyCheckboxSize.small,
     this.cardMode = false,
     this.showDivider = true,
-    this.contentDirection = MyContentDirection.right,
+    this.contentDirection = MyContentDirection.end,
     this.onChanged,
-    this.checkBoxLeftSpace,
+    this.checkBoxStartSpace,
     this.focus = const MyFocusableParams(),
   });
 
@@ -163,7 +168,7 @@ class MyCheckbox extends StatefulWidget {
   /// The padding around the checkbox row.
   ///
   /// Defaults to a vertical padding depending on [size] (and on [cardMode]).
-  final EdgeInsets? margin;
+  final EdgeInsetsGeometry? margin;
 
   /// The space between the content and the outer edge of the checkbox.
   ///
@@ -175,9 +180,9 @@ class MyCheckbox extends StatefulWidget {
   /// Defaults to the value of the enclosing [MyCheckboxGroup], or else 12.
   final double? spacing;
 
-  /// The padding around [subtitle] when the content is on the right of the
-  /// indicator.
-  final EdgeInsets? subtitlePadding;
+  /// The padding around [subtitle] when the content is after the indicator
+  /// ([MyContentDirection.end]).
+  final EdgeInsetsGeometry? subtitlePadding;
 
   /// The shape of the indicator.
   ///
@@ -222,10 +227,11 @@ class MyCheckbox extends StatefulWidget {
   /// The color of the check mark.
   final Color? checkColor;
 
-  /// The space before the indicator when the content is on the right.
+  /// The space before the indicator (on its start side) when the content is
+  /// at the end ([MyContentDirection.end]).
   ///
   /// Defaults to 16.
-  final double? checkBoxLeftSpace;
+  final double? checkBoxStartSpace;
 
   /// Focus behavior of the checkbox, such as autofocus and the focus node.
   final MyFocusableParams focus;
@@ -401,7 +407,7 @@ class MyCheckboxState extends State<MyCheckbox> {
             groupState?.widget.contentDirection ?? widget.contentDirection;
 
         switch (contentDirection) {
-          case MyContentDirection.left:
+          case MyContentDirection.start:
             current = Stack(
               alignment: Alignment.bottomCenter,
               children: [
@@ -415,15 +421,15 @@ class MyCheckboxState extends State<MyCheckbox> {
                         children: [
                           Expanded(
                             child: Padding(
-                              padding: EdgeInsets.only(
-                                left: widget.insetSpacing ?? 16,
+                              padding: EdgeInsetsDirectional.only(
+                                start: widget.insetSpacing ?? 16,
                               ),
                               child: content,
                             ),
                           ),
                           MyGap(spacing),
                           Padding(
-                            padding: const EdgeInsets.only(right: 16),
+                            padding: const EdgeInsetsDirectional.only(end: 16),
                             child: icon,
                           ),
                         ],
@@ -432,9 +438,9 @@ class MyCheckboxState extends State<MyCheckbox> {
                         visible:
                             widget.subtitle != null && widget.subtitle != '',
                         child: Padding(
-                          padding: EdgeInsets.only(
-                            left: widget.insetSpacing ?? 16,
-                            right: 16,
+                          padding: EdgeInsetsDirectional.only(
+                            start: widget.insetSpacing ?? 16,
+                            end: 16,
                           ),
                           child: MyText(
                             widget.subtitle ?? '',
@@ -453,11 +459,13 @@ class MyCheckboxState extends State<MyCheckbox> {
                 ),
                 Visibility(
                   visible: !widget.cardMode && widget.showDivider,
-                  child: const MyDivider(margin: EdgeInsets.only(left: 16)),
+                  child: const MyDivider(
+                    margin: EdgeInsetsDirectional.only(start: 16),
+                  ),
                 ),
               ],
             );
-          case MyContentDirection.right:
+          case MyContentDirection.end:
             current = Stack(
               alignment: Alignment.bottomCenter,
               children: [
@@ -470,16 +478,16 @@ class MyCheckboxState extends State<MyCheckbox> {
                         mainAxisSize: MainAxisSize.min,
                         children: [
                           Padding(
-                            padding: EdgeInsets.only(
-                              left: widget.checkBoxLeftSpace ?? 16,
+                            padding: EdgeInsetsDirectional.only(
+                              start: widget.checkBoxStartSpace ?? 16,
                             ),
                             child: icon,
                           ),
                           SizedBox(width: widget.cardMode ? 0 : spacing),
                           Expanded(
                             child: Padding(
-                              padding: EdgeInsets.only(
-                                right: widget.insetSpacing ?? 16,
+                              padding: EdgeInsetsDirectional.only(
+                                end: widget.insetSpacing ?? 16,
                               ),
                               child: content,
                             ),
@@ -492,10 +500,10 @@ class MyCheckboxState extends State<MyCheckbox> {
                         child: Padding(
                           padding:
                               widget.subtitlePadding ??
-                              EdgeInsets.only(
+                              EdgeInsetsDirectional.only(
                                 top: widget.cardMode ? 4 : 0,
-                                left: widget.cardMode ? 16 : 48,
-                                right: widget.insetSpacing ?? 16,
+                                start: widget.cardMode ? 16 : 48,
+                                end: widget.insetSpacing ?? 16,
                               ),
                           child: MyText(
                             widget.subtitle ?? '',
@@ -517,7 +525,9 @@ class MyCheckboxState extends State<MyCheckbox> {
                 ),
                 Visibility(
                   visible: !widget.cardMode && widget.showDivider,
-                  child: const MyDivider(margin: EdgeInsets.only(left: 48)),
+                  child: const MyDivider(
+                    margin: EdgeInsetsDirectional.only(start: 48),
+                  ),
                 ),
               ],
             );
@@ -541,9 +551,9 @@ class MyCheckboxState extends State<MyCheckbox> {
         ? Stack(
             children: [
               ?current,
-              Positioned(
+              PositionedDirectional(
                 top: 0,
-                left: 0,
+                start: 0,
                 child: MyRadioCornerIcon(
                   length: 30,
                   radius: 4,
@@ -649,7 +659,7 @@ class MyCheckboxState extends State<MyCheckbox> {
     return widget.spacing ?? groupState?.widget.spacing ?? 12;
   }
 
-  EdgeInsets _getPadding(MyCheckboxSize size) {
+  EdgeInsetsGeometry _getPadding(MyCheckboxSize size) {
     if (widget.margin != null) return widget.margin!;
 
     if (widget.cardMode) return const EdgeInsets.only(top: 16);
@@ -663,8 +673,11 @@ class MyCheckboxState extends State<MyCheckbox> {
   }
 }
 
-/// The check mark painted in the top-left corner of a selected card-mode
-/// checkbox.
+/// The check mark painted in the top-start corner (top-left in LTR,
+/// top-right in RTL) of a selected card-mode checkbox.
+///
+/// The corner shape is mirrored in RTL so its rounded corner stays in the
+/// card's corner; the check glyph itself is not mirrored.
 class MyRadioCornerIcon extends StatelessWidget {
   /// Creates a corner mark of the given [length] and [radius].
   const MyRadioCornerIcon({
@@ -685,28 +698,32 @@ class MyRadioCornerIcon extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isRtl = Directionality.maybeOf(context) == TextDirection.rtl;
     return SizedBox(
       width: length,
       height: length,
       child: Stack(
-        alignment: Alignment.topLeft,
+        alignment: AlignmentDirectional.topStart,
         clipBehavior: Clip.none,
         children: [
-          Positioned(
+          PositionedDirectional(
             top: -1,
-            left: -1,
-            child: CustomPaint(
-              size: Size(length, length),
-              painter: MyRadioCorner(
-                length: length,
-                radius: radius,
-                fillColor: selectColor ?? context.colorScheme.primary,
+            start: -1,
+            child: Transform.flip(
+              flipX: isRtl,
+              child: CustomPaint(
+                size: Size(length, length),
+                painter: MyRadioCorner(
+                  length: length,
+                  radius: radius,
+                  fillColor: selectColor ?? context.colorScheme.primary,
+                ),
               ),
             ),
           ),
-          Positioned(
+          PositionedDirectional(
             top: 3,
-            left: 2,
+            start: 2,
             child: Icon(
               LucideIcons.check,
               size: 14,

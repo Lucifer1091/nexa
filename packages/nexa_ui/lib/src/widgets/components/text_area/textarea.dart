@@ -437,9 +437,9 @@ class _MyTextareaState extends State<MyTextarea> {
           ),
         ),
         if (widget.resizable)
-          Positioned(
+          PositionedDirectional(
             bottom: 2,
-            right: 2,
+            end: 2,
             child: MouseRegion(
               cursor: SystemMouseCursors.resizeUpDown,
               child: GestureDetector(
@@ -459,8 +459,10 @@ class _MyTextareaState extends State<MyTextarea> {
 /// A small visual grip used to indicate that the [MyTextarea]
 /// is resizable by the user.
 ///
-/// This widget appears in the bottom-right corner and allows
-/// the user to drag and resize the textarea vertically.
+/// This widget appears in the bottom-end corner (bottom-right in LTR,
+/// bottom-left in RTL) and allows the user to drag and resize the textarea
+/// vertically. Its diagonal lines are mirrored in RTL so they point into the
+/// corner.
 class MyDefaultResizeGrip extends StatelessWidget {
   /// Creates a [MyDefaultResizeGrip].
   const MyDefaultResizeGrip({super.key});
@@ -469,18 +471,26 @@ class MyDefaultResizeGrip extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = MyTheme.of(context);
 
+    final isRtl = Directionality.maybeOf(context) == TextDirection.rtl;
+
     return SizedBox(
       width: 8,
       height: 8,
-      child: CustomPaint(
-        painter: MyResizeGripPainter(color: theme.colorScheme.primary),
+      child: Transform.flip(
+        flipX: isRtl,
+        child: CustomPaint(
+          painter: MyResizeGripPainter(color: theme.colorScheme.primary),
+        ),
       ),
     );
   }
 }
 
 /// A customizable painter for drawing diagonal resize grip lines,
-/// typically used in the bottom-right corner of a resizable widget.
+/// typically used in the bottom-end corner of a resizable widget.
+///
+/// The painter always draws towards the bottom-right of its canvas; mirror it
+/// (as [MyDefaultResizeGrip] does) for right-to-left layouts.
 class MyResizeGripPainter extends CustomPainter {
   /// Creates a painter that draws multiple diagonal lines to represent a resize
   /// grip.

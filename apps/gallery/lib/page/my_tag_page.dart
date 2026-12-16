@@ -86,8 +86,8 @@ class MyTagPage extends StatelessWidget {
               desc: 'Selectable Tags',
               builder: (context) {
                 return Container(
-                  alignment: Alignment.topLeft,
-                  padding: const EdgeInsets.only(left: 16),
+                  alignment: AlignmentDirectional.topStart,
+                  padding: const EdgeInsetsDirectional.only(start: 16),
                   child: Wrap(
                     spacing: 8,
                     direction: Axis.vertical,
@@ -118,8 +118,8 @@ class MyTagPage extends StatelessWidget {
               desc: 'Display Label',
               builder: (context) {
                 return Container(
-                  alignment: Alignment.topLeft,
-                  padding: const EdgeInsets.only(left: 16),
+                  alignment: AlignmentDirectional.topStart,
+                  padding: const EdgeInsetsDirectional.only(start: 16),
                   child: Wrap(
                     spacing: 8,
                     direction: Axis.vertical,
@@ -139,8 +139,8 @@ class MyTagPage extends StatelessWidget {
             ExampleItem(
               builder: (context) {
                 return Container(
-                  alignment: Alignment.topLeft,
-                  padding: const EdgeInsets.only(left: 16, top: 16),
+                  alignment: AlignmentDirectional.topStart,
+                  padding: const EdgeInsetsDirectional.only(start: 16, top: 16),
                   child: Wrap(
                     spacing: 8,
                     direction: Axis.vertical,

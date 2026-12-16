@@ -6,15 +6,19 @@ const Duration _bottomSheetEnterDuration = Duration(milliseconds: 250);
 const Duration _bottomSheetExitDuration = Duration(milliseconds: 200);
 
 /// The edge from which a [MySlidePopupRoute] slides in.
+///
+/// [start] and [end] follow the ambient [Directionality]: in a left-to-right
+/// layout [start] is the left edge and [end] the right edge; in right-to-left
+/// they swap.
 enum MySlideFrom {
   /// Slides down from the top.
   top,
 
-  /// Slides in from the right.
-  right,
+  /// Slides in from the reading-end edge (the right in left-to-right).
+  end,
 
-  /// Slides in from the left.
-  left,
+  /// Slides in from the reading-start edge (the left in left-to-right).
+  start,
 
   /// Slides up from the bottom.
   bottom,
@@ -24,7 +28,7 @@ enum MySlideFrom {
 }
 
 /// A popup route whose page slides in from an edge of the screen (top,
-/// bottom, left or right) or scales up from the center.
+/// bottom, reading start or reading end) or scales up from the center.
 class MySlidePopupRoute<T> extends PopupRoute<T> {
   /// Creates a [MySlidePopupRoute] that shows the page built by [builder].
   MySlidePopupRoute({
@@ -37,7 +41,7 @@ class MySlidePopupRoute<T> extends PopupRoute<T> {
     this.modalWidth,
     this.modalHeight,
     this.modalTop = 0,
-    this.modalLeft = 0,
+    this.modalStart = 0,
     this.open,
     this.opened,
     this.close,
@@ -60,7 +64,7 @@ class MySlidePopupRoute<T> extends PopupRoute<T> {
   /// Whether the barrier covers the whole screen.
   ///
   /// When false, the barrier is laid out over the same area as the popup
-  /// (see [modalTop], [modalLeft], [modalWidth] and [modalHeight]).
+  /// (see [modalTop], [modalStart], [modalWidth] and [modalHeight]).
   final bool modalBarrierFull;
 
   /// The edge the popup slides in from.
@@ -76,9 +80,10 @@ class MySlidePopupRoute<T> extends PopupRoute<T> {
   /// popup occupies.
   final double? modalTop;
 
-  /// Distance in logical pixels from the left of the screen to the area the
-  /// popup occupies.
-  final double? modalLeft;
+  /// Distance in logical pixels from the reading-start edge of the screen
+  /// (the left in a left-to-right layout, the right in right-to-left) to the
+  /// area the popup occupies.
+  final double? modalStart;
 
   /// Called when the route is pushed, before the transition starts.
   final VoidCallback? open;
@@ -128,6 +133,10 @@ class MySlidePopupRoute<T> extends PopupRoute<T> {
     Widget child,
   ) {
     final animValue = Easing.standardDecelerate.transform(animation.value);
+    final _SlideEdge edge = _resolveEdge(
+      slideTransitionFrom,
+      Directionality.of(context),
+    );
     return Stack(
       children: [
         if (!modalBarrierFull)
@@ -155,9 +164,9 @@ class MySlidePopupRoute<T> extends PopupRoute<T> {
             alignment: slideTransitionFromToAlignment(slideTransitionFrom),
             child: slideTransitionFrom != MySlideFrom.center
                 ? FractionalTranslation(
-                    translation: _getOffset(animValue, slideTransitionFrom),
+                    translation: _getOffset(animValue, edge),
                     child: ClipRect(
-                      clipper: _RectClipper(animValue, slideTransitionFrom),
+                      clipper: _RectClipper(animValue, edge),
                       child: child,
                     ),
                   )
@@ -294,49 +303,66 @@ class MySlidePopupRoute<T> extends PopupRoute<T> {
     final modalTop0 =
         (modalTop ?? 0).clamp(0, screenSize.height).toDouble() -
         (focusMove ? bottom : 0);
-    final modalLeft0 = (modalLeft ?? 0).clamp(0, screenSize.width).toDouble();
+    final modalStart0 = (modalStart ?? 0).clamp(0, screenSize.width).toDouble();
     final modalHeight0 = (modalHeight ?? screenSize.height)
         .clamp(0, screenSize.height - modalTop0)
         .toDouble();
     final modalWidth0 = (modalWidth ?? screenSize.width)
-        .clamp(0, screenSize.width - modalLeft0)
+        .clamp(0, screenSize.width - modalStart0)
         .toDouble();
 
-    return Positioned(
+    return PositionedDirectional(
       top: modalTop0,
       bottom: screenSize.height - modalTop0 - modalHeight0,
-      left: modalLeft0,
-      right: screenSize.width - modalLeft0 - modalWidth0,
+      start: modalStart0,
+      end: screenSize.width - modalStart0 - modalWidth0,
       child: child,
     );
   }
 
-  Offset _getOffset(double animValue, MySlideFrom slideTransitionFrom) {
-    switch (slideTransitionFrom) {
-      case MySlideFrom.top:
+  Offset _getOffset(double animValue, _SlideEdge edge) {
+    switch (edge) {
+      case _SlideEdge.top:
         return Offset(0, animValue - 1);
-      case MySlideFrom.right:
+      case _SlideEdge.right:
         return Offset(1 - animValue, 0);
-      case MySlideFrom.left:
+      case _SlideEdge.left:
         return Offset(animValue - 1, 0);
-      case MySlideFrom.bottom:
+      case _SlideEdge.bottom:
         return Offset(0, 1 - animValue);
-      case MySlideFrom.center:
+      case _SlideEdge.center:
         return Offset.zero;
     }
   }
 }
 
-/// Returns the [Alignment] at which a popup that slides in from [from] is
+/// The physical screen edge a [MySlideFrom] resolves to.
+enum _SlideEdge { top, right, left, bottom, center }
+
+_SlideEdge _resolveEdge(MySlideFrom from, TextDirection textDirection) {
+  final bool rtl = textDirection == TextDirection.rtl;
+  return switch (from) {
+    MySlideFrom.top => _SlideEdge.top,
+    MySlideFrom.end => rtl ? _SlideEdge.left : _SlideEdge.right,
+    MySlideFrom.start => rtl ? _SlideEdge.right : _SlideEdge.left,
+    MySlideFrom.bottom => _SlideEdge.bottom,
+    MySlideFrom.center => _SlideEdge.center,
+  };
+}
+
+/// Returns the alignment at which a popup that slides in from [from] is
 /// placed.
-Alignment slideTransitionFromToAlignment(MySlideFrom from) {
+///
+/// [MySlideFrom.start] and [MySlideFrom.end] give an [AlignmentDirectional],
+/// resolved against the ambient [Directionality].
+AlignmentGeometry slideTransitionFromToAlignment(MySlideFrom from) {
   switch (from) {
     case MySlideFrom.top:
       return Alignment.topCenter;
-    case MySlideFrom.right:
-      return Alignment.centerRight;
-    case MySlideFrom.left:
-      return Alignment.centerLeft;
+    case MySlideFrom.end:
+      return AlignmentDirectional.centerEnd;
+    case MySlideFrom.start:
+      return AlignmentDirectional.centerStart;
     case MySlideFrom.bottom:
       return Alignment.bottomCenter;
     case MySlideFrom.center:
@@ -345,33 +371,33 @@ Alignment slideTransitionFromToAlignment(MySlideFrom from) {
 }
 
 class _RectClipper extends CustomClipper<Rect> {
-  _RectClipper(this.animValue, this.slideTransitionFrom);
+  _RectClipper(this.animValue, this.edge);
 
   final double animValue;
-  final MySlideFrom slideTransitionFrom;
+  final _SlideEdge edge;
 
   @override
   Rect getClip(Size size) {
-    switch (slideTransitionFrom) {
-      case MySlideFrom.top:
+    switch (edge) {
+      case _SlideEdge.top:
         return Rect.fromLTWH(
           0,
           size.height * (1 - animValue),
           size.width,
           size.height,
         );
-      case MySlideFrom.right:
+      case _SlideEdge.right:
         return Rect.fromLTWH(0, 0, size.width * animValue, size.height);
-      case MySlideFrom.left:
+      case _SlideEdge.left:
         return Rect.fromLTWH(
           size.width * (1 - animValue),
           0,
           size.width,
           size.height,
         );
-      case MySlideFrom.bottom:
+      case _SlideEdge.bottom:
         return Rect.fromLTWH(0, 0, size.width, size.height * animValue);
-      case MySlideFrom.center:
+      case _SlideEdge.center:
         return Rect.fromLTWH(0, 0, size.width, size.height);
     }
   }

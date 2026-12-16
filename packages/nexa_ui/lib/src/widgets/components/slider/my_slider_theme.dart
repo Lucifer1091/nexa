@@ -18,6 +18,60 @@ typedef MyOnSliderThemeDataUpdate = SliderThemeData Function(
   SliderThemeData sliderThemeData,
 );
 
+/// Formats [value] as the thumb text of [themeData].
+String _formatThumbValue(MySliderThemeData themeData, double value) {
+  return themeData.scaleFormatter == null
+      ? value.toStringAsFixed(2)
+      : themeData.scaleFormatter!(value);
+}
+
+/// The value of the range [thumb] whose center is at [center].
+///
+/// Uses the values recorded by [MyRangeSlider] in
+/// [MySliderMeasureData.rangeValues]. When the shapes paint a plain
+/// [RangeSlider] (nothing recorded), falls back to the thumb's position on the
+/// track, measured from the reading start. [padding] is the inset of the
+/// thumb travel inside the recorded track bounds.
+double? _rangeThumbValue(
+  MySliderThemeData themeData,
+  Thumb? thumb,
+  Offset center,
+  TextDirection? textDirection, {
+  double padding = 0,
+}) {
+  final values = themeData.sliderMeasureData.rangeValues;
+  if (values != null) return thumb == Thumb.end ? values.end : values.start;
+  final trackerRect = themeData.sliderMeasureData.trackerRect;
+  if (trackerRect == null) return null;
+  final travel = trackerRect.width - padding * 2;
+  if (travel <= 0) return themeData.min;
+  var ratio = ((center.dx - trackerRect.left - padding) / travel).clamp(
+    0.0,
+    1.0,
+  );
+  if (textDirection == TextDirection.rtl) ratio = 1 - ratio;
+  return (themeData.max - themeData.min) * ratio + themeData.min;
+}
+
+/// The index of the scale mark at [dx], counted from the reading start
+/// ([index]) and from the physical left ([physicalIndex]).
+///
+/// Scale values follow the reading direction (in RTL the minimum is on the
+/// right), while label placement at the track ends is physical.
+({int index, int physicalIndex}) _scaleIndex({
+  required double dx,
+  required double markStart,
+  required double perWidth,
+  required int divisions,
+  required TextDirection textDirection,
+}) {
+  final physicalIndex = ((dx - markStart) / perWidth).round();
+  final index = textDirection == TextDirection.rtl
+      ? divisions - physicalIndex
+      : physicalIndex;
+  return (index: index, physicalIndex: physicalIndex);
+}
+
 /// The appearance of a [MySlider] or [MyRangeSlider]: the Flutter
 /// [SliderThemeData] plus the value range, divisions and the value texts shown
 /// above the track.
@@ -341,6 +395,14 @@ class MySliderMeasureData {
 
   /// The bounds of the value text above the end thumb of a [MyRangeSlider].
   Rect? endRangeThumbTextRect;
+
+  /// The values of the [MyRangeSlider] being painted, recorded by the slider
+  /// on every build.
+  ///
+  /// The range thumb shapes read their value texts from here instead of
+  /// deriving them from pixel positions, so the texts are exact and follow the
+  /// reading direction. Null when the shapes paint a plain [RangeSlider].
+  RangeValues? rangeValues;
 }
 
 /// A slider track with rounded outer ends, in two segments for the active and
@@ -576,19 +638,13 @@ class MyRoundSliderThumbShape extends SliderComponentShape {
       );
     }
 
-    // draw thumb text
-    if (themeData.showThumbValue &&
-        themeData.sliderMeasureData.trackerRect != null) {
-      final trackerRect = themeData.sliderMeasureData.trackerRect!;
-      final ratio =
-          (center.dx - trackerRect.left) /
-          (trackerRect.right - trackerRect.left);
-      // Calculate the value of the slider
-      final value = (themeData.max - themeData.min) * ratio + themeData.min;
-      // Formatted display
-      final formatterValue = themeData.scaleFormatter == null
-          ? value.toStringAsFixed(2)
-          : themeData.scaleFormatter!(value);
+    // Draw the thumb text. `value` is the slider's normalized value, so the
+    // text does not depend on the thumb's pixel position (which is mirrored
+    // in RTL).
+    if (themeData.showThumbValue) {
+      final thumbValue =
+          (themeData.max - themeData.min) * value + themeData.min;
+      final formatterValue = _formatThumbValue(themeData, thumbValue);
       // Plot values
       final painter = TextPainter(
         text: TextSpan(
@@ -597,7 +653,7 @@ class MyRoundSliderThumbShape extends SliderComponentShape {
               ? themeData.thumbTextStyle
               : themeData.disabledThumbTextStyle,
         ),
-        textDirection: TextDirection.ltr,
+        textDirection: textDirection,
         textAlign: TextAlign.center,
       )..layout(maxWidth: 100);
 
@@ -747,8 +803,15 @@ class MyRoundSliderTickMarkShape extends SliderTickMarkShape {
         // The width of each tick
         final perWidth = markWidth / themeData.divisions!;
         assert(perWidth > 0);
-        // Calculate the current scale
-        final index = ((center.dx - markStart) / perWidth).round();
+        // The scale mark index, counted from the reading start; label
+        // placement at the ends uses the physical index.
+        final (:index, :physicalIndex) = _scaleIndex(
+          dx: center.dx,
+          markStart: markStart,
+          perWidth: perWidth,
+          divisions: themeData.divisions!,
+          textDirection: textDirection,
+        );
         // Get the current scale value
         final value =
             themeData.min +
@@ -765,14 +828,14 @@ class MyRoundSliderTickMarkShape extends SliderTickMarkShape {
                 ? themeData.scaleTextStyle
                 : themeData.disabledScaleTextStyle,
           ),
-          textDirection: TextDirection.ltr,
+          textDirection: textDirection,
           textAlign: TextAlign.center,
         )..layout(maxWidth: 100);
         // drawn x
         var x = center.dx - painter.size.width / 2;
-        if (index == 0) {
+        if (physicalIndex == 0) {
           x = center.dx - trackHeight;
-        } else if (index == themeData.divisions) {
+        } else if (physicalIndex == themeData.divisions) {
           x = center.dx - painter.size.width + trackHeight;
         }
         painter.paint(
@@ -1103,18 +1166,11 @@ class MyRoundRangeSliderThumbShape extends RangeSliderThumbShape {
         true,
       );
     }
-    if (themeData.showThumbValue &&
-        themeData.sliderMeasureData.trackerRect != null) {
-      final trackerRect = themeData.sliderMeasureData.trackerRect!;
-      final ratio =
-          (center.dx - trackerRect.left) /
-          (trackerRect.right - trackerRect.left);
-
-      final value = (themeData.max - themeData.min) * ratio + themeData.min;
-
-      final formatterValue = themeData.scaleFormatter == null
-          ? value.toStringAsFixed(2)
-          : themeData.scaleFormatter!(value);
+    final thumbValue = themeData.showThumbValue
+        ? _rangeThumbValue(themeData, thumb, center, textDirection)
+        : null;
+    if (thumbValue != null) {
+      final formatterValue = _formatThumbValue(themeData, thumbValue);
 
       final painter = TextPainter(
         text: TextSpan(
@@ -1123,7 +1179,7 @@ class MyRoundRangeSliderThumbShape extends RangeSliderThumbShape {
               ? themeData.thumbTextStyle
               : themeData.disabledThumbTextStyle,
         ),
-        textDirection: TextDirection.ltr,
+        textDirection: textDirection ?? TextDirection.ltr,
         textAlign: TextAlign.center,
       )..layout(maxWidth: 100);
       final textPosition = Offset(
@@ -1263,8 +1319,15 @@ class MyRoundRangeSliderTickMarkShape extends RangeSliderTickMarkShape {
         //每个刻度的宽度
         final perWidth = markWidth / themeData.divisions!;
         assert(perWidth > 0);
-        //计算当前是第几个刻度
-        final index = ((center.dx - markStart) / perWidth).round();
+        // The scale mark index, counted from the reading start; label
+        // placement at the ends uses the physical index.
+        final (:index, :physicalIndex) = _scaleIndex(
+          dx: center.dx,
+          markStart: markStart,
+          perWidth: perWidth,
+          divisions: themeData.divisions!,
+          textDirection: textDirection,
+        );
         //获取当前刻度的值
         final value =
             themeData.min +
@@ -1281,14 +1344,14 @@ class MyRoundRangeSliderTickMarkShape extends RangeSliderTickMarkShape {
                 ? themeData.scaleTextStyle
                 : themeData.disabledScaleTextStyle,
           ),
-          textDirection: TextDirection.ltr,
+          textDirection: textDirection,
           textAlign: TextAlign.center,
         )..layout(maxWidth: 100);
         //绘制的x
         var x = center.dx - painter.size.width / 2;
-        if (index == 0) {
+        if (physicalIndex == 0) {
           x = center.dx - trackHeight;
-        } else if (index == themeData.divisions) {
+        } else if (physicalIndex == themeData.divisions) {
           x = center.dx - painter.size.width + trackHeight;
         }
         painter.paint(
@@ -1417,17 +1480,7 @@ class MyCapsuleRectSliderTrackShape extends SliderTrackShape
       ..color = activeTrackColorTween.evaluate(enableAnimation)!;
     final inactivePaint = Paint()
       ..color = inactiveTrackColorTween.evaluate(enableAnimation)!;
-    final Paint activeTrackPaint;
-    final Paint inactiveTrackPaint;
-
-    switch (textDirection) {
-      case TextDirection.ltr:
-        activeTrackPaint = activePaint;
-        inactiveTrackPaint = inactivePaint;
-      case TextDirection.rtl:
-        activeTrackPaint = inactivePaint;
-        inactiveTrackPaint = activePaint;
-    }
+    final isRtl = textDirection == TextDirection.rtl;
 
     final trackRect = getPreferredRect(
       parentBox: parentBox,
@@ -1443,6 +1496,7 @@ class MyCapsuleRectSliderTrackShape extends SliderTrackShape
     );
 
     final padding = extraPadding();
+    // The inactive capsule spans the whole track.
     context.canvas.drawRRect(
       RRect.fromLTRBAndCorners(
         trackRect.left - padding,
@@ -1454,31 +1508,36 @@ class MyCapsuleRectSliderTrackShape extends SliderTrackShape
         topRight: trackRadius,
         bottomRight: trackRadius,
       ),
-      inactiveTrackPaint,
+      inactivePaint,
     );
-    context.canvas.drawRRect(
-      RRect.fromLTRBAndCorners(
-        trackRect.left - padding + additionalActiveTrackHeight,
-        trackRect.top + additionalActiveTrackHeight,
-        thumbCenter.dx,
-        trackRect.bottom - additionalActiveTrackHeight,
-        topLeft: activeTrackRadius,
-        bottomLeft: activeTrackRadius,
-      ),
-      activeTrackPaint,
+    // The inner segments, rounded at the outer track end they touch.
+    final innerLeft = trackRect.left - padding + additionalActiveTrackHeight;
+    final innerRight = trackRect.right + padding - additionalActiveTrackHeight;
+    final innerTop = trackRect.top + additionalActiveTrackHeight;
+    final innerBottom = trackRect.bottom - additionalActiveTrackHeight;
+    final leftSegment = RRect.fromLTRBAndCorners(
+      innerLeft,
+      innerTop,
+      thumbCenter.dx,
+      innerBottom,
+      topLeft: activeTrackRadius,
+      bottomLeft: activeTrackRadius,
     );
+    final rightSegment = RRect.fromLTRBAndCorners(
+      thumbCenter.dx,
+      innerTop,
+      innerRight,
+      innerBottom,
+      topRight: activeTrackRadius,
+      bottomRight: activeTrackRadius,
+    );
+    // The active segment runs from the reading start to the thumb.
+    context.canvas.drawRRect(isRtl ? rightSegment : leftSegment, activePaint);
     if (themeData.showScaleValue) {
       final inactiveSecondPaint = Paint()
         ..color = sliderTheme.inactiveTrackColor!;
       context.canvas.drawRRect(
-        RRect.fromLTRBAndCorners(
-          thumbCenter.dx,
-          trackRect.top + additionalActiveTrackHeight,
-          trackRect.right + padding - additionalActiveTrackHeight,
-          trackRect.bottom - additionalActiveTrackHeight,
-          topRight: activeTrackRadius,
-          bottomRight: activeTrackRadius,
-        ),
+        isRtl ? leftSegment : rightSegment,
         inactiveSecondPaint,
       );
     }
@@ -1595,21 +1654,12 @@ class MyCapsuleSliderThumbShape extends SliderComponentShape
         true,
       );
     }
-    // draw thumb text
-    if (themeData.showThumbValue &&
-        themeData.sliderMeasureData.trackerRect != null) {
-      final trackerRect = themeData.sliderMeasureData.trackerRect!;
-      final padding = trackPadding();
-      final ratio =
-          (center.dx - trackerRect.left - padding) /
-          (trackerRect.right - trackerRect.left - padding * 2);
-      //计算滑块的值
-      final value = (themeData.max - themeData.min) * ratio + themeData.min;
-      //格式化显示
-      final formatterValue = themeData.scaleFormatter == null
-          ? value.toStringAsFixed(2)
-          : themeData.scaleFormatter!(value);
-      //绘制数值
+    // Draw the thumb text from the slider's normalized `value`, not from the
+    // thumb's pixel position (which is mirrored in RTL).
+    if (themeData.showThumbValue) {
+      final thumbValue =
+          (themeData.max - themeData.min) * value + themeData.min;
+      final formatterValue = _formatThumbValue(themeData, thumbValue);
       final painter = TextPainter(
         text: TextSpan(
           text: formatterValue,
@@ -1617,7 +1667,7 @@ class MyCapsuleSliderThumbShape extends SliderComponentShape
               ? themeData.thumbTextStyle
               : themeData.disabledThumbTextStyle,
         ),
-        textDirection: TextDirection.ltr,
+        textDirection: textDirection,
         textAlign: TextAlign.center,
       )..layout(maxWidth: 100);
       painter.paint(
@@ -1718,8 +1768,15 @@ class MyCapsuleSliderTickMarkShape extends SliderTickMarkShape {
         //每个刻度的宽度
         final perWidth = markWidth / themeData.divisions!;
         assert(perWidth > 0);
-        //计算当前是第几个刻度
-        final index = ((center.dx - markStart) / perWidth).round();
+        // The scale mark index, counted from the reading start; label
+        // placement at the ends uses the physical index.
+        final (:index, :physicalIndex) = _scaleIndex(
+          dx: center.dx,
+          markStart: markStart,
+          perWidth: perWidth,
+          divisions: themeData.divisions!,
+          textDirection: textDirection,
+        );
         //获取当前刻度的值
         final value =
             themeData.min +
@@ -1727,7 +1784,7 @@ class MyCapsuleSliderTickMarkShape extends SliderTickMarkShape {
         //修正x坐标
         dx =
             rect.left +
-            index * ((rect.right - rect.left) / themeData.divisions!);
+            physicalIndex * ((rect.right - rect.left) / themeData.divisions!);
         //格式化数值
         final valueFormatter = themeData.scaleFormatter != null
             ? themeData.scaleFormatter!(value)
@@ -1740,7 +1797,7 @@ class MyCapsuleSliderTickMarkShape extends SliderTickMarkShape {
                 ? themeData.scaleTextStyle
                 : themeData.disabledScaleTextStyle,
           ),
-          textDirection: TextDirection.ltr,
+          textDirection: textDirection,
           textAlign: TextAlign.center,
         )..layout(maxWidth: 100);
         final x = dx - painter.size.width / 2;
@@ -1751,7 +1808,10 @@ class MyCapsuleSliderTickMarkShape extends SliderTickMarkShape {
 
         // 第一个和最后一个不展示
         if (index > 0 && index < themeData.divisions!) {
-          final isBetweenThumbs = thumbCenter.dx > center.dx;
+          // The active part runs from the reading start to the thumb.
+          final isBetweenThumbs = textDirection == TextDirection.rtl
+              ? thumbCenter.dx < center.dx
+              : thumbCenter.dx > center.dx;
           final begin = isBetweenThumbs
               ? sliderTheme.disabledActiveTickMarkColor
               : sliderTheme.disabledInactiveTickMarkColor;
@@ -2090,23 +2150,20 @@ class MyCapsuleRangeSliderThumbShape extends RangeSliderThumbShape
         true,
       );
     }
-    if (themeData.showThumbValue &&
-        themeData.sliderMeasureData.trackerRect != null) {
-      final trackerRect = themeData.sliderMeasureData.trackerRect!;
-      final padding = trackPadding();
-      final ratio =
-          (center.dx - trackerRect.left - padding) /
-          (trackerRect.right - trackerRect.left - padding * 2);
-      //计算滑块的值
-      final value = (themeData.max - themeData.min) * ratio + themeData.min;
-      //格式化显示
-      final formatterValue = themeData.scaleFormatter == null
-          ? value.toStringAsFixed(2)
-          : themeData.scaleFormatter!(value);
-      //绘制数值
+    final thumbValue = themeData.showThumbValue
+        ? _rangeThumbValue(
+            themeData,
+            thumb,
+            center,
+            textDirection,
+            padding: trackPadding().toDouble(),
+          )
+        : null;
+    if (thumbValue != null) {
+      final formatterValue = _formatThumbValue(themeData, thumbValue);
       final painter = TextPainter(
         text: TextSpan(text: formatterValue, style: themeData.thumbTextStyle),
-        textDirection: TextDirection.ltr,
+        textDirection: textDirection ?? TextDirection.ltr,
         textAlign: TextAlign.center,
       )..layout(maxWidth: 100);
       painter.paint(
@@ -2216,8 +2273,15 @@ class MyCapsuleRangeSliderTickMarkShape extends RangeSliderTickMarkShape {
         //每个刻度的宽度
         final perWidth = markWidth / themeData.divisions!;
         assert(perWidth > 0);
-        //计算当前是第几个刻度
-        final index = ((center.dx - markStart) / perWidth).round();
+        // The scale mark index, counted from the reading start; label
+        // placement at the ends uses the physical index.
+        final (:index, :physicalIndex) = _scaleIndex(
+          dx: center.dx,
+          markStart: markStart,
+          perWidth: perWidth,
+          divisions: themeData.divisions!,
+          textDirection: textDirection,
+        );
         //获取当前刻度的值
         final value =
             themeData.min +
@@ -2229,7 +2293,7 @@ class MyCapsuleRangeSliderTickMarkShape extends RangeSliderTickMarkShape {
         //修正x坐标
         dx =
             rect.left +
-            index * ((rect.right - rect.left) / themeData.divisions!);
+            physicalIndex * ((rect.right - rect.left) / themeData.divisions!);
         //绘制刻度的值
         final painter = TextPainter(
           text: TextSpan(
@@ -2238,7 +2302,7 @@ class MyCapsuleRangeSliderTickMarkShape extends RangeSliderTickMarkShape {
                 ? themeData.scaleTextStyle
                 : themeData.disabledScaleTextStyle,
           ),
-          textDirection: TextDirection.ltr,
+          textDirection: textDirection,
           textAlign: TextAlign.center,
         )..layout(maxWidth: 100);
         final x = dx - painter.size.width / 2;

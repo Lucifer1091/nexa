@@ -22,10 +22,10 @@ class ToastPositionWidget extends StatelessWidget {
   });
 
   /// The alignment on the screen where the toast is placed.
-  final Alignment alignment;
+  final AlignmentGeometry alignment;
 
   /// The padding around the toast.
-  final EdgeInsets padding;
+  final EdgeInsetsGeometry padding;
 
   /// The width of the toast, which is also its minimum width.
   ///
@@ -51,7 +51,8 @@ class ToastPositionWidget extends StatelessWidget {
     final width = newMaxWidth ?? 320;
 
     // Keep bottom toasts above the on-screen keyboard.
-    final double keyboardInset = alignment.y > 0
+    // The vertical part of the alignment does not depend on the direction.
+    final double keyboardInset = alignment.resolve(TextDirection.ltr).y > 0
         ? MediaQuery.viewInsetsOf(context).bottom
         : 0;
 

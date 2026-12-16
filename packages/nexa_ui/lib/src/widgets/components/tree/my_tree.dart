@@ -1905,6 +1905,7 @@ class MyTreeBranchLineLine extends MyTreeBranchLine {
     return CustomPaint(
       painter: _MyTreePathPainter(
         color: color ?? context.colorScheme.border,
+        textDirection: Directionality.of(context),
         top: true,
         bottom: true,
       ),
@@ -1926,20 +1927,20 @@ class MyTreeBranchLinePath extends MyTreeBranchLine {
   @override
   Widget build(BuildContext context, List<MyTreeNodeDepth> depth, int index) {
     var top = true;
-    var right = true;
+    var end = true;
     var bottom = true;
-    var left = false;
+    var start = false;
 
     if (index >= 0) {
       final current = depth[index];
       if (index != depth.length - 1) {
-        right = false;
+        end = false;
         if (current.childIndex >= current.childCount - 1) top = false;
       }
 
       if (current.childIndex >= current.childCount - 1) bottom = false;
     } else {
-      left = true;
+      start = true;
       top = false;
       bottom = false;
     }
@@ -1947,10 +1948,11 @@ class MyTreeBranchLinePath extends MyTreeBranchLine {
     return CustomPaint(
       painter: _MyTreePathPainter(
         color: color ?? context.colorScheme.border,
+        textDirection: Directionality.of(context),
         top: top,
-        right: right,
+        end: end,
         bottom: bottom,
-        left: left,
+        start: start,
       ),
     );
   }
@@ -1959,17 +1961,23 @@ class MyTreeBranchLinePath extends MyTreeBranchLine {
 class _MyTreePathPainter extends CustomPainter {
   _MyTreePathPainter({
     required this.color,
+    required this.textDirection,
     this.top = false,
-    this.right = false,
+    this.end = false,
     this.bottom = false,
-    this.left = false,
+    this.start = false,
   });
 
   final Color color;
+  final TextDirection textDirection;
   final bool top;
-  final bool right;
+
+  /// Whether to draw the half line towards the reading end.
+  final bool end;
   final bool bottom;
-  final bool left;
+
+  /// Whether to draw the half line towards the reading start.
+  final bool start;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -1981,6 +1989,9 @@ class _MyTreePathPainter extends CustomPainter {
     final path = Path();
     final halfWidth = size.width / 2;
     final halfHeight = size.height / 2;
+    final rtl = textDirection == TextDirection.rtl;
+    final right = rtl ? start : end;
+    final left = rtl ? end : start;
 
     if (top) {
       path
@@ -2009,9 +2020,10 @@ class _MyTreePathPainter extends CustomPainter {
   bool shouldRepaint(covariant _MyTreePathPainter oldDelegate) {
     return oldDelegate.color != color ||
         oldDelegate.top != top ||
-        oldDelegate.right != right ||
+        oldDelegate.textDirection != textDirection ||
+        oldDelegate.end != end ||
         oldDelegate.bottom != bottom ||
-        oldDelegate.left != left;
+        oldDelegate.start != start;
   }
 }
 
@@ -2186,15 +2198,22 @@ class _MyTreeItemState extends State<MyTreeItem> {
         widget.onDoubleTap != null ||
         (widget.onExpand != null && _isExpandable(data));
 
+    // The arrow pointing towards the reading end expands, the other collapses.
+    final rtl = Directionality.of(context) == TextDirection.rtl;
+    final expandKey = rtl
+        ? LogicalKeyboardKey.arrowLeft
+        : LogicalKeyboardKey.arrowRight;
+    final collapseKey = rtl
+        ? LogicalKeyboardKey.arrowRight
+        : LogicalKeyboardKey.arrowLeft;
+
     return IntrinsicHeight(
       child: Shortcuts(
         shortcuts: {
           if (widget.onExpand != null && _isExpandable(data))
-            LogicalKeySet(LogicalKeyboardKey.arrowRight):
-                const MyExpandTreeNodeIntent(),
+            LogicalKeySet(expandKey): const MyExpandTreeNodeIntent(),
           if (widget.onExpand != null && _isExpandable(data))
-            LogicalKeySet(LogicalKeyboardKey.arrowLeft):
-                const MyCollapseTreeNodeIntent(),
+            LogicalKeySet(collapseKey): const MyCollapseTreeNodeIntent(),
         },
         child: Actions(
           actions: {
@@ -2372,6 +2391,10 @@ class _MyTreeItemState extends State<MyTreeItem> {
       return const SizedBox(width: 20);
     }
 
+    // Collapsed, the chevron points towards the reading end; expanded, it
+    // turns a quarter towards the bottom.
+    final rtl = Directionality.of(context) == TextDirection.rtl;
+
     return MyGestureDetector(
       behavior: HitTestBehavior.opaque,
       onTap: _toggleExpansion,
@@ -2380,9 +2403,9 @@ class _MyTreeItemState extends State<MyTreeItem> {
         child: Center(
           child: AnimatedRotation(
             duration: kDefaultDuration,
-            turns: data.node.expanded ? 0.25 : 0,
+            turns: data.node.expanded ? (rtl ? -0.25 : 0.25) : 0,
             child: Icon(
-              LucideIcons.chevronRight,
+              rtl ? LucideIcons.chevronLeft : LucideIcons.chevronRight,
               size: 16,
               color: context.colorScheme.mutedForeground,
             ),

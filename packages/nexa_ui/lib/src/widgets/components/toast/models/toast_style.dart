@@ -31,7 +31,7 @@ class MyToastStyle {
   /// The padding inside the toast.
   ///
   /// Defaults to 15 pixels on all sides when null.
-  final EdgeInsets? padding;
+  final EdgeInsetsGeometry? padding;
 
   /// The space between the leading widget and the title.
   ///
@@ -99,7 +99,7 @@ class MyToastStyle {
 
   /// Returns a copy of this style with the given fields replaced.
   MyToastStyle copyWith({
-    EdgeInsets? padding,
+    EdgeInsetsGeometry? padding,
     double? titleLeadingGap,
     double? titleTrailingGap,
     Color? backgroundColor,

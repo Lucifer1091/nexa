@@ -147,7 +147,7 @@ class MyImage extends StatelessWidget {
   final ui.ColorFilter? colorFilter;
 
   /// How the image is aligned within its box, defaults to centered.
-  final Alignment alignment;
+  final AlignmentGeometry alignment;
 
   /// How the image repeats when it does not fill its box.
   final ImageRepeat repeat;

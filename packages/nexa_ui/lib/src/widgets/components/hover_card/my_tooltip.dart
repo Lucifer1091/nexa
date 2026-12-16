@@ -106,11 +106,13 @@ class MyTooltip extends StatelessWidget {
           BoxDecoration(
             color: context.colorScheme.popover,
             border: Border.all(color: context.colorScheme.border),
-            borderRadius: BorderRadius.only(
-              topLeft: Radius.circular(4),
-              topRight: Radius.circular(12),
-              bottomLeft: Radius.circular(12),
-              bottomRight: Radius.circular(12),
+            // The sharper corner is at the top start, mirrored in
+            // right-to-left.
+            borderRadius: const BorderRadiusDirectional.only(
+              topStart: Radius.circular(4),
+              topEnd: Radius.circular(12),
+              bottomStart: Radius.circular(12),
+              bottomEnd: Radius.circular(12),
             ),
           ),
       textStyle:

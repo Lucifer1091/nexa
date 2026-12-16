@@ -11,7 +11,7 @@ List<MyChatBubbleType> _types() => [
     borderRadius: BorderRadius.all(Radius.circular(4)),
     padding: EdgeInsets.all(4),
   ),
-  for (final corner in MyChatBubbleCornerDirectional.values)
+  for (final corner in MyChatBubbleCorner.values)
     MyChatBubbleType.sharpCorner.copyWith(corner: () => corner),
   for (final behavior in [
     MyTailBehavior.first,
@@ -81,7 +81,7 @@ Widget _conversation() {
             child: const Text('reacted'),
           ),
         ),
-        for (final corner in MyChatBubbleCornerDirectional.values)
+        for (final corner in MyChatBubbleCorner.values)
           MyChatReaction(
             corner: corner,
             extraWidth: 8,
@@ -245,12 +245,5 @@ void main() {
       MyAxisAlignment.left.asVerticalAlignment(MyAxisAlignment.right),
       const Alignment(1, -1),
     );
-
-    for (final corner in MyChatBubbleCornerDirectional.values) {
-      expect(
-        corner.resolve(TextDirection.ltr),
-        isNot(corner.resolve(TextDirection.rtl)),
-      );
-    }
   });
 }

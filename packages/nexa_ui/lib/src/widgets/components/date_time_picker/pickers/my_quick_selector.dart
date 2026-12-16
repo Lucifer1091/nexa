@@ -35,8 +35,8 @@ class MyQuickSelectorWidget extends StatelessWidget {
     this.showChips = false,
   });
 
-  /// The dateRange that is currently selected. A line will be displayed on the left
-  /// using the [selectedColor] color.
+  /// The dateRange that is currently selected. Its entry is highlighted
+  /// with the [selectedColor] color.
   final DateTimeRange? selected;
 
   /// The list of quick dateRanges to display.

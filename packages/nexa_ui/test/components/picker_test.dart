@@ -92,8 +92,8 @@ void main() {
               ['2020', '2021', '2022', '2023'],
               ['Spring', 'Summer', 'Autumn', 'Winter'],
             ],
-            rightText: 'Done',
-            leftText: 'Close',
+            trailingText: 'Done',
+            leadingText: 'Close',
             onConfirm: (selected) => confirmed = selected.cast<int>(),
           ),
         );

@@ -81,7 +81,7 @@ void main() {
                 ),
             const MyCheckbox(
               title: 'left',
-              contentDirection: MyContentDirection.left,
+              contentDirection: MyContentDirection.start,
             ),
             const MyCheckbox(
               title: 'card',

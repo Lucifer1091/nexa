@@ -24,8 +24,8 @@ enum MyCellAlignment {
 
 /// A list row showing a title with optional description, icons, image and note.
 ///
-/// The row is laid out as [image] or [imageWidget], then [leftIcon], the
-/// [title] with its [description], and finally the [note], [rightIcon] and
+/// The row is laid out as [image] or [imageWidget], then [leadingIcon], the
+/// [title] with its [description], and finally the [note], [trailingIcon] and
 /// [arrow] at the end. Give it [onTap] to make it tappable. Place cells in a
 /// [MyCellGroup] to share a style and separators.
 ///
@@ -52,8 +52,8 @@ class MyCell extends StatefulWidget {
     this.imageSize,
     this.imageRadius = 50,
     this.imageWidget,
-    this.leftIcon,
-    this.leftIconWidget,
+    this.leadingIcon,
+    this.leadingIconWidget,
     this.note,
     this.noteWidget,
     this.title,
@@ -61,8 +61,8 @@ class MyCell extends StatefulWidget {
     this.onTap,
     this.onLongPress,
     this.style,
-    this.rightIcon,
-    this.rightIconWidget,
+    this.trailingIcon,
+    this.trailingIconWidget,
     this.enabled = true,
     this.showBottomBorder = false,
     this.height,
@@ -74,6 +74,8 @@ class MyCell extends StatefulWidget {
   final MyCellAlignment? align;
 
   /// Whether a chevron is shown at the end of the row.
+  ///
+  /// The chevron points towards the reading end, so it is mirrored in RTL.
   final bool? arrow;
 
   /// Whether a separator is drawn below this cell inside a [MyCellGroup].
@@ -106,15 +108,16 @@ class MyCell extends StatefulWidget {
   /// A custom widget shown at the start of the row instead of [image].
   final Widget? imageWidget;
 
-  /// An icon shown before the title, using the style's left icon color.
+  /// An icon shown before the title (at the reading start), using the
+  /// style's [MyCellStyle.leadingIconColor].
   ///
-  /// Ignored when [leftIconWidget] is set.
-  final IconData? leftIcon;
+  /// Ignored when [leadingIconWidget] is set.
+  final IconData? leadingIcon;
 
-  /// A custom widget shown before the title instead of [leftIcon].
-  final Widget? leftIconWidget;
+  /// A custom widget shown before the title instead of [leadingIcon].
+  final Widget? leadingIconWidget;
 
-  /// Text shown at the end of the row, before the right icon.
+  /// Text shown at the end of the row, before the trailing icon.
   ///
   /// Ignored when [noteWidget] is set.
   final String? note;
@@ -125,13 +128,14 @@ class MyCell extends StatefulWidget {
   /// Whether a red asterisk is shown after the title.
   final bool? required;
 
-  /// An icon shown at the end of the row, using the style's right icon color.
+  /// An icon shown at the end of the row (the left in RTL), using the style's
+  /// [MyCellStyle.trailingIconColor].
   ///
-  /// Ignored when [rightIconWidget] is set.
-  final IconData? rightIcon;
+  /// Ignored when [trailingIconWidget] is set.
+  final IconData? trailingIcon;
 
-  /// A custom widget shown at the end of the row instead of [rightIcon].
-  final Widget? rightIconWidget;
+  /// A custom widget shown at the end of the row instead of [trailingIcon].
+  final Widget? trailingIconWidget;
 
   /// The main text of the cell.
   ///
@@ -271,13 +275,13 @@ class _MyCellState extends State<MyCell> {
                     child: Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        if (widget.leftIcon != null ||
-                            widget.leftIconWidget != null) ...[
-                          widget.leftIconWidget ??
+                        if (widget.leadingIcon != null ||
+                            widget.leadingIconWidget != null) ...[
+                          widget.leadingIconWidget ??
                               Icon(
-                                widget.leftIcon,
+                                widget.leadingIcon,
                                 size: 24,
-                                color: style.leftIconColor,
+                                color: style.leadingIconColor,
                               ),
                           const MyGap(12),
                         ],
@@ -326,15 +330,17 @@ class _MyCellState extends State<MyCell> {
                         widget.noteWidget!
                       else if (widget.note.isNotBlank)
                         MyText(widget.note, style: style.noteStyle),
-                      if (widget.rightIconWidget != null)
-                        widget.rightIconWidget!
-                      else if (widget.rightIcon != null)
+                      if (widget.trailingIconWidget != null)
+                        widget.trailingIconWidget!
+                      else if (widget.trailingIcon != null)
                         Icon(
-                          widget.rightIcon,
+                          widget.trailingIcon,
                           size: 24,
-                          color: style.rightIconColor,
+                          color: style.trailingIconColor,
                         ),
                       if (widget.arrow ?? false)
+                        // chevron_right sets matchTextDirection, so it
+                        // points left in RTL.
                         Icon(
                           Icons.chevron_right_rounded,
                           size: 24,
@@ -399,7 +405,7 @@ class _MyCellState extends State<MyCell> {
 
     if (list.isEmpty) return list;
 
-    list.add(SizedBox(width: 12));
+    list.add(const SizedBox(width: 12));
     return list;
   }
 }

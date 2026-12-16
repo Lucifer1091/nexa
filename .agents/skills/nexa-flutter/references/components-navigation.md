@@ -253,6 +253,11 @@ A separator between two items of a [MyBreadcrumb].
 Shows an icon (a chevron by default) or, with [MyBreadcrumbSeparator.slash],
 a slash character.
 
+The icon points along the reading direction: under a right-to-left
+[Directionality] it is mirrored, so the default chevron points left.
+An [IconData] whose `matchTextDirection` is true is mirrored by [Icon]
+itself.
+
 Owned public members:
 - `Widget build (BuildContext context)`
 - `const MyBreadcrumbSeparator ({super.key, this.icon = LucideIcons.chevronRight, this.size = 14, this.color})`
@@ -321,7 +326,7 @@ drawer.show();
 ```
 
 Owned public members:
-- `MyDrawer (this.context, {this.closeOnOverlayClick = true, this.footer, this.items, this.placement = MyDrawerPlacement.right, this.showOverlay = true, this.title, this.titleWidget, this.visible, this.onClose, this.onItemTap, this.width = 280, this.drawerTop, this.style, this.hover = true, this.backgroundColor, this.bordered = true, this.showLastBorder = true, this.content})`
+- `MyDrawer (this.context, {this.closeOnOverlayClick = true, this.footer, this.items, this.placement = MyDrawerPlacement.end, this.showOverlay = true, this.title, this.titleWidget, this.visible, this.onClose, this.onItemTap, this.width = 280, this.drawerTop, this.style, this.hover = true, this.backgroundColor, this.bordered = true, this.showLastBorder = true, this.content})`
 - `final BuildContext context;`
 - `final Color? backgroundColor;`
 - `final List<MyDrawerItem>? items;`
@@ -369,9 +374,13 @@ Owned public members:
 
 The edge of the screen a [MyDrawer] slides in from.
 
+The edges follow the ambient [Directionality], as [Scaffold.drawer] and
+[Scaffold.endDrawer] do: in a right-to-left layout [start] is the right
+edge and [end] the left edge.
+
 Owned public members:
-- `left`
-- `right`
+- `end`
+- `start`
 
 ### `MyDrawerWidget`
 
@@ -475,8 +484,8 @@ Owned public members:
 - `final Color? unselectedItemColor;`
 - `final Curve curve;`
 - `final Duration duration;`
-- `final EdgeInsets itemPadding;`
-- `final EdgeInsets margin;`
+- `final EdgeInsetsGeometry itemPadding;`
+- `final EdgeInsetsGeometry margin;`
 - `final List<MyNavBarItem> items;`
 - `final MainAxisAlignment? bottombarAlignment;`
 - `final ShapeBorder itemShape;`
@@ -563,11 +572,11 @@ Owned public members:
 - `bool get hasMorePreviousPages`
 - `bool get hasNext`
 - `bool get hasPrevious`
-- `const MyPagination ({required this.page, required this.totalPages, required this.onPageChanged, super.key, this.maxPages = 3, this.showSkipToFirstPage = true, this.showSkipToLastPage = true, this.hidePreviousOnFirstPage = false, this.hideNextOnLastPage = false, this.showLabel = true, this.gap = 4, this.alignment = WrapAlignment.center, this.buttonSize = MyButtonSize.small, this.activeButtonType = MyButtonType.outline, this.inactiveButtonType = MyButtonType.ghost, this.navigationButtonType = MyButtonType.ghost, this.previousLabel, this.nextLabel, this.ellipsis, this.previousIcon = LucideIcons.chevronLeft, this.nextIcon = LucideIcons.chevronRight, this.firstIcon = LucideIcons.chevronsLeft, this.lastIcon = LucideIcons.chevronsRight})`
-- `final IconData firstIcon;`
-- `final IconData lastIcon;`
-- `final IconData nextIcon;`
-- `final IconData previousIcon;`
+- `const MyPagination ({required this.page, required this.totalPages, required this.onPageChanged, super.key, this.maxPages = 3, this.showSkipToFirstPage = true, this.showSkipToLastPage = true, this.hidePreviousOnFirstPage = false, this.hideNextOnLastPage = false, this.showLabel = true, this.gap = 4, this.alignment = WrapAlignment.center, this.buttonSize = MyButtonSize.small, this.activeButtonType = MyButtonType.outline, this.inactiveButtonType = MyButtonType.ghost, this.navigationButtonType = MyButtonType.ghost, this.previousLabel, this.nextLabel, this.ellipsis, this.previousIcon, this.nextIcon, this.firstIcon, this.lastIcon})`
+- `final IconData? firstIcon;`
+- `final IconData? lastIcon;`
+- `final IconData? nextIcon;`
+- `final IconData? previousIcon;`
 - `final MyButtonSize buttonSize;`
 - `final MyButtonType activeButtonType;`
 - `final MyButtonType inactiveButtonType;`
@@ -1008,7 +1017,7 @@ const MyTab(text: 'Home', iconData: Icons.home)
 Owned public members:
 - `Widget build (BuildContext context)`
 - `Widget? get icon`
-- `const MyTab ({super.key, super.text, Widget? icon, this.iconData, super.child, this.badge, super.height, this.textMargin, this.enabled = true, this.size = MyTabSize.small, super.iconMargin = const EdgeInsets.only(bottom: 4, right: 8)})`
+- `const MyTab ({super.key, super.text, Widget? icon, this.iconData, super.child, this.badge, super.height, this.textMargin, this.enabled = true, this.size = MyTabSize.small, super.iconMargin = const EdgeInsetsDirectional.only(bottom: 4, end: 8)})`
 - `final EdgeInsetsGeometry? textMargin;`
 - `final IconData? iconData;`
 - `final MyBadgeConfig? badge;`

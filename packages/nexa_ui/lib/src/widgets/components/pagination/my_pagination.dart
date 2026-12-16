@@ -41,10 +41,10 @@ class MyPagination extends StatelessWidget {
     this.previousLabel,
     this.nextLabel,
     this.ellipsis,
-    this.previousIcon = LucideIcons.chevronLeft,
-    this.nextIcon = LucideIcons.chevronRight,
-    this.firstIcon = LucideIcons.chevronsLeft,
-    this.lastIcon = LucideIcons.chevronsRight,
+    this.previousIcon,
+    this.nextIcon,
+    this.firstIcon,
+    this.lastIcon,
   });
 
   /// The current page, starting at 1.
@@ -116,16 +116,30 @@ class MyPagination extends StatelessWidget {
   final Widget? ellipsis;
 
   /// The icon of the previous button.
-  final IconData previousIcon;
+  ///
+  /// Defaults to a chevron pointing towards the reading start: left in
+  /// left-to-right text, right in right-to-left text. A custom icon is shown
+  /// as given.
+  final IconData? previousIcon;
 
   /// The icon of the next button.
-  final IconData nextIcon;
+  ///
+  /// Defaults to a chevron pointing towards the reading end: right in
+  /// left-to-right text, left in right-to-left text. A custom icon is shown
+  /// as given.
+  final IconData? nextIcon;
 
   /// The icon of the button that jumps to the first page.
-  final IconData firstIcon;
+  ///
+  /// Defaults to a double chevron pointing towards the reading start. A
+  /// custom icon is shown as given.
+  final IconData? firstIcon;
 
   /// The icon of the button that jumps to the last page.
-  final IconData lastIcon;
+  ///
+  /// Defaults to a double chevron pointing towards the reading end. A custom
+  /// icon is shown as given.
+  final IconData? lastIcon;
 
   /// The total number of pages, at least 1.
   int get effectiveTotalPages => math.max(1, totalPages);
@@ -178,11 +192,14 @@ class MyPagination extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = MyTranslations.of(context);
+    final rtl = Directionality.maybeOf(context) == TextDirection.rtl;
     final controls = <Widget>[
       if (!hidePreviousOnFirstPage || hasPrevious)
         _navigationButton(
           key: const ValueKey('my_pagination.previous'),
-          icon: previousIcon,
+          icon:
+              previousIcon ??
+              (rtl ? LucideIcons.chevronRight : LucideIcons.chevronLeft),
           label: showLabel ? previousLabel ?? t.previous : null,
           enabled: hasPrevious,
           onTap: () => _selectPage(effectivePage - 1),
@@ -191,7 +208,9 @@ class MyPagination extends StatelessWidget {
         if (showSkipToFirstPage && firstShownPage > 2)
           _iconButton(
             key: const ValueKey('my_pagination.first'),
-            icon: firstIcon,
+            icon:
+                firstIcon ??
+                (rtl ? LucideIcons.chevronsRight : LucideIcons.chevronsLeft),
             onTap: () => _selectPage(1),
             tooltip: t.firstPage,
           ),
@@ -209,7 +228,9 @@ class MyPagination extends StatelessWidget {
         if (showSkipToLastPage && lastShownPage < effectiveTotalPages - 1)
           _iconButton(
             key: const ValueKey('my_pagination.last'),
-            icon: lastIcon,
+            icon:
+                lastIcon ??
+                (rtl ? LucideIcons.chevronsLeft : LucideIcons.chevronsRight),
             onTap: () => _selectPage(effectiveTotalPages),
             tooltip: t.lastPage,
           ),
@@ -217,9 +238,11 @@ class MyPagination extends StatelessWidget {
       if (!hideNextOnLastPage || hasNext)
         _navigationButton(
           key: const ValueKey('my_pagination.next'),
-          icon: nextIcon,
+          icon:
+              nextIcon ??
+              (rtl ? LucideIcons.chevronLeft : LucideIcons.chevronRight),
           label: showLabel ? nextLabel ?? t.next : null,
-          iconPosition: MyButtonIconPosition.right,
+          iconPosition: MyButtonIconPosition.end,
           enabled: hasNext,
           onTap: () => _selectPage(effectivePage + 1),
         ),
@@ -254,7 +277,7 @@ class MyPagination extends StatelessWidget {
     required bool enabled,
     required VoidCallback onTap,
     String? label,
-    MyButtonIconPosition iconPosition = MyButtonIconPosition.left,
+    MyButtonIconPosition iconPosition = MyButtonIconPosition.start,
   }) {
     return MyButton(
       key: key,

@@ -91,6 +91,17 @@ abstract class _CustomLayoutStateBase<T extends _SubSwiper> extends State<T>
 
   Widget _buildItem(int i, int realIndex, double animationValue);
 
+  /// Whether a horizontal layout is mirrored for a right-to-left reading
+  /// direction: items laid out after the current one move to the left, and
+  /// swiping towards the left shows the previous item.
+  bool get _mirrored =>
+      widget.scrollDirection == Axis.horizontal &&
+      Directionality.maybeOf(context) == TextDirection.rtl;
+
+  /// Converts a physical drag distance into one measured from the reading
+  /// start, so dragging towards the reading end is positive.
+  double _readingDelta(double delta) => _mirrored ? -delta : delta;
+
   Widget _buildContainer(List<Widget> list) {
     return Stack(children: list);
   }
@@ -229,7 +240,7 @@ abstract class _CustomLayoutStateBase<T extends _SubSwiper> extends State<T>
     if (_lockScroll || widget.itemCount == 0) return;
 
     final double velocity = widget.scrollDirection == Axis.horizontal
-        ? details.velocity.pixelsPerSecond.dx
+        ? _readingDelta(details.velocity.pixelsPerSecond.dx)
         : details.velocity.pixelsPerSecond.dy;
 
     if ((_animationController.value >= 0.75) || velocity > 500.0) {
@@ -262,9 +273,10 @@ abstract class _CustomLayoutStateBase<T extends _SubSwiper> extends State<T>
         ? details.globalPosition.dx
         : details.globalPosition.dy;
     final double extent = horizontal ? _swiperWidth : _swiperHeight;
+    final double delta = position - (_currentPos ?? position);
     double value =
         (_currentValue ?? 0.5) +
-        (position - (_currentPos ?? position)) / extent / 2;
+        (horizontal ? _readingDelta(delta) : delta) / extent / 2;
     // Without loop, the first and last items cannot be dragged past.
     if (!widget.loop) {
       if (_currentIndex >= widget.itemCount - 1) {
@@ -332,8 +344,14 @@ abstract class TransformBuilder<T> {
   /// Wraps [widget] in a transform for item position [i].
   ///
   /// [animationValue] is the swipe progress in the range 0 to 1, where 0.5 is
-  /// the resting state.
-  Widget build(int i, double animationValue, Widget widget);
+  /// the resting state. When [mirrored] is true (a horizontal swiper in a
+  /// right-to-left layout) horizontal geometry is mirrored.
+  Widget build(
+    int i,
+    double animationValue,
+    Widget widget, {
+    bool mirrored = false,
+  });
 }
 
 /// A [TransformBuilder] that scales items.
@@ -348,9 +366,18 @@ class ScaleTransformBuilder extends TransformBuilder<double> {
   final Alignment alignment;
 
   @override
-  Widget build(int i, double animationValue, Widget widget) {
+  Widget build(
+    int i,
+    double animationValue,
+    Widget widget, {
+    bool mirrored = false,
+  }) {
     final double s = _getValue(values, animationValue, i);
-    return Transform.scale(scale: s, alignment: alignment, child: widget);
+    return Transform.scale(
+      scale: s,
+      alignment: mirrored ? Alignment(-alignment.x, alignment.y) : alignment,
+      child: widget,
+    );
   }
 }
 
@@ -360,7 +387,12 @@ class OpacityTransformBuilder extends TransformBuilder<double> {
   OpacityTransformBuilder({required super.values});
 
   @override
-  Widget build(int i, double animationValue, Widget widget) {
+  Widget build(
+    int i,
+    double animationValue,
+    Widget widget, {
+    bool mirrored = false,
+  }) {
     final double v = _getValue(values, animationValue, i);
     return Opacity(opacity: v, child: widget);
   }
@@ -372,9 +404,14 @@ class RotateTransformBuilder extends TransformBuilder<double> {
   RotateTransformBuilder({required super.values});
 
   @override
-  Widget build(int i, double animationValue, Widget widget) {
+  Widget build(
+    int i,
+    double animationValue,
+    Widget widget, {
+    bool mirrored = false,
+  }) {
     final double v = _getValue(values, animationValue, i);
-    return Transform.rotate(angle: v, child: widget);
+    return Transform.rotate(angle: mirrored ? -v : v, child: widget);
   }
 }
 
@@ -384,9 +421,17 @@ class TranslateTransformBuilder extends TransformBuilder<Offset> {
   TranslateTransformBuilder({required super.values});
 
   @override
-  Widget build(int i, double animationValue, Widget widget) {
+  Widget build(
+    int i,
+    double animationValue,
+    Widget widget, {
+    bool mirrored = false,
+  }) {
     final Offset s = _getOffsetValue(values, animationValue, i);
-    return Transform.translate(offset: s, child: widget);
+    return Transform.translate(
+      offset: mirrored ? Offset(-s.dx, s.dy) : s,
+      child: widget,
+    );
   }
 }
 
@@ -397,6 +442,11 @@ class TranslateTransformBuilder extends TransformBuilder<Offset> {
 /// items from the current one. Each `add*` method takes one value per laid
 /// out item, and the values are interpolated while the user swipes.
 /// Transforms are applied in the order they were added.
+///
+/// Give the values for a left-to-right layout. In a horizontal swiper under a
+/// right-to-left [Directionality] they are mirrored: translations and scale
+/// alignments flip horizontally and rotations reverse, matching the swipe
+/// direction, which also follows the reading direction.
 ///
 /// ```dart
 /// MySwiper(
@@ -503,7 +553,12 @@ class _CustomLayoutState extends _CustomLayoutStateBase<_CustomLayoutSwiper> {
     if (builders != null) {
       for (int i = builders.length - 1; i >= 0; --i) {
         final TransformBuilder<Object> builder = builders[i];
-        child = builder.build(index, animationValue, child);
+        child = builder.build(
+          index,
+          animationValue,
+          child,
+          mirrored: _mirrored,
+        );
       }
     }
 

@@ -162,7 +162,6 @@ MyCellInherited	packages/nexa_ui/lib/src/widgets/components/cell/my_cell_inherit
 MyCellStyle	packages/nexa_ui/lib/src/widgets/components/cell/my_cell_style.dart
 MyChatBubble	packages/nexa_ui/lib/src/widgets/components/chat/chat.dart
 MyChatBubbleCorner	packages/nexa_ui/lib/src/widgets/components/chat/chat.dart
-MyChatBubbleCornerDirectional	packages/nexa_ui/lib/src/widgets/components/chat/chat.dart
 MyChatBubbleData	packages/nexa_ui/lib/src/widgets/components/chat/chat.dart
 MyChatBubbleType	packages/nexa_ui/lib/src/widgets/components/chat/chat.dart
 MyChatCollapsible	packages/nexa_ui/lib/src/widgets/components/chat/chat.dart

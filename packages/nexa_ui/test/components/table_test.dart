@@ -37,7 +37,7 @@ void main() {
           MyTableColumn(
             title: 'Age',
             field: 'age',
-            align: MyTableColumnAlign.right,
+            align: MyTableColumnAlign.end,
             ellipsis: true,
             ellipsisTitle: true,
           ),
@@ -232,7 +232,7 @@ void main() {
         MyTableColumn(
           title: 'Name',
           field: 'name',
-          fixed: MyTableColumnFixed.left,
+          fixed: MyTableColumnFixed.start,
           width: 100,
         ),
         MyTableColumn(title: 'Age', field: 'age', width: 200),
@@ -240,7 +240,7 @@ void main() {
         MyTableColumn(
           title: 'Op',
           field: 'name',
-          fixed: MyTableColumnFixed.right,
+          fixed: MyTableColumnFixed.end,
           width: 80,
           cellBuilder: (context, index) => Text('op $index'),
         ),
@@ -361,7 +361,7 @@ void main() {
     await disposeApp(tester);
   });
 
-  testWidgets('right-pinned columns draw the border on the first one', (
+  testWidgets('end-pinned columns draw the border on the first one', (
     tester,
   ) async {
     await pumpApp(
@@ -374,30 +374,31 @@ void main() {
           MyTableColumn(
             title: 'R1',
             field: 'name',
-            fixed: MyTableColumnFixed.right,
+            fixed: MyTableColumnFixed.end,
             width: 100,
           ),
           MyTableColumn(
             title: 'R2',
             field: 'name',
-            fixed: MyTableColumnFixed.right,
+            fixed: MyTableColumnFixed.end,
             width: 100,
           ),
         ],
         data: _rows(),
       ),
     );
-    double leftBorder(String title) {
+    double startBorder(String title) {
       final box = tester.widget<DecoratedBox>(
         find
             .ancestor(of: find.text(title), matching: find.byType(DecoratedBox))
             .first,
       );
-      return ((box.decoration as BoxDecoration).border! as Border).left.width;
+      final border = (box.decoration as BoxDecoration).border!;
+      return (border as BorderDirectional).start.width;
     }
 
-    expect(leftBorder('R1'), 2);
-    expect(leftBorder('R2'), isNot(2));
+    expect(startBorder('R1'), 2);
+    expect(startBorder('R2'), isNot(2));
     await disposeApp(tester);
   });
 
@@ -493,7 +494,7 @@ void main() {
             MyTableColumn(
               title: 'Name',
               field: 'name',
-              fixed: MyTableColumnFixed.left,
+              fixed: MyTableColumnFixed.start,
               width: 100,
             ),
             MyTableColumn(title: 'Age', field: 'age', width: 200),
@@ -501,7 +502,7 @@ void main() {
             MyTableColumn(
               title: 'Op',
               field: 'name',
-              fixed: MyTableColumnFixed.right,
+              fixed: MyTableColumnFixed.end,
               width: 80,
               cellBuilder: (context, index) => Text('op $index'),
             ),
@@ -529,7 +530,7 @@ void main() {
           if (state.position.axis == Axis.vertical) state.position.pixels,
       ];
 
-      // Dragging the left-pinned column scrolls the body and the right one.
+      // Dragging the start-pinned column scrolls the body and the end one.
       await tester.drag(find.text('r2'), const Offset(0, -500));
       await tester.pumpAndSettle();
       expect(scrolled, isNotEmpty);
@@ -538,7 +539,7 @@ void main() {
       expect(afterLeft.first, greaterThan(0));
       expect(afterLeft.toSet(), hasLength(1));
 
-      // Dragging the right-pinned column moves the others back.
+      // Dragging the end-pinned column moves the others back.
       await tester.drag(find.textContaining('op ').at(3), const Offset(0, 300));
       await tester.pumpAndSettle();
       final afterRight = offsets();
@@ -557,7 +558,7 @@ void main() {
             MyTableColumn(
               title: 'Pinned',
               field: 'name',
-              fixed: MyTableColumnFixed.left,
+              fixed: MyTableColumnFixed.start,
               width: 100,
             ),
             MyTableColumn(title: 'Age', field: 'age'),

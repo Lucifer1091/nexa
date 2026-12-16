@@ -310,7 +310,7 @@ abstract class _MyPopupBaseState<T extends _MyPopupBasePanel> extends State<T>
   }
 }
 
-/// Bottom floating panel with closed in the upper right corner
+/// Bottom floating panel with a close button in the top end corner
 ///
 /// The panel is as tall as its content, capped by `maxHeightRatio` of the
 /// screen height. When `draggable` is true it can be dragged between
@@ -328,7 +328,7 @@ class MyPopupBottomDisplayPanel extends _MyPopupBasePanel {
     super.title,
     super.titleColor,
     this.titleFontSize,
-    this.titleLeft = false,
+    this.titleAtStart = false,
     this.hideClose = false,
     this.closeColor,
     this.closeSize,
@@ -343,10 +343,12 @@ class MyPopupBottomDisplayPanel extends _MyPopupBasePanel {
   /// Font size of the title; falls back to the theme's `titleLarge` size.
   final double? titleFontSize;
 
-  /// Whether the title is aligned to the left instead of centered.
-  final bool titleLeft;
+  /// Whether the title is aligned to the reading start (the left in a
+  /// left-to-right layout) instead of centered.
+  final bool titleAtStart;
 
-  /// Whether the close button in the upper right corner is hidden.
+  /// Whether the close button in the top end corner (the upper right in a
+  /// left-to-right layout) is hidden.
   final bool hideClose;
 
   /// Color of the close icon; defaults to the icon theme color.
@@ -370,7 +372,9 @@ class _MyPopupBottomDisplayPanelState
   @override
   Widget buildHeader(BuildContext context) {
     Widget header = Container(
-      alignment: widget.titleLeft ? Alignment.centerLeft : Alignment.center,
+      alignment: widget.titleAtStart
+          ? AlignmentDirectional.centerStart
+          : Alignment.center,
       padding: const EdgeInsets.symmetric(horizontal: 16),
       child: MyText(
         widget.title ?? '',
@@ -386,17 +390,17 @@ class _MyPopupBottomDisplayPanelState
 
     if (!widget.hideClose) {
       header = Stack(
-        alignment: Alignment.centerLeft,
+        alignment: AlignmentDirectional.centerStart,
         children: [
           Padding(
-            padding: EdgeInsets.only(
-              right: 40,
-              left: widget.titleLeft ? 0 : 40,
+            padding: EdgeInsetsDirectional.only(
+              end: 40,
+              start: widget.titleAtStart ? 0 : 40,
             ),
             child: header,
           ),
-          Positioned(
-            right: 0,
+          PositionedDirectional(
+            end: 0,
             child: IconButton(
               icon: Icon(
                 Icons.close_rounded,
@@ -430,8 +434,11 @@ class _MyPopupBottomDisplayPanelState
       super._baseHandleDragEnd(details);
 }
 
-/// A bottom panel with a cancel action on the left, a confirm action on the
-/// right and a title in between.
+/// A bottom panel with a cancel action at the reading start, a confirm action
+/// at the reading end and a title in between.
+///
+/// In a left-to-right layout the leading action is on the left; under a
+/// right-to-left [Directionality] the two actions swap sides.
 ///
 /// The panel is as tall as its content, capped by `maxHeightRatio` of the
 /// screen height. When `draggable` is true it can be dragged between
@@ -446,15 +453,15 @@ class MyPopupBottomConfirmPanel extends _MyPopupBasePanel {
     super.key,
     super.title,
     super.titleColor,
-    this.leftText,
-    this.leftTextColor,
-    this.leftClick,
-    this.rightText,
-    this.rightTextColor,
-    this.rightClick,
+    this.leadingText,
+    this.leadingTextColor,
+    this.leadingClick,
+    this.trailingText,
+    this.trailingTextColor,
+    this.trailingClick,
     this.titleFontSize,
-    this.leftTextFontSize,
-    this.rightTextFontSize,
+    this.leadingTextFontSize,
+    this.trailingTextFontSize,
     super.backgroundColor,
     super.radius,
     super.draggable,
@@ -465,33 +472,36 @@ class MyPopupBottomConfirmPanel extends _MyPopupBasePanel {
   /// Font size of the title; falls back to the theme's `titleLarge` size.
   final double? titleFontSize;
 
-  /// Label of the left button; defaults to [MyTranslations.cancel].
-  final String? leftText;
+  /// Label of the leading (reading-start) button; defaults to
+  /// [MyTranslations.cancel].
+  final String? leadingText;
 
-  /// Font size of the left button label; defaults to the `bodyLarge` size.
-  final double? leftTextFontSize;
+  /// Font size of the leading button label; defaults to the `bodyLarge` size.
+  final double? leadingTextFontSize;
 
-  /// Color of the left button label; defaults to a dark neutral color.
-  final Color? leftTextColor;
+  /// Color of the leading button label; defaults to a dark neutral color.
+  final Color? leadingTextColor;
 
-  /// Called when the left button is tapped.
+  /// Called when the leading button is tapped.
   ///
   /// The panel does not pop itself, so this callback must close the popup.
-  final MyPopupClick? leftClick;
+  final MyPopupClick? leadingClick;
 
-  /// Label of the right button; defaults to [MyTranslations.confirm].
-  final String? rightText;
+  /// Label of the trailing (reading-end) button; defaults to
+  /// [MyTranslations.confirm].
+  final String? trailingText;
 
-  /// Font size of the right button label; defaults to the `titleMedium` size.
-  final double? rightTextFontSize;
+  /// Font size of the trailing button label; defaults to the `titleMedium`
+  /// size.
+  final double? trailingTextFontSize;
 
-  /// Color of the right button label; defaults to a blue.
-  final Color? rightTextColor;
+  /// Color of the trailing button label; defaults to a blue.
+  final Color? trailingTextColor;
 
-  /// Called when the right button is tapped.
+  /// Called when the trailing button is tapped.
   ///
   /// The panel does not pop itself, so this callback must close the popup.
-  final MyPopupClick? rightClick;
+  final MyPopupClick? trailingClick;
 
   @override
   State<MyPopupBottomConfirmPanel> createState() =>
@@ -508,10 +518,10 @@ class _MyPopupBottomConfirmPanelState
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           _buildActionButton(
-            text: widget.leftText ?? MyTranslations.of(context).cancel,
-            color: widget.leftTextColor ?? MyColors.neutral.shade800,
-            onTap: widget.leftClick,
-            left: true,
+            text: widget.leadingText ?? MyTranslations.of(context).cancel,
+            color: widget.leadingTextColor ?? MyColors.neutral.shade800,
+            onTap: widget.leadingClick,
+            leading: true,
           ),
           Expanded(
             child: Center(
@@ -528,10 +538,10 @@ class _MyPopupBottomConfirmPanelState
             ),
           ),
           _buildActionButton(
-            text: widget.rightText ?? MyTranslations.of(context).confirm,
-            color: widget.rightTextColor ?? MyColors.blue.shade600,
-            onTap: widget.rightClick,
-            left: false,
+            text: widget.trailingText ?? MyTranslations.of(context).confirm,
+            color: widget.trailingTextColor ?? MyColors.blue.shade600,
+            onTap: widget.trailingClick,
+            leading: false,
           ),
         ],
       ),
@@ -542,25 +552,30 @@ class _MyPopupBottomConfirmPanelState
     required String text,
     required Color color,
     required VoidCallback? onTap,
-    required bool left,
+    required bool leading,
   }) => GestureDetector(
     onTap: onTap,
     child: Padding(
-      padding: EdgeInsets.only(left: left ? 16 : 0, right: left ? 0 : 16),
+      padding: EdgeInsetsDirectional.only(
+        start: leading ? 16 : 0,
+        end: leading ? 0 : 16,
+      ),
       child: MyText(
         text,
         textColor: color,
         style:
-            (left ? context.textTheme.bodyLarge : context.textTheme.titleMedium)
+            (leading
+                    ? context.textTheme.bodyLarge
+                    : context.textTheme.titleMedium)
                 .copyWith(
                   color: color,
-                  fontSize: left
-                      ? widget.leftTextFontSize ??
+                  fontSize: leading
+                      ? widget.leadingTextFontSize ??
                             context.textTheme.bodyLarge.fontSize
-                      : widget.rightTextFontSize ??
+                      : widget.trailingTextFontSize ??
                             context.textTheme.titleMedium.fontSize,
                 ),
-        fontWeight: left ? FontWeight.w400 : FontWeight.w600,
+        fontWeight: leading ? FontWeight.w400 : FontWeight.w600,
       ),
     ),
   );
@@ -586,7 +601,8 @@ class _MyPopupBottomConfirmPanelState
 /// A rounded panel with a close button, meant to be shown in the middle of
 /// the screen.
 ///
-/// By default the close button overlays the upper right corner of [child]. With
+/// By default the close button overlays the top end corner of [child] (the
+/// upper right in a left-to-right layout, the upper left in right-to-left). With
 /// [closeUnderBottom] it is placed below the panel instead.
 class MyPopupCenterPanel extends StatelessWidget {
   /// Creates a [MyPopupCenterPanel] around [child].
@@ -605,7 +621,7 @@ class MyPopupCenterPanel extends StatelessWidget {
   final Widget child;
 
   /// Whether the close button is placed below the panel instead of over its
-  /// upper right corner.
+  /// top end corner.
   final bool closeUnderBottom;
 
   /// Color of the close icon.
@@ -663,9 +679,9 @@ class MyPopupCenterPanel extends StatelessWidget {
       child: Stack(
         children: [
           child,
-          Positioned(
+          PositionedDirectional(
             top: 8,
-            right: 8,
+            end: 8,
             child: IconButton(
               icon: Icon(
                 Icons.close_rounded,

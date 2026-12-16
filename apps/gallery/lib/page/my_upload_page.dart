@@ -138,7 +138,7 @@ class MyUploadState extends State<MyUploadPage> {
       onError: print,
       onValidate: print,
       onChange: ((files, type) => onValueChanged(files1, files, type)),
-    ).padding(left: 16);
+    ).padding(start: 16);
   }
 
   Widget _uploadSingleWithReplace(BuildContext context) {
@@ -153,7 +153,7 @@ class MyUploadState extends State<MyUploadPage> {
       onError: print,
       onValidate: print,
       onChange: ((files, type) => onValueChanged(files6, files, type)),
-    ).padding(left: 16);
+    ).padding(start: 16);
   }
 
   Widget _uploadMultiple(BuildContext context) {
@@ -166,7 +166,7 @@ class MyUploadState extends State<MyUploadPage> {
       onError: print,
       onValidate: print,
       onChange: ((files, type) => onValueChanged(files2, files, type)),
-    ).padding(left: 16);
+    ).padding(start: 16);
   }
 
   Widget _uploadLoading(BuildContext context) {
@@ -179,7 +179,7 @@ class MyUploadState extends State<MyUploadPage> {
       onError: print,
       onValidate: print,
       onChange: ((files, type) => onValueChanged(files3, files, type)),
-    ).padding(left: 16);
+    ).padding(start: 16);
   }
 
   Widget _uploadRetry(BuildContext context) {
@@ -192,7 +192,7 @@ class MyUploadState extends State<MyUploadPage> {
       onError: print,
       onValidate: print,
       onChange: ((files, type) => onValueChanged(files4, files, type)),
-    ).padding(left: 16);
+    ).padding(start: 16);
   }
 
   Widget _uploadError(BuildContext context) {
@@ -205,7 +205,7 @@ class MyUploadState extends State<MyUploadPage> {
       onError: print,
       onValidate: print,
       onChange: ((files, type) => onValueChanged(files5, files, type)),
-    ).padding(left: 16);
+    ).padding(start: 16);
   }
 
   Widget _uploadSizeLimit(BuildContext context) {
@@ -217,6 +217,6 @@ class MyUploadState extends State<MyUploadPage> {
       onValidate: print,
       sizeLimit: 10,
       onChange: ((files, type) => onValueChanged(files1, files, type)),
-    ).padding(left: 16);
+    ).padding(start: 16);
   }
 }

@@ -236,7 +236,7 @@ void main() {
                 images: _icons,
                 style: style,
                 thumbnailAlignment: alignment,
-                reverse: alignment == MyThumbnailAlignment.right,
+                reverse: alignment == MyThumbnailAlignment.end,
                 initialIndex: 1,
               ),
             ),
@@ -613,7 +613,7 @@ void main() {
           width: 400,
           child: MyImageViewer(
             images: images,
-            thumbnailAlignment: MyThumbnailAlignment.left,
+            thumbnailAlignment: MyThumbnailAlignment.start,
             thumbnailWidth: 40,
             thumbnailHeight: 80,
           ),

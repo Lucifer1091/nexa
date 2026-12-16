@@ -57,7 +57,7 @@ class MyAnimatedFadeScale extends StatefulWidget {
   final double endOpacity;
 
   /// The alignment used for the scale transition.
-  final Alignment alignment;
+  final AlignmentGeometry alignment;
 
   /// An optional value that controls the animation progress directly.
   ///
@@ -187,7 +187,7 @@ class _AnimatedFadeScaleState extends State<MyAnimatedFadeScale>
       opacity: _opacityAnimation,
       child: ScaleTransition(
         scale: _scaleAnimation,
-        alignment: widget.alignment,
+        alignment: widget.alignment.resolve(Directionality.maybeOf(context)),
         child: widget.child,
       ),
     );

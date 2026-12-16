@@ -9,12 +9,18 @@ import '../popup/my_popup_route.dart';
 import './my_drawer_widget.dart';
 
 /// The edge of the screen a [MyDrawer] slides in from.
+///
+/// The edges follow the ambient [Directionality], as [Scaffold.drawer] and
+/// [Scaffold.endDrawer] do: in a right-to-left layout [start] is the right
+/// edge and [end] the left edge.
 enum MyDrawerPlacement {
-  /// The drawer slides in from the left edge.
-  left,
+  /// The drawer slides in from the reading-start edge (the left in
+  /// left-to-right).
+  start,
 
-  /// The drawer slides in from the right edge.
-  right,
+  /// The drawer slides in from the reading-end edge (the right in
+  /// left-to-right).
+  end,
 }
 
 /// A side panel that slides in over the current route.
@@ -42,7 +48,7 @@ class MyDrawer {
     this.closeOnOverlayClick = true,
     this.footer,
     this.items,
-    this.placement = MyDrawerPlacement.right,
+    this.placement = MyDrawerPlacement.end,
     this.showOverlay = true,
     this.title,
     this.titleWidget,
@@ -78,7 +84,7 @@ class MyDrawer {
   /// Custom content has higher priority than [items]/[footer]/[title]
   final Widget? content;
 
-  /// The edge the drawer slides in from, defaults to [MyDrawerPlacement.right].
+  /// The edge the drawer slides in from, defaults to [MyDrawerPlacement.end].
   final MyDrawerPlacement? placement;
 
   /// Whether the rest of the screen is dimmed behind the drawer.
@@ -131,9 +137,9 @@ class MyDrawer {
     if (_drawerRoute != null) return;
 
     _drawerRoute = MySlidePopupRoute(
-      slideTransitionFrom: placement == MyDrawerPlacement.right
-          ? MySlideFrom.right
-          : MySlideFrom.left,
+      slideTransitionFrom: placement == MyDrawerPlacement.start
+          ? MySlideFrom.start
+          : MySlideFrom.end,
       isDismissible: (showOverlay ?? true) && (closeOnOverlayClick ?? true),
       modalBarrierColor: (showOverlay ?? true) ? null : Colors.transparent,
       modalTop: drawerTop,

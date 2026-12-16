@@ -1330,6 +1330,7 @@ class _DialState extends State<_Dial> with SingleTickerProviderStateMixin {
       inner: inner,
       painter: TextPainter(
         text: TextSpan(style: textStyle, text: label),
+        // Dial numbers are not mirrored in right-to-left, as on Material's dial.
         textDirection: TextDirection.ltr,
         textScaler: MediaQuery.textScalerOf(context).clamp(maxScaleFactor: 2),
       )..layout(),
@@ -1640,7 +1641,7 @@ class _MyTimePickerDialogState extends State<MyTimePickerDialog>
         children: <Widget>[
           MyDialogInfoWidget(
             title: MyTranslations.of(context).selectTime,
-            titleAlignment: Alignment.centerLeft,
+            titleAlignment: AlignmentDirectional.centerStart,
             contentWidget: _TimePicker(
               time: widget.initialTime,
               onTimeChanged: _handleTimeChanged,
@@ -1648,7 +1649,7 @@ class _MyTimePickerDialogState extends State<MyTimePickerDialog>
             ),
           ),
           const MyGap(24),
-          MyDialogShrinkButtons(leftBtn: left, rightBtn: right),
+          MyDialogShrinkButtons(leadingBtn: left, trailingBtn: right),
         ],
       ),
     );

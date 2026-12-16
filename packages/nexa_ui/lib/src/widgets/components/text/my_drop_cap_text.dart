@@ -50,7 +50,7 @@ class MyDropCapText extends StatelessWidget {
     this.dropCapChars = 1,
     this.forceNoDescent = false,
     this.parseInlineMarkdown = false,
-    this.textDirection = TextDirection.ltr,
+    this.textDirection,
     this.overflow = TextOverflow.clip,
     this.maxLines,
     this.position,
@@ -75,9 +75,15 @@ class MyDropCapText extends StatelessWidget {
   final MyDropCap? dropCap;
 
   /// Padding around the drop cap.
-  final EdgeInsets dropCapPadding;
+  ///
+  /// Directional values are resolved against the effective [textDirection].
+  final EdgeInsetsGeometry dropCapPadding;
 
   /// Indentation for the paragraph after the drop cap.
+  ///
+  /// `dx` indents the lines below the drop cap from the reading-start edge
+  /// (the left in left-to-right text, the right in right-to-left text); `dy`
+  /// pushes the lines beside the drop cap down.
   final Offset indentation;
 
   /// Number of characters to use as the drop cap (ignored if [dropCap] is provided).
@@ -90,7 +96,10 @@ class MyDropCapText extends StatelessWidget {
   final bool parseInlineMarkdown;
 
   /// The text direction.
-  final TextDirection textDirection;
+  ///
+  /// Defaults to the ambient [Directionality], or [TextDirection.ltr] when
+  /// there is none.
+  final TextDirection? textDirection;
 
   /// The drop cap position (start or end).
   final MyDropCapPosition? position;
@@ -103,6 +112,13 @@ class MyDropCapText extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final TextDirection textDirection =
+        this.textDirection ??
+        Directionality.maybeOf(context) ??
+        TextDirection.ltr;
+    final EdgeInsets dropCapPadding = this.dropCapPadding.resolve(
+      textDirection,
+    );
     final TextStyle bodyLarge = context.textTheme.bodyLarge;
 
     TextStyle textStyle = TextStyle(
@@ -141,7 +157,7 @@ class MyDropCapText extends StatelessWidget {
     );
 
     if (mode == MyDropCapMode.baseline && dropCap == null) {
-      return _buildBaseline(context, textStyle, capStyle);
+      return _buildBaseline(context, textStyle, capStyle, textDirection);
     }
 
     // Custom DropCap widget
@@ -274,7 +290,8 @@ class MyDropCapText extends StatelessWidget {
             ),
             if (maxLines == null || maxLines! > rows)
               Padding(
-                padding: EdgeInsets.only(left: indentation.dx),
+                padding: EdgeInsetsDirectional.only(start: indentation.dx)
+                    .resolve(textDirection),
                 child: RichText(
                   overflow: overflow,
                   maxLines: maxLines != null && maxLines! > rows
@@ -306,11 +323,13 @@ class MyDropCapText extends StatelessWidget {
     BuildContext context,
     TextStyle textStyle,
     TextStyle capStyle,
+    TextDirection textDirection,
   ) {
     final _MarkdownParser mdData = _MarkdownParser(data);
 
     return RichText(
       textAlign: textAlign,
+      textDirection: textDirection,
       text: MyTextSpan(
         style: textStyle,
         children: <MyTextSpan>[

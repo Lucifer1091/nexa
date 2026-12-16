@@ -40,8 +40,8 @@ void main() {
         children: [
           MySwipeCell(
             onChange: (direction, open) => changes.add((direction, open)),
-            right: _panel(['Delete'], pressed),
-            left: _panel(['Select'], pressed, motion: MySwipeMotion.behind),
+            end: _panel(['Delete'], pressed),
+            start: _panel(['Select'], pressed, motion: MySwipeMotion.behind),
             cell: const MyCell(title: 'Row'),
           ),
         ],
@@ -52,18 +52,18 @@ void main() {
     await tester.drag(find.text('Row'), const Offset(-500, 0));
     await tester.pumpAndSettle();
     expect(find.text('Delete'), findsOneWidget);
-    expect(changes.last, (MySwipeDirection.right, true));
+    expect(changes.last, (MySwipeDirection.endToStart, true));
 
     await tester.tap(find.text('Delete'));
     await tester.pumpAndSettle();
     expect(pressed, ['Delete']);
     expect(find.text('Delete'), findsNothing);
-    expect(changes.last, (MySwipeDirection.right, false));
+    expect(changes.last, (MySwipeDirection.endToStart, false));
 
     await tester.drag(find.text('Row'), const Offset(500, 0));
     await tester.pumpAndSettle();
     expect(find.text('Select'), findsOneWidget);
-    expect(changes.last, (MySwipeDirection.left, true));
+    expect(changes.last, (MySwipeDirection.startToEnd, true));
     await disposeApp(tester);
   });
 
@@ -74,7 +74,7 @@ void main() {
         children: [
           MySwipeCell(
             disabled: true,
-            right: _panel(['Delete'], []),
+            end: _panel(['Delete'], []),
             cell: const MyCell(title: 'Row'),
           ),
         ],
@@ -96,8 +96,8 @@ void main() {
           MySwipeCell(
             controller: controller,
             opened: const [false, true],
-            right: _panel(['End'], [], motion: MySwipeMotion.drawer),
-            left: _panel(['Start'], [], motion: MySwipeMotion.stretch),
+            end: _panel(['End'], [], motion: MySwipeMotion.drawer),
+            start: _panel(['Start'], [], motion: MySwipeMotion.stretch),
             cell: const MyCell(title: 'Row'),
           ),
         ],
@@ -133,13 +133,13 @@ void main() {
           MySwipeCell(
             groupTag: 'group',
             controller: first,
-            right: _panel(['A'], []),
+            end: _panel(['A'], []),
             cell: MyCell(title: 'First', onTap: (_) => cellTaps++),
           ),
           MySwipeCell(
             groupTag: 'group',
             controller: second,
-            right: _panel(['B'], []),
+            end: _panel(['B'], []),
             cell: const MyCell(title: 'Second'),
           ),
         ],
@@ -175,7 +175,7 @@ void main() {
       Column(
         children: [
           MySwipeCell(
-            right: _panel(
+            end: _panel(
               ['Delete'],
               pressed,
               confirms: [
@@ -208,7 +208,7 @@ void main() {
     Widget build(String title) => Column(
       children: [
         MySwipeCell(
-          right: _panel(['Delete'], []),
+          end: _panel(['Delete'], []),
           cell: MyCell(title: title),
         ),
       ],
@@ -231,7 +231,7 @@ void main() {
         MySwipeCell(
           controller: c,
           groupTag: tag,
-          right: _panel(['End'], []),
+          end: _panel(['End'], []),
           cell: const MyCell(title: 'Row'),
         ),
       ],
@@ -265,7 +265,7 @@ void main() {
             children: [
               Text('build $count'),
               MySwipeCell(
-                right: _panel(['Delete'], []),
+                end: _panel(['Delete'], []),
                 cell: _MountCounter(onInit: () => inits++),
               ),
             ],

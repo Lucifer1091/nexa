@@ -3,12 +3,16 @@ import 'package:material_ui/material_ui.dart';
 import 'package:nexa_theme/nexa_theme.dart';
 
 /// The corner of its child where a [MyBanner] ribbon is placed.
+///
+/// The corners follow the ambient [Directionality].
 enum MyBannerPosition {
-  /// The top-right corner.
-  topRight,
+  /// The top reading-end corner (top-right in left-to-right layouts,
+  /// top-left in right-to-left layouts).
+  topEnd,
 
-  /// The top-left corner.
-  topLeft,
+  /// The top reading-start corner (top-left in left-to-right layouts,
+  /// top-right in right-to-left layouts).
+  topStart,
 }
 
 /// A corner ribbon laid over the top corner of a [child].
@@ -18,7 +22,7 @@ enum MyBannerPosition {
 /// ```dart
 /// MyBanner(
 ///   label: 'NEW',
-///   position: MyBannerPosition.topRight,
+///   position: MyBannerPosition.topEnd,
 ///   child: Card(child: Text('Item')),
 /// )
 /// ```
@@ -31,7 +35,7 @@ class MyBanner extends StatelessWidget {
     this.labelColor,
     this.label,
     this.bannerWidth = 100.0,
-    this.position = MyBannerPosition.topLeft,
+    this.position = MyBannerPosition.topStart,
   }) : assert(bannerWidth >= 100.0, 'bannerWidth cannot be less than 100');
 
   /// The text on the ribbon; the ribbon is hidden when null or empty.
@@ -54,14 +58,21 @@ class MyBanner extends StatelessWidget {
   /// The corner of [child] that carries the ribbon.
   final MyBannerPosition position;
 
+  /// Whether the ribbon sits on the physical right corner, given the ambient
+  /// text direction.
+  bool _onRight(BuildContext context) {
+    final rtl = Directionality.maybeOf(context) == TextDirection.rtl;
+    return (position == MyBannerPosition.topEnd) != rtl;
+  }
+
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: EdgeInsets.only(
-        left: position == MyBannerPosition.topRight ? 4 : 20,
+      padding: EdgeInsetsDirectional.only(
+        start: position == MyBannerPosition.topEnd ? 4 : 20,
         top: 10,
         bottom: 10,
-        right: position == MyBannerPosition.topRight ? 20 : 4,
+        end: position == MyBannerPosition.topEnd ? 20 : 4,
       ),
       child: Column(
         children: [
@@ -81,8 +92,10 @@ class MyBanner extends StatelessWidget {
 
   /// Builds the positioned ribbon for the configured [position].
   Positioned buildBanner(BuildContext context) {
-    switch (position) {
-      case MyBannerPosition.topRight:
+    // The clip paths and rotations below are physical, so resolve the
+    // directional position to a physical side first.
+    switch (_onRight(context)) {
+      case true:
         return Positioned(
           top: -25,
           right: -20,
@@ -92,7 +105,7 @@ class MyBanner extends StatelessWidget {
           ),
         );
 
-      case MyBannerPosition.topLeft:
+      case false:
         return Positioned(
           top: -25,
           left: -20,
@@ -107,6 +120,7 @@ class MyBanner extends StatelessWidget {
   Stack _buildBannerContent(BuildContext context) {
     final bg = bannerColor ?? context.colorScheme.primary;
     final fg = labelColor ?? Colors.white;
+    final onRight = _onRight(context);
     return Stack(
       children: [
         Container(
@@ -114,7 +128,7 @@ class MyBanner extends StatelessWidget {
           height: bannerWidth,
           width: bannerWidth,
           child: Transform.rotate(
-            angle: position == MyBannerPosition.topRight ? 0.72 : -0.72,
+            angle: onRight ? 0.72 : -0.72,
             child: Align(
               child: Padding(
                 padding: const EdgeInsets.only(bottom: 6),
@@ -130,17 +144,17 @@ class MyBanner extends StatelessWidget {
         ),
         Positioned(
           bottom: -10.5,
-          left: position == MyBannerPosition.topRight ? null : 10.0,
-          right: position == MyBannerPosition.topRight ? 10.0 : null,
+          left: onRight ? null : 10.0,
+          right: onRight ? 10.0 : null,
           child: Transform.rotate(
-            angle: position == MyBannerPosition.topRight ? -2.4 : -2.25,
+            angle: onRight ? -2.4 : -2.25,
             child: Container(height: 20, width: 20, color: bg.darken(0.2)),
           ),
         ),
         Positioned(
           top: 22,
-          right: position == MyBannerPosition.topRight ? null : -9.5,
-          left: position == MyBannerPosition.topRight ? -9.5 : null,
+          right: onRight ? null : -9.5,
+          left: onRight ? -9.5 : null,
           child: Transform.rotate(
             angle: 2.35,
             child: Container(height: 20, width: 20, color: bg.darken(0.2)),

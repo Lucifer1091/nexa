@@ -309,7 +309,7 @@ class _MyStepsItems extends StatelessWidget {
         ? iconMargin / 2
         : iconMargin;
 
-    final stepRightMargin = type == MyStepType.steps ? 16.0 : iconMargin;
+    final stepEndMargin = type == MyStepType.steps ? 16.0 : iconMargin;
 
     Widget stepContent;
 
@@ -332,9 +332,9 @@ class _MyStepsItems extends StatelessWidget {
                       maxWidth: boxConstraints,
                     ),
                     child: Container(
-                      alignment: Alignment.topRight,
+                      alignment: AlignmentDirectional.topEnd,
                       margin: type == MyStepType.timeline
-                          ? EdgeInsets.only(right: iconMargin * 1.5)
+                          ? EdgeInsetsDirectional.only(end: iconMargin * 1.5)
                           : EdgeInsets.zero,
                       child: MyText(
                         data.time,
@@ -349,7 +349,7 @@ class _MyStepsItems extends StatelessWidget {
                   ),
               ],
               Container(
-                margin: EdgeInsets.only(right: stepRightMargin),
+                margin: EdgeInsetsDirectional.only(end: stepEndMargin),
                 width: simpleSize,
                 child: ConstrainedBox(
                   constraints: BoxConstraints(minHeight: minHeight),
@@ -471,7 +471,7 @@ class _MyStepsItems extends StatelessWidget {
                   width: iconContainerSize,
                   height: iconContainerSize,
                   alignment: Alignment.center,
-                  margin: EdgeInsets.only(left: iconMargin, right: iconMargin),
+                  margin: EdgeInsets.symmetric(horizontal: iconMargin),
                   decoration: style.iconDecoration,
                   child: style.iconWidget,
                 ),
@@ -496,7 +496,7 @@ class _MyStepsItems extends StatelessWidget {
               width: double.maxFinite,
               height: lineHeight,
               alignment: Alignment.center,
-              margin: EdgeInsets.only(right: iconMargin * 1.5),
+              margin: EdgeInsetsDirectional.only(end: iconMargin * 1.5),
               decoration: BoxDecoration(
                 color: style.bgColor,
                 borderRadius: MyBorderRadius.medium,
@@ -508,7 +508,7 @@ class _MyStepsItems extends StatelessWidget {
             Container(
               margin: EdgeInsets.only(top: iconMargin),
               alignment: type == MyStepType.line
-                  ? Alignment.centerLeft
+                  ? AlignmentDirectional.centerStart
                   : Alignment.center,
               child: MyText(
                 data.title,
@@ -518,7 +518,7 @@ class _MyStepsItems extends StatelessWidget {
           Container(
             margin: EdgeInsets.only(top: iconMargin / 2),
             alignment: type == MyStepType.line
-                ? Alignment.centerLeft
+                ? AlignmentDirectional.centerStart
                 : Alignment.center,
             child:
                 data.customContent ??

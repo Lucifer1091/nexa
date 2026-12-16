@@ -903,15 +903,17 @@ class _TinderState extends _CustomLayoutStateBase<_TinderSwiper> {
     final Alignment alignment = widget.scrollDirection == Axis.horizontal
         ? Alignment.bottomCenter
         : Alignment.centerLeft;
+    // Cards leave towards the reading end, so mirror in right-to-left.
+    final double sign = _mirrored ? -1 : 1;
 
     return Opacity(
       opacity: o,
       child: Transform.rotate(
         // The rotation values are in degrees.
-        angle: a * math.pi / 180.0,
+        angle: sign * a * math.pi / 180.0,
         child: Transform.translate(
           key: ValueKey<int>(_currentIndex + i),
-          offset: Offset(f, fy),
+          offset: Offset(sign * f, fy),
           child: Transform.scale(
             scale: s,
             alignment: alignment,
@@ -969,12 +971,14 @@ class _StackViewState extends _CustomLayoutStateBase<_StackSwiper> {
     final double f = _getValue(offsets, animationValue, i);
     final double o = _getValue(opacity, animationValue, i);
 
+    // Earlier items stack towards the reading start, so mirror the offset
+    // and the scale origin in right-to-left.
     final Offset offset = widget.scrollDirection == Axis.horizontal
-        ? Offset(f, 0)
+        ? Offset(_mirrored ? -f : f, 0)
         : Offset(0, f);
 
     final Alignment alignment = widget.scrollDirection == Axis.horizontal
-        ? Alignment.centerLeft
+        ? (_mirrored ? Alignment.centerRight : Alignment.centerLeft)
         : Alignment.topCenter;
 
     return Opacity(

@@ -79,15 +79,15 @@ MyCheckbox(
 Owned public members:
 - `State createState ()`
 - `Widget buildDefaultIcon (BuildContext context, MyCheckboxGroupState? groupState, bool? isChecked)`
-- `const MyCheckbox ({this.id, super.key, this.checked, this.title, this.titleColor, this.titleStyle, this.titleMaxLine, this.subtitle, this.subtitleColor, this.subtitleStyle, this.subtitleMaxLine = 1, this.enabled = true, this.tristate = false, this.customIconBuilder, this.customContentBuilder, this.margin, this.insetSpacing = 16, this.shape, this.spacing, this.subtitlePadding, this.duration, this.backgroundColor, this.selectedColor, this.checkColor, this.size = MyCheckboxSize.small, this.cardMode = false, this.showDivider = true, this.contentDirection = MyContentDirection.right, this.onChanged, this.checkBoxLeftSpace, this.focus = const MyFocusableParams()})`
+- `const MyCheckbox ({this.id, super.key, this.checked, this.title, this.titleColor, this.titleStyle, this.titleMaxLine, this.subtitle, this.subtitleColor, this.subtitleStyle, this.subtitleMaxLine = 1, this.enabled = true, this.tristate = false, this.customIconBuilder, this.customContentBuilder, this.margin, this.insetSpacing = 16, this.shape, this.spacing, this.subtitlePadding, this.duration, this.backgroundColor, this.selectedColor, this.checkColor, this.size = MyCheckboxSize.small, this.cardMode = false, this.showDivider = true, this.contentDirection = MyContentDirection.end, this.onChanged, this.checkBoxStartSpace, this.focus = const MyFocusableParams()})`
 - `final Color? backgroundColor;`
 - `final Color? checkColor;`
 - `final Color? selectedColor;`
 - `final Color? subtitleColor;`
 - `final Color? titleColor;`
 - `final Duration? duration;`
-- `final EdgeInsets? margin;`
-- `final EdgeInsets? subtitlePadding;`
+- `final EdgeInsetsGeometry? margin;`
+- `final EdgeInsetsGeometry? subtitlePadding;`
 - `final MyCheckboxShape? shape;`
 - `final MyCheckboxSize size;`
 - `final MyContentBuilder? customContentBuilder;`
@@ -105,7 +105,7 @@ Owned public members:
 - `final bool showDivider;`
 - `final bool tristate;`
 - `final bool? checked;`
-- `final double? checkBoxLeftSpace;`
+- `final double? checkBoxStartSpace;`
 - `final double? insetSpacing;`
 - `final double? spacing;`
 - `final int? subtitleMaxLine;`
@@ -335,9 +335,12 @@ Signature of a function that builds the content of a [MyCheckbox].
 
 Where the content of a [MyCheckbox] is placed relative to its indicator.
 
+The values follow the reading direction: in a right-to-left
+[Directionality] the start is on the right.
+
 Owned public members:
-- `left`
-- `right`
+- `end`
+- `start`
 
 ### `MyIconBuilder`
 
@@ -395,8 +398,11 @@ Owned public members:
 - Source: `packages/nexa_ui/lib/src/widgets/components/checkbox/my_check_box.dart`
 - Signature: `class MyRadioCornerIcon extends StatelessWidget`
 
-The check mark painted in the top-left corner of a selected card-mode
-checkbox.
+The check mark painted in the top-start corner (top-left in LTR,
+top-right in RTL) of a selected card-mode checkbox.
+
+The corner shape is mirrored in RTL so its rounded corner stays in the
+card's corner; the check glyph itself is not mirrored.
 
 Owned public members:
 - `Widget build (BuildContext context)`
@@ -1820,10 +1826,10 @@ into the first slot fills all slots.
 Owned public members:
 - `State<MyOtpSlot> createState ()`
 - `const MyOtpSlot ({super.key, this.focusNode, this.controller, this.inputFormatters, this.keyboardType, this.style, this.width, this.height, this.decoration, this.firstRadius, this.lastRadius, this.singleRadius, this.middleRadius, this.initialValue, this.textInputAction, this.keyboardToolbarBuilder})`
-- `final BorderRadius? firstRadius;`
-- `final BorderRadius? lastRadius;`
-- `final BorderRadius? middleRadius;`
-- `final BorderRadius? singleRadius;`
+- `final BorderRadiusGeometry? firstRadius;`
+- `final BorderRadiusGeometry? lastRadius;`
+- `final BorderRadiusGeometry? middleRadius;`
+- `final BorderRadiusGeometry? singleRadius;`
 - `final FocusNode? focusNode;`
 - `final List<TextInputFormatter>? inputFormatters;`
 - `final MyDecoration? decoration;`
@@ -2096,24 +2102,24 @@ resets the columns to its right to their first option.
 
 Owned public members:
 - `State<StatefulWidget> createState ()`
-- `const MyMultiLinkedPicker ({required this.onConfirm, required this.selectedData, required this.data, required this.columnNum, this.title, this.onCancel, this.pickerHeight = 200, this.pickerItemCount = 5, this.customSelectWidget, this.rightText, this.leftText, this.centerTextStyle, this.titleHeight, this.topPadding, this.leftPadding, this.rightPadding, this.titleDividerColor, this.backgroundColor, this.topRadius, this.padding, this.itemDistanceCalculator, this.itemBuilder, super.key})`
+- `const MyMultiLinkedPicker ({required this.onConfirm, required this.selectedData, required this.data, required this.columnNum, this.title, this.onCancel, this.pickerHeight = 200, this.pickerItemCount = 5, this.customSelectWidget, this.trailingText, this.leadingText, this.centerTextStyle, this.titleHeight, this.topPadding, this.startPadding, this.endPadding, this.titleDividerColor, this.backgroundColor, this.topRadius, this.padding, this.itemDistanceCalculator, this.itemBuilder, super.key})`
 - `final Color? backgroundColor;`
 - `final Color? titleDividerColor;`
-- `final EdgeInsets? padding;`
+- `final EdgeInsetsGeometry? padding;`
 - `final List selectedData;`
 - `final Map data;`
 - `final MyItemDistanceCalculator? itemDistanceCalculator;`
 - `final MyMultiPickerCallback? onCancel;`
 - `final MyMultiPickerCallback? onConfirm;`
 - `final MyPickerItemBuilder? itemBuilder;`
-- `final String? leftText;`
-- `final String? rightText;`
+- `final String? leadingText;`
 - `final String? title;`
+- `final String? trailingText;`
 - `final TextStyle? centerTextStyle;`
 - `final Widget? customSelectWidget;`
 - `final double pickerHeight;`
-- `final double? leftPadding;`
-- `final double? rightPadding;`
+- `final double? endPadding;`
+- `final double? startPadding;`
 - `final double? titleHeight;`
 - `final double? topPadding;`
 - `final double? topRadius;`
@@ -2159,24 +2165,24 @@ Usually shown with [MyPicker.showMultiPicker]. The confirm button calls
 
 Owned public members:
 - `Widget build (BuildContext context)`
-- `const MyMultiPicker ({required this.title, required this.onConfirm, required this.data, required this.pickerHeight, required this.pickerItemCount, this.onCancel, this.initialIndexes, this.rightText, this.leftText, this.centerTextStyle, this.titleHeight, this.topPadding, this.leftPadding, this.rightPadding, this.titleDividerColor, this.backgroundColor, this.topRadius, this.padding, this.itemDistanceCalculator, this.customSelectWidget, this.itemBuilder, super.key})`
+- `const MyMultiPicker ({required this.title, required this.onConfirm, required this.data, required this.pickerHeight, required this.pickerItemCount, this.onCancel, this.initialIndexes, this.trailingText, this.leadingText, this.centerTextStyle, this.titleHeight, this.topPadding, this.startPadding, this.endPadding, this.titleDividerColor, this.backgroundColor, this.topRadius, this.padding, this.itemDistanceCalculator, this.customSelectWidget, this.itemBuilder, super.key})`
 - `final Color? backgroundColor;`
 - `final Color? titleDividerColor;`
-- `final EdgeInsets? padding;`
+- `final EdgeInsetsGeometry? padding;`
 - `final List<List<String>> data;`
 - `final List<int>? initialIndexes;`
 - `final MyItemDistanceCalculator? itemDistanceCalculator;`
 - `final MyMultiPickerCallback? onCancel;`
 - `final MyMultiPickerCallback? onConfirm;`
 - `final MyPickerItemBuilder? itemBuilder;`
-- `final String? leftText;`
-- `final String? rightText;`
+- `final String? leadingText;`
 - `final String? title;`
+- `final String? trailingText;`
 - `final TextStyle? centerTextStyle;`
 - `final Widget? customSelectWidget;`
 - `final double pickerHeight;`
-- `final double? leftPadding;`
-- `final double? rightPadding;`
+- `final double? endPadding;`
+- `final double? startPadding;`
 - `final double? titleHeight;`
 - `final double? topPadding;`
 - `final double? topRadius;`
@@ -2218,8 +2224,8 @@ Owned public members:
 Helpers that show picker sheets.
 
 Owned public members:
-- `static Future<T?> showMultiPicker <T> (BuildContext context, {required MyMultiPickerCallback? onConfirm, required List<List<String>> data, String? title, MyMultiPickerCallback? onCancel, List<int>? initialIndexes, Duration? duration, Color? barrierColor, double pickerHeight = 200, String? rightText, String? leftText, TextStyle? centerTextStyle, Color? titleDividerColor, double? topPadding, int pickerItemCount = 5, Widget? customSelectWidget, MyPickerItemBuilder? itemBuilder})`
-- `static Future<void> showMultiLinkedPicker (BuildContext context, {required MyMultiPickerCallback? onConfirm, required Map data, required int columnNum, required List initialData, String? title, MyMultiPickerCallback? onCancel, Duration? duration, Color? barrierColor, String? rightText, String? leftText, TextStyle? centerTextStyle, double pickerHeight = 200, Color? titleDividerColor, Widget? customSelectWidget, double? topPadding, int pickerItemCount = 5})`
+- `static Future<T?> showMultiPicker <T> (BuildContext context, {required MyMultiPickerCallback? onConfirm, required List<List<String>> data, String? title, MyMultiPickerCallback? onCancel, List<int>? initialIndexes, Duration? duration, Color? barrierColor, double pickerHeight = 200, String? trailingText, String? leadingText, TextStyle? centerTextStyle, Color? titleDividerColor, double? topPadding, int pickerItemCount = 5, Widget? customSelectWidget, MyPickerItemBuilder? itemBuilder})`
+- `static Future<void> showMultiLinkedPicker (BuildContext context, {required MyMultiPickerCallback? onConfirm, required Map data, required int columnNum, required List initialData, String? title, MyMultiPickerCallback? onCancel, Duration? duration, Color? barrierColor, String? trailingText, String? leadingText, TextStyle? centerTextStyle, double pickerHeight = 200, Color? titleDividerColor, Widget? customSelectWidget, double? topPadding, int pickerItemCount = 5})`
 
 ### `MyPickerItem`
 
@@ -2317,7 +2323,7 @@ defaults to false and [showDivider] to true.
 Owned public members:
 - `State<StatefulWidget> createState ()`
 - `Widget buildDefaultIcon (BuildContext context, MyCheckboxGroupState? groupState, bool? isSelected)`
-- `const MyRadio ({super.id, super.key, super.title, super.enabled, super.titleStyle, super.subtitle, super.subtitleStyle, int super.subtitleMaxLine, int super.titleMaxLine = 1, super.selectedColor, super.customContentBuilder, super.spacing, bool? cardMode, bool? showDivider, super.size, this.radioStyle = MyRadioStyle.circle, super.contentDirection, super.customIconBuilder, super.titleColor, super.subtitleColor, super.backgroundColor, super.checkBoxLeftSpace})`
+- `const MyRadio ({super.id, super.key, super.title, super.enabled, super.titleStyle, super.subtitle, super.subtitleStyle, int super.subtitleMaxLine, int super.titleMaxLine = 1, super.selectedColor, super.customContentBuilder, super.spacing, bool? cardMode, bool? showDivider, super.size, this.radioStyle = MyRadioStyle.circle, super.contentDirection, super.customIconBuilder, super.titleColor, super.subtitleColor, super.backgroundColor, super.checkBoxStartSpace})`
 - `final MyRadioStyle radioStyle;`
 
 ### `MyRadioGroup`
@@ -2339,7 +2345,7 @@ own `cardMode` to true. Violations of these rules throw a [FlutterError]
 in debug builds.
 
 Owned public members:
-- `MyRadioGroup ({super.key, Widget? child, Axis? direction, List<MyRadio>? radios, String? selectId, bool? passThrough, bool cardMode = false, EdgeInsets? margin, this.strictMode = false, this.radioCheckStyle, super.titleMaxLine, super.customIconBuilder, super.customContentBuilder, super.spacing, this.rowCount = 1, super.contentDirection, MyOnRadioGroupChange? onRadioGroupChange, this.showDivider = false, this.divider})`
+- `MyRadioGroup ({super.key, Widget? child, Axis? direction, List<MyRadio>? radios, String? selectId, bool? passThrough, bool cardMode = false, EdgeInsetsGeometry? margin, this.strictMode = false, this.radioCheckStyle, super.titleMaxLine, super.customIconBuilder, super.customContentBuilder, super.spacing, this.rowCount = 1, super.contentDirection, MyOnRadioGroupChange? onRadioGroupChange, this.showDivider = false, this.divider})`
 - `State<StatefulWidget> createState ()`
 - `final MyRadioStyle? radioCheckStyle;`
 - `final Widget? divider;`
@@ -3115,12 +3121,12 @@ MyRangeSlider(
 
 Owned public members:
 - `State<StatefulWidget> createState ()`
-- `const MyRangeSlider ({required this.value, super.key, this.boxDecoration, this.onChanged, this.sliderThemeData, this.leftLabel, this.rightLabel, this.onChangeStart, this.onChangeEnd, this.onTap, this.onThumbTextTap})`
+- `const MyRangeSlider ({required this.value, super.key, this.boxDecoration, this.onChanged, this.sliderThemeData, this.leadingLabel, this.trailingLabel, this.onChangeStart, this.onChangeEnd, this.onTap, this.onThumbTextTap})`
 - `final Decoration? boxDecoration;`
 - `final MySliderThemeData? sliderThemeData;`
 - `final RangeValues value;`
-- `final String? leftLabel;`
-- `final String? rightLabel;`
+- `final String? leadingLabel;`
+- `final String? trailingLabel;`
 - `final ValueChanged<RangeValues>? onChangeEnd;`
 - `final ValueChanged<RangeValues>? onChangeStart;`
 - `final ValueChanged<RangeValues>? onChanged;`
@@ -3328,11 +3334,11 @@ MySlider(
 
 Owned public members:
 - `State<StatefulWidget> createState ()`
-- `const MySlider ({required this.value, super.key, this.boxDecoration, this.onChanged, this.sliderThemeData, this.leftLabel, this.rightLabel, this.onChangeStart, this.onChangeEnd, this.onTap, this.onThumbTextTap})`
+- `const MySlider ({required this.value, super.key, this.boxDecoration, this.onChanged, this.sliderThemeData, this.leadingLabel, this.trailingLabel, this.onChangeStart, this.onChangeEnd, this.onTap, this.onThumbTextTap})`
 - `final Decoration? boxDecoration;`
 - `final MySliderThemeData? sliderThemeData;`
-- `final String? leftLabel;`
-- `final String? rightLabel;`
+- `final String? leadingLabel;`
+- `final String? trailingLabel;`
 - `final ValueChanged<double>? onChangeEnd;`
 - `final ValueChanged<double>? onChangeStart;`
 - `final ValueChanged<double>? onChanged;`
@@ -3353,6 +3359,7 @@ Used to find out whether a tap hit the thumb value text.
 
 Owned public members:
 - `Offset? thumbCenter;`
+- `RangeValues? rangeValues;`
 - `Rect? endRangeThumbTextRect;`
 - `Rect? startRangeThumbTextRect;`
 - `Rect? thumbTextRect;`
@@ -3370,8 +3377,8 @@ The state of a [MySlider].
 Owned public members:
 - `TextStyle get labelTextStyle`
 - `Widget build (BuildContext context)`
-- `Widget get leftLabel`
-- `Widget get rightLabel`
+- `Widget get leadingLabel`
+- `Widget get trailingLabel`
 - `bool get enabled`
 - `double value;`
 - `void didUpdateWidget (covariant MySlider oldWidget)`
@@ -3849,8 +3856,10 @@ import 'package:nexa_ui/components/forms.dart';
 A small visual grip used to indicate that the [MyTextarea]
 is resizable by the user.
 
-This widget appears in the bottom-right corner and allows
-the user to drag and resize the textarea vertically.
+This widget appears in the bottom-end corner (bottom-right in LTR,
+bottom-left in RTL) and allows the user to drag and resize the textarea
+vertically. Its diagonal lines are mirrored in RTL so they point into the
+corner.
 
 Owned public members:
 - `Widget build (BuildContext context)`
@@ -3864,7 +3873,10 @@ Owned public members:
 - Signature: `class MyResizeGripPainter extends CustomPainter`
 
 A customizable painter for drawing diagonal resize grip lines,
-typically used in the bottom-right corner of a resizable widget.
+typically used in the bottom-end corner of a resizable widget.
+
+The painter always draws towards the bottom-right of its canvas; mirror it
+(as [MyDefaultResizeGrip] does) for right-to-left layouts.
 
 Owned public members:
 - `bool shouldRepaint (covariant MyResizeGripPainter oldDelegate)`

@@ -728,13 +728,13 @@ class MyChipEditingController<T> extends TextEditingController {
           MyChipSpan<T>(
             value: _chipMap[id] as T,
             child: Padding(
-              padding: EdgeInsets.only(
-                left: previousIsChip
+              padding: EdgeInsetsDirectional.only(
+                start: previousIsChip
                     ? renderData.spacing / 2
                     : index == 0
                     ? 0
                     : renderData.spacing,
-                right: nextIsChip ? renderData.spacing / 2 : renderData.spacing,
+                end: nextIsChip ? renderData.spacing / 2 : renderData.spacing,
               ),
               child: renderData.builder(context, id, _chipMap[id] as T),
             ),
@@ -1138,7 +1138,12 @@ class _MyChipInputState<T> extends State<MyChipInput<T>> {
     VoidCallback onDeleted,
   ) {
     return Container(
-      padding: const EdgeInsets.only(left: 8, top: 2, bottom: 2, right: 2),
+      padding: const EdgeInsetsDirectional.only(
+        start: 8,
+        top: 2,
+        bottom: 2,
+        end: 2,
+      ),
       decoration: BoxDecoration(
         color: context.colorScheme.accent,
         borderRadius: MyBorderRadius.small,

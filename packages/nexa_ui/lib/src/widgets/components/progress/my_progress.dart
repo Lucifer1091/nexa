@@ -24,11 +24,13 @@ enum MyProgressLabelPosition {
   /// Inside the filled part of the bar.
   inside,
 
-  /// To the left of the bar.
-  left,
+  /// Before the bar, on its reading-start side (the left in left-to-right
+  /// layouts, the right in right-to-left layouts).
+  start,
 
-  /// To the right of the bar.
-  right,
+  /// After the bar, on its reading-end side (the right in left-to-right
+  /// layouts, the left in right-to-left layouts).
+  end,
 }
 
 /// The status of a [MyProgress], which sets its color and default label.
@@ -163,14 +165,14 @@ class MyProgress extends StatelessWidget {
 
   /// The minimum width reserved for the label beside a linear bar.
   ///
-  /// Only used when [progressLabelPosition] is [MyProgressLabelPosition.left]
-  /// or [MyProgressLabelPosition.right].
+  /// Only used when [progressLabelPosition] is [MyProgressLabelPosition.start]
+  /// or [MyProgressLabelPosition.end].
   final double? labelWidgetWidth;
 
   /// The alignment of the label inside the space reserved beside a linear bar.
   ///
   /// Defaults to the side of the bar facing the label.
-  final Alignment? labelWidgetAlignment;
+  final AlignmentGeometry? labelWidgetAlignment;
 
   /// Called when the indicator is tapped.
   ///
@@ -334,7 +336,7 @@ class MyProgressIndicator extends StatefulWidget {
   final double? labelWidgetWidth;
 
   /// The alignment of the label inside the space reserved beside a linear bar.
-  final Alignment? labelWidgetAlignment;
+  final AlignmentGeometry? labelWidgetAlignment;
 
   /// Called when the indicator is tapped.
   ///
@@ -517,13 +519,17 @@ class _ProgressIndicatorState extends State<MyProgressIndicator>
     return AnimatedBuilder(
       animation: _animation,
       builder: (context, child) {
-        final progressWidth = _animation.value * maxWidth;
+        // The Row and the Stack follow the ambient Directionality, so the
+        // bar fills from the reading start and a start label leads it. The
+        // fill is a fraction of the track, not of the whole row.
         return Row(
           children: [
-            if (widget.progressLabelPosition == MyProgressLabelPosition.left)
+            if (widget.progressLabelPosition == MyProgressLabelPosition.start)
               Container(
-                padding: const EdgeInsets.only(right: 8),
-                alignment: widget.labelWidgetAlignment ?? Alignment.centerRight,
+                padding: const EdgeInsetsDirectional.only(end: 8),
+                alignment:
+                    widget.labelWidgetAlignment ??
+                    AlignmentDirectional.centerEnd,
                 constraints: BoxConstraints(
                   minWidth:
                       widget.labelWidgetWidth ??
@@ -537,21 +543,26 @@ class _ProgressIndicatorState extends State<MyProgressIndicator>
               child: Stack(
                 children: [
                   _buildBackgroundContainer(),
-                  Container(
-                    height: widget.strokeWidth,
-                    width: progressWidth,
-                    decoration: BoxDecoration(
-                      color: _effectiveColor,
-                      borderRadius: widget.linearBorderRadius,
+                  FractionallySizedBox(
+                    alignment: AlignmentDirectional.centerStart,
+                    widthFactor: _animation.value.clamp(0.0, 1.0),
+                    child: Container(
+                      height: widget.strokeWidth,
+                      decoration: BoxDecoration(
+                        color: _effectiveColor,
+                        borderRadius: widget.linearBorderRadius,
+                      ),
                     ),
                   ),
                 ],
               ),
             ),
-            if (widget.progressLabelPosition == MyProgressLabelPosition.right)
+            if (widget.progressLabelPosition == MyProgressLabelPosition.end)
               Container(
-                padding: const EdgeInsets.only(left: 8),
-                alignment: widget.labelWidgetAlignment ?? Alignment.centerLeft,
+                padding: const EdgeInsetsDirectional.only(start: 8),
+                alignment:
+                    widget.labelWidgetAlignment ??
+                    AlignmentDirectional.centerStart,
                 constraints: BoxConstraints(
                   minWidth:
                       widget.labelWidgetWidth ??
@@ -587,7 +598,7 @@ class _ProgressIndicatorState extends State<MyProgressIndicator>
       ),
       child: widget.showLabel
           ? Align(
-              alignment: Alignment.centerRight,
+              alignment: AlignmentDirectional.centerEnd,
               child: Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 10),
                 child: _buildLabelWidget(context.colorScheme.primaryForeground),
@@ -598,6 +609,13 @@ class _ProgressIndicatorState extends State<MyProgressIndicator>
   }
 
   Widget _buildProgressContainerWithLabelOutside(double progressWidth) {
+    // The leading (start) corners keep the full radius and the trailing
+    // (end) corners, where the label follows, are halved.
+    final bool rtl = Directionality.maybeOf(context) == TextDirection.rtl;
+    final BorderRadius radius = widget.linearBorderRadius.resolve(
+      rtl ? TextDirection.rtl : TextDirection.ltr,
+    );
+    Radius half(Radius r) => Radius.circular(r.x / 2);
     return Row(
       children: [
         Container(
@@ -606,26 +624,10 @@ class _ProgressIndicatorState extends State<MyProgressIndicator>
           decoration: BoxDecoration(
             color: _effectiveColor,
             borderRadius: BorderRadius.only(
-              topLeft: widget.linearBorderRadius
-                  .resolve(TextDirection.ltr)
-                  .topLeft,
-              bottomLeft: widget.linearBorderRadius
-                  .resolve(TextDirection.ltr)
-                  .bottomLeft,
-              topRight: Radius.circular(
-                widget.linearBorderRadius
-                        .resolve(TextDirection.ltr)
-                        .topRight
-                        .x /
-                    2,
-              ),
-              bottomRight: Radius.circular(
-                widget.linearBorderRadius
-                        .resolve(TextDirection.ltr)
-                        .bottomRight
-                        .x /
-                    2,
-              ),
+              topLeft: rtl ? half(radius.topLeft) : radius.topLeft,
+              bottomLeft: rtl ? half(radius.bottomLeft) : radius.bottomLeft,
+              topRight: rtl ? radius.topRight : half(radius.topRight),
+              bottomRight: rtl ? radius.bottomRight : half(radius.bottomRight),
             ),
           ),
         ),

@@ -73,14 +73,14 @@ class MyButtonPage extends StatelessWidget {
                           margin: const EdgeInsets.all(8),
                           child: _buildRectangleIconButton(
                             context,
-                            MyButtonIconPosition.left,
+                            MyButtonIconPosition.start,
                           ),
                         ),
                         Container(
                           margin: const EdgeInsets.all(8),
                           child: _buildRectangleIconButton(
                             context,
-                            MyButtonIconPosition.right,
+                            MyButtonIconPosition.end,
                           ),
                         ),
                         Container(
@@ -567,7 +567,7 @@ class MyButtonPage extends StatelessWidget {
           icon: Icons.dashboard_rounded,
           size: MyButtonSize.large,
           type: MyButtonType.primary,
-          iconPosition: MyButtonIconPosition.right,
+          iconPosition: MyButtonIconPosition.end,
           gradient: LinearGradient(
             colors: [Colors.red, Colors.blue],
             begin: Alignment.topCenter,
@@ -579,7 +579,7 @@ class MyButtonPage extends StatelessWidget {
           icon: Icons.dashboard_rounded,
           size: MyButtonSize.large,
           type: MyButtonType.primary,
-          iconPosition: MyButtonIconPosition.right,
+          iconPosition: MyButtonIconPosition.end,
           iconTextSpacing: 20,
           gradient: LinearGradient(
             colors: [Colors.red, Colors.blue],
@@ -588,6 +588,6 @@ class MyButtonPage extends StatelessWidget {
           ),
         ),
       ],
-    ).padding(left: 16);
+    ).padding(start: 16);
   }
 }

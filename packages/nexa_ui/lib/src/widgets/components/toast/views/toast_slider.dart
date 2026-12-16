@@ -42,7 +42,8 @@ class ToastSlider extends StatefulWidget {
   /// It's width is expanded whenever leading or trailing widget is present
   final Widget title;
 
-  /// A widget displayed at the right side of the toast
+  /// A widget displayed at the reading end of the toast (the right in a
+  /// left-to-right layout)
   final Widget? trailing;
 
   /// The setting for the sliding animation
@@ -170,7 +171,7 @@ class _ToastSliderState extends State<ToastSlider>
     // Show the progress bar if available
     if (toastSetting.showProgressBar) {
       child = Stack(
-        alignment: Alignment.bottomLeft,
+        alignment: AlignmentDirectional.bottomStart,
         children: [
           child,
           ToastProgressBarWidget(
@@ -202,12 +203,15 @@ class _ToastSliderState extends State<ToastSlider>
 
     child = FadeTransition(opacity: fadeAnimation, child: child);
 
-    final bool isTopAligned = toastSetting.toastAlignment.y < 0;
+    final bool isTopAligned =
+        toastSetting.toastAlignment.resolve(TextDirection.ltr).y < 0;
     final Alignment scaleAlignment = isTopAligned
         ? Alignment.topCenter
         : Alignment.bottomCenter;
 
+    // The start and end positions slide in from the reading edges.
     final Widget gestureChild = SlideTransition(
+      textDirection: Directionality.of(context),
       position: slideAnimation,
       child: child,
     );

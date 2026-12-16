@@ -738,7 +738,7 @@ class MyInputState extends State<MyInput>
           widget.contentPadding ??
           const EdgeInsets.symmetric(horizontal: 12, vertical: 13),
       prefixIconConstraints: BoxConstraints(),
-      prefixIcon: widget.leading?.padding(left: 12, right: 4),
+      prefixIcon: widget.leading?.padding(start: 12, end: 4),
       suffixIcon: widget.trailing,
       visualDensity:
           widget.visualDensity ?? VisualDensity(horizontal: -2, vertical: -2.5),

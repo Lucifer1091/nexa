@@ -54,7 +54,7 @@ void main() {
     var cancelled = 0;
     MyActionSheet.showListActionSheet(
       context,
-      align: MyActionSheetAlign.left,
+      align: MyActionSheetAlign.start,
       cancelText: 'Nope',
       items: [
         MyActionSheetItem(
@@ -89,7 +89,7 @@ void main() {
     MyActionSheet.showListActionSheet(
       context,
       items: _items(2),
-      align: MyActionSheetAlign.right,
+      align: MyActionSheetAlign.end,
       closeOnOverlayClick: false,
       showCancel: false,
     );

@@ -84,7 +84,7 @@ class MyInfoDialog extends StatelessWidget {
   /// The corner radius, defaults to the large theme radius.
   final BorderRadius? radius;
 
-  /// Whether a close button is shown in the top right corner.
+  /// Whether a close button is shown in the top end corner.
   final bool? showCloseButton;
 
   /// The padding around the title and content.

@@ -15,7 +15,7 @@ class MyActionSheetGroup extends StatelessWidget {
   const MyActionSheetGroup({
     required this.items,
     super.key,
-    this.align = MyActionSheetAlign.left,
+    this.align = MyActionSheetAlign.start,
     this.cancelText,
     this.showCancel = true,
     this.onCancel,

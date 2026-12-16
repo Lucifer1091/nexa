@@ -122,8 +122,10 @@ class MyFooter extends StatelessWidget {
               return Container(
                 decoration: index < (links.length - 1)
                     ? BoxDecoration(
-                        border: Border(
-                          right: BorderSide(color: context.colorScheme.border),
+                        // The separator trails each link, so it sits on
+                        // the left of the link in right-to-left layouts.
+                        border: BorderDirectional(
+                          end: BorderSide(color: context.colorScheme.border),
                         ),
                       )
                     : null,

@@ -328,12 +328,12 @@ void main() {
       pauseOnHover: true,
       dismissible: false,
       expandOnHover: true,
-      toastStartPosition: MyToastPosition.left,
+      toastStartPosition: MyToastPosition.start,
       toastAlignment: Alignment.centerLeft,
       padding: EdgeInsets.zero,
     );
     expect(copy.maxWidth, 300);
-    expect(copy.toastStartPosition, MyToastPosition.left);
+    expect(copy.toastStartPosition, MyToastPosition.start);
     const style = MyToastStyle();
     final styled = style.copyWith(
       padding: EdgeInsets.zero,

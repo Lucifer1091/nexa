@@ -304,7 +304,7 @@ Files under `packages/*/lib/src/` are implementation details. Navigate them when
 | `packages/nexa_ui/lib/src/widgets/components/cell/my_cell_inherited.dart` | internal implementation | components / cell | 1 | no |
 | `packages/nexa_ui/lib/src/widgets/components/cell/my_cell_style.dart` | internal implementation | components / cell | 1 | no |
 | `packages/nexa_ui/lib/src/widgets/components/chat/axis_direction.dart` | internal implementation | components / chat | 7 | no |
-| `packages/nexa_ui/lib/src/widgets/components/chat/chat.dart` | internal implementation | components / chat | 14 | no |
+| `packages/nexa_ui/lib/src/widgets/components/chat/chat.dart` | internal implementation | components / chat | 13 | no |
 | `packages/nexa_ui/lib/src/widgets/components/chat/index.dart` | internal export index | components / chat | 0 | no |
 | `packages/nexa_ui/lib/src/widgets/components/checkbox/index.dart` | internal export index | components / checkbox | 0 | no |
 | `packages/nexa_ui/lib/src/widgets/components/checkbox/my_check_box.dart` | internal implementation | components / checkbox | 9 | no |

@@ -48,20 +48,20 @@ class _MyImageViewerPageState extends State<MyImageViewerPage> {
           title: 'Component Styles',
           children: [
             ExampleItem(
-              desc: 'Image Viewer Thumbnails on Left',
+              desc: 'Image Viewer Thumbnails at Start',
               builder: (context) {
                 return _imageViewer(
                   context,
-                  alignment: MyThumbnailAlignment.left,
+                  alignment: MyThumbnailAlignment.start,
                 );
               },
             ),
             ExampleItem(
-              desc: 'Image Viewer Thumbnails on Right',
+              desc: 'Image Viewer Thumbnails at End',
               builder: (context) {
                 return _imageViewer(
                   context,
-                  alignment: MyThumbnailAlignment.right,
+                  alignment: MyThumbnailAlignment.end,
                 );
               },
             ),
@@ -71,7 +71,7 @@ class _MyImageViewerPageState extends State<MyImageViewerPage> {
                 return _imageViewer(
                   context,
                   style: MyThumbnailStyle.overSlider,
-                  alignment: MyThumbnailAlignment.left,
+                  alignment: MyThumbnailAlignment.start,
                 );
               },
             ),

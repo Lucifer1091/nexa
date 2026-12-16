@@ -105,7 +105,7 @@ Widget _entranceNoticeBar1(BuildContext context) {
   return const MyNoticeBar(
     content: 'This is a regular notification message',
     prefixIcon: Icons.info_rounded,
-    right: MyButton(
+    trailing: MyButton(
       text: 'Text Button',
       height: 22,
       type: MyButtonType.text,

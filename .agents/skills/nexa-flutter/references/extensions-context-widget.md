@@ -268,7 +268,7 @@ Owned public members:
 - `Widget flexible ({int flex = 1, FlexFit fit = FlexFit.loose, bool enabled = true})`
 - `Widget gradient (Gradient gradient, [BlendMode? blendMode])`
 - `Widget opacity ({required double opacity, bool enabled = true})`
-- `Widget padding ({double? all, double? left, double? top, double? right, double? bottom, double? vertical, double? horizontal, bool enabled = true, Key? key})`
+- `Widget padding ({double? all, double? start, double? top, double? end, double? bottom, double? vertical, double? horizontal, bool enabled = true, Key? key})`
 - `Widget rotate ({required double angle, bool transformHitTests = true, Offset? origin})`
 - `Widget scale ({required double scale, Offset? origin, AlignmentGeometry? alignment, bool transformHitTests = true})`
 - `Widget showIfOrEmpty (bool condition)`

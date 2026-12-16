@@ -91,7 +91,7 @@ const MyImage(
 Owned public members:
 - `Widget build (BuildContext context)`
 - `const MyImage ({this.source, super.key, this.fit, this.width, this.height, this.type = MyImageType.squircle, this.loader, this.error, this.frameBuilder, this.semanticLabel, this.excludeFromSemantics = false, this.color, this.opacity, this.colorBlendMode, this.colorFilter, this.alignment = Alignment.center, this.repeat = ImageRepeat.noRepeat, this.centerSlice, this.matchTextDirection = false, this.gaplessPlayback = false, this.isAntiAlias = false, this.filterQuality = FilterQuality.low, this.cacheHeight, this.cacheWidth, this.scale = 1, this.textDirection, this.size, this.allowDrawingOutsideViewBox = false, this.cache = true, this.assetPrefix = 'assets', this.headers, this.fadeDuration = const Duration(milliseconds: 400), this.enableZoom = false, this.minZoom = 1, this.maxZoom = 4, this.enableScaleAnimation = false, this.normalScale = 1.0, this.hoverScale = 1.05, this.borderRadius})`
-- `final Alignment alignment;`
+- `final AlignmentGeometry alignment;`
 - `final Animation<double>? opacity;`
 - `final BlendMode? colorBlendMode;`
 - `final BorderRadiusGeometry? borderRadius;`
@@ -167,7 +167,7 @@ Owned public members:
 - `String get imageUri`
 - `Widget build (BuildContext context)`
 - `const MyImageProvider (this.source, {super.key, this.scale = 1.0, this.frameBuilder, this.semanticLabel, this.excludeFromSemantics = false, this.width, this.height, this.color, this.colorBlendMode, this.fit = BoxFit.none, this.alignment = Alignment.center, this.repeat = ImageRepeat.noRepeat, this.centerSlice, this.matchTextDirection = false, this.gaplessPlayback = false, this.isAntiAlias = false, this.filterQuality = FilterQuality.low, this.cacheWidth, this.cacheHeight, this.allowDrawingOutsideViewBox = false, this.size, this.textDirection, this.loader, this.error, this.cache = true, this.assetPrefix = 'assets', this.colorFilter, this.headers, this.opacity, this.fadeDuration = const Duration(milliseconds: 400), this.enableZoom = false, this.minZoom = 1, this.maxZoom = 4, this.enableScaleAnimation = false, this.normalScale = 1.0, this.hoverScale = 1.05})`
-- `final Alignment alignment;`
+- `final AlignmentGeometry alignment;`
 - `final Animation<double>? opacity;`
 - `final BlendMode? colorBlendMode;`
 - `final BoxFit fit;`
@@ -359,10 +359,12 @@ Owned public members:
 
 The edge of a [MyImageViewer] along which the thumbnails are laid out.
 
+[start] and [end] follow the ambient [Directionality].
+
 Owned public members:
 - `bottom`
-- `left`
-- `right`
+- `end`
+- `start`
 
 ### `MyThumbnailShape`
 
@@ -607,6 +609,10 @@ The buttons are announced as "Previous" and "Next" (from
 [MyTranslations]) and take at least a 48 by 48 tap area around their
 visible circle.
 
+The previous button comes first in reading order, so it is on the right in
+a right-to-left layout, and the default arrows point the mirrored way. A
+custom [backArrow] or [forwardArrow] is shown as given.
+
 Owned public members:
 - `Widget build (BuildContext context, MySwiperPluginConfig config)`
 - `const MySwiperArrowPagination ({this.radius, this.backgroundColor, this.backArrow, this.forwardArrow, this.autoHideWhenAtBoundary = true})`
@@ -630,6 +636,10 @@ Pass it to `MySwiper.control`. The arrows are announced as "Previous" and
 "Next" buttons (from [MyTranslations]) and take at least a 48 by 48 tap
 area. When the swiper does not loop, the arrow that cannot be used is
 drawn in [disableColor].
+
+In a horizontal swiper under a right-to-left [Directionality] the previous
+arrow sits on the right and both arrows are mirrored, matching the swipe
+direction. Vertical arrows never mirror.
 
 Owned public members:
 - `Widget build (BuildContext context, MySwiperPluginConfig config)`
@@ -685,6 +695,11 @@ transforms its visible items.
 items from the current one. Each `add*` method takes one value per laid
 out item, and the values are interpolated while the user swipes.
 Transforms are applied in the order they were added.
+
+Give the values for a left-to-right layout. In a horizontal swiper under a
+right-to-left [Directionality] they are mirrored: translations and scale
+alignments flip horizontally and rotations reverse, matching the swipe
+direction, which also follows the reading direction.
 
 ```dart
 MySwiper(
@@ -803,7 +818,7 @@ MySwiper(
 Owned public members:
 - `Widget build (BuildContext context, MySwiperPluginConfig config)`
 - `const MySwiperPagination ({this.alignment, this.key, this.margin = const EdgeInsets.all(10), this.builder = MySwiperPagination.dots})`
-- `final Alignment? alignment;`
+- `final AlignmentGeometry? alignment;`
 - `final EdgeInsetsGeometry margin;`
 - `final Key? key;`
 - `final MySwiperPlugin builder;`

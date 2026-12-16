@@ -71,14 +71,14 @@ MyDialog.show<void>(
   builder: (context) => MyAlertDialog(
     title: 'Delete item?',
     content: 'This cannot be undone.',
-    rightBtnAction: () => Navigator.pop(context),
+    trailingBtnAction: () => Navigator.pop(context),
   ),
 );
 ```
 
 Owned public members:
 - `Widget build (BuildContext context)`
-- `const MyAlertDialog ({super.key, this.height, this.width, this.backgroundColor, this.radius, this.title, this.titleColor, this.content, this.contentColor, this.titleAlignment, this.contentAlignment, this.contentWidget, this.contentMaxHeight = 0, this.leftBtn, this.rightBtn, this.leftBtnAction, this.rightBtnAction, this.showCloseButton, this.padding, this.margin, this.buttonWidget})`
+- `const MyAlertDialog ({super.key, this.height, this.width, this.backgroundColor, this.radius, this.title, this.titleColor, this.content, this.contentColor, this.titleAlignment, this.contentAlignment, this.contentWidget, this.contentMaxHeight = 0, this.leadingBtn, this.trailingBtn, this.leadingBtnAction, this.trailingBtnAction, this.showCloseButton, this.padding, this.margin, this.buttonWidget})`
 - `const MyAlertDialog.vertical ({required List<MyDialogButtonOptions> this._buttons, super.key, this.height, this.width, this.backgroundColor, this.radius, this.title, this.titleColor, this.titleAlignment, this.contentAlignment, this.contentWidget, this.content, this.contentColor, this.contentMaxHeight = 0, this.showCloseButton, this.padding, this.margin, this.buttonWidget})`
 - `final AlignmentGeometry? titleAlignment, contentAlignment;`
 - `final BorderRadius? radius;`
@@ -87,12 +87,12 @@ Owned public members:
 - `final Color? titleColor;`
 - `final EdgeInsetsGeometry? margin;`
 - `final EdgeInsetsGeometry? padding;`
-- `final MyDialogButtonOptions? leftBtn;`
-- `final MyDialogButtonOptions? rightBtn;`
+- `final MyDialogButtonOptions? leadingBtn;`
+- `final MyDialogButtonOptions? trailingBtn;`
 - `final String? content;`
 - `final String? title;`
-- `final VoidCallback? leftBtnAction;`
-- `final VoidCallback? rightBtnAction;`
+- `final VoidCallback? leadingBtnAction;`
+- `final VoidCallback? trailingBtnAction;`
 - `final Widget? buttonWidget;`
 - `final Widget? contentWidget;`
 - `final bool? showCloseButton;`
@@ -124,7 +124,7 @@ final result = await MyDialog.show<bool>(
 
 Owned public members:
 - `static Future<T?> show <T> ({required BuildContext context, required WidgetBuilder builder, Duration? duration, bool fullscreen = false, bool draggable = false, bool hideSoftKeyboard = true, bool barrierDismissible = true, MyDialogAnimation dialogAnimation = MyDialogAnimation.scale, bool useRootNavigator = true, RouteSettings? routeSettings})`
-- `static Widget dialogAnimatedWrapperWidget ({required Animation<double> animation, required Widget child, required MyDialogAnimation dialogAnimation, Curve curve = Curves.easeOut, Curve reverseCurve = Curves.easeIn})`
+- `static Widget dialogAnimatedWrapperWidget ({required Animation<double> animation, required Widget child, required MyDialogAnimation dialogAnimation, Curve curve = Curves.easeOut, Curve reverseCurve = Curves.easeIn, TextDirection textDirection = TextDirection.ltr})`
 - `static const Duration animationDuration;`
 - `static const double degrees2Radians;`
 - `static double radians (double degrees)`
@@ -144,8 +144,8 @@ Owned public members:
 - `rotate`
 - `scale`
 - `slideBottomTop`
-- `slideLeftRight`
-- `slideRightLeft`
+- `slideEndStart`
+- `slideStartEnd`
 - `slideTopBottom`
 
 ### `MyDialogButton`
@@ -218,10 +218,10 @@ A row of two dialog buttons that share the available width equally.
 
 Owned public members:
 - `Widget build (BuildContext context)`
-- `const MyDialogExpandedButtons ({required this.leftBtn, required this.rightBtn, this.padding, super.key})`
+- `const MyDialogExpandedButtons ({required this.leadingBtn, required this.trailingBtn, this.padding, super.key})`
 - `final EdgeInsetsGeometry? padding;`
-- `final MyDialogButtonOptions leftBtn;`
-- `final MyDialogButtonOptions rightBtn;`
+- `final MyDialogButtonOptions leadingBtn;`
+- `final MyDialogButtonOptions trailingBtn;`
 
 ### `MyDialogImagePosition`
 
@@ -270,7 +270,7 @@ Owned public members:
 The frame shared by the dialogs: a centered, bordered, rounded surface.
 
 The surface is 320 logical pixels wide unless [width] is set, and shows an
-optional close button in its top right corner.
+optional close button in its top end corner.
 
 The surface is kept clear of the on-screen keyboard: it is padded by
 [MediaQuery.viewInsetsOf], animated like Material's `Dialog`, and the view
@@ -300,10 +300,10 @@ A row of dialog buttons aligned to the end, each sized to its label.
 
 Owned public members:
 - `Widget build (BuildContext context)`
-- `const MyDialogShrinkButtons ({required this.rightBtn, this.leftBtn, this.padding, super.key})`
+- `const MyDialogShrinkButtons ({required this.trailingBtn, this.leadingBtn, this.padding, super.key})`
 - `final EdgeInsetsGeometry? padding;`
-- `final MyDialogButtonOptions rightBtn;`
-- `final MyDialogButtonOptions? leftBtn;`
+- `final MyDialogButtonOptions trailingBtn;`
+- `final MyDialogButtonOptions? leadingBtn;`
 
 ### `MyDialogTitle`
 
@@ -335,12 +335,12 @@ when `draggable` is set.
 
 Owned public members:
 - `MyDraggableDialogState createState ()`
-- `const MyDraggableDialog ({super.key, this.onDrag, this.child, this.autoCenter = true, this.enableDragAnimation = true, this.keepInBounds = true, this.dialogLeft, this.dialogTop})`
+- `const MyDraggableDialog ({super.key, this.onDrag, this.child, this.autoCenter = true, this.enableDragAnimation = true, this.keepInBounds = true, this.dialogStart, this.dialogTop})`
 - `final Widget? child;`
 - `final bool autoCenter;`
 - `final bool enableDragAnimation;`
 - `final bool keepInBounds;`
-- `final double? dialogLeft;`
+- `final double? dialogStart;`
 - `final double? dialogTop;`
 - `final void Function(double x, double y)? onDrag;`
 
@@ -373,7 +373,7 @@ The image is shown in a 160 logical pixel tall area. Without [title] and
 
 Owned public members:
 - `Widget build (BuildContext context)`
-- `const MyImageDialog ({required this.image, super.key, this.height, this.width, this.imagePosition = MyDialogImagePosition.top, this.backgroundColor, this.radius, this.title, this.titleColor, this.titleAlignment, this.contentAlignment, this.contentWidget, this.content, this.contentColor, this.leftBtn, this.rightBtn, this.leftBtnAction, this.rightBtnAction, this.showCloseButton, this.padding, this.margin, this.buttonWidget})`
+- `const MyImageDialog ({required this.image, super.key, this.height, this.width, this.imagePosition = MyDialogImagePosition.top, this.backgroundColor, this.radius, this.title, this.titleColor, this.titleAlignment, this.contentAlignment, this.contentWidget, this.content, this.contentColor, this.leadingBtn, this.trailingBtn, this.leadingBtnAction, this.trailingBtnAction, this.showCloseButton, this.padding, this.margin, this.buttonWidget})`
 - `final AlignmentGeometry? titleAlignment, contentAlignment;`
 - `final BorderRadius? radius;`
 - `final Color? backgroundColor;`
@@ -382,13 +382,13 @@ Owned public members:
 - `final EdgeInsets? padding;`
 - `final EdgeInsetsGeometry? margin;`
 - `final Image image;`
-- `final MyDialogButtonOptions? leftBtn;`
-- `final MyDialogButtonOptions? rightBtn;`
+- `final MyDialogButtonOptions? leadingBtn;`
+- `final MyDialogButtonOptions? trailingBtn;`
 - `final MyDialogImagePosition? imagePosition;`
 - `final String? content;`
 - `final String? title;`
-- `final VoidCallback? leftBtnAction;`
-- `final VoidCallback? rightBtnAction;`
+- `final VoidCallback? leadingBtnAction;`
+- `final VoidCallback? trailingBtnAction;`
 - `final Widget? buttonWidget;`
 - `final Widget? contentWidget;`
 - `final bool? showCloseButton;`
@@ -444,7 +444,7 @@ callbacks.
 
 Owned public members:
 - `Widget build (BuildContext context)`
-- `const MyInputDialog ({required this.textEditingController, super.key, this.height, this.width, this.backgroundColor, this.radius, this.title, this.titleColor, this.titleAlignment, this.contentAlignment, this.contentWidget, this.content, this.hintText = '', this.contentColor, this.leftBtn, this.rightBtn, this.leftBtnAction, this.rightBtnAction, this.showCloseButton, this.padding, this.margin, this.buttonWidget, this.customInputWidget})`
+- `const MyInputDialog ({required this.textEditingController, super.key, this.height, this.width, this.backgroundColor, this.radius, this.title, this.titleColor, this.titleAlignment, this.contentAlignment, this.contentWidget, this.content, this.hintText = '', this.contentColor, this.leadingBtn, this.trailingBtn, this.leadingBtnAction, this.trailingBtnAction, this.showCloseButton, this.padding, this.margin, this.buttonWidget, this.customInputWidget})`
 - `final AlignmentGeometry? titleAlignment, contentAlignment;`
 - `final BorderRadius? radius;`
 - `final Color? backgroundColor;`
@@ -452,14 +452,14 @@ Owned public members:
 - `final Color? titleColor;`
 - `final EdgeInsetsGeometry? margin;`
 - `final EdgeInsetsGeometry? padding;`
-- `final MyDialogButtonOptions? leftBtn;`
-- `final MyDialogButtonOptions? rightBtn;`
+- `final MyDialogButtonOptions? leadingBtn;`
+- `final MyDialogButtonOptions? trailingBtn;`
 - `final String? content;`
 - `final String? hintText;`
 - `final String? title;`
 - `final TextEditingController textEditingController;`
-- `final VoidCallback? leftBtnAction;`
-- `final VoidCallback? rightBtnAction;`
+- `final VoidCallback? leadingBtnAction;`
+- `final VoidCallback? trailingBtnAction;`
 - `final Widget? buttonWidget;`
 - `final Widget? contentWidget;`
 - `final Widget? customInputWidget;`
@@ -972,7 +972,7 @@ MyNoticeBar(
 
 Owned public members:
 - `State<StatefulWidget> createState ()`
-- `const MyNoticeBar ({super.key, this.content, this.style, this.left, this.right, this.speed = 50, this.interval = 3000, this.marquee = false, this.direction = Axis.horizontal, this.theme = MyNoticeBarTheme.info, this.prefixIcon, this.suffixIcon, this.onTap, this.onPrefixTap, this.onSuffixTap, this.height = 22, this.maxLines = 1})`
+- `const MyNoticeBar ({super.key, this.content, this.style, this.leading, this.trailing, this.speed = 50, this.interval = 3000, this.marquee = false, this.direction = Axis.horizontal, this.theme = MyNoticeBarTheme.info, this.prefixIcon, this.suffixIcon, this.onTap, this.onPrefixTap, this.onSuffixTap, this.height = 22, this.maxLines = 1})`
 - `final Axis direction;`
 - `final IconData? prefixIcon;`
 - `final IconData? suffixIcon;`
@@ -982,8 +982,8 @@ Owned public members:
 - `final VoidCallback? onPrefixTap;`
 - `final VoidCallback? onSuffixTap;`
 - `final VoidCallback? onTap;`
-- `final Widget? left;`
-- `final Widget? right;`
+- `final Widget? leading;`
+- `final Widget? trailing;`
 - `final bool marquee;`
 - `final double height;`
 - `final double speed;`
@@ -1006,11 +1006,11 @@ Values left null fall back to themed defaults where a getter exists.
 Owned public members:
 - `BuildContext context;`
 - `Color? backgroundColor;`
-- `Color? leftIconColor;`
-- `Color? rightIconColor;`
+- `Color? leadingIconColor;`
+- `Color? trailingIconColor;`
 - `EdgeInsetsGeometry get getPadding`
 - `EdgeInsetsGeometry? padding;`
-- `MyNoticeBarStyle ({required this.context, this.backgroundColor, this.textStyle, this.leftIconColor, this.rightIconColor, this.padding})`
+- `MyNoticeBarStyle ({required this.context, this.backgroundColor, this.textStyle, this.leadingIconColor, this.trailingIconColor, this.padding})`
 - `MyNoticeBarStyle.generateTheme ({required this.context, MyNoticeBarTheme? theme = MyNoticeBarTheme.info})`
 - `TextStyle get getTextStyle`
 - `TextStyle? textStyle;`
@@ -1129,7 +1129,7 @@ Owned public members:
 
 ### Purpose
 
-A bottom panel with a cancel action on the left, a confirm action on the right and a title in between.
+A bottom panel with a cancel action at the reading start, a confirm action at the reading end and a title in between.
 
 ### Setup and platform
 
@@ -1166,8 +1166,11 @@ import 'package:nexa_ui/components/feedback.dart';
 - Source: `packages/nexa_ui/lib/src/widgets/components/popup/my_popup_panel.dart`
 - Signature: `class MyPopupBottomConfirmPanel extends _MyPopupBasePanel`
 
-A bottom panel with a cancel action on the left, a confirm action on the
-right and a title in between.
+A bottom panel with a cancel action at the reading start, a confirm action
+at the reading end and a title in between.
+
+In a left-to-right layout the leading action is on the left; under a
+right-to-left [Directionality] the two actions swap sides.
 
 The panel is as tall as its content, capped by `maxHeightRatio` of the
 screen height. When `draggable` is true it can be dragged between
@@ -1178,16 +1181,16 @@ the panel to the content height.
 
 Owned public members:
 - `State<MyPopupBottomConfirmPanel> createState ()`
-- `const MyPopupBottomConfirmPanel ({required super.child, super.key, super.title, super.titleColor, this.leftText, this.leftTextColor, this.leftClick, this.rightText, this.rightTextColor, this.rightClick, this.titleFontSize, this.leftTextFontSize, this.rightTextFontSize, super.backgroundColor, super.radius, super.draggable, super.maxHeightRatio, super.minHeightRatio})`
-- `final Color? leftTextColor;`
-- `final Color? rightTextColor;`
-- `final MyPopupClick? leftClick;`
-- `final MyPopupClick? rightClick;`
-- `final String? leftText;`
-- `final String? rightText;`
-- `final double? leftTextFontSize;`
-- `final double? rightTextFontSize;`
+- `const MyPopupBottomConfirmPanel ({required super.child, super.key, super.title, super.titleColor, this.leadingText, this.leadingTextColor, this.leadingClick, this.trailingText, this.trailingTextColor, this.trailingClick, this.titleFontSize, this.leadingTextFontSize, this.trailingTextFontSize, super.backgroundColor, super.radius, super.draggable, super.maxHeightRatio, super.minHeightRatio})`
+- `final Color? leadingTextColor;`
+- `final Color? trailingTextColor;`
+- `final MyPopupClick? leadingClick;`
+- `final MyPopupClick? trailingClick;`
+- `final String? leadingText;`
+- `final String? trailingText;`
+- `final double? leadingTextFontSize;`
 - `final double? titleFontSize;`
+- `final double? trailingTextFontSize;`
 
 ### `MyPopupBottomDisplayPanel`
 
@@ -1196,7 +1199,7 @@ Owned public members:
 - Source: `packages/nexa_ui/lib/src/widgets/components/popup/my_popup_panel.dart`
 - Signature: `class MyPopupBottomDisplayPanel extends _MyPopupBasePanel`
 
-Bottom floating panel with closed in the upper right corner
+Bottom floating panel with a close button in the top end corner
 
 The panel is as tall as its content, capped by `maxHeightRatio` of the
 screen height. When `draggable` is true it can be dragged between
@@ -1207,11 +1210,11 @@ the panel to the content height.
 
 Owned public members:
 - `State<MyPopupBottomDisplayPanel> createState ()`
-- `const MyPopupBottomDisplayPanel ({required super.child, super.key, super.title, super.titleColor, this.titleFontSize, this.titleLeft = false, this.hideClose = false, this.closeColor, this.closeSize, this.closeClick, super.backgroundColor, super.radius, super.draggable, super.maxHeightRatio, super.minHeightRatio})`
+- `const MyPopupBottomDisplayPanel ({required super.child, super.key, super.title, super.titleColor, this.titleFontSize, this.titleAtStart = false, this.hideClose = false, this.closeColor, this.closeSize, this.closeClick, super.backgroundColor, super.radius, super.draggable, super.maxHeightRatio, super.minHeightRatio})`
 - `final Color? closeColor;`
 - `final MyPopupClick? closeClick;`
 - `final bool hideClose;`
-- `final bool titleLeft;`
+- `final bool titleAtStart;`
 - `final double? closeSize;`
 - `final double? titleFontSize;`
 
@@ -1225,7 +1228,8 @@ Owned public members:
 A rounded panel with a close button, meant to be shown in the middle of
 the screen.
 
-By default the close button overlays the upper right corner of [child]. With
+By default the close button overlays the top end corner of [child] (the
+upper right in a left-to-right layout, the upper left in right-to-left). With
 [closeUnderBottom] it is placed below the panel instead.
 
 Owned public members:
@@ -1257,11 +1261,15 @@ Signature of the tap callbacks used by the popup panels.
 
 The edge from which a [MySlidePopupRoute] slides in.
 
+[start] and [end] follow the ambient [Directionality]: in a left-to-right
+layout [start] is the left edge and [end] the right edge; in right-to-left
+they swap.
+
 Owned public members:
 - `bottom`
 - `center`
-- `left`
-- `right`
+- `end`
+- `start`
 - `top`
 
 ### `MySlidePopupRoute`
@@ -1272,13 +1280,13 @@ Owned public members:
 - Signature: `class MySlidePopupRoute<T> extends PopupRoute<T>`
 
 A popup route whose page slides in from an edge of the screen (top,
-bottom, left or right) or scales up from the center.
+bottom, reading start or reading end) or scales up from the center.
 
 Owned public members:
 - `Color get barrierColor`
 - `Duration get reverseTransitionDuration`
 - `Duration get transitionDuration`
-- `MySlidePopupRoute ({required this.builder, this.barrierLabel, this.modalBarrierColor = Colors.black54, this.isDismissible = true, this.modalBarrierFull = false, this.slideTransitionFrom = MySlideFrom.bottom, this.modalWidth, this.modalHeight, this.modalTop = 0, this.modalLeft = 0, this.open, this.opened, this.close, this.barrierClick, this.focusMove = false})`
+- `MySlidePopupRoute ({required this.builder, this.barrierLabel, this.modalBarrierColor = Colors.black54, this.isDismissible = true, this.modalBarrierFull = false, this.slideTransitionFrom = MySlideFrom.bottom, this.modalWidth, this.modalHeight, this.modalTop = 0, this.modalStart = 0, this.open, this.opened, this.close, this.barrierClick, this.focusMove = false})`
 - `TickerFuture didPush ()`
 - `Widget buildPage (BuildContext context, Animation<double> animation, Animation<double> secondaryAnimation)`
 - `Widget buildTransitions (BuildContext context, Animation<double> animation, Animation<double> secondaryAnimation, Widget child)`
@@ -1296,7 +1304,7 @@ Owned public members:
 - `final bool isDismissible;`
 - `final bool modalBarrierFull;`
 - `final double? modalHeight;`
-- `final double? modalLeft;`
+- `final double? modalStart;`
 - `final double? modalTop;`
 - `final double? modalWidth;`
 - `void dispose ()`
@@ -1308,10 +1316,13 @@ Owned public members:
 - Kind: function
 - Import: `package:nexa_ui/components/feedback.dart`
 - Source: `packages/nexa_ui/lib/src/widgets/components/popup/my_popup_route.dart`
-- Signature: `Alignment slideTransitionFromToAlignment(MySlideFrom from)`
+- Signature: `AlignmentGeometry slideTransitionFromToAlignment(MySlideFrom from)`
 
-Returns the [Alignment] at which a popup that slides in from [from] is
+Returns the alignment at which a popup that slides in from [from] is
 placed.
+
+[MySlideFrom.start] and [MySlideFrom.end] give an [AlignmentDirectional],
+resolved against the ambient [Directionality].
 
 ## Progress
 
@@ -1396,7 +1407,7 @@ MyProgress(
 Owned public members:
 - `MyProgress ({required this.type, super.key, double? value, this.label, this.progressStatus = MyProgressStatus.primary, this.progressLabelPosition = MyProgressLabelPosition.inside, double? strokeWidth, this.color, this.backgroundColor, this.linearBorderRadius, double? circleRadius, this.showLabel = true, this.customProgressLabel, this.labelWidgetWidth, this.labelWidgetAlignment, this.onTap, this.onLongPress, int animationDuration = 300})`
 - `Widget build (BuildContext context)`
-- `final Alignment? labelWidgetAlignment;`
+- `final AlignmentGeometry? labelWidgetAlignment;`
 - `final BorderRadiusGeometry? linearBorderRadius;`
 - `final Color? backgroundColor;`
 - `final Color? color;`
@@ -1448,7 +1459,7 @@ Prefer [MyProgress], which fills in the default sizes and colors.
 Owned public members:
 - `State<MyProgressIndicator> createState ()`
 - `const MyProgressIndicator ({required this.strokeWidth, required this.linearBorderRadius, required this.circleRadius, required this.backgroundColor, required this.type, super.key, this.value, this.label, this.progressLabelPosition = MyProgressLabelPosition.inside, this.color, this.progressStatus = MyProgressStatus.primary, this.showLabel = true, this.customProgressLabel, this.labelWidgetWidth, this.labelWidgetAlignment, this.onTap, this.onLongPress, this.animationDuration = 300, this.context})`
-- `final Alignment? labelWidgetAlignment;`
+- `final AlignmentGeometry? labelWidgetAlignment;`
 - `final BorderRadiusGeometry linearBorderRadius;`
 - `final BuildContext? context;`
 - `final Color backgroundColor;`
@@ -1477,9 +1488,9 @@ Owned public members:
 Where the label of a linear [MyProgress] is placed.
 
 Owned public members:
+- `end`
 - `inside`
-- `left`
-- `right`
+- `start`
 
 ### `MyProgressStatus`
 
@@ -1920,10 +1931,12 @@ Owned public members:
 
 The direction in which the highlight of a [MySkeleton] moves.
 
+The horizontal directions follow the ambient [Directionality].
+
 Owned public members:
 - `btt`
-- `ltr`
-- `rtl`
+- `endToStart`
+- `startToEnd`
 - `ttb`
 
 ### `MySkeletonItem`
@@ -1945,7 +1958,7 @@ Owned public members:
 - `const MySkeletonItem.spacer ({this.width, this.height, this.flex, this.margin = EdgeInsets.zero})`
 - `const MySkeletonItem.text ({this.width, this.height = 16, this.flex = 1, this.margin = EdgeInsets.zero, this.style = const MySkeletonItemStyle.text()})`
 - `double get visualHeight`
-- `final EdgeInsets margin;`
+- `final EdgeInsetsGeometry margin;`
 - `final MySkeletonItemStyle style;`
 - `final double? height;`
 - `final double? width;`
@@ -2044,7 +2057,7 @@ Owned public members:
 - `List<Color> resolveColors (BuildContext context)`
 - `MySkeletonStyle copyWith ({Duration? duration, Curve? curve, MySkeletonDirection? direction, bool? enabled, List<Color>? lightColors, List<Color>? darkColors, List<double>? stops})`
 - `bool operator == (Object other)`
-- `const MySkeletonStyle ({this.duration = const Duration(milliseconds: 1500), this.curve = Curves.linear, this.direction = MySkeletonDirection.ltr, this.enabled = true, this.lightColors = _defaultLightColors, this.darkColors = _defaultDarkColors, this.stops = _defaultStops})`
+- `const MySkeletonStyle ({this.duration = const Duration(milliseconds: 1500), this.curve = Curves.linear, this.direction = MySkeletonDirection.startToEnd, this.enabled = true, this.lightColors = _defaultLightColors, this.darkColors = _defaultDarkColors, this.stops = _defaultStops})`
 - `final Curve curve;`
 - `final Duration duration;`
 - `final List<Color> darkColors;`
@@ -2112,14 +2125,15 @@ import 'package:nexa_ui/components/actions.dart';
 
 A list item that reveals action buttons when swiped sideways.
 
-Show the swipe actions with [left] and [right], each a
-[MySwipeCellPanel] of [MySwipeCellAction]s. Use a
+Show the swipe actions with [start] and [end], each a
+[MySwipeCellPanel] of [MySwipeCellAction]s. The panels sit on the reading
+start and end sides, so they swap sides in a right-to-left layout. Use a
 [MySwipeCellController] to open or close the panels from code.
 
 ```dart
 MySwipeCell(
   cell: const ListTile(title: Text('Swipe me')),
-  right: MySwipeCellPanel(
+  end: MySwipeCellPanel(
     children: [
       MySwipeCellAction(
         label: 'Delete',
@@ -2134,15 +2148,15 @@ MySwipeCell(
 Owned public members:
 - `Duration get getDuration`
 - `State<MySwipeCell> createState ()`
-- `const MySwipeCell ({required this.cell, super.key, this.slidableKey, this.disabled = false, this.opened = const [false, false], this.right, this.left, this.onChange, this.controller, this.groupTag, this.closeWhenOpened = true, this.closeWhenTapped = true, this.dragStartBehavior = DragStartBehavior.start, this.direction = Axis.horizontal, this.duration = const Duration(milliseconds: 200)})`
+- `const MySwipeCell ({required this.cell, super.key, this.slidableKey, this.disabled = false, this.opened = const [false, false], this.start, this.end, this.onChange, this.controller, this.groupTag, this.closeWhenOpened = true, this.closeWhenTapped = true, this.dragStartBehavior = DragStartBehavior.start, this.direction = Axis.horizontal, this.duration = const Duration(milliseconds: 200)})`
 - `final Axis? direction;`
 - `final DragStartBehavior? dragStartBehavior;`
 - `final Duration? duration;`
 - `final Key? slidableKey;`
 - `final List<bool>? opened;`
 - `final MySwipeCellController? controller;`
-- `final MySwipeCellPanel? left;`
-- `final MySwipeCellPanel? right;`
+- `final MySwipeCellPanel? end;`
+- `final MySwipeCellPanel? start;`
 - `final Object? groupTag;`
 - `final Widget cell;`
 - `final bool? closeWhenOpened;`
@@ -2235,11 +2249,17 @@ Owned public members:
 - Source: `packages/nexa_ui/lib/src/widgets/components/swipe_cell/my_swipe_cell.dart`
 - Signature: `enum MySwipeDirection`
 
-The side of a [MySwipeCell] whose action panel is open.
+The swipe that opened the action panel of a [MySwipeCell].
+
+Named after the drag, as [DismissDirection] is: swiping from the reading
+start towards the end reveals the [MySwipeCell.start] panel, and swiping
+from the end towards the start reveals the [MySwipeCell.end] panel. Both
+follow the ambient [Directionality], so in a right-to-left layout the
+start panel is on the right.
 
 Owned public members:
-- `left`
-- `right`
+- `endToStart`
+- `startToEnd`
 
 ### `MySwipeMotion`
 
@@ -2303,13 +2323,13 @@ Pass it to `MyToast.show` or configure it for the whole app with
 `MyToast.init`.
 
 Owned public members:
-- `MySlidingToastSetting copyWith ({double? maxWidth, double? maxHeight, Curve? curve, Duration? animationDuration, Duration? displayDuration, bool? showReverseAnimation, double? progressBarHeight, bool? showProgressBar, bool? disableMultiTapping, bool? pauseOnHover, bool? dismissible, bool? expandOnHover, MyToastPosition? toastStartPosition, Alignment? toastAlignment, EdgeInsets? padding, int? maxVisible})`
+- `MySlidingToastSetting copyWith ({double? maxWidth, double? maxHeight, Curve? curve, Duration? animationDuration, Duration? displayDuration, bool? showReverseAnimation, double? progressBarHeight, bool? showProgressBar, bool? disableMultiTapping, bool? pauseOnHover, bool? dismissible, bool? expandOnHover, MyToastPosition? toastStartPosition, AlignmentGeometry? toastAlignment, EdgeInsetsGeometry? padding, int? maxVisible})`
 - `const MySlidingToastSetting ({this.maxWidth, this.maxHeight, this.curve = Curves.easeOutCubic, this.animationDuration = const Duration(milliseconds: 500), this.displayDuration = const Duration(seconds: 3), this.showReverseAnimation = true, this.showProgressBar = true, this.progressBarHeight = 3, this.disableMultiTapping = false, this.pauseOnHover = false, this.dismissible = true, this.expandOnHover = false, this.toastStartPosition = MyToastPosition.bottom, this.toastAlignment = Alignment.bottomCenter, this.padding = const EdgeInsets.all(10), this.maxVisible = defaultMaxVisible})`
-- `final Alignment toastAlignment;`
+- `final AlignmentGeometry toastAlignment;`
 - `final Curve curve;`
 - `final Duration animationDuration;`
 - `final Duration displayDuration;`
-- `final EdgeInsets padding;`
+- `final EdgeInsetsGeometry padding;`
 - `final MyToastPosition toastStartPosition;`
 - `final bool disableMultiTapping;`
 - `final bool dismissible;`
@@ -2345,12 +2365,12 @@ Owned public members:
 - `static const MyToastStyle defaultStyle;`
 - `static int debugActiveToastCount (OverlayState overlayState)`
 - `static void closeAll (BuildContext context)`
-- `static void error ({BuildContext? context, String? title, String? subtitle, Duration? duration, Widget? action, Alignment? toastAlignment})`
-- `static void info ({BuildContext? context, String? title, String? subtitle, Duration? duration, Widget? action, Alignment? toastAlignment})`
+- `static void error ({BuildContext? context, String? title, String? subtitle, Duration? duration, Widget? action, AlignmentGeometry? toastAlignment})`
+- `static void info ({BuildContext? context, String? title, String? subtitle, Duration? duration, Widget? action, AlignmentGeometry? toastAlignment})`
 - `static void init ({required BuildContext context, MySlidingToastSetting? setting, MyToastStyle? style})`
-- `static void simple ({BuildContext? context, String? title, String? subtitle, Duration? duration, Widget? action, Alignment? toastAlignment})`
-- `static void success ({BuildContext? context, String? title, String? subtitle, Duration? duration, Widget? action, Alignment? toastAlignment})`
-- `static void warning ({BuildContext? context, String? title, String? subtitle, Duration? duration, Widget? action, Alignment? toastAlignment})`
+- `static void simple ({BuildContext? context, String? title, String? subtitle, Duration? duration, Widget? action, AlignmentGeometry? toastAlignment})`
+- `static void success ({BuildContext? context, String? title, String? subtitle, Duration? duration, Widget? action, AlignmentGeometry? toastAlignment})`
+- `static void warning ({BuildContext? context, String? title, String? subtitle, Duration? duration, Widget? action, AlignmentGeometry? toastAlignment})`
 
 ### `MyToastController`
 
@@ -2393,14 +2413,18 @@ Owned public members:
 - Source: `packages/nexa_ui/lib/src/widgets/components/toast/enums/toast_position.dart`
 - Signature: `enum MyToastPosition`
 
-The toast will start sliding from this direction
+The edge a toast starts sliding in from.
+
+[start] and [end] follow the ambient [Directionality]: in a left-to-right
+layout [start] is the left edge and [end] the right edge; in right-to-left
+they swap.
 
 Owned public members:
 - `DismissDirection dismissDirection ()`
 - `Tween<Offset> tween ()`
 - `bottom`
-- `left`
-- `right`
+- `end`
+- `start`
 - `top`
 
 ### `MyToastStyle`
@@ -2413,7 +2437,7 @@ Owned public members:
 The look of the container of a toast.
 
 Owned public members:
-- `MyToastStyle copyWith ({EdgeInsets? padding, double? titleLeadingGap, double? titleTrailingGap, Color? backgroundColor, Gradient? gradient, DecorationImage? image, double? glassBlur, double? backgroundColorOpacity, List<BoxShadow>? boxShadow, BorderRadius? borderRadius, Border? border, Color? progressBarColor, bool? expandedTitle, CrossAxisAlignment? widgetCrossAxisAlignment})`
+- `MyToastStyle copyWith ({EdgeInsetsGeometry? padding, double? titleLeadingGap, double? titleTrailingGap, Color? backgroundColor, Gradient? gradient, DecorationImage? image, double? glassBlur, double? backgroundColorOpacity, List<BoxShadow>? boxShadow, BorderRadius? borderRadius, Border? border, Color? progressBarColor, bool? expandedTitle, CrossAxisAlignment? widgetCrossAxisAlignment})`
 - `const MyToastStyle ({this.padding, this.titleLeadingGap = 5, this.titleTrailingGap = 5, this.backgroundColor, this.gradient, this.image, this.glassBlur, this.backgroundColorOpacity, this.boxShadow = const [BoxShadow(color: Color(0x10000000), blurRadius: 5, spreadRadius: 3, offset: Offset(2, 2))], this.borderRadius = const BorderRadius.all(Radius.circular(8)), this.border, this.progressBarColor, this.expandedTitle = true, this.widgetCrossAxisAlignment = CrossAxisAlignment.center})`
 - `final Border? border;`
 - `final BorderRadius borderRadius;`
@@ -2421,7 +2445,7 @@ Owned public members:
 - `final Color? progressBarColor;`
 - `final CrossAxisAlignment widgetCrossAxisAlignment;`
 - `final DecorationImage? image;`
-- `final EdgeInsets? padding;`
+- `final EdgeInsetsGeometry? padding;`
 - `final Gradient? gradient;`
 - `final List<BoxShadow>? boxShadow;`
 - `final bool expandedTitle;`

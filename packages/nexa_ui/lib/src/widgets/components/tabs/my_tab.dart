@@ -54,7 +54,7 @@ class MyTab extends Tab {
     this.textMargin,
     this.enabled = true,
     this.size = MyTabSize.small,
-    super.iconMargin = const EdgeInsets.only(bottom: 4, right: 8),
+    super.iconMargin = const EdgeInsetsDirectional.only(bottom: 4, end: 8),
   }) : super(icon: icon ?? (iconData == null ? null : _kIconDataPlaceholder));
 
   /// Whether the tab reacts to taps.
@@ -118,7 +118,7 @@ class MyTab extends Tab {
     if (badge != null && badge!.enabled) {
       label = MyBadgeWrapper(
         top: badge!.top ?? 0,
-        right: badge!.right ?? 0,
+        end: badge!.end ?? 0,
         badge: badge!.badge,
         child: Padding(padding: textMargin ?? EdgeInsets.zero, child: label),
       );

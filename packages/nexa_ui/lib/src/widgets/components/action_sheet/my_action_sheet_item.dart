@@ -28,7 +28,8 @@ class MyActionSheetItem {
   final Widget? icon;
 
   /// A badge shown beside the label in the list layout, or at the icon's top
-  /// right corner in the other layouts.
+  /// end corner (the upper right in a left-to-right layout) in the other
+  /// layouts.
   final MyBadge? badge;
 
   /// Whether the item is dimmed and ignores taps.

@@ -138,7 +138,7 @@ class _DialPainter extends CustomPainter {
 
     final centerValue = TextPainter(
       textAlign: TextAlign.center,
-      textDirection: TextDirection.ltr,
+      textDirection: textDirection,
       text: TextSpan(
         text: '$secondaryUnitsText$baseUnitsText',
         style: context.textTheme.displayMedium.copyWith(
@@ -160,7 +160,7 @@ class _DialPainter extends CustomPainter {
 
     final baseUnitPainter = TextPainter(
       textAlign: TextAlign.center,
-      textDirection: TextDirection.ltr,
+      textDirection: textDirection,
       text: TextSpan(
         text: baseUnitLabel(),
         style: context.textTheme.bodyMedium.copyWith(
@@ -212,7 +212,8 @@ class _DialPainter extends CustomPainter {
       old.backgroundColor != backgroundColor ||
       old.innerCircleColor != innerCircleColor ||
       old.accentColor != accentColor ||
-      old.theta != theta;
+      old.theta != theta ||
+      old.textDirection != textDirection;
 }
 
 /// --- Dial logic ---
@@ -638,6 +639,7 @@ class _DialState extends State<_Dial> with SingleTickerProviderStateMixin {
         .map(
           (d) => TextPainter(
             text: TextSpan(style: style, text: _durationToBaseUnitString(d)),
+            // Dial numbers stay left-to-right, as on Material's clock dial.
             textDirection: TextDirection.ltr,
           )..layout(),
         )
@@ -759,7 +761,7 @@ class _MyDurationPickerDialogState extends State<MyDurationPickerDialog> {
         children: [
           MyDialogInfoWidget(
             title: MyTranslations.of(context).selectDuration,
-            titleAlignment: Alignment.centerLeft,
+            titleAlignment: AlignmentDirectional.centerStart,
             contentWidget: picker,
           ),
           const MyGap(16),
@@ -782,6 +784,6 @@ class _MyDurationPickerDialogState extends State<MyDurationPickerDialog> {
       action: _handleOk,
     );
 
-    return MyDialogShrinkButtons(leftBtn: left, rightBtn: right);
+    return MyDialogShrinkButtons(leadingBtn: left, trailingBtn: right);
   }
 }

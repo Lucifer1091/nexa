@@ -37,10 +37,10 @@ class MyImageDialog extends StatelessWidget {
     this.contentWidget,
     this.content,
     this.contentColor,
-    this.leftBtn,
-    this.rightBtn,
-    this.leftBtnAction,
-    this.rightBtnAction,
+    this.leadingBtn,
+    this.trailingBtn,
+    this.leadingBtnAction,
+    this.trailingBtnAction,
     this.showCloseButton,
     this.padding,
     this.margin,
@@ -74,11 +74,11 @@ class MyImageDialog extends StatelessWidget {
   /// The color of the [content].
   final Color? contentColor;
 
-  /// The left button, an outlined [MyTranslations.cancel] button by default.
-  final MyDialogButtonOptions? leftBtn;
+  /// The leading (reading-start) button, an outlined [MyTranslations.cancel] button by default.
+  final MyDialogButtonOptions? leadingBtn;
 
-  /// The right button, a strong [MyTranslations.confirm] button by default.
-  final MyDialogButtonOptions? rightBtn;
+  /// The trailing (reading-end) button, a strong [MyTranslations.confirm] button by default.
+  final MyDialogButtonOptions? trailingBtn;
 
   /// The image shown in the dialog, covering a 160 pixel tall area.
   final Image image;
@@ -86,7 +86,7 @@ class MyImageDialog extends StatelessWidget {
   /// Where the [image] is placed, defaults to [MyDialogImagePosition.top].
   final MyDialogImagePosition? imagePosition;
 
-  /// Whether a close button is shown in the top right corner.
+  /// Whether a close button is shown in the top end corner.
   final bool? showCloseButton;
 
   /// The padding around the title and content.
@@ -98,15 +98,15 @@ class MyImageDialog extends StatelessWidget {
   /// A widget that replaces the default button row.
   final Widget? buttonWidget;
 
-  /// Called when the default left button is pressed.
+  /// Called when the default leading button is pressed.
   ///
-  /// Ignored when [leftBtn] is set.
-  final VoidCallback? leftBtnAction;
+  /// Ignored when [leadingBtn] is set.
+  final VoidCallback? leadingBtnAction;
 
-  /// Called when the default right button is pressed.
+  /// Called when the default trailing button is pressed.
   ///
-  /// Ignored when [rightBtn] is set.
-  final VoidCallback? rightBtnAction;
+  /// Ignored when [trailingBtn] is set.
+  final VoidCallback? trailingBtnAction;
 
   Widget _buildImage(BuildContext context) {
     return SizedBox(
@@ -214,22 +214,22 @@ class MyImageDialog extends StatelessWidget {
   Widget _horizontalButtons(BuildContext context) {
     if (buttonWidget != null) return buttonWidget!;
 
-    final left =
-        leftBtn ??
+    final leading =
+        leadingBtn ??
         MyDialogButtonOptions(
           title: MyTranslations.of(context).cancel,
           type: MyButtonType.outline,
-          action: leftBtnAction,
+          action: leadingBtnAction,
         );
 
-    final right =
-        rightBtn ??
+    final trailing =
+        trailingBtn ??
         MyDialogButtonOptions(
           title: MyTranslations.of(context).confirm,
           titleColor: context.colorScheme.primaryForeground,
-          action: rightBtnAction,
+          action: trailingBtnAction,
         );
 
-    return MyDialogExpandedButtons(leftBtn: left, rightBtn: right);
+    return MyDialogExpandedButtons(leadingBtn: leading, trailingBtn: trailing);
   }
 }

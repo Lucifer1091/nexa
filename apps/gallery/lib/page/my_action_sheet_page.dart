@@ -600,7 +600,7 @@ Widget _buildBadgeListLeftActionSheet(BuildContext context) {
         context,
         visible: true,
         description: 'Action Panel',
-        align: MyActionSheetAlign.left,
+        align: MyActionSheetAlign.start,
         items: _nums
             .map(
               (e) => MyActionSheetItem(
@@ -625,7 +625,7 @@ Widget _buildIconListLeftActionSheet(BuildContext context) {
         context,
         visible: true,
         description: 'Action Panel',
-        align: MyActionSheetAlign.left,
+        align: MyActionSheetAlign.start,
         items: _nums
             .map(
               (e) => MyActionSheetItem(

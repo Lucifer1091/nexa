@@ -46,7 +46,8 @@ enum MyTagShape {
   /// Fully rounded corners.
   round,
 
-  /// A tag with rounded corners on the right side only.
+  /// A tag with rounded corners on the reading-end side only (the right in
+  /// left-to-right layouts, the left in right-to-left layouts).
   mark,
 }
 
@@ -100,9 +101,9 @@ class MyTagStyle {
       case MyTagShape.round:
         borderRadius = MyBorderRadius.round;
       case MyTagShape.mark:
-        borderRadius = BorderRadius.only(
-          topRight: MyRadi.round,
-          bottomRight: MyRadi.round,
+        borderRadius = BorderRadiusDirectional.only(
+          topEnd: MyRadi.round,
+          bottomEnd: MyRadi.round,
         );
     }
 
@@ -147,9 +148,9 @@ class MyTagStyle {
       case MyTagShape.round:
         borderRadius = MyBorderRadius.round;
       case MyTagShape.mark:
-        borderRadius = BorderRadius.only(
-          topRight: MyRadi.round,
-          bottomRight: MyRadi.round,
+        borderRadius = BorderRadiusDirectional.only(
+          topEnd: MyRadi.round,
+          bottomEnd: MyRadi.round,
         );
     }
 
@@ -174,9 +175,9 @@ class MyTagStyle {
       case MyTagShape.round:
         borderRadius = MyBorderRadius.round;
       case MyTagShape.mark:
-        borderRadius = BorderRadius.only(
-          topRight: MyRadi.round,
-          bottomRight: MyRadi.round,
+        borderRadius = BorderRadiusDirectional.only(
+          topEnd: MyRadi.round,
+          bottomEnd: MyRadi.round,
         );
     }
     border = isOutline ? 1 : 0;

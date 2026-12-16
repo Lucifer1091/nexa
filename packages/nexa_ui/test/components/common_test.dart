@@ -327,7 +327,7 @@ void main() {
         const MyBorder(top: MyBorderSide(width: 3), offset: 2),
       );
       expect(merged.top!.width, 3);
-      expect(merged.left!.width, 1);
+      expect(merged.start!.width, 1);
       expect(merged.offset, 2);
       expect(base.merge(MyBorder.none), MyBorder.none);
       expect(base.merge(null), base);
@@ -346,8 +346,8 @@ void main() {
         vertical: MyBorderSide(width: 1),
         horizontal: MyBorderSide(width: 2),
       );
-      // Like Border.symmetric: vertical sides are left/right.
-      expect(symmetric.left!.width, 1);
+      // Like Border.symmetric: vertical sides are start/end.
+      expect(symmetric.start!.width, 1);
       expect(symmetric.top!.width, 2);
 
       final mid = MyBorder.lerp(

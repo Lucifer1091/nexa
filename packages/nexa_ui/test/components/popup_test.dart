@@ -93,7 +93,7 @@ void main() {
         focusMove: true,
         modalWidth: 400,
         modalHeight: 500,
-        modalLeft: 20,
+        modalStart: 20,
         builder: (_) =>
             const SizedBox(height: 120, child: TextField(key: Key('field'))),
       ),
@@ -116,7 +116,7 @@ void main() {
       MySlidePopupRoute<void>(
         builder: (_) => MyPopupBottomDisplayPanel(
           title: 'Display',
-          titleLeft: true,
+          titleAtStart: true,
           closeColor: Colors.red,
           closeClick: () => closes++,
           child: const SizedBox(height: 150, child: Text('display body')),
@@ -284,7 +284,7 @@ void main() {
     await tester.pumpAndSettle();
   });
 
-  testWidgets('MyPopupBottomConfirmPanel left and right actions', (
+  testWidgets('MyPopupBottomConfirmPanel leading and trailing actions', (
     tester,
   ) async {
     final context = await pumpNavContext(tester, size: _size);
@@ -293,11 +293,11 @@ void main() {
       MySlidePopupRoute<void>(
         builder: (_) => MyPopupBottomConfirmPanel(
           title: 'Confirm panel',
-          leftText: 'Back',
-          rightText: 'Done',
+          leadingText: 'Back',
+          trailingText: 'Done',
           draggable: true,
-          leftClick: () => taps.add('left'),
-          rightClick: () => taps.add('right'),
+          leadingClick: () => taps.add('leading'),
+          trailingClick: () => taps.add('trailing'),
           child: const SizedBox(height: 200),
         ),
       ),
@@ -305,7 +305,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Back'));
     await tester.tap(find.text('Done'));
-    expect(taps, ['left', 'right']);
+    expect(taps, ['leading', 'trailing']);
 
     final panel = find.byType(MyPopupBottomConfirmPanel);
     await tester.dragFrom(

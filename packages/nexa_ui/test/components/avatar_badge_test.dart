@@ -96,7 +96,7 @@ void main() {
           const MyBadgeWrapper(
             badge: MyBadge(MyBadgeType.message, count: 4),
             top: -4,
-            right: -4,
+            end: -4,
             width: 40,
             height: 40,
             child: Icon(Icons.mail),
@@ -108,7 +108,7 @@ void main() {
           ),
           const MyBanner(
             label: 'Right',
-            position: MyBannerPosition.topRight,
+            position: MyBannerPosition.topEnd,
             bannerColor: Colors.green,
             labelColor: Colors.white,
             child: SizedBox(width: 120, height: 60),

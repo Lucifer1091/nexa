@@ -1,5 +1,5 @@
 import 'package:flutter/foundation.dart';
-import 'package:intl/intl.dart';
+import 'package:intl/intl.dart' hide TextDirection;
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:nexa_core/nexa_core.dart';
@@ -143,7 +143,7 @@ class _MyYearPickerDialogState extends State<MyYearPickerDialog> {
         children: [
           MyDialogInfoWidget(
             title: MyTranslations.of(context).selectYear,
-            titleAlignment: Alignment.centerLeft,
+            titleAlignment: AlignmentDirectional.centerStart,
             contentWidget: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
@@ -153,7 +153,7 @@ class _MyYearPickerDialogState extends State<MyYearPickerDialog> {
                     MyButton(
                       type: MyButtonType.secondary,
                       shape: MyButtonShape.square,
-                      icon: LucideIcons.arrowLeft,
+                      icon: _prevIcon(context),
                       onTap: _prev,
                     ),
                     const MyGap(16),
@@ -168,7 +168,7 @@ class _MyYearPickerDialogState extends State<MyYearPickerDialog> {
                     MyButton(
                       type: MyButtonType.secondary,
                       shape: MyButtonShape.square,
-                      icon: LucideIcons.arrowRight,
+                      icon: _nextIcon(context),
                       onTap: _next,
                     ),
                   ],
@@ -191,12 +191,12 @@ class _MyYearPickerDialogState extends State<MyYearPickerDialog> {
           ),
           const MyGap(24),
           MyDialogShrinkButtons(
-            leftBtn: MyDialogButtonOptions(
+            leadingBtn: MyDialogButtonOptions(
               title: MyTranslations.of(context).cancel,
               type: MyButtonType.outline,
               action: () => Navigator.pop(context),
             ),
-            rightBtn: MyDialogButtonOptions(
+            trailingBtn: MyDialogButtonOptions(
               title: MyTranslations.of(context).ok,
               titleColor: context.colorScheme.primaryForeground,
               action: () => Navigator.pop<int?>(context, _focusYear),
@@ -288,7 +288,7 @@ class _MyMonthPickerDialogState extends State<MyMonthPickerDialog> {
         children: [
           MyDialogInfoWidget(
             title: MyTranslations.of(context).selectMonth,
-            titleAlignment: Alignment.centerLeft,
+            titleAlignment: AlignmentDirectional.centerStart,
             contentWidget: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
@@ -298,7 +298,7 @@ class _MyMonthPickerDialogState extends State<MyMonthPickerDialog> {
                     MyButton(
                       type: MyButtonType.secondary,
                       shape: MyButtonShape.square,
-                      icon: LucideIcons.arrowLeft,
+                      icon: _prevIcon(context),
                       onTap: _prev,
                     ),
                     const MyGap(16),
@@ -313,7 +313,7 @@ class _MyMonthPickerDialogState extends State<MyMonthPickerDialog> {
                     MyButton(
                       type: MyButtonType.secondary,
                       shape: MyButtonShape.square,
-                      icon: LucideIcons.arrowRight,
+                      icon: _nextIcon(context),
                       onTap: _next,
                     ),
                   ],
@@ -338,12 +338,12 @@ class _MyMonthPickerDialogState extends State<MyMonthPickerDialog> {
           ),
           const MyGap(24),
           MyDialogShrinkButtons(
-            leftBtn: MyDialogButtonOptions(
+            leadingBtn: MyDialogButtonOptions(
               title: MyTranslations.of(context).cancel,
               type: MyButtonType.outline,
               action: () => Navigator.pop(context),
             ),
-            rightBtn: MyDialogButtonOptions(
+            trailingBtn: MyDialogButtonOptions(
               title: MyTranslations.of(context).ok,
               titleColor: context.colorScheme.primaryForeground,
               action: () => Navigator.pop<DateTime?>(
@@ -467,7 +467,7 @@ class _MyCalendarPickerDialogState extends State<MyCalendarPickerDialog> {
         children: [
           MyDialogInfoWidget(
             title: MyTranslations.of(context).selectDate,
-            titleAlignment: Alignment.centerLeft,
+            titleAlignment: AlignmentDirectional.centerStart,
             contentWidget: picker,
           ),
           const MyGap(24),
@@ -492,7 +492,7 @@ class _MyCalendarPickerDialogState extends State<MyCalendarPickerDialog> {
       action: _handleOk,
     );
 
-    return MyDialogShrinkButtons(leftBtn: left, rightBtn: right);
+    return MyDialogShrinkButtons(leadingBtn: left, trailingBtn: right);
   }
 }
 
@@ -648,7 +648,7 @@ class _DatePickerDialogState extends State<_DatePickerDialog> {
             MyButton(
               type: MyButtonType.secondary,
               onTap: _goPrev,
-              icon: LucideIcons.arrowLeft,
+              icon: _prevIcon(context),
               shape: MyButtonShape.square,
             ),
             const MyGap(16),
@@ -665,7 +665,7 @@ class _DatePickerDialogState extends State<_DatePickerDialog> {
             MyButton(
               type: MyButtonType.secondary,
               onTap: _goNext,
-              icon: LucideIcons.arrowRight,
+              icon: _nextIcon(context),
               shape: MyButtonShape.square,
             ),
           ],
@@ -1608,3 +1608,15 @@ class _CalendarGrid extends StatelessWidget {
     return Column(mainAxisSize: MainAxisSize.min, spacing: 8, children: rows);
   }
 }
+
+/// The icon of a "previous page" button, pointing towards the reading start.
+IconData _prevIcon(BuildContext context) =>
+    Directionality.maybeOf(context) == TextDirection.rtl
+    ? LucideIcons.arrowRight
+    : LucideIcons.arrowLeft;
+
+/// The icon of a "next page" button, pointing towards the reading end.
+IconData _nextIcon(BuildContext context) =>
+    Directionality.maybeOf(context) == TextDirection.rtl
+    ? LucideIcons.arrowLeft
+    : LucideIcons.arrowRight;

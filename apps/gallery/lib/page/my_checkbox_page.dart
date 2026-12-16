@@ -208,7 +208,7 @@ class MyCheckboxPageState extends State<MyCheckboxPage> {
 
   Widget _checkboxStatus(BuildContext context) {
     return MyCheckboxGroupContainer(
-      contentDirection: MyContentDirection.right,
+      contentDirection: MyContentDirection.end,
       selectIds: const ['0'],
       child: const Column(
         children: [
@@ -251,12 +251,12 @@ class MyCheckboxPageState extends State<MyCheckboxPage> {
     return Column(
       children: [
         MyCheckboxGroupContainer(
-          contentDirection: MyContentDirection.right,
+          contentDirection: MyContentDirection.end,
           selectIds: const ['index:0'],
           child: const MyCheckbox(id: 'index:0', title: 'Multiple-select '),
         ),
         MyCheckboxGroupContainer(
-          contentDirection: MyContentDirection.left,
+          contentDirection: MyContentDirection.start,
           selectIds: const ['index:0'],
           child: const MyCheckbox(id: 'index:0', title: 'Multiple-select '),
         ),

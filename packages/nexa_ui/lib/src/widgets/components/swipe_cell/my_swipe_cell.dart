@@ -10,13 +10,21 @@ import './my_swipe_cell_action.dart';
 import './my_swipe_cell_inherited.dart';
 import './my_swipe_cell_panel.dart';
 
-/// The side of a [MySwipeCell] whose action panel is open.
+/// The swipe that opened the action panel of a [MySwipeCell].
+///
+/// Named after the drag, as [DismissDirection] is: swiping from the reading
+/// start towards the end reveals the [MySwipeCell.start] panel, and swiping
+/// from the end towards the start reveals the [MySwipeCell.end] panel. Both
+/// follow the ambient [Directionality], so in a right-to-left layout the
+/// start panel is on the right.
 enum MySwipeDirection {
-  /// The panel on the right side ([MySwipeCell.right]).
-  right,
+  /// A swipe towards the reading end, which opens the [MySwipeCell.start]
+  /// panel.
+  startToEnd,
 
-  /// The panel on the left side ([MySwipeCell.left]).
-  left,
+  /// A swipe towards the reading start, which opens the [MySwipeCell.end]
+  /// panel.
+  endToStart,
 }
 
 /// Package-owned controller for a swipe cell.
@@ -33,7 +41,7 @@ class MySwipeCellController {
     return _delegate?.close(duration: duration) ?? Future<void>.value();
   }
 
-  /// Opens the left (start) action panel over [duration].
+  /// Opens the start action panel ([MySwipeCell.start]) over [duration].
   ///
   /// Completes immediately when the controller is not attached.
   Future<void> openStart({
@@ -43,7 +51,7 @@ class MySwipeCellController {
         Future<void>.value();
   }
 
-  /// Opens the right (end) action panel over [duration].
+  /// Opens the end action panel ([MySwipeCell.end]) over [duration].
   ///
   /// Completes immediately when the controller is not attached.
   Future<void> openEnd({
@@ -56,14 +64,15 @@ class MySwipeCellController {
 
 /// A list item that reveals action buttons when swiped sideways.
 ///
-/// Show the swipe actions with [left] and [right], each a
-/// [MySwipeCellPanel] of [MySwipeCellAction]s. Use a
+/// Show the swipe actions with [start] and [end], each a
+/// [MySwipeCellPanel] of [MySwipeCellAction]s. The panels sit on the reading
+/// start and end sides, so they swap sides in a right-to-left layout. Use a
 /// [MySwipeCellController] to open or close the panels from code.
 ///
 /// ```dart
 /// MySwipeCell(
 ///   cell: const ListTile(title: Text('Swipe me')),
-///   right: MySwipeCellPanel(
+///   end: MySwipeCellPanel(
 ///     children: [
 ///       MySwipeCellAction(
 ///         label: 'Delete',
@@ -76,15 +85,15 @@ class MySwipeCellController {
 /// ```
 class MySwipeCell extends StatefulWidget {
   /// Creates a [MySwipeCell] that shows [cell] and, when swiped, the actions
-  /// of [left] or [right].
+  /// of [start] or [end].
   const MySwipeCell({
     required this.cell,
     super.key,
     this.slidableKey,
     this.disabled = false,
     this.opened = const [false, false],
-    this.right,
-    this.left,
+    this.start,
+    this.end,
     this.onChange,
     this.controller,
     this.groupTag,
@@ -105,16 +114,20 @@ class MySwipeCell extends StatefulWidget {
   /// Whether swiping is disabled; defaults to false.
   final bool? disabled;
 
-  /// Which panels are open initially, as `[left, right]`.
+  /// Which panels are open initially, as `[start, end]`.
   ///
   /// Missing entries count as closed; defaults to both closed.
   final List<bool>? opened;
 
-  /// The action panel revealed by swiping towards the left.
-  final MySwipeCellPanel? right;
+  /// The action panel on the reading-start side (the left in a left-to-right
+  /// layout), revealed by swiping towards the end
+  /// ([MySwipeDirection.startToEnd]).
+  final MySwipeCellPanel? start;
 
-  /// The action panel revealed by swiping towards the right.
-  final MySwipeCellPanel? left;
+  /// The action panel on the reading-end side (the right in a left-to-right
+  /// layout), revealed by swiping towards the start
+  /// ([MySwipeDirection.endToStart]).
+  final MySwipeCellPanel? end;
 
   /// Called when an action panel opens or closes.
   ///
@@ -268,8 +281,8 @@ class _MySwipeCellState extends State<MySwipeCell>
 
   @override
   Widget build(BuildContext context) {
-    final rightConfirmLength = widget.right?.confirms?.length ?? 0;
-    final leftConfirmLength = widget.left?.confirms?.length ?? 0;
+    final endConfirmLength = widget.end?.confirms?.length ?? 0;
+    final startConfirmLength = widget.start?.confirms?.length ?? 0;
 
     final slidable = Slidable(
       // A key created per build would remount the Slidable (closing an open
@@ -279,8 +292,8 @@ class _MySwipeCellState extends State<MySwipeCell>
       controller: controller,
       enabled: !(widget.disabled ?? false),
       groupTag: widget.groupTag,
-      startActionPane: widget.left?.build(context) as ActionPane?,
-      endActionPane: widget.right?.build(context) as ActionPane?,
+      startActionPane: widget.start?.build(context) as ActionPane?,
+      endActionPane: widget.end?.build(context) as ActionPane?,
       dragStartBehavior: widget.dragStartBehavior ?? DragStartBehavior.start,
       direction: widget.direction ?? Axis.horizontal,
       child: widget.cell,
@@ -294,8 +307,8 @@ class _MySwipeCellState extends State<MySwipeCell>
         }
       },
       onAction: (MySwipeCellAction action) {
-        final isLeft = openDirection == MySwipeDirection.left;
-        final panel = isLeft ? widget.left! : widget.right!;
+        final isStart = openDirection == MySwipeDirection.startToEnd;
+        final panel = isStart ? widget.start! : widget.end!;
         final index = panel.children.indexOf(action);
         final confirm = panel.confirms?.find(
           (element) => element.confirmIndex?.contains(index) ?? false,
@@ -303,7 +316,7 @@ class _MySwipeCellState extends State<MySwipeCell>
         confirmListenable.value = confirm;
         return confirm != null;
       },
-      child: rightConfirmLength > 0 || leftConfirmLength > 0
+      child: endConfirmLength > 0 || startConfirmLength > 0
           ? ValueListenableBuilder(
               valueListenable: confirmListenable,
               builder: (BuildContext context, value, Widget? child) {
@@ -316,23 +329,32 @@ class _MySwipeCellState extends State<MySwipeCell>
 
   Widget _confirmWidget() {
     final isHorizontal = widget.direction == Axis.horizontal;
-    final isLeft = openDirection == MySwipeDirection.left;
-    final pane = isLeft ? widget.left : widget.right;
+    final isStart = openDirection == MySwipeDirection.startToEnd;
+    final pane = isStart ? widget.start : widget.end;
     final extentRatio = pane?.extentRatio ?? 0.3;
+    // The confirm overlay covers the open pane, which sits on the reading
+    // start or end side (Slidable mirrors its panes in right-to-left).
+    final textDirection = Directionality.of(context);
     return Positioned.fill(
       child: FractionallySizedBox(
         alignment: isHorizontal
-            ? (isLeft ? Alignment.centerLeft : Alignment.centerRight)
-            : (isLeft ? Alignment.topCenter : Alignment.bottomCenter),
+            ? (isStart
+                  ? AlignmentDirectional.centerStart
+                  : AlignmentDirectional.centerEnd)
+            : (isStart ? Alignment.topCenter : Alignment.bottomCenter),
         widthFactor: isHorizontal ? extentRatio : null,
         heightFactor: isHorizontal ? null : extentRatio,
         child: AnimatedSwitcher(
           duration: widget.getDuration,
           transitionBuilder: (child, animation) {
+            // Slide in from the outer edge of the pane; SlideTransition flips
+            // the horizontal offset in right-to-left.
+            final sign = isStart ? -1.0 : 1.0;
             return SlideTransition(
+              textDirection: textDirection,
               position: Tween<Offset>(
-                begin: isLeft ? const Offset(-1, 0) : const Offset(1, 0),
-                end: isLeft ? Offset.zero : Offset.zero,
+                begin: isHorizontal ? Offset(sign, 0) : Offset(0, sign),
+                end: Offset.zero,
               ).animate(animation),
               child: child,
             );
@@ -352,13 +374,13 @@ class _MySwipeCellState extends State<MySwipeCell>
         if (widget.closeWhenOpened == true) {
           MySwipeCell.close(widget.groupTag, current: exposedController);
         }
-        openDirection = MySwipeDirection.left;
+        openDirection = MySwipeDirection.startToEnd;
         widget.onChange?.call(openDirection!, true);
       case ActionPaneType.end:
         if (widget.closeWhenOpened == true) {
           MySwipeCell.close(widget.groupTag, current: exposedController);
         }
-        openDirection = MySwipeDirection.right;
+        openDirection = MySwipeDirection.endToStart;
         widget.onChange?.call(openDirection!, true);
     }
   }

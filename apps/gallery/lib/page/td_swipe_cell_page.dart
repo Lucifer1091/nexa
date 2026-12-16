@@ -64,7 +64,7 @@ class TDSwipeCellPage extends StatelessWidget {
                 debugPrint('打开方向：$direction');
                 debugPrint('打开转态$open');
               },
-              right: MySwipeCellPanel(
+              end: MySwipeCellPanel(
                 extentRatio: 60 / screenWidth,
                 // dragDismissible: true,
                 onDismissed: (context) {
@@ -97,7 +97,7 @@ class TDSwipeCellPage extends StatelessWidget {
     var screenWidth = MediaQuery.of(context).size.width;
     return MySwipeCell(
       groupTag: 'test',
-      right: MySwipeCellPanel(
+      end: MySwipeCellPanel(
         extentRatio: 120 / screenWidth,
         children: [
           MySwipeCellAction(
@@ -121,7 +121,7 @@ class TDSwipeCellPage extends StatelessWidget {
     var screenWidth = MediaQuery.of(context).size.width;
     return MySwipeCell(
       groupTag: 'test',
-      right: MySwipeCellPanel(
+      end: MySwipeCellPanel(
         extentRatio: 180 / screenWidth,
         children: [
           MySwipeCellAction(
@@ -150,7 +150,7 @@ class TDSwipeCellPage extends StatelessWidget {
     var screenWidth = MediaQuery.of(context).size.width;
     return MySwipeCell(
       groupTag: 'test',
-      left: MySwipeCellPanel(
+      start: MySwipeCellPanel(
         extentRatio: 60 / screenWidth,
         children: [
           MySwipeCellAction(
@@ -168,7 +168,7 @@ class TDSwipeCellPage extends StatelessWidget {
     var screenWidth = MediaQuery.of(context).size.width;
     return MySwipeCell(
       groupTag: 'test',
-      left: MySwipeCellPanel(
+      start: MySwipeCellPanel(
         extentRatio: 60 / screenWidth,
         children: [
           MySwipeCellAction(
@@ -177,7 +177,7 @@ class TDSwipeCellPage extends StatelessWidget {
           ),
         ],
       ),
-      right: MySwipeCellPanel(
+      end: MySwipeCellPanel(
         extentRatio: 120 / screenWidth,
         children: [
           MySwipeCellAction(
@@ -207,7 +207,7 @@ class TDSwipeCellPage extends StatelessWidget {
         if (index == 0) {
           return MySwipeCell(
             groupTag: 'test',
-            right: MySwipeCellPanel(
+            end: MySwipeCellPanel(
               extentRatio: (80 + 80) / screenWidth,
               children: [
                 MySwipeCellAction(
@@ -229,7 +229,7 @@ class TDSwipeCellPage extends StatelessWidget {
         } else if (index == 1) {
           return MySwipeCell(
             groupTag: 'test',
-            right: MySwipeCellPanel(
+            end: MySwipeCellPanel(
               extentRatio: 120 / screenWidth,
               children: [
                 MySwipeCellAction(
@@ -249,7 +249,7 @@ class TDSwipeCellPage extends StatelessWidget {
         } else {
           return MySwipeCell(
             groupTag: 'test',
-            right: MySwipeCellPanel(
+            end: MySwipeCellPanel(
               extentRatio: 120 / screenWidth,
               children: [
                 MySwipeCellAction(
@@ -287,7 +287,7 @@ class TDSwipeCellPage extends StatelessWidget {
     var screenWidth = MediaQuery.of(context).size.width;
     return MySwipeCell(
       groupTag: 'test',
-      right: MySwipeCellPanel(
+      end: MySwipeCellPanel(
         extentRatio: (60 + 60) / screenWidth,
         children: [
           MySwipeCellAction(

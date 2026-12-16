@@ -183,7 +183,7 @@ class MyIndexesPage extends StatelessWidget {
       onTap: () {
         Navigator.of(context).push(
           MySlidePopupRoute(
-            slideTransitionFrom: MySlideFrom.right,
+            slideTransitionFrom: MySlideFrom.end,
             modalTop: renderBox?.size.height,
             builder: (context) {
               return ExamplePage(
@@ -228,7 +228,7 @@ class MyIndexesPage extends StatelessWidget {
       onTap: () {
         Navigator.of(context).push(
           MySlidePopupRoute(
-            slideTransitionFrom: MySlideFrom.right,
+            slideTransitionFrom: MySlideFrom.end,
             modalTop: renderBox?.size.height,
             builder: (context) {
               return ExamplePage(

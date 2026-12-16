@@ -41,8 +41,8 @@ class MySlider extends StatefulWidget {
     this.boxDecoration,
     this.onChanged,
     this.sliderThemeData,
-    this.leftLabel,
-    this.rightLabel,
+    this.leadingLabel,
+    this.trailingLabel,
     this.onChangeStart,
     this.onChangeEnd,
     this.onTap,
@@ -56,11 +56,13 @@ class MySlider extends StatefulWidget {
   /// theme's background color.
   final Decoration? boxDecoration;
 
-  /// Text shown before the slider.
-  final String? leftLabel;
+  /// Text shown before the slider, at the reading start (the left in LTR, the
+  /// right in RTL); usually the minimum.
+  final String? leadingLabel;
 
-  /// Text shown after the slider.
-  final String? rightLabel;
+  /// Text shown after the slider, at the reading end (the right in LTR, the
+  /// left in RTL); usually the maximum.
+  final String? trailingLabel;
 
   /// Called while the user drags the thumb, with the new value.
   ///
@@ -128,20 +130,21 @@ class MySliderState extends State<MySlider> {
         : context.colorScheme.mutedForeground,
   );
 
-  /// The widget showing [MySlider.leftLabel], or an empty box when it is blank.
-  Widget get leftLabel => widget.leftLabel.isNotBlank
+  /// The widget showing [MySlider.leadingLabel], or an empty box when it is
+  /// blank.
+  Widget get leadingLabel => widget.leadingLabel.isNotBlank
       ? Padding(
-          padding: const EdgeInsets.only(left: 16),
-          child: MyText(widget.leftLabel, style: labelTextStyle),
+          padding: const EdgeInsetsDirectional.only(start: 16),
+          child: MyText(widget.leadingLabel, style: labelTextStyle),
         )
       : const SizedBox.shrink();
 
-  /// The widget showing [MySlider.rightLabel], or an empty box when it is
+  /// The widget showing [MySlider.trailingLabel], or an empty box when it is
   /// blank.
-  Widget get rightLabel => widget.rightLabel.isNotBlank
+  Widget get trailingLabel => widget.trailingLabel.isNotBlank
       ? Padding(
-          padding: const EdgeInsets.only(right: 16),
-          child: MyText(widget.rightLabel, style: labelTextStyle),
+          padding: const EdgeInsetsDirectional.only(end: 16),
+          child: MyText(widget.trailingLabel, style: labelTextStyle),
         )
       : const SizedBox.shrink();
 
@@ -183,7 +186,7 @@ class MySliderState extends State<MySlider> {
             BoxDecoration(color: context.colorScheme.background),
         child: Row(
           children: [
-            leftLabel,
+            leadingLabel,
             const SizedBox(width: 8),
             Expanded(
               child: Listener(
@@ -225,7 +228,7 @@ class MySliderState extends State<MySlider> {
               ),
             ),
             const SizedBox(width: 8),
-            rightLabel,
+            trailingLabel,
           ],
         ),
       ),
@@ -253,8 +256,8 @@ class MyRangeSlider extends StatefulWidget {
     this.boxDecoration,
     this.onChanged,
     this.sliderThemeData,
-    this.leftLabel,
-    this.rightLabel,
+    this.leadingLabel,
+    this.trailingLabel,
     this.onChangeStart,
     this.onChangeEnd,
     this.onTap,
@@ -269,11 +272,13 @@ class MyRangeSlider extends StatefulWidget {
   /// theme's background color.
   final Decoration? boxDecoration;
 
-  /// Text shown before the slider.
-  final String? leftLabel;
+  /// Text shown before the slider, at the reading start (the left in LTR, the
+  /// right in RTL); usually the minimum.
+  final String? leadingLabel;
 
-  /// Text shown after the slider.
-  final String? rightLabel;
+  /// Text shown after the slider, at the reading end (the right in LTR, the
+  /// left in RTL); usually the maximum.
+  final String? trailingLabel;
 
   /// Called while the user drags a thumb, with the new range.
   ///
@@ -293,9 +298,11 @@ class MyRangeSlider extends StatefulWidget {
 
   /// Called when the slider is touched while enabled.
   ///
-  /// Receives the nearer thumb ([MySliderThumb.start] or [MySliderThumb.end]), the
-  /// touch position relative to the slider, and that thumb's value (or, when
-  /// the touch is not on a thumb, the value at the touch position).
+  /// Receives the nearer thumb ([MySliderThumb.start] or [MySliderThumb.end]),
+  /// the touch position relative to the slider, and that thumb's value (or,
+  /// when the touch is not on a thumb, the value at the touch position,
+  /// measured along the track from its reading start, so the right end is the
+  /// minimum in RTL).
   final void Function(MySliderThumb position, Offset offset, double value)?
   onTap;
 
@@ -340,17 +347,17 @@ class _MyRangeSliderState extends State<MyRangeSlider> {
         : context.colorScheme.mutedForeground,
   );
 
-  Widget get leftLabel => widget.leftLabel.isNotBlank
+  Widget get leadingLabel => widget.leadingLabel.isNotBlank
       ? Padding(
-          padding: const EdgeInsets.only(left: 16),
-          child: MyText(widget.leftLabel, style: labelTextStyle),
+          padding: const EdgeInsetsDirectional.only(start: 16),
+          child: MyText(widget.leadingLabel, style: labelTextStyle),
         )
       : const SizedBox.shrink();
 
-  Widget get rightLabel => widget.rightLabel.isNotBlank
+  Widget get trailingLabel => widget.trailingLabel.isNotBlank
       ? Padding(
-          padding: const EdgeInsets.only(right: 16),
-          child: MyText(widget.rightLabel, style: labelTextStyle),
+          padding: const EdgeInsetsDirectional.only(end: 16),
+          child: MyText(widget.trailingLabel, style: labelTextStyle),
         )
       : const SizedBox.shrink();
 
@@ -358,6 +365,8 @@ class _MyRangeSliderState extends State<MyRangeSlider> {
   Widget build(BuildContext context) {
     final mySliderThemeData =
         widget.sliderThemeData ?? MySliderThemeData(context: context);
+    // The range thumb shapes paint their value texts from these values.
+    mySliderThemeData.sliderMeasureData.rangeValues = rangeValues;
 
     return Listener(
       onPointerDown: (event) {
@@ -408,7 +417,7 @@ class _MyRangeSliderState extends State<MyRangeSlider> {
             BoxDecoration(color: context.colorScheme.background),
         child: Row(
           children: [
-            leftLabel,
+            leadingLabel,
             const SizedBox(width: 8),
             Expanded(
               child: Listener(
@@ -425,30 +434,44 @@ class _MyRangeSliderState extends State<MyRangeSlider> {
                   }
 
                   final tapOffset = sliderBox.globalToLocal(event.position);
-                  final sliderWidth = sliderBox.size.width;
+                  final themeData = mySliderThemeData.sliderThemeData;
+                  final isDiscrete = mySliderThemeData.divisions != null;
 
                   // The SliderTheme below is not an ancestor of this
                   // context, so read the thumb shape from the theme data.
-                  final thumbShape =
-                      mySliderThemeData.sliderThemeData.rangeThumbShape;
                   final thumbSize =
-                      thumbShape?.getPreferredSize(
+                      themeData.rangeThumbShape?.getPreferredSize(
                         enabled,
-                        widget.sliderThemeData?.divisions != null,
+                        isDiscrete,
                       ) ??
                       const Size(20, 20);
-
                   final thumbRadius = thumbSize.width / 2;
+
+                  // Map positions over the track the thumbs travel on (inset
+                  // from the slider's edges), measured from the reading start.
+                  final trackRect = _trackRect(
+                    sliderBox,
+                    themeData,
+                    isDiscrete: isDiscrete,
+                  );
+                  final isRtl =
+                      Directionality.maybeOf(context) == TextDirection.rtl;
 
                   // Same bounds as the RangeSlider below, also when no
                   // sliderThemeData is given.
                   final min = mySliderThemeData.min;
                   final max = mySliderThemeData.max;
-                  final startRatio = (rangeValues.start - min) / (max - min);
-                  final endRatio = (rangeValues.end - min) / (max - min);
+                  double xForValue(double value) {
+                    final ratio = max == min
+                        ? 0.0
+                        : (value - min) / (max - min);
+                    return isRtl
+                        ? trackRect.right - ratio * trackRect.width
+                        : trackRect.left + ratio * trackRect.width;
+                  }
 
-                  final startCenterX = startRatio * sliderWidth;
-                  final endCenterX = endRatio * sliderWidth;
+                  final startCenterX = xForValue(rangeValues.start);
+                  final endCenterX = xForValue(rangeValues.end);
                   final verticalCenter = sliderBox.size.height / 2;
 
                   final isStartTap =
@@ -468,8 +491,12 @@ class _MyRangeSliderState extends State<MyRangeSlider> {
                     position = MySliderThumb.end;
                     tappedValue = rangeValues.end;
                   } else {
-                    tappedValue =
-                        (tapOffset.dx / sliderWidth) * (max - min) + min;
+                    var ratio = trackRect.width <= 0
+                        ? 0.0
+                        : ((tapOffset.dx - trackRect.left) / trackRect.width)
+                              .clamp(0.0, 1.0);
+                    if (isRtl) ratio = 1 - ratio;
+                    tappedValue = ratio * (max - min) + min;
                     final startDistance = (tappedValue - rangeValues.start)
                         .abs();
                     final endDistance = (tappedValue - rangeValues.end).abs();
@@ -502,10 +529,34 @@ class _MyRangeSliderState extends State<MyRangeSlider> {
               ),
             ),
             const SizedBox(width: 8),
-            rightLabel,
+            trailingLabel,
           ],
         ),
       ),
+    );
+  }
+
+  /// The track the thumbs travel on, in [sliderBox]'s coordinates.
+  ///
+  /// Uses the theme's range track shape like [RangeSlider] does; falls back
+  /// to the whole box when the theme lacks the shapes needed to measure it.
+  Rect _trackRect(
+    RenderBox sliderBox,
+    SliderThemeData themeData, {
+    required bool isDiscrete,
+  }) {
+    final trackShape = themeData.rangeTrackShape;
+    if (trackShape == null ||
+        themeData.rangeThumbShape == null ||
+        themeData.overlayShape == null ||
+        themeData.trackHeight == null) {
+      return Offset.zero & sliderBox.size;
+    }
+    return trackShape.getPreferredRect(
+      parentBox: sliderBox,
+      sliderTheme: themeData,
+      isEnabled: enabled,
+      isDiscrete: isDiscrete,
     );
   }
 }

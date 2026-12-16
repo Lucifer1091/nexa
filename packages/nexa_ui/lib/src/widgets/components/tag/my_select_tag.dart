@@ -91,7 +91,7 @@ class MySelectTag extends StatefulWidget {
   /// The padding inside the tag.
   ///
   /// Defaults to a padding that depends on [size].
-  final EdgeInsets? padding;
+  final EdgeInsetsGeometry? padding;
 
   /// Whether the generated styles are outlined instead of filled.
   ///

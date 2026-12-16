@@ -123,7 +123,7 @@ class _MyDialogPageState extends State<MyDialogPage> {
                     contentAlignment: Alignment.centerLeft,
                     content: MyFaker.loremIpsum(words: 15),
                     buttonWidget: MyDialogShrinkButtons(
-                      rightBtn: MyDialogButtonOptions(
+                      trailingBtn: MyDialogButtonOptions(
                         title: 'OK',
                         titleColor: context.colorScheme.primaryForeground,
                       ),
@@ -164,11 +164,11 @@ class _MyDialogPageState extends State<MyDialogPage> {
                     contentAlignment: Alignment.centerLeft,
                     content: MyFaker.loremIpsum(words: 15),
                     buttonWidget: MyDialogShrinkButtons(
-                      leftBtn: MyDialogButtonOptions(
+                      leadingBtn: MyDialogButtonOptions(
                         title: 'Cancel',
                         type: MyButtonType.outline,
                       ),
-                      rightBtn: MyDialogButtonOptions(
+                      trailingBtn: MyDialogButtonOptions(
                         title: 'Confirm',
                         titleColor: context.colorScheme.primaryForeground,
                       ),

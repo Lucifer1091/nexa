@@ -12,7 +12,9 @@ enum MyBackTopStyle {
   /// A circular button.
   circle,
 
-  /// A button rounded on its leading side, meant to sit at a screen edge.
+  /// A button rounded on its reading-start side, meant to sit against the
+  /// reading-end edge of the screen (the right edge in a left-to-right
+  /// layout, the left edge in right-to-left).
   halfCircle,
 }
 
@@ -126,9 +128,9 @@ class MyBackTop extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
         decoration: BoxDecoration(
           color: _getColor(context),
-          borderRadius: const BorderRadius.only(
-            topLeft: Radius.circular(999),
-            bottomLeft: Radius.circular(999),
+          borderRadius: const BorderRadiusDirectional.only(
+            topStart: Radius.circular(999),
+            bottomStart: Radius.circular(999),
           ),
           border: Border.all(color: context.colorScheme.border, width: 0.5),
         ),

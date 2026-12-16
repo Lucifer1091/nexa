@@ -56,7 +56,7 @@ class _MyAvatarPageState extends State<MyAvatarPage> {
 
   Widget _buildImageAvatar(BuildContext context) {
     return const Padding(
-      padding: EdgeInsets.only(left: 16),
+      padding: EdgeInsetsDirectional.only(start: 16),
       child: Row(
         spacing: 32,
         children: [
@@ -72,7 +72,7 @@ class _MyAvatarPageState extends State<MyAvatarPage> {
 
   Widget _buildTextAvatar(BuildContext context) {
     return Padding(
-      padding: EdgeInsets.only(left: 16),
+      padding: EdgeInsetsDirectional.only(start: 16),
       child: Row(
         spacing: 32,
         children: [
@@ -94,7 +94,7 @@ class _MyAvatarPageState extends State<MyAvatarPage> {
 
   Widget _buildIconAvatar(BuildContext context) {
     return const Padding(
-      padding: EdgeInsets.only(left: 16),
+      padding: EdgeInsetsDirectional.only(start: 16),
       child: Row(
         spacing: 32,
         children: [
@@ -107,14 +107,14 @@ class _MyAvatarPageState extends State<MyAvatarPage> {
 
   Widget _buildBadgeAvatar(BuildContext context) {
     return const Padding(
-      padding: EdgeInsets.only(left: 16),
+      padding: EdgeInsetsDirectional.only(start: 16),
       child: Row(
         spacing: 32,
         children: [
           MyBadgeWrapper(
             height: 51,
             width: 51,
-            right: 0,
+            end: 0,
             top: 0,
             badge: MyBadge(MyBadgeType.redPoint),
             child: MyAvatar(
@@ -126,7 +126,7 @@ class _MyAvatarPageState extends State<MyAvatarPage> {
           MyBadgeWrapper(
             height: 51,
             width: 51,
-            right: 0,
+            end: 0,
             top: 0,
             badge: MyBadge(MyBadgeType.message, count: 8),
             child: MyAvatar(
@@ -138,7 +138,7 @@ class _MyAvatarPageState extends State<MyAvatarPage> {
           MyBadgeWrapper(
             height: 51,
             width: 51,
-            right: 0,
+            end: 0,
             top: 0,
             badge: MyBadge(MyBadgeType.message, count: 12),
             child: MyAvatar(type: MyAvatarType.icon),
@@ -153,8 +153,8 @@ class _MyAvatarPageState extends State<MyAvatarPage> {
     var assetUrl2 = 'assets/img/td_avatar_2.png';
     var avatarList = [assetUrl, assetUrl2, assetUrl, assetUrl2, assetUrl];
     return Container(
-      alignment: Alignment.centerLeft,
-      padding: const EdgeInsets.only(left: 16),
+      alignment: AlignmentDirectional.centerStart,
+      padding: const EdgeInsetsDirectional.only(start: 16),
       child: Row(
         spacing: 16,
         children: [
@@ -180,8 +180,8 @@ class _MyAvatarPageState extends State<MyAvatarPage> {
     var assetUrl2 = 'assets/img/td_avatar_2.png';
     var avatarList = [assetUrl, assetUrl2, assetUrl, assetUrl2, assetUrl];
     return Container(
-      alignment: Alignment.centerLeft,
-      padding: const EdgeInsets.only(left: 16),
+      alignment: AlignmentDirectional.centerStart,
+      padding: const EdgeInsetsDirectional.only(start: 16),
       child: Row(
         spacing: 16,
         children: [
@@ -207,7 +207,7 @@ class _MyAvatarPageState extends State<MyAvatarPage> {
 
   Widget _buildLargeAvatar(BuildContext context) {
     return const Padding(
-      padding: EdgeInsets.only(left: 16),
+      padding: EdgeInsetsDirectional.only(start: 16),
       child: Row(
         spacing: 32,
         children: [
@@ -229,7 +229,7 @@ class _MyAvatarPageState extends State<MyAvatarPage> {
 
   Widget _buildMediumAvatar(BuildContext context) {
     return const Padding(
-      padding: EdgeInsets.only(left: 16),
+      padding: EdgeInsetsDirectional.only(start: 16),
       child: Row(
         spacing: 48,
         children: [
@@ -251,7 +251,7 @@ class _MyAvatarPageState extends State<MyAvatarPage> {
 
   Widget _buildSmallAvatar(BuildContext context) {
     return const Padding(
-      padding: EdgeInsets.only(left: 16),
+      padding: EdgeInsetsDirectional.only(start: 16),
       child: Row(
         spacing: 56,
         children: [

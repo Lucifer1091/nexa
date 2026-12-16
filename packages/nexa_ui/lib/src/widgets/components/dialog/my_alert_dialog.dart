@@ -19,16 +19,17 @@ import './my_dialog_widget.dart';
 ///   builder: (context) => MyAlertDialog(
 ///     title: 'Delete item?',
 ///     content: 'This cannot be undone.',
-///     rightBtnAction: () => Navigator.pop(context),
+///     trailingBtnAction: () => Navigator.pop(context),
 ///   ),
 /// );
 /// ```
 class MyAlertDialog extends StatelessWidget {
   /// Creates an alert dialog with the buttons arranged horizontally.
   ///
-  /// If [leftBtn] and [rightBtn] are not passed, a weak [MyTranslations.cancel]
-  /// button is shown on the left and a strong [MyTranslations.confirm] button
-  /// on the right. At least one of [title], [content] or [contentWidget] is
+  /// If [leadingBtn] and [trailingBtn] are not passed, a weak
+  /// [MyTranslations.cancel] button is shown at the reading start (the left in
+  /// a left-to-right layout) and a strong [MyTranslations.confirm] button at
+  /// the reading end. At least one of [title], [content] or [contentWidget] is
   /// required.
   const MyAlertDialog({
     super.key,
@@ -44,10 +45,10 @@ class MyAlertDialog extends StatelessWidget {
     this.contentAlignment,
     this.contentWidget,
     this.contentMaxHeight = 0,
-    this.leftBtn,
-    this.rightBtn,
-    this.leftBtnAction,
-    this.rightBtnAction,
+    this.leadingBtn,
+    this.trailingBtn,
+    this.leadingBtnAction,
+    this.trailingBtnAction,
     this.showCloseButton,
     this.padding,
     this.margin,
@@ -82,10 +83,10 @@ class MyAlertDialog extends StatelessWidget {
     this.buttonWidget,
   }) : assert((title != null || content != null || contentWidget != null), ''),
        _vertical = true,
-       leftBtn = null,
-       rightBtn = null,
-       leftBtnAction = null,
-       rightBtnAction = null;
+       leadingBtn = null,
+       trailingBtn = null,
+       leadingBtnAction = null,
+       trailingBtnAction = null;
 
   /// The height and width of the dialog; the width defaults to 320.
   final double? height, width;
@@ -117,26 +118,27 @@ class MyAlertDialog extends StatelessWidget {
   /// The maximum height of the content; `0` (the default) means no limit.
   final double contentMaxHeight;
 
-  /// The left button, a weak [MyTranslations.cancel] button by default.
-  final MyDialogButtonOptions? leftBtn;
+  /// The leading (reading-start) button, a weak [MyTranslations.cancel] button by default.
+  final MyDialogButtonOptions? leadingBtn;
 
-  /// The right button, a strong [MyTranslations.confirm] button by default.
-  final MyDialogButtonOptions? rightBtn;
+  /// The trailing (reading-end) button, a strong [MyTranslations.confirm] button by default.
+  final MyDialogButtonOptions? trailingBtn;
 
-  /// Called when the default left button is pressed.
+  /// Called when the default leading button is pressed.
   ///
-  /// Ignored when [leftBtn] is set.
-  final VoidCallback? leftBtnAction;
+  /// Ignored when [leadingBtn] is set.
+  final VoidCallback? leadingBtnAction;
 
-  /// Called when the default right button is pressed.
+  /// Called when the default trailing button is pressed.
   ///
-  /// Ignored when [rightBtn] is set.
-  final VoidCallback? rightBtnAction;
+  /// Ignored when [trailingBtn] is set.
+  final VoidCallback? trailingBtnAction;
 
-  /// Whether a close button is shown in the top right corner.
+  /// Whether a close button is shown in the top end corner.
   final bool? showCloseButton;
 
-  /// Whether the option is arranged vertically, the default is left and right
+  /// Whether the options are stacked vertically; by default they sit side by
+  /// side.
   final bool _vertical;
 
   /// Vertically arranged button list
@@ -188,23 +190,23 @@ class MyAlertDialog extends StatelessWidget {
   Widget _horizontalButtons(BuildContext context) {
     if (buttonWidget != null) return buttonWidget!;
 
-    final left =
-        leftBtn ??
+    final leading =
+        leadingBtn ??
         MyDialogButtonOptions(
           title: MyTranslations.of(context).cancel,
           type: MyButtonType.outline,
-          action: leftBtnAction,
+          action: leadingBtnAction,
         );
 
-    final right =
-        rightBtn ??
+    final trailing =
+        trailingBtn ??
         MyDialogButtonOptions(
           title: MyTranslations.of(context).confirm,
           titleColor: context.colorScheme.primaryForeground,
-          action: rightBtnAction,
+          action: trailingBtnAction,
         );
 
-    return MyDialogExpandedButtons(leftBtn: left, rightBtn: right);
+    return MyDialogExpandedButtons(leadingBtn: leading, trailingBtn: trailing);
   }
 
   Widget _verticalButtons(BuildContext context) {
@@ -235,7 +237,7 @@ class MyAlertDialog extends StatelessWidget {
     });
 
     return Padding(
-      padding: const EdgeInsets.only(left: 24, right: 24, bottom: 24),
+      padding: const EdgeInsets.fromLTRB(24, 0, 24, 24),
       child: Column(children: widgets),
     );
   }

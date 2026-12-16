@@ -184,6 +184,7 @@ class MySkeletonShimmer {
     required this.style,
     required this.colors,
     required this.screenSize,
+    this.textDirection = TextDirection.ltr,
   });
 
   /// The clock that drives the highlight.
@@ -197,6 +198,10 @@ class MySkeletonShimmer {
 
   /// The size of the screen, used when [clock] has no space box.
   final Size screenSize;
+
+  /// The text direction that [MySkeletonDirection.startToEnd] and
+  /// [MySkeletonDirection.endToStart] resolve against.
+  final TextDirection textDirection;
 
   /// The position of the highlight, from 0 to 1, after the curve.
   double get progress {
@@ -215,9 +220,14 @@ class MySkeletonShimmer {
   Rect gradientRect(Size space, double progress) {
     final double width = space.width;
     final double height = space.height;
+    final bool rtl = textDirection == TextDirection.rtl;
     switch (style.direction) {
-      case MySkeletonDirection.rtl:
-        final double dx = width - 2 * width * progress;
+      case MySkeletonDirection.startToEnd || MySkeletonDirection.endToStart:
+        final bool leftToRight =
+            (style.direction == MySkeletonDirection.startToEnd) != rtl;
+        final double dx = leftToRight
+            ? -width + 2 * width * progress
+            : width - 2 * width * progress;
         return Rect.fromLTWH(dx - width, 0, 3 * width, height);
       case MySkeletonDirection.ttb:
         final double dy = -height + 2 * height * progress;
@@ -225,9 +235,6 @@ class MySkeletonShimmer {
       case MySkeletonDirection.btt:
         final double dy = height - 2 * height * progress;
         return Rect.fromLTWH(0, dy - height, width, 3 * height);
-      case MySkeletonDirection.ltr:
-        final double dx = -width + 2 * width * progress;
-        return Rect.fromLTWH(dx - width, 0, 3 * width, height);
     }
   }
 
@@ -250,11 +257,17 @@ class MySkeletonShimmer {
       identical(other.clock, clock) &&
       other.style == style &&
       listEquals(other.colors, colors) &&
-      other.screenSize == screenSize;
+      other.screenSize == screenSize &&
+      other.textDirection == textDirection;
 
   @override
-  int get hashCode =>
-      Object.hash(clock, style, Object.hashAll(colors), screenSize);
+  int get hashCode => Object.hash(
+    clock,
+    style,
+    Object.hashAll(colors),
+    screenSize,
+    textDirection,
+  );
 }
 
 /// Paints one skeleton placeholder: a rounded box of [color], or, with a

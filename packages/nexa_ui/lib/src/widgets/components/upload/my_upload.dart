@@ -629,8 +629,8 @@ class _MyUploadState extends State<MyUpload> {
           ),
           Visibility(
             visible: file.canDelete,
-            child: Positioned(
-              right: 0,
+            child: PositionedDirectional(
+              end: 0,
               top: 0,
               child: MyGestureDetector(
                 onTap: () => onDelete(file),
@@ -644,9 +644,9 @@ class _MyUploadState extends State<MyUpload> {
                         )
                       : const BoxDecoration(
                           color: Color.fromRGBO(0, 0, 0, 0.6),
-                          borderRadius: BorderRadius.only(
-                            bottomLeft: MyRadi.medium,
-                            topRight: MyRadi.medium,
+                          borderRadius: BorderRadiusDirectional.only(
+                            bottomStart: MyRadi.medium,
+                            topEnd: MyRadi.medium,
                           ),
                         ),
                   child: const Center(

@@ -395,6 +395,47 @@ To depend on less, map each old entrypoint to its new library:
   `complete()` are gone, and `autoplay` is read-only.
   `MySwiperControl.buildButton` is private. `MySwiper.list` is generic:
   `MySwiper.list<T>(list: ..., builder: (context, item, index) => ...)`.
+- **`nexa_ui` names sides by reading direction, not by left and right.**
+  Widgets now mirror in right-to-left locales, so APIs that named a
+  physical side use `start` / `end` (geometry) or `leading` / `trailing`
+  (content slots), as Flutter does. Parameters typed `Alignment`,
+  `EdgeInsets` or `BorderRadius` now take `AlignmentGeometry`,
+  `EdgeInsetsGeometry` or `BorderRadiusGeometry`, so both the physical and
+  the `...Directional` values work.
+
+  | common_tools / before | nexa_ui |
+  | --- | --- |
+  | `widget.padding(left:, right:)` | `widget.padding(start:, end:)` |
+  | `MyBorder(left:, right:)`, `toBorder()` | `MyBorder(start:, end:)`, `toBorder(textDirection:)` |
+  | `MyAnchor` / `MyGlobalAnchor` defaults `topLeft` / `bottomLeft` | `AlignmentDirectional.topStart` / `bottomStart` |
+  | `MyButtonIconPosition.left` / `.right` | `.start` / `.end` |
+  | `MyContentDirection.left` / `.right`, `checkBoxLeftSpace` | `.start` / `.end`, `checkBoxStartSpace` |
+  | `MyCell(leftIcon:, leftIconWidget:, rightIcon:, rightIconWidget:)`, `MyCellStyle.leftIconColor` / `rightIconColor` | `leadingIcon`, `leadingIconWidget`, `trailingIcon`, `trailingIconWidget`, `leadingIconColor` / `trailingIconColor` |
+  | `MySlider` / `MyRangeSlider(leftLabel:, rightLabel:)` | `leadingLabel:`, `trailingLabel:` |
+  | `MyMultiPicker` / `MyMultiLinkedPicker` / `MyPicker.show*(leftText:, rightText:, leftPadding:, rightPadding:)` | `leadingText:`, `trailingText:`, `startPadding:`, `endPadding:` |
+  | `MyAlertDialog`, `MyImageDialog`, `MyInputDialog`, `MyDialogShrinkButtons`, `MyDialogExpandedButtons` `leftBtn` / `rightBtn` / `leftBtnAction` / `rightBtnAction` | `leadingBtn` / `trailingBtn` / `leadingBtnAction` / `trailingBtnAction` |
+  | `MyDialogAnimation.slideLeftRight` / `slideRightLeft` | `.slideStartEnd` / `.slideEndStart` |
+  | `MyDraggableDialog(dialogLeft:)` | `dialogStart:` |
+  | `MyPopupBottomConfirmPanel(leftText:, leftTextColor:, leftTextFontSize:, leftClick:, right...)` | `leadingText:`, `leadingTextColor:`, `leadingTextFontSize:`, `leadingClick:`, `trailing...` |
+  | `MyPopupBottomDisplayPanel(titleLeft:)` | `titleAtStart:` |
+  | `MySlideFrom.left` / `.right`, `MySlidePopupRoute.modalLeft` | `.start` / `.end`, `modalStart` |
+  | `MyDrawerPlacement.left` / `.right` | `.start` / `.end` |
+  | `MyActionSheetAlign.left` / `.right` | `.start` / `.end` |
+  | `MySwipeCell(left:, right:)` | `start:`, `end:` |
+  | `MySwipeDirection.right` / `.left` (the right / left pane) | `.endToStart` / `.startToEnd` (the swipe that opens it, as in `DismissDirection`) |
+  | `MyToastPosition.left` / `.right` | `.start` / `.end` |
+  | `MyNoticeBar(left:, right:)`, `MyNoticeBarStyle.leftIconColor` / `rightIconColor` | `leading:`, `trailing:`, `leadingIconColor` / `trailingIconColor` |
+  | `MyTableColumnFixed.left` / `.right`, `MyTableColumnAlign.left` / `.right` | `.start` / `.end` |
+  | `MyPagination` icons (`IconData`, LTR chevrons by default) | `IconData?`; null picks chevrons by direction |
+  | `MyBadgeWrapper(left:, right:)`, `MyBadgeConfig.right` | `start:`, `end:`, `MyBadgeConfig.end` |
+  | `MyBannerPosition.topLeft` / `.topRight` | `.topStart` / `.topEnd` |
+  | `MyThumbnailAlignment.left` / `.right` | `.start` / `.end` |
+  | `MyTextAlignment.left` / `.right` (divider) | `.start` / `.end` |
+  | `MyProgressLabelPosition.left` / `.right` | `.start` / `.end` |
+  | `MySkeletonDirection.ltr` / `.rtl` | `.startToEnd` / `.endToStart` |
+  | `MyChatBubbleCorner.topLeft` ... and `MyChatBubbleCornerDirectional` | `MyChatBubbleCorner.topStart` / `topEnd` / `bottomStart` / `bottomEnd` (the physical enum is private) |
+  | `MyMarqueeWidget.textDirection`, `MyDropCapText.textDirection` (default `ltr`) | `TextDirection?`, default is the ambient direction |
+
 - **`nexa_ui` `BuildContext` size members are renamed.** `context.size`
   never reached the extension (Flutter's own `BuildContext.size`, the size of
   the render box, always wins), and the short names clashed with other
@@ -1512,6 +1553,21 @@ To depend on less, map each old entrypoint to its new library:
       call `onReorder`. The `screenshot` passed to
       `MyDragWidgetBuilder.builder` is only valid during the drag. Removing
       the dragged item cancels the drag without calling `onReorder`.
+    - Right-to-left: every component now lays out from the reading start
+      under `Directionality(rtl)` (or an RTL locale): leading content on the
+      right, chevrons and arrows mirrored, drawers, popups, swipe cells,
+      toasts and refresh triggers coming from the mirrored edge, sliders,
+      rating bars, colour sliders and progress bars filling from the right,
+      tree arrow keys swapped, and directional gradients no longer throw.
+      OTP slots follow the reading direction (wrap `MyOtp` in
+      `Directionality(textDirection: TextDirection.ltr)` to keep digits LTR).
+      Clock faces, `mm:ss` readings, circular progress and the colour plane
+      stay physical, as in Material. `MyAnchor.offset` / `MyAnchorAuto.offset`
+      stay physical.
+    - Slider thumb text comes from the value rather than the pixel position,
+      `MyRangeSlider.onTap` maps over the real track, and a `MyProgress` with
+      an outside label fills `value` of the track rather than of the whole
+      row.
 
 The sections below are the history of `common_tools` itself.
 

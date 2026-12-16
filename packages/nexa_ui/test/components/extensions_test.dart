@@ -22,7 +22,7 @@ void main() {
               box.center(enabled: false),
               Row(children: [box.expanded(), box.flexible()]),
               Row(children: [box.expanded(enabled: false)]),
-              box.padding(all: 4, left: 8, vertical: 2),
+              box.padding(all: 4, start: 8, vertical: 2),
               box.colored(color: const Color(0xFFFF0000)),
               box.opacity(opacity: 0.5),
               box.opacity(opacity: 0.5, enabled: false),

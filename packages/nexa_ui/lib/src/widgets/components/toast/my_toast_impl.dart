@@ -68,7 +68,9 @@ class _MyToastImpl {
     required bool isExpanded,
   }) {
     final toast = alignedToasts[toastIndex];
-    final double direction = toast.alignment.y < 0 ? 1 : -1;
+    final double direction = toast.alignment.resolve(TextDirection.ltr).y < 0
+        ? 1
+        : -1;
     final double offsetY =
         direction *
         (isExpanded
@@ -158,7 +160,7 @@ class _MyToastImpl {
   }
 
   static MyToastHandle _showToast({
-    required Alignment alignment,
+    required AlignmentGeometry alignment,
     required bool expandOnHover,
     required int? maxVisible,
     required Widget Function({
@@ -313,7 +315,7 @@ class _ActiveToastOverlay {
     required this.expandOnHover,
   });
 
-  final Alignment alignment;
+  final AlignmentGeometry alignment;
   final OverlayState overlayState;
   final OverlayEntry overlayEntry;
   final bool expandOnHover;

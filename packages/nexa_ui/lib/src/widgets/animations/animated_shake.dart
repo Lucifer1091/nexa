@@ -60,7 +60,7 @@ class MyAnimatedShake extends StatefulWidget {
   final double verticalOffset;
 
   /// Alignment used by the rotation transform.
-  final Alignment alignment;
+  final AlignmentGeometry alignment;
 
   @override
   State<MyAnimatedShake> createState() => _AnimatedShakeState();

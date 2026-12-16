@@ -21,12 +21,18 @@ extension MyBorderSideToBorderSide on MyBorderSide {
 /// Adds [toBorder] to [MyBorder].
 extension MyBorderToBorder on MyBorder {
   /// Converts this to a [Border], using [BorderSide.none] for missing sides.
-  Border toBorder() {
+  ///
+  /// The [MyBorder.start] and [MyBorder.end] sides are placed on the physical
+  /// left or right according to [textDirection] (left to right when null).
+  Border toBorder({TextDirection? textDirection}) {
+    final startSide = start?.toBorderSide() ?? BorderSide.none;
+    final endSide = end?.toBorderSide() ?? BorderSide.none;
+    final rtl = textDirection == TextDirection.rtl;
     return Border(
       top: top?.toBorderSide() ?? BorderSide.none,
-      right: right?.toBorderSide() ?? BorderSide.none,
+      right: rtl ? startSide : endSide,
       bottom: bottom?.toBorderSide() ?? BorderSide.none,
-      left: left?.toBorderSide() ?? BorderSide.none,
+      left: rtl ? endSide : startSide,
     );
   }
 }
@@ -41,9 +47,9 @@ class MyBorder {
     this.padding,
     this.radius,
     this.top,
-    this.right,
+    this.end,
     this.bottom,
-    this.left,
+    this.start,
     this.offset,
   });
 
@@ -55,13 +61,13 @@ class MyBorder {
     this.radius,
     this.offset,
   }) : top = side,
-       right = side,
+       end = side,
        bottom = side,
-       left = side;
+       start = side;
 
   /// Creates a border with symmetrical vertical and horizontal sides.
   ///
-  /// The `vertical` argument applies to the [left] and [right] sides, and the
+  /// The `vertical` argument applies to the [start] and [end] sides, and the
   /// `horizontal` argument applies to the [top] and [bottom] sides.
   const MyBorder.symmetric({
     MyBorderSide? vertical,
@@ -70,9 +76,9 @@ class MyBorder {
     this.padding,
     this.radius,
     this.offset,
-  }) : left = vertical,
+  }) : start = vertical,
        top = horizontal,
-       right = vertical,
+       end = vertical,
        bottom = horizontal;
 
   /// A uniform border with all sides the same color and width.
@@ -111,9 +117,9 @@ class MyBorder {
       padding: EdgeInsetsGeometry.lerp(a?.padding, b?.padding, t),
       radius: BorderRadiusGeometry.lerp(a?.radius, b?.radius, t),
       top: MyBorderSide.lerp(a?.top, b?.top, t),
-      right: MyBorderSide.lerp(a?.right, b?.right, t),
+      end: MyBorderSide.lerp(a?.end, b?.end, t),
       bottom: MyBorderSide.lerp(a?.bottom, b?.bottom, t),
-      left: MyBorderSide.lerp(a?.left, b?.left, t),
+      start: MyBorderSide.lerp(a?.start, b?.start, t),
       offset: lerpDouble(a?.offset, b?.offset, t),
     );
   }
@@ -121,9 +127,9 @@ class MyBorder {
   /// Whether any side of this border has a non-zero width.
   bool get hasBorder =>
       (top?.width ?? 0) != 0 ||
-      (right?.width ?? 0) != 0 ||
+      (end?.width ?? 0) != 0 ||
       (bottom?.width ?? 0) != 0 ||
-      (left?.width ?? 0) != 0;
+      (start?.width ?? 0) != 0;
 
   /// A border without any visible side that does not merge with others.
   static const MyBorder none = MyBorder(canMerge: false);
@@ -145,9 +151,9 @@ class MyBorder {
     }
     return copyWith(
       top: top?.merge(other.top) ?? other.top,
-      right: right?.merge(other.right) ?? other.right,
+      end: end?.merge(other.end) ?? other.end,
       bottom: bottom?.merge(other.bottom) ?? other.bottom,
-      left: left?.merge(other.left) ?? other.left,
+      start: start?.merge(other.start) ?? other.start,
       padding: other.padding,
       radius: other.radius,
       offset: other.offset,
@@ -158,18 +164,18 @@ class MyBorder {
   MyBorder copyWith({
     EdgeInsetsGeometry? padding,
     MyBorderSide? top,
-    MyBorderSide? right,
+    MyBorderSide? end,
     MyBorderSide? bottom,
-    MyBorderSide? left,
+    MyBorderSide? start,
     BorderRadiusGeometry? radius,
     double? offset,
   }) {
     return MyBorder(
       canMerge: canMerge,
       top: top ?? this.top,
-      right: right ?? this.right,
+      end: end ?? this.end,
       bottom: bottom ?? this.bottom,
-      left: left ?? this.left,
+      start: start ?? this.start,
       padding: padding ?? this.padding,
       radius: radius ?? this.radius,
       offset: offset ?? this.offset,
@@ -188,14 +194,16 @@ class MyBorder {
   /// The top side of this border.
   final MyBorderSide? top;
 
-  /// The right side of this border.
-  final MyBorderSide? right;
+  /// The side of this border at the end of the reading direction (the right
+  /// in left-to-right text, the left in right-to-left text).
+  final MyBorderSide? end;
 
   /// The bottom side of this border.
   final MyBorderSide? bottom;
 
-  /// The left side of this border.
-  final MyBorderSide? left;
+  /// The side of this border at the start of the reading direction (the left
+  /// in left-to-right text, the right in right-to-left text).
+  final MyBorderSide? start;
 
   /// The offset between the border and the widget.
   ///
@@ -212,9 +220,9 @@ class MyBorder {
         other.padding == padding &&
         other.radius == radius &&
         other.top == top &&
-        other.right == right &&
+        other.end == end &&
         other.bottom == bottom &&
-        other.left == left &&
+        other.start == start &&
         other.offset == offset;
   }
 
@@ -225,15 +233,15 @@ class MyBorder {
     padding,
     radius,
     top,
-    right,
+    end,
     bottom,
-    left,
+    start,
     offset,
   );
 
   @override
   String toString() {
-    return '''MyBorder(canMerge: $canMerge, padding: $padding, radius: $radius, top: $top, right: $right, bottom: $bottom, left: $left, offset: $offset)''';
+    return '''MyBorder(canMerge: $canMerge, padding: $padding, radius: $radius, top: $top, end: $end, bottom: $bottom, start: $start, offset: $offset)''';
   }
 }
 

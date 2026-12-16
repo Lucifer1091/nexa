@@ -136,8 +136,8 @@ class _MySliderPageState extends State<MySliderPage> {
         max: 100,
       ),
       value: 10,
-      leftLabel: '0',
-      rightLabel: '100',
+      leadingLabel: '0',
+      trailingLabel: '100',
       onChanged: (value) {},
     );
   }
@@ -151,8 +151,8 @@ class _MySliderPageState extends State<MySliderPage> {
         max: 100,
         scaleFormatter: (value) => value.round().toString(),
       ),
-      leftLabel: '0',
-      rightLabel: '100',
+      leadingLabel: '0',
+      trailingLabel: '100',
       value: const RangeValues(40, 60),
       onChanged: (value) {},
     );
@@ -191,8 +191,8 @@ class _MySliderPageState extends State<MySliderPage> {
   Widget _buildDisableSingleHandle(BuildContext context) {
     return MySlider(
       sliderThemeData: MySliderThemeData(context: context, min: 0, max: 100),
-      leftLabel: '0',
-      rightLabel: '100',
+      leadingLabel: '0',
+      trailingLabel: '100',
       value: 40,
     );
   }
@@ -206,8 +206,8 @@ class _MySliderPageState extends State<MySliderPage> {
         max: 100,
         scaleFormatter: (value) => value.toInt().toString(),
       ),
-      leftLabel: '0',
-      rightLabel: '100',
+      leadingLabel: '0',
+      trailingLabel: '100',
       value: const RangeValues(20, 60),
     );
   }
@@ -253,8 +253,8 @@ class _MySliderPageState extends State<MySliderPage> {
                 max: 100,
                 showThumbValue: true,
               ),
-              leftLabel: '0',
-              rightLabel: '100',
+              leadingLabel: '0',
+              trailingLabel: '100',
               value: currentValue,
               onChanged: (value) {},
               onTap: (offset, value) {
@@ -309,8 +309,8 @@ class _MySliderPageState extends State<MySliderPage> {
             max: 100,
             showThumbValue: true,
           ),
-          leftLabel: '0',
-          rightLabel: '100',
+          leadingLabel: '0',
+          trailingLabel: '100',
           value: const RangeValues(10, 60),
           onChanged: (value) {},
           onTap: (position, offset, value) {
@@ -353,8 +353,8 @@ class _MySliderPageState extends State<MySliderPage> {
                 max: 100,
                 showThumbValue: true,
               ),
-              leftLabel: '0',
-              rightLabel: '100',
+              leadingLabel: '0',
+              trailingLabel: '100',
               value: currentValue,
               onChanged: (value) {},
               onThumbTextTap: (offset, value) {
@@ -409,8 +409,8 @@ class _MySliderPageState extends State<MySliderPage> {
             max: 100,
             showThumbValue: true,
           ),
-          leftLabel: '0',
-          rightLabel: '100',
+          leadingLabel: '0',
+          trailingLabel: '100',
           value: const RangeValues(10, 60),
           onChanged: (value) {},
           onThumbTextTap: (position, offset, value) {
@@ -461,8 +461,8 @@ class _MySliderPageState extends State<MySliderPage> {
         max: 100,
         scaleFormatter: (value) => value.toInt().toString(),
       ),
-      leftLabel: '0',
-      rightLabel: '100',
+      leadingLabel: '0',
+      trailingLabel: '100',
       value: 40,
       onChanged: (value) {},
     );
@@ -477,8 +477,8 @@ class _MySliderPageState extends State<MySliderPage> {
         max: 100,
         scaleFormatter: (value) => value.toInt().toString(),
       ),
-      leftLabel: '0',
-      rightLabel: '100',
+      leadingLabel: '0',
+      trailingLabel: '100',
       value: const RangeValues(20, 60),
       onChanged: (value) {},
     );
@@ -534,8 +534,8 @@ class _MySliderPageState extends State<MySliderPage> {
             max: 100,
             scaleFormatter: (value) => value.toInt().toString(),
           ),
-          leftLabel: '0',
-          rightLabel: '100',
+          leadingLabel: '0',
+          trailingLabel: '100',
           value: 40,
           // divisions: 5,
           onChanged: (value) {},
@@ -550,8 +550,8 @@ class _MySliderPageState extends State<MySliderPage> {
             scaleFormatter: (value) => value.toInt().toString(),
           ),
           value: const RangeValues(20, 60),
-          leftLabel: '0',
-          rightLabel: '100',
+          leadingLabel: '0',
+          trailingLabel: '100',
           // divisions: 5,
           onChanged: (value) {},
         ),

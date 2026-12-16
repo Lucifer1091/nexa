@@ -321,7 +321,7 @@ class _MyCollapseState extends State<MyCollapse> {
       child: MyNonAnimatedExpandIcon(
         isExpanded: _isChildExpanded(index),
         padding: child.expandIconTextBuilder != null
-            ? const EdgeInsets.only(right: 16, top: 16, bottom: 16)
+            ? const EdgeInsetsDirectional.only(end: 16, top: 16, bottom: 16)
             : const EdgeInsets.all(16),
       ),
     );
@@ -331,7 +331,7 @@ class _MyCollapseState extends State<MyCollapse> {
         if (child.expandIconTextBuilder != null)
           MyText(
             child.expandIconTextBuilder!(context, _isChildExpanded(index)),
-            textAlign: TextAlign.right,
+            textAlign: TextAlign.end,
             style: context.textTheme.bodySmall.copyWith(
               color: context.colorScheme.mutedForeground,
             ),

@@ -144,10 +144,10 @@ class MyTimeCounterStyle {
   double? height;
 
   /// The padding of each number box.
-  EdgeInsets? padding;
+  EdgeInsetsGeometry? padding;
 
   /// The margin of each number box.
-  EdgeInsets? margin;
+  EdgeInsetsGeometry? margin;
 
   /// The decoration of each number box.
   BoxDecoration? decoration;

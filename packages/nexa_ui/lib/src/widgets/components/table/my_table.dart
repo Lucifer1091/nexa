@@ -14,11 +14,13 @@ import '../text/my_text.dart';
 
 /// How a [MyTableColumn] is pinned within a [MyTable].
 enum MyTableColumnFixed {
-  /// The column is pinned to the left edge.
-  left,
+  /// The column is pinned to the reading-start edge: the left in
+  /// left-to-right text, the right in right-to-left text.
+  start,
 
-  /// The column is pinned to the right edge.
-  right,
+  /// The column is pinned to the reading-end edge: the right in
+  /// left-to-right text, the left in right-to-left text.
+  end,
 
   /// The column is not pinned and scrolls with the table.
   none,
@@ -26,14 +28,16 @@ enum MyTableColumnFixed {
 
 /// The horizontal alignment of the content of a [MyTableColumn].
 enum MyTableColumnAlign {
-  /// Content is aligned to the left.
-  left,
+  /// Content is aligned to the reading start: the left in left-to-right
+  /// text, the right in right-to-left text.
+  start,
 
   /// Content is centered.
   center,
 
-  /// Content is aligned to the right.
-  right,
+  /// Content is aligned to the reading end: the right in left-to-right
+  /// text, the left in right-to-left text.
+  end,
 }
 
 /// Signature of a callback that is called when the cell of [col] in row
@@ -68,7 +72,7 @@ class MyTableColumn {
     this.ellipsis,
     this.ellipsisTitle,
     this.cellBuilder,
-    this.align = MyTableColumnAlign.left,
+    this.align = MyTableColumnAlign.start,
     this.sortable = false,
     this.selection,
     this.selectable,
@@ -92,7 +96,7 @@ class MyTableColumn {
   /// When null the column shares the remaining width with the other columns.
   double? width;
 
-  /// Whether the column is pinned to the left or right.
+  /// Whether the column is pinned to the start or end edge of the table.
   MyTableColumnFixed? fixed;
 
   /// Whether overflowing cell text is cut with an ellipsis instead of being
@@ -292,24 +296,24 @@ class MyTableState extends State<MyTable> {
   /// [_order].
   List<int> _positionOf = const <int>[];
 
-  List<MyTableColumn> _leftColumns = const [];
+  List<MyTableColumn> _startColumns = const [];
   List<MyTableColumn> _noneColumns = const [];
-  List<MyTableColumn> _rightColumns = const [];
+  List<MyTableColumn> _endColumns = const [];
 
   /// Scrolls the rows of the unpinned columns; passed to [MyTable.onScroll].
   final _scrollController = ScrollController();
 
-  /// Scroll the rows of the left- and right-pinned columns in step with
+  /// Scroll the rows of the start- and end-pinned columns in step with
   /// [_scrollController].
-  final _leftController = ScrollController();
-  final _rightController = ScrollController();
+  final _startController = ScrollController();
+  final _endController = ScrollController();
   bool _syncing = false;
 
   @override
   void dispose() {
     _scrollController.dispose();
-    _leftController.dispose();
-    _rightController.dispose();
+    _startController.dispose();
+    _endController.dispose();
     super.dispose();
   }
 
@@ -321,8 +325,8 @@ class MyTableState extends State<MyTable> {
     try {
       for (final controller in [
         _scrollController,
-        _leftController,
-        _rightController,
+        _startController,
+        _endController,
       ]) {
         if (!identical(controller, source) &&
             controller.hasClients &&
@@ -335,17 +339,17 @@ class MyTableState extends State<MyTable> {
     }
   }
 
-  Alignment _getVerticalAlign(MyTableColumnAlign x) {
+  AlignmentGeometry _getVerticalAlign(MyTableColumnAlign x) {
     var xPos = 0.0;
     switch (x) {
-      case MyTableColumnAlign.left:
+      case MyTableColumnAlign.start:
         xPos = -1;
       case MyTableColumnAlign.center:
         xPos = 0;
-      case MyTableColumnAlign.right:
+      case MyTableColumnAlign.end:
         xPos = 1;
     }
-    return Alignment(xPos, 0);
+    return AlignmentDirectional(xPos, 0);
   }
 
   List<MyTableColumn> _getColumns(MyTableColumnFixed fixed) {
@@ -377,11 +381,11 @@ class MyTableState extends State<MyTable> {
   bool get _hasRows => !(widget.loading ?? false) && _notEmptyData();
 
   /// Whether [column] draws the thick border next to the scrolling columns:
-  /// after the last left-pinned column and before the first right-pinned one.
+  /// after the last start-pinned column and before the first end-pinned one.
   bool _isFixedBorder(MyTableColumn column) {
     return switch (column.fixed) {
-      MyTableColumnFixed.left => identical(column, _leftColumns.lastOrNull),
-      MyTableColumnFixed.right => identical(column, _rightColumns.firstOrNull),
+      MyTableColumnFixed.start => identical(column, _startColumns.lastOrNull),
+      MyTableColumnFixed.end => identical(column, _endColumns.firstOrNull),
       _ => false,
     };
   }
@@ -501,19 +505,19 @@ class MyTableState extends State<MyTable> {
     );
 
     var topBorder = BorderSide.none,
-        rightBorder = BorderSide.none,
-        leftBorder = BorderSide.none;
+        endBorder = BorderSide.none,
+        startBorder = BorderSide.none;
 
     final bottomBorder = halfBorder;
 
-    if (widget.bordered ?? false) rightBorder = halfBorder;
+    if (widget.bordered ?? false) endBorder = halfBorder;
 
-    if (fixedBorder && column.fixed == MyTableColumnFixed.left) {
-      rightBorder = doubleBorder;
+    if (fixedBorder && column.fixed == MyTableColumnFixed.start) {
+      endBorder = doubleBorder;
     }
 
-    if (fixedBorder && column.fixed == MyTableColumnFixed.right) {
-      leftBorder = doubleBorder;
+    if (fixedBorder && column.fixed == MyTableColumnFixed.end) {
+      startBorder = doubleBorder;
     }
 
     final text = _getCellText(
@@ -620,11 +624,11 @@ class MyTableState extends State<MyTable> {
 
     final Widget cell = DecoratedBox(
       decoration: BoxDecoration(
-        border: Border(
+        border: BorderDirectional(
           top: topBorder,
-          right: rightBorder,
+          end: endBorder,
           bottom: bottomBorder,
-          left: leftBorder,
+          start: startBorder,
         ),
       ),
       child: Padding(
@@ -677,7 +681,7 @@ class MyTableState extends State<MyTable> {
           Visibility(
             visible: isHeader && sortable,
             child: Padding(
-              padding: const EdgeInsets.only(left: 4),
+              padding: const EdgeInsetsDirectional.only(start: 4),
               child: MyGestureDetector(
                 onTap: () {
                   setState(() {
@@ -793,8 +797,8 @@ class MyTableState extends State<MyTable> {
       _syncScroll(_scrollController);
       widget.onScroll?.call(_scrollController);
     });
-    _leftController.addListener(() => _syncScroll(_leftController));
-    _rightController.addListener(() => _syncScroll(_rightController));
+    _startController.addListener(() => _syncScroll(_startController));
+    _endController.addListener(() => _syncScroll(_endController));
     _initColumns();
   }
 
@@ -886,9 +890,9 @@ class MyTableState extends State<MyTable> {
   Widget build(BuildContext context) => LayoutBuilder(builder: _buildLayout);
 
   Widget _buildLayout(BuildContext context, BoxConstraints constraints) {
-    _leftColumns = _getColumns(MyTableColumnFixed.left);
+    _startColumns = _getColumns(MyTableColumnFixed.start);
     _noneColumns = _getColumns(MyTableColumnFixed.none);
-    _rightColumns = _getColumns(MyTableColumnFixed.right);
+    _endColumns = _getColumns(MyTableColumnFixed.end);
 
     final width =
         widget.width ??
@@ -899,7 +903,7 @@ class MyTableState extends State<MyTable> {
     final bodyHeight = _bodyHeight(constraints, showHeader ? _rowExtent : 0);
     final background = widget.backgroundColor ?? context.colorScheme.background;
 
-    if (_leftColumns.isNotEmpty || _rightColumns.isNotEmpty) {
+    if (_startColumns.isNotEmpty || _endColumns.isNotEmpty) {
       return _buildPinnedTable(width, showHeader, bodyHeight, background);
     }
 
@@ -938,7 +942,7 @@ class MyTableState extends State<MyTable> {
     );
   }
 
-  /// A table with columns pinned to the left or right.
+  /// A table with columns pinned to the start or end.
   ///
   /// The pinned columns and the horizontally scrolling columns between them
   /// each have their own lazy row list; the lists' vertical scroll offsets are
@@ -970,10 +974,10 @@ class MyTableState extends State<MyTable> {
       );
     }
 
-    final leftWidth = groupWidth(_leftColumns);
-    final rightWidth = groupWidth(_rightColumns);
+    final startWidth = groupWidth(_startColumns);
+    final endWidth = groupWidth(_endColumns);
     final noneWidth = groupWidth(_noneColumns);
-    final viewportWidth = math.max(0.0, width - leftWidth - rightWidth);
+    final viewportWidth = math.max(0.0, width - startWidth - endWidth);
 
     return Container(
       width: width,
@@ -984,10 +988,10 @@ class MyTableState extends State<MyTable> {
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              if (_leftColumns.isNotEmpty)
+              if (_startColumns.isNotEmpty)
                 SizedBox(
-                  width: leftWidth,
-                  child: group(_leftColumns, _leftController),
+                  width: startWidth,
+                  child: group(_startColumns, _startController),
                 ),
               if (_noneColumns.isNotEmpty)
                 SizedBox(
@@ -1001,10 +1005,10 @@ class MyTableState extends State<MyTable> {
                     ),
                   ),
                 ),
-              if (_rightColumns.isNotEmpty)
+              if (_endColumns.isNotEmpty)
                 SizedBox(
-                  width: rightWidth,
-                  child: group(_rightColumns, _rightController),
+                  width: endWidth,
+                  child: group(_endColumns, _endController),
                 ),
             ],
           ),

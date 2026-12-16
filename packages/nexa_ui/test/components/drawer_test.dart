@@ -47,7 +47,7 @@ void main() {
     var closes = 0;
     final drawer = MyDrawer(
       context,
-      placement: MyDrawerPlacement.left,
+      placement: MyDrawerPlacement.start,
       titleWidget: const Text('Custom title'),
       drawerTop: 50,
       width: 300,

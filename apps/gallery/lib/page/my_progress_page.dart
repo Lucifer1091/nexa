@@ -35,7 +35,7 @@ class _MyProgressPageState extends State<MyProgressPage> {
             ExampleItem(
               desc: 'Linear Progress Bar',
               padding: widget.examplePadding,
-              builder: _buildRightLabelLinear,
+              builder: _buildEndLabelLinear,
             ),
             ExampleItem(
               desc: 'Linear Progress Bar - Percent Inside',
@@ -100,12 +100,12 @@ class _MyProgressPageState extends State<MyProgressPage> {
     );
   }
 
-  Widget _buildRightLabelLinear(BuildContext context) {
+  Widget _buildEndLabelLinear(BuildContext context) {
     return MyProgress(
       type: MyProgressType.linear,
       value: 0.8,
       strokeWidth: 6,
-      progressLabelPosition: MyProgressLabelPosition.right,
+      progressLabelPosition: MyProgressLabelPosition.end,
     );
   }
 
@@ -139,7 +139,7 @@ class _MyProgressPageState extends State<MyProgressPage> {
       progressStatus: MyProgressStatus.primary,
       value: 0.8,
       strokeWidth: 6,
-      progressLabelPosition: MyProgressLabelPosition.right,
+      progressLabelPosition: MyProgressLabelPosition.end,
     );
   }
 
@@ -149,7 +149,7 @@ class _MyProgressPageState extends State<MyProgressPage> {
       progressStatus: MyProgressStatus.warning,
       value: 0.8,
       strokeWidth: 6,
-      progressLabelPosition: MyProgressLabelPosition.right,
+      progressLabelPosition: MyProgressLabelPosition.end,
     );
   }
 
@@ -159,7 +159,7 @@ class _MyProgressPageState extends State<MyProgressPage> {
       progressStatus: MyProgressStatus.danger,
       value: 0.8,
       strokeWidth: 6,
-      progressLabelPosition: MyProgressLabelPosition.right,
+      progressLabelPosition: MyProgressLabelPosition.end,
     );
   }
 
@@ -169,7 +169,7 @@ class _MyProgressPageState extends State<MyProgressPage> {
       progressStatus: MyProgressStatus.success,
       value: 0.8,
       strokeWidth: 6,
-      progressLabelPosition: MyProgressLabelPosition.right,
+      progressLabelPosition: MyProgressLabelPosition.end,
     );
   }
 

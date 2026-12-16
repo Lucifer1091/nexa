@@ -117,7 +117,7 @@ class MyRadioPageState extends State<MyRadioPage> {
 
   Widget _radioStatus(BuildContext context) {
     return MyRadioGroup(
-      contentDirection: MyContentDirection.right,
+      contentDirection: MyContentDirection.end,
       selectId: '0',
       child: const Column(
         children: [
@@ -160,12 +160,12 @@ class MyRadioPageState extends State<MyRadioPage> {
     return Column(
       children: [
         MyRadioGroup(
-          contentDirection: MyContentDirection.right,
+          contentDirection: MyContentDirection.end,
           selectId: 'index:0',
           child: const MyRadio(id: 'index:0', title: 'Single choice'),
         ),
         MyRadioGroup(
-          contentDirection: MyContentDirection.left,
+          contentDirection: MyContentDirection.start,
           selectId: 'index:0',
           child: const MyRadio(
             id: 'index:0',

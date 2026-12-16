@@ -273,7 +273,7 @@ class _CalendarRangePickerDialog extends StatelessWidget {
         Expanded(
           child: MyDialogInfoWidget(
             fullscreen: true,
-            titleAlignment: Alignment.centerLeft,
+            titleAlignment: AlignmentDirectional.centerStart,
             title: MyTranslations.of(context).selectDateRange,
             contentWidget: Column(
               mainAxisSize: MainAxisSize.min,
@@ -324,7 +324,7 @@ class _CalendarRangePickerDialog extends StatelessWidget {
             ),
           ),
         ),
-        MyDialogShrinkButtons(leftBtn: left, rightBtn: right),
+        MyDialogShrinkButtons(leadingBtn: left, trailingBtn: right),
       ],
     );
   }
@@ -492,7 +492,7 @@ class _QuickSelectorWidget extends StatelessWidget {
         if (showQuickSelector ?? true) ...[
           Container(
             width: 145,
-            padding: const EdgeInsets.only(right: 16),
+            padding: const EdgeInsetsDirectional.only(end: 16),
             child: MyQuickSelectorWidget(
               selected: selected,
               ranges: _filteredRanges(context),
@@ -503,7 +503,7 @@ class _QuickSelectorWidget extends StatelessWidget {
             width: 2,
             color: context.colorScheme.border,
             height: double.infinity,
-            margin: const EdgeInsets.only(right: 16),
+            margin: const EdgeInsetsDirectional.only(end: 16),
           ),
         ],
         child.expanded(),
@@ -1535,11 +1535,11 @@ class _DayItemState extends State<_DayItem> {
       itemStyle = itemStyle.apply(color: dayForegroundColor);
       decoration = BoxDecoration(
         color: dayBackgroundColor,
-        borderRadius: BorderRadius.only(
-          topLeft: widget.isSelectedDayStart ? MyRadi.medium : Radius.zero,
-          bottomLeft: widget.isSelectedDayStart ? MyRadi.medium : Radius.zero,
-          topRight: widget.isSelectedDayEnd ? MyRadi.medium : Radius.zero,
-          bottomRight: widget.isSelectedDayEnd ? MyRadi.medium : Radius.zero,
+        borderRadius: BorderRadiusDirectional.only(
+          topStart: widget.isSelectedDayStart ? MyRadi.medium : Radius.zero,
+          bottomStart: widget.isSelectedDayStart ? MyRadi.medium : Radius.zero,
+          topEnd: widget.isSelectedDayEnd ? MyRadi.medium : Radius.zero,
+          bottomEnd: widget.isSelectedDayEnd ? MyRadi.medium : Radius.zero,
         ),
       );
 

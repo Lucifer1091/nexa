@@ -107,7 +107,7 @@ class _MyBadgePageState extends State<MyBadgePage> {
                     ),
                     MyBanner(
                       label: 'Beta',
-                      position: MyBannerPosition.topRight,
+                      position: MyBannerPosition.topEnd,
                       bannerColor: const Color(0xFFF97316),
                       child: _BannerPreviewCard(
                         title: 'Preview',
@@ -148,17 +148,17 @@ class _MyBadgePageState extends State<MyBadgePage> {
 
   Widget _buildRedPointMessageBadge(BuildContext context) {
     return Container(
-      alignment: Alignment.bottomLeft,
-      margin: const EdgeInsets.only(left: 16, right: 16),
+      alignment: AlignmentDirectional.bottomStart,
+      margin: const EdgeInsetsDirectional.only(start: 16, end: 16),
       child: SizedBox(
         height: 24,
         width: 40,
         child: Stack(
-          alignment: Alignment.bottomLeft,
+          alignment: AlignmentDirectional.bottomStart,
           children: [
             MyText('Info'),
-            const Positioned(
-              right: 0,
+            const PositionedDirectional(
+              end: 0,
               top: 0,
               child: MyBadge(MyBadgeType.redPoint),
             ),
@@ -170,16 +170,20 @@ class _MyBadgePageState extends State<MyBadgePage> {
 
   Widget _buildRedPointIconBadge(BuildContext context) {
     return Container(
-      alignment: Alignment.bottomLeft,
-      margin: const EdgeInsets.only(left: 16, right: 16),
+      alignment: AlignmentDirectional.bottomStart,
+      margin: const EdgeInsetsDirectional.only(start: 16, end: 16),
       child: const SizedBox(
         width: 27,
         height: 27,
         child: Stack(
-          alignment: Alignment.bottomLeft,
+          alignment: AlignmentDirectional.bottomStart,
           children: [
             Icon(LucideIcons.bell),
-            Positioned(right: 0, top: 0, child: MyBadge(MyBadgeType.redPoint)),
+            PositionedDirectional(
+              end: 0,
+              top: 0,
+              child: MyBadge(MyBadgeType.redPoint),
+            ),
           ],
         ),
       ),
@@ -188,10 +192,10 @@ class _MyBadgePageState extends State<MyBadgePage> {
 
   Widget _buildRedPointButtonBadge(BuildContext context) {
     return Container(
-      alignment: Alignment.bottomLeft,
-      margin: const EdgeInsets.only(left: 16, right: 16),
+      alignment: AlignmentDirectional.bottomStart,
+      margin: const EdgeInsetsDirectional.only(start: 16, end: 16),
       child: Stack(
-        alignment: Alignment.bottomLeft,
+        alignment: AlignmentDirectional.bottomStart,
         clipBehavior: Clip.none,
         children: [
           MyButton(
@@ -199,7 +203,11 @@ class _MyBadgePageState extends State<MyBadgePage> {
             size: MyButtonSize.large,
             type: MyButtonType.primary,
           ),
-          Positioned(right: -2, top: -2, child: MyBadge(MyBadgeType.redPoint)),
+          PositionedDirectional(
+            end: -2,
+            top: -2,
+            child: MyBadge(MyBadgeType.redPoint),
+          ),
         ],
       ),
     );
@@ -207,17 +215,17 @@ class _MyBadgePageState extends State<MyBadgePage> {
 
   Widget _buildMessageNumberBadge(BuildContext context) {
     return Container(
-      alignment: Alignment.bottomLeft,
-      margin: const EdgeInsets.only(left: 16),
+      alignment: AlignmentDirectional.bottomStart,
+      margin: const EdgeInsetsDirectional.only(start: 16),
       child: SizedBox(
         width: 54,
         height: 36,
         child: Stack(
-          alignment: Alignment.bottomLeft,
+          alignment: AlignmentDirectional.bottomStart,
           children: [
             MyText('Info'),
-            const Positioned(
-              left: 28,
+            const PositionedDirectional(
+              start: 28,
               bottom: 18,
               child: MyBadge(MyBadgeType.message, count: 8),
             ),
@@ -229,17 +237,17 @@ class _MyBadgePageState extends State<MyBadgePage> {
 
   Widget _buildIconNumberBadge(BuildContext context) {
     return Container(
-      alignment: Alignment.bottomLeft,
-      margin: const EdgeInsets.only(left: 16),
+      alignment: AlignmentDirectional.bottomStart,
+      margin: const EdgeInsetsDirectional.only(start: 16),
       child: const SizedBox(
         width: 42,
         height: 36,
         child: Stack(
-          alignment: Alignment.bottomLeft,
+          alignment: AlignmentDirectional.bottomStart,
           children: [
             Icon(LucideIcons.bell),
-            Positioned(
-              left: 18,
+            PositionedDirectional(
+              start: 18,
               bottom: 18,
               child: MyBadge(MyBadgeType.message, count: 8),
             ),
@@ -251,9 +259,9 @@ class _MyBadgePageState extends State<MyBadgePage> {
 
   Widget _buildButtonNumberBadge(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.only(left: 16),
+      padding: const EdgeInsetsDirectional.only(start: 16),
       child: MyBadgeWrapper(
-        right: -4,
+        end: -4,
         top: -4,
         badge: MyBadge(MyBadgeType.message, count: 8),
         child: MyButton(text: 'Button', size: MyButtonSize.large),
@@ -263,18 +271,18 @@ class _MyBadgePageState extends State<MyBadgePage> {
 
   Widget _buildCircleBadge(BuildContext context) {
     return const Padding(
-      padding: EdgeInsets.only(left: 16),
+      padding: EdgeInsetsDirectional.only(start: 16),
       child: Row(
         children: [
           SizedBox(
             width: 48,
             height: 34,
             child: Stack(
-              alignment: Alignment.bottomLeft,
+              alignment: AlignmentDirectional.bottomStart,
               children: [
                 Icon(LucideIcons.bell),
-                Positioned(
-                  left: 18,
+                PositionedDirectional(
+                  start: 18,
                   bottom: 18,
                   child: MyBadge(MyBadgeType.message, count: 16),
                 ),
@@ -288,18 +296,18 @@ class _MyBadgePageState extends State<MyBadgePage> {
 
   Widget _buildSquareBadge(BuildContext context) {
     return Padding(
-      padding: EdgeInsets.only(left: 16),
+      padding: EdgeInsetsDirectional.only(start: 16),
       child: Row(
         children: [
           SizedBox(
             width: 48,
             height: 34,
             child: Stack(
-              alignment: Alignment.bottomLeft,
+              alignment: AlignmentDirectional.bottomStart,
               children: [
                 Icon(LucideIcons.bell),
-                Positioned(
-                  left: 20,
+                PositionedDirectional(
+                  start: 20,
                   bottom: 18,
                   child: MyBadge(
                     MyBadgeType.square,
@@ -317,14 +325,14 @@ class _MyBadgePageState extends State<MyBadgePage> {
 
   Widget _buildBubbleBadge(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.only(left: 16),
+      padding: const EdgeInsetsDirectional.only(start: 16),
       child: Row(
         children: [
           SizedBox(
             width: 67,
             height: 56,
             child: Stack(
-              alignment: Alignment.bottomLeft,
+              alignment: AlignmentDirectional.bottomStart,
               children: [
                 Container(
                   decoration: BoxDecoration(
@@ -335,8 +343,8 @@ class _MyBadgePageState extends State<MyBadgePage> {
                   width: 48,
                   child: const Icon(LucideIcons.shoppingBag),
                 ),
-                const Positioned(
-                  right: 0,
+                const PositionedDirectional(
+                  end: 0,
                   top: 0,
                   child: MyBadge(MyBadgeType.bubble, message: 'Points'),
                 ),
@@ -350,11 +358,11 @@ class _MyBadgePageState extends State<MyBadgePage> {
 
   Widget _buildSubscriptBadge(BuildContext context) {
     return Stack(
-      alignment: Alignment.topRight,
+      alignment: AlignmentDirectional.topEnd,
       children: [
         Container(
-          padding: const EdgeInsets.only(left: 16),
-          alignment: Alignment.centerLeft,
+          padding: const EdgeInsetsDirectional.only(start: 16),
+          alignment: AlignmentDirectional.centerStart,
           color: context.colorScheme.secondary,
           height: 48,
           width: MediaQuery.of(context).size.width,
@@ -367,22 +375,22 @@ class _MyBadgePageState extends State<MyBadgePage> {
 
   Widget _buildLargeBadge(BuildContext context) {
     return Padding(
-      padding: EdgeInsets.only(left: 16),
+      padding: EdgeInsetsDirectional.only(start: 16),
       child: Row(
         children: [
           SizedBox(
             width: 68,
             height: 70,
             child: Stack(
-              alignment: Alignment.bottomLeft,
+              alignment: AlignmentDirectional.bottomStart,
               children: [
                 MyAvatar(
                   size: MyAvatarSize.large,
                   type: MyAvatarType.icon,
                   backgroundColor: context.colorScheme.secondary,
                 ),
-                Positioned(
-                  left: 48,
+                PositionedDirectional(
+                  start: 48,
                   bottom: 48,
                   child: MyBadge(
                     MyBadgeType.message,
@@ -400,22 +408,22 @@ class _MyBadgePageState extends State<MyBadgePage> {
 
   Widget _buildMediumBadge(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.only(left: 16),
+      padding: const EdgeInsetsDirectional.only(start: 16),
       child: Row(
         children: [
           SizedBox(
             width: 120,
             height: 54,
             child: Stack(
-              alignment: Alignment.bottomLeft,
+              alignment: AlignmentDirectional.bottomStart,
               children: [
                 MyAvatar(
                   size: MyAvatarSize.medium,
                   type: MyAvatarType.icon,
                   backgroundColor: context.colorScheme.secondary,
                 ),
-                Positioned(
-                  left: 36,
+                PositionedDirectional(
+                  start: 36,
                   bottom: 36,
                   child: MyBadge(MyBadgeType.message, count: 8),
                 ),
@@ -429,16 +437,20 @@ class _MyBadgePageState extends State<MyBadgePage> {
 
   Widget _buildLessThanMaxCountBadge(BuildContext context) {
     return Container(
-      alignment: Alignment.bottomLeft,
-      margin: const EdgeInsets.only(left: 16, right: 16, bottom: 8),
+      alignment: AlignmentDirectional.bottomStart,
+      margin: const EdgeInsetsDirectional.only(start: 16, end: 16, bottom: 8),
       child: const SizedBox(
         width: 60,
         height: 50,
         child: Stack(
           children: [
-            Positioned(left: 0, bottom: 0, child: Icon(LucideIcons.bell)),
-            Positioned(
-              left: 18,
+            PositionedDirectional(
+              start: 0,
+              bottom: 0,
+              child: Icon(LucideIcons.bell),
+            ),
+            PositionedDirectional(
+              start: 18,
               bottom: 18,
               child: MyBadge(
                 MyBadgeType.square,
@@ -456,16 +468,20 @@ class _MyBadgePageState extends State<MyBadgePage> {
 
   Widget _buildMoreThanMaxCountBadge(BuildContext context) {
     return Container(
-      alignment: Alignment.bottomLeft,
-      margin: const EdgeInsets.only(left: 16, right: 16, bottom: 8),
+      alignment: AlignmentDirectional.bottomStart,
+      margin: const EdgeInsetsDirectional.only(start: 16, end: 16, bottom: 8),
       child: const SizedBox(
         width: 60,
         height: 50,
         child: Stack(
           children: [
-            Positioned(left: 0, bottom: 0, child: Icon(LucideIcons.bell)),
-            Positioned(
-              left: 18,
+            PositionedDirectional(
+              start: 0,
+              bottom: 0,
+              child: Icon(LucideIcons.bell),
+            ),
+            PositionedDirectional(
+              start: 18,
               bottom: 18,
               child: MyBadge(
                 MyBadgeType.square,

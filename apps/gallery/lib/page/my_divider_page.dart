@@ -76,20 +76,20 @@ class MyDividerPage extends StatelessWidget {
     return Column(
       spacing: 16,
       children: [
-        MyDivider(text: 'Left', alignment: MyTextAlignment.left),
+        MyDivider(text: 'Start', alignment: MyTextAlignment.start),
         MyDivider(
           text: 'Center',
           alignment: MyTextAlignment.center,
           type: MyDividerType.dotted,
         ),
         MyDivider(
-          text: 'Right',
-          alignment: MyTextAlignment.right,
+          text: 'End',
+          alignment: MyTextAlignment.end,
           type: MyDividerType.dashed,
         ),
         MyDivider(
-          text: 'Left',
-          alignment: MyTextAlignment.left,
+          text: 'Start',
+          alignment: MyTextAlignment.start,
           type: MyDividerType.wavy,
         ),
         MyDivider(
@@ -109,7 +109,7 @@ class MyDividerPage extends StatelessWidget {
               borderRadius: BorderRadius.circular(8),
             ),
           ),
-          alignment: MyTextAlignment.right,
+          alignment: MyTextAlignment.end,
           type: MyDividerType.dashed,
         ),
       ],
@@ -125,7 +125,7 @@ class MyDividerPage extends StatelessWidget {
           SizedBox.shrink(),
           MyDivider(
             text: 'Text Message',
-            alignment: MyTextAlignment.left,
+            alignment: MyTextAlignment.start,
             direction: Axis.vertical,
           ),
           MyDivider(
@@ -136,13 +136,13 @@ class MyDividerPage extends StatelessWidget {
           ),
           MyDivider(
             text: 'Text Message',
-            alignment: MyTextAlignment.right,
+            alignment: MyTextAlignment.end,
             type: MyDividerType.dashed,
             direction: Axis.vertical,
           ),
           MyDivider(
             text: 'Text Message',
-            alignment: MyTextAlignment.right,
+            alignment: MyTextAlignment.end,
             type: MyDividerType.wavy,
             direction: Axis.vertical,
           ),

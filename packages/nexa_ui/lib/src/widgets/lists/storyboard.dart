@@ -15,6 +15,10 @@ typedef MyStoryBuilder = Widget Function(
 /// each represented by a custom widget. It provides functionality for
 /// auto-play, manual navigation between stories, and displaying
 /// an optional header.
+///
+/// Tapping the reading-end half (the right half in left-to-right text, the
+/// left half in right-to-left text) shows the next story; the other half
+/// shows the previous one. The progress bars fill from the reading start.
 class MyStoryboard extends StatefulWidget {
   /// Default and only constructor
   const MyStoryboard({
@@ -180,8 +184,15 @@ class _MyStoryboardState extends State<MyStoryboard>
                   return GestureDetector(
                     behavior: HitTestBehavior.opaque,
                     onTapUp: (details) {
+                      // The reading-end half advances: the right half in
+                      // left-to-right text, the left half in right-to-left.
                       final midWidth = constraints.maxWidth * .5;
-                      if (details.localPosition.dx > midWidth) {
+                      final rtl =
+                          Directionality.maybeOf(context) == TextDirection.rtl;
+                      final inEndHalf = rtl
+                          ? details.localPosition.dx < midWidth
+                          : details.localPosition.dx > midWidth;
+                      if (inEndHalf) {
                         nextStory();
                       } else {
                         prevStory();
@@ -220,7 +231,7 @@ class _MyStoryboardState extends State<MyStoryboard>
                       (i) => Expanded(
                         child: Container(
                           decoration: widget.unselectedIndicatorDecoration,
-                          alignment: Alignment.centerLeft,
+                          alignment: AlignmentDirectional.centerStart,
                           height: widget.indicatorHeight,
                           child: DecoratedBox(
                             decoration: widget.selectedIndicatorDecoration,

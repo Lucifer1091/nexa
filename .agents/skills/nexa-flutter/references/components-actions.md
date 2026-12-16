@@ -93,7 +93,7 @@ Owned public members:
 - `final int count;`
 - `final int rows;`
 - `static void showGridActionSheet (BuildContext context, {required List<MyActionSheetItem> items, MyActionSheetAlign align = MyActionSheetAlign.center, String? cancelText, bool showCancel = true, MyActionSheetItemCallback? onSelected, bool showOverlay = true, bool closeOnOverlayClick = true, int count = 8, int rows = 2, double itemHeight = 96.0, double itemMinWidth = 80.0, bool scrollable = false, bool showPagination = false, VoidCallback? onCancel, String? description, VoidCallback? onClose, bool useSafeArea = true})`
-- `static void showGroupActionSheet (BuildContext context, {required List<MyActionSheetItem> items, MyActionSheetAlign align = MyActionSheetAlign.left, String? cancelText, bool showCancel = true, MyActionSheetItemCallback? onSelected, bool showOverlay = true, bool closeOnOverlayClick = true, double itemHeight = 96.0, double itemMinWidth = 80.0, VoidCallback? onCancel, VoidCallback? onClose, bool useSafeArea = true})`
+- `static void showGroupActionSheet (BuildContext context, {required List<MyActionSheetItem> items, MyActionSheetAlign align = MyActionSheetAlign.start, String? cancelText, bool showCancel = true, MyActionSheetItemCallback? onSelected, bool showOverlay = true, bool closeOnOverlayClick = true, double itemHeight = 96.0, double itemMinWidth = 80.0, VoidCallback? onCancel, VoidCallback? onClose, bool useSafeArea = true})`
 - `static void showListActionSheet (BuildContext context, {required List<MyActionSheetItem> items, MyActionSheetAlign align = MyActionSheetAlign.center, String? cancelText, bool showCancel = true, VoidCallback? onCancel, MyActionSheetItemCallback? onSelected, bool showOverlay = true, bool closeOnOverlayClick = true, VoidCallback? onClose, bool useSafeArea = true})`
 - `void close ()`
 - `void open ()`
@@ -110,8 +110,8 @@ How the content of a [MyActionSheet] is aligned horizontally.
 
 Owned public members:
 - `center`
-- `left`
-- `right`
+- `end`
+- `start`
 
 ### `MyActionSheetGrid`
 
@@ -157,7 +157,7 @@ Items whose [MyActionSheetItem.group] is null are not shown.
 
 Owned public members:
 - `Widget build (BuildContext context)`
-- `const MyActionSheetGroup ({required this.items, super.key, this.align = MyActionSheetAlign.left, this.cancelText, this.showCancel = true, this.onCancel, this.onSelected, this.itemHeight = 96.0, this.itemMinWidth = 80.0, this.radius = 32.0, this.useSafeArea = true})`
+- `const MyActionSheetGroup ({required this.items, super.key, this.align = MyActionSheetAlign.start, this.cancelText, this.showCancel = true, this.onCancel, this.onSelected, this.itemHeight = 96.0, this.itemMinWidth = 80.0, this.radius = 32.0, this.useSafeArea = true})`
 - `final List<MyActionSheetItem> items;`
 - `final MyActionSheetAlign align;`
 - `final MyActionSheetItemCallback? onSelected;`
@@ -336,7 +336,7 @@ MyButton(
 
 Owned public members:
 - `State<StatefulWidget> createState ()`
-- `const MyButton ({super.key, this.text, this.child, this.enabled = true, this.isExpanded = false, this.isFloating = false, this.size = MyButtonSize.medium, this.type = MyButtonType.primary, this.shape = MyButtonShape.rectangle, this.style, this.textStyle, this.gradient, this.shadows, this.focus = const MyFocusableParams(), this.onTap, this.onLongPress, this.icon, this.iconWidget, this.iconTextSpacing, this.iconPosition = MyButtonIconPosition.left, this.width, this.height, this.margin, this.padding})`
+- `const MyButton ({super.key, this.text, this.child, this.enabled = true, this.isExpanded = false, this.isFloating = false, this.size = MyButtonSize.medium, this.type = MyButtonType.primary, this.shape = MyButtonShape.rectangle, this.style, this.textStyle, this.gradient, this.shadows, this.focus = const MyFocusableParams(), this.onTap, this.onLongPress, this.icon, this.iconWidget, this.iconTextSpacing, this.iconPosition = MyButtonIconPosition.start, this.width, this.height, this.margin, this.padding})`
 - `final EdgeInsetsGeometry? margin;`
 - `final EdgeInsetsGeometry? padding;`
 - `final Gradient? gradient;`
@@ -370,9 +370,12 @@ Owned public members:
 
 Where the icon of a [MyButton] is placed relative to its text.
 
+The values follow the reading direction: in a right-to-left
+[Directionality] the start is on the right.
+
 Owned public members:
-- `left`
-- `right`
+- `end`
+- `start`
 
 ### `MyButtonShape`
 

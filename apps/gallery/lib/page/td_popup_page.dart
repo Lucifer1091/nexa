@@ -35,10 +35,10 @@ class TDPopupPageState extends State<TDPopupPage> {
           title: 'Component Types',
           children: [
             ExampleItem(builder: _buildPopFromTop),
-            ExampleItem(builder: _buildPopFromLeft),
+            ExampleItem(builder: _buildPopFromStart),
             ExampleItem(builder: _buildPopFromCenter),
             ExampleItem(builder: _buildPopFromBottom),
-            ExampleItem(builder: _buildPopFromRight),
+            ExampleItem(builder: _buildPopFromEnd),
           ],
         ),
         ExampleModule(
@@ -47,7 +47,7 @@ class TDPopupPageState extends State<TDPopupPage> {
             ExampleItem(builder: _buildPopFromBottomWithOperationAndTitle),
             ExampleItem(builder: _buildPopFromBottomWithOperation),
             ExampleItem(builder: _buildPopFromBottomWithCloseAndTitle),
-            ExampleItem(builder: _buildPopFromBottomWithCloseAndLeftTitle),
+            ExampleItem(builder: _buildPopFromBottomWithCloseAndStartTitle),
             ExampleItem(builder: _buildPopFromBottomWithClose),
             ExampleItem(builder: _buildPopFromBottomWithTitle),
             ExampleItem(builder: _buildPopFromCenterWithClose),
@@ -73,15 +73,15 @@ class TDPopupPageState extends State<TDPopupPage> {
                     builder: (context) {
                       return MyPopupBottomConfirmPanel(
                         title: 'Title CharacterTitle CharacterTitle CharacterTitle CharacterTitle CharacterTitle CharacterTitle CharacterTitle Character',
-                        leftText: '点这里确认!',
-                        leftTextColor: context.colorScheme.primary,
-                        leftClick: () {
+                        leadingText: '点这里确认!',
+                        leadingTextColor: context.colorScheme.primary,
+                        leadingClick: () {
                           // TDToast.showText('确认', context: context);
                           Navigator.maybePop(context);
                         },
-                        rightText: '关闭',
-                        rightTextColor: MyColors.error.shade500,
-                        rightClick: () {
+                        trailingText: '关闭',
+                        trailingTextColor: MyColors.error.shade500,
+                        trailingClick: () {
                           Navigator.maybePop(context);
                         },
                         child: Container(height: 200),
@@ -175,15 +175,15 @@ class TDPopupPageState extends State<TDPopupPage> {
                           builder: (context) {
                             return MyPopupBottomConfirmPanel(
                               title: 'Title CharacterTitle CharacterTitle CharacterTitle CharacterTitle CharacterTitle CharacterTitle Character',
-                              leftText: '点这里确认!',
-                              leftTextColor: context.colorScheme.primary,
-                              leftClick: () {
+                              leadingText: '点这里确认!',
+                              leadingTextColor: context.colorScheme.primary,
+                              leadingClick: () {
                                 // TDToast.showText('确认', context: context);
                                 Navigator.maybePop(context);
                               },
-                              rightText: '关闭',
-                              rightTextColor: MyColors.error.shade500,
-                              rightClick: () {
+                              trailingText: '关闭',
+                              trailingTextColor: MyColors.error.shade500,
+                              trailingClick: () {
                                 Navigator.maybePop(context);
                               },
                               radius: 6,
@@ -270,7 +270,7 @@ class TDPopupPageState extends State<TDPopupPage> {
                 Navigator.of(context).push(
                   MySlidePopupRoute(
                     modalBarrierColor: MyColors.neutral.shade800,
-                    slideTransitionFrom: MySlideFrom.right,
+                    slideTransitionFrom: MySlideFrom.end,
                     modalTop: renderBox.size.height,
                     builder: (context) {
                       return Container(color: Colors.white, width: 280);
@@ -507,10 +507,10 @@ class TDPopupPageState extends State<TDPopupPage> {
                             return MyPopupBottomConfirmPanel(
                               title: 'Title Character',
                               draggable: true,
-                              leftClick: () {
+                              leadingClick: () {
                                 Navigator.maybePop(context);
                               },
-                              rightClick: () {
+                              trailingClick: () {
                                 // TDToast.showText('确定', context: context);
                                 Navigator.maybePop(context);
                               },
@@ -557,9 +557,9 @@ class TDPopupPageState extends State<TDPopupPage> {
     );
   }
 
-  Widget _buildPopFromLeft(BuildContext context) {
+  Widget _buildPopFromStart(BuildContext context) {
     return MyButton(
-      text: '左侧弹出',
+      text: '起始侧弹出',
       isExpanded: true,
 
       type: MyButtonType.outline,
@@ -568,7 +568,7 @@ class TDPopupPageState extends State<TDPopupPage> {
         Navigator.of(context).push(
           MySlidePopupRoute(
             modalBarrierColor: MyColors.neutral.shade800,
-            slideTransitionFrom: MySlideFrom.left,
+            slideTransitionFrom: MySlideFrom.start,
             builder: (context) {
               return Container(color: Colors.white, width: 280);
             },
@@ -620,9 +620,9 @@ class TDPopupPageState extends State<TDPopupPage> {
     );
   }
 
-  Widget _buildPopFromRight(BuildContext context) {
+  Widget _buildPopFromEnd(BuildContext context) {
     return MyButton(
-      text: '右侧弹出',
+      text: '末尾侧弹出',
       isExpanded: true,
 
       type: MyButtonType.outline,
@@ -631,7 +631,7 @@ class TDPopupPageState extends State<TDPopupPage> {
         Navigator.of(context).push(
           MySlidePopupRoute(
             modalBarrierColor: MyColors.neutral.shade800,
-            slideTransitionFrom: MySlideFrom.right,
+            slideTransitionFrom: MySlideFrom.end,
             builder: (context) {
               return Container(color: Colors.white, width: 280);
             },
@@ -656,10 +656,10 @@ class TDPopupPageState extends State<TDPopupPage> {
             builder: (context) {
               return MyPopupBottomConfirmPanel(
                 title: 'Title Character',
-                leftClick: () {
+                leadingClick: () {
                   Navigator.maybePop(context);
                 },
-                rightClick: () {
+                trailingClick: () {
                   // TDToast.showText('确定', context: context);
                   Navigator.maybePop(context);
                 },
@@ -686,10 +686,10 @@ class TDPopupPageState extends State<TDPopupPage> {
             slideTransitionFrom: MySlideFrom.bottom,
             builder: (context) {
               return MyPopupBottomConfirmPanel(
-                leftClick: () {
+                leadingClick: () {
                   Navigator.maybePop(context);
                 },
-                rightClick: () {
+                trailingClick: () {
                   // TDToast.showText('确定', context: context);
                   Navigator.maybePop(context);
                 },
@@ -729,7 +729,7 @@ class TDPopupPageState extends State<TDPopupPage> {
     );
   }
 
-  Widget _buildPopFromBottomWithCloseAndLeftTitle(BuildContext context) {
+  Widget _buildPopFromBottomWithCloseAndStartTitle(BuildContext context) {
     return MyButton(
       text: '底部弹出层-带左边Title及关闭',
       isExpanded: true,
@@ -744,7 +744,7 @@ class TDPopupPageState extends State<TDPopupPage> {
             builder: (context) {
               return MyPopupBottomDisplayPanel(
                 title: 'Title Character',
-                titleLeft: true,
+                titleAtStart: true,
                 closeClick: () {
                   Navigator.maybePop(context);
                 },

@@ -28,8 +28,8 @@ class MyNoticeBarStyle {
     required this.context,
     this.backgroundColor,
     this.textStyle,
-    this.leftIconColor,
-    this.rightIconColor,
+    this.leadingIconColor,
+    this.trailingIconColor,
     this.padding,
   });
 
@@ -40,40 +40,40 @@ class MyNoticeBarStyle {
     required this.context,
     MyNoticeBarTheme? theme = MyNoticeBarTheme.info,
   }) {
-    rightIconColor = context.colorScheme.secondaryForeground;
+    trailingIconColor = context.colorScheme.secondaryForeground;
 
     switch (theme) {
       case MyNoticeBarTheme.warning:
         if (context.colorScheme.brightness == Brightness.dark) {
-          leftIconColor = MyColors.warning.shade50;
+          leadingIconColor = MyColors.warning.shade50;
           backgroundColor = MyColors.warning.shade900;
         } else {
-          leftIconColor = MyColors.warning;
+          leadingIconColor = MyColors.warning;
           backgroundColor = MyColors.warning.shade50;
         }
       case MyNoticeBarTheme.error:
         if (context.colorScheme.brightness == Brightness.dark) {
-          leftIconColor = MyColors.error.shade50;
+          leadingIconColor = MyColors.error.shade50;
           backgroundColor = MyColors.error.shade700;
         } else {
-          leftIconColor = MyColors.error.shade500;
+          leadingIconColor = MyColors.error.shade500;
           backgroundColor = MyColors.error.shade50;
         }
       case MyNoticeBarTheme.success:
         if (context.colorScheme.brightness == Brightness.dark) {
-          leftIconColor = MyColors.green.shade50;
+          leadingIconColor = MyColors.green.shade50;
           backgroundColor = MyColors.green.shade900;
         } else {
-          leftIconColor = MyColors.green.shade600;
+          leadingIconColor = MyColors.green.shade600;
           backgroundColor = MyColors.green.shade50;
         }
       case MyNoticeBarTheme.info:
       case null:
         if (context.colorScheme.brightness == Brightness.dark) {
-          leftIconColor = MyColors.blue.shade50;
+          leadingIconColor = MyColors.blue.shade50;
           backgroundColor = MyColors.blue.shade900;
         } else {
-          leftIconColor = MyColors.blue;
+          leadingIconColor = MyColors.blue;
           backgroundColor = MyColors.blue.shade50;
         }
     }
@@ -85,11 +85,11 @@ class MyNoticeBarStyle {
   /// The background color of the bar.
   Color? backgroundColor;
 
-  /// The color of the icon before the content.
-  Color? leftIconColor;
+  /// The color of the icon before the content (at the reading start).
+  Color? leadingIconColor;
 
-  /// The color of the icon after the content.
-  Color? rightIconColor;
+  /// The color of the icon after the content (at the reading end).
+  Color? trailingIconColor;
 
   /// The padding inside the bar.
   ///
@@ -106,7 +106,7 @@ class MyNoticeBarStyle {
   /// The padding to use, which is [padding] or the default.
   EdgeInsetsGeometry get getPadding =>
       padding ??
-      const EdgeInsets.only(top: 13, bottom: 13, left: 16, right: 12);
+      const EdgeInsetsDirectional.only(top: 13, bottom: 13, start: 16, end: 12);
 
   /// The text style to use, which is [textStyle] or the default.
   TextStyle get getTextStyle =>

@@ -362,7 +362,6 @@ class MyOtpState extends State<MyOtp> {
         disabled: !widget.enabled,
         child: Row(
           spacing: effectiveGap,
-          textDirection: TextDirection.ltr,
           mainAxisSize: MainAxisSize.min,
           children: widget.children,
         ),
@@ -404,11 +403,7 @@ class _MyOtpGroupState extends State<MyOtpGroup> {
 
   @override
   Widget build(BuildContext context) {
-    return Row(
-      textDirection: TextDirection.ltr,
-      mainAxisSize: MainAxisSize.min,
-      children: widget.children,
-    );
+    return Row(mainAxisSize: MainAxisSize.min, children: widget.children);
   }
 }
 
@@ -487,24 +482,24 @@ class MyOtpSlot extends StatefulWidget {
   /// {@template MyOtpSlot.firstRadius}
   /// The radius applied to the first slot of each group
   /// {@endtemplate}
-  final BorderRadius? firstRadius;
+  final BorderRadiusGeometry? firstRadius;
 
   /// {@template MyOtpSlot.lastRadius}
   /// The radius applied to the last slot of each group
   /// {@endtemplate}
-  final BorderRadius? lastRadius;
+  final BorderRadiusGeometry? lastRadius;
 
   /// {@template MyOtpSlot.singleRadius}
   /// The radius applied to the single slot of each group.
   /// Used only if the group has only one slot
   /// {@endtemplate}
-  final BorderRadius? singleRadius;
+  final BorderRadiusGeometry? singleRadius;
 
   /// {@template MyOtpSlot.middleRadius}
   /// The radius applied to the middle slots of each group.
   /// If there are 4 slots in a group, the middle slots are the 2nd and 3rd
   /// {@endtemplate}
-  final BorderRadius? middleRadius;
+  final BorderRadiusGeometry? middleRadius;
 
   /// {@template MyOtpSlot.initialValue}
   /// The initial value of the slot.
@@ -550,12 +545,20 @@ class _MyOtpSlotState extends State<MyOtpSlot> {
         onKeyEvent: (node, event) {
           // Handle the arrow keys
           if (event is KeyUpEvent) return KeyEventResult.ignored;
+          // Slots follow the reading direction, so in RTL the left arrow
+          // moves to the next slot and the right arrow to the previous one.
+          final isRtl =
+              mounted && Directionality.maybeOf(context) == TextDirection.rtl;
           if (event.logicalKey == LogicalKeyboardKey.arrowLeft) {
-            otpProvider.jumpToPreviousSlot();
+            isRtl
+                ? otpProvider.jumpToNextSlot()
+                : otpProvider.jumpToPreviousSlot();
             return KeyEventResult.handled;
           }
           if (event.logicalKey == LogicalKeyboardKey.arrowRight) {
-            otpProvider.jumpToNextSlot();
+            isRtl
+                ? otpProvider.jumpToPreviousSlot()
+                : otpProvider.jumpToNextSlot();
             return KeyEventResult.handled;
           }
           return KeyEventResult.ignored;
@@ -597,16 +600,16 @@ class _MyOtpSlotState extends State<MyOtpSlot> {
 
     final firstRadius =
         widget.firstRadius ??
-        BorderRadius.only(
-          topLeft: MyBorderRadius.medium.topLeft,
-          bottomLeft: MyBorderRadius.medium.bottomLeft,
+        BorderRadiusDirectional.only(
+          topStart: MyBorderRadius.medium.topLeft,
+          bottomStart: MyBorderRadius.medium.bottomLeft,
         );
 
     final lastRadius =
         widget.lastRadius ??
-        BorderRadius.only(
-          topRight: MyBorderRadius.medium.topRight,
-          bottomRight: MyBorderRadius.medium.bottomRight,
+        BorderRadiusDirectional.only(
+          topEnd: MyBorderRadius.medium.topRight,
+          bottomEnd: MyBorderRadius.medium.bottomRight,
         );
 
     final singleRadius = widget.singleRadius ?? MyBorderRadius.medium;
@@ -618,7 +621,7 @@ class _MyOtpSlotState extends State<MyOtpSlot> {
 
     final isFirstInGroup = index % lastIndexForGroup == 0;
 
-    final BorderRadius effectiveRadius;
+    final BorderRadiusGeometry effectiveRadius;
 
     if (isFirstInGroup && isLastInGroup) {
       // Radius on all the sides
@@ -644,13 +647,20 @@ class _MyOtpSlotState extends State<MyOtpSlot> {
     final effectiveWidth = widget.width ?? 40.0;
     final effectiveHeight = widget.height ?? 40.0;
 
+    // Every slot draws its end side; the first slot of a group also draws its
+    // start side, so neighbouring slots never double up.
+    final endSide = MyBorderSide(color: theme.colorScheme.border, width: 1);
+    final startSide = isFirstInGroup
+        ? MyBorderSide(color: theme.colorScheme.border, width: 1)
+        : MyBorderSide.none;
+
     final defaultDecoration = MyDecoration(
       disableSecondaryBorder: true,
       focusedBorder: MyBorder.all(color: theme.colorScheme.primary, width: 2),
       border: MyBorder(
         top: MyBorderSide(color: theme.colorScheme.border, width: 1),
         bottom: MyBorderSide(color: theme.colorScheme.border, width: 1),
-        right: MyBorderSide(color: theme.colorScheme.border, width: 1),
+        end: endSide,
         padding: const EdgeInsets.all(1),
       ),
     );
@@ -658,12 +668,7 @@ class _MyOtpSlotState extends State<MyOtpSlot> {
         .merge(widget.decoration)
         .merge(
           MyDecoration(
-            border: MyBorder(
-              radius: effectiveRadius,
-              left: isFirstInGroup
-                  ? MyBorderSide(color: theme.colorScheme.border, width: 1)
-                  : MyBorderSide.none,
-            ),
+            border: MyBorder(radius: effectiveRadius, start: startSide),
             focusedBorder: MyBorder(radius: effectiveRadius),
           ),
         );

@@ -388,7 +388,7 @@ class MyAvatar extends StatelessWidget {
     }
 
     final positioning = isHorizontal
-        ? Positioned(left: offset, child: buildAvatarContent())
+        ? PositionedDirectional(start: offset, child: buildAvatarContent())
         : Positioned(top: offset, child: buildAvatarContent());
 
     return positioning;
@@ -500,7 +500,7 @@ class MyAvatar extends StatelessWidget {
     }
 
     final positioning = isHorizontal
-        ? Positioned(left: offset, child: buildContent())
+        ? PositionedDirectional(start: offset, child: buildContent())
         : Positioned(top: offset, child: buildContent());
 
     return positioning;

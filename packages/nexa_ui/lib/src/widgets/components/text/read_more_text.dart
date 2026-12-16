@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:flutter/gestures.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:nexa_theme/nexa_theme.dart';
@@ -171,7 +173,8 @@ class MyReadMoreTextState extends State<MyReadMoreText> {
     if (cached != null && _measureKey == key) return cached;
     _measureCount++;
 
-    // Layout and measure link
+    // Layout and measure link at its natural width (a tight minWidth would
+    // make it as wide as the line).
     final TextPainter textPainter = TextPainter(
       text: key.link,
       textAlign: key.textAlign,
@@ -180,7 +183,7 @@ class MyReadMoreTextState extends State<MyReadMoreText> {
       maxLines: key.maxLines,
       ellipsis: key.ellipsis,
       locale: key.locale,
-    )..layout(minWidth: key.minWidth, maxWidth: key.maxWidth);
+    )..layout(maxWidth: key.maxWidth);
 
     final linkSize = textPainter.size;
 
@@ -195,16 +198,36 @@ class MyReadMoreTextState extends State<MyReadMoreText> {
     bool linkLongerThanLine = false;
     int? endIndex;
 
+    // The link replaces the reading end of the last visible line. Find where
+    // that line ends logically, then step inward from its caret by the link
+    // width: to the left when the line runs left-to-right, to the right when
+    // it runs right-to-left (whatever the paragraph direction is).
+    final double lastLineY = textSize.height - 1;
+    final TextRange lastLine = textPainter.getLineBoundary(
+      textPainter.getPositionForOffset(Offset(0, lastLineY)),
+    );
+    final double startX = textPainter
+        .getOffsetForCaret(TextPosition(offset: lastLine.start), Rect.zero)
+        .dx;
+    final double endX = textPainter
+        .getOffsetForCaret(
+          TextPosition(offset: lastLine.end, affinity: TextAffinity.upstream),
+          Rect.zero,
+        )
+        .dx;
+    final bool lineRunsLeftward = endX < startX;
     if (linkSize.width < key.maxWidth) {
       final pos = textPainter.getPositionForOffset(
-        Offset(textSize.width - linkSize.width, textSize.height),
+        Offset(
+          lineRunsLeftward
+              ? endX + linkSize.width
+              : max(0, endX - linkSize.width),
+          lastLineY,
+        ),
       );
       endIndex = textPainter.getOffsetBefore(pos.offset);
     } else {
-      final pos = textPainter.getPositionForOffset(
-        textSize.bottomLeft(Offset.zero),
-      );
-      endIndex = pos.offset;
+      endIndex = lastLine.start;
       linkLongerThanLine = true;
     }
 

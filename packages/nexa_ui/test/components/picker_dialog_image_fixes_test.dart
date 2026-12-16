@@ -146,16 +146,16 @@ void main() {
       return dx;
     }
 
-    testWidgets('slideLeftRight comes in from the left', (tester) async {
+    testWidgets('slideStartEnd comes in from the left', (tester) async {
       expect(
-        await midSlideDx(tester, MyDialogAnimation.slideLeftRight),
+        await midSlideDx(tester, MyDialogAnimation.slideStartEnd),
         lessThan(0),
       );
     });
 
-    testWidgets('slideRightLeft comes in from the right', (tester) async {
+    testWidgets('slideEndStart comes in from the right', (tester) async {
       expect(
-        await midSlideDx(tester, MyDialogAnimation.slideRightLeft),
+        await midSlideDx(tester, MyDialogAnimation.slideEndStart),
         greaterThan(0),
       );
     });

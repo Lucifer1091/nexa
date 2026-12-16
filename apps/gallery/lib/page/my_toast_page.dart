@@ -91,56 +91,56 @@ class MyToastPage extends StatelessWidget {
         MyButton(
           size: MyButtonSize.large,
           type: MyButtonType.outline,
-          text: 'Bottom Left',
+          text: 'Bottom Start',
           onTap: () {
             MyToast.simple(
               context: context,
               title: title,
               subtitle: subtitle,
               action: button,
-              toastAlignment: Alignment.bottomLeft,
+              toastAlignment: AlignmentDirectional.bottomStart,
             );
           },
         ),
         MyButton(
           size: MyButtonSize.large,
           type: MyButtonType.outline,
-          text: 'Bottom Right',
+          text: 'Bottom End',
           onTap: () {
             MyToast.simple(
               context: context,
               title: title,
               subtitle: subtitle,
               action: button,
-              toastAlignment: Alignment.bottomRight,
+              toastAlignment: AlignmentDirectional.bottomEnd,
             );
           },
         ),
         MyButton(
           size: MyButtonSize.large,
           type: MyButtonType.outline,
-          text: 'Top Left',
+          text: 'Top Start',
           onTap: () {
             MyToast.simple(
               context: context,
               title: title,
               subtitle: subtitle,
               action: button,
-              toastAlignment: Alignment.topLeft,
+              toastAlignment: AlignmentDirectional.topStart,
             );
           },
         ),
         MyButton(
           size: MyButtonSize.large,
           type: MyButtonType.outline,
-          text: 'Top Right',
+          text: 'Top End',
           onTap: () {
             MyToast.simple(
               context: context,
               title: title,
               subtitle: subtitle,
               action: button,
-              toastAlignment: Alignment.topRight,
+              toastAlignment: AlignmentDirectional.topEnd,
             );
           },
         ),

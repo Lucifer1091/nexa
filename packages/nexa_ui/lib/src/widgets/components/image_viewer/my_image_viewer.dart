@@ -8,12 +8,16 @@ import '../../common/my_gesture_detector.dart';
 import '../image/my_image.dart';
 
 /// The edge of a [MyImageViewer] along which the thumbnails are laid out.
+///
+/// [start] and [end] follow the ambient [Directionality].
 enum MyThumbnailAlignment {
-  /// Thumbnails run vertically along the left edge.
-  left,
+  /// Thumbnails run vertically along the reading-start edge (the left in
+  /// left-to-right layouts, the right in right-to-left layouts).
+  start,
 
-  /// Thumbnails run vertically along the right edge.
-  right,
+  /// Thumbnails run vertically along the reading-end edge (the right in
+  /// left-to-right layouts, the left in right-to-left layouts).
+  end,
 
   /// Thumbnails run horizontally along the bottom edge.
   bottom,
@@ -216,8 +220,8 @@ class _MyImageViewerState extends State<MyImageViewer> {
     if (widget.builder != null) {
       final bool isVertical = switch (widget.thumbnailAlignment) {
         MyThumbnailAlignment.bottom => false,
-        MyThumbnailAlignment.left => true,
-        MyThumbnailAlignment.right => true,
+        MyThumbnailAlignment.start => true,
+        MyThumbnailAlignment.end => true,
       };
 
       return widget.builder!.call(
@@ -253,15 +257,15 @@ class _MyImageViewerState extends State<MyImageViewer> {
         right: 0,
         child: _buildThumbnail(isVertical: false),
       ),
-      MyThumbnailAlignment.left => Positioned(
+      MyThumbnailAlignment.start => PositionedDirectional(
         top: 5,
-        left: 10,
+        start: 10,
         bottom: 5,
         child: _buildThumbnail(isVertical: true),
       ),
-      MyThumbnailAlignment.right => Positioned(
+      MyThumbnailAlignment.end => PositionedDirectional(
         top: 5,
-        right: 10,
+        end: 10,
         bottom: 5,
         child: _buildThumbnail(isVertical: true),
       ),
@@ -285,17 +289,19 @@ class _MyImageViewerState extends State<MyImageViewer> {
           )
         : AspectRatio(
             aspectRatio: widget.aspectRatio,
+            // A Row follows the ambient Directionality, so the start strip is
+            // on the right in right-to-left layouts, matching overSlider.
             child: Row(
               children: [
                 if (widget.showThumbnails &&
-                    widget.thumbnailAlignment == MyThumbnailAlignment.left)
+                    widget.thumbnailAlignment == MyThumbnailAlignment.start)
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 5),
                     child: _buildThumbnail(isVertical: true),
                   ),
                 Expanded(child: _buildImageSlider()),
                 if (widget.showThumbnails &&
-                    widget.thumbnailAlignment == MyThumbnailAlignment.right)
+                    widget.thumbnailAlignment == MyThumbnailAlignment.end)
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 5),
                     child: _buildThumbnail(isVertical: true),

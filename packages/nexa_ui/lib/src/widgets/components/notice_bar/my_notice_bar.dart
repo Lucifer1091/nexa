@@ -35,8 +35,8 @@ class MyNoticeBar extends StatefulWidget {
     super.key,
     this.content,
     this.style,
-    this.left,
-    this.right,
+    this.leading,
+    this.trailing,
     this.speed = 50,
     this.interval = 3000,
     this.marquee = false,
@@ -62,15 +62,20 @@ class MyNoticeBar extends StatefulWidget {
   /// If null, the style of [theme] is used.
   final MyNoticeBarStyle? style;
 
-  /// Left content (custom left content, higher priority than prefixIcon)
-  final Widget? left;
+  /// Custom content before the text, at the reading start (the left in a
+  /// left-to-right layout); takes priority over [prefixIcon].
+  final Widget? leading;
 
-  /// Right content (custom right content, higher priority than suffixIcon)
-  final Widget? right;
+  /// Custom content after the text, at the reading end (the right in a
+  /// left-to-right layout); takes priority over [suffixIcon].
+  final Widget? trailing;
 
   /// Whether the content scrolls automatically. Defaults to false.
   ///
-  /// With [Axis.horizontal] the text moves continuously at [speed]. With
+  /// With [Axis.horizontal] the text moves continuously at [speed] in the
+  /// reading direction: it enters from the reading end and leaves at the
+  /// start, so it moves right to left in a left-to-right layout and left to
+  /// right in right-to-left. With
   /// [Axis.vertical] the bar steps through the strings of [content] every
   /// [interval] milliseconds.
   final bool marquee;
@@ -91,19 +96,19 @@ class MyNoticeBar extends StatefulWidget {
   /// [MyNoticeBarTheme.info].
   final MyNoticeBarTheme theme;
 
-  /// The icon shown before the content, unless [left] is set.
+  /// The icon shown before the content, unless [leading] is set.
   final IconData? prefixIcon;
 
-  /// The icon shown after the content, unless [right] is set.
+  /// The icon shown after the content, unless [trailing] is set.
   final IconData? suffixIcon;
 
   /// Called when the bar is tapped.
   final VoidCallback? onTap;
 
-  /// Called when the [prefixIcon] or [left] widget is tapped.
+  /// Called when the [prefixIcon] or [leading] widget is tapped.
   final VoidCallback? onPrefixTap;
 
-  /// Called when the [suffixIcon] or [right] widget is tapped.
+  /// Called when the [suffixIcon] or [trailing] widget is tapped.
   final VoidCallback? onSuffixTap;
 
   /// Text height (When using prefixIcon or suffixIcon, the icon size value
@@ -193,8 +198,8 @@ class _MyNoticeBarState extends State<MyNoticeBar> {
     return !_sameContent(oldWidget.content, widget.content) ||
         !_sameLayoutStyle(oldWidget.style, widget.style) ||
         oldWidget.theme != widget.theme ||
-        !_sameSideWidget(oldWidget.left, widget.left) ||
-        !_sameSideWidget(oldWidget.right, widget.right) ||
+        !_sameSideWidget(oldWidget.leading, widget.leading) ||
+        !_sameSideWidget(oldWidget.trailing, widget.trailing) ||
         oldWidget.prefixIcon != widget.prefixIcon ||
         oldWidget.suffixIcon != widget.suffixIcon ||
         oldWidget.marquee != widget.marquee ||
@@ -277,24 +282,24 @@ class _MyNoticeBarState extends State<MyNoticeBar> {
 
   String get _primaryContent => _contents.isEmpty ? '' : _contents.first;
 
-  Widget? get _leftWidget {
-    if (widget.left != null) return widget.left;
+  Widget? get _leadingWidget {
+    if (widget.leading != null) return widget.leading;
     if (widget.prefixIcon == null) return null;
 
     return Icon(
       widget.prefixIcon,
-      color: _style.leftIconColor,
+      color: _style.leadingIconColor,
       size: widget.height,
     );
   }
 
-  Widget? get _rightWidget {
-    if (widget.right != null) return widget.right;
+  Widget? get _trailingWidget {
+    if (widget.trailing != null) return widget.trailing;
     if (widget.suffixIcon == null) return null;
 
     return Icon(
       widget.suffixIcon,
-      color: _style.rightIconColor,
+      color: _style.trailingIconColor,
       size: widget.height,
     );
   }
@@ -418,7 +423,7 @@ class _MyNoticeBarState extends State<MyNoticeBar> {
     final textPainter = TextPainter(
       text: TextSpan(text: text, style: _style.getTextStyle),
       locale: Localizations.localeOf(context),
-      textDirection: TextDirection.ltr,
+      textDirection: Directionality.of(context),
       maxLines: maxLines,
     )..layout(maxWidth: maxWidth);
     final size = textPainter.size;
@@ -483,7 +488,7 @@ class _MyNoticeBarState extends State<MyNoticeBar> {
     final Widget baseText = SizedBox(
       height: textHeight,
       child: Align(
-        alignment: Alignment.centerLeft,
+        alignment: AlignmentDirectional.centerStart,
         child: SizedBox(
           height: textHeight,
           child: _buildText(
@@ -532,7 +537,7 @@ class _MyNoticeBarState extends State<MyNoticeBar> {
                     SizedBox(
                       height: widget.height,
                       child: Align(
-                        alignment: Alignment.centerLeft,
+                        alignment: AlignmentDirectional.centerStart,
                         child: _buildText(
                           content,
                           maxLines: 1,
@@ -544,7 +549,7 @@ class _MyNoticeBarState extends State<MyNoticeBar> {
                     key: _contentKey,
                     height: widget.height,
                     child: Align(
-                      alignment: Alignment.centerLeft,
+                      alignment: AlignmentDirectional.centerStart,
                       child: _buildText(
                         _contents.first,
                         maxLines: 1,
@@ -562,25 +567,25 @@ class _MyNoticeBarState extends State<MyNoticeBar> {
 
   @override
   Widget build(BuildContext context) {
-    final leftWidget = _leftWidget;
-    final rightWidget = _rightWidget;
+    final leadingWidget = _leadingWidget;
+    final trailingWidget = _trailingWidget;
 
     return Container(
       padding: _style.getPadding,
       decoration: BoxDecoration(color: _style.backgroundColor),
       child: Row(
         children: [
-          if (leftWidget != null)
+          if (leadingWidget != null)
             Container(
-              margin: const EdgeInsets.only(right: 8),
-              child: leftWidget,
+              margin: const EdgeInsetsDirectional.only(end: 8),
+              child: leadingWidget,
             ).clickable(onTap: widget.onPrefixTap ?? widget.onTap),
           Expanded(
             key: _viewportKey,
             child: _contentWidget().clickable(onTap: widget.onTap),
           ),
-          if (rightWidget != null)
-            rightWidget.clickable(onTap: widget.onSuffixTap ?? widget.onTap),
+          if (trailingWidget != null)
+            trailingWidget.clickable(onTap: widget.onSuffixTap ?? widget.onTap),
         ],
       ),
     );

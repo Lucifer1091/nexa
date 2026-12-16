@@ -75,12 +75,15 @@ enum MyButtonShape {
 }
 
 /// Where the icon of a [MyButton] is placed relative to its text.
+///
+/// The values follow the reading direction: in a right-to-left
+/// [Directionality] the start is on the right.
 enum MyButtonIconPosition {
-  /// Before the text.
-  left,
+  /// Before the text (on the left in LTR, on the right in RTL).
+  start,
 
-  /// After the text.
-  right,
+  /// After the text (on the right in LTR, on the left in RTL).
+  end,
 }
 
 /// A button with a text label and/or icon, available in several visual
@@ -121,7 +124,7 @@ class MyButton extends StatefulWidget {
     this.icon,
     this.iconWidget,
     this.iconTextSpacing,
-    this.iconPosition = MyButtonIconPosition.left,
+    this.iconPosition = MyButtonIconPosition.start,
     this.width,
     this.height,
     this.margin,
@@ -186,6 +189,11 @@ class MyButton extends StatefulWidget {
 
   /// An icon shown next to [text], sized according to [size].
   ///
+  /// Mirrored in RTL when its [IconData.matchTextDirection] is true (as
+  /// [Icon] does). Lucide icons do not set it: for a directional Lucide icon
+  /// (an arrow or chevron), pick the icon by direction or pass a mirrored
+  /// [iconWidget].
+  ///
   /// Ignored when [child] or [iconWidget] is set.
   final IconData? icon;
 
@@ -195,7 +203,7 @@ class MyButton extends StatefulWidget {
   /// The space between the icon and [text]; defaults to 8.
   final double? iconTextSpacing;
 
-  /// Whether the icon is shown before or after [text].
+  /// Whether the icon is shown before or after [text], in reading order.
   final MyButtonIconPosition? iconPosition;
 
   /// The padding between the button's edge and its content.
@@ -396,7 +404,7 @@ class _MyButtonState extends State<MyButton> {
 
     final children = <Widget>[];
 
-    if (icon != null && widget.iconPosition == MyButtonIconPosition.left) {
+    if (icon != null && widget.iconPosition == MyButtonIconPosition.start) {
       children.add(icon);
     }
 
@@ -408,7 +416,7 @@ class _MyButtonState extends State<MyButton> {
       children.add(text);
     }
 
-    if (icon != null && widget.iconPosition == MyButtonIconPosition.right) {
+    if (icon != null && widget.iconPosition == MyButtonIconPosition.end) {
       children.add(icon);
     }
 
@@ -428,7 +436,12 @@ class _MyButtonState extends State<MyButton> {
       return widget.iconWidget;
     }
     if (widget.icon != null) {
-      return RichText(
+      // The glyph is drawn as text, which ignores IconData.matchTextDirection;
+      // mirror it here like Icon does.
+      final mirror =
+          widget.icon!.matchTextDirection &&
+          Directionality.maybeOf(context) == TextDirection.rtl;
+      final glyph = RichText(
         overflow: TextOverflow.visible,
         text: TextSpan(
           text: String.fromCharCode(widget.icon!.codePoint),
@@ -442,6 +455,7 @@ class _MyButtonState extends State<MyButton> {
           ),
         ),
       );
+      return mirror ? Transform.flip(flipX: true, child: glyph) : glyph;
     }
     return null;
   }
@@ -516,7 +530,7 @@ class _MyButtonState extends State<MyButton> {
     if (widget.margin != null) return widget.margin;
 
     return widget.isExpanded
-        ? const EdgeInsets.only(left: 16, right: 16)
+        ? const EdgeInsets.symmetric(horizontal: 16)
         : null;
   }
 
@@ -557,11 +571,9 @@ class _MyButtonState extends State<MyButton> {
       if (verticalPadding < 0) verticalPadding = 0;
     }
 
-    return EdgeInsets.only(
-      left: horizontalPadding,
-      right: horizontalPadding,
-      bottom: verticalPadding,
-      top: verticalPadding,
+    return EdgeInsets.symmetric(
+      horizontal: horizontalPadding,
+      vertical: verticalPadding,
     );
   }
 

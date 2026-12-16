@@ -10,8 +10,8 @@ class MyCellStyle {
   /// (see [defaultStyle]) after the given values are assigned, replacing them.
   MyCellStyle({
     this.context,
-    this.leftIconColor,
-    this.rightIconColor,
+    this.leadingIconColor,
+    this.trailingIconColor,
     this.titleStyle,
     this.requiredStyle,
     this.descriptionStyle,
@@ -40,10 +40,10 @@ class MyCellStyle {
   BuildContext? context;
 
   /// The color of the leading icon.
-  Color? leftIconColor;
+  Color? leadingIconColor;
 
   /// The color of the trailing icon.
-  Color? rightIconColor;
+  Color? trailingIconColor;
 
   /// The text style of the cell title.
   TextStyle? titleStyle;
@@ -94,8 +94,8 @@ class MyCellStyle {
   void defaultStyle(BuildContext context) {
     backgroundColor = context.colorScheme.background;
     hoverColor = context.colorScheme.muted.scaleAlpha(0.8);
-    leftIconColor = context.colorScheme.primary;
-    rightIconColor = context.colorScheme.primary;
+    leadingIconColor = context.colorScheme.primary;
+    trailingIconColor = context.colorScheme.primary;
     titleStyle = context.textTheme.bodyLarge.copyWith(
       color: context.colorScheme.foreground,
     );
@@ -117,10 +117,10 @@ class MyCellStyle {
     );
     padding = const EdgeInsets.all(16);
     cardBorderRadius = MyBorderRadius.large;
-    cardPadding = const EdgeInsets.only(left: 16, right: 16);
-    titlePadding = const EdgeInsets.only(
-      left: 16,
-      right: 16,
+    cardPadding = const EdgeInsets.symmetric(horizontal: 16);
+    titlePadding = const EdgeInsetsDirectional.only(
+      start: 16,
+      end: 16,
       top: 24,
       bottom: 8,
     );
@@ -130,8 +130,8 @@ class MyCellStyle {
   /// Returns a copy of this style with the given values replaced.
   MyCellStyle copyWith({
     BuildContext? context,
-    Color? leftIconColor,
-    Color? rightIconColor,
+    Color? leadingIconColor,
+    Color? trailingIconColor,
     TextStyle? titleStyle,
     TextStyle? requiredStyle,
     TextStyle? descriptionStyle,
@@ -150,8 +150,8 @@ class MyCellStyle {
   }) {
     return MyCellStyle(
       context: context ?? this.context,
-      leftIconColor: leftIconColor ?? this.leftIconColor,
-      rightIconColor: rightIconColor ?? this.rightIconColor,
+      leadingIconColor: leadingIconColor ?? this.leadingIconColor,
+      trailingIconColor: trailingIconColor ?? this.trailingIconColor,
       titleStyle: titleStyle ?? this.titleStyle,
       requiredStyle: requiredStyle ?? this.requiredStyle,
       descriptionStyle: descriptionStyle ?? this.descriptionStyle,

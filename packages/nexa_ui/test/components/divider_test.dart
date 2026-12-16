@@ -77,7 +77,7 @@ void main() {
       size: const Size(1600, 4000),
       scrollable: true,
     );
-    expect(find.text('MyDividerType.solid MyTextAlignment.left'), findsOne);
+    expect(find.text('MyDividerType.solid MyTextAlignment.start'), findsOne);
     expect(find.text('hidden line'), findsOneWidget);
     await disposeApp(tester);
   });

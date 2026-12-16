@@ -70,7 +70,10 @@ class MyGradientWidget extends StatelessWidget {
 
     final maskedChild = ShaderMask(
       blendMode: blendMode,
-      shaderCallback: gradient.createShader,
+      shaderCallback: (bounds) => gradient.createShader(
+        bounds,
+        textDirection: Directionality.maybeOf(context),
+      ),
       child: alignedChild,
     );
 

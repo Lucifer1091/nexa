@@ -239,10 +239,10 @@ Describes whether and where to show a badge on another widget.
 Used by components that can display a badge, such as navigation items.
 
 Owned public members:
-- `const MyBadgeConfig ({this.enabled = true, this.top, this.right, MyBadge? badge})`
+- `const MyBadgeConfig ({this.enabled = true, this.top, this.end, MyBadge? badge})`
 - `final MyBadge badge;`
 - `final bool enabled;`
-- `final double? right;`
+- `final double? end;`
 - `final double? top;`
 
 ### `MyBadgeSize`
@@ -284,14 +284,16 @@ Owned public members:
 Overlays an optional [MyBadge] on a [child].
 
 When [badge] is null only [child] is built. The badge is positioned with
-[top], [right], [left] and [bottom] relative to the child's stack.
+[top], [end], [start] and [bottom] relative to the child's stack. [start]
+and [end] follow the ambient [Directionality]: in right-to-left layouts
+[end] measures from the left edge.
 
 Owned public members:
 - `Widget build (BuildContext context)`
-- `const MyBadgeWrapper ({required this.child, this.badge, super.key, this.top, this.right, this.left, this.bottom, this.height, this.width})`
+- `const MyBadgeWrapper ({required this.child, this.badge, super.key, this.top, this.end, this.start, this.bottom, this.height, this.width})`
 - `final MyBadge? badge;`
 - `final Widget child;`
-- `final double? top, right, left, bottom, height, width;`
+- `final double? top, end, start, bottom, height, width;`
 
 ### `MyBanner`
 
@@ -307,7 +309,7 @@ The ribbon only appears when [label] is not empty.
 ```dart
 MyBanner(
   label: 'NEW',
-  position: MyBannerPosition.topRight,
+  position: MyBannerPosition.topEnd,
   child: Card(child: Text('Item')),
 )
 ```
@@ -315,7 +317,7 @@ MyBanner(
 Owned public members:
 - `Positioned buildBanner (BuildContext context)`
 - `Widget build (BuildContext context)`
-- `const MyBanner ({required this.child, super.key, this.bannerColor, this.labelColor, this.label, this.bannerWidth = 100.0, this.position = MyBannerPosition.topLeft})`
+- `const MyBanner ({required this.child, super.key, this.bannerColor, this.labelColor, this.label, this.bannerWidth = 100.0, this.position = MyBannerPosition.topStart})`
 - `final Color? bannerColor;`
 - `final Color? labelColor;`
 - `final MyBannerPosition position;`
@@ -332,9 +334,11 @@ Owned public members:
 
 The corner of its child where a [MyBanner] ribbon is placed.
 
+The corners follow the ambient [Directionality].
+
 Owned public members:
-- `topLeft`
-- `topRight`
+- `topEnd`
+- `topStart`
 
 ## Cell
 
@@ -379,8 +383,8 @@ import 'package:nexa_ui/components/data_display.dart';
 
 A list row showing a title with optional description, icons, image and note.
 
-The row is laid out as [image] or [imageWidget], then [leftIcon], the
-[title] with its [description], and finally the [note], [rightIcon] and
+The row is laid out as [image] or [imageWidget], then [leadingIcon], the
+[title] with its [description], and finally the [note], [trailingIcon] and
 [arrow] at the end. Give it [onTap] to make it tappable. Place cells in a
 [MyCellGroup] to share a style and separators.
 
@@ -395,9 +399,9 @@ MyCell(
 
 Owned public members:
 - `State<MyCell> createState ()`
-- `const MyCell ({super.key, this.align = MyCellAlignment.middle, this.arrow = false, this.bordered = true, this.required = false, this.description, this.descriptionWidget, this.hover = true, this.image, this.imageSize, this.imageRadius = 50, this.imageWidget, this.leftIcon, this.leftIconWidget, this.note, this.noteWidget, this.title, this.titleWidget, this.onTap, this.onLongPress, this.style, this.rightIcon, this.rightIconWidget, this.enabled = true, this.showBottomBorder = false, this.height})`
-- `final IconData? leftIcon;`
-- `final IconData? rightIcon;`
+- `const MyCell ({super.key, this.align = MyCellAlignment.middle, this.arrow = false, this.bordered = true, this.required = false, this.description, this.descriptionWidget, this.hover = true, this.image, this.imageSize, this.imageRadius = 50, this.imageWidget, this.leadingIcon, this.leadingIconWidget, this.note, this.noteWidget, this.title, this.titleWidget, this.onTap, this.onLongPress, this.style, this.trailingIcon, this.trailingIconWidget, this.enabled = true, this.showBottomBorder = false, this.height})`
+- `final IconData? leadingIcon;`
+- `final IconData? trailingIcon;`
 - `final ImageProvider? image;`
 - `final MyCellAlignment? align;`
 - `final MyCellStyle? style;`
@@ -408,10 +412,10 @@ Owned public members:
 - `final ValueChanged<MyCell>? onTap;`
 - `final Widget? descriptionWidget;`
 - `final Widget? imageWidget;`
-- `final Widget? leftIconWidget;`
+- `final Widget? leadingIconWidget;`
 - `final Widget? noteWidget;`
-- `final Widget? rightIconWidget;`
 - `final Widget? titleWidget;`
+- `final Widget? trailingIconWidget;`
 - `final bool enabled;`
 - `final bool hover;`
 - `final bool? arrow;`
@@ -531,14 +535,14 @@ Owned public members:
 - `Color? borderedColor;`
 - `Color? groupBorderedColor;`
 - `Color? hoverColor;`
-- `Color? leftIconColor;`
-- `Color? rightIconColor;`
+- `Color? leadingIconColor;`
 - `Color? titleBackgroundColor;`
+- `Color? trailingIconColor;`
 - `EdgeInsetsGeometry? cardPadding;`
 - `EdgeInsetsGeometry? padding;`
 - `EdgeInsetsGeometry? titlePadding;`
-- `MyCellStyle ({this.context, this.leftIconColor, this.rightIconColor, this.titleStyle, this.requiredStyle, this.descriptionStyle, this.noteStyle, this.arrowColor, this.borderedColor, this.groupBorderedColor, this.backgroundColor, this.hoverColor, this.groupTitleStyle, this.padding, this.cardBorderRadius, this.cardPadding, this.titlePadding, this.titleBackgroundColor})`
-- `MyCellStyle copyWith ({BuildContext? context, Color? leftIconColor, Color? rightIconColor, TextStyle? titleStyle, TextStyle? requiredStyle, TextStyle? descriptionStyle, TextStyle? noteStyle, Color? arrowColor, Color? borderedColor, Color? groupBorderedColor, Color? backgroundColor, Color? hoverColor, TextStyle? groupTitleStyle, EdgeInsetsGeometry? padding, BorderRadius? cardBorderRadius, EdgeInsetsGeometry? cardPadding, EdgeInsetsGeometry? titlePadding, Color? titleBackgroundColor})`
+- `MyCellStyle ({this.context, this.leadingIconColor, this.trailingIconColor, this.titleStyle, this.requiredStyle, this.descriptionStyle, this.noteStyle, this.arrowColor, this.borderedColor, this.groupBorderedColor, this.backgroundColor, this.hoverColor, this.groupTitleStyle, this.padding, this.cardBorderRadius, this.cardPadding, this.titlePadding, this.titleBackgroundColor})`
+- `MyCellStyle copyWith ({BuildContext? context, Color? leadingIconColor, Color? trailingIconColor, TextStyle? titleStyle, TextStyle? requiredStyle, TextStyle? descriptionStyle, TextStyle? noteStyle, Color? arrowColor, Color? borderedColor, Color? groupBorderedColor, Color? backgroundColor, Color? hoverColor, TextStyle? groupTitleStyle, EdgeInsetsGeometry? padding, BorderRadius? cardBorderRadius, EdgeInsetsGeometry? cardPadding, EdgeInsetsGeometry? titlePadding, Color? titleBackgroundColor})`
 - `MyCellStyle.style (BuildContext context)`
 - `TextStyle? descriptionStyle;`
 - `TextStyle? groupTitleStyle;`
@@ -579,7 +583,7 @@ import 'package:nexa_ui/components.dart';
 
 ### Related public symbols
 
-`MyAxisAlignment`, `MyAxisAlignmentDirectional`, `MyAxisAlignmentGeometry`, `MyAxisDirectional`, `MyAxisInsets`, `MyAxisInsetsDirectional`, `MyAxisInsetsGeometry`, `MyChatBubble`, `MyChatBubbleCorner`, `MyChatBubbleCornerDirectional`, `MyChatBubbleData`, `MyChatBubbleType`, `MyChatCollapsible`, `MyChatGroup`, `MyChatReaction`, `MyChatReactionContainer`, `MyChatTheme`, `MyPlainChatBubbleType`, `MySharpCornerChatBubbleType`, `MyTailBehavior`, `MyTailChatBubbleType`
+`MyAxisAlignment`, `MyAxisAlignmentDirectional`, `MyAxisAlignmentGeometry`, `MyAxisDirectional`, `MyAxisInsets`, `MyAxisInsetsDirectional`, `MyAxisInsetsGeometry`, `MyChatBubble`, `MyChatBubbleCorner`, `MyChatBubbleData`, `MyChatBubbleType`, `MyChatCollapsible`, `MyChatGroup`, `MyChatReaction`, `MyChatReactionContainer`, `MyChatTheme`, `MyPlainChatBubbleType`, `MySharpCornerChatBubbleType`, `MyTailBehavior`, `MyTailChatBubbleType`
 
 ### `MyAxisAlignment`
 
@@ -760,28 +764,13 @@ Owned public members:
 - Source: `packages/nexa_ui/lib/src/widgets/components/chat/chat.dart`
 - Signature: `enum MyChatBubbleCorner`
 
-Defines the corner of a [MyChatBubble] where a tail might be attached.
+The corner of a [MyChatBubble] that is sharp or holds a reaction.
+
+Corners are named after the reading direction, following Flutter's
+[BorderRadiusDirectional]: they resolve against the ambient
+[Directionality].
 
 Owned public members:
-- `bottomLeft`
-- `bottomRight`
-- `topLeft`
-- `topRight`
-
-### `MyChatBubbleCornerDirectional`
-
-- Kind: enum
-- Import: `package:nexa_ui/components.dart`
-- Source: `packages/nexa_ui/lib/src/widgets/components/chat/chat.dart`
-- Signature: `enum MyChatBubbleCornerDirectional`
-
-Defines the directional corner of a [MyChatBubble].
-
-This is used to support RTL languages by defining corners in terms of
-start and end instead of left and right.
-
-Owned public members:
-- `MyChatBubbleCorner resolve (TextDirection direction)`
 - `bottomEnd`
 - `bottomStart`
 - `topEnd`
@@ -904,7 +893,7 @@ Owned public members:
 - `Widget build (BuildContext context)`
 - `const MyChatReaction ({super.key, this.alignment, this.corner, this.extraWidth, required this.reaction, required this.child})`
 - `final MyAxisAlignmentGeometry? alignment;`
-- `final MyChatBubbleCornerDirectional? corner;`
+- `final MyChatBubbleCorner? corner;`
 - `final Widget child;`
 - `final Widget reaction;`
 - `final double? extraWidth;`
@@ -982,12 +971,12 @@ This style modifies the border radius of one corner to create a pointed
 corner effect, similar to a speech bubble tail.
 
 Owned public members:
-- `MySharpCornerChatBubbleType copyWith ({ValueGetter<MyChatBubbleCornerDirectional?>? corner, ValueGetter<BorderRadiusGeometry?>? borderRadius, ValueGetter<EdgeInsetsGeometry?>? padding, ValueGetter<MyTailBehavior?>? tailBehavior})`
+- `MySharpCornerChatBubbleType copyWith ({ValueGetter<MyChatBubbleCorner?>? corner, ValueGetter<BorderRadiusGeometry?>? borderRadius, ValueGetter<EdgeInsetsGeometry?>? padding, ValueGetter<MyTailBehavior?>? tailBehavior})`
 - `Widget wrap (BuildContext context, Widget child, MyChatBubbleData data, MyChatBubble chat)`
 - `const MySharpCornerChatBubbleType ({this.corner, this.borderRadius, this.padding, this.tailBehavior})`
 - `final BorderRadiusGeometry? borderRadius;`
 - `final EdgeInsetsGeometry? padding;`
-- `final MyChatBubbleCornerDirectional? corner;`
+- `final MyChatBubbleCorner? corner;`
 - `final MyTailBehavior? tailBehavior;`
 
 ### `MyTailBehavior`
@@ -1173,7 +1162,7 @@ animating between the two.
 Owned public members:
 - `Widget build (BuildContext context)`
 - `const MyNonAnimatedExpandIcon ({required this.isExpanded, required this.padding, super.key})`
-- `final EdgeInsets padding;`
+- `final EdgeInsetsGeometry padding;`
 - `final bool isExpanded;`
 
 ## Footer
@@ -1665,7 +1654,7 @@ Owned public members:
 - `IndexedWidgetBuilder? cellBuilder;`
 - `MyRowCheckFunc? checked;`
 - `MySelectableFunc? selectable;`
-- `MyTableColumn ({this.title, this.field, this.width, this.fixed = MyTableColumnFixed.none, this.ellipsis, this.ellipsisTitle, this.cellBuilder, this.align = MyTableColumnAlign.left, this.sortable = false, this.selection, this.selectable, this.checked})`
+- `MyTableColumn ({this.title, this.field, this.width, this.fixed = MyTableColumnFixed.none, this.ellipsis, this.ellipsisTitle, this.cellBuilder, this.align = MyTableColumnAlign.start, this.sortable = false, this.selection, this.selectable, this.checked})`
 - `MyTableColumnAlign? align;`
 - `MyTableColumnFixed? fixed;`
 - `String? field;`
@@ -1688,8 +1677,8 @@ The horizontal alignment of the content of a [MyTableColumn].
 
 Owned public members:
 - `center`
-- `left`
-- `right`
+- `end`
+- `start`
 
 ### `MyTableColumnFixed`
 
@@ -1701,9 +1690,9 @@ Owned public members:
 How a [MyTableColumn] is pinned within a [MyTable].
 
 Owned public members:
-- `left`
+- `end`
 - `none`
-- `right`
+- `start`
 
 ### `MyTableEmpty`
 
@@ -1791,7 +1780,7 @@ MySelectTag(
 Owned public members:
 - `State<MySelectTag> createState ()`
 - `const MySelectTag (this.text, {this.theme, this.icon, this.iconWidget, this.selectStyle, this.unSelectStyle, this.disableSelectStyle, this.onSelectChanged, this.isSelected = false, this.enable = true, this.size = MyTagSize.medium, this.padding, this.isOutline = false, this.shape = MyTagShape.square, this.needCloseIcon = false, this.onCloseTap, this.fixedWidth, super.key})`
-- `final EdgeInsets? padding;`
+- `final EdgeInsetsGeometry? padding;`
 - `final IconData? icon;`
 - `final MyTagShape shape;`
 - `final MyTagSize size;`
@@ -1836,7 +1825,7 @@ Owned public members:
 - `const MyTag (this.text, {this.theme, this.icon, this.iconWidget, this.textColor, this.backgroundColor, this.textStyle, this.fontWeight, this.style, this.size = MyTagSize.medium, this.padding, this.isOutline = false, this.shape = MyTagShape.square, this.enable = true, this.needCloseIcon = false, this.onCloseTap, this.overflow, this.fixedWidth, super.key})`
 - `final Color? backgroundColor;`
 - `final Color? textColor;`
-- `final EdgeInsets? padding;`
+- `final EdgeInsetsGeometry? padding;`
 - `final FontWeight? fontWeight;`
 - `final IconData? icon;`
 - `final MyTagShape shape;`
@@ -2089,15 +2078,15 @@ Supports custom drop cap widget, markdown parsing, indentation, and multiple lay
 
 Owned public members:
 - `Widget build (BuildContext context)`
-- `const MyDropCapText (this.data, {super.key, this.mode = MyDropCapMode.inside, this.style, this.dropCapStyle, this.textAlign = TextAlign.start, this.dropCap, this.dropCapPadding = EdgeInsets.zero, this.indentation = Offset.zero, this.dropCapChars = 1, this.forceNoDescent = false, this.parseInlineMarkdown = false, this.textDirection = TextDirection.ltr, this.overflow = TextOverflow.clip, this.maxLines, this.position})`
-- `final EdgeInsets dropCapPadding;`
+- `const MyDropCapText (this.data, {super.key, this.mode = MyDropCapMode.inside, this.style, this.dropCapStyle, this.textAlign = TextAlign.start, this.dropCap, this.dropCapPadding = EdgeInsets.zero, this.indentation = Offset.zero, this.dropCapChars = 1, this.forceNoDescent = false, this.parseInlineMarkdown = false, this.textDirection, this.overflow = TextOverflow.clip, this.maxLines, this.position})`
+- `final EdgeInsetsGeometry dropCapPadding;`
 - `final MyDropCap? dropCap;`
 - `final MyDropCapMode mode;`
 - `final MyDropCapPosition? position;`
 - `final Offset indentation;`
 - `final String data;`
 - `final TextAlign textAlign;`
-- `final TextDirection textDirection;`
+- `final TextDirection? textDirection;`
 - `final TextOverflow overflow;`
 - `final TextStyle? dropCapStyle;`
 - `final TextStyle? style;`
@@ -2395,8 +2384,8 @@ Owned public members:
 - `BoxDecoration? decoration;`
 - `Color? color;`
 - `Color? splitColor;`
-- `EdgeInsets? margin;`
-- `EdgeInsets? padding;`
+- `EdgeInsetsGeometry? margin;`
+- `EdgeInsetsGeometry? padding;`
 - `FontWeight? fontWeight;`
 - `FontWeight? splitFontWeight;`
 - `MyTimeCounterStyle ({this.width, this.height, this.padding, this.margin, this.decoration, this.fontSize, this.fontHeight, this.fontWeight, this.color, this.splitFontSize, this.splitFontHeight, this.splitFontWeight, this.splitColor, this.space})`

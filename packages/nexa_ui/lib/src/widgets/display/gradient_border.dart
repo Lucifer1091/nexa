@@ -51,6 +51,7 @@ class MyGradientBorder extends StatelessWidget {
         gradient: gradient,
         strokeWidth: strokeWidth,
         borderRadius: resolvedRadius,
+        textDirection: Directionality.maybeOf(context),
       ),
       child: Padding(
         padding: EdgeInsets.all(padding + strokeWidth),
@@ -66,11 +67,15 @@ class _GradientBorderPainter extends CustomPainter {
     required this.gradient,
     required this.strokeWidth,
     required this.borderRadius,
+    required this.textDirection,
   }) : _paint = Paint()..isAntiAlias = true;
 
   final Gradient gradient;
   final double strokeWidth;
   final double borderRadius;
+
+  /// Resolves directional gradients (e.g. [AlignmentDirectional] begin/end).
+  final TextDirection? textDirection;
   final Paint _paint;
 
   @override
@@ -85,7 +90,10 @@ class _GradientBorderPainter extends CustomPainter {
       Radius.circular(borderRadius),
     );
 
-    _paint.shader = gradient.createShader(outerRect);
+    _paint.shader = gradient.createShader(
+      outerRect,
+      textDirection: textDirection,
+    );
 
     if (innerRect.isEmpty) {
       canvas.drawRRect(outerRoundedRect, _paint);
@@ -105,6 +113,7 @@ class _GradientBorderPainter extends CustomPainter {
   bool shouldRepaint(covariant _GradientBorderPainter oldDelegate) {
     return oldDelegate.gradient != gradient ||
         oldDelegate.strokeWidth != strokeWidth ||
-        oldDelegate.borderRadius != borderRadius;
+        oldDelegate.borderRadius != borderRadius ||
+        oldDelegate.textDirection != textDirection;
   }
 }

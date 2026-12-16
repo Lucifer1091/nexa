@@ -13,7 +13,8 @@ enum MyPageRouteAnimation {
   /// Rotates the page in.
   Rotate,
 
-  /// Slides the page in from the right.
+  /// Slides the page in from the end side: from the right in left-to-right
+  /// text, from the left in right-to-left text.
   Slide,
 
   /// Slides the page in from the bottom.
@@ -69,6 +70,7 @@ abstract final class MyPageRoute<T> {
           pageBuilder: (c, a1, a2) => child,
           transitionsBuilder: (c, anim, a2, child) {
             return SlideTransition(
+              textDirection: Directionality.maybeOf(c),
               position: Tween(
                 begin: Offset(1, 0),
                 end: Offset(0, 0),

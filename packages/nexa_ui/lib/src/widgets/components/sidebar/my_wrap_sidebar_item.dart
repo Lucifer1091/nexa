@@ -109,8 +109,10 @@ class MyWrapSideBarItem extends StatelessWidget {
               : (unSelectedBgColor ?? context.colorScheme.secondary),
           borderRadius: bottomAdjacent || topAdjacent
               ? bottomAdjacent
-                    ? const BorderRadius.only(bottomRight: MyRadi.large)
-                    : const BorderRadius.only(topRight: MyRadi.large)
+                    ? const BorderRadiusDirectional.only(
+                        bottomEnd: MyRadi.large,
+                      )
+                    : const BorderRadiusDirectional.only(topEnd: MyRadi.large)
               : null,
         ),
         child: Row(
@@ -187,7 +189,7 @@ class MyWrapSideBarItem extends StatelessWidget {
     return Visibility(
       visible: icon != null,
       child: Padding(
-        padding: const EdgeInsets.only(right: 2),
+        padding: const EdgeInsetsDirectional.only(end: 2),
         child: Icon(
           icon,
           size: 20,
@@ -208,7 +210,7 @@ class MyWrapSideBarItem extends StatelessWidget {
     return MyBadgeWrapper(
       badge: badge,
       top: 0,
-      right: badge?.type == MyBadgeType.redPoint ? 4 : -4,
+      end: badge?.type == MyBadgeType.redPoint ? 4 : -4,
       child: MyText(
         label,
         style: selected

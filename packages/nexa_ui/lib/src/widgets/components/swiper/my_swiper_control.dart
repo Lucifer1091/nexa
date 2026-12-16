@@ -16,6 +16,10 @@ import 'src/tap_target.dart';
 /// "Next" buttons (from [MyTranslations]) and take at least a 48 by 48 tap
 /// area. When the swiper does not loop, the arrow that cannot be used is
 /// drawn in [disableColor].
+///
+/// In a horizontal swiper under a right-to-left [Directionality] the previous
+/// arrow sits on the right and both arrows are mirrored, matching the swipe
+/// direction. Vertical arrows never mirror.
 class MySwiperControl extends MySwiperPlugin {
   /// Creates a [MySwiperControl].
   const MySwiperControl({
@@ -62,7 +66,21 @@ class MySwiperControl extends MySwiperPlugin {
     required bool previous,
     required bool enabled,
     required String label,
+    required TextDirection textDirection,
   }) {
+    final vertical = config.scrollDirection == Axis.vertical;
+    Widget iconWidget = Icon(icon, size: size, color: color);
+    if (vertical) {
+      // Up and down arrows are geometry, not reading order: keep icons that
+      // match the text direction from flipping before they are rotated.
+      iconWidget = Directionality(
+        textDirection: TextDirection.ltr,
+        child: iconWidget,
+      );
+    } else if (textDirection == TextDirection.rtl && !icon.matchTextDirection) {
+      iconWidget = Transform.flip(flipX: true, child: iconWidget);
+    }
+
     void onTap() {
       unawaited(
         previous ? config.controller.previous() : config.controller.next(),
@@ -81,10 +99,7 @@ class MySwiperControl extends MySwiperPlugin {
         child: SwiperTapTarget(
           child: Padding(
             padding: padding,
-            child: RotatedBox(
-              quarterTurns: quarterTurns,
-              child: Icon(icon, size: size, color: color),
-            ),
+            child: RotatedBox(quarterTurns: quarterTurns, child: iconWidget),
           ),
         ),
       ),
@@ -102,6 +117,8 @@ class MySwiperControl extends MySwiperPlugin {
     final bool canGoForward =
         config.loop || config.activeIndex < config.itemCount - 1;
     final int quarterTurns = config.scrollDirection == Axis.horizontal ? 0 : -3;
+    final TextDirection textDirection =
+        Directionality.maybeOf(context) ?? TextDirection.ltr;
 
     final List<Widget> buttons = [
       _buildButton(
@@ -112,6 +129,7 @@ class MySwiperControl extends MySwiperPlugin {
         previous: true,
         enabled: canGoBack,
         label: translations.previous,
+        textDirection: textDirection,
       ),
       _buildButton(
         config: config,
@@ -121,6 +139,7 @@ class MySwiperControl extends MySwiperPlugin {
         previous: false,
         enabled: canGoForward,
         label: translations.next,
+        textDirection: textDirection,
       ),
     ];
 

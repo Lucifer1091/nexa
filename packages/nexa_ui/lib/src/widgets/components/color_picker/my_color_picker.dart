@@ -1859,9 +1859,7 @@ class _HueSliderState extends State<_HueSlider> {
   HSVColor? _latestDragColor;
 
   HSVColor _colorAt(Offset local, Size size) {
-    final ratio = widget.axis == Axis.horizontal
-        ? (local.dx / size.width).clamp(0.0, 1.0)
-        : (local.dy / size.height).clamp(0.0, 1.0);
+    final ratio = _sliderRatio(local, size, widget.axis, context);
     return widget.hsv.withHue(ratio * 360);
   }
 
@@ -1894,11 +1892,14 @@ class _HueSliderState extends State<_HueSlider> {
           child: ClipRRect(
             borderRadius: MyBorderRadius.small,
             child: CustomPaint(
-              painter: _HueSliderPainter(widget.axis),
+              painter: _HueSliderPainter(
+                widget.axis,
+                Directionality.of(context),
+              ),
               child: Align(
                 alignment: widget.axis == Axis.horizontal
-                    ? Alignment(hue * 2 - 1, 0)
-                    : Alignment(0, hue * 2 - 1),
+                    ? AlignmentDirectional(hue * 2 - 1, 0)
+                    : AlignmentDirectional(0, hue * 2 - 1),
                 child: _SliderHandle(color: widget.color, axis: widget.axis),
               ),
             ),
@@ -1930,9 +1931,7 @@ class _AlphaSliderState extends State<_AlphaSlider> {
   Color? _latestDragColor;
 
   Color _colorAt(Offset local, Size size) {
-    final ratio = widget.axis == Axis.horizontal
-        ? (local.dx / size.width).clamp(0.0, 1.0)
-        : (local.dy / size.height).clamp(0.0, 1.0);
+    final ratio = _sliderRatio(local, size, widget.axis, context);
     return widget.color.withValues(alpha: ratio);
   }
 
@@ -1964,11 +1963,15 @@ class _AlphaSliderState extends State<_AlphaSlider> {
           child: ClipRRect(
             borderRadius: MyBorderRadius.small,
             child: CustomPaint(
-              painter: _AlphaSliderPainter(widget.color, widget.axis),
+              painter: _AlphaSliderPainter(
+                widget.color,
+                widget.axis,
+                Directionality.of(context),
+              ),
               child: Align(
                 alignment: widget.axis == Axis.horizontal
-                    ? Alignment(widget.color.a * 2 - 1, 0)
-                    : Alignment(0, widget.color.a * 2 - 1),
+                    ? AlignmentDirectional(widget.color.a * 2 - 1, 0)
+                    : AlignmentDirectional(0, widget.color.a * 2 - 1),
                 child: _SliderHandle(color: widget.color, axis: widget.axis),
               ),
             ),
@@ -2170,9 +2173,10 @@ class _ColorPlanePainter extends CustomPainter {
 }
 
 class _HueSliderPainter extends CustomPainter {
-  const _HueSliderPainter(this.axis);
+  const _HueSliderPainter(this.axis, this.textDirection);
 
   final Axis axis;
+  final TextDirection textDirection;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -2182,10 +2186,10 @@ class _HueSliderPainter extends CustomPainter {
       Paint()
         ..shader = LinearGradient(
           begin: axis == Axis.horizontal
-              ? Alignment.centerLeft
+              ? AlignmentDirectional.centerStart
               : Alignment.topCenter,
           end: axis == Axis.horizontal
-              ? Alignment.centerRight
+              ? AlignmentDirectional.centerEnd
               : Alignment.bottomCenter,
           colors: const [
             Color(0xFFFF0000),
@@ -2196,20 +2200,21 @@ class _HueSliderPainter extends CustomPainter {
             Color(0xFFFF00FF),
             Color(0xFFFF0000),
           ],
-        ).createShader(rect),
+        ).createShader(rect, textDirection: textDirection),
     );
   }
 
   @override
   bool shouldRepaint(covariant _HueSliderPainter oldDelegate) =>
-      oldDelegate.axis != axis;
+      oldDelegate.axis != axis || oldDelegate.textDirection != textDirection;
 }
 
 class _AlphaSliderPainter extends CustomPainter {
-  const _AlphaSliderPainter(this.color, this.axis);
+  const _AlphaSliderPainter(this.color, this.axis, this.textDirection);
 
   final Color color;
   final Axis axis;
+  final TextDirection textDirection;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -2221,19 +2226,21 @@ class _AlphaSliderPainter extends CustomPainter {
       Paint()
         ..shader = LinearGradient(
           begin: axis == Axis.horizontal
-              ? Alignment.centerLeft
+              ? AlignmentDirectional.centerStart
               : Alignment.topCenter,
           end: axis == Axis.horizontal
-              ? Alignment.centerRight
+              ? AlignmentDirectional.centerEnd
               : Alignment.bottomCenter,
           colors: [opaque.withValues(alpha: 0), opaque],
-        ).createShader(rect),
+        ).createShader(rect, textDirection: textDirection),
     );
   }
 
   @override
   bool shouldRepaint(covariant _AlphaSliderPainter oldDelegate) =>
-      oldDelegate.color != color || oldDelegate.axis != axis;
+      oldDelegate.color != color ||
+      oldDelegate.axis != axis ||
+      oldDelegate.textDirection != textDirection;
 }
 
 class _CheckerPainter extends CustomPainter {
@@ -2365,6 +2372,14 @@ String _formatColor(Color color, {required bool showAlpha}) {
 }
 
 int _channel(double value) => (value * 255).round().clamp(0, 255);
+
+/// How far along a hue or alpha slider [local] is, from 0 at the reading
+/// start (or the top) to 1 at the reading end (or the bottom).
+double _sliderRatio(Offset local, Size size, Axis axis, BuildContext context) {
+  if (axis == Axis.vertical) return (local.dy / size.height).clamp(0.0, 1.0);
+  final ratio = (local.dx / size.width).clamp(0.0, 1.0);
+  return Directionality.of(context) == TextDirection.rtl ? 1 - ratio : ratio;
+}
 
 Alignment _planeAlignment(HSVColor hsv, MyColorPickerMode mode) {
   if (mode == MyColorPickerMode.hsl) {

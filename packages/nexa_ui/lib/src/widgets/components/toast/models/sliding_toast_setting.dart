@@ -114,13 +114,17 @@ class MySlidingToastSetting {
   /// It should match [toastStartPosition], for example a top center
   /// alignment for a toast that slides in from the top. Defaults to
   /// [Alignment.bottomCenter].
-  final Alignment toastAlignment;
+  ///
+  /// An [AlignmentDirectional] is resolved against the ambient
+  /// [Directionality], so `AlignmentDirectional.centerEnd` pairs with
+  /// [MyToastPosition.end] in either reading direction.
+  final AlignmentGeometry toastAlignment;
 
   /// The padding around the toast.
   ///
   /// Choose it to match [toastStartPosition] and [toastAlignment]. Defaults to
   /// 10 pixels on all sides.
-  final EdgeInsets padding;
+  final EdgeInsetsGeometry padding;
 
   /// The default of [maxVisible].
   static const int defaultMaxVisible = 5;
@@ -149,8 +153,8 @@ class MySlidingToastSetting {
     bool? dismissible,
     bool? expandOnHover,
     MyToastPosition? toastStartPosition,
-    Alignment? toastAlignment,
-    EdgeInsets? padding,
+    AlignmentGeometry? toastAlignment,
+    EdgeInsetsGeometry? padding,
     int? maxVisible,
   }) {
     return MySlidingToastSetting(

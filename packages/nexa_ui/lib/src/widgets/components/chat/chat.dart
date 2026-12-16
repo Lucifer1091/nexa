@@ -688,26 +688,12 @@ abstract class MyChatBubbleType {
   );
 }
 
-/// Defines the corner of a [MyChatBubble] where a tail might be attached.
-enum MyChatBubbleCorner {
-  /// The top-left corner.
-  topLeft,
-
-  /// The top-right corner.
-  topRight,
-
-  /// The bottom-left corner.
-  bottomLeft,
-
-  /// The bottom-right corner.
-  bottomRight,
-}
-
-/// Defines the directional corner of a [MyChatBubble].
+/// The corner of a [MyChatBubble] that is sharp or holds a reaction.
 ///
-/// This is used to support RTL languages by defining corners in terms of
-/// start and end instead of left and right.
-enum MyChatBubbleCornerDirectional {
+/// Corners are named after the reading direction, following Flutter's
+/// [BorderRadiusDirectional]: they resolve against the ambient
+/// [Directionality].
+enum MyChatBubbleCorner {
   /// The top-start corner (top-left in LTR, top-right in RTL).
   topStart,
 
@@ -718,28 +704,26 @@ enum MyChatBubbleCornerDirectional {
   bottomStart,
 
   /// The bottom-end corner (bottom-right in LTR, bottom-left in RTL).
-  bottomEnd;
+  bottomEnd,
+}
 
-  /// Resolves the directional corner to a concrete [MyChatBubbleCorner] based
-  /// on the text direction.
-  MyChatBubbleCorner resolve(TextDirection direction) {
-    return switch ((this, direction)) {
-      (MyChatBubbleCornerDirectional.topStart, TextDirection.ltr) =>
-        MyChatBubbleCorner.topLeft,
-      (MyChatBubbleCornerDirectional.topStart, TextDirection.rtl) =>
-        MyChatBubbleCorner.topRight,
-      (MyChatBubbleCornerDirectional.topEnd, TextDirection.ltr) =>
-        MyChatBubbleCorner.topRight,
-      (MyChatBubbleCornerDirectional.topEnd, TextDirection.rtl) =>
-        MyChatBubbleCorner.topLeft,
-      (MyChatBubbleCornerDirectional.bottomStart, TextDirection.ltr) =>
-        MyChatBubbleCorner.bottomLeft,
-      (MyChatBubbleCornerDirectional.bottomStart, TextDirection.rtl) =>
-        MyChatBubbleCorner.bottomRight,
-      (MyChatBubbleCornerDirectional.bottomEnd, TextDirection.ltr) =>
-        MyChatBubbleCorner.bottomRight,
-      (MyChatBubbleCornerDirectional.bottomEnd, TextDirection.rtl) =>
-        MyChatBubbleCorner.bottomLeft,
+/// A physical bubble corner, the result of resolving a [MyChatBubbleCorner]
+/// against a text direction for the render objects.
+enum _PhysicalCorner { topLeft, topRight, bottomLeft, bottomRight }
+
+extension on MyChatBubbleCorner {
+  /// Resolves this directional corner to a physical corner for [direction].
+  _PhysicalCorner resolve(TextDirection direction) {
+    final rtl = direction == TextDirection.rtl;
+    return switch (this) {
+      MyChatBubbleCorner.topStart =>
+        rtl ? _PhysicalCorner.topRight : _PhysicalCorner.topLeft,
+      MyChatBubbleCorner.topEnd =>
+        rtl ? _PhysicalCorner.topLeft : _PhysicalCorner.topRight,
+      MyChatBubbleCorner.bottomStart =>
+        rtl ? _PhysicalCorner.bottomRight : _PhysicalCorner.bottomLeft,
+      MyChatBubbleCorner.bottomEnd =>
+        rtl ? _PhysicalCorner.bottomLeft : _PhysicalCorner.bottomRight,
     };
   }
 }
@@ -750,7 +734,7 @@ enum MyChatBubbleCornerDirectional {
 /// corner effect, similar to a speech bubble tail.
 class MySharpCornerChatBubbleType extends MyChatBubbleType {
   /// The corner where the tail should be applied.
-  final MyChatBubbleCornerDirectional? corner;
+  final MyChatBubbleCorner? corner;
 
   /// The border radius of the bubble.
   final BorderRadiusGeometry? borderRadius;
@@ -764,7 +748,7 @@ class MySharpCornerChatBubbleType extends MyChatBubbleType {
   /// Creates a [MySharpCornerChatBubbleType].
   ///
   /// Parameters:
-  /// - [corner] (`ChatBubbleCornerDirectional?`, optional): The corner that
+  /// - [corner] (`MyChatBubbleCorner?`, optional): The corner that
   /// should be sharp.
   /// - [borderRadius] (`BorderRadiusGeometry?`, optional): The border radius of
   /// the bubble.
@@ -783,7 +767,7 @@ class MySharpCornerChatBubbleType extends MyChatBubbleType {
   /// new values.
   ///
   /// Parameters:
-  /// - [corner] (`ValueGetter<ChatBubbleCornerDirectional?>?`, optional): New
+  /// - [corner] (`ValueGetter<MyChatBubbleCorner?>?`, optional): New
   /// corner value.
   /// - [borderRadius] (`ValueGetter<BorderRadiusGeometry?>?`, optional): New
   /// border radius value.
@@ -795,7 +779,7 @@ class MySharpCornerChatBubbleType extends MyChatBubbleType {
   /// Returns:
   /// A new [MySharpCornerChatBubbleType] with the specified values updated.
   MySharpCornerChatBubbleType copyWith({
-    ValueGetter<MyChatBubbleCornerDirectional?>? corner,
+    ValueGetter<MyChatBubbleCorner?>? corner,
     ValueGetter<BorderRadiusGeometry?>? borderRadius,
     ValueGetter<EdgeInsetsGeometry?>? padding,
     ValueGetter<MyTailBehavior?>? tailBehavior,
@@ -824,27 +808,27 @@ class MySharpCornerChatBubbleType extends MyChatBubbleType {
         .resolve(textDirection);
     final tailBehavior = this.tailBehavior ?? MyTailBehavior.last;
     if (tailBehavior.wrapWithTail(data)) {
-      MyChatBubbleCorner? corner = this.corner?.resolve(textDirection);
+      _PhysicalCorner? corner = this.corner?.resolve(textDirection);
       if (corner == null) {
         final alignment = (chat.alignment ?? MyAxisAlignmentDirectional.end)
             .resolve(textDirection);
         if (alignment.value > 0) {
-          corner = MyChatBubbleCorner.bottomRight;
+          corner = _PhysicalCorner.bottomRight;
         } else {
-          corner = MyChatBubbleCorner.bottomLeft;
+          corner = _PhysicalCorner.bottomLeft;
         }
       }
       switch (corner) {
-        case MyChatBubbleCorner.topLeft:
+        case _PhysicalCorner.topLeft:
           radius = radius.copyWith(topLeft: Radius.zero);
           break;
-        case MyChatBubbleCorner.topRight:
+        case _PhysicalCorner.topRight:
           radius = radius.copyWith(topRight: Radius.zero);
           break;
-        case MyChatBubbleCorner.bottomLeft:
+        case _PhysicalCorner.bottomLeft:
           radius = radius.copyWith(bottomLeft: Radius.zero);
           break;
-        case MyChatBubbleCorner.bottomRight:
+        case _PhysicalCorner.bottomRight:
           radius = radius.copyWith(bottomRight: Radius.zero);
           break;
       }
@@ -1461,7 +1445,7 @@ class MyChatReaction extends StatelessWidget {
   /// When null, the reaction is placed on the bottom corner opposite the
   /// bubble's
   /// alignment.
-  final MyChatBubbleCornerDirectional? corner;
+  final MyChatBubbleCorner? corner;
 
   /// The widget drawn over the corner of the bubble, such as a
   /// [MyChatReactionContainer].
@@ -1496,13 +1480,13 @@ class MyChatReaction extends StatelessWidget {
     // the reaction on the side opposite the bubble's alignment (a right-aligned
     // bubble gets its reaction on the left, and vice versa).
     final directionalCorner = corner;
-    final MyChatBubbleCorner resolvedCorner;
+    final _PhysicalCorner resolvedCorner;
     if (directionalCorner != null) {
       resolvedCorner = directionalCorner.resolve(textDirection);
     } else {
       resolvedCorner = alignmentValue > 0
-          ? MyChatBubbleCorner.bottomLeft
-          : MyChatBubbleCorner.bottomRight;
+          ? _PhysicalCorner.bottomLeft
+          : _PhysicalCorner.bottomRight;
     }
 
     final chatPadding =
@@ -1510,10 +1494,10 @@ class MyChatReaction extends StatelessWidget {
                 const EdgeInsets.symmetric(horizontal: 12, vertical: 8))
             .resolve(textDirection);
     final reactionPadding = switch (resolvedCorner) {
-      MyChatBubbleCorner.topLeft => EdgeInsets.only(left: 12, top: 12),
-      MyChatBubbleCorner.topRight => EdgeInsets.only(right: 12, top: 12),
-      MyChatBubbleCorner.bottomLeft => EdgeInsets.only(left: 12, bottom: 12),
-      MyChatBubbleCorner.bottomRight => EdgeInsets.only(right: 12, bottom: 12),
+      _PhysicalCorner.topLeft => EdgeInsets.only(left: 12, top: 12),
+      _PhysicalCorner.topRight => EdgeInsets.only(right: 12, top: 12),
+      _PhysicalCorner.bottomLeft => EdgeInsets.only(left: 12, bottom: 12),
+      _PhysicalCorner.bottomRight => EdgeInsets.only(right: 12, bottom: 12),
     };
     final newChatPadding =
         chatPadding +
@@ -1573,7 +1557,7 @@ class MyChatReactionContainer extends StatelessWidget {
 }
 
 class _ChatReaction extends MultiChildRenderObjectWidget {
-  final MyChatBubbleCorner corner;
+  final _PhysicalCorner corner;
   final EdgeInsets padding;
   final double extraWidth;
   final MyAxisAlignment alignment;
@@ -1635,7 +1619,7 @@ class _ChatReactionRenderObject extends RenderBox
     with
         ContainerRenderObjectMixin<RenderBox, _ChatReactionParentData>,
         RenderBoxContainerDefaultsMixin<RenderBox, _ChatReactionParentData> {
-  MyChatBubbleCorner corner;
+  _PhysicalCorner corner;
   EdgeInsets padding;
   double extraWidth;
   MyAxisAlignment alignment;
@@ -1656,19 +1640,19 @@ class _ChatReactionRenderObject extends RenderBox
   /// Computes the reaction offset relative to the bubble's top-left corner.
   Offset _reactionOffset(Size bubbleSize, Size reactionSize) {
     return switch (corner) {
-      MyChatBubbleCorner.topLeft => Offset(
+      _PhysicalCorner.topLeft => Offset(
         padding.left,
         padding.top - reactionSize.height,
       ),
-      MyChatBubbleCorner.topRight => Offset(
+      _PhysicalCorner.topRight => Offset(
         bubbleSize.width - reactionSize.width - padding.right,
         padding.top - reactionSize.height,
       ),
-      MyChatBubbleCorner.bottomLeft => Offset(
+      _PhysicalCorner.bottomLeft => Offset(
         padding.left,
         bubbleSize.height - padding.bottom,
       ),
-      MyChatBubbleCorner.bottomRight => Offset(
+      _PhysicalCorner.bottomRight => Offset(
         bubbleSize.width - reactionSize.width - padding.right,
         bubbleSize.height - padding.bottom,
       ),
@@ -1773,9 +1757,9 @@ class _ChatReactionRenderObject extends RenderBox
   /// The extra height the reaction adds beyond the bubble edge for [corner].
   double _protrusion(double reactionHeight) {
     final overlap = switch (corner) {
-      MyChatBubbleCorner.topLeft || MyChatBubbleCorner.topRight => padding.top,
-      MyChatBubbleCorner.bottomLeft ||
-      MyChatBubbleCorner.bottomRight => padding.bottom,
+      _PhysicalCorner.topLeft || _PhysicalCorner.topRight => padding.top,
+      _PhysicalCorner.bottomLeft ||
+      _PhysicalCorner.bottomRight => padding.bottom,
     };
     return max(0.0, reactionHeight - overlap);
   }

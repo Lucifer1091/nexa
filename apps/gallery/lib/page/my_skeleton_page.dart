@@ -97,7 +97,7 @@ class _MySkeletonPageState extends State<MySkeletonPage> {
     bool isFlexible = false,
   }) =>
       (context) => Container(
-        alignment: Alignment.topLeft,
+        alignment: AlignmentDirectional.topStart,
         padding: EdgeInsets.fromLTRB(16, 0, 16, 0),
         child: isFlexible
             ? Row(children: [builder(context)])
@@ -220,7 +220,7 @@ class _MySkeletonPageState extends State<MySkeletonPage> {
   Widget _buildCustomStyleSkeleton(BuildContext context) {
     return MySkeleton.lines(
       count: 4,
-      style: const MySkeletonStyle(direction: MySkeletonDirection.rtl),
+      style: const MySkeletonStyle(direction: MySkeletonDirection.endToStart),
     );
   }
 }

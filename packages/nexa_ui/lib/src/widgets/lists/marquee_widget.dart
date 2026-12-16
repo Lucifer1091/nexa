@@ -24,7 +24,7 @@ class MyMarqueeWidget extends StatefulWidget {
     required this.child,
     super.key,
     this.direction = Axis.horizontal,
-    this.textDirection = TextDirection.ltr,
+    this.textDirection,
     this.marqueedirection = MyMarqueeDirection.twoDirection,
     this.animationDuration = const Duration(milliseconds: 3000),
     this.backDuration = const Duration(milliseconds: 3000),
@@ -38,7 +38,11 @@ class MyMarqueeWidget extends StatefulWidget {
   final Axis direction;
 
   /// The text direction of the scroll view.
-  final TextDirection textDirection;
+  ///
+  /// A horizontal marquee starts at the reading start (the left in
+  /// left-to-right text, the right in right-to-left text) and scrolls towards
+  /// the end. Defaults to the ambient [Directionality].
+  final TextDirection? textDirection;
 
   /// Whether the content scrolls back after reaching the end or jumps to the
   /// start.
@@ -151,7 +155,10 @@ class _MyMarqueeWidgetState extends State<MyMarqueeWidget> {
   @override
   Widget build(BuildContext context) {
     return Directionality(
-      textDirection: widget.textDirection,
+      textDirection:
+          widget.textDirection ??
+          Directionality.maybeOf(context) ??
+          TextDirection.ltr,
       child: NotificationListener<ScrollMetricsNotification>(
         onNotification: (notification) {
           if (_shouldRestartForMetrics(notification.metrics)) {

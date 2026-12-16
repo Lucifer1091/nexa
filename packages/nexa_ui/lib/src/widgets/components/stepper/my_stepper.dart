@@ -569,14 +569,16 @@ class MyStepperIconButton extends StatelessWidget {
   BorderRadiusGeometry? _getBorderRadius(BuildContext context) {
     if (theme == MyStepperTheme.normal) return null;
 
+    // The remove button sits at the reading start, the add button at the end;
+    // round their outer corners.
     return type == MyStepperIconType.remove
-        ? const BorderRadius.only(
-            topLeft: MyRadi.small,
-            bottomLeft: MyRadi.small,
+        ? const BorderRadiusDirectional.only(
+            topStart: MyRadi.small,
+            bottomStart: MyRadi.small,
           )
-        : const BorderRadius.only(
-            topRight: MyRadi.small,
-            bottomRight: MyRadi.small,
+        : const BorderRadiusDirectional.only(
+            topEnd: MyRadi.small,
+            bottomEnd: MyRadi.small,
           );
   }
 

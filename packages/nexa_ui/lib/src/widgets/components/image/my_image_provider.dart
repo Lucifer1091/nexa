@@ -87,7 +87,7 @@ class MyImageProvider extends StatelessWidget {
   });
 
   /// Represents the alignment of the image within its container.
-  final Alignment alignment;
+  final AlignmentGeometry alignment;
 
   /// A boolean property that determines whether the image can be drawn outside its viewBox. Default is `false`.
   final bool allowDrawingOutsideViewBox;

@@ -10,14 +10,17 @@ part 'wavy_divider.dart';
 
 /// Where the text or widget of a [MyDivider] sits along the line.
 enum MyTextAlignment {
-  /// The content sits at the start of the line (the top when vertical).
-  left,
+  /// The content sits at the start of the line: the reading start when
+  /// horizontal (the left in left-to-right layouts, the right in right-to-left
+  /// layouts), the top when vertical.
+  start,
 
   /// The content sits in the middle of the line.
   center,
 
-  /// The content sits at the end of the line (the bottom when vertical).
-  right,
+  /// The content sits at the end of the line: the reading end when
+  /// horizontal, the bottom when vertical.
+  end,
 }
 
 /// The line style of a [MyDivider].
@@ -154,8 +157,8 @@ class MyDivider extends StatelessWidget {
     );
 
     switch (alignment) {
-      case MyTextAlignment.left:
-        // For vertical, "left" means content at the top
+      case MyTextAlignment.start:
+        // For vertical, "start" means content at the top
         return Column(
           children: [
             _buildLine(context, fixedLength: 16),
@@ -171,8 +174,8 @@ class MyDivider extends StatelessWidget {
             Expanded(child: Center(child: _buildLine(context))),
           ],
         );
-      case MyTextAlignment.right:
-        // For vertical, "right" means content at the bottom
+      case MyTextAlignment.end:
+        // For vertical, "end" means content at the bottom
         return Column(
           children: [
             Expanded(child: Center(child: _buildLine(context))),
@@ -184,12 +187,14 @@ class MyDivider extends StatelessWidget {
   }
 
   Widget _buildDivider(BuildContext context) {
-    final gap = this.gap ?? const EdgeInsets.only(left: 8, right: 8);
+    final gap = this.gap ?? const EdgeInsets.symmetric(horizontal: 8);
 
+    // Rows follow the ambient Directionality, so start/end mirror in
+    // right-to-left layouts.
     final Row? row;
 
     switch (alignment) {
-      case MyTextAlignment.left:
+      case MyTextAlignment.start:
         row = Row(
           children: [
             _buildLine(context, fixedLength: 16),
@@ -205,7 +210,7 @@ class MyDivider extends StatelessWidget {
             Expanded(child: Center(child: _buildLine(context))),
           ],
         );
-      case MyTextAlignment.right:
+      case MyTextAlignment.end:
         row = Row(
           children: [
             Expanded(child: Center(child: _buildLine(context))),

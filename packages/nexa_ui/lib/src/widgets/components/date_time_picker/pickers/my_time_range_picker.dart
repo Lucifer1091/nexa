@@ -70,7 +70,7 @@ class _MyTimeRangeDialogState extends State<MyTimeRangeDialog>
     return MyDialogScaffold(
       body: MyDialogInfoWidget(
         title: MyTranslations.of(context).selectTimeRange,
-        titleAlignment: Alignment.centerLeft,
+        titleAlignment: AlignmentDirectional.centerStart,
         contentWidget: Column(
           children: [
             MyTabBar(
@@ -146,8 +146,8 @@ class _MyTimeRangeDialogState extends State<MyTimeRangeDialog>
         ),
         const MyGap(24),
         MyDialogShrinkButtons(
-          leftBtn: left,
-          rightBtn: right,
+          leadingBtn: left,
+          trailingBtn: right,
           padding: EdgeInsets.zero,
         ),
         const MyGap(24),
@@ -180,8 +180,8 @@ class _MyTimeRangeDialogState extends State<MyTimeRangeDialog>
         ),
         const MyGap(24),
         MyDialogShrinkButtons(
-          leftBtn: left,
-          rightBtn: right,
+          leadingBtn: left,
+          trailingBtn: right,
           padding: EdgeInsets.zero,
         ),
         const MyGap(24),

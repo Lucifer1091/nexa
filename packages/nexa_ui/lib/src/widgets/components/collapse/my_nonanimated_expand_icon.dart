@@ -16,7 +16,7 @@ class MyNonAnimatedExpandIcon extends StatelessWidget {
   final bool isExpanded;
 
   /// The padding around the icon.
-  final EdgeInsets padding;
+  final EdgeInsetsGeometry padding;
 
   @override
   Widget build(BuildContext context) {

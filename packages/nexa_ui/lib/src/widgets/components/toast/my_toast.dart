@@ -4,7 +4,6 @@ import 'package:material_ui/material_ui.dart';
 import 'package:nexa_core/nexa_core.dart';
 import 'package:nexa_theme/nexa_theme.dart';
 
-import '../../../extensions/widget.dart';
 import '../../../overlays/my_overlay_scope.dart';
 import '../text/my_text.dart';
 import './enums/toast_position.dart';
@@ -178,7 +177,7 @@ class MyToast {
     String? subtitle,
     Duration? duration,
     Widget? action,
-    Alignment? toastAlignment,
+    AlignmentGeometry? toastAlignment,
   }) {
     _default(
       context: context,
@@ -200,7 +199,7 @@ class MyToast {
     String? subtitle,
     Duration? duration,
     Widget? action,
-    Alignment? toastAlignment,
+    AlignmentGeometry? toastAlignment,
   }) {
     _default(
       context: context,
@@ -223,7 +222,7 @@ class MyToast {
     String? subtitle,
     Duration? duration,
     Widget? action,
-    Alignment? toastAlignment,
+    AlignmentGeometry? toastAlignment,
   }) {
     _default(
       context: context,
@@ -246,7 +245,7 @@ class MyToast {
     String? subtitle,
     Duration? duration,
     Widget? action,
-    Alignment? toastAlignment,
+    AlignmentGeometry? toastAlignment,
   }) {
     _default(
       context: context,
@@ -269,7 +268,7 @@ class MyToast {
     String? subtitle,
     Duration? duration,
     Widget? action,
-    Alignment? toastAlignment,
+    AlignmentGeometry? toastAlignment,
   }) {
     _default(
       context: context,
@@ -292,7 +291,7 @@ class MyToast {
     IconData? icon,
     Color? color,
     bool showProgressBar = true,
-    Alignment? toastAlignment,
+    AlignmentGeometry? toastAlignment,
   }) {
     final controller = context == null
         ? null
@@ -301,7 +300,12 @@ class MyToast {
     final style = controller?.style ?? defaultStyle;
     show(
       context: context,
-      leading: icon != null ? Icon(icon, color: color).padding(right: 8) : null,
+      leading: icon != null
+          ? Padding(
+              padding: const EdgeInsetsDirectional.only(end: 8),
+              child: Icon(icon, color: color),
+            )
+          : null,
       title: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -317,7 +321,12 @@ class MyToast {
         displayDuration: duration,
         showProgressBar: showProgressBar,
         toastAlignment: toastAlignment,
-        toastStartPosition: _getStartPosition(toastAlignment),
+        toastStartPosition: _getStartPosition(
+          toastAlignment,
+          context == null
+              ? TextDirection.ltr
+              : Directionality.maybeOf(context) ?? TextDirection.ltr,
+        ),
       ),
       toastStyle: style.copyWith(progressBarColor: color),
     );
@@ -359,17 +368,17 @@ class MyToast {
     MyOverlayScope.of(context).toast.configure(setting: setting, style: style);
   }
 
-  static MyToastPosition _getStartPosition(Alignment? align) {
-    return switch (align) {
-      Alignment.bottomLeft ||
-      Alignment.bottomRight ||
-      Alignment.bottomCenter => MyToastPosition.bottom,
-      Alignment.topLeft ||
-      Alignment.topRight ||
-      Alignment.topCenter => MyToastPosition.top,
-      Alignment.centerLeft => MyToastPosition.left,
-      Alignment.centerRight => MyToastPosition.right,
-      _ => MyToastPosition.top,
-    };
+  static MyToastPosition _getStartPosition(
+    AlignmentGeometry? align,
+    TextDirection textDirection,
+  ) {
+    if (align == null) return MyToastPosition.top;
+    final Alignment resolved = align.resolve(textDirection);
+    if (resolved.y > 0) return MyToastPosition.bottom;
+    if (resolved.y < 0 || resolved.x == 0) return MyToastPosition.top;
+    // A toast centered on a side slides in from that side.
+    final bool fromLeft = resolved.x < 0;
+    final bool ltr = textDirection == TextDirection.ltr;
+    return fromLeft == ltr ? MyToastPosition.start : MyToastPosition.end;
   }
 }

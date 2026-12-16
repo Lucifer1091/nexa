@@ -44,7 +44,7 @@ class MyRadio extends MyCheckbox {
     super.titleColor,
     super.subtitleColor,
     super.backgroundColor,
-    super.checkBoxLeftSpace,
+    super.checkBoxStartSpace,
   }) : super(cardMode: cardMode ?? false, showDivider: showDivider ?? true);
 
   /// The shape of the radio indicator.
@@ -131,7 +131,7 @@ class MyRadioGroup extends MyCheckboxGroup {
     String? selectId, // Default selected item ID
     bool? passThrough, // Non-throughout radio selection style. For use with child or direction == Axis.vertical
     bool cardMode = false,
-    EdgeInsets? margin,
+    EdgeInsetsGeometry? margin,
     this.strictMode = false,
     this.radioCheckStyle,
     super.titleMaxLine, // Number of item lines
@@ -236,7 +236,9 @@ class MyRadioGroup extends MyCheckboxGroup {
                          height: cardMode
                              ? (radios!.length / rowCount).ceil() * (56 + 10)
                              : null,
-                         alignment: cardMode ? Alignment.topLeft : null,
+                         alignment: cardMode
+                             ? AlignmentDirectional.topStart
+                             : null,
                          child: cardMode
                              ? GridView.builder(
                                  itemCount: radios!.length,
@@ -267,7 +269,9 @@ class MyRadioGroup extends MyCheckboxGroup {
                                    if (showDivider)
                                      divider ??
                                          const MyDivider(
-                                           margin: EdgeInsets.only(left: 16),
+                                           margin: EdgeInsetsDirectional.only(
+                                             start: 16,
+                                           ),
                                          ),
                                  ],
                                ),

@@ -72,8 +72,10 @@ class _MyIndexesListState extends State<MyIndexesList> {
 
   @override
   Widget build(BuildContext context) {
-    return Positioned(
-      right: 8,
+    // The index bar sits on the reading-end edge, with the letter bubble
+    // popping out towards the content (the reading start).
+    return PositionedDirectional(
+      end: 8,
       top: 0,
       bottom: 0,
       child: Align(
@@ -109,9 +111,9 @@ class _MyIndexesListState extends State<MyIndexesList> {
                         clipBehavior: Clip.none,
                         children: [
                           if (_showTip && value == e)
-                            Positioned(
+                            PositionedDirectional(
                               top: -48 / 2 + _indexSize / 2,
-                              left: -48,
+                              start: -48,
                               child: Container(
                                 height: 48,
                                 width: 48,
@@ -131,7 +133,7 @@ class _MyIndexesListState extends State<MyIndexesList> {
                             ),
                           Container(
                             key: _containerKeys[e],
-                            padding: EdgeInsets.only(left: 8),
+                            padding: const EdgeInsetsDirectional.only(start: 8),
                             color: Colors.transparent,
                             child: Container(
                               width: _indexSize,

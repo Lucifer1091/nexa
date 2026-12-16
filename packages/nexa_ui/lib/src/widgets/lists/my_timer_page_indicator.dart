@@ -287,7 +287,7 @@ class _MyTimerPageIndicatorState extends State<MyTimerPageIndicator>
             ),
             child: isActive
                 ? Align(
-                    alignment: Alignment.centerLeft,
+                    alignment: AlignmentDirectional.centerStart,
                     child: FractionallySizedBox(
                       widthFactor: _progressController.value,
                       child: Container(

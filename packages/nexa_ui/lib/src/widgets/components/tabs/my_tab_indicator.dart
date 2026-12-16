@@ -145,7 +145,8 @@ class MyTabIndicator extends Decoration {
   /// Defaults to the theme primary color.
   final Color? color;
 
-  /// Colors of a horizontal gradient that replaces [color] when not empty.
+  /// Colors of a horizontal gradient that replaces [color] when not empty,
+  /// running from the reading start to the reading end.
   final List<Color>? gradient;
 
   /// The corner radius of the indicator, or the radius of a dot indicator.
@@ -288,6 +289,7 @@ class _MaterialIndicatorPainter extends BoxPainter {
     final double tabWidth = configuration.size!.width;
     final double tabHeight = configuration.size!.height;
     final double indicatorHeight = decoration.height ?? 4;
+    final bool rtl = configuration.textDirection == TextDirection.rtl;
 
     double left = offset.dx + decoration.padding.horizontal;
     double width = tabWidth - decoration.padding.horizontal * 2;
@@ -297,7 +299,8 @@ class _MaterialIndicatorPainter extends BoxPainter {
       left = offset.dx + tabWidth / 2 - width / 2;
     } else if (decoration.size == MyTabIndicatorSize.normal) {
       width = decoration.width ?? (tabWidth - 16);
-      left = offset.dx + 6;
+      // Inset 6 from the reading start of the tab.
+      left = rtl ? offset.dx + tabWidth - 6 - width : offset.dx + 6;
     }
 
     final bool isBottom = decoration.position == MyTabIndicatorPosition.bottom;
@@ -313,9 +316,10 @@ class _MaterialIndicatorPainter extends BoxPainter {
       ..strokeCap = StrokeCap.round;
 
     if (decoration.gradient != null && decoration.gradient.isNotBlank) {
+      // The gradient runs from the reading start to the reading end.
       paint.shader = ui.Gradient.linear(
-        Offset(rect.left, 0),
-        Offset(rect.right, 0),
+        Offset(rtl ? rect.right : rect.left, 0),
+        Offset(rtl ? rect.left : rect.right, 0),
         decoration.gradient!,
       );
     }
@@ -383,6 +387,7 @@ class _TabIndicatorPainter extends BoxPainter {
     final Rect rect = offset & configuration.size!;
     final TextDirection textDirection = configuration.textDirection!;
     final Rect indicator = _indicatorRectFor(rect, textDirection);
+    final bool rtl = textDirection == TextDirection.rtl;
 
     final Paint paint = Paint()
       ..color = decoration._paintColor
@@ -391,9 +396,10 @@ class _TabIndicatorPainter extends BoxPainter {
       ..strokeCap = StrokeCap.round;
 
     if (decoration.gradient != null && decoration.gradient.isNotBlank) {
+      // The gradient runs from the reading start to the reading end.
       paint.shader = ui.Gradient.linear(
-        Offset(rect.left, 0),
-        Offset(rect.right, 0),
+        Offset(rtl ? rect.right : rect.left, 0),
+        Offset(rtl ? rect.left : rect.right, 0),
         decoration.gradient!,
       );
     }
@@ -417,6 +423,7 @@ class _DotIndicatorPainter extends BoxPainter {
 
     final Rect rect = offset & configuration.size!;
     final TextDirection? textDirection = configuration.textDirection;
+    final bool rtl = textDirection == TextDirection.rtl;
     final Rect indicator = decoration.insets
         .resolve(textDirection)
         .deflateRect(rect);
@@ -440,9 +447,10 @@ class _DotIndicatorPainter extends BoxPainter {
       ..strokeCap = StrokeCap.round;
 
     if (decoration.gradient != null && decoration.gradient.isNotBlank) {
+      // The gradient runs from the reading start to the reading end.
       paint.shader = ui.Gradient.linear(
-        Offset(rect.left, 0),
-        Offset(rect.right, 0),
+        Offset(rtl ? rect.right : rect.left, 0),
+        Offset(rtl ? rect.left : rect.right, 0),
         decoration.gradient!,
       );
     }

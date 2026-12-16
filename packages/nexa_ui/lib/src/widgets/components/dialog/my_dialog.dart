@@ -72,6 +72,7 @@ class MyDialog {
           animate = dialogAnimatedWrapperWidget(
             animation: animation,
             dialogAnimation: dialogAnimation,
+            textDirection: Directionality.of(context),
             child: child,
           );
         }
@@ -98,12 +99,17 @@ class MyDialog {
   static double radians(double degrees) => degrees * degrees2Radians;
 
   /// Widget wrapper for animated dialog transitions.
+  ///
+  /// [textDirection] decides which physical edge
+  /// [MyDialogAnimation.slideStartEnd] and [MyDialogAnimation.slideEndStart]
+  /// slide in from; [MyDialog.show] passes the ambient [Directionality].
   static Widget dialogAnimatedWrapperWidget({
     required Animation<double> animation,
     required Widget child,
     required MyDialogAnimation dialogAnimation,
     Curve curve = Curves.easeOut,
     Curve reverseCurve = Curves.easeIn,
+    TextDirection textDirection = TextDirection.ltr,
   }) {
     switch (dialogAnimation) {
       // Animation for rotating the dialog.
@@ -150,9 +156,11 @@ class MyDialog {
           ),
         );
 
-      // Animation for sliding the dialog from left to right.
-      case MyDialogAnimation.slideLeftRight:
+      // Animation for sliding the dialog in from the reading start;
+      // SlideTransition mirrors the offset in right-to-left.
+      case MyDialogAnimation.slideStartEnd:
         return SlideTransition(
+          textDirection: textDirection,
           position: Tween(
             begin: Offset(-1, 0),
             end: Offset.zero,
@@ -163,9 +171,10 @@ class MyDialog {
           ),
         );
 
-      // Animation for sliding the dialog from right to left.
-      case MyDialogAnimation.slideRightLeft:
+      // Animation for sliding the dialog in from the reading end.
+      case MyDialogAnimation.slideEndStart:
         return SlideTransition(
+          textDirection: textDirection,
           position: Tween(
             begin: Offset(1, 0),
             end: Offset.zero,
@@ -205,11 +214,15 @@ enum MyDialogAnimation {
   /// Slides up from the bottom edge while fading in.
   slideBottomTop,
 
-  /// Slides in from the left edge, moving to the right, while fading in.
-  slideLeftRight,
+  /// Slides in from the reading-start edge, moving towards the end, while
+  /// fading in (from the left in a left-to-right layout, from the right in
+  /// right-to-left).
+  slideStartEnd,
 
-  /// Slides in from the right edge, moving to the left, while fading in.
-  slideRightLeft,
+  /// Slides in from the reading-end edge, moving towards the start, while
+  /// fading in (from the right in a left-to-right layout, from the left in
+  /// right-to-left).
+  slideEndStart,
 }
 
 /// Scales from 70% and fades in. A State owns the [CurvedAnimation]s so they

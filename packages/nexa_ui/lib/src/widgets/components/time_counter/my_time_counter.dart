@@ -84,6 +84,9 @@ class MyTimeCounter extends StatefulWidget {
 
   /// Whether the separators are replaced with unit names such as `hour`.
   ///
+  /// With separators the boxes always read left to right, like a clock, even
+  /// in right-to-left text; with unit names they follow the reading direction.
+  ///
   /// Defaults to false.
   final bool splitWithUnit;
 
@@ -366,6 +369,9 @@ class _MyTimeCounterState extends State<MyTimeCounter>
     if (widget.content == null) {
       return Row(
         mainAxisSize: MainAxisSize.min,
+        // A clock reading such as 01:02:03 keeps its order in right-to-left
+        // text; with unit names the largest unit comes first in reading order.
+        textDirection: widget.splitWithUnit ? null : TextDirection.ltr,
         children: _buildTimeWidget(context),
       );
     }

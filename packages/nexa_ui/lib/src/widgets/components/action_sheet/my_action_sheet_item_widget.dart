@@ -84,9 +84,10 @@ class _MyActionSheetItemWidgetState extends State<MyActionSheetItemWidget> {
                     valueListenable: offsetValue,
                     builder: (context, value, child) {
                       _setOffsetValue(offsetKey, offsetValue);
-                      return Positioned(
+                      // The badge straddles the icon's top end corner.
+                      return PositionedDirectional(
                         key: offsetKey,
-                        right: value[0],
+                        end: value[0],
                         top: value[1],
                         child: item!.badge!,
                       );
@@ -116,10 +117,10 @@ class _MyActionSheetItemWidgetState extends State<MyActionSheetItemWidget> {
       final renderBox =
           offsetKey.currentContext!.findRenderObject()! as RenderBox;
       final size = renderBox.size;
-      final right = -size.width / 2;
+      final end = -size.width / 2;
       final top = -size.height / 2;
-      if (offsetValue.value[0] != right || offsetValue.value[1] != top) {
-        offsetValue.value = [right, top];
+      if (offsetValue.value[0] != end || offsetValue.value[1] != top) {
+        offsetValue.value = [end, top];
       }
     });
   }
@@ -128,9 +129,9 @@ class _MyActionSheetItemWidgetState extends State<MyActionSheetItemWidget> {
 /// Returns the row main-axis alignment that corresponds to [align].
 MainAxisAlignment getMainAxisAlignment(MyActionSheetAlign align) {
   switch (align) {
-    case MyActionSheetAlign.left:
+    case MyActionSheetAlign.start:
       return MainAxisAlignment.start;
-    case MyActionSheetAlign.right:
+    case MyActionSheetAlign.end:
       return MainAxisAlignment.end;
     case MyActionSheetAlign.center:
       return MainAxisAlignment.center;

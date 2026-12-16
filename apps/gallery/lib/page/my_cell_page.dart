@@ -92,7 +92,7 @@ Widget _buildSimple(BuildContext context) {
       const MyCell(
         arrow: false,
         title: 'Single Row Title',
-        rightIconWidget: MySwitch(isOn: true),
+        trailingIconWidget: MySwitch(isOn: true),
       ),
       const MyCell(
         arrow: true,
@@ -102,7 +102,7 @@ Widget _buildSimple(BuildContext context) {
       const MyCell(
         arrow: true,
         title: 'Single Row Title',
-        leftIcon: Icons.lock_open,
+        leadingIcon: Icons.lock_open,
       ),
       const MyCell(arrow: false, title: 'Single Row Title'),
     ],
@@ -133,7 +133,7 @@ Widget _buildDesSimple(BuildContext context) {
         arrow: false,
         title: 'Single Row Title',
         description: 'A long piece of content text',
-        rightIconWidget: MySwitch(isOn: true),
+        trailingIconWidget: MySwitch(isOn: true),
       ),
       MyCell(
         arrow: true,
@@ -145,7 +145,7 @@ Widget _buildDesSimple(BuildContext context) {
         arrow: true,
         title: 'Single Row Title',
         description: 'A long piece of content text',
-        leftIcon: Icons.lock_open,
+        leadingIcon: Icons.lock_open,
       ),
       MyCell(
         arrow: false,

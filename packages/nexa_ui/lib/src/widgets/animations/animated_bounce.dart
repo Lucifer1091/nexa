@@ -50,7 +50,7 @@ class MyAnimatedBounce extends StatefulWidget {
   final double endScale;
 
   /// Alignment used by the scale transition.
-  final Alignment alignment;
+  final AlignmentGeometry alignment;
 
   @override
   State<MyAnimatedBounce> createState() => _AnimatedBounceState();
@@ -99,7 +99,7 @@ class _AnimatedBounceState extends State<MyAnimatedBounce>
   Widget build(BuildContext context) {
     return ScaleTransition(
       scale: _scaleAnimation,
-      alignment: widget.alignment,
+      alignment: widget.alignment.resolve(Directionality.maybeOf(context)),
       child: widget.child,
     );
   }

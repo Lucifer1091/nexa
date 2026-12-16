@@ -15,11 +15,14 @@ class MyDraggableDialog extends StatefulWidget {
     this.autoCenter = true,
     this.enableDragAnimation = true,
     this.keepInBounds = true,
-    this.dialogLeft,
+    this.dialogStart,
     this.dialogTop,
   });
 
-  /// Called with the new left and top offset while the dialog is dragged.
+  /// Called with the new start and top offset while the dialog is dragged.
+  ///
+  /// `x` is measured from the reading-start edge of the screen: the left in
+  /// a left-to-right layout, the right in right-to-left.
   final void Function(double x, double y)? onDrag;
 
   /// The dialog content.
@@ -36,14 +39,16 @@ class MyDraggableDialog extends StatefulWidget {
   /// Whether dragging is limited so the dialog stays within the screen.
   final bool keepInBounds;
 
-  /// The initial left offset, used when it is not auto centered.
+  /// The initial offset from the reading-start edge of the screen (the left
+  /// in a left-to-right layout, the right in right-to-left), used when it is
+  /// not auto centered.
   ///
   /// Only applies together with [dialogTop].
-  final double? dialogLeft;
+  final double? dialogStart;
 
   /// The initial top offset, used when it is not auto centered.
   ///
-  /// Only applies together with [dialogLeft].
+  /// Only applies together with [dialogStart].
   final double? dialogTop;
 
   @override
@@ -81,15 +86,17 @@ class MyDraggableDialogState extends State<MyDraggableDialog> {
   @override
   Widget build(BuildContext context) {
     final screenSize = MediaQuery.sizeOf(context);
+    // The horizontal offset is measured from the reading start.
+    final bool rtl = Directionality.of(context) == TextDirection.rtl;
 
     if (_dialogSize != Size.zero && widget.autoCenter && _xOffset == -1) {
       _xOffset = (screenSize.width - _dialogSize.width) / 2;
       _yOffset = (screenSize.height - _dialogSize.height) / 2;
     } else {
       if (_xOffset == -1 &&
-          widget.dialogLeft != null &&
+          widget.dialogStart != null &&
           widget.dialogTop != null) {
-        _xOffset = widget.dialogLeft!;
+        _xOffset = widget.dialogStart!;
         _yOffset = widget.dialogTop!;
       }
     }
@@ -98,8 +105,8 @@ class MyDraggableDialogState extends State<MyDraggableDialog> {
       opacity: (widget.autoCenter && _dialogSize == Size.zero) ? 0 : 1,
       child: Stack(
         children: [
-          Positioned(
-            left: _xOffset == -1 ? 0 : _xOffset,
+          PositionedDirectional(
+            start: _xOffset == -1 ? 0 : _xOffset,
             top: _yOffset == -1 ? 0 : _yOffset,
             child: GestureDetector(
               onPanStart: (_) {
@@ -108,7 +115,7 @@ class MyDraggableDialogState extends State<MyDraggableDialog> {
               onPanUpdate: (details) {
                 if (!mounted) return;
 
-                _xOffset += details.delta.dx;
+                _xOffset += rtl ? -details.delta.dx : details.delta.dx;
                 _yOffset += details.delta.dy;
 
                 if (widget.keepInBounds && _dialogSize != Size.zero) {

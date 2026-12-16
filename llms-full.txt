@@ -18,7 +18,7 @@ Never import `package:nexa_*/src/...`.
 
 ## Public entrypoints
 
-- `package:nexa/nexa.dart` — 937 symbols
+- `package:nexa/nexa.dart` — 936 symbols
 - `package:nexa_core/date.dart` — 13 symbols
 - `package:nexa_core/duration.dart` — 1 symbols
 - `package:nexa_core/iterable.dart` — 21 symbols
@@ -35,7 +35,7 @@ Never import `package:nexa_*/src/...`.
 - `package:nexa_theme/localization.dart` — 4 symbols
 - `package:nexa_theme/nexa_theme.dart` — 54 symbols
 - `package:nexa_theme/themes.dart` — 41 symbols
-- `package:nexa_ui/components.dart` — 638 symbols
+- `package:nexa_ui/components.dart` — 637 symbols
 - `package:nexa_ui/components/actions.dart` — 33 symbols
 - `package:nexa_ui/components/data_display.dart` — 111 symbols
 - `package:nexa_ui/components/feedback.dart` — 99 symbols
@@ -48,7 +48,7 @@ Never import `package:nexa_*/src/...`.
 - `package:nexa_ui/extensions/widget.dart` — 9 symbols
 - `package:nexa_ui/files.dart` — 1 symbols
 - `package:nexa_ui/layout.dart` — 11 symbols
-- `package:nexa_ui/nexa_ui.dart` — 867 symbols
+- `package:nexa_ui/nexa_ui.dart` — 866 symbols
 - `package:nexa_ui/theme.dart` — 49 symbols
 - `package:nexa_ui/utilities.dart` — 151 symbols
 
@@ -1701,6 +1701,9 @@ import 'package:nexa_ui/components.dart';
 
 Shows navigation beside content when enough width is available.
 
+The navigation pane sits on the reading-start side: the left in
+left-to-right text, the right in right-to-left text.
+
 Owned public members:
 - `Widget build (BuildContext context)`
 - `const MySplitView ({required this.navigationBuilder, required this.contentBuilder, super.key, this.breakpoint = 600, this.navigationWidth = 300})`
@@ -1806,7 +1809,7 @@ Owned public members:
 - `final int count;`
 - `final int rows;`
 - `static void showGridActionSheet (BuildContext context, {required List<MyActionSheetItem> items, MyActionSheetAlign align = MyActionSheetAlign.center, String? cancelText, bool showCancel = true, MyActionSheetItemCallback? onSelected, bool showOverlay = true, bool closeOnOverlayClick = true, int count = 8, int rows = 2, double itemHeight = 96.0, double itemMinWidth = 80.0, bool scrollable = false, bool showPagination = false, VoidCallback? onCancel, String? description, VoidCallback? onClose, bool useSafeArea = true})`
-- `static void showGroupActionSheet (BuildContext context, {required List<MyActionSheetItem> items, MyActionSheetAlign align = MyActionSheetAlign.left, String? cancelText, bool showCancel = true, MyActionSheetItemCallback? onSelected, bool showOverlay = true, bool closeOnOverlayClick = true, double itemHeight = 96.0, double itemMinWidth = 80.0, VoidCallback? onCancel, VoidCallback? onClose, bool useSafeArea = true})`
+- `static void showGroupActionSheet (BuildContext context, {required List<MyActionSheetItem> items, MyActionSheetAlign align = MyActionSheetAlign.start, String? cancelText, bool showCancel = true, MyActionSheetItemCallback? onSelected, bool showOverlay = true, bool closeOnOverlayClick = true, double itemHeight = 96.0, double itemMinWidth = 80.0, VoidCallback? onCancel, VoidCallback? onClose, bool useSafeArea = true})`
 - `static void showListActionSheet (BuildContext context, {required List<MyActionSheetItem> items, MyActionSheetAlign align = MyActionSheetAlign.center, String? cancelText, bool showCancel = true, VoidCallback? onCancel, MyActionSheetItemCallback? onSelected, bool showOverlay = true, bool closeOnOverlayClick = true, VoidCallback? onClose, bool useSafeArea = true})`
 - `void close ()`
 - `void open ()`
@@ -1823,8 +1826,8 @@ How the content of a [MyActionSheet] is aligned horizontally.
 
 Owned public members:
 - `center`
-- `left`
-- `right`
+- `end`
+- `start`
 
 ### `MyActionSheetGrid`
 
@@ -1870,7 +1873,7 @@ Items whose [MyActionSheetItem.group] is null are not shown.
 
 Owned public members:
 - `Widget build (BuildContext context)`
-- `const MyActionSheetGroup ({required this.items, super.key, this.align = MyActionSheetAlign.left, this.cancelText, this.showCancel = true, this.onCancel, this.onSelected, this.itemHeight = 96.0, this.itemMinWidth = 80.0, this.radius = 32.0, this.useSafeArea = true})`
+- `const MyActionSheetGroup ({required this.items, super.key, this.align = MyActionSheetAlign.start, this.cancelText, this.showCancel = true, this.onCancel, this.onSelected, this.itemHeight = 96.0, this.itemMinWidth = 80.0, this.radius = 32.0, this.useSafeArea = true})`
 - `final List<MyActionSheetItem> items;`
 - `final MyActionSheetAlign align;`
 - `final MyActionSheetItemCallback? onSelected;`
@@ -2049,7 +2052,7 @@ MyButton(
 
 Owned public members:
 - `State<StatefulWidget> createState ()`
-- `const MyButton ({super.key, this.text, this.child, this.enabled = true, this.isExpanded = false, this.isFloating = false, this.size = MyButtonSize.medium, this.type = MyButtonType.primary, this.shape = MyButtonShape.rectangle, this.style, this.textStyle, this.gradient, this.shadows, this.focus = const MyFocusableParams(), this.onTap, this.onLongPress, this.icon, this.iconWidget, this.iconTextSpacing, this.iconPosition = MyButtonIconPosition.left, this.width, this.height, this.margin, this.padding})`
+- `const MyButton ({super.key, this.text, this.child, this.enabled = true, this.isExpanded = false, this.isFloating = false, this.size = MyButtonSize.medium, this.type = MyButtonType.primary, this.shape = MyButtonShape.rectangle, this.style, this.textStyle, this.gradient, this.shadows, this.focus = const MyFocusableParams(), this.onTap, this.onLongPress, this.icon, this.iconWidget, this.iconTextSpacing, this.iconPosition = MyButtonIconPosition.start, this.width, this.height, this.margin, this.padding})`
 - `final EdgeInsetsGeometry? margin;`
 - `final EdgeInsetsGeometry? padding;`
 - `final Gradient? gradient;`
@@ -2083,9 +2086,12 @@ Owned public members:
 
 Where the icon of a [MyButton] is placed relative to its text.
 
+The values follow the reading direction: in a right-to-left
+[Directionality] the start is on the right.
+
 Owned public members:
-- `left`
-- `right`
+- `end`
+- `start`
 
 ### `MyButtonShape`
 
@@ -2715,15 +2721,15 @@ MyCheckbox(
 Owned public members:
 - `State createState ()`
 - `Widget buildDefaultIcon (BuildContext context, MyCheckboxGroupState? groupState, bool? isChecked)`
-- `const MyCheckbox ({this.id, super.key, this.checked, this.title, this.titleColor, this.titleStyle, this.titleMaxLine, this.subtitle, this.subtitleColor, this.subtitleStyle, this.subtitleMaxLine = 1, this.enabled = true, this.tristate = false, this.customIconBuilder, this.customContentBuilder, this.margin, this.insetSpacing = 16, this.shape, this.spacing, this.subtitlePadding, this.duration, this.backgroundColor, this.selectedColor, this.checkColor, this.size = MyCheckboxSize.small, this.cardMode = false, this.showDivider = true, this.contentDirection = MyContentDirection.right, this.onChanged, this.checkBoxLeftSpace, this.focus = const MyFocusableParams()})`
+- `const MyCheckbox ({this.id, super.key, this.checked, this.title, this.titleColor, this.titleStyle, this.titleMaxLine, this.subtitle, this.subtitleColor, this.subtitleStyle, this.subtitleMaxLine = 1, this.enabled = true, this.tristate = false, this.customIconBuilder, this.customContentBuilder, this.margin, this.insetSpacing = 16, this.shape, this.spacing, this.subtitlePadding, this.duration, this.backgroundColor, this.selectedColor, this.checkColor, this.size = MyCheckboxSize.small, this.cardMode = false, this.showDivider = true, this.contentDirection = MyContentDirection.end, this.onChanged, this.checkBoxStartSpace, this.focus = const MyFocusableParams()})`
 - `final Color? backgroundColor;`
 - `final Color? checkColor;`
 - `final Color? selectedColor;`
 - `final Color? subtitleColor;`
 - `final Color? titleColor;`
 - `final Duration? duration;`
-- `final EdgeInsets? margin;`
-- `final EdgeInsets? subtitlePadding;`
+- `final EdgeInsetsGeometry? margin;`
+- `final EdgeInsetsGeometry? subtitlePadding;`
 - `final MyCheckboxShape? shape;`
 - `final MyCheckboxSize size;`
 - `final MyContentBuilder? customContentBuilder;`
@@ -2741,7 +2747,7 @@ Owned public members:
 - `final bool showDivider;`
 - `final bool tristate;`
 - `final bool? checked;`
-- `final double? checkBoxLeftSpace;`
+- `final double? checkBoxStartSpace;`
 - `final double? insetSpacing;`
 - `final double? spacing;`
 - `final int? subtitleMaxLine;`
@@ -2971,9 +2977,12 @@ Signature of a function that builds the content of a [MyCheckbox].
 
 Where the content of a [MyCheckbox] is placed relative to its indicator.
 
+The values follow the reading direction: in a right-to-left
+[Directionality] the start is on the right.
+
 Owned public members:
-- `left`
-- `right`
+- `end`
+- `start`
 
 ### `MyIconBuilder`
 
@@ -3031,8 +3040,11 @@ Owned public members:
 - Source: `packages/nexa_ui/lib/src/widgets/components/checkbox/my_check_box.dart`
 - Signature: `class MyRadioCornerIcon extends StatelessWidget`
 
-The check mark painted in the top-left corner of a selected card-mode
-checkbox.
+The check mark painted in the top-start corner (top-left in LTR,
+top-right in RTL) of a selected card-mode checkbox.
+
+The corner shape is mirrored in RTL so its rounded corner stays in the
+card's corner; the check glyph itself is not mirrored.
 
 Owned public members:
 - `Widget build (BuildContext context)`
@@ -4456,10 +4468,10 @@ into the first slot fills all slots.
 Owned public members:
 - `State<MyOtpSlot> createState ()`
 - `const MyOtpSlot ({super.key, this.focusNode, this.controller, this.inputFormatters, this.keyboardType, this.style, this.width, this.height, this.decoration, this.firstRadius, this.lastRadius, this.singleRadius, this.middleRadius, this.initialValue, this.textInputAction, this.keyboardToolbarBuilder})`
-- `final BorderRadius? firstRadius;`
-- `final BorderRadius? lastRadius;`
-- `final BorderRadius? middleRadius;`
-- `final BorderRadius? singleRadius;`
+- `final BorderRadiusGeometry? firstRadius;`
+- `final BorderRadiusGeometry? lastRadius;`
+- `final BorderRadiusGeometry? middleRadius;`
+- `final BorderRadiusGeometry? singleRadius;`
 - `final FocusNode? focusNode;`
 - `final List<TextInputFormatter>? inputFormatters;`
 - `final MyDecoration? decoration;`
@@ -4732,24 +4744,24 @@ resets the columns to its right to their first option.
 
 Owned public members:
 - `State<StatefulWidget> createState ()`
-- `const MyMultiLinkedPicker ({required this.onConfirm, required this.selectedData, required this.data, required this.columnNum, this.title, this.onCancel, this.pickerHeight = 200, this.pickerItemCount = 5, this.customSelectWidget, this.rightText, this.leftText, this.centerTextStyle, this.titleHeight, this.topPadding, this.leftPadding, this.rightPadding, this.titleDividerColor, this.backgroundColor, this.topRadius, this.padding, this.itemDistanceCalculator, this.itemBuilder, super.key})`
+- `const MyMultiLinkedPicker ({required this.onConfirm, required this.selectedData, required this.data, required this.columnNum, this.title, this.onCancel, this.pickerHeight = 200, this.pickerItemCount = 5, this.customSelectWidget, this.trailingText, this.leadingText, this.centerTextStyle, this.titleHeight, this.topPadding, this.startPadding, this.endPadding, this.titleDividerColor, this.backgroundColor, this.topRadius, this.padding, this.itemDistanceCalculator, this.itemBuilder, super.key})`
 - `final Color? backgroundColor;`
 - `final Color? titleDividerColor;`
-- `final EdgeInsets? padding;`
+- `final EdgeInsetsGeometry? padding;`
 - `final List selectedData;`
 - `final Map data;`
 - `final MyItemDistanceCalculator? itemDistanceCalculator;`
 - `final MyMultiPickerCallback? onCancel;`
 - `final MyMultiPickerCallback? onConfirm;`
 - `final MyPickerItemBuilder? itemBuilder;`
-- `final String? leftText;`
-- `final String? rightText;`
+- `final String? leadingText;`
 - `final String? title;`
+- `final String? trailingText;`
 - `final TextStyle? centerTextStyle;`
 - `final Widget? customSelectWidget;`
 - `final double pickerHeight;`
-- `final double? leftPadding;`
-- `final double? rightPadding;`
+- `final double? endPadding;`
+- `final double? startPadding;`
 - `final double? titleHeight;`
 - `final double? topPadding;`
 - `final double? topRadius;`
@@ -4795,24 +4807,24 @@ Usually shown with [MyPicker.showMultiPicker]. The confirm button calls
 
 Owned public members:
 - `Widget build (BuildContext context)`
-- `const MyMultiPicker ({required this.title, required this.onConfirm, required this.data, required this.pickerHeight, required this.pickerItemCount, this.onCancel, this.initialIndexes, this.rightText, this.leftText, this.centerTextStyle, this.titleHeight, this.topPadding, this.leftPadding, this.rightPadding, this.titleDividerColor, this.backgroundColor, this.topRadius, this.padding, this.itemDistanceCalculator, this.customSelectWidget, this.itemBuilder, super.key})`
+- `const MyMultiPicker ({required this.title, required this.onConfirm, required this.data, required this.pickerHeight, required this.pickerItemCount, this.onCancel, this.initialIndexes, this.trailingText, this.leadingText, this.centerTextStyle, this.titleHeight, this.topPadding, this.startPadding, this.endPadding, this.titleDividerColor, this.backgroundColor, this.topRadius, this.padding, this.itemDistanceCalculator, this.customSelectWidget, this.itemBuilder, super.key})`
 - `final Color? backgroundColor;`
 - `final Color? titleDividerColor;`
-- `final EdgeInsets? padding;`
+- `final EdgeInsetsGeometry? padding;`
 - `final List<List<String>> data;`
 - `final List<int>? initialIndexes;`
 - `final MyItemDistanceCalculator? itemDistanceCalculator;`
 - `final MyMultiPickerCallback? onCancel;`
 - `final MyMultiPickerCallback? onConfirm;`
 - `final MyPickerItemBuilder? itemBuilder;`
-- `final String? leftText;`
-- `final String? rightText;`
+- `final String? leadingText;`
 - `final String? title;`
+- `final String? trailingText;`
 - `final TextStyle? centerTextStyle;`
 - `final Widget? customSelectWidget;`
 - `final double pickerHeight;`
-- `final double? leftPadding;`
-- `final double? rightPadding;`
+- `final double? endPadding;`
+- `final double? startPadding;`
 - `final double? titleHeight;`
 - `final double? topPadding;`
 - `final double? topRadius;`
@@ -4854,8 +4866,8 @@ Owned public members:
 Helpers that show picker sheets.
 
 Owned public members:
-- `static Future<T?> showMultiPicker <T> (BuildContext context, {required MyMultiPickerCallback? onConfirm, required List<List<String>> data, String? title, MyMultiPickerCallback? onCancel, List<int>? initialIndexes, Duration? duration, Color? barrierColor, double pickerHeight = 200, String? rightText, String? leftText, TextStyle? centerTextStyle, Color? titleDividerColor, double? topPadding, int pickerItemCount = 5, Widget? customSelectWidget, MyPickerItemBuilder? itemBuilder})`
-- `static Future<void> showMultiLinkedPicker (BuildContext context, {required MyMultiPickerCallback? onConfirm, required Map data, required int columnNum, required List initialData, String? title, MyMultiPickerCallback? onCancel, Duration? duration, Color? barrierColor, String? rightText, String? leftText, TextStyle? centerTextStyle, double pickerHeight = 200, Color? titleDividerColor, Widget? customSelectWidget, double? topPadding, int pickerItemCount = 5})`
+- `static Future<T?> showMultiPicker <T> (BuildContext context, {required MyMultiPickerCallback? onConfirm, required List<List<String>> data, String? title, MyMultiPickerCallback? onCancel, List<int>? initialIndexes, Duration? duration, Color? barrierColor, double pickerHeight = 200, String? trailingText, String? leadingText, TextStyle? centerTextStyle, Color? titleDividerColor, double? topPadding, int pickerItemCount = 5, Widget? customSelectWidget, MyPickerItemBuilder? itemBuilder})`
+- `static Future<void> showMultiLinkedPicker (BuildContext context, {required MyMultiPickerCallback? onConfirm, required Map data, required int columnNum, required List initialData, String? title, MyMultiPickerCallback? onCancel, Duration? duration, Color? barrierColor, String? trailingText, String? leadingText, TextStyle? centerTextStyle, double pickerHeight = 200, Color? titleDividerColor, Widget? customSelectWidget, double? topPadding, int pickerItemCount = 5})`
 
 ### `MyPickerItem`
 
@@ -4953,7 +4965,7 @@ defaults to false and [showDivider] to true.
 Owned public members:
 - `State<StatefulWidget> createState ()`
 - `Widget buildDefaultIcon (BuildContext context, MyCheckboxGroupState? groupState, bool? isSelected)`
-- `const MyRadio ({super.id, super.key, super.title, super.enabled, super.titleStyle, super.subtitle, super.subtitleStyle, int super.subtitleMaxLine, int super.titleMaxLine = 1, super.selectedColor, super.customContentBuilder, super.spacing, bool? cardMode, bool? showDivider, super.size, this.radioStyle = MyRadioStyle.circle, super.contentDirection, super.customIconBuilder, super.titleColor, super.subtitleColor, super.backgroundColor, super.checkBoxLeftSpace})`
+- `const MyRadio ({super.id, super.key, super.title, super.enabled, super.titleStyle, super.subtitle, super.subtitleStyle, int super.subtitleMaxLine, int super.titleMaxLine = 1, super.selectedColor, super.customContentBuilder, super.spacing, bool? cardMode, bool? showDivider, super.size, this.radioStyle = MyRadioStyle.circle, super.contentDirection, super.customIconBuilder, super.titleColor, super.subtitleColor, super.backgroundColor, super.checkBoxStartSpace})`
 - `final MyRadioStyle radioStyle;`
 
 ### `MyRadioGroup`
@@ -4975,7 +4987,7 @@ own `cardMode` to true. Violations of these rules throw a [FlutterError]
 in debug builds.
 
 Owned public members:
-- `MyRadioGroup ({super.key, Widget? child, Axis? direction, List<MyRadio>? radios, String? selectId, bool? passThrough, bool cardMode = false, EdgeInsets? margin, this.strictMode = false, this.radioCheckStyle, super.titleMaxLine, super.customIconBuilder, super.customContentBuilder, super.spacing, this.rowCount = 1, super.contentDirection, MyOnRadioGroupChange? onRadioGroupChange, this.showDivider = false, this.divider})`
+- `MyRadioGroup ({super.key, Widget? child, Axis? direction, List<MyRadio>? radios, String? selectId, bool? passThrough, bool cardMode = false, EdgeInsetsGeometry? margin, this.strictMode = false, this.radioCheckStyle, super.titleMaxLine, super.customIconBuilder, super.customContentBuilder, super.spacing, this.rowCount = 1, super.contentDirection, MyOnRadioGroupChange? onRadioGroupChange, this.showDivider = false, this.divider})`
 - `State<StatefulWidget> createState ()`
 - `final MyRadioStyle? radioCheckStyle;`
 - `final Widget? divider;`
@@ -5751,12 +5763,12 @@ MyRangeSlider(
 
 Owned public members:
 - `State<StatefulWidget> createState ()`
-- `const MyRangeSlider ({required this.value, super.key, this.boxDecoration, this.onChanged, this.sliderThemeData, this.leftLabel, this.rightLabel, this.onChangeStart, this.onChangeEnd, this.onTap, this.onThumbTextTap})`
+- `const MyRangeSlider ({required this.value, super.key, this.boxDecoration, this.onChanged, this.sliderThemeData, this.leadingLabel, this.trailingLabel, this.onChangeStart, this.onChangeEnd, this.onTap, this.onThumbTextTap})`
 - `final Decoration? boxDecoration;`
 - `final MySliderThemeData? sliderThemeData;`
 - `final RangeValues value;`
-- `final String? leftLabel;`
-- `final String? rightLabel;`
+- `final String? leadingLabel;`
+- `final String? trailingLabel;`
 - `final ValueChanged<RangeValues>? onChangeEnd;`
 - `final ValueChanged<RangeValues>? onChangeStart;`
 - `final ValueChanged<RangeValues>? onChanged;`
@@ -5964,11 +5976,11 @@ MySlider(
 
 Owned public members:
 - `State<StatefulWidget> createState ()`
-- `const MySlider ({required this.value, super.key, this.boxDecoration, this.onChanged, this.sliderThemeData, this.leftLabel, this.rightLabel, this.onChangeStart, this.onChangeEnd, this.onTap, this.onThumbTextTap})`
+- `const MySlider ({required this.value, super.key, this.boxDecoration, this.onChanged, this.sliderThemeData, this.leadingLabel, this.trailingLabel, this.onChangeStart, this.onChangeEnd, this.onTap, this.onThumbTextTap})`
 - `final Decoration? boxDecoration;`
 - `final MySliderThemeData? sliderThemeData;`
-- `final String? leftLabel;`
-- `final String? rightLabel;`
+- `final String? leadingLabel;`
+- `final String? trailingLabel;`
 - `final ValueChanged<double>? onChangeEnd;`
 - `final ValueChanged<double>? onChangeStart;`
 - `final ValueChanged<double>? onChanged;`
@@ -5989,6 +6001,7 @@ Used to find out whether a tap hit the thumb value text.
 
 Owned public members:
 - `Offset? thumbCenter;`
+- `RangeValues? rangeValues;`
 - `Rect? endRangeThumbTextRect;`
 - `Rect? startRangeThumbTextRect;`
 - `Rect? thumbTextRect;`
@@ -6006,8 +6019,8 @@ The state of a [MySlider].
 Owned public members:
 - `TextStyle get labelTextStyle`
 - `Widget build (BuildContext context)`
-- `Widget get leftLabel`
-- `Widget get rightLabel`
+- `Widget get leadingLabel`
+- `Widget get trailingLabel`
 - `bool get enabled`
 - `double value;`
 - `void didUpdateWidget (covariant MySlider oldWidget)`
@@ -6485,8 +6498,10 @@ import 'package:nexa_ui/components/forms.dart';
 A small visual grip used to indicate that the [MyTextarea]
 is resizable by the user.
 
-This widget appears in the bottom-right corner and allows
-the user to drag and resize the textarea vertically.
+This widget appears in the bottom-end corner (bottom-right in LTR,
+bottom-left in RTL) and allows the user to drag and resize the textarea
+vertically. Its diagonal lines are mirrored in RTL so they point into the
+corner.
 
 Owned public members:
 - `Widget build (BuildContext context)`
@@ -6500,7 +6515,10 @@ Owned public members:
 - Signature: `class MyResizeGripPainter extends CustomPainter`
 
 A customizable painter for drawing diagonal resize grip lines,
-typically used in the bottom-right corner of a resizable widget.
+typically used in the bottom-end corner of a resizable widget.
+
+The painter always draws towards the bottom-right of its canvas; mirror it
+(as [MyDefaultResizeGrip] does) for right-to-left layouts.
 
 Owned public members:
 - `bool shouldRepaint (covariant MyResizeGripPainter oldDelegate)`
@@ -6895,14 +6913,14 @@ MyDialog.show<void>(
   builder: (context) => MyAlertDialog(
     title: 'Delete item?',
     content: 'This cannot be undone.',
-    rightBtnAction: () => Navigator.pop(context),
+    trailingBtnAction: () => Navigator.pop(context),
   ),
 );
 ```
 
 Owned public members:
 - `Widget build (BuildContext context)`
-- `const MyAlertDialog ({super.key, this.height, this.width, this.backgroundColor, this.radius, this.title, this.titleColor, this.content, this.contentColor, this.titleAlignment, this.contentAlignment, this.contentWidget, this.contentMaxHeight = 0, this.leftBtn, this.rightBtn, this.leftBtnAction, this.rightBtnAction, this.showCloseButton, this.padding, this.margin, this.buttonWidget})`
+- `const MyAlertDialog ({super.key, this.height, this.width, this.backgroundColor, this.radius, this.title, this.titleColor, this.content, this.contentColor, this.titleAlignment, this.contentAlignment, this.contentWidget, this.contentMaxHeight = 0, this.leadingBtn, this.trailingBtn, this.leadingBtnAction, this.trailingBtnAction, this.showCloseButton, this.padding, this.margin, this.buttonWidget})`
 - `const MyAlertDialog.vertical ({required List<MyDialogButtonOptions> this._buttons, super.key, this.height, this.width, this.backgroundColor, this.radius, this.title, this.titleColor, this.titleAlignment, this.contentAlignment, this.contentWidget, this.content, this.contentColor, this.contentMaxHeight = 0, this.showCloseButton, this.padding, this.margin, this.buttonWidget})`
 - `final AlignmentGeometry? titleAlignment, contentAlignment;`
 - `final BorderRadius? radius;`
@@ -6911,12 +6929,12 @@ Owned public members:
 - `final Color? titleColor;`
 - `final EdgeInsetsGeometry? margin;`
 - `final EdgeInsetsGeometry? padding;`
-- `final MyDialogButtonOptions? leftBtn;`
-- `final MyDialogButtonOptions? rightBtn;`
+- `final MyDialogButtonOptions? leadingBtn;`
+- `final MyDialogButtonOptions? trailingBtn;`
 - `final String? content;`
 - `final String? title;`
-- `final VoidCallback? leftBtnAction;`
-- `final VoidCallback? rightBtnAction;`
+- `final VoidCallback? leadingBtnAction;`
+- `final VoidCallback? trailingBtnAction;`
 - `final Widget? buttonWidget;`
 - `final Widget? contentWidget;`
 - `final bool? showCloseButton;`
@@ -6948,7 +6966,7 @@ final result = await MyDialog.show<bool>(
 
 Owned public members:
 - `static Future<T?> show <T> ({required BuildContext context, required WidgetBuilder builder, Duration? duration, bool fullscreen = false, bool draggable = false, bool hideSoftKeyboard = true, bool barrierDismissible = true, MyDialogAnimation dialogAnimation = MyDialogAnimation.scale, bool useRootNavigator = true, RouteSettings? routeSettings})`
-- `static Widget dialogAnimatedWrapperWidget ({required Animation<double> animation, required Widget child, required MyDialogAnimation dialogAnimation, Curve curve = Curves.easeOut, Curve reverseCurve = Curves.easeIn})`
+- `static Widget dialogAnimatedWrapperWidget ({required Animation<double> animation, required Widget child, required MyDialogAnimation dialogAnimation, Curve curve = Curves.easeOut, Curve reverseCurve = Curves.easeIn, TextDirection textDirection = TextDirection.ltr})`
 - `static const Duration animationDuration;`
 - `static const double degrees2Radians;`
 - `static double radians (double degrees)`
@@ -6968,8 +6986,8 @@ Owned public members:
 - `rotate`
 - `scale`
 - `slideBottomTop`
-- `slideLeftRight`
-- `slideRightLeft`
+- `slideEndStart`
+- `slideStartEnd`
 - `slideTopBottom`
 
 ### `MyDialogButton`
@@ -7042,10 +7060,10 @@ A row of two dialog buttons that share the available width equally.
 
 Owned public members:
 - `Widget build (BuildContext context)`
-- `const MyDialogExpandedButtons ({required this.leftBtn, required this.rightBtn, this.padding, super.key})`
+- `const MyDialogExpandedButtons ({required this.leadingBtn, required this.trailingBtn, this.padding, super.key})`
 - `final EdgeInsetsGeometry? padding;`
-- `final MyDialogButtonOptions leftBtn;`
-- `final MyDialogButtonOptions rightBtn;`
+- `final MyDialogButtonOptions leadingBtn;`
+- `final MyDialogButtonOptions trailingBtn;`
 
 ### `MyDialogImagePosition`
 
@@ -7094,7 +7112,7 @@ Owned public members:
 The frame shared by the dialogs: a centered, bordered, rounded surface.
 
 The surface is 320 logical pixels wide unless [width] is set, and shows an
-optional close button in its top right corner.
+optional close button in its top end corner.
 
 The surface is kept clear of the on-screen keyboard: it is padded by
 [MediaQuery.viewInsetsOf], animated like Material's `Dialog`, and the view
@@ -7124,10 +7142,10 @@ A row of dialog buttons aligned to the end, each sized to its label.
 
 Owned public members:
 - `Widget build (BuildContext context)`
-- `const MyDialogShrinkButtons ({required this.rightBtn, this.leftBtn, this.padding, super.key})`
+- `const MyDialogShrinkButtons ({required this.trailingBtn, this.leadingBtn, this.padding, super.key})`
 - `final EdgeInsetsGeometry? padding;`
-- `final MyDialogButtonOptions rightBtn;`
-- `final MyDialogButtonOptions? leftBtn;`
+- `final MyDialogButtonOptions trailingBtn;`
+- `final MyDialogButtonOptions? leadingBtn;`
 
 ### `MyDialogTitle`
 
@@ -7159,12 +7177,12 @@ when `draggable` is set.
 
 Owned public members:
 - `MyDraggableDialogState createState ()`
-- `const MyDraggableDialog ({super.key, this.onDrag, this.child, this.autoCenter = true, this.enableDragAnimation = true, this.keepInBounds = true, this.dialogLeft, this.dialogTop})`
+- `const MyDraggableDialog ({super.key, this.onDrag, this.child, this.autoCenter = true, this.enableDragAnimation = true, this.keepInBounds = true, this.dialogStart, this.dialogTop})`
 - `final Widget? child;`
 - `final bool autoCenter;`
 - `final bool enableDragAnimation;`
 - `final bool keepInBounds;`
-- `final double? dialogLeft;`
+- `final double? dialogStart;`
 - `final double? dialogTop;`
 - `final void Function(double x, double y)? onDrag;`
 
@@ -7197,7 +7215,7 @@ The image is shown in a 160 logical pixel tall area. Without [title] and
 
 Owned public members:
 - `Widget build (BuildContext context)`
-- `const MyImageDialog ({required this.image, super.key, this.height, this.width, this.imagePosition = MyDialogImagePosition.top, this.backgroundColor, this.radius, this.title, this.titleColor, this.titleAlignment, this.contentAlignment, this.contentWidget, this.content, this.contentColor, this.leftBtn, this.rightBtn, this.leftBtnAction, this.rightBtnAction, this.showCloseButton, this.padding, this.margin, this.buttonWidget})`
+- `const MyImageDialog ({required this.image, super.key, this.height, this.width, this.imagePosition = MyDialogImagePosition.top, this.backgroundColor, this.radius, this.title, this.titleColor, this.titleAlignment, this.contentAlignment, this.contentWidget, this.content, this.contentColor, this.leadingBtn, this.trailingBtn, this.leadingBtnAction, this.trailingBtnAction, this.showCloseButton, this.padding, this.margin, this.buttonWidget})`
 - `final AlignmentGeometry? titleAlignment, contentAlignment;`
 - `final BorderRadius? radius;`
 - `final Color? backgroundColor;`
@@ -7206,13 +7224,13 @@ Owned public members:
 - `final EdgeInsets? padding;`
 - `final EdgeInsetsGeometry? margin;`
 - `final Image image;`
-- `final MyDialogButtonOptions? leftBtn;`
-- `final MyDialogButtonOptions? rightBtn;`
+- `final MyDialogButtonOptions? leadingBtn;`
+- `final MyDialogButtonOptions? trailingBtn;`
 - `final MyDialogImagePosition? imagePosition;`
 - `final String? content;`
 - `final String? title;`
-- `final VoidCallback? leftBtnAction;`
-- `final VoidCallback? rightBtnAction;`
+- `final VoidCallback? leadingBtnAction;`
+- `final VoidCallback? trailingBtnAction;`
 - `final Widget? buttonWidget;`
 - `final Widget? contentWidget;`
 - `final bool? showCloseButton;`
@@ -7268,7 +7286,7 @@ callbacks.
 
 Owned public members:
 - `Widget build (BuildContext context)`
-- `const MyInputDialog ({required this.textEditingController, super.key, this.height, this.width, this.backgroundColor, this.radius, this.title, this.titleColor, this.titleAlignment, this.contentAlignment, this.contentWidget, this.content, this.hintText = '', this.contentColor, this.leftBtn, this.rightBtn, this.leftBtnAction, this.rightBtnAction, this.showCloseButton, this.padding, this.margin, this.buttonWidget, this.customInputWidget})`
+- `const MyInputDialog ({required this.textEditingController, super.key, this.height, this.width, this.backgroundColor, this.radius, this.title, this.titleColor, this.titleAlignment, this.contentAlignment, this.contentWidget, this.content, this.hintText = '', this.contentColor, this.leadingBtn, this.trailingBtn, this.leadingBtnAction, this.trailingBtnAction, this.showCloseButton, this.padding, this.margin, this.buttonWidget, this.customInputWidget})`
 - `final AlignmentGeometry? titleAlignment, contentAlignment;`
 - `final BorderRadius? radius;`
 - `final Color? backgroundColor;`
@@ -7276,14 +7294,14 @@ Owned public members:
 - `final Color? titleColor;`
 - `final EdgeInsetsGeometry? margin;`
 - `final EdgeInsetsGeometry? padding;`
-- `final MyDialogButtonOptions? leftBtn;`
-- `final MyDialogButtonOptions? rightBtn;`
+- `final MyDialogButtonOptions? leadingBtn;`
+- `final MyDialogButtonOptions? trailingBtn;`
 - `final String? content;`
 - `final String? hintText;`
 - `final String? title;`
 - `final TextEditingController textEditingController;`
-- `final VoidCallback? leftBtnAction;`
-- `final VoidCallback? rightBtnAction;`
+- `final VoidCallback? leadingBtnAction;`
+- `final VoidCallback? trailingBtnAction;`
 - `final Widget? buttonWidget;`
 - `final Widget? contentWidget;`
 - `final Widget? customInputWidget;`
@@ -7796,7 +7814,7 @@ MyNoticeBar(
 
 Owned public members:
 - `State<StatefulWidget> createState ()`
-- `const MyNoticeBar ({super.key, this.content, this.style, this.left, this.right, this.speed = 50, this.interval = 3000, this.marquee = false, this.direction = Axis.horizontal, this.theme = MyNoticeBarTheme.info, this.prefixIcon, this.suffixIcon, this.onTap, this.onPrefixTap, this.onSuffixTap, this.height = 22, this.maxLines = 1})`
+- `const MyNoticeBar ({super.key, this.content, this.style, this.leading, this.trailing, this.speed = 50, this.interval = 3000, this.marquee = false, this.direction = Axis.horizontal, this.theme = MyNoticeBarTheme.info, this.prefixIcon, this.suffixIcon, this.onTap, this.onPrefixTap, this.onSuffixTap, this.height = 22, this.maxLines = 1})`
 - `final Axis direction;`
 - `final IconData? prefixIcon;`
 - `final IconData? suffixIcon;`
@@ -7806,8 +7824,8 @@ Owned public members:
 - `final VoidCallback? onPrefixTap;`
 - `final VoidCallback? onSuffixTap;`
 - `final VoidCallback? onTap;`
-- `final Widget? left;`
-- `final Widget? right;`
+- `final Widget? leading;`
+- `final Widget? trailing;`
 - `final bool marquee;`
 - `final double height;`
 - `final double speed;`
@@ -7830,11 +7848,11 @@ Values left null fall back to themed defaults where a getter exists.
 Owned public members:
 - `BuildContext context;`
 - `Color? backgroundColor;`
-- `Color? leftIconColor;`
-- `Color? rightIconColor;`
+- `Color? leadingIconColor;`
+- `Color? trailingIconColor;`
 - `EdgeInsetsGeometry get getPadding`
 - `EdgeInsetsGeometry? padding;`
-- `MyNoticeBarStyle ({required this.context, this.backgroundColor, this.textStyle, this.leftIconColor, this.rightIconColor, this.padding})`
+- `MyNoticeBarStyle ({required this.context, this.backgroundColor, this.textStyle, this.leadingIconColor, this.trailingIconColor, this.padding})`
 - `MyNoticeBarStyle.generateTheme ({required this.context, MyNoticeBarTheme? theme = MyNoticeBarTheme.info})`
 - `TextStyle get getTextStyle`
 - `TextStyle? textStyle;`
@@ -7953,7 +7971,7 @@ Owned public members:
 
 ### Purpose
 
-A bottom panel with a cancel action on the left, a confirm action on the right and a title in between.
+A bottom panel with a cancel action at the reading start, a confirm action at the reading end and a title in between.
 
 ### Setup and platform
 
@@ -7990,8 +8008,11 @@ import 'package:nexa_ui/components/feedback.dart';
 - Source: `packages/nexa_ui/lib/src/widgets/components/popup/my_popup_panel.dart`
 - Signature: `class MyPopupBottomConfirmPanel extends _MyPopupBasePanel`
 
-A bottom panel with a cancel action on the left, a confirm action on the
-right and a title in between.
+A bottom panel with a cancel action at the reading start, a confirm action
+at the reading end and a title in between.
+
+In a left-to-right layout the leading action is on the left; under a
+right-to-left [Directionality] the two actions swap sides.
 
 The panel is as tall as its content, capped by `maxHeightRatio` of the
 screen height. When `draggable` is true it can be dragged between
@@ -8002,16 +8023,16 @@ the panel to the content height.
 
 Owned public members:
 - `State<MyPopupBottomConfirmPanel> createState ()`
-- `const MyPopupBottomConfirmPanel ({required super.child, super.key, super.title, super.titleColor, this.leftText, this.leftTextColor, this.leftClick, this.rightText, this.rightTextColor, this.rightClick, this.titleFontSize, this.leftTextFontSize, this.rightTextFontSize, super.backgroundColor, super.radius, super.draggable, super.maxHeightRatio, super.minHeightRatio})`
-- `final Color? leftTextColor;`
-- `final Color? rightTextColor;`
-- `final MyPopupClick? leftClick;`
-- `final MyPopupClick? rightClick;`
-- `final String? leftText;`
-- `final String? rightText;`
-- `final double? leftTextFontSize;`
-- `final double? rightTextFontSize;`
+- `const MyPopupBottomConfirmPanel ({required super.child, super.key, super.title, super.titleColor, this.leadingText, this.leadingTextColor, this.leadingClick, this.trailingText, this.trailingTextColor, this.trailingClick, this.titleFontSize, this.leadingTextFontSize, this.trailingTextFontSize, super.backgroundColor, super.radius, super.draggable, super.maxHeightRatio, super.minHeightRatio})`
+- `final Color? leadingTextColor;`
+- `final Color? trailingTextColor;`
+- `final MyPopupClick? leadingClick;`
+- `final MyPopupClick? trailingClick;`
+- `final String? leadingText;`
+- `final String? trailingText;`
+- `final double? leadingTextFontSize;`
 - `final double? titleFontSize;`
+- `final double? trailingTextFontSize;`
 
 ### `MyPopupBottomDisplayPanel`
 
@@ -8020,7 +8041,7 @@ Owned public members:
 - Source: `packages/nexa_ui/lib/src/widgets/components/popup/my_popup_panel.dart`
 - Signature: `class MyPopupBottomDisplayPanel extends _MyPopupBasePanel`
 
-Bottom floating panel with closed in the upper right corner
+Bottom floating panel with a close button in the top end corner
 
 The panel is as tall as its content, capped by `maxHeightRatio` of the
 screen height. When `draggable` is true it can be dragged between
@@ -8031,11 +8052,11 @@ the panel to the content height.
 
 Owned public members:
 - `State<MyPopupBottomDisplayPanel> createState ()`
-- `const MyPopupBottomDisplayPanel ({required super.child, super.key, super.title, super.titleColor, this.titleFontSize, this.titleLeft = false, this.hideClose = false, this.closeColor, this.closeSize, this.closeClick, super.backgroundColor, super.radius, super.draggable, super.maxHeightRatio, super.minHeightRatio})`
+- `const MyPopupBottomDisplayPanel ({required super.child, super.key, super.title, super.titleColor, this.titleFontSize, this.titleAtStart = false, this.hideClose = false, this.closeColor, this.closeSize, this.closeClick, super.backgroundColor, super.radius, super.draggable, super.maxHeightRatio, super.minHeightRatio})`
 - `final Color? closeColor;`
 - `final MyPopupClick? closeClick;`
 - `final bool hideClose;`
-- `final bool titleLeft;`
+- `final bool titleAtStart;`
 - `final double? closeSize;`
 - `final double? titleFontSize;`
 
@@ -8049,7 +8070,8 @@ Owned public members:
 A rounded panel with a close button, meant to be shown in the middle of
 the screen.
 
-By default the close button overlays the upper right corner of [child]. With
+By default the close button overlays the top end corner of [child] (the
+upper right in a left-to-right layout, the upper left in right-to-left). With
 [closeUnderBottom] it is placed below the panel instead.
 
 Owned public members:
@@ -8081,11 +8103,15 @@ Signature of the tap callbacks used by the popup panels.
 
 The edge from which a [MySlidePopupRoute] slides in.
 
+[start] and [end] follow the ambient [Directionality]: in a left-to-right
+layout [start] is the left edge and [end] the right edge; in right-to-left
+they swap.
+
 Owned public members:
 - `bottom`
 - `center`
-- `left`
-- `right`
+- `end`
+- `start`
 - `top`
 
 ### `MySlidePopupRoute`
@@ -8096,13 +8122,13 @@ Owned public members:
 - Signature: `class MySlidePopupRoute<T> extends PopupRoute<T>`
 
 A popup route whose page slides in from an edge of the screen (top,
-bottom, left or right) or scales up from the center.
+bottom, reading start or reading end) or scales up from the center.
 
 Owned public members:
 - `Color get barrierColor`
 - `Duration get reverseTransitionDuration`
 - `Duration get transitionDuration`
-- `MySlidePopupRoute ({required this.builder, this.barrierLabel, this.modalBarrierColor = Colors.black54, this.isDismissible = true, this.modalBarrierFull = false, this.slideTransitionFrom = MySlideFrom.bottom, this.modalWidth, this.modalHeight, this.modalTop = 0, this.modalLeft = 0, this.open, this.opened, this.close, this.barrierClick, this.focusMove = false})`
+- `MySlidePopupRoute ({required this.builder, this.barrierLabel, this.modalBarrierColor = Colors.black54, this.isDismissible = true, this.modalBarrierFull = false, this.slideTransitionFrom = MySlideFrom.bottom, this.modalWidth, this.modalHeight, this.modalTop = 0, this.modalStart = 0, this.open, this.opened, this.close, this.barrierClick, this.focusMove = false})`
 - `TickerFuture didPush ()`
 - `Widget buildPage (BuildContext context, Animation<double> animation, Animation<double> secondaryAnimation)`
 - `Widget buildTransitions (BuildContext context, Animation<double> animation, Animation<double> secondaryAnimation, Widget child)`
@@ -8120,7 +8146,7 @@ Owned public members:
 - `final bool isDismissible;`
 - `final bool modalBarrierFull;`
 - `final double? modalHeight;`
-- `final double? modalLeft;`
+- `final double? modalStart;`
 - `final double? modalTop;`
 - `final double? modalWidth;`
 - `void dispose ()`
@@ -8132,10 +8158,13 @@ Owned public members:
 - Kind: function
 - Import: `package:nexa_ui/components/feedback.dart`
 - Source: `packages/nexa_ui/lib/src/widgets/components/popup/my_popup_route.dart`
-- Signature: `Alignment slideTransitionFromToAlignment(MySlideFrom from)`
+- Signature: `AlignmentGeometry slideTransitionFromToAlignment(MySlideFrom from)`
 
-Returns the [Alignment] at which a popup that slides in from [from] is
+Returns the alignment at which a popup that slides in from [from] is
 placed.
+
+[MySlideFrom.start] and [MySlideFrom.end] give an [AlignmentDirectional],
+resolved against the ambient [Directionality].
 
 ## Progress
 
@@ -8220,7 +8249,7 @@ MyProgress(
 Owned public members:
 - `MyProgress ({required this.type, super.key, double? value, this.label, this.progressStatus = MyProgressStatus.primary, this.progressLabelPosition = MyProgressLabelPosition.inside, double? strokeWidth, this.color, this.backgroundColor, this.linearBorderRadius, double? circleRadius, this.showLabel = true, this.customProgressLabel, this.labelWidgetWidth, this.labelWidgetAlignment, this.onTap, this.onLongPress, int animationDuration = 300})`
 - `Widget build (BuildContext context)`
-- `final Alignment? labelWidgetAlignment;`
+- `final AlignmentGeometry? labelWidgetAlignment;`
 - `final BorderRadiusGeometry? linearBorderRadius;`
 - `final Color? backgroundColor;`
 - `final Color? color;`
@@ -8272,7 +8301,7 @@ Prefer [MyProgress], which fills in the default sizes and colors.
 Owned public members:
 - `State<MyProgressIndicator> createState ()`
 - `const MyProgressIndicator ({required this.strokeWidth, required this.linearBorderRadius, required this.circleRadius, required this.backgroundColor, required this.type, super.key, this.value, this.label, this.progressLabelPosition = MyProgressLabelPosition.inside, this.color, this.progressStatus = MyProgressStatus.primary, this.showLabel = true, this.customProgressLabel, this.labelWidgetWidth, this.labelWidgetAlignment, this.onTap, this.onLongPress, this.animationDuration = 300, this.context})`
-- `final Alignment? labelWidgetAlignment;`
+- `final AlignmentGeometry? labelWidgetAlignment;`
 - `final BorderRadiusGeometry linearBorderRadius;`
 - `final BuildContext? context;`
 - `final Color backgroundColor;`
@@ -8301,9 +8330,9 @@ Owned public members:
 Where the label of a linear [MyProgress] is placed.
 
 Owned public members:
+- `end`
 - `inside`
-- `left`
-- `right`
+- `start`
 
 ### `MyProgressStatus`
 
@@ -8744,10 +8773,12 @@ Owned public members:
 
 The direction in which the highlight of a [MySkeleton] moves.
 
+The horizontal directions follow the ambient [Directionality].
+
 Owned public members:
 - `btt`
-- `ltr`
-- `rtl`
+- `endToStart`
+- `startToEnd`
 - `ttb`
 
 ### `MySkeletonItem`
@@ -8769,7 +8800,7 @@ Owned public members:
 - `const MySkeletonItem.spacer ({this.width, this.height, this.flex, this.margin = EdgeInsets.zero})`
 - `const MySkeletonItem.text ({this.width, this.height = 16, this.flex = 1, this.margin = EdgeInsets.zero, this.style = const MySkeletonItemStyle.text()})`
 - `double get visualHeight`
-- `final EdgeInsets margin;`
+- `final EdgeInsetsGeometry margin;`
 - `final MySkeletonItemStyle style;`
 - `final double? height;`
 - `final double? width;`
@@ -8868,7 +8899,7 @@ Owned public members:
 - `List<Color> resolveColors (BuildContext context)`
 - `MySkeletonStyle copyWith ({Duration? duration, Curve? curve, MySkeletonDirection? direction, bool? enabled, List<Color>? lightColors, List<Color>? darkColors, List<double>? stops})`
 - `bool operator == (Object other)`
-- `const MySkeletonStyle ({this.duration = const Duration(milliseconds: 1500), this.curve = Curves.linear, this.direction = MySkeletonDirection.ltr, this.enabled = true, this.lightColors = _defaultLightColors, this.darkColors = _defaultDarkColors, this.stops = _defaultStops})`
+- `const MySkeletonStyle ({this.duration = const Duration(milliseconds: 1500), this.curve = Curves.linear, this.direction = MySkeletonDirection.startToEnd, this.enabled = true, this.lightColors = _defaultLightColors, this.darkColors = _defaultDarkColors, this.stops = _defaultStops})`
 - `final Curve curve;`
 - `final Duration duration;`
 - `final List<Color> darkColors;`
@@ -8936,14 +8967,15 @@ import 'package:nexa_ui/components/actions.dart';
 
 A list item that reveals action buttons when swiped sideways.
 
-Show the swipe actions with [left] and [right], each a
-[MySwipeCellPanel] of [MySwipeCellAction]s. Use a
+Show the swipe actions with [start] and [end], each a
+[MySwipeCellPanel] of [MySwipeCellAction]s. The panels sit on the reading
+start and end sides, so they swap sides in a right-to-left layout. Use a
 [MySwipeCellController] to open or close the panels from code.
 
 ```dart
 MySwipeCell(
   cell: const ListTile(title: Text('Swipe me')),
-  right: MySwipeCellPanel(
+  end: MySwipeCellPanel(
     children: [
       MySwipeCellAction(
         label: 'Delete',
@@ -8958,15 +8990,15 @@ MySwipeCell(
 Owned public members:
 - `Duration get getDuration`
 - `State<MySwipeCell> createState ()`
-- `const MySwipeCell ({required this.cell, super.key, this.slidableKey, this.disabled = false, this.opened = const [false, false], this.right, this.left, this.onChange, this.controller, this.groupTag, this.closeWhenOpened = true, this.closeWhenTapped = true, this.dragStartBehavior = DragStartBehavior.start, this.direction = Axis.horizontal, this.duration = const Duration(milliseconds: 200)})`
+- `const MySwipeCell ({required this.cell, super.key, this.slidableKey, this.disabled = false, this.opened = const [false, false], this.start, this.end, this.onChange, this.controller, this.groupTag, this.closeWhenOpened = true, this.closeWhenTapped = true, this.dragStartBehavior = DragStartBehavior.start, this.direction = Axis.horizontal, this.duration = const Duration(milliseconds: 200)})`
 - `final Axis? direction;`
 - `final DragStartBehavior? dragStartBehavior;`
 - `final Duration? duration;`
 - `final Key? slidableKey;`
 - `final List<bool>? opened;`
 - `final MySwipeCellController? controller;`
-- `final MySwipeCellPanel? left;`
-- `final MySwipeCellPanel? right;`
+- `final MySwipeCellPanel? end;`
+- `final MySwipeCellPanel? start;`
 - `final Object? groupTag;`
 - `final Widget cell;`
 - `final bool? closeWhenOpened;`
@@ -9059,11 +9091,17 @@ Owned public members:
 - Source: `packages/nexa_ui/lib/src/widgets/components/swipe_cell/my_swipe_cell.dart`
 - Signature: `enum MySwipeDirection`
 
-The side of a [MySwipeCell] whose action panel is open.
+The swipe that opened the action panel of a [MySwipeCell].
+
+Named after the drag, as [DismissDirection] is: swiping from the reading
+start towards the end reveals the [MySwipeCell.start] panel, and swiping
+from the end towards the start reveals the [MySwipeCell.end] panel. Both
+follow the ambient [Directionality], so in a right-to-left layout the
+start panel is on the right.
 
 Owned public members:
-- `left`
-- `right`
+- `endToStart`
+- `startToEnd`
 
 ### `MySwipeMotion`
 
@@ -9127,13 +9165,13 @@ Pass it to `MyToast.show` or configure it for the whole app with
 `MyToast.init`.
 
 Owned public members:
-- `MySlidingToastSetting copyWith ({double? maxWidth, double? maxHeight, Curve? curve, Duration? animationDuration, Duration? displayDuration, bool? showReverseAnimation, double? progressBarHeight, bool? showProgressBar, bool? disableMultiTapping, bool? pauseOnHover, bool? dismissible, bool? expandOnHover, MyToastPosition? toastStartPosition, Alignment? toastAlignment, EdgeInsets? padding, int? maxVisible})`
+- `MySlidingToastSetting copyWith ({double? maxWidth, double? maxHeight, Curve? curve, Duration? animationDuration, Duration? displayDuration, bool? showReverseAnimation, double? progressBarHeight, bool? showProgressBar, bool? disableMultiTapping, bool? pauseOnHover, bool? dismissible, bool? expandOnHover, MyToastPosition? toastStartPosition, AlignmentGeometry? toastAlignment, EdgeInsetsGeometry? padding, int? maxVisible})`
 - `const MySlidingToastSetting ({this.maxWidth, this.maxHeight, this.curve = Curves.easeOutCubic, this.animationDuration = const Duration(milliseconds: 500), this.displayDuration = const Duration(seconds: 3), this.showReverseAnimation = true, this.showProgressBar = true, this.progressBarHeight = 3, this.disableMultiTapping = false, this.pauseOnHover = false, this.dismissible = true, this.expandOnHover = false, this.toastStartPosition = MyToastPosition.bottom, this.toastAlignment = Alignment.bottomCenter, this.padding = const EdgeInsets.all(10), this.maxVisible = defaultMaxVisible})`
-- `final Alignment toastAlignment;`
+- `final AlignmentGeometry toastAlignment;`
 - `final Curve curve;`
 - `final Duration animationDuration;`
 - `final Duration displayDuration;`
-- `final EdgeInsets padding;`
+- `final EdgeInsetsGeometry padding;`
 - `final MyToastPosition toastStartPosition;`
 - `final bool disableMultiTapping;`
 - `final bool dismissible;`
@@ -9169,12 +9207,12 @@ Owned public members:
 - `static const MyToastStyle defaultStyle;`
 - `static int debugActiveToastCount (OverlayState overlayState)`
 - `static void closeAll (BuildContext context)`
-- `static void error ({BuildContext? context, String? title, String? subtitle, Duration? duration, Widget? action, Alignment? toastAlignment})`
-- `static void info ({BuildContext? context, String? title, String? subtitle, Duration? duration, Widget? action, Alignment? toastAlignment})`
+- `static void error ({BuildContext? context, String? title, String? subtitle, Duration? duration, Widget? action, AlignmentGeometry? toastAlignment})`
+- `static void info ({BuildContext? context, String? title, String? subtitle, Duration? duration, Widget? action, AlignmentGeometry? toastAlignment})`
 - `static void init ({required BuildContext context, MySlidingToastSetting? setting, MyToastStyle? style})`
-- `static void simple ({BuildContext? context, String? title, String? subtitle, Duration? duration, Widget? action, Alignment? toastAlignment})`
-- `static void success ({BuildContext? context, String? title, String? subtitle, Duration? duration, Widget? action, Alignment? toastAlignment})`
-- `static void warning ({BuildContext? context, String? title, String? subtitle, Duration? duration, Widget? action, Alignment? toastAlignment})`
+- `static void simple ({BuildContext? context, String? title, String? subtitle, Duration? duration, Widget? action, AlignmentGeometry? toastAlignment})`
+- `static void success ({BuildContext? context, String? title, String? subtitle, Duration? duration, Widget? action, AlignmentGeometry? toastAlignment})`
+- `static void warning ({BuildContext? context, String? title, String? subtitle, Duration? duration, Widget? action, AlignmentGeometry? toastAlignment})`
 
 ### `MyToastController`
 
@@ -9217,14 +9255,18 @@ Owned public members:
 - Source: `packages/nexa_ui/lib/src/widgets/components/toast/enums/toast_position.dart`
 - Signature: `enum MyToastPosition`
 
-The toast will start sliding from this direction
+The edge a toast starts sliding in from.
+
+[start] and [end] follow the ambient [Directionality]: in a left-to-right
+layout [start] is the left edge and [end] the right edge; in right-to-left
+they swap.
 
 Owned public members:
 - `DismissDirection dismissDirection ()`
 - `Tween<Offset> tween ()`
 - `bottom`
-- `left`
-- `right`
+- `end`
+- `start`
 - `top`
 
 ### `MyToastStyle`
@@ -9237,7 +9279,7 @@ Owned public members:
 The look of the container of a toast.
 
 Owned public members:
-- `MyToastStyle copyWith ({EdgeInsets? padding, double? titleLeadingGap, double? titleTrailingGap, Color? backgroundColor, Gradient? gradient, DecorationImage? image, double? glassBlur, double? backgroundColorOpacity, List<BoxShadow>? boxShadow, BorderRadius? borderRadius, Border? border, Color? progressBarColor, bool? expandedTitle, CrossAxisAlignment? widgetCrossAxisAlignment})`
+- `MyToastStyle copyWith ({EdgeInsetsGeometry? padding, double? titleLeadingGap, double? titleTrailingGap, Color? backgroundColor, Gradient? gradient, DecorationImage? image, double? glassBlur, double? backgroundColorOpacity, List<BoxShadow>? boxShadow, BorderRadius? borderRadius, Border? border, Color? progressBarColor, bool? expandedTitle, CrossAxisAlignment? widgetCrossAxisAlignment})`
 - `const MyToastStyle ({this.padding, this.titleLeadingGap = 5, this.titleTrailingGap = 5, this.backgroundColor, this.gradient, this.image, this.glassBlur, this.backgroundColorOpacity, this.boxShadow = const [BoxShadow(color: Color(0x10000000), blurRadius: 5, spreadRadius: 3, offset: Offset(2, 2))], this.borderRadius = const BorderRadius.all(Radius.circular(8)), this.border, this.progressBarColor, this.expandedTitle = true, this.widgetCrossAxisAlignment = CrossAxisAlignment.center})`
 - `final Border? border;`
 - `final BorderRadius borderRadius;`
@@ -9245,7 +9287,7 @@ Owned public members:
 - `final Color? progressBarColor;`
 - `final CrossAxisAlignment widgetCrossAxisAlignment;`
 - `final DecorationImage? image;`
-- `final EdgeInsets? padding;`
+- `final EdgeInsetsGeometry? padding;`
 - `final Gradient? gradient;`
 - `final List<BoxShadow>? boxShadow;`
 - `final bool expandedTitle;`
@@ -9497,10 +9539,10 @@ Describes whether and where to show a badge on another widget.
 Used by components that can display a badge, such as navigation items.
 
 Owned public members:
-- `const MyBadgeConfig ({this.enabled = true, this.top, this.right, MyBadge? badge})`
+- `const MyBadgeConfig ({this.enabled = true, this.top, this.end, MyBadge? badge})`
 - `final MyBadge badge;`
 - `final bool enabled;`
-- `final double? right;`
+- `final double? end;`
 - `final double? top;`
 
 ### `MyBadgeSize`
@@ -9542,14 +9584,16 @@ Owned public members:
 Overlays an optional [MyBadge] on a [child].
 
 When [badge] is null only [child] is built. The badge is positioned with
-[top], [right], [left] and [bottom] relative to the child's stack.
+[top], [end], [start] and [bottom] relative to the child's stack. [start]
+and [end] follow the ambient [Directionality]: in right-to-left layouts
+[end] measures from the left edge.
 
 Owned public members:
 - `Widget build (BuildContext context)`
-- `const MyBadgeWrapper ({required this.child, this.badge, super.key, this.top, this.right, this.left, this.bottom, this.height, this.width})`
+- `const MyBadgeWrapper ({required this.child, this.badge, super.key, this.top, this.end, this.start, this.bottom, this.height, this.width})`
 - `final MyBadge? badge;`
 - `final Widget child;`
-- `final double? top, right, left, bottom, height, width;`
+- `final double? top, end, start, bottom, height, width;`
 
 ### `MyBanner`
 
@@ -9565,7 +9609,7 @@ The ribbon only appears when [label] is not empty.
 ```dart
 MyBanner(
   label: 'NEW',
-  position: MyBannerPosition.topRight,
+  position: MyBannerPosition.topEnd,
   child: Card(child: Text('Item')),
 )
 ```
@@ -9573,7 +9617,7 @@ MyBanner(
 Owned public members:
 - `Positioned buildBanner (BuildContext context)`
 - `Widget build (BuildContext context)`
-- `const MyBanner ({required this.child, super.key, this.bannerColor, this.labelColor, this.label, this.bannerWidth = 100.0, this.position = MyBannerPosition.topLeft})`
+- `const MyBanner ({required this.child, super.key, this.bannerColor, this.labelColor, this.label, this.bannerWidth = 100.0, this.position = MyBannerPosition.topStart})`
 - `final Color? bannerColor;`
 - `final Color? labelColor;`
 - `final MyBannerPosition position;`
@@ -9590,9 +9634,11 @@ Owned public members:
 
 The corner of its child where a [MyBanner] ribbon is placed.
 
+The corners follow the ambient [Directionality].
+
 Owned public members:
-- `topLeft`
-- `topRight`
+- `topEnd`
+- `topStart`
 
 ## Cell
 
@@ -9637,8 +9683,8 @@ import 'package:nexa_ui/components/data_display.dart';
 
 A list row showing a title with optional description, icons, image and note.
 
-The row is laid out as [image] or [imageWidget], then [leftIcon], the
-[title] with its [description], and finally the [note], [rightIcon] and
+The row is laid out as [image] or [imageWidget], then [leadingIcon], the
+[title] with its [description], and finally the [note], [trailingIcon] and
 [arrow] at the end. Give it [onTap] to make it tappable. Place cells in a
 [MyCellGroup] to share a style and separators.
 
@@ -9653,9 +9699,9 @@ MyCell(
 
 Owned public members:
 - `State<MyCell> createState ()`
-- `const MyCell ({super.key, this.align = MyCellAlignment.middle, this.arrow = false, this.bordered = true, this.required = false, this.description, this.descriptionWidget, this.hover = true, this.image, this.imageSize, this.imageRadius = 50, this.imageWidget, this.leftIcon, this.leftIconWidget, this.note, this.noteWidget, this.title, this.titleWidget, this.onTap, this.onLongPress, this.style, this.rightIcon, this.rightIconWidget, this.enabled = true, this.showBottomBorder = false, this.height})`
-- `final IconData? leftIcon;`
-- `final IconData? rightIcon;`
+- `const MyCell ({super.key, this.align = MyCellAlignment.middle, this.arrow = false, this.bordered = true, this.required = false, this.description, this.descriptionWidget, this.hover = true, this.image, this.imageSize, this.imageRadius = 50, this.imageWidget, this.leadingIcon, this.leadingIconWidget, this.note, this.noteWidget, this.title, this.titleWidget, this.onTap, this.onLongPress, this.style, this.trailingIcon, this.trailingIconWidget, this.enabled = true, this.showBottomBorder = false, this.height})`
+- `final IconData? leadingIcon;`
+- `final IconData? trailingIcon;`
 - `final ImageProvider? image;`
 - `final MyCellAlignment? align;`
 - `final MyCellStyle? style;`
@@ -9666,10 +9712,10 @@ Owned public members:
 - `final ValueChanged<MyCell>? onTap;`
 - `final Widget? descriptionWidget;`
 - `final Widget? imageWidget;`
-- `final Widget? leftIconWidget;`
+- `final Widget? leadingIconWidget;`
 - `final Widget? noteWidget;`
-- `final Widget? rightIconWidget;`
 - `final Widget? titleWidget;`
+- `final Widget? trailingIconWidget;`
 - `final bool enabled;`
 - `final bool hover;`
 - `final bool? arrow;`
@@ -9789,14 +9835,14 @@ Owned public members:
 - `Color? borderedColor;`
 - `Color? groupBorderedColor;`
 - `Color? hoverColor;`
-- `Color? leftIconColor;`
-- `Color? rightIconColor;`
+- `Color? leadingIconColor;`
 - `Color? titleBackgroundColor;`
+- `Color? trailingIconColor;`
 - `EdgeInsetsGeometry? cardPadding;`
 - `EdgeInsetsGeometry? padding;`
 - `EdgeInsetsGeometry? titlePadding;`
-- `MyCellStyle ({this.context, this.leftIconColor, this.rightIconColor, this.titleStyle, this.requiredStyle, this.descriptionStyle, this.noteStyle, this.arrowColor, this.borderedColor, this.groupBorderedColor, this.backgroundColor, this.hoverColor, this.groupTitleStyle, this.padding, this.cardBorderRadius, this.cardPadding, this.titlePadding, this.titleBackgroundColor})`
-- `MyCellStyle copyWith ({BuildContext? context, Color? leftIconColor, Color? rightIconColor, TextStyle? titleStyle, TextStyle? requiredStyle, TextStyle? descriptionStyle, TextStyle? noteStyle, Color? arrowColor, Color? borderedColor, Color? groupBorderedColor, Color? backgroundColor, Color? hoverColor, TextStyle? groupTitleStyle, EdgeInsetsGeometry? padding, BorderRadius? cardBorderRadius, EdgeInsetsGeometry? cardPadding, EdgeInsetsGeometry? titlePadding, Color? titleBackgroundColor})`
+- `MyCellStyle ({this.context, this.leadingIconColor, this.trailingIconColor, this.titleStyle, this.requiredStyle, this.descriptionStyle, this.noteStyle, this.arrowColor, this.borderedColor, this.groupBorderedColor, this.backgroundColor, this.hoverColor, this.groupTitleStyle, this.padding, this.cardBorderRadius, this.cardPadding, this.titlePadding, this.titleBackgroundColor})`
+- `MyCellStyle copyWith ({BuildContext? context, Color? leadingIconColor, Color? trailingIconColor, TextStyle? titleStyle, TextStyle? requiredStyle, TextStyle? descriptionStyle, TextStyle? noteStyle, Color? arrowColor, Color? borderedColor, Color? groupBorderedColor, Color? backgroundColor, Color? hoverColor, TextStyle? groupTitleStyle, EdgeInsetsGeometry? padding, BorderRadius? cardBorderRadius, EdgeInsetsGeometry? cardPadding, EdgeInsetsGeometry? titlePadding, Color? titleBackgroundColor})`
 - `MyCellStyle.style (BuildContext context)`
 - `TextStyle? descriptionStyle;`
 - `TextStyle? groupTitleStyle;`
@@ -9837,7 +9883,7 @@ import 'package:nexa_ui/components.dart';
 
 ### Related public symbols
 
-`MyAxisAlignment`, `MyAxisAlignmentDirectional`, `MyAxisAlignmentGeometry`, `MyAxisDirectional`, `MyAxisInsets`, `MyAxisInsetsDirectional`, `MyAxisInsetsGeometry`, `MyChatBubble`, `MyChatBubbleCorner`, `MyChatBubbleCornerDirectional`, `MyChatBubbleData`, `MyChatBubbleType`, `MyChatCollapsible`, `MyChatGroup`, `MyChatReaction`, `MyChatReactionContainer`, `MyChatTheme`, `MyPlainChatBubbleType`, `MySharpCornerChatBubbleType`, `MyTailBehavior`, `MyTailChatBubbleType`
+`MyAxisAlignment`, `MyAxisAlignmentDirectional`, `MyAxisAlignmentGeometry`, `MyAxisDirectional`, `MyAxisInsets`, `MyAxisInsetsDirectional`, `MyAxisInsetsGeometry`, `MyChatBubble`, `MyChatBubbleCorner`, `MyChatBubbleData`, `MyChatBubbleType`, `MyChatCollapsible`, `MyChatGroup`, `MyChatReaction`, `MyChatReactionContainer`, `MyChatTheme`, `MyPlainChatBubbleType`, `MySharpCornerChatBubbleType`, `MyTailBehavior`, `MyTailChatBubbleType`
 
 ### `MyAxisAlignment`
 
@@ -10018,28 +10064,13 @@ Owned public members:
 - Source: `packages/nexa_ui/lib/src/widgets/components/chat/chat.dart`
 - Signature: `enum MyChatBubbleCorner`
 
-Defines the corner of a [MyChatBubble] where a tail might be attached.
+The corner of a [MyChatBubble] that is sharp or holds a reaction.
+
+Corners are named after the reading direction, following Flutter's
+[BorderRadiusDirectional]: they resolve against the ambient
+[Directionality].
 
 Owned public members:
-- `bottomLeft`
-- `bottomRight`
-- `topLeft`
-- `topRight`
-
-### `MyChatBubbleCornerDirectional`
-
-- Kind: enum
-- Import: `package:nexa_ui/components.dart`
-- Source: `packages/nexa_ui/lib/src/widgets/components/chat/chat.dart`
-- Signature: `enum MyChatBubbleCornerDirectional`
-
-Defines the directional corner of a [MyChatBubble].
-
-This is used to support RTL languages by defining corners in terms of
-start and end instead of left and right.
-
-Owned public members:
-- `MyChatBubbleCorner resolve (TextDirection direction)`
 - `bottomEnd`
 - `bottomStart`
 - `topEnd`
@@ -10162,7 +10193,7 @@ Owned public members:
 - `Widget build (BuildContext context)`
 - `const MyChatReaction ({super.key, this.alignment, this.corner, this.extraWidth, required this.reaction, required this.child})`
 - `final MyAxisAlignmentGeometry? alignment;`
-- `final MyChatBubbleCornerDirectional? corner;`
+- `final MyChatBubbleCorner? corner;`
 - `final Widget child;`
 - `final Widget reaction;`
 - `final double? extraWidth;`
@@ -10240,12 +10271,12 @@ This style modifies the border radius of one corner to create a pointed
 corner effect, similar to a speech bubble tail.
 
 Owned public members:
-- `MySharpCornerChatBubbleType copyWith ({ValueGetter<MyChatBubbleCornerDirectional?>? corner, ValueGetter<BorderRadiusGeometry?>? borderRadius, ValueGetter<EdgeInsetsGeometry?>? padding, ValueGetter<MyTailBehavior?>? tailBehavior})`
+- `MySharpCornerChatBubbleType copyWith ({ValueGetter<MyChatBubbleCorner?>? corner, ValueGetter<BorderRadiusGeometry?>? borderRadius, ValueGetter<EdgeInsetsGeometry?>? padding, ValueGetter<MyTailBehavior?>? tailBehavior})`
 - `Widget wrap (BuildContext context, Widget child, MyChatBubbleData data, MyChatBubble chat)`
 - `const MySharpCornerChatBubbleType ({this.corner, this.borderRadius, this.padding, this.tailBehavior})`
 - `final BorderRadiusGeometry? borderRadius;`
 - `final EdgeInsetsGeometry? padding;`
-- `final MyChatBubbleCornerDirectional? corner;`
+- `final MyChatBubbleCorner? corner;`
 - `final MyTailBehavior? tailBehavior;`
 
 ### `MyTailBehavior`
@@ -10431,7 +10462,7 @@ animating between the two.
 Owned public members:
 - `Widget build (BuildContext context)`
 - `const MyNonAnimatedExpandIcon ({required this.isExpanded, required this.padding, super.key})`
-- `final EdgeInsets padding;`
+- `final EdgeInsetsGeometry padding;`
 - `final bool isExpanded;`
 
 ## Footer
@@ -10923,7 +10954,7 @@ Owned public members:
 - `IndexedWidgetBuilder? cellBuilder;`
 - `MyRowCheckFunc? checked;`
 - `MySelectableFunc? selectable;`
-- `MyTableColumn ({this.title, this.field, this.width, this.fixed = MyTableColumnFixed.none, this.ellipsis, this.ellipsisTitle, this.cellBuilder, this.align = MyTableColumnAlign.left, this.sortable = false, this.selection, this.selectable, this.checked})`
+- `MyTableColumn ({this.title, this.field, this.width, this.fixed = MyTableColumnFixed.none, this.ellipsis, this.ellipsisTitle, this.cellBuilder, this.align = MyTableColumnAlign.start, this.sortable = false, this.selection, this.selectable, this.checked})`
 - `MyTableColumnAlign? align;`
 - `MyTableColumnFixed? fixed;`
 - `String? field;`
@@ -10946,8 +10977,8 @@ The horizontal alignment of the content of a [MyTableColumn].
 
 Owned public members:
 - `center`
-- `left`
-- `right`
+- `end`
+- `start`
 
 ### `MyTableColumnFixed`
 
@@ -10959,9 +10990,9 @@ Owned public members:
 How a [MyTableColumn] is pinned within a [MyTable].
 
 Owned public members:
-- `left`
+- `end`
 - `none`
-- `right`
+- `start`
 
 ### `MyTableEmpty`
 
@@ -11049,7 +11080,7 @@ MySelectTag(
 Owned public members:
 - `State<MySelectTag> createState ()`
 - `const MySelectTag (this.text, {this.theme, this.icon, this.iconWidget, this.selectStyle, this.unSelectStyle, this.disableSelectStyle, this.onSelectChanged, this.isSelected = false, this.enable = true, this.size = MyTagSize.medium, this.padding, this.isOutline = false, this.shape = MyTagShape.square, this.needCloseIcon = false, this.onCloseTap, this.fixedWidth, super.key})`
-- `final EdgeInsets? padding;`
+- `final EdgeInsetsGeometry? padding;`
 - `final IconData? icon;`
 - `final MyTagShape shape;`
 - `final MyTagSize size;`
@@ -11094,7 +11125,7 @@ Owned public members:
 - `const MyTag (this.text, {this.theme, this.icon, this.iconWidget, this.textColor, this.backgroundColor, this.textStyle, this.fontWeight, this.style, this.size = MyTagSize.medium, this.padding, this.isOutline = false, this.shape = MyTagShape.square, this.enable = true, this.needCloseIcon = false, this.onCloseTap, this.overflow, this.fixedWidth, super.key})`
 - `final Color? backgroundColor;`
 - `final Color? textColor;`
-- `final EdgeInsets? padding;`
+- `final EdgeInsetsGeometry? padding;`
 - `final FontWeight? fontWeight;`
 - `final IconData? icon;`
 - `final MyTagShape shape;`
@@ -11347,15 +11378,15 @@ Supports custom drop cap widget, markdown parsing, indentation, and multiple lay
 
 Owned public members:
 - `Widget build (BuildContext context)`
-- `const MyDropCapText (this.data, {super.key, this.mode = MyDropCapMode.inside, this.style, this.dropCapStyle, this.textAlign = TextAlign.start, this.dropCap, this.dropCapPadding = EdgeInsets.zero, this.indentation = Offset.zero, this.dropCapChars = 1, this.forceNoDescent = false, this.parseInlineMarkdown = false, this.textDirection = TextDirection.ltr, this.overflow = TextOverflow.clip, this.maxLines, this.position})`
-- `final EdgeInsets dropCapPadding;`
+- `const MyDropCapText (this.data, {super.key, this.mode = MyDropCapMode.inside, this.style, this.dropCapStyle, this.textAlign = TextAlign.start, this.dropCap, this.dropCapPadding = EdgeInsets.zero, this.indentation = Offset.zero, this.dropCapChars = 1, this.forceNoDescent = false, this.parseInlineMarkdown = false, this.textDirection, this.overflow = TextOverflow.clip, this.maxLines, this.position})`
+- `final EdgeInsetsGeometry dropCapPadding;`
 - `final MyDropCap? dropCap;`
 - `final MyDropCapMode mode;`
 - `final MyDropCapPosition? position;`
 - `final Offset indentation;`
 - `final String data;`
 - `final TextAlign textAlign;`
-- `final TextDirection textDirection;`
+- `final TextDirection? textDirection;`
 - `final TextOverflow overflow;`
 - `final TextStyle? dropCapStyle;`
 - `final TextStyle? style;`
@@ -11653,8 +11684,8 @@ Owned public members:
 - `BoxDecoration? decoration;`
 - `Color? color;`
 - `Color? splitColor;`
-- `EdgeInsets? margin;`
-- `EdgeInsets? padding;`
+- `EdgeInsetsGeometry? margin;`
+- `EdgeInsetsGeometry? padding;`
 - `FontWeight? fontWeight;`
 - `FontWeight? splitFontWeight;`
 - `MyTimeCounterStyle ({this.width, this.height, this.padding, this.margin, this.decoration, this.fontSize, this.fontHeight, this.fontWeight, this.color, this.splitFontSize, this.splitFontHeight, this.splitFontWeight, this.splitColor, this.space})`
@@ -12415,6 +12446,11 @@ A separator between two items of a [MyBreadcrumb].
 Shows an icon (a chevron by default) or, with [MyBreadcrumbSeparator.slash],
 a slash character.
 
+The icon points along the reading direction: under a right-to-left
+[Directionality] it is mirrored, so the default chevron points left.
+An [IconData] whose `matchTextDirection` is true is mirrored by [Icon]
+itself.
+
 Owned public members:
 - `Widget build (BuildContext context)`
 - `const MyBreadcrumbSeparator ({super.key, this.icon = LucideIcons.chevronRight, this.size = 14, this.color})`
@@ -12483,7 +12519,7 @@ drawer.show();
 ```
 
 Owned public members:
-- `MyDrawer (this.context, {this.closeOnOverlayClick = true, this.footer, this.items, this.placement = MyDrawerPlacement.right, this.showOverlay = true, this.title, this.titleWidget, this.visible, this.onClose, this.onItemTap, this.width = 280, this.drawerTop, this.style, this.hover = true, this.backgroundColor, this.bordered = true, this.showLastBorder = true, this.content})`
+- `MyDrawer (this.context, {this.closeOnOverlayClick = true, this.footer, this.items, this.placement = MyDrawerPlacement.end, this.showOverlay = true, this.title, this.titleWidget, this.visible, this.onClose, this.onItemTap, this.width = 280, this.drawerTop, this.style, this.hover = true, this.backgroundColor, this.bordered = true, this.showLastBorder = true, this.content})`
 - `final BuildContext context;`
 - `final Color? backgroundColor;`
 - `final List<MyDrawerItem>? items;`
@@ -12531,9 +12567,13 @@ Owned public members:
 
 The edge of the screen a [MyDrawer] slides in from.
 
+The edges follow the ambient [Directionality], as [Scaffold.drawer] and
+[Scaffold.endDrawer] do: in a right-to-left layout [start] is the right
+edge and [end] the left edge.
+
 Owned public members:
-- `left`
-- `right`
+- `end`
+- `start`
 
 ### `MyDrawerWidget`
 
@@ -12637,8 +12677,8 @@ Owned public members:
 - `final Color? unselectedItemColor;`
 - `final Curve curve;`
 - `final Duration duration;`
-- `final EdgeInsets itemPadding;`
-- `final EdgeInsets margin;`
+- `final EdgeInsetsGeometry itemPadding;`
+- `final EdgeInsetsGeometry margin;`
 - `final List<MyNavBarItem> items;`
 - `final MainAxisAlignment? bottombarAlignment;`
 - `final ShapeBorder itemShape;`
@@ -12725,11 +12765,11 @@ Owned public members:
 - `bool get hasMorePreviousPages`
 - `bool get hasNext`
 - `bool get hasPrevious`
-- `const MyPagination ({required this.page, required this.totalPages, required this.onPageChanged, super.key, this.maxPages = 3, this.showSkipToFirstPage = true, this.showSkipToLastPage = true, this.hidePreviousOnFirstPage = false, this.hideNextOnLastPage = false, this.showLabel = true, this.gap = 4, this.alignment = WrapAlignment.center, this.buttonSize = MyButtonSize.small, this.activeButtonType = MyButtonType.outline, this.inactiveButtonType = MyButtonType.ghost, this.navigationButtonType = MyButtonType.ghost, this.previousLabel, this.nextLabel, this.ellipsis, this.previousIcon = LucideIcons.chevronLeft, this.nextIcon = LucideIcons.chevronRight, this.firstIcon = LucideIcons.chevronsLeft, this.lastIcon = LucideIcons.chevronsRight})`
-- `final IconData firstIcon;`
-- `final IconData lastIcon;`
-- `final IconData nextIcon;`
-- `final IconData previousIcon;`
+- `const MyPagination ({required this.page, required this.totalPages, required this.onPageChanged, super.key, this.maxPages = 3, this.showSkipToFirstPage = true, this.showSkipToLastPage = true, this.hidePreviousOnFirstPage = false, this.hideNextOnLastPage = false, this.showLabel = true, this.gap = 4, this.alignment = WrapAlignment.center, this.buttonSize = MyButtonSize.small, this.activeButtonType = MyButtonType.outline, this.inactiveButtonType = MyButtonType.ghost, this.navigationButtonType = MyButtonType.ghost, this.previousLabel, this.nextLabel, this.ellipsis, this.previousIcon, this.nextIcon, this.firstIcon, this.lastIcon})`
+- `final IconData? firstIcon;`
+- `final IconData? lastIcon;`
+- `final IconData? nextIcon;`
+- `final IconData? previousIcon;`
 - `final MyButtonSize buttonSize;`
 - `final MyButtonType activeButtonType;`
 - `final MyButtonType inactiveButtonType;`
@@ -13170,7 +13210,7 @@ const MyTab(text: 'Home', iconData: Icons.home)
 Owned public members:
 - `Widget build (BuildContext context)`
 - `Widget? get icon`
-- `const MyTab ({super.key, super.text, Widget? icon, this.iconData, super.child, this.badge, super.height, this.textMargin, this.enabled = true, this.size = MyTabSize.small, super.iconMargin = const EdgeInsets.only(bottom: 4, right: 8)})`
+- `const MyTab ({super.key, super.text, Widget? icon, this.iconData, super.child, this.badge, super.height, this.textMargin, this.enabled = true, this.size = MyTabSize.small, super.iconMargin = const EdgeInsetsDirectional.only(bottom: 4, end: 8)})`
 - `final EdgeInsetsGeometry? textMargin;`
 - `final IconData? iconData;`
 - `final MyBadgeConfig? badge;`
@@ -13423,7 +13463,7 @@ const MyImage(
 Owned public members:
 - `Widget build (BuildContext context)`
 - `const MyImage ({this.source, super.key, this.fit, this.width, this.height, this.type = MyImageType.squircle, this.loader, this.error, this.frameBuilder, this.semanticLabel, this.excludeFromSemantics = false, this.color, this.opacity, this.colorBlendMode, this.colorFilter, this.alignment = Alignment.center, this.repeat = ImageRepeat.noRepeat, this.centerSlice, this.matchTextDirection = false, this.gaplessPlayback = false, this.isAntiAlias = false, this.filterQuality = FilterQuality.low, this.cacheHeight, this.cacheWidth, this.scale = 1, this.textDirection, this.size, this.allowDrawingOutsideViewBox = false, this.cache = true, this.assetPrefix = 'assets', this.headers, this.fadeDuration = const Duration(milliseconds: 400), this.enableZoom = false, this.minZoom = 1, this.maxZoom = 4, this.enableScaleAnimation = false, this.normalScale = 1.0, this.hoverScale = 1.05, this.borderRadius})`
-- `final Alignment alignment;`
+- `final AlignmentGeometry alignment;`
 - `final Animation<double>? opacity;`
 - `final BlendMode? colorBlendMode;`
 - `final BorderRadiusGeometry? borderRadius;`
@@ -13499,7 +13539,7 @@ Owned public members:
 - `String get imageUri`
 - `Widget build (BuildContext context)`
 - `const MyImageProvider (this.source, {super.key, this.scale = 1.0, this.frameBuilder, this.semanticLabel, this.excludeFromSemantics = false, this.width, this.height, this.color, this.colorBlendMode, this.fit = BoxFit.none, this.alignment = Alignment.center, this.repeat = ImageRepeat.noRepeat, this.centerSlice, this.matchTextDirection = false, this.gaplessPlayback = false, this.isAntiAlias = false, this.filterQuality = FilterQuality.low, this.cacheWidth, this.cacheHeight, this.allowDrawingOutsideViewBox = false, this.size, this.textDirection, this.loader, this.error, this.cache = true, this.assetPrefix = 'assets', this.colorFilter, this.headers, this.opacity, this.fadeDuration = const Duration(milliseconds: 400), this.enableZoom = false, this.minZoom = 1, this.maxZoom = 4, this.enableScaleAnimation = false, this.normalScale = 1.0, this.hoverScale = 1.05})`
-- `final Alignment alignment;`
+- `final AlignmentGeometry alignment;`
 - `final Animation<double>? opacity;`
 - `final BlendMode? colorBlendMode;`
 - `final BoxFit fit;`
@@ -13691,10 +13731,12 @@ Owned public members:
 
 The edge of a [MyImageViewer] along which the thumbnails are laid out.
 
+[start] and [end] follow the ambient [Directionality].
+
 Owned public members:
 - `bottom`
-- `left`
-- `right`
+- `end`
+- `start`
 
 ### `MyThumbnailShape`
 
@@ -13939,6 +13981,10 @@ The buttons are announced as "Previous" and "Next" (from
 [MyTranslations]) and take at least a 48 by 48 tap area around their
 visible circle.
 
+The previous button comes first in reading order, so it is on the right in
+a right-to-left layout, and the default arrows point the mirrored way. A
+custom [backArrow] or [forwardArrow] is shown as given.
+
 Owned public members:
 - `Widget build (BuildContext context, MySwiperPluginConfig config)`
 - `const MySwiperArrowPagination ({this.radius, this.backgroundColor, this.backArrow, this.forwardArrow, this.autoHideWhenAtBoundary = true})`
@@ -13962,6 +14008,10 @@ Pass it to `MySwiper.control`. The arrows are announced as "Previous" and
 "Next" buttons (from [MyTranslations]) and take at least a 48 by 48 tap
 area. When the swiper does not loop, the arrow that cannot be used is
 drawn in [disableColor].
+
+In a horizontal swiper under a right-to-left [Directionality] the previous
+arrow sits on the right and both arrows are mirrored, matching the swipe
+direction. Vertical arrows never mirror.
 
 Owned public members:
 - `Widget build (BuildContext context, MySwiperPluginConfig config)`
@@ -14017,6 +14067,11 @@ transforms its visible items.
 items from the current one. Each `add*` method takes one value per laid
 out item, and the values are interpolated while the user swipes.
 Transforms are applied in the order they were added.
+
+Give the values for a left-to-right layout. In a horizontal swiper under a
+right-to-left [Directionality] they are mirrored: translations and scale
+alignments flip horizontally and rotations reverse, matching the swipe
+direction, which also follows the reading direction.
 
 ```dart
 MySwiper(
@@ -14135,7 +14190,7 @@ MySwiper(
 Owned public members:
 - `Widget build (BuildContext context, MySwiperPluginConfig config)`
 - `const MySwiperPagination ({this.alignment, this.key, this.margin = const EdgeInsets.all(10), this.builder = MySwiperPagination.dots})`
-- `final Alignment? alignment;`
+- `final AlignmentGeometry? alignment;`
 - `final EdgeInsetsGeometry margin;`
 - `final Key? key;`
 - `final MySwiperPlugin builder;`
@@ -14463,8 +14518,8 @@ Where the text or widget of a [MyDivider] sits along the line.
 
 Owned public members:
 - `center`
-- `left`
-- `right`
+- `end`
+- `start`
 
 ## Hover Card
 
@@ -14808,7 +14863,7 @@ curve.
 Owned public members:
 - `State<MyAnimatedBounce> createState ()`
 - `const MyAnimatedBounce ({required this.child, super.key, this.duration = const Duration(milliseconds: 1000), this.curve = Curves.elasticOut, this.value = 0.2, this.beginScale, this.endScale = 1.0, this.alignment = Alignment.center})`
-- `final Alignment alignment;`
+- `final AlignmentGeometry alignment;`
 - `final Curve curve;`
 - `final Duration duration;`
 - `final Widget child;`
@@ -14857,7 +14912,7 @@ an equal child (same type and key) does not replay it; give [child] a new
 Owned public members:
 - `State<MyAnimatedFadeScale> createState ()`
 - `const MyAnimatedFadeScale ({required this.child, super.key, this.duration = const Duration(milliseconds: 300), this.delay = Duration.zero, this.curve = Curves.easeInOut, this.beginScale = 0.92, this.endScale = 1.0, this.beginOpacity = 0.0, this.endOpacity = 1.0, this.alignment = Alignment.center, this.reverseCurve, this.value})`
-- `final Alignment alignment;`
+- `final AlignmentGeometry alignment;`
 - `final Curve curve;`
 - `final Curve? reverseCurve;`
 - `final Duration delay;`
@@ -14926,7 +14981,7 @@ keyboard. Nothing happens while [enabled] is false.
 Owned public members:
 - `State<MyAnimatedOnTap> createState ()`
 - `const MyAnimatedOnTap ({required this.onTap, required this.child, super.key, this.scale = 0.95, this.duration = const Duration(milliseconds: 125), this.curve = Curves.easeOutSine, this.reverseCurve, this.alignment = Alignment.center, this.cursor = SystemMouseCursors.click, this.enabled = true, this.behavior = HitTestBehavior.deferToChild})`
-- `final Alignment alignment;`
+- `final AlignmentGeometry alignment;`
 - `final Curve curve;`
 - `final Curve? reverseCurve;`
 - `final Duration duration;`
@@ -14954,7 +15009,7 @@ a grid can feel slightly staggered instead of perfectly synchronized.
 Owned public members:
 - `State<MyAnimatedShake> createState ()`
 - `const MyAnimatedShake ({required this.child, super.key, this.enabled = true, this.duration = const Duration(milliseconds: 400), this.delay = Duration.zero, this.curve = Curves.linear, this.settleDuration = const Duration(milliseconds: 120), this.settleCurve = Curves.easeOut, this.rotationDegrees = 2, this.horizontalOffset = 0.4, this.verticalOffset = 0.6, this.alignment = Alignment.center})`
-- `final Alignment alignment;`
+- `final AlignmentGeometry alignment;`
 - `final Curve curve;`
 - `final Curve settleCurve;`
 - `final Duration delay;`
@@ -15682,12 +15737,17 @@ import 'package:nexa_ui/components.dart';
 Manually specifies the position of the [MyPortal] in the global
 coordinate system.
 
+By default the top start corner of the overlay content is placed on the
+bottom start corner of the portal child: the left corners in left-to-right
+text and the right corners in right-to-left text. Directional alignments
+are resolved with the ambient [Directionality]; [offset] is physical.
+
 Owned public members:
-- `MyAnchor copyWith ({Alignment? childAlignment, Alignment? overlayAlignment, Offset? offset})`
+- `MyAnchor copyWith ({AlignmentGeometry? childAlignment, AlignmentGeometry? overlayAlignment, Offset? offset})`
 - `bool operator == (Object other)`
-- `const MyAnchor ({this.childAlignment = Alignment.topLeft, this.overlayAlignment = Alignment.bottomLeft, this.offset = Offset.zero})`
-- `final Alignment childAlignment;`
-- `final Alignment overlayAlignment;`
+- `const MyAnchor ({this.childAlignment = AlignmentDirectional.topStart, this.overlayAlignment = AlignmentDirectional.bottomStart, this.offset = Offset.zero})`
+- `final AlignmentGeometry childAlignment;`
+- `final AlignmentGeometry overlayAlignment;`
 - `final Offset offset;`
 - `int get hashCode`
 - `static const center;`
@@ -15709,12 +15769,17 @@ resizes or the layout changes). It is flipped and clamped to stay within
 the safe viewport: the overlay bounds minus the keyboard (`viewInsets`),
 the system padding (`viewPadding`) and [viewportPadding].
 
+[followerAnchor], [targetAnchor] and [viewportPadding] may be directional
+([AlignmentDirectional], [EdgeInsetsDirectional]); they are resolved with
+the ambient [Directionality] of the portal. [offset] is physical (a
+positive `dx` always moves the overlay to the right).
+
 Owned public members:
 - `bool operator == (Object other)`
 - `const MyAnchorAuto ({this.offset = Offset.zero, this.followerAnchor = Alignment.topCenter, this.targetAnchor = Alignment.bottomCenter, this.allowHorizontalFlip = true, this.allowVerticalFlip = true, this.viewportPadding = const EdgeInsets.all(8)})`
-- `final Alignment followerAnchor;`
-- `final Alignment targetAnchor;`
-- `final EdgeInsets viewportPadding;`
+- `final AlignmentGeometry followerAnchor;`
+- `final AlignmentGeometry targetAnchor;`
+- `final EdgeInsetsGeometry viewportPadding;`
 - `final Offset offset;`
 - `final bool allowHorizontalFlip;`
 - `final bool allowVerticalFlip;`
@@ -15744,20 +15809,20 @@ A wrapper around the [Border] class with a reasonable merge.
 {@endtemplate}
 
 Owned public members:
-- `MyBorder copyWith ({EdgeInsetsGeometry? padding, MyBorderSide? top, MyBorderSide? right, MyBorderSide? bottom, MyBorderSide? left, BorderRadiusGeometry? radius, double? offset})`
+- `MyBorder copyWith ({EdgeInsetsGeometry? padding, MyBorderSide? top, MyBorderSide? end, MyBorderSide? bottom, MyBorderSide? start, BorderRadiusGeometry? radius, double? offset})`
 - `MyBorder merge (MyBorder? other)`
 - `String toString ()`
 - `bool get hasBorder`
 - `bool operator == (Object other)`
-- `const MyBorder ({this.canMerge = true, this.padding, this.radius, this.top, this.right, this.bottom, this.left, this.offset})`
+- `const MyBorder ({this.canMerge = true, this.padding, this.radius, this.top, this.end, this.bottom, this.start, this.offset})`
 - `const MyBorder.fromBorderSide (MyBorderSide side, {this.canMerge = true, this.padding, this.radius, this.offset})`
 - `const MyBorder.symmetric ({MyBorderSide? vertical, MyBorderSide? horizontal, this.canMerge = true, this.padding, this.radius, this.offset})`
 - `factory MyBorder.all ({bool canMerge = true, Color? color, double? width, BorderStyle? style, double? strokeAlign, EdgeInsetsGeometry? padding, BorderRadiusGeometry? radius, double? offset})`
 - `final BorderRadiusGeometry? radius;`
 - `final EdgeInsetsGeometry? padding;`
 - `final MyBorderSide? bottom;`
-- `final MyBorderSide? left;`
-- `final MyBorderSide? right;`
+- `final MyBorderSide? end;`
+- `final MyBorderSide? start;`
 - `final MyBorderSide? top;`
 - `final bool canMerge;`
 - `final double? offset;`
@@ -15812,7 +15877,7 @@ Owned public members:
 Adds [toBorder] to [MyBorder].
 
 Owned public members:
-- `Border toBorder ()`
+- `Border toBorder ({TextDirection? textDirection})`
 
 ### `MyDecoration`
 
@@ -15972,9 +16037,9 @@ system.
 
 Owned public members:
 - `bool operator == (Object other)`
-- `const MyGlobalAnchor (this.offset, {this.followerAnchor = Alignment.topLeft, this.allowHorizontalFlip = true, this.allowVerticalFlip = true, this.viewportPadding = const EdgeInsets.all(8)})`
-- `final Alignment followerAnchor;`
-- `final EdgeInsets viewportPadding;`
+- `const MyGlobalAnchor (this.offset, {this.followerAnchor = AlignmentDirectional.topStart, this.allowHorizontalFlip = true, this.allowVerticalFlip = true, this.viewportPadding = const EdgeInsets.all(8)})`
+- `final AlignmentGeometry followerAnchor;`
+- `final EdgeInsetsGeometry viewportPadding;`
 - `final Offset offset;`
 - `final bool allowHorizontalFlip;`
 - `final bool allowVerticalFlip;`
@@ -16898,11 +16963,11 @@ different type or key. Rebuilding with an equal child does not restart it.
 
 Owned public members:
 - `State<MyMarqueeWidget> createState ()`
-- `const MyMarqueeWidget ({required this.child, super.key, this.direction = Axis.horizontal, this.textDirection = TextDirection.ltr, this.marqueedirection = MyMarqueeDirection.twoDirection, this.animationDuration = const Duration(milliseconds: 3000), this.backDuration = const Duration(milliseconds: 3000), this.pauseDuration = const Duration(milliseconds: 1200)})`
+- `const MyMarqueeWidget ({required this.child, super.key, this.direction = Axis.horizontal, this.textDirection, this.marqueedirection = MyMarqueeDirection.twoDirection, this.animationDuration = const Duration(milliseconds: 3000), this.backDuration = const Duration(milliseconds: 3000), this.pauseDuration = const Duration(milliseconds: 1200)})`
 - `final Axis direction;`
 - `final Duration animationDuration, backDuration, pauseDuration;`
 - `final MyMarqueeDirection marqueedirection;`
-- `final TextDirection textDirection;`
+- `final TextDirection? textDirection;`
 - `final Widget child;`
 
 ### `MyOnDragStart`
@@ -17137,6 +17202,10 @@ The `Storyboard` widget allows for the display of a series of stories,
 each represented by a custom widget. It provides functionality for
 auto-play, manual navigation between stories, and displaying
 an optional header.
+
+Tapping the reading-end half (the right half in left-to-right text, the
+left half in right-to-left text) shows the next story; the other half
+shows the previous one. The progress bars fill from the reading start.
 
 Owned public members:
 - `State<MyStoryboard> createState ()`
@@ -18348,7 +18417,7 @@ Owned public members:
 - `Widget flexible ({int flex = 1, FlexFit fit = FlexFit.loose, bool enabled = true})`
 - `Widget gradient (Gradient gradient, [BlendMode? blendMode])`
 - `Widget opacity ({required double opacity, bool enabled = true})`
-- `Widget padding ({double? all, double? left, double? top, double? right, double? bottom, double? vertical, double? horizontal, bool enabled = true, Key? key})`
+- `Widget padding ({double? all, double? start, double? top, double? end, double? bottom, double? vertical, double? horizontal, bool enabled = true, Key? key})`
 - `Widget rotate ({required double angle, bool transformHitTests = true, Offset? origin})`
 - `Widget scale ({required double scale, Offset? origin, AlignmentGeometry? alignment, bool transformHitTests = true})`
 - `Widget showIfOrEmpty (bool condition)`
@@ -24332,7 +24401,7 @@ Files under `packages/*/lib/src/` are implementation details. Navigate them when
 | `packages/nexa_ui/lib/src/widgets/components/cell/my_cell_inherited.dart` | internal implementation | components / cell | 1 | no |
 | `packages/nexa_ui/lib/src/widgets/components/cell/my_cell_style.dart` | internal implementation | components / cell | 1 | no |
 | `packages/nexa_ui/lib/src/widgets/components/chat/axis_direction.dart` | internal implementation | components / chat | 7 | no |
-| `packages/nexa_ui/lib/src/widgets/components/chat/chat.dart` | internal implementation | components / chat | 14 | no |
+| `packages/nexa_ui/lib/src/widgets/components/chat/chat.dart` | internal implementation | components / chat | 13 | no |
 | `packages/nexa_ui/lib/src/widgets/components/chat/index.dart` | internal export index | components / chat | 0 | no |
 | `packages/nexa_ui/lib/src/widgets/components/checkbox/index.dart` | internal export index | components / checkbox | 0 | no |
 | `packages/nexa_ui/lib/src/widgets/components/checkbox/my_check_box.dart` | internal implementation | components / checkbox | 9 | no |

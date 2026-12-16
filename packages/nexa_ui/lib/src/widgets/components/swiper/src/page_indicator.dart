@@ -193,6 +193,9 @@ abstract class _BasePainter extends CustomPainter {
   final int index;
   final Paint _paint;
 
+  /// Whether the dots run right to left, so the first dot is on the right.
+  bool mirrored = false;
+
   double lerp(double begin, double end, double progress) {
     return begin + (end - begin) * progress;
   }
@@ -206,6 +209,13 @@ abstract class _BasePainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final m = _Metrics(widget);
+    if (mirrored) {
+      // The dots are symmetric shapes, so mirroring the canvas lays them out
+      // (and moves the active one) from the right.
+      canvas
+        ..translate(size.width, 0)
+        ..scale(-1, 1);
+    }
     // A larger active dot may extend beyond the first and last dot.
     canvas.translate(math.max(0, m.activeRadius - m.radius), 0);
 
@@ -228,6 +238,7 @@ abstract class _BasePainter extends CustomPainter {
   bool shouldRepaint(_BasePainter oldDelegate) {
     return oldDelegate.page != page ||
         oldDelegate.index != index ||
+        oldDelegate.mirrored != mirrored ||
         oldDelegate.widget != widget;
   }
 }
@@ -245,7 +256,7 @@ class _SwiperPageIndicatorState extends State<SwiperPageIndicator> {
       MyPageIndicatorLayout.color => _ColorPainter(widget, page, index, _paint),
       MyPageIndicatorLayout.scale => _ScalePainter(widget, page, index, _paint),
       MyPageIndicatorLayout.drop => _DropPainter(widget, page, index, _paint),
-    };
+    }..mirrored = Directionality.maybeOf(context) == TextDirection.rtl;
   }
 
   @override

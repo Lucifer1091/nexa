@@ -102,7 +102,7 @@ void main() {
           MyRadioGroup(
             selectId: 'p0',
             passThrough: true,
-            contentDirection: MyContentDirection.left,
+            contentDirection: MyContentDirection.start,
             child: const MyRadio(id: 'p0', title: 'P0'),
           ),
         ],

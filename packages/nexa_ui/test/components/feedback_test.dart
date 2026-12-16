@@ -82,7 +82,7 @@ void main() {
               linearBorderRadius: BorderRadius.zero,
               labelWidgetWidth: 60,
               labelWidgetAlignment: Alignment.centerRight,
-              progressLabelPosition: MyProgressLabelPosition.right,
+              progressLabelPosition: MyProgressLabelPosition.end,
             ),
             MyProgress(
               type: MyProgressType.circular,

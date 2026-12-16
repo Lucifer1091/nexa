@@ -121,6 +121,11 @@ class MyRefreshTrigger extends StatefulWidget {
   /// Whether to reverse the pull direction.
   ///
   /// If true, pull gesture is inverted (e.g., pull down instead of up).
+  ///
+  /// With [Axis.horizontal] the edges follow the reading direction, as a
+  /// horizontal scrollable's do: by default the indicator sits at the
+  /// reading start (the left edge in a left-to-right layout, the right edge
+  /// in right-to-left), and with [reverse] at the reading end.
   final bool reverse;
 
   /// Custom builder for the refresh indicator.
@@ -251,8 +256,10 @@ class _DefaultRefreshIndicatorState extends State<MyDefaultRefreshIndicator> {
           // 0 -> 1 (0 -> 180)
           angle = -pi * widget.stage.extentValue.clamp(0, 1);
         } else {
-          // 0 -> 1 (90 -> 270)
+          // 0 -> 1 (90 -> 270), mirrored when the pull starts at the
+          // right edge in right-to-left.
           angle = -pi / 2 + -pi * widget.stage.extentValue.clamp(0, 1);
+          if (Directionality.of(context) == TextDirection.rtl) angle = -angle;
         }
         return Row(
           spacing: densityGap,
@@ -404,7 +411,19 @@ class MyRefreshTriggerState extends State<MyRefreshTrigger>
       final double diffNormalized = diff / (maxExtent - _minExtent);
       extent = maxExtent - _decelerateCurve(diffNormalized.clamp(0, 1)) * diff;
     }
-    return widget.reverse ? -extent : extent;
+    return _physicalReverse ? -extent : extent;
+  }
+
+  /// Whether the indicator sits at the bottom or right edge.
+  ///
+  /// A horizontal trigger starts at the reading start, which is the right
+  /// edge in right-to-left.
+  bool get _physicalReverse {
+    if (widget.direction == Axis.horizontal &&
+        Directionality.of(context) == TextDirection.rtl) {
+      return !widget.reverse;
+    }
+    return widget.reverse;
   }
 
   double _decelerateCurve(double value) {
@@ -424,8 +443,8 @@ class MyRefreshTriggerState extends State<MyRefreshTrigger>
       return Positioned(
         top: 0,
         bottom: 0,
-        left: widget.reverse ? null : 0,
-        right: widget.reverse ? 0 : null,
+        left: _physicalReverse ? null : 0,
+        right: _physicalReverse ? 0 : null,
         child: child,
       );
     }
@@ -435,7 +454,7 @@ class MyRefreshTriggerState extends State<MyRefreshTrigger>
     if (widget.direction == Axis.vertical) {
       return Offset(0, widget.reverse ? 1 : -1);
     } else {
-      return Offset(widget.reverse ? 1 : -1, 0);
+      return Offset(_physicalReverse ? 1 : -1, 0);
     }
   }
 
@@ -521,7 +540,7 @@ class MyRefreshTriggerState extends State<MyRefreshTrigger>
       final dragDelta = widget.direction == Axis.vertical
           ? dragDetails.delta.dy
           : dragDetails.delta.dx;
-      return widget.reverse ? -dragDelta : dragDelta;
+      return _physicalReverse ? -dragDelta : dragDelta;
     }
 
     final axisDirection = metrics.axisDirection;
@@ -530,7 +549,7 @@ class MyRefreshTriggerState extends State<MyRefreshTrigger>
             axisDirection == AxisDirection.right)
         ? -delta
         : delta;
-    return widget.reverse ? -normalizedDelta : normalizedDelta;
+    return _physicalReverse ? -normalizedDelta : normalizedDelta;
   }
 
   void _applyPullDelta(double pullDelta) {
