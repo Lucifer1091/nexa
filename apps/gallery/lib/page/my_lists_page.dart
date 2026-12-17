@@ -381,7 +381,7 @@ class _ReorderableGridViewDemoState extends State<_ReorderableGridViewDemo> {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: EdgeInsets.all(16).except(bottom: 0),
+      padding: EdgeInsets.fromLTRB(16, 16, 16, 0),
       decoration: BoxDecoration(
         color: context.colorScheme.background,
         borderRadius: MyBorderRadius.large,

@@ -19,7 +19,7 @@ To depend on less, map each old entrypoint to its new library:
 | `common_tools.dart` | `package:nexa_ui/nexa_ui.dart` + `package:nexa_theme/localization.dart` |
 | `components.dart`, `components/*.dart`, `layout.dart`, `theme.dart`, `files.dart`, `utilities.dart` | `package:nexa_ui/<same path>` |
 | `extensions/context.dart`, `extensions/widget.dart` | `package:nexa_ui/extensions/<same name>` |
-| `extensions/date.dart`, `extensions/iterable.dart` | `package:nexa_core/date.dart` / `iterable.dart`; the Flutter parts (`TimeOfDay`, `DateTimeRange`, `toWidgetList`) are in `package:nexa_ui/extensions/<same name>` |
+| `extensions/date.dart`, `extensions/iterable.dart` | `package:nexa_core/date.dart` / `iterable.dart`; the Flutter parts (`TimeOfDay`, `DateTimeRange`) are in `package:nexa_ui/extensions/<same name>` |
 | `extensions/duration.dart`, `map.dart`, `number.dart`, `string.dart` | `package:nexa_core/<same name>` |
 | `localization.dart` | `package:nexa_theme/localization.dart` |
 | `network.dart` | `package:nexa_network/nexa_network.dart` |
@@ -277,8 +277,8 @@ To depend on less, map each old entrypoint to its new library:
   | `ImageType` | `MyRandomImageFormat` |
   | `TextStyleX` | `MyTextStyleExtension` (also takes `fallback` from the former `TextStyleExtension`) |
   | `WidgetExtensions` | `MyWidgetExtension` |
-  | `WidgetListMapping` | `MyWidgetListExtension` |
-  | `EdgeInsetsX` | `MyEdgeInsetsExtension` |
+  | `WidgetListMapping` (`list.toWidgetList(f)`) | removed: use `[...?list?.map(f)]` |
+  | `EdgeInsetsX` (`insets.except(...)`) | removed: use `insets.copyWith(...)` or `EdgeInsets.fromLTRB` |
   | `FHUScaffoldMessengerExtension` (`context.showSnackBar` and the other messenger shortcuts) | removed: use `ScaffoldMessenger.of(context)`, or nexa_ui's toasts |
   | `BuildContextPlatformExtension` | `MyContextPlatformExtension` |
   | `AppLifecycleStateExt` | `MyAppLifecycleStateExtension` |
@@ -352,14 +352,14 @@ To depend on less, map each old entrypoint to its new library:
     `MyContextStateExtension`, `MyDateRange`, `MyDateRangeConversions`,
     `MyDateRangeOperators`, `MyDateRangeValidators`,
     `MyDateTimeFlutterConversions`, `MyDateTimeWithinRange`,
-    `MyEdgeInsetsExtension`, `MyFormKeyExtension`, `MyFunctionExtension`,
-    `MyGapListExtension`, `MyGlobalKeyExtension`, `MyIconExtension`,
-    `MyLongPressDownDetailsExtension`, `MyLongPressEndDetailsExtension`,
-    `MyLongPressMoveUpdateDetailsExtension`, `MyLongPressStartDetailsExtension`,
+    `MyFormKeyExtension`, `MyFunctionExtension`, `MyGapListExtension`,
+    `MyGlobalKeyExtension`, `MyLongPressDownDetailsExtension`,
+    `MyLongPressEndDetailsExtension`, `MyLongPressMoveUpdateDetailsExtension`,
+    `MyLongPressStartDetailsExtension`,
     `MyParseTimeOfDay`, `MyProviderReadExtension`, `MyProviderWatchExtension`,
     `MyRTimeOfDay`, `MySliverGapListExtension`, `MyTapDownDetailsExtension`,
     `MyTapUpDetailsExtension`, `MyTextStyleExtension`, `MyTimeConversions`,
-    `MyWidgetExtension`, `MyWidgetListExtension`.
+    `MyWidgetExtension`.
   - Utilities, input formatters and data types: `MyBottomSheetBuilder`,
     `MyClipboard`, `MyCommonUtils`, `MyContextCallback`,
     `MyContextValueChanged`, `MyFormatters`, `MyInputFormat`,
@@ -472,6 +472,8 @@ To depend on less, map each old entrypoint to its new library:
   | `child.repaintBoundary` | `RepaintBoundary(child: child)` |
   | `child.mouseRegion` | `MouseRegion(cursor: SystemMouseCursors.click, child: child)` |
   | `child.preferredSize` | `PreferredSize(preferredSize: const Size.fromHeight(kToolbarHeight), child: child)` |
+- **`IconData.edit()` is removed.** Write `Icon(Icons.add, size: 12)` instead
+  of `Icons.add.edit(size: 12)`.
 - **App-wide component defaults are scoped instead of global.** The static
   setters of `DataHandlerConfig` and `DelayedBuilder.defaultDelay`,
   `defaultDuration` and `defaultPlaceholder` are removed. Pass a

@@ -311,7 +311,6 @@ MyDropDownMenu	packages/nexa_ui/lib/src/widgets/components/drop_down_menu/my_dro
 MyDropDownMenuTriggerBuilder	packages/nexa_ui/lib/src/widgets/components/drop_down_menu/my_drop_down_menu.dart
 MyDurationHelpers	packages/nexa_core/lib/src/extensions/misc/duration.dart
 MyDurationPickerDialog	packages/nexa_ui/lib/src/widgets/components/date_time_picker/pickers/my_duration_picker.dart
-MyEdgeInsetsExtension	packages/nexa_ui/lib/src/extensions/widget.dart
 MyEmeraldColorScheme	packages/nexa_theme/lib/src/themes/color_schemes/emerald.dart
 MyEnglishTranslations	packages/nexa_theme/lib/src/localization/translations.dart
 MyEnumIterable	packages/nexa_core/lib/src/extensions/iterable/converters.dart
@@ -369,7 +368,6 @@ MyIPAddressException	packages/nexa_network/lib/src/services/ip_address.dart
 MyIPAddressService	packages/nexa_network/lib/src/services/ip_address.dart
 MyIPAddressVersion	packages/nexa_network/lib/src/services/ip_address.dart
 MyIconBuilder	packages/nexa_ui/lib/src/widgets/components/checkbox/my_check_box.dart
-MyIconExtension	packages/nexa_ui/lib/src/extensions/widget.dart
 MyIconLabel	packages/nexa_ui/lib/src/widgets/components/progress/my_progress.dart
 MyImage	packages/nexa_ui/lib/src/widgets/components/image/my_image.dart
 MyImageConverter	packages/nexa_services/lib/src/services/image_converter.dart
@@ -895,7 +893,6 @@ MyVibration	packages/nexa_ui/lib/src/utilities/vibration.dart
 MyVioletColorScheme	packages/nexa_theme/lib/src/themes/color_schemes/violet.dart
 MyWebViewConfiguration	packages/nexa_services/lib/src/utilities/url_launcher/url_launcher.dart
 MyWidgetExtension	packages/nexa_ui/lib/src/extensions/widget.dart
-MyWidgetListExtension	packages/nexa_ui/lib/src/extensions/iterable/widgets.dart
 MyWobbleLoader	packages/nexa_ui/lib/src/widgets/components/loading/indicators/my_loader_icon.dart
 MyWrapSideBarItem	packages/nexa_ui/lib/src/widgets/components/sidebar/my_wrap_sidebar_item.dart
 MyXFileToPickedFile	packages/nexa_services/lib/src/services/x_file_adapter.dart

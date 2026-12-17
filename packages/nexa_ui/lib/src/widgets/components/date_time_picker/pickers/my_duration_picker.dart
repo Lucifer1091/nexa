@@ -6,7 +6,6 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:nexa_theme/nexa_theme.dart';
 
-import '../../../../extensions/widget.dart';
 import '../../../common/my_decorator.dart';
 import '../../../form/focusable.dart';
 import '../../../packages/gap/src/widgets/gap.dart';
@@ -859,7 +858,7 @@ class _MyDurationPickerDialogState extends State<MyDurationPickerDialog> {
     }
 
     final picker = Padding(
-      padding: const EdgeInsets.all(16).except(top: 24),
+      padding: const EdgeInsets.fromLTRB(16, 24, 16, 16),
       child: AspectRatio(aspectRatio: 1, child: dial),
     );
 

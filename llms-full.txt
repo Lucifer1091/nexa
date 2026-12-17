@@ -18,7 +18,7 @@ Never import `package:nexa_*/src/...`.
 
 ## Public entrypoints
 
-- `package:nexa/nexa.dart` — 936 symbols
+- `package:nexa/nexa.dart` — 933 symbols
 - `package:nexa_core/date.dart` — 13 symbols
 - `package:nexa_core/duration.dart` — 1 symbols
 - `package:nexa_core/iterable.dart` — 21 symbols
@@ -44,11 +44,11 @@ Never import `package:nexa_*/src/...`.
 - `package:nexa_ui/components/navigation.dart` — 93 symbols
 - `package:nexa_ui/extensions/context.dart` — 4 symbols
 - `package:nexa_ui/extensions/date.dart` — 22 symbols
-- `package:nexa_ui/extensions/iterable.dart` — 22 symbols
-- `package:nexa_ui/extensions/widget.dart` — 8 symbols
+- `package:nexa_ui/extensions/iterable.dart` — 21 symbols
+- `package:nexa_ui/extensions/widget.dart` — 6 symbols
 - `package:nexa_ui/files.dart` — 1 symbols
 - `package:nexa_ui/layout.dart` — 11 symbols
-- `package:nexa_ui/nexa_ui.dart` — 866 symbols
+- `package:nexa_ui/nexa_ui.dart` — 863 symbols
 - `package:nexa_ui/theme.dart` — 49 symbols
 - `package:nexa_ui/utilities.dart` — 151 symbols
 
@@ -18662,7 +18662,7 @@ Owned public members:
 
 ### Purpose
 
-EdgeInsets copy helper with selective overrides.
+Extra text-style helpers.
 
 ### Setup and platform
 
@@ -18690,31 +18690,7 @@ import 'package:nexa_ui/extensions/widget.dart';
 
 ### Related public symbols
 
-`MyEdgeInsetsExtension`, `MyIconExtension`, `MyTextStyleExtension`, `MyWidgetExtension`
-
-### `MyEdgeInsetsExtension`
-
-- Kind: extension
-- Import: `package:nexa_ui/extensions/widget.dart`
-- Source: `packages/nexa_ui/lib/src/extensions/widget.dart`
-- Signature: `extension MyEdgeInsetsExtension on EdgeInsets`
-
-EdgeInsets copy helper with selective overrides.
-
-Owned public members:
-- `EdgeInsets except ({double? left, double? top, double? right, double? bottom, double? vertical, double? horizontal})`
-
-### `MyIconExtension`
-
-- Kind: extension
-- Import: `package:nexa_ui/extensions/widget.dart`
-- Source: `packages/nexa_ui/lib/src/extensions/widget.dart`
-- Signature: `extension MyIconExtension on IconData`
-
-Helper to create an [Icon] directly from [IconData].
-
-Owned public members:
-- `Icon edit ({double? size, Color? color})`
+`MyTextStyleExtension`, `MyWidgetExtension`
 
 ### `MyTextStyleExtension`
 
@@ -19533,7 +19509,7 @@ import 'package:nexa_ui/extensions/iterable.dart';
 
 ### Related public symbols
 
-`MyEnumIterable`, `MyIterableAggregates`, `MyIterableConcat`, `MyIterableExtras`, `MyIterableGetters`, `MyIterableJoin`, `MyIterableMapping`, `MyIterableOperators`, `MyIterableRandom`, `MyIterableReplace`, `MyIterableSanitizers`, `MyIterableSlices`, `MyIterableSorting`, `MyIterableValidators`, `MyIterableWhere`, `MyListHelpers`, `MyListMutations`, `MyListUtils`, `MyNullableListHelpers`, `MyNumIterable`, `MySetHelpers`, `MyWidgetListExtension`
+`MyEnumIterable`, `MyIterableAggregates`, `MyIterableConcat`, `MyIterableExtras`, `MyIterableGetters`, `MyIterableJoin`, `MyIterableMapping`, `MyIterableOperators`, `MyIterableRandom`, `MyIterableReplace`, `MyIterableSanitizers`, `MyIterableSlices`, `MyIterableSorting`, `MyIterableValidators`, `MyIterableWhere`, `MyListHelpers`, `MyListMutations`, `MyListUtils`, `MyNullableListHelpers`, `MyNumIterable`, `MySetHelpers`
 
 ### `MyEnumIterable`
 
@@ -19897,18 +19873,6 @@ Owned public members:
 - `bool isStrictSupersetOf (Set<Object?>? other)`
 - `bool isSubsetOf (Set<Object?>? other)`
 - `bool isSupersetOf (Set<Object?>? other)`
-
-### `MyWidgetListExtension`
-
-- Kind: extension
-- Import: `package:nexa_ui/extensions/iterable.dart`
-- Source: `packages/nexa_ui/lib/src/extensions/iterable/widgets.dart`
-- Signature: `extension MyWidgetListExtension<T> on List<T>?`
-
-Builds widget lists from nullable lists.
-
-Owned public members:
-- `List<Widget> toWidgetList (Widget Function(T value) map)`
 
 ## Map
 
@@ -24551,10 +24515,9 @@ Files under `packages/*/lib/src/` are implementation details. Navigate them when
 | `packages/nexa_ui/lib/src/extensions/generic/function_extension.dart` | internal implementation | extensions / generic | 1 | no |
 | `packages/nexa_ui/lib/src/extensions/global_keys.dart` | internal implementation | extensions / global_keys | 1 | no |
 | `packages/nexa_ui/lib/src/extensions/index.dart` | internal export index | extensions / index | 0 | no |
-| `packages/nexa_ui/lib/src/extensions/iterable/widgets.dart` | internal implementation | extensions / iterable | 1 | no |
 | `packages/nexa_ui/lib/src/extensions/misc/async.dart` | internal implementation | extensions / misc | 1 | no |
 | `packages/nexa_ui/lib/src/extensions/misc/index.dart` | internal export index | extensions / misc | 0 | no |
-| `packages/nexa_ui/lib/src/extensions/widget.dart` | internal implementation | extensions / widget | 4 | no |
+| `packages/nexa_ui/lib/src/extensions/widget.dart` | internal implementation | extensions / widget | 2 | no |
 | `packages/nexa_ui/lib/src/overlays/bottom_sheets.dart` | internal implementation | overlays / bottom_sheets | 3 | no |
 | `packages/nexa_ui/lib/src/overlays/index.dart` | internal export index | overlays / index | 0 | no |
 | `packages/nexa_ui/lib/src/overlays/my_overlay_scope.dart` | internal implementation | overlays / my_overlay_scope | 2 | no |

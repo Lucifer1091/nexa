@@ -766,7 +766,7 @@ import 'package:nexa_ui/extensions/iterable.dart';
 
 ### Related public symbols
 
-`MyEnumIterable`, `MyIterableAggregates`, `MyIterableConcat`, `MyIterableExtras`, `MyIterableGetters`, `MyIterableJoin`, `MyIterableMapping`, `MyIterableOperators`, `MyIterableRandom`, `MyIterableReplace`, `MyIterableSanitizers`, `MyIterableSlices`, `MyIterableSorting`, `MyIterableValidators`, `MyIterableWhere`, `MyListHelpers`, `MyListMutations`, `MyListUtils`, `MyNullableListHelpers`, `MyNumIterable`, `MySetHelpers`, `MyWidgetListExtension`
+`MyEnumIterable`, `MyIterableAggregates`, `MyIterableConcat`, `MyIterableExtras`, `MyIterableGetters`, `MyIterableJoin`, `MyIterableMapping`, `MyIterableOperators`, `MyIterableRandom`, `MyIterableReplace`, `MyIterableSanitizers`, `MyIterableSlices`, `MyIterableSorting`, `MyIterableValidators`, `MyIterableWhere`, `MyListHelpers`, `MyListMutations`, `MyListUtils`, `MyNullableListHelpers`, `MyNumIterable`, `MySetHelpers`
 
 ### `MyEnumIterable`
 
@@ -1130,18 +1130,6 @@ Owned public members:
 - `bool isStrictSupersetOf (Set<Object?>? other)`
 - `bool isSubsetOf (Set<Object?>? other)`
 - `bool isSupersetOf (Set<Object?>? other)`
-
-### `MyWidgetListExtension`
-
-- Kind: extension
-- Import: `package:nexa_ui/extensions/iterable.dart`
-- Source: `packages/nexa_ui/lib/src/extensions/iterable/widgets.dart`
-- Signature: `extension MyWidgetListExtension<T> on List<T>?`
-
-Builds widget lists from nullable lists.
-
-Owned public members:
-- `List<Widget> toWidgetList (Widget Function(T value) map)`
 
 ## Map
 

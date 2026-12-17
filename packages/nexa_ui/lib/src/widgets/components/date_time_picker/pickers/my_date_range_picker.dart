@@ -518,7 +518,7 @@ class _QuickSelectorWidget extends StatelessWidget {
       children: [
         if (showQuickSelector ?? true) ...[
           Padding(
-            padding: const EdgeInsets.all(12).except(bottom: 4),
+            padding: const EdgeInsets.fromLTRB(12, 12, 12, 4),
             child: MyQuickSelectorWidget(
               selected: selected,
               ranges: _filteredRanges(context),

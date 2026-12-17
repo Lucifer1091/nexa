@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "source": "packages/*/lib/**/*.dart",
   "generatedBy": "dart run tool/generate_catalog.dart",
-  "fileCount": 586,
-  "publicSymbolCount": 936,
+  "fileCount": 585,
+  "publicSymbolCount": 933,
   "entrypointCount": 33,
   "entrypoints": [
     "package:nexa/nexa.dart",
@@ -9611,29 +9611,6 @@
       "directImportAllowed": true
     },
     {
-      "name": "MyEdgeInsetsExtension",
-      "kind": "extension",
-      "signature": "extension MyEdgeInsetsExtension on EdgeInsets",
-      "documentation": "EdgeInsets copy helper with selective overrides.",
-      "members": [
-        "EdgeInsets except ({double? left, double? top, double? right, double? bottom, double? vertical, double? horizontal})"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_ui/lib/src/extensions/widget.dart",
-      "domain": "extensions",
-      "family": "widget",
-      "reference": "references/extensions-context-widget.md",
-      "imports": [
-        "package:nexa_ui/extensions/widget.dart",
-        "package:nexa_ui/nexa_ui.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_ui/extensions/widget.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
       "name": "MyEmeraldColorScheme",
       "kind": "class",
       "signature": "@immutable class MyEmeraldColorScheme extends MyColorScheme",
@@ -11242,29 +11219,6 @@
         "package:nexa/nexa.dart"
       ],
       "recommendedImport": "package:nexa_ui/components/forms.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
-      "name": "MyIconExtension",
-      "kind": "extension",
-      "signature": "extension MyIconExtension on IconData",
-      "documentation": "Helper to create an [Icon] directly from [IconData].",
-      "members": [
-        "Icon edit ({double? size, Color? color})"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_ui/lib/src/extensions/widget.dart",
-      "domain": "extensions",
-      "family": "widget",
-      "reference": "references/extensions-context-widget.md",
-      "imports": [
-        "package:nexa_ui/extensions/widget.dart",
-        "package:nexa_ui/nexa_ui.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_ui/extensions/widget.dart",
       "internal": false,
       "directImportAllowed": true
     },
@@ -27353,29 +27307,6 @@
       "directImportAllowed": true
     },
     {
-      "name": "MyWidgetListExtension",
-      "kind": "extension",
-      "signature": "extension MyWidgetListExtension<T> on List<T>?",
-      "documentation": "Builds widget lists from nullable lists.",
-      "members": [
-        "List<Widget> toWidgetList (Widget Function(T value) map)"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_ui/lib/src/extensions/iterable/widgets.dart",
-      "domain": "extensions",
-      "family": "iterable",
-      "reference": "references/extensions-values.md",
-      "imports": [
-        "package:nexa_ui/extensions/iterable.dart",
-        "package:nexa_ui/nexa_ui.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_ui/extensions/iterable.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
       "name": "MyWobbleLoader",
       "kind": "class",
       "signature": "class MyWobbleLoader extends MyLoaderIcon",
@@ -35517,28 +35448,6 @@
       "platforms": []
     },
     {
-      "path": "packages/nexa_ui/lib/src/extensions/iterable/widgets.dart",
-      "role": "internal implementation",
-      "domain": "extensions",
-      "family": "iterable",
-      "internal": true,
-      "directImportAllowed": false,
-      "declarations": [
-        "MyWidgetListExtension"
-      ],
-      "exportedDeclarations": [
-        "MyWidgetListExtension"
-      ],
-      "exposedBy": [
-        "package:nexa_ui/extensions/iterable.dart",
-        "package:nexa_ui/nexa_ui.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "relatedFiles": [],
-      "privateDeclarationCount": 0,
-      "platforms": []
-    },
-    {
       "path": "packages/nexa_ui/lib/src/extensions/misc/async.dart",
       "role": "internal implementation",
       "domain": "extensions",
@@ -35586,14 +35495,10 @@
       "internal": true,
       "directImportAllowed": false,
       "declarations": [
-        "MyEdgeInsetsExtension",
-        "MyIconExtension",
         "MyTextStyleExtension",
         "MyWidgetExtension"
       ],
       "exportedDeclarations": [
-        "MyEdgeInsetsExtension",
-        "MyIconExtension",
         "MyTextStyleExtension",
         "MyWidgetExtension"
       ],

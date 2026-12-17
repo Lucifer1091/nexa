@@ -9,6 +9,5 @@ export 'date/time.dart';
 export 'form.dart';
 export 'generic/function_extension.dart';
 export 'global_keys.dart';
-export 'iterable/widgets.dart';
 export 'misc/index.dart';
 export 'widget.dart';

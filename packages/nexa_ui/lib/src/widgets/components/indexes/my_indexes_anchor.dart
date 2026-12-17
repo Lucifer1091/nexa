@@ -2,7 +2,6 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:nexa_theme/nexa_theme.dart';
 
-import '../../../extensions/widget.dart';
 import '../text/my_text.dart';
 
 /// The header of one section of a [MyIndexes] list.
@@ -59,9 +58,7 @@ class MyIndexesAnchor extends StatelessWidget {
               customAnchor ??
               Container(
                 padding: EdgeInsets.symmetric(vertical: 4, horizontal: 16),
-                margin: capsuleTheme
-                    ? EdgeInsets.symmetric(horizontal: 8).except(top: 8)
-                    : null,
+                margin: capsuleTheme ? EdgeInsets.fromLTRB(8, 8, 8, 0) : null,
                 decoration: BoxDecoration(
                   color: isPinned
                       ? context.colorScheme.primary

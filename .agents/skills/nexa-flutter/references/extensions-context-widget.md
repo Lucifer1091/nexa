@@ -172,7 +172,7 @@ Owned public members:
 
 ### Purpose
 
-EdgeInsets copy helper with selective overrides.
+Extra text-style helpers.
 
 ### Setup and platform
 
@@ -200,31 +200,7 @@ import 'package:nexa_ui/extensions/widget.dart';
 
 ### Related public symbols
 
-`MyEdgeInsetsExtension`, `MyIconExtension`, `MyTextStyleExtension`, `MyWidgetExtension`
-
-### `MyEdgeInsetsExtension`
-
-- Kind: extension
-- Import: `package:nexa_ui/extensions/widget.dart`
-- Source: `packages/nexa_ui/lib/src/extensions/widget.dart`
-- Signature: `extension MyEdgeInsetsExtension on EdgeInsets`
-
-EdgeInsets copy helper with selective overrides.
-
-Owned public members:
-- `EdgeInsets except ({double? left, double? top, double? right, double? bottom, double? vertical, double? horizontal})`
-
-### `MyIconExtension`
-
-- Kind: extension
-- Import: `package:nexa_ui/extensions/widget.dart`
-- Source: `packages/nexa_ui/lib/src/extensions/widget.dart`
-- Signature: `extension MyIconExtension on IconData`
-
-Helper to create an [Icon] directly from [IconData].
-
-Owned public members:
-- `Icon edit ({double? size, Color? color})`
+`MyTextStyleExtension`, `MyWidgetExtension`
 
 ### `MyTextStyleExtension`
 

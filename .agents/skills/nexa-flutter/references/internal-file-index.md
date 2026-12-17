@@ -218,10 +218,9 @@ Files under `packages/*/lib/src/` are implementation details. Navigate them when
 | `packages/nexa_ui/lib/src/extensions/generic/function_extension.dart` | internal implementation | extensions / generic | 1 | no |
 | `packages/nexa_ui/lib/src/extensions/global_keys.dart` | internal implementation | extensions / global_keys | 1 | no |
 | `packages/nexa_ui/lib/src/extensions/index.dart` | internal export index | extensions / index | 0 | no |
-| `packages/nexa_ui/lib/src/extensions/iterable/widgets.dart` | internal implementation | extensions / iterable | 1 | no |
 | `packages/nexa_ui/lib/src/extensions/misc/async.dart` | internal implementation | extensions / misc | 1 | no |
 | `packages/nexa_ui/lib/src/extensions/misc/index.dart` | internal export index | extensions / misc | 0 | no |
-| `packages/nexa_ui/lib/src/extensions/widget.dart` | internal implementation | extensions / widget | 4 | no |
+| `packages/nexa_ui/lib/src/extensions/widget.dart` | internal implementation | extensions / widget | 2 | no |
 | `packages/nexa_ui/lib/src/overlays/bottom_sheets.dart` | internal implementation | overlays / bottom_sheets | 3 | no |
 | `packages/nexa_ui/lib/src/overlays/index.dart` | internal export index | overlays / index | 0 | no |
 | `packages/nexa_ui/lib/src/overlays/my_overlay_scope.dart` | internal implementation | overlays / my_overlay_scope | 2 | no |

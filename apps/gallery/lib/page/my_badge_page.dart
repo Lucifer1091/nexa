@@ -92,7 +92,7 @@ class _MyBadgePageState extends State<MyBadgePage> {
           title: 'Banners',
           children: [
             ExampleItem(
-              padding: EdgeInsets.symmetric(horizontal: 16).except(top: 16),
+              padding: EdgeInsets.fromLTRB(16, 16, 16, 0),
               builder: (context) {
                 return Column(
                   spacing: 12,

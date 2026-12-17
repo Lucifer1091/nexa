@@ -46,7 +46,7 @@ void main() {
                   colors: [Color(0xFF000000), Color(0xFFFFFFFF)],
                 ),
               ),
-              Icons.add.edit(size: 12),
+              const Icon(Icons.add, size: 12),
               Text('u', style: const TextStyle().underlined()),
               Text('n', style: const TextStyle().underlined(enabled: false)),
             ],
@@ -70,15 +70,6 @@ void main() {
       await tester.pump(const Duration(milliseconds: 500));
       expect(taps, 1);
       await disposeApp(tester);
-    });
-
-    test('EdgeInsets.except overrides only the given sides', () {
-      const base = EdgeInsets.all(10);
-      expect(base.except(left: 1), const EdgeInsets.fromLTRB(1, 10, 10, 10));
-      expect(
-        base.except(vertical: 2, horizontal: 3),
-        const EdgeInsets.fromLTRB(3, 2, 3, 2),
-      );
     });
   });
 
@@ -327,12 +318,6 @@ void main() {
       );
       expect(day.hashCode, isNot(night.hashCode));
       expect(day.toString(), contains('start'));
-    });
-
-    test('List.toWidgetList maps values and tolerates null', () {
-      expect([1, 2].toWidgetList((v) => Text('$v')).length, 2);
-      const List<int>? none = null;
-      expect(none.toWidgetList((v) => Text('$v')), isEmpty);
     });
   });
 
