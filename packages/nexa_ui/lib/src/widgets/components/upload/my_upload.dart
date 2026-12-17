@@ -211,8 +211,9 @@ typedef MyUploadValidatorEvent = void Function(MyUploadValidatorError e);
 /// file name and, while uploading, its progress as a value; its delete button
 /// reads [deleteSemanticsLabel]. When a file finishes uploading or fails, the
 /// result is announced. The add box and the delete buttons can be focused and
-/// activated with the keyboard, and each delete button takes a 48 by 48 pixel
-/// area in the corner of its thumbnail.
+/// activated with the keyboard. Each delete button takes a 36 by 36 pixel
+/// area in the corner of its thumbnail, below the usual 48: a larger one
+/// would cover the thumbnail, which opens the file.
 ///
 /// ```dart
 /// MyUpload(

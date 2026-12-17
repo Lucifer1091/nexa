@@ -13,6 +13,10 @@ Part of the [nexa](https://pub.dev/packages/nexa) family.
 flutter pub add nexa_ui
 ```
 
+Some components use Material Icons, so keep `uses-material-design: true` in
+the `flutter:` section of your app's `pubspec.yaml` (new Flutter apps have it
+already).
+
 ## Setup
 
 Install `MyUILayer` once, above your routes. It provides the theme, the

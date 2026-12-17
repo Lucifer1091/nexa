@@ -1627,6 +1627,17 @@ To depend on less, map each old entrypoint to its new library:
         font again (a doubled font-package prefix made them fall back).
       - Toast shadows follow the card's rounded corners, and `MyImage` with
         `maxZoom: double.infinity` no longer crashes.
+      - An input in the error state draws a destructive-coloured border to
+        match its label and message (`MyDecoration.errorBorder` still
+        overrides it). `MySelect` placeholders are muted like `MyInput`'s.
+        A disabled `MySelect` is faded as well as greyed, and a disabled
+        `MyCell` fades its content, so both read as disabled on neutral
+        colours.
+      - `MyResult` and `MyProgress` status icons are Material Icons instead
+        of Cupertino Icons, so apps no longer need a `cupertino_icons`
+        dependency for them to show. nexa_ui's icons do need
+        `uses-material-design: true` in the app's pubspec (Flutter's
+        default).
 
 The sections below are the history of `common_tools` itself.
 

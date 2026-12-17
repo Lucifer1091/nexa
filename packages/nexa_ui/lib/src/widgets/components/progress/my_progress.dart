@@ -1,6 +1,5 @@
 import 'dart:async';
 
-import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:nexa_theme/nexa_theme.dart';
 
@@ -460,16 +459,16 @@ class _ProgressIndicatorState extends State<MyProgressIndicator>
           ? getAutoText()
           : showIconBorder
           ? const Icon(Icons.error_rounded)
-          : const Icon(CupertinoIcons.exclamationmark),
+          : const Icon(Icons.priority_high_rounded),
       MyProgressStatus.danger: showInsideLabel
           ? getAutoText()
           : showIconBorder
-          ? const Icon(CupertinoIcons.xmark_circle_fill)
+          ? const Icon(Icons.cancel_rounded)
           : const Icon(Icons.close_rounded),
       MyProgressStatus.success: showInsideLabel
           ? getAutoText()
           : showIconBorder
-          ? const Icon(CupertinoIcons.check_mark_circled_solid)
+          ? const Icon(Icons.check_circle_rounded)
           : const Icon(Icons.check_rounded),
     };
 

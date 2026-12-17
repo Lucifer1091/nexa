@@ -704,7 +704,8 @@ class MySelect<T> extends StatefulWidget {
   /// {@template MySelect.placeholderStyle}
   /// The text style to apply by default to the placeholder widget.
   /// If the placeholder contains a [Text] widget, this style will be merged
-  /// with its existing style.
+  /// with its existing style. Defaults to the muted foreground colour, like
+  /// [MyInput]'s placeholder.
   /// {@endtemplate}
   final TextStyle? placeholderStyle;
 
@@ -1824,8 +1825,10 @@ class MySelectState<T> extends State<MySelect<T>> {
           );
           resultDefaultTextStyle =
               widget.placeholderStyle ??
+              // Muted, like MyInput's placeholder, so it doesn't read as a
+              // chosen value.
               context.textTheme.bodyMedium.copyWith(
-                color: theme.colorScheme.foreground,
+                color: theme.colorScheme.mutedForeground,
               );
           result = widget.placeholder!;
         }
@@ -1899,36 +1902,40 @@ class MySelectState<T> extends State<MySelect<T>> {
               popoverController,
               MyDisabled(
                 disabled: !widget.enabled,
-                child: MyFocusable(
-                  params: MyFocusableParams(
-                    canRequestFocus: widget.enabled,
-                    focusNode: focusNode,
-                  ),
-                  builder: (context, focused, child) {
-                    return MyDecorator(
-                      focused: focused,
-                      decoration: effectiveDecoration,
-                      child: child,
-                    );
-                  },
-                  child: MyGestureDetector(
-                    behavior: HitTestBehavior.opaque,
-                    onTap: () {
-                      FocusScope.of(context).unfocus();
-                      popoverController.toggle();
+                // Greyscale alone is invisible on neutral colours; fade too.
+                child: Opacity(
+                  opacity: widget.enabled ? 1 : 0.5,
+                  child: MyFocusable(
+                    params: MyFocusableParams(
+                      canRequestFocus: widget.enabled,
+                      focusNode: focusNode,
+                    ),
+                    builder: (context, focused, child) {
+                      return MyDecorator(
+                        focused: focused,
+                        decoration: effectiveDecoration,
+                        child: child,
+                      );
                     },
-                    child: ConstrainedBox(
-                      key: _triggerKey,
-                      constraints: fieldConstraints,
-                      child: Padding(
-                        padding: effectivePadding,
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Flexible(child: effectiveText),
-                            effectiveTrailing,
-                          ],
+                    child: MyGestureDetector(
+                      behavior: HitTestBehavior.opaque,
+                      onTap: () {
+                        FocusScope.of(context).unfocus();
+                        popoverController.toggle();
+                      },
+                      child: ConstrainedBox(
+                        key: _triggerKey,
+                        constraints: fieldConstraints,
+                        child: Padding(
+                          padding: effectivePadding,
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Flexible(child: effectiveText),
+                              effectiveTrailing,
+                            ],
+                          ),
                         ),
                       ),
                     ),

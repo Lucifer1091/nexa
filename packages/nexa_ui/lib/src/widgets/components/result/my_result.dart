@@ -1,4 +1,3 @@
-import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:nexa_theme/nexa_theme.dart';
@@ -117,19 +116,19 @@ class MyResult extends StatelessWidget {
     switch (theme) {
       case MyResultTheme.success:
         return Icon(
-          CupertinoIcons.check_mark_circled_solid,
+          Icons.check_circle_rounded,
           color: iconColor ?? MyColors.success,
           size: iconSize ?? 70,
         );
       case MyResultTheme.error:
         return Icon(
-          CupertinoIcons.xmark_circle_fill,
+          Icons.cancel_rounded,
           color: iconColor ?? context.colorScheme.destructive,
           size: iconSize ?? 70,
         );
       case MyResultTheme.warning:
         return Icon(
-          CupertinoIcons.exclamationmark_triangle_fill,
+          Icons.warning_rounded,
           color: iconColor ?? MyColors.warning,
           size: iconSize ?? 70,
         );

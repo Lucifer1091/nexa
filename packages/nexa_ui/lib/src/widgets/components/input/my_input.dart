@@ -1137,6 +1137,13 @@ class MyInputState extends State<MyInput>
         radius: MyBorderRadius.medium,
         color: context.colorScheme.border,
       ),
+      // Shown while the decoration reports an error, matching the error
+      // label and message.
+      errorBorder: MyBorder.all(
+        width: 1,
+        radius: MyBorderRadius.medium,
+        color: context.colorScheme.destructive,
+      ),
     ).merge(widget.decoration);
 
     final TextStyle? providedStyle = WidgetStateProperty.resolveAs(

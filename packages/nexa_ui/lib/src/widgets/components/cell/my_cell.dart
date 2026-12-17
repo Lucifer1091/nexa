@@ -256,7 +256,14 @@ class _MyCellState extends State<MyCell> {
               : BoxConstraints(minHeight: widget.height!),
           padding: style.padding,
           decoration: BoxDecoration(color: color, border: border),
-          child: _buildRow(style, crossAxisAlignment),
+          // A disabled cell fades its content (not its divider), so it reads
+          // as disabled on any colour scheme.
+          child: enabled
+              ? _buildRow(style, crossAxisAlignment)
+              : Opacity(
+                  opacity: 0.5,
+                  child: _buildRow(style, crossAxisAlignment),
+                ),
         );
 
         if (tappable && enabled) {
