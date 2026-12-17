@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:nexa_theme/nexa_theme.dart';
 
+import '../../common/a11y.dart';
 import '../../common/my_border.dart';
 import '../../common/my_decoration.dart';
 import '../../common/my_decorator.dart';
@@ -527,40 +528,50 @@ class _MyMenuBarTriggerState extends State<_MyMenuBarTrigger> {
             onTapCancel: widget.item.enabled
                 ? () => setState(() => _pressed = false)
                 : null,
-            child: DecoratedBox(
-              decoration: BoxDecoration(
-                color: active ? context.colorScheme.accent : Colors.transparent,
-                borderRadius: MyBorderRadius.small,
-              ),
-              child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
-                child: IconTheme.merge(
-                  data: IconThemeData(color: foreground, size: 16),
-                  child: DefaultTextStyle.merge(
-                    style: context.textTheme.bodyMedium.copyWith(
-                      color: foreground,
-                    ),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        if (widget.item.leading != null) ...[
-                          widget.item.leading!,
-                          const SizedBox(width: 6),
-                        ],
-                        widget.item.child ?? MyText(widget.item.text!),
-                        if (widget.item.trailing != null) ...[
-                          const SizedBox(width: 8),
-                          IconTheme.merge(
-                            data: IconThemeData(color: secondaryForeground),
-                            child: DefaultTextStyle.merge(
-                              style: context.textTheme.bodySmall.copyWith(
-                                color: secondaryForeground,
+            // At least 48x48 where the theme pads tap targets (touch
+            // platforms); the highlight keeps its size.
+            child: MyMinTapTarget(
+              enabled: padsTapTarget(context, null),
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  color: active
+                      ? context.colorScheme.accent
+                      : Colors.transparent,
+                  borderRadius: MyBorderRadius.small,
+                ),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 8,
+                    vertical: 6,
+                  ),
+                  child: IconTheme.merge(
+                    data: IconThemeData(color: foreground, size: 16),
+                    child: DefaultTextStyle.merge(
+                      style: context.textTheme.bodyMedium.copyWith(
+                        color: foreground,
+                      ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          if (widget.item.leading != null) ...[
+                            widget.item.leading!,
+                            const SizedBox(width: 6),
+                          ],
+                          widget.item.child ?? MyText(widget.item.text!),
+                          if (widget.item.trailing != null) ...[
+                            const SizedBox(width: 8),
+                            IconTheme.merge(
+                              data: IconThemeData(color: secondaryForeground),
+                              child: DefaultTextStyle.merge(
+                                style: context.textTheme.bodySmall.copyWith(
+                                  color: secondaryForeground,
+                                ),
+                                child: widget.item.trailing!,
                               ),
-                              child: widget.item.trailing!,
                             ),
-                          ),
+                          ],
                         ],
-                      ],
+                      ),
                     ),
                   ),
                 ),

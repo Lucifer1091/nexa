@@ -55,19 +55,29 @@ class MyDividerPage extends StatelessWidget {
   Widget _verticalDividers(BuildContext context) {
     return SizedBox(
       height: 50,
-      child: Row(
-        spacing: 16,
-        children: [
-          MyGap(4),
-          MyText('Hello', textColor: context.colorScheme.mutedForeground),
-          const MyDivider(direction: Axis.vertical),
-          MyText('World', textColor: context.colorScheme.mutedForeground),
-          const MyDivider(type: MyDividerType.dotted, direction: Axis.vertical),
-          MyText('Text', textColor: context.colorScheme.mutedForeground),
-          const MyDivider(type: MyDividerType.dashed, direction: Axis.vertical),
-          MyText(' Message', textColor: context.colorScheme.mutedForeground),
-          const MyDivider(type: MyDividerType.wavy, direction: Axis.vertical),
-        ],
+      // Scrolls sideways when large text makes the row wider than the screen.
+      child: SingleChildScrollView(
+        scrollDirection: Axis.horizontal,
+        child: Row(
+          spacing: 16,
+          children: [
+            MyGap(4),
+            MyText('Hello', textColor: context.colorScheme.mutedForeground),
+            const MyDivider(direction: Axis.vertical),
+            MyText('World', textColor: context.colorScheme.mutedForeground),
+            const MyDivider(
+              type: MyDividerType.dotted,
+              direction: Axis.vertical,
+            ),
+            MyText('Text', textColor: context.colorScheme.mutedForeground),
+            const MyDivider(
+              type: MyDividerType.dashed,
+              direction: Axis.vertical,
+            ),
+            MyText(' Message', textColor: context.colorScheme.mutedForeground),
+            const MyDivider(type: MyDividerType.wavy, direction: Axis.vertical),
+          ],
+        ),
       ),
     );
   }

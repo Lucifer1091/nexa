@@ -39,6 +39,11 @@ jobs:
             (cd "$package" && flutter test --coverage) || exit 1
             echo "::endgroup::"
           done
+      # Opens every gallery page and checks tap targets, labels, 2x text and
+      # right-to-left (apps/gallery/test/a11y_gallery_test.dart).
+      - name: Test the gallery (accessibility smoke test)
+        run: flutter test
+        working-directory: apps/gallery
       # Line-coverage floors, a few points below the current levels (core
       # 99.5%, network 93.7%, ui 89.4%, services 75.6%, theme 71.7%). Raise
       # them as coverage grows; never lower one to make a change pass.
@@ -72,6 +77,26 @@ jobs:
         run: |
           dart pub global activate pana
           dart run tool/check_pana.dart --min 150
+
+  # Golden (screenshot) tests of nexa_ui. The baselines are rendered on
+  # macOS, so they are compared only here; elsewhere they skip.
+  goldens:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.50.1'
+          cache: true
+      - run: flutter pub get
+      - run: flutter test --tags golden
+        working-directory: packages/nexa_ui
+      - if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: golden-failures
+          path: packages/nexa_ui/test/goldens/failures/
+          if-no-files-found: ignore
 
   # Early warning for the next Flutter release; it doesn't block merging.
   stable:

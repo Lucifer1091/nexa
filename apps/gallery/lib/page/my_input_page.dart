@@ -101,6 +101,7 @@ class _MyInputViewPageState extends State<MyInputViewPage> {
                           hover: false,
                           trailingIconWidget: MySwitch(
                             isOn: enabled,
+                            semanticLabel: 'Enabled',
                             onChanged: (value) {
                               setState(() => enabled = value);
                               return value;
@@ -113,6 +114,7 @@ class _MyInputViewPageState extends State<MyInputViewPage> {
                           hover: false,
                           trailingIconWidget: MySwitch(
                             isOn: obscure,
+                            semanticLabel: 'Obscure',
                             onChanged: (value) {
                               setState(() => obscure = value);
                               return value;

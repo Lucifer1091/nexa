@@ -1,0 +1,3 @@
+tags:
+  # Screenshot tests under test/goldens/, compared on macOS only.
+  golden:

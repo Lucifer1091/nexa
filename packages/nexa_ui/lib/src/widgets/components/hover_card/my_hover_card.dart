@@ -260,10 +260,15 @@ class _MyHoverCardState extends State<MyHoverCard> {
           hitTestBehavior: widget.behavior ?? HitTestBehavior.deferToChild,
           onEnter: _handleTriggerEnter,
           onExit: _handleTriggerExit,
-          child: GestureDetector(
-            behavior: widget.behavior,
-            onLongPress: _showFromLongPress,
-            child: widget.child,
+          // Merged, so the long press that opens the card is an action of
+          // the trigger's own node (and read with its label) rather than of
+          // an unlabelled node around it.
+          child: MergeSemantics(
+            child: GestureDetector(
+              behavior: widget.behavior,
+              onLongPress: _showFromLongPress,
+              child: widget.child,
+            ),
           ),
         ),
       ),

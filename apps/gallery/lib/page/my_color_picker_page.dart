@@ -90,14 +90,13 @@ class _MyColorPickerPageState extends State<MyColorPickerPage> {
   }
 
   Widget _buildCompactPopover(BuildContext context) {
-    return SizedBox.square(
-      dimension: 32,
-      child: MyColorPicker(
-        value: _compactColor,
-        presentation: MyColorPickerPresentation.popover,
-        showAlpha: true,
-        onChanged: (value) => setState(() => _compactColor = value),
-      ),
+    // The swatch trigger is compact already; its 48x48 tap area must not be
+    // squeezed by a smaller box.
+    return MyColorPicker(
+      value: _compactColor,
+      presentation: MyColorPickerPresentation.popover,
+      showAlpha: true,
+      onChanged: (value) => setState(() => _compactColor = value),
     );
   }
 

@@ -275,11 +275,13 @@ class MyListsPage extends StatelessWidget {
           header: header,
           paginationWidget: pagination,
           footer: footer,
-          gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+          // Fixed padding and badge, plus text that grows with the text
+          // scale, so large text fits in the cells.
+          gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
             crossAxisCount: 2,
             crossAxisSpacing: 12,
             mainAxisSpacing: 12,
-            childAspectRatio: 1.5,
+            mainAxisExtent: 80 + MediaQuery.textScalerOf(context).scale(64),
           ),
           itemBuilder: (index, item) {
             final color = _palette[index % _palette.length];
@@ -313,6 +315,8 @@ class MyListsPage extends StatelessWidget {
                     const Spacer(),
                     Text(
                       item,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
                       style: context.textTheme.titleSmall.copyWith(
                         fontWeight: FontWeight.w800,
                         color: context.colorScheme.foreground,
@@ -321,6 +325,8 @@ class MyListsPage extends StatelessWidget {
                     const SizedBox(height: 4),
                     Text(
                       'Grid builder receives the typed value and index together.',
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
                       style: context.textTheme.bodySmall.copyWith(
                         color: context.colorScheme.secondaryForeground,
                       ),
@@ -386,11 +392,12 @@ class _ReorderableGridViewDemoState extends State<_ReorderableGridViewDemo> {
         child: MyReorderableGridView.builder(
           shrinkWrap: true,
           itemCount: _items.length,
-          gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+          // Grows with the text scale, so large text fits in the cells.
+          gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
             crossAxisCount: 2,
             crossAxisSpacing: 12,
             mainAxisSpacing: 12,
-            childAspectRatio: 1.5,
+            mainAxisExtent: 70 + MediaQuery.textScalerOf(context).scale(52),
           ),
           onReorder: (oldIndex, newIndex) {
             setState(() {
@@ -480,7 +487,8 @@ class _PageIndicatorDemoState extends State<_PageIndicatorDemo> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         SizedBox(
-          height: 180,
+          // Fixed padding plus text that grows with the text scale.
+          height: _PagerCard.heightFor(context),
           child: PageView.builder(
             controller: _controller,
             onPageChanged: (value) {
@@ -589,7 +597,8 @@ class _TimerSmoothPageIndicatorDemoState
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         SizedBox(
-          height: 180,
+          // Fixed padding plus text that grows with the text scale.
+          height: _PagerCard.heightFor(context),
           child: PageView.builder(
             controller: _controller,
             physics: const NeverScrollableScrollPhysics(),
@@ -813,6 +822,10 @@ class _PagerCard extends StatelessWidget {
   final String message;
   final Color color;
 
+  /// The height that fits the card's content at the ambient text scale.
+  static double heightFor(BuildContext context) =>
+      56 + MediaQuery.textScalerOf(context).scale(130);
+
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -833,6 +846,8 @@ class _PagerCard extends StatelessWidget {
           const Spacer(),
           Text(
             title,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
             style: context.textTheme.headlineSmall.copyWith(
               color: Colors.white,
               fontWeight: FontWeight.w800,
@@ -841,6 +856,8 @@ class _PagerCard extends StatelessWidget {
           const SizedBox(height: 8),
           Text(
             message,
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
             style: context.textTheme.bodyMedium.copyWith(
               color: Colors.white.withValues(alpha: 0.92),
             ),

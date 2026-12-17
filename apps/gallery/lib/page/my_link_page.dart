@@ -125,24 +125,24 @@ class MyLinkPage extends StatelessWidget {
       children: [
         Container(
           color: context.colorScheme.secondary,
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.center,
+          // Wraps, so large text doesn't overflow.
+          child: Wrap(
+            alignment: WrapAlignment.center,
+            spacing: 50,
             children: [
               _buildLinkWithTypeAndState(MyLinkStyle.primary, state),
-              const SizedBox(height: 30, width: 50),
               _buildLinkWithTypeAndState(MyLinkStyle.defaults, state),
-              const SizedBox(height: 30, width: 50),
               _buildLinkWithTypeAndState(MyLinkStyle.danger, state),
             ],
           ),
         ),
         Container(
           color: context.colorScheme.secondary,
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.center,
+          child: Wrap(
+            alignment: WrapAlignment.center,
+            spacing: 50,
             children: [
               _buildLinkWithTypeAndState(MyLinkStyle.warning, state),
-              const SizedBox(height: 30, width: 50),
               _buildLinkWithTypeAndState(MyLinkStyle.success, state),
             ],
           ),
@@ -165,13 +165,13 @@ class MyLinkPage extends StatelessWidget {
     return Container(
       color: context.colorScheme.secondary,
       padding: EdgeInsets.all(8),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.center,
+      // Wraps, so large text doesn't overflow.
+      child: Wrap(
+        alignment: WrapAlignment.center,
+        spacing: 40,
         children: [
           _buildLinkWithSizeAndStyle(MyLinkStyle.defaults, MyLinkSize.small),
-          const MyGap(40),
           _buildLinkWithSizeAndStyle(MyLinkStyle.defaults, MyLinkSize.medium),
-          const MyGap(40),
           _buildLinkWithSizeAndStyle(MyLinkStyle.defaults, MyLinkSize.large),
         ],
       ),

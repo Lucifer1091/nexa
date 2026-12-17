@@ -541,10 +541,13 @@ class MyImageProvider extends StatelessWidget {
     if (enableScaleAnimation) {
       factor *= math.max(1, math.max(normalScale, hoverScale));
     }
-    int? toPixels(double? logical) =>
-        logical != null && logical.isFinite && logical > 0
-        ? (logical * factor).ceil()
-        : null;
+    // An unbounded zoom (maxZoom: double.infinity) has no finite decode size.
+    int? toPixels(double? logical) {
+      if (logical == null || !logical.isFinite || logical <= 0) return null;
+      final pixels = logical * factor;
+      return pixels.isFinite ? pixels.ceil() : null;
+    }
+
     final int? targetWidth = toPixels(width);
     final int? targetHeight = toPixels(height);
     if (targetWidth == null && targetHeight == null) return provider;

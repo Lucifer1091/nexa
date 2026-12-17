@@ -70,10 +70,13 @@ class MySwitchPageState extends State<MySwitchPage> {
         switchItem,
       ],
     );
+    // One node: the title labels the switch for screen readers.
+    current = MergeSemantics(child: current);
     current = Padding(
       padding: const EdgeInsets.symmetric(vertical: 8),
-      child: SizedBox(
-        height: 40,
+      child: ConstrainedBox(
+        // A minimum, so the switch keeps its 48x48 tap area.
+        constraints: const BoxConstraints(minHeight: 40),
         child: Container(
           color: context.colorScheme.background,
           child: Padding(

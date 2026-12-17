@@ -451,41 +451,38 @@ extension MyTextStyleExtension on TextStyle {
     List<String>? fontFamilyFallback,
     TextOverflow? overflow,
   }) {
-    T? fallback<T>(T? currentValue, T? newValue) {
-      return currentValue == null && newValue != null ? newValue : currentValue;
-    }
+    // Only fills properties that are null here. Built on copyWith so the
+    // style keeps its package-relative font family (rebuilding it with the
+    // already-prefixed family and no package let a later merge with a
+    // packaged style prefix it twice), its inherit flag and its package.
+    T? fill<T>(T? currentValue, T? newValue) =>
+        currentValue == null ? newValue : null;
 
-    return TextStyle(
-      color: fallback(this.color, color),
-      backgroundColor: fallback(this.backgroundColor, backgroundColor),
-      fontSize: fallback(this.fontSize, fontSize),
-      fontWeight: fallback(this.fontWeight, fontWeight),
-      fontStyle: fallback(this.fontStyle, fontStyle),
-      letterSpacing: fallback(this.letterSpacing, letterSpacing),
-      wordSpacing: fallback(this.wordSpacing, wordSpacing),
-      textBaseline: fallback(this.textBaseline, textBaseline),
-      height: fallback(this.height, height),
-      leadingDistribution: fallback(
-        this.leadingDistribution,
-        leadingDistribution,
-      ),
-      locale: fallback(this.locale, locale),
-      foreground: fallback(this.foreground, foreground),
-      background: fallback(this.background, background),
-      shadows: fallback(this.shadows, shadows),
-      fontFeatures: fallback(this.fontFeatures, fontFeatures),
-      fontVariations: fallback(this.fontVariations, fontVariations),
-      decoration: fallback(this.decoration, decoration),
-      decorationColor: fallback(this.decorationColor, decorationColor),
-      decorationStyle: fallback(this.decorationStyle, decorationStyle),
-      decorationThickness: fallback(
-        this.decorationThickness,
-        decorationThickness,
-      ),
-      debugLabel: fallback(this.debugLabel, debugLabel),
-      fontFamily: fallback(this.fontFamily, fontFamily),
-      fontFamilyFallback: fallback(this.fontFamilyFallback, fontFamilyFallback),
-      overflow: fallback(this.overflow, overflow),
+    return copyWith(
+      color: fill(this.color, color),
+      backgroundColor: fill(this.backgroundColor, backgroundColor),
+      fontSize: fill(this.fontSize, fontSize),
+      fontWeight: fill(this.fontWeight, fontWeight),
+      fontStyle: fill(this.fontStyle, fontStyle),
+      letterSpacing: fill(this.letterSpacing, letterSpacing),
+      wordSpacing: fill(this.wordSpacing, wordSpacing),
+      textBaseline: fill(this.textBaseline, textBaseline),
+      height: fill(this.height, height),
+      leadingDistribution: fill(this.leadingDistribution, leadingDistribution),
+      locale: fill(this.locale, locale),
+      foreground: fill(this.foreground, foreground),
+      background: fill(this.background, background),
+      shadows: fill(this.shadows, shadows),
+      fontFeatures: fill(this.fontFeatures, fontFeatures),
+      fontVariations: fill(this.fontVariations, fontVariations),
+      decoration: fill(this.decoration, decoration),
+      decorationColor: fill(this.decorationColor, decorationColor),
+      decorationStyle: fill(this.decorationStyle, decorationStyle),
+      decorationThickness: fill(this.decorationThickness, decorationThickness),
+      debugLabel: fill(this.debugLabel, debugLabel),
+      fontFamily: fill(this.fontFamily, fontFamily),
+      fontFamilyFallback: fill(this.fontFamilyFallback, fontFamilyFallback),
+      overflow: fill(this.overflow, overflow),
     );
   }
 }

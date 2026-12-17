@@ -3,6 +3,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:nexa_theme/nexa_theme.dart';
 
+import '../../common/a11y.dart';
 import '../../common/my_decorator.dart';
 import '../../common/my_disabled.dart';
 import '../../common/my_gesture_detector.dart';
@@ -540,6 +541,19 @@ class MyCheckboxState extends State<MyCheckbox> {
             );
         }
       }
+    }
+
+    // A row with a title is at least 48 pixels high where the theme pads
+    // tap targets (touch platforms), with its content centered.
+    if (content != null && !widget.cardMode && padsTapTarget(context, null)) {
+      current = ConstrainedBox(
+        constraints: const BoxConstraints(minHeight: kMinInteractiveDimension),
+        child: Align(
+          alignment: AlignmentDirectional.centerStart,
+          heightFactor: 1,
+          child: current,
+        ),
+      );
     }
 
     if (!(canNotCancel && (checked ?? false))) {

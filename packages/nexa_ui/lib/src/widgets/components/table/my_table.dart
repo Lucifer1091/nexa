@@ -677,24 +677,26 @@ class MyTableState extends State<MyTable> {
         return Semantics(container: true, header: true, child: cell);
       }
       final bool? ascending = _sortKey == column.field ? _sortable : null;
-      return MyFocusableControlBuilder(
-        onPressed: () => _toggleSort(column),
-        builder: (context, control) => Semantics(
-          container: true,
-          header: true,
-          button: true,
-          label: title,
-          value:
-              widget.sortSemanticsValue?.call(ascending) ??
-              switch (ascending) {
-                true => 'Sorted ascending',
-                false => 'Sorted descending',
-                null => 'Not sorted',
-              },
-          onTap: () => _toggleSort(column),
-          // The title and the sort arrows are read through the label and
-          // value; a selection checkbox in the header stays its own node.
-          child: MyDecorator(
+      // The semantics wrap the control's gesture detector, whose tap becomes
+      // the action of this labelled node (a second onTap here would split it
+      // off as an unlabelled node).
+      return Semantics(
+        container: true,
+        header: true,
+        button: true,
+        label: title,
+        value:
+            widget.sortSemanticsValue?.call(ascending) ??
+            switch (ascending) {
+              true => 'Sorted ascending',
+              false => 'Sorted descending',
+              null => 'Not sorted',
+            },
+        // The title and the sort arrows are read through the label and
+        // value; a selection checkbox in the header stays its own node.
+        child: MyFocusableControlBuilder(
+          onPressed: () => _toggleSort(column),
+          builder: (context, control) => MyDecorator(
             focused: control.showFocusHighlight,
             // Drawn inside the cell, which sits flush against its neighbors.
             offset: -3,
@@ -739,7 +741,13 @@ class MyTableState extends State<MyTable> {
       return Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          if (sortable) ExcludeSemantics(child: titleWidget) else titleWidget,
+          // Flexible so a narrow column shrinks (or ellipsizes) the title
+          // instead of overflowing next to the sort arrows.
+          Flexible(
+            child: sortable
+                ? ExcludeSemantics(child: titleWidget)
+                : titleWidget,
+          ),
           Visibility(
             visible: isHeader && sortable,
             child: Padding(

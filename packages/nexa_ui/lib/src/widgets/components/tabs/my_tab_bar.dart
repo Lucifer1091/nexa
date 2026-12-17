@@ -102,7 +102,9 @@ class MyTabBar extends StatefulWidget {
 
   /// The height of the bar.
   ///
-  /// Defaults to 48.
+  /// Defaults to the preferred height of the tallest tab (48, or 72 for a
+  /// tab with both an icon and a label) plus [dividerHeight], so the tabs
+  /// above the divider keep a 48 pixel tap target.
   final double? height;
 
   /// The padding around the indicator.
@@ -146,13 +148,31 @@ class MyTabBar extends StatefulWidget {
 class _MyTabBarState extends State<MyTabBar> {
   static const double _defaultHeight = 48;
 
+  /// The default height: tall enough for every tab. When one tab has both an
+  /// icon and a label, the other tabs are padded to its height; a 48 bar
+  /// would squeeze their labels to a few pixels.
+  double get _tabsHeight {
+    var height = _defaultHeight;
+    for (final tab in widget.tabs) {
+      height = math.max(height, tab.preferredSize.height);
+    }
+    return height;
+  }
+
   @override
   Widget build(BuildContext context) {
     final Widget bar = Container(
       // Fill the width the parent gives, capped to the screen width so an
       // unbounded parent (a Row, for example) still gets a finite bar.
       width: widget.width ?? double.infinity,
-      height: widget.height ?? _defaultHeight,
+      // The divider is drawn inside the bar: add it, so the tabs above it
+      // keep their full height.
+      height:
+          widget.height ??
+          _tabsHeight +
+              (widget.decoration == null && widget.dividerHeight > 0
+                  ? widget.dividerHeight
+                  : 0),
       decoration:
           widget.decoration ??
           BoxDecoration(

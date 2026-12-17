@@ -1,3 +1,5 @@
 build/
 coverage/
 .dart_tool/
+# Golden baselines (~1 MB of PNGs) are only for the macOS golden job.
+test/goldens/baselines/

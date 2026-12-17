@@ -61,8 +61,11 @@ class _TextLoaderState extends State<_TextLoader>
         mainAxisSize: MainAxisSize.min,
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
+          // The letters are part of the drawing, sized by [size] like the arc
+          // between them, so they ignore the text scale.
           Text(
             'L',
+            textScaler: TextScaler.noScaling,
             style:
                 widget.style ??
                 context.textTheme.bodyMedium.copyWith(
@@ -82,6 +85,7 @@ class _TextLoaderState extends State<_TextLoader>
           ),
           Text(
             'ADING',
+            textScaler: TextScaler.noScaling,
             style:
                 widget.style ??
                 context.textTheme.bodyMedium.copyWith(
@@ -97,6 +101,7 @@ class _TextLoaderState extends State<_TextLoader>
           ),
           Text(
             '...',
+            textScaler: TextScaler.noScaling,
             style: TextStyle(
               fontSize: size * 0.85,
               fontWeight: FontWeight.w700,

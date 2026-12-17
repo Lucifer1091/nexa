@@ -223,7 +223,11 @@ class _ToastSliderState extends State<ToastSlider>
     // Show the box shadow if available
     if (toastStyle.boxShadow != null) {
       child = DecoratedBox(
-        decoration: BoxDecoration(boxShadow: toastStyle.boxShadow),
+        // Same corners as the clip above, or the shadow shows square ones.
+        decoration: BoxDecoration(
+          boxShadow: toastStyle.boxShadow,
+          borderRadius: toastStyle.borderRadius,
+        ),
         child: child,
       );
     }

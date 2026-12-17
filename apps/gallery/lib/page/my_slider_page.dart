@@ -287,13 +287,13 @@ class _MySliderPageState extends State<MySliderPage> {
         ValueListenableBuilder<DisplayRangeData>(
           valueListenable: displayRangeDataNotifier,
           builder: (context, data, child) {
-            return Row(
-              mainAxisAlignment: MainAxisAlignment.center,
+            // Wraps, so large text doesn't overflow.
+            return Wrap(
+              alignment: WrapAlignment.center,
+              spacing: 10,
               children: [
                 MyText('Position: ${data.currentPosition}'),
-                const SizedBox(width: 10),
                 MyText('Value: ${data.currentTapValue.toStringAsFixed(1)}'),
-                const SizedBox(width: 10),
                 if (data.tapOffset != null)
                   MyText(
                     'Tap at (${data.tapOffset!.dx.toStringAsFixed(0)}, ${data.tapOffset!.dy.toStringAsFixed(0)})',
@@ -387,13 +387,13 @@ class _MySliderPageState extends State<MySliderPage> {
         ValueListenableBuilder<DisplayRangeData>(
           valueListenable: displayRangeDataNotifier,
           builder: (context, data, child) {
-            return Row(
-              mainAxisAlignment: MainAxisAlignment.center,
+            // Wraps, so large text doesn't overflow.
+            return Wrap(
+              alignment: WrapAlignment.center,
+              spacing: 10,
               children: [
                 MyText('Position: ${data.currentPosition}'),
-                const SizedBox(width: 10),
                 MyText('Value: ${data.currentTapValue.toStringAsFixed(1)}'),
-                const SizedBox(width: 10),
                 if (data.tapOffset != null)
                   MyText(
                     'Tap at (${data.tapOffset!.dx.toStringAsFixed(0)}, ${data.tapOffset!.dy.toStringAsFixed(0)})',

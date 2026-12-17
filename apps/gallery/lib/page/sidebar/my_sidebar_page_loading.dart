@@ -22,9 +22,16 @@ class MySideBarLoadingPageState extends State<MySideBarLoadingPage> {
   static const threshold = 50;
   var lock = false;
 
+  /// Loads the data after a delay, once (not on every build).
+  Timer? _loadTimer;
+
   @override
   void initState() {
     super.initState();
+
+    _loadTimer = Timer(const Duration(seconds: 3), () {
+      if (mounted) _initData();
+    });
 
     _demoScroller.addListener(() {
       if (lock) {
@@ -40,6 +47,13 @@ class MySideBarLoadingPageState extends State<MySideBarLoadingPage> {
         });
       }
     });
+  }
+
+  @override
+  void dispose() {
+    _loadTimer?.cancel();
+    _demoScroller.dispose();
+    super.dispose();
   }
 
   Future<void> onSelected(int value) async {
@@ -112,8 +126,6 @@ class MySideBarLoadingPageState extends State<MySideBarLoadingPage> {
   }
 
   Widget _buildLoadingSideBar(BuildContext context) {
-    // 延迟加载
-    Future.delayed(const Duration(seconds: 3), _initData);
     var size = MediaQuery.of(context).size;
     var demoHeight = size.height;
 

@@ -499,4 +499,21 @@ void main() {
       await disposeApp(tester);
     });
   });
+
+  test('TextStyle.fallback keeps a packaged font family and inherit', () {
+    const geist = TextStyle(
+      fontFamily: 'Geist',
+      package: 'nexa_theme',
+      inherit: false,
+      fontSize: 14,
+    );
+    final filled = geist.fallback(color: Colors.red, fontSize: 20);
+    expect(filled.color, Colors.red);
+    expect(filled.fontSize, 14, reason: 'set values are kept');
+    expect(filled.inherit, isFalse);
+    expect(filled.fontFamily, 'packages/nexa_theme/Geist');
+    // Merging into another packaged style must not prefix it twice.
+    const base = TextStyle(fontFamily: 'Geist', package: 'nexa_theme');
+    expect(base.merge(filled).fontFamily, 'packages/nexa_theme/Geist');
+  });
 }

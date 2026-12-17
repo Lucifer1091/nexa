@@ -283,7 +283,10 @@ class MyRadioGroup extends MyCheckboxGroup {
                                          horizontal: 16,
                                        )
                                  : null,
-                             height: cardMode ? 82 : null,
+                             // A minimum, so large text is not clipped.
+                             constraints: cardMode
+                                 ? const BoxConstraints(minHeight: 82)
+                                 : null,
                              child: radios[index],
                            );
                          },
@@ -300,30 +303,44 @@ class MyRadioGroup extends MyCheckboxGroup {
                              ? margin ??
                                    const EdgeInsets.symmetric(horizontal: 16)
                              : null,
-                         height: cardMode
-                             ? (radios!.length / rowCount).ceil() * (56 + 10)
-                             : null,
                          alignment: cardMode
                              ? AlignmentDirectional.topStart
                              : null,
                          child: cardMode
-                             ? GridView.builder(
-                                 itemCount: radios!.length,
-                                 gridDelegate:
-                                     SliverGridDelegateWithFixedCrossAxisCount(
-                                       crossAxisSpacing: 10,
-                                       mainAxisSpacing: 10,
-                                       crossAxisCount: rowCount,
-                                       mainAxisExtent: 56,
+                             // Rows of rowCount equal-width cards, at
+                             // least 56 high, that grow with large text.
+                             ? Column(
+                                 spacing: 10,
+                                 children: [
+                                   for (
+                                     var start = 0;
+                                     start < radios!.length;
+                                     start += rowCount
+                                   )
+                                     Row(
+                                       crossAxisAlignment:
+                                           CrossAxisAlignment.start,
+                                       spacing: 10,
+                                       children: [
+                                         for (
+                                           var i = start;
+                                           i < start + rowCount;
+                                           i++
+                                         )
+                                           Expanded(
+                                             child: i < radios.length
+                                                 ? ConstrainedBox(
+                                                     constraints:
+                                                         const BoxConstraints(
+                                                           minHeight: 56,
+                                                         ),
+                                                     child: radios[i],
+                                                   )
+                                                 : const SizedBox.shrink(),
+                                           ),
+                                       ],
                                      ),
-                                 itemBuilder:
-                                     (BuildContext context, int index) {
-                                       return SizedBox(
-                                         width: 160,
-                                         height: 56,
-                                         child: radios[index],
-                                       );
-                                     },
+                                 ],
                                )
                              : Column(
                                  children: [

@@ -160,8 +160,10 @@ class MyTablePage extends StatelessWidget {
           title: 'Actions',
           field: 'title4',
           cellBuilder: (BuildContext context, int index) {
-            return Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            // Wraps, so large text doesn't overflow the column.
+            return Wrap(
+              alignment: WrapAlignment.spaceBetween,
+              spacing: 8,
               children: [
                 MyButton(
                   text: 'Revise',
@@ -171,6 +173,8 @@ class MyTablePage extends StatelessWidget {
                   type: MyButtonType.text,
                   size: MyButtonSize.small,
                   padding: EdgeInsets.zero,
+                  // Dense table row: keep the painted size.
+                  tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                 ),
                 MyButton(
                   text: 'Pass',
@@ -180,6 +184,8 @@ class MyTablePage extends StatelessWidget {
                   type: MyButtonType.text,
                   size: MyButtonSize.small,
                   padding: EdgeInsets.zero,
+                  // Dense table row: keep the painted size.
+                  tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                 ),
               ],
             );
@@ -200,8 +206,10 @@ class MyTablePage extends StatelessWidget {
           title: 'Actions',
           field: 'title4',
           cellBuilder: (BuildContext context, int index) {
-            return Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            // Wraps, so large text doesn't overflow the column.
+            return Wrap(
+              alignment: WrapAlignment.spaceBetween,
+              spacing: 8,
               children: [
                 MyButton(
                   iconWidget: Icon(
@@ -213,6 +221,9 @@ class MyTablePage extends StatelessWidget {
                   shape: MyButtonShape.square,
                   size: MyButtonSize.extraSmall,
                   padding: EdgeInsets.zero,
+                  semanticLabel: 'Upload',
+                  // Dense table row: keep the painted size.
+                  tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                 ),
                 MyButton(
                   iconWidget: Icon(
@@ -224,6 +235,9 @@ class MyTablePage extends StatelessWidget {
                   shape: MyButtonShape.square,
                   size: MyButtonSize.extraSmall,
                   padding: EdgeInsets.zero,
+                  semanticLabel: 'Edit',
+                  // Dense table row: keep the painted size.
+                  tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                 ),
                 MyButton(
                   iconWidget: Icon(
@@ -235,6 +249,9 @@ class MyTablePage extends StatelessWidget {
                   shape: MyButtonShape.square,
                   size: MyButtonSize.extraSmall,
                   padding: EdgeInsets.zero,
+                  semanticLabel: 'Delete',
+                  // Dense table row: keep the painted size.
+                  tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                 ),
               ],
             );
@@ -272,8 +289,10 @@ class MyTablePage extends StatelessWidget {
           field: 'title4',
           fixed: MyTableColumnFixed.end,
           cellBuilder: (BuildContext context, int index) {
-            return Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            // Wraps, so large text doesn't overflow the column.
+            return Wrap(
+              alignment: WrapAlignment.spaceBetween,
+              spacing: 8,
               children: [
                 MyButton(
                   text: 'Revise',
@@ -283,6 +302,8 @@ class MyTablePage extends StatelessWidget {
                   type: MyButtonType.text,
                   size: MyButtonSize.small,
                   padding: EdgeInsets.zero,
+                  // Dense table row: keep the painted size.
+                  tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                 ),
                 MyButton(
                   text: 'Pass',
@@ -292,6 +313,8 @@ class MyTablePage extends StatelessWidget {
                   type: MyButtonType.text,
                   size: MyButtonSize.small,
                   padding: EdgeInsets.zero,
+                  // Dense table row: keep the painted size.
+                  tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                 ),
               ],
             );
@@ -365,8 +388,10 @@ class MyTablePage extends StatelessWidget {
           field: 'title4',
           fixed: MyTableColumnFixed.end,
           cellBuilder: (BuildContext context, int index) {
-            return Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            // Wraps, so large text doesn't overflow the column.
+            return Wrap(
+              alignment: WrapAlignment.spaceBetween,
+              spacing: 8,
               children: [
                 MyText(
                   'Revise',

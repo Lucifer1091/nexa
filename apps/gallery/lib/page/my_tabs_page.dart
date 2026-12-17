@@ -269,24 +269,20 @@ class _MyTabsPageState extends State<MyTabsPage> with TickerProviderStateMixin {
 
   Widget _buildTabView(BuildContext context) {
     var tabController = TabController(length: 3, vsync: this);
-    return SizedBox(
-      height: 150 + 48,
-      child: Column(
-        children: [
-          MyTabBar(
-            tabs: subList(3),
-            controller: tabController,
-            isScrollable: false,
-          ),
-          SizedBox(
-            height: 150,
-            child: MyTabView(
-              controller: tabController,
-              children: _getTabViews(),
-            ),
-          ),
-        ],
-      ),
+    // Sized by its children: the bar is 48 plus its divider.
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        MyTabBar(
+          tabs: subList(3),
+          controller: tabController,
+          isScrollable: false,
+        ),
+        SizedBox(
+          height: 150,
+          child: MyTabView(controller: tabController, children: _getTabViews()),
+        ),
+      ],
     );
   }
 

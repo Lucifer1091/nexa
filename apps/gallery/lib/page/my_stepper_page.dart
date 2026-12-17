@@ -15,6 +15,9 @@ class _MyStepperPageState extends State<MyStepperPage> {
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
+      // Tapping outside a field dismisses the keyboard; not a control for
+      // screen readers.
+      excludeFromSemantics: true,
       onTap: () {
         var currentFocus = FocusScope.of(context);
 
@@ -117,16 +120,12 @@ class _MyStepperPageState extends State<MyStepperPage> {
       decoration: BoxDecoration(color: context.colorScheme.background),
       child: Padding(
         padding: const EdgeInsets.all(16),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.start,
-          children: stepperItems
-              .map(
-                (item) => SizedBox(
-                  width: (MediaQuery.of(context).size.width - 32) / 3,
-                  child: item,
-                ),
-              )
-              .toList(),
+        // One stepper per line: with 48x48 buttons three don't fit side by
+        // side on a phone.
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          spacing: 16,
+          children: stepperItems,
         ),
       ),
     );

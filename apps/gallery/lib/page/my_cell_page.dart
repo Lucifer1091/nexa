@@ -92,7 +92,10 @@ Widget _buildSimple(BuildContext context) {
       const MyCell(
         arrow: false,
         title: 'Single Row Title',
-        trailingIconWidget: MySwitch(isOn: true),
+        trailingIconWidget: MySwitch(
+          isOn: true,
+          semanticLabel: 'Single Row Title',
+        ),
       ),
       const MyCell(
         arrow: true,
@@ -133,7 +136,10 @@ Widget _buildDesSimple(BuildContext context) {
         arrow: false,
         title: 'Single Row Title',
         description: 'A long piece of content text',
-        trailingIconWidget: MySwitch(isOn: true),
+        trailingIconWidget: MySwitch(
+          isOn: true,
+          semanticLabel: 'Single Row Title',
+        ),
       ),
       MyCell(
         arrow: true,

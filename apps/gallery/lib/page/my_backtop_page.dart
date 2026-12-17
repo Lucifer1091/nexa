@@ -69,6 +69,7 @@ class _MyBackTopPageState extends State<MyBackTopPage> {
               builder: (context) {
                 return MySwitch(
                   isOn: showText,
+                  semanticLabel: 'Show button text',
                   onChanged: (value) {
                     setState(() {
                       showText = value;

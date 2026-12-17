@@ -136,13 +136,10 @@ class _MyLoaderPageState extends State<MyLoaderPage> {
           icon: MyLoaderIcon.circle,
           axis: Axis.horizontal,
           text: 'Loading failed',
-          refreshWidget: MyGestureDetector(
-            child: MyText(
-              'Refresh',
-              fontSize: context.textTheme.bodyMedium.fontSize,
-              textColor: context.colorScheme.primary,
-              textAlign: TextAlign.center,
-            ),
+          // A button, so it is announced as one and has a 48x48 tap area.
+          refreshWidget: MyButton(
+            text: 'Refresh',
+            type: MyButtonType.text,
             onTap: () {
               // TDToast.showText('Refresh', context: context);
             },
@@ -171,13 +168,10 @@ class _MyLoaderPageState extends State<MyLoaderPage> {
         MyLoader(
           icon: MyLoaderIcon.circle,
           text: 'Loading failed',
-          refreshWidget: MyGestureDetector(
-            child: MyText(
-              'Refresh',
-              fontSize: context.textTheme.bodyMedium.fontSize,
-              textColor: context.colorScheme.primary,
-              textAlign: TextAlign.center,
-            ),
+          // A button, so it is announced as one and has a 48x48 tap area.
+          refreshWidget: MyButton(
+            text: 'Refresh',
+            type: MyButtonType.text,
             onTap: () {
               // TDToast.showText('Refresh', context: context);
             },

@@ -84,6 +84,8 @@ class MyHoverCardPage extends StatelessWidget {
           size: 18,
           color: context.colorScheme.primary,
         ),
+        // Icon-only: name it for screen readers.
+        semanticLabel: 'Details',
         onTap: () {},
       ),
     );
@@ -95,6 +97,8 @@ class MyHoverCardPage extends StatelessWidget {
       child: MyButton(
         type: MyButtonType.ghost,
         shape: MyButtonShape.square,
+        // Icon-only: name it for screen readers.
+        semanticLabel: 'Info',
         iconWidget: Icon(
           LucideIcons.info,
           size: 18,

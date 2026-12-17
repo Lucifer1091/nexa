@@ -345,62 +345,65 @@ class _MyButtonState extends State<MyButton> {
   @override
   Widget build(BuildContext context) {
     final padTarget = padsTapTarget(context, widget.tapTargetSize);
-    return CallbackShortcuts(
-      bindings: {
-        const SingleActivator(LogicalKeyboardKey.enter): _onTap,
-        const SingleActivator(LogicalKeyboardKey.space): _onTap,
-      },
-      child: ValueListenableBuilder(
-        valueListenable: _state,
-        builder: (context, states, _) {
-          final enabled = !states.contains(WidgetState.disabled);
+    // Merged, so the flags, label and actions form one node. It sits above
+    // the CallbackShortcuts focus: below it, a button smaller than its
+    // parent's clip (a shrink-wrapped field suffix scrolled to the edge)
+    // was left in the tree as an invisible node.
+    return MergeSemantics(
+      child: CallbackShortcuts(
+        bindings: {
+          const SingleActivator(LogicalKeyboardKey.enter): _onTap,
+          const SingleActivator(LogicalKeyboardKey.space): _onTap,
+        },
+        child: ValueListenableBuilder(
+          valueListenable: _state,
+          builder: (context, states, _) {
+            final enabled = !states.contains(WidgetState.disabled);
 
-          final MyButtonStyle style =
-              widget.style?.call(states) ?? _generateInnerStyle(states);
+            final MyButtonStyle style =
+                widget.style?.call(states) ?? _generateInnerStyle(states);
 
-          final Widget display = ExcludeSemantics(
-            // A semanticLabel replaces the text, so it is not read twice.
-            excluding: widget.semanticLabel != null,
-            child: Container(
-              width: _width,
-              height: widget.height,
-              // The default height is a minimum, so large text is not clipped.
-              constraints: widget.height == null
-                  ? BoxConstraints(minHeight: _height!)
-                  : null,
-              alignment: _alignment,
-              padding: _getPadding(style),
-              decoration: BoxDecoration(
-                color: style.backgroundColor,
-                border: _getBorder(context, style),
-                borderRadius: style.radius ?? _getRadius(style),
-                gradient: widget.gradient,
-                boxShadow:
-                    widget.shadows ??
-                    (widget.isFloating ? MyBoxShadows.lg2 : null),
-              ),
-              child: widget.child ?? _getChild(style),
-            ),
-          );
-
-          if (!widget.enabled) {
-            // Same footprint as the enabled button, so toggling enabled does
-            // not move the layout.
-            return Semantics(
-              button: true,
-              container: true,
-              enabled: false,
-              label: widget.semanticLabel,
-              child: Padding(
-                padding: _margin ?? EdgeInsets.zero,
-                child: MyMinTapTarget(enabled: padTarget, child: display),
+            final Widget display = ExcludeSemantics(
+              // A semanticLabel replaces the text, so it is not read twice.
+              excluding: widget.semanticLabel != null,
+              child: Container(
+                width: _width,
+                height: widget.height,
+                // The default height is a minimum, so large text is not clipped.
+                constraints: widget.height == null
+                    ? BoxConstraints(minHeight: _height!)
+                    : null,
+                alignment: _alignment,
+                padding: _getPadding(style),
+                decoration: BoxDecoration(
+                  color: style.backgroundColor,
+                  border: _getBorder(context, style),
+                  borderRadius: style.radius ?? _getRadius(style),
+                  gradient: widget.gradient,
+                  boxShadow:
+                      widget.shadows ??
+                      (widget.isFloating ? MyBoxShadows.lg2 : null),
+                ),
+                child: widget.child ?? _getChild(style),
               ),
             );
-          }
 
-          // Merged, so the flags, label and actions form one node.
-          return MergeSemantics(
-            child: Semantics(
+            if (!widget.enabled) {
+              // Same footprint as the enabled button, so toggling enabled does
+              // not move the layout.
+              return Semantics(
+                button: true,
+                container: true,
+                enabled: false,
+                label: widget.semanticLabel,
+                child: Padding(
+                  padding: _margin ?? EdgeInsets.zero,
+                  child: MyMinTapTarget(enabled: padTarget, child: display),
+                ),
+              );
+            }
+
+            return Semantics(
               button: true,
               container: true,
               focusable: enabled,
@@ -439,9 +442,9 @@ class _MyButtonState extends State<MyButton> {
                   ),
                 ),
               ),
-            ),
-          );
-        },
+            );
+          },
+        ),
       ),
     );
   }
@@ -472,7 +475,9 @@ class _MyButtonState extends State<MyButton> {
         widget.text,
         style: widget.textStyle ?? _getTextStyle(style),
       );
-      children.add(text);
+      // Flexible, so large text wraps inside a bounded button instead of
+      // overflowing it (loose, so an unbounded button still sizes to it).
+      children.add(Flexible(child: text));
     }
 
     if (icon != null && widget.iconPosition == MyButtonIconPosition.end) {

@@ -533,7 +533,10 @@ class MyCheckboxGroupContainer extends MyCheckboxGroup {
                              margin: cardMode
                                  ? const EdgeInsets.symmetric(horizontal: 16)
                                  : null,
-                             height: cardMode ? 82 : null,
+                             // A minimum, so large text is not clipped.
+                             constraints: cardMode
+                                 ? const BoxConstraints(minHeight: 82)
+                                 : null,
                              child: directionalMyCheckboxes[index],
                            );
                          },
@@ -560,9 +563,13 @@ class MyCheckboxGroupContainer extends MyCheckboxGroup {
                                  children: directionalMyCheckboxes!.map((
                                    element,
                                  ) {
-                                   return SizedBox(
+                                   // A minimum height, so large text is
+                                   // not clipped.
+                                   return Container(
                                      width: 106.3,
-                                     height: 56,
+                                     constraints: const BoxConstraints(
+                                       minHeight: 56,
+                                     ),
                                      child: element,
                                    );
                                  }).toList(),

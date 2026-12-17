@@ -349,4 +349,31 @@ void main() {
       await disposeApp(tester);
     });
   });
+
+  testWidgets(
+    'an icon-and-label tab makes the bar tall enough for every label',
+    (tester) async {
+      await pumpApp(
+        tester,
+        DefaultTabController(
+          length: 2,
+          child: MyTabBar(
+            tabs: const [
+              MyTab(text: 'Home', iconData: Icons.home),
+              MyTab(text: 'Plain'),
+            ],
+          ),
+        ),
+      );
+      // The text-only tab is padded to the 72 height of the icon tab; in a 48
+      // bar that padding squeezed its label to a few pixels. The bar adds its
+      // 0.5 divider below the tabs.
+      expect(tester.getSize(find.byType(MyTabBar)).height, 72.5);
+      expect(
+        tester.getSize(find.text('Plain')).height,
+        tester.getSize(find.text('Home')).height,
+      );
+      await disposeApp(tester);
+    },
+  );
 }

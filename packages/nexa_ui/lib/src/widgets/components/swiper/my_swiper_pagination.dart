@@ -251,12 +251,14 @@ class MyFractionPagination extends MySwiperPlugin {
 
   /// The width of the background.
   ///
-  /// Defaults to 20 when the swiper scrolls vertically and 40 otherwise.
+  /// Defaults to at least 20 when the swiper scrolls vertically and 40
+  /// otherwise, wider when large text needs it.
   final double? width;
 
   /// The height of the background.
   ///
-  /// Defaults to 56 when the swiper scrolls vertically and 20 otherwise.
+  /// Defaults to at least 56 when the swiper scrolls vertically and 20
+  /// otherwise, taller when large text needs it.
   final double? height;
 
   /// The corner radius of the background.
@@ -327,15 +329,25 @@ class MyFractionPagination extends MySwiperPlugin {
 
     // A vertical fraction stacks three lines, so it needs a taller box.
     final vertical = Axis.vertical == config.scrollDirection;
+    // A given width or height is exact; the default size is a minimum, so
+    // large text is not clipped.
+    final minWidth = width ?? (vertical ? 20.0 : 40.0);
+    final minHeight = height ?? (vertical ? 56.0 : 20.0);
     return Container(
-      width: width ?? (vertical ? 20 : 40),
-      height: height ?? (vertical ? 56 : 20),
-      alignment: Alignment.center,
+      constraints: BoxConstraints(
+        minWidth: minWidth,
+        maxWidth: width ?? double.infinity,
+        minHeight: minHeight,
+        maxHeight: height ?? double.infinity,
+      ),
+      padding: width == null && height == null
+          ? const EdgeInsets.symmetric(horizontal: 4)
+          : null,
       decoration: BoxDecoration(
         color: backgroundColor ?? const Color(0x66000000),
         borderRadius: BorderRadius.circular(borderRadius ?? 10),
       ),
-      child: child,
+      child: Center(widthFactor: 1, heightFactor: 1, child: child),
     );
   }
 }

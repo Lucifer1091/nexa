@@ -639,13 +639,23 @@ class _MyNoticeBarState extends State<MyNoticeBar> {
 
     // Screen readers read the whole notice once, not the marquee copies.
     final String fullText = _contents.join('\n');
+    // The vertical padding is inside the tappable node, and a tappable bar
+    // is at least 48 pixels high, so the content is a full-size target.
     final Widget content = Semantics(
       container: true,
       label: fullText,
       button: widget.onTap != null,
       onTap: widget.onTap,
       child: ExcludeSemantics(
-        child: _contentWidget().clickable(onTap: widget.onTap),
+        child: ConstrainedBox(
+          constraints: BoxConstraints(
+            minHeight: widget.onTap != null ? kMinInteractiveDimension : 0,
+          ),
+          child: Padding(
+            padding: EdgeInsets.only(top: padding.top, bottom: padding.bottom),
+            child: _contentWidget(),
+          ),
+        ).clickable(onTap: widget.onTap),
       ),
     );
 
@@ -670,6 +680,11 @@ class _MyNoticeBarState extends State<MyNoticeBar> {
                       onLeadingTap,
                       widget.prefixSemanticLabel,
                       isIcon: widget.leading == null,
+                      // Only repeats the bar's onTap, which the content
+                      // node already exposes.
+                      duplicate:
+                          widget.onPrefixTap == null &&
+                          widget.prefixSemanticLabel == null,
                     ),
                   )
                 : Padding(
@@ -682,16 +697,7 @@ class _MyNoticeBarState extends State<MyNoticeBar> {
                       child: leadingWidget,
                     ),
                   ),
-          Expanded(
-            key: _viewportKey,
-            child: Padding(
-              padding: EdgeInsets.only(
-                top: padding.top,
-                bottom: padding.bottom,
-              ),
-              child: content,
-            ),
-          ),
+          Expanded(key: _viewportKey, child: content),
           if (trailingWidget != null)
             trailingTarget
                 ? _tapTarget(
@@ -703,6 +709,9 @@ class _MyNoticeBarState extends State<MyNoticeBar> {
                                   .closeButtonTooltip
                             : null),
                     isIcon: widget.trailing == null,
+                    duplicate:
+                        widget.onSuffixTap == null &&
+                        widget.suffixSemanticLabel == null,
                   )
                 : Padding(
                     padding: EdgeInsets.only(
@@ -717,13 +726,17 @@ class _MyNoticeBarState extends State<MyNoticeBar> {
   }
 
   /// A focusable button of at least 48 by 48 logical pixels around [child].
+  ///
+  /// When it is a [duplicate] of the bar's onTap without a label of its own,
+  /// it is left out of the semantics tree: the content is that button.
   Widget _tapTarget(
     Widget child,
     VoidCallback onTap,
     String? label, {
     required bool isIcon,
+    bool duplicate = false,
   }) {
-    return Semantics(
+    final Widget target = Semantics(
       button: true,
       label: label,
       child: Material(
@@ -751,5 +764,6 @@ class _MyNoticeBarState extends State<MyNoticeBar> {
         ),
       ),
     );
+    return duplicate ? ExcludeSemantics(child: target) : target;
   }
 }

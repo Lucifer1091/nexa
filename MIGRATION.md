@@ -1611,6 +1611,22 @@ To depend on less, map each old entrypoint to its new library:
         semanticLabel:)`.
       - `MyCell` without `onTap` is no longer announced as a button, and the
         duration dial no longer shows 5 min as 4 min.
+    - Layout and rendering fixes found by the golden and gallery tests:
+      - `MyTabBar` defaults to its tallest tab's height (72 when a tab has
+        both an icon and a label, so text-only tabs beside it are no longer
+        squeezed) plus the divider, so tabs keep a 48 px tap target.
+      - `MyButton` labels can wrap in a bounded button instead of
+        overflowing; `MyTab` icon-and-text labels and sortable `MyTable`
+        headers ellipsize.
+      - `MyCheckbox` / `MyRadio` card heights are minimums, and the
+        horizontal radio cards are rows of equal-width cards instead of a
+        `GridView`. A `MyCheckbox` with a title is at least 48 px high on
+        touch platforms, as are `MyMenuBar` triggers and a tappable
+        `MyNoticeBar`. `MyFractionPagination`'s default size is a minimum.
+      - Input placeholders, form labels and date-field labels use the theme
+        font again (a doubled font-package prefix made them fall back).
+      - Toast shadows follow the card's rounded corners, and `MyImage` with
+        `maxZoom: double.infinity` no longer crashes.
 
 The sections below are the history of `common_tools` itself.
 

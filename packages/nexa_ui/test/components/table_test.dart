@@ -594,4 +594,28 @@ void main() {
     expect(detectors(), findsNWidgets(6));
     await disposeApp(tester);
   });
+
+  testWidgets('a sortable header narrower than its title does not overflow', (
+    tester,
+  ) async {
+    await pumpApp(
+      tester,
+      MyTable(
+        columns: [
+          MyTableColumn(
+            title: 'Name',
+            field: 'name',
+            width: 60,
+            sortable: true,
+            ellipsisTitle: true,
+          ),
+        ],
+        data: _rows(),
+      ),
+    );
+    // The title shrinks next to the sort arrows instead of overflowing.
+    expect(tester.takeException(), isNull);
+    expect(find.text('Name'), findsOneWidget);
+    await disposeApp(tester);
+  });
 }

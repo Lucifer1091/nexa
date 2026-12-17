@@ -102,6 +102,9 @@ class MyTab extends Tab {
     } else {
       calculatedHeight = _kTextAndIconTabHeight;
       label = Row(
+        // Shrink-wrapped with a flexible label, so large text is ellipsized
+        // inside the tab instead of overflowing it.
+        mainAxisSize: MainAxisSize.min,
         mainAxisAlignment: MainAxisAlignment.center,
         children: <Widget>[
           tabIcon,
@@ -110,7 +113,7 @@ class MyTab extends Tab {
               width: iconMargin?.horizontal,
               height: iconMargin?.vertical,
             ),
-          _buildLabelText(context),
+          Flexible(child: _buildLabelText(context)),
         ],
       );
     }

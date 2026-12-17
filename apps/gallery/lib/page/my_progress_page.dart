@@ -131,6 +131,8 @@ class _MyProgressPageState extends State<MyProgressPage> {
       type: MyProgressType.micro,
       value: microProgressValue,
       onTap: _toggleMicroProgress,
+      // Icon-only: name the action for screen readers.
+      semanticsLabel: isPlaying ? 'Pause' : 'Play',
       label: MyIconLabel(
         isPlaying ? Icons.pause : Icons.play_arrow,
         color: context.colorScheme.primary,
