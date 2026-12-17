@@ -250,9 +250,6 @@ Fluent widget wrappers for quick composition.
 
 Owned public members:
 - `ConstrainedBox constrained ({double maxWidth = 450, double maxHeight = double.infinity, double? minHeight, double? minWidth})`
-- `MouseRegion get mouseRegion`
-- `PreferredSize get preferredSize`
-- `RepaintBoundary get repaintBoundary`
 - `SliverFillRemaining get sliverFillRemaining`
 - `SliverFillViewport get sliverFillViewPort`
 - `SliverToBoxAdapter get sliverToBoxAdapter`

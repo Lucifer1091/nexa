@@ -16,8 +16,6 @@ void main() {
         SingleChildScrollView(
           child: Column(
             children: [
-              box.repaintBoundary,
-              box.mouseRegion,
               box.center(),
               box.center(enabled: false),
               Row(children: [box.expanded(), box.flexible()]),
@@ -56,7 +54,6 @@ void main() {
         ),
       );
       expect(box.showIfOrNull(false), isNull);
-      expect(box.preferredSize.preferredSize.height, kToolbarHeight);
       expect(box.sliverToBoxAdapter, isA<SliverToBoxAdapter>());
       expect(box.sliverFillViewPort, isA<SliverFillViewport>());
       expect(box.sliverFillRemaining, isA<SliverFillRemaining>());

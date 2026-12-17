@@ -466,6 +466,13 @@ To depend on less, map each old entrypoint to its new library:
 
   The directional values mirror in right-to-left locales; use `Alignment.topLeft`
   and so on to keep the old fixed placement.
+- **Three widget-extension getters are removed.** Write the widget out:
+
+  | common_tools | nexa_ui |
+  |---|---|
+  | `child.repaintBoundary` | `RepaintBoundary(child: child)` |
+  | `child.mouseRegion` | `MouseRegion(cursor: SystemMouseCursors.click, child: child)` |
+  | `child.preferredSize` | `PreferredSize(preferredSize: const Size.fromHeight(kToolbarHeight), child: child)` |
 - **App-wide component defaults are scoped instead of global.** The static
   setters of `DataHandlerConfig` and `DelayedBuilder.defaultDelay`,
   `defaultDuration` and `defaultPlaceholder` are removed. Pass a

@@ -80,7 +80,7 @@ class _MyTimeRangeDialogState extends State<MyTimeRangeDialog>
                 MyTab(text: MyTranslations.of(context).from),
                 MyTab(text: MyTranslations.of(context).to),
               ],
-            ).preferredSize,
+            ),
             MyTabView(
               controller: _tabController,
               children: [_startTimePicker(), _endTimePicker()],

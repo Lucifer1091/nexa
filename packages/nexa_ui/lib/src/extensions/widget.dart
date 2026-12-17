@@ -7,22 +7,6 @@ import '../widgets/common/my_gesture_detector.dart';
 
 /// Fluent widget wrappers for quick composition.
 extension MyWidgetExtension on Widget {
-  /// Wraps this widget with [RepaintBoundary].
-  RepaintBoundary get repaintBoundary => RepaintBoundary(child: this);
-
-  /// Wraps this widget with a clickable [MouseRegion].
-  MouseRegion get mouseRegion {
-    return MouseRegion(cursor: SystemMouseCursors.click, child: this);
-  }
-
-  /// Wraps this widget in a [PreferredSize] with default toolbar height.
-  PreferredSize get preferredSize {
-    return PreferredSize(
-      preferredSize: const Size.fromHeight(kToolbarHeight),
-      child: this,
-    );
-  }
-
   /// Wraps this widget in [Center].
   ///
   /// When [enabled] is `false` the wrapper lays this widget out as if it were
