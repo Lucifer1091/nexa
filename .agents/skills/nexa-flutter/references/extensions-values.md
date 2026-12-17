@@ -13,7 +13,6 @@ Use only the public imports shown below. Search exact APIs with `scripts/query_c
 - [Map](#map)
 - [Misc](#misc)
 - [Num](#num)
-- [Scaffold Messenger Extension](#scaffold-messenger-extension)
 - [String](#string)
 
 ## Date
@@ -1712,60 +1711,6 @@ Owned public members:
 - `kb(1)`
 - `mb(2)`
 - `tb(4)`
-
-## Scaffold Messenger Extension
-
-### Purpose
-
-Convenience accessors for [ScaffoldMessenger] operations from [BuildContext].
-
-### Setup and platform
-
-No conditional platform restriction is declared for this family under `packages/*/lib/`.
-
-### Minimal supported import
-
-Preferred imports:
-- `package:nexa_ui/extensions/context.dart`
-
-```dart
-import 'package:nexa_ui/extensions/context.dart';
-```
-
-### State, callbacks, and async
-
-- No public controller type is declared in this family.
-- No callback-bearing public type was detected.
-- No public `Future` or `Stream` signature was detected.
-
-### Common mistakes
-
-- Do not import the defining `lib/src/` file.
-- Do not infer parameters or defaults beyond the signatures below.
-
-### Related public symbols
-
-`MyScaffoldMessengerExtension`
-
-### `MyScaffoldMessengerExtension`
-
-- Kind: extension
-- Import: `package:nexa_ui/extensions/context.dart`
-- Source: `packages/nexa_ui/lib/src/extensions/scaffold_messenger_extension.dart`
-- Signature: `extension MyScaffoldMessengerExtension on BuildContext`
-
-Convenience accessors for [ScaffoldMessenger] operations from [BuildContext].
-
-Owned public members:
-- `ScaffoldFeatureController<MaterialBanner, MaterialBannerClosedReason> showMaterialBanner (MaterialBanner materialBanner)`
-- `ScaffoldFeatureController<SnackBar, SnackBarClosedReason> showSnackBar (SnackBar snackBar)`
-- `ScaffoldMessengerState get scaffoldMessenger`
-- `void clearMaterialBanners ()`
-- `void clearSnackBars ()`
-- `void hideCurrentMaterialBanner ()`
-- `void hideCurrentSnackBar ()`
-- `void removeCurrentMaterialBanner ()`
-- `void removeCurrentSnackBar ()`
 
 ## String
 

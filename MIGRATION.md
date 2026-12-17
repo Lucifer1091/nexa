@@ -279,7 +279,7 @@ To depend on less, map each old entrypoint to its new library:
   | `WidgetExtensions` | `MyWidgetExtension` |
   | `WidgetListMapping` | `MyWidgetListExtension` |
   | `EdgeInsetsX` | `MyEdgeInsetsExtension` |
-  | `FHUScaffoldMessengerExtension` | `MyScaffoldMessengerExtension` |
+  | `FHUScaffoldMessengerExtension` (`context.showSnackBar` and the other messenger shortcuts) | removed: use `ScaffoldMessenger.of(context)`, or nexa_ui's toasts |
   | `BuildContextPlatformExtension` | `MyContextPlatformExtension` |
   | `AppLifecycleStateExt` | `MyAppLifecycleStateExtension` |
   | `ProviderReadExt` | `MyProviderReadExtension` |
@@ -357,10 +357,9 @@ To depend on less, map each old entrypoint to its new library:
     `MyLongPressDownDetailsExtension`, `MyLongPressEndDetailsExtension`,
     `MyLongPressMoveUpdateDetailsExtension`, `MyLongPressStartDetailsExtension`,
     `MyParseTimeOfDay`, `MyProviderReadExtension`, `MyProviderWatchExtension`,
-    `MyRTimeOfDay`, `MyScaffoldMessengerExtension`, `MySliverGapListExtension`,
-    `MyTapDownDetailsExtension`, `MyTapUpDetailsExtension`,
-    `MyTextStyleExtension`, `MyTimeConversions`, `MyWidgetExtension`,
-    `MyWidgetListExtension`.
+    `MyRTimeOfDay`, `MySliverGapListExtension`, `MyTapDownDetailsExtension`,
+    `MyTapUpDetailsExtension`, `MyTextStyleExtension`, `MyTimeConversions`,
+    `MyWidgetExtension`, `MyWidgetListExtension`.
   - Utilities, input formatters and data types: `MyBottomSheetBuilder`,
     `MyClipboard`, `MyCommonUtils`, `MyContextCallback`,
     `MyContextValueChanged`, `MyFormatters`, `MyInputFormat`,

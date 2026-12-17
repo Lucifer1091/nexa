@@ -180,50 +180,6 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('end drawer'), findsNothing);
     });
-
-    testWidgets('scaffold messenger helpers show and hide', (tester) async {
-      late BuildContext ctx;
-      await tester.pumpWidget(
-        MaterialApp(
-          home: Scaffold(
-            body: Builder(
-              builder: (context) {
-                ctx = context;
-                return const SizedBox();
-              },
-            ),
-          ),
-        ),
-      );
-      ctx.showSnackBar(const SnackBar(content: Text('snack')));
-      await tester.pumpAndSettle();
-      expect(find.text('snack'), findsOneWidget);
-      ctx.hideCurrentSnackBar();
-      await tester.pumpAndSettle();
-      expect(find.text('snack'), findsNothing);
-      ctx.showSnackBar(const SnackBar(content: Text('snack2')));
-      await tester.pump();
-      ctx.removeCurrentSnackBar();
-      ctx.clearSnackBars();
-      await tester.pumpAndSettle();
-
-      ctx.showMaterialBanner(
-        const MaterialBanner(content: Text('banner'), actions: [SizedBox()]),
-      );
-      await tester.pumpAndSettle();
-      expect(find.text('banner'), findsOneWidget);
-      ctx.hideCurrentMaterialBanner();
-      await tester.pumpAndSettle();
-      expect(find.text('banner'), findsNothing);
-      ctx.showMaterialBanner(
-        const MaterialBanner(content: Text('b2'), actions: [SizedBox()]),
-      );
-      await tester.pump();
-      ctx.removeCurrentMaterialBanner();
-      ctx.clearMaterialBanners();
-      await tester.pumpAndSettle();
-      expect(ctx.scaffoldMessenger, isNotNull);
-    });
   });
 
   group('date and time extensions', () {

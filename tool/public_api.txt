@@ -648,7 +648,6 @@ MyRoundedRectSliderTrackShape	packages/nexa_ui/lib/src/widgets/components/slider
 MyRoundedSuperellipseBorder	packages/nexa_ui/lib/src/widgets/common/my_border.dart
 MyRoundedSuperellipseBorderExt	packages/nexa_ui/lib/src/widgets/common/my_border.dart
 MyRowCheckFunc	packages/nexa_ui/lib/src/widgets/components/table/my_table.dart
-MyScaffoldMessengerExtension	packages/nexa_ui/lib/src/extensions/scaffold_messenger_extension.dart
 MyScaleFormatter	packages/nexa_ui/lib/src/widgets/components/slider/my_slider_theme.dart
 MyScopeFunctions	packages/nexa_core/lib/src/extensions/generic/scope_functions.dart
 MyScrollBehavior	packages/nexa_theme/lib/src/themes/scroll_wrapper.dart

@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "source": "packages/*/lib/**/*.dart",
   "generatedBy": "dart run tool/generate_catalog.dart",
-  "fileCount": 587,
-  "publicSymbolCount": 937,
+  "fileCount": 586,
+  "publicSymbolCount": 936,
   "entrypointCount": 33,
   "entrypoints": [
     "package:nexa/nexa.dart",
@@ -19796,37 +19796,6 @@
       "directImportAllowed": true
     },
     {
-      "name": "MyScaffoldMessengerExtension",
-      "kind": "extension",
-      "signature": "extension MyScaffoldMessengerExtension on BuildContext",
-      "documentation": "Convenience accessors for [ScaffoldMessenger] operations from [BuildContext].",
-      "members": [
-        "ScaffoldFeatureController<MaterialBanner, MaterialBannerClosedReason> showMaterialBanner (MaterialBanner materialBanner)",
-        "ScaffoldFeatureController<SnackBar, SnackBarClosedReason> showSnackBar (SnackBar snackBar)",
-        "ScaffoldMessengerState get scaffoldMessenger",
-        "void clearMaterialBanners ()",
-        "void clearSnackBars ()",
-        "void hideCurrentMaterialBanner ()",
-        "void hideCurrentSnackBar ()",
-        "void removeCurrentMaterialBanner ()",
-        "void removeCurrentSnackBar ()"
-      ],
-      "deprecation": "",
-      "platforms": [],
-      "source": "packages/nexa_ui/lib/src/extensions/scaffold_messenger_extension.dart",
-      "domain": "extensions",
-      "family": "scaffold_messenger_extension",
-      "reference": "references/extensions-values.md",
-      "imports": [
-        "package:nexa_ui/extensions/context.dart",
-        "package:nexa_ui/nexa_ui.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "recommendedImport": "package:nexa_ui/extensions/context.dart",
-      "internal": false,
-      "directImportAllowed": true
-    },
-    {
       "name": "MyScaleFormatter",
       "kind": "typedef",
       "signature": "typedef MyScaleFormatter = String Function(double value);",
@@ -35476,7 +35445,6 @@
       "relatedFiles": [
         "packages/nexa_ui/lib/src/extensions/global_keys.dart",
         "packages/nexa_ui/lib/src/extensions/index.dart",
-        "packages/nexa_ui/lib/src/extensions/scaffold_messenger_extension.dart",
         "packages/nexa_ui/lib/src/extensions/widget.dart"
       ],
       "privateDeclarationCount": 0,
@@ -35525,7 +35493,6 @@
       "relatedFiles": [
         "packages/nexa_ui/lib/src/extensions/form.dart",
         "packages/nexa_ui/lib/src/extensions/index.dart",
-        "packages/nexa_ui/lib/src/extensions/scaffold_messenger_extension.dart",
         "packages/nexa_ui/lib/src/extensions/widget.dart"
       ],
       "privateDeclarationCount": 0,
@@ -35544,7 +35511,6 @@
       "relatedFiles": [
         "packages/nexa_ui/lib/src/extensions/form.dart",
         "packages/nexa_ui/lib/src/extensions/global_keys.dart",
-        "packages/nexa_ui/lib/src/extensions/scaffold_messenger_extension.dart",
         "packages/nexa_ui/lib/src/extensions/widget.dart"
       ],
       "privateDeclarationCount": 0,
@@ -35613,33 +35579,6 @@
       "platforms": []
     },
     {
-      "path": "packages/nexa_ui/lib/src/extensions/scaffold_messenger_extension.dart",
-      "role": "internal implementation",
-      "domain": "extensions",
-      "family": "scaffold_messenger_extension",
-      "internal": true,
-      "directImportAllowed": false,
-      "declarations": [
-        "MyScaffoldMessengerExtension"
-      ],
-      "exportedDeclarations": [
-        "MyScaffoldMessengerExtension"
-      ],
-      "exposedBy": [
-        "package:nexa_ui/extensions/context.dart",
-        "package:nexa_ui/nexa_ui.dart",
-        "package:nexa/nexa.dart"
-      ],
-      "relatedFiles": [
-        "packages/nexa_ui/lib/src/extensions/form.dart",
-        "packages/nexa_ui/lib/src/extensions/global_keys.dart",
-        "packages/nexa_ui/lib/src/extensions/index.dart",
-        "packages/nexa_ui/lib/src/extensions/widget.dart"
-      ],
-      "privateDeclarationCount": 0,
-      "platforms": []
-    },
-    {
       "path": "packages/nexa_ui/lib/src/extensions/widget.dart",
       "role": "internal implementation",
       "domain": "extensions",
@@ -35666,8 +35605,7 @@
       "relatedFiles": [
         "packages/nexa_ui/lib/src/extensions/form.dart",
         "packages/nexa_ui/lib/src/extensions/global_keys.dart",
-        "packages/nexa_ui/lib/src/extensions/index.dart",
-        "packages/nexa_ui/lib/src/extensions/scaffold_messenger_extension.dart"
+        "packages/nexa_ui/lib/src/extensions/index.dart"
       ],
       "privateDeclarationCount": 2,
       "platforms": []

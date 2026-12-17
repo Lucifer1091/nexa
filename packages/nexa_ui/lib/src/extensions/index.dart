@@ -11,5 +11,4 @@ export 'generic/function_extension.dart';
 export 'global_keys.dart';
 export 'iterable/widgets.dart';
 export 'misc/index.dart';
-export 'scaffold_messenger_extension.dart';
 export 'widget.dart';

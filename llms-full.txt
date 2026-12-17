@@ -18,7 +18,7 @@ Never import `package:nexa_*/src/...`.
 
 ## Public entrypoints
 
-- `package:nexa/nexa.dart` — 937 symbols
+- `package:nexa/nexa.dart` — 936 symbols
 - `package:nexa_core/date.dart` — 13 symbols
 - `package:nexa_core/duration.dart` — 1 symbols
 - `package:nexa_core/iterable.dart` — 21 symbols
@@ -42,13 +42,13 @@ Never import `package:nexa_*/src/...`.
 - `package:nexa_ui/components/forms.dart` — 166 symbols
 - `package:nexa_ui/components/media.dart` — 23 symbols
 - `package:nexa_ui/components/navigation.dart` — 93 symbols
-- `package:nexa_ui/extensions/context.dart` — 5 symbols
+- `package:nexa_ui/extensions/context.dart` — 4 symbols
 - `package:nexa_ui/extensions/date.dart` — 22 symbols
 - `package:nexa_ui/extensions/iterable.dart` — 22 symbols
 - `package:nexa_ui/extensions/widget.dart` — 8 symbols
 - `package:nexa_ui/files.dart` — 1 symbols
 - `package:nexa_ui/layout.dart` — 11 symbols
-- `package:nexa_ui/nexa_ui.dart` — 867 symbols
+- `package:nexa_ui/nexa_ui.dart` — 866 symbols
 - `package:nexa_ui/theme.dart` — 49 symbols
 - `package:nexa_ui/utilities.dart` — 151 symbols
 
@@ -18780,7 +18780,6 @@ Use only the public imports shown below. Search exact APIs with `scripts/query_c
 - [Map](#map)
 - [Misc](#misc)
 - [Num](#num)
-- [Scaffold Messenger Extension](#scaffold-messenger-extension)
 - [String](#string)
 
 ## Date
@@ -20479,60 +20478,6 @@ Owned public members:
 - `kb(1)`
 - `mb(2)`
 - `tb(4)`
-
-## Scaffold Messenger Extension
-
-### Purpose
-
-Convenience accessors for [ScaffoldMessenger] operations from [BuildContext].
-
-### Setup and platform
-
-No conditional platform restriction is declared for this family under `packages/*/lib/`.
-
-### Minimal supported import
-
-Preferred imports:
-- `package:nexa_ui/extensions/context.dart`
-
-```dart
-import 'package:nexa_ui/extensions/context.dart';
-```
-
-### State, callbacks, and async
-
-- No public controller type is declared in this family.
-- No callback-bearing public type was detected.
-- No public `Future` or `Stream` signature was detected.
-
-### Common mistakes
-
-- Do not import the defining `lib/src/` file.
-- Do not infer parameters or defaults beyond the signatures below.
-
-### Related public symbols
-
-`MyScaffoldMessengerExtension`
-
-### `MyScaffoldMessengerExtension`
-
-- Kind: extension
-- Import: `package:nexa_ui/extensions/context.dart`
-- Source: `packages/nexa_ui/lib/src/extensions/scaffold_messenger_extension.dart`
-- Signature: `extension MyScaffoldMessengerExtension on BuildContext`
-
-Convenience accessors for [ScaffoldMessenger] operations from [BuildContext].
-
-Owned public members:
-- `ScaffoldFeatureController<MaterialBanner, MaterialBannerClosedReason> showMaterialBanner (MaterialBanner materialBanner)`
-- `ScaffoldFeatureController<SnackBar, SnackBarClosedReason> showSnackBar (SnackBar snackBar)`
-- `ScaffoldMessengerState get scaffoldMessenger`
-- `void clearMaterialBanners ()`
-- `void clearSnackBars ()`
-- `void hideCurrentMaterialBanner ()`
-- `void hideCurrentSnackBar ()`
-- `void removeCurrentMaterialBanner ()`
-- `void removeCurrentSnackBar ()`
 
 ## String
 
@@ -24609,7 +24554,6 @@ Files under `packages/*/lib/src/` are implementation details. Navigate them when
 | `packages/nexa_ui/lib/src/extensions/iterable/widgets.dart` | internal implementation | extensions / iterable | 1 | no |
 | `packages/nexa_ui/lib/src/extensions/misc/async.dart` | internal implementation | extensions / misc | 1 | no |
 | `packages/nexa_ui/lib/src/extensions/misc/index.dart` | internal export index | extensions / misc | 0 | no |
-| `packages/nexa_ui/lib/src/extensions/scaffold_messenger_extension.dart` | internal implementation | extensions / scaffold_messenger_extension | 1 | no |
 | `packages/nexa_ui/lib/src/extensions/widget.dart` | internal implementation | extensions / widget | 4 | no |
 | `packages/nexa_ui/lib/src/overlays/bottom_sheets.dart` | internal implementation | overlays / bottom_sheets | 3 | no |
 | `packages/nexa_ui/lib/src/overlays/index.dart` | internal export index | overlays / index | 0 | no |
