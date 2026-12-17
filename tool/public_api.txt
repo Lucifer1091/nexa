@@ -712,7 +712,6 @@ MySpinLoader	packages/nexa_ui/lib/src/widgets/components/loading/indicators/my_l
 MySplitView	packages/nexa_ui/lib/src/widgets/layout/split_view.dart
 MySquareLoader	packages/nexa_ui/lib/src/widgets/components/loading/indicators/my_loader_icon.dart
 MyStartAngleAlignment	packages/nexa_ui/lib/src/widgets/components/text/my_circular_text.dart
-MyStateExtension	packages/nexa_ui/lib/src/extensions/state_extensions.dart
 MyStepController	packages/nexa_ui/lib/src/widgets/components/steps/my_steps.dart
 MyStepItem	packages/nexa_ui/lib/src/widgets/components/steps/my_steps.dart
 MyStepSize	packages/nexa_ui/lib/src/widgets/components/steps/my_steps.dart

@@ -222,7 +222,6 @@ Files under `packages/*/lib/src/` are implementation details. Navigate them when
 | `packages/nexa_ui/lib/src/extensions/misc/async.dart` | internal implementation | extensions / misc | 1 | no |
 | `packages/nexa_ui/lib/src/extensions/misc/index.dart` | internal export index | extensions / misc | 0 | no |
 | `packages/nexa_ui/lib/src/extensions/scaffold_messenger_extension.dart` | internal implementation | extensions / scaffold_messenger_extension | 1 | no |
-| `packages/nexa_ui/lib/src/extensions/state_extensions.dart` | internal implementation | extensions / state_extensions | 1 | no |
 | `packages/nexa_ui/lib/src/extensions/widget.dart` | internal implementation | extensions / widget | 4 | no |
 | `packages/nexa_ui/lib/src/overlays/bottom_sheets.dart` | internal implementation | overlays / bottom_sheets | 3 | no |
 | `packages/nexa_ui/lib/src/overlays/index.dart` | internal export index | overlays / index | 0 | no |

@@ -14,7 +14,6 @@ Use only the public imports shown below. Search exact APIs with `scripts/query_c
 - [Misc](#misc)
 - [Num](#num)
 - [Scaffold Messenger Extension](#scaffold-messenger-extension)
-- [State Extensions](#state-extensions)
 - [String](#string)
 
 ## Date
@@ -1767,52 +1766,6 @@ Owned public members:
 - `void hideCurrentSnackBar ()`
 - `void removeCurrentMaterialBanner ()`
 - `void removeCurrentSnackBar ()`
-
-## State Extensions
-
-### Purpose
-
-Extensions for [State] classes to provide safe widget operations.
-
-### Setup and platform
-
-No conditional platform restriction is declared for this family under `packages/*/lib/`.
-
-### Minimal supported import
-
-Preferred imports:
-- `package:nexa_ui/extensions/widget.dart`
-
-```dart
-import 'package:nexa_ui/extensions/widget.dart';
-```
-
-### State, callbacks, and async
-
-- No public controller type is declared in this family.
-- Callback-bearing types: `MyStateExtension`.
-- No public `Future` or `Stream` signature was detected.
-
-### Common mistakes
-
-- Do not import the defining `lib/src/` file.
-- Do not infer parameters or defaults beyond the signatures below.
-
-### Related public symbols
-
-`MyStateExtension`
-
-### `MyStateExtension`
-
-- Kind: extension
-- Import: `package:nexa_ui/extensions/widget.dart`
-- Source: `packages/nexa_ui/lib/src/extensions/state_extensions.dart`
-- Signature: `extension MyStateExtension<T extends StatefulWidget> on State<T>`
-
-Extensions for [State] classes to provide safe widget operations.
-
-Owned public members:
-- `bool safeSetState (VoidCallback callback)`
 
 ## String
 

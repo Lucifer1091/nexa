@@ -286,7 +286,7 @@ To depend on less, map each old entrypoint to its new library:
   | `ProviderWatchExt` | `MyProviderWatchExtension` |
   | `FormStateX` | `MyFormKeyExtension` |
   | `GlobalKeyExt` | `MyGlobalKeyExtension` |
-  | `StateExtensions` | `MyStateExtension` |
+  | `StateExtensions` (`safeSetState`) | removed: write `if (!mounted) return;` before `setState` |
   | `AsyncSnapshotExt` | `MyAsyncSnapshotExtension` |
   | `TextStyleExtension` | merged into `MyTextStyleExtension` |
   | `TrimMode.Length` / `TrimMode.Line` | `MyTrimMode.length` / `MyTrimMode.line` |
@@ -358,7 +358,7 @@ To depend on less, map each old entrypoint to its new library:
     `MyLongPressMoveUpdateDetailsExtension`, `MyLongPressStartDetailsExtension`,
     `MyParseTimeOfDay`, `MyProviderReadExtension`, `MyProviderWatchExtension`,
     `MyRTimeOfDay`, `MyScaffoldMessengerExtension`, `MySliverGapListExtension`,
-    `MyStateExtension`, `MyTapDownDetailsExtension`, `MyTapUpDetailsExtension`,
+    `MyTapDownDetailsExtension`, `MyTapUpDetailsExtension`,
     `MyTextStyleExtension`, `MyTimeConversions`, `MyWidgetExtension`,
     `MyWidgetListExtension`.
   - Utilities, input formatters and data types: `MyBottomSheetBuilder`,
@@ -519,8 +519,7 @@ To depend on less, map each old entrypoint to its new library:
     overlay when that navigator is nested, and the screen position otherwise.
   - `MyDataHandler`, `MyDataHandlerConfig`, `MyDataHandlerList` and
     `MyDataState` are exported from `package:nexa_ui/components/data_display.dart`;
-    `MyFormKeyExtension`, `MyGlobalKeyExtension`, `MyStateExtension`,
-    `MyFunctionExtension` and `MyAsyncSnapshotExtension` from
+    `MyFormKeyExtension`, `MyGlobalKeyExtension`, `MyFunctionExtension` and `MyAsyncSnapshotExtension` from
     `package:nexa_ui/extensions/widget.dart`. Both are also in
     `package:nexa_ui/nexa_ui.dart`.
 

@@ -86,21 +86,6 @@ void main() {
     });
   });
 
-  group('MyStateExtension', () {
-    testWidgets('safeSetState rebuilds only while mounted', (tester) async {
-      final key = GlobalKey<_CounterState>();
-      await pumpApp(tester, _Counter(key: key));
-      final state = key.currentState!;
-
-      expect(state.safeSetState(() => state.count++), isTrue);
-      await tester.pump();
-      expect(find.text('1'), findsOneWidget);
-
-      await disposeApp(tester);
-      expect(state.safeSetState(() => state.count++), isFalse);
-    });
-  });
-
   group('MyFunctionExtension', () {
     testWidgets('schedules callbacks after the frame', (tester) async {
       await pumpApp(tester, const SizedBox());
@@ -218,18 +203,4 @@ void main() {
       await disposeApp(tester);
     });
   });
-}
-
-class _Counter extends StatefulWidget {
-  const _Counter({super.key});
-
-  @override
-  State<_Counter> createState() => _CounterState();
-}
-
-class _CounterState extends State<_Counter> {
-  int count = 0;
-
-  @override
-  Widget build(BuildContext context) => Text('$count');
 }

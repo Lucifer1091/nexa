@@ -8,5 +8,4 @@ export '../src/extensions/form.dart';
 export '../src/extensions/generic/function_extension.dart';
 export '../src/extensions/global_keys.dart';
 export '../src/extensions/misc/async.dart';
-export '../src/extensions/state_extensions.dart';
 export '../src/extensions/widget.dart';

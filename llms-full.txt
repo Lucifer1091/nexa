@@ -18,7 +18,7 @@ Never import `package:nexa_*/src/...`.
 
 ## Public entrypoints
 
-- `package:nexa/nexa.dart` — 938 symbols
+- `package:nexa/nexa.dart` — 937 symbols
 - `package:nexa_core/date.dart` — 13 symbols
 - `package:nexa_core/duration.dart` — 1 symbols
 - `package:nexa_core/iterable.dart` — 21 symbols
@@ -45,10 +45,10 @@ Never import `package:nexa_*/src/...`.
 - `package:nexa_ui/extensions/context.dart` — 5 symbols
 - `package:nexa_ui/extensions/date.dart` — 22 symbols
 - `package:nexa_ui/extensions/iterable.dart` — 22 symbols
-- `package:nexa_ui/extensions/widget.dart` — 9 symbols
+- `package:nexa_ui/extensions/widget.dart` — 8 symbols
 - `package:nexa_ui/files.dart` — 1 symbols
 - `package:nexa_ui/layout.dart` — 11 symbols
-- `package:nexa_ui/nexa_ui.dart` — 868 symbols
+- `package:nexa_ui/nexa_ui.dart` — 867 symbols
 - `package:nexa_ui/theme.dart` — 49 symbols
 - `package:nexa_ui/utilities.dart` — 151 symbols
 
@@ -18781,7 +18781,6 @@ Use only the public imports shown below. Search exact APIs with `scripts/query_c
 - [Misc](#misc)
 - [Num](#num)
 - [Scaffold Messenger Extension](#scaffold-messenger-extension)
-- [State Extensions](#state-extensions)
 - [String](#string)
 
 ## Date
@@ -20534,52 +20533,6 @@ Owned public members:
 - `void hideCurrentSnackBar ()`
 - `void removeCurrentMaterialBanner ()`
 - `void removeCurrentSnackBar ()`
-
-## State Extensions
-
-### Purpose
-
-Extensions for [State] classes to provide safe widget operations.
-
-### Setup and platform
-
-No conditional platform restriction is declared for this family under `packages/*/lib/`.
-
-### Minimal supported import
-
-Preferred imports:
-- `package:nexa_ui/extensions/widget.dart`
-
-```dart
-import 'package:nexa_ui/extensions/widget.dart';
-```
-
-### State, callbacks, and async
-
-- No public controller type is declared in this family.
-- Callback-bearing types: `MyStateExtension`.
-- No public `Future` or `Stream` signature was detected.
-
-### Common mistakes
-
-- Do not import the defining `lib/src/` file.
-- Do not infer parameters or defaults beyond the signatures below.
-
-### Related public symbols
-
-`MyStateExtension`
-
-### `MyStateExtension`
-
-- Kind: extension
-- Import: `package:nexa_ui/extensions/widget.dart`
-- Source: `packages/nexa_ui/lib/src/extensions/state_extensions.dart`
-- Signature: `extension MyStateExtension<T extends StatefulWidget> on State<T>`
-
-Extensions for [State] classes to provide safe widget operations.
-
-Owned public members:
-- `bool safeSetState (VoidCallback callback)`
 
 ## String
 
@@ -24657,7 +24610,6 @@ Files under `packages/*/lib/src/` are implementation details. Navigate them when
 | `packages/nexa_ui/lib/src/extensions/misc/async.dart` | internal implementation | extensions / misc | 1 | no |
 | `packages/nexa_ui/lib/src/extensions/misc/index.dart` | internal export index | extensions / misc | 0 | no |
 | `packages/nexa_ui/lib/src/extensions/scaffold_messenger_extension.dart` | internal implementation | extensions / scaffold_messenger_extension | 1 | no |
-| `packages/nexa_ui/lib/src/extensions/state_extensions.dart` | internal implementation | extensions / state_extensions | 1 | no |
 | `packages/nexa_ui/lib/src/extensions/widget.dart` | internal implementation | extensions / widget | 4 | no |
 | `packages/nexa_ui/lib/src/overlays/bottom_sheets.dart` | internal implementation | overlays / bottom_sheets | 3 | no |
 | `packages/nexa_ui/lib/src/overlays/index.dart` | internal export index | overlays / index | 0 | no |
