@@ -10,7 +10,9 @@ import 'package:nexa_theme/nexa_theme.dart';
 
 import '../../../../data_types/time_range.dart';
 import '../../../../extensions/widget.dart';
+import '../../../common/my_decorator.dart';
 import '../../../common/my_gesture_detector.dart';
+import '../../../form/focusable.dart';
 import '../../../packages/gap/src/widgets/gap.dart';
 import '../../button/my_button.dart';
 import '../../dialog/my_dialog_config.dart';
@@ -195,11 +197,19 @@ class _HourMinuteControl extends StatelessWidget {
     required this.text,
     required this.onTap,
     required this.isSelected,
+    required this.onIncrease,
+    required this.onDecrease,
   });
 
   final String text;
   final GestureTapCallback onTap;
   final bool isSelected;
+
+  /// Called by the up arrow key while the control has focus.
+  final VoidCallback onIncrease;
+
+  /// Called by the down arrow key while the control has focus.
+  final VoidCallback onDecrease;
 
   @override
   Widget build(BuildContext context) {
@@ -229,8 +239,10 @@ class _HourMinuteControl extends StatelessWidget {
 
     final double height = defaultTheme.hourMinuteSize.height;
 
-    return MyGestureDetector(
+    return _FocusableTap(
       onTap: onTap,
+      onIncrease: onIncrease,
+      onDecrease: onDecrease,
       child: SizedBox(
         height: height,
         child: Material(
@@ -301,23 +313,29 @@ class _HourControl extends StatelessWidget {
       alwaysUse24HourFormat: alwaysUse24HourFormat,
     );
 
+    final bool isSelected =
+        _TimePickerModel.hourMinuteModeOf(context) == _HourMinuteMode.hour;
+    void increase() => _TimePickerModel.setSelectedTime(context, nextHour);
+    void decrease() => _TimePickerModel.setSelectedTime(context, previousHour);
+    void select() =>
+        _TimePickerModel.setHourMinuteMode(context, _HourMinuteMode.hour);
     return Semantics(
+      container: true,
+      button: true,
+      selected: isSelected,
       value: '${localizations.timePickerHourModeAnnouncement} $formattedHour',
       excludeSemantics: true,
+      onTap: select,
       increasedValue: formattedNextHour,
-      onIncrease: () {
-        _TimePickerModel.setSelectedTime(context, nextHour);
-      },
+      onIncrease: increase,
       decreasedValue: formattedPreviousHour,
-      onDecrease: () {
-        _TimePickerModel.setSelectedTime(context, previousHour);
-      },
+      onDecrease: decrease,
       child: _HourMinuteControl(
-        isSelected:
-            _TimePickerModel.hourMinuteModeOf(context) == _HourMinuteMode.hour,
+        isSelected: isSelected,
         text: formattedHour,
-        onTap: () =>
-            _TimePickerModel.setHourMinuteMode(context, _HourMinuteMode.hour),
+        onTap: select,
+        onIncrease: increase,
+        onDecrease: decrease,
       ),
     );
   }
@@ -404,25 +422,31 @@ class _MinuteControl extends StatelessWidget {
       previousMinute,
     );
 
+    final bool isSelected =
+        _TimePickerModel.hourMinuteModeOf(context) == _HourMinuteMode.minute;
+    void increase() => _TimePickerModel.setSelectedTime(context, nextMinute);
+    void decrease() =>
+        _TimePickerModel.setSelectedTime(context, previousMinute);
+    void select() =>
+        _TimePickerModel.setHourMinuteMode(context, _HourMinuteMode.minute);
     return Semantics(
+      container: true,
+      button: true,
+      selected: isSelected,
       excludeSemantics: true,
       value:
           '${localizations.timePickerMinuteModeAnnouncement} $formattedMinute',
+      onTap: select,
       increasedValue: formattedNextMinute,
-      onIncrease: () {
-        _TimePickerModel.setSelectedTime(context, nextMinute);
-      },
+      onIncrease: increase,
       decreasedValue: formattedPreviousMinute,
-      onDecrease: () {
-        _TimePickerModel.setSelectedTime(context, previousMinute);
-      },
+      onDecrease: decrease,
       child: _HourMinuteControl(
-        isSelected:
-            _TimePickerModel.hourMinuteModeOf(context) ==
-            _HourMinuteMode.minute,
+        isSelected: isSelected,
         text: formattedMinute,
-        onTap: () =>
-            _TimePickerModel.setHourMinuteMode(context, _HourMinuteMode.minute),
+        onTap: select,
+        onIncrease: increase,
+        onDecrease: decrease,
       ),
     );
   }
@@ -555,14 +579,16 @@ class _AmPmButton extends StatelessWidget {
     final TextScaler buttonTextScaler = MediaQuery.textScalerOf(context)
         .clamp(maxScaleFactor: 2);
 
-    return MyGestureDetector(
+    return _FocusableTap(
       onTap: onPressed,
       child: Material(
         color: resolvedBackgroundColor,
         child: Semantics(
+          container: true,
           checked: selected,
           inMutuallyExclusiveGroup: true,
           button: true,
+          onTap: onPressed,
           child: Center(
             child: Text(
               label,
@@ -1024,6 +1050,13 @@ class _DialState extends State<_Dial> with SingleTickerProviderStateMixin {
       tween
         ..begin = beginValue
         ..end = target;
+      // With reduced motion the hand jumps to its new place.
+      if (MediaQuery.maybeDisableAnimationsOf(context) ?? false) {
+        controller
+          ..value = 0
+          ..value = 1;
+        return;
+      }
       controller.value = 0;
       unawaited(controller.forward());
     }
@@ -2075,5 +2108,58 @@ class _TimePickerDefaultsM3 extends _TimePickerDefaults {
   @override
   WidgetStateProperty<TextStyle?>? get timeSelectorSeparatorTextStyle {
     return WidgetStatePropertyAll<TextStyle?>(_textTheme.displayLarge);
+  }
+}
+
+/// Makes [child] tappable and focusable with the keyboard: enter and space
+/// call [onTap], the up and down arrow keys [onIncrease] and [onDecrease].
+///
+/// Adds no semantics of its own: the caller describes the control.
+class _FocusableTap extends StatelessWidget {
+  const _FocusableTap({
+    required this.onTap,
+    required this.child,
+    this.onIncrease,
+    this.onDecrease,
+  });
+
+  final VoidCallback onTap;
+  final VoidCallback? onIncrease;
+  final VoidCallback? onDecrease;
+  final Widget child;
+
+  KeyEventResult _handleKey(FocusNode node, KeyEvent event) {
+    if (event is! KeyDownEvent && event is! KeyRepeatEvent) {
+      return KeyEventResult.ignored;
+    }
+    final key = event.logicalKey;
+    final VoidCallback? action =
+        key == LogicalKeyboardKey.enter ||
+            key == LogicalKeyboardKey.numpadEnter ||
+            key == LogicalKeyboardKey.space
+        ? (event is KeyDownEvent ? onTap : null)
+        : key == LogicalKeyboardKey.arrowUp
+        ? onIncrease
+        : key == LogicalKeyboardKey.arrowDown
+        ? onDecrease
+        : null;
+    if (action == null) return KeyEventResult.ignored;
+    action();
+    return KeyEventResult.handled;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return MyFocusable(
+      onKeyEvent: _handleKey,
+      includeSemantics: false,
+      builder: (context, focused, child) =>
+          MyDecorator(focused: focused, offset: 1, child: child),
+      child: MyGestureDetector(
+        excludeFromSemantics: true,
+        onTap: onTap,
+        child: child,
+      ),
+    );
   }
 }

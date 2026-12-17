@@ -2,10 +2,19 @@ import 'dart:async';
 
 import 'package:flutter/widgets.dart';
 
+import '../common/a11y.dart';
+
 /// Scales [child] down while it is pressed and calls [onTap] on release.
 ///
 /// The press animation also runs when the widget is activated with the
-/// keyboard. Nothing happens while [enabled] is false.
+/// keyboard (Enter or Space), and a focus ring is painted around [child] while
+/// it has keyboard focus. Nothing happens while [enabled] is false.
+///
+/// The scale animation is skipped when the platform asks to reduce motion
+/// ([MediaQueryData.disableAnimations]); [onTap] is still called.
+///
+/// The widget does not describe itself to screen readers: wrap it in
+/// [Semantics] with `button: true` and a label when [child] does not.
 class MyAnimatedOnTap extends StatefulWidget {
   /// Creates an [MyAnimatedOnTap].
   ///
@@ -22,6 +31,7 @@ class MyAnimatedOnTap extends StatefulWidget {
     this.cursor = SystemMouseCursors.click,
     this.enabled = true,
     this.behavior = HitTestBehavior.deferToChild,
+    this.focusRingBorderRadius,
   }) : assert(scale > 0, 'scale must be greater than zero');
 
   /// Called when the widget is tapped or activated.
@@ -56,6 +66,10 @@ class MyAnimatedOnTap extends StatefulWidget {
   /// How the gesture detector behaves during hit testing.
   final HitTestBehavior behavior;
 
+  /// The corner radius of the keyboard focus ring. Defaults to a small
+  /// rounding.
+  final BorderRadiusGeometry? focusRingBorderRadius;
+
   @override
   State<MyAnimatedOnTap> createState() => _AnimatedOnTapState();
 }
@@ -68,6 +82,8 @@ class _AnimatedOnTapState extends State<MyAnimatedOnTap>
   );
   late CurvedAnimation _curvedAnimation;
   late Animation<double> _scaleAnimation;
+  bool _showFocusRing = false;
+  bool _reduceMotion = false;
 
   @override
   void initState() {
@@ -118,8 +134,15 @@ class _AnimatedOnTapState extends State<MyAnimatedOnTap>
     ).animate(_curvedAnimation);
   }
 
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _reduceMotion = myReduceMotionOf(context);
+    if (_reduceMotion) _controller.value = 0;
+  }
+
   Future<void> _pressIn() async {
-    if (!widget.enabled || _controller.isCompleted) {
+    if (!widget.enabled || _reduceMotion || _controller.isCompleted) {
       return;
     }
 
@@ -165,6 +188,9 @@ class _AnimatedOnTapState extends State<MyAnimatedOnTap>
     return FocusableActionDetector(
       enabled: widget.enabled,
       mouseCursor: widget.enabled ? widget.cursor : MouseCursor.defer,
+      onShowFocusHighlight: (value) {
+        if (value != _showFocusRing) setState(() => _showFocusRing = value);
+      },
       actions: <Type, Action<Intent>>{
         ActivateIntent: CallbackAction<ActivateIntent>(
           onInvoke: (_) {
@@ -178,13 +204,17 @@ class _AnimatedOnTapState extends State<MyAnimatedOnTap>
         onTap: widget.enabled ? () => unawaited(_handleTap()) : null,
         onTapDown: widget.enabled ? (_) => unawaited(_pressIn()) : null,
         onTapCancel: widget.enabled ? () => unawaited(_pressOut()) : null,
-        child: RepaintBoundary(
-          child: ScaleTransition(
-            alignment: widget.alignment.resolve(
-              Directionality.maybeOf(context),
+        child: MyFocusRing(
+          visible: _showFocusRing && widget.enabled,
+          borderRadius: widget.focusRingBorderRadius,
+          child: RepaintBoundary(
+            child: ScaleTransition(
+              alignment: widget.alignment.resolve(
+                Directionality.maybeOf(context),
+              ),
+              scale: _scaleAnimation,
+              child: widget.child,
             ),
-            scale: _scaleAnimation,
-            child: widget.child,
           ),
         ),
       ),

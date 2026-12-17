@@ -48,6 +48,9 @@ class MyFocusableControlBuilder extends StatefulWidget {
   onFocusChanged;
 
   /// Optional: If not null, the control will be marked as a semantic button and given a label.
+  ///
+  /// The button is reported disabled while [enabled] is false or [onPressed]
+  /// is null.
   final String? semanticButtonLabel;
 
   /// Passed to [FocusableActionDetector]. Controls whether this widget will accept focus or input of any kind.
@@ -205,6 +208,7 @@ class MyFocusableControlState extends State<MyFocusableControlBuilder> {
     if (widget.semanticButtonLabel != null) {
       content = Semantics(
         button: true,
+        enabled: widget.enabled && hasPressHandler,
         label: widget.semanticButtonLabel,
         child: content,
       );

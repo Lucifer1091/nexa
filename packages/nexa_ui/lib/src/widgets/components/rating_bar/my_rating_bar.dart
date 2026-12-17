@@ -1,15 +1,26 @@
 import 'dart:async';
 
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:nexa_theme/nexa_theme.dart';
 
+import '../../common/my_decorator.dart';
+import '../../form/focusable.dart';
 import '../text/my_text.dart';
 
 /// Shows a row of icons, such as stars, that displays and edits a rating.
 ///
 /// The rating is between 0 and [maxRating], and supports half steps when
 /// [allowHalfRating] is true. Changes are reported to [onRatingChanged].
+///
+/// Screen readers announce it as an adjustable slider whose value is the
+/// rating ("3 of 5" by default, see [semanticFormatterCallback]), labelled by
+/// [semanticLabel]; swiping up or down changes it by one step (half a star
+/// with [allowHalfRating]). With the keyboard the arrow keys change it, Home
+/// clears it and End sets the maximum. When [isInteractive] is false it is
+/// announced as read-only, without adjust actions. The fill animation is
+/// skipped when the platform asks to reduce motion.
 class MyRatingBar extends StatefulWidget {
   /// Creates a [MyRatingBar].
   const MyRatingBar({
@@ -30,7 +41,17 @@ class MyRatingBar extends StatefulWidget {
     this.animationDuration = const Duration(milliseconds: 300),
     this.itemBuilder,
     this.direction = Axis.horizontal,
+    this.semanticLabel,
+    this.semanticFormatterCallback,
   });
+
+  /// The label read by screen readers, such as what is being rated.
+  final String? semanticLabel;
+
+  /// Formats the rating for screen readers.
+  ///
+  /// Defaults to "`rating` of [maxRating]", such as "3.5 of 5".
+  final String Function(double rating)? semanticFormatterCallback;
 
   /// Initial rating value
   final double initialRating;
@@ -113,6 +134,20 @@ class _MyRatingBarState extends State<MyRatingBar>
     _updateStarKeys();
   }
 
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _applyMotionPreference();
+  }
+
+  /// The fill animation is decoration: skip it when motion is reduced.
+  void _applyMotionPreference() {
+    final reduce = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
+    _controller.duration = reduce ? Duration.zero : widget.animationDuration;
+    // Jump a running animation (such as the initial fill) to its end.
+    if (reduce && _controller.isAnimating) _controller.value = 1;
+  }
+
   void _updateStarKeys() {
     _starKeys.clear();
     for (int i = 0; i < widget.maxRating; i++) {
@@ -126,6 +161,9 @@ class _MyRatingBarState extends State<MyRatingBar>
 
     if (oldWidget.maxRating != widget.maxRating) {
       _updateStarKeys();
+    }
+    if (oldWidget.animationDuration != widget.animationDuration) {
+      _applyMotionPreference();
     }
 
     final max = widget.maxRating.toDouble();
@@ -273,8 +311,74 @@ class _MyRatingBarState extends State<MyRatingBar>
     }
   }
 
+  /// The change of one keyboard or screen-reader step.
+  double get _step => widget.allowHalfRating ? 0.5 : 1;
+
+  String _format(double rating) {
+    final custom = widget.semanticFormatterCallback;
+    if (custom != null) return custom(rating);
+    final text = rating == rating.roundToDouble()
+        ? rating.toStringAsFixed(0)
+        : rating.toStringAsFixed(1);
+    return '$text of ${widget.maxRating}';
+  }
+
+  void _increase() => _updateRating(_rating + _step);
+
+  void _decrease() => _updateRating(_rating - _step);
+
   @override
   Widget build(BuildContext context) {
+    final max = widget.maxRating.toDouble();
+    final interactive = widget.isInteractive;
+    final canIncrease = interactive && _rating < max;
+    final canDecrease = interactive && _rating > 0;
+    final horizontal = widget.direction == Axis.horizontal;
+    final rtl = Directionality.maybeOf(context) == TextDirection.rtl;
+    // The stars and rating text repeat the value announced below.
+    Widget bar = ExcludeSemantics(child: _buildBar(context));
+    if (interactive) {
+      bar = CallbackShortcuts(
+        bindings: {
+          const SingleActivator(LogicalKeyboardKey.arrowUp): _increase,
+          const SingleActivator(LogicalKeyboardKey.arrowDown): _decrease,
+          SingleActivator(LogicalKeyboardKey.arrowRight): horizontal && rtl
+              ? _decrease
+              : _increase,
+          SingleActivator(LogicalKeyboardKey.arrowLeft): horizontal && rtl
+              ? _increase
+              : _decrease,
+          const SingleActivator(LogicalKeyboardKey.home): () =>
+              _updateRating(0),
+          const SingleActivator(LogicalKeyboardKey.end): () =>
+              _updateRating(max),
+        },
+        child: MyFocusable(
+          builder: (context, focused, child) =>
+              MyDecorator(focused: focused, child: child),
+          child: bar,
+        ),
+      );
+    }
+    return Semantics(
+      container: true,
+      slider: true,
+      label: widget.semanticLabel,
+      value: _format(_rating),
+      readOnly: !interactive,
+      increasedValue: canIncrease
+          ? _format((_rating + _step).clamp(0.0, max))
+          : null,
+      decreasedValue: canDecrease
+          ? _format((_rating - _step).clamp(0.0, max))
+          : null,
+      onIncrease: canIncrease ? _increase : null,
+      onDecrease: canDecrease ? _decrease : null,
+      child: bar,
+    );
+  }
+
+  Widget _buildBar(BuildContext context) {
     return AnimatedBuilder(
       animation: _animation,
       builder: (context, _) {
@@ -282,6 +386,7 @@ class _MyRatingBarState extends State<MyRatingBar>
           mainAxisSize: MainAxisSize.min,
           children: [
             GestureDetector(
+              excludeFromSemantics: true,
               onHorizontalDragStart:
                   widget.isInteractive && widget.direction == Axis.horizontal
                   ? (details) {

@@ -3,6 +3,8 @@ import 'dart:math';
 
 import 'package:material_ui/material_ui.dart';
 
+import '../common/a11y.dart';
+
 /// Animated Text that displays a [Text] element as if it is being typed one
 /// character at a time. Similar to [MyAnimatedTypewriter], but shows a cursor.
 ///
@@ -244,6 +246,11 @@ abstract class MyAnimatedText {
 }
 
 /// Base class for Animated Text widgets.
+///
+/// Screen readers always read the whole current text, not the partly typed
+/// or revealed frames. When the platform asks to reduce motion
+/// ([MediaQueryData.disableAnimations]) each text is shown complete for its
+/// duration plus [pause] instead of being animated.
 class MyAnimatedTextKit extends StatefulWidget {
   /// Creates an [MyAnimatedTextKit] that plays [texts] one after the other.
   ///
@@ -342,10 +349,18 @@ class _AnimatedTextKitState extends State<MyAnimatedTextKit>
 
   Timer? _timer;
 
+  bool _reduceMotion = false;
+  bool _initialized = false;
+
   @override
-  void initState() {
-    super.initState();
-    _initAnimation();
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    // Takes effect from the next text when it changes later.
+    _reduceMotion = myReduceMotionOf(context);
+    if (!_initialized) {
+      _initialized = true;
+      _initAnimation();
+    }
   }
 
   @override
@@ -372,17 +387,24 @@ class _AnimatedTextKitState extends State<MyAnimatedTextKit>
   @override
   Widget build(BuildContext context) {
     final completeText = _currentAnimatedText.completeText(context);
+    final tappable = widget.onTap != null || widget.displayFullTextOnTap;
 
-    return GestureDetector(
-      behavior: HitTestBehavior.opaque,
-      onTap: _onTap,
-      child: _isCurrentlyPausing || !_controller.isAnimating
-          ? completeText
-          : AnimatedBuilder(
-              animation: _controller,
-              builder: _currentAnimatedText.animatedBuilder,
-              child: completeText,
-            ),
+    // Read the whole text once instead of every animation frame.
+    return Semantics(
+      label: _currentAnimatedText.text,
+      onTap: tappable ? _onTap : null,
+      excludeSemantics: true,
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: _onTap,
+        child: _isCurrentlyPausing || !_controller.isAnimating
+            ? completeText
+            : AnimatedBuilder(
+                animation: _controller,
+                builder: _currentAnimatedText.animatedBuilder,
+                child: completeText,
+              ),
+      ),
     );
   }
 
@@ -429,6 +451,21 @@ class _AnimatedTextKitState extends State<MyAnimatedTextKit>
     );
 
     _currentAnimatedText.initAnimation(_controller);
+
+    if (_reduceMotion) {
+      // Show the text complete for as long as the animation and pause last.
+      _controller.value = 1;
+      _controller.addStatusListener(_animationEndCallback);
+      _isCurrentlyPausing = true;
+      widget.onNextBeforePause?.call(_index, _isLast);
+      _timer?.cancel();
+      _timer = Timer(
+        _currentAnimatedText.duration + widget.pause,
+        _nextAnimation,
+      );
+      return;
+    }
+
     _controller.addStatusListener(_animationEndCallback);
     unawaited(_controller.forward());
   }

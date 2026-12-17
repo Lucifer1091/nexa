@@ -162,9 +162,17 @@ class MyImage extends StatelessWidget {
   final bool gaplessPlayback;
 
   /// The semantic label of the image for accessibility.
+  ///
+  /// Describe what the image shows (for example "Golden retriever puppy").
+  /// It is also read while the image loads ("<label>, Loading…") and when it
+  /// fails ("<label>, Something went wrong."). Leave it null and set
+  /// [excludeFromSemantics] for decorative images.
   final String? semanticLabel;
 
   /// Whether the image is excluded from the semantics tree.
+  ///
+  /// Set it for decorative images, which screen readers then skip, including
+  /// their loading and error placeholders.
   final bool excludeFromSemantics;
 
   /// Whether the image is painted with anti-aliasing, defaults to `false`.
@@ -232,24 +240,43 @@ class MyImage extends StatelessWidget {
     );
   }
 
+  /// Gives a loading or error placeholder the semantics of the image: the
+  /// [semanticLabel] followed by [state], or nothing when the image is
+  /// decorative.
+  Widget _placeholderSemantics(String state, Widget child) {
+    if (excludeFromSemantics) return ExcludeSemantics(child: child);
+    final label = semanticLabel;
+    return Semantics(
+      image: true,
+      label: label == null || label.isEmpty ? state : '$label, $state',
+      excludeSemantics: true,
+      child: child,
+    );
+  }
+
   Widget _loader(BuildContext context) {
-    return loader ??
-        _wrap(
-          context,
-          loader ??
-              MyLoader(
-                size: MyLoaderSize.extraSmall,
-                options: MyLoaderOptions(strokeWidth: 2.5),
-              ),
-        );
+    return _placeholderSemantics(
+      MyTranslations.of(context).loading,
+      loader ??
+          _wrap(
+            context,
+            MyLoader(
+              size: MyLoaderSize.extraSmall,
+              options: MyLoaderOptions(strokeWidth: 2.5),
+            ),
+          ),
+    );
   }
 
   Widget _error(BuildContext context) {
-    return error ??
-        _wrap(
-          context,
-          Icon(LucideIcons.image, color: context.colorScheme.mutedForeground),
-        );
+    return _placeholderSemantics(
+      MyTranslations.of(context).error,
+      error ??
+          _wrap(
+            context,
+            Icon(LucideIcons.image, color: context.colorScheme.mutedForeground),
+          ),
+    );
   }
 
   @override

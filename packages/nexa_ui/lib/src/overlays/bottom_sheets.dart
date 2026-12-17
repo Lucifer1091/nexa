@@ -74,6 +74,9 @@ abstract final class MyBottomSheet {
   /// It stacks the optional drag handle ([showTopBar]), [header], [title] and
   /// divider ([showDivider]) above [bottomSheet]. The background is [color],
   /// or the theme's background colour when null.
+  ///
+  /// The [title] is marked as a heading for screen readers and the drag
+  /// handle is hidden from them.
   static ClipRRect buildBottomSheetContent(
     BuildContext context, {
     required Widget bottomSheet,
@@ -95,19 +98,26 @@ abstract final class MyBottomSheet {
           mainAxisSize: MainAxisSize.min,
           children: [
             const SizedBox(height: 8),
+            // The drag handle is decorative; the sheet is dismissed with
+            // the barrier or the screen reader's escape gesture.
             if (showTopBar)
-              Container(
-                margin: const EdgeInsets.only(bottom: 10, top: 2),
-                height: 4,
-                width: 50,
-                decoration: BoxDecoration(
-                  color: context.colorScheme.mutedForeground,
-                  borderRadius: BorderRadius.circular(30),
+              ExcludeSemantics(
+                child: Container(
+                  margin: const EdgeInsets.only(bottom: 10, top: 2),
+                  height: 4,
+                  width: 50,
+                  decoration: BoxDecoration(
+                    color: context.colorScheme.mutedForeground,
+                    borderRadius: BorderRadius.circular(30),
+                  ),
                 ),
               ),
             header ?? const SizedBox(),
             if (title != null)
-              Text(title, style: context.textTheme.titleLarge)
+              Semantics(
+                header: true,
+                child: Text(title, style: context.textTheme.titleLarge),
+              )
             else
               const SizedBox(),
             if (showDivider) ...[

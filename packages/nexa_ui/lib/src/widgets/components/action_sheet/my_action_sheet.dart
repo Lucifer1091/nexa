@@ -380,6 +380,9 @@ class MyActionSheet {
     final route = MySlidePopupRoute<void>(
       isDismissible: showOverlay && closeOnOverlayClick,
       modalBarrierColor: showOverlay ? null : Colors.transparent,
+      // Named by its description; Escape closes it like the cancel button.
+      semanticLabel: description,
+      dismissOnEscape: true,
       builder: (context) {
         switch (theme) {
           case MyActionSheetTheme.list:

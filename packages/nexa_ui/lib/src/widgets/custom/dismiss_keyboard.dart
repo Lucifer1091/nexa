@@ -26,6 +26,9 @@ class MyDismissKeyboard extends StatelessWidget {
   Widget build(BuildContext context) {
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
+      // Not an action for screen readers: it would put a tap action on the
+      // whole subtree and mislabel the screen as tappable.
+      excludeFromSemantics: true,
       onTap: () {
         final FocusScopeNode currentFocus = FocusScope.of(context);
         if (!currentFocus.hasPrimaryFocus &&

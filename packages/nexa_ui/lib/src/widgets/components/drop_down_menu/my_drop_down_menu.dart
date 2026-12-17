@@ -177,7 +177,14 @@ class _MyDropDownMenuState extends State<MyDropDownMenu> {
           children: widget.children,
         );
       },
-      child: widget.triggerBuilder(context, controller, controller.isOpen),
+      // The trigger reports whether the menu is open, merged into the
+      // trigger's own node (usually a button).
+      child: MergeSemantics(
+        child: Semantics(
+          expanded: controller.isOpen,
+          child: widget.triggerBuilder(context, controller, controller.isOpen),
+        ),
+      ),
     );
   }
 }

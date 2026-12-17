@@ -110,7 +110,12 @@ class _MyProgressPageState extends State<MyProgressPage> {
   }
 
   Widget _buildInsideLabelLinear(BuildContext context) {
-    return MyProgress(type: MyProgressType.linear, value: 0.8);
+    // Screen readers read "Upload, 80%".
+    return MyProgress(
+      type: MyProgressType.linear,
+      value: 0.8,
+      semanticsLabel: 'Upload',
+    );
   }
 
   Widget _buildCircle(BuildContext context) {

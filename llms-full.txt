@@ -18,7 +18,7 @@ Never import `package:nexa_*/src/...`.
 
 ## Public entrypoints
 
-- `package:nexa/nexa.dart` — 936 symbols
+- `package:nexa/nexa.dart` — 938 symbols
 - `package:nexa_core/date.dart` — 13 symbols
 - `package:nexa_core/duration.dart` — 1 symbols
 - `package:nexa_core/iterable.dart` — 21 symbols
@@ -35,11 +35,11 @@ Never import `package:nexa_*/src/...`.
 - `package:nexa_theme/localization.dart` — 4 symbols
 - `package:nexa_theme/nexa_theme.dart` — 54 symbols
 - `package:nexa_theme/themes.dart` — 41 symbols
-- `package:nexa_ui/components.dart` — 637 symbols
+- `package:nexa_ui/components.dart` — 639 symbols
 - `package:nexa_ui/components/actions.dart` — 33 symbols
-- `package:nexa_ui/components/data_display.dart` — 111 symbols
+- `package:nexa_ui/components/data_display.dart` — 112 symbols
 - `package:nexa_ui/components/feedback.dart` — 99 symbols
-- `package:nexa_ui/components/forms.dart` — 165 symbols
+- `package:nexa_ui/components/forms.dart` — 166 symbols
 - `package:nexa_ui/components/media.dart` — 23 symbols
 - `package:nexa_ui/components/navigation.dart` — 93 symbols
 - `package:nexa_ui/extensions/context.dart` — 5 symbols
@@ -48,7 +48,7 @@ Never import `package:nexa_*/src/...`.
 - `package:nexa_ui/extensions/widget.dart` — 9 symbols
 - `package:nexa_ui/files.dart` — 1 symbols
 - `package:nexa_ui/layout.dart` — 11 symbols
-- `package:nexa_ui/nexa_ui.dart` — 866 symbols
+- `package:nexa_ui/nexa_ui.dart` — 868 symbols
 - `package:nexa_ui/theme.dart` — 49 symbols
 - `package:nexa_ui/utilities.dart` — 151 symbols
 
@@ -2039,7 +2039,12 @@ variants, sizes and shapes.
 Choose the look with [type], [size] and [shape]; show a label with [text] or
 a custom [child], optionally with an [icon]. The button is disabled when
 [enabled] is false. The button reports taps through [onTap] and supports
-keyboard activation with Enter.
+keyboard activation with Enter and Space.
+
+Screen readers announce it as a button, disabled when [enabled] is false.
+An icon-only button needs a [semanticLabel]. On touch platforms the tap
+area grows to at least 48x48 logical pixels around the painted button (see
+[tapTargetSize]).
 
 ```dart
 MyButton(
@@ -2052,17 +2057,19 @@ MyButton(
 
 Owned public members:
 - `State<StatefulWidget> createState ()`
-- `const MyButton ({super.key, this.text, this.child, this.enabled = true, this.isExpanded = false, this.isFloating = false, this.size = MyButtonSize.medium, this.type = MyButtonType.primary, this.shape = MyButtonShape.rectangle, this.style, this.textStyle, this.gradient, this.shadows, this.focus = const MyFocusableParams(), this.onTap, this.onLongPress, this.icon, this.iconWidget, this.iconTextSpacing, this.iconPosition = MyButtonIconPosition.start, this.width, this.height, this.margin, this.padding})`
+- `const MyButton ({super.key, this.text, this.child, this.enabled = true, this.isExpanded = false, this.isFloating = false, this.size = MyButtonSize.medium, this.type = MyButtonType.primary, this.shape = MyButtonShape.rectangle, this.style, this.textStyle, this.gradient, this.shadows, this.focus = const MyFocusableParams(), this.onTap, this.onLongPress, this.icon, this.iconWidget, this.iconTextSpacing, this.iconPosition = MyButtonIconPosition.start, this.width, this.height, this.margin, this.padding, this.semanticLabel, this.tapTargetSize})`
 - `final EdgeInsetsGeometry? margin;`
 - `final EdgeInsetsGeometry? padding;`
 - `final Gradient? gradient;`
 - `final IconData? icon;`
 - `final List<BoxShadow>? shadows;`
+- `final MaterialTapTargetSize? tapTargetSize;`
 - `final MyButtonIconPosition? iconPosition;`
 - `final MyButtonShape shape;`
 - `final MyButtonSize size;`
 - `final MyButtonType type;`
 - `final MyFocusableParams focus;`
+- `final String? semanticLabel;`
 - `final String? text;`
 - `final TextStyle? textStyle;`
 - `final Transformer<Set<WidgetState>, MyButtonStyle>? style;`
@@ -2185,7 +2192,7 @@ It displays favorite icon for in favorite and favorite_border for else.
 
 Owned public members:
 - `State<MyFavoriteButton> createState ()`
-- `const MyFavoriteButton ({super.key, this.enabled = true, this.selected = false, this.onChanged, this.icon, this.iconColor = Colors.red, this.selectedIcon, this.selectedIconColor = Colors.red, this.duration = const Duration(milliseconds: 350), this.iconSize, this.focus = const MyFocusableParams(), this.width, this.height, this.size = MyButtonSize.medium, this.type = MyButtonType.ghost, this.shape = MyButtonShape.circle, this.padding})`
+- `const MyFavoriteButton ({super.key, this.enabled = true, this.selected = false, this.onChanged, this.icon, this.iconColor = Colors.red, this.selectedIcon, this.selectedIconColor = Colors.red, this.duration = const Duration(milliseconds: 350), this.iconSize, this.focus = const MyFocusableParams(), this.width, this.height, this.size = MyButtonSize.medium, this.type = MyButtonType.ghost, this.shape = MyButtonShape.circle, this.padding, this.semanticLabel = 'Favorite', this.tapTargetSize})`
 - `final BoolCallback? onChanged;`
 - `final Color iconColor;`
 - `final Color selectedIconColor;`
@@ -2193,10 +2200,12 @@ Owned public members:
 - `final EdgeInsetsGeometry? padding;`
 - `final IconData? icon;`
 - `final IconData? selectedIcon;`
+- `final MaterialTapTargetSize? tapTargetSize;`
 - `final MyButtonShape shape;`
 - `final MyButtonSize size;`
 - `final MyButtonType type;`
 - `final MyFocusableParams focus;`
+- `final String semanticLabel;`
 - `final bool enabled;`
 - `final bool selected;`
 - `final double? height;`
@@ -2710,6 +2719,10 @@ It can be used on its own, or inside a [MyCheckboxGroup] when it has an
 [id]. The indicator is customized with [shape], [size] and the color
 properties; [cardMode] draws it as a selectable card instead.
 
+Screen readers read the whole row as one checkbox: checked, unchecked or
+mixed (with [tristate]), labelled by its title and subtitle. It can be
+focused and toggled with Enter or Space.
+
 ```dart
 MyCheckbox(
   title: 'Accept terms',
@@ -3085,7 +3098,7 @@ import 'package:nexa_ui/components/forms.dart';
 
 ### Related public symbols
 
-`MyColorHistoryController`, `MyColorPicker`, `MyColorPickerController`, `MyColorPickerFormField`, `MyColorPickerMode`, `MyColorPickerPresentation`, `MyEyeDropperLayer`, `MyEyeDropperLayerState`, `MyEyeDropperPreviewLabelBuilder`, `MyRecentColorsScope`
+`MyColorHistoryController`, `MyColorPicker`, `MyColorPickerController`, `MyColorPickerFormField`, `MyColorPickerMode`, `MyColorPickerPresentation`, `MyColorPickerSemanticLabels`, `MyEyeDropperLayer`, `MyEyeDropperLayerState`, `MyEyeDropperPreviewLabelBuilder`, `MyRecentColorsScope`
 
 ### `MyColorHistoryController`
 
@@ -3130,13 +3143,14 @@ MyColorPicker(
 
 Owned public members:
 - `State<MyColorPicker> createState ()`
-- `const MyColorPicker ({required this.value, super.key, this.controller, this.onChanged, this.onChanging, this.enabled = true, this.showAlpha = false, this.showLabel = false, this.showHistory = true, this.enableEyeDropper = true, this.initialMode = MyColorPickerMode.rgb, this.presentation = MyColorPickerPresentation.popover, this.placeholder, this.dialogTitle, this.popoverAnchor, this.popoverPadding, this.popoverGroupId, this.width})`
+- `const MyColorPicker ({required this.value, super.key, this.controller, this.onChanged, this.onChanging, this.enabled = true, this.showAlpha = false, this.showLabel = false, this.showHistory = true, this.enableEyeDropper = true, this.initialMode = MyColorPickerMode.rgb, this.presentation = MyColorPickerPresentation.popover, this.placeholder, this.dialogTitle, this.popoverAnchor, this.popoverPadding, this.popoverGroupId, this.width, this.semanticLabels = const MyColorPickerSemanticLabels()})`
 - `final Color value;`
 - `final EdgeInsetsGeometry? popoverPadding;`
 - `final MyAnchorBase? popoverAnchor;`
 - `final MyColorPickerController? controller;`
 - `final MyColorPickerMode initialMode;`
 - `final MyColorPickerPresentation presentation;`
+- `final MyColorPickerSemanticLabels semanticLabels;`
 - `final Object? popoverGroupId;`
 - `final ValueChanged<Color>? onChanged;`
 - `final ValueChanged<Color>? onChanging;`
@@ -3208,6 +3222,32 @@ Owned public members:
 - `dialog`
 - `inline`
 - `popover`
+
+### `MyColorPickerSemanticLabels`
+
+- Kind: class
+- Import: `package:nexa_ui/components/forms.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/color_picker/my_color_picker.dart`
+- Signature: `@immutable class MyColorPickerSemanticLabels`
+
+What screen readers announce for the parts of a [MyColorPicker] panel
+that have no visible text.
+
+Every string defaults to English; pass translated ones through
+[MyColorPicker.semanticLabels].
+
+Owned public members:
+- `bool operator == (Object other)`
+- `const MyColorPickerSemanticLabels ({this.hue = 'Hue', this.opacity = 'Opacity', this.colorPlane = 'Color', this.saturation = 'Saturation', this.brightness = 'Brightness', this.lightness = 'Lightness', this.pickFromScreen = 'Pick a color from the screen', this.recentColors = 'Recent colors'})`
+- `final String brightness;`
+- `final String colorPlane;`
+- `final String hue;`
+- `final String lightness;`
+- `final String opacity;`
+- `final String pickFromScreen;`
+- `final String recentColors;`
+- `final String saturation;`
+- `int get hashCode`
 
 ### `MyEyeDropperLayer`
 
@@ -4214,6 +4254,7 @@ Owned public members:
 - `final String? initialValue;`
 - `final String? placeholder;`
 - `final String? restorationId;`
+- `final String? semanticLabel;`
 - `final TapRegionCallback? onTapOutside;`
 - `final TapRegionUpCallback? onTapUpOutside;`
 - `final TextAlign textAlign;`
@@ -4403,11 +4444,16 @@ OTP, managing focus and input across multiple single-character inputs. It
 integrates with [MyTheme] for consistent styling and supports custom
 formatting and behavior.
 
+Screen readers announce each slot as a text field labelled by its position,
+"Digit 1 of 6" by default (see [slotSemanticLabel]). The left and right
+arrow keys move between slots.
+
 Owned public members:
 - `State<MyOtp> createState ()`
-- `const MyOtp ({required this.maxLength, required this.children, super.key, this.enabled = true, this.readOnly = false, this.gap, this.jumpToNextWhenFilled = true, this.onChanged, this.inputFormatters, this.keyboardType, this.initialValue})`
+- `const MyOtp ({required this.maxLength, required this.children, super.key, this.enabled = true, this.readOnly = false, this.gap, this.jumpToNextWhenFilled = true, this.onChanged, this.inputFormatters, this.keyboardType, this.initialValue, this.slotSemanticLabel})`
 - `final List<TextInputFormatter>? inputFormatters;`
 - `final List<Widget> children;`
+- `final String Function(int index, int count)? slotSemanticLabel;`
 - `final String? initialValue;`
 - `final TextInputType? keyboardType;`
 - `final ValueChanged<String>? onChanged;`
@@ -4629,6 +4675,10 @@ that starts with `+` selects the matching country by its dial code and
 strips it from the text. [onChanged] receives a [MyPhoneNumber] when the
 text changes.
 
+Screen readers announce the country selector as a button named after the
+selected country ("Country: United Kingdom"), expanded while the list is
+open; the flag is not read. The dial code is read before the number field.
+
 ```dart
 MyPhoneInput(
   initialCountry: MyCountry.fromCountryCode('GB'),
@@ -4742,6 +4792,9 @@ A picker whose columns depend on the selection of the previous columns.
 Usually shown with [MyPicker.showMultiLinkedPicker]. Changing a column
 resets the columns to its right to their first option.
 
+Screen readers announce each column as an adjustable value (its selected
+row) that swiping up or down moves by one row.
+
 Owned public members:
 - `State<StatefulWidget> createState ()`
 - `const MyMultiLinkedPicker ({required this.onConfirm, required this.selectedData, required this.data, required this.columnNum, this.title, this.onCancel, this.pickerHeight = 200, this.pickerItemCount = 5, this.customSelectWidget, this.trailingText, this.leadingText, this.centerTextStyle, this.titleHeight, this.topPadding, this.startPadding, this.endPadding, this.titleDividerColor, this.backgroundColor, this.topRadius, this.padding, this.itemDistanceCalculator, this.itemBuilder, super.key})`
@@ -4804,6 +4857,9 @@ A bottom-sheet style picker with one scrolling column for each list in
 
 Usually shown with [MyPicker.showMultiPicker]. The confirm button calls
 [onConfirm] with the selected index of each column.
+
+Screen readers announce each column as an adjustable value (its selected
+row) that swiping up or down moves by one row.
 
 Owned public members:
 - `Widget build (BuildContext context)`
@@ -4962,6 +5018,11 @@ All fields common with [MyCheckbox] have the same meaning. Usually used
 inside a [MyRadioGroup], which keeps at most one radio selected. [cardMode]
 defaults to false and [showDivider] to true.
 
+Screen readers announce it as a radio button in a group, checked or not.
+It is selected with Enter or Space; inside a [MyRadioGroup] the arrow keys
+move the selection (and focus) to the previous or next radio, wrapping
+around.
+
 Owned public members:
 - `State<StatefulWidget> createState ()`
 - `Widget buildDefaultIcon (BuildContext context, MyCheckboxGroupState? groupState, bool? isSelected)`
@@ -5023,6 +5084,8 @@ the selected radio.
 
 Owned public members:
 - `Widget build (BuildContext context)`
+- `void didChangeDependencies ()`
+- `void dispose ()`
 
 ### `MyRadioStyle`
 
@@ -5094,15 +5157,25 @@ Shows a row of icons, such as stars, that displays and edits a rating.
 The rating is between 0 and [maxRating], and supports half steps when
 [allowHalfRating] is true. Changes are reported to [onRatingChanged].
 
+Screen readers announce it as an adjustable slider whose value is the
+rating ("3 of 5" by default, see [semanticFormatterCallback]), labelled by
+[semanticLabel]; swiping up or down changes it by one step (half a star
+with [allowHalfRating]). With the keyboard the arrow keys change it, Home
+clears it and End sets the maximum. When [isInteractive] is false it is
+announced as read-only, without adjust actions. The fill animation is
+skipped when the platform asks to reduce motion.
+
 Owned public members:
 - `State<MyRatingBar> createState ()`
-- `const MyRatingBar ({super.key, this.initialRating = 0.0, this.maxRating = 5, this.iconSize = 24.0, this.onRatingChanged, this.activeIcon = Icons.star_rounded, this.inactiveIcon = Icons.star_border_rounded, this.activeColor, this.inactiveColor, this.spacing = 4.0, this.allowHalfRating = true, this.isInteractive = true, this.showRatingText = false, this.ratingTextStyle, this.animationDuration = const Duration(milliseconds: 300), this.itemBuilder, this.direction = Axis.horizontal})`
+- `const MyRatingBar ({super.key, this.initialRating = 0.0, this.maxRating = 5, this.iconSize = 24.0, this.onRatingChanged, this.activeIcon = Icons.star_rounded, this.inactiveIcon = Icons.star_border_rounded, this.activeColor, this.inactiveColor, this.spacing = 4.0, this.allowHalfRating = true, this.isInteractive = true, this.showRatingText = false, this.ratingTextStyle, this.animationDuration = const Duration(milliseconds: 300), this.itemBuilder, this.direction = Axis.horizontal, this.semanticLabel, this.semanticFormatterCallback})`
 - `final Axis direction;`
 - `final Color? activeColor;`
 - `final Color? inactiveColor;`
 - `final Duration animationDuration;`
 - `final IconData activeIcon;`
 - `final IconData inactiveIcon;`
+- `final String Function(double rating)? semanticFormatterCallback;`
+- `final String? semanticLabel;`
 - `final TextStyle? ratingTextStyle;`
 - `final ValueChanged<double>? onRatingChanged;`
 - `final Widget Function(BuildContext, int, bool, double)? itemBuilder;`
@@ -5190,11 +5263,11 @@ extensive customization through various properties.
 
 Owned public members:
 - `MySelectState<T> createState ()`
-- `const MySelect ({this.selectedOptionBuilder, super.key, this.options, this.optionsBuilder, this.items, this.itemsBuilder, this.popoverController, this.enabled = true, this.placeholder, this.placeholderStyle, this.initialValue, this.onChanged, this.focusNode, this.closeOnTapOutside = true, this.minWidth, this.maxWidth, this.maxHeight, this.decoration, this.trailing, this.padding, this.optionsPadding, this.showScrollToBottomChevron, this.showScrollToTopChevron, this.scrollController, this.anchor, this.shadows, this.filter, this.header, this.footer, this.closeOnSelect = true, this.allowDeselection = false, this.groupId, this.itemCount, this.shrinkWrap, this.controller, this.popoverReverseDuration, this.ensureSelectedVisible, this.popupWidth = MySelectPopupWidth.matchTrigger, this.loadingBuilder, this.emptyBuilder, this.errorBuilder})`
-- `const MySelect.multiple ({this.selectedOptionsBuilder, super.key, this.options, this.optionsBuilder, this.items, this.itemsBuilder, this.popoverController, this.enabled = true, this.placeholder, this.placeholderStyle, this.initialValues = const {}, ValueChanged<Set<T>>? onChanged, this.focusNode, this.closeOnTapOutside = true, this.minWidth, this.maxWidth, this.maxHeight, this.decoration, this.trailing, this.padding, this.optionsPadding, this.showScrollToBottomChevron, this.showScrollToTopChevron, this.scrollController, this.anchor, this.shadows, this.filter, this.header, this.footer, this.allowDeselection = true, this.closeOnSelect = true, this.groupId, this.itemCount, this.shrinkWrap, this.controller, this.popoverReverseDuration, this.ensureSelectedVisible, this.popupWidth = MySelectPopupWidth.matchTrigger, this.loadingBuilder, this.emptyBuilder, this.errorBuilder, this.selectedChipBuilder})`
-- `const MySelect.multipleWithSearch ({this.selectedOptionsBuilder, super.key, this.options, this.optionsBuilder, this.items, this.itemsBuilder, this.onSearchChanged, ValueChanged<Set<T>>? onChanged, this.popoverController, this.searchDivider, this.searchInputLeading, this.searchPlaceholder, this.searchPadding, this.search, this.searchController, this.clearSearchOnClose, this.enabled = true, this.placeholder, this.placeholderStyle, this.initialValues = const {}, this.focusNode, this.closeOnTapOutside = true, this.minWidth, this.maxWidth, this.maxHeight, this.decoration, this.trailing, this.padding, this.optionsPadding, this.showScrollToBottomChevron, this.showScrollToTopChevron, this.scrollController, this.anchor, this.shadows, this.filter, this.header, this.footer, this.allowDeselection = true, this.closeOnSelect = true, this.groupId, this.itemCount, this.shrinkWrap, this.controller, this.popoverReverseDuration, this.ensureSelectedVisible, this.popupWidth = MySelectPopupWidth.matchTri...`
-- `const MySelect.raw ({required this.variant, super.key, this.options, this.optionsBuilder, this.items, this.itemsBuilder, this.selectedOptionBuilder, this.selectedOptionsBuilder, this.popoverController, this.onSearchChanged, this.searchDivider, this.searchInputLeading, this.searchPlaceholder, this.searchPadding, this.search, this.searchController, this.clearSearchOnClose, this.enabled = true, this.placeholder, this.placeholderStyle, this.initialValue, this.initialValues = const {}, this.onChanged, this.onMultipleChanged, this.focusNode, this.closeOnTapOutside = true, this.minWidth, this.maxWidth, this.maxHeight, this.decoration, this.trailing, this.padding, this.optionsPadding, this.showScrollToBottomChevron, this.showScrollToTopChevron, this.scrollController, this.anchor, this.shadows, this.filter, this.header, this.footer, this.allowDeselection = false, this.closeOnSelect = true, this.groupId, this.itemCount, this.shrinkWrap, this.controller, this.popoverReverseDuration, this.ensur...`
-- `const MySelect.withSearch ({this.selectedOptionBuilder, super.key, this.options, this.optionsBuilder, this.items, this.itemsBuilder, this.onSearchChanged, this.onChanged, this.popoverController, this.searchDivider, this.searchInputLeading, this.searchPlaceholder, this.searchPadding, this.search, this.searchController, this.clearSearchOnClose, this.enabled = true, this.placeholder, this.placeholderStyle, this.initialValue, this.focusNode, this.closeOnTapOutside = true, this.minWidth, this.maxWidth, this.maxHeight, this.decoration, this.trailing, this.padding, this.optionsPadding, this.showScrollToBottomChevron, this.showScrollToTopChevron, this.scrollController, this.anchor, this.shadows, this.filter, this.header, this.footer, this.closeOnSelect = true, this.allowDeselection = false, this.groupId, this.itemCount, this.shrinkWrap, this.controller, this.popoverReverseDuration, this.ensureSelectedVisible, this.popupWidth = MySelectPopupWidth.matchTrigger, this.loadingBuilder, this.empty...`
+- `const MySelect ({this.selectedOptionBuilder, super.key, this.options, this.optionsBuilder, this.items, this.itemsBuilder, this.popoverController, this.semanticLabel, this.enabled = true, this.placeholder, this.placeholderStyle, this.initialValue, this.onChanged, this.focusNode, this.closeOnTapOutside = true, this.minWidth, this.maxWidth, this.maxHeight, this.decoration, this.trailing, this.padding, this.optionsPadding, this.showScrollToBottomChevron, this.showScrollToTopChevron, this.scrollController, this.anchor, this.shadows, this.filter, this.header, this.footer, this.closeOnSelect = true, this.allowDeselection = false, this.groupId, this.itemCount, this.shrinkWrap, this.controller, this.popoverReverseDuration, this.ensureSelectedVisible, this.popupWidth = MySelectPopupWidth.matchTrigger, this.loadingBuilder, this.emptyBuilder, this.errorBuilder})`
+- `const MySelect.multiple ({this.selectedOptionsBuilder, super.key, this.options, this.optionsBuilder, this.items, this.itemsBuilder, this.popoverController, this.semanticLabel, this.enabled = true, this.placeholder, this.placeholderStyle, this.initialValues = const {}, ValueChanged<Set<T>>? onChanged, this.focusNode, this.closeOnTapOutside = true, this.minWidth, this.maxWidth, this.maxHeight, this.decoration, this.trailing, this.padding, this.optionsPadding, this.showScrollToBottomChevron, this.showScrollToTopChevron, this.scrollController, this.anchor, this.shadows, this.filter, this.header, this.footer, this.allowDeselection = true, this.closeOnSelect = true, this.groupId, this.itemCount, this.shrinkWrap, this.controller, this.popoverReverseDuration, this.ensureSelectedVisible, this.popupWidth = MySelectPopupWidth.matchTrigger, this.loadingBuilder, this.emptyBuilder, this.errorBuilder, this.selectedChipBuilder})`
+- `const MySelect.multipleWithSearch ({this.selectedOptionsBuilder, super.key, this.options, this.optionsBuilder, this.items, this.itemsBuilder, this.onSearchChanged, ValueChanged<Set<T>>? onChanged, this.popoverController, this.semanticLabel, this.searchDivider, this.searchInputLeading, this.searchPlaceholder, this.searchPadding, this.search, this.searchController, this.clearSearchOnClose, this.enabled = true, this.placeholder, this.placeholderStyle, this.initialValues = const {}, this.focusNode, this.closeOnTapOutside = true, this.minWidth, this.maxWidth, this.maxHeight, this.decoration, this.trailing, this.padding, this.optionsPadding, this.showScrollToBottomChevron, this.showScrollToTopChevron, this.scrollController, this.anchor, this.shadows, this.filter, this.header, this.footer, this.allowDeselection = true, this.closeOnSelect = true, this.groupId, this.itemCount, this.shrinkWrap, this.controller, this.popoverReverseDuration, this.ensureSelectedVisible, this.popupWidth = MySelec...`
+- `const MySelect.raw ({required this.variant, super.key, this.options, this.optionsBuilder, this.items, this.itemsBuilder, this.selectedOptionBuilder, this.selectedOptionsBuilder, this.popoverController, this.semanticLabel, this.onSearchChanged, this.searchDivider, this.searchInputLeading, this.searchPlaceholder, this.searchPadding, this.search, this.searchController, this.clearSearchOnClose, this.enabled = true, this.placeholder, this.placeholderStyle, this.initialValue, this.initialValues = const {}, this.onChanged, this.onMultipleChanged, this.focusNode, this.closeOnTapOutside = true, this.minWidth, this.maxWidth, this.maxHeight, this.decoration, this.trailing, this.padding, this.optionsPadding, this.showScrollToBottomChevron, this.showScrollToTopChevron, this.scrollController, this.anchor, this.shadows, this.filter, this.header, this.footer, this.allowDeselection = false, this.closeOnSelect = true, this.groupId, this.itemCount, this.shrinkWrap, this.controller, this.popoverReverse...`
+- `const MySelect.withSearch ({this.selectedOptionBuilder, super.key, this.options, this.optionsBuilder, this.items, this.itemsBuilder, this.onSearchChanged, this.onChanged, this.popoverController, this.semanticLabel, this.searchDivider, this.searchInputLeading, this.searchPlaceholder, this.searchPadding, this.search, this.searchController, this.clearSearchOnClose, this.enabled = true, this.placeholder, this.placeholderStyle, this.initialValue, this.focusNode, this.closeOnTapOutside = true, this.minWidth, this.maxWidth, this.maxHeight, this.decoration, this.trailing, this.padding, this.optionsPadding, this.showScrollToBottomChevron, this.showScrollToTopChevron, this.scrollController, this.anchor, this.shadows, this.filter, this.header, this.footer, this.closeOnSelect = true, this.allowDeselection = false, this.groupId, this.itemCount, this.shrinkWrap, this.controller, this.popoverReverseDuration, this.ensureSelectedVisible, this.popupWidth = MySelectPopupWidth.matchTrigger, this.loadin...`
 - `final Duration? popoverReverseDuration;`
 - `final EdgeInsetsGeometry? optionsPadding;`
 - `final EdgeInsetsGeometry? padding;`
@@ -5220,6 +5293,7 @@ Owned public members:
 - `final ScrollController? scrollController;`
 - `final Set<T> initialValues;`
 - `final String? searchPlaceholder;`
+- `final String? semanticLabel;`
 - `final T? initialValue;`
 - `final TextEditingController? searchController;`
 - `final TextStyle? placeholderStyle;`
@@ -5307,7 +5381,7 @@ the [MySelectVariant] explicitly. Remaining parameters are forwarded to
 
 Owned public members:
 - `MyFormBuilderFieldState<MySelectFormField<T>, T> createState ()`
-- `MySelectFormField ({required MySelectedOptionBuilder<T> selectedOptionBuilder, super.id, super.key, super.onSaved, super.forceErrorText, super.label, super.error, super.description, super.onChanged, super.valueTransformer, super.onReset, super.enabled, super.autovalidateMode, super.restorationId, super.initialValue, super.focusNode, super.validator, Iterable<Widget>? options, Widget? Function(BuildContext, int)? optionsBuilder, MySelectItemDelegate? items, MySelectItemsBuilder<T>? itemsBuilder, Widget? placeholder, bool closeOnTapOutside = true, double? minWidth, double? maxWidth, double? maxHeight, MyDecoration? decoration, Widget? trailing, EdgeInsetsGeometry? padding, EdgeInsetsGeometry? optionsPadding, bool? showScrollToTopChevron, bool? showScrollToBottomChevron, ScrollController? scrollController, MyAnchorBase? anchor, ImageFilter? filter, MyPopoverController? popoverController, Widget? header, Widget? footer, bool allowDeselection = false, bool closeOnSelect = true, Object? g...`
+- `MySelectFormField ({required MySelectedOptionBuilder<T> selectedOptionBuilder, super.id, super.key, super.onSaved, super.forceErrorText, super.label, super.error, super.description, super.onChanged, super.valueTransformer, super.onReset, super.enabled, super.autovalidateMode, super.restorationId, super.initialValue, super.focusNode, super.validator, Iterable<Widget>? options, Widget? Function(BuildContext, int)? optionsBuilder, MySelectItemDelegate? items, MySelectItemsBuilder<T>? itemsBuilder, Widget? placeholder, bool closeOnTapOutside = true, double? minWidth, double? maxWidth, double? maxHeight, MyDecoration? decoration, Widget? trailing, EdgeInsetsGeometry? padding, EdgeInsetsGeometry? optionsPadding, bool? showScrollToTopChevron, bool? showScrollToBottomChevron, ScrollController? scrollController, MyAnchorBase? anchor, ImageFilter? filter, MyPopoverController? popoverController, String? semanticLabel, Widget? header, Widget? footer, bool allowDeselection = false, bool closeOnS...`
 - `MySelectFormField.raw ({required MySelectVariant variant, required MySelectedOptionBuilder<T> selectedOptionBuilder, super.id, super.key, super.onSaved, super.forceErrorText, super.label, super.error, super.description, super.onChanged, super.valueTransformer, super.onReset, super.enabled, super.autovalidateMode, super.restorationId, super.initialValue, super.focusNode, super.validator, Iterable<Widget>? options, Widget? Function(BuildContext, int)? optionsBuilder, MySelectItemDelegate? items, MySelectItemsBuilder<T>? itemsBuilder, ValueChanged<String>? onSearchChanged, Widget? placeholder, bool closeOnTapOutside = true, double? minWidth, double? maxWidth, double? maxHeight, MyDecoration? decoration, Widget? trailing, EdgeInsetsGeometry? padding, EdgeInsetsGeometry? optionsPadding, bool? showScrollToTopChevron, bool? showScrollToBottomChevron, ScrollController? scrollController, MyAnchorBase? anchor, ImageFilter? filter, Widget? searchDivider, Widget? searchInputLeading, String? sea...`
 - `MySelectFormField.withSearch ({required MySelectedOptionBuilder<T> selectedOptionBuilder, super.id, super.key, super.onSaved, super.forceErrorText, super.label, super.error, super.description, super.onChanged, super.valueTransformer, super.onReset, super.enabled, super.autovalidateMode, super.restorationId, super.initialValue, super.focusNode, super.validator, Iterable<Widget>? options, Widget? Function(BuildContext, int)? optionsBuilder, MySelectItemDelegate? items, MySelectItemsBuilder<T>? itemsBuilder, ValueChanged<String>? onSearchChanged, Widget? placeholder, bool closeOnTapOutside = true, double? minWidth, double? maxWidth, double? maxHeight, MyDecoration? decoration, Widget? trailing, EdgeInsetsGeometry? padding, EdgeInsetsGeometry? optionsPadding, bool? showScrollToTopChevron, bool? showScrollToBottomChevron, ScrollController? scrollController, MyAnchorBase? anchor, ImageFilter? filter, Widget? searchDivider, Widget? searchInputLeading, String? searchPlaceholder, EdgeInsetsG...`
 - `final MySelectController<T>? controller;`
@@ -5401,7 +5475,7 @@ search field in the popup, or [MySelectMultipleFormField.raw] to pick the
 
 Owned public members:
 - `MyFormBuilderFieldState<MySelectMultipleFormField<T>, Set<T>> createState ()`
-- `MySelectMultipleFormField ({MySelectedOptionBuilder<List<T>>? selectedOptionsBuilder, super.id, super.key, super.onSaved, super.forceErrorText, super.label, super.error, super.description, super.onChanged, super.valueTransformer, super.onReset, super.enabled, super.autovalidateMode, super.restorationId, super.initialValue, super.focusNode, super.validator, Iterable<Widget>? options, Widget? Function(BuildContext, int)? optionsBuilder, MySelectItemDelegate? items, MySelectItemsBuilder<T>? itemsBuilder, Widget? placeholder, bool closeOnTapOutside = true, double? minWidth, double? maxWidth, double? maxHeight, MyDecoration? decoration, Widget? trailing, EdgeInsetsGeometry? padding, EdgeInsetsGeometry? optionsPadding, bool? showScrollToTopChevron, bool? showScrollToBottomChevron, ScrollController? scrollController, MyAnchorBase? anchor, ImageFilter? filter, MyPopoverController? popoverController, Widget? header, Widget? footer, bool closeOnSelect = true, bool allowDeselection = true, thi...`
+- `MySelectMultipleFormField ({MySelectedOptionBuilder<List<T>>? selectedOptionsBuilder, super.id, super.key, super.onSaved, super.forceErrorText, super.label, super.error, super.description, super.onChanged, super.valueTransformer, super.onReset, super.enabled, super.autovalidateMode, super.restorationId, super.initialValue, super.focusNode, super.validator, Iterable<Widget>? options, Widget? Function(BuildContext, int)? optionsBuilder, MySelectItemDelegate? items, MySelectItemsBuilder<T>? itemsBuilder, Widget? placeholder, bool closeOnTapOutside = true, double? minWidth, double? maxWidth, double? maxHeight, MyDecoration? decoration, Widget? trailing, EdgeInsetsGeometry? padding, EdgeInsetsGeometry? optionsPadding, bool? showScrollToTopChevron, bool? showScrollToBottomChevron, ScrollController? scrollController, MyAnchorBase? anchor, ImageFilter? filter, MyPopoverController? popoverController, String? semanticLabel, Widget? header, Widget? footer, bool closeOnSelect = true, bool allow...`
 - `MySelectMultipleFormField.raw ({required MySelectVariant variant, MySelectedOptionBuilder<List<T>>? selectedOptionsBuilder, super.id, super.key, super.onSaved, super.forceErrorText, super.label, super.error, super.description, super.onChanged, super.valueTransformer, super.onReset, super.enabled, super.autovalidateMode, super.restorationId, super.initialValue, super.focusNode, super.validator, Iterable<Widget>? options, Widget? Function(BuildContext, int)? optionsBuilder, MySelectItemDelegate? items, MySelectItemsBuilder<T>? itemsBuilder, ValueChanged<String>? onSearchChanged, Widget? placeholder, bool closeOnTapOutside = true, double? minWidth, double? maxWidth, double? maxHeight, MyDecoration? decoration, Widget? trailing, EdgeInsetsGeometry? padding, EdgeInsetsGeometry? optionsPadding, bool? showScrollToTopChevron, bool? showScrollToBottomChevron, ScrollController? scrollController, MyAnchorBase? anchor, ImageFilter? filter, Widget? searchDivider, Widget? searchInputLeading, Stri...`
 - `MySelectMultipleFormField.withSearch ({MySelectedOptionBuilder<List<T>>? selectedOptionsBuilder, super.id, super.key, super.onSaved, super.forceErrorText, super.label, super.error, super.description, super.onChanged, super.valueTransformer, super.onReset, super.enabled, super.autovalidateMode, super.restorationId, super.initialValue, super.focusNode, super.validator, Iterable<Widget>? options, Widget? Function(BuildContext, int)? optionsBuilder, MySelectItemDelegate? items, MySelectItemsBuilder<T>? itemsBuilder, ValueChanged<String>? onSearchChanged, Widget? placeholder, bool closeOnTapOutside = true, double? minWidth, double? maxWidth, double? maxHeight, MyDecoration? decoration, Widget? trailing, EdgeInsetsGeometry? padding, EdgeInsetsGeometry? optionsPadding, bool? showScrollToTopChevron, bool? showScrollToBottomChevron, ScrollController? scrollController, MyAnchorBase? anchor, ImageFilter? filter, Widget? searchDivider, Widget? searchInputLeading, String? searchPlaceholder, Edge...`
 - `final MySelectController<T>? controller;`
@@ -5754,6 +5828,9 @@ The range, divisions, value texts and track style come from
 [sliderThemeData]; by default the range is 0 to 1. The slider is disabled
 when [onChanged] is null.
 
+Each thumb is announced as its own adjustable slider with its value (as a
+percentage unless [semanticFormatterCallback] is given).
+
 ```dart
 MyRangeSlider(
   value: _range,
@@ -5763,10 +5840,11 @@ MyRangeSlider(
 
 Owned public members:
 - `State<StatefulWidget> createState ()`
-- `const MyRangeSlider ({required this.value, super.key, this.boxDecoration, this.onChanged, this.sliderThemeData, this.leadingLabel, this.trailingLabel, this.onChangeStart, this.onChangeEnd, this.onTap, this.onThumbTextTap})`
+- `const MyRangeSlider ({required this.value, super.key, this.boxDecoration, this.onChanged, this.sliderThemeData, this.leadingLabel, this.trailingLabel, this.onChangeStart, this.onChangeEnd, this.onTap, this.onThumbTextTap, this.semanticFormatterCallback})`
 - `final Decoration? boxDecoration;`
 - `final MySliderThemeData? sliderThemeData;`
 - `final RangeValues value;`
+- `final SemanticFormatterCallback? semanticFormatterCallback;`
 - `final String? leadingLabel;`
 - `final String? trailingLabel;`
 - `final ValueChanged<RangeValues>? onChangeEnd;`
@@ -5961,6 +6039,10 @@ The range, divisions, value texts and track style come from
 [sliderThemeData]; by default the range is 0 to 1. The slider is disabled
 when [onChanged] is null.
 
+Screen readers announce an adjustable slider with its value (as a
+percentage unless [semanticFormatterCallback] is given) and swipe it up or
+down; with the keyboard the arrow keys move it once it has focus.
+
 ```dart
 MySlider(
   value: _value,
@@ -5976,10 +6058,12 @@ MySlider(
 
 Owned public members:
 - `State<StatefulWidget> createState ()`
-- `const MySlider ({required this.value, super.key, this.boxDecoration, this.onChanged, this.sliderThemeData, this.leadingLabel, this.trailingLabel, this.onChangeStart, this.onChangeEnd, this.onTap, this.onThumbTextTap})`
+- `const MySlider ({required this.value, super.key, this.boxDecoration, this.onChanged, this.sliderThemeData, this.leadingLabel, this.trailingLabel, this.onChangeStart, this.onChangeEnd, this.onTap, this.onThumbTextTap, this.semanticLabel, this.semanticFormatterCallback})`
 - `final Decoration? boxDecoration;`
 - `final MySliderThemeData? sliderThemeData;`
+- `final SemanticFormatterCallback? semanticFormatterCallback;`
 - `final String? leadingLabel;`
+- `final String? semanticLabel;`
 - `final String? trailingLabel;`
 - `final ValueChanged<double>? onChangeEnd;`
 - `final ValueChanged<double>? onChangeStart;`
@@ -6124,6 +6208,14 @@ value and a button that increases it.
 The value changes by [step] per tap and is kept between [min] and [max]; the
 user can also type a number unless [disableInput] is true.
 
+For screen readers the stepper is an adjustable value (labelled by
+[semanticLabel]) that swiping up or down changes by [step]; the buttons
+are labelled "Decrease" and "Increase" (see [decreaseSemanticLabel] and
+[increaseSemanticLabel]), and the new value is announced after a button
+press. The buttons can be focused and pressed with Enter or Space. On
+touch platforms their tap area grows to at least 48x48 logical pixels (see
+[tapTargetSize]).
+
 ```dart
 MyStepper(
   min: 1,
@@ -6135,12 +6227,16 @@ MyStepper(
 
 Owned public members:
 - `State<MyStepper> createState ()`
-- `const MyStepper ({super.key, this.disableInput = false, this.disabled = false, this.inputWidth, this.eventController, this.max = 100, this.min = 0, this.size = MyStepperSize.medium, this.step = 1, this.theme = MyStepperTheme.normal, this.value = 0, this.defaultValue = 0, this.onBlur, this.onChange, this.onOverlimit, this.controller})`
+- `const MyStepper ({super.key, this.disableInput = false, this.disabled = false, this.inputWidth, this.eventController, this.max = 100, this.min = 0, this.size = MyStepperSize.medium, this.step = 1, this.theme = MyStepperTheme.normal, this.value = 0, this.defaultValue = 0, this.onBlur, this.onChange, this.onOverlimit, this.controller, this.semanticLabel, this.decreaseSemanticLabel = 'Decrease', this.increaseSemanticLabel = 'Increase', this.tapTargetSize})`
+- `final MaterialTapTargetSize? tapTargetSize;`
 - `final MyStepperController? controller;`
 - `final MyStepperOverlimitFunction? onOverlimit;`
 - `final MyStepperSize size;`
 - `final MyStepperTheme theme;`
 - `final StreamController<MyStepperEventType>? eventController;`
+- `final String decreaseSemanticLabel;`
+- `final String increaseSemanticLabel;`
+- `final String? semanticLabel;`
 - `final ValueChanged<int>? onChange;`
 - `final VoidCallback? onBlur;`
 - `final bool disableInput;`
@@ -6192,10 +6288,12 @@ A button of a [MyStepper] that decreases or increases the value.
 
 Owned public members:
 - `Widget build (BuildContext context)`
-- `const MyStepperIconButton ({required this.type, super.key, this.onTap, this.size = MyStepperSize.medium, this.disabled = false, this.theme = MyStepperTheme.normal})`
+- `const MyStepperIconButton ({required this.type, super.key, this.onTap, this.size = MyStepperSize.medium, this.disabled = false, this.theme = MyStepperTheme.normal, this.semanticLabel, this.tapTargetSize})`
+- `final MaterialTapTargetSize? tapTargetSize;`
 - `final MyStepperIconType type;`
 - `final MyStepperSize size;`
 - `final MyStepperTheme theme;`
+- `final String? semanticLabel;`
 - `final VoidCallback? onTap;`
 - `final bool disabled;`
 
@@ -6383,6 +6481,11 @@ content on the thumb.
 The switch follows [isOn] whenever the widget is rebuilt. Its
 [onChanged] callback returns whether the change was handled externally.
 
+Screen readers announce it as a switch that is on or off, labelled by
+[semanticLabel]; the thumb text and icon are not read. It can be focused
+and toggled with Enter or Space. On touch platforms the tap area grows to
+at least 48x48 logical pixels around the track (see [tapTargetSize]).
+
 ```dart
 MySwitch(
   isOn: _enabled,
@@ -6395,16 +6498,18 @@ MySwitch(
 
 Owned public members:
 - `State<StatefulWidget> createState ()`
-- `const MySwitch ({super.key, this.enable = true, this.isOn = false, this.size = MySwitchSize.medium, this.type = MySwitchType.fill, this.trackOnColor, this.trackOffColor, this.thumbContentOnColor, this.thumbContentOffColor, this.thumbContentOnFont, this.thumbContentOffFont, this.onChanged, this.openText, this.closeText})`
+- `const MySwitch ({super.key, this.enable = true, this.isOn = false, this.size = MySwitchSize.medium, this.type = MySwitchType.fill, this.trackOnColor, this.trackOffColor, this.thumbContentOnColor, this.thumbContentOffColor, this.thumbContentOnFont, this.thumbContentOffFont, this.onChanged, this.openText, this.closeText, this.semanticLabel, this.tapTargetSize})`
 - `final Color? thumbContentOffColor;`
 - `final Color? thumbContentOnColor;`
 - `final Color? trackOffColor;`
 - `final Color? trackOnColor;`
+- `final MaterialTapTargetSize? tapTargetSize;`
 - `final MyOnSwitchChanged? onChanged;`
 - `final MySwitchSize? size;`
 - `final MySwitchType? type;`
 - `final String? closeText;`
 - `final String? openText;`
+- `final String? semanticLabel;`
 - `final TextStyle? thumbContentOffFont;`
 - `final TextStyle? thumbContentOnFont;`
 - `final bool enable;`
@@ -6664,6 +6769,15 @@ replacements through [onChange]; update [files] in response. Picking goes
 through the [MyPlatformDelegate] installed with `MyUILayer(platform: ...)`
 (for example `MyPlatformServices` from nexa_services).
 
+For screen readers the add box is a button labelled
+[MyTranslations.uploadImage] (or [MyTranslations.uploadFile] when only
+videos are accepted; see [addSemanticsLabel]). Each thumbnail reads its
+file name and, while uploading, its progress as a value; its delete button
+reads [deleteSemanticsLabel]. When a file finishes uploading or fails, the
+result is announced. The add box and the delete buttons can be focused and
+activated with the keyboard, and each delete button takes a 48 by 48 pixel
+area in the corner of its thumbnail.
+
 ```dart
 MyUpload(
   files: files,
@@ -6687,7 +6801,7 @@ MyUpload(
 
 Owned public members:
 - `State<MyUpload> createState ()`
-- `const MyUpload ({required this.files, super.key, this.max = 0, this.mediaType = const [MyUploadMediaType.image, MyUploadMediaType.video], this.sizeLimit, this.onCancel, this.onError, this.onValidate, this.onClick, this.onMaxLimitReached, this.onChange, this.multiple = false, this.width = 80.0, this.height = 80.0, this.type = MyUploadBoxType.roundedSquare, this.disabled = false, this.enabledReplaceType = false, this.wrapSpacing, this.wrapRunSpacing, this.wrapAlignment, this.addIcon})`
+- `const MyUpload ({required this.files, super.key, this.max = 0, this.mediaType = const [MyUploadMediaType.image, MyUploadMediaType.video], this.sizeLimit, this.onCancel, this.onError, this.onValidate, this.onClick, this.onMaxLimitReached, this.onChange, this.multiple = false, this.width = 80.0, this.height = 80.0, this.type = MyUploadBoxType.roundedSquare, this.disabled = false, this.enabledReplaceType = false, this.wrapSpacing, this.wrapRunSpacing, this.wrapAlignment, this.addIcon, this.addSemanticsLabel, this.deleteSemanticsLabel, this.uploadedSemanticsLabel})`
 - `final IconData? addIcon;`
 - `final List<MyUploadFile> files;`
 - `final List<MyUploadMediaType> mediaType;`
@@ -6696,6 +6810,9 @@ Owned public members:
 - `final MyUploadErrorEvent? onError;`
 - `final MyUploadValidatorEvent? onValidate;`
 - `final MyUploadValueChangedEvent? onChange;`
+- `final String Function(String fileName)? deleteSemanticsLabel;`
+- `final String Function(String fileName)? uploadedSemanticsLabel;`
+- `final String? addSemanticsLabel;`
 - `final VoidCallback? onCancel;`
 - `final VoidCallback? onMaxLimitReached;`
 - `final WrapAlignment? wrapAlignment;`
@@ -7355,6 +7472,9 @@ Shows an icon, a [title], a [subtitle] and, when [action] or [onAction] is
 given, a retry button. The named constructors preset the texts for common
 cases.
 
+Screen readers skip the icon and read the title as a heading, announced
+when the message appears (a live region).
+
 ```dart
 MyError.noInternet(onAction: () => reload())
 ```
@@ -7541,12 +7661,13 @@ const MyLoader(text: 'Loading', icon: MyLoaderIcon.dots)
 Owned public members:
 - `Widget build (BuildContext context)`
 - `Widget textWidget (BuildContext context)`
-- `const MyLoader ({super.key, this.icon, this.gap, this.axis = Axis.vertical, this.text, this.style, this.textColor, this.refreshWidget, this.size = MyLoaderSize.medium, this.options})`
+- `const MyLoader ({super.key, this.icon, this.gap, this.axis = Axis.vertical, this.text, this.style, this.textColor, this.refreshWidget, this.size = MyLoaderSize.medium, this.options, this.semanticsLabel})`
 - `final Axis axis;`
 - `final Color? textColor;`
 - `final MyLoaderIcon? icon;`
 - `final MyLoaderOptions? options;`
 - `final MyLoaderSize size;`
+- `final String? semanticsLabel;`
 - `final String? text;`
 - `final TextStyle? style;`
 - `final Widget? refreshWidget;`
@@ -7803,6 +7924,13 @@ horizontal bar scrolls the first string continuously, and a vertical bar
 cycles through all strings. Icons or custom widgets can be placed on either
 side.
 
+Screen readers read the whole notice (every string) once, whatever is
+scrolled into view. When [MediaQueryData.disableAnimations] is set the
+marquee does not move: the notice is shown in full, wrapped onto as many
+lines as it needs. Tappable icons get a tap area of at least 48 by 48
+logical pixels, the same visual position, and a label (see
+[prefixSemanticLabel] and [suffixSemanticLabel]).
+
 ```dart
 MyNoticeBar(
   content: 'Maintenance starts at 22:00.',
@@ -7814,13 +7942,15 @@ MyNoticeBar(
 
 Owned public members:
 - `State<StatefulWidget> createState ()`
-- `const MyNoticeBar ({super.key, this.content, this.style, this.leading, this.trailing, this.speed = 50, this.interval = 3000, this.marquee = false, this.direction = Axis.horizontal, this.theme = MyNoticeBarTheme.info, this.prefixIcon, this.suffixIcon, this.onTap, this.onPrefixTap, this.onSuffixTap, this.height = 22, this.maxLines = 1})`
+- `const MyNoticeBar ({super.key, this.content, this.style, this.leading, this.trailing, this.speed = 50, this.interval = 3000, this.marquee = false, this.direction = Axis.horizontal, this.theme = MyNoticeBarTheme.info, this.prefixIcon, this.suffixIcon, this.onTap, this.onPrefixTap, this.onSuffixTap, this.height = 22, this.maxLines = 1, this.prefixSemanticLabel, this.suffixSemanticLabel})`
 - `final Axis direction;`
 - `final IconData? prefixIcon;`
 - `final IconData? suffixIcon;`
 - `final MyNoticeBarStyle? style;`
 - `final MyNoticeBarTheme theme;`
 - `final Object? content;`
+- `final String? prefixSemanticLabel;`
+- `final String? suffixSemanticLabel;`
 - `final VoidCallback? onPrefixTap;`
 - `final VoidCallback? onSuffixTap;`
 - `final VoidCallback? onTap;`
@@ -8128,7 +8258,7 @@ Owned public members:
 - `Color get barrierColor`
 - `Duration get reverseTransitionDuration`
 - `Duration get transitionDuration`
-- `MySlidePopupRoute ({required this.builder, this.barrierLabel, this.modalBarrierColor = Colors.black54, this.isDismissible = true, this.modalBarrierFull = false, this.slideTransitionFrom = MySlideFrom.bottom, this.modalWidth, this.modalHeight, this.modalTop = 0, this.modalStart = 0, this.open, this.opened, this.close, this.barrierClick, this.focusMove = false})`
+- `MySlidePopupRoute ({required this.builder, this.barrierLabel, this.modalBarrierColor = Colors.black54, this.isDismissible = true, this.modalBarrierFull = false, this.slideTransitionFrom = MySlideFrom.bottom, this.modalWidth, this.modalHeight, this.modalTop = 0, this.modalStart = 0, this.open, this.opened, this.close, this.barrierClick, this.focusMove = false, this.semanticLabel, this.dismissOnEscape})`
 - `TickerFuture didPush ()`
 - `Widget buildPage (BuildContext context, Animation<double> animation, Animation<double> secondaryAnimation)`
 - `Widget buildTransitions (BuildContext context, Animation<double> animation, Animation<double> secondaryAnimation, Widget child)`
@@ -8137,6 +8267,7 @@ Owned public members:
 - `final Color? modalBarrierColor;`
 - `final MySlideFrom slideTransitionFrom;`
 - `final String? barrierLabel;`
+- `final String? semanticLabel;`
 - `final VoidCallback? barrierClick;`
 - `final VoidCallback? close;`
 - `final VoidCallback? open;`
@@ -8145,6 +8276,7 @@ Owned public members:
 - `final bool focusMove;`
 - `final bool isDismissible;`
 - `final bool modalBarrierFull;`
+- `final bool? dismissOnEscape;`
 - `final double? modalHeight;`
 - `final double? modalStart;`
 - `final double? modalTop;`
@@ -8247,7 +8379,7 @@ MyProgress(
 ```
 
 Owned public members:
-- `MyProgress ({required this.type, super.key, double? value, this.label, this.progressStatus = MyProgressStatus.primary, this.progressLabelPosition = MyProgressLabelPosition.inside, double? strokeWidth, this.color, this.backgroundColor, this.linearBorderRadius, double? circleRadius, this.showLabel = true, this.customProgressLabel, this.labelWidgetWidth, this.labelWidgetAlignment, this.onTap, this.onLongPress, int animationDuration = 300})`
+- `MyProgress ({required this.type, super.key, double? value, this.label, this.progressStatus = MyProgressStatus.primary, this.progressLabelPosition = MyProgressLabelPosition.inside, double? strokeWidth, this.color, this.backgroundColor, this.linearBorderRadius, double? circleRadius, this.showLabel = true, this.customProgressLabel, this.labelWidgetWidth, this.labelWidgetAlignment, this.onTap, this.onLongPress, int animationDuration = 300, this.semanticsLabel})`
 - `Widget build (BuildContext context)`
 - `final AlignmentGeometry? labelWidgetAlignment;`
 - `final BorderRadiusGeometry? linearBorderRadius;`
@@ -8257,6 +8389,7 @@ Owned public members:
 - `final MyProgressLabelPosition progressLabelPosition;`
 - `final MyProgressStatus progressStatus;`
 - `final MyProgressType type;`
+- `final String? semanticsLabel;`
 - `final VoidCallback? onLongPress;`
 - `final VoidCallback? onTap;`
 - `final Widget? customProgressLabel;`
@@ -8300,7 +8433,7 @@ Prefer [MyProgress], which fills in the default sizes and colors.
 
 Owned public members:
 - `State<MyProgressIndicator> createState ()`
-- `const MyProgressIndicator ({required this.strokeWidth, required this.linearBorderRadius, required this.circleRadius, required this.backgroundColor, required this.type, super.key, this.value, this.label, this.progressLabelPosition = MyProgressLabelPosition.inside, this.color, this.progressStatus = MyProgressStatus.primary, this.showLabel = true, this.customProgressLabel, this.labelWidgetWidth, this.labelWidgetAlignment, this.onTap, this.onLongPress, this.animationDuration = 300, this.context})`
+- `const MyProgressIndicator ({required this.strokeWidth, required this.linearBorderRadius, required this.circleRadius, required this.backgroundColor, required this.type, super.key, this.value, this.label, this.progressLabelPosition = MyProgressLabelPosition.inside, this.color, this.progressStatus = MyProgressStatus.primary, this.showLabel = true, this.customProgressLabel, this.labelWidgetWidth, this.labelWidgetAlignment, this.onTap, this.onLongPress, this.animationDuration = 300, this.context, this.semanticsLabel})`
 - `final AlignmentGeometry? labelWidgetAlignment;`
 - `final BorderRadiusGeometry linearBorderRadius;`
 - `final BuildContext? context;`
@@ -8310,6 +8443,7 @@ Owned public members:
 - `final MyProgressLabelPosition progressLabelPosition;`
 - `final MyProgressStatus progressStatus;`
 - `final MyProgressType type;`
+- `final String? semanticsLabel;`
 - `final VoidCallback? onLongPress;`
 - `final VoidCallback? onTap;`
 - `final Widget? customProgressLabel;`
@@ -8512,7 +8646,7 @@ RefreshTrigger(
 
 Owned public members:
 - `State<MyRefreshTrigger> createState ()`
-- `const MyRefreshTrigger ({super.key, this.minExtent, this.maxExtent, this.onRefresh, this.direction = Axis.vertical, this.reverse = false, this.indicatorBuilder, this.curve, this.completeDuration, this.physics, this.dragDevices, required this.child})`
+- `const MyRefreshTrigger ({super.key, this.minExtent, this.maxExtent, this.onRefresh, this.direction = Axis.vertical, this.reverse = false, this.indicatorBuilder, this.curve, this.completeDuration, this.physics, this.dragDevices, this.refreshSemanticsLabel, required this.child})`
 - `final Axis direction;`
 - `final Curve? curve;`
 - `final Duration? completeDuration;`
@@ -8520,6 +8654,7 @@ Owned public members:
 - `final MyRefreshIndicatorBuilder? indicatorBuilder;`
 - `final ScrollPhysics? physics;`
 - `final Set<PointerDeviceKind>? dragDevices;`
+- `final String? refreshSemanticsLabel;`
 - `final Widget child;`
 - `final bool reverse;`
 - `final double? maxExtent;`
@@ -8650,6 +8785,9 @@ centered in a column.
 Typically used for the outcome of an operation, such as a success or an
 error state.
 
+Screen readers skip the icon and read the title as a heading, announced
+when the result appears (a live region).
+
 ```dart
 const MyResult(
   theme: MyResultTheme.success,
@@ -8743,13 +8881,15 @@ scope the screen is used.
 
 Owned public members:
 - `State<MySkeleton> createState ()`
-- `const MySkeleton.fromRowCol ({required this.rowCol, super.key, this.animation = MySkeletonAnimation.gradient, this.style = const MySkeletonStyle()})`
-- `factory MySkeleton ({Key? key, MySkeletonAnimation animation = MySkeletonAnimation.gradient, MySkeletonTheme theme = MySkeletonTheme.text, MySkeletonStyle style = const MySkeletonStyle()})`
-- `factory MySkeleton.card ({Key? key, double mediaHeight = 140, double rowSpacing = 12, MySkeletonAnimation animation = MySkeletonAnimation.gradient, MySkeletonStyle style = const MySkeletonStyle()})`
-- `factory MySkeleton.lines ({Key? key, int count = 3, double rowSpacing = 8, MySkeletonAnimation animation = MySkeletonAnimation.gradient, MySkeletonStyle style = const MySkeletonStyle()})`
+- `const MySkeleton.fromRowCol ({required this.rowCol, super.key, this.animation = MySkeletonAnimation.gradient, this.style = const MySkeletonStyle(), this.semanticsLabel, this.excludeFromSemantics = false})`
+- `factory MySkeleton ({Key? key, MySkeletonAnimation animation = MySkeletonAnimation.gradient, MySkeletonTheme theme = MySkeletonTheme.text, MySkeletonStyle style = const MySkeletonStyle(), String? semanticsLabel, bool excludeFromSemantics = false})`
+- `factory MySkeleton.card ({Key? key, double mediaHeight = 140, double rowSpacing = 12, MySkeletonAnimation animation = MySkeletonAnimation.gradient, MySkeletonStyle style = const MySkeletonStyle(), String? semanticsLabel, bool excludeFromSemantics = false})`
+- `factory MySkeleton.lines ({Key? key, int count = 3, double rowSpacing = 8, MySkeletonAnimation animation = MySkeletonAnimation.gradient, MySkeletonStyle style = const MySkeletonStyle(), String? semanticsLabel, bool excludeFromSemantics = false})`
 - `final MySkeletonAnimation animation;`
 - `final MySkeletonRowCol rowCol;`
 - `final MySkeletonStyle style;`
+- `final String? semanticsLabel;`
+- `final bool excludeFromSemantics;`
 
 ### `MySkeletonAnimation`
 
@@ -8972,6 +9112,13 @@ Show the swipe actions with [start] and [end], each a
 start and end sides, so they swap sides in a right-to-left layout. Use a
 [MySwipeCellController] to open or close the panels from code.
 
+Screen reader users do not need to swipe: every labelled action of both
+panels is offered as a custom accessibility action of the cell (named
+after [MySwipeCellAction.semanticLabel] or its label). An action with a
+confirmation opens its panel and shows the confirmation instead of running
+directly. The action buttons themselves are focusable and work with Enter
+and Space once a panel is open.
+
 ```dart
 MySwipeCell(
   cell: const ListTile(title: Text('Swipe me')),
@@ -9023,14 +9170,16 @@ At least one of [icon] and [label] must be given. Tapping the action calls
 action has a confirmation (see [MySwipeCellPanel.confirms]).
 
 Owned public members:
+- `String? get effectiveSemanticLabel`
 - `Widget build (BuildContext context)`
-- `const MySwipeCellAction ({super.key, this.flex = 1, this.backgroundColor, this.autoClose = true, this.onPressed, this.icon, this.iconColor, this.iconSize = 18, this.spacing = 2, this.label, this.labelStyle, this.direction = Axis.horizontal, this.confirmIndex, this.builder})`
+- `const MySwipeCellAction ({super.key, this.flex = 1, this.backgroundColor, this.autoClose = true, this.onPressed, this.icon, this.iconColor, this.iconSize = 18, this.spacing = 2, this.label, this.labelStyle, this.direction = Axis.horizontal, this.confirmIndex, this.builder, this.semanticLabel})`
 - `final Axis? direction;`
 - `final Color? backgroundColor;`
 - `final Color? iconColor;`
 - `final IconData? icon;`
 - `final List<int>? confirmIndex;`
 - `final String? label;`
+- `final String? semanticLabel;`
 - `final TextStyle? labelStyle;`
 - `final WidgetBuilder? builder;`
 - `final bool? autoClose;`
@@ -9379,7 +9528,7 @@ MyAvatar(
 
 Owned public members:
 - `Widget build (BuildContext context)`
-- `const MyAvatar ({super.key, this.size = MyAvatarSize.medium, this.type = MyAvatarType.normal, this.shape = MyAvatarShape.circle, this.direction = Axis.horizontal, this.initials, this.textColor, this.style, this.radius, this.icon, this.avatar, this.placeholder, this.avatars, this.avatarSize, this.infoText, this.onTap, this.infoWidget, this.infoBorder = 2, this.backgroundColor, this.fit, this.distance})`
+- `const MyAvatar ({super.key, this.size = MyAvatarSize.medium, this.type = MyAvatarType.normal, this.shape = MyAvatarShape.circle, this.direction = Axis.horizontal, this.initials, this.textColor, this.style, this.radius, this.icon, this.avatar, this.placeholder, this.avatars, this.avatarSize, this.infoText, this.onTap, this.infoWidget, this.infoBorder = 2, this.backgroundColor, this.fit, this.distance, this.semanticLabel, this.addSemanticLabel})`
 - `final Axis direction;`
 - `final BoxFit? fit;`
 - `final Color? backgroundColor;`
@@ -9390,8 +9539,10 @@ Owned public members:
 - `final MyAvatarSize size;`
 - `final MyAvatarType type;`
 - `final Object? avatar, placeholder;`
+- `final String? addSemanticLabel;`
 - `final String? infoText;`
 - `final String? initials;`
+- `final String? semanticLabel;`
 - `final TextStyle? style;`
 - `final VoidCallback? onTap;`
 - `final Widget? infoWidget;`
@@ -9499,7 +9650,7 @@ const MyBadge(MyBadgeType.message, count: 120) // shows "99+"
 
 Owned public members:
 - `Widget build (BuildContext context)`
-- `const MyBadge (this.type, {super.key, this.count, this.maxCount = 99, this.message, this.border = MyBadgeBorder.large, this.size = MyBadgeSize.small, this.color, this.textColor, this.style, this.widthLarge = 32, this.widthSmall = 12, this.padding, this.showZero = true})`
+- `const MyBadge (this.type, {super.key, this.count, this.maxCount = 99, this.message, this.border = MyBadgeBorder.large, this.size = MyBadgeSize.small, this.color, this.textColor, this.style, this.widthLarge = 32, this.widthSmall = 12, this.padding, this.showZero = true, this.semanticsLabel})`
 - `final Color? color;`
 - `final Color? textColor;`
 - `final EdgeInsetsGeometry? padding;`
@@ -9507,6 +9658,7 @@ Owned public members:
 - `final MyBadgeSize size;`
 - `final MyBadgeType type;`
 - `final String? message;`
+- `final String? semanticsLabel;`
 - `final TextStyle? style;`
 - `final bool showZero;`
 - `final double widthLarge;`
@@ -9590,9 +9742,10 @@ and [end] follow the ambient [Directionality]: in right-to-left layouts
 
 Owned public members:
 - `Widget build (BuildContext context)`
-- `const MyBadgeWrapper ({required this.child, this.badge, super.key, this.top, this.end, this.start, this.bottom, this.height, this.width})`
+- `const MyBadgeWrapper ({required this.child, this.badge, super.key, this.top, this.end, this.start, this.bottom, this.height, this.width, this.mergeSemantics = true})`
 - `final MyBadge? badge;`
 - `final Widget child;`
+- `final bool mergeSemantics;`
 - `final double? top, end, start, bottom, height, width;`
 
 ### `MyBanner`
@@ -9687,6 +9840,11 @@ The row is laid out as [image] or [imageWidget], then [leadingIcon], the
 [title] with its [description], and finally the [note], [trailingIcon] and
 [arrow] at the end. Give it [onTap] to make it tappable. Place cells in a
 [MyCellGroup] to share a style and separators.
+
+A tappable cell is announced as one button (its texts merged into the
+label; the icons and chevron are not read), can be focused with the
+keyboard and activated with Enter or Space. A cell without [onTap] is
+plain content.
 
 ```dart
 MyCell(
@@ -10045,7 +10203,7 @@ Owned public members:
 - `MyChatBubbleType effectiveType (BuildContext context)`
 - `TextStyle? effectiveTextStyle (BuildContext context)`
 - `Widget build (BuildContext context)`
-- `const MyChatBubble ({super.key, required this.child, this.type, this.color, this.alignment, this.border, this.padding, this.borderRadius, this.widthFactor, this.textStyle})`
+- `const MyChatBubble ({super.key, required this.child, this.type, this.color, this.alignment, this.border, this.padding, this.borderRadius, this.widthFactor, this.textStyle, this.semanticsSender, this.semanticsTime})`
 - `double effectiveWidthFactor (BuildContext context)`
 - `final BorderRadiusGeometry? borderRadius;`
 - `final BorderSide? border;`
@@ -10053,6 +10211,8 @@ Owned public members:
 - `final EdgeInsetsGeometry? padding;`
 - `final MyAxisAlignmentGeometry? alignment;`
 - `final MyChatBubbleType? type;`
+- `final String? semanticsSender;`
+- `final String? semanticsTime;`
 - `final TextStyle? textStyle;`
 - `final Widget child;`
 - `final double? widthFactor;`
@@ -10191,9 +10351,10 @@ reaction is wider than it.
 
 Owned public members:
 - `Widget build (BuildContext context)`
-- `const MyChatReaction ({super.key, this.alignment, this.corner, this.extraWidth, required this.reaction, required this.child})`
+- `const MyChatReaction ({super.key, this.alignment, this.corner, this.extraWidth, this.semanticsLabel, required this.reaction, required this.child})`
 - `final MyAxisAlignmentGeometry? alignment;`
 - `final MyChatBubbleCorner? corner;`
+- `final String? semanticsLabel;`
 - `final Widget child;`
 - `final Widget reaction;`
 - `final double? extraWidth;`
@@ -10514,11 +10675,12 @@ const MyFooter(MyFooterType.text, text: 'Copyright 2025')
 
 Owned public members:
 - `Widget build (BuildContext context)`
-- `const MyFooter (this.type, {super.key, this.logo, this.text = '', this.links = const [], this.width, this.height})`
+- `const MyFooter (this.type, {super.key, this.logo, this.text = '', this.links = const [], this.width, this.height, this.logoSemanticLabel})`
 - `final List<MyLink> links;`
 - `final MyFooterType type;`
 - `final String text;`
 - `final String? logo;`
+- `final String? logoSemanticLabel;`
 - `final double? height;`
 - `final double? width;`
 
@@ -10604,9 +10766,10 @@ MyIndexes(
 
 Owned public members:
 - `State<MyIndexes> createState ()`
-- `const MyIndexes ({super.key, this.builder, this.itemCount, this.itemBuilder, this.itemExtent, this.indexList, this.indexListMaxHeight = 0.8, this.sticky = true, this.stickyOffset = 0, this.capsuleTheme = false, this.reverse = false, this.scrollController, this.onChange, this.onSelect, this.anchorBuilder, this.indexBuilder})`
+- `const MyIndexes ({super.key, this.builder, this.itemCount, this.itemBuilder, this.itemExtent, this.indexList, this.indexListMaxHeight = 0.8, this.sticky = true, this.stickyOffset = 0, this.capsuleTheme = false, this.reverse = false, this.scrollController, this.onChange, this.onSelect, this.anchorBuilder, this.indexBuilder, this.indexListSemanticLabel})`
 - `final List<String>? indexList;`
 - `final ScrollController? scrollController;`
+- `final String? indexListSemanticLabel;`
 - `final Widget Function(BuildContext context, String index, bool isActive)? indexBuilder;`
 - `final Widget Function(BuildContext context, String index, int itemIndex)? itemBuilder;`
 - `final Widget? Function(BuildContext context, String index)? builder;`
@@ -10654,8 +10817,9 @@ The user can tap or drag along the strip to select an index.
 
 Owned public members:
 - `State<MyIndexesList> createState ()`
-- `const MyIndexesList ({required this.indexList, required this.activeIndex, required this.onSelect, super.key, this.indexListMaxHeight = 0.8, this.indexBuilder})`
+- `const MyIndexesList ({required this.indexList, required this.activeIndex, required this.onSelect, super.key, this.indexListMaxHeight = 0.8, this.indexBuilder, this.semanticLabel})`
 - `final List<String> indexList;`
+- `final String? semanticLabel;`
 - `final ValueNotifier<String> activeIndex;`
 - `final Widget Function(BuildContext context, String index, bool isActive)? indexBuilder;`
 - `final double indexListMaxHeight;`
@@ -10773,6 +10937,12 @@ When [number] changes, the displayed value is animated over [duration] along
 [curve]. Use the default constructor to show the value as text, or
 [MyNumberTicker.builder] to build any widget from it.
 
+Screen readers read the final value, not the numbers passed through while
+animating: the default constructor announces `formatter(number)`, and
+[MyNumberTicker.builder] announces [semanticsLabel] when given. When the
+platform asks for reduced motion ([MediaQuery.disableAnimations]) the
+value changes at once.
+
 ```dart
 MyNumberTicker(
   number: total,
@@ -10783,10 +10953,11 @@ MyNumberTicker(
 Owned public members:
 - `Widget build (BuildContext context)`
 - `const MyNumberTicker ({required this.number, required this.formatter, super.key, this.initialNumber, this.duration, this.curve, this.style})`
-- `const MyNumberTicker.builder ({required this.number, required this.builder, super.key, this.initialNumber, this.child, this.duration, this.curve})`
+- `const MyNumberTicker.builder ({required this.number, required this.builder, super.key, this.initialNumber, this.child, this.duration, this.curve, this.semanticsLabel})`
 - `final Curve? curve;`
 - `final Duration? duration;`
 - `final MyNumberTickerBuilder? builder;`
+- `final String? semanticsLabel;`
 - `final TextStyle? style;`
 - `final Transformer<num, String>? formatter;`
 - `final Widget? child;`
@@ -10907,6 +11078,15 @@ loading and empty state.
 Rows are plain maps; each [MyTableColumn.field] selects the value shown in
 a column.
 
+Header cells are headers for screen readers. A sortable header is a
+button that can be focused and activated with the keyboard; it announces
+its sort state (see [sortSemanticsValue]). The selection checkboxes are
+labelled (see [selectAllSemanticsLabel] and [selectRowSemanticsLabel]),
+the select-all checkbox is mixed while some rows are selected, and checked
+rows are selected. The loading and empty states are live regions. Rows are
+dense: they are `rowHeight + 16` high (38 by default), so give a
+[rowHeight] of 32 or more for 48 pixel touch targets.
+
 ```dart
 MyTable(
   columns: [
@@ -10922,7 +11102,7 @@ MyTable(
 
 Owned public members:
 - `State<MyTable> createState ()`
-- `const MyTable ({required this.columns, super.key, this.bordered, this.data, this.empty, this.height, this.rowHeight, this.loading = false, this.loadingWidget, this.showHeader = true, this.stripe = false, this.backgroundColor, this.width, this.defaultSort, this.onCellTap, this.onScroll, this.onSelect, this.onRowSelect})`
+- `const MyTable ({required this.columns, super.key, this.bordered, this.data, this.empty, this.height, this.rowHeight, this.loading = false, this.loadingWidget, this.showHeader = true, this.stripe = false, this.backgroundColor, this.width, this.defaultSort, this.onCellTap, this.onScroll, this.onSelect, this.onRowSelect, this.sortSemanticsValue, this.selectAllSemanticsLabel, this.selectRowSemanticsLabel})`
 - `final Color? backgroundColor;`
 - `final List<Json>? data;`
 - `final List<MyTableColumn> columns;`
@@ -10930,7 +11110,10 @@ Owned public members:
 - `final MyOnRowSelect? onRowSelect;`
 - `final MyOnScroll? onScroll;`
 - `final MyOnSelect? onSelect;`
+- `final String Function(bool? ascending)? sortSemanticsValue;`
+- `final String Function(int index)? selectRowSemanticsLabel;`
 - `final String? defaultSort;`
+- `final String? selectAllSemanticsLabel;`
 - `final Widget? empty;`
 - `final Widget? loadingWidget;`
 - `final bool? bordered;`
@@ -11079,7 +11262,7 @@ MySelectTag(
 
 Owned public members:
 - `State<MySelectTag> createState ()`
-- `const MySelectTag (this.text, {this.theme, this.icon, this.iconWidget, this.selectStyle, this.unSelectStyle, this.disableSelectStyle, this.onSelectChanged, this.isSelected = false, this.enable = true, this.size = MyTagSize.medium, this.padding, this.isOutline = false, this.shape = MyTagShape.square, this.needCloseIcon = false, this.onCloseTap, this.fixedWidth, super.key})`
+- `const MySelectTag (this.text, {this.theme, this.icon, this.iconWidget, this.selectStyle, this.unSelectStyle, this.disableSelectStyle, this.onSelectChanged, this.isSelected = false, this.enable = true, this.size = MyTagSize.medium, this.padding, this.isOutline = false, this.shape = MyTagShape.square, this.needCloseIcon = false, this.onCloseTap, this.fixedWidth, this.closeSemanticLabel, super.key})`
 - `final EdgeInsetsGeometry? padding;`
 - `final IconData? icon;`
 - `final MyTagShape shape;`
@@ -11089,6 +11272,7 @@ Owned public members:
 - `final MyTagStyle? unSelectStyle;`
 - `final MyTagTheme? theme;`
 - `final String text;`
+- `final String? closeSemanticLabel;`
 - `final ValueChanged<bool>? onSelectChanged;`
 - `final VoidCallback? onCloseTap;`
 - `final Widget? iconWidget;`
@@ -11122,7 +11306,7 @@ MyTag(
 Owned public members:
 - `Widget build (BuildContext context)`
 - `Widget? getIcon (MyTagStyle innerStyle)`
-- `const MyTag (this.text, {this.theme, this.icon, this.iconWidget, this.textColor, this.backgroundColor, this.textStyle, this.fontWeight, this.style, this.size = MyTagSize.medium, this.padding, this.isOutline = false, this.shape = MyTagShape.square, this.enable = true, this.needCloseIcon = false, this.onCloseTap, this.overflow, this.fixedWidth, super.key})`
+- `const MyTag (this.text, {this.theme, this.icon, this.iconWidget, this.textColor, this.backgroundColor, this.textStyle, this.fontWeight, this.style, this.size = MyTagSize.medium, this.padding, this.isOutline = false, this.shape = MyTagShape.square, this.enable = true, this.needCloseIcon = false, this.onCloseTap, this.overflow, this.fixedWidth, this.closeSemanticLabel, super.key})`
 - `final Color? backgroundColor;`
 - `final Color? textColor;`
 - `final EdgeInsetsGeometry? padding;`
@@ -11133,6 +11317,7 @@ Owned public members:
 - `final MyTagStyle? style;`
 - `final MyTagTheme? theme;`
 - `final String text;`
+- `final String? closeSemanticLabel;`
 - `final TextOverflow? overflow;`
 - `final TextStyle? textStyle;`
 - `final VoidCallback? onCloseTap;`
@@ -11271,10 +11456,11 @@ MyCircularText(
 
 Owned public members:
 - `Widget build (BuildContext context)`
-- `const MyCircularText ({required this.children, super.key, this.radius = 125, this.position = MyCircularTextPosition.inside, this.backgroundPaint})`
+- `const MyCircularText ({required this.children, super.key, this.radius = 125, this.position = MyCircularTextPosition.inside, this.backgroundPaint, this.semanticsLabel})`
 - `final List<MyCircularTextItem> children;`
 - `final MyCircularTextPosition position;`
 - `final Paint? backgroundPaint;`
+- `final String? semanticsLabel;`
 - `final double radius;`
 
 ### `MyCircularTextDirection`
@@ -11378,13 +11564,14 @@ Supports custom drop cap widget, markdown parsing, indentation, and multiple lay
 
 Owned public members:
 - `Widget build (BuildContext context)`
-- `const MyDropCapText (this.data, {super.key, this.mode = MyDropCapMode.inside, this.style, this.dropCapStyle, this.textAlign = TextAlign.start, this.dropCap, this.dropCapPadding = EdgeInsets.zero, this.indentation = Offset.zero, this.dropCapChars = 1, this.forceNoDescent = false, this.parseInlineMarkdown = false, this.textDirection, this.overflow = TextOverflow.clip, this.maxLines, this.position})`
+- `const MyDropCapText (this.data, {super.key, this.mode = MyDropCapMode.inside, this.style, this.dropCapStyle, this.textAlign = TextAlign.start, this.dropCap, this.dropCapPadding = EdgeInsets.zero, this.indentation = Offset.zero, this.dropCapChars = 1, this.forceNoDescent = false, this.parseInlineMarkdown = false, this.textDirection, this.overflow = TextOverflow.clip, this.maxLines, this.position, this.semanticsLabel})`
 - `final EdgeInsetsGeometry dropCapPadding;`
 - `final MyDropCap? dropCap;`
 - `final MyDropCapMode mode;`
 - `final MyDropCapPosition? position;`
 - `final Offset indentation;`
 - `final String data;`
+- `final String? semanticsLabel;`
 - `final TextAlign textAlign;`
 - `final TextDirection? textDirection;`
 - `final TextOverflow overflow;`
@@ -11580,6 +11767,11 @@ seconds and milliseconds.
 All times are in milliseconds. Use a [MyTimeCounterController] to start,
 pause, resume or reset the timer.
 
+Screen readers read the counter as one value, such as `1 hr. 2 min. 3 sec.`
+(see [semanticsLabel]), without milliseconds, so its semantics change at
+most once a second. The counter is not a live region: it is read when the
+user moves to it, not on every tick.
+
 ```dart
 MyTimeCounter(
   time: 60 * 1000,
@@ -11590,13 +11782,14 @@ MyTimeCounter(
 
 Owned public members:
 - `State<MyTimeCounter> createState ()`
-- `const MyTimeCounter ({required this.time, super.key, this.autoStart = true, this.content, this.format = 'HH:mm:ss', this.millisecond = false, this.size = MyTimeCounterSize.medium, this.splitWithUnit = false, this.theme = MyTimeCounterTheme.defaultTheme, this.style, this.onChange, this.onFinish, this.direction = MyTimeCounterDirection.down, this.controller, this.updateInterval})`
+- `const MyTimeCounter ({required this.time, super.key, this.autoStart = true, this.content, this.format = 'HH:mm:ss', this.millisecond = false, this.size = MyTimeCounterSize.medium, this.splitWithUnit = false, this.theme = MyTimeCounterTheme.defaultTheme, this.style, this.onChange, this.onFinish, this.direction = MyTimeCounterDirection.down, this.controller, this.updateInterval, this.semanticsLabel})`
 - `final Duration? updateInterval;`
 - `final MyTimeCounterController? controller;`
 - `final MyTimeCounterDirection direction;`
 - `final MyTimeCounterSize size;`
 - `final MyTimeCounterStyle? style;`
 - `final MyTimeCounterTheme theme;`
+- `final String Function(int time)? semanticsLabel;`
 - `final String format;`
 - `final VoidCallback? onFinish;`
 - `final Widget Function(int time)? content;`
@@ -11811,6 +12004,16 @@ update the nodes and rebuild. The static methods and the list extension
 help with that. Hold shift to select a range of rows and control to add to
 the selection.
 
+For screen readers each row is one node that is selected, expanded or
+collapsed (when it can expand), mixed while only some of its descendants
+are selected ([MyTreeNode.indeterminate]), and tells its level as a hint
+(see [MyTreeItem.levelSemanticsLabel]); expand and collapse are offered
+as actions. With the keyboard, the arrow keys move between rows and, on
+the row's reading-end and reading-start side, expand and collapse it;
+enter or space activate it. Rows are dense (at least 28 pixels high), as
+in a file explorer. With reduced motion ([MediaQuery.disableAnimations])
+rows appear and disappear without animating.
+
 ```dart
 MyTree<String>(
   nodes: nodes,
@@ -11959,8 +12162,9 @@ MyTreeItem(
 
 Owned public members:
 - `State<MyTreeItem> createState ()`
-- `const MyTreeItem ({required this.child, super.key, this.leading, this.trailing, this.onTap, this.onDoubleTap, this.onExpand, this.expandable, this.focusNode})`
+- `const MyTreeItem ({required this.child, super.key, this.leading, this.trailing, this.onTap, this.onDoubleTap, this.onExpand, this.expandable, this.focusNode, this.levelSemanticsLabel})`
 - `final FocusNode? focusNode;`
+- `final String Function(int level)? levelSemanticsLabel;`
 - `final ValueChanged<bool>? onExpand;`
 - `final VoidCallback? onDoubleTap;`
 - `final VoidCallback? onTap;`
@@ -12255,12 +12459,13 @@ once the user has scrolled down.
 
 Owned public members:
 - `Widget build (BuildContext context)`
-- `const MyBackTop ({super.key, this.controller, this.style = MyBackTopStyle.circle, this.showText = false, this.duration, this.onTap, this.color, this.foreground})`
+- `const MyBackTop ({super.key, this.controller, this.style = MyBackTopStyle.circle, this.showText = false, this.duration, this.onTap, this.color, this.foreground, this.semanticLabel})`
 - `final Color? color;`
 - `final Color? foreground;`
 - `final Duration? duration;`
 - `final MyBackTopStyle style;`
 - `final ScrollController? controller;`
+- `final String? semanticLabel;`
 - `final VoidCallback? onTap;`
 - `final bool showText;`
 
@@ -12336,9 +12541,11 @@ MyBreadcrumb(
 
 Owned public members:
 - `Widget build (BuildContext context)`
-- `const MyBreadcrumb ({required this.children, super.key, this.separator, this.spacing = 8, this.runSpacing, this.alignment = WrapAlignment.start, this.crossAxisAlignment = WrapCrossAlignment.center, this.textDirection, this.verticalDirection = VerticalDirection.down, this.textStyle, this.currentTextStyle, this.separatorColor})`
+- `const MyBreadcrumb ({required this.children, super.key, this.separator, this.spacing = 8, this.runSpacing, this.alignment = WrapAlignment.start, this.crossAxisAlignment = WrapCrossAlignment.center, this.textDirection, this.verticalDirection = VerticalDirection.down, this.textStyle, this.currentTextStyle, this.separatorColor, this.semanticLabel, this.currentPageSemanticsValue})`
 - `final Color? separatorColor;`
 - `final List<Widget> children;`
+- `final String? currentPageSemanticsValue;`
+- `final String? semanticLabel;`
 - `final TextDirection? textDirection;`
 - `final TextStyle? currentTextStyle;`
 - `final TextStyle? textStyle;`
@@ -12387,8 +12594,9 @@ Usually used as the child of a [MyBreadcrumbDropdown].
 
 Owned public members:
 - `Widget build (BuildContext context)`
-- `const MyBreadcrumbEllipsis ({super.key, this.size = 16, this.color})`
+- `const MyBreadcrumbEllipsis ({super.key, this.size = 16, this.color, this.semanticLabel})`
 - `final Color? color;`
+- `final String? semanticLabel;`
 - `final double? size;`
 
 ### `MyBreadcrumbLink`
@@ -12519,13 +12727,14 @@ drawer.show();
 ```
 
 Owned public members:
-- `MyDrawer (this.context, {this.closeOnOverlayClick = true, this.footer, this.items, this.placement = MyDrawerPlacement.end, this.showOverlay = true, this.title, this.titleWidget, this.visible, this.onClose, this.onItemTap, this.width = 280, this.drawerTop, this.style, this.hover = true, this.backgroundColor, this.bordered = true, this.showLastBorder = true, this.content})`
+- `MyDrawer (this.context, {this.closeOnOverlayClick = true, this.footer, this.items, this.placement = MyDrawerPlacement.end, this.showOverlay = true, this.title, this.titleWidget, this.visible, this.onClose, this.onItemTap, this.width = 280, this.drawerTop, this.style, this.hover = true, this.backgroundColor, this.bordered = true, this.showLastBorder = true, this.content, this.semanticLabel})`
 - `final BuildContext context;`
 - `final Color? backgroundColor;`
 - `final List<MyDrawerItem>? items;`
 - `final MyCellStyle? style;`
 - `final MyDrawerPlacement? placement;`
 - `final MyOnTapMyDrawerItem? onItemTap;`
+- `final String? semanticLabel;`
 - `final String? title;`
 - `final VoidCallback? onClose;`
 - `final Widget? content;`
@@ -12696,9 +12905,10 @@ Owned public members:
 A tab to display in a [MyNavBar]
 
 Owned public members:
-- `MyNavBarItem ({required this.icon, required this.title, this.selectedColor, this.unselectedColor, this.activeIcon})`
+- `MyNavBarItem ({required this.icon, required this.title, this.selectedColor, this.unselectedColor, this.activeIcon, this.semanticLabel})`
 - `final Color? selectedColor;`
 - `final Color? unselectedColor;`
+- `final String? semanticLabel;`
 - `final Widget icon;`
 - `final Widget title;`
 - `final Widget? activeIcon;`
@@ -12750,6 +12960,14 @@ Shows at most [maxPages] page numbers around the current [page], with
 ellipsis buttons that move to the neighboring pages and optional buttons
 that jump to the first and last page. Pages are numbered from 1.
 
+Every control is one labelled button for screen readers: page buttons read
+`Page 3` (see [pageSemanticsLabel]) and the current one is selected, the
+previous and next buttons keep their label when [showLabel] is false and
+are disabled on the first and last page, and the ellipsis buttons read
+[previousPagesSemanticsLabel] and [nextPagesSemanticsLabel]. Each control
+takes at least a 48 by 48 pixel area ([kMinInteractiveDimension]), so the
+buttons are further apart than [gap] when [buttonSize] is smaller.
+
 ```dart
 MyPagination(
   page: page,
@@ -12765,7 +12983,7 @@ Owned public members:
 - `bool get hasMorePreviousPages`
 - `bool get hasNext`
 - `bool get hasPrevious`
-- `const MyPagination ({required this.page, required this.totalPages, required this.onPageChanged, super.key, this.maxPages = 3, this.showSkipToFirstPage = true, this.showSkipToLastPage = true, this.hidePreviousOnFirstPage = false, this.hideNextOnLastPage = false, this.showLabel = true, this.gap = 4, this.alignment = WrapAlignment.center, this.buttonSize = MyButtonSize.small, this.activeButtonType = MyButtonType.outline, this.inactiveButtonType = MyButtonType.ghost, this.navigationButtonType = MyButtonType.ghost, this.previousLabel, this.nextLabel, this.ellipsis, this.previousIcon, this.nextIcon, this.firstIcon, this.lastIcon})`
+- `const MyPagination ({required this.page, required this.totalPages, required this.onPageChanged, super.key, this.maxPages = 3, this.showSkipToFirstPage = true, this.showSkipToLastPage = true, this.hidePreviousOnFirstPage = false, this.hideNextOnLastPage = false, this.showLabel = true, this.gap = 4, this.alignment = WrapAlignment.center, this.buttonSize = MyButtonSize.small, this.activeButtonType = MyButtonType.outline, this.inactiveButtonType = MyButtonType.ghost, this.navigationButtonType = MyButtonType.ghost, this.previousLabel, this.nextLabel, this.ellipsis, this.previousIcon, this.nextIcon, this.firstIcon, this.lastIcon, this.pageSemanticsLabel, this.previousPagesSemanticsLabel, this.nextPagesSemanticsLabel})`
 - `final IconData? firstIcon;`
 - `final IconData? lastIcon;`
 - `final IconData? nextIcon;`
@@ -12774,8 +12992,11 @@ Owned public members:
 - `final MyButtonType activeButtonType;`
 - `final MyButtonType inactiveButtonType;`
 - `final MyButtonType navigationButtonType;`
+- `final String Function(int page)? pageSemanticsLabel;`
 - `final String? nextLabel;`
+- `final String? nextPagesSemanticsLabel;`
 - `final String? previousLabel;`
+- `final String? previousPagesSemanticsLabel;`
 - `final ValueChanged<int> onPageChanged;`
 - `final Widget? ellipsis;`
 - `final WrapAlignment alignment;`
@@ -13015,7 +13236,7 @@ import 'package:nexa_ui/components/data_display.dart';
 
 ### Related public symbols
 
-`MyStepController`, `MyStepItem`, `MyStepSize`, `MyStepState`, `MyStepType`, `MyStepValue`, `MySteps`
+`MyStepController`, `MyStepItem`, `MyStepSize`, `MyStepState`, `MyStepStatus`, `MyStepType`, `MyStepValue`, `MySteps`
 
 ### `MyStepController`
 
@@ -13086,6 +13307,23 @@ Owned public members:
 - `error`
 - `success`
 
+### `MyStepStatus`
+
+- Kind: enum
+- Import: `package:nexa_ui/components/data_display.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/steps/my_steps.dart`
+- Signature: `enum MyStepStatus`
+
+The progress of a step, as announced by screen readers.
+
+Passed to [MySteps.stepSemanticsLabel].
+
+Owned public members:
+- `completed`
+- `current`
+- `error`
+- `upcoming`
+
 ### `MyStepType`
 
 - Kind: enum
@@ -13151,12 +13389,13 @@ MySteps(
 
 Owned public members:
 - `State<MySteps> createState ()`
-- `const MySteps ({required this.steps, this.controller, super.key, this.direction = Axis.horizontal, this.size = MyStepSize.extraSmall, this.type = MyStepType.indexed, this.readOnly = false, this.clickable = false})`
+- `const MySteps ({required this.steps, this.controller, super.key, this.direction = Axis.horizontal, this.size = MyStepSize.extraSmall, this.type = MyStepType.indexed, this.readOnly = false, this.clickable = false, this.stepSemanticsLabel})`
 - `final Axis direction;`
 - `final List<MyStepItem> steps;`
 - `final MyStepController? controller;`
 - `final MyStepSize size;`
 - `final MyStepType type;`
+- `final String Function(int index, int count, MyStepStatus? status)? stepSemanticsLabel;`
 - `final bool clickable;`
 - `final bool readOnly;`
 
@@ -13653,12 +13892,13 @@ MyImageGrid(
 
 Owned public members:
 - `Widget build (BuildContext context)`
-- `const MyImageGrid ({required this.images, this.gridDelegate, super.key, this.numOfShowImages = 3, this.colorOfNumberWidget, this.textStyleOfNumberWidget, this.padding = EdgeInsets.zero, this.loader, this.error, this.radius, this.reverse = false, this.onTap})`
+- `const MyImageGrid ({required this.images, this.gridDelegate, super.key, this.numOfShowImages = 3, this.colorOfNumberWidget, this.textStyleOfNumberWidget, this.padding = EdgeInsets.zero, this.loader, this.error, this.radius, this.reverse = false, this.onTap, this.semanticLabelBuilder})`
 - `final BorderRadius? radius;`
 - `final Color? colorOfNumberWidget;`
 - `final EdgeInsetsGeometry padding;`
 - `final List<Object?> images;`
 - `final SliverGridDelegate? gridDelegate;`
+- `final String Function(int index, int count)? semanticLabelBuilder;`
 - `final TextStyle? textStyleOfNumberWidget;`
 - `final Widget? error;`
 - `final Widget? loader;`
@@ -13703,7 +13943,7 @@ MyImageViewer(
 
 Owned public members:
 - `State<MyImageViewer> createState ()`
-- `const MyImageViewer ({required this.images, super.key, this.initialIndex = 0, this.aspectRatio = 16 / 9, this.fit, this.borderRadius, this.thumbnailFit, this.thumbnailWidth = 55, this.thumbnailHeight = 55, this.thumbnailAlignment = MyThumbnailAlignment.bottom, this.thumbnailBorderRadius, this.thumbnailBorderWidth = 2, this.thumbnailBorderColor, this.thumbnailShape = MyThumbnailShape.custom, this.style = MyThumbnailStyle.nextToSlider, this.minZoom = .5, this.maxZoom = 10, this.reverse = false, this.showThumbnails = true, this.builder})`
+- `const MyImageViewer ({required this.images, super.key, this.initialIndex = 0, this.aspectRatio = 16 / 9, this.fit, this.borderRadius, this.thumbnailFit, this.thumbnailWidth = 55, this.thumbnailHeight = 55, this.thumbnailAlignment = MyThumbnailAlignment.bottom, this.thumbnailBorderRadius, this.thumbnailBorderWidth = 2, this.thumbnailBorderColor, this.thumbnailShape = MyThumbnailShape.custom, this.style = MyThumbnailStyle.nextToSlider, this.minZoom = .5, this.maxZoom = 10, this.reverse = false, this.showThumbnails = true, this.builder, this.semanticLabelBuilder})`
 - `final BorderRadius? borderRadius, thumbnailBorderRadius;`
 - `final BoxFit? fit, thumbnailFit;`
 - `final Color? thumbnailBorderColor;`
@@ -13711,6 +13951,7 @@ Owned public members:
 - `final MyThumbnailAlignment thumbnailAlignment;`
 - `final MyThumbnailShape thumbnailShape;`
 - `final MyThumbnailStyle style;`
+- `final String Function(int index, int count)? semanticLabelBuilder;`
 - `final Widget Function(BuildContext context, Widget viewer, Widget thumbnails)? builder;`
 - `final bool reverse;`
 - `final bool showThumbnails;`
@@ -14311,6 +14552,11 @@ The state is one of [MyDataState]. Call [startLoading], [onSuccess],
 the UI with [when] or [whenSliverList]. Listeners are notified only when
 the state or data actually changes.
 
+The loading, error and empty widgets (built-in, scoped or your own) are
+wrapped in a live region, so screen readers announce them when they
+appear. The built-in loading indicator is labelled
+[MyTranslations.loading].
+
 Example:
 ```dart
 class UserController {
@@ -14673,6 +14919,10 @@ A tappable text link with an optional icon.
 
 The link does not open [uri] itself; it passes [uri] to [onTap].
 
+Screen readers announce it as a link (with [uri] as its target), and it
+can be focused and activated with the keyboard. The prefix and suffix icons
+are decorative.
+
 ```dart
 MyLink(
   text: 'Terms of service',
@@ -14860,6 +15110,10 @@ The child scales from [beginScale] (or a value derived from [value]) to
 [endScale] over [duration] using [curve], which defaults to an elastic
 curve.
 
+When the platform asks to reduce motion
+([MediaQueryData.disableAnimations]) the child is shown at [endScale]
+without bouncing.
+
 Owned public members:
 - `State<MyAnimatedBounce> createState ()`
 - `const MyAnimatedBounce ({required this.child, super.key, this.duration = const Duration(milliseconds: 1000), this.curve = Curves.elasticOut, this.value = 0.2, this.beginScale, this.endScale = 1.0, this.alignment = Alignment.center})`
@@ -14957,12 +15211,20 @@ Owned public members:
 
 Adds a tilt-and-depth hover effect around a custom child.
 
+The tilt, depth and glow follow the pointer; they are turned off while the
+platform asks to reduce motion ([MediaQueryData.disableAnimations]).
+
+When [onTap] is set the surface is a button for screen readers (labelled
+by [semanticsLabel] or its content), takes keyboard focus with a focus
+ring and is activated with Enter or Space.
+
 Owned public members:
 - `State<MyAnimatedHover> createState ()`
-- `const MyAnimatedHover ({required this.builder, super.key, this.onTap, this.depth = 0, this.depthColor = Colors.transparent, this.shadow})`
+- `const MyAnimatedHover ({required this.builder, super.key, this.onTap, this.depth = 0, this.depthColor = Colors.transparent, this.shadow, this.semanticsLabel})`
 - `final BoxShadow? shadow;`
 - `final Color depthColor;`
 - `final GestureTapCallback? onTap;`
+- `final String? semanticsLabel;`
 - `final Widget Function(BuildContext context, bool isHovered) builder;`
 - `final double depth;`
 
@@ -14976,12 +15238,20 @@ Owned public members:
 Scales [child] down while it is pressed and calls [onTap] on release.
 
 The press animation also runs when the widget is activated with the
-keyboard. Nothing happens while [enabled] is false.
+keyboard (Enter or Space), and a focus ring is painted around [child] while
+it has keyboard focus. Nothing happens while [enabled] is false.
+
+The scale animation is skipped when the platform asks to reduce motion
+([MediaQueryData.disableAnimations]); [onTap] is still called.
+
+The widget does not describe itself to screen readers: wrap it in
+[Semantics] with `button: true` and a label when [child] does not.
 
 Owned public members:
 - `State<MyAnimatedOnTap> createState ()`
-- `const MyAnimatedOnTap ({required this.onTap, required this.child, super.key, this.scale = 0.95, this.duration = const Duration(milliseconds: 125), this.curve = Curves.easeOutSine, this.reverseCurve, this.alignment = Alignment.center, this.cursor = SystemMouseCursors.click, this.enabled = true, this.behavior = HitTestBehavior.deferToChild})`
+- `const MyAnimatedOnTap ({required this.onTap, required this.child, super.key, this.scale = 0.95, this.duration = const Duration(milliseconds: 125), this.curve = Curves.easeOutSine, this.reverseCurve, this.alignment = Alignment.center, this.cursor = SystemMouseCursors.click, this.enabled = true, this.behavior = HitTestBehavior.deferToChild, this.focusRingBorderRadius})`
 - `final AlignmentGeometry alignment;`
+- `final BorderRadiusGeometry? focusRingBorderRadius;`
 - `final Curve curve;`
 - `final Curve? reverseCurve;`
 - `final Duration duration;`
@@ -15005,6 +15275,9 @@ This widget is useful for edit-mode states where an icon or tile needs a
 subtle continuous shake. The default motion mirrors the classic iOS icon
 jiggle: a very small alternating rotation with optional per-item delay so
 a grid can feel slightly staggered instead of perfectly synchronized.
+
+The shake does not run while the platform asks to reduce motion
+([MediaQueryData.disableAnimations]); [child] then stays still.
 
 Owned public members:
 - `State<MyAnimatedShake> createState ()`
@@ -15051,6 +15324,11 @@ Owned public members:
 - Signature: `class MyAnimatedTextKit extends StatefulWidget`
 
 Base class for Animated Text widgets.
+
+Screen readers always read the whole current text, not the partly typed
+or revealed frames. When the platform asks to reduce motion
+([MediaQueryData.disableAnimations]) each text is shown complete for its
+duration plus [pause] instead of being animated.
 
 Owned public members:
 - `State<MyAnimatedTextKit> createState ()`
@@ -15205,10 +15483,14 @@ interpolated value.
 How the loop restarts is controlled by [mode]. Playback can be paused with
 [play]. Values are interpolated like in [MyAnimatedValueBuilder].
 
+The loop is paused while the platform asks to reduce motion
+([MediaQueryData.disableAnimations]) unless [respectReduceMotion] is false,
+which suits animations that carry meaning, such as a progress spinner.
+
 Owned public members:
 - `State<MyRepeatedAnimationBuilder<T>> createState ()`
-- `const MyRepeatedAnimationBuilder ({required this.start, required this.end, required this.duration, required this.builder, super.key, this.curve = Curves.linear, this.reverseCurve, this.mode = MyRepeatMode.repeat, this.child, this.lerp, this.play = true, this.reverseDuration})`
-- `const MyRepeatedAnimationBuilder.animation ({required this.start, required this.end, required this.duration, required this.animationBuilder, super.key, this.curve = Curves.linear, this.reverseCurve, this.mode = MyRepeatMode.repeat, this.child, this.lerp, this.play = true, this.reverseDuration})`
+- `const MyRepeatedAnimationBuilder ({required this.start, required this.end, required this.duration, required this.builder, super.key, this.curve = Curves.linear, this.reverseCurve, this.mode = MyRepeatMode.repeat, this.child, this.lerp, this.play = true, this.reverseDuration, this.respectReduceMotion = true})`
+- `const MyRepeatedAnimationBuilder.animation ({required this.start, required this.end, required this.duration, required this.animationBuilder, super.key, this.curve = Curves.linear, this.reverseCurve, this.mode = MyRepeatMode.repeat, this.child, this.lerp, this.play = true, this.reverseDuration, this.respectReduceMotion = true})`
 - `final Curve curve;`
 - `final Curve? reverseCurve;`
 - `final Duration duration;`
@@ -15221,6 +15503,7 @@ Owned public members:
 - `final Widget Function(BuildContext context, T value, Widget? child)? builder;`
 - `final Widget? child;`
 - `final bool play;`
+- `final bool respectReduceMotion;`
 
 ### `MyRippleWave`
 
@@ -15230,6 +15513,10 @@ Owned public members:
 - Signature: `class MyRippleWave extends StatefulWidget`
 
 Paints expanding ripple waves behind a centered child widget.
+
+When the widget owns its controller (no [animationController]) the waves
+stay still while the platform asks to reduce motion
+([MediaQueryData.disableAnimations]).
 
 Owned public members:
 - `State<MyRippleWave> createState ()`
@@ -15988,11 +16275,21 @@ on devices where the hover is not supported (eg mobile) with the help of
 If the device supports mouse, the [hoverStrategies] will be ignored and
 [MouseRegion] will be used instead.
 
+## Accessibility
+
+A plain detector is reachable by screen readers (its tap is exposed as a
+semantics action) but not by the keyboard. Set [focusable] to make it take
+keyboard focus, show a focus ring and call [onTap] on Enter or Space
+([ActivateIntent]). Set [semanticsButton] and [semanticsLabel] to describe
+it to assistive technology when [child] does not already.
+
 Owned public members:
 - `Offset overlayLocalPosition (BuildContext context, Offset globalPosition)`
 - `Widget build (BuildContext context)`
-- `const MyGestureDetector ({this.child, super.key, this.cursor = SystemMouseCursors.click, this.hoverStrategies, this.behavior, this.onHover, this.onTap, this.onTapDown, this.onTapUp, this.onTapCancel, this.onSecondaryTap, this.onSecondaryTapDown, this.onSecondaryTapUp, this.onSecondaryTapCancel, this.onLongPress, this.onLongPressStart, this.onLongPressCancel, this.onLongPressMoveUpdate, this.onLongPressUp, this.onLongPressDown, this.onLongPressEnd, this.onDoubleTap, this.onDoubleTapDown, this.onDoubleTapCancel, this.longPressDuration, this.supportedDevices, this.onForcePressStart, this.onForcePressPeak, this.onForcePressUpdate, this.onForcePressEnd, this.forceStartPressure = 0.4, this.forcePeakPressure = 0.85, this.excludeFromSemantics = false})`
+- `const MyGestureDetector ({this.child, super.key, this.cursor = SystemMouseCursors.click, this.hoverStrategies, this.behavior, this.onHover, this.onTap, this.onTapDown, this.onTapUp, this.onTapCancel, this.onSecondaryTap, this.onSecondaryTapDown, this.onSecondaryTapUp, this.onSecondaryTapCancel, this.onLongPress, this.onLongPressStart, this.onLongPressCancel, this.onLongPressMoveUpdate, this.onLongPressUp, this.onLongPressDown, this.onLongPressEnd, this.onDoubleTap, this.onDoubleTapDown, this.onDoubleTapCancel, this.longPressDuration, this.supportedDevices, this.onForcePressStart, this.onForcePressPeak, this.onForcePressUpdate, this.onForcePressEnd, this.forceStartPressure = 0.4, this.forcePeakPressure = 0.85, this.excludeFromSemantics = false, this.focusable = false, this.focusNode, this.autofocus = false, this.onFocusChange, this.showFocusRing = true, this.focusRingBorderRadius, this.semanticsButton = false, this.semanticsLabel})`
+- `final BorderRadiusGeometry? focusRingBorderRadius;`
 - `final Duration? longPressDuration;`
+- `final FocusNode? focusNode;`
 - `final GestureForcePressEndCallback? onForcePressEnd;`
 - `final GestureForcePressPeakCallback? onForcePressPeak;`
 - `final GestureForcePressStartCallback? onForcePressStart;`
@@ -16001,6 +16298,7 @@ Owned public members:
 - `final MouseCursor cursor;`
 - `final MyHoverStrategies? hoverStrategies;`
 - `final Set<PointerDeviceKind>? supportedDevices;`
+- `final String? semanticsLabel;`
 - `final ValueChanged<LongPressDownDetails>? onLongPressDown;`
 - `final ValueChanged<LongPressEndDetails>? onLongPressEnd;`
 - `final ValueChanged<LongPressMoveUpdateDetails>? onLongPressMoveUpdate;`
@@ -16010,6 +16308,7 @@ Owned public members:
 - `final ValueChanged<TapDownDetails>? onTapDown;`
 - `final ValueChanged<TapUpDetails>? onSecondaryTapUp;`
 - `final ValueChanged<TapUpDetails>? onTapUp;`
+- `final ValueChanged<bool>? onFocusChange;`
 - `final ValueChanged<bool>? onHover;`
 - `final VoidCallback? onDoubleTap;`
 - `final VoidCallback? onDoubleTapCancel;`
@@ -16021,7 +16320,11 @@ Owned public members:
 - `final VoidCallback? onTap;`
 - `final VoidCallback? onTapCancel;`
 - `final Widget? child;`
+- `final bool autofocus;`
 - `final bool excludeFromSemantics;`
+- `final bool focusable;`
+- `final bool semanticsButton;`
+- `final bool showFocusRing;`
 - `final double forcePeakPressure;`
 - `final double forceStartPressure;`
 
@@ -16579,7 +16882,9 @@ Owned public members:
 Draws a static border with a colored beam that travels around it.
 
 The beam covers a quarter of the border and fades in from [colorTo] to
-[colorFrom] at its head. The animation repeats forever.
+[colorFrom] at its head. The animation repeats forever, except while the
+platform asks to reduce motion ([MediaQueryData.disableAnimations]): the
+beam then rests at the start of the border.
 
 Owned public members:
 - `State<MyBorderBeam> createState ()`
@@ -16742,6 +17047,9 @@ Shows widgets as a list with a symbol before each item.
 
 The symbol is a bullet, an ordinal number or a custom widget, see
 [MySymbolType].
+
+Bullets and custom symbols are decorative and hidden from screen readers;
+numbers are read before each item.
 
 Owned public members:
 - `Widget build (BuildContext context)`
@@ -16955,7 +17263,9 @@ Owned public members:
 
 Scrolls [child] back and forth automatically when it overflows.
 
-Nothing moves when the child fits in the available space.
+Nothing moves when the child fits in the available space, or when the
+platform asks to reduce motion ([MediaQueryData.disableAnimations]): the
+content then stays at its start and the user can scroll it by hand.
 
 The scroll loop restarts when the configuration changes, when the content
 or viewport size changes, or when [child] is replaced by a widget of a
@@ -17028,8 +17338,20 @@ Owned public members:
 
 Shows one bar per page with the current page highlighted.
 
-The bars animate their size and color when [currentIndex] changes. When
+The bars animate their size and color when [currentIndex] changes (the
+animation is skipped when the platform asks to reduce motion). When
 [onTap] is set, tapping a bar reports its index.
+
+## Accessibility
+
+Without [onTap] the indicator is decorative and hidden from screen
+readers; the page content should announce the position itself.
+
+With [onTap] the row becomes a single adjustable control whose value is
+"Indicator 2 of 5" (`MyTranslations.pageIndicatorLabel`). Screen reader
+users swipe up or down on it to change the page, keyboard users focus it
+and use the arrow keys, Home and End, and the tap area is at least
+[kMinInteractiveDimension] square, with each tap going to the nearest bar.
 
 Owned public members:
 - `Widget build (BuildContext context)`
@@ -17207,6 +17529,17 @@ Tapping the reading-end half (the right half in left-to-right text, the
 left half in right-to-left text) shows the next story; the other half
 shows the previous one. The progress bars fill from the reading start.
 
+## Accessibility
+
+* Screen readers get "Next" and "Previous" custom actions
+  (`MyTranslations.next` / `previous`) on the story, and the progress bars
+  are hidden from them.
+* The storyboard takes keyboard focus: the reading-direction arrow keys
+  move between stories and Space pauses or resumes auto-play.
+* Auto-play is held, so stories only change when the user asks, while a
+  screen reader is running ([MediaQueryData.accessibleNavigation]) or the
+  platform asks to reduce motion ([MediaQueryData.disableAnimations]).
+
 Owned public members:
 - `State<MyStoryboard> createState ()`
 - `const MyStoryboard ({required this.stories, this.storyDuration = const Duration(seconds: 3), this.unselectedIndicatorDecoration = const BoxDecoration(color: Colors.white24), this.selectedIndicatorDecoration = const BoxDecoration(color: Colors.white), this.indicatorHeight = 3.0, this.indicatorGap = 6.0, this.autoPlay = true, super.key, this.header, this.onEnd})`
@@ -17247,6 +17580,12 @@ This indicator shows a sequence of circles that grow and shrink to represent
 a progress bar. It is useful for displaying timed steps or progress in
 a carousel-like UI. The widget can be customized with parameters like
 duration, size, and colors.
+
+Screen readers read the active step as "Indicator 2 of 5"
+(`MyTranslations.pageIndicatorLabel`). When the platform asks to reduce
+motion ([MediaQueryData.disableAnimations]) the active bar takes its full
+width at once instead of growing; the progress fill still shows the time
+left. Set [autoPlay] to false to let users advance at their own pace.
 
 Owned public members:
 - `State<MyTimerPageIndicator> createState ()`
@@ -17931,7 +18270,8 @@ import 'package:nexa_ui/components/forms.dart';
 Lays out a label, [child], description and error message in a column.
 
 The label, description and error styles come from [decoration] and fall
-back to the theme.
+back to the theme. The error is a live region, so screen readers read it
+when it appears.
 
 Owned public members:
 - `Widget build (BuildContext context)`
@@ -18409,7 +18749,7 @@ Owned public members:
 - `Widget bgBlur ({double blurRadius = 10, double? sigmaX, double? sigmaY})`
 - `Widget blur ({double? x, double? y})`
 - `Widget center ({Key? key, double? widthFactor, double? heightFactor, bool enabled = true})`
-- `Widget clickable ({VoidCallback? onTap, VoidCallback? onDoubleTap, Key? key, bool opaque = true})`
+- `Widget clickable ({VoidCallback? onTap, VoidCallback? onDoubleTap, Key? key, bool opaque = true, bool focusable = false, String? semanticsLabel})`
 - `Widget colored ({required Color color})`
 - `Widget disabled ({bool disable = true, double opacity = 0.2})`
 - `Widget expanded ({int flex = 1, bool enabled = true})`
@@ -24363,6 +24703,7 @@ Files under `packages/*/lib/src/` are implementation details. Navigate them when
 | `packages/nexa_ui/lib/src/widgets/builders/stream_builder.dart` | internal implementation | widgets / builders | 1 | no |
 | `packages/nexa_ui/lib/src/widgets/builders/value_builder.dart` | internal implementation | widgets / builders | 2 | no |
 | `packages/nexa_ui/lib/src/widgets/builders/value_layout_builder.dart` | internal implementation | widgets / builders | 3 | no |
+| `packages/nexa_ui/lib/src/widgets/common/a11y.dart` | internal implementation | widgets / common | 0 | no |
 | `packages/nexa_ui/lib/src/widgets/common/index.dart` | internal export index | widgets / common | 0 | no |
 | `packages/nexa_ui/lib/src/widgets/common/mouse_area.dart` | internal implementation | widgets / common | 4 | no |
 | `packages/nexa_ui/lib/src/widgets/common/my_border.dart` | internal implementation | widgets / common | 6 | no |
@@ -24381,6 +24722,7 @@ Files under `packages/*/lib/src/` are implementation details. Navigate them when
 | `packages/nexa_ui/lib/src/widgets/components/action_sheet/my_action_sheet_item.dart` | internal implementation | components / action_sheet | 1 | no |
 | `packages/nexa_ui/lib/src/widgets/components/action_sheet/my_action_sheet_item_widget.dart` | internal implementation | components / action_sheet | 3 | no |
 | `packages/nexa_ui/lib/src/widgets/components/action_sheet/my_action_sheet_list.dart` | internal implementation | components / action_sheet | 1 | no |
+| `packages/nexa_ui/lib/src/widgets/components/action_sheet/sheet_button.dart` | internal implementation | components / action_sheet | 0 | no |
 | `packages/nexa_ui/lib/src/widgets/components/avatar/index.dart` | internal export index | components / avatar | 0 | no |
 | `packages/nexa_ui/lib/src/widgets/components/avatar/my_avatar.dart` | internal implementation | components / avatar | 4 | no |
 | `packages/nexa_ui/lib/src/widgets/components/backtop/index.dart` | internal export index | components / backtop | 0 | no |
@@ -24414,7 +24756,7 @@ Files under `packages/*/lib/src/` are implementation details. Navigate them when
 | `packages/nexa_ui/lib/src/widgets/components/collapse/my_inset_divider.dart` | internal implementation | components / collapse | 1 | no |
 | `packages/nexa_ui/lib/src/widgets/components/collapse/my_nonanimated_expand_icon.dart` | internal implementation | components / collapse | 1 | no |
 | `packages/nexa_ui/lib/src/widgets/components/color_picker/index.dart` | internal export index | components / color_picker | 0 | no |
-| `packages/nexa_ui/lib/src/widgets/components/color_picker/my_color_picker.dart` | internal implementation | components / color_picker | 10 | no |
+| `packages/nexa_ui/lib/src/widgets/components/color_picker/my_color_picker.dart` | internal implementation | components / color_picker | 11 | no |
 | `packages/nexa_ui/lib/src/widgets/components/data_handler/index.dart` | internal export index | components / data_handler | 0 | no |
 | `packages/nexa_ui/lib/src/widgets/components/data_handler/my_data_handler.dart` | internal implementation | components / data_handler | 4 | no |
 | `packages/nexa_ui/lib/src/widgets/components/date_time_picker/date_field.dart` | internal implementation | components / date_time_picker | 3 | no |
@@ -24532,6 +24874,7 @@ Files under `packages/*/lib/src/` are implementation details. Navigate them when
 | `packages/nexa_ui/lib/src/widgets/components/popup/index.dart` | internal export index | components / popup | 0 | no |
 | `packages/nexa_ui/lib/src/widgets/components/popup/my_popup_panel.dart` | internal implementation | components / popup | 4 | no |
 | `packages/nexa_ui/lib/src/widgets/components/popup/my_popup_route.dart` | internal implementation | components / popup | 3 | no |
+| `packages/nexa_ui/lib/src/widgets/components/popup/restore_focus.dart` | internal implementation | components / popup | 0 | no |
 | `packages/nexa_ui/lib/src/widgets/components/progress/index.dart` | internal export index | components / progress | 0 | no |
 | `packages/nexa_ui/lib/src/widgets/components/progress/my_progress.dart` | internal implementation | components / progress | 8 | no |
 | `packages/nexa_ui/lib/src/widgets/components/progress/my_progress_circular.dart` | internal implementation | components / progress | 1 | no |
@@ -24561,7 +24904,7 @@ Files under `packages/*/lib/src/` are implementation details. Navigate them when
 | `packages/nexa_ui/lib/src/widgets/components/stepper/index.dart` | internal export index | components / stepper | 0 | no |
 | `packages/nexa_ui/lib/src/widgets/components/stepper/my_stepper.dart` | internal implementation | components / stepper | 9 | no |
 | `packages/nexa_ui/lib/src/widgets/components/steps/index.dart` | internal export index | components / steps | 0 | no |
-| `packages/nexa_ui/lib/src/widgets/components/steps/my_steps.dart` | internal implementation | components / steps | 7 | no |
+| `packages/nexa_ui/lib/src/widgets/components/steps/my_steps.dart` | internal implementation | components / steps | 8 | no |
 | `packages/nexa_ui/lib/src/widgets/components/steps/my_steps_item.dart` | part file | components / steps | 0 | no |
 | `packages/nexa_ui/lib/src/widgets/components/swipe_cell/index.dart` | internal export index | components / swipe_cell | 0 | no |
 | `packages/nexa_ui/lib/src/widgets/components/swipe_cell/my_swipe_cell.dart` | internal implementation | components / swipe_cell | 3 | no |
@@ -24594,6 +24937,7 @@ Files under `packages/*/lib/src/` are implementation details. Navigate them when
 | `packages/nexa_ui/lib/src/widgets/components/tag/my_select_tag.dart` | internal implementation | components / tag | 1 | no |
 | `packages/nexa_ui/lib/src/widgets/components/tag/my_tag.dart` | internal implementation | components / tag | 1 | no |
 | `packages/nexa_ui/lib/src/widgets/components/tag/my_tag_styles.dart` | internal implementation | components / tag | 4 | no |
+| `packages/nexa_ui/lib/src/widgets/components/text/a11y_tappable.dart` | internal implementation | components / text | 0 | no |
 | `packages/nexa_ui/lib/src/widgets/components/text/index.dart` | internal export index | components / text | 0 | no |
 | `packages/nexa_ui/lib/src/widgets/components/text/my_circular_text.dart` | internal implementation | components / text | 5 | no |
 | `packages/nexa_ui/lib/src/widgets/components/text/my_drop_cap_text.dart` | internal implementation | components / text | 4 | no |

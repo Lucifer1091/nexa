@@ -94,6 +94,9 @@ class MySelectFormField<T> extends MyFormBuilderField<T> {
     /// {@macro MySelect.popoverController}
     MyPopoverController? popoverController,
 
+    /// {@macro MySelect.semanticLabel}
+    String? semanticLabel,
+
     /// {@macro MySelect.header}
     Widget? header,
 
@@ -162,6 +165,7 @@ class MySelectFormField<T> extends MyFormBuilderField<T> {
              scrollController: scrollController,
              filter: filter,
              popoverController: popoverController,
+             semanticLabel: semanticLabel,
              header: header,
              footer: footer,
              closeOnSelect: closeOnSelect,
@@ -226,6 +230,9 @@ class MySelectFormField<T> extends MyFormBuilderField<T> {
     TextEditingController? searchController,
     bool? clearSearchOnClose,
     MyPopoverController? popoverController,
+
+    /// {@macro MySelect.semanticLabel}
+    String? semanticLabel,
 
     /// {@macro select.header}
     Widget? header,
@@ -307,6 +314,7 @@ class MySelectFormField<T> extends MyFormBuilderField<T> {
              searchController: searchController,
              clearSearchOnClose: clearSearchOnClose,
              popoverController: popoverController,
+             semanticLabel: semanticLabel,
              header: header,
              footer: footer,
              closeOnSelect: closeOnSelect,
@@ -374,6 +382,9 @@ class MySelectFormField<T> extends MyFormBuilderField<T> {
     TextEditingController? searchController,
     bool? clearSearchOnClose,
     MyPopoverController? popoverController,
+
+    /// {@macro MySelect.semanticLabel}
+    String? semanticLabel,
 
     /// {@macro select.header}
     Widget? header,
@@ -460,6 +471,7 @@ class MySelectFormField<T> extends MyFormBuilderField<T> {
              searchController: searchController,
              clearSearchOnClose: clearSearchOnClose,
              popoverController: popoverController,
+             semanticLabel: semanticLabel,
              header: header,
              footer: footer,
              allowDeselection: allowDeselection,
@@ -619,6 +631,9 @@ class MySelectMultipleFormField<T> extends MyFormBuilderField<Set<T>> {
     ImageFilter? filter,
     MyPopoverController? popoverController,
 
+    /// {@macro MySelect.semanticLabel}
+    String? semanticLabel,
+
     /// {@macro MySelect.header}
     Widget? header,
 
@@ -678,6 +693,7 @@ class MySelectMultipleFormField<T> extends MyFormBuilderField<Set<T>> {
              scrollController: scrollController,
              filter: filter,
              popoverController: popoverController,
+             semanticLabel: semanticLabel,
              header: header,
              footer: footer,
              closeOnSelect: closeOnSelect,
@@ -740,6 +756,9 @@ class MySelectMultipleFormField<T> extends MyFormBuilderField<Set<T>> {
     TextEditingController? searchController,
     bool? clearSearchOnClose,
     MyPopoverController? popoverController,
+
+    /// {@macro MySelect.semanticLabel}
+    String? semanticLabel,
 
     /// {@macro select.header}
     Widget? header,
@@ -814,6 +833,7 @@ class MySelectMultipleFormField<T> extends MyFormBuilderField<Set<T>> {
              searchController: searchController,
              clearSearchOnClose: clearSearchOnClose,
              popoverController: popoverController,
+             semanticLabel: semanticLabel,
              header: header,
              footer: footer,
              closeOnSelect: closeOnSelect,
@@ -879,6 +899,9 @@ class MySelectMultipleFormField<T> extends MyFormBuilderField<Set<T>> {
     TextEditingController? searchController,
     bool? clearSearchOnClose,
     MyPopoverController? popoverController,
+
+    /// {@macro MySelect.semanticLabel}
+    String? semanticLabel,
 
     /// {@macro select.header}
     Widget? header,
@@ -957,6 +980,7 @@ class MySelectMultipleFormField<T> extends MyFormBuilderField<Set<T>> {
              searchController: searchController,
              clearSearchOnClose: clearSearchOnClose,
              popoverController: popoverController,
+             semanticLabel: semanticLabel,
              header: header,
              footer: footer,
              allowDeselection: allowDeselection,

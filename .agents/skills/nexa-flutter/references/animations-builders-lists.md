@@ -88,6 +88,10 @@ The child scales from [beginScale] (or a value derived from [value]) to
 [endScale] over [duration] using [curve], which defaults to an elastic
 curve.
 
+When the platform asks to reduce motion
+([MediaQueryData.disableAnimations]) the child is shown at [endScale]
+without bouncing.
+
 Owned public members:
 - `State<MyAnimatedBounce> createState ()`
 - `const MyAnimatedBounce ({required this.child, super.key, this.duration = const Duration(milliseconds: 1000), this.curve = Curves.elasticOut, this.value = 0.2, this.beginScale, this.endScale = 1.0, this.alignment = Alignment.center})`
@@ -185,12 +189,20 @@ Owned public members:
 
 Adds a tilt-and-depth hover effect around a custom child.
 
+The tilt, depth and glow follow the pointer; they are turned off while the
+platform asks to reduce motion ([MediaQueryData.disableAnimations]).
+
+When [onTap] is set the surface is a button for screen readers (labelled
+by [semanticsLabel] or its content), takes keyboard focus with a focus
+ring and is activated with Enter or Space.
+
 Owned public members:
 - `State<MyAnimatedHover> createState ()`
-- `const MyAnimatedHover ({required this.builder, super.key, this.onTap, this.depth = 0, this.depthColor = Colors.transparent, this.shadow})`
+- `const MyAnimatedHover ({required this.builder, super.key, this.onTap, this.depth = 0, this.depthColor = Colors.transparent, this.shadow, this.semanticsLabel})`
 - `final BoxShadow? shadow;`
 - `final Color depthColor;`
 - `final GestureTapCallback? onTap;`
+- `final String? semanticsLabel;`
 - `final Widget Function(BuildContext context, bool isHovered) builder;`
 - `final double depth;`
 
@@ -204,12 +216,20 @@ Owned public members:
 Scales [child] down while it is pressed and calls [onTap] on release.
 
 The press animation also runs when the widget is activated with the
-keyboard. Nothing happens while [enabled] is false.
+keyboard (Enter or Space), and a focus ring is painted around [child] while
+it has keyboard focus. Nothing happens while [enabled] is false.
+
+The scale animation is skipped when the platform asks to reduce motion
+([MediaQueryData.disableAnimations]); [onTap] is still called.
+
+The widget does not describe itself to screen readers: wrap it in
+[Semantics] with `button: true` and a label when [child] does not.
 
 Owned public members:
 - `State<MyAnimatedOnTap> createState ()`
-- `const MyAnimatedOnTap ({required this.onTap, required this.child, super.key, this.scale = 0.95, this.duration = const Duration(milliseconds: 125), this.curve = Curves.easeOutSine, this.reverseCurve, this.alignment = Alignment.center, this.cursor = SystemMouseCursors.click, this.enabled = true, this.behavior = HitTestBehavior.deferToChild})`
+- `const MyAnimatedOnTap ({required this.onTap, required this.child, super.key, this.scale = 0.95, this.duration = const Duration(milliseconds: 125), this.curve = Curves.easeOutSine, this.reverseCurve, this.alignment = Alignment.center, this.cursor = SystemMouseCursors.click, this.enabled = true, this.behavior = HitTestBehavior.deferToChild, this.focusRingBorderRadius})`
 - `final AlignmentGeometry alignment;`
+- `final BorderRadiusGeometry? focusRingBorderRadius;`
 - `final Curve curve;`
 - `final Curve? reverseCurve;`
 - `final Duration duration;`
@@ -233,6 +253,9 @@ This widget is useful for edit-mode states where an icon or tile needs a
 subtle continuous shake. The default motion mirrors the classic iOS icon
 jiggle: a very small alternating rotation with optional per-item delay so
 a grid can feel slightly staggered instead of perfectly synchronized.
+
+The shake does not run while the platform asks to reduce motion
+([MediaQueryData.disableAnimations]); [child] then stays still.
 
 Owned public members:
 - `State<MyAnimatedShake> createState ()`
@@ -279,6 +302,11 @@ Owned public members:
 - Signature: `class MyAnimatedTextKit extends StatefulWidget`
 
 Base class for Animated Text widgets.
+
+Screen readers always read the whole current text, not the partly typed
+or revealed frames. When the platform asks to reduce motion
+([MediaQueryData.disableAnimations]) each text is shown complete for its
+duration plus [pause] instead of being animated.
 
 Owned public members:
 - `State<MyAnimatedTextKit> createState ()`
@@ -433,10 +461,14 @@ interpolated value.
 How the loop restarts is controlled by [mode]. Playback can be paused with
 [play]. Values are interpolated like in [MyAnimatedValueBuilder].
 
+The loop is paused while the platform asks to reduce motion
+([MediaQueryData.disableAnimations]) unless [respectReduceMotion] is false,
+which suits animations that carry meaning, such as a progress spinner.
+
 Owned public members:
 - `State<MyRepeatedAnimationBuilder<T>> createState ()`
-- `const MyRepeatedAnimationBuilder ({required this.start, required this.end, required this.duration, required this.builder, super.key, this.curve = Curves.linear, this.reverseCurve, this.mode = MyRepeatMode.repeat, this.child, this.lerp, this.play = true, this.reverseDuration})`
-- `const MyRepeatedAnimationBuilder.animation ({required this.start, required this.end, required this.duration, required this.animationBuilder, super.key, this.curve = Curves.linear, this.reverseCurve, this.mode = MyRepeatMode.repeat, this.child, this.lerp, this.play = true, this.reverseDuration})`
+- `const MyRepeatedAnimationBuilder ({required this.start, required this.end, required this.duration, required this.builder, super.key, this.curve = Curves.linear, this.reverseCurve, this.mode = MyRepeatMode.repeat, this.child, this.lerp, this.play = true, this.reverseDuration, this.respectReduceMotion = true})`
+- `const MyRepeatedAnimationBuilder.animation ({required this.start, required this.end, required this.duration, required this.animationBuilder, super.key, this.curve = Curves.linear, this.reverseCurve, this.mode = MyRepeatMode.repeat, this.child, this.lerp, this.play = true, this.reverseDuration, this.respectReduceMotion = true})`
 - `final Curve curve;`
 - `final Curve? reverseCurve;`
 - `final Duration duration;`
@@ -449,6 +481,7 @@ Owned public members:
 - `final Widget Function(BuildContext context, T value, Widget? child)? builder;`
 - `final Widget? child;`
 - `final bool play;`
+- `final bool respectReduceMotion;`
 
 ### `MyRippleWave`
 
@@ -458,6 +491,10 @@ Owned public members:
 - Signature: `class MyRippleWave extends StatefulWidget`
 
 Paints expanding ripple waves behind a centered child widget.
+
+When the widget owns its controller (no [animationController]) the waves
+stay still while the platform asks to reduce motion
+([MediaQueryData.disableAnimations]).
 
 Owned public members:
 - `State<MyRippleWave> createState ()`
@@ -1216,11 +1253,21 @@ on devices where the hover is not supported (eg mobile) with the help of
 If the device supports mouse, the [hoverStrategies] will be ignored and
 [MouseRegion] will be used instead.
 
+## Accessibility
+
+A plain detector is reachable by screen readers (its tap is exposed as a
+semantics action) but not by the keyboard. Set [focusable] to make it take
+keyboard focus, show a focus ring and call [onTap] on Enter or Space
+([ActivateIntent]). Set [semanticsButton] and [semanticsLabel] to describe
+it to assistive technology when [child] does not already.
+
 Owned public members:
 - `Offset overlayLocalPosition (BuildContext context, Offset globalPosition)`
 - `Widget build (BuildContext context)`
-- `const MyGestureDetector ({this.child, super.key, this.cursor = SystemMouseCursors.click, this.hoverStrategies, this.behavior, this.onHover, this.onTap, this.onTapDown, this.onTapUp, this.onTapCancel, this.onSecondaryTap, this.onSecondaryTapDown, this.onSecondaryTapUp, this.onSecondaryTapCancel, this.onLongPress, this.onLongPressStart, this.onLongPressCancel, this.onLongPressMoveUpdate, this.onLongPressUp, this.onLongPressDown, this.onLongPressEnd, this.onDoubleTap, this.onDoubleTapDown, this.onDoubleTapCancel, this.longPressDuration, this.supportedDevices, this.onForcePressStart, this.onForcePressPeak, this.onForcePressUpdate, this.onForcePressEnd, this.forceStartPressure = 0.4, this.forcePeakPressure = 0.85, this.excludeFromSemantics = false})`
+- `const MyGestureDetector ({this.child, super.key, this.cursor = SystemMouseCursors.click, this.hoverStrategies, this.behavior, this.onHover, this.onTap, this.onTapDown, this.onTapUp, this.onTapCancel, this.onSecondaryTap, this.onSecondaryTapDown, this.onSecondaryTapUp, this.onSecondaryTapCancel, this.onLongPress, this.onLongPressStart, this.onLongPressCancel, this.onLongPressMoveUpdate, this.onLongPressUp, this.onLongPressDown, this.onLongPressEnd, this.onDoubleTap, this.onDoubleTapDown, this.onDoubleTapCancel, this.longPressDuration, this.supportedDevices, this.onForcePressStart, this.onForcePressPeak, this.onForcePressUpdate, this.onForcePressEnd, this.forceStartPressure = 0.4, this.forcePeakPressure = 0.85, this.excludeFromSemantics = false, this.focusable = false, this.focusNode, this.autofocus = false, this.onFocusChange, this.showFocusRing = true, this.focusRingBorderRadius, this.semanticsButton = false, this.semanticsLabel})`
+- `final BorderRadiusGeometry? focusRingBorderRadius;`
 - `final Duration? longPressDuration;`
+- `final FocusNode? focusNode;`
 - `final GestureForcePressEndCallback? onForcePressEnd;`
 - `final GestureForcePressPeakCallback? onForcePressPeak;`
 - `final GestureForcePressStartCallback? onForcePressStart;`
@@ -1229,6 +1276,7 @@ Owned public members:
 - `final MouseCursor cursor;`
 - `final MyHoverStrategies? hoverStrategies;`
 - `final Set<PointerDeviceKind>? supportedDevices;`
+- `final String? semanticsLabel;`
 - `final ValueChanged<LongPressDownDetails>? onLongPressDown;`
 - `final ValueChanged<LongPressEndDetails>? onLongPressEnd;`
 - `final ValueChanged<LongPressMoveUpdateDetails>? onLongPressMoveUpdate;`
@@ -1238,6 +1286,7 @@ Owned public members:
 - `final ValueChanged<TapDownDetails>? onTapDown;`
 - `final ValueChanged<TapUpDetails>? onSecondaryTapUp;`
 - `final ValueChanged<TapUpDetails>? onTapUp;`
+- `final ValueChanged<bool>? onFocusChange;`
 - `final ValueChanged<bool>? onHover;`
 - `final VoidCallback? onDoubleTap;`
 - `final VoidCallback? onDoubleTapCancel;`
@@ -1249,7 +1298,11 @@ Owned public members:
 - `final VoidCallback? onTap;`
 - `final VoidCallback? onTapCancel;`
 - `final Widget? child;`
+- `final bool autofocus;`
 - `final bool excludeFromSemantics;`
+- `final bool focusable;`
+- `final bool semanticsButton;`
+- `final bool showFocusRing;`
 - `final double forcePeakPressure;`
 - `final double forceStartPressure;`
 
@@ -1807,7 +1860,9 @@ Owned public members:
 Draws a static border with a colored beam that travels around it.
 
 The beam covers a quarter of the border and fades in from [colorTo] to
-[colorFrom] at its head. The animation repeats forever.
+[colorFrom] at its head. The animation repeats forever, except while the
+platform asks to reduce motion ([MediaQueryData.disableAnimations]): the
+beam then rests at the start of the border.
 
 Owned public members:
 - `State<MyBorderBeam> createState ()`
@@ -1970,6 +2025,9 @@ Shows widgets as a list with a symbol before each item.
 
 The symbol is a bullet, an ordinal number or a custom widget, see
 [MySymbolType].
+
+Bullets and custom symbols are decorative and hidden from screen readers;
+numbers are read before each item.
 
 Owned public members:
 - `Widget build (BuildContext context)`
@@ -2183,7 +2241,9 @@ Owned public members:
 
 Scrolls [child] back and forth automatically when it overflows.
 
-Nothing moves when the child fits in the available space.
+Nothing moves when the child fits in the available space, or when the
+platform asks to reduce motion ([MediaQueryData.disableAnimations]): the
+content then stays at its start and the user can scroll it by hand.
 
 The scroll loop restarts when the configuration changes, when the content
 or viewport size changes, or when [child] is replaced by a widget of a
@@ -2256,8 +2316,20 @@ Owned public members:
 
 Shows one bar per page with the current page highlighted.
 
-The bars animate their size and color when [currentIndex] changes. When
+The bars animate their size and color when [currentIndex] changes (the
+animation is skipped when the platform asks to reduce motion). When
 [onTap] is set, tapping a bar reports its index.
+
+## Accessibility
+
+Without [onTap] the indicator is decorative and hidden from screen
+readers; the page content should announce the position itself.
+
+With [onTap] the row becomes a single adjustable control whose value is
+"Indicator 2 of 5" (`MyTranslations.pageIndicatorLabel`). Screen reader
+users swipe up or down on it to change the page, keyboard users focus it
+and use the arrow keys, Home and End, and the tap area is at least
+[kMinInteractiveDimension] square, with each tap going to the nearest bar.
 
 Owned public members:
 - `Widget build (BuildContext context)`
@@ -2435,6 +2507,17 @@ Tapping the reading-end half (the right half in left-to-right text, the
 left half in right-to-left text) shows the next story; the other half
 shows the previous one. The progress bars fill from the reading start.
 
+## Accessibility
+
+* Screen readers get "Next" and "Previous" custom actions
+  (`MyTranslations.next` / `previous`) on the story, and the progress bars
+  are hidden from them.
+* The storyboard takes keyboard focus: the reading-direction arrow keys
+  move between stories and Space pauses or resumes auto-play.
+* Auto-play is held, so stories only change when the user asks, while a
+  screen reader is running ([MediaQueryData.accessibleNavigation]) or the
+  platform asks to reduce motion ([MediaQueryData.disableAnimations]).
+
 Owned public members:
 - `State<MyStoryboard> createState ()`
 - `const MyStoryboard ({required this.stories, this.storyDuration = const Duration(seconds: 3), this.unselectedIndicatorDecoration = const BoxDecoration(color: Colors.white24), this.selectedIndicatorDecoration = const BoxDecoration(color: Colors.white), this.indicatorHeight = 3.0, this.indicatorGap = 6.0, this.autoPlay = true, super.key, this.header, this.onEnd})`
@@ -2475,6 +2558,12 @@ This indicator shows a sequence of circles that grow and shrink to represent
 a progress bar. It is useful for displaying timed steps or progress in
 a carousel-like UI. The widget can be customized with parameters like
 duration, size, and colors.
+
+Screen readers read the active step as "Indicator 2 of 5"
+(`MyTranslations.pageIndicatorLabel`). When the platform asks to reduce
+motion ([MediaQueryData.disableAnimations]) the active bar takes its full
+width at once instead of growing; the progress fill still shows the time
+left. Set [autoPlay] to false to let users advance at their own pace.
 
 Owned public members:
 - `State<MyTimerPageIndicator> createState ()`

@@ -70,6 +70,10 @@ class MyPhoneNumber {
 /// strips it from the text. [onChanged] receives a [MyPhoneNumber] when the
 /// text changes.
 ///
+/// Screen readers announce the country selector as a button named after the
+/// selected country ("Country: United Kingdom"), expanded while the list is
+/// open; the flag is not read. The dial code is read before the number field.
+///
 /// ```dart
 /// MyPhoneInput(
 ///   initialCountry: MyCountry.fromCountryCode('GB'),
@@ -377,6 +381,12 @@ class _MyPhoneInputState extends State<MyPhoneInput> {
   }
 
   Widget _buildSelectedCountry(BuildContext context, MyCountry country) {
+    // The selector is labelled with the country name; the flag would be read
+    // as "flag of ..." on top of it.
+    return ExcludeSemantics(child: _buildFlag(country));
+  }
+
+  Widget _buildFlag(MyCountry country) {
     return SizedBox(
       width: 24,
       child: Text(
@@ -429,6 +439,10 @@ class _MyPhoneInputState extends State<MyPhoneInput> {
         controller: _countryController,
         enabled: widget.enabled && !widget.readOnly,
         initialValue: _selectedCountry,
+        semanticLabel: _selectedCountry == null
+            ? null
+            : '${MyTranslations.of(context).country}: '
+                  '${_selectedCountry!.name}',
         minWidth: 0,
         maxWidth: 250,
         maxHeight: 300,

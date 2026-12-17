@@ -2,6 +2,8 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'a11y.dart';
+
 /// Defines which gestures switch the hover state of a [MyGestureDetector] on
 /// and off on devices without a mouse.
 @immutable
@@ -84,6 +86,14 @@ enum MyHoverStrategy {
 ///
 /// If the device supports mouse, the [hoverStrategies] will be ignored and
 /// [MouseRegion] will be used instead.
+///
+/// ## Accessibility
+///
+/// A plain detector is reachable by screen readers (its tap is exposed as a
+/// semantics action) but not by the keyboard. Set [focusable] to make it take
+/// keyboard focus, show a focus ring and call [onTap] on Enter or Space
+/// ([ActivateIntent]). Set [semanticsButton] and [semanticsLabel] to describe
+/// it to assistive technology when [child] does not already.
 class MyGestureDetector extends StatelessWidget {
   /// Creates a [MyGestureDetector].
   const MyGestureDetector({
@@ -120,7 +130,52 @@ class MyGestureDetector extends StatelessWidget {
     this.forceStartPressure = 0.4,
     this.forcePeakPressure = 0.85,
     this.excludeFromSemantics = false,
+    this.focusable = false,
+    this.focusNode,
+    this.autofocus = false,
+    this.onFocusChange,
+    this.showFocusRing = true,
+    this.focusRingBorderRadius,
+    this.semanticsButton = false,
+    this.semanticsLabel,
   });
+
+  /// Whether the detector takes keyboard focus while [onTap] is set.
+  ///
+  /// When true, Enter and Space (the platform [ActivateIntent] shortcuts) call
+  /// [onTap], and a focus ring is painted around [child] while focus came from
+  /// the keyboard (see [showFocusRing]). Defaults to false, so existing
+  /// detectors used inside other focusable widgets do not add a tab stop.
+  final bool focusable;
+
+  /// The focus node used when [focusable] is true.
+  ///
+  /// When null, the detector creates and disposes its own.
+  final FocusNode? focusNode;
+
+  /// Whether to request focus when first built, if [focusable] is true.
+  final bool autofocus;
+
+  /// Called with true when the detector gains focus and false when it loses
+  /// it. Only used when [focusable] is true.
+  final ValueChanged<bool>? onFocusChange;
+
+  /// Whether to paint a focus ring around [child] while it has keyboard
+  /// focus. Only used when [focusable] is true. The ring follows the theme's
+  /// `enableFocusOutline` setting.
+  final bool showFocusRing;
+
+  /// The corner radius of the focus ring. Defaults to a small rounding.
+  final BorderRadiusGeometry? focusRingBorderRadius;
+
+  /// Whether to mark [child] as a button for assistive technology.
+  ///
+  /// The button is reported disabled while [onTap] is null.
+  final bool semanticsButton;
+
+  /// A label read by screen readers for the tappable area, for example when
+  /// [child] is only an icon. Null keeps the child's own semantics.
+  final String? semanticsLabel;
 
   /// The gestures that set the hover state on devices without a mouse.
   ///
@@ -543,6 +598,35 @@ class MyGestureDetector extends StatelessWidget {
           );
     }
 
+    Widget result = RawGestureDetector(
+      gestures: gestures,
+      behavior: behavior,
+      excludeFromSemantics: excludeFromSemantics,
+      child: child,
+    );
+
+    if (focusable) {
+      result = _MyGestureFocus(
+        enabled: onTap != null,
+        onActivate: onTap,
+        focusNode: focusNode,
+        autofocus: autofocus,
+        onFocusChange: onFocusChange,
+        showFocusRing: showFocusRing,
+        focusRingBorderRadius: focusRingBorderRadius,
+        child: result,
+      );
+    }
+
+    if (semanticsButton || semanticsLabel != null) {
+      result = Semantics(
+        button: semanticsButton ? true : null,
+        enabled: semanticsButton ? onTap != null : null,
+        label: semanticsLabel,
+        child: result,
+      );
+    }
+
     return MouseRegion(
       cursor: cursor,
       onEnter: (_) {
@@ -551,11 +635,63 @@ class MyGestureDetector extends StatelessWidget {
       onExit: (_) {
         onHover?.call(false);
       },
-      child: RawGestureDetector(
-        gestures: gestures,
-        behavior: behavior,
-        excludeFromSemantics: excludeFromSemantics,
-        child: child,
+      child: result,
+    );
+  }
+}
+
+/// Adds keyboard focus, Enter/Space activation and a focus ring to a
+/// [MyGestureDetector] whose `focusable` is true.
+class _MyGestureFocus extends StatefulWidget {
+  const _MyGestureFocus({
+    required this.enabled,
+    required this.onActivate,
+    required this.focusNode,
+    required this.autofocus,
+    required this.onFocusChange,
+    required this.showFocusRing,
+    required this.focusRingBorderRadius,
+    required this.child,
+  });
+
+  final bool enabled;
+  final VoidCallback? onActivate;
+  final FocusNode? focusNode;
+  final bool autofocus;
+  final ValueChanged<bool>? onFocusChange;
+  final bool showFocusRing;
+  final BorderRadiusGeometry? focusRingBorderRadius;
+  final Widget child;
+
+  @override
+  State<_MyGestureFocus> createState() => _MyGestureFocusState();
+}
+
+class _MyGestureFocusState extends State<_MyGestureFocus> {
+  bool _showRing = false;
+
+  @override
+  Widget build(BuildContext context) {
+    return FocusableActionDetector(
+      enabled: widget.enabled,
+      focusNode: widget.focusNode,
+      autofocus: widget.autofocus,
+      onFocusChange: widget.onFocusChange,
+      onShowFocusHighlight: (value) {
+        if (value != _showRing) setState(() => _showRing = value);
+      },
+      actions: <Type, Action<Intent>>{
+        ActivateIntent: CallbackAction<ActivateIntent>(
+          onInvoke: (_) {
+            widget.onActivate?.call();
+            return null;
+          },
+        ),
+      },
+      child: MyFocusRing(
+        visible: widget.showFocusRing && _showRing && widget.enabled,
+        borderRadius: widget.focusRingBorderRadius,
+        child: widget.child,
       ),
     );
   }

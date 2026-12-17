@@ -5,6 +5,7 @@ import 'package:clock/clock.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:nexa_core/nexa_core.dart';
+import 'package:nexa_theme/nexa_theme.dart';
 
 import '../text/my_text.dart';
 import './my_time_counter_controller.dart';
@@ -26,6 +27,11 @@ String _getMark(String format, String? type) {
 ///
 /// All times are in milliseconds. Use a [MyTimeCounterController] to start,
 /// pause, resume or reset the timer.
+///
+/// Screen readers read the counter as one value, such as `1 hr. 2 min. 3 sec.`
+/// (see [semanticsLabel]), without milliseconds, so its semantics change at
+/// most once a second. The counter is not a live region: it is read when the
+/// user moves to it, not on every tick.
 ///
 /// ```dart
 /// MyTimeCounter(
@@ -52,6 +58,7 @@ class MyTimeCounter extends StatefulWidget {
     this.direction = MyTimeCounterDirection.down,
     this.controller,
     this.updateInterval,
+    this.semanticsLabel,
   });
 
   /// Whether the timer starts on its own once it is built or reset.
@@ -130,6 +137,13 @@ class MyTimeCounter extends StatefulWidget {
   /// The time is measured against the wall clock, so it stays right when
   /// updates are delayed, for example while the app is suspended.
   final Duration? updateInterval;
+
+  /// Builds what screen readers announce from the time in milliseconds.
+  ///
+  /// Defaults to the units of [format] above milliseconds, each with its
+  /// [MyTranslations] unit, such as `1 hr. 2 min. 3 sec.`. With [content] the
+  /// built widget is read as it is unless this is set.
+  final String Function(int time)? semanticsLabel;
 
   @override
   State<MyTimeCounter> createState() => _MyTimeCounterState();
@@ -366,17 +380,54 @@ class _MyTimeCounterState extends State<MyTimeCounter>
 
   @override
   Widget build(BuildContext context) {
+    final String Function(int time)? labelBuilder = widget.semanticsLabel;
     if (widget.content == null) {
-      return Row(
-        mainAxisSize: MainAxisSize.min,
-        // A clock reading such as 01:02:03 keeps its order in right-to-left
-        // text; with unit names the largest unit comes first in reading order.
-        textDirection: widget.splitWithUnit ? null : TextDirection.ltr,
-        children: _buildTimeWidget(context),
+      return Semantics(
+        container: true,
+        label: labelBuilder?.call(_time) ?? _spokenTime(context),
+        excludeSemantics: true,
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          // A clock reading such as 01:02:03 keeps its order in right-to-left
+          // text; with unit names the largest unit comes first in reading
+          // order.
+          textDirection: widget.splitWithUnit ? null : TextDirection.ltr,
+          children: _buildTimeWidget(context),
+        ),
       );
     }
 
-    return widget.content!.call(_time);
+    final Widget content = widget.content!.call(_time);
+    if (labelBuilder == null) return content;
+    return Semantics(
+      container: true,
+      label: labelBuilder(_time),
+      excludeSemantics: true,
+      child: content,
+    );
+  }
+
+  /// The time as screen readers read it: each unit of the format above
+  /// milliseconds with its unit name, largest first.
+  String _spokenTime(BuildContext context) {
+    final t = MyTranslations.of(context);
+    final matches = _timeReg
+        .allMatches(_format)
+        .map((e) => e.group(0) ?? '')
+        .where((type) => !type.startsWith('S'))
+        .toList();
+    final timeMap = _getTimeMap(matches);
+    final parts = <String>[];
+    for (final type in matches) {
+      final value = int.tryParse(timeMap[type] ?? '') ?? 0;
+      parts.add(switch (type[0]) {
+        'D' => '$value${t.daysSymbol}',
+        'H' => '$value ${t.hoursUnit}',
+        'm' => '$value ${t.minutesUnit}',
+        _ => '$value ${t.secondsUnit}',
+      });
+    }
+    return parts.join(' ');
   }
 
   List<Widget> _buildTimeWidget(BuildContext context) {

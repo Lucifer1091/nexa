@@ -1164,6 +1164,15 @@ class _MyChipInputState<T> extends State<MyChipInput<T>> {
               type: MyButtonType.text,
               shape: MyButtonShape.square,
               icon: LucideIcons.x,
+              semanticLabel:
+                  Localizations.of<MaterialLocalizations>(
+                    context,
+                    MaterialLocalizations,
+                  )?.deleteButtonTooltip ??
+                  'Delete',
+              // A dense control inside the field; Backspace also removes
+              // chips from the keyboard.
+              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
               focus: const MyFocusableParams(canRequestFocus: false),
               onTap: onDeleted,
             ),

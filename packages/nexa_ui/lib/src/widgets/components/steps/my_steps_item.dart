@@ -12,6 +12,7 @@ class _MyStepsItems extends StatelessWidget {
     required this.readOnly,
     required this.onTap,
     required this.direction,
+    required this.semanticsLabel,
   });
 
   final MyStepItem data;
@@ -24,6 +25,19 @@ class _MyStepsItems extends StatelessWidget {
   final bool readOnly;
   final void Function(int index)? onTap;
   final Axis direction;
+  final String Function(int index, int count, MyStepStatus? status)
+  semanticsLabel;
+
+  /// The progress shown by this step, or null for types that show none.
+  MyStepStatus? get status {
+    if (type == MyStepType.steps || type == MyStepType.timeline) return null;
+    if (state == MyStepState.error) return MyStepStatus.error;
+    if (current > index || state == MyStepState.success) {
+      return MyStepStatus.completed;
+    }
+    if (current == index) return MyStepStatus.current;
+    return MyStepStatus.upcoming;
+  }
 
   // --- Size helpers ---
   double get stepSize => switch (size) {
@@ -366,7 +380,8 @@ class _MyStepsItems extends StatelessWidget {
                               ? EdgeInsets.only(top: iconMargin / 2)
                               : EdgeInsets.zero,
                           decoration: style.iconDecoration,
-                          child: style.iconWidget,
+                          // The status is part of the step label.
+                          child: ExcludeSemantics(child: style.iconWidget),
                         ),
                         if (index != stepsCount - 1)
                           if (type == MyStepType.timeline)
@@ -473,7 +488,8 @@ class _MyStepsItems extends StatelessWidget {
                   alignment: Alignment.center,
                   margin: EdgeInsets.symmetric(horizontal: iconMargin),
                   decoration: style.iconDecoration,
-                  child: style.iconWidget,
+                  // The status is part of the step label.
+                  child: ExcludeSemantics(child: style.iconWidget),
                 ),
                 Expanded(
                   child: Visibility(
@@ -532,15 +548,37 @@ class _MyStepsItems extends StatelessWidget {
     }
 
     // Make steps clickable if not readOnly
-    if (type != MyStepType.steps &&
+    final bool tappable =
+        type != MyStepType.steps &&
         type != MyStepType.timeline &&
         !readOnly &&
-        onTap != null) {
-      stepContent = GestureDetector(
-        onTap: () => onTap!(index),
-        child: stepContent,
-      ).mouseRegion;
+        onTap != null;
+    if (tappable) {
+      // Focusable and activated by Enter and Space; the focus highlight is
+      // drawn by the ink well.
+      stepContent = Material(
+        type: MaterialType.transparency,
+        child: InkWell(
+          onTap: () => onTap!(index),
+          splashFactory: NoSplash.splashFactory,
+          highlightColor: Colors.transparent,
+          hoverColor: Colors.transparent,
+          borderRadius: MyBorderRadius.medium,
+          child: stepContent,
+        ),
+      );
     }
+
+    final MyStepStatus? stepStatus = status;
+    // One announcement per step: position, status, title and content.
+    stepContent = MergeSemantics(
+      child: Semantics(
+        label: semanticsLabel(index, stepsCount, stepStatus),
+        selected: stepStatus == MyStepStatus.current,
+        button: tappable,
+        child: stepContent,
+      ),
+    );
 
     return stepContent;
   }

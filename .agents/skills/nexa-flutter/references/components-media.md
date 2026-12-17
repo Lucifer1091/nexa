@@ -281,12 +281,13 @@ MyImageGrid(
 
 Owned public members:
 - `Widget build (BuildContext context)`
-- `const MyImageGrid ({required this.images, this.gridDelegate, super.key, this.numOfShowImages = 3, this.colorOfNumberWidget, this.textStyleOfNumberWidget, this.padding = EdgeInsets.zero, this.loader, this.error, this.radius, this.reverse = false, this.onTap})`
+- `const MyImageGrid ({required this.images, this.gridDelegate, super.key, this.numOfShowImages = 3, this.colorOfNumberWidget, this.textStyleOfNumberWidget, this.padding = EdgeInsets.zero, this.loader, this.error, this.radius, this.reverse = false, this.onTap, this.semanticLabelBuilder})`
 - `final BorderRadius? radius;`
 - `final Color? colorOfNumberWidget;`
 - `final EdgeInsetsGeometry padding;`
 - `final List<Object?> images;`
 - `final SliverGridDelegate? gridDelegate;`
+- `final String Function(int index, int count)? semanticLabelBuilder;`
 - `final TextStyle? textStyleOfNumberWidget;`
 - `final Widget? error;`
 - `final Widget? loader;`
@@ -331,7 +332,7 @@ MyImageViewer(
 
 Owned public members:
 - `State<MyImageViewer> createState ()`
-- `const MyImageViewer ({required this.images, super.key, this.initialIndex = 0, this.aspectRatio = 16 / 9, this.fit, this.borderRadius, this.thumbnailFit, this.thumbnailWidth = 55, this.thumbnailHeight = 55, this.thumbnailAlignment = MyThumbnailAlignment.bottom, this.thumbnailBorderRadius, this.thumbnailBorderWidth = 2, this.thumbnailBorderColor, this.thumbnailShape = MyThumbnailShape.custom, this.style = MyThumbnailStyle.nextToSlider, this.minZoom = .5, this.maxZoom = 10, this.reverse = false, this.showThumbnails = true, this.builder})`
+- `const MyImageViewer ({required this.images, super.key, this.initialIndex = 0, this.aspectRatio = 16 / 9, this.fit, this.borderRadius, this.thumbnailFit, this.thumbnailWidth = 55, this.thumbnailHeight = 55, this.thumbnailAlignment = MyThumbnailAlignment.bottom, this.thumbnailBorderRadius, this.thumbnailBorderWidth = 2, this.thumbnailBorderColor, this.thumbnailShape = MyThumbnailShape.custom, this.style = MyThumbnailStyle.nextToSlider, this.minZoom = .5, this.maxZoom = 10, this.reverse = false, this.showThumbnails = true, this.builder, this.semanticLabelBuilder})`
 - `final BorderRadius? borderRadius, thumbnailBorderRadius;`
 - `final BoxFit? fit, thumbnailFit;`
 - `final Color? thumbnailBorderColor;`
@@ -339,6 +340,7 @@ Owned public members:
 - `final MyThumbnailAlignment thumbnailAlignment;`
 - `final MyThumbnailShape thumbnailShape;`
 - `final MyThumbnailStyle style;`
+- `final String Function(int index, int count)? semanticLabelBuilder;`
 - `final Widget Function(BuildContext context, Widget viewer, Widget thumbnails)? builder;`
 - `final bool reverse;`
 - `final bool showThumbnails;`

@@ -2,8 +2,8 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:nexa_theme/nexa_theme.dart';
 
-import '../../common/my_gesture_detector.dart';
 import '../image/my_image.dart';
+import '../text/a11y_tappable.dart';
 import '../text/my_text.dart';
 
 /// A grid of image thumbnails that reports taps.
@@ -32,10 +32,22 @@ class MyImageGrid extends StatelessWidget {
     this.radius,
     this.reverse = false,
     this.onTap,
+    this.semanticLabelBuilder,
   });
 
   /// The images to show, each in any form accepted by `MyImage.source`.
   final List<Object?> images;
+
+  /// Builds the screen reader label of the image at `index` (zero-based) out
+  /// of `count`; defaults to "Image 2 of 5".
+  ///
+  /// The last tile, which covers the hidden images, adds the visible count,
+  /// as in "Image 3 of 8, +6 more". Tiles are buttons when [onTap] is set.
+  final String Function(int index, int count)? semanticLabelBuilder;
+
+  String _semanticLabel(int index) =>
+      semanticLabelBuilder?.call(index, images.length) ??
+      'Image ${index + 1} of ${images.length}';
 
   /// The maximum number of cells shown, defaults to 3.
   ///
@@ -101,7 +113,10 @@ class MyImageGrid extends StatelessWidget {
                       loader: loader,
                       error: error,
                       radius: radius,
-                      onTap: () => onTap?.call(images, index),
+                      semanticLabel: _semanticLabel(index),
+                      onTap: onTap == null
+                          ? null
+                          : () => onTap!.call(images, index),
                     );
             },
           );
@@ -109,8 +124,11 @@ class MyImageGrid extends StatelessWidget {
 
   // build last image with number for other images
   Widget _buildImageNumbers(int index) {
-    return MyGestureDetector(
-      onTap: () => onTap?.call(images, index),
+    final more = '+${images.length - index}';
+    return _labelled(
+      label: '${_semanticLabel(index)}, $more more',
+      onTap: onTap == null ? null : () => onTap!.call(images, index),
+      borderRadius: radius ?? MyBorderRadius.medium,
       child: Stack(
         alignment: AlignmentDirectional.center,
         fit: StackFit.expand,
@@ -120,6 +138,7 @@ class MyImageGrid extends StatelessWidget {
             loader: loader,
             error: error,
             radius: radius,
+            semanticLabel: '',
           ),
           DecoratedBox(
             decoration: BoxDecoration(
@@ -128,7 +147,7 @@ class MyImageGrid extends StatelessWidget {
             ),
             child: Center(
               child: MyText(
-                '+${images.length - index}',
+                more,
                 style:
                     textStyleOfNumberWidget ??
                     const TextStyle(color: Colors.white, fontSize: 36),
@@ -146,9 +165,37 @@ class MyImageGrid extends StatelessWidget {
   }
 }
 
+/// A labelled image tile: a focusable button when [onTap] is set, otherwise
+/// a labelled image.
+Widget _labelled({
+  required String label,
+  required VoidCallback? onTap,
+  required BorderRadiusGeometry borderRadius,
+  required Widget child,
+}) {
+  if (onTap == null) {
+    return Semantics(
+      image: true,
+      label: label,
+      excludeSemantics: true,
+      child: child,
+    );
+  }
+  // Grid tiles are 72 pixels wide by default, so no hit area is added.
+  return A11yTappable(
+    onTap: onTap,
+    label: label,
+    excludeChildSemantics: true,
+    minTapTarget: false,
+    borderRadius: borderRadius,
+    child: child,
+  );
+}
+
 class _MyGalleryThumbnail extends StatelessWidget {
   const _MyGalleryThumbnail({
     required this.image,
+    required this.semanticLabel,
     this.radius,
     this.loader,
     this.error,
@@ -161,17 +208,25 @@ class _MyGalleryThumbnail extends StatelessWidget {
   final Widget? error;
   final BorderRadius? radius;
 
+  /// The screen reader label; empty when the tile is labelled by its parent.
+  final String semanticLabel;
+
   @override
   Widget build(BuildContext context) {
-    return MyGestureDetector(
+    final tile = MyImage(
+      source: image,
+      fit: BoxFit.cover,
+      loader: loader,
+      error: error,
+      borderRadius: radius,
+      excludeFromSemantics: true,
+    );
+    if (semanticLabel.isEmpty) return tile;
+    return _labelled(
+      label: semanticLabel,
       onTap: onTap,
-      child: MyImage(
-        source: image,
-        fit: BoxFit.cover,
-        loader: loader,
-        error: error,
-        borderRadius: radius,
-      ),
+      borderRadius: radius ?? MyBorderRadius.medium,
+      child: tile,
     );
   }
 }

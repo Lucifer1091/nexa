@@ -535,12 +535,57 @@ class _MyHorizontalTabBarState extends State<_MyHorizontalTabBar> {
   late double _tabStripWidth;
   late List<GlobalKey> _tabKeys;
 
+  /// One focus node per tab, so arrow keys can move focus between tabs.
+  late List<FocusNode> _tabFocusNodes;
+
+  FocusNode _newTabFocusNode(int index) =>
+      FocusNode(debugLabel: 'MyTabBar tab $index');
+
   @override
   void initState() {
     super.initState();
     // If indicatorSize is TabIndicatorSize.label, _tabKeys[i] is used to find
     // the width of tab widget i. See _IndicatorPainter.indicatorRect().
     _tabKeys = widget.tabs.map((Widget tab) => GlobalKey()).toList();
+    _tabFocusNodes = List<FocusNode>.generate(
+      widget.tabs.length,
+      _newTabFocusNode,
+    );
+  }
+
+  /// Moves focus and the selection from the focused tab by [delta] enabled
+  /// tabs ([delta] of `0` with [toEnd] set jumps to the first or last one).
+  KeyEventResult _handleTabKey(FocusNode node, KeyEvent event) {
+    if (event is! KeyDownEvent && event is! KeyRepeatEvent) {
+      return KeyEventResult.ignored;
+    }
+    final int focused = _tabFocusNodes.indexWhere((n) => n.hasPrimaryFocus);
+    if (focused < 0) return KeyEventResult.ignored;
+    final bool rtl = Directionality.of(context) == TextDirection.rtl;
+    final LogicalKeyboardKey key = event.logicalKey;
+    final List<int> enabled = [
+      for (var i = 0; i < widget.tabs.length; i++)
+        if (widget.tabs[i].enabled) i,
+    ];
+    if (enabled.isEmpty) return KeyEventResult.ignored;
+    int? target;
+    if (key == LogicalKeyboardKey.home) {
+      target = enabled.first;
+    } else if (key == LogicalKeyboardKey.end) {
+      target = enabled.last;
+    } else if (key == LogicalKeyboardKey.arrowRight ||
+        key == LogicalKeyboardKey.arrowLeft) {
+      final bool forward = (key == LogicalKeyboardKey.arrowRight) != rtl;
+      final int position = enabled.indexOf(focused);
+      final int from = position < 0 ? 0 : position;
+      // Wraps around, as tab lists usually do.
+      final int next = (from + (forward ? 1 : -1)) % enabled.length;
+      target = enabled[next < 0 ? next + enabled.length : next];
+    }
+    if (target == null) return KeyEventResult.ignored;
+    _tabFocusNodes[target].requestFocus();
+    if (target != _controller!.index) _handleTap(target);
+    return KeyEventResult.handled;
   }
 
   Decoration get _indicator {
@@ -643,8 +688,24 @@ class _MyHorizontalTabBarState extends State<_MyHorizontalTabBar> {
     if (widget.tabs.length > oldWidget.tabs.length) {
       final delta = widget.tabs.length - oldWidget.tabs.length;
       _tabKeys.addAll(List<GlobalKey>.generate(delta, (int n) => GlobalKey()));
+      _tabFocusNodes.addAll(
+        List<FocusNode>.generate(
+          delta,
+          (int n) => _newTabFocusNode(oldWidget.tabs.length + n),
+        ),
+      );
     } else if (widget.tabs.length < oldWidget.tabs.length) {
       _tabKeys.removeRange(widget.tabs.length, oldWidget.tabs.length);
+      final List<FocusNode> removed = _tabFocusNodes.sublist(
+        widget.tabs.length,
+      );
+      _tabFocusNodes.removeRange(widget.tabs.length, oldWidget.tabs.length);
+      // The removed tabs unmount in this frame; dispose their nodes after it.
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        for (final FocusNode node in removed) {
+          node.dispose();
+        }
+      });
     }
   }
 
@@ -658,6 +719,9 @@ class _MyHorizontalTabBarState extends State<_MyHorizontalTabBar> {
     _controller = null;
     // We don't own the _controller Animation, so it's not disposed here.
     _scrollController?.dispose();
+    for (final FocusNode node in _tabFocusNodes) {
+      node.dispose();
+    }
     super.dispose();
   }
 
@@ -946,56 +1010,72 @@ class _MyHorizontalTabBarState extends State<_MyHorizontalTabBar> {
     final tabCount = widget.tabs.length;
 
     for (var index = 0; index < tabCount; index += 1) {
+      final bool enabled = widget.tabs[index].enabled;
       wrappedTabs[index] = Opacity(
-        opacity: widget.tabs[index].enabled ? 1.0 : 0.4,
+        opacity: enabled ? 1.0 : 0.4,
         child: IgnorePointer(
-          ignoring: !widget.tabs[index].enabled,
+          ignoring: !enabled,
           child: InkWell(
+            focusNode: _tabFocusNodes[index],
+            canRequestFocus: enabled,
             splashColor: Colors.transparent,
             hoverColor: Colors.transparent,
             highlightColor: Colors.transparent,
             mouseCursor: widget.mouseCursor ?? SystemMouseCursors.click,
-            onTap: () => _handleTap(index),
+            onTap: enabled ? () => _handleTap(index) : null,
             enableFeedback: widget.enableFeedback ?? true,
             overlayColor: widget.overlayColor,
             child: Padding(
               padding: EdgeInsets.only(bottom: widget.indicatorWeight),
-              child: Stack(
-                children: <Widget>[
-                  wrappedTabs[index],
-                  Semantics(
-                    selected: index == _currentIndex,
-                    label: localizations.tabLabel(
-                      tabIndex: index + 1,
-                      tabCount: tabCount,
+              child: Semantics(
+                // Above the Stack, to override any role set by the child.
+                role: SemanticsRole.tab,
+                enabled: enabled,
+                child: Stack(
+                  children: <Widget>[
+                    wrappedTabs[index],
+                    Semantics(
+                      selected: index == _currentIndex,
+                      label: localizations.tabLabel(
+                        tabIndex: index + 1,
+                        tabCount: tabCount,
+                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
           ),
         ),
       );
+      // One announcement per tab: its text, badge, state and position.
+      wrappedTabs[index] = MergeSemantics(child: wrappedTabs[index]);
       if (!widget.isScrollable && effectiveTabAlignment == TabAlignment.fill) {
         wrappedTabs[index] = Expanded(child: wrappedTabs[index]);
       }
     }
 
-    Widget myHorizontalTabBar = CustomPaint(
-      painter: _indicatorPainter,
-      child: _TabStyle(
-        animation: kAlwaysDismissedAnimation,
-        selected: false,
-        labelColor: widget.labelColor,
-        unselectedLabelColor: widget.unselectedLabelColor,
-        labelStyle: widget.labelStyle,
-        unselectedLabelStyle: widget.unselectedLabelStyle,
-        child: _TabLabelBar(
-          onPerformLayout: _saveTabOffsets,
-          mainAxisSize: effectiveTabAlignment == TabAlignment.fill
-              ? MainAxisSize.max
-              : MainAxisSize.min,
-          children: wrappedTabs,
+    // The tab list (inside the scroll view, so the tabs are its children).
+    Widget myHorizontalTabBar = Semantics(
+      role: SemanticsRole.tabBar,
+      container: true,
+      explicitChildNodes: true,
+      child: CustomPaint(
+        painter: _indicatorPainter,
+        child: _TabStyle(
+          animation: kAlwaysDismissedAnimation,
+          selected: false,
+          labelColor: widget.labelColor,
+          unselectedLabelColor: widget.unselectedLabelColor,
+          labelStyle: widget.labelStyle,
+          unselectedLabelStyle: widget.unselectedLabelStyle,
+          child: _TabLabelBar(
+            onPerformLayout: _saveTabOffsets,
+            mainAxisSize: effectiveTabAlignment == TabAlignment.fill
+                ? MainAxisSize.max
+                : MainAxisSize.min,
+            children: wrappedTabs,
+          ),
         ),
       ),
     );
@@ -1023,7 +1103,14 @@ class _MyHorizontalTabBarState extends State<_MyHorizontalTabBar> {
       );
     }
 
-    return myHorizontalTabBar;
+    // Arrow keys (and Home and End) move between tabs.
+    return Focus(
+      canRequestFocus: false,
+      skipTraversal: true,
+      includeSemantics: false,
+      onKeyEvent: _handleTabKey,
+      child: myHorizontalTabBar,
+    );
   }
 }
 

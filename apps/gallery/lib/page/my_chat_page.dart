@@ -63,6 +63,9 @@ class MyChatPage extends StatelessWidget {
           alignment: MyAxisAlignmentDirectional.end,
           children: [
             MyChatBubble(
+              // Read by screen readers before the message.
+              semanticsSender: 'Jane',
+              semanticsTime: '10:42',
               child: Text(
                 'John, did you remember what time you took the call with Mrs. Smith?',
               ),
@@ -169,6 +172,7 @@ class MyChatPage extends StatelessWidget {
         ),
         MyChatReaction(
           alignment: MyAxisAlignmentDirectional.end,
+          semanticsLabel: 'Reacted with a question mark',
           reaction: MyChatReactionContainer(
             child: Row(
               mainAxisSize: MainAxisSize.min,

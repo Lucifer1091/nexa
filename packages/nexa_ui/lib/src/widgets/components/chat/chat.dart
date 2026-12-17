@@ -1312,6 +1312,16 @@ class MyChatBubble extends StatelessWidget {
   /// The text style for chat bubble content.
   final TextStyle? textStyle;
 
+  /// Who sent the message, read by screen readers before the content.
+  ///
+  /// Not shown. A bubble is read as one node: "[semanticsSender],
+  /// [semanticsTime]" followed by the content.
+  final String? semanticsSender;
+
+  /// When the message was sent (for example "10:42"), read by screen readers
+  /// after [semanticsSender] and before the content. Not shown.
+  final String? semanticsTime;
+
   /// Creates a [MyChatBubble].
   ///
   /// Parameters:
@@ -1340,10 +1350,26 @@ class MyChatBubble extends StatelessWidget {
     this.borderRadius,
     this.widthFactor,
     this.textStyle,
+    this.semanticsSender,
+    this.semanticsTime,
   });
 
   @override
   Widget build(BuildContext context) {
+    final String prefix = [
+      semanticsSender,
+      semanticsTime,
+    ].whereType<String>().where((part) => part.isNotEmpty).join(', ');
+    // One node per bubble, reading sender and time before the content.
+    return MergeSemantics(
+      child: Semantics(
+        label: prefix.isEmpty ? null : prefix,
+        child: _buildBubble(context),
+      ),
+    );
+  }
+
+  Widget _buildBubble(BuildContext context) {
     final alignment = effectiveAlignment(context);
     final type = effectiveType(context);
     final effectiveData =
@@ -1455,12 +1481,20 @@ class MyChatReaction extends StatelessWidget {
   /// reaction is wider than the bubble.
   final double? extraWidth;
 
+  /// What screen readers read for [reaction], after the bubble, such as
+  /// "2 people reacted with a heart".
+  ///
+  /// When null the reaction's own semantics are read, prefixed with
+  /// "Reaction".
+  final String? semanticsLabel;
+
   /// Creates a reaction attached to [child].
   const MyChatReaction({
     super.key,
     this.alignment,
     this.corner,
     this.extraWidth,
+    this.semanticsLabel,
     required this.reaction,
     required this.child,
   });
@@ -1525,7 +1559,12 @@ class MyChatReaction extends StatelessWidget {
           notifyUpdate: (oldWidget) => oldWidget.data != reactionChatTheme,
           child: child,
         ),
-        reaction,
+        Semantics(
+          container: true,
+          label: semanticsLabel ?? 'Reaction',
+          excludeSemantics: semanticsLabel != null,
+          child: reaction,
+        ),
       ],
     );
   }

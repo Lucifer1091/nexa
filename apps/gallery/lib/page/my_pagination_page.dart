@@ -57,6 +57,18 @@ class MyPaginationPage extends StatelessWidget {
             ),
           ],
         ),
+        ExampleModule(
+          title: 'Accessibility',
+          children: [
+            ExampleItem(
+              desc: 'Screen readers hear every control as one labelled button: "Page 3", the current page selected, previous and next disabled at the ends. Each control takes a 48 px touch area. Labels can be translated, as here.',
+              center: false,
+              ignoreCode: true,
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              builder: (_) => const _AccessiblePaginationExample(),
+            ),
+          ],
+        ),
       ],
     );
   }
@@ -227,6 +239,32 @@ class _PaginationExampleLayout extends StatelessWidget {
           ),
         ],
       ),
+    );
+  }
+}
+
+class _AccessiblePaginationExample extends StatefulWidget {
+  const _AccessiblePaginationExample();
+
+  @override
+  State<_AccessiblePaginationExample> createState() =>
+      _AccessiblePaginationExampleState();
+}
+
+class _AccessiblePaginationExampleState
+    extends State<_AccessiblePaginationExample> {
+  int _page = 4;
+
+  @override
+  Widget build(BuildContext context) {
+    return MyPagination(
+      page: _page,
+      totalPages: 12,
+      showLabel: false,
+      pageSemanticsLabel: (page) => 'Página $page',
+      previousPagesSemanticsLabel: 'Páginas anteriores',
+      nextPagesSemanticsLabel: 'Páginas siguientes',
+      onPageChanged: (value) => setState(() => _page = value),
     );
   }
 }

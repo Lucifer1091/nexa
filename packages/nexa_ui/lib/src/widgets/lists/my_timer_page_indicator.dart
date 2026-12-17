@@ -4,12 +4,20 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:nexa_theme/nexa_theme.dart';
 
+import '../common/a11y.dart';
+
 /// A widget that displays a smooth, timer-based page indicator.
 ///
 /// This indicator shows a sequence of circles that grow and shrink to represent
 /// a progress bar. It is useful for displaying timed steps or progress in
 /// a carousel-like UI. The widget can be customized with parameters like
 /// duration, size, and colors.
+///
+/// Screen readers read the active step as "Indicator 2 of 5"
+/// (`MyTranslations.pageIndicatorLabel`). When the platform asks to reduce
+/// motion ([MediaQueryData.disableAnimations]) the active bar takes its full
+/// width at once instead of growing; the progress fill still shows the time
+/// left. Set [autoPlay] to false to let users advance at their own pace.
 class MyTimerPageIndicator extends StatefulWidget {
   /// Creates a [MyTimerPageIndicator] widget.
   ///
@@ -259,52 +267,72 @@ class _MyTimerPageIndicatorState extends State<MyTimerPageIndicator>
 
   @override
   Widget build(BuildContext context) {
-    return SingleChildScrollView(
-      scrollDirection: Axis.horizontal,
-      child: Row(
-        children: List.generate(widget.totalLength, (index) {
-          final isActive = index == _currentIndex;
-          double width = widget.indicatorWidth;
+    final reduceMotion = myReduceMotionOf(context);
+    final label = MyTranslations.of(context).pageIndicatorLabel
+        .replaceAll('{index}', '${_currentIndex + 1}')
+        .replaceAll('{count}', '${widget.totalLength}');
 
-          if (isActive) {
-            // Evaluate the curve directly: a CurvedAnimation built here
-            // would leak on every frame.
-            width = Tween<double>(
-              begin: widget.indicatorWidth,
-              end: widget.activeIndicatorWidth,
-            ).transform(widget.curve.transform(_widthController.value));
-          }
+    return Semantics(
+      container: true,
+      value: widget.totalLength > 0 ? label : null,
+      child: ExcludeSemantics(
+        child: SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          child: Row(
+            children: List.generate(widget.totalLength, (index) {
+              final isActive = index == _currentIndex;
+              double width = widget.indicatorWidth;
 
-          return AnimatedContainer(
-            duration: const Duration(milliseconds: 300),
-            curve: widget.curve,
-            width: width,
-            height: widget.indicatorHeight,
-            margin: EdgeInsets.symmetric(horizontal: widget.spacing),
-            decoration: BoxDecoration(
-              color: widget.indicatorColor ?? context.colorScheme.secondary,
-              borderRadius: BorderRadius.circular(widget.indicatorHeight / 2),
-            ),
-            child: isActive
-                ? Align(
-                    alignment: AlignmentDirectional.centerStart,
-                    child: FractionallySizedBox(
-                      widthFactor: _progressController.value,
-                      child: Container(
-                        decoration: BoxDecoration(
-                          color:
-                              widget.progressColor ??
-                              context.colorScheme.primary,
-                          borderRadius: BorderRadius.circular(
-                            widget.indicatorHeight / 2,
+              if (isActive) {
+                // Evaluate the curve directly: a CurvedAnimation built here
+                // would leak on every frame.
+                width =
+                    Tween<double>(
+                      begin: widget.indicatorWidth,
+                      end: widget.activeIndicatorWidth,
+                    ).transform(
+                      reduceMotion
+                          ? 1
+                          : widget.curve.transform(_widthController.value),
+                    );
+              }
+
+              return AnimatedContainer(
+                duration: reduceMotion
+                    ? Duration.zero
+                    : const Duration(milliseconds: 300),
+                curve: widget.curve,
+                width: width,
+                height: widget.indicatorHeight,
+                margin: EdgeInsets.symmetric(horizontal: widget.spacing),
+                decoration: BoxDecoration(
+                  color: widget.indicatorColor ?? context.colorScheme.secondary,
+                  borderRadius: BorderRadius.circular(
+                    widget.indicatorHeight / 2,
+                  ),
+                ),
+                child: isActive
+                    ? Align(
+                        alignment: AlignmentDirectional.centerStart,
+                        child: FractionallySizedBox(
+                          widthFactor: _progressController.value,
+                          child: Container(
+                            decoration: BoxDecoration(
+                              color:
+                                  widget.progressColor ??
+                                  context.colorScheme.primary,
+                              borderRadius: BorderRadius.circular(
+                                widget.indicatorHeight / 2,
+                              ),
+                            ),
                           ),
                         ),
-                      ),
-                    ),
-                  )
-                : null,
-          );
-        }),
+                      )
+                    : null,
+              );
+            }),
+          ),
+        ),
       ),
     );
   }

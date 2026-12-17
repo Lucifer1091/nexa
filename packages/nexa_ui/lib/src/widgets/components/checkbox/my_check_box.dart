@@ -70,6 +70,10 @@ typedef MyContentBuilder = Widget Function(
 /// [id]. The indicator is customized with [shape], [size] and the color
 /// properties; [cardMode] draws it as a selectable card instead.
 ///
+/// Screen readers read the whole row as one checkbox: checked, unchecked or
+/// mixed (with [tristate]), labelled by its title and subtitle. It can be
+/// focused and toggled with Enter or Space.
+///
 /// ```dart
 /// MyCheckbox(
 ///   title: 'Accept terms',
@@ -347,6 +351,12 @@ class MyCheckboxState extends State<MyCheckbox> {
 
     final check = _buildCheckboxIcon(context, groupState, checked);
 
+    void activate() {
+      if (!(canNotCancel && (checked ?? false))) {
+        onValueChange(id, !(checked ?? false), groupState);
+      }
+    }
+
     Widget buildFocus(Widget child, [BorderRadius? radius]) {
       final isMixed = widget.tristate && checked == null;
       return Semantics(
@@ -359,11 +369,8 @@ class MyCheckboxState extends State<MyCheckbox> {
         enabled: widget.enabled,
         child: CallbackShortcuts(
           bindings: {
-            const SingleActivator(LogicalKeyboardKey.enter): () {
-              if (!(canNotCancel && (checked ?? false))) {
-                onValueChange(id, !(checked ?? false), groupState);
-              }
-            },
+            const SingleActivator(LogicalKeyboardKey.enter): activate,
+            const SingleActivator(LogicalKeyboardKey.space): activate,
           },
           child: widget.enabled
               ? MyFocusable(
@@ -583,9 +590,13 @@ class MyCheckboxState extends State<MyCheckbox> {
       child: child,
     );
 
-    return widget.cardMode
-        ? buildFocus(container, MyBorderRadius.medium)
-        : container;
+    // One node for screen readers: the check state, the title and subtitle as
+    // its label, and the tap action.
+    return MergeSemantics(
+      child: widget.cardMode
+          ? buildFocus(container, MyBorderRadius.medium)
+          : container,
+    );
   }
 
   /// Sets the check value to [value] and notifies the group and

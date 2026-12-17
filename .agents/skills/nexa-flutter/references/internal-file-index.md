@@ -266,6 +266,7 @@ Files under `packages/*/lib/src/` are implementation details. Navigate them when
 | `packages/nexa_ui/lib/src/widgets/builders/stream_builder.dart` | internal implementation | widgets / builders | 1 | no |
 | `packages/nexa_ui/lib/src/widgets/builders/value_builder.dart` | internal implementation | widgets / builders | 2 | no |
 | `packages/nexa_ui/lib/src/widgets/builders/value_layout_builder.dart` | internal implementation | widgets / builders | 3 | no |
+| `packages/nexa_ui/lib/src/widgets/common/a11y.dart` | internal implementation | widgets / common | 0 | no |
 | `packages/nexa_ui/lib/src/widgets/common/index.dart` | internal export index | widgets / common | 0 | no |
 | `packages/nexa_ui/lib/src/widgets/common/mouse_area.dart` | internal implementation | widgets / common | 4 | no |
 | `packages/nexa_ui/lib/src/widgets/common/my_border.dart` | internal implementation | widgets / common | 6 | no |
@@ -284,6 +285,7 @@ Files under `packages/*/lib/src/` are implementation details. Navigate them when
 | `packages/nexa_ui/lib/src/widgets/components/action_sheet/my_action_sheet_item.dart` | internal implementation | components / action_sheet | 1 | no |
 | `packages/nexa_ui/lib/src/widgets/components/action_sheet/my_action_sheet_item_widget.dart` | internal implementation | components / action_sheet | 3 | no |
 | `packages/nexa_ui/lib/src/widgets/components/action_sheet/my_action_sheet_list.dart` | internal implementation | components / action_sheet | 1 | no |
+| `packages/nexa_ui/lib/src/widgets/components/action_sheet/sheet_button.dart` | internal implementation | components / action_sheet | 0 | no |
 | `packages/nexa_ui/lib/src/widgets/components/avatar/index.dart` | internal export index | components / avatar | 0 | no |
 | `packages/nexa_ui/lib/src/widgets/components/avatar/my_avatar.dart` | internal implementation | components / avatar | 4 | no |
 | `packages/nexa_ui/lib/src/widgets/components/backtop/index.dart` | internal export index | components / backtop | 0 | no |
@@ -317,7 +319,7 @@ Files under `packages/*/lib/src/` are implementation details. Navigate them when
 | `packages/nexa_ui/lib/src/widgets/components/collapse/my_inset_divider.dart` | internal implementation | components / collapse | 1 | no |
 | `packages/nexa_ui/lib/src/widgets/components/collapse/my_nonanimated_expand_icon.dart` | internal implementation | components / collapse | 1 | no |
 | `packages/nexa_ui/lib/src/widgets/components/color_picker/index.dart` | internal export index | components / color_picker | 0 | no |
-| `packages/nexa_ui/lib/src/widgets/components/color_picker/my_color_picker.dart` | internal implementation | components / color_picker | 10 | no |
+| `packages/nexa_ui/lib/src/widgets/components/color_picker/my_color_picker.dart` | internal implementation | components / color_picker | 11 | no |
 | `packages/nexa_ui/lib/src/widgets/components/data_handler/index.dart` | internal export index | components / data_handler | 0 | no |
 | `packages/nexa_ui/lib/src/widgets/components/data_handler/my_data_handler.dart` | internal implementation | components / data_handler | 4 | no |
 | `packages/nexa_ui/lib/src/widgets/components/date_time_picker/date_field.dart` | internal implementation | components / date_time_picker | 3 | no |
@@ -435,6 +437,7 @@ Files under `packages/*/lib/src/` are implementation details. Navigate them when
 | `packages/nexa_ui/lib/src/widgets/components/popup/index.dart` | internal export index | components / popup | 0 | no |
 | `packages/nexa_ui/lib/src/widgets/components/popup/my_popup_panel.dart` | internal implementation | components / popup | 4 | no |
 | `packages/nexa_ui/lib/src/widgets/components/popup/my_popup_route.dart` | internal implementation | components / popup | 3 | no |
+| `packages/nexa_ui/lib/src/widgets/components/popup/restore_focus.dart` | internal implementation | components / popup | 0 | no |
 | `packages/nexa_ui/lib/src/widgets/components/progress/index.dart` | internal export index | components / progress | 0 | no |
 | `packages/nexa_ui/lib/src/widgets/components/progress/my_progress.dart` | internal implementation | components / progress | 8 | no |
 | `packages/nexa_ui/lib/src/widgets/components/progress/my_progress_circular.dart` | internal implementation | components / progress | 1 | no |
@@ -464,7 +467,7 @@ Files under `packages/*/lib/src/` are implementation details. Navigate them when
 | `packages/nexa_ui/lib/src/widgets/components/stepper/index.dart` | internal export index | components / stepper | 0 | no |
 | `packages/nexa_ui/lib/src/widgets/components/stepper/my_stepper.dart` | internal implementation | components / stepper | 9 | no |
 | `packages/nexa_ui/lib/src/widgets/components/steps/index.dart` | internal export index | components / steps | 0 | no |
-| `packages/nexa_ui/lib/src/widgets/components/steps/my_steps.dart` | internal implementation | components / steps | 7 | no |
+| `packages/nexa_ui/lib/src/widgets/components/steps/my_steps.dart` | internal implementation | components / steps | 8 | no |
 | `packages/nexa_ui/lib/src/widgets/components/steps/my_steps_item.dart` | part file | components / steps | 0 | no |
 | `packages/nexa_ui/lib/src/widgets/components/swipe_cell/index.dart` | internal export index | components / swipe_cell | 0 | no |
 | `packages/nexa_ui/lib/src/widgets/components/swipe_cell/my_swipe_cell.dart` | internal implementation | components / swipe_cell | 3 | no |
@@ -497,6 +500,7 @@ Files under `packages/*/lib/src/` are implementation details. Navigate them when
 | `packages/nexa_ui/lib/src/widgets/components/tag/my_select_tag.dart` | internal implementation | components / tag | 1 | no |
 | `packages/nexa_ui/lib/src/widgets/components/tag/my_tag.dart` | internal implementation | components / tag | 1 | no |
 | `packages/nexa_ui/lib/src/widgets/components/tag/my_tag_styles.dart` | internal implementation | components / tag | 4 | no |
+| `packages/nexa_ui/lib/src/widgets/components/text/a11y_tappable.dart` | internal implementation | components / text | 0 | no |
 | `packages/nexa_ui/lib/src/widgets/components/text/index.dart` | internal export index | components / text | 0 | no |
 | `packages/nexa_ui/lib/src/widgets/components/text/my_circular_text.dart` | internal implementation | components / text | 5 | no |
 | `packages/nexa_ui/lib/src/widgets/components/text/my_drop_cap_text.dart` | internal implementation | components / text | 4 | no |

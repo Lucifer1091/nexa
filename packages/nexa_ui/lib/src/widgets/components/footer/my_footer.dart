@@ -32,7 +32,13 @@ class MyFooter extends StatelessWidget {
     this.links = const [],
     this.width,
     this.height,
+    this.logoSemanticLabel,
   });
+
+  /// The screen reader label of [logo], such as the brand name.
+  ///
+  /// When null the logo is treated as decorative and skipped.
+  final String? logoSemanticLabel;
 
   /// The image source of the logo shown by [MyFooterType.brand].
   ///
@@ -104,6 +110,8 @@ class MyFooter extends StatelessWidget {
             type: MyImageType.fitWidth,
             width: width,
             height: height,
+            semanticLabel: logoSemanticLabel,
+            excludeFromSemantics: logoSemanticLabel == null,
           ),
         ),
       ],
@@ -130,7 +138,8 @@ class MyFooter extends StatelessWidget {
                       )
                     : null,
                 padding: const EdgeInsets.symmetric(horizontal: 6),
-                child: link,
+                // Footer links navigate, so they are announced as links.
+                child: Semantics(link: true, child: link),
               );
             }).toList(),
           ),

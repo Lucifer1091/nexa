@@ -1,7 +1,10 @@
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
-
 import 'package:nexa_theme/nexa_theme.dart';
 
+import '../../common/a11y.dart';
+import '../../common/my_decorator.dart';
+import '../../form/focusable.dart';
 import '../loading/indicators/my_loader_options.dart';
 import '../loading/my_loader.dart';
 import '../text/my_text.dart';
@@ -47,6 +50,11 @@ enum MySwitchType {
 /// The switch follows [isOn] whenever the widget is rebuilt. Its
 /// [onChanged] callback returns whether the change was handled externally.
 ///
+/// Screen readers announce it as a switch that is on or off, labelled by
+/// [semanticLabel]; the thumb text and icon are not read. It can be focused
+/// and toggled with Enter or Space. On touch platforms the tap area grows to
+/// at least 48x48 logical pixels around the track (see [tapTargetSize]).
+///
 /// ```dart
 /// MySwitch(
 ///   isOn: _enabled,
@@ -73,7 +81,23 @@ class MySwitch extends StatefulWidget {
     this.onChanged,
     this.openText,
     this.closeText,
+    this.semanticLabel,
+    this.tapTargetSize,
   });
+
+  /// The label read by screen readers, such as the setting the switch
+  /// controls.
+  ///
+  /// Leave it null when the switch is merged with a visible label, for
+  /// example inside a [MergeSemantics] row.
+  final String? semanticLabel;
+
+  /// Whether the tap area grows to at least 48x48 logical pixels around the
+  /// track, which takes the space in the layout.
+  ///
+  /// Defaults to the ambient [ThemeData.materialTapTargetSize]: padded on
+  /// Android, iOS and Fuchsia, shrink-wrapped on desktop.
+  final MaterialTapTargetSize? tapTargetSize;
 
   /// Whether the switch can be toggled; a disabled switch is drawn faded.
   final bool enable;
@@ -166,26 +190,33 @@ class MySwitchState extends State<MySwitch> {
         widget.thumbContentOnFont ?? const TextStyle(fontSize: 14);
     final thumbContentOffFont =
         widget.thumbContentOffFont ?? const TextStyle(fontSize: 14);
+    void onChanged(bool value) {
+      final process = widget.onChanged?.call(value) ?? false;
+      // If the external has not been processed, you need to customize the
+      // refresh switch. If it has been processed, no refresh is needed
+      if (!process) {
+        isOn = value;
+        setState(() {});
+      }
+    }
+
+    void toggle() => onChanged(!isOn);
+
+    final thumbView = _getThumbView(
+      thumbContentOnColor,
+      thumbContentOffColor,
+      thumbContentOnFont,
+      thumbContentOffFont,
+    );
     Widget current = MyCupertinoSwitch(
       value: isOn,
       activeColor: trackOnColor,
       trackColor: trackOffColor,
       thumbColor: context.colorScheme.background,
-      onChanged: (value) {
-        final process = widget.onChanged?.call(value) ?? false;
-        // If the external has not been processed, you need to customize the
-        // refresh switch. If it has been processed, no refresh is needed
-        if (!process) {
-          isOn = value;
-          setState(() {});
-        }
-      },
-      thumbView: _getThumbView(
-        thumbContentOnColor,
-        thumbContentOffColor,
-        thumbContentOnFont,
-        thumbContentOffFont,
-      ),
+      // Null when disabled, so screen readers announce it as disabled.
+      onChanged: switchEnable ? onChanged : null,
+      // The thumb content repeats the state, which the switch announces.
+      thumbView: thumbView == null ? null : ExcludeSemantics(child: thumbView),
     );
     if (!switchEnable) {
       current = Opacity(
@@ -193,10 +224,41 @@ class MySwitchState extends State<MySwitch> {
         child: IgnorePointer(ignoring: !switchEnable, child: current),
       );
     }
-    return SizedBox(
+    current = SizedBox(
       width: _getWidth(),
       height: _getHeight(),
       child: FittedBox(child: current),
+    );
+    if (switchEnable) {
+      current = CallbackShortcuts(
+        bindings: {
+          const SingleActivator(LogicalKeyboardKey.enter): toggle,
+          const SingleActivator(LogicalKeyboardKey.space): toggle,
+        },
+        child: MyFocusable(
+          builder: (context, focused, child) => MyDecorator(
+            focused: focused,
+            radius: MyBorderRadius.round,
+            child: child,
+          ),
+          child: current,
+        ),
+      );
+    }
+    return Semantics(
+      container: true,
+      label: widget.semanticLabel,
+      child: GestureDetector(
+        // Taps on the extra tap area around the track; the switch handles
+        // its own taps and drags.
+        behavior: HitTestBehavior.opaque,
+        excludeFromSemantics: true,
+        onTap: switchEnable ? toggle : null,
+        child: MyMinTapTarget(
+          enabled: padsTapTarget(context, widget.tapTargetSize),
+          child: current,
+        ),
+      ),
     );
     // return ConstrainedBox( _getWidth(), height: _getHeight(), child: current);
   }

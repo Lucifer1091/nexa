@@ -460,7 +460,7 @@ class MyImageProvider extends StatelessWidget {
       color: color,
       textDirection: textDirection,
       blendMode: colorBlendMode,
-      semanticLabel: semanticLabel,
+      semanticLabel: excludeFromSemantics ? null : semanticLabel,
     );
   }
 

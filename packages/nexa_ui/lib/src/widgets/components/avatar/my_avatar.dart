@@ -3,8 +3,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:nexa_core/nexa_core.dart';
 import 'package:nexa_theme/nexa_theme.dart';
 
-import '../../common/my_gesture_detector.dart';
 import '../image/my_image.dart';
+import '../text/a11y_tappable.dart';
 import '../text/my_text.dart';
 
 /// The size preset of a [MyAvatar].
@@ -86,7 +86,26 @@ class MyAvatar extends StatelessWidget {
     this.backgroundColor,
     this.fit,
     this.distance,
+    this.semanticLabel,
+    this.addSemanticLabel,
   });
+
+  /// The label read by screen readers.
+  ///
+  /// For a single avatar it names the person or account (for example
+  /// "Jane Doe"); [MyAvatarType.initials] falls back to [initials], and an
+  /// unlabelled [MyAvatarType.icon] or [MyAvatarType.normal] avatar is
+  /// treated as decorative (excluded from semantics) unless it is tappable,
+  /// in which case it reads "Avatar".
+  ///
+  /// For [MyAvatarType.display] and [MyAvatarType.operation] it summarises
+  /// the stack, which is read as one node; it defaults to
+  /// "3 avatars, +5 more" built from the number of [avatars] and [infoText].
+  final String? semanticLabel;
+
+  /// The label of the add button of [MyAvatarType.operation]; defaults to
+  /// "Add".
+  final String? addSemanticLabel;
 
   /// The image source (and fallback) of [MyAvatarType.normal].
   ///
@@ -210,14 +229,47 @@ class MyAvatar extends StatelessWidget {
     MyAvatarShape.circle: MyImageType.circle,
   };
 
+  /// The default summary of a stacked avatar, such as "3 avatars, +5 more".
+  String _stackLabel() {
+    final count = avatars?.length ?? 0;
+    final base = '$count ${count == 1 ? 'avatar' : 'avatars'}';
+    if (type == MyAvatarType.display &&
+        infoWidget == null &&
+        (infoText?.isNotEmpty ?? false)) {
+      return '$base, $infoText more';
+    }
+    return base;
+  }
+
+  /// Wraps a single avatar: a labelled, focusable button when [onTap] is
+  /// set, otherwise a labelled image (or nothing when it has no label).
+  Widget _single(BuildContext context, Widget avatar, String? label) {
+    if (onTap != null) {
+      return A11yTappable(
+        onTap: onTap,
+        label: label ?? 'Avatar',
+        excludeChildSemantics: true,
+        borderRadius: BorderRadius.circular(_getAvatarRadius(context)),
+        child: avatar,
+      );
+    }
+    if (label == null || label.isEmpty) return ExcludeSemantics(child: avatar);
+    return Semantics(
+      image: true,
+      label: label,
+      excludeSemantics: true,
+      child: avatar,
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final bgColor = context.colorScheme.primary.withValues(alpha: 0.15);
     switch (type) {
       case MyAvatarType.icon:
-        return MyGestureDetector(
-          onTap: onTap,
-          child: Container(
+        return _single(
+          context,
+          Container(
             width: _getAvatarWidth(),
             height: _getAvatarWidth(),
             decoration: BoxDecoration(
@@ -232,11 +284,12 @@ class MyAvatar extends StatelessWidget {
               ),
             ),
           ),
+          semanticLabel,
         );
       case MyAvatarType.normal:
-        return MyGestureDetector(
-          onTap: onTap,
-          child: Container(
+        return _single(
+          context,
+          Container(
             width: _getAvatarWidth(),
             height: _getAvatarWidth(),
             decoration: BoxDecoration(
@@ -246,13 +299,15 @@ class MyAvatar extends StatelessWidget {
             child: MyImage(
               source: avatar ?? placeholder,
               type: _imageTypeMap[shape] ?? MyImageType.squircle,
+              excludeFromSemantics: true,
             ),
           ),
+          semanticLabel,
         );
       case MyAvatarType.initials:
-        return MyGestureDetector(
-          onTap: onTap,
-          child: Container(
+        return _single(
+          context,
+          Container(
             width: _getAvatarWidth(),
             height: _getAvatarWidth(),
             decoration: BoxDecoration(
@@ -267,6 +322,7 @@ class MyAvatar extends StatelessWidget {
               ),
             ),
           ),
+          semanticLabel ?? initials,
         );
       case MyAvatarType.display:
         return _buildDisplayAvatar(context);
@@ -308,20 +364,21 @@ class MyAvatar extends StatelessWidget {
       }
     }
 
-    if (direction == Axis.vertical) {
-      return SizedBox(
-        width: _getAvatarWidth(),
-        height:
-            _getAvatarWidth() * (length + 1) - length * _getDisplayPadding(),
-        child: Stack(children: list),
-      );
-    } else {
-      return SizedBox(
-        height: _getAvatarWidth(),
-        width: _getAvatarWidth() * (length + 1) - length * _getDisplayPadding(),
-        child: Stack(children: list),
-      );
-    }
+    return Semantics(
+      container: true,
+      label: semanticLabel ?? _stackLabel(),
+      child: _stackBox(length, list),
+    );
+  }
+
+  Widget _stackBox(int length, List<Widget> list) {
+    final extent =
+        _getAvatarWidth() * (length + 1) - length * _getDisplayPadding();
+    return SizedBox(
+      width: direction == Axis.vertical ? _getAvatarWidth() : extent,
+      height: direction == Axis.vertical ? extent : _getAvatarWidth(),
+      child: Stack(children: list),
+    );
   }
 
   Widget _buildOperationAvatarItem(
@@ -335,8 +392,13 @@ class MyAvatar extends StatelessWidget {
 
     Widget buildAvatarContent() {
       if (isLast) {
-        return MyGestureDetector(
+        // Stays its visual size: growing it would shift it off the stack.
+        return A11yTappable(
           onTap: onTap,
+          label: addSemanticLabel ?? 'Add',
+          excludeChildSemantics: true,
+          minTapTarget: false,
+          shape: BoxShape.circle,
           child: Container(
             width: _getAvatarWidth(),
             height: _getAvatarWidth(),
@@ -383,6 +445,7 @@ class MyAvatar extends StatelessWidget {
           source: avatars![index],
           fit: fit ?? BoxFit.cover,
           type: _imageTypeMap[shape] ?? MyImageType.squircle,
+          excludeFromSemantics: true,
         ),
       );
     }
@@ -418,20 +481,12 @@ class MyAvatar extends StatelessWidget {
       }
     }
 
-    if (direction == Axis.vertical) {
-      return SizedBox(
-        width: _getAvatarWidth(),
-        height:
-            _getAvatarWidth() * (length + 1) - length * _getDisplayPadding(),
-        child: Stack(children: list),
-      );
-    } else {
-      return SizedBox(
-        height: _getAvatarWidth(),
-        width: _getAvatarWidth() * (length + 1) - length * _getDisplayPadding(),
-        child: Stack(children: list),
-      );
-    }
+    return Semantics(
+      container: true,
+      label: semanticLabel ?? _stackLabel(),
+      excludeSemantics: true,
+      child: _stackBox(length, list),
+    );
   }
 
   Widget _buildDisplayAvatarItem(

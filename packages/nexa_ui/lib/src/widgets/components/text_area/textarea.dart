@@ -443,6 +443,9 @@ class _MyTextareaState extends State<MyTextarea> {
             child: MouseRegion(
               cursor: SystemMouseCursors.resizeUpDown,
               child: GestureDetector(
+                // A pointer-only enhancement: the field scrolls for keyboard
+                // and screen reader users, so the grip adds no actions.
+                excludeFromSemantics: true,
                 onPanUpdate: _handleResize,
                 behavior: HitTestBehavior.translucent,
                 child: widget.resizeHandleBuilder != null

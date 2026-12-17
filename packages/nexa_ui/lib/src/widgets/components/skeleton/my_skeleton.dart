@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:nexa_theme/nexa_theme.dart';
 
 import './my_skeleton_rowcol.dart';
 import './my_skeleton_shimmer.dart';
@@ -67,6 +68,8 @@ class MySkeleton extends StatefulWidget {
     MySkeletonAnimation animation = MySkeletonAnimation.gradient,
     MySkeletonTheme theme = MySkeletonTheme.text,
     MySkeletonStyle style = const MySkeletonStyle(),
+    String? semanticsLabel,
+    bool excludeFromSemantics = false,
   }) {
     switch (theme) {
       case MySkeletonTheme.avatar:
@@ -74,6 +77,8 @@ class MySkeleton extends StatefulWidget {
           key: key,
           animation: animation,
           style: style,
+          semanticsLabel: semanticsLabel,
+          excludeFromSemantics: excludeFromSemantics,
           rowCol: MySkeletonRowCol(
             objects: const [
               [MySkeletonItem.circle()],
@@ -85,6 +90,8 @@ class MySkeleton extends StatefulWidget {
           key: key,
           animation: animation,
           style: style,
+          semanticsLabel: semanticsLabel,
+          excludeFromSemantics: excludeFromSemantics,
           rowCol: MySkeletonRowCol(
             objects: const [
               [MySkeletonItem.rect(width: 72, height: 72, flex: null)],
@@ -96,6 +103,8 @@ class MySkeleton extends StatefulWidget {
           key: key,
           animation: animation,
           style: style,
+          semanticsLabel: semanticsLabel,
+          excludeFromSemantics: excludeFromSemantics,
           rowCol: MySkeletonRowCol(
             objects: const [
               [
@@ -112,6 +121,8 @@ class MySkeleton extends StatefulWidget {
           key: key,
           animation: animation,
           style: style,
+          semanticsLabel: semanticsLabel,
+          excludeFromSemantics: excludeFromSemantics,
           rowCol: MySkeletonRowCol(
             objects: [
               for (int i = 0; i < 3; i++) [const MySkeletonItem.text()],
@@ -135,6 +146,8 @@ class MySkeleton extends StatefulWidget {
     double rowSpacing = 8,
     MySkeletonAnimation animation = MySkeletonAnimation.gradient,
     MySkeletonStyle style = const MySkeletonStyle(),
+    String? semanticsLabel,
+    bool excludeFromSemantics = false,
   }) {
     assert(count > 0, '');
     assert(rowSpacing >= 0, '');
@@ -156,6 +169,8 @@ class MySkeleton extends StatefulWidget {
       key: key,
       animation: animation,
       style: style,
+      semanticsLabel: semanticsLabel,
+      excludeFromSemantics: excludeFromSemantics,
       rowCol: MySkeletonRowCol(
         style: MySkeletonRowColStyle(rowSpacing: (_) => rowSpacing),
         objects: rows,
@@ -174,6 +189,8 @@ class MySkeleton extends StatefulWidget {
     double rowSpacing = 12,
     MySkeletonAnimation animation = MySkeletonAnimation.gradient,
     MySkeletonStyle style = const MySkeletonStyle(),
+    String? semanticsLabel,
+    bool excludeFromSemantics = false,
   }) {
     assert(mediaHeight > 0, '');
     assert(rowSpacing >= 0, '');
@@ -182,6 +199,8 @@ class MySkeleton extends StatefulWidget {
       key: key,
       animation: animation,
       style: style,
+      semanticsLabel: semanticsLabel,
+      excludeFromSemantics: excludeFromSemantics,
       rowCol: MySkeletonRowCol(
         style: MySkeletonRowColStyle(rowSpacing: (_) => rowSpacing),
         objects: [
@@ -202,7 +221,21 @@ class MySkeleton extends StatefulWidget {
     super.key,
     this.animation = MySkeletonAnimation.gradient,
     this.style = const MySkeletonStyle(),
+    this.semanticsLabel,
+    this.excludeFromSemantics = false,
   });
+
+  /// What screen readers read for the placeholder; defaults to the
+  /// translated "Loading…".
+  ///
+  /// The placeholder shapes themselves are never read: the skeleton is one
+  /// node with this label.
+  final String? semanticsLabel;
+
+  /// Whether the skeleton is hidden from screen readers, for example when a
+  /// list shows many skeletons and one loading message is announced
+  /// elsewhere.
+  final bool excludeFromSemantics;
 
   /// Whether a highlight sweeps across the placeholders.
   ///
@@ -285,8 +318,31 @@ class _MySkeletonState extends State<MySkeleton> {
         : Flexible(flex: obj.flex!, child: skeletonObj);
   }
 
+  /// Labels [skeleton] as loading, keeping a [Flexible] around it outermost.
+  Widget _withSemantics(BuildContext context, Widget skeleton) {
+    Widget label(Widget child) => widget.excludeFromSemantics
+        ? ExcludeSemantics(child: child)
+        : Semantics(
+            container: true,
+            label: widget.semanticsLabel ?? MyTranslations.of(context).loading,
+            child: ExcludeSemantics(child: child),
+          );
+    if (skeleton is Flexible) {
+      return Flexible(
+        key: skeleton.key,
+        flex: skeleton.flex,
+        fit: skeleton.fit,
+        child: label(skeleton.child),
+      );
+    }
+    return label(skeleton);
+  }
+
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) =>
+      _withSemantics(context, _buildSkeleton(context));
+
+  Widget _buildSkeleton(BuildContext context) {
     final MySkeletonShimmer? shimmer = _animates
         ? MySkeletonShimmer(
             clock: _clock!,

@@ -1,6 +1,11 @@
 import 'dart:async';
 
+import 'package:flutter/semantics.dart';
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:nexa_theme/nexa_theme.dart';
+
+import '../common/a11y.dart';
 
 /// Builder for the stories.
 typedef MyStoryBuilder = Widget Function(
@@ -19,6 +24,17 @@ typedef MyStoryBuilder = Widget Function(
 /// Tapping the reading-end half (the right half in left-to-right text, the
 /// left half in right-to-left text) shows the next story; the other half
 /// shows the previous one. The progress bars fill from the reading start.
+///
+/// ## Accessibility
+///
+/// * Screen readers get "Next" and "Previous" custom actions
+///   (`MyTranslations.next` / `previous`) on the story, and the progress bars
+///   are hidden from them.
+/// * The storyboard takes keyboard focus: the reading-direction arrow keys
+///   move between stories and Space pauses or resumes auto-play.
+/// * Auto-play is held, so stories only change when the user asks, while a
+///   screen reader is running ([MediaQueryData.accessibleNavigation]) or the
+///   platform asks to reduce motion ([MediaQueryData.disableAnimations]).
 class MyStoryboard extends StatefulWidget {
   /// Default and only constructor
   const MyStoryboard({
@@ -84,6 +100,16 @@ class _MyStoryboardState extends State<MyStoryboard>
     with SingleTickerProviderStateMixin {
   late final AnimationController controller;
   late final ValueNotifier<int> index;
+  final FocusNode _focusNode = FocusNode(debugLabel: 'MyStoryboard');
+  bool _showFocusRing = false;
+
+  /// Whether auto-play is held by the platform's accessibility settings.
+  bool _holdAutoPlay = false;
+
+  /// Whether the user paused auto-play with the keyboard.
+  bool _userPaused = false;
+
+  bool get _shouldPlay => widget.autoPlay && !_holdAutoPlay && !_userPaused;
 
   int get _storyCount => widget.stories.length;
 
@@ -95,9 +121,23 @@ class _MyStoryboardState extends State<MyStoryboard>
       duration: widget.storyDuration,
     )..addStatusListener(_onControllerStatusChanged);
     index = ValueNotifier(0);
+  }
 
-    if (widget.autoPlay) {
-      unawaited(controller.forward());
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final mediaQuery = MediaQuery.maybeOf(context);
+    _holdAutoPlay =
+        (mediaQuery?.accessibleNavigation ?? false) ||
+        myReduceMotionOf(context);
+    _syncPlayback();
+  }
+
+  void _syncPlayback() {
+    if (_shouldPlay) {
+      if (!controller.isAnimating) unawaited(controller.forward());
+    } else {
+      controller.stop();
     }
   }
 
@@ -114,13 +154,7 @@ class _MyStoryboardState extends State<MyStoryboard>
       controller.value = 0;
     }
 
-    if (widget.autoPlay != oldWidget.autoPlay) {
-      if (widget.autoPlay) {
-        unawaited(controller.forward());
-      } else {
-        controller.stop();
-      }
-    }
+    if (widget.autoPlay != oldWidget.autoPlay) _syncPlayback();
   }
 
   void _onControllerStatusChanged(AnimationStatus status) {
@@ -137,15 +171,25 @@ class _MyStoryboardState extends State<MyStoryboard>
     final nextValue = (index.value + 1).clamp(0, _storyCount - 1);
     if (index.value == nextValue) return onEnd();
     index.value = nextValue;
-    unawaited(controller.forward(from: 0));
+    _restartCurrent();
   }
 
-  void prevStory() {
-    final shouldChangeStory = controller.value < .2;
+  /// Shows the previous story, or restarts the current one when it has
+  /// played for a while, unless [force] is true.
+  void prevStory({bool force = false}) {
+    final shouldChangeStory = force || controller.value < .2;
     if (shouldChangeStory) {
       index.value = (index.value - 1).clamp(0, _storyCount - 1);
     }
-    unawaited(controller.forward(from: 0));
+    _restartCurrent();
+  }
+
+  void _restartCurrent() {
+    if (_shouldPlay) {
+      unawaited(controller.forward(from: 0));
+    } else {
+      controller.value = 0;
+    }
   }
 
   void pause() {
@@ -153,14 +197,43 @@ class _MyStoryboardState extends State<MyStoryboard>
   }
 
   void play() {
-    if (!widget.autoPlay) return;
+    if (!_shouldPlay) return;
     unawaited(controller.forward());
   }
 
-  void restart() => unawaited(controller.forward(from: 0));
+  void restart() => _restartCurrent();
+
+  KeyEventResult _handleKey(FocusNode node, KeyEvent event) {
+    if (event is! KeyDownEvent && event is! KeyRepeatEvent) {
+      return KeyEventResult.ignored;
+    }
+    final rtl = Directionality.maybeOf(context) == TextDirection.rtl;
+    final key = event.logicalKey;
+    final forward = rtl
+        ? LogicalKeyboardKey.arrowLeft
+        : LogicalKeyboardKey.arrowRight;
+    final backward = rtl
+        ? LogicalKeyboardKey.arrowRight
+        : LogicalKeyboardKey.arrowLeft;
+    if (key == forward) {
+      nextStory();
+      return KeyEventResult.handled;
+    }
+    if (key == backward) {
+      prevStory(force: true);
+      return KeyEventResult.handled;
+    }
+    if (key == LogicalKeyboardKey.space && event is KeyDownEvent) {
+      setState(() => _userPaused = !_userPaused);
+      _syncPlayback();
+      return KeyEventResult.handled;
+    }
+    return KeyEventResult.ignored;
+  }
 
   @override
   void dispose() {
+    _focusNode.dispose();
     index.dispose();
     controller.dispose();
     super.dispose();
@@ -173,44 +246,76 @@ class _MyStoryboardState extends State<MyStoryboard>
         MediaQuery.viewPaddingOf(context).top +
         (widget.header?.preferredSize.height ?? 0);
 
+    final t = MyTranslations.of(context);
+
     return Stack(
       children: [
         Positioned.fill(
-          child: LayoutBuilder(
-            builder: (context, constraints) {
-              return ValueListenableBuilder(
-                valueListenable: index,
-                builder: (context, value, child) {
-                  return GestureDetector(
-                    behavior: HitTestBehavior.opaque,
-                    onTapUp: (details) {
-                      // The reading-end half advances: the right half in
-                      // left-to-right text, the left half in right-to-left.
-                      final midWidth = constraints.maxWidth * .5;
-                      final rtl =
-                          Directionality.maybeOf(context) == TextDirection.rtl;
-                      final inEndHalf = rtl
-                          ? details.localPosition.dx < midWidth
-                          : details.localPosition.dx > midWidth;
-                      if (inEndHalf) {
-                        nextStory();
-                      } else {
-                        prevStory();
-                      }
-                    },
-                    onLongPressDown: (details) {
-                      pause();
-                    },
-                    onLongPressUp: play,
-                    child: widget.stories[value](
-                      context,
-                      controller,
-                      headerHeight,
-                    ),
-                  );
-                },
-              );
+          child: Semantics(
+            container: true,
+            customSemanticsActions: <CustomSemanticsAction, VoidCallback>{
+              CustomSemanticsAction(label: t.next): nextStory,
+              CustomSemanticsAction(label: t.previous): () =>
+                  prevStory(force: true),
             },
+            child: Focus(
+              focusNode: _focusNode,
+              onKeyEvent: _handleKey,
+              onFocusChange: (focused) {
+                final highlight =
+                    focused &&
+                    FocusManager.instance.highlightMode ==
+                        FocusHighlightMode.traditional;
+                if (highlight != _showFocusRing) {
+                  setState(() => _showFocusRing = highlight);
+                }
+              },
+              child: MyFocusRing(
+                visible: _showFocusRing,
+                offset: -2,
+                borderRadius: BorderRadius.zero,
+                child: LayoutBuilder(
+                  builder: (context, constraints) {
+                    return ValueListenableBuilder(
+                      valueListenable: index,
+                      builder: (context, value, child) {
+                        return GestureDetector(
+                          behavior: HitTestBehavior.opaque,
+                          // A semantic tap has no position; screen readers use the
+                          // Next and Previous custom actions instead.
+                          excludeFromSemantics: true,
+                          onTapUp: (details) {
+                            // The reading-end half advances: the right half in
+                            // left-to-right text, the left half in right-to-left.
+                            final midWidth = constraints.maxWidth * .5;
+                            final rtl =
+                                Directionality.maybeOf(context) ==
+                                TextDirection.rtl;
+                            final inEndHalf = rtl
+                                ? details.localPosition.dx < midWidth
+                                : details.localPosition.dx > midWidth;
+                            if (inEndHalf) {
+                              nextStory();
+                            } else {
+                              prevStory();
+                            }
+                          },
+                          onLongPressDown: (details) {
+                            pause();
+                          },
+                          onLongPressUp: play,
+                          child: widget.stories[value](
+                            context,
+                            controller,
+                            headerHeight,
+                          ),
+                        );
+                      },
+                    );
+                  },
+                ),
+              ),
+            ),
           ),
         ),
         Positioned(
@@ -225,29 +330,31 @@ class _MyStoryboardState extends State<MyStoryboard>
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Row(
-                    children: List.generate(
-                      _storyCount,
-                      (i) => Expanded(
-                        child: Container(
-                          decoration: widget.unselectedIndicatorDecoration,
-                          alignment: AlignmentDirectional.centerStart,
-                          height: widget.indicatorHeight,
-                          child: DecoratedBox(
-                            decoration: widget.selectedIndicatorDecoration,
-                            child: AnimatedBuilder(
-                              animation: controller,
-                              builder: (context, child) {
-                                final value = switch (index.value) {
-                                  _ when i == index.value => controller.value,
-                                  _ when i < index.value => 1.0,
-                                  _ => 0.0,
-                                };
-                                return FractionallySizedBox(
-                                  widthFactor: value,
-                                  heightFactor: 1,
-                                );
-                              },
+                  ExcludeSemantics(
+                    child: Row(
+                      children: List.generate(
+                        _storyCount,
+                        (i) => Expanded(
+                          child: Container(
+                            decoration: widget.unselectedIndicatorDecoration,
+                            alignment: AlignmentDirectional.centerStart,
+                            height: widget.indicatorHeight,
+                            child: DecoratedBox(
+                              decoration: widget.selectedIndicatorDecoration,
+                              child: AnimatedBuilder(
+                                animation: controller,
+                                builder: (context, child) {
+                                  final value = switch (index.value) {
+                                    _ when i == index.value => controller.value,
+                                    _ when i < index.value => 1.0,
+                                    _ => 0.0,
+                                  };
+                                  return FractionallySizedBox(
+                                    widthFactor: value,
+                                    heightFactor: 1,
+                                  );
+                                },
+                              ),
                             ),
                           ),
                         ),

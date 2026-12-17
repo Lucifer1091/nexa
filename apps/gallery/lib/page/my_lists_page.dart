@@ -24,7 +24,7 @@ class MyListsPage extends StatelessWidget {
               builder: _buildBulletList,
             ),
             ExampleItem(
-              desc: 'Marquee Widget',
+              desc: 'Marquee Widget (stays still when motion is reduced)',
               padding: EdgeInsets.symmetric(horizontal: 16),
               builder: _buildMarqueeWidget,
             ),
@@ -58,7 +58,10 @@ class MyListsPage extends StatelessWidget {
           title: 'Paging & State',
           children: [
             ExampleItem(
-              desc: 'Page Indicators - Dot, Bar & Shrink',
+              desc:
+                  'Page Indicators - Dot, Bar & Shrink. Tappable indicators are '
+                  'one 48 px tall control: arrow keys or a screen reader swipe '
+                  'change the page.',
               builder: _buildPageIndicators,
             ),
             ExampleItem(
@@ -66,7 +69,10 @@ class MyListsPage extends StatelessWidget {
               builder: _buildTimerPageIndicator,
             ),
             ExampleItem(
-              desc: 'My Story Board',
+              desc:
+                  'My Story Board. Arrow keys move between stories, Space '
+                  'pauses; auto-play holds while a screen reader runs or '
+                  'motion is reduced.',
               // 'Storyboard creates Instagram-style slides that auto-advance, support previous and next taps, and pause while pressed.',
               builder: _buildStoryboard,
             ),
@@ -513,7 +519,7 @@ class _PageIndicatorDemoState extends State<_PageIndicatorDemo> {
                 });
                 unawaited(_animateTo(page));
               },
-            ).sizedBox(height: 12),
+            ),
             MyPageIndicator(
               length: pages.length,
               currentIndex: _index,

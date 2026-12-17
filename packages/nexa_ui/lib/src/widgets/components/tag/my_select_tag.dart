@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../../common/my_gesture_detector.dart';
+import '../text/a11y_tappable.dart';
 import './my_tag.dart';
 import './my_tag_styles.dart';
 
@@ -35,6 +35,7 @@ class MySelectTag extends StatefulWidget {
     this.needCloseIcon = false,
     this.onCloseTap,
     this.fixedWidth,
+    this.closeSemanticLabel,
     super.key,
   });
 
@@ -116,6 +117,10 @@ class MySelectTag extends StatefulWidget {
   /// When null the tag sizes itself to its content.
   final double? fixedWidth;
 
+  /// The screen reader label of the close button; see
+  /// [MyTag.closeSemanticLabel].
+  final String? closeSemanticLabel;
+
   @override
   State<MySelectTag> createState() => _MyClickTagState();
 }
@@ -131,7 +136,7 @@ class _MyClickTagState extends State<MySelectTag> {
 
   @override
   Widget build(BuildContext context) {
-    Widget result = MyTag(
+    final Widget result = MyTag(
       widget.text,
       icon: widget.icon,
       iconWidget: widget.iconWidget,
@@ -141,21 +146,24 @@ class _MyClickTagState extends State<MySelectTag> {
       needCloseIcon: widget.needCloseIcon,
       onCloseTap: widget.onCloseTap,
       fixedWidth: widget.fixedWidth,
+      closeSemanticLabel: widget.closeSemanticLabel,
     );
 
-    if (widget.enable) {
-      result = MyGestureDetector(
-        onTap: () {
-          setState(() {
-            _isSelected = !_isSelected;
-            widget.onSelectChanged?.call(_isSelected);
-          });
-        },
-        child: result,
-      );
-    }
-
-    return result;
+    // A focusable toggle button that reports its selected state. The hit
+    // area is at least kMinInteractiveDimension tall.
+    return A11yTappable(
+      onTap: widget.enable
+          ? () {
+              setState(() {
+                _isSelected = !_isSelected;
+                widget.onSelectChanged?.call(_isSelected);
+              });
+            }
+          : null,
+      selected: _isSelected,
+      borderRadius: _getStyle()?.getBorderRadius,
+      child: result,
+    );
   }
 
   MyTagStyle? _getStyle() {

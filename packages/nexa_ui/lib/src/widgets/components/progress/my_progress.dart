@@ -4,6 +4,7 @@ import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:nexa_theme/nexa_theme.dart';
 
+import '../text/a11y_tappable.dart';
 import '../text/my_text.dart';
 import './my_progress_circular.dart';
 
@@ -105,6 +106,7 @@ class MyProgress extends StatelessWidget {
     this.onTap,
     this.onLongPress,
     int animationDuration = 300,
+    this.semanticsLabel,
   }) : value = _validateProgress(value),
        strokeWidth = _validatePositiveDouble(strokeWidth),
        circleRadius = _validatePositiveDouble(circleRadius),
@@ -112,6 +114,13 @@ class MyProgress extends StatelessWidget {
 
   /// The shape of the progress indicator.
   final MyProgressType type;
+
+  /// What screen readers read as the indicator's name, such as
+  /// "Upload progress".
+  ///
+  /// The indicator is one node whose value is the percentage ("40%"); the
+  /// drawn label and status icons are not read separately.
+  final String? semanticsLabel;
 
   /// Progress value (positive number between 0.0 and 1.0)
   final double? value;
@@ -224,6 +233,7 @@ class MyProgress extends StatelessWidget {
       type: type,
       context: context,
       animationDuration: animationDuration ?? 300,
+      semanticsLabel: semanticsLabel,
     );
   }
 
@@ -293,7 +303,12 @@ class MyProgressIndicator extends StatefulWidget {
     this.onLongPress,
     this.animationDuration = 300,
     this.context,
+    this.semanticsLabel,
   });
+
+  /// What screen readers read as the indicator's name; see
+  /// [MyProgress.semanticsLabel].
+  final String? semanticsLabel;
 
   /// The progress between 0.0 and 1.0; changes are animated.
   final double? value;
@@ -365,6 +380,7 @@ class _ProgressIndicatorState extends State<MyProgressIndicator>
   late Animation<double> _animation;
   late Color _effectiveColor;
   late Widget _effectiveLabel;
+  bool _reduceMotion = false;
 
   @override
   void initState() {
@@ -375,6 +391,16 @@ class _ProgressIndicatorState extends State<MyProgressIndicator>
     );
     _updateAnimation();
     _updateEffectiveLabel();
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _reduceMotion = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
+    // With reduced motion the bar jumps to its value instead of sliding.
+    if (_reduceMotion && _animationController.isAnimating) {
+      _animationController.value = 1;
+    }
   }
 
   @override
@@ -408,7 +434,11 @@ class _ProgressIndicatorState extends State<MyProgressIndicator>
       begin: oldWidgetValue ?? _animationController.value,
       end: widget.value,
     ).animate(_animationController);
-    unawaited(_animationController.forward(from: 0));
+    if (_reduceMotion) {
+      _animationController.value = 1;
+    } else {
+      unawaited(_animationController.forward(from: 0));
+    }
   }
 
   Widget _getDefaultLabelFromStatus(MyProgressStatus status) {
@@ -469,7 +499,7 @@ class _ProgressIndicatorState extends State<MyProgressIndicator>
   Widget build(BuildContext context) {
     _updateEffectiveColor();
 
-    return Column(
+    final Widget indicator = Column(
       mainAxisSize: MainAxisSize.min,
       children: [
         if (widget.type == MyProgressType.linear)
@@ -479,6 +509,32 @@ class _ProgressIndicatorState extends State<MyProgressIndicator>
         else if (widget.type == MyProgressType.micro)
           _buildMicroProgress(),
       ],
+    );
+    final value = widget.value;
+    final String? semanticsValue = value == null
+        ? null
+        : '${(value.clamp(0.0, 1.0) * 100).round()}%';
+
+    if (widget.type == MyProgressType.micro &&
+        (widget.onTap != null || widget.onLongPress != null)) {
+      return A11yTappable(
+        onTap: widget.onTap,
+        onLongPress: widget.onLongPress,
+        label: widget.semanticsLabel,
+        value: semanticsValue,
+        excludeChildSemantics: true,
+        shape: BoxShape.circle,
+        child: indicator,
+      );
+    }
+
+    // One node with the percentage as its value, like Flutter's own
+    // progress indicators.
+    return Semantics(
+      container: true,
+      label: widget.semanticsLabel,
+      value: semanticsValue,
+      child: ExcludeSemantics(child: indicator),
     );
   }
 
@@ -713,17 +769,14 @@ class _ProgressIndicatorState extends State<MyProgressIndicator>
     return AnimatedBuilder(
       animation: _animation,
       builder: (context, child) {
-        return GestureDetector(
-          onTap: widget.onTap,
-          onLongPress: widget.onLongPress,
-          child: Stack(
-            alignment: Alignment.center,
-            children: [
-              _buildMicroOutline(),
-              if (widget.showLabel)
-                _buildLabelWidget(context.colorScheme.foreground),
-            ],
-          ),
+        // Taps are handled around the whole indicator in build.
+        return Stack(
+          alignment: Alignment.center,
+          children: [
+            _buildMicroOutline(),
+            if (widget.showLabel)
+              _buildLabelWidget(context.colorScheme.foreground),
+          ],
         );
       },
     );

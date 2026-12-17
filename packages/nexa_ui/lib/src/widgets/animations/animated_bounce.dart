@@ -3,6 +3,8 @@ import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
 
+import '../common/a11y.dart';
+
 /// Plays a one-shot scale bounce on [child] when it is first built, when the
 /// animation configuration changes, and when [child] is replaced by a widget of
 /// a different type or key.
@@ -13,6 +15,10 @@ import 'package:material_ui/material_ui.dart';
 /// The child scales from [beginScale] (or a value derived from [value]) to
 /// [endScale] over [duration] using [curve], which defaults to an elastic
 /// curve.
+///
+/// When the platform asks to reduce motion
+/// ([MediaQueryData.disableAnimations]) the child is shown at [endScale]
+/// without bouncing.
 class MyAnimatedBounce extends StatefulWidget {
   /// Creates an [MyAnimatedBounce].
   const MyAnimatedBounce({
@@ -61,6 +67,7 @@ class _AnimatedBounceState extends State<MyAnimatedBounce>
   late AnimationController _controller;
   late CurvedAnimation _curvedAnimation;
   late Animation<double> _scaleAnimation;
+  bool _reduceMotion = false;
 
   @override
   void initState() {
@@ -68,6 +75,13 @@ class _AnimatedBounceState extends State<MyAnimatedBounce>
     _controller = AnimationController(duration: widget.duration, vsync: this);
     _createAnimation();
     _play();
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _reduceMotion = myReduceMotionOf(context);
+    if (_reduceMotion) _controller.value = 1;
   }
 
   @override
@@ -124,6 +138,10 @@ class _AnimatedBounceState extends State<MyAnimatedBounce>
   }
 
   void _play() {
+    if (_reduceMotion) {
+      _controller.value = 1;
+      return;
+    }
     unawaited(_controller.forward(from: 0));
   }
 

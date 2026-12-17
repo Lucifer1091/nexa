@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:nexa_theme/nexa_theme.dart';
@@ -20,6 +21,11 @@ enum MyRadioStyle {
 /// All fields common with [MyCheckbox] have the same meaning. Usually used
 /// inside a [MyRadioGroup], which keeps at most one radio selected. [cardMode]
 /// defaults to false and [showDivider] to true.
+///
+/// Screen readers announce it as a radio button in a group, checked or not.
+/// It is selected with Enter or Space; inside a [MyRadioGroup] the arrow keys
+/// move the selection (and focus) to the previous or next radio, wrapping
+/// around.
 class MyRadio extends MyCheckbox {
   /// Creates a [MyRadio].
   const MyRadio({
@@ -90,8 +96,69 @@ class MyRadio extends MyCheckbox {
 /// In a strict-mode [MyRadioGroup], the selection cannot be cleared by tapping
 /// the selected radio.
 class MyRadioState extends MyCheckboxState {
+  MyRadioGroupState? _group;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _attachToGroup();
+  }
+
+  @override
+  void dispose() {
+    _group?._radios.remove(this);
+    _group = null;
+    super.dispose();
+  }
+
+  void _attachToGroup() {
+    final group = context
+        .getInheritedWidgetOfExactType<MyCheckboxGroupInherited>()
+        ?.state;
+    final radioGroup = group is MyRadioGroupState ? group : null;
+    if (identical(radioGroup, _group)) return;
+    _group?._radios.remove(this);
+    _group = radioGroup?.._radios.add(this);
+  }
+
+  /// Selects and focuses the enabled radio [delta] places away in the group,
+  /// wrapping around.
+  void _moveSelection(int delta) {
+    final group = _group;
+    if (group == null) return;
+    final radios = group._radios
+        .where((r) => r.mounted && r.widget.enabled && r.widget.id != null)
+        .toList();
+    final index = radios.indexOf(this);
+    if (index == -1 || radios.length < 2) return;
+    final next = radios[(index + delta) % radios.length];
+    next
+      ..onValueChange(next.widget.id, true, group)
+      ..focusNode.requestFocus();
+  }
+
   @override
   Widget build(BuildContext context) {
+    final child = _build(context);
+    if (_group == null || !widget.enabled) return child;
+    // Arrow keys follow the reading direction: in RTL left moves forward.
+    final rtl = Directionality.maybeOf(context) == TextDirection.rtl;
+    return CallbackShortcuts(
+      bindings: {
+        const SingleActivator(LogicalKeyboardKey.arrowUp): () =>
+            _moveSelection(-1),
+        const SingleActivator(LogicalKeyboardKey.arrowDown): () =>
+            _moveSelection(1),
+        const SingleActivator(LogicalKeyboardKey.arrowLeft): () =>
+            _moveSelection(rtl ? 1 : -1),
+        const SingleActivator(LogicalKeyboardKey.arrowRight): () =>
+            _moveSelection(rtl ? -1 : 1),
+      },
+      child: child,
+    );
+  }
+
+  Widget _build(BuildContext context) {
     // Check if it is contained in MyCheckboxGroup, if so, the state is managed by the Group
     final groupState = MyCheckboxGroupInherited.of(
       context,
@@ -316,6 +383,10 @@ class MyRadioGroup extends MyCheckboxGroup {
 ///
 /// Selecting a radio deselects all others.
 class MyRadioGroupState extends MyCheckboxGroupState {
+  /// The radios of the group, in the order they were inserted into the tree;
+  /// used for arrow-key navigation.
+  final List<MyRadioState> _radios = [];
+
   @override
   bool toggle(String id, bool? check, [bool notify = false]) {
     checkBoxStates.forEach((key, value) {

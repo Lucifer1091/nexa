@@ -29,7 +29,17 @@ class MyLoader extends StatelessWidget {
     this.refreshWidget,
     this.size = MyLoaderSize.medium,
     this.options,
+    this.semanticsLabel,
   });
+
+  /// What screen readers announce; defaults to [text], or to the translated
+  /// "Loading…" when there is no text.
+  ///
+  /// The loader is a live region, so the label is announced when it appears.
+  /// The animated indicator itself is not read, and it is drawn still when
+  /// the platform asks for reduced motion
+  /// ([MediaQueryData.disableAnimations]).
+  final String? semanticsLabel;
 
   /// The indicator to show.
   ///
@@ -77,11 +87,15 @@ class MyLoader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (text == null) {
-      return _contentWidget(context);
-    }
-
-    return Wrap(children: [_contentWidget(context)]);
+    final Widget content = text == null
+        ? _contentWidget(context)
+        : Wrap(children: [_contentWidget(context)]);
+    return Semantics(
+      container: true,
+      liveRegion: true,
+      label: semanticsLabel ?? text ?? MyTranslations.of(context).loading,
+      child: content,
+    );
   }
 
   Widget _contentWidget(BuildContext context) {
@@ -91,7 +105,13 @@ class MyLoader extends StatelessWidget {
     }
 
     final MyLoaderIcon icon0 = icon ?? MyCircleLoader(options: options0);
-    final Widget indicator = icon0.buildIcon(context, options0);
+    // Decorative: the label is on the loader. Reduced motion freezes it.
+    final Widget indicator = ExcludeSemantics(
+      child: TickerMode(
+        enabled: !(MediaQuery.maybeDisableAnimationsOf(context) ?? false),
+        child: icon0.buildIcon(context, options0),
+      ),
+    );
 
     if (text == null) {
       return indicator;
@@ -132,14 +152,17 @@ class MyLoader extends StatelessWidget {
 
   /// Builds the [text] label, followed by [refreshWidget] if it is set.
   Widget textWidget(BuildContext context) {
-    Widget result = MyText(
-      text,
-      fontWeight: FontWeight.w400,
-      style: _getStyle(context).copyWith(
-        color: textColor ?? context.colorScheme.foreground,
+    // Read as the loader's label, so not again here.
+    Widget result = ExcludeSemantics(
+      child: MyText(
+        text,
         fontWeight: FontWeight.w400,
+        style: _getStyle(context).copyWith(
+          color: textColor ?? context.colorScheme.foreground,
+          fontWeight: FontWeight.w400,
+        ),
+        textAlign: TextAlign.center,
       ),
-      textAlign: TextAlign.center,
     );
 
     if (refreshWidget != null) {

@@ -1,9 +1,12 @@
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:nexa_core/nexa_core.dart';
 
 import 'package:nexa_theme/nexa_theme.dart';
 
+import '../../common/my_decorator.dart';
 import '../../common/my_gesture_detector.dart';
+import '../../form/focusable.dart';
 import '../../packages/gap/src/widgets/gap.dart';
 import '../swipe_cell/my_swipe_cell_inherited.dart';
 import '../text/my_text.dart';
@@ -28,6 +31,11 @@ enum MyCellAlignment {
 /// [title] with its [description], and finally the [note], [trailingIcon] and
 /// [arrow] at the end. Give it [onTap] to make it tappable. Place cells in a
 /// [MyCellGroup] to share a style and separators.
+///
+/// A tappable cell is announced as one button (its texts merged into the
+/// label; the icons and chevron are not read), can be focused with the
+/// keyboard and activated with Enter or Space. A cell without [onTap] is
+/// plain content.
 ///
 /// ```dart
 /// MyCell(
@@ -168,7 +176,11 @@ class MyCell extends StatefulWidget {
   /// Whether a border is drawn along the bottom edge of the cell itself.
   final bool? showBottomBorder;
 
-  /// The height of the cell; when null the cell sizes itself to its content.
+  /// The minimum height of the cell; when null the cell sizes itself to its
+  /// content.
+  ///
+  /// The cell grows past it when its content needs more room, for example
+  /// with large text.
   final double? height;
 
   @override
@@ -232,20 +244,46 @@ class _MyCellState extends State<MyCell> {
           );
         }
 
+        final tappable = widget.onTap != null;
+        void handleTap() {
+          if (widget.enabled) widget.onTap!(widget);
+          MySwipeCellInherited.of(context)?.onTap();
+        }
+
+        Widget content = Container(
+          constraints: widget.height == null
+              ? null
+              : BoxConstraints(minHeight: widget.height!),
+          padding: style.padding,
+          decoration: BoxDecoration(color: color, border: border),
+          child: _buildRow(style, crossAxisAlignment),
+        );
+
+        if (tappable && enabled) {
+          content = CallbackShortcuts(
+            bindings: {
+              const SingleActivator(LogicalKeyboardKey.enter): handleTap,
+              const SingleActivator(LogicalKeyboardKey.space): handleTap,
+            },
+            child: MyFocusable(
+              builder: (context, focused, child) =>
+                  MyDecorator(focused: focused, child: child),
+              child: content,
+            ),
+          );
+        }
+
         return Semantics(
           container: true,
-          button: true,
-          focusable: enabled,
-          enabled: enabled,
+          button: tappable,
+          enabled: tappable ? enabled : null,
           child: MyGestureDetector(
             behavior: HitTestBehavior.opaque,
+            // A cell without onTap still tracks presses for its hover color,
+            // but has no action for screen readers.
+            excludeFromSemantics: !tappable && widget.onLongPress == null,
             cursor: _getCursor(states),
-            onTap: widget.onTap != null
-                ? () {
-                    if (widget.enabled) widget.onTap!(widget);
-                    MySwipeCellInherited.of(context)?.onTap();
-                  }
-                : null,
+            onTap: tappable ? handleTap : null,
             onLongPress: widget.onLongPress != null
                 ? () {
                     if (widget.enabled) widget.onLongPress!(widget);
@@ -263,97 +301,94 @@ class _MyCellState extends State<MyCell> {
             onTapCancel: () {
               _state.update(WidgetState.pressed, false);
             },
-            child: Container(
-              height: widget.height,
-              padding: style.padding,
-              decoration: BoxDecoration(color: color, border: border),
-              child: Row(
-                crossAxisAlignment: crossAxisAlignment,
-                children: [
-                  ..._getImage(),
-                  Expanded(
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        if (widget.leadingIcon != null ||
-                            widget.leadingIconWidget != null) ...[
-                          widget.leadingIconWidget ??
-                              Icon(
-                                widget.leadingIcon,
-                                size: 24,
-                                color: style.leadingIconColor,
-                              ),
-                          const MyGap(12),
-                        ],
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Row(
-                                children: [
-                                  if (widget.titleWidget != null)
-                                    Flexible(child: widget.titleWidget!)
-                                  else if (widget.title.isNotBlank)
-                                    Flexible(
-                                      child: MyText(
-                                        widget.title,
-                                        style: style.titleStyle,
-                                      ),
-                                    ),
-                                  if (widget.required ?? false)
-                                    MyText(' *', style: style.requiredStyle),
-                                ],
-                              ),
-                              if ((widget.titleWidget != null ||
-                                      widget.title != null) &&
-                                  (widget.descriptionWidget != null ||
-                                      widget.description.isNotBlank))
-                                const MyGap(4),
-                              if (widget.descriptionWidget != null)
-                                widget.descriptionWidget!
-                              else if (widget.description.isNotBlank)
-                                MyText(
-                                  widget.description,
-                                  style: style.descriptionStyle,
-                                ),
-                            ],
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                  Wrap(
-                    spacing: 4,
-                    crossAxisAlignment: WrapCrossAlignment.center,
-                    children: [
-                      if (widget.noteWidget != null)
-                        widget.noteWidget!
-                      else if (widget.note.isNotBlank)
-                        MyText(widget.note, style: style.noteStyle),
-                      if (widget.trailingIconWidget != null)
-                        widget.trailingIconWidget!
-                      else if (widget.trailingIcon != null)
-                        Icon(
-                          widget.trailingIcon,
-                          size: 24,
-                          color: style.trailingIconColor,
-                        ),
-                      if (widget.arrow ?? false)
-                        // chevron_right sets matchTextDirection, so it
-                        // points left in RTL.
-                        Icon(
-                          Icons.chevron_right_rounded,
-                          size: 24,
-                          color: style.arrowColor,
-                        ),
-                    ],
-                  ),
-                ],
-              ),
-            ),
+            child: content,
           ),
         );
       },
+    );
+  }
+
+  Widget _buildRow(MyCellStyle style, CrossAxisAlignment crossAxisAlignment) {
+    return Row(
+      crossAxisAlignment: crossAxisAlignment,
+      children: [
+        ..._getImage(),
+        Expanded(
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              if (widget.leadingIcon != null ||
+                  widget.leadingIconWidget != null) ...[
+                widget.leadingIconWidget ??
+                    Icon(
+                      widget.leadingIcon,
+                      size: 24,
+                      color: style.leadingIconColor,
+                    ),
+                const MyGap(12),
+              ],
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        if (widget.titleWidget != null)
+                          Flexible(child: widget.titleWidget!)
+                        else if (widget.title.isNotBlank)
+                          Flexible(
+                            child: MyText(
+                              widget.title,
+                              style: style.titleStyle,
+                            ),
+                          ),
+                        if (widget.required ?? false)
+                          MyText(' *', style: style.requiredStyle),
+                      ],
+                    ),
+                    if ((widget.titleWidget != null || widget.title != null) &&
+                        (widget.descriptionWidget != null ||
+                            widget.description.isNotBlank))
+                      const MyGap(4),
+                    if (widget.descriptionWidget != null)
+                      widget.descriptionWidget!
+                    else if (widget.description.isNotBlank)
+                      MyText(widget.description, style: style.descriptionStyle),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+        Wrap(
+          spacing: 4,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          children: [
+            if (widget.noteWidget != null)
+              widget.noteWidget!
+            else if (widget.note.isNotBlank)
+              MyText(widget.note, style: style.noteStyle),
+            if (widget.trailingIconWidget != null)
+              widget.trailingIconWidget!
+            else if (widget.trailingIcon != null)
+              Icon(
+                widget.trailingIcon,
+                size: 24,
+                color: style.trailingIconColor,
+              ),
+            if (widget.arrow ?? false)
+              // chevron_right sets matchTextDirection, so it
+              // points left in RTL.
+              ExcludeSemantics(
+                child: Icon(
+                  Icons.chevron_right_rounded,
+                  size: 24,
+                  color: style.arrowColor,
+                ),
+              ),
+          ],
+        ),
+      ],
     );
   }
 

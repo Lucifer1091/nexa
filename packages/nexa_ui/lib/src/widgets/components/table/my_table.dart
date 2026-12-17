@@ -5,6 +5,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:nexa_core/nexa_core.dart';
 import 'package:nexa_theme/nexa_theme.dart';
 
+import '../../builders/focusable_control_builder.dart';
+import '../../common/my_decorator.dart';
 import '../../common/my_gesture_detector.dart';
 import '../checkbox/my_check_box.dart';
 import '../error/my_error.dart';
@@ -153,6 +155,15 @@ class MyTableEmpty {
 /// Rows are plain maps; each [MyTableColumn.field] selects the value shown in
 /// a column.
 ///
+/// Header cells are headers for screen readers. A sortable header is a
+/// button that can be focused and activated with the keyboard; it announces
+/// its sort state (see [sortSemanticsValue]). The selection checkboxes are
+/// labelled (see [selectAllSemanticsLabel] and [selectRowSemanticsLabel]),
+/// the select-all checkbox is mixed while some rows are selected, and checked
+/// rows are selected. The loading and empty states are live regions. Rows are
+/// dense: they are `rowHeight + 16` high (38 by default), so give a
+/// [rowHeight] of 32 or more for 48 pixel touch targets.
+///
 /// ```dart
 /// MyTable(
 ///   columns: [
@@ -186,7 +197,26 @@ class MyTable extends StatefulWidget {
     this.onScroll,
     this.onSelect,
     this.onRowSelect,
+    this.sortSemanticsValue,
+    this.selectAllSemanticsLabel,
+    this.selectRowSemanticsLabel,
   });
+
+  /// Builds what screen readers announce as the sort state of a sortable
+  /// header: `ascending` is true or false while the column is sorted in that
+  /// direction and null while it is not sorted.
+  ///
+  /// Defaults to `Sorted ascending`, `Sorted descending` and `Not sorted`.
+  final String Function(bool? ascending)? sortSemanticsValue;
+
+  /// What screen readers announce for the select-all checkbox in the header
+  /// of the selection column. Defaults to `Select all rows`.
+  final String? selectAllSemanticsLabel;
+
+  /// Builds what screen readers announce for the checkbox of the row at
+  /// [index] (an index into [data]). Defaults to `Select row 1` for the
+  /// first row.
+  final String Function(int index)? selectRowSemanticsLabel;
 
   /// Whether a vertical border is drawn between the columns.
   final bool? bordered;
@@ -413,9 +443,10 @@ class MyTableState extends State<MyTable> {
   ) {
     final index = _order[position];
     final data = widget.data![index];
-    return ColoredBox(
+    final selectable = widget.columns.any((col) => col.selection ?? false);
+    final Widget row = ColoredBox(
       // Keyed by data index so the row's state follows it when sorting.
-      key: ValueKey<int>(index),
+      key: selectable ? null : ValueKey<int>(index),
       color: (widget.stripe ?? false) && position.isEven
           ? context.colorScheme.secondary.scaleAlpha(0.5)
           : context.colorScheme.background,
@@ -429,6 +460,13 @@ class MyTableState extends State<MyTable> {
             ),
         ],
       ),
+    );
+    if (!selectable) return row;
+    return Semantics(
+      key: ValueKey<int>(index),
+      container: true,
+      selected: _checkedList[index],
+      child: row,
     );
   }
 
@@ -461,7 +499,12 @@ class MyTableState extends State<MyTable> {
 
   /// The loading or empty state, in a [MyTable.height] high box when set.
   Widget _buildPlaceholder() {
-    final placeholder = (widget.loading ?? false) ? _getLoader() : _getEmpty();
+    // Announced by screen readers when it appears.
+    final placeholder = Semantics(
+      container: true,
+      liveRegion: true,
+      child: (widget.loading ?? false) ? _getLoader() : _getEmpty(),
+    );
     final height = widget.height;
     if (height == null) return placeholder;
     return SizedBox(
@@ -532,13 +575,13 @@ class MyTableState extends State<MyTable> {
     var content = text;
 
     if ((column.selection ?? false) && column.cellBuilder == null) {
-      MyCheckbox? checkBox;
+      Widget? checkBox;
 
       if (_notEmptyData()) {
         final enable =
             column.selectable?.call(index, widget.data?[index]) ?? true;
 
-        checkBox = MyCheckbox(
+        final MyCheckbox box = MyCheckbox(
           id: 'index:$index',
           checked: _checkedList[index],
           enabled: enable,
@@ -558,30 +601,24 @@ class MyTableState extends State<MyTable> {
                   : context.colorScheme.muted,
             );
           },
-          onChanged: (checked) {
-            setState(() {
-              _checkedList[index] = checked ?? false;
-              if (checked ?? false) {
-                _hasChecked += 1;
-              } else {
-                _hasChecked -= 1;
-              }
-              _checkAll = _hasChecked == _totalSelectable;
-              final selectList = <Json>[];
-              for (var i = 0; i < _checkedList.length; i++) {
-                if (_checkedList[i]) {
-                  selectList.add(widget.data![i]);
-                }
-              }
-              widget.onSelect?.call(selectList);
-              widget.onRowSelect?.call(index, checked ?? false);
-            });
-          },
+          onChanged: (checked) => _toggleRow(index, checked ?? false),
+        );
+        checkBox = Semantics(
+          container: true,
+          label:
+              widget.selectRowSemanticsLabel?.call(index) ??
+              'Select row ${index + 1}',
+          checked: _checkedList[index],
+          enabled: enable,
+          onTap: enable ? () => _toggleRow(index, !_checkedList[index]) : null,
+          excludeSemantics: true,
+          child: box,
         );
       }
 
       if (isHeader) {
-        checkBox = MyCheckbox(
+        final partial = _hasChecked > 0 && _hasChecked < _totalSelectable;
+        final MyCheckbox box = MyCheckbox(
           id: 'header',
           checked: _checkAll,
           customIconBuilder: (context, checked) {
@@ -597,25 +634,17 @@ class MyTableState extends State<MyTable> {
                 _hasChecked > 0 && _hasChecked < _totalSelectable;
             return getAllIcon(allCheck, halfSelected);
           },
-          onChanged: (checked) {
-            setState(() {
-              if (!_notEmptyData() && (checked ?? false)) {
-                _hasChecked = _totalSelectable = 1;
-              }
-              _checkAll = checked ?? false;
-              _hasChecked = checked ?? false ? _totalSelectable : 0;
-              final data = widget.data ?? const <Json>[];
-              final selectList = <Json>[];
-              for (var i = 0; i < data.length; i++) {
-                if (_isSelectable(i, data[i])) {
-                  _checkedList[i] = checked ?? false;
-                }
-                // Rows that can't be selected keep their state.
-                if (_checkedList[i]) selectList.add(data[i]);
-              }
-              widget.onSelect?.call(selectList);
-            });
-          },
+          onChanged: (checked) => _toggleAll(checked ?? false),
+        );
+        checkBox = Semantics(
+          container: true,
+          label: widget.selectAllSemanticsLabel ?? 'Select all rows',
+          checked: _checkAll && !partial,
+          mixed: partial,
+          enabled: true,
+          onTap: () => _toggleAll(!_checkAll),
+          excludeSemantics: true,
+          child: box,
         );
       }
 
@@ -643,8 +672,41 @@ class MyTableState extends State<MyTable> {
       ),
     );
 
+    if (isHeader) {
+      if (!sortable) {
+        return Semantics(container: true, header: true, child: cell);
+      }
+      final bool? ascending = _sortKey == column.field ? _sortable : null;
+      return MyFocusableControlBuilder(
+        onPressed: () => _toggleSort(column),
+        builder: (context, control) => Semantics(
+          container: true,
+          header: true,
+          button: true,
+          label: title,
+          value:
+              widget.sortSemanticsValue?.call(ascending) ??
+              switch (ascending) {
+                true => 'Sorted ascending',
+                false => 'Sorted descending',
+                null => 'Not sorted',
+              },
+          onTap: () => _toggleSort(column),
+          // The title and the sort arrows are read through the label and
+          // value; a selection checkbox in the header stays its own node.
+          child: MyDecorator(
+            focused: control.showFocusHighlight,
+            // Drawn inside the cell, which sits flush against its neighbors.
+            offset: -3,
+            radius: BorderRadius.zero,
+            child: cell,
+          ),
+        ),
+      );
+    }
+
     final onCellTap = widget.onCellTap;
-    if (isHeader || onCellTap == null) return cell;
+    if (onCellTap == null) return cell;
     return GestureDetector(
       onTap: () => onCellTap(index, data as Json?, column),
       child: cell,
@@ -677,27 +739,16 @@ class MyTableState extends State<MyTable> {
       return Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          titleWidget,
+          if (sortable) ExcludeSemantics(child: titleWidget) else titleWidget,
           Visibility(
             visible: isHeader && sortable,
             child: Padding(
               padding: const EdgeInsetsDirectional.only(start: 4),
+              // The whole header cell is the sort button; this keeps the
+              // arrows tappable on their own as before.
               child: MyGestureDetector(
-                onTap: () {
-                  setState(() {
-                    if (_sortKey != column.field) {
-                      _sortable = true;
-                    } else {
-                      if (_sortable == false) {
-                        _sortable = null;
-                      } else {
-                        _sortable = !(_sortable ?? false);
-                      }
-                    }
-                    _sortKey = column.field;
-                    _sortRows(column.field);
-                  });
-                },
+                excludeFromSemantics: true,
+                onTap: () => _toggleSort(column),
                 child: CustomPaint(
                   size: const Size(16, 16),
                   painter: _ChevronPainter(
@@ -722,6 +773,66 @@ class MyTableState extends State<MyTable> {
     }
 
     return titleWidget;
+  }
+
+  /// Cycles the sort of [column]: ascending, descending, unsorted.
+  void _toggleSort(MyTableColumn column) {
+    setState(() {
+      if (_sortKey != column.field) {
+        _sortable = true;
+      } else {
+        if (_sortable == false) {
+          _sortable = null;
+        } else {
+          _sortable = !(_sortable ?? false);
+        }
+      }
+      _sortKey = column.field;
+      _sortRows(column.field);
+    });
+  }
+
+  /// Checks or unchecks the row at [index] and reports the selection.
+  void _toggleRow(int index, bool checked) {
+    if (_checkedList[index] == checked) return;
+    setState(() {
+      _checkedList[index] = checked;
+      if (checked) {
+        _hasChecked += 1;
+      } else {
+        _hasChecked -= 1;
+      }
+      _checkAll = _hasChecked == _totalSelectable;
+      final selectList = <Json>[];
+      for (var i = 0; i < _checkedList.length; i++) {
+        if (_checkedList[i]) {
+          selectList.add(widget.data![i]);
+        }
+      }
+      widget.onSelect?.call(selectList);
+      widget.onRowSelect?.call(index, checked);
+    });
+  }
+
+  /// Checks or unchecks every selectable row and reports the selection.
+  void _toggleAll(bool checked) {
+    setState(() {
+      if (!_notEmptyData() && checked) {
+        _hasChecked = _totalSelectable = 1;
+      }
+      _checkAll = checked;
+      _hasChecked = checked ? _totalSelectable : 0;
+      final data = widget.data ?? const <Json>[];
+      final selectList = <Json>[];
+      for (var i = 0; i < data.length; i++) {
+        if (_isSelectable(i, data[i])) {
+          _checkedList[i] = checked;
+        }
+        // Rows that can't be selected keep their state.
+        if (_checkedList[i]) selectList.add(data[i]);
+      }
+      widget.onSelect?.call(selectList);
+    });
   }
 
   double _getColumnsWidth() {

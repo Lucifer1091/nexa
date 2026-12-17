@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/widgets.dart';
 
+import '../common/a11y.dart';
 import './animated_value_builder.dart';
 
 /// How [MyRepeatedAnimationBuilder] loops its animation.
@@ -24,6 +25,10 @@ enum MyRepeatMode {
 ///
 /// How the loop restarts is controlled by [mode]. Playback can be paused with
 /// [play]. Values are interpolated like in [MyAnimatedValueBuilder].
+///
+/// The loop is paused while the platform asks to reduce motion
+/// ([MediaQueryData.disableAnimations]) unless [respectReduceMotion] is false,
+/// which suits animations that carry meaning, such as a progress spinner.
 class MyRepeatedAnimationBuilder<T> extends StatefulWidget {
   /// Creates a [MyRepeatedAnimationBuilder] that calls [builder] with the
   /// interpolated value.
@@ -40,6 +45,7 @@ class MyRepeatedAnimationBuilder<T> extends StatefulWidget {
     this.lerp,
     this.play = true,
     this.reverseDuration,
+    this.respectReduceMotion = true,
   }) : animationBuilder = null;
 
   /// Creates a [MyRepeatedAnimationBuilder] whose [animationBuilder] receives
@@ -57,6 +63,7 @@ class MyRepeatedAnimationBuilder<T> extends StatefulWidget {
     this.lerp,
     this.play = true,
     this.reverseDuration,
+    this.respectReduceMotion = true,
   }) : builder = null;
 
   /// The value at the start of each cycle.
@@ -106,6 +113,10 @@ class MyRepeatedAnimationBuilder<T> extends StatefulWidget {
   /// Setting this to false pauses the animation at its current value.
   final bool play;
 
+  /// Whether the loop pauses while the platform asks to reduce motion
+  /// ([MediaQueryData.disableAnimations]). Defaults to true.
+  final bool respectReduceMotion;
+
   @override
   State<MyRepeatedAnimationBuilder<T>> createState() =>
       _RepeatedAnimationBuilderState<T>();
@@ -118,6 +129,10 @@ class _RepeatedAnimationBuilderState<T>
   late CurvedAnimation _curvedAnimation;
   late Animation<T> _animation;
   bool _isReversing = false;
+  bool _reduceMotion = false;
+
+  bool get _shouldPlay =>
+      widget.play && !(widget.respectReduceMotion && _reduceMotion);
 
   bool get _startsReversed =>
       widget.mode == MyRepeatMode.reverse ||
@@ -133,9 +148,20 @@ class _RepeatedAnimationBuilderState<T>
     _controller = AnimationController(vsync: this)
       ..addStatusListener(_handleStatusChanged);
     _configureAnimation();
+  }
 
-    if (widget.play) {
-      _resumePlayback();
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _reduceMotion = myReduceMotionOf(context);
+    _syncPlayback();
+  }
+
+  void _syncPlayback() {
+    if (_shouldPlay) {
+      if (!_controller.isAnimating) _resumePlayback();
+    } else {
+      _controller.stop();
     }
   }
 
@@ -158,12 +184,9 @@ class _RepeatedAnimationBuilderState<T>
       _configureAnimation();
     }
 
-    if (oldWidget.play != widget.play) {
-      if (widget.play) {
-        _resumePlayback();
-      } else {
-        _controller.stop();
-      }
+    if (oldWidget.play != widget.play ||
+        oldWidget.respectReduceMotion != widget.respectReduceMotion) {
+      _syncPlayback();
     }
   }
 

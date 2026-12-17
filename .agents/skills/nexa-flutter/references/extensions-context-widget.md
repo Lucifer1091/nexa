@@ -260,7 +260,7 @@ Owned public members:
 - `Widget bgBlur ({double blurRadius = 10, double? sigmaX, double? sigmaY})`
 - `Widget blur ({double? x, double? y})`
 - `Widget center ({Key? key, double? widthFactor, double? heightFactor, bool enabled = true})`
-- `Widget clickable ({VoidCallback? onTap, VoidCallback? onDoubleTap, Key? key, bool opaque = true})`
+- `Widget clickable ({VoidCallback? onTap, VoidCallback? onDoubleTap, Key? key, bool opaque = true, bool focusable = false, String? semanticsLabel})`
 - `Widget colored ({required Color color})`
 - `Widget disabled ({bool disable = true, double opacity = 0.2})`
 - `Widget expanded ({int flex = 1, bool enabled = true})`

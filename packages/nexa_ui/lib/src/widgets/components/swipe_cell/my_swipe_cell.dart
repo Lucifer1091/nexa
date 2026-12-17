@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/gestures.dart';
+import 'package:flutter/semantics.dart';
 import 'package:flutter_slidable/flutter_slidable.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:nexa_core/nexa_core.dart';
@@ -68,6 +69,13 @@ class MySwipeCellController {
 /// [MySwipeCellPanel] of [MySwipeCellAction]s. The panels sit on the reading
 /// start and end sides, so they swap sides in a right-to-left layout. Use a
 /// [MySwipeCellController] to open or close the panels from code.
+///
+/// Screen reader users do not need to swipe: every labelled action of both
+/// panels is offered as a custom accessibility action of the cell (named
+/// after [MySwipeCellAction.semanticLabel] or its label). An action with a
+/// confirmation opens its panel and shows the confirmation instead of running
+/// directly. The action buttons themselves are focusable and work with Enter
+/// and Space once a panel is open.
 ///
 /// ```dart
 /// MySwipeCell(
@@ -316,15 +324,65 @@ class _MySwipeCellState extends State<MySwipeCell>
         confirmListenable.value = confirm;
         return confirm != null;
       },
-      child: endConfirmLength > 0 || startConfirmLength > 0
-          ? ValueListenableBuilder(
-              valueListenable: confirmListenable,
-              builder: (BuildContext context, value, Widget? child) {
-                return Stack(children: [slidable, _confirmWidget()]);
-              },
-            )
-          : slidable,
+      child: Builder(
+        builder: (context) => Semantics(
+          container: true,
+          customSemanticsActions: widget.disabled ?? false
+              ? null
+              : _semanticActions(context),
+          child: endConfirmLength > 0 || startConfirmLength > 0
+              ? ValueListenableBuilder(
+                  valueListenable: confirmListenable,
+                  builder: (BuildContext context, value, Widget? child) {
+                    return Stack(children: [slidable, _confirmWidget()]);
+                  },
+                )
+              : slidable,
+        ),
+      ),
     );
+  }
+
+  /// The panel actions as custom accessibility actions, so screen reader
+  /// users can run them without swiping.
+  Map<CustomSemanticsAction, VoidCallback> _semanticActions(
+    BuildContext context,
+  ) {
+    final actions = <CustomSemanticsAction, VoidCallback>{};
+    void addPanel(MySwipeCellPanel? panel, MySwipeDirection direction) {
+      if (panel == null) return;
+      for (var i = 0; i < panel.children.length; i++) {
+        final action = panel.children[i];
+        final label = action.effectiveSemanticLabel;
+        if (label == null || label.isEmpty) continue;
+        final confirm = panel.confirms?.find(
+          (element) => element.confirmIndex?.contains(i) ?? false,
+        );
+        actions[CustomSemanticsAction(label: label)] = () {
+          if (confirm != null) {
+            unawaited(_openWithConfirm(direction, confirm));
+          } else {
+            action.onPressed?.call(context);
+          }
+        };
+      }
+    }
+
+    addPanel(widget.start, MySwipeDirection.startToEnd);
+    addPanel(widget.end, MySwipeDirection.endToStart);
+    return actions;
+  }
+
+  /// Opens the panel of [direction] and shows [confirm] on it.
+  Future<void> _openWithConfirm(
+    MySwipeDirection direction,
+    MySwipeCellAction confirm,
+  ) async {
+    await (direction == MySwipeDirection.startToEnd
+        ? controller.openStartActionPane(duration: widget.getDuration)
+        : controller.openEndActionPane(duration: widget.getDuration));
+    if (!mounted) return;
+    confirmListenable.value = confirm;
   }
 
   Widget _confirmWidget() {

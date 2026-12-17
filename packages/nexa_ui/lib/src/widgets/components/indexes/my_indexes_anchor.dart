@@ -50,37 +50,44 @@ class MyIndexesAnchor extends StatelessWidget {
       builder: (context, value, child) {
         final isPinned = value == text;
         final customAnchor = anchorBuilder?.call(context, text, isPinned);
-        return customAnchor ??
-            Container(
-              padding: EdgeInsets.symmetric(vertical: 4, horizontal: 16),
-              margin: capsuleTheme
-                  ? EdgeInsets.symmetric(horizontal: 8).except(top: 8)
-                  : null,
-              decoration: BoxDecoration(
-                color: isPinned
-                    ? context.colorScheme.primary
-                    : context.colorScheme.secondary,
-                borderRadius: capsuleTheme ? MyBorderRadius.round : null,
-                border: isPinned
-                    ? capsuleTheme
-                          ? Border.all(color: context.colorScheme.border)
-                          : Border(
-                              bottom: BorderSide(
-                                color: context.colorScheme.border,
-                              ),
-                            )
+        // Section headers are announced as headings, so screen reader users
+        // can jump between sections.
+        return Semantics(
+          header: true,
+          container: true,
+          child:
+              customAnchor ??
+              Container(
+                padding: EdgeInsets.symmetric(vertical: 4, horizontal: 16),
+                margin: capsuleTheme
+                    ? EdgeInsets.symmetric(horizontal: 8).except(top: 8)
                     : null,
+                decoration: BoxDecoration(
+                  color: isPinned
+                      ? context.colorScheme.primary
+                      : context.colorScheme.secondary,
+                  borderRadius: capsuleTheme ? MyBorderRadius.round : null,
+                  border: isPinned
+                      ? capsuleTheme
+                            ? Border.all(color: context.colorScheme.border)
+                            : Border(
+                                bottom: BorderSide(
+                                  color: context.colorScheme.border,
+                                ),
+                              )
+                      : null,
+                ),
+                child: MyText(
+                  text,
+                  textColor: isPinned
+                      ? context.colorScheme.primaryForeground
+                      : null,
+                  style: (isPinned
+                      ? context.textTheme.labelMedium
+                      : context.textTheme.titleSmall),
+                ),
               ),
-              child: MyText(
-                text,
-                textColor: isPinned
-                    ? context.colorScheme.primaryForeground
-                    : null,
-                style: (isPinned
-                    ? context.textTheme.labelMedium
-                    : context.textTheme.titleSmall),
-              ),
-            );
+        );
       },
     );
   }

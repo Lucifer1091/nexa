@@ -4,8 +4,8 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:nexa_theme/nexa_theme.dart';
 
-import '../../common/my_gesture_detector.dart';
 import '../image/my_image.dart';
+import '../text/a11y_tappable.dart';
 
 /// The edge of a [MyImageViewer] along which the thumbnails are laid out.
 ///
@@ -81,6 +81,7 @@ class MyImageViewer extends StatefulWidget {
     this.reverse = false,
     this.showThumbnails = true,
     this.builder,
+    this.semanticLabelBuilder,
   });
 
   /// The index of the image shown first, defaults to 0.
@@ -146,6 +147,13 @@ class MyImageViewer extends StatefulWidget {
   final Widget Function(BuildContext context, Widget viewer, Widget thumbnails)?
   builder;
 
+  /// Builds the screen reader label of the image at `index` (zero-based) out
+  /// of `count`, used for the shown image and its thumbnail.
+  ///
+  /// Defaults to "Image 2 of 5". Thumbnails are announced as buttons, the
+  /// one of the shown image as selected.
+  final String Function(int index, int count)? semanticLabelBuilder;
+
   @override
   State<MyImageViewer> createState() => _MyImageViewerState();
 }
@@ -206,6 +214,10 @@ class _MyImageViewerState extends State<MyImageViewer> {
       );
     }
 
+    if (MediaQuery.maybeDisableAnimationsOf(context) ?? false) {
+      _thumbnailScrollController.jumpTo(targetOffset);
+      return;
+    }
     unawaited(
       _thumbnailScrollController.animateTo(
         targetOffset,
@@ -214,6 +226,10 @@ class _MyImageViewerState extends State<MyImageViewer> {
       ),
     );
   }
+
+  String _semanticLabel(int index) =>
+      widget.semanticLabelBuilder?.call(index, widget.images.length) ??
+      'Image ${index + 1} of ${widget.images.length}';
 
   @override
   Widget build(BuildContext context) {
@@ -329,6 +345,7 @@ class _MyImageViewerState extends State<MyImageViewer> {
           enableZoom: true,
           minZoom: widget.minZoom,
           maxZoom: widget.maxZoom,
+          semanticLabel: _semanticLabel(index),
         );
       },
     );
@@ -363,6 +380,7 @@ class _MyImageViewerState extends State<MyImageViewer> {
               itemBuilder: (context, index) {
                 final isSelected = currentIndex == index;
                 return _ThumbnailItem(
+                  semanticLabel: _semanticLabel(index),
                   isSelected: isSelected,
                   imageUrl: widget.images[index],
                   onTap: () => _onThumbnailTap(index),
@@ -406,8 +424,11 @@ class _ThumbnailItem extends StatelessWidget {
     required this.borderWidth,
     required this.paddingOfBorder,
     required this.circle,
+    required this.semanticLabel,
     this.boxFit,
   });
+
+  final String semanticLabel;
 
   final bool isSelected;
   final Object? imageUrl;
@@ -424,8 +445,17 @@ class _ThumbnailItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MyGestureDetector(
+    // At least 48 square with the default 55 pixel thumbnails; the list's
+    // item extent depends on the thumbnail size, so the hit area is not
+    // grown further.
+    return A11yTappable(
       onTap: onTap,
+      label: semanticLabel,
+      selected: isSelected,
+      excludeChildSemantics: true,
+      minTapTarget: false,
+      borderRadius: circle ? null : thumbnailBorderRadius,
+      shape: circle ? BoxShape.circle : BoxShape.rectangle,
       child: Container(
         height: height + paddingOfBorder,
         width: width + paddingOfBorder,

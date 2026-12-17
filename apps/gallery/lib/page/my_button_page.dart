@@ -137,6 +137,7 @@ class MyButtonPage extends StatelessWidget {
                     child: Row(
                       children: [
                         MyButton(
+                          semanticLabel: 'Add',
                           isFloating: true,
                           shape: MyButtonShape.circle,
                           size: MyButtonSize.large,
@@ -144,6 +145,7 @@ class MyButtonPage extends StatelessWidget {
                         ),
                         MyGap(16),
                         MyButton(
+                          semanticLabel: 'Add',
                           isFloating: true,
                           shape: MyButtonShape.square,
                           size: MyButtonSize.large,
@@ -342,6 +344,7 @@ class MyButtonPage extends StatelessWidget {
 
   MyButton _buildCircleButton(BuildContext context) {
     return const MyButton(
+      semanticLabel: 'Dashboard',
       icon: Icons.dashboard_rounded,
       size: MyButtonSize.large,
       type: MyButtonType.primary,
@@ -445,6 +448,7 @@ class MyButtonPage extends StatelessWidget {
 
   MyButton _buildSquareIconButton(BuildContext context) {
     return const MyButton(
+      semanticLabel: 'Dashboard',
       icon: Icons.dashboard_rounded,
       size: MyButtonSize.large,
       type: MyButtonType.primary,
@@ -564,6 +568,7 @@ class MyButtonPage extends StatelessWidget {
           gradient: LinearGradient(colors: [Colors.red, Colors.blue]),
         ),
         MyButton(
+          semanticLabel: 'Dashboard',
           icon: Icons.dashboard_rounded,
           size: MyButtonSize.large,
           type: MyButtonType.primary,

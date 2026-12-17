@@ -244,11 +244,18 @@ extension MyWidgetExtension on Widget {
   /// With neither callback the detector stays in the tree but is inert (no
   /// click cursor, hit testing deferred to this widget), so adding or removing
   /// the callbacks keeps this widget's state.
+  ///
+  /// Set [focusable] to let keyboard users focus the widget and press Enter or
+  /// Space for [onTap], and [semanticsLabel] to mark it as a labelled button
+  /// for screen readers (for example when it only shows an icon). See
+  /// [MyGestureDetector.focusable].
   Widget clickable({
     VoidCallback? onTap,
     VoidCallback? onDoubleTap,
     Key? key,
     bool opaque = true,
+    bool focusable = false,
+    String? semanticsLabel,
   }) {
     final active = onTap != null || onDoubleTap != null;
 
@@ -256,6 +263,9 @@ extension MyWidgetExtension on Widget {
       key: key,
       onTap: onTap,
       onDoubleTap: onDoubleTap,
+      focusable: focusable,
+      semanticsButton: semanticsLabel != null,
+      semanticsLabel: semanticsLabel,
       cursor: active ? SystemMouseCursors.click : MouseCursor.defer,
       behavior: active && opaque
           ? HitTestBehavior.opaque

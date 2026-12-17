@@ -2,11 +2,11 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:nexa_theme/nexa_theme.dart';
 
-import '../../common/my_gesture_detector.dart';
 import '../../packages/gap/src/widgets/gap.dart';
 import '../text/my_text.dart';
 import './close_own_route.dart';
 import './my_action_sheet.dart';
+import './sheet_button.dart';
 
 /// An icon-and-label tile used by the grid and group action sheet layouts.
 ///
@@ -58,7 +58,7 @@ class _MyActionSheetItemWidgetState extends State<MyActionSheetItemWidget> {
     if (item == null) return const SizedBox.shrink();
     final route = ModalRoute.of(context);
 
-    return MyGestureDetector(
+    return ActionSheetButton(
       onTap: item!.disabled
           ? null
           : () {
@@ -152,7 +152,7 @@ Widget buildCancelButton(
   final route = ModalRoute.of(context);
   return Padding(
     padding: EdgeInsets.only(top: showPagination ? 16 : 8),
-    child: MyGestureDetector(
+    child: ActionSheetButton(
       onTap: () {
         closeActionSheetRoute(route);
         onCancel?.call();
@@ -164,7 +164,8 @@ Widget buildCancelButton(
             top: BorderSide(color: context.colorScheme.border, width: 0.5),
           ),
         ),
-        height: 48,
+        // A minimum, so the button grows with large text.
+        constraints: const BoxConstraints(minHeight: kMinInteractiveDimension),
         child: Center(
           child: MyText(
             cancelText ?? MyTranslations.of(context).cancel,

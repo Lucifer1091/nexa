@@ -2,7 +2,6 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:nexa_theme/nexa_theme.dart';
 
-import '../../common/my_gesture_detector.dart';
 import '../text/my_text.dart';
 import './my_collapse_panel.dart';
 import './my_inset_divider.dart';
@@ -153,6 +152,10 @@ class _MyCollapseState extends State<MyCollapse> {
   @override
   Widget build(BuildContext context) {
     final items = <MergeableMaterialItem>[];
+    // Panels open and close at once when the platform reduces motion.
+    final Duration duration = MediaQuery.disableAnimationsOf(context)
+        ? Duration.zero
+        : widget.animationDuration;
 
     for (var index = 0; index < widget.children.length; index += 1) {
       if (_isChildExpanded(index) &&
@@ -176,26 +179,36 @@ class _MyCollapseState extends State<MyCollapse> {
             // inserted, removed or reordered.
             key: ValueKey<Object>((#panel, _panelId(index))),
             children: [
+              // The header is one focusable button that reports whether its
+              // panel is expanded; Enter and Space toggle it.
               MergeSemantics(
-                child: MyGestureDetector(
-                  onTap: () => _handlePressed(index, _isChildExpanded(index)),
-                  child: Row(
-                    children: [
-                      Expanded(
-                        child: AnimatedContainer(
-                          duration: widget.animationDuration,
-                          curve: Curves.fastOutSlowIn,
-                          margin: EdgeInsets.zero,
-                          child: ConstrainedBox(
-                            constraints: const BoxConstraints(
-                              minHeight: kMinInteractiveDimension,
+                child: Semantics(
+                  button: true,
+                  expanded: _isChildExpanded(index),
+                  child: InkWell(
+                    onTap: () => _handlePressed(index, _isChildExpanded(index)),
+                    splashFactory: NoSplash.splashFactory,
+                    highlightColor: Colors.transparent,
+                    hoverColor: Colors.transparent,
+                    child: Row(
+                      children: [
+                        Expanded(
+                          child: AnimatedContainer(
+                            duration: duration,
+                            curve: Curves.fastOutSlowIn,
+                            margin: EdgeInsets.zero,
+                            child: ConstrainedBox(
+                              constraints: const BoxConstraints(
+                                minHeight: kMinInteractiveDimension,
+                              ),
+                              child: titleWidget,
                             ),
-                            child: titleWidget,
                           ),
                         ),
-                      ),
-                      expandIconWidget,
-                    ],
+                        // The expanded state is announced by the header.
+                        ExcludeSemantics(child: expandIconWidget),
+                      ],
+                    ),
                   ),
                 ),
               ),
@@ -220,7 +233,7 @@ class _MyCollapseState extends State<MyCollapse> {
                 crossFadeState: _isChildExpanded(index)
                     ? CrossFadeState.showSecond
                     : CrossFadeState.showFirst,
-                duration: widget.animationDuration,
+                duration: duration,
               ),
               if (!isLastChild) const MyInsetDivider(),
             ],

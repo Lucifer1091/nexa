@@ -66,7 +66,9 @@ class _MyStepperPageState extends State<MyStepperPage> {
   }
 
   Widget _buildStepperWithBase(BuildContext context) {
-    return _buildRow(context, [const MyStepper(theme: MyStepperTheme.filled)]);
+    return _buildRow(context, [
+      const MyStepper(theme: MyStepperTheme.filled, semanticLabel: 'Quantity'),
+    ]);
   }
 
   Widget _buildStepperWithMaxMinStatus(BuildContext context) {

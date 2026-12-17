@@ -32,6 +32,7 @@ class MySwipeCellAction extends StatelessWidget {
     this.direction = Axis.horizontal,
     this.confirmIndex,
     this.builder,
+    this.semanticLabel,
   }) : assert((flex ?? 1) > 0, 'flex must be greater than 0'),
        assert(icon != null || label != null, 'icon or label must not be null');
 
@@ -85,6 +86,18 @@ class MySwipeCellAction extends StatelessWidget {
   /// including the background color.
   final WidgetBuilder? builder;
 
+  /// The name screen readers announce for this action.
+  ///
+  /// Defaults to [label]. Give one for an icon-only action, or when
+  /// [builder] draws content without text. The cell also offers the action
+  /// as a custom accessibility action under this name, so it can be used
+  /// without swiping.
+  final String? semanticLabel;
+
+  /// The name of the action for accessibility services: [semanticLabel],
+  /// else [label].
+  String? get effectiveSemanticLabel => semanticLabel ?? label;
+
   @override
   Widget build(BuildContext context) {
     final style = context.textTheme.labelMedium;
@@ -115,22 +128,40 @@ class MySwipeCellAction extends StatelessWidget {
         ),
     ];
 
-    final child = GestureDetector(
-      onTap: () {
-        _handleTap(context);
-      },
-      child:
-          builder?.call(context) ??
-          Container(
-            width: double.infinity,
-            height: double.infinity,
-            color: backgroundColor,
-            child: Flex(
-              mainAxisAlignment: MainAxisAlignment.center,
-              direction: direction ?? Axis.horizontal,
-              children: children,
-            ),
-          ),
+    final Color background = builder == null
+        ? (backgroundColor ?? Colors.transparent)
+        : Colors.transparent;
+    final Color focusColor = labelStyle?.color ?? Colors.white;
+    // A focusable, keyboard-activatable button: Enter and Space trigger it,
+    // and a keyboard focus ring is drawn inside its bounds.
+    final child = Semantics(
+      container: true,
+      button: true,
+      label: semanticLabel,
+      excludeSemantics: semanticLabel != null,
+      child: Material(
+        type: builder == null ? MaterialType.canvas : MaterialType.transparency,
+        color: background,
+        child: InkWell(
+          onTap: () => _handleTap(context),
+          focusColor: focusColor.withValues(alpha: 0.24),
+          // Keep the original look: no ripple or press highlight.
+          splashFactory: NoSplash.splashFactory,
+          highlightColor: Colors.transparent,
+          hoverColor: Colors.transparent,
+          child:
+              builder?.call(context) ??
+              SizedBox(
+                width: double.infinity,
+                height: double.infinity,
+                child: Flex(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  direction: direction ?? Axis.horizontal,
+                  children: children,
+                ),
+              ),
+        ),
+      ),
     );
 
     return confirmIndex.isNotBlank

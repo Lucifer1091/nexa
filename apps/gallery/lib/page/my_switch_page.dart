@@ -87,7 +87,11 @@ class MySwitchPageState extends State<MySwitchPage> {
   }
 
   Widget _buildSwitchWithBase(BuildContext context) {
-    return _buildItem(context, const MySwitch(), title: 'Basic Switch');
+    return _buildItem(
+      context,
+      const MySwitch(semanticLabel: 'Basic switch'),
+      title: 'Basic Switch',
+    );
   }
 
   Widget _buildSwitchWithIcon(BuildContext context) {

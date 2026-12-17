@@ -181,6 +181,9 @@ class MyInputFormField extends MyFormBuilderField<String> {
     EdgeInsetsGeometry? contentPadding,
 
     VisualDensity? visualDensity,
+
+    /// {@macro MyInput.semanticLabel}
+    String? semanticLabel,
   }) : super(
          initialValue: controller != null ? controller.text : initialValue,
          validator: validator == null ? null : (v) => validator(v ?? ''),
@@ -249,6 +252,7 @@ class MyInputFormField extends MyFormBuilderField<String> {
              keyboardToolbarBuilder: keyboardToolbarBuilder,
              contentPadding: contentPadding,
              visualDensity: visualDensity,
+             semanticLabel: semanticLabel,
            );
          },
        );

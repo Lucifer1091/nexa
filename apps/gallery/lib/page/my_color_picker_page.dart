@@ -52,9 +52,40 @@ class _MyColorPickerPageState extends State<MyColorPickerPage> {
                 ),
               ],
             ),
+            ExampleModule(
+              title: 'Accessibility',
+              children: [
+                ExampleItem(
+                  desc: 'The sliders and the color plane are adjustable for screen readers and move with the arrow keys (page up and down for bigger steps); recent colors read their hex value; icon buttons are labelled. Labels can be translated with semanticLabels.',
+                  center: false,
+                  ignoreCode: true,
+                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                  builder: _buildAccessible,
+                ),
+              ],
+            ),
           ],
         ),
       ),
+    );
+  }
+
+  Widget _buildAccessible(BuildContext context) {
+    return MyColorPicker(
+      value: _compactColor,
+      showAlpha: true,
+      presentation: MyColorPickerPresentation.inline,
+      semanticLabels: const MyColorPickerSemanticLabels(
+        hue: 'Tono',
+        opacity: 'Opacidad',
+        colorPlane: 'Color',
+        saturation: 'Saturación',
+        brightness: 'Brillo',
+        lightness: 'Luminosidad',
+        pickFromScreen: 'Tomar un color de la pantalla',
+        recentColors: 'Colores recientes',
+      ),
+      onChanged: (color) => setState(() => _compactColor = color),
     );
   }
 

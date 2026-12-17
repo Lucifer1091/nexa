@@ -91,6 +91,11 @@ class MyDataHandlerConfig {
 /// the UI with [when] or [whenSliverList]. Listeners are notified only when
 /// the state or data actually changes.
 ///
+/// The loading, error and empty widgets (built-in, scoped or your own) are
+/// wrapped in a live region, so screen readers announce them when they
+/// appear. The built-in loading indicator is labelled
+/// [MyTranslations.loading].
+///
 /// Example:
 /// ```dart
 /// class UserController {
@@ -270,13 +275,25 @@ class MyDataHandler<T> extends ChangeNotifier {
     bool useDefaultWidgets,
   ) {
     if (onLoading != null) {
-      return onLoading();
+      return _announced(onLoading());
     }
     final scoped = _defaults(context, useDefaultWidgets)?.loadingWidget;
     if (scoped != null) {
-      return scoped();
+      return _announced(scoped());
     }
-    return const Center(child: CircularProgressIndicator());
+    return _announced(
+      Center(
+        child: CircularProgressIndicator(
+          semanticsLabel: MyTranslations.of(context).loading,
+        ),
+      ),
+    );
+  }
+
+  /// Marks a loading, error or empty widget as a live region, so screen
+  /// readers announce it when it appears or changes.
+  static Widget _announced(Widget child) {
+    return Semantics(container: true, liveRegion: true, child: child);
   }
 
   /// Local widget, then the scoped default, then a text.
@@ -286,18 +303,20 @@ class MyDataHandler<T> extends ChangeNotifier {
     bool useDefaultWidgets,
   ) {
     if (onError != null) {
-      return onError(_errorMessage);
+      return _announced(onError(_errorMessage));
     }
     final scoped = _defaults(context, useDefaultWidgets)?.errorWidget;
     if (scoped != null) {
-      return scoped(_errorMessage);
+      return _announced(scoped(_errorMessage));
     }
     final t = MyTranslations.of(context);
-    return Center(
-      child: Text(
-        _errorMessage.isEmpty
-            ? t.error
-            : t.errorWithMessage.replaceAll('{message}', _errorMessage),
+    return _announced(
+      Center(
+        child: Text(
+          _errorMessage.isEmpty
+              ? t.error
+              : t.errorWithMessage.replaceAll('{message}', _errorMessage),
+        ),
       ),
     );
   }
@@ -312,13 +331,13 @@ class MyDataHandler<T> extends ChangeNotifier {
         ? MyTranslations.of(context).noData
         : _errorMessage;
     if (onEmpty != null) {
-      return onEmpty(message);
+      return _announced(onEmpty(message));
     }
     final scoped = _defaults(context, useDefaultWidgets)?.emptyWidget;
     if (scoped != null) {
-      return scoped(message);
+      return _announced(scoped(message));
     }
-    return Center(child: Text(message));
+    return _announced(Center(child: Text(message)));
   }
 
   /// Like [when], but builds a sliver for use in a [CustomScrollView].

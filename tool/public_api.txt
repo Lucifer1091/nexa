@@ -208,6 +208,7 @@ MyColorPickerController	packages/nexa_ui/lib/src/widgets/components/color_picker
 MyColorPickerFormField	packages/nexa_ui/lib/src/widgets/components/color_picker/my_color_picker.dart
 MyColorPickerMode	packages/nexa_ui/lib/src/widgets/components/color_picker/my_color_picker.dart
 MyColorPickerPresentation	packages/nexa_ui/lib/src/widgets/components/color_picker/my_color_picker.dart
+MyColorPickerSemanticLabels	packages/nexa_ui/lib/src/widgets/components/color_picker/my_color_picker.dart
 MyColorScheme	packages/nexa_theme/lib/src/themes/color_scheme.dart
 MyColorSchemeMaterialExtension	packages/nexa_theme/lib/src/themes/material_theme.dart
 MyColors	packages/nexa_theme/lib/src/constants/colors.dart
@@ -716,6 +717,7 @@ MyStepController	packages/nexa_ui/lib/src/widgets/components/steps/my_steps.dart
 MyStepItem	packages/nexa_ui/lib/src/widgets/components/steps/my_steps.dart
 MyStepSize	packages/nexa_ui/lib/src/widgets/components/steps/my_steps.dart
 MyStepState	packages/nexa_ui/lib/src/widgets/components/steps/my_steps.dart
+MyStepStatus	packages/nexa_ui/lib/src/widgets/components/steps/my_steps.dart
 MyStepType	packages/nexa_ui/lib/src/widgets/components/steps/my_steps.dart
 MyStepValue	packages/nexa_ui/lib/src/widgets/components/steps/my_steps.dart
 MyStepper	packages/nexa_ui/lib/src/widgets/components/stepper/my_stepper.dart

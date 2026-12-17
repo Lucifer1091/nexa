@@ -7,6 +7,7 @@ import 'package:nexa_core/nexa_core.dart';
 import 'package:nexa_theme/nexa_theme.dart';
 
 import '../../../utilities/my_platform.dart';
+import '../../common/a11y.dart';
 import '../../common/my_decorator.dart';
 import '../../common/my_gesture_detector.dart';
 import '../../form/focusable.dart';
@@ -92,7 +93,12 @@ enum MyButtonIconPosition {
 /// Choose the look with [type], [size] and [shape]; show a label with [text] or
 /// a custom [child], optionally with an [icon]. The button is disabled when
 /// [enabled] is false. The button reports taps through [onTap] and supports
-/// keyboard activation with Enter.
+/// keyboard activation with Enter and Space.
+///
+/// Screen readers announce it as a button, disabled when [enabled] is false.
+/// An icon-only button needs a [semanticLabel]. On touch platforms the tap
+/// area grows to at least 48x48 logical pixels around the painted button (see
+/// [tapTargetSize]).
 ///
 /// ```dart
 /// MyButton(
@@ -129,7 +135,25 @@ class MyButton extends StatefulWidget {
     this.height,
     this.margin,
     this.padding,
+    this.semanticLabel,
+    this.tapTargetSize,
   });
+
+  /// The label read by screen readers instead of [text].
+  ///
+  /// Required for an icon-only button, which otherwise has no accessible name.
+  /// The icon itself is never read.
+  final String? semanticLabel;
+
+  /// Whether the tap area grows to at least 48x48 logical pixels
+  /// ([kMinInteractiveDimension]) around the painted button.
+  ///
+  /// [MaterialTapTargetSize.padded] adds the space around the button, which
+  /// takes it in the layout; [MaterialTapTargetSize.shrinkWrap] keeps the tap
+  /// area to the painted size, for dense layouts. Defaults to the ambient
+  /// [ThemeData.materialTapTargetSize]: padded on Android, iOS and Fuchsia,
+  /// shrink-wrapped on desktop.
+  final MaterialTapTargetSize? tapTargetSize;
 
   /// Whether the button reacts to taps and focus.
   ///
@@ -151,6 +175,9 @@ class MyButton extends StatefulWidget {
   final double? width;
 
   /// The height of the button; defaults to a value depending on [size].
+  ///
+  /// The default height is a minimum, so the button grows with large text; a
+  /// given height is fixed.
   final double? height;
 
   /// The size preset, which sets the default height, padding and text style.
@@ -317,8 +344,12 @@ class _MyButtonState extends State<MyButton> {
 
   @override
   Widget build(BuildContext context) {
+    final padTarget = padsTapTarget(context, widget.tapTargetSize);
     return CallbackShortcuts(
-      bindings: {const SingleActivator(LogicalKeyboardKey.enter): _onTap},
+      bindings: {
+        const SingleActivator(LogicalKeyboardKey.enter): _onTap,
+        const SingleActivator(LogicalKeyboardKey.space): _onTap,
+      },
       child: ValueListenableBuilder(
         valueListenable: _state,
         builder: (context, states, _) {
@@ -327,57 +358,85 @@ class _MyButtonState extends State<MyButton> {
           final MyButtonStyle style =
               widget.style?.call(states) ?? _generateInnerStyle(states);
 
-          final Widget display = Container(
-            width: _width,
-            height: _height,
-            alignment: _alignment,
-            padding: _getPadding(style),
-            decoration: BoxDecoration(
-              color: style.backgroundColor,
-              border: _getBorder(context, style),
-              borderRadius: style.radius ?? _getRadius(style),
-              gradient: widget.gradient,
-              boxShadow:
-                  widget.shadows ??
-                  (widget.isFloating ? MyBoxShadows.lg2 : null),
+          final Widget display = ExcludeSemantics(
+            // A semanticLabel replaces the text, so it is not read twice.
+            excluding: widget.semanticLabel != null,
+            child: Container(
+              width: _width,
+              height: widget.height,
+              // The default height is a minimum, so large text is not clipped.
+              constraints: widget.height == null
+                  ? BoxConstraints(minHeight: _height!)
+                  : null,
+              alignment: _alignment,
+              padding: _getPadding(style),
+              decoration: BoxDecoration(
+                color: style.backgroundColor,
+                border: _getBorder(context, style),
+                borderRadius: style.radius ?? _getRadius(style),
+                gradient: widget.gradient,
+                boxShadow:
+                    widget.shadows ??
+                    (widget.isFloating ? MyBoxShadows.lg2 : null),
+              ),
+              child: widget.child ?? _getChild(style),
             ),
-            child: widget.child ?? _getChild(style),
           );
 
-          if (!widget.enabled) return display;
-
-          return Semantics(
-            button: true,
-            container: true,
-            focusable: enabled,
-            enabled: enabled,
-            child: MyGestureDetector(
-              behavior: HitTestBehavior.opaque,
-              cursor: _getCursor(states),
-              onTap: widget.onTap != null ? _onTap : null,
-              onLongPress: widget.onLongPress,
-              onHover: (bool value) {
-                _state.update(WidgetState.hovered, value);
-              },
-              onTapDown: (TapDownDetails details) {
-                _state.update(WidgetState.pressed, true);
-              },
-              onTapUp: (TapUpDetails details) {
-                _state.update(WidgetState.pressed, false);
-              },
-              onTapCancel: () {
-                _state.update(WidgetState.pressed, false);
-              },
+          if (!widget.enabled) {
+            // Same footprint as the enabled button, so toggling enabled does
+            // not move the layout.
+            return Semantics(
+              button: true,
+              container: true,
+              enabled: false,
+              label: widget.semanticLabel,
               child: Padding(
                 padding: _margin ?? EdgeInsets.zero,
-                child: MyFocusable(
-                  params: widget.focus.copyWith(focusNode: focusNode),
-                  builder: (_, focused, child) => MyDecorator(
-                    focused: focused,
-                    radius: _getRadius(style),
-                    child: child,
+                child: MyMinTapTarget(enabled: padTarget, child: display),
+              ),
+            );
+          }
+
+          // Merged, so the flags, label and actions form one node.
+          return MergeSemantics(
+            child: Semantics(
+              button: true,
+              container: true,
+              focusable: enabled,
+              enabled: enabled,
+              label: widget.semanticLabel,
+              child: MyGestureDetector(
+                behavior: HitTestBehavior.opaque,
+                cursor: _getCursor(states),
+                onTap: widget.onTap != null ? _onTap : null,
+                onLongPress: widget.onLongPress,
+                onHover: (bool value) {
+                  _state.update(WidgetState.hovered, value);
+                },
+                onTapDown: (TapDownDetails details) {
+                  _state.update(WidgetState.pressed, true);
+                },
+                onTapUp: (TapUpDetails details) {
+                  _state.update(WidgetState.pressed, false);
+                },
+                onTapCancel: () {
+                  _state.update(WidgetState.pressed, false);
+                },
+                child: Padding(
+                  padding: _margin ?? EdgeInsets.zero,
+                  child: MyMinTapTarget(
+                    enabled: padTarget,
+                    child: MyFocusable(
+                      params: widget.focus.copyWith(focusNode: focusNode),
+                      builder: (_, focused, child) => MyDecorator(
+                        focused: focused,
+                        radius: _getRadius(style),
+                        child: child,
+                      ),
+                      child: display,
+                    ),
                   ),
-                  child: display,
                 ),
               ),
             ),
@@ -432,6 +491,13 @@ class _MyButtonState extends State<MyButton> {
   }
 
   Widget? getIcon(MyButtonStyle style) {
+    // The icon is decoration: the button is named by its text or
+    // semanticLabel, and a glyph would be read as a private-use character.
+    final icon = _getIcon(style);
+    return icon == null ? null : ExcludeSemantics(child: icon);
+  }
+
+  Widget? _getIcon(MyButtonStyle style) {
     if (widget.iconWidget != null) {
       return widget.iconWidget;
     }

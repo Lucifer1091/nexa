@@ -146,10 +146,15 @@ class _MyInputViewPageState extends State<MyInputViewPage> {
                         height: 20,
                         width: 20,
                         padding: EdgeInsets.zero,
-                        focus: MyFocusableParams(canRequestFocus: false),
                         type: MyButtonType.text,
                         shape: MyButtonShape.square,
                         icon: obscure ? LucideIcons.eyeOff : LucideIcons.eye,
+                        // Icon-only: name it for screen readers. Inside the
+                        // field it keeps its painted size.
+                        semanticLabel: obscure
+                            ? 'Show password'
+                            : 'Hide password',
+                        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                         onTap: () {
                           setState(() => obscure = !obscure);
                         },
@@ -328,6 +333,8 @@ class _MyInputViewPageState extends State<MyInputViewPage> {
               type: MyButtonType.text,
               shape: MyButtonShape.square,
               icon: LucideIcons.x,
+              semanticLabel: MyTranslations.of(context).clear,
+              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
               focus: MyFocusableParams(canRequestFocus: false),
               onTap: () {
                 _externalAutoCompleteController.clear();

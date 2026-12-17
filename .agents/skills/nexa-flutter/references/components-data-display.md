@@ -79,7 +79,7 @@ MyAvatar(
 
 Owned public members:
 - `Widget build (BuildContext context)`
-- `const MyAvatar ({super.key, this.size = MyAvatarSize.medium, this.type = MyAvatarType.normal, this.shape = MyAvatarShape.circle, this.direction = Axis.horizontal, this.initials, this.textColor, this.style, this.radius, this.icon, this.avatar, this.placeholder, this.avatars, this.avatarSize, this.infoText, this.onTap, this.infoWidget, this.infoBorder = 2, this.backgroundColor, this.fit, this.distance})`
+- `const MyAvatar ({super.key, this.size = MyAvatarSize.medium, this.type = MyAvatarType.normal, this.shape = MyAvatarShape.circle, this.direction = Axis.horizontal, this.initials, this.textColor, this.style, this.radius, this.icon, this.avatar, this.placeholder, this.avatars, this.avatarSize, this.infoText, this.onTap, this.infoWidget, this.infoBorder = 2, this.backgroundColor, this.fit, this.distance, this.semanticLabel, this.addSemanticLabel})`
 - `final Axis direction;`
 - `final BoxFit? fit;`
 - `final Color? backgroundColor;`
@@ -90,8 +90,10 @@ Owned public members:
 - `final MyAvatarSize size;`
 - `final MyAvatarType type;`
 - `final Object? avatar, placeholder;`
+- `final String? addSemanticLabel;`
 - `final String? infoText;`
 - `final String? initials;`
+- `final String? semanticLabel;`
 - `final TextStyle? style;`
 - `final VoidCallback? onTap;`
 - `final Widget? infoWidget;`
@@ -199,7 +201,7 @@ const MyBadge(MyBadgeType.message, count: 120) // shows "99+"
 
 Owned public members:
 - `Widget build (BuildContext context)`
-- `const MyBadge (this.type, {super.key, this.count, this.maxCount = 99, this.message, this.border = MyBadgeBorder.large, this.size = MyBadgeSize.small, this.color, this.textColor, this.style, this.widthLarge = 32, this.widthSmall = 12, this.padding, this.showZero = true})`
+- `const MyBadge (this.type, {super.key, this.count, this.maxCount = 99, this.message, this.border = MyBadgeBorder.large, this.size = MyBadgeSize.small, this.color, this.textColor, this.style, this.widthLarge = 32, this.widthSmall = 12, this.padding, this.showZero = true, this.semanticsLabel})`
 - `final Color? color;`
 - `final Color? textColor;`
 - `final EdgeInsetsGeometry? padding;`
@@ -207,6 +209,7 @@ Owned public members:
 - `final MyBadgeSize size;`
 - `final MyBadgeType type;`
 - `final String? message;`
+- `final String? semanticsLabel;`
 - `final TextStyle? style;`
 - `final bool showZero;`
 - `final double widthLarge;`
@@ -290,9 +293,10 @@ and [end] follow the ambient [Directionality]: in right-to-left layouts
 
 Owned public members:
 - `Widget build (BuildContext context)`
-- `const MyBadgeWrapper ({required this.child, this.badge, super.key, this.top, this.end, this.start, this.bottom, this.height, this.width})`
+- `const MyBadgeWrapper ({required this.child, this.badge, super.key, this.top, this.end, this.start, this.bottom, this.height, this.width, this.mergeSemantics = true})`
 - `final MyBadge? badge;`
 - `final Widget child;`
+- `final bool mergeSemantics;`
 - `final double? top, end, start, bottom, height, width;`
 
 ### `MyBanner`
@@ -387,6 +391,11 @@ The row is laid out as [image] or [imageWidget], then [leadingIcon], the
 [title] with its [description], and finally the [note], [trailingIcon] and
 [arrow] at the end. Give it [onTap] to make it tappable. Place cells in a
 [MyCellGroup] to share a style and separators.
+
+A tappable cell is announced as one button (its texts merged into the
+label; the icons and chevron are not read), can be focused with the
+keyboard and activated with Enter or Space. A cell without [onTap] is
+plain content.
 
 ```dart
 MyCell(
@@ -745,7 +754,7 @@ Owned public members:
 - `MyChatBubbleType effectiveType (BuildContext context)`
 - `TextStyle? effectiveTextStyle (BuildContext context)`
 - `Widget build (BuildContext context)`
-- `const MyChatBubble ({super.key, required this.child, this.type, this.color, this.alignment, this.border, this.padding, this.borderRadius, this.widthFactor, this.textStyle})`
+- `const MyChatBubble ({super.key, required this.child, this.type, this.color, this.alignment, this.border, this.padding, this.borderRadius, this.widthFactor, this.textStyle, this.semanticsSender, this.semanticsTime})`
 - `double effectiveWidthFactor (BuildContext context)`
 - `final BorderRadiusGeometry? borderRadius;`
 - `final BorderSide? border;`
@@ -753,6 +762,8 @@ Owned public members:
 - `final EdgeInsetsGeometry? padding;`
 - `final MyAxisAlignmentGeometry? alignment;`
 - `final MyChatBubbleType? type;`
+- `final String? semanticsSender;`
+- `final String? semanticsTime;`
 - `final TextStyle? textStyle;`
 - `final Widget child;`
 - `final double? widthFactor;`
@@ -891,9 +902,10 @@ reaction is wider than it.
 
 Owned public members:
 - `Widget build (BuildContext context)`
-- `const MyChatReaction ({super.key, this.alignment, this.corner, this.extraWidth, required this.reaction, required this.child})`
+- `const MyChatReaction ({super.key, this.alignment, this.corner, this.extraWidth, this.semanticsLabel, required this.reaction, required this.child})`
 - `final MyAxisAlignmentGeometry? alignment;`
 - `final MyChatBubbleCorner? corner;`
+- `final String? semanticsLabel;`
 - `final Widget child;`
 - `final Widget reaction;`
 - `final double? extraWidth;`
@@ -1214,11 +1226,12 @@ const MyFooter(MyFooterType.text, text: 'Copyright 2025')
 
 Owned public members:
 - `Widget build (BuildContext context)`
-- `const MyFooter (this.type, {super.key, this.logo, this.text = '', this.links = const [], this.width, this.height})`
+- `const MyFooter (this.type, {super.key, this.logo, this.text = '', this.links = const [], this.width, this.height, this.logoSemanticLabel})`
 - `final List<MyLink> links;`
 - `final MyFooterType type;`
 - `final String text;`
 - `final String? logo;`
+- `final String? logoSemanticLabel;`
 - `final double? height;`
 - `final double? width;`
 
@@ -1304,9 +1317,10 @@ MyIndexes(
 
 Owned public members:
 - `State<MyIndexes> createState ()`
-- `const MyIndexes ({super.key, this.builder, this.itemCount, this.itemBuilder, this.itemExtent, this.indexList, this.indexListMaxHeight = 0.8, this.sticky = true, this.stickyOffset = 0, this.capsuleTheme = false, this.reverse = false, this.scrollController, this.onChange, this.onSelect, this.anchorBuilder, this.indexBuilder})`
+- `const MyIndexes ({super.key, this.builder, this.itemCount, this.itemBuilder, this.itemExtent, this.indexList, this.indexListMaxHeight = 0.8, this.sticky = true, this.stickyOffset = 0, this.capsuleTheme = false, this.reverse = false, this.scrollController, this.onChange, this.onSelect, this.anchorBuilder, this.indexBuilder, this.indexListSemanticLabel})`
 - `final List<String>? indexList;`
 - `final ScrollController? scrollController;`
+- `final String? indexListSemanticLabel;`
 - `final Widget Function(BuildContext context, String index, bool isActive)? indexBuilder;`
 - `final Widget Function(BuildContext context, String index, int itemIndex)? itemBuilder;`
 - `final Widget? Function(BuildContext context, String index)? builder;`
@@ -1354,8 +1368,9 @@ The user can tap or drag along the strip to select an index.
 
 Owned public members:
 - `State<MyIndexesList> createState ()`
-- `const MyIndexesList ({required this.indexList, required this.activeIndex, required this.onSelect, super.key, this.indexListMaxHeight = 0.8, this.indexBuilder})`
+- `const MyIndexesList ({required this.indexList, required this.activeIndex, required this.onSelect, super.key, this.indexListMaxHeight = 0.8, this.indexBuilder, this.semanticLabel})`
 - `final List<String> indexList;`
+- `final String? semanticLabel;`
 - `final ValueNotifier<String> activeIndex;`
 - `final Widget Function(BuildContext context, String index, bool isActive)? indexBuilder;`
 - `final double indexListMaxHeight;`
@@ -1473,6 +1488,12 @@ When [number] changes, the displayed value is animated over [duration] along
 [curve]. Use the default constructor to show the value as text, or
 [MyNumberTicker.builder] to build any widget from it.
 
+Screen readers read the final value, not the numbers passed through while
+animating: the default constructor announces `formatter(number)`, and
+[MyNumberTicker.builder] announces [semanticsLabel] when given. When the
+platform asks for reduced motion ([MediaQuery.disableAnimations]) the
+value changes at once.
+
 ```dart
 MyNumberTicker(
   number: total,
@@ -1483,10 +1504,11 @@ MyNumberTicker(
 Owned public members:
 - `Widget build (BuildContext context)`
 - `const MyNumberTicker ({required this.number, required this.formatter, super.key, this.initialNumber, this.duration, this.curve, this.style})`
-- `const MyNumberTicker.builder ({required this.number, required this.builder, super.key, this.initialNumber, this.child, this.duration, this.curve})`
+- `const MyNumberTicker.builder ({required this.number, required this.builder, super.key, this.initialNumber, this.child, this.duration, this.curve, this.semanticsLabel})`
 - `final Curve? curve;`
 - `final Duration? duration;`
 - `final MyNumberTickerBuilder? builder;`
+- `final String? semanticsLabel;`
 - `final TextStyle? style;`
 - `final Transformer<num, String>? formatter;`
 - `final Widget? child;`
@@ -1607,6 +1629,15 @@ loading and empty state.
 Rows are plain maps; each [MyTableColumn.field] selects the value shown in
 a column.
 
+Header cells are headers for screen readers. A sortable header is a
+button that can be focused and activated with the keyboard; it announces
+its sort state (see [sortSemanticsValue]). The selection checkboxes are
+labelled (see [selectAllSemanticsLabel] and [selectRowSemanticsLabel]),
+the select-all checkbox is mixed while some rows are selected, and checked
+rows are selected. The loading and empty states are live regions. Rows are
+dense: they are `rowHeight + 16` high (38 by default), so give a
+[rowHeight] of 32 or more for 48 pixel touch targets.
+
 ```dart
 MyTable(
   columns: [
@@ -1622,7 +1653,7 @@ MyTable(
 
 Owned public members:
 - `State<MyTable> createState ()`
-- `const MyTable ({required this.columns, super.key, this.bordered, this.data, this.empty, this.height, this.rowHeight, this.loading = false, this.loadingWidget, this.showHeader = true, this.stripe = false, this.backgroundColor, this.width, this.defaultSort, this.onCellTap, this.onScroll, this.onSelect, this.onRowSelect})`
+- `const MyTable ({required this.columns, super.key, this.bordered, this.data, this.empty, this.height, this.rowHeight, this.loading = false, this.loadingWidget, this.showHeader = true, this.stripe = false, this.backgroundColor, this.width, this.defaultSort, this.onCellTap, this.onScroll, this.onSelect, this.onRowSelect, this.sortSemanticsValue, this.selectAllSemanticsLabel, this.selectRowSemanticsLabel})`
 - `final Color? backgroundColor;`
 - `final List<Json>? data;`
 - `final List<MyTableColumn> columns;`
@@ -1630,7 +1661,10 @@ Owned public members:
 - `final MyOnRowSelect? onRowSelect;`
 - `final MyOnScroll? onScroll;`
 - `final MyOnSelect? onSelect;`
+- `final String Function(bool? ascending)? sortSemanticsValue;`
+- `final String Function(int index)? selectRowSemanticsLabel;`
 - `final String? defaultSort;`
+- `final String? selectAllSemanticsLabel;`
 - `final Widget? empty;`
 - `final Widget? loadingWidget;`
 - `final bool? bordered;`
@@ -1779,7 +1813,7 @@ MySelectTag(
 
 Owned public members:
 - `State<MySelectTag> createState ()`
-- `const MySelectTag (this.text, {this.theme, this.icon, this.iconWidget, this.selectStyle, this.unSelectStyle, this.disableSelectStyle, this.onSelectChanged, this.isSelected = false, this.enable = true, this.size = MyTagSize.medium, this.padding, this.isOutline = false, this.shape = MyTagShape.square, this.needCloseIcon = false, this.onCloseTap, this.fixedWidth, super.key})`
+- `const MySelectTag (this.text, {this.theme, this.icon, this.iconWidget, this.selectStyle, this.unSelectStyle, this.disableSelectStyle, this.onSelectChanged, this.isSelected = false, this.enable = true, this.size = MyTagSize.medium, this.padding, this.isOutline = false, this.shape = MyTagShape.square, this.needCloseIcon = false, this.onCloseTap, this.fixedWidth, this.closeSemanticLabel, super.key})`
 - `final EdgeInsetsGeometry? padding;`
 - `final IconData? icon;`
 - `final MyTagShape shape;`
@@ -1789,6 +1823,7 @@ Owned public members:
 - `final MyTagStyle? unSelectStyle;`
 - `final MyTagTheme? theme;`
 - `final String text;`
+- `final String? closeSemanticLabel;`
 - `final ValueChanged<bool>? onSelectChanged;`
 - `final VoidCallback? onCloseTap;`
 - `final Widget? iconWidget;`
@@ -1822,7 +1857,7 @@ MyTag(
 Owned public members:
 - `Widget build (BuildContext context)`
 - `Widget? getIcon (MyTagStyle innerStyle)`
-- `const MyTag (this.text, {this.theme, this.icon, this.iconWidget, this.textColor, this.backgroundColor, this.textStyle, this.fontWeight, this.style, this.size = MyTagSize.medium, this.padding, this.isOutline = false, this.shape = MyTagShape.square, this.enable = true, this.needCloseIcon = false, this.onCloseTap, this.overflow, this.fixedWidth, super.key})`
+- `const MyTag (this.text, {this.theme, this.icon, this.iconWidget, this.textColor, this.backgroundColor, this.textStyle, this.fontWeight, this.style, this.size = MyTagSize.medium, this.padding, this.isOutline = false, this.shape = MyTagShape.square, this.enable = true, this.needCloseIcon = false, this.onCloseTap, this.overflow, this.fixedWidth, this.closeSemanticLabel, super.key})`
 - `final Color? backgroundColor;`
 - `final Color? textColor;`
 - `final EdgeInsetsGeometry? padding;`
@@ -1833,6 +1868,7 @@ Owned public members:
 - `final MyTagStyle? style;`
 - `final MyTagTheme? theme;`
 - `final String text;`
+- `final String? closeSemanticLabel;`
 - `final TextOverflow? overflow;`
 - `final TextStyle? textStyle;`
 - `final VoidCallback? onCloseTap;`
@@ -1971,10 +2007,11 @@ MyCircularText(
 
 Owned public members:
 - `Widget build (BuildContext context)`
-- `const MyCircularText ({required this.children, super.key, this.radius = 125, this.position = MyCircularTextPosition.inside, this.backgroundPaint})`
+- `const MyCircularText ({required this.children, super.key, this.radius = 125, this.position = MyCircularTextPosition.inside, this.backgroundPaint, this.semanticsLabel})`
 - `final List<MyCircularTextItem> children;`
 - `final MyCircularTextPosition position;`
 - `final Paint? backgroundPaint;`
+- `final String? semanticsLabel;`
 - `final double radius;`
 
 ### `MyCircularTextDirection`
@@ -2078,13 +2115,14 @@ Supports custom drop cap widget, markdown parsing, indentation, and multiple lay
 
 Owned public members:
 - `Widget build (BuildContext context)`
-- `const MyDropCapText (this.data, {super.key, this.mode = MyDropCapMode.inside, this.style, this.dropCapStyle, this.textAlign = TextAlign.start, this.dropCap, this.dropCapPadding = EdgeInsets.zero, this.indentation = Offset.zero, this.dropCapChars = 1, this.forceNoDescent = false, this.parseInlineMarkdown = false, this.textDirection, this.overflow = TextOverflow.clip, this.maxLines, this.position})`
+- `const MyDropCapText (this.data, {super.key, this.mode = MyDropCapMode.inside, this.style, this.dropCapStyle, this.textAlign = TextAlign.start, this.dropCap, this.dropCapPadding = EdgeInsets.zero, this.indentation = Offset.zero, this.dropCapChars = 1, this.forceNoDescent = false, this.parseInlineMarkdown = false, this.textDirection, this.overflow = TextOverflow.clip, this.maxLines, this.position, this.semanticsLabel})`
 - `final EdgeInsetsGeometry dropCapPadding;`
 - `final MyDropCap? dropCap;`
 - `final MyDropCapMode mode;`
 - `final MyDropCapPosition? position;`
 - `final Offset indentation;`
 - `final String data;`
+- `final String? semanticsLabel;`
 - `final TextAlign textAlign;`
 - `final TextDirection? textDirection;`
 - `final TextOverflow overflow;`
@@ -2280,6 +2318,11 @@ seconds and milliseconds.
 All times are in milliseconds. Use a [MyTimeCounterController] to start,
 pause, resume or reset the timer.
 
+Screen readers read the counter as one value, such as `1 hr. 2 min. 3 sec.`
+(see [semanticsLabel]), without milliseconds, so its semantics change at
+most once a second. The counter is not a live region: it is read when the
+user moves to it, not on every tick.
+
 ```dart
 MyTimeCounter(
   time: 60 * 1000,
@@ -2290,13 +2333,14 @@ MyTimeCounter(
 
 Owned public members:
 - `State<MyTimeCounter> createState ()`
-- `const MyTimeCounter ({required this.time, super.key, this.autoStart = true, this.content, this.format = 'HH:mm:ss', this.millisecond = false, this.size = MyTimeCounterSize.medium, this.splitWithUnit = false, this.theme = MyTimeCounterTheme.defaultTheme, this.style, this.onChange, this.onFinish, this.direction = MyTimeCounterDirection.down, this.controller, this.updateInterval})`
+- `const MyTimeCounter ({required this.time, super.key, this.autoStart = true, this.content, this.format = 'HH:mm:ss', this.millisecond = false, this.size = MyTimeCounterSize.medium, this.splitWithUnit = false, this.theme = MyTimeCounterTheme.defaultTheme, this.style, this.onChange, this.onFinish, this.direction = MyTimeCounterDirection.down, this.controller, this.updateInterval, this.semanticsLabel})`
 - `final Duration? updateInterval;`
 - `final MyTimeCounterController? controller;`
 - `final MyTimeCounterDirection direction;`
 - `final MyTimeCounterSize size;`
 - `final MyTimeCounterStyle? style;`
 - `final MyTimeCounterTheme theme;`
+- `final String Function(int time)? semanticsLabel;`
 - `final String format;`
 - `final VoidCallback? onFinish;`
 - `final Widget Function(int time)? content;`
@@ -2511,6 +2555,16 @@ update the nodes and rebuild. The static methods and the list extension
 help with that. Hold shift to select a range of rows and control to add to
 the selection.
 
+For screen readers each row is one node that is selected, expanded or
+collapsed (when it can expand), mixed while only some of its descendants
+are selected ([MyTreeNode.indeterminate]), and tells its level as a hint
+(see [MyTreeItem.levelSemanticsLabel]); expand and collapse are offered
+as actions. With the keyboard, the arrow keys move between rows and, on
+the row's reading-end and reading-start side, expand and collapse it;
+enter or space activate it. Rows are dense (at least 28 pixels high), as
+in a file explorer. With reduced motion ([MediaQuery.disableAnimations])
+rows appear and disappear without animating.
+
 ```dart
 MyTree<String>(
   nodes: nodes,
@@ -2659,8 +2713,9 @@ MyTreeItem(
 
 Owned public members:
 - `State<MyTreeItem> createState ()`
-- `const MyTreeItem ({required this.child, super.key, this.leading, this.trailing, this.onTap, this.onDoubleTap, this.onExpand, this.expandable, this.focusNode})`
+- `const MyTreeItem ({required this.child, super.key, this.leading, this.trailing, this.onTap, this.onDoubleTap, this.onExpand, this.expandable, this.focusNode, this.levelSemanticsLabel})`
 - `final FocusNode? focusNode;`
+- `final String Function(int level)? levelSemanticsLabel;`
 - `final ValueChanged<bool>? onExpand;`
 - `final VoidCallback? onDoubleTap;`
 - `final VoidCallback? onTap;`

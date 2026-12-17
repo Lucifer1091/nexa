@@ -1,5 +1,6 @@
 // ignore_for_file: strict_raw_type, avoid_dynamic_calls
 
+import 'dart:async';
 import 'dart:math';
 
 import 'package:flutter/foundation.dart';
@@ -19,6 +20,9 @@ typedef MyMultiPickerCallback = void Function(List selected);
 ///
 /// Usually shown with [MyPicker.showMultiPicker]. The confirm button calls
 /// [onConfirm] with the selected index of each column.
+///
+/// Screen readers announce each column as an adjustable value (its selected
+/// row) that swiping up or down moves by one row.
 class MyMultiPicker extends StatelessWidget {
   /// Creates a [MyMultiPicker].
   const MyMultiPicker({
@@ -298,36 +302,40 @@ class MyMultiPicker extends StatelessWidget {
     List<FixedExtentScrollController> controllers,
   ) {
     final maxWidth = MediaQuery.of(context).size.width;
-    return MediaQuery.removePadding(
-      context: context,
-      removeTop: true,
-      child: ScrollConfiguration(
-        behavior: MyNoWaveBehavior(),
-        child: ListWheelScrollView.useDelegate(
-          itemExtent: pickerHeight / pickerItemCount,
-          diameterRatio: 100,
-          controller: controllers[position],
-          physics: const FixedExtentScrollPhysics(),
-          childDelegate: ListWheelChildBuilderDelegate(
-            childCount: data[position].length,
-            builder: (context, index) {
-              return Container(
-                key: UniqueKey(),
-                alignment: Alignment.center,
-                height: pickerHeight / pickerItemCount,
-                width: maxWidth,
-                child: MyPickerItem(
-                  colIndex: position,
-                  index: index,
+    return _PickerColumnSemantics(
+      controller: controllers[position],
+      items: data[position],
+      child: MediaQuery.removePadding(
+        context: context,
+        removeTop: true,
+        child: ScrollConfiguration(
+          behavior: MyNoWaveBehavior(),
+          child: ListWheelScrollView.useDelegate(
+            itemExtent: pickerHeight / pickerItemCount,
+            diameterRatio: 100,
+            controller: controllers[position],
+            physics: const FixedExtentScrollPhysics(),
+            childDelegate: ListWheelChildBuilderDelegate(
+              childCount: data[position].length,
+              builder: (context, index) {
+                return Container(
                   key: UniqueKey(),
-                  itemHeight: pickerHeight / pickerItemCount,
-                  content: data[position][index],
-                  itemDistanceCalculator: itemDistanceCalculator,
-                  fixedExtentScrollController: controllers[position],
-                  itemBuilder: itemBuilder,
-                ),
-              );
-            },
+                  alignment: Alignment.center,
+                  height: pickerHeight / pickerItemCount,
+                  width: maxWidth,
+                  child: MyPickerItem(
+                    colIndex: position,
+                    index: index,
+                    key: UniqueKey(),
+                    itemHeight: pickerHeight / pickerItemCount,
+                    content: data[position][index],
+                    itemDistanceCalculator: itemDistanceCalculator,
+                    fixedExtentScrollController: controllers[position],
+                    itemBuilder: itemBuilder,
+                  ),
+                );
+              },
+            ),
           ),
         ),
       ),
@@ -339,6 +347,9 @@ class MyMultiPicker extends StatelessWidget {
 ///
 /// Usually shown with [MyPicker.showMultiLinkedPicker]. Changing a column
 /// resets the columns to its right to their first option.
+///
+/// Screen readers announce each column as an adjustable value (its selected
+/// row) that swiping up or down moves by one row.
 class MyMultiLinkedPicker extends StatefulWidget {
   /// Creates a [MyMultiLinkedPicker].
   const MyMultiLinkedPicker({
@@ -577,45 +588,49 @@ class _MyMultiLinkedPickerState extends State<MyMultiLinkedPicker> {
 
   Widget _buildList(BuildContext context, int position) {
     final maxWidth = MediaQuery.of(context).size.width;
-    return MediaQuery.removePadding(
-      context: context,
-      removeTop: true,
-      child: ScrollConfiguration(
-        behavior: MyNoWaveBehavior(),
-        child: ListWheelScrollView.useDelegate(
-          itemExtent: pickerHeight / widget.pickerItemCount,
-          diameterRatio: 100,
-          controller: model.controllers[position],
-          physics: const FixedExtentScrollPhysics(),
-          onSelectedItemChanged: (index) {
-            setState(() {
-              // The position parameter indicates the column number
-              model.refreshPresentDataAndController(position, index, false);
+    return _PickerColumnSemantics(
+      controller: model.controllers[position],
+      items: [for (final item in model.presentData[position]) item.toString()],
+      child: MediaQuery.removePadding(
+        context: context,
+        removeTop: true,
+        child: ScrollConfiguration(
+          behavior: MyNoWaveBehavior(),
+          child: ListWheelScrollView.useDelegate(
+            itemExtent: pickerHeight / widget.pickerItemCount,
+            diameterRatio: 100,
+            controller: model.controllers[position],
+            physics: const FixedExtentScrollPhysics(),
+            onSelectedItemChanged: (index) {
+              setState(() {
+                // The position parameter indicates the column number
+                model.refreshPresentDataAndController(position, index, false);
 
-              // Use dynamic height to force the list component's state to
-              // refresh to display updated data. See the link below for details.
-              // FIX:https://github.com/flutter/flutter/issues/22999
-              pickerHeight = pickerHeight - Random().nextDouble() / 100000000;
-            });
-          },
-          childDelegate: ListWheelChildBuilderDelegate(
-            childCount: model.presentData[position].length,
-            builder: (context, index) {
-              return Container(
-                alignment: Alignment.center,
-                height: pickerHeight / widget.pickerItemCount,
-                width: maxWidth,
-                child: MyPickerItem(
-                  colIndex: position,
-                  index: index,
-                  itemHeight: pickerHeight / widget.pickerItemCount,
-                  content: model.presentData[position][index].toString(),
-                  fixedExtentScrollController: model.controllers[position],
-                  itemDistanceCalculator: widget.itemDistanceCalculator,
-                  itemBuilder: widget.itemBuilder,
-                ),
-              );
+                // Use dynamic height to force the list component's state to
+                // refresh to display updated data. See the link below for details.
+                // FIX:https://github.com/flutter/flutter/issues/22999
+                pickerHeight = pickerHeight - Random().nextDouble() / 100000000;
+              });
             },
+            childDelegate: ListWheelChildBuilderDelegate(
+              childCount: model.presentData[position].length,
+              builder: (context, index) {
+                return Container(
+                  alignment: Alignment.center,
+                  height: pickerHeight / widget.pickerItemCount,
+                  width: maxWidth,
+                  child: MyPickerItem(
+                    colIndex: position,
+                    index: index,
+                    itemHeight: pickerHeight / widget.pickerItemCount,
+                    content: model.presentData[position][index].toString(),
+                    fixedExtentScrollController: model.controllers[position],
+                    itemDistanceCalculator: widget.itemDistanceCalculator,
+                    itemBuilder: widget.itemBuilder,
+                  ),
+                );
+              },
+            ),
           ),
         ),
       ),
@@ -900,4 +915,60 @@ class _ScrollControllersState extends State<_ScrollControllers> {
 
   @override
   Widget build(BuildContext context) => widget.builder(_controllers);
+}
+
+/// Announces a wheel column as one adjustable value: the selected row, which
+/// swiping up or down moves to the next or previous row. The rows themselves
+/// are not read one by one.
+class _PickerColumnSemantics extends StatelessWidget {
+  const _PickerColumnSemantics({
+    required this.controller,
+    required this.items,
+    required this.child,
+  });
+
+  final FixedExtentScrollController controller;
+  final List<String> items;
+  final Widget child;
+
+  int get _selected =>
+      controller.hasClients ? controller.selectedItem : controller.initialItem;
+
+  void _moveBy(int delta) {
+    final next = _selected + delta;
+    if (next < 0 || next >= items.length || !controller.hasClients) return;
+    unawaited(
+      controller.animateToItem(
+        next,
+        duration: const Duration(milliseconds: 200),
+        curve: Curves.easeOut,
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return ListenableBuilder(
+      listenable: controller,
+      builder: (context, child) {
+        final selected = _selected.clamp(
+          0,
+          items.isEmpty ? 0 : items.length - 1,
+        );
+        final hasItems = items.isNotEmpty;
+        final canIncrease = hasItems && selected < items.length - 1;
+        final canDecrease = hasItems && selected > 0;
+        return Semantics(
+          container: true,
+          value: hasItems ? items[selected] : null,
+          increasedValue: canIncrease ? items[selected + 1] : null,
+          decreasedValue: canDecrease ? items[selected - 1] : null,
+          onIncrease: canIncrease ? () => _moveBy(1) : null,
+          onDecrease: canDecrease ? () => _moveBy(-1) : null,
+          child: ExcludeSemantics(child: child),
+        );
+      },
+      child: child,
+    );
+  }
 }

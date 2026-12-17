@@ -128,7 +128,11 @@ class _MyAvatarPageState extends State<MyAvatarPage> {
             width: 51,
             end: 0,
             top: 0,
-            badge: MyBadge(MyBadgeType.message, count: 8),
+            badge: MyBadge(
+              MyBadgeType.message,
+              count: 8,
+              semanticsLabel: '{count} unread messages',
+            ),
             child: MyAvatar(
               size: MyAvatarSize.medium,
               type: MyAvatarType.initials,
@@ -188,6 +192,8 @@ class _MyAvatarPageState extends State<MyAvatarPage> {
           MyAvatar(
             type: MyAvatarType.operation,
             avatars: avatarList,
+            semanticLabel: 'Team members',
+            addSemanticLabel: 'Add member',
             onTap: () {
               MyToast.info(title: 'On Add User Tap', context: context);
             },

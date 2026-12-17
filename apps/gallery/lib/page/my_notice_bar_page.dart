@@ -94,10 +94,13 @@ Widget _iconNoticeBar(BuildContext context) {
 }
 
 Widget _closeNoticeBar(BuildContext context) {
-  return const MyNoticeBar(
+  // A suffix icon with onSuffixTap is announced as "Close" by default and
+  // gets a 48 by 48 tap area.
+  return MyNoticeBar(
     content: 'This is a regular notification message',
     prefixIcon: Icons.info_rounded,
     suffixIcon: Icons.close,
+    onSuffixTap: () => MyToast.info(context: context, title: 'closed'),
   );
 }
 
@@ -208,6 +211,8 @@ Widget _tapNoticeBar(BuildContext context) {
     content: 'This is a regular notification message',
     prefixIcon: Icons.info_rounded,
     suffixIcon: LucideIcons.chevronRight,
+    // Names the tappable chevron for screen readers.
+    suffixSemanticLabel: 'Details',
     onTap: () {
       MyToast.info(context: context, title: 'tap:trigger');
     },

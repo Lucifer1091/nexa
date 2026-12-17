@@ -19,6 +19,12 @@ typedef MyNumberTickerBuilder = Widget Function(
 /// [curve]. Use the default constructor to show the value as text, or
 /// [MyNumberTicker.builder] to build any widget from it.
 ///
+/// Screen readers read the final value, not the numbers passed through while
+/// animating: the default constructor announces `formatter(number)`, and
+/// [MyNumberTicker.builder] announces [semanticsLabel] when given. When the
+/// platform asks for reduced motion ([MediaQuery.disableAnimations]) the
+/// value changes at once.
+///
 /// ```dart
 /// MyNumberTicker(
 ///   number: total,
@@ -37,7 +43,8 @@ class MyNumberTicker extends StatelessWidget {
     this.curve,
     this.style,
   }) : builder = null,
-       child = null;
+       child = null,
+       semanticsLabel = null;
 
   /// Creates a ticker that builds its content with [builder] from the animated
   /// number.
@@ -49,6 +56,7 @@ class MyNumberTicker extends StatelessWidget {
     this.child,
     this.duration,
     this.curve,
+    this.semanticsLabel,
   }) : formatter = null,
        style = null;
 
@@ -84,25 +92,37 @@ class MyNumberTicker extends StatelessWidget {
   /// Only used by the default constructor.
   final TextStyle? style;
 
+  /// What screen readers announce in place of the content built by
+  /// [builder], usually the final value as text.
+  ///
+  /// Only set by [MyNumberTicker.builder]. When null the built content is
+  /// read as it is.
+  final String? semanticsLabel;
+
   @override
   Widget build(BuildContext context) {
-    final duration = this.duration ?? const Duration(milliseconds: 500);
+    final duration = MediaQuery.maybeDisableAnimationsOf(context) ?? false
+        ? Duration.zero
+        : this.duration ?? const Duration(milliseconds: 500);
     final curve = this.curve ?? Curves.easeInOut;
 
     if (formatter != null) {
       final textStyle = style;
-      return MyAnimatedValueBuilder(
-        value: number.toDouble(),
-        duration: duration,
-        curve: curve,
-        initialValue: initialNumber?.toDouble(),
-        builder: (context, value, child) {
-          return MyText(formatter!(value), style: textStyle);
-        },
+      return _finalValueSemantics(
+        formatter!(number),
+        MyAnimatedValueBuilder(
+          value: number.toDouble(),
+          duration: duration,
+          curve: curve,
+          initialValue: initialNumber?.toDouble(),
+          builder: (context, value, child) {
+            return MyText(formatter!(value), style: textStyle);
+          },
+        ),
       );
     }
 
-    return MyAnimatedValueBuilder(
+    final animated = MyAnimatedValueBuilder(
       value: number.toDouble(),
       duration: duration,
       curve: curve,
@@ -110,6 +130,17 @@ class MyNumberTicker extends StatelessWidget {
       builder: (context, value, child) {
         return builder!(context, value, child);
       },
+      child: child,
+    );
+    final label = semanticsLabel;
+    return label == null ? animated : _finalValueSemantics(label, animated);
+  }
+
+  static Widget _finalValueSemantics(String label, Widget child) {
+    return Semantics(
+      container: true,
+      label: label,
+      excludeSemantics: true,
       child: child,
     );
   }

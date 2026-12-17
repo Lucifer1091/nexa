@@ -18,6 +18,9 @@ enum MySymbolType {
 ///
 /// The symbol is a bullet, an ordinal number or a custom widget, see
 /// [MySymbolType].
+///
+/// Bullets and custom symbols are decorative and hidden from screen readers;
+/// numbers are read before each item.
 class MyBulletList extends StatelessWidget {
   /// Creates a [MyBulletList].
   ///
@@ -126,7 +129,8 @@ class MyBulletList extends StatelessWidget {
   Widget _buildSymbol(int index, TextStyle symbolStyle) {
     switch (symbolType) {
       case MySymbolType.bullet:
-        return Text('\u2022', style: symbolStyle);
+        // Decorative: screen readers would otherwise read "bullet" per row.
+        return ExcludeSemantics(child: Text('\u2022', style: symbolStyle));
       case MySymbolType.numbered:
         final prefix = prefixText;
         final label = prefix == null || prefix.isEmpty
@@ -134,7 +138,8 @@ class MyBulletList extends StatelessWidget {
             : '$prefix ${index + 1}.';
         return Text(label, style: symbolStyle);
       case MySymbolType.custom:
-        return customSymbol ?? const SizedBox.shrink();
+        // Treated as decorative, like the bullet.
+        return ExcludeSemantics(child: customSymbol ?? const SizedBox.shrink());
     }
   }
 }

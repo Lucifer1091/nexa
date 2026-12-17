@@ -273,7 +273,8 @@ class MySwiper extends StatefulWidget {
   ///
   /// Autoplay pauses while the swiper cannot be seen: when its [TickerMode]
   /// is disabled (an offstage tab or a route covered by another), and while
-  /// the app is not resumed. It does not run at all when
+  /// the app is not resumed, and while keyboard focus is inside the swiper
+  /// or a mouse pointer is over it. It does not run at all when
   /// [MediaQueryData.disableAnimations] or
   /// [MediaQueryData.accessibleNavigation] is set. A
   /// [MySwiperController.startAutoplay] or [MySwiperController.stopAutoplay]
@@ -396,6 +397,27 @@ abstract class _SwiperAutoplayState extends State<MySwiper>
   /// Whether an accessibility service drives navigation.
   bool _accessibleNavigation = false;
 
+  /// Whether keyboard focus is inside the swiper (on an arrow, a pagination
+  /// dot or a focusable slide).
+  bool _focusWithin = false;
+
+  /// Whether a mouse pointer is over the swiper.
+  bool _hovered = false;
+
+  /// Pauses autoplay while focus is inside the swiper and resumes it after.
+  void _handleFocusWithin(bool focused) {
+    if (_focusWithin == focused) return;
+    _focusWithin = focused;
+    _handleAutoplay();
+  }
+
+  /// Pauses autoplay while a mouse pointer is over the swiper.
+  void _handleHover(bool hovered) {
+    if (_hovered == hovered) return;
+    _hovered = hovered;
+    _handleAutoplay();
+  }
+
   @override
   void initState() {
     super.initState();
@@ -467,7 +489,9 @@ abstract class _SwiperAutoplayState extends State<MySwiper>
         _tickerEnabled &&
         _appResumed &&
         !_disableAnimations &&
-        !_accessibleNavigation;
+        !_accessibleNavigation &&
+        !_focusWithin &&
+        !_hovered;
   }
 
   void _handleAutoplay() {
@@ -724,6 +748,22 @@ class _MySwiperState extends _SwiperAutoplayState {
 
   @override
   Widget build(BuildContext context) {
+    // Autoplay pauses while the user is on the swiper with the keyboard or
+    // the mouse, so moving content never runs under them (WCAG 2.2.2).
+    return Focus(
+      canRequestFocus: false,
+      skipTraversal: true,
+      includeSemantics: false,
+      onFocusChange: _handleFocusWithin,
+      child: MouseRegion(
+        onEnter: (_) => _handleHover(true),
+        onExit: (_) => _handleHover(false),
+        child: _buildContent(context),
+      ),
+    );
+  }
+
+  Widget _buildContent(BuildContext context) {
     final Widget swiper = _buildSwiper();
     final MySwiperPlugin? control = widget.control;
     final List<MySwiperPlugin> plugins = widget.plugins ?? const [];

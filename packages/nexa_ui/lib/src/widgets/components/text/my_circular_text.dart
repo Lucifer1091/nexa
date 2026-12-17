@@ -108,6 +108,7 @@ class MyCircularText extends StatelessWidget {
     this.radius = 125,
     this.position = MyCircularTextPosition.inside,
     this.backgroundPaint,
+    this.semanticsLabel,
   }) : assert(radius >= 0, 'Radius must be non-negative.');
 
   /// The texts that are drawn on the circle.
@@ -129,8 +130,26 @@ class MyCircularText extends StatelessWidget {
   /// stroke.
   final Paint? backgroundPaint;
 
+  /// What screen readers read for the painted text.
+  ///
+  /// Defaults to the texts of [children] joined with spaces.
+  final String? semanticsLabel;
+
   @override
   Widget build(BuildContext context) {
+    return Semantics(
+      container: true,
+      label:
+          semanticsLabel ??
+          children
+              .map((item) => item.text.text ?? '')
+              .where((text) => text.isNotEmpty)
+              .join(' '),
+      child: _buildPainted(context),
+    );
+  }
+
+  Widget _buildPainted(BuildContext context) {
     return FittedBox(
       child: SizedBox.fromSize(
         size: Size(2 * radius, 2 * radius),

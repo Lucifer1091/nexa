@@ -89,11 +89,32 @@ class MyWrapSideBarItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: onTap,
-      child: style == MySideBarStyle.normal
-          ? renderNormalItem(context)
-          : renderOutlineItem(context),
+    // One announcement per item: label, badge, selected and enabled state.
+    // The ink well makes it focusable and activatable with Enter and Space.
+    return MergeSemantics(
+      child: Semantics(
+        button: true,
+        selected: selected,
+        enabled: enabled,
+        child: Material(
+          type: MaterialType.transparency,
+          child: InkWell(
+            onTap: enabled ? onTap : null,
+            splashFactory: NoSplash.splashFactory,
+            highlightColor: Colors.transparent,
+            hoverColor: Colors.transparent,
+            child: ConstrainedBox(
+              // A tap target of at least 48 logical pixels at any text size.
+              constraints: const BoxConstraints(
+                minHeight: kMinInteractiveDimension,
+              ),
+              child: style == MySideBarStyle.normal
+                  ? renderNormalItem(context)
+                  : renderOutlineItem(context),
+            ),
+          ),
+        ),
+      ),
     );
   }
 
@@ -209,6 +230,8 @@ class MyWrapSideBarItem extends StatelessWidget {
   Widget renderLabel(BuildContext context) {
     return MyBadgeWrapper(
       badge: badge,
+      // The item merges its label, badge and state into one node itself.
+      mergeSemantics: false,
       top: 0,
       end: badge?.type == MyBadgeType.redPoint ? 4 : -4,
       child: MyText(

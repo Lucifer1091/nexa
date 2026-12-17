@@ -1,6 +1,8 @@
 import 'dart:async' show unawaited;
 
+import 'package:flutter/semantics.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:nexa_theme/nexa_theme.dart';
 
 import '../models/sliding_toast_setting.dart';
 import '../models/toast_controller.dart';
@@ -85,9 +87,18 @@ class _ToastSliderState extends State<ToastSlider>
   /// Is the toast clicked by the user
   bool isToastTapped = false;
 
+  /// Whether an accessibility service drives navigation, so the toast stays
+  /// until it is dismissed instead of timing out under the user.
+  bool _holdForAccessibility = false;
+
+  /// Whether the platform asked to reduce motion, so the toast appears and
+  /// disappears without sliding.
+  bool _disableAnimations = false;
+
   void _pauseTimer() => sizeController.stop();
 
   void _resumeTimer() {
+    if (_holdForAccessibility) return;
     if (sizeController.status != AnimationStatus.completed &&
         !sizeController.isAnimating) {
       unawaited(sizeController.forward());
@@ -136,10 +147,33 @@ class _ToastSliderState extends State<ToastSlider>
     sizeController.addStatusListener(animationListener);
   }
 
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _disableAnimations = MediaQuery.disableAnimationsOf(context);
+    if (_disableAnimations && slideController.isAnimating) {
+      slideController.value = 1;
+    }
+    final bool hold = MediaQuery.accessibleNavigationOf(context);
+    if (hold == _holdForAccessibility) return;
+    _holdForAccessibility = hold;
+    if (hold) {
+      _pauseTimer();
+    } else {
+      _resumeTimer();
+    }
+  }
+
+  /// Closes the toast now, as a swipe would; offered to screen readers.
+  void _dismiss() {
+    _pauseTimer();
+    widget.toastController.close();
+  }
+
   Future<void> animationListener(AnimationStatus status) async {
     if (status == AnimationStatus.completed) {
       // Wait for the reverse animation to complete
-      if (toastSetting.showReverseAnimation) {
+      if (toastSetting.showReverseAnimation && !_disableAnimations) {
         await slideController.reverse();
       }
 
@@ -201,6 +235,18 @@ class _ToastSliderState extends State<ToastSlider>
       );
     }
 
+    // Announced when it appears; screen reader users dismiss it with the
+    // custom action, as it does not time out for them.
+    child = Semantics(
+      container: true,
+      liveRegion: true,
+      customSemanticsActions: <CustomSemanticsAction, VoidCallback>{
+        CustomSemanticsAction(label: MyTranslations.of(context).dismiss):
+            _dismiss,
+      },
+      child: child,
+    );
+
     child = FadeTransition(opacity: fadeAnimation, child: child);
 
     final bool isTopAligned =
@@ -237,14 +283,16 @@ class _ToastSliderState extends State<ToastSlider>
   Widget _buildInteractiveChild(Widget child) {
     Widget interactiveChild = GestureDetector(
       // Execute onTapped function on tap
-      onTap: () {
-        if (!isToastTapped) {
-          widget.onTapped?.call();
-        }
-        if (widget.toastSetting.disableMultiTapping) {
-          isToastTapped = true;
-        }
-      },
+      onTap: widget.onTapped == null
+          ? null
+          : () {
+              if (!isToastTapped) {
+                widget.onTapped?.call();
+              }
+              if (widget.toastSetting.disableMultiTapping) {
+                isToastTapped = true;
+              }
+            },
       // Pause the animation on long press
       onLongPress: _pauseTimer,
       // Forward the animation when long press ends

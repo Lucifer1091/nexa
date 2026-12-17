@@ -4,7 +4,6 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:nexa_theme/nexa_theme.dart';
 
-import '../../../extensions/widget.dart';
 import '../text/my_text.dart';
 
 /// The visual style of a [MyBackTop].
@@ -33,6 +32,7 @@ class MyBackTop extends StatelessWidget {
     this.onTap,
     this.color,
     this.foreground,
+    this.semanticLabel,
   });
 
   /// The controller of the scrollable to animate to offset 0 on tap.
@@ -60,26 +60,74 @@ class MyBackTop extends StatelessWidget {
   /// foreground color.
   final Color? foreground;
 
+  /// The name screen readers announce for the button.
+  ///
+  /// Defaults to "Back to top" in English, else to the localized
+  /// [MyTranslations.top].
+  final String? semanticLabel;
+
+  String _label(BuildContext context) {
+    if (semanticLabel != null) return semanticLabel!;
+    final String top = MyTranslations.of(context).top;
+    return top == 'Top' ? 'Back to top' : top;
+  }
+
+  void _handleTap(BuildContext context) {
+    final controller = this.controller;
+    if (controller != null && controller.hasClients) {
+      if (MediaQuery.disableAnimationsOf(context)) {
+        // Reduced motion: go to the top at once.
+        controller.jumpTo(0);
+      } else {
+        unawaited(
+          controller.animateTo(
+            0,
+            duration: duration ?? Durations.medium2,
+            curve: Curves.easeIn,
+          ),
+        );
+      }
+    }
+
+    onTap?.call();
+  }
+
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: () {
-        if (controller != null && controller!.hasClients) {
-          unawaited(
-            controller!.animateTo(
-              0,
-              duration: duration ?? Durations.medium2,
-              curve: Curves.easeIn,
+    // One labelled, focusable button (Enter and Space press it) with a tap
+    // area of at least 48 by 48 logical pixels.
+    return Semantics(
+      button: true,
+      label: _label(context),
+      onTap: () => _handleTap(context),
+      excludeSemantics: true,
+      child: Material(
+        type: MaterialType.transparency,
+        child: InkWell(
+          onTap: () => _handleTap(context),
+          customBorder: const StadiumBorder(),
+          splashFactory: NoSplash.splashFactory,
+          highlightColor: Colors.transparent,
+          hoverColor: Colors.transparent,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(
+              minWidth: kMinInteractiveDimension,
+              minHeight: kMinInteractiveDimension,
             ),
-          );
-        }
-
-        onTap?.call();
-      },
-      child: style == MyBackTopStyle.circle
-          ? _buildCircleWidget(context)
-          : _buildHalfCircleWidget(context),
-    ).mouseRegion;
+            child: Align(
+              widthFactor: 1,
+              heightFactor: 1,
+              alignment: style == MyBackTopStyle.circle
+                  ? Alignment.center
+                  : AlignmentDirectional.centerEnd,
+              child: style == MyBackTopStyle.circle
+                  ? _buildCircleWidget(context)
+                  : _buildHalfCircleWidget(context),
+            ),
+          ),
+        ),
+      ),
+    );
   }
 
   Widget _buildCircleWidget(BuildContext context) {
@@ -93,28 +141,33 @@ class MyBackTop extends StatelessWidget {
         color: _getColor(context),
         boxShadow: MyBoxShadows.lg2,
       ),
+      // The fixed-size circle scales its content down at large text sizes
+      // rather than clipping it; the button is read by its label.
       child: Center(
-        child: Column(
-          children: [
-            Icon(
-              LucideIcons.arrowUpToLine,
-              size: 20,
-              color: _getForeground(context),
-            ),
-            Visibility(
-              visible: showText,
-              child: MyText(
-                MyTranslations.of(context).top,
-                maxLines: 1,
-                overflow: TextOverflow.visible,
-                style: TextStyle(
-                  fontSize: 10,
-                  color: _getForeground(context),
-                  fontWeight: FontWeight.w600,
+        child: FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Column(
+            children: [
+              Icon(
+                LucideIcons.arrowUpToLine,
+                size: 20,
+                color: _getForeground(context),
+              ),
+              Visibility(
+                visible: showText,
+                child: MyText(
+                  MyTranslations.of(context).top,
+                  maxLines: 1,
+                  overflow: TextOverflow.visible,
+                  style: TextStyle(
+                    fontSize: 10,
+                    color: _getForeground(context),
+                    fontWeight: FontWeight.w600,
+                  ),
                 ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
@@ -147,29 +200,33 @@ class MyBackTop extends StatelessWidget {
               visible: showText,
               child: SizedBox(
                 height: 32,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    MyText(
-                      MyTranslations.of(context).back,
-                      style: TextStyle(
-                        height: 1.2,
-                        fontSize: 10,
-                        color: _getForeground(context),
-                        fontWeight: FontWeight.w600,
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: AlignmentDirectional.centerStart,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      MyText(
+                        MyTranslations.of(context).back,
+                        style: TextStyle(
+                          height: 1.2,
+                          fontSize: 10,
+                          color: _getForeground(context),
+                          fontWeight: FontWeight.w600,
+                        ),
                       ),
-                    ),
-                    MyText(
-                      MyTranslations.of(context).top,
-                      style: TextStyle(
-                        height: 1.2,
-                        fontSize: 10,
-                        color: _getForeground(context),
-                        fontWeight: FontWeight.w600,
+                      MyText(
+                        MyTranslations.of(context).top,
+                        style: TextStyle(
+                          height: 1.2,
+                          fontSize: 10,
+                          color: _getForeground(context),
+                          fontWeight: FontWeight.w600,
+                        ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
               ),
             ),

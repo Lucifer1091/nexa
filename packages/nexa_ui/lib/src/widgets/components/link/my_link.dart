@@ -56,6 +56,10 @@ enum MyLinkSize {
 ///
 /// The link does not open [uri] itself; it passes [uri] to [onTap].
 ///
+/// Screen readers announce it as a link (with [uri] as its target), and it
+/// can be focused and activated with the keyboard. The prefix and suffix icons
+/// are decorative.
+///
 /// ```dart
 /// MyLink(
 ///   text: 'Terms of service',
@@ -196,6 +200,18 @@ class MyLink extends StatelessWidget {
   }
 
   Widget _buildLink(BuildContext context) {
+    // Screen readers announce a link (with its uri when given), not a
+    // button. Links are exempt from the minimum tap target size.
+    return Semantics(
+      container: true,
+      link: true,
+      linkUrl: uri,
+      enabled: enabled,
+      child: _buildInkWell(context),
+    );
+  }
+
+  Widget _buildInkWell(BuildContext context) {
     return InkWell(
       onTap: !enabled ? null : () => onTap?.call(uri),
       child: MyText(

@@ -54,6 +54,7 @@ class MyDropCapText extends StatelessWidget {
     this.overflow = TextOverflow.clip,
     this.maxLines,
     this.position,
+    this.semanticsLabel,
   });
 
   /// The full text to display.
@@ -107,11 +108,36 @@ class MyDropCapText extends StatelessWidget {
   /// Maximum number of lines for the paragraph.
   final int? maxLines;
 
+  /// What screen readers read for the text.
+  ///
+  /// The drop cap and the rest of the text are drawn as separate pieces;
+  /// they are read as one string, [data] without its inline markdown
+  /// markers, unless this is set.
+  final String? semanticsLabel;
+
   /// Overflow behavior for the paragraph.
   final TextOverflow overflow;
 
   @override
   Widget build(BuildContext context) {
+    final TextDirection textDirection =
+        this.textDirection ??
+        Directionality.maybeOf(context) ??
+        TextDirection.ltr;
+    // The baseline mode always parses the inline markdown.
+    final bool parses =
+        parseInlineMarkdown ||
+        (mode == MyDropCapMode.baseline && dropCap == null);
+    return Semantics(
+      container: true,
+      label:
+          semanticsLabel ?? (parses ? _MarkdownParser(data).plainText : data),
+      textDirection: textDirection,
+      child: ExcludeSemantics(child: _buildText(context)),
+    );
+  }
+
+  Widget _buildText(BuildContext context) {
     final TextDirection textDirection =
         this.textDirection ??
         Directionality.maybeOf(context) ??

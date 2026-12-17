@@ -101,6 +101,11 @@ class MyReadMoreText extends StatefulWidget {
   final TextScaler? textScaleFactor;
 
   /// An alternative semantics label for the text.
+  ///
+  /// When the text is trimmed, the whole widget is announced as a button with
+  /// an expanded state ("collapsed" or "expanded") whose action reads the
+  /// toggle text ("read more" or "read less"); it can be focused and toggled
+  /// with Enter or Space. The label defaults to the visible text.
   final String? semanticsLabel;
 
   /// Whether the text can be selected.
@@ -143,6 +148,7 @@ typedef _Measurement = ({
 /// The state of a [MyReadMoreText].
 class MyReadMoreTextState extends State<MyReadMoreText> {
   bool _readMore = true;
+  bool _focusHighlight = false;
   late final TapGestureRecognizer _linkRecognizer = TapGestureRecognizer()
     ..onTap = _onTapLink;
 
@@ -164,6 +170,46 @@ class MyReadMoreTextState extends State<MyReadMoreText> {
 
   void _onTapLink() {
     setState(() => _readMore = !_readMore);
+  }
+
+  /// Exposes trimmed text as a focusable disclosure button reading [shown],
+  /// toggled by Enter, Space or the screen reader's tap. Pointer taps still
+  /// go through the link span only.
+  Widget _withToggle(Widget text, String shown, String linkText) {
+    return Semantics(
+      container: true,
+      button: true,
+      expanded: !_readMore,
+      label: widget.semanticsLabel ?? shown,
+      textDirection: widget.textDirection,
+      onTapHint: linkText.trim(),
+      onTap: _onTapLink,
+      child: FocusableActionDetector(
+        actions: <Type, Action<Intent>>{
+          ActivateIntent: CallbackAction<ActivateIntent>(
+            onInvoke: (_) {
+              _onTapLink();
+              return null;
+            },
+          ),
+        },
+        onShowFocusHighlight: (value) {
+          if (value != _focusHighlight) {
+            setState(() => _focusHighlight = value);
+          }
+        },
+        child: DecoratedBox(
+          position: DecorationPosition.foreground,
+          decoration: _focusHighlight
+              ? BoxDecoration(
+                  border: Border.all(color: context.colorScheme.ring, width: 2),
+                  borderRadius: MyBorderRadius.small,
+                )
+              : const BoxDecoration(),
+          child: ExcludeSemantics(child: text),
+        ),
+      ),
+    );
   }
 
   /// Finds where to cut the text so the collapsed link fits on the last
@@ -268,14 +314,24 @@ class MyReadMoreTextState extends State<MyReadMoreText> {
         widget.trimCollapsedText ??
         ' ...${MyTranslations.of(context).readMore}';
 
+    final String linkText = _readMore
+        ? collapsedText
+        : widget.trimExpandedText ?? ' ${MyTranslations.of(context).readLess}';
     final TextSpan link = TextSpan(
-      text: _readMore
-          ? collapsedText
-          : widget.trimExpandedText ??
-                ' ${MyTranslations.of(context).readLess}',
+      text: linkText,
       style: linkStyle,
       recognizer: _linkRecognizer,
     );
+
+    // Untrimmed text, read as is or as [MyReadMoreText.semanticsLabel].
+    Widget plain(Widget text) {
+      if (widget.semanticsLabel == null) return text;
+      return Semantics(
+        textDirection: widget.textDirection,
+        label: widget.semanticsLabel,
+        child: ExcludeSemantics(child: text),
+      );
+    }
 
     Widget display(TextSpan textSpan) {
       if (widget.selectable) {
@@ -305,18 +361,23 @@ class MyReadMoreTextState extends State<MyReadMoreText> {
         // half.
         final Characters characters = widget.data.characters;
         if (widget.trimLength < characters.length) {
-          result = display(
-            TextSpan(
-              style: effectiveTextStyle,
-              text: _readMore
-                  ? characters.take(widget.trimLength).toString()
-                  : widget.data,
-              children: <TextSpan>[link],
+          final String shown = _readMore
+              ? characters.take(widget.trimLength).toString()
+              : widget.data;
+          return _withToggle(
+            display(
+              TextSpan(
+                style: effectiveTextStyle,
+                text: shown,
+                children: <TextSpan>[link],
+              ),
             ),
+            _readMore ? '$shown$_kEllipsis' : shown,
+            linkText,
           );
         } else {
-          result = display(
-            TextSpan(style: effectiveTextStyle, text: widget.data),
+          result = plain(
+            display(TextSpan(style: effectiveTextStyle, text: widget.data)),
           );
         }
       case MyTrimMode.line:
@@ -342,33 +403,32 @@ class MyReadMoreTextState extends State<MyReadMoreText> {
               maxWidth: constraints.maxWidth,
             ));
             if (!measurement.didExceedMaxLines) {
-              return display(
-                TextSpan(style: effectiveTextStyle, text: widget.data),
+              return plain(
+                display(TextSpan(style: effectiveTextStyle, text: widget.data)),
               );
             }
-            return display(
-              TextSpan(
-                style: effectiveTextStyle,
-                text: _readMore
-                    ? widget.data.substring(0, measurement.endIndex) +
-                          (measurement.linkLongerThanLine
-                              ? _kLineSeparator
-                              : '')
-                    : widget.data,
-                children: <TextSpan>[link],
+            final String shown = _readMore
+                ? widget.data.substring(0, measurement.endIndex)
+                : widget.data;
+            return _withToggle(
+              display(
+                TextSpan(
+                  style: effectiveTextStyle,
+                  text:
+                      shown +
+                      (_readMore && measurement.linkLongerThanLine
+                          ? _kLineSeparator
+                          : ''),
+                  children: <TextSpan>[link],
+                ),
               ),
+              _readMore ? '$shown$_kEllipsis' : shown,
+              linkText,
             );
           },
         );
     }
 
-    if (widget.semanticsLabel != null) {
-      result = Semantics(
-        textDirection: widget.textDirection,
-        label: widget.semanticsLabel,
-        child: ExcludeSemantics(child: result),
-      );
-    }
     return result;
   }
 }

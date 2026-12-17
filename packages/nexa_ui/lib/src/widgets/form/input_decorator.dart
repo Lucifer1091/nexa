@@ -9,7 +9,8 @@ import '../common/my_decoration.dart';
 /// Lays out a label, [child], description and error message in a column.
 ///
 /// The label, description and error styles come from [decoration] and fall
-/// back to the theme.
+/// back to the theme. The error is a live region, so screen readers read it
+/// when it appears.
 class MyInputDecorator extends StatelessWidget {
   /// Creates a [MyInputDecorator].
   const MyInputDecorator({
@@ -96,7 +97,15 @@ class MyInputDecorator extends StatelessWidget {
             padding:
                 effectiveDecoration.errorPadding ??
                 const EdgeInsets.only(top: 8),
-            child: DefaultTextStyle(style: effectiveErrorStyle, child: error!),
+            // A live region, so TalkBack reads the error when it appears.
+            child: Semantics(
+              container: true,
+              liveRegion: true,
+              child: DefaultTextStyle(
+                style: effectiveErrorStyle,
+                child: error!,
+              ),
+            ),
           ),
       ],
     );

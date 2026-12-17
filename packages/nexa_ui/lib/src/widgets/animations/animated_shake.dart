@@ -3,12 +3,17 @@ import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
 
+import '../common/a11y.dart';
+
 /// An iOS-style home-screen wiggle animation.
 ///
 /// This widget is useful for edit-mode states where an icon or tile needs a
 /// subtle continuous shake. The default motion mirrors the classic iOS icon
 /// jiggle: a very small alternating rotation with optional per-item delay so
 /// a grid can feel slightly staggered instead of perfectly synchronized.
+///
+/// The shake does not run while the platform asks to reduce motion
+/// ([MediaQueryData.disableAnimations]); [child] then stays still.
 class MyAnimatedShake extends StatefulWidget {
   /// Creates an [MyAnimatedShake].
   const MyAnimatedShake({
@@ -74,6 +79,8 @@ class _AnimatedShakeState extends State<MyAnimatedShake>
   late Animation<double> _offsetX;
   late Animation<double> _offsetY;
   Timer? _delayTimer;
+  bool _reduceMotion = false;
+  bool _initialized = false;
 
   @override
   void initState() {
@@ -84,7 +91,17 @@ class _AnimatedShakeState extends State<MyAnimatedShake>
       debugLabel: 'MyAnimatedShake',
     );
     _createAnimations();
-    _syncAnimation();
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final reduceMotion = myReduceMotionOf(context);
+    if (!_initialized || reduceMotion != _reduceMotion) {
+      _initialized = true;
+      _reduceMotion = reduceMotion;
+      _syncAnimation();
+    }
   }
 
   @override
@@ -178,9 +195,9 @@ class _AnimatedShakeState extends State<MyAnimatedShake>
   void _syncAnimation() {
     _delayTimer?.cancel();
 
-    if (widget.enabled) {
+    if (widget.enabled && !_reduceMotion) {
       void start() {
-        if (!mounted || !widget.enabled) return;
+        if (!mounted || !widget.enabled || _reduceMotion) return;
         unawaited(_controller.repeat());
       }
 
@@ -211,7 +228,7 @@ class _AnimatedShakeState extends State<MyAnimatedShake>
             curve: widget.settleCurve,
           )
           .then((_) {
-            if (!mounted || widget.enabled) return;
+            if (!mounted || (widget.enabled && !_reduceMotion)) return;
             _controller.value = 0;
           }),
     );

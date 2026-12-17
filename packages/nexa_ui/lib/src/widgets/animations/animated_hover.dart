@@ -2,7 +2,16 @@ import 'dart:async' show unawaited;
 
 import 'package:material_ui/material_ui.dart';
 
+import '../common/a11y.dart';
+
 /// Adds a tilt-and-depth hover effect around a custom child.
+///
+/// The tilt, depth and glow follow the pointer; they are turned off while the
+/// platform asks to reduce motion ([MediaQueryData.disableAnimations]).
+///
+/// When [onTap] is set the surface is a button for screen readers (labelled
+/// by [semanticsLabel] or its content), takes keyboard focus with a focus
+/// ring and is activated with Enter or Space.
 class MyAnimatedHover extends StatefulWidget {
   /// Creates an [MyAnimatedHover].
   ///
@@ -14,6 +23,7 @@ class MyAnimatedHover extends StatefulWidget {
     this.depth = 0,
     this.depthColor = Colors.transparent,
     this.shadow,
+    this.semanticsLabel,
   }) : assert(depth >= 0, 'depth must be greater than or equal to zero.');
 
   /// Builds the content that reacts to hover state changes.
@@ -28,8 +38,13 @@ class MyAnimatedHover extends StatefulWidget {
   /// Shadow painted behind the hover surface.
   final BoxShadow? shadow;
 
-  /// Called when the surface is tapped.
+  /// Called when the surface is tapped or activated with the keyboard.
   final GestureTapCallback? onTap;
+
+  /// The label screen readers announce for the surface when [onTap] is set.
+  ///
+  /// When null, the text of the content is read.
+  final String? semanticsLabel;
 
   @override
   State<MyAnimatedHover> createState() => _AnimatedHoverState();
@@ -93,8 +108,40 @@ class _AnimatedHoverState extends State<MyAnimatedHover>
     super.dispose();
   }
 
+  bool _showFocusRing = false;
+
   @override
   Widget build(BuildContext context) {
+    final onTap = widget.onTap;
+    final content = _buildContent(context);
+    if (onTap == null) return content;
+
+    return Semantics(
+      button: true,
+      label: widget.semanticsLabel,
+      child: FocusableActionDetector(
+        onShowFocusHighlight: (value) {
+          if (value != _showFocusRing) setState(() => _showFocusRing = value);
+        },
+        actions: <Type, Action<Intent>>{
+          ActivateIntent: CallbackAction<ActivateIntent>(
+            onInvoke: (_) {
+              onTap();
+              return null;
+            },
+          ),
+        },
+        child: MyFocusRing(
+          visible: _showFocusRing,
+          borderRadius: _outerBorderRadius,
+          child: content,
+        ),
+      ),
+    );
+  }
+
+  Widget _buildContent(BuildContext context) {
+    final reduceMotion = myReduceMotionOf(context);
     return LayoutBuilder(
       builder: (BuildContext context, BoxConstraints constraints) {
         final size = constraints.biggest;
@@ -145,7 +192,8 @@ class _AnimatedHoverState extends State<MyAnimatedHover>
                               pointer: pointer,
                               size: size,
                               depth: widget.depth,
-                              isDefaultPosition: interaction.isDefaultPosition,
+                              isDefaultPosition:
+                                  interaction.isDefaultPosition || reduceMotion,
                             );
 
                             return Transform(
@@ -178,7 +226,8 @@ class _AnimatedHoverState extends State<MyAnimatedHover>
                                               child: AnimatedOpacity(
                                                 opacity:
                                                     interaction
-                                                        .isDefaultPosition
+                                                            .isDefaultPosition ||
+                                                        reduceMotion
                                                     ? 0
                                                     : 1,
                                                 duration: _glowFadeDuration,

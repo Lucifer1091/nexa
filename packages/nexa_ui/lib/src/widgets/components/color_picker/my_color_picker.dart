@@ -10,8 +10,11 @@ import 'package:material_ui/material_ui.dart';
 import 'package:nexa_core/nexa_core.dart' show MyScopeFunctions;
 import 'package:nexa_theme/nexa_theme.dart';
 
+import '../../builders/focusable_control_builder.dart';
+import '../../common/my_decorator.dart';
 import '../../common/portal.dart';
 import '../../form/field.dart';
+import '../../form/focusable.dart';
 import '../../packages/gap/src/widgets/gap.dart';
 import '../button/my_button.dart';
 import '../dialog/my_dialog.dart';
@@ -518,6 +521,75 @@ class _MyEyeDropperInherited extends InheritedWidget {
       state != oldWidget.state;
 }
 
+/// What screen readers announce for the parts of a [MyColorPicker] panel
+/// that have no visible text.
+///
+/// Every string defaults to English; pass translated ones through
+/// [MyColorPicker.semanticLabels].
+@immutable
+class MyColorPickerSemanticLabels {
+  /// Creates the labels, each defaulting to English.
+  const MyColorPickerSemanticLabels({
+    this.hue = 'Hue',
+    this.opacity = 'Opacity',
+    this.colorPlane = 'Color',
+    this.saturation = 'Saturation',
+    this.brightness = 'Brightness',
+    this.lightness = 'Lightness',
+    this.pickFromScreen = 'Pick a color from the screen',
+    this.recentColors = 'Recent colors',
+  });
+
+  /// The label of the hue slider.
+  final String hue;
+
+  /// The label of the opacity slider.
+  final String opacity;
+
+  /// The label of the saturation and brightness (or lightness) plane.
+  final String colorPlane;
+
+  /// The name of the saturation in the value of the plane.
+  final String saturation;
+
+  /// The name of the brightness in the value of the plane, in the RGB, HSV
+  /// and hex modes.
+  final String brightness;
+
+  /// The name of the lightness in the value of the plane, in the HSL mode.
+  final String lightness;
+
+  /// The label of the eye dropper button.
+  final String pickFromScreen;
+
+  /// The label of the button that shows the recent colors.
+  final String recentColors;
+
+  @override
+  bool operator ==(Object other) =>
+      other is MyColorPickerSemanticLabels &&
+      other.hue == hue &&
+      other.opacity == opacity &&
+      other.colorPlane == colorPlane &&
+      other.saturation == saturation &&
+      other.brightness == brightness &&
+      other.lightness == lightness &&
+      other.pickFromScreen == pickFromScreen &&
+      other.recentColors == recentColors;
+
+  @override
+  int get hashCode => Object.hash(
+    hue,
+    opacity,
+    colorPlane,
+    saturation,
+    brightness,
+    lightness,
+    pickFromScreen,
+    recentColors,
+  );
+}
+
 /// A control for choosing a color, with RGB, HSL, HSV and hex inputs.
 ///
 /// Depending on [presentation] it is shown as a color swatch that opens the
@@ -552,6 +624,7 @@ class MyColorPicker extends StatefulWidget {
     this.popoverPadding,
     this.popoverGroupId,
     this.width,
+    this.semanticLabels = const MyColorPickerSemanticLabels(),
   });
 
   /// The current color.
@@ -617,6 +690,15 @@ class MyColorPicker extends StatefulWidget {
 
   /// The width of the swatch button; not used by the inline presentation.
   final double? width;
+
+  /// What screen readers announce for the sliders, the color plane and the
+  /// icon buttons of the panel.
+  ///
+  /// The sliders and the plane are adjustable: screen readers change them in
+  /// steps, and with the keyboard the arrow keys move them by one step and
+  /// page up and page down by ten. Recent colors are read as their hex value
+  /// and are selected when they match the color.
+  final MyColorPickerSemanticLabels semanticLabels;
 
   /// Lets the user pick a color from the screen and returns it.
   ///
@@ -775,6 +857,7 @@ class _MyColorPickerState extends State<MyColorPicker> {
                               ),
                               const MyGap(16),
                               _MyColorPickerPanel(
+                                semanticLabels: widget.semanticLabels,
                                 value: draft,
                                 initialMode: widget.initialMode,
                                 showAlpha: widget.showAlpha,
@@ -800,31 +883,46 @@ class _MyColorPickerState extends State<MyColorPicker> {
                               Row(
                                 children: [
                                   if (widget.enableEyeDropper)
-                                    MyButton(
-                                      key: const Key(
-                                        'my-color-picker-dialog-eye-dropper',
-                                      ),
-                                      type: MyButtonType.outline,
-                                      shape: MyButtonShape.square,
-                                      icon: LucideIcons.pipette,
+                                    _LabelledIconButton(
+                                      label:
+                                          widget.semanticLabels.pickFromScreen,
                                       onTap: () => Navigator.of(context).pop(
                                         _ColorPickerDialogResult.pick(draft),
+                                      ),
+                                      child: MyButton(
+                                        key: const Key(
+                                          'my-color-picker-dialog-eye-dropper',
+                                        ),
+                                        type: MyButtonType.outline,
+                                        shape: MyButtonShape.square,
+                                        icon: LucideIcons.pipette,
+                                        onTap: () => Navigator.of(context).pop(
+                                          _ColorPickerDialogResult.pick(draft),
+                                        ),
                                       ),
                                     ),
                                   if (widget.enableEyeDropper) const MyGap(8),
                                   if (widget.showHistory)
-                                    MyButton(
-                                      key: const Key(
-                                        'my-color-picker-dialog-history',
-                                      ),
-                                      type: showHistoryView
-                                          ? MyButtonType.primary
-                                          : MyButtonType.outline,
-                                      shape: MyButtonShape.square,
-                                      icon: LucideIcons.history,
+                                    _LabelledIconButton(
+                                      label: widget.semanticLabels.recentColors,
+                                      toggled: showHistoryView,
                                       onTap: () => setDialogState(
                                         () =>
                                             showHistoryView = !showHistoryView,
+                                      ),
+                                      child: MyButton(
+                                        key: const Key(
+                                          'my-color-picker-dialog-history',
+                                        ),
+                                        type: showHistoryView
+                                            ? MyButtonType.primary
+                                            : MyButtonType.outline,
+                                        shape: MyButtonShape.square,
+                                        icon: LucideIcons.history,
+                                        onTap: () => setDialogState(
+                                          () => showHistoryView =
+                                              !showHistoryView,
+                                        ),
                                       ),
                                     ),
                                   const Spacer(),
@@ -881,6 +979,7 @@ class _MyColorPickerState extends State<MyColorPicker> {
     Future<void> Function()? onEyeDropperRequested,
   }) {
     return _MyColorPickerPanel(
+      semanticLabels: widget.semanticLabels,
       value: _effectiveValue,
       initialMode: widget.initialMode,
       showAlpha: widget.showAlpha,
@@ -1052,7 +1151,7 @@ class _ColorPickerTrigger extends StatelessWidget {
           )
         : swatch;
 
-    return MyButton(
+    final button = MyButton(
       enabled: enabled,
       type: MyButtonType.outline,
       shape: MyButtonShape.rectangle,
@@ -1062,6 +1161,14 @@ class _ColorPickerTrigger extends StatelessWidget {
           : const EdgeInsets.all(3),
       onTap: onTap,
       child: child,
+    );
+    return _LabelledIconButton(
+      label:
+          '${MyTranslations.of(context).selectColor}, '
+          '${_formatColor(color, showAlpha: showAlpha)}',
+      enabled: enabled,
+      onTap: onTap,
+      child: button,
     );
   }
 }
@@ -1084,8 +1191,10 @@ class _MyColorPickerPanel extends StatefulWidget {
     this.onChanging,
     this.onEdited,
     this.onEditCommitted,
+    this.semanticLabels = const MyColorPickerSemanticLabels(),
   });
 
+  final MyColorPickerSemanticLabels semanticLabels;
   final Color value;
   final MyColorPickerMode initialMode;
   final bool showAlpha;
@@ -1209,6 +1318,7 @@ class _MyColorPickerPanelState extends State<_MyColorPickerPanel> {
   Widget _buildPlane() {
     return RepaintBoundary(
       child: _ColorPlane(
+        labels: widget.semanticLabels,
         color: _value,
         hsv: _hsv,
         mode: _mode,
@@ -1238,6 +1348,7 @@ class _MyColorPickerPanelState extends State<_MyColorPickerPanel> {
                 width: 24,
                 child: RepaintBoundary(
                   child: _HueSlider(
+                    label: widget.semanticLabels.hue,
                     color: _value,
                     hsv: _hsv,
                     axis: Axis.vertical,
@@ -1252,6 +1363,7 @@ class _MyColorPickerPanelState extends State<_MyColorPickerPanel> {
                   width: 24,
                   child: RepaintBoundary(
                     child: _AlphaSlider(
+                      label: widget.semanticLabels.opacity,
                       color: _value,
                       axis: Axis.vertical,
                       onChanging: _emitChanging,
@@ -1302,6 +1414,7 @@ class _MyColorPickerPanelState extends State<_MyColorPickerPanel> {
             height: 24,
             child: RepaintBoundary(
               child: _HueSlider(
+                label: widget.semanticLabels.hue,
                 color: _value,
                 hsv: _hsv,
                 axis: Axis.horizontal,
@@ -1316,6 +1429,7 @@ class _MyColorPickerPanelState extends State<_MyColorPickerPanel> {
               height: 24,
               child: RepaintBoundary(
                 child: _AlphaSlider(
+                  label: widget.semanticLabels.opacity,
                   color: _value,
                   axis: Axis.horizontal,
                   onChanging: _emitChanging,
@@ -1346,22 +1460,33 @@ class _MyColorPickerPanelState extends State<_MyColorPickerPanel> {
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
         if (showEyeDropper)
-          MyButton(
-            key: const Key('my-color-picker-eye-dropper'),
-            height: 40,
-            width: 40,
-            type: MyButtonType.outline,
-            shape: MyButtonShape.square,
-            icon: LucideIcons.pipette,
+          _LabelledIconButton(
+            label: widget.semanticLabels.pickFromScreen,
             onTap: _pickFromScreen,
+            child: MyButton(
+              key: const Key('my-color-picker-eye-dropper'),
+              height: 40,
+              width: 40,
+              type: MyButtonType.outline,
+              shape: MyButtonShape.square,
+              icon: LucideIcons.pipette,
+              onTap: _pickFromScreen,
+            ),
           ),
         if (showHistoryToggle)
-          MyButton(
-            key: const Key('my-color-picker-history-toggle'),
-            type: _historyVisible ? MyButtonType.primary : MyButtonType.outline,
-            shape: MyButtonShape.square,
-            icon: LucideIcons.history,
+          _LabelledIconButton(
+            label: widget.semanticLabels.recentColors,
+            toggled: _historyVisible,
             onTap: () => setState(() => _showHistory = !_showHistory),
+            child: MyButton(
+              key: const Key('my-color-picker-history-toggle'),
+              type: _historyVisible
+                  ? MyButtonType.primary
+                  : MyButtonType.outline,
+              shape: MyButtonShape.square,
+              icon: LucideIcons.history,
+              onTap: () => setState(() => _showHistory = !_showHistory),
+            ),
           ),
         Expanded(
           child: _ColorInputs(
@@ -1754,6 +1879,7 @@ class _TextValueInputState extends State<_TextValueInput> {
 
 class _ColorPlane extends StatefulWidget {
   const _ColorPlane({
+    required this.labels,
     required this.color,
     required this.hsv,
     required this.mode,
@@ -1766,6 +1892,7 @@ class _ColorPlane extends StatefulWidget {
   final MyColorPickerMode mode;
   final ValueChanged<HSVColor>? onChanging;
   final ValueChanged<HSVColor>? onChanged;
+  final MyColorPickerSemanticLabels labels;
 
   @override
   State<_ColorPlane> createState() => _ColorPlaneState();
@@ -1800,8 +1927,63 @@ class _ColorPlaneState extends State<_ColorPlane> {
     if (next != null) widget.onChanged?.call(next);
   }
 
+  /// The horizontal (brightness or lightness) and vertical (saturation)
+  /// position of the color on the plane, each from 0 to 1.
+  (double, double) get _position {
+    final hsv = widget.hsv;
+    if (widget.mode == MyColorPickerMode.hsl) {
+      final hsl = _hsvToHsl(hsv);
+      return (hsl.lightness, hsl.saturation);
+    }
+    return (hsv.value, hsv.saturation);
+  }
+
+  HSVColor _colorAtPosition(double x, double y) {
+    final hsv = widget.hsv;
+    final dx = x.clamp(0.0, 1.0);
+    final dy = y.clamp(0.0, 1.0);
+    return switch (widget.mode) {
+      MyColorPickerMode.hsl => _hslToHsv(
+        HSLColor.fromAHSL(hsv.alpha, hsv.hue, dy, dx),
+      ),
+      _ => HSVColor.fromAHSV(hsv.alpha, hsv.hue, dy, dx),
+    };
+  }
+
+  String _describe(double x, double y) {
+    final labels = widget.labels;
+    final xName = widget.mode == MyColorPickerMode.hsl
+        ? labels.lightness
+        : labels.brightness;
+    return '${labels.saturation} ${_percent(y)}, $xName ${_percent(x)}';
+  }
+
   @override
   Widget build(BuildContext context) {
+    final (x, y) = _position;
+    void moveTo(double nx, double ny) =>
+        widget.onChanged?.call(_colorAtPosition(nx, ny));
+    return _Adjustable(
+      label: widget.labels.colorPlane,
+      value: _describe(x, y),
+      increasedValue: _describe((x + 0.1).clamp(0, 1), y),
+      decreasedValue: _describe((x - 0.1).clamp(0, 1), y),
+      onIncrease: () => moveTo(x + 0.1, y),
+      onDecrease: () => moveTo(x - 0.1, y),
+      // Left and right move along the brightness (or lightness), up and down
+      // along the saturation, as on the plane, whatever the text direction.
+      keys: {
+        LogicalKeyboardKey.arrowRight: (step) => moveTo(x + step, y),
+        LogicalKeyboardKey.arrowLeft: (step) => moveTo(x - step, y),
+        LogicalKeyboardKey.arrowDown: (step) => moveTo(x, y + step),
+        LogicalKeyboardKey.arrowUp: (step) => moveTo(x, y - step),
+      },
+      radius: MyBorderRadius.medium,
+      child: _buildPlane(context),
+    );
+  }
+
+  Widget _buildPlane(BuildContext context) {
     return LayoutBuilder(
       builder: (context, constraints) {
         final size = Size(constraints.maxWidth, constraints.maxHeight);
@@ -1838,6 +2020,7 @@ class _ColorPlaneState extends State<_ColorPlane> {
 
 class _HueSlider extends StatefulWidget {
   const _HueSlider({
+    required this.label,
     required this.color,
     required this.hsv,
     required this.axis,
@@ -1850,6 +2033,7 @@ class _HueSlider extends StatefulWidget {
   final Axis axis;
   final ValueChanged<HSVColor>? onChanging;
   final ValueChanged<HSVColor>? onChanged;
+  final String label;
 
   @override
   State<_HueSlider> createState() => _HueSliderState();
@@ -1878,6 +2062,24 @@ class _HueSliderState extends State<_HueSlider> {
   @override
   Widget build(BuildContext context) {
     final hue = widget.hsv.hue / 360;
+    String describe(double value) => '${value.round()}°';
+    final degrees = widget.hsv.hue;
+    void moveTo(double value) =>
+        widget.onChanged?.call(widget.hsv.withHue(value.clamp(0.0, 360.0)));
+    return _Adjustable(
+      label: widget.label,
+      value: describe(degrees),
+      increasedValue: describe(math.min(360, degrees + 10)),
+      decreasedValue: describe(math.max(0, degrees - 10)),
+      onIncrease: () => moveTo(degrees + 10),
+      onDecrease: () => moveTo(degrees - 10),
+      keys: _sliderKeys(context, (delta) => moveTo(degrees + delta * 360)),
+      radius: MyBorderRadius.small,
+      child: _buildSlider(context, hue),
+    );
+  }
+
+  Widget _buildSlider(BuildContext context, double hue) {
     return LayoutBuilder(
       builder: (context, constraints) {
         final size = Size(constraints.maxWidth, constraints.maxHeight);
@@ -1912,6 +2114,7 @@ class _HueSliderState extends State<_HueSlider> {
 
 class _AlphaSlider extends StatefulWidget {
   const _AlphaSlider({
+    required this.label,
     required this.color,
     required this.axis,
     this.onChanging,
@@ -1922,6 +2125,7 @@ class _AlphaSlider extends StatefulWidget {
   final Axis axis;
   final ValueChanged<Color>? onChanging;
   final ValueChanged<Color>? onChanged;
+  final String label;
 
   @override
   State<_AlphaSlider> createState() => _AlphaSliderState();
@@ -1949,6 +2153,24 @@ class _AlphaSliderState extends State<_AlphaSlider> {
 
   @override
   Widget build(BuildContext context) {
+    final alpha = widget.color.a;
+    void moveTo(double value) => widget.onChanged?.call(
+      widget.color.withValues(alpha: value.clamp(0.0, 1.0)),
+    );
+    return _Adjustable(
+      label: widget.label,
+      value: _percent(alpha),
+      increasedValue: _percent(math.min(1, alpha + 0.1)),
+      decreasedValue: _percent(math.max(0, alpha - 0.1)),
+      onIncrease: () => moveTo(alpha + 0.1),
+      onDecrease: () => moveTo(alpha - 0.1),
+      keys: _sliderKeys(context, (delta) => moveTo(alpha + delta)),
+      radius: MyBorderRadius.small,
+      child: _buildSlider(context),
+    );
+  }
+
+  Widget _buildSlider(BuildContext context) {
     return LayoutBuilder(
       builder: (context, constraints) {
         final size = Size(constraints.maxWidth, constraints.maxHeight);
@@ -2027,22 +2249,34 @@ class _ColorHistoryGrid extends StatelessWidget {
               );
             }
             final color = colors[index];
-            return GestureDetector(
+            final selected = color == selectedColor;
+            return MyFocusableControlBuilder(
               key: Key('my-color-picker-history-color-$index'),
-              onTap: () => onSelected(color),
-              child: DecoratedBox(
-                decoration: BoxDecoration(
-                  borderRadius: MyBorderRadius.small,
-                  border: Border.all(
-                    color: color == selectedColor
-                        ? context.colorScheme.primary
-                        : context.colorScheme.border,
-                    width: color == selectedColor ? 2 : 1,
+              onPressed: () => onSelected(color),
+              builder: (context, control) => Semantics(
+                container: true,
+                button: true,
+                selected: selected,
+                label: _formatColor(color, showAlpha: color.a < 1),
+                child: MyDecorator(
+                  focused: control.showFocusHighlight,
+                  offset: 1,
+                  radius: MyBorderRadius.small,
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      borderRadius: MyBorderRadius.small,
+                      border: Border.all(
+                        color: color == selectedColor
+                            ? context.colorScheme.primary
+                            : context.colorScheme.border,
+                        width: color == selectedColor ? 2 : 1,
+                      ),
+                    ),
+                    child: Padding(
+                      padding: const EdgeInsets.all(3),
+                      child: _ColorSwatch(color: color),
+                    ),
                   ),
-                ),
-                child: Padding(
-                  padding: const EdgeInsets.all(3),
-                  child: _ColorSwatch(color: color),
                 ),
               ),
             );
@@ -2445,5 +2679,151 @@ extension _SqrtFloor on int {
       side++;
     }
     return side;
+  }
+}
+
+String _percent(double ratio) => '${(ratio * 100).round()}%';
+
+/// The keys of a slider, calling [move] with the change of its value, from
+/// 0 to 1 over the whole slider: the arrow keys move a hundredth, page up and
+/// page down a tenth. Up and the arrow towards the reading end increase.
+Map<LogicalKeyboardKey, void Function(double step)> _sliderKeys(
+  BuildContext context,
+  void Function(double delta) move,
+) {
+  final rtl = Directionality.maybeOf(context) == TextDirection.rtl;
+  return {
+    LogicalKeyboardKey.arrowUp: move,
+    LogicalKeyboardKey.arrowDown: (step) => move(-step),
+    if (rtl) ...{
+      LogicalKeyboardKey.arrowLeft: move,
+      LogicalKeyboardKey.arrowRight: (step) => move(-step),
+    } else ...{
+      LogicalKeyboardKey.arrowRight: move,
+      LogicalKeyboardKey.arrowLeft: (step) => move(-step),
+    },
+  };
+}
+
+/// An adjustable control (a slider or the color plane) for screen readers
+/// and the keyboard.
+///
+/// Screen readers read [label] and [value] and change it with [onIncrease]
+/// and [onDecrease]. It can be focused with the keyboard, showing a focus
+/// ring; each key of [keys] calls its callback with a step of 0.01, or 0.1
+/// together with page up or page down standing in for up and down.
+class _Adjustable extends StatelessWidget {
+  const _Adjustable({
+    required this.label,
+    required this.value,
+    required this.increasedValue,
+    required this.decreasedValue,
+    required this.onIncrease,
+    required this.onDecrease,
+    required this.keys,
+    required this.radius,
+    required this.child,
+  });
+
+  final String label;
+  final String value;
+  final String increasedValue;
+  final String decreasedValue;
+  final VoidCallback onIncrease;
+  final VoidCallback onDecrease;
+  final Map<LogicalKeyboardKey, void Function(double step)> keys;
+  final BorderRadius radius;
+  final Widget child;
+
+  KeyEventResult _handleKey(FocusNode node, KeyEvent event) {
+    if (event is! KeyDownEvent && event is! KeyRepeatEvent) {
+      return KeyEventResult.ignored;
+    }
+    final key = event.logicalKey;
+    if (key == LogicalKeyboardKey.pageUp) {
+      keys[LogicalKeyboardKey.arrowUp]?.call(0.1);
+      return KeyEventResult.handled;
+    }
+    if (key == LogicalKeyboardKey.pageDown) {
+      keys[LogicalKeyboardKey.arrowDown]?.call(0.1);
+      return KeyEventResult.handled;
+    }
+    final callback = keys[key];
+    if (callback == null) return KeyEventResult.ignored;
+    callback(0.01);
+    return KeyEventResult.handled;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return MyFocusable(
+      onKeyEvent: _handleKey,
+      includeSemantics: false,
+      builder: (context, focused, child) => Semantics(
+        container: true,
+        slider: true,
+        focusable: true,
+        focused: focused,
+        label: label,
+        value: value,
+        increasedValue: increasedValue,
+        decreasedValue: decreasedValue,
+        onIncrease: onIncrease,
+        onDecrease: onDecrease,
+        excludeSemantics: true,
+        child: MyDecorator(
+          focused: focused,
+          offset: 2,
+          radius: radius,
+          child: child,
+        ),
+      ),
+      child: child,
+    );
+  }
+}
+
+/// An icon button with a [label] for screen readers, replacing the button's
+/// own semantics, and a tap area of at least [kMinInteractiveDimension]
+/// square.
+class _LabelledIconButton extends StatelessWidget {
+  const _LabelledIconButton({
+    required this.label,
+    required this.child,
+    this.onTap,
+    this.enabled = true,
+    this.toggled,
+  });
+
+  final String label;
+  final VoidCallback? onTap;
+  final bool enabled;
+  final bool? toggled;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final VoidCallback? action = enabled ? onTap : null;
+    return Semantics(
+      container: true,
+      button: true,
+      enabled: enabled,
+      toggled: toggled,
+      label: label,
+      onTap: action,
+      excludeSemantics: true,
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        excludeFromSemantics: true,
+        onTap: action,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(
+            minWidth: kMinInteractiveDimension,
+            minHeight: kMinInteractiveDimension,
+          ),
+          child: Align(widthFactor: 1, heightFactor: 1, child: child),
+        ),
+      ),
+    );
   }
 }

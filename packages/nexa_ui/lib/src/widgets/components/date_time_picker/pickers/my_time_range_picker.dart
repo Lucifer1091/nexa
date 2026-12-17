@@ -145,10 +145,17 @@ class _MyTimeRangeDialogState extends State<MyTimeRangeDialog>
           restorationId: 'start_time_picker',
         ),
         const MyGap(24),
-        MyDialogShrinkButtons(
-          leadingBtn: left,
-          trailingBtn: right,
-          padding: EdgeInsets.zero,
+        // The pages have a fixed height: keep the buttons' tap area to
+        // their painted size.
+        Theme(
+          data: Theme.of(
+            context,
+          ).copyWith(materialTapTargetSize: MaterialTapTargetSize.shrinkWrap),
+          child: MyDialogShrinkButtons(
+            leadingBtn: left,
+            trailingBtn: right,
+            padding: EdgeInsets.zero,
+          ),
         ),
         const MyGap(24),
       ],
@@ -179,10 +186,17 @@ class _MyTimeRangeDialogState extends State<MyTimeRangeDialog>
           restorationId: 'end_time_picker',
         ),
         const MyGap(24),
-        MyDialogShrinkButtons(
-          leadingBtn: left,
-          trailingBtn: right,
-          padding: EdgeInsets.zero,
+        // The pages have a fixed height: keep the buttons' tap area to
+        // their painted size.
+        Theme(
+          data: Theme.of(
+            context,
+          ).copyWith(materialTapTargetSize: MaterialTapTargetSize.shrinkWrap),
+          child: MyDialogShrinkButtons(
+            leadingBtn: left,
+            trailingBtn: right,
+            padding: EdgeInsets.zero,
+          ),
         ),
         const MyGap(24),
       ],

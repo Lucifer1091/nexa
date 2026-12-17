@@ -191,6 +191,9 @@ abstract class _MyPopupBaseState<T extends _MyPopupBasePanel> extends State<T>
 
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
+      // Decorative for screen readers: the content and the header actions
+      // are reachable without dragging.
+      excludeFromSemantics: true,
       onVerticalDragUpdate: _handleDragUpdate,
       onVerticalDragEnd: _handleDragEnd,
       onDoubleTap: () => _toggleFullscreen(!_isFullscreen),
@@ -376,15 +379,18 @@ class _MyPopupBottomDisplayPanelState
           ? AlignmentDirectional.centerStart
           : Alignment.center,
       padding: const EdgeInsets.symmetric(horizontal: 16),
-      child: MyText(
-        widget.title ?? '',
-        textColor: widget.titleColor ?? MyColors.neutral.shade900,
-        style: context.textTheme.titleLarge.copyWith(
-          fontSize: widget.titleFontSize,
+      child: _PopupTitle(
+        title: widget.title,
+        child: MyText(
+          widget.title ?? '',
+          textColor: widget.titleColor ?? MyColors.neutral.shade900,
+          style: context.textTheme.titleLarge.copyWith(
+            fontSize: widget.titleFontSize,
+          ),
+          fontWeight: FontWeight.w700,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
         ),
-        fontWeight: FontWeight.w700,
-        maxLines: 1,
-        overflow: TextOverflow.ellipsis,
       ),
     );
 
@@ -404,6 +410,8 @@ class _MyPopupBottomDisplayPanelState
             child: IconButton(
               icon: Icon(
                 Icons.close_rounded,
+                semanticLabel: MaterialLocalizations.of(context)
+                    .closeButtonTooltip,
                 color: widget.closeColor,
                 size: widget.closeSize,
               ),
@@ -525,15 +533,18 @@ class _MyPopupBottomConfirmPanelState
           ),
           Expanded(
             child: Center(
-              child: MyText(
-                widget.title ?? '',
-                textColor: widget.titleColor ?? MyColors.neutral.shade900,
-                style: context.textTheme.titleLarge.copyWith(
-                  fontSize: widget.titleFontSize,
+              child: _PopupTitle(
+                title: widget.title,
+                child: MyText(
+                  widget.title ?? '',
+                  textColor: widget.titleColor ?? MyColors.neutral.shade900,
+                  style: context.textTheme.titleLarge.copyWith(
+                    fontSize: widget.titleFontSize,
+                  ),
+                  fontWeight: FontWeight.w700,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
                 ),
-                fontWeight: FontWeight.w700,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
               ),
             ),
           ),
@@ -553,29 +564,41 @@ class _MyPopupBottomConfirmPanelState
     required Color color,
     required VoidCallback? onTap,
     required bool leading,
-  }) => GestureDetector(
-    onTap: onTap,
-    child: Padding(
-      padding: EdgeInsetsDirectional.only(
-        start: leading ? 16 : 0,
-        end: leading ? 0 : 16,
-      ),
-      child: MyText(
-        text,
-        textColor: color,
-        style:
-            (leading
-                    ? context.textTheme.bodyLarge
-                    : context.textTheme.titleMedium)
-                .copyWith(
-                  color: color,
-                  fontSize: leading
-                      ? widget.leadingTextFontSize ??
-                            context.textTheme.bodyLarge.fontSize
-                      : widget.trailingTextFontSize ??
-                            context.textTheme.titleMedium.fontSize,
-                ),
-        fontWeight: leading ? FontWeight.w400 : FontWeight.w600,
+  }) => Semantics(
+    button: true,
+    child: InkWell(
+      onTap: onTap,
+      splashFactory: NoSplash.splashFactory,
+      highlightColor: Colors.transparent,
+      hoverColor: Colors.transparent,
+      child: Container(
+        // A tap target of at least 48 by 48 logical pixels.
+        constraints: const BoxConstraints(
+          minWidth: kMinInteractiveDimension,
+          minHeight: kMinInteractiveDimension,
+        ),
+        alignment: Alignment.center,
+        padding: EdgeInsetsDirectional.only(
+          start: leading ? 16 : 0,
+          end: leading ? 0 : 16,
+        ),
+        child: MyText(
+          text,
+          textColor: color,
+          style:
+              (leading
+                      ? context.textTheme.bodyLarge
+                      : context.textTheme.titleMedium)
+                  .copyWith(
+                    color: color,
+                    fontSize: leading
+                        ? widget.leadingTextFontSize ??
+                              context.textTheme.bodyLarge.fontSize
+                        : widget.trailingTextFontSize ??
+                              context.textTheme.titleMedium.fontSize,
+                  ),
+          fontWeight: leading ? FontWeight.w400 : FontWeight.w600,
+        ),
       ),
     ),
   );
@@ -662,6 +685,8 @@ class MyPopupCenterPanel extends StatelessWidget {
           IconButton(
             icon: Icon(
               Icons.cancel_outlined,
+              semanticLabel: MaterialLocalizations.of(context)
+                  .closeButtonTooltip,
               color: closeColor ?? Colors.white,
               size: closeSize,
             ),
@@ -685,6 +710,8 @@ class MyPopupCenterPanel extends StatelessWidget {
             child: IconButton(
               icon: Icon(
                 Icons.close_rounded,
+                semanticLabel: MaterialLocalizations.of(context)
+                    .closeButtonTooltip,
                 color: closeColor,
                 size: closeSize,
               ),
@@ -693,6 +720,27 @@ class MyPopupCenterPanel extends StatelessWidget {
           ),
         ],
       ),
+    );
+  }
+}
+
+/// The title of a popup panel: a heading that also names the popup route for
+/// screen readers. An empty title is hidden from them.
+class _PopupTitle extends StatelessWidget {
+  const _PopupTitle({required this.title, required this.child});
+
+  final String? title;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final String? title = this.title;
+    if (title == null || title.isEmpty) return ExcludeSemantics(child: child);
+    return Semantics(
+      header: true,
+      namesRoute: true,
+      container: true,
+      child: child,
     );
   }
 }

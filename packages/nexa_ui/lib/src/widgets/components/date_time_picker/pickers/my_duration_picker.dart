@@ -1,11 +1,14 @@
 import 'dart:async';
 import 'dart:math' as math;
 
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:nexa_theme/nexa_theme.dart';
 
 import '../../../../extensions/widget.dart';
+import '../../../common/my_decorator.dart';
+import '../../../form/focusable.dart';
 import '../../../packages/gap/src/widgets/gap.dart';
 import '../../button/my_button.dart';
 import '../../dialog/my_dialog_config.dart';
@@ -421,6 +424,8 @@ class _DialState extends State<_Dial> with SingleTickerProviderStateMixin {
   }
 
   Duration _baseUnitToDuration(double baseUnitValue) {
+    // Angles carry rounding errors: 5 minutes can come back as 4.9999999.
+    baseUnitValue += 1e-6;
     final factor = _baseToSecondaryFactor(widget.baseUnit);
     final major = baseUnitValue ~/ factor; // secondary units
     final minor = (baseUnitValue % factor.toDouble()).toInt();
@@ -461,6 +466,13 @@ class _DialState extends State<_Dial> with SingleTickerProviderStateMixin {
     _thetaTween
       ..begin = begin
       ..end = targetTheta;
+    // With reduced motion the hand jumps to its new place.
+    if (MediaQuery.maybeDisableAnimationsOf(context) ?? false) {
+      _thetaController
+        ..value = 0
+        ..value = 1;
+      return;
+    }
     _thetaController.value = 0.0;
     unawaited(_thetaController.forward());
   }
@@ -655,6 +667,102 @@ class _DialState extends State<_Dial> with SingleTickerProviderStateMixin {
         _inBaseUnits(current, widget.baseUnit) %
         _baseToSecondaryFactor(widget.baseUnit);
 
+    final step = _stepped(current, 1);
+    final back = _stepped(current, -1);
+    return MyFocusable(
+      onKeyEvent: (node, event) => _handleKey(event, current),
+      includeSemantics: false,
+      builder: (context, focused, child) => Semantics(
+        container: true,
+        slider: true,
+        focusable: true,
+        focused: focused,
+        label: MyTranslations.of(context).selectDuration,
+        value: _describe(context, current),
+        increasedValue: _describe(context, step),
+        decreasedValue: _describe(context, back),
+        onIncrease: () => _stepTo(step),
+        onDecrease: () => _stepTo(back),
+        child: MyDecorator(
+          focused: focused,
+          radius: const BorderRadius.all(Radius.circular(1000)),
+          child: child,
+        ),
+      ),
+      child: _buildDial(context, current),
+    );
+  }
+
+  /// [current] moved by [direction] steps of [_Dial.snapTo] (or one) base
+  /// units, kept within the bounds and above zero.
+  Duration _stepped(Duration current, int direction) {
+    final step = math.max(1, widget.snapTo ?? 1);
+    final base = _inBaseUnits(current, widget.baseUnit) + direction * step;
+    var next = _baseUnitToDuration(math.max(0, base).toDouble());
+    final lower = widget.lowerBound;
+    final upper = widget.upperBound;
+    if (lower != null && next < lower) next = lower;
+    if (upper != null && next > upper) next = upper;
+    return next;
+  }
+
+  /// Moves the dial to [next], as a tap on the dial would.
+  void _stepTo(Duration next) {
+    setState(() {
+      _turningAngle = _kPiByTwo - _turningAngleFactor(next) * _kTwoPi;
+      _clampTurningAngle();
+    });
+    final snapped = _notifyOnChangedIfNeeded();
+    _animateTo(_getThetaForDuration(snapped, widget.baseUnit));
+  }
+
+  /// Up and the arrow towards the reading end add a step, down and the
+  /// other arrow remove one.
+  KeyEventResult _handleKey(KeyEvent event, Duration current) {
+    if (event is! KeyDownEvent && event is! KeyRepeatEvent) {
+      return KeyEventResult.ignored;
+    }
+    final rtl = Directionality.of(context) == TextDirection.rtl;
+    final key = event.logicalKey;
+    final int? direction =
+        key == LogicalKeyboardKey.arrowUp ||
+            key ==
+                (rtl
+                    ? LogicalKeyboardKey.arrowLeft
+                    : LogicalKeyboardKey.arrowRight)
+        ? 1
+        : key == LogicalKeyboardKey.arrowDown ||
+              key ==
+                  (rtl
+                      ? LogicalKeyboardKey.arrowRight
+                      : LogicalKeyboardKey.arrowLeft)
+        ? -1
+        : null;
+    if (direction == null) return KeyEventResult.ignored;
+    _stepTo(_stepped(current, direction));
+    return KeyEventResult.handled;
+  }
+
+  /// [duration] as screen readers read it, in the dial's two units.
+  String _describe(BuildContext context, Duration duration) {
+    final t = MyTranslations.of(context);
+    return switch (widget.baseUnit) {
+      MyBaseUnit.millisecond =>
+        '${duration.inSeconds} ${t.secondsUnit} '
+            '${duration.inMilliseconds % 1000} ${t.millisecondsUnit}',
+      MyBaseUnit.second =>
+        '${duration.inMinutes} ${t.minutesUnit} '
+            '${duration.inSeconds % 60} ${t.secondsUnit}',
+      MyBaseUnit.minute =>
+        '${duration.inHours} ${t.hoursUnit} '
+            '${duration.inMinutes % 60} ${t.minutesUnit}',
+      MyBaseUnit.hour =>
+        '${duration.inDays}${t.daysSymbol} '
+            '${duration.inHours % 24} ${t.hoursUnit}',
+    };
+  }
+
+  Widget _buildDial(BuildContext context, Duration current) {
     return GestureDetector(
       excludeFromSemantics: true,
       onPanStart: _handlePanStart,

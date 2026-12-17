@@ -63,6 +63,7 @@ class MyDrawer {
     this.bordered = true,
     this.showLastBorder = true,
     this.content,
+    this.semanticLabel,
   }) {
     if (visible.getOr()) show();
   }
@@ -129,6 +130,13 @@ class MyDrawer {
   /// Whether the border below the last item is shown, defaults to `true`.
   final bool? showLastBorder;
 
+  /// The name screen readers announce when the drawer opens; defaults to
+  /// [title], else the platform's default label.
+  ///
+  /// The open drawer scopes its own semantics, keeps keyboard focus inside
+  /// it, closes on Escape, and returns focus to where it was when it closes.
+  final String? semanticLabel;
+
   MySlidePopupRoute<void>? _drawerRoute;
 
   /// Shows the drawer, unless it is already shown.
@@ -143,6 +151,9 @@ class MyDrawer {
       isDismissible: (showOverlay ?? true) && (closeOnOverlayClick ?? true),
       modalBarrierColor: (showOverlay ?? true) ? null : Colors.transparent,
       modalTop: drawerTop,
+      semanticLabel: semanticLabel ?? title,
+      // A drawer always closes on Escape, even without a dismissible overlay.
+      dismissOnEscape: true,
       builder: (context) {
         return MyDrawerWidget(
           footer: footer,

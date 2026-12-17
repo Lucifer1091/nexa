@@ -30,6 +30,9 @@ enum MyErrorType {
 /// given, a retry button. The named constructors preset the texts for common
 /// cases.
 ///
+/// Screen readers skip the icon and read the title as a heading, announced
+/// when the message appears (a live region).
+///
 /// ```dart
 /// MyError.noInternet(onAction: () => reload())
 /// ```
@@ -219,13 +222,19 @@ class MyError extends StatelessWidget {
     return Column(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        icon ?? _getIcon(context),
+        // Decorative: the title says what happened.
+        ExcludeSemantics(child: icon ?? _getIcon(context)),
         const MyGap(16),
         if (title != null) ...[
-          MyText(
-            title,
-            style: titleStyle ?? context.textTheme.titleMedium,
-            textAlign: TextAlign.center,
+          // A heading, announced when the error appears.
+          Semantics(
+            header: true,
+            liveRegion: true,
+            child: MyText(
+              title,
+              style: titleStyle ?? context.textTheme.titleMedium,
+              textAlign: TextAlign.center,
+            ),
           ),
           const MyGap(4),
         ],

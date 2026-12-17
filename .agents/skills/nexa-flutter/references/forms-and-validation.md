@@ -382,7 +382,8 @@ import 'package:nexa_ui/components/forms.dart';
 Lays out a label, [child], description and error message in a column.
 
 The label, description and error styles come from [decoration] and fall
-back to the theme.
+back to the theme. The error is a live region, so screen readers read it
+when it appears.
 
 Owned public members:
 - `Widget build (BuildContext context)`

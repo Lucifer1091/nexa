@@ -1,9 +1,9 @@
+import 'package:flutter/semantics.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:nexa_theme/nexa_theme.dart';
 
 import '../../../extensions/widget.dart';
-import '../../common/my_gesture_detector.dart';
 import '../../packages/gap/src/widgets/gap.dart';
 import '../button/my_button.dart';
 import '../button/my_button_style.dart';
@@ -67,17 +67,23 @@ class MyDialogScaffold extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return AnimatedPadding(
-      padding: MediaQuery.viewInsetsOf(context),
-      duration: insetAnimationDuration,
-      curve: Curves.decelerate,
-      child: MediaQuery.removeViewInsets(
-        removeLeft: true,
-        removeTop: true,
-        removeRight: true,
-        removeBottom: true,
-        context: context,
-        child: _buildSurface(context),
+    // A dialog for assistive technologies, named by its title (see
+    // [MyDialogTitle]).
+    return Semantics(
+      role: SemanticsRole.dialog,
+      explicitChildNodes: true,
+      child: AnimatedPadding(
+        padding: MediaQuery.viewInsetsOf(context),
+        duration: insetAnimationDuration,
+        curve: Curves.decelerate,
+        child: MediaQuery.removeViewInsets(
+          removeLeft: true,
+          removeTop: true,
+          removeRight: true,
+          removeBottom: true,
+          context: context,
+          child: _buildSurface(context),
+        ),
       ),
     );
   }
@@ -105,19 +111,28 @@ class MyDialogScaffold extends StatelessWidget {
               else
                 body,
               if (showCloseButton ?? false)
+                // A 48 by 48 tap target around the 38 pixel close icon box,
+                // centred where the box was.
                 PositionedDirectional(
-                  top: 6,
-                  end: 6,
-                  child: MyGestureDetector(
-                    onTap: () => Navigator.pop(context),
-                    child: SizedBox(
-                      width: 38,
-                      height: 38,
-                      child: Center(
-                        child: Icon(
-                          LucideIcons.x,
-                          size: 22,
-                          color: context.colorScheme.popoverForeground,
+                  top: 1,
+                  end: 1,
+                  child: Semantics(
+                    button: true,
+                    label: MaterialLocalizations.of(context).closeButtonTooltip,
+                    child: InkWell(
+                      onTap: () => Navigator.pop(context),
+                      customBorder: const CircleBorder(),
+                      splashFactory: NoSplash.splashFactory,
+                      highlightColor: Colors.transparent,
+                      hoverColor: Colors.transparent,
+                      child: SizedBox.square(
+                        dimension: kMinInteractiveDimension,
+                        child: Center(
+                          child: Icon(
+                            LucideIcons.x,
+                            size: 22,
+                            color: context.colorScheme.popoverForeground,
+                          ),
                         ),
                       ),
                     ),
@@ -144,12 +159,18 @@ class MyDialogTitle extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MyText(
-      title,
-      textColor: titleColor,
-      fontWeight: FontWeight.w600,
-      fontSize: 16,
-      textAlign: TextAlign.center,
+    // The heading that names the dialog route for screen readers.
+    return Semantics(
+      header: true,
+      namesRoute: true,
+      container: true,
+      child: MyText(
+        title,
+        textColor: titleColor,
+        fontWeight: FontWeight.w600,
+        fontSize: 16,
+        textAlign: TextAlign.center,
+      ),
     );
   }
 }
@@ -257,12 +278,19 @@ class MyDialogInfoWidget extends StatelessWidget {
           if (title != null)
             Align(
               alignment: titleAlignment ?? Alignment.center,
-              child: MyText(
-                title,
-                textColor: titleColor ?? context.colorScheme.popoverForeground,
-                fontSize: 18,
-                fontWeight: FontWeight.w600,
-                textAlign: TextAlign.center,
+              // The heading that names the dialog route for screen readers.
+              child: Semantics(
+                header: true,
+                namesRoute: true,
+                container: true,
+                child: MyText(
+                  title,
+                  textColor:
+                      titleColor ?? context.colorScheme.popoverForeground,
+                  fontSize: 18,
+                  fontWeight: FontWeight.w600,
+                  textAlign: TextAlign.center,
+                ),
               ),
             ),
           if (contentWidget != null || content != null)

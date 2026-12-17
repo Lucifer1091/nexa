@@ -72,6 +72,7 @@ class MyBadge extends StatelessWidget {
     this.widthSmall = 12,
     this.padding,
     this.showZero = true,
+    this.semanticsLabel,
   });
 
   /// The number to display.
@@ -122,6 +123,17 @@ class MyBadge extends StatelessWidget {
   /// Applies to the message, bubble and square types.
   final bool showZero;
 
+  /// What screen readers read for the badge.
+  ///
+  /// `{count}` is replaced by the shown value, so `'{count} notifications'`
+  /// reads "3 notifications" (or "99+ notifications"). Defaults to the shown
+  /// value, and to "New" for a dot ([MyBadgeType.redPoint] or a badge without
+  /// a value). An empty string hides the badge from screen readers.
+  ///
+  /// Inside a [MyBadgeWrapper] the label is merged into the wrapped child's,
+  /// so an "Inbox" button with a badge reads "Inbox, 3 notifications".
+  final String? semanticsLabel;
+
   double _getBadgeSize() {
     return switch (size) {
       MyBadgeSize.large => 20,
@@ -161,11 +173,48 @@ class MyBadge extends StatelessWidget {
     }
   }
 
+  /// Whether a message, bubble or square badge is hidden by [showZero].
+  bool _isHidden() {
+    final hideable =
+        type == MyBadgeType.message ||
+        type == MyBadgeType.bubble ||
+        type == MyBadgeType.square;
+    return hideable && _getValue().isNotEmpty && !_isVisible();
+  }
+
+  String? _semanticsLabel() {
+    final value = _getValue();
+    final isDot =
+        type == MyBadgeType.redPoint ||
+        (value.isEmpty && type != MyBadgeType.subscript);
+    final label = semanticsLabel?.replaceAll('{count}', value);
+    if (label != null) return label.isEmpty ? null : label;
+    if (isDot) return 'New';
+    return value.isEmpty ? null : value;
+  }
+
   @override
   Widget build(BuildContext context) {
+    final Widget badge = _buildBadge(context);
+    final label = _isHidden() ? null : _semanticsLabel();
+    if (label == null) return ExcludeSemantics(child: badge);
+    // Its own node, so inside a MyBadgeWrapper it is read after the child.
+    return Semantics(
+      container: true,
+      label: label,
+      excludeSemantics: true,
+      child: badge,
+    );
+  }
+
+  Widget _buildBadge(BuildContext context) {
     final background = color ?? context.colorScheme.destructive;
 
-    final Center child = Center(
+    // Sizes to the text (at least the badge size below), so large text
+    // grows the badge instead of overflowing it.
+    final Widget child = Align(
+      widthFactor: 1,
+      heightFactor: 1,
       child: MyText(
         _getValue(),
         style: _getBadgeStyle(context),
@@ -193,8 +242,10 @@ class MyBadge extends StatelessWidget {
           visible: _isVisible(),
           child: _getValue().length == 1
               ? Container(
-                  height: _getBadgeSize(),
-                  width: _getBadgeSize(),
+                  constraints: BoxConstraints(
+                    minHeight: _getBadgeSize(),
+                    minWidth: _getBadgeSize(),
+                  ),
                   decoration: BoxDecoration(
                     color: background,
                     borderRadius: BorderRadius.circular(_getBadgeSize() / 2),
@@ -202,7 +253,7 @@ class MyBadge extends StatelessWidget {
                   child: child,
                 )
               : Container(
-                  height: _getBadgeSize(),
+                  constraints: BoxConstraints(minHeight: _getBadgeSize()),
                   padding: const EdgeInsets.symmetric(horizontal: 5),
                   decoration: BoxDecoration(
                     color: background,
@@ -237,7 +288,7 @@ class MyBadge extends StatelessWidget {
         return Visibility(
           visible: _isVisible(),
           child: Container(
-            height: 16,
+            constraints: const BoxConstraints(minHeight: 16),
             padding: const EdgeInsets.symmetric(horizontal: 4),
             decoration: BoxDecoration(
               color: background,
@@ -256,7 +307,7 @@ class MyBadge extends StatelessWidget {
           visible: _isVisible(),
           child: IntrinsicWidth(
             child: Container(
-              height: _getBadgeSize(),
+              constraints: BoxConstraints(minHeight: _getBadgeSize()),
               padding: const EdgeInsets.symmetric(horizontal: 5),
               decoration: BoxDecoration(
                 color: background,
@@ -318,7 +369,14 @@ class MyBadgeWrapper extends StatelessWidget {
     this.bottom,
     this.height,
     this.width,
+    this.mergeSemantics = true,
   });
+
+  /// Whether the badge's label is merged into [child]'s semantics node, so
+  /// both are read together (for example "Inbox, 3 notifications, button").
+  ///
+  /// Turn it off when [child] holds several separate controls.
+  final bool mergeSemantics;
 
   /// The widget the badge is attached to.
   final Widget child;
@@ -350,11 +408,11 @@ class MyBadgeWrapper extends StatelessWidget {
       ],
     );
 
-    if (height != null || width != null) {
-      return SizedBox(height: height, width: width, child: stack);
-    }
+    final Widget sized = height != null || width != null
+        ? SizedBox(height: height, width: width, child: stack)
+        : stack;
 
-    return stack;
+    return mergeSemantics ? MergeSemantics(child: sized) : sized;
   }
 }
 

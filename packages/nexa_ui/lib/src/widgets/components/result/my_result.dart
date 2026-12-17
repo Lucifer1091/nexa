@@ -27,6 +27,9 @@ enum MyResultTheme {
 /// Typically used for the outcome of an operation, such as a success or an
 /// error state.
 ///
+/// Screen readers skip the icon and read the title as a heading, announced
+/// when the result appears (a live region).
+///
 /// ```dart
 /// const MyResult(
 ///   theme: MyResultTheme.success,
@@ -85,12 +88,18 @@ class MyResult extends StatelessWidget {
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        displayIcon,
+        // The status is carried by the title, so the icon is not read.
+        ExcludeSemantics(child: displayIcon),
         const MyGap(16),
-        MyText(
-          title,
-          style: titleStyle ?? context.textTheme.titleLarge,
-          textAlign: TextAlign.center,
+        // A heading, announced when the result appears.
+        Semantics(
+          header: title.isNotEmpty ? true : null,
+          liveRegion: title.isNotEmpty ? true : null,
+          child: MyText(
+            title,
+            style: titleStyle ?? context.textTheme.titleLarge,
+            textAlign: TextAlign.center,
+          ),
         ),
         const MyGap(4),
         if (subtitle != null) ...[

@@ -612,6 +612,16 @@ class MyTreeItemExpandDefaultHandler<T> {
 /// help with that. Hold shift to select a range of rows and control to add to
 /// the selection.
 ///
+/// For screen readers each row is one node that is selected, expanded or
+/// collapsed (when it can expand), mixed while only some of its descendants
+/// are selected ([MyTreeNode.indeterminate]), and tells its level as a hint
+/// (see [MyTreeItem.levelSemanticsLabel]); expand and collapse are offered
+/// as actions. With the keyboard, the arrow keys move between rows and, on
+/// the row's reading-end and reading-start side, expand and collapse it;
+/// enter or space activate it. Rows are dense (at least 28 pixels high), as
+/// in a file explorer. With reduced motion ([MediaQuery.disableAnimations])
+/// rows appear and disappear without animating.
+///
 /// ```dart
 /// MyTree<String>(
 ///   nodes: nodes,
@@ -1333,7 +1343,12 @@ class _MyTreeState<T> extends State<MyTree<T>> with TickerProviderStateMixin {
     if (nodesChanged ||
         oldWidget.branchLine != widget.branchLine ||
         oldWidget.showExpandIcon != widget.showExpandIcon) {
-      _updateRows(animate: nodesChanged);
+      // Rows appear and disappear at once when reduced motion is asked for.
+      _updateRows(
+        animate:
+            nodesChanged &&
+            !(MediaQuery.maybeDisableAnimationsOf(context) ?? false),
+      );
     }
   }
 
@@ -2051,6 +2066,7 @@ class MyTreeItem extends StatefulWidget {
     this.onExpand,
     this.expandable,
     this.focusNode,
+    this.levelSemanticsLabel,
   });
 
   /// The main content of the row.
@@ -2084,6 +2100,10 @@ class MyTreeItem extends StatefulWidget {
   ///
   /// When null the row creates its own.
   final FocusNode? focusNode;
+
+  /// Builds the hint screen readers give for the row's level in the tree,
+  /// from 1 for top-level rows. Defaults to `Level 2` for level 2.
+  final String Function(int level)? levelSemanticsLabel;
 
   @override
   State<MyTreeItem> createState() => _MyTreeItemState();
@@ -2168,6 +2188,9 @@ class _MyTreeItemState extends State<MyTreeItem> {
     widget.onExpand?.call(!data.node.expanded);
   }
 
+  /// The level of the row, from 1 for top-level rows.
+  int _level(_MyTreeNodeData data) => data.depth.length;
+
   bool _isExpandable(_MyTreeNodeData data) {
     return widget.expandable ?? data.node.children.isNotEmpty;
   }
@@ -2238,11 +2261,38 @@ class _MyTreeItemState extends State<MyTreeItem> {
             ),
           },
           child: Semantics(
+            container: true,
             button: enabled,
             selected: data.node.selected,
+            mixed: data.node.indeterminate ? true : null,
+            expanded: _isExpandable(data) ? data.node.expanded : null,
+            hint:
+                widget.levelSemanticsLabel?.call(_level(data)) ??
+                'Level ${_level(data)}',
             focusable: enabled,
             enabled: enabled,
+            // Like enter and space: toggles the expansion and calls onTap.
+            onTap: enabled
+                ? () {
+                    _toggleExpansion();
+                    _handleTap();
+                  }
+                : null,
+            onExpand:
+                widget.onExpand != null &&
+                    _isExpandable(data) &&
+                    !data.node.expanded
+                ? () => widget.onExpand!(true)
+                : null,
+            onCollapse:
+                widget.onExpand != null &&
+                    _isExpandable(data) &&
+                    data.node.expanded
+                ? () => widget.onExpand!(false)
+                : null,
             child: MyFocusable(
+              // The row's Semantics above is the one node of the row.
+              includeSemantics: false,
               params: MyFocusableParams(
                 focusNode: _effectiveFocusNode,
                 onFocusChange: _handleFocusChanged,
@@ -2261,6 +2311,8 @@ class _MyTreeItemState extends State<MyTreeItem> {
                 valueListenable: _statesController,
                 builder: (context, states, _) {
                   return MyGestureDetector(
+                    // The row's Semantics above offers tap and expansion.
+                    excludeFromSemantics: true,
                     behavior: HitTestBehavior.translucent,
                     cursor: enabled
                         ? SystemMouseCursors.click
@@ -2396,13 +2448,17 @@ class _MyTreeItemState extends State<MyTreeItem> {
     final rtl = Directionality.of(context) == TextDirection.rtl;
 
     return MyGestureDetector(
+      // The row's Semantics offers expand and collapse actions.
+      excludeFromSemantics: true,
       behavior: HitTestBehavior.opaque,
       onTap: _toggleExpansion,
       child: SizedBox(
         width: 20,
         child: Center(
           child: AnimatedRotation(
-            duration: kDefaultDuration,
+            duration: MediaQuery.maybeDisableAnimationsOf(context) ?? false
+                ? Duration.zero
+                : kDefaultDuration,
             turns: data.node.expanded ? (rtl ? -0.25 : 0.25) : 0,
             child: Icon(
               rtl ? LucideIcons.chevronLeft : LucideIcons.chevronRight,

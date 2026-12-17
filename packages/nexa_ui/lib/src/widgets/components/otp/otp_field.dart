@@ -23,6 +23,10 @@ const kInvisibleCharCode = '\u200b';
 /// OTP, managing focus and input across multiple single-character inputs. It
 /// integrates with [MyTheme] for consistent styling and supports custom
 /// formatting and behavior.
+///
+/// Screen readers announce each slot as a text field labelled by its position,
+/// "Digit 1 of 6" by default (see [slotSemanticLabel]). The left and right
+/// arrow keys move between slots.
 class MyOtp extends StatefulWidget {
   /// Creates an OTP input widget with the specified number of fields and
   /// children.
@@ -38,7 +42,14 @@ class MyOtp extends StatefulWidget {
     this.inputFormatters,
     this.keyboardType,
     this.initialValue,
+    this.slotSemanticLabel,
   });
+
+  /// Builds the label screen readers read for the slot at [index] (from 0) of
+  /// [count] slots.
+  ///
+  /// Defaults to "Digit `index + 1` of `count`".
+  final String Function(int index, int count)? slotSemanticLabel;
 
   /// {@template MyOtp.maxLength}
   /// The maximum length of the OTP
@@ -749,8 +760,16 @@ class _MyOtpSlotState extends State<MyOtpSlot> {
           keyboardType: effectiveKeyboardType,
           keyboardToolbarBuilder: widget.keyboardToolbarBuilder,
           buildCounter: MyInput.noCounter,
+          semanticLabel:
+              (otpProvider.widget.slotSemanticLabel ?? _defaultSlotLabel)(
+                index,
+                otpProvider.widget.maxLength,
+              ),
         ),
       ),
     );
   }
 }
+
+String _defaultSlotLabel(int index, int count) =>
+    'Digit ${index + 1} of $count';

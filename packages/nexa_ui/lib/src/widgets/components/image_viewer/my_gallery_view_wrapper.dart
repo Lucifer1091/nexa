@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:nexa_theme/nexa_theme.dart';
 
 import '../image/my_image.dart';
+import '../text/a11y_tappable.dart';
 import './my_image_model.dart';
 
 // to view image in full screen
@@ -181,6 +182,7 @@ class _GalleryImageViewWrapperState extends State<GalleryImageViewWrapper> {
             child: MyImage(
               source: item.source,
               type: MyImageType.fitWidth,
+              semanticLabel: _label(item),
               loader: widget.loadingWidget,
               error: widget.errorWidget,
             ),
@@ -190,17 +192,24 @@ class _GalleryImageViewWrapperState extends State<GalleryImageViewWrapper> {
     );
   }
 
+  String _label(MyImageModel item) =>
+      'Image ${item.index + 1} of ${widget.galleryItems.length}';
+
   // build image with zooming
   Widget _buildLitImage(MyImageModel item) {
     // Centered so the unselected thumbnails keep their smaller size in the
     // fixed-extent slot.
     return Center(
-      child: GestureDetector(
+      child: A11yTappable(
         onTap: () {
           setState(() {
             _controller.jumpToPage(item.index);
           });
         },
+        label: _label(item),
+        selected: _currentPage == item.index,
+        excludeChildSemantics: true,
+        borderRadius: widget.radius,
         child: MyImage(
           source: item.source,
           height: _currentPage == item.index ? 70 : 60,

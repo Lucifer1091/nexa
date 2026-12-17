@@ -68,6 +68,10 @@ It can be used on its own, or inside a [MyCheckboxGroup] when it has an
 [id]. The indicator is customized with [shape], [size] and the color
 properties; [cardMode] draws it as a selectable card instead.
 
+Screen readers read the whole row as one checkbox: checked, unchecked or
+mixed (with [tristate]), labelled by its title and subtitle. It can be
+focused and toggled with Enter or Space.
+
 ```dart
 MyCheckbox(
   title: 'Accept terms',
@@ -443,7 +447,7 @@ import 'package:nexa_ui/components/forms.dart';
 
 ### Related public symbols
 
-`MyColorHistoryController`, `MyColorPicker`, `MyColorPickerController`, `MyColorPickerFormField`, `MyColorPickerMode`, `MyColorPickerPresentation`, `MyEyeDropperLayer`, `MyEyeDropperLayerState`, `MyEyeDropperPreviewLabelBuilder`, `MyRecentColorsScope`
+`MyColorHistoryController`, `MyColorPicker`, `MyColorPickerController`, `MyColorPickerFormField`, `MyColorPickerMode`, `MyColorPickerPresentation`, `MyColorPickerSemanticLabels`, `MyEyeDropperLayer`, `MyEyeDropperLayerState`, `MyEyeDropperPreviewLabelBuilder`, `MyRecentColorsScope`
 
 ### `MyColorHistoryController`
 
@@ -488,13 +492,14 @@ MyColorPicker(
 
 Owned public members:
 - `State<MyColorPicker> createState ()`
-- `const MyColorPicker ({required this.value, super.key, this.controller, this.onChanged, this.onChanging, this.enabled = true, this.showAlpha = false, this.showLabel = false, this.showHistory = true, this.enableEyeDropper = true, this.initialMode = MyColorPickerMode.rgb, this.presentation = MyColorPickerPresentation.popover, this.placeholder, this.dialogTitle, this.popoverAnchor, this.popoverPadding, this.popoverGroupId, this.width})`
+- `const MyColorPicker ({required this.value, super.key, this.controller, this.onChanged, this.onChanging, this.enabled = true, this.showAlpha = false, this.showLabel = false, this.showHistory = true, this.enableEyeDropper = true, this.initialMode = MyColorPickerMode.rgb, this.presentation = MyColorPickerPresentation.popover, this.placeholder, this.dialogTitle, this.popoverAnchor, this.popoverPadding, this.popoverGroupId, this.width, this.semanticLabels = const MyColorPickerSemanticLabels()})`
 - `final Color value;`
 - `final EdgeInsetsGeometry? popoverPadding;`
 - `final MyAnchorBase? popoverAnchor;`
 - `final MyColorPickerController? controller;`
 - `final MyColorPickerMode initialMode;`
 - `final MyColorPickerPresentation presentation;`
+- `final MyColorPickerSemanticLabels semanticLabels;`
 - `final Object? popoverGroupId;`
 - `final ValueChanged<Color>? onChanged;`
 - `final ValueChanged<Color>? onChanging;`
@@ -566,6 +571,32 @@ Owned public members:
 - `dialog`
 - `inline`
 - `popover`
+
+### `MyColorPickerSemanticLabels`
+
+- Kind: class
+- Import: `package:nexa_ui/components/forms.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/color_picker/my_color_picker.dart`
+- Signature: `@immutable class MyColorPickerSemanticLabels`
+
+What screen readers announce for the parts of a [MyColorPicker] panel
+that have no visible text.
+
+Every string defaults to English; pass translated ones through
+[MyColorPicker.semanticLabels].
+
+Owned public members:
+- `bool operator == (Object other)`
+- `const MyColorPickerSemanticLabels ({this.hue = 'Hue', this.opacity = 'Opacity', this.colorPlane = 'Color', this.saturation = 'Saturation', this.brightness = 'Brightness', this.lightness = 'Lightness', this.pickFromScreen = 'Pick a color from the screen', this.recentColors = 'Recent colors'})`
+- `final String brightness;`
+- `final String colorPlane;`
+- `final String hue;`
+- `final String lightness;`
+- `final String opacity;`
+- `final String pickFromScreen;`
+- `final String recentColors;`
+- `final String saturation;`
+- `int get hashCode`
 
 ### `MyEyeDropperLayer`
 
@@ -1572,6 +1603,7 @@ Owned public members:
 - `final String? initialValue;`
 - `final String? placeholder;`
 - `final String? restorationId;`
+- `final String? semanticLabel;`
 - `final TapRegionCallback? onTapOutside;`
 - `final TapRegionUpCallback? onTapUpOutside;`
 - `final TextAlign textAlign;`
@@ -1761,11 +1793,16 @@ OTP, managing focus and input across multiple single-character inputs. It
 integrates with [MyTheme] for consistent styling and supports custom
 formatting and behavior.
 
+Screen readers announce each slot as a text field labelled by its position,
+"Digit 1 of 6" by default (see [slotSemanticLabel]). The left and right
+arrow keys move between slots.
+
 Owned public members:
 - `State<MyOtp> createState ()`
-- `const MyOtp ({required this.maxLength, required this.children, super.key, this.enabled = true, this.readOnly = false, this.gap, this.jumpToNextWhenFilled = true, this.onChanged, this.inputFormatters, this.keyboardType, this.initialValue})`
+- `const MyOtp ({required this.maxLength, required this.children, super.key, this.enabled = true, this.readOnly = false, this.gap, this.jumpToNextWhenFilled = true, this.onChanged, this.inputFormatters, this.keyboardType, this.initialValue, this.slotSemanticLabel})`
 - `final List<TextInputFormatter>? inputFormatters;`
 - `final List<Widget> children;`
+- `final String Function(int index, int count)? slotSemanticLabel;`
 - `final String? initialValue;`
 - `final TextInputType? keyboardType;`
 - `final ValueChanged<String>? onChanged;`
@@ -1987,6 +2024,10 @@ that starts with `+` selects the matching country by its dial code and
 strips it from the text. [onChanged] receives a [MyPhoneNumber] when the
 text changes.
 
+Screen readers announce the country selector as a button named after the
+selected country ("Country: United Kingdom"), expanded while the list is
+open; the flag is not read. The dial code is read before the number field.
+
 ```dart
 MyPhoneInput(
   initialCountry: MyCountry.fromCountryCode('GB'),
@@ -2100,6 +2141,9 @@ A picker whose columns depend on the selection of the previous columns.
 Usually shown with [MyPicker.showMultiLinkedPicker]. Changing a column
 resets the columns to its right to their first option.
 
+Screen readers announce each column as an adjustable value (its selected
+row) that swiping up or down moves by one row.
+
 Owned public members:
 - `State<StatefulWidget> createState ()`
 - `const MyMultiLinkedPicker ({required this.onConfirm, required this.selectedData, required this.data, required this.columnNum, this.title, this.onCancel, this.pickerHeight = 200, this.pickerItemCount = 5, this.customSelectWidget, this.trailingText, this.leadingText, this.centerTextStyle, this.titleHeight, this.topPadding, this.startPadding, this.endPadding, this.titleDividerColor, this.backgroundColor, this.topRadius, this.padding, this.itemDistanceCalculator, this.itemBuilder, super.key})`
@@ -2162,6 +2206,9 @@ A bottom-sheet style picker with one scrolling column for each list in
 
 Usually shown with [MyPicker.showMultiPicker]. The confirm button calls
 [onConfirm] with the selected index of each column.
+
+Screen readers announce each column as an adjustable value (its selected
+row) that swiping up or down moves by one row.
 
 Owned public members:
 - `Widget build (BuildContext context)`
@@ -2320,6 +2367,11 @@ All fields common with [MyCheckbox] have the same meaning. Usually used
 inside a [MyRadioGroup], which keeps at most one radio selected. [cardMode]
 defaults to false and [showDivider] to true.
 
+Screen readers announce it as a radio button in a group, checked or not.
+It is selected with Enter or Space; inside a [MyRadioGroup] the arrow keys
+move the selection (and focus) to the previous or next radio, wrapping
+around.
+
 Owned public members:
 - `State<StatefulWidget> createState ()`
 - `Widget buildDefaultIcon (BuildContext context, MyCheckboxGroupState? groupState, bool? isSelected)`
@@ -2381,6 +2433,8 @@ the selected radio.
 
 Owned public members:
 - `Widget build (BuildContext context)`
+- `void didChangeDependencies ()`
+- `void dispose ()`
 
 ### `MyRadioStyle`
 
@@ -2452,15 +2506,25 @@ Shows a row of icons, such as stars, that displays and edits a rating.
 The rating is between 0 and [maxRating], and supports half steps when
 [allowHalfRating] is true. Changes are reported to [onRatingChanged].
 
+Screen readers announce it as an adjustable slider whose value is the
+rating ("3 of 5" by default, see [semanticFormatterCallback]), labelled by
+[semanticLabel]; swiping up or down changes it by one step (half a star
+with [allowHalfRating]). With the keyboard the arrow keys change it, Home
+clears it and End sets the maximum. When [isInteractive] is false it is
+announced as read-only, without adjust actions. The fill animation is
+skipped when the platform asks to reduce motion.
+
 Owned public members:
 - `State<MyRatingBar> createState ()`
-- `const MyRatingBar ({super.key, this.initialRating = 0.0, this.maxRating = 5, this.iconSize = 24.0, this.onRatingChanged, this.activeIcon = Icons.star_rounded, this.inactiveIcon = Icons.star_border_rounded, this.activeColor, this.inactiveColor, this.spacing = 4.0, this.allowHalfRating = true, this.isInteractive = true, this.showRatingText = false, this.ratingTextStyle, this.animationDuration = const Duration(milliseconds: 300), this.itemBuilder, this.direction = Axis.horizontal})`
+- `const MyRatingBar ({super.key, this.initialRating = 0.0, this.maxRating = 5, this.iconSize = 24.0, this.onRatingChanged, this.activeIcon = Icons.star_rounded, this.inactiveIcon = Icons.star_border_rounded, this.activeColor, this.inactiveColor, this.spacing = 4.0, this.allowHalfRating = true, this.isInteractive = true, this.showRatingText = false, this.ratingTextStyle, this.animationDuration = const Duration(milliseconds: 300), this.itemBuilder, this.direction = Axis.horizontal, this.semanticLabel, this.semanticFormatterCallback})`
 - `final Axis direction;`
 - `final Color? activeColor;`
 - `final Color? inactiveColor;`
 - `final Duration animationDuration;`
 - `final IconData activeIcon;`
 - `final IconData inactiveIcon;`
+- `final String Function(double rating)? semanticFormatterCallback;`
+- `final String? semanticLabel;`
 - `final TextStyle? ratingTextStyle;`
 - `final ValueChanged<double>? onRatingChanged;`
 - `final Widget Function(BuildContext, int, bool, double)? itemBuilder;`
@@ -2548,11 +2612,11 @@ extensive customization through various properties.
 
 Owned public members:
 - `MySelectState<T> createState ()`
-- `const MySelect ({this.selectedOptionBuilder, super.key, this.options, this.optionsBuilder, this.items, this.itemsBuilder, this.popoverController, this.enabled = true, this.placeholder, this.placeholderStyle, this.initialValue, this.onChanged, this.focusNode, this.closeOnTapOutside = true, this.minWidth, this.maxWidth, this.maxHeight, this.decoration, this.trailing, this.padding, this.optionsPadding, this.showScrollToBottomChevron, this.showScrollToTopChevron, this.scrollController, this.anchor, this.shadows, this.filter, this.header, this.footer, this.closeOnSelect = true, this.allowDeselection = false, this.groupId, this.itemCount, this.shrinkWrap, this.controller, this.popoverReverseDuration, this.ensureSelectedVisible, this.popupWidth = MySelectPopupWidth.matchTrigger, this.loadingBuilder, this.emptyBuilder, this.errorBuilder})`
-- `const MySelect.multiple ({this.selectedOptionsBuilder, super.key, this.options, this.optionsBuilder, this.items, this.itemsBuilder, this.popoverController, this.enabled = true, this.placeholder, this.placeholderStyle, this.initialValues = const {}, ValueChanged<Set<T>>? onChanged, this.focusNode, this.closeOnTapOutside = true, this.minWidth, this.maxWidth, this.maxHeight, this.decoration, this.trailing, this.padding, this.optionsPadding, this.showScrollToBottomChevron, this.showScrollToTopChevron, this.scrollController, this.anchor, this.shadows, this.filter, this.header, this.footer, this.allowDeselection = true, this.closeOnSelect = true, this.groupId, this.itemCount, this.shrinkWrap, this.controller, this.popoverReverseDuration, this.ensureSelectedVisible, this.popupWidth = MySelectPopupWidth.matchTrigger, this.loadingBuilder, this.emptyBuilder, this.errorBuilder, this.selectedChipBuilder})`
-- `const MySelect.multipleWithSearch ({this.selectedOptionsBuilder, super.key, this.options, this.optionsBuilder, this.items, this.itemsBuilder, this.onSearchChanged, ValueChanged<Set<T>>? onChanged, this.popoverController, this.searchDivider, this.searchInputLeading, this.searchPlaceholder, this.searchPadding, this.search, this.searchController, this.clearSearchOnClose, this.enabled = true, this.placeholder, this.placeholderStyle, this.initialValues = const {}, this.focusNode, this.closeOnTapOutside = true, this.minWidth, this.maxWidth, this.maxHeight, this.decoration, this.trailing, this.padding, this.optionsPadding, this.showScrollToBottomChevron, this.showScrollToTopChevron, this.scrollController, this.anchor, this.shadows, this.filter, this.header, this.footer, this.allowDeselection = true, this.closeOnSelect = true, this.groupId, this.itemCount, this.shrinkWrap, this.controller, this.popoverReverseDuration, this.ensureSelectedVisible, this.popupWidth = MySelectPopupWidth.matchTri...`
-- `const MySelect.raw ({required this.variant, super.key, this.options, this.optionsBuilder, this.items, this.itemsBuilder, this.selectedOptionBuilder, this.selectedOptionsBuilder, this.popoverController, this.onSearchChanged, this.searchDivider, this.searchInputLeading, this.searchPlaceholder, this.searchPadding, this.search, this.searchController, this.clearSearchOnClose, this.enabled = true, this.placeholder, this.placeholderStyle, this.initialValue, this.initialValues = const {}, this.onChanged, this.onMultipleChanged, this.focusNode, this.closeOnTapOutside = true, this.minWidth, this.maxWidth, this.maxHeight, this.decoration, this.trailing, this.padding, this.optionsPadding, this.showScrollToBottomChevron, this.showScrollToTopChevron, this.scrollController, this.anchor, this.shadows, this.filter, this.header, this.footer, this.allowDeselection = false, this.closeOnSelect = true, this.groupId, this.itemCount, this.shrinkWrap, this.controller, this.popoverReverseDuration, this.ensur...`
-- `const MySelect.withSearch ({this.selectedOptionBuilder, super.key, this.options, this.optionsBuilder, this.items, this.itemsBuilder, this.onSearchChanged, this.onChanged, this.popoverController, this.searchDivider, this.searchInputLeading, this.searchPlaceholder, this.searchPadding, this.search, this.searchController, this.clearSearchOnClose, this.enabled = true, this.placeholder, this.placeholderStyle, this.initialValue, this.focusNode, this.closeOnTapOutside = true, this.minWidth, this.maxWidth, this.maxHeight, this.decoration, this.trailing, this.padding, this.optionsPadding, this.showScrollToBottomChevron, this.showScrollToTopChevron, this.scrollController, this.anchor, this.shadows, this.filter, this.header, this.footer, this.closeOnSelect = true, this.allowDeselection = false, this.groupId, this.itemCount, this.shrinkWrap, this.controller, this.popoverReverseDuration, this.ensureSelectedVisible, this.popupWidth = MySelectPopupWidth.matchTrigger, this.loadingBuilder, this.empty...`
+- `const MySelect ({this.selectedOptionBuilder, super.key, this.options, this.optionsBuilder, this.items, this.itemsBuilder, this.popoverController, this.semanticLabel, this.enabled = true, this.placeholder, this.placeholderStyle, this.initialValue, this.onChanged, this.focusNode, this.closeOnTapOutside = true, this.minWidth, this.maxWidth, this.maxHeight, this.decoration, this.trailing, this.padding, this.optionsPadding, this.showScrollToBottomChevron, this.showScrollToTopChevron, this.scrollController, this.anchor, this.shadows, this.filter, this.header, this.footer, this.closeOnSelect = true, this.allowDeselection = false, this.groupId, this.itemCount, this.shrinkWrap, this.controller, this.popoverReverseDuration, this.ensureSelectedVisible, this.popupWidth = MySelectPopupWidth.matchTrigger, this.loadingBuilder, this.emptyBuilder, this.errorBuilder})`
+- `const MySelect.multiple ({this.selectedOptionsBuilder, super.key, this.options, this.optionsBuilder, this.items, this.itemsBuilder, this.popoverController, this.semanticLabel, this.enabled = true, this.placeholder, this.placeholderStyle, this.initialValues = const {}, ValueChanged<Set<T>>? onChanged, this.focusNode, this.closeOnTapOutside = true, this.minWidth, this.maxWidth, this.maxHeight, this.decoration, this.trailing, this.padding, this.optionsPadding, this.showScrollToBottomChevron, this.showScrollToTopChevron, this.scrollController, this.anchor, this.shadows, this.filter, this.header, this.footer, this.allowDeselection = true, this.closeOnSelect = true, this.groupId, this.itemCount, this.shrinkWrap, this.controller, this.popoverReverseDuration, this.ensureSelectedVisible, this.popupWidth = MySelectPopupWidth.matchTrigger, this.loadingBuilder, this.emptyBuilder, this.errorBuilder, this.selectedChipBuilder})`
+- `const MySelect.multipleWithSearch ({this.selectedOptionsBuilder, super.key, this.options, this.optionsBuilder, this.items, this.itemsBuilder, this.onSearchChanged, ValueChanged<Set<T>>? onChanged, this.popoverController, this.semanticLabel, this.searchDivider, this.searchInputLeading, this.searchPlaceholder, this.searchPadding, this.search, this.searchController, this.clearSearchOnClose, this.enabled = true, this.placeholder, this.placeholderStyle, this.initialValues = const {}, this.focusNode, this.closeOnTapOutside = true, this.minWidth, this.maxWidth, this.maxHeight, this.decoration, this.trailing, this.padding, this.optionsPadding, this.showScrollToBottomChevron, this.showScrollToTopChevron, this.scrollController, this.anchor, this.shadows, this.filter, this.header, this.footer, this.allowDeselection = true, this.closeOnSelect = true, this.groupId, this.itemCount, this.shrinkWrap, this.controller, this.popoverReverseDuration, this.ensureSelectedVisible, this.popupWidth = MySelec...`
+- `const MySelect.raw ({required this.variant, super.key, this.options, this.optionsBuilder, this.items, this.itemsBuilder, this.selectedOptionBuilder, this.selectedOptionsBuilder, this.popoverController, this.semanticLabel, this.onSearchChanged, this.searchDivider, this.searchInputLeading, this.searchPlaceholder, this.searchPadding, this.search, this.searchController, this.clearSearchOnClose, this.enabled = true, this.placeholder, this.placeholderStyle, this.initialValue, this.initialValues = const {}, this.onChanged, this.onMultipleChanged, this.focusNode, this.closeOnTapOutside = true, this.minWidth, this.maxWidth, this.maxHeight, this.decoration, this.trailing, this.padding, this.optionsPadding, this.showScrollToBottomChevron, this.showScrollToTopChevron, this.scrollController, this.anchor, this.shadows, this.filter, this.header, this.footer, this.allowDeselection = false, this.closeOnSelect = true, this.groupId, this.itemCount, this.shrinkWrap, this.controller, this.popoverReverse...`
+- `const MySelect.withSearch ({this.selectedOptionBuilder, super.key, this.options, this.optionsBuilder, this.items, this.itemsBuilder, this.onSearchChanged, this.onChanged, this.popoverController, this.semanticLabel, this.searchDivider, this.searchInputLeading, this.searchPlaceholder, this.searchPadding, this.search, this.searchController, this.clearSearchOnClose, this.enabled = true, this.placeholder, this.placeholderStyle, this.initialValue, this.focusNode, this.closeOnTapOutside = true, this.minWidth, this.maxWidth, this.maxHeight, this.decoration, this.trailing, this.padding, this.optionsPadding, this.showScrollToBottomChevron, this.showScrollToTopChevron, this.scrollController, this.anchor, this.shadows, this.filter, this.header, this.footer, this.closeOnSelect = true, this.allowDeselection = false, this.groupId, this.itemCount, this.shrinkWrap, this.controller, this.popoverReverseDuration, this.ensureSelectedVisible, this.popupWidth = MySelectPopupWidth.matchTrigger, this.loadin...`
 - `final Duration? popoverReverseDuration;`
 - `final EdgeInsetsGeometry? optionsPadding;`
 - `final EdgeInsetsGeometry? padding;`
@@ -2578,6 +2642,7 @@ Owned public members:
 - `final ScrollController? scrollController;`
 - `final Set<T> initialValues;`
 - `final String? searchPlaceholder;`
+- `final String? semanticLabel;`
 - `final T? initialValue;`
 - `final TextEditingController? searchController;`
 - `final TextStyle? placeholderStyle;`
@@ -2665,7 +2730,7 @@ the [MySelectVariant] explicitly. Remaining parameters are forwarded to
 
 Owned public members:
 - `MyFormBuilderFieldState<MySelectFormField<T>, T> createState ()`
-- `MySelectFormField ({required MySelectedOptionBuilder<T> selectedOptionBuilder, super.id, super.key, super.onSaved, super.forceErrorText, super.label, super.error, super.description, super.onChanged, super.valueTransformer, super.onReset, super.enabled, super.autovalidateMode, super.restorationId, super.initialValue, super.focusNode, super.validator, Iterable<Widget>? options, Widget? Function(BuildContext, int)? optionsBuilder, MySelectItemDelegate? items, MySelectItemsBuilder<T>? itemsBuilder, Widget? placeholder, bool closeOnTapOutside = true, double? minWidth, double? maxWidth, double? maxHeight, MyDecoration? decoration, Widget? trailing, EdgeInsetsGeometry? padding, EdgeInsetsGeometry? optionsPadding, bool? showScrollToTopChevron, bool? showScrollToBottomChevron, ScrollController? scrollController, MyAnchorBase? anchor, ImageFilter? filter, MyPopoverController? popoverController, Widget? header, Widget? footer, bool allowDeselection = false, bool closeOnSelect = true, Object? g...`
+- `MySelectFormField ({required MySelectedOptionBuilder<T> selectedOptionBuilder, super.id, super.key, super.onSaved, super.forceErrorText, super.label, super.error, super.description, super.onChanged, super.valueTransformer, super.onReset, super.enabled, super.autovalidateMode, super.restorationId, super.initialValue, super.focusNode, super.validator, Iterable<Widget>? options, Widget? Function(BuildContext, int)? optionsBuilder, MySelectItemDelegate? items, MySelectItemsBuilder<T>? itemsBuilder, Widget? placeholder, bool closeOnTapOutside = true, double? minWidth, double? maxWidth, double? maxHeight, MyDecoration? decoration, Widget? trailing, EdgeInsetsGeometry? padding, EdgeInsetsGeometry? optionsPadding, bool? showScrollToTopChevron, bool? showScrollToBottomChevron, ScrollController? scrollController, MyAnchorBase? anchor, ImageFilter? filter, MyPopoverController? popoverController, String? semanticLabel, Widget? header, Widget? footer, bool allowDeselection = false, bool closeOnS...`
 - `MySelectFormField.raw ({required MySelectVariant variant, required MySelectedOptionBuilder<T> selectedOptionBuilder, super.id, super.key, super.onSaved, super.forceErrorText, super.label, super.error, super.description, super.onChanged, super.valueTransformer, super.onReset, super.enabled, super.autovalidateMode, super.restorationId, super.initialValue, super.focusNode, super.validator, Iterable<Widget>? options, Widget? Function(BuildContext, int)? optionsBuilder, MySelectItemDelegate? items, MySelectItemsBuilder<T>? itemsBuilder, ValueChanged<String>? onSearchChanged, Widget? placeholder, bool closeOnTapOutside = true, double? minWidth, double? maxWidth, double? maxHeight, MyDecoration? decoration, Widget? trailing, EdgeInsetsGeometry? padding, EdgeInsetsGeometry? optionsPadding, bool? showScrollToTopChevron, bool? showScrollToBottomChevron, ScrollController? scrollController, MyAnchorBase? anchor, ImageFilter? filter, Widget? searchDivider, Widget? searchInputLeading, String? sea...`
 - `MySelectFormField.withSearch ({required MySelectedOptionBuilder<T> selectedOptionBuilder, super.id, super.key, super.onSaved, super.forceErrorText, super.label, super.error, super.description, super.onChanged, super.valueTransformer, super.onReset, super.enabled, super.autovalidateMode, super.restorationId, super.initialValue, super.focusNode, super.validator, Iterable<Widget>? options, Widget? Function(BuildContext, int)? optionsBuilder, MySelectItemDelegate? items, MySelectItemsBuilder<T>? itemsBuilder, ValueChanged<String>? onSearchChanged, Widget? placeholder, bool closeOnTapOutside = true, double? minWidth, double? maxWidth, double? maxHeight, MyDecoration? decoration, Widget? trailing, EdgeInsetsGeometry? padding, EdgeInsetsGeometry? optionsPadding, bool? showScrollToTopChevron, bool? showScrollToBottomChevron, ScrollController? scrollController, MyAnchorBase? anchor, ImageFilter? filter, Widget? searchDivider, Widget? searchInputLeading, String? searchPlaceholder, EdgeInsetsG...`
 - `final MySelectController<T>? controller;`
@@ -2759,7 +2824,7 @@ search field in the popup, or [MySelectMultipleFormField.raw] to pick the
 
 Owned public members:
 - `MyFormBuilderFieldState<MySelectMultipleFormField<T>, Set<T>> createState ()`
-- `MySelectMultipleFormField ({MySelectedOptionBuilder<List<T>>? selectedOptionsBuilder, super.id, super.key, super.onSaved, super.forceErrorText, super.label, super.error, super.description, super.onChanged, super.valueTransformer, super.onReset, super.enabled, super.autovalidateMode, super.restorationId, super.initialValue, super.focusNode, super.validator, Iterable<Widget>? options, Widget? Function(BuildContext, int)? optionsBuilder, MySelectItemDelegate? items, MySelectItemsBuilder<T>? itemsBuilder, Widget? placeholder, bool closeOnTapOutside = true, double? minWidth, double? maxWidth, double? maxHeight, MyDecoration? decoration, Widget? trailing, EdgeInsetsGeometry? padding, EdgeInsetsGeometry? optionsPadding, bool? showScrollToTopChevron, bool? showScrollToBottomChevron, ScrollController? scrollController, MyAnchorBase? anchor, ImageFilter? filter, MyPopoverController? popoverController, Widget? header, Widget? footer, bool closeOnSelect = true, bool allowDeselection = true, thi...`
+- `MySelectMultipleFormField ({MySelectedOptionBuilder<List<T>>? selectedOptionsBuilder, super.id, super.key, super.onSaved, super.forceErrorText, super.label, super.error, super.description, super.onChanged, super.valueTransformer, super.onReset, super.enabled, super.autovalidateMode, super.restorationId, super.initialValue, super.focusNode, super.validator, Iterable<Widget>? options, Widget? Function(BuildContext, int)? optionsBuilder, MySelectItemDelegate? items, MySelectItemsBuilder<T>? itemsBuilder, Widget? placeholder, bool closeOnTapOutside = true, double? minWidth, double? maxWidth, double? maxHeight, MyDecoration? decoration, Widget? trailing, EdgeInsetsGeometry? padding, EdgeInsetsGeometry? optionsPadding, bool? showScrollToTopChevron, bool? showScrollToBottomChevron, ScrollController? scrollController, MyAnchorBase? anchor, ImageFilter? filter, MyPopoverController? popoverController, String? semanticLabel, Widget? header, Widget? footer, bool closeOnSelect = true, bool allow...`
 - `MySelectMultipleFormField.raw ({required MySelectVariant variant, MySelectedOptionBuilder<List<T>>? selectedOptionsBuilder, super.id, super.key, super.onSaved, super.forceErrorText, super.label, super.error, super.description, super.onChanged, super.valueTransformer, super.onReset, super.enabled, super.autovalidateMode, super.restorationId, super.initialValue, super.focusNode, super.validator, Iterable<Widget>? options, Widget? Function(BuildContext, int)? optionsBuilder, MySelectItemDelegate? items, MySelectItemsBuilder<T>? itemsBuilder, ValueChanged<String>? onSearchChanged, Widget? placeholder, bool closeOnTapOutside = true, double? minWidth, double? maxWidth, double? maxHeight, MyDecoration? decoration, Widget? trailing, EdgeInsetsGeometry? padding, EdgeInsetsGeometry? optionsPadding, bool? showScrollToTopChevron, bool? showScrollToBottomChevron, ScrollController? scrollController, MyAnchorBase? anchor, ImageFilter? filter, Widget? searchDivider, Widget? searchInputLeading, Stri...`
 - `MySelectMultipleFormField.withSearch ({MySelectedOptionBuilder<List<T>>? selectedOptionsBuilder, super.id, super.key, super.onSaved, super.forceErrorText, super.label, super.error, super.description, super.onChanged, super.valueTransformer, super.onReset, super.enabled, super.autovalidateMode, super.restorationId, super.initialValue, super.focusNode, super.validator, Iterable<Widget>? options, Widget? Function(BuildContext, int)? optionsBuilder, MySelectItemDelegate? items, MySelectItemsBuilder<T>? itemsBuilder, ValueChanged<String>? onSearchChanged, Widget? placeholder, bool closeOnTapOutside = true, double? minWidth, double? maxWidth, double? maxHeight, MyDecoration? decoration, Widget? trailing, EdgeInsetsGeometry? padding, EdgeInsetsGeometry? optionsPadding, bool? showScrollToTopChevron, bool? showScrollToBottomChevron, ScrollController? scrollController, MyAnchorBase? anchor, ImageFilter? filter, Widget? searchDivider, Widget? searchInputLeading, String? searchPlaceholder, Edge...`
 - `final MySelectController<T>? controller;`
@@ -3112,6 +3177,9 @@ The range, divisions, value texts and track style come from
 [sliderThemeData]; by default the range is 0 to 1. The slider is disabled
 when [onChanged] is null.
 
+Each thumb is announced as its own adjustable slider with its value (as a
+percentage unless [semanticFormatterCallback] is given).
+
 ```dart
 MyRangeSlider(
   value: _range,
@@ -3121,10 +3189,11 @@ MyRangeSlider(
 
 Owned public members:
 - `State<StatefulWidget> createState ()`
-- `const MyRangeSlider ({required this.value, super.key, this.boxDecoration, this.onChanged, this.sliderThemeData, this.leadingLabel, this.trailingLabel, this.onChangeStart, this.onChangeEnd, this.onTap, this.onThumbTextTap})`
+- `const MyRangeSlider ({required this.value, super.key, this.boxDecoration, this.onChanged, this.sliderThemeData, this.leadingLabel, this.trailingLabel, this.onChangeStart, this.onChangeEnd, this.onTap, this.onThumbTextTap, this.semanticFormatterCallback})`
 - `final Decoration? boxDecoration;`
 - `final MySliderThemeData? sliderThemeData;`
 - `final RangeValues value;`
+- `final SemanticFormatterCallback? semanticFormatterCallback;`
 - `final String? leadingLabel;`
 - `final String? trailingLabel;`
 - `final ValueChanged<RangeValues>? onChangeEnd;`
@@ -3319,6 +3388,10 @@ The range, divisions, value texts and track style come from
 [sliderThemeData]; by default the range is 0 to 1. The slider is disabled
 when [onChanged] is null.
 
+Screen readers announce an adjustable slider with its value (as a
+percentage unless [semanticFormatterCallback] is given) and swipe it up or
+down; with the keyboard the arrow keys move it once it has focus.
+
 ```dart
 MySlider(
   value: _value,
@@ -3334,10 +3407,12 @@ MySlider(
 
 Owned public members:
 - `State<StatefulWidget> createState ()`
-- `const MySlider ({required this.value, super.key, this.boxDecoration, this.onChanged, this.sliderThemeData, this.leadingLabel, this.trailingLabel, this.onChangeStart, this.onChangeEnd, this.onTap, this.onThumbTextTap})`
+- `const MySlider ({required this.value, super.key, this.boxDecoration, this.onChanged, this.sliderThemeData, this.leadingLabel, this.trailingLabel, this.onChangeStart, this.onChangeEnd, this.onTap, this.onThumbTextTap, this.semanticLabel, this.semanticFormatterCallback})`
 - `final Decoration? boxDecoration;`
 - `final MySliderThemeData? sliderThemeData;`
+- `final SemanticFormatterCallback? semanticFormatterCallback;`
 - `final String? leadingLabel;`
+- `final String? semanticLabel;`
 - `final String? trailingLabel;`
 - `final ValueChanged<double>? onChangeEnd;`
 - `final ValueChanged<double>? onChangeStart;`
@@ -3482,6 +3557,14 @@ value and a button that increases it.
 The value changes by [step] per tap and is kept between [min] and [max]; the
 user can also type a number unless [disableInput] is true.
 
+For screen readers the stepper is an adjustable value (labelled by
+[semanticLabel]) that swiping up or down changes by [step]; the buttons
+are labelled "Decrease" and "Increase" (see [decreaseSemanticLabel] and
+[increaseSemanticLabel]), and the new value is announced after a button
+press. The buttons can be focused and pressed with Enter or Space. On
+touch platforms their tap area grows to at least 48x48 logical pixels (see
+[tapTargetSize]).
+
 ```dart
 MyStepper(
   min: 1,
@@ -3493,12 +3576,16 @@ MyStepper(
 
 Owned public members:
 - `State<MyStepper> createState ()`
-- `const MyStepper ({super.key, this.disableInput = false, this.disabled = false, this.inputWidth, this.eventController, this.max = 100, this.min = 0, this.size = MyStepperSize.medium, this.step = 1, this.theme = MyStepperTheme.normal, this.value = 0, this.defaultValue = 0, this.onBlur, this.onChange, this.onOverlimit, this.controller})`
+- `const MyStepper ({super.key, this.disableInput = false, this.disabled = false, this.inputWidth, this.eventController, this.max = 100, this.min = 0, this.size = MyStepperSize.medium, this.step = 1, this.theme = MyStepperTheme.normal, this.value = 0, this.defaultValue = 0, this.onBlur, this.onChange, this.onOverlimit, this.controller, this.semanticLabel, this.decreaseSemanticLabel = 'Decrease', this.increaseSemanticLabel = 'Increase', this.tapTargetSize})`
+- `final MaterialTapTargetSize? tapTargetSize;`
 - `final MyStepperController? controller;`
 - `final MyStepperOverlimitFunction? onOverlimit;`
 - `final MyStepperSize size;`
 - `final MyStepperTheme theme;`
 - `final StreamController<MyStepperEventType>? eventController;`
+- `final String decreaseSemanticLabel;`
+- `final String increaseSemanticLabel;`
+- `final String? semanticLabel;`
 - `final ValueChanged<int>? onChange;`
 - `final VoidCallback? onBlur;`
 - `final bool disableInput;`
@@ -3550,10 +3637,12 @@ A button of a [MyStepper] that decreases or increases the value.
 
 Owned public members:
 - `Widget build (BuildContext context)`
-- `const MyStepperIconButton ({required this.type, super.key, this.onTap, this.size = MyStepperSize.medium, this.disabled = false, this.theme = MyStepperTheme.normal})`
+- `const MyStepperIconButton ({required this.type, super.key, this.onTap, this.size = MyStepperSize.medium, this.disabled = false, this.theme = MyStepperTheme.normal, this.semanticLabel, this.tapTargetSize})`
+- `final MaterialTapTargetSize? tapTargetSize;`
 - `final MyStepperIconType type;`
 - `final MyStepperSize size;`
 - `final MyStepperTheme theme;`
+- `final String? semanticLabel;`
 - `final VoidCallback? onTap;`
 - `final bool disabled;`
 
@@ -3741,6 +3830,11 @@ content on the thumb.
 The switch follows [isOn] whenever the widget is rebuilt. Its
 [onChanged] callback returns whether the change was handled externally.
 
+Screen readers announce it as a switch that is on or off, labelled by
+[semanticLabel]; the thumb text and icon are not read. It can be focused
+and toggled with Enter or Space. On touch platforms the tap area grows to
+at least 48x48 logical pixels around the track (see [tapTargetSize]).
+
 ```dart
 MySwitch(
   isOn: _enabled,
@@ -3753,16 +3847,18 @@ MySwitch(
 
 Owned public members:
 - `State<StatefulWidget> createState ()`
-- `const MySwitch ({super.key, this.enable = true, this.isOn = false, this.size = MySwitchSize.medium, this.type = MySwitchType.fill, this.trackOnColor, this.trackOffColor, this.thumbContentOnColor, this.thumbContentOffColor, this.thumbContentOnFont, this.thumbContentOffFont, this.onChanged, this.openText, this.closeText})`
+- `const MySwitch ({super.key, this.enable = true, this.isOn = false, this.size = MySwitchSize.medium, this.type = MySwitchType.fill, this.trackOnColor, this.trackOffColor, this.thumbContentOnColor, this.thumbContentOffColor, this.thumbContentOnFont, this.thumbContentOffFont, this.onChanged, this.openText, this.closeText, this.semanticLabel, this.tapTargetSize})`
 - `final Color? thumbContentOffColor;`
 - `final Color? thumbContentOnColor;`
 - `final Color? trackOffColor;`
 - `final Color? trackOnColor;`
+- `final MaterialTapTargetSize? tapTargetSize;`
 - `final MyOnSwitchChanged? onChanged;`
 - `final MySwitchSize? size;`
 - `final MySwitchType? type;`
 - `final String? closeText;`
 - `final String? openText;`
+- `final String? semanticLabel;`
 - `final TextStyle? thumbContentOffFont;`
 - `final TextStyle? thumbContentOnFont;`
 - `final bool enable;`
@@ -4022,6 +4118,15 @@ replacements through [onChange]; update [files] in response. Picking goes
 through the [MyPlatformDelegate] installed with `MyUILayer(platform: ...)`
 (for example `MyPlatformServices` from nexa_services).
 
+For screen readers the add box is a button labelled
+[MyTranslations.uploadImage] (or [MyTranslations.uploadFile] when only
+videos are accepted; see [addSemanticsLabel]). Each thumbnail reads its
+file name and, while uploading, its progress as a value; its delete button
+reads [deleteSemanticsLabel]. When a file finishes uploading or fails, the
+result is announced. The add box and the delete buttons can be focused and
+activated with the keyboard, and each delete button takes a 48 by 48 pixel
+area in the corner of its thumbnail.
+
 ```dart
 MyUpload(
   files: files,
@@ -4045,7 +4150,7 @@ MyUpload(
 
 Owned public members:
 - `State<MyUpload> createState ()`
-- `const MyUpload ({required this.files, super.key, this.max = 0, this.mediaType = const [MyUploadMediaType.image, MyUploadMediaType.video], this.sizeLimit, this.onCancel, this.onError, this.onValidate, this.onClick, this.onMaxLimitReached, this.onChange, this.multiple = false, this.width = 80.0, this.height = 80.0, this.type = MyUploadBoxType.roundedSquare, this.disabled = false, this.enabledReplaceType = false, this.wrapSpacing, this.wrapRunSpacing, this.wrapAlignment, this.addIcon})`
+- `const MyUpload ({required this.files, super.key, this.max = 0, this.mediaType = const [MyUploadMediaType.image, MyUploadMediaType.video], this.sizeLimit, this.onCancel, this.onError, this.onValidate, this.onClick, this.onMaxLimitReached, this.onChange, this.multiple = false, this.width = 80.0, this.height = 80.0, this.type = MyUploadBoxType.roundedSquare, this.disabled = false, this.enabledReplaceType = false, this.wrapSpacing, this.wrapRunSpacing, this.wrapAlignment, this.addIcon, this.addSemanticsLabel, this.deleteSemanticsLabel, this.uploadedSemanticsLabel})`
 - `final IconData? addIcon;`
 - `final List<MyUploadFile> files;`
 - `final List<MyUploadMediaType> mediaType;`
@@ -4054,6 +4159,9 @@ Owned public members:
 - `final MyUploadErrorEvent? onError;`
 - `final MyUploadValidatorEvent? onValidate;`
 - `final MyUploadValueChangedEvent? onChange;`
+- `final String Function(String fileName)? deleteSemanticsLabel;`
+- `final String Function(String fileName)? uploadedSemanticsLabel;`
+- `final String? addSemanticsLabel;`
 - `final VoidCallback? onCancel;`
 - `final VoidCallback? onMaxLimitReached;`
 - `final WrapAlignment? wrapAlignment;`

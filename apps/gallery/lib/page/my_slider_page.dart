@@ -114,6 +114,7 @@ class _MySliderPageState extends State<MySliderPage> {
     return MySlider(
       sliderThemeData: MySliderThemeData(context: context, min: 0, max: 100),
       value: 10,
+      semanticLabel: 'Volume',
       onChanged: (value) {},
     );
   }

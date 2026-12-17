@@ -1054,6 +1054,10 @@ class _BlurredCardState extends State<_BlurredCard> {
         curve: Curves.linear,
         child: MyGestureDetector(
           behavior: HitTestBehavior.translucent,
+          // Keyboard users focus it and toggle it with Enter or Space.
+          focusable: true,
+          semanticsButton: true,
+          semanticsLabel: 'Toggle blur',
           onTap: toggleBlur,
           child: Align(
             alignment: Alignment.topCenter,

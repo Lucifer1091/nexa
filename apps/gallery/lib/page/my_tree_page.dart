@@ -18,6 +18,18 @@ class MyTreePage extends StatelessWidget {
           title: 'Component Types',
           children: [ExampleItem(desc: 'Basic Tree', builder: _basicTree)],
         ),
+        ExampleModule(
+          title: 'Accessibility',
+          children: [
+            ExampleItem(
+              desc: 'Each row is one node that reads expanded or collapsed, selected, mixed while only some children are selected, and its level. Arrow keys move, expand and collapse; enter activates.',
+              center: false,
+              ignoreCode: true,
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              builder: (_) => const _AccessibleTreeExample(),
+            ),
+          ],
+        ),
       ],
     );
   }
@@ -218,6 +230,51 @@ class _FruitTreeExampleState extends State<_FruitTreeExample> {
           ),
         ),
       ],
+    );
+  }
+}
+
+class _AccessibleTreeExample extends StatefulWidget {
+  const _AccessibleTreeExample();
+
+  @override
+  State<_AccessibleTreeExample> createState() => _AccessibleTreeExampleState();
+}
+
+class _AccessibleTreeExampleState extends State<_AccessibleTreeExample> {
+  List<MyTreeNode<String>> _nodes = [
+    MyTreeItemNode(
+      data: 'Documents',
+      expanded: true,
+      children: [
+        MyTreeItemNode(data: 'Invoices', selected: true),
+        MyTreeItemNode(data: 'Letters'),
+      ],
+    ),
+    MyTreeItemNode(
+      data: 'Photos',
+      children: [MyTreeItemNode(data: '2024')],
+    ),
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    return MyTree<String>(
+      shrinkWrap: true,
+      nodes: _nodes,
+      onSelectionChanged: MyTree.defaultSelectionHandler(
+        _nodes,
+        (value) => setState(() => _nodes = value),
+      ),
+      builder: (context, node) => MyTreeItem(
+        levelSemanticsLabel: (level) => 'Depth $level',
+        onExpand: MyTree.defaultItemExpandHandler(
+          _nodes,
+          node,
+          (value) => setState(() => _nodes = value),
+        ),
+        child: Text(node.data),
+      ),
     );
   }
 }

@@ -5,10 +5,14 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:nexa_theme/nexa_theme.dart';
 
+import '../common/a11y.dart';
+
 /// Draws a static border with a colored beam that travels around it.
 ///
 /// The beam covers a quarter of the border and fades in from [colorTo] to
-/// [colorFrom] at its head. The animation repeats forever.
+/// [colorFrom] at its head. The animation repeats forever, except while the
+/// platform asks to reduce motion ([MediaQueryData.disableAnimations]): the
+/// beam then rests at the start of the border.
 class MyBorderBeam extends StatefulWidget {
   /// Creates a [MyBorderBeam].
   ///
@@ -65,7 +69,16 @@ class _MyBorderBeamState extends State<MyBorderBeam>
   void initState() {
     super.initState();
     _controller = AnimationController(duration: widget.duration, vsync: this);
-    unawaited(_controller.repeat());
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (myReduceMotionOf(context)) {
+      _controller.value = 0;
+    } else if (!_controller.isAnimating) {
+      unawaited(_controller.repeat());
+    }
   }
 
   @override

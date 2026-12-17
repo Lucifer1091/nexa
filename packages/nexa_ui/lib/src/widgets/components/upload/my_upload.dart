@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:math';
 
+import 'package:flutter/semantics.dart';
 import 'package:flutter/services.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
@@ -9,8 +10,10 @@ import 'package:nexa_theme/nexa_theme.dart';
 
 import '../../../utilities/_io_file_stub.dart'
     if (dart.library.io) '../../../utilities/_io_file.dart';
+import '../../common/my_decorator.dart';
 import '../../common/my_gesture_detector.dart';
 import '../../common/my_platform_scope.dart';
+import '../../form/focusable.dart';
 import '../image/my_image.dart';
 import '../loading/indicators/my_loader_options.dart';
 import '../loading/my_loader.dart';
@@ -202,6 +205,15 @@ typedef MyUploadValidatorEvent = void Function(MyUploadValidatorError e);
 /// through the [MyPlatformDelegate] installed with `MyUILayer(platform: ...)`
 /// (for example `MyPlatformServices` from nexa_services).
 ///
+/// For screen readers the add box is a button labelled
+/// [MyTranslations.uploadImage] (or [MyTranslations.uploadFile] when only
+/// videos are accepted; see [addSemanticsLabel]). Each thumbnail reads its
+/// file name and, while uploading, its progress as a value; its delete button
+/// reads [deleteSemanticsLabel]. When a file finishes uploading or fails, the
+/// result is announced. The add box and the delete buttons can be focused and
+/// activated with the keyboard, and each delete button takes a 48 by 48 pixel
+/// area in the corner of its thumbnail.
+///
 /// ```dart
 /// MyUpload(
 ///   files: files,
@@ -246,6 +258,9 @@ class MyUpload extends StatefulWidget {
     this.wrapRunSpacing,
     this.wrapAlignment,
     this.addIcon,
+    this.addSemanticsLabel,
+    this.deleteSemanticsLabel,
+    this.uploadedSemanticsLabel,
   });
 
   /// The files to show, in order.
@@ -320,6 +335,22 @@ class MyUpload extends StatefulWidget {
   /// The icon of the add button. Defaults to Lucide's `imagePlus`.
   final IconData? addIcon;
 
+  /// What screen readers announce for the add box.
+  ///
+  /// Defaults to [MyTranslations.uploadImage], or [MyTranslations.uploadFile]
+  /// when [mediaType] has no images.
+  final String? addSemanticsLabel;
+
+  /// Builds what screen readers announce for the delete button of a file from
+  /// the file's name. Defaults to `Remove photo.jpg`.
+  final String Function(String fileName)? deleteSemanticsLabel;
+
+  /// Builds the announcement made when a file finishes uploading, from the
+  /// file's name. Defaults to `photo.jpg uploaded`.
+  ///
+  /// A failed upload announces the file's error or retry text instead.
+  final String Function(String fileName)? uploadedSemanticsLabel;
+
   @override
   State<MyUpload> createState() => _MyUploadState();
 }
@@ -352,7 +383,55 @@ class _MyUploadState extends State<MyUpload> {
   @override
   void didUpdateWidget(covariant MyUpload oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (!identical(widget.files, oldWidget.files)) fileList = widget.files;
+    if (!identical(widget.files, oldWidget.files)) {
+      _announceFinishedUploads(oldWidget.files, widget.files);
+      fileList = widget.files;
+    }
+  }
+
+  /// Announces the files that were uploading in [before] and have finished
+  /// or failed in [after].
+  void _announceFinishedUploads(
+    List<MyUploadFile> before,
+    List<MyUploadFile> after,
+  ) {
+    final loading = {
+      for (final file in before)
+        if (file.status == MyUploadFileStatus.loading) file.id,
+    };
+    if (loading.isEmpty) return;
+    final t = MyTranslations.of(context);
+    for (final file in after) {
+      if (!loading.contains(file.id)) continue;
+      final name = _fileName(file);
+      final String? message = switch (file.status) {
+        MyUploadFileStatus.loading => null,
+        MyUploadFileStatus.success =>
+          widget.uploadedSemanticsLabel?.call(name) ?? '$name uploaded',
+        MyUploadFileStatus.error => '$name: ${file.errorText ?? t.uploadError}',
+        MyUploadFileStatus.retry => '$name: ${file.retryText ?? t.uploadRetry}',
+      };
+      if (message == null) continue;
+      unawaited(
+        SemanticsService.sendAnnouncement(
+          View.of(context),
+          message,
+          Directionality.of(context),
+        ),
+      );
+    }
+  }
+
+  /// The name of [file] read by screen readers: the picked file's name, or
+  /// the last path segment of its source.
+  static String _fileName(MyUploadFile file) {
+    final Object? source = file.source;
+    if (source is MyPickedFile) return source.name;
+    if (source == null) return '${file.id}';
+    final path = ioFilePath(source) ?? source.toString();
+    final segments = (Uri.tryParse(path)?.pathSegments ?? const <String>[])
+        .where((segment) => segment.isNotEmpty);
+    return segments.isNotEmpty ? segments.last : path;
   }
 
   void _validateInitialFiles() {
@@ -574,46 +653,55 @@ class _MyUploadState extends State<MyUpload> {
     void Function()? onTap,
     bool shouldDisplay = true,
   }) {
+    final t = MyTranslations.of(context);
+    final enabled = !(widget.disabled ?? false);
     return Visibility(
       visible: shouldDisplay,
-      child: MyGestureDetector(
+      child: _UploadButton(
+        enabled: enabled,
         onTap: onTap,
-        child: Container(
-          width: widget.width,
-          height: widget.height,
-          decoration: widget.type == MyUploadBoxType.circle
-              ? BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: context.colorScheme.secondary,
-                )
-              : BoxDecoration(
-                  color: context.colorScheme.secondary,
-                  borderRadius: MyBorderRadius.medium,
-                ),
-          child: Center(
-            child: Icon(
-              widget.addIcon ?? LucideIcons.imagePlus,
-              color: context.colorScheme.mutedForeground,
+        label:
+            widget.addSemanticsLabel ??
+            (widget.mediaType.contains(MyUploadMediaType.image)
+                ? t.uploadImage
+                : t.uploadFile),
+        radius: widget.type == MyUploadBoxType.circle
+            ? MyBorderRadius.round
+            : MyBorderRadius.medium,
+        child: _buildAddBox(context),
+      ),
+    );
+  }
+
+  Widget _buildAddBox(BuildContext context) {
+    return Container(
+      width: widget.width,
+      height: widget.height,
+      decoration: widget.type == MyUploadBoxType.circle
+          ? BoxDecoration(
+              shape: BoxShape.circle,
+              color: context.colorScheme.secondary,
+            )
+          : BoxDecoration(
+              color: context.colorScheme.secondary,
+              borderRadius: MyBorderRadius.medium,
             ),
-          ),
+      child: Center(
+        child: Icon(
+          widget.addIcon ?? LucideIcons.imagePlus,
+          color: context.colorScheme.mutedForeground,
         ),
       ),
     );
   }
 
   Widget _buildImageBox(BuildContext context, MyUploadFile file) {
-    return MyGestureDetector(
-      onTap: () async {
-        widget.onClick?.call(file.id);
-
-        if (widget.enabledReplaceType ?? false) {
-          await _pickExclusively(() async {
-            final files = await getMediaFromPicker(false);
-            if (!mounted) return;
-            await replaceMedia(files, file);
-          });
-        }
-      },
+    final name = _fileName(file);
+    final tappable =
+        widget.onClick != null || (widget.enabledReplaceType ?? false);
+    final Widget box = MyGestureDetector(
+      excludeFromSemantics: true,
+      onTap: () => _handleImageTap(file),
       child: Stack(
         children: [
           MyImage(
@@ -625,42 +713,91 @@ class _MyUploadState extends State<MyUpload> {
           ),
           Visibility(
             visible: file.status != MyUploadFileStatus.success,
-            child: _buildShadowBox(file),
+            child: ExcludeSemantics(child: _buildShadowBox(file)),
           ),
           Visibility(
             visible: file.canDelete,
             child: PositionedDirectional(
               end: 0,
               top: 0,
-              child: MyGestureDetector(
-                onTap: () => onDelete(file),
-                child: Container(
-                  width: 20,
-                  height: 20,
-                  decoration: widget.type == MyUploadBoxType.circle
-                      ? const BoxDecoration(
-                          shape: BoxShape.circle,
-                          color: Color.fromRGBO(0, 0, 0, 0.6),
-                        )
-                      : const BoxDecoration(
-                          color: Color.fromRGBO(0, 0, 0, 0.6),
-                          borderRadius: BorderRadiusDirectional.only(
-                            bottomStart: MyRadi.medium,
-                            topEnd: MyRadi.medium,
-                          ),
-                        ),
-                  child: const Center(
-                    child: Icon(
-                      Icons.close_rounded,
-                      size: 16,
-                      color: Colors.white,
-                    ),
-                  ),
-                ),
-              ),
+              child: _buildDeleteButton(file, name),
             ),
           ),
         ],
+      ),
+    );
+
+    // The thumbnail and its status are one node; the delete button, a
+    // separate container, stays its own node.
+    return Semantics(
+      container: true,
+      image: true,
+      button: tappable,
+      label: name,
+      value: _statusValue(file),
+      onTap: tappable ? () => _handleImageTap(file) : null,
+      child: box,
+    );
+  }
+
+  Future<void> _handleImageTap(MyUploadFile file) async {
+    widget.onClick?.call(file.id);
+
+    if (widget.enabledReplaceType ?? false) {
+      await _pickExclusively(() async {
+        final files = await getMediaFromPicker(false);
+        if (!mounted) return;
+        await replaceMedia(files, file);
+      });
+    }
+  }
+
+  /// The status of [file] as screen readers read it: the progress while
+  /// uploading, the error or retry text, or nothing once uploaded.
+  String? _statusValue(MyUploadFile file) {
+    final t = MyTranslations.of(context);
+    return switch (file.status) {
+      MyUploadFileStatus.success => null,
+      MyUploadFileStatus.loading =>
+        file.progress != null
+            ? '${file.progress}%'
+            : file.loadingText ?? t.loading,
+      MyUploadFileStatus.retry => file.retryText ?? t.uploadRetry,
+      MyUploadFileStatus.error => file.errorText ?? t.uploadError,
+    };
+  }
+
+  /// The delete button of [file]: a 20 pixel badge in the corner of the
+  /// thumbnail with a [_kDeleteTapExtent] pixel square tap area.
+  Widget _buildDeleteButton(MyUploadFile file, String name) {
+    final badge = Container(
+      width: 20,
+      height: 20,
+      decoration: widget.type == MyUploadBoxType.circle
+          ? const BoxDecoration(
+              shape: BoxShape.circle,
+              color: Color.fromRGBO(0, 0, 0, 0.6),
+            )
+          : const BoxDecoration(
+              color: Color.fromRGBO(0, 0, 0, 0.6),
+              borderRadius: BorderRadiusDirectional.only(
+                bottomStart: MyRadi.medium,
+                topEnd: MyRadi.medium,
+              ),
+            ),
+      child: const Center(
+        child: Icon(Icons.close_rounded, size: 16, color: Colors.white),
+      ),
+    );
+    return _UploadButton(
+      onTap: () => onDelete(file),
+      label: widget.deleteSemanticsLabel?.call(name) ?? 'Remove $name',
+      radius: MyBorderRadius.small,
+      // Larger than the badge, but not so large that it covers the middle
+      // of an 80 pixel thumbnail, which opens the file.
+      child: SizedBox.square(
+        dimension: _kDeleteTapExtent,
+        child: Align(alignment: AlignmentDirectional.topEnd, child: badge),
       ),
     );
   }
@@ -692,38 +829,104 @@ class _MyUploadState extends State<MyUpload> {
               color: const Color.fromRGBO(0, 0, 0, 0.4),
               borderRadius: MyBorderRadius.medium,
             ),
+      // The thumbnail has a fixed size: large text is scaled down to fit.
       child: Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Visibility(
-              visible: file.status == MyUploadFileStatus.loading,
-              child: MyLoader(
-                size: MyLoaderSize.extraSmall,
-                options: MyLoaderOptions(strokeWidth: 2.5),
+        child: FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Visibility(
+                visible: file.status == MyUploadFileStatus.loading,
+                child: MyLoader(
+                  size: MyLoaderSize.extraSmall,
+                  options: MyLoaderOptions(strokeWidth: 2.5),
+                ),
               ),
-            ),
-            Visibility(
-              visible:
-                  file.status == MyUploadFileStatus.retry ||
-                  file.status == MyUploadFileStatus.error,
-              child: Icon(
-                file.status == MyUploadFileStatus.retry
-                    ? LucideIcons.refreshCw
-                    : LucideIcons.circleSlash,
-                size: 18,
-                color: Colors.white,
+              Visibility(
+                visible:
+                    file.status == MyUploadFileStatus.retry ||
+                    file.status == MyUploadFileStatus.error,
+                child: Icon(
+                  file.status == MyUploadFileStatus.retry
+                      ? LucideIcons.refreshCw
+                      : LucideIcons.circleSlash,
+                  size: 18,
+                  color: Colors.white,
+                ),
               ),
-            ),
-            Padding(
-              padding: const EdgeInsets.only(top: 12),
-              child: MyText(
-                displayText,
-                textColor: Colors.white,
-                style: const TextStyle(fontSize: 12, height: 1.67),
+              Padding(
+                padding: const EdgeInsets.only(top: 12),
+                child: MyText(
+                  displayText,
+                  textColor: Colors.white,
+                  style: const TextStyle(fontSize: 12, height: 1.67),
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// The side of the square tap area of a thumbnail's delete button.
+const double _kDeleteTapExtent = 36;
+
+/// A button of [MyUpload] for screen readers ([label]) and the keyboard
+/// (enter and space call [onTap]), with a focus ring.
+class _UploadButton extends StatelessWidget {
+  const _UploadButton({
+    required this.label,
+    required this.onTap,
+    required this.radius,
+    required this.child,
+    this.enabled = true,
+  });
+
+  final String label;
+  final VoidCallback? onTap;
+  final BorderRadius radius;
+  final bool enabled;
+  final Widget child;
+
+  KeyEventResult _handleKey(FocusNode node, KeyEvent event) {
+    if (event is! KeyDownEvent) return KeyEventResult.ignored;
+    final key = event.logicalKey;
+    if (key != LogicalKeyboardKey.enter &&
+        key != LogicalKeyboardKey.numpadEnter &&
+        key != LogicalKeyboardKey.space) {
+      return KeyEventResult.ignored;
+    }
+    onTap?.call();
+    return KeyEventResult.handled;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final VoidCallback? action = enabled ? onTap : null;
+    return Semantics(
+      container: true,
+      button: true,
+      enabled: enabled,
+      label: label,
+      onTap: action,
+      child: MyFocusable(
+        params: MyFocusableParams(canRequestFocus: enabled),
+        onKeyEvent: _handleKey,
+        builder: (context, focused, child) => MyDecorator(
+          focused: focused,
+          offset: 1,
+          radius: radius,
+          child: child,
+        ),
+        child: MyGestureDetector(
+          excludeFromSemantics: true,
+          behavior: HitTestBehavior.opaque,
+          onTap: action,
+          child: ExcludeSemantics(child: child),
         ),
       ),
     );

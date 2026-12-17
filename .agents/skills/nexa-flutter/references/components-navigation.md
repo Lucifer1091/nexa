@@ -62,12 +62,13 @@ once the user has scrolled down.
 
 Owned public members:
 - `Widget build (BuildContext context)`
-- `const MyBackTop ({super.key, this.controller, this.style = MyBackTopStyle.circle, this.showText = false, this.duration, this.onTap, this.color, this.foreground})`
+- `const MyBackTop ({super.key, this.controller, this.style = MyBackTopStyle.circle, this.showText = false, this.duration, this.onTap, this.color, this.foreground, this.semanticLabel})`
 - `final Color? color;`
 - `final Color? foreground;`
 - `final Duration? duration;`
 - `final MyBackTopStyle style;`
 - `final ScrollController? controller;`
+- `final String? semanticLabel;`
 - `final VoidCallback? onTap;`
 - `final bool showText;`
 
@@ -143,9 +144,11 @@ MyBreadcrumb(
 
 Owned public members:
 - `Widget build (BuildContext context)`
-- `const MyBreadcrumb ({required this.children, super.key, this.separator, this.spacing = 8, this.runSpacing, this.alignment = WrapAlignment.start, this.crossAxisAlignment = WrapCrossAlignment.center, this.textDirection, this.verticalDirection = VerticalDirection.down, this.textStyle, this.currentTextStyle, this.separatorColor})`
+- `const MyBreadcrumb ({required this.children, super.key, this.separator, this.spacing = 8, this.runSpacing, this.alignment = WrapAlignment.start, this.crossAxisAlignment = WrapCrossAlignment.center, this.textDirection, this.verticalDirection = VerticalDirection.down, this.textStyle, this.currentTextStyle, this.separatorColor, this.semanticLabel, this.currentPageSemanticsValue})`
 - `final Color? separatorColor;`
 - `final List<Widget> children;`
+- `final String? currentPageSemanticsValue;`
+- `final String? semanticLabel;`
 - `final TextDirection? textDirection;`
 - `final TextStyle? currentTextStyle;`
 - `final TextStyle? textStyle;`
@@ -194,8 +197,9 @@ Usually used as the child of a [MyBreadcrumbDropdown].
 
 Owned public members:
 - `Widget build (BuildContext context)`
-- `const MyBreadcrumbEllipsis ({super.key, this.size = 16, this.color})`
+- `const MyBreadcrumbEllipsis ({super.key, this.size = 16, this.color, this.semanticLabel})`
 - `final Color? color;`
+- `final String? semanticLabel;`
 - `final double? size;`
 
 ### `MyBreadcrumbLink`
@@ -326,13 +330,14 @@ drawer.show();
 ```
 
 Owned public members:
-- `MyDrawer (this.context, {this.closeOnOverlayClick = true, this.footer, this.items, this.placement = MyDrawerPlacement.end, this.showOverlay = true, this.title, this.titleWidget, this.visible, this.onClose, this.onItemTap, this.width = 280, this.drawerTop, this.style, this.hover = true, this.backgroundColor, this.bordered = true, this.showLastBorder = true, this.content})`
+- `MyDrawer (this.context, {this.closeOnOverlayClick = true, this.footer, this.items, this.placement = MyDrawerPlacement.end, this.showOverlay = true, this.title, this.titleWidget, this.visible, this.onClose, this.onItemTap, this.width = 280, this.drawerTop, this.style, this.hover = true, this.backgroundColor, this.bordered = true, this.showLastBorder = true, this.content, this.semanticLabel})`
 - `final BuildContext context;`
 - `final Color? backgroundColor;`
 - `final List<MyDrawerItem>? items;`
 - `final MyCellStyle? style;`
 - `final MyDrawerPlacement? placement;`
 - `final MyOnTapMyDrawerItem? onItemTap;`
+- `final String? semanticLabel;`
 - `final String? title;`
 - `final VoidCallback? onClose;`
 - `final Widget? content;`
@@ -503,9 +508,10 @@ Owned public members:
 A tab to display in a [MyNavBar]
 
 Owned public members:
-- `MyNavBarItem ({required this.icon, required this.title, this.selectedColor, this.unselectedColor, this.activeIcon})`
+- `MyNavBarItem ({required this.icon, required this.title, this.selectedColor, this.unselectedColor, this.activeIcon, this.semanticLabel})`
 - `final Color? selectedColor;`
 - `final Color? unselectedColor;`
+- `final String? semanticLabel;`
 - `final Widget icon;`
 - `final Widget title;`
 - `final Widget? activeIcon;`
@@ -557,6 +563,14 @@ Shows at most [maxPages] page numbers around the current [page], with
 ellipsis buttons that move to the neighboring pages and optional buttons
 that jump to the first and last page. Pages are numbered from 1.
 
+Every control is one labelled button for screen readers: page buttons read
+`Page 3` (see [pageSemanticsLabel]) and the current one is selected, the
+previous and next buttons keep their label when [showLabel] is false and
+are disabled on the first and last page, and the ellipsis buttons read
+[previousPagesSemanticsLabel] and [nextPagesSemanticsLabel]. Each control
+takes at least a 48 by 48 pixel area ([kMinInteractiveDimension]), so the
+buttons are further apart than [gap] when [buttonSize] is smaller.
+
 ```dart
 MyPagination(
   page: page,
@@ -572,7 +586,7 @@ Owned public members:
 - `bool get hasMorePreviousPages`
 - `bool get hasNext`
 - `bool get hasPrevious`
-- `const MyPagination ({required this.page, required this.totalPages, required this.onPageChanged, super.key, this.maxPages = 3, this.showSkipToFirstPage = true, this.showSkipToLastPage = true, this.hidePreviousOnFirstPage = false, this.hideNextOnLastPage = false, this.showLabel = true, this.gap = 4, this.alignment = WrapAlignment.center, this.buttonSize = MyButtonSize.small, this.activeButtonType = MyButtonType.outline, this.inactiveButtonType = MyButtonType.ghost, this.navigationButtonType = MyButtonType.ghost, this.previousLabel, this.nextLabel, this.ellipsis, this.previousIcon, this.nextIcon, this.firstIcon, this.lastIcon})`
+- `const MyPagination ({required this.page, required this.totalPages, required this.onPageChanged, super.key, this.maxPages = 3, this.showSkipToFirstPage = true, this.showSkipToLastPage = true, this.hidePreviousOnFirstPage = false, this.hideNextOnLastPage = false, this.showLabel = true, this.gap = 4, this.alignment = WrapAlignment.center, this.buttonSize = MyButtonSize.small, this.activeButtonType = MyButtonType.outline, this.inactiveButtonType = MyButtonType.ghost, this.navigationButtonType = MyButtonType.ghost, this.previousLabel, this.nextLabel, this.ellipsis, this.previousIcon, this.nextIcon, this.firstIcon, this.lastIcon, this.pageSemanticsLabel, this.previousPagesSemanticsLabel, this.nextPagesSemanticsLabel})`
 - `final IconData? firstIcon;`
 - `final IconData? lastIcon;`
 - `final IconData? nextIcon;`
@@ -581,8 +595,11 @@ Owned public members:
 - `final MyButtonType activeButtonType;`
 - `final MyButtonType inactiveButtonType;`
 - `final MyButtonType navigationButtonType;`
+- `final String Function(int page)? pageSemanticsLabel;`
 - `final String? nextLabel;`
+- `final String? nextPagesSemanticsLabel;`
 - `final String? previousLabel;`
+- `final String? previousPagesSemanticsLabel;`
 - `final ValueChanged<int> onPageChanged;`
 - `final Widget? ellipsis;`
 - `final WrapAlignment alignment;`
@@ -822,7 +839,7 @@ import 'package:nexa_ui/components/data_display.dart';
 
 ### Related public symbols
 
-`MyStepController`, `MyStepItem`, `MyStepSize`, `MyStepState`, `MyStepType`, `MyStepValue`, `MySteps`
+`MyStepController`, `MyStepItem`, `MyStepSize`, `MyStepState`, `MyStepStatus`, `MyStepType`, `MyStepValue`, `MySteps`
 
 ### `MyStepController`
 
@@ -893,6 +910,23 @@ Owned public members:
 - `error`
 - `success`
 
+### `MyStepStatus`
+
+- Kind: enum
+- Import: `package:nexa_ui/components/data_display.dart`
+- Source: `packages/nexa_ui/lib/src/widgets/components/steps/my_steps.dart`
+- Signature: `enum MyStepStatus`
+
+The progress of a step, as announced by screen readers.
+
+Passed to [MySteps.stepSemanticsLabel].
+
+Owned public members:
+- `completed`
+- `current`
+- `error`
+- `upcoming`
+
 ### `MyStepType`
 
 - Kind: enum
@@ -958,12 +992,13 @@ MySteps(
 
 Owned public members:
 - `State<MySteps> createState ()`
-- `const MySteps ({required this.steps, this.controller, super.key, this.direction = Axis.horizontal, this.size = MyStepSize.extraSmall, this.type = MyStepType.indexed, this.readOnly = false, this.clickable = false})`
+- `const MySteps ({required this.steps, this.controller, super.key, this.direction = Axis.horizontal, this.size = MyStepSize.extraSmall, this.type = MyStepType.indexed, this.readOnly = false, this.clickable = false, this.stepSemanticsLabel})`
 - `final Axis direction;`
 - `final List<MyStepItem> steps;`
 - `final MyStepController? controller;`
 - `final MyStepSize size;`
 - `final MyStepType type;`
+- `final String Function(int index, int count, MyStepStatus? status)? stepSemanticsLabel;`
 - `final bool clickable;`
 - `final bool readOnly;`
 

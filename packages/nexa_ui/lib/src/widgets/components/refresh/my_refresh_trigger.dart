@@ -5,6 +5,7 @@ import 'dart:ui' show PointerDeviceKind;
 import 'package:flutter/foundation.dart' show setEquals;
 import 'package:flutter/gestures.dart'
     show GestureVelocityTrackerBuilder, MultitouchDragStrategy;
+import 'package:flutter/semantics.dart' show CustomSemanticsAction;
 import 'package:flutter/services.dart' show LogicalKeyboardKey;
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
@@ -150,6 +151,14 @@ class MyRefreshTrigger extends StatefulWidget {
   /// Pointer devices that can drag the wrapped scrollable.
   final Set<PointerDeviceKind>? dragDevices;
 
+  /// The name of the accessibility action that refreshes without pulling;
+  /// defaults to "Refresh".
+  ///
+  /// When [onRefresh] is set, screen reader users run the refresh from the
+  /// content's actions menu (a custom accessibility action), and the
+  /// default indicator announces "refreshing" and "refresh complete".
+  final String? refreshSemanticsLabel;
+
   /// Creates a [MyRefreshTrigger] with pull-to-refresh functionality.
   ///
   /// Wraps the provided child widget with refresh gesture detection and
@@ -195,6 +204,7 @@ class MyRefreshTrigger extends StatefulWidget {
     this.completeDuration,
     this.physics,
     this.dragDevices,
+    this.refreshSemanticsLabel,
     required this.child,
   });
 
@@ -328,7 +338,17 @@ class _DefaultRefreshIndicatorState extends State<MyDefaultRefreshIndicator> {
           borderRadius: MyBorderRadius.round,
         ),
         child: CrossFadedTransition(
-          child: KeyedSubtree(key: ValueKey(widget.stage.stage), child: child),
+          child: KeyedSubtree(
+            key: ValueKey(widget.stage.stage),
+            // The refreshing and completed states are announced.
+            child: Semantics(
+              container: true,
+              liveRegion:
+                  widget.stage.stage == MyTriggerStage.refreshing ||
+                  widget.stage.stage == MyTriggerStage.completed,
+              child: child,
+            ),
+          ),
         ),
       ),
     );
@@ -690,7 +710,20 @@ class MyRefreshTriggerState extends State<MyRefreshTrigger>
                   physics: _physics,
                   dragDevices: _dragDevices,
                 ),
-                child: widget.child,
+                child: widget.onRefresh == null
+                    ? widget.child
+                    : Semantics(
+                        container: true,
+                        customSemanticsActions:
+                            <CustomSemanticsAction, VoidCallback>{
+                              CustomSemanticsAction(
+                                label:
+                                    widget.refreshSemanticsLabel ?? 'Refresh',
+                              ): () =>
+                                  unawaited(refresh()),
+                            },
+                        child: widget.child,
+                      ),
               ),
               AnimatedBuilder(
                 animation: animation,

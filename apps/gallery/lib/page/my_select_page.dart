@@ -100,6 +100,7 @@ class _MyelectPageState extends State<MyelectPage> {
     return ConstrainedBox(
       constraints: const BoxConstraints(minWidth: 180),
       child: MySelect<String>(
+        semanticLabel: 'Fruit',
         placeholder: const Text('Select a fruit'),
         options: [
           Padding(

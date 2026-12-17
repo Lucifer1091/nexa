@@ -295,6 +295,7 @@ class MySelect<T> extends StatefulWidget {
     this.items,
     this.itemsBuilder,
     this.popoverController,
+    this.semanticLabel,
     this.enabled = true,
     this.placeholder,
     this.placeholderStyle,
@@ -363,6 +364,7 @@ class MySelect<T> extends StatefulWidget {
     this.onSearchChanged,
     this.onChanged,
     this.popoverController,
+    this.semanticLabel,
     this.searchDivider,
     this.searchInputLeading,
     this.searchPlaceholder,
@@ -431,6 +433,7 @@ class MySelect<T> extends StatefulWidget {
     this.items,
     this.itemsBuilder,
     this.popoverController,
+    this.semanticLabel,
     this.enabled = true,
     this.placeholder,
     this.placeholderStyle,
@@ -500,6 +503,7 @@ class MySelect<T> extends StatefulWidget {
     this.onSearchChanged,
     ValueChanged<Set<T>>? onChanged,
     this.popoverController,
+    this.semanticLabel,
     this.searchDivider,
     this.searchInputLeading,
     this.searchPlaceholder,
@@ -571,6 +575,7 @@ class MySelect<T> extends StatefulWidget {
     this.selectedOptionBuilder,
     this.selectedOptionsBuilder,
     this.popoverController,
+    this.semanticLabel,
     this.onSearchChanged,
     this.searchDivider,
     this.searchInputLeading,
@@ -937,6 +942,16 @@ class MySelect<T> extends StatefulWidget {
   /// If null, a default [MyPopoverController] is created internally.
   /// {@endtemplate}
   final MyPopoverController? popoverController;
+
+  /// {@template MySelect.semanticLabel}
+  /// The label read by screen readers for the trigger, such as the name of
+  /// the field.
+  ///
+  /// The trigger is announced as a button that is expanded while the options
+  /// are open, followed by the selected value (or the placeholder). Each
+  /// option is announced as selected or not.
+  /// {@endtemplate}
+  final String? semanticLabel;
 
   /// {@template MySelect.header}
   /// Widget to display at the top of the popover, above the options list.
@@ -1717,6 +1732,26 @@ class MySelectState<T> extends State<MySelect<T>> {
     );
   }
 
+  /// Announces the trigger as one button that reports whether the options
+  /// are expanded; the selected value or placeholder is merged into it.
+  Widget _buildTriggerSemantics(
+    MyPopoverController popoverController,
+    Widget trigger,
+  ) {
+    return ListenableBuilder(
+      listenable: popoverController,
+      builder: (context, child) => Semantics(
+        container: true,
+        button: true,
+        enabled: widget.enabled,
+        expanded: popoverController.isOpen,
+        label: widget.semanticLabel,
+        child: child,
+      ),
+      child: trigger,
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final theme = MyTheme.of(context);
@@ -1860,38 +1895,41 @@ class MySelectState<T> extends State<MySelect<T>> {
               maxWidth: popupMaxWidth,
             );
 
-            final Widget trigger = MyDisabled(
-              disabled: !widget.enabled,
-              child: MyFocusable(
-                params: MyFocusableParams(
-                  canRequestFocus: widget.enabled,
-                  focusNode: focusNode,
-                ),
-                builder: (context, focused, child) {
-                  return MyDecorator(
-                    focused: focused,
-                    decoration: effectiveDecoration,
-                    child: child,
-                  );
-                },
-                child: MyGestureDetector(
-                  behavior: HitTestBehavior.opaque,
-                  onTap: () {
-                    FocusScope.of(context).unfocus();
-                    popoverController.toggle();
+            final Widget trigger = _buildTriggerSemantics(
+              popoverController,
+              MyDisabled(
+                disabled: !widget.enabled,
+                child: MyFocusable(
+                  params: MyFocusableParams(
+                    canRequestFocus: widget.enabled,
+                    focusNode: focusNode,
+                  ),
+                  builder: (context, focused, child) {
+                    return MyDecorator(
+                      focused: focused,
+                      decoration: effectiveDecoration,
+                      child: child,
+                    );
                   },
-                  child: ConstrainedBox(
-                    key: _triggerKey,
-                    constraints: fieldConstraints,
-                    child: Padding(
-                      padding: effectivePadding,
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Flexible(child: effectiveText),
-                          effectiveTrailing,
-                        ],
+                  child: MyGestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    onTap: () {
+                      FocusScope.of(context).unfocus();
+                      popoverController.toggle();
+                    },
+                    child: ConstrainedBox(
+                      key: _triggerKey,
+                      constraints: fieldConstraints,
+                      child: Padding(
+                        padding: effectivePadding,
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Flexible(child: effectiveText),
+                            effectiveTrailing,
+                          ],
+                        ),
                       ),
                     ),
                   ),
@@ -2187,11 +2225,12 @@ class _MyOptionState<T> extends State<MyOption<T>> {
 
     final effectiveRadius = widget.radius ?? MyBorderRadius.small;
 
-    return CallbackShortcuts(
+    void select() => inheritedSelect.onSelect(widget.value);
+
+    final option = CallbackShortcuts(
       bindings: {
-        const SingleActivator(LogicalKeyboardKey.enter): () {
-          inheritedSelect.onSelect(widget.value);
-        },
+        const SingleActivator(LogicalKeyboardKey.enter): select,
+        const SingleActivator(LogicalKeyboardKey.space): select,
       },
       child: Focus(
         focusNode: focusNode,
@@ -2258,6 +2297,18 @@ class _MyOptionState<T> extends State<MyOption<T>> {
           ),
         ),
       ),
+    );
+
+    // One node per option: a button that reports whether it is selected.
+    return ListenableBuilder(
+      listenable: inheritedSelect.controller,
+      builder: (context, child) => Semantics(
+        container: true,
+        button: true,
+        selected: inheritedSelect.controller.value.contains(widget.value),
+        child: child,
+      ),
+      child: option,
     );
   }
 }

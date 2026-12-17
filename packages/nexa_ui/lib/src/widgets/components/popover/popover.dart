@@ -317,8 +317,14 @@ class _MyPopoverState extends State<MyPopover>
     final effectiveReverseDuration =
         widget.reverseDuration ?? const Duration(milliseconds: 150);
 
-    animationController.duration = const Duration(milliseconds: 150);
-    animationController.reverseDuration = effectiveReverseDuration;
+    // With reduced motion the popover appears and disappears at once.
+    final bool reduceMotion = MediaQuery.disableAnimationsOf(context);
+    animationController.duration = reduceMotion
+        ? Duration.zero
+        : const Duration(milliseconds: 150);
+    animationController.reverseDuration = reduceMotion
+        ? Duration.zero
+        : effectiveReverseDuration;
 
     final effectivePadding =
         widget.padding ??

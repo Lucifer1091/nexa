@@ -496,6 +496,8 @@ class _MyMenuButtonState extends State<MyMenuButton> {
     final row = Semantics(
       button: true,
       enabled: widget.enabled,
+      // A submenu trigger reports whether its submenu is open.
+      expanded: _hasSubMenu ? controller.isOpen : null,
       child: MouseRegion(
         cursor: widget.enabled
             ? SystemMouseCursors.click

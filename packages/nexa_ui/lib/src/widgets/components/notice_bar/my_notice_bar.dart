@@ -1,8 +1,7 @@
 import 'dart:async';
+import 'dart:math' show max;
 
-import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/widgets.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:nexa_theme/nexa_theme.dart';
 
@@ -16,6 +15,13 @@ import './my_notice_bar_style.dart';
 /// horizontal bar scrolls the first string continuously, and a vertical bar
 /// cycles through all strings. Icons or custom widgets can be placed on either
 /// side.
+///
+/// Screen readers read the whole notice (every string) once, whatever is
+/// scrolled into view. When [MediaQueryData.disableAnimations] is set the
+/// marquee does not move: the notice is shown in full, wrapped onto as many
+/// lines as it needs. Tappable icons get a tap area of at least 48 by 48
+/// logical pixels, the same visual position, and a label (see
+/// [prefixSemanticLabel] and [suffixSemanticLabel]).
 ///
 /// ```dart
 /// MyNoticeBar(
@@ -49,6 +55,8 @@ class MyNoticeBar extends StatefulWidget {
     this.onSuffixTap,
     this.height = 22,
     this.maxLines = 1,
+    this.prefixSemanticLabel,
+    this.suffixSemanticLabel,
   });
 
   /// The text to show.
@@ -120,6 +128,21 @@ class MyNoticeBar extends StatefulWidget {
   /// Must be greater than 0. Defaults to 1.
   final int maxLines;
 
+  /// The name screen readers announce for the tappable [prefixIcon] or
+  /// [leading] widget.
+  ///
+  /// Without it a tappable [prefixIcon] has no name; a [leading] widget keeps
+  /// its own semantics.
+  final String? prefixSemanticLabel;
+
+  /// The name screen readers announce for the tappable [suffixIcon] or
+  /// [trailing] widget.
+  ///
+  /// Defaults to the localized "Close" for a [suffixIcon] with
+  /// [onSuffixTap], the usual close button of a notice; a [trailing] widget
+  /// keeps its own semantics.
+  final String? suffixSemanticLabel;
+
   @override
   State<StatefulWidget> createState() => _MyNoticeBarState();
 }
@@ -131,6 +154,22 @@ class _MyNoticeBarState extends State<MyNoticeBar> {
 
   final GlobalKey _contentKey = GlobalKey();
   final GlobalKey _viewportKey = GlobalKey();
+
+  /// Whether the platform asked to reduce motion; the marquee then stays
+  /// still and the whole notice is shown.
+  bool _reduceMotion = false;
+
+  /// Whether the marquee moves.
+  bool get _marquee => widget.marquee && !_reduceMotion;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final bool reduceMotion = MediaQuery.disableAnimationsOf(context);
+    if (reduceMotion == _reduceMotion) return;
+    _reduceMotion = reduceMotion;
+    _scheduleMarqueeRestart();
+  }
 
   @override
   void initState() {
@@ -243,7 +282,7 @@ class _MyNoticeBarState extends State<MyNoticeBar> {
     _stopMarquee();
     _marqueeSession++;
 
-    if (!widget.marquee || _contents.isEmpty || !_scrollController.hasClients) {
+    if (!_marquee || _contents.isEmpty || !_scrollController.hasClients) {
       _safeJumpTo(0);
       return;
     }
@@ -312,7 +351,7 @@ class _MyNoticeBarState extends State<MyNoticeBar> {
 
     while (mounted &&
         session == _marqueeSession &&
-        widget.marquee &&
+        _marquee &&
         widget.direction == Axis.horizontal &&
         _scrollController.hasClients) {
       await _safeAnimateTo(
@@ -481,8 +520,21 @@ class _MyNoticeBarState extends State<MyNoticeBar> {
     );
   }
 
+  /// The notice without motion: every string in full, one paragraph each.
+  Widget _staticContent() {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        for (final content in _contents)
+          MyText(content, style: _style.getTextStyle),
+      ],
+    );
+  }
+
   Widget _contentWidget() {
     if (_contents.isEmpty) return const SizedBox.shrink();
+    if (widget.marquee && _reduceMotion) return _staticContent();
 
     final double textHeight = _getTextHeight();
     final Widget baseText = SizedBox(
@@ -569,24 +621,134 @@ class _MyNoticeBarState extends State<MyNoticeBar> {
   Widget build(BuildContext context) {
     final leadingWidget = _leadingWidget;
     final trailingWidget = _trailingWidget;
+    final VoidCallback? onLeadingTap = widget.onPrefixTap ?? widget.onTap;
+    final VoidCallback? onTrailingTap = widget.onSuffixTap ?? widget.onTap;
+    final EdgeInsets padding = _resolvedPadding;
+    final bool rtl = Directionality.of(context) == TextDirection.rtl;
+    final double startPadding = rtl ? padding.right : padding.left;
+    final double endPadding = rtl ? padding.left : padding.right;
+    final bool leadingTarget = leadingWidget != null && onLeadingTap != null;
+    final bool trailingTarget = trailingWidget != null && onTrailingTap != null;
+    // A tap target is wider than its icon; take the extra width from the
+    // bar's padding so the icon stays where it was.
+    final double iconWidth = widget.height;
+    final double targetSlack = max(
+      0,
+      (kMinInteractiveDimension - iconWidth) / 2,
+    );
+
+    // Screen readers read the whole notice once, not the marquee copies.
+    final String fullText = _contents.join('\n');
+    final Widget content = Semantics(
+      container: true,
+      label: fullText,
+      button: widget.onTap != null,
+      onTap: widget.onTap,
+      child: ExcludeSemantics(
+        child: _contentWidget().clickable(onTap: widget.onTap),
+      ),
+    );
 
     return Container(
-      padding: _style.getPadding,
+      padding: EdgeInsetsDirectional.only(
+        start: leadingTarget
+            ? max(0, startPadding - targetSlack)
+            : startPadding,
+        end: trailingTarget ? max(0, endPadding - targetSlack) : endPadding,
+      ),
       decoration: BoxDecoration(color: _style.backgroundColor),
       child: Row(
         children: [
           if (leadingWidget != null)
-            Container(
-              margin: const EdgeInsetsDirectional.only(end: 8),
-              child: leadingWidget,
-            ).clickable(onTap: widget.onPrefixTap ?? widget.onTap),
+            leadingTarget
+                ? Padding(
+                    padding: EdgeInsetsDirectional.only(
+                      end: max(0, 8 - targetSlack),
+                    ),
+                    child: _tapTarget(
+                      leadingWidget,
+                      onLeadingTap,
+                      widget.prefixSemanticLabel,
+                      isIcon: widget.leading == null,
+                    ),
+                  )
+                : Padding(
+                    padding: EdgeInsets.only(
+                      top: padding.top,
+                      bottom: padding.bottom,
+                    ),
+                    child: Container(
+                      margin: const EdgeInsetsDirectional.only(end: 8),
+                      child: leadingWidget,
+                    ),
+                  ),
           Expanded(
             key: _viewportKey,
-            child: _contentWidget().clickable(onTap: widget.onTap),
+            child: Padding(
+              padding: EdgeInsets.only(
+                top: padding.top,
+                bottom: padding.bottom,
+              ),
+              child: content,
+            ),
           ),
           if (trailingWidget != null)
-            trailingWidget.clickable(onTap: widget.onSuffixTap ?? widget.onTap),
+            trailingTarget
+                ? _tapTarget(
+                    trailingWidget,
+                    onTrailingTap,
+                    widget.suffixSemanticLabel ??
+                        (widget.trailing == null && widget.onSuffixTap != null
+                            ? MaterialLocalizations.of(context)
+                                  .closeButtonTooltip
+                            : null),
+                    isIcon: widget.trailing == null,
+                  )
+                : Padding(
+                    padding: EdgeInsets.only(
+                      top: padding.top,
+                      bottom: padding.bottom,
+                    ),
+                    child: trailingWidget,
+                  ),
         ],
+      ),
+    );
+  }
+
+  /// A focusable button of at least 48 by 48 logical pixels around [child].
+  Widget _tapTarget(
+    Widget child,
+    VoidCallback onTap,
+    String? label, {
+    required bool isIcon,
+  }) {
+    return Semantics(
+      button: true,
+      label: label,
+      child: Material(
+        type: MaterialType.transparency,
+        child: InkWell(
+          onTap: onTap,
+          customBorder: const CircleBorder(),
+          splashFactory: NoSplash.splashFactory,
+          highlightColor: Colors.transparent,
+          hoverColor: Colors.transparent,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(
+              minWidth: kMinInteractiveDimension,
+              minHeight: kMinInteractiveDimension,
+            ),
+            child: Center(
+              widthFactor: 1,
+              heightFactor: 1,
+              // A labelled icon is named by [label] only.
+              child: isIcon && label != null
+                  ? ExcludeSemantics(child: child)
+                  : child,
+            ),
+          ),
+        ),
       ),
     );
   }

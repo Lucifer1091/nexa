@@ -1,6 +1,7 @@
 import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
+import 'package:flutter/semantics.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:nexa_theme/nexa_theme.dart';
@@ -111,6 +112,7 @@ class MyInput extends StatefulWidget {
     this.keyboardToolbarBuilder,
     this.contentPadding,
     this.visualDensity,
+    this.semanticLabel,
   }) : assert(obscuringCharacter.length == 1, ''),
        assert(maxLines == null || maxLines > 0, ''),
        assert(minLines == null || minLines > 0, ''),
@@ -555,6 +557,16 @@ class MyInput extends StatefulWidget {
   ///
   /// Defaults to a compact density of -2 horizontally and -2.5 vertically.
   final VisualDensity? visualDensity;
+
+  /// {@template MyInput.semanticLabel}
+  /// The label read by screen readers for the field, in addition to the
+  /// placeholder.
+  ///
+  /// Use it when the field has no visible label that names it, such as a
+  /// search field with an icon only. The field is announced as invalid while
+  /// its decoration has an error (see [MyDecoration.hasError]).
+  /// {@endtemplate}
+  final String? semanticLabel;
 
   static Widget _defaultContextMenuBuilder(
     BuildContext context,
@@ -1362,6 +1374,11 @@ class MyInputState extends State<MyInput>
             builder: (BuildContext context, Widget? child) {
               return Semantics(
                 enabled: _isEnabled,
+                label: widget.semanticLabel,
+                validationResult:
+                    (effectiveDecoration.hasError ?? false) || _hasError
+                    ? SemanticsValidationResult.invalid
+                    : SemanticsValidationResult.none,
                 maxValueLength: semanticsMaxValueLength,
                 currentValueLength: _currentLength,
                 onTap: widget.readOnly

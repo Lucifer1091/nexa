@@ -12,6 +12,14 @@ import '../button/my_button.dart';
 /// ellipsis buttons that move to the neighboring pages and optional buttons
 /// that jump to the first and last page. Pages are numbered from 1.
 ///
+/// Every control is one labelled button for screen readers: page buttons read
+/// `Page 3` (see [pageSemanticsLabel]) and the current one is selected, the
+/// previous and next buttons keep their label when [showLabel] is false and
+/// are disabled on the first and last page, and the ellipsis buttons read
+/// [previousPagesSemanticsLabel] and [nextPagesSemanticsLabel]. Each control
+/// takes at least a 48 by 48 pixel area ([kMinInteractiveDimension]), so the
+/// buttons are further apart than [gap] when [buttonSize] is smaller.
+///
 /// ```dart
 /// MyPagination(
 ///   page: page,
@@ -45,6 +53,9 @@ class MyPagination extends StatelessWidget {
     this.nextIcon,
     this.firstIcon,
     this.lastIcon,
+    this.pageSemanticsLabel,
+    this.previousPagesSemanticsLabel,
+    this.nextPagesSemanticsLabel,
   });
 
   /// The current page, starting at 1.
@@ -141,6 +152,19 @@ class MyPagination extends StatelessWidget {
   /// icon is shown as given.
   final IconData? lastIcon;
 
+  /// Builds what screen readers announce for the button of a page.
+  ///
+  /// Defaults to `Page 3` for page 3.
+  final String Function(int page)? pageSemanticsLabel;
+
+  /// What screen readers announce for the ellipsis button that moves to the
+  /// pages before the shown ones. Defaults to `Previous pages`.
+  final String? previousPagesSemanticsLabel;
+
+  /// What screen readers announce for the ellipsis button that moves to the
+  /// pages after the shown ones. Defaults to `Next pages`.
+  final String? nextPagesSemanticsLabel;
+
   /// The total number of pages, at least 1.
   int get effectiveTotalPages => math.max(1, totalPages);
 
@@ -201,6 +225,7 @@ class MyPagination extends StatelessWidget {
               previousIcon ??
               (rtl ? LucideIcons.chevronRight : LucideIcons.chevronLeft),
           label: showLabel ? previousLabel ?? t.previous : null,
+          semanticsLabel: previousLabel ?? t.previous,
           enabled: hasPrevious,
           onTap: () => _selectPage(effectivePage - 1),
         ),
@@ -216,6 +241,7 @@ class MyPagination extends StatelessWidget {
           ),
         _ellipsisButton(
           key: const ValueKey('my_pagination.previous_more'),
+          semanticsLabel: previousPagesSemanticsLabel ?? 'Previous pages',
           onTap: () => _selectPage(firstShownPage - 1),
         ),
       ],
@@ -223,6 +249,7 @@ class MyPagination extends StatelessWidget {
       if (hasMoreNextPages) ...[
         _ellipsisButton(
           key: const ValueKey('my_pagination.next_more'),
+          semanticsLabel: nextPagesSemanticsLabel ?? 'Next pages',
           onTap: () => _selectPage(lastShownPage + 1),
         ),
         if (showSkipToLastPage && lastShownPage < effectiveTotalPages - 1)
@@ -242,6 +269,7 @@ class MyPagination extends StatelessWidget {
               nextIcon ??
               (rtl ? LucideIcons.chevronLeft : LucideIcons.chevronRight),
           label: showLabel ? nextLabel ?? t.next : null,
+          semanticsLabel: nextLabel ?? t.next,
           iconPosition: MyButtonIconPosition.end,
           enabled: hasNext,
           onTap: () => _selectPage(effectivePage + 1),
@@ -259,15 +287,20 @@ class MyPagination extends StatelessWidget {
 
   Widget _pageButton(BuildContext context, int currentPage) {
     final selected = currentPage == effectivePage;
-    return MyButton(
-      key: ValueKey('my_pagination.page.$currentPage'),
-      type: selected ? activeButtonType : inactiveButtonType,
-      size: buttonSize,
-      width: _buttonExtent,
-      padding: EdgeInsets.zero,
-      textStyle: context.textTheme.bodySmall,
+    return _accessible(
+      label: pageSemanticsLabel?.call(currentPage) ?? 'Page $currentPage',
+      selected: selected,
       onTap: selected ? null : () => _selectPage(currentPage),
-      text: '$currentPage',
+      child: MyButton(
+        key: ValueKey('my_pagination.page.$currentPage'),
+        type: selected ? activeButtonType : inactiveButtonType,
+        size: buttonSize,
+        width: _buttonExtent,
+        padding: EdgeInsets.zero,
+        textStyle: context.textTheme.bodySmall,
+        onTap: selected ? null : () => _selectPage(currentPage),
+        text: '$currentPage',
+      ),
     );
   }
 
@@ -276,20 +309,26 @@ class MyPagination extends StatelessWidget {
     required IconData icon,
     required bool enabled,
     required VoidCallback onTap,
+    required String semanticsLabel,
     String? label,
     MyButtonIconPosition iconPosition = MyButtonIconPosition.start,
   }) {
-    return MyButton(
-      key: key,
-      type: navigationButtonType,
-      size: buttonSize,
+    return _accessible(
+      label: semanticsLabel,
       enabled: enabled,
-      icon: icon,
-      iconPosition: iconPosition,
-      text: label,
-      padding: label == null ? EdgeInsets.zero : null,
-      width: label == null ? _buttonExtent : null,
       onTap: onTap,
+      child: MyButton(
+        key: key,
+        type: navigationButtonType,
+        size: buttonSize,
+        enabled: enabled,
+        icon: icon,
+        iconPosition: iconPosition,
+        text: label,
+        padding: label == null ? EdgeInsets.zero : null,
+        width: label == null ? _buttonExtent : null,
+        onTap: onTap,
+      ),
     );
   }
 
@@ -299,29 +338,77 @@ class MyPagination extends StatelessWidget {
     required VoidCallback onTap,
     required String tooltip,
   }) {
-    return Tooltip(
-      message: tooltip,
+    // The tooltip sits inside the labelled node, which already reads it.
+    return _accessible(
+      label: tooltip,
+      onTap: onTap,
+      child: Tooltip(
+        message: tooltip,
+        child: MyButton(
+          key: key,
+          type: inactiveButtonType,
+          size: buttonSize,
+          width: _buttonExtent,
+          padding: EdgeInsets.zero,
+          icon: icon,
+          onTap: onTap,
+        ),
+      ),
+    );
+  }
+
+  Widget _ellipsisButton({
+    required Key key,
+    required String semanticsLabel,
+    required VoidCallback onTap,
+  }) {
+    return _accessible(
+      label: semanticsLabel,
+      onTap: onTap,
       child: MyButton(
         key: key,
         type: inactiveButtonType,
         size: buttonSize,
         width: _buttonExtent,
         padding: EdgeInsets.zero,
-        icon: icon,
         onTap: onTap,
+        child: ellipsis ?? const Icon(LucideIcons.ellipsis, size: 16),
       ),
     );
   }
 
-  Widget _ellipsisButton({required Key key, required VoidCallback onTap}) {
-    return MyButton(
-      key: key,
-      type: inactiveButtonType,
-      size: buttonSize,
-      width: _buttonExtent,
-      padding: EdgeInsets.zero,
-      onTap: onTap,
-      child: ellipsis ?? const Icon(LucideIcons.ellipsis, size: 16),
+  /// Gives [child] one button node for screen readers, announcing [label],
+  /// and a tap area of at least [kMinInteractiveDimension] square.
+  ///
+  /// The button's own semantics (an icon glyph, a bare number) are replaced.
+  Widget _accessible({
+    required String label,
+    required Widget child,
+    VoidCallback? onTap,
+    bool enabled = true,
+    bool selected = false,
+  }) {
+    final VoidCallback? action = enabled ? onTap : null;
+    return Semantics(
+      container: true,
+      button: true,
+      enabled: enabled,
+      selected: selected,
+      label: label,
+      onTap: action,
+      excludeSemantics: true,
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        excludeFromSemantics: true,
+        onTap: action,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(
+            minWidth: kMinInteractiveDimension,
+            minHeight: kMinInteractiveDimension,
+          ),
+          child: Align(widthFactor: 1, heightFactor: 1, child: child),
+        ),
+      ),
     );
   }
 

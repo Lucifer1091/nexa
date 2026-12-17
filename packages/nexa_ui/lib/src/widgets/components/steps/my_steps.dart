@@ -5,7 +5,6 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:nexa_theme/nexa_theme.dart';
 
-import '../../../extensions/widget.dart';
 import '../../packages/gap/src/widgets/gap.dart';
 import '../text/my_text.dart';
 
@@ -30,6 +29,35 @@ enum MyStepType {
 
   /// A vertical timeline with a time column before the dots.
   timeline,
+}
+
+/// The progress of a step, as announced by screen readers.
+///
+/// Passed to [MySteps.stepSemanticsLabel].
+enum MyStepStatus {
+  /// A step after the current one.
+  upcoming,
+
+  /// The current step.
+  current,
+
+  /// A step before the current one, or one marked [MyStepState.success].
+  completed,
+
+  /// A step marked [MyStepState.error].
+  error,
+}
+
+/// The default [MySteps.stepSemanticsLabel]: "Step 2 of 4, completed".
+String _defaultStepSemanticsLabel(int index, int count, MyStepStatus? status) {
+  final position = 'Step ${index + 1} of $count';
+  return switch (status) {
+    null => position,
+    MyStepStatus.upcoming => position,
+    MyStepStatus.current => '$position, current',
+    MyStepStatus.completed => '$position, completed',
+    MyStepStatus.error => '$position, error',
+  };
 }
 
 /// A state that can be assigned to a step of a [MySteps].
@@ -86,6 +114,7 @@ class MySteps extends StatefulWidget {
     this.type = MyStepType.indexed,
     this.readOnly = false,
     this.clickable = false,
+    this.stepSemanticsLabel,
   });
 
   /// The steps to show, in order.
@@ -114,6 +143,16 @@ class MySteps extends StatefulWidget {
   ///
   /// Has no effect when [readOnly] is true.
   final bool clickable;
+
+  /// Builds the text screen readers announce before each step's title and
+  /// content, from the zero-based `index`, the step `count` and the step's
+  /// `status`.
+  ///
+  /// `status` is null for the [MyStepType.steps] and [MyStepType.timeline]
+  /// types, which do not show progress. Defaults to an English label such
+  /// as "Step 2 of 4, completed". The current step is also marked selected.
+  final String Function(int index, int count, MyStepStatus? status)?
+  stepSemanticsLabel;
 
   @override
   State<MySteps> createState() => _MyStepsState();
@@ -189,6 +228,8 @@ class _MyStepsState extends State<MySteps> {
             size: size,
             readOnly: readOnly,
             onTap: readOnly || !clickable ? null : controller0.jumpTo,
+            semanticsLabel:
+                widget.stepSemanticsLabel ?? _defaultStepSemanticsLabel,
           );
         },
       );

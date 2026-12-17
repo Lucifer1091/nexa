@@ -59,6 +59,11 @@ The state is one of [MyDataState]. Call [startLoading], [onSuccess],
 the UI with [when] or [whenSliverList]. Listeners are notified only when
 the state or data actually changes.
 
+The loading, error and empty widgets (built-in, scoped or your own) are
+wrapped in a live region, so screen readers announce them when they
+appear. The built-in loading indicator is labelled
+[MyTranslations.loading].
+
 Example:
 ```dart
 class UserController {
@@ -420,6 +425,10 @@ import 'package:nexa_ui/components/actions.dart';
 A tappable text link with an optional icon.
 
 The link does not open [uri] itself; it passes [uri] to [onTap].
+
+Screen readers announce it as a link (with [uri] as its target), and it
+can be focused and activated with the keyboard. The prefix and suffix icons
+are decorative.
 
 ```dart
 MyLink(

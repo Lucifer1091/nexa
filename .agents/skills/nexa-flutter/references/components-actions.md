@@ -323,7 +323,12 @@ variants, sizes and shapes.
 Choose the look with [type], [size] and [shape]; show a label with [text] or
 a custom [child], optionally with an [icon]. The button is disabled when
 [enabled] is false. The button reports taps through [onTap] and supports
-keyboard activation with Enter.
+keyboard activation with Enter and Space.
+
+Screen readers announce it as a button, disabled when [enabled] is false.
+An icon-only button needs a [semanticLabel]. On touch platforms the tap
+area grows to at least 48x48 logical pixels around the painted button (see
+[tapTargetSize]).
 
 ```dart
 MyButton(
@@ -336,17 +341,19 @@ MyButton(
 
 Owned public members:
 - `State<StatefulWidget> createState ()`
-- `const MyButton ({super.key, this.text, this.child, this.enabled = true, this.isExpanded = false, this.isFloating = false, this.size = MyButtonSize.medium, this.type = MyButtonType.primary, this.shape = MyButtonShape.rectangle, this.style, this.textStyle, this.gradient, this.shadows, this.focus = const MyFocusableParams(), this.onTap, this.onLongPress, this.icon, this.iconWidget, this.iconTextSpacing, this.iconPosition = MyButtonIconPosition.start, this.width, this.height, this.margin, this.padding})`
+- `const MyButton ({super.key, this.text, this.child, this.enabled = true, this.isExpanded = false, this.isFloating = false, this.size = MyButtonSize.medium, this.type = MyButtonType.primary, this.shape = MyButtonShape.rectangle, this.style, this.textStyle, this.gradient, this.shadows, this.focus = const MyFocusableParams(), this.onTap, this.onLongPress, this.icon, this.iconWidget, this.iconTextSpacing, this.iconPosition = MyButtonIconPosition.start, this.width, this.height, this.margin, this.padding, this.semanticLabel, this.tapTargetSize})`
 - `final EdgeInsetsGeometry? margin;`
 - `final EdgeInsetsGeometry? padding;`
 - `final Gradient? gradient;`
 - `final IconData? icon;`
 - `final List<BoxShadow>? shadows;`
+- `final MaterialTapTargetSize? tapTargetSize;`
 - `final MyButtonIconPosition? iconPosition;`
 - `final MyButtonShape shape;`
 - `final MyButtonSize size;`
 - `final MyButtonType type;`
 - `final MyFocusableParams focus;`
+- `final String? semanticLabel;`
 - `final String? text;`
 - `final TextStyle? textStyle;`
 - `final Transformer<Set<WidgetState>, MyButtonStyle>? style;`
@@ -469,7 +476,7 @@ It displays favorite icon for in favorite and favorite_border for else.
 
 Owned public members:
 - `State<MyFavoriteButton> createState ()`
-- `const MyFavoriteButton ({super.key, this.enabled = true, this.selected = false, this.onChanged, this.icon, this.iconColor = Colors.red, this.selectedIcon, this.selectedIconColor = Colors.red, this.duration = const Duration(milliseconds: 350), this.iconSize, this.focus = const MyFocusableParams(), this.width, this.height, this.size = MyButtonSize.medium, this.type = MyButtonType.ghost, this.shape = MyButtonShape.circle, this.padding})`
+- `const MyFavoriteButton ({super.key, this.enabled = true, this.selected = false, this.onChanged, this.icon, this.iconColor = Colors.red, this.selectedIcon, this.selectedIconColor = Colors.red, this.duration = const Duration(milliseconds: 350), this.iconSize, this.focus = const MyFocusableParams(), this.width, this.height, this.size = MyButtonSize.medium, this.type = MyButtonType.ghost, this.shape = MyButtonShape.circle, this.padding, this.semanticLabel = 'Favorite', this.tapTargetSize})`
 - `final BoolCallback? onChanged;`
 - `final Color iconColor;`
 - `final Color selectedIconColor;`
@@ -477,10 +484,12 @@ Owned public members:
 - `final EdgeInsetsGeometry? padding;`
 - `final IconData? icon;`
 - `final IconData? selectedIcon;`
+- `final MaterialTapTargetSize? tapTargetSize;`
 - `final MyButtonShape shape;`
 - `final MyButtonSize size;`
 - `final MyButtonType type;`
 - `final MyFocusableParams focus;`
+- `final String semanticLabel;`
 - `final bool enabled;`
 - `final bool selected;`
 - `final double? height;`

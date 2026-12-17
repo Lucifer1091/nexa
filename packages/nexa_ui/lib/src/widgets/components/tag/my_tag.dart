@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:nexa_theme/nexa_theme.dart';
 
-import '../../common/my_gesture_detector.dart';
+import '../text/a11y_tappable.dart';
 import '../text/my_text.dart';
 import './my_tag_styles.dart';
 
@@ -39,6 +39,7 @@ class MyTag extends StatelessWidget {
     this.onCloseTap,
     this.overflow,
     this.fixedWidth,
+    this.closeSemanticLabel,
     super.key,
   });
 
@@ -126,6 +127,11 @@ class MyTag extends StatelessWidget {
   /// When null the tag sizes itself to its content.
   final double? fixedWidth;
 
+  /// The screen reader label of the close button.
+  ///
+  /// Defaults to `"Remove <text>"`, built from [text].
+  final String? closeSemanticLabel;
+
   @override
   Widget build(BuildContext context) {
     final innerStyle = _getInnerStyle(context);
@@ -155,8 +161,14 @@ class MyTag extends StatelessWidget {
       children.add(child);
       if (needCloseIcon) {
         children.add(
-          MyGestureDetector(
+          // A dense inline control: the hit area keeps the icon's size so
+          // the tag keeps its height.
+          A11yTappable(
             onTap: onCloseTap,
+            label: closeSemanticLabel ?? 'Remove $text',
+            excludeChildSemantics: true,
+            minTapTarget: false,
+            shape: BoxShape.circle,
             child: Container(
               margin: const EdgeInsetsDirectional.only(start: 4),
               child: Icon(

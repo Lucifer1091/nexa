@@ -1568,6 +1568,49 @@ To depend on less, map each old entrypoint to its new library:
       `MyRangeSlider.onTap` maps over the real track, and a `MyProgress` with
       an outside label fills `value` of the track rather than of the whole
       row.
+    - Accessibility:
+      - Screen readers: controls report their role and state (buttons,
+        checked / mixed, toggled, selected, expanded, headers, links,
+        adjustable values for sliders, ratings, steppers, page indicators,
+        the index bar, colour sliders and the duration dial). Icon-only
+        controls are labelled, decorative icons are hidden, and composite
+        widgets read as one node (badge counts merge into their child,
+        chat bubbles read sender, time and text, calendar days read the
+        full date). Swipe-cell actions, refresh, storyboard next / previous
+        and tree expand / collapse are also custom semantics actions.
+      - Announcements: form errors, toasts, loaders, skeletons, data-handler
+        states, refresh and upload results are live regions or announced.
+        Toasts don't time out while a screen reader is on, and storyboards
+        don't auto-advance.
+      - Keyboard: `MyButton`, `MyCheckbox`, `MySwitch`, select options and
+        tappable cells take Space as well as Enter; radio groups, tabs,
+        ratings, page indicators, the index bar, colour sliders and time
+        pickers take arrow keys (mirrored in RTL), Home and End.
+        `MyGestureDetector(focusable: true)` and `.clickable(focusable:)`
+        make custom tappables keyboard buttons. Dialogs, drawers, popups and
+        action sheets close on Escape and give focus back on close.
+      - Tap targets: `MyButton`, `MySwitch`, the stepper buttons, select
+        tags, tappable avatars, pagination, the back-top button, sidebar
+        and navbar items, breadcrumb links and calendar navigation take at
+        least 48×48 when `ThemeData.materialTapTargetSize` is `padded` (the
+        default on Android, iOS and Fuchsia), so layouts around them can
+        grow. Pass `tapTargetSize: MaterialTapTargetSize.shrinkWrap` to
+        `MyButton` / `MySwitch` / `MyStepper` to keep the old size. A
+        disabled `MyButton` keeps its margin and size.
+      - Large text: fixed heights on buttons, cells, badges, the stepper
+        field and action-sheet rows are now minimum heights.
+      - Reduced motion (`disableAnimations`): looping and decorative
+        animations stand still (shimmers, loaders, marquees, shake, bounce,
+        border beam, ripple, hover tilt, number tickers, text kits), and
+        transitions jump (dialogs, popups, collapse, tabs, progress,
+        rating, dial hands). `MyRepeatedAnimationBuilder` pauses unless
+        `respectReduceMotion: false`.
+      - New optional `semanticLabel` / `semanticsLabel` parameters on most
+        components, `MyColorPickerSemanticLabels`, `MyStepStatus`,
+        `MySteps.stepSemanticsLabel` and `MySlidePopupRoute(dismissOnEscape:,
+        semanticLabel:)`.
+      - `MyCell` without `onTap` is no longer announced as a button, and the
+        duration dial no longer shows 5 min as 4 min.
 
 The sections below are the history of `common_tools` itself.
 

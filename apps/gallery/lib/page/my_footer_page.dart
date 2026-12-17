@@ -97,6 +97,7 @@ class _MyFooterPageState extends State<MyFooterPage> {
     return MyFooter(
       MyFooterType.brand,
       logo: 'assets/img/google.svg',
+      logoSemanticLabel: 'Google',
       width: 204,
       height: 48,
     );

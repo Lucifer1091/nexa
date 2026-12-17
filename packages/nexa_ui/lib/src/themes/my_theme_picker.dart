@@ -4,6 +4,7 @@ import 'package:nexa_core/nexa_core.dart';
 import 'package:nexa_theme/nexa_theme.dart';
 
 import '../widgets/animations/animated_on_tap.dart';
+import '../widgets/common/a11y.dart';
 import '../widgets/components/button/my_button.dart';
 import '../widgets/components/dialog/my_dialog.dart';
 import '../widgets/components/dialog/my_dialog_config.dart';
@@ -183,13 +184,16 @@ class MyThemePicker extends StatelessWidget {
           Row(
             children: [
               Expanded(
-                child: Text(
-                  t.themePickerTitle,
-                  style: context.textTheme.titleLarge.copyWith(
-                    fontSize: 20,
-                    color: colors.popoverForeground,
+                child: Semantics(
+                  header: true,
+                  child: Text(
+                    t.themePickerTitle,
+                    style: context.textTheme.titleLarge.copyWith(
+                      fontSize: 20,
+                      color: colors.popoverForeground,
+                    ),
+                    overflow: TextOverflow.ellipsis,
                   ),
-                  overflow: TextOverflow.ellipsis,
                 ),
               ),
               if (onClose != null) _CloseButton(onTap: onClose!),
@@ -224,7 +228,7 @@ class MyThemePicker extends StatelessWidget {
           const MyGap(12),
           _ColorChoiceGrid(
             itemCount: MyColorScheme.baseColors.length,
-            maxCrossAxisExtent: 56,
+            minCrossAxisExtent: 52,
             itemBuilder: (context, index) {
               final base = MyColorScheme.baseColors[index];
 
@@ -254,7 +258,7 @@ class MyThemePicker extends StatelessWidget {
           const MyGap(12),
           _ColorChoiceGrid(
             itemCount: explicitAccentColors.length + 1,
-            maxCrossAxisExtent: 42,
+            minCrossAxisExtent: kMinInteractiveDimension,
             itemBuilder: (context, index) {
               if (index == 0) {
                 return _ColorChoice(
@@ -437,9 +441,14 @@ class _ModeOption extends StatelessWidget {
           .replaceAll('{mode}', _modeLabel(MyTranslations.of(context), mode)),
       child: MyAnimatedOnTap(
         onTap: onTap,
+        behavior: HitTestBehavior.opaque,
+        focusRingBorderRadius: MyBorderRadius.medium,
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 150),
           curve: Curves.easeOut,
+          constraints: const BoxConstraints(
+            minHeight: kMinInteractiveDimension,
+          ),
           padding: const EdgeInsets.all(10),
           decoration: BoxDecoration(
             color: background,
@@ -454,23 +463,26 @@ class _ModeOption extends StatelessWidget {
                   ]
                 : null,
           ),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Icon(_modeIcon(mode), size: 17, color: foreground),
-              const MyGap(8),
-              Flexible(
-                child: Text(
-                  _modeLabel(MyTranslations.of(context), mode),
-                  style: context.textTheme.titleSmall.copyWith(
-                    color: foreground,
-                    fontWeight: FontWeight.w600,
+          // The label is announced by the Semantics above.
+          child: ExcludeSemantics(
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(_modeIcon(mode), size: 17, color: foreground),
+                const MyGap(8),
+                Flexible(
+                  child: Text(
+                    _modeLabel(MyTranslations.of(context), mode),
+                    style: context.textTheme.titleSmall.copyWith(
+                      color: foreground,
+                      fontWeight: FontWeight.w600,
+                    ),
+                    overflow: TextOverflow.ellipsis,
                   ),
-                  overflow: TextOverflow.ellipsis,
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),
@@ -482,26 +494,42 @@ class _ColorChoiceGrid extends StatelessWidget {
   const _ColorChoiceGrid({
     required this.itemCount,
     required this.itemBuilder,
-    required this.maxCrossAxisExtent,
+    required this.minCrossAxisExtent,
   });
+
+  static const double _spacing = 6;
 
   final int itemCount;
   final Widget Function(BuildContext context, int index) itemBuilder;
-  final double maxCrossAxisExtent;
+
+  /// The smallest cell size; cells are square and at least this wide so each
+  /// choice is a large enough tap target.
+  final double minCrossAxisExtent;
 
   @override
   Widget build(BuildContext context) {
-    return GridView.builder(
-      shrinkWrap: true,
-      physics: const NeverScrollableScrollPhysics(),
-      padding: EdgeInsets.zero,
-      itemCount: itemCount,
-      gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
-        maxCrossAxisExtent: maxCrossAxisExtent,
-        mainAxisSpacing: 6,
-        crossAxisSpacing: 6,
-      ),
-      itemBuilder: itemBuilder,
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final width = constraints.maxWidth;
+        final count = width.isFinite
+            ? ((width + _spacing) / (minCrossAxisExtent + _spacing))
+                  .floor()
+                  .clamp(1, 1 << 20)
+            : 1;
+
+        return GridView.builder(
+          shrinkWrap: true,
+          physics: const NeverScrollableScrollPhysics(),
+          padding: EdgeInsets.zero,
+          itemCount: itemCount,
+          gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+            crossAxisCount: count,
+            mainAxisSpacing: _spacing,
+            crossAxisSpacing: _spacing,
+          ),
+          itemBuilder: itemBuilder,
+        );
+      },
     );
   }
 }
@@ -537,6 +565,7 @@ class _ColorChoice extends StatelessWidget {
         message: tooltip ?? label,
         child: MyAnimatedOnTap(
           onTap: onTap,
+          focusRingBorderRadius: MyBorderRadius.medium,
           child: AnimatedContainer(
             duration: const Duration(milliseconds: 150),
             curve: Curves.easeOut,
@@ -699,11 +728,14 @@ class _SectionTitle extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          title,
-          style: context.textTheme.titleMedium.copyWith(
-            color: colors.popoverForeground,
-            fontWeight: FontWeight.w700,
+        Semantics(
+          header: true,
+          child: Text(
+            title,
+            style: context.textTheme.titleMedium.copyWith(
+              color: colors.popoverForeground,
+              fontWeight: FontWeight.w700,
+            ),
           ),
         ),
         const MyGap(4),
@@ -732,18 +764,25 @@ class _CloseButton extends StatelessWidget {
       label: MyTranslations.of(context).closeThemePicker,
       child: MyAnimatedOnTap(
         onTap: onTap,
-        child: SizedBox.square(
-          dimension: 34,
-          child: DecoratedBox(
-            decoration: BoxDecoration(
-              color: colors.secondary,
-              shape: BoxShape.circle,
-              border: Border.all(color: colors.border),
-            ),
-            child: Icon(
-              LucideIcons.x,
-              size: 17,
-              color: colors.secondaryForeground,
+        behavior: HitTestBehavior.opaque,
+        focusRingBorderRadius: BorderRadius.circular(24),
+        // A 48x48 hit area around the 34px circle.
+        child: MyMinTapTarget(
+          child: SizedBox.square(
+            dimension: 34,
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                color: colors.secondary,
+                shape: BoxShape.circle,
+                border: Border.all(color: colors.border),
+              ),
+              child: ExcludeSemantics(
+                child: Icon(
+                  LucideIcons.x,
+                  size: 17,
+                  color: colors.secondaryForeground,
+                ),
+              ),
             ),
           ),
         ),

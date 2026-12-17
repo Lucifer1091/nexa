@@ -126,6 +126,18 @@ class MyUploadState extends State<MyUploadPage> {
             ),
           ],
         ),
+        ExampleModule(
+          title: 'Accessibility',
+          children: [
+            ExampleItem(
+              desc: 'The add box and the delete buttons are labelled buttons that work with the keyboard; thumbnails read their file name and upload progress, and finished or failed uploads are announced.',
+              center: false,
+              ignoreCode: true,
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              builder: (_) => const _AccessibleUploadExample(),
+            ),
+          ],
+        ),
       ],
     );
   }
@@ -218,5 +230,21 @@ class MyUploadState extends State<MyUploadPage> {
       sizeLimit: 10,
       onChange: ((files, type) => onValueChanged(files1, files, type)),
     ).padding(start: 16);
+  }
+}
+
+class _AccessibleUploadExample extends StatelessWidget {
+  const _AccessibleUploadExample();
+
+  @override
+  Widget build(BuildContext context) {
+    return MyUpload(
+      files: const [
+        MyUploadFile(id: 1, status: MyUploadFileStatus.loading, progress: 60),
+      ],
+      addSemanticsLabel: 'Add a receipt photo',
+      deleteSemanticsLabel: (name) => 'Delete receipt $name',
+      uploadedSemanticsLabel: (name) => 'Receipt $name saved',
+    );
   }
 }

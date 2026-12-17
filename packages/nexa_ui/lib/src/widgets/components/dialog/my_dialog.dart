@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:nexa_theme/nexa_theme.dart';
 
 import '../../custom/dismiss_keyboard.dart';
+import '../popup/restore_focus.dart';
 import './my_draggable_dialog.dart';
 
 /// Shows dialogs on top of the current route.
@@ -42,6 +43,12 @@ class MyDialog {
   /// pushed onto the root navigator unless [useRootNavigator] is `false`, in
   /// which case it goes on the navigator nearest to [context]. [routeSettings]
   /// is passed to the pushed route.
+  ///
+  /// The dialog scopes its own semantics and is named by a [MyDialogTitle]
+  /// (or the title of the dialog widgets) in it. Keyboard focus stays inside
+  /// the dialog and returns to where it was when the dialog closes. Escape
+  /// closes the dialog when [barrierDismissible] is `true`. With
+  /// [MediaQueryData.disableAnimations] set the transition is skipped.
   static Future<T?> show<T>({
     required BuildContext context,
     required WidgetBuilder builder,
@@ -55,8 +62,9 @@ class MyDialog {
     RouteSettings? routeSettings,
   }) async {
     if (hideSoftKeyboard) MyDismissKeyboard.hideKeyboard(context);
+    final FocusNode? focusBefore = FocusManager.instance.primaryFocus;
 
-    return showGeneralDialog<T>(
+    final T? result = await showGeneralDialog<T>(
       context: context,
       barrierLabel: MyTranslations.of(context).dismiss,
       fullscreenDialog: fullscreen,
@@ -66,6 +74,8 @@ class MyDialog {
       barrierColor: const Color.fromRGBO(0, 0, 0, 0.8),
       transitionDuration: duration ?? animationDuration,
       transitionBuilder: (context, animation, _, child) {
+        // With reduced motion the dialog appears without moving.
+        if (MediaQuery.disableAnimationsOf(context)) return child;
         Widget? animate;
 
         if (dialogAnimation != MyDialogAnimation.none) {
@@ -90,6 +100,9 @@ class MyDialog {
         return content;
       },
     );
+    // Focus returns to where it was before the dialog opened.
+    restoreFocusAfterPop(focusBefore);
+    return result;
   }
 
   /// Converts degrees to radians.

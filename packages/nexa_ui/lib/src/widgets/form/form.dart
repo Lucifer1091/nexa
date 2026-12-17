@@ -196,6 +196,11 @@ class MyFormState extends State<MyForm> {
   }
 
   /// Validates the form with optional focus and scroll behavior
+  ///
+  /// When validation fails, the first error is announced to screen readers:
+  /// by the underlying [Form] on platforms that support announcements
+  /// ([MediaQueryData.supportsAnnounce], such as iOS), and on Android by the
+  /// error text below each field, which is a live region.
   bool validate({
     bool focusOnInvalid = true,
     bool autoScrollWhenFocusOnInvalid = false,

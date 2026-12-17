@@ -21,6 +21,10 @@ enum MySliderThumb {
 /// [sliderThemeData]; by default the range is 0 to 1. The slider is disabled
 /// when [onChanged] is null.
 ///
+/// Screen readers announce an adjustable slider with its value (as a
+/// percentage unless [semanticFormatterCallback] is given) and swipe it up or
+/// down; with the keyboard the arrow keys move it once it has focus.
+///
 /// ```dart
 /// MySlider(
 ///   value: _value,
@@ -47,6 +51,8 @@ class MySlider extends StatefulWidget {
     this.onChangeEnd,
     this.onTap,
     this.onThumbTextTap,
+    this.semanticLabel,
+    this.semanticFormatterCallback,
   });
 
   /// The current value; it should lie within the range of [sliderThemeData].
@@ -91,6 +97,14 @@ class MySlider extends StatefulWidget {
   /// true. Receives the touch position relative to the slider and the current
   /// value.
   final void Function(Offset offset, double value)? onThumbTextTap;
+
+  /// The label read by screen readers, such as the setting the slider
+  /// controls.
+  final String? semanticLabel;
+
+  /// Formats the value for screen readers; defaults to a percentage of the
+  /// range.
+  final SemanticFormatterCallback? semanticFormatterCallback;
 
   @override
   State<StatefulWidget> createState() {
@@ -147,6 +161,15 @@ class MySliderState extends State<MySlider> {
           child: MyText(widget.trailingLabel, style: labelTextStyle),
         )
       : const SizedBox.shrink();
+
+  /// Merges [semanticLabel] into the slider's node.
+  Widget _labelled(Widget slider) {
+    final label = widget.semanticLabel;
+    if (label == null) return slider;
+    return MergeSemantics(
+      child: Semantics(label: label, child: slider),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -205,24 +228,28 @@ class MySliderState extends State<MySlider> {
                   final tapOffset = sliderBox.globalToLocal(event.position);
                   widget.onTap?.call(tapOffset, value);
                 },
-                child: SliderTheme(
-                  data: mySliderThemeData.sliderThemeData,
-                  child: Slider(
-                    key: _sliderKey,
-                    value: value,
-                    min: mySliderThemeData.min,
-                    max: mySliderThemeData.max,
-                    divisions: mySliderThemeData.divisions,
-                    onChangeStart: widget.onChangeStart,
-                    onChangeEnd: widget.onChangeEnd,
-                    onChanged: enabled
-                        ? (slideValue) {
-                            setState(() {
-                              value = slideValue;
-                              widget.onChanged?.call(slideValue);
-                            });
-                          }
-                        : null,
+                child: _labelled(
+                  SliderTheme(
+                    data: mySliderThemeData.sliderThemeData,
+                    child: Slider(
+                      key: _sliderKey,
+                      semanticFormatterCallback:
+                          widget.semanticFormatterCallback,
+                      value: value,
+                      min: mySliderThemeData.min,
+                      max: mySliderThemeData.max,
+                      divisions: mySliderThemeData.divisions,
+                      onChangeStart: widget.onChangeStart,
+                      onChangeEnd: widget.onChangeEnd,
+                      onChanged: enabled
+                          ? (slideValue) {
+                              setState(() {
+                                value = slideValue;
+                                widget.onChanged?.call(slideValue);
+                              });
+                            }
+                          : null,
+                    ),
                   ),
                 ),
               ),
@@ -241,6 +268,9 @@ class MySliderState extends State<MySlider> {
 /// The range, divisions, value texts and track style come from
 /// [sliderThemeData]; by default the range is 0 to 1. The slider is disabled
 /// when [onChanged] is null.
+///
+/// Each thumb is announced as its own adjustable slider with its value (as a
+/// percentage unless [semanticFormatterCallback] is given).
 ///
 /// ```dart
 /// MyRangeSlider(
@@ -262,6 +292,7 @@ class MyRangeSlider extends StatefulWidget {
     this.onChangeEnd,
     this.onTap,
     this.onThumbTextTap,
+    this.semanticFormatterCallback,
   });
 
   /// The currently selected range; it should lie within the range of
@@ -313,6 +344,10 @@ class MyRangeSlider extends StatefulWidget {
   /// the value of that thumb.
   final void Function(MySliderThumb position, Offset offset, double value)?
   onThumbTextTap;
+
+  /// Formats each thumb's value for screen readers; defaults to a percentage
+  /// of the range.
+  final SemanticFormatterCallback? semanticFormatterCallback;
 
   @override
   State<StatefulWidget> createState() {
@@ -510,6 +545,7 @@ class _MyRangeSliderState extends State<MyRangeSlider> {
                   data: mySliderThemeData.sliderThemeData,
                   child: RangeSlider(
                     key: _sliderRangeKey,
+                    semanticFormatterCallback: widget.semanticFormatterCallback,
                     values: rangeValues,
                     min: mySliderThemeData.min,
                     max: mySliderThemeData.max,

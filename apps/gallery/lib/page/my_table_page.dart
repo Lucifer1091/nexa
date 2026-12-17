@@ -94,6 +94,18 @@ class MyTablePage extends StatelessWidget {
             ExampleItem(desc: 'Table Style with Border', builder: _borderTable),
           ],
         ),
+        ExampleModule(
+          title: 'Accessibility',
+          children: [
+            ExampleItem(
+              desc: 'Headers are announced as headers; a sortable header is a keyboard-focusable button that reads its sort state; selection checkboxes are labelled and the select-all box is mixed while some rows are checked. A rowHeight of 32 gives 48 px rows.',
+              center: false,
+              ignoreCode: true,
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              builder: (_) => const _AccessibleTableExample(),
+            ),
+          ],
+        ),
       ],
       test: [
         ExampleItem(desc: 'Fixed Header', builder: _fixedHeaderTable),
@@ -451,6 +463,33 @@ class MyTablePage extends StatelessWidget {
         MyTableColumn(title: 'Title', field: 'title2'),
         MyTableColumn(title: 'Title', field: 'title3'),
         MyTableColumn(title: 'Title', field: 'title4'),
+      ],
+    );
+  }
+}
+
+class _AccessibleTableExample extends StatelessWidget {
+  const _AccessibleTableExample();
+
+  @override
+  Widget build(BuildContext context) {
+    return MyTable(
+      rowHeight: 32,
+      sortSemanticsValue: (ascending) => switch (ascending) {
+        true => 'A to Z',
+        false => 'Z to A',
+        null => 'Unsorted',
+      },
+      selectRowSemanticsLabel: (index) => 'Select person ${index + 1}',
+      columns: [
+        MyTableColumn(field: 'select', selection: true, width: 64),
+        MyTableColumn(title: 'Name', field: 'name', sortable: true),
+        MyTableColumn(title: 'Role', field: 'role'),
+      ],
+      data: const [
+        {'name': 'Ann', 'role': 'Design'},
+        {'name': 'Bob', 'role': 'Engineering'},
+        {'name': 'Cleo', 'role': 'Support'},
       ],
     );
   }

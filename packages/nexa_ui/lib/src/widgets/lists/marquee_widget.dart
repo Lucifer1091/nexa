@@ -2,6 +2,8 @@ import 'dart:async';
 
 import 'package:cupertino_ui/cupertino_ui.dart';
 
+import '../common/a11y.dart';
+
 /// How [MyMarqueeWidget] returns to the start after reaching the end.
 enum MyMarqueeDirection {
   /// Jumps back to the start immediately after reaching the end.
@@ -13,7 +15,9 @@ enum MyMarqueeDirection {
 
 /// Scrolls [child] back and forth automatically when it overflows.
 ///
-/// Nothing moves when the child fits in the available space.
+/// Nothing moves when the child fits in the available space, or when the
+/// platform asks to reduce motion ([MediaQueryData.disableAnimations]): the
+/// content then stays at its start and the user can scroll it by hand.
 ///
 /// The scroll loop restarts when the configuration changes, when the content
 /// or viewport size changes, or when [child] is replaced by a widget of a
@@ -64,12 +68,23 @@ class _MyMarqueeWidgetState extends State<MyMarqueeWidget> {
   int _scrollSession = 0;
   double? _lastMaxScrollExtent;
   double? _lastViewportDimension;
+  bool _reduceMotion = false;
 
   @override
   void initState() {
     super.initState();
     _controller = ScrollController();
     _scheduleScrollRestart();
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final reduceMotion = myReduceMotionOf(context);
+    if (reduceMotion != _reduceMotion) {
+      _reduceMotion = reduceMotion;
+      _scheduleScrollRestart();
+    }
   }
 
   @override
@@ -114,6 +129,11 @@ class _MyMarqueeWidgetState extends State<MyMarqueeWidget> {
 
   Future<void> _startScrollLoop(int session) async {
     if (!_isSessionActive(session)) return;
+
+    if (_reduceMotion) {
+      if (_controller.offset != 0) _controller.jumpTo(0);
+      return;
+    }
 
     final initialMaxScrollExtent = _controller.position.maxScrollExtent;
     if (initialMaxScrollExtent <= 0) return;

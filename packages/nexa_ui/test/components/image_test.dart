@@ -406,7 +406,8 @@ void main() {
             expectedTotalBytes: 2,
           ),
         ),
-        isA<Text>(),
+        // The loader, wrapped in the image's loading semantics.
+        isA<Semantics>().having((s) => s.child, 'child', isA<Text>()),
       );
       for (var i = 0; i < 5; i++) {
         await tester.runAsync(() => Future<void>.delayed(_ioDelay));

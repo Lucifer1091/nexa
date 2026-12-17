@@ -59,7 +59,11 @@ class MyRatingBarPageState extends State<MyRatingBarPage> {
   }
 
   Widget _buildMsgRate(BuildContext context) {
-    return MyRatingBar(iconSize: 36, initialRating: 3.5);
+    return MyRatingBar(
+      iconSize: 36,
+      initialRating: 3.5,
+      semanticLabel: 'Rating',
+    );
   }
 
   Widget _buildRatingWuthDescription(BuildContext context) {

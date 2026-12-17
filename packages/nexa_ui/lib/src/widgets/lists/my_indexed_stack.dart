@@ -177,7 +177,14 @@ class _MyIndexedStackState extends State<MyIndexedStack>
     final didChange = currentIndex != _lastAnimatedIndex;
 
     if (widget.animate && (forceAnimate || didChange)) {
-      unawaited(_animation.forward(from: 0));
+      // The fade is decorative: skip it when the platform reduces motion.
+      final reduceMotion =
+          MediaQuery.maybeDisableAnimationsOf(context) ?? false;
+      if (reduceMotion) {
+        _animation.value = 1;
+      } else {
+        unawaited(_animation.forward(from: 0));
+      }
     }
 
     _lastAnimatedIndex = currentIndex;

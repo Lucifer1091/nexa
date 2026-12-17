@@ -28,7 +28,16 @@ class MyFavoriteButton extends StatefulWidget {
     this.type = MyButtonType.ghost,
     this.shape = MyButtonShape.circle,
     this.padding,
+    this.semanticLabel = 'Favorite',
+    this.tapTargetSize,
   });
+
+  /// The label read by screen readers, which also announce whether the
+  /// button is on (selected) or off. Defaults to `'Favorite'`.
+  final String semanticLabel;
+
+  /// See [MyButton.tapTargetSize].
+  final MaterialTapTargetSize? tapTargetSize;
 
   /// Whether the button reacts to taps.
   final bool enabled;
@@ -116,7 +125,19 @@ class _MyFavoriteButtonState extends State<MyFavoriteButton> {
 
   @override
   Widget build(BuildContext context) {
+    final reduceMotion = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
+    return MergeSemantics(
+      child: Semantics(
+        toggled: isInFavorite,
+        child: _buildButton(reduceMotion),
+      ),
+    );
+  }
+
+  Widget _buildButton(bool reduceMotion) {
     return MyButton(
+      semanticLabel: widget.semanticLabel,
+      tapTargetSize: widget.tapTargetSize,
       enabled: widget.enabled,
       focus: widget.focus,
       width: widget.width,
@@ -127,7 +148,8 @@ class _MyFavoriteButtonState extends State<MyFavoriteButton> {
       padding: widget.padding,
       onTap: _onChange,
       iconWidget: AnimatedSwitcher(
-        duration: widget.duration,
+        // The pop is decoration: skip it when animations are reduced.
+        duration: reduceMotion ? Duration.zero : widget.duration,
         transitionBuilder: (child, anim) {
           return ScaleTransition(scale: anim, child: child);
         },

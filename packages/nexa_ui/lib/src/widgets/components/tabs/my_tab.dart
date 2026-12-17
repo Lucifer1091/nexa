@@ -117,6 +117,8 @@ class MyTab extends Tab {
 
     if (badge != null && badge!.enabled) {
       label = MyBadgeWrapper(
+        // The tab bar merges each tab into one node itself.
+        mergeSemantics: false,
         top: badge!.top ?? 0,
         end: badge!.end ?? 0,
         badge: badge!.badge,

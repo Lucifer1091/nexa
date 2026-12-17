@@ -38,6 +38,8 @@ class MyBreadcrumb extends StatelessWidget {
     this.textStyle,
     this.currentTextStyle,
     this.separatorColor,
+    this.semanticLabel,
+    this.currentPageSemanticsValue,
   });
 
   /// A separator showing a chevron icon.
@@ -93,6 +95,16 @@ class MyBreadcrumb extends StatelessWidget {
   /// The color of the separators; defaults to the muted foreground color.
   final Color? separatorColor;
 
+  /// The name screen readers announce for the trail; defaults to
+  /// "Breadcrumb".
+  final String? semanticLabel;
+
+  /// The value screen readers announce on the last item, which represents the
+  /// current page; defaults to "Current page".
+  ///
+  /// The separators are decorative and hidden from screen readers.
+  final String? currentPageSemanticsValue;
+
   @override
   Widget build(BuildContext context) {
     if (children.isEmpty) return const SizedBox.shrink();
@@ -128,19 +140,28 @@ class MyBreadcrumb extends StatelessWidget {
                   style: index == children.length - 1
                       ? effectiveCurrentTextStyle
                       : effectiveTextStyle,
-                  child: children[index],
+                  child: index == children.length - 1
+                      ? Semantics(
+                          container: true,
+                          value: currentPageSemanticsValue ?? 'Current page',
+                          child: children[index],
+                        )
+                      : children[index],
                 ),
               ),
               if (index < children.length - 1)
-                Padding(
-                  padding: EdgeInsets.symmetric(horizontal: spacing),
-                  child: IconTheme.merge(
-                    data: IconThemeData(color: effectiveSeparatorColor),
-                    child: DefaultTextStyle.merge(
-                      style: effectiveTextStyle.copyWith(
-                        color: effectiveSeparatorColor,
+                // Decorative: the order of the items already tells the path.
+                ExcludeSemantics(
+                  child: Padding(
+                    padding: EdgeInsets.symmetric(horizontal: spacing),
+                    child: IconTheme.merge(
+                      data: IconThemeData(color: effectiveSeparatorColor),
+                      child: DefaultTextStyle.merge(
+                        style: effectiveTextStyle.copyWith(
+                          color: effectiveSeparatorColor,
+                        ),
+                        child: effectiveSeparator,
                       ),
-                      child: effectiveSeparator,
                     ),
                   ),
                 ),
@@ -151,8 +172,14 @@ class MyBreadcrumb extends StatelessWidget {
     // The items, separators and the separator's mirroring all follow
     // [textDirection] when it is given.
     final TextDirection? direction = textDirection;
-    if (direction == null) return trail;
-    return Directionality(textDirection: direction, child: trail);
+    final Widget semanticTrail = Semantics(
+      container: true,
+      explicitChildNodes: true,
+      label: semanticLabel ?? 'Breadcrumb',
+      child: trail,
+    );
+    if (direction == null) return semanticTrail;
+    return Directionality(textDirection: direction, child: semanticTrail);
   }
 }
 
@@ -171,10 +198,27 @@ class MyBreadcrumbLink extends StatefulWidget {
     this.hoverColor,
     this.textStyle,
     this.type = MyButtonType.link,
-  }) : assert(
+  }) : _expanded = null,
+       assert(
          (child != null) ^ (text != null),
          'Provide either child or text, but not both.',
        );
+
+  /// The trigger of a [MyBreadcrumbDropdown], which reports whether its menu
+  /// is [expanded].
+  const MyBreadcrumbLink._dropdown({
+    required Widget this.child,
+    required bool this._expanded,
+    this.onTap,
+    this.normalColor,
+    this.hoverColor,
+  }) : text = null,
+       enabled = true,
+       textStyle = null,
+       type = MyButtonType.link;
+
+  /// Whether the menu of a dropdown trigger is open; null for plain links.
+  final bool? _expanded;
 
   /// A custom widget to show; mutually exclusive with [text].
   final Widget? child;
@@ -183,6 +227,10 @@ class MyBreadcrumbLink extends StatefulWidget {
   final String? text;
 
   /// Called when the link is tapped.
+  ///
+  /// An enabled link with [onTap] takes a tap area of at least 48 by 48
+  /// logical pixels around its compact visible button, so the trail is at
+  /// least 48 pixels high.
   final VoidCallback? onTap;
 
   /// Whether the link responds to taps.
@@ -264,12 +312,39 @@ class _MyBreadcrumbLinkState extends State<MyBreadcrumbLink> {
       child: child,
     );
 
-    if (widget.normalColor == null && widget.hoverColor == null) return button;
+    final Widget target = _tapTarget(button);
+    if (widget.normalColor == null && widget.hoverColor == null) return target;
 
     return MouseRegion(
       onEnter: (_) => setState(() => _hovered = true),
       onExit: (_) => setState(() => _hovered = false),
-      child: button,
+      child: target,
+    );
+  }
+
+  /// Grows the tap area of an active link to at least 48 by 48 logical
+  /// pixels without changing the size of the visible button, and makes that
+  /// area the link's one accessibility node.
+  Widget _tapTarget(Widget button) {
+    final VoidCallback? onTap = widget.onTap;
+    if (!widget.enabled || onTap == null) return button;
+    return MergeSemantics(
+      child: Semantics(
+        expanded: widget._expanded,
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          // The button inside provides the tap action and wins taps on it.
+          excludeFromSemantics: true,
+          onTap: onTap,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(
+              minWidth: kMinInteractiveDimension,
+              minHeight: kMinInteractiveDimension,
+            ),
+            child: Align(widthFactor: 1, heightFactor: 1, child: button),
+          ),
+        ),
+      ),
     );
   }
 }
@@ -334,7 +409,12 @@ class MyBreadcrumbSeparator extends StatelessWidget {
 /// Usually used as the child of a [MyBreadcrumbDropdown].
 class MyBreadcrumbEllipsis extends StatelessWidget {
   /// Creates an ellipsis icon.
-  const MyBreadcrumbEllipsis({super.key, this.size = 16, this.color});
+  const MyBreadcrumbEllipsis({
+    super.key,
+    this.size = 16,
+    this.color,
+    this.semanticLabel,
+  });
 
   /// The size of the icon.
   final double? size;
@@ -342,10 +422,15 @@ class MyBreadcrumbEllipsis extends StatelessWidget {
   /// The color of the icon; defaults to the muted foreground color.
   final Color? color;
 
+  /// The name screen readers announce for the icon; defaults to
+  /// "Show more". Typically the trigger of a [MyBreadcrumbDropdown].
+  final String? semanticLabel;
+
   @override
   Widget build(BuildContext context) {
     return Icon(
       LucideIcons.ellipsis,
+      semanticLabel: semanticLabel ?? 'Show more',
       size: size,
       color: color ?? context.colorScheme.mutedForeground,
     );
@@ -470,7 +555,8 @@ class _MyBreadcrumbDropdownState extends State<MyBreadcrumbDropdown> {
           children: widget.items,
         ),
       ),
-      child: MyBreadcrumbLink(
+      child: MyBreadcrumbLink._dropdown(
+        expanded: controller.isOpen,
         normalColor: color,
         hoverColor: context.colorScheme.foreground,
         onTap: controller.toggle,
@@ -483,7 +569,10 @@ class _MyBreadcrumbDropdownState extends State<MyBreadcrumbDropdown> {
               AnimatedRotation(
                 turns: controller.isOpen ? 0.5 : 0,
                 duration: const Duration(milliseconds: 150),
-                child: Icon(LucideIcons.chevronDown, size: 14, color: color),
+                // The open state is announced as expanded.
+                child: ExcludeSemantics(
+                  child: Icon(LucideIcons.chevronDown, size: 14, color: color),
+                ),
               ),
             ],
           ],

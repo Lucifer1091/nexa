@@ -59,6 +59,7 @@ class MyIndexes extends StatefulWidget {
     this.onSelect,
     this.anchorBuilder,
     this.indexBuilder,
+    this.indexListSemanticLabel,
   }) : assert(
          builder != null || (itemCount != null && itemBuilder != null),
          'Give either builder, or both itemCount and itemBuilder.',
@@ -136,6 +137,10 @@ class MyIndexes extends StatefulWidget {
   final Widget Function(BuildContext context, String index, bool isActive)?
   indexBuilder;
 
+  /// The name screen readers announce for the index bar; defaults to
+  /// "Index". See [MyIndexesList.semanticLabel].
+  final String? indexListSemanticLabel;
+
   @override
   State<MyIndexes> createState() => _MyIndexesState();
 }
@@ -210,6 +215,7 @@ class _MyIndexesState extends State<MyIndexes> {
           },
           indexListMaxHeight: widget.indexListMaxHeight ?? 0.8,
           indexBuilder: widget.indexBuilder,
+          semanticLabel: widget.indexListSemanticLabel,
         ),
       ],
     );

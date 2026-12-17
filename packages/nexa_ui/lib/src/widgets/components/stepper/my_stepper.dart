@@ -1,11 +1,14 @@
 import 'dart:async';
 
+import 'package:flutter/semantics.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:nexa_theme/nexa_theme.dart';
 
 import '../../../utilities/my_platform.dart';
+import '../../common/a11y.dart';
 import '../../common/my_gesture_detector.dart';
+import '../../form/focusable.dart';
 
 /// The size of a [MyStepper].
 enum MyStepperSize {
@@ -94,6 +97,14 @@ class MyStepperController {
 /// The value changes by [step] per tap and is kept between [min] and [max]; the
 /// user can also type a number unless [disableInput] is true.
 ///
+/// For screen readers the stepper is an adjustable value (labelled by
+/// [semanticLabel]) that swiping up or down changes by [step]; the buttons
+/// are labelled "Decrease" and "Increase" (see [decreaseSemanticLabel] and
+/// [increaseSemanticLabel]), and the new value is announced after a button
+/// press. The buttons can be focused and pressed with Enter or Space. On
+/// touch platforms their tap area grows to at least 48x48 logical pixels (see
+/// [tapTargetSize]).
+///
 /// ```dart
 /// MyStepper(
 ///   min: 1,
@@ -121,7 +132,30 @@ class MyStepper extends StatefulWidget {
     this.onChange,
     this.onOverlimit,
     this.controller,
+    this.semanticLabel,
+    this.decreaseSemanticLabel = 'Decrease',
+    this.increaseSemanticLabel = 'Increase',
+    this.tapTargetSize,
   });
+
+  /// The label read by screen readers for the value, such as what is being
+  /// counted.
+  final String? semanticLabel;
+
+  /// The label read by screen readers for the button that decreases the
+  /// value. Defaults to `'Decrease'`.
+  final String decreaseSemanticLabel;
+
+  /// The label read by screen readers for the button that increases the
+  /// value. Defaults to `'Increase'`.
+  final String increaseSemanticLabel;
+
+  /// Whether the buttons' tap area grows to at least 48x48 logical pixels,
+  /// which takes the space in the layout.
+  ///
+  /// Defaults to the ambient [ThemeData.materialTapTargetSize]: padded on
+  /// Android, iOS and Fuchsia, shrink-wrapped on desktop.
+  final MaterialTapTargetSize? tapTargetSize;
 
   /// Whether typing a number is disabled, leaving only the buttons.
   final bool disableInput;
@@ -408,8 +442,40 @@ class _MyStepperState extends State<MyStepper> {
     widget.onChange?.call(_controller._value);
   }
 
+  /// Announces the current value to screen readers after a button press.
+  void _announceValue() {
+    if (!mounted) return;
+    unawaited(
+      SemanticsService.sendAnnouncement(
+        View.of(context),
+        '${_controller._value}',
+        Directionality.maybeOf(context) ?? TextDirection.ltr,
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
+    final value = _controller._value;
+    final canDecrease = !widget.disabled && value > widget.min;
+    final canIncrease = !widget.disabled && value < widget.max;
+    return Semantics(
+      container: true,
+      label: widget.semanticLabel,
+      value: '$value',
+      increasedValue: canIncrease
+          ? '${(value + widget.step).clamp(widget.min, widget.max)}'
+          : null,
+      decreasedValue: canDecrease
+          ? '${(value - widget.step).clamp(widget.min, widget.max)}'
+          : null,
+      onIncrease: canIncrease ? onAdd : null,
+      onDecrease: canDecrease ? onReduce : null,
+      child: _buildRow(context),
+    );
+  }
+
+  Widget _buildRow(BuildContext context) {
     return Row(
       children: [
         MyStepperIconButton(
@@ -417,7 +483,12 @@ class _MyStepperState extends State<MyStepper> {
           disabled: widget.disabled || _controller._value <= widget.min,
           theme: widget.theme,
           size: widget.size,
-          onTap: onReduce,
+          semanticLabel: widget.decreaseSemanticLabel,
+          tapTargetSize: widget.tapTargetSize,
+          onTap: () {
+            onReduce();
+            _announceValue();
+          },
         ),
         DecoratedBox(
           decoration: BoxDecoration(
@@ -438,7 +509,8 @@ class _MyStepperState extends State<MyStepper> {
                 maxWidth: _getWidth() + _getTextWidth(),
               ),
               child: Container(
-                height: _getHeight(),
+                // A minimum, so large text is not clipped.
+                constraints: BoxConstraints(minHeight: _getHeight()),
                 alignment: Alignment.center,
                 decoration: BoxDecoration(color: _getBackgroundColor(context)),
                 child: Container(
@@ -486,7 +558,12 @@ class _MyStepperState extends State<MyStepper> {
           disabled: widget.disabled || _controller._value >= widget.max,
           theme: widget.theme,
           size: widget.size,
-          onTap: onAdd,
+          semanticLabel: widget.increaseSemanticLabel,
+          tapTargetSize: widget.tapTargetSize,
+          onTap: () {
+            onAdd();
+            _announceValue();
+          },
         ),
       ],
     );
@@ -516,7 +593,16 @@ class MyStepperIconButton extends StatelessWidget {
     this.size = MyStepperSize.medium,
     this.disabled = false,
     this.theme = MyStepperTheme.normal,
+    this.semanticLabel,
+    this.tapTargetSize,
   });
+
+  /// The label read by screen readers; defaults to `'Decrease'` or
+  /// `'Increase'` depending on [type].
+  final String? semanticLabel;
+
+  /// See [MyStepper.tapTargetSize].
+  final MaterialTapTargetSize? tapTargetSize;
 
   /// Called when the button is tapped; ignored while [disabled] is true.
   final VoidCallback? onTap;
@@ -592,17 +678,44 @@ class MyStepperIconButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MyGestureDetector(
-      onTap: disabled ? null : onTap,
-      child: DecoratedBox(
-        decoration: BoxDecoration(
-          color: _getBackgroundColor(context),
-          borderRadius: _getBorderRadius(context),
-          border: _getBoxBorder(context),
-        ),
-        child: Padding(
-          padding: const EdgeInsets.all(4),
-          child: _getIcon(context),
+    final enabled = !disabled && onTap != null;
+    // The keyboard focus ring replaces the border while focused.
+    Widget buildBox(bool focused) => DecoratedBox(
+      decoration: BoxDecoration(
+        color: _getBackgroundColor(context),
+        borderRadius: _getBorderRadius(context),
+        border: focused
+            ? Border.all(color: context.colorScheme.primary, width: 2)
+            : _getBoxBorder(context),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.all(4),
+        child: _getIcon(context),
+      ),
+    );
+    var button = buildBox(false);
+    if (enabled) {
+      button = CallbackShortcuts(
+        bindings: {
+          const SingleActivator(LogicalKeyboardKey.enter): onTap!,
+          const SingleActivator(LogicalKeyboardKey.space): onTap!,
+        },
+        child: MyFocusable(builder: (context, focused, _) => buildBox(focused)),
+      );
+    }
+    return Semantics(
+      container: true,
+      button: true,
+      enabled: enabled,
+      label:
+          semanticLabel ??
+          (type == MyStepperIconType.add ? 'Increase' : 'Decrease'),
+      child: MyGestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: enabled ? onTap : null,
+        child: MyMinTapTarget(
+          enabled: padsTapTarget(context, tapTargetSize),
+          child: button,
         ),
       ),
     );

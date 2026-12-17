@@ -487,6 +487,8 @@ class _MyMenuBarTriggerState extends State<_MyMenuBarTrigger> {
     final trigger = Semantics(
       button: true,
       enabled: widget.item.enabled,
+      // A trigger with a menu reports whether it is open.
+      expanded: _hasMenu ? widget.entry.controller.isOpen : null,
       child: MouseRegion(
         cursor: widget.item.enabled
             ? SystemMouseCursors.click

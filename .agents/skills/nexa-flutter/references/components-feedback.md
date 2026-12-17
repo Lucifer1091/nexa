@@ -513,6 +513,9 @@ Shows an icon, a [title], a [subtitle] and, when [action] or [onAction] is
 given, a retry button. The named constructors preset the texts for common
 cases.
 
+Screen readers skip the icon and read the title as a heading, announced
+when the message appears (a live region).
+
 ```dart
 MyError.noInternet(onAction: () => reload())
 ```
@@ -699,12 +702,13 @@ const MyLoader(text: 'Loading', icon: MyLoaderIcon.dots)
 Owned public members:
 - `Widget build (BuildContext context)`
 - `Widget textWidget (BuildContext context)`
-- `const MyLoader ({super.key, this.icon, this.gap, this.axis = Axis.vertical, this.text, this.style, this.textColor, this.refreshWidget, this.size = MyLoaderSize.medium, this.options})`
+- `const MyLoader ({super.key, this.icon, this.gap, this.axis = Axis.vertical, this.text, this.style, this.textColor, this.refreshWidget, this.size = MyLoaderSize.medium, this.options, this.semanticsLabel})`
 - `final Axis axis;`
 - `final Color? textColor;`
 - `final MyLoaderIcon? icon;`
 - `final MyLoaderOptions? options;`
 - `final MyLoaderSize size;`
+- `final String? semanticsLabel;`
 - `final String? text;`
 - `final TextStyle? style;`
 - `final Widget? refreshWidget;`
@@ -961,6 +965,13 @@ horizontal bar scrolls the first string continuously, and a vertical bar
 cycles through all strings. Icons or custom widgets can be placed on either
 side.
 
+Screen readers read the whole notice (every string) once, whatever is
+scrolled into view. When [MediaQueryData.disableAnimations] is set the
+marquee does not move: the notice is shown in full, wrapped onto as many
+lines as it needs. Tappable icons get a tap area of at least 48 by 48
+logical pixels, the same visual position, and a label (see
+[prefixSemanticLabel] and [suffixSemanticLabel]).
+
 ```dart
 MyNoticeBar(
   content: 'Maintenance starts at 22:00.',
@@ -972,13 +983,15 @@ MyNoticeBar(
 
 Owned public members:
 - `State<StatefulWidget> createState ()`
-- `const MyNoticeBar ({super.key, this.content, this.style, this.leading, this.trailing, this.speed = 50, this.interval = 3000, this.marquee = false, this.direction = Axis.horizontal, this.theme = MyNoticeBarTheme.info, this.prefixIcon, this.suffixIcon, this.onTap, this.onPrefixTap, this.onSuffixTap, this.height = 22, this.maxLines = 1})`
+- `const MyNoticeBar ({super.key, this.content, this.style, this.leading, this.trailing, this.speed = 50, this.interval = 3000, this.marquee = false, this.direction = Axis.horizontal, this.theme = MyNoticeBarTheme.info, this.prefixIcon, this.suffixIcon, this.onTap, this.onPrefixTap, this.onSuffixTap, this.height = 22, this.maxLines = 1, this.prefixSemanticLabel, this.suffixSemanticLabel})`
 - `final Axis direction;`
 - `final IconData? prefixIcon;`
 - `final IconData? suffixIcon;`
 - `final MyNoticeBarStyle? style;`
 - `final MyNoticeBarTheme theme;`
 - `final Object? content;`
+- `final String? prefixSemanticLabel;`
+- `final String? suffixSemanticLabel;`
 - `final VoidCallback? onPrefixTap;`
 - `final VoidCallback? onSuffixTap;`
 - `final VoidCallback? onTap;`
@@ -1286,7 +1299,7 @@ Owned public members:
 - `Color get barrierColor`
 - `Duration get reverseTransitionDuration`
 - `Duration get transitionDuration`
-- `MySlidePopupRoute ({required this.builder, this.barrierLabel, this.modalBarrierColor = Colors.black54, this.isDismissible = true, this.modalBarrierFull = false, this.slideTransitionFrom = MySlideFrom.bottom, this.modalWidth, this.modalHeight, this.modalTop = 0, this.modalStart = 0, this.open, this.opened, this.close, this.barrierClick, this.focusMove = false})`
+- `MySlidePopupRoute ({required this.builder, this.barrierLabel, this.modalBarrierColor = Colors.black54, this.isDismissible = true, this.modalBarrierFull = false, this.slideTransitionFrom = MySlideFrom.bottom, this.modalWidth, this.modalHeight, this.modalTop = 0, this.modalStart = 0, this.open, this.opened, this.close, this.barrierClick, this.focusMove = false, this.semanticLabel, this.dismissOnEscape})`
 - `TickerFuture didPush ()`
 - `Widget buildPage (BuildContext context, Animation<double> animation, Animation<double> secondaryAnimation)`
 - `Widget buildTransitions (BuildContext context, Animation<double> animation, Animation<double> secondaryAnimation, Widget child)`
@@ -1295,6 +1308,7 @@ Owned public members:
 - `final Color? modalBarrierColor;`
 - `final MySlideFrom slideTransitionFrom;`
 - `final String? barrierLabel;`
+- `final String? semanticLabel;`
 - `final VoidCallback? barrierClick;`
 - `final VoidCallback? close;`
 - `final VoidCallback? open;`
@@ -1303,6 +1317,7 @@ Owned public members:
 - `final bool focusMove;`
 - `final bool isDismissible;`
 - `final bool modalBarrierFull;`
+- `final bool? dismissOnEscape;`
 - `final double? modalHeight;`
 - `final double? modalStart;`
 - `final double? modalTop;`
@@ -1405,7 +1420,7 @@ MyProgress(
 ```
 
 Owned public members:
-- `MyProgress ({required this.type, super.key, double? value, this.label, this.progressStatus = MyProgressStatus.primary, this.progressLabelPosition = MyProgressLabelPosition.inside, double? strokeWidth, this.color, this.backgroundColor, this.linearBorderRadius, double? circleRadius, this.showLabel = true, this.customProgressLabel, this.labelWidgetWidth, this.labelWidgetAlignment, this.onTap, this.onLongPress, int animationDuration = 300})`
+- `MyProgress ({required this.type, super.key, double? value, this.label, this.progressStatus = MyProgressStatus.primary, this.progressLabelPosition = MyProgressLabelPosition.inside, double? strokeWidth, this.color, this.backgroundColor, this.linearBorderRadius, double? circleRadius, this.showLabel = true, this.customProgressLabel, this.labelWidgetWidth, this.labelWidgetAlignment, this.onTap, this.onLongPress, int animationDuration = 300, this.semanticsLabel})`
 - `Widget build (BuildContext context)`
 - `final AlignmentGeometry? labelWidgetAlignment;`
 - `final BorderRadiusGeometry? linearBorderRadius;`
@@ -1415,6 +1430,7 @@ Owned public members:
 - `final MyProgressLabelPosition progressLabelPosition;`
 - `final MyProgressStatus progressStatus;`
 - `final MyProgressType type;`
+- `final String? semanticsLabel;`
 - `final VoidCallback? onLongPress;`
 - `final VoidCallback? onTap;`
 - `final Widget? customProgressLabel;`
@@ -1458,7 +1474,7 @@ Prefer [MyProgress], which fills in the default sizes and colors.
 
 Owned public members:
 - `State<MyProgressIndicator> createState ()`
-- `const MyProgressIndicator ({required this.strokeWidth, required this.linearBorderRadius, required this.circleRadius, required this.backgroundColor, required this.type, super.key, this.value, this.label, this.progressLabelPosition = MyProgressLabelPosition.inside, this.color, this.progressStatus = MyProgressStatus.primary, this.showLabel = true, this.customProgressLabel, this.labelWidgetWidth, this.labelWidgetAlignment, this.onTap, this.onLongPress, this.animationDuration = 300, this.context})`
+- `const MyProgressIndicator ({required this.strokeWidth, required this.linearBorderRadius, required this.circleRadius, required this.backgroundColor, required this.type, super.key, this.value, this.label, this.progressLabelPosition = MyProgressLabelPosition.inside, this.color, this.progressStatus = MyProgressStatus.primary, this.showLabel = true, this.customProgressLabel, this.labelWidgetWidth, this.labelWidgetAlignment, this.onTap, this.onLongPress, this.animationDuration = 300, this.context, this.semanticsLabel})`
 - `final AlignmentGeometry? labelWidgetAlignment;`
 - `final BorderRadiusGeometry linearBorderRadius;`
 - `final BuildContext? context;`
@@ -1468,6 +1484,7 @@ Owned public members:
 - `final MyProgressLabelPosition progressLabelPosition;`
 - `final MyProgressStatus progressStatus;`
 - `final MyProgressType type;`
+- `final String? semanticsLabel;`
 - `final VoidCallback? onLongPress;`
 - `final VoidCallback? onTap;`
 - `final Widget? customProgressLabel;`
@@ -1670,7 +1687,7 @@ RefreshTrigger(
 
 Owned public members:
 - `State<MyRefreshTrigger> createState ()`
-- `const MyRefreshTrigger ({super.key, this.minExtent, this.maxExtent, this.onRefresh, this.direction = Axis.vertical, this.reverse = false, this.indicatorBuilder, this.curve, this.completeDuration, this.physics, this.dragDevices, required this.child})`
+- `const MyRefreshTrigger ({super.key, this.minExtent, this.maxExtent, this.onRefresh, this.direction = Axis.vertical, this.reverse = false, this.indicatorBuilder, this.curve, this.completeDuration, this.physics, this.dragDevices, this.refreshSemanticsLabel, required this.child})`
 - `final Axis direction;`
 - `final Curve? curve;`
 - `final Duration? completeDuration;`
@@ -1678,6 +1695,7 @@ Owned public members:
 - `final MyRefreshIndicatorBuilder? indicatorBuilder;`
 - `final ScrollPhysics? physics;`
 - `final Set<PointerDeviceKind>? dragDevices;`
+- `final String? refreshSemanticsLabel;`
 - `final Widget child;`
 - `final bool reverse;`
 - `final double? maxExtent;`
@@ -1808,6 +1826,9 @@ centered in a column.
 Typically used for the outcome of an operation, such as a success or an
 error state.
 
+Screen readers skip the icon and read the title as a heading, announced
+when the result appears (a live region).
+
 ```dart
 const MyResult(
   theme: MyResultTheme.success,
@@ -1901,13 +1922,15 @@ scope the screen is used.
 
 Owned public members:
 - `State<MySkeleton> createState ()`
-- `const MySkeleton.fromRowCol ({required this.rowCol, super.key, this.animation = MySkeletonAnimation.gradient, this.style = const MySkeletonStyle()})`
-- `factory MySkeleton ({Key? key, MySkeletonAnimation animation = MySkeletonAnimation.gradient, MySkeletonTheme theme = MySkeletonTheme.text, MySkeletonStyle style = const MySkeletonStyle()})`
-- `factory MySkeleton.card ({Key? key, double mediaHeight = 140, double rowSpacing = 12, MySkeletonAnimation animation = MySkeletonAnimation.gradient, MySkeletonStyle style = const MySkeletonStyle()})`
-- `factory MySkeleton.lines ({Key? key, int count = 3, double rowSpacing = 8, MySkeletonAnimation animation = MySkeletonAnimation.gradient, MySkeletonStyle style = const MySkeletonStyle()})`
+- `const MySkeleton.fromRowCol ({required this.rowCol, super.key, this.animation = MySkeletonAnimation.gradient, this.style = const MySkeletonStyle(), this.semanticsLabel, this.excludeFromSemantics = false})`
+- `factory MySkeleton ({Key? key, MySkeletonAnimation animation = MySkeletonAnimation.gradient, MySkeletonTheme theme = MySkeletonTheme.text, MySkeletonStyle style = const MySkeletonStyle(), String? semanticsLabel, bool excludeFromSemantics = false})`
+- `factory MySkeleton.card ({Key? key, double mediaHeight = 140, double rowSpacing = 12, MySkeletonAnimation animation = MySkeletonAnimation.gradient, MySkeletonStyle style = const MySkeletonStyle(), String? semanticsLabel, bool excludeFromSemantics = false})`
+- `factory MySkeleton.lines ({Key? key, int count = 3, double rowSpacing = 8, MySkeletonAnimation animation = MySkeletonAnimation.gradient, MySkeletonStyle style = const MySkeletonStyle(), String? semanticsLabel, bool excludeFromSemantics = false})`
 - `final MySkeletonAnimation animation;`
 - `final MySkeletonRowCol rowCol;`
 - `final MySkeletonStyle style;`
+- `final String? semanticsLabel;`
+- `final bool excludeFromSemantics;`
 
 ### `MySkeletonAnimation`
 
@@ -2130,6 +2153,13 @@ Show the swipe actions with [start] and [end], each a
 start and end sides, so they swap sides in a right-to-left layout. Use a
 [MySwipeCellController] to open or close the panels from code.
 
+Screen reader users do not need to swipe: every labelled action of both
+panels is offered as a custom accessibility action of the cell (named
+after [MySwipeCellAction.semanticLabel] or its label). An action with a
+confirmation opens its panel and shows the confirmation instead of running
+directly. The action buttons themselves are focusable and work with Enter
+and Space once a panel is open.
+
 ```dart
 MySwipeCell(
   cell: const ListTile(title: Text('Swipe me')),
@@ -2181,14 +2211,16 @@ At least one of [icon] and [label] must be given. Tapping the action calls
 action has a confirmation (see [MySwipeCellPanel.confirms]).
 
 Owned public members:
+- `String? get effectiveSemanticLabel`
 - `Widget build (BuildContext context)`
-- `const MySwipeCellAction ({super.key, this.flex = 1, this.backgroundColor, this.autoClose = true, this.onPressed, this.icon, this.iconColor, this.iconSize = 18, this.spacing = 2, this.label, this.labelStyle, this.direction = Axis.horizontal, this.confirmIndex, this.builder})`
+- `const MySwipeCellAction ({super.key, this.flex = 1, this.backgroundColor, this.autoClose = true, this.onPressed, this.icon, this.iconColor, this.iconSize = 18, this.spacing = 2, this.label, this.labelStyle, this.direction = Axis.horizontal, this.confirmIndex, this.builder, this.semanticLabel})`
 - `final Axis? direction;`
 - `final Color? backgroundColor;`
 - `final Color? iconColor;`
 - `final IconData? icon;`
 - `final List<int>? confirmIndex;`
 - `final String? label;`
+- `final String? semanticLabel;`
 - `final TextStyle? labelStyle;`
 - `final WidgetBuilder? builder;`
 - `final bool? autoClose;`

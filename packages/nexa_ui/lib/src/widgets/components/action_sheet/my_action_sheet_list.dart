@@ -2,12 +2,12 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:nexa_theme/nexa_theme.dart';
 
-import '../../common/my_gesture_detector.dart';
 import '../../packages/gap/src/widgets/gap.dart';
 import '../text/my_text.dart';
 import './close_own_route.dart';
 import './my_action_sheet.dart';
 import './my_action_sheet_item_widget.dart';
+import './sheet_button.dart';
 
 /// The list layout of a [MyActionSheet]: one tappable row per item.
 class MyActionSheetList extends StatelessWidget {
@@ -112,7 +112,7 @@ class MyActionSheetList extends StatelessWidget {
         padding: EdgeInsets.zero,
         itemBuilder: (context, index) {
           final item = items[index];
-          return MyGestureDetector(
+          return ActionSheetButton(
             onTap: item.disabled
                 ? null
                 : () {
@@ -122,7 +122,8 @@ class MyActionSheetList extends StatelessWidget {
                     onSelected?.call(item, index);
                   },
             child: Container(
-              height: 56,
+              // A minimum, so the row grows with large text.
+              constraints: const BoxConstraints(minHeight: 56),
               padding: EdgeInsets.symmetric(horizontal: 16),
               decoration: BoxDecoration(
                 border: Border(
@@ -178,14 +179,17 @@ class MyActionSheetList extends StatelessWidget {
     return Column(
       children: [
         const MyGap(8),
-        MyGestureDetector(
+        ActionSheetButton(
           onTap: () {
             closeActionSheetRoute(route);
             onCancel?.call();
           },
           child: Container(
             color: context.colorScheme.background,
-            height: 48,
+            constraints: const BoxConstraints(
+              minHeight: kMinInteractiveDimension,
+            ),
+            alignment: Alignment.center,
             child: Center(
               child: MyText(
                 cancelText ?? MyTranslations.of(context).cancel,

@@ -2,6 +2,8 @@ import 'dart:math';
 
 import 'package:material_ui/material_ui.dart';
 
+import './restore_focus.dart';
+
 const Duration _bottomSheetEnterDuration = Duration(milliseconds: 250);
 const Duration _bottomSheetExitDuration = Duration(milliseconds: 200);
 
@@ -47,6 +49,8 @@ class MySlidePopupRoute<T> extends PopupRoute<T> {
     this.close,
     this.barrierClick,
     this.focusMove = false,
+    this.semanticLabel,
+    this.dismissOnEscape,
   });
 
   /// Builds the content of the popup page.
@@ -101,6 +105,20 @@ class MySlidePopupRoute<T> extends PopupRoute<T> {
   /// the input box being blocked?
   final bool focusMove;
 
+  /// The name screen readers announce when the popup opens.
+  ///
+  /// When null, a heading in the page marked with
+  /// [SemanticsProperties.namesRoute] (such as the title of the popup
+  /// panels) names it, else the platform's default dialog label is used.
+  ///
+  /// The popup scopes its own semantics, traps keyboard focus until it
+  /// closes, and returns focus to where it was when it closes.
+  final String? semanticLabel;
+
+  /// Whether the Escape key (and the platform dismiss shortcut) closes the
+  /// popup; defaults to [isDismissible].
+  final bool? dismissOnEscape;
+
   Color get _barrierColor => modalBarrierColor ?? Colors.black54;
 
   @override
@@ -132,7 +150,10 @@ class MySlidePopupRoute<T> extends PopupRoute<T> {
     Animation<double> secondaryAnimation,
     Widget child,
   ) {
-    final animValue = Easing.standardDecelerate.transform(animation.value);
+    // With reduced motion the popup appears and disappears without sliding.
+    final animValue = MediaQuery.disableAnimationsOf(context)
+        ? (animation.isDismissed ? 0.0 : 1.0)
+        : Easing.standardDecelerate.transform(animation.value);
     final _SlideEdge edge = _resolveEdge(
       slideTransitionFrom,
       Directionality.of(context),
@@ -148,13 +169,19 @@ class MySlidePopupRoute<T> extends PopupRoute<T> {
               color: _barrierColor.withAlpha(
                 (animValue * (_barrierColor.a * 255.0).round()).toInt(),
               ),
-              child: GestureDetector(
-                onTap: () {
-                  barrierClick?.call();
-                  if (isDismissible) {
-                    Navigator.pop(context);
-                  }
-                },
+              child: _BarrierSemantics(
+                dismissible: isDismissible,
+                label: barrierLabel,
+                child: GestureDetector(
+                  // The semantics above describe the mask.
+                  excludeFromSemantics: true,
+                  onTap: () {
+                    barrierClick?.call();
+                    if (isDismissible) {
+                      Navigator.pop(context);
+                    }
+                  },
+                ),
               ),
             ),
           ),
@@ -194,7 +221,28 @@ class MySlidePopupRoute<T> extends PopupRoute<T> {
       child: Focus(
         focusNode: _pageFocusNode,
         includeSemantics: false,
-        child: builder(context),
+        child: Actions(
+          actions: <Type, Action<Intent>>{
+            if (dismissOnEscape ?? isDismissible)
+              DismissIntent: CallbackAction<DismissIntent>(
+                onInvoke: (_) => Navigator.of(context).maybePop(),
+              ),
+          },
+          // Takes focus into the popup when it opens, so Escape reaches the
+          // actions above and Tab starts inside it.
+          child: Focus(
+            autofocus: true,
+            skipTraversal: true,
+            includeSemantics: false,
+            // The route already scopes its semantics; this names it.
+            child: Semantics(
+              namesRoute: semanticLabel != null,
+              explicitChildNodes: true,
+              label: semanticLabel,
+              child: builder(context),
+            ),
+          ),
+        ),
       ),
     );
   }
@@ -205,8 +253,13 @@ class MySlidePopupRoute<T> extends PopupRoute<T> {
     skipTraversal: true,
   );
 
+  /// The node focused before the popup opened; focus returns to it when the
+  /// popup closes.
+  FocusNode? _focusBeforePush;
+
   @override
   TickerFuture didPush() {
+    _focusBeforePush = FocusManager.instance.primaryFocus;
     startFocusListener();
     open?.call();
     animation?.addStatusListener((status) {
@@ -277,7 +330,10 @@ class MySlidePopupRoute<T> extends PopupRoute<T> {
   @override
   bool didPop(T? result) {
     close?.call();
-    return super.didPop(result);
+    final bool popped = super.didPop(result);
+    restoreFocusAfterPop(_focusBeforePush);
+    _focusBeforePush = null;
+    return popped;
   }
 
   Widget _getPositionWidget(BuildContext context, Widget child) {
@@ -405,5 +461,37 @@ class _RectClipper extends CustomClipper<Rect> {
   @override
   bool shouldReclip(covariant CustomClipper<Rect> oldClipper) {
     return oldClipper != this;
+  }
+}
+
+/// Semantics of the mask behind a popup that does not cover the whole
+/// screen, matching [ModalBarrier]: on Apple platforms a dismissible mask is
+/// a "Dismiss" control (VoiceOver has no back gesture), elsewhere it is
+/// hidden from screen readers, which close popups with the back action.
+class _BarrierSemantics extends StatelessWidget {
+  const _BarrierSemantics({
+    required this.dismissible,
+    required this.label,
+    required this.child,
+  });
+
+  final bool dismissible;
+  final String? label;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final bool apple = switch (Theme.of(context).platform) {
+      TargetPlatform.iOS || TargetPlatform.macOS => true,
+      _ => false,
+    };
+    if (!dismissible || !apple) return ExcludeSemantics(child: child);
+    return Semantics(
+      container: true,
+      label:
+          label ?? MaterialLocalizations.of(context).modalBarrierDismissLabel,
+      onTap: () => Navigator.maybePop(context),
+      child: ExcludeSemantics(child: child),
+    );
   }
 }

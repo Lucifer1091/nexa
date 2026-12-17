@@ -150,25 +150,26 @@ class _MyYearPickerDialogState extends State<MyYearPickerDialog> {
                 const MyGap(16),
                 Row(
                   children: [
-                    MyButton(
-                      type: MyButtonType.secondary,
-                      shape: MyButtonShape.square,
+                    _NavigationButton(
+                      label: MyTranslations.of(context).previous,
                       icon: _prevIcon(context),
+                      enabled: _canPrevPage,
                       onTap: _prev,
                     ),
-                    const MyGap(16),
+                    const MyGap(4),
                     Expanded(
                       child: MyButton(
+                        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                         type: MyButtonType.ghost,
                         enabled: false,
                         text: '$_yearSelectStart – ${_yearSelectStart + 15}',
                       ),
                     ),
-                    const MyGap(16),
-                    MyButton(
-                      type: MyButtonType.secondary,
-                      shape: MyButtonShape.square,
+                    const MyGap(4),
+                    _NavigationButton(
+                      label: MyTranslations.of(context).next,
                       icon: _nextIcon(context),
+                      enabled: _canNextPage,
                       onTap: _next,
                     ),
                   ],
@@ -295,25 +296,26 @@ class _MyMonthPickerDialogState extends State<MyMonthPickerDialog> {
                 const MyGap(16),
                 Row(
                   children: [
-                    MyButton(
-                      type: MyButtonType.secondary,
-                      shape: MyButtonShape.square,
+                    _NavigationButton(
+                      label: MyTranslations.of(context).previous,
                       icon: _prevIcon(context),
+                      enabled: !_atFirstYear,
                       onTap: _prev,
                     ),
-                    const MyGap(16),
+                    const MyGap(4),
                     Expanded(
                       child: MyButton(
+                        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                         type: MyButtonType.ghost,
                         enabled: false,
                         text: '${_view.year}',
                       ),
                     ),
-                    const MyGap(16),
-                    MyButton(
-                      type: MyButtonType.secondary,
-                      shape: MyButtonShape.square,
+                    const MyGap(4),
+                    _NavigationButton(
+                      label: MyTranslations.of(context).next,
                       icon: _nextIcon(context),
+                      enabled: !_atLastYear,
                       onTap: _next,
                     ),
                   ],
@@ -571,6 +573,28 @@ class _DatePickerDialogState extends State<_DatePickerDialog> {
         widget.lastDate!.month,
       ).isBeforeOrSameMonth(_view);
 
+  /// Whether [_goPrev] can move: false on the first month (or year) that
+  /// has selectable days.
+  bool get _canGoPrev => switch (_viewType) {
+    MyCalendarViewType.date => !_atFirstMonth,
+    MyCalendarViewType.month =>
+      widget.firstDate == null || _view.year > widget.firstDate!.year,
+    MyCalendarViewType.year =>
+      widget.firstDate == null ||
+          _yearSelectStart > (widget.firstDate!.year ~/ 16) * 16,
+  };
+
+  /// Whether [_goNext] can move: false on the last month (or year) that has
+  /// selectable days.
+  bool get _canGoNext => switch (_viewType) {
+    MyCalendarViewType.date => !_atLastMonth,
+    MyCalendarViewType.month =>
+      widget.lastDate == null || _view.year < widget.lastDate!.year,
+    MyCalendarViewType.year =>
+      widget.lastDate == null ||
+          _yearSelectStart < (widget.lastDate!.year ~/ 16) * 16,
+  };
+
   void _goPrev() {
     setState(() {
       switch (_viewType) {
@@ -645,15 +669,18 @@ class _DatePickerDialogState extends State<_DatePickerDialog> {
       children: [
         Row(
           children: [
-            MyButton(
-              type: MyButtonType.secondary,
-              onTap: _goPrev,
+            _NavigationButton(
+              label: _viewType == MyCalendarViewType.date
+                  ? _materialLocalizations(context).previousMonthTooltip
+                  : MyTranslations.of(context).previous,
               icon: _prevIcon(context),
-              shape: MyButtonShape.square,
+              enabled: _canGoPrev,
+              onTap: _goPrev,
             ),
-            const MyGap(16),
+            const MyGap(4),
             Expanded(
               child: MyButton(
+                tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                 enabled: _viewType != MyCalendarViewType.year,
                 type: MyButtonType.ghost,
                 onTap: _promoteView,
@@ -661,12 +688,14 @@ class _DatePickerDialogState extends State<_DatePickerDialog> {
                 textStyle: context.textTheme.bodyLarge,
               ),
             ),
-            const MyGap(16),
-            MyButton(
-              type: MyButtonType.secondary,
-              onTap: _goNext,
+            const MyGap(4),
+            _NavigationButton(
+              label: _viewType == MyCalendarViewType.date
+                  ? _materialLocalizations(context).nextMonthTooltip
+                  : MyTranslations.of(context).next,
               icon: _nextIcon(context),
-              shape: MyButtonShape.square,
+              enabled: _canGoNext,
+              onTap: _goNext,
             ),
           ],
         ),
@@ -1167,6 +1196,9 @@ class _CalendarState extends State<_Calendar> {
 
         final enabled = _enabled(date) && inBounds;
 
+        final localizations = _materialLocalizations(context);
+        final isToday =
+            widget.now != null && DateUtils.isSameDay(widget.now, date);
         final calendarItem = _CalendarItem(
           type: type,
           indexAtRow: item.indexInRow,
@@ -1174,6 +1206,12 @@ class _CalendarState extends State<_Calendar> {
           onTap: enabled ? () => _handleTap(date) : null,
           state: enabled ? MyDateState.enabled : MyDateState.disabled,
           text: '${date.day}',
+          // The day first, as screen readers users look for it, then the
+          // full date, as in Material's date picker.
+          semanticLabel:
+              '${localizations.formatDecimal(date.day)}, '
+              '${localizations.formatFullDate(date)}'
+              '${isToday ? ', ${localizations.currentDateLabel}' : ''}',
         );
 
         if (item.fromAnotherMonth && !widget.showOutsideDays) {
@@ -1263,6 +1301,7 @@ class _MonthCalendar extends StatelessWidget {
             style: MyDateNameStyle.short,
             locale: _dateLocale(context),
           ),
+          semanticLabel: _materialLocalizations(context).formatMonthYear(date),
         ),
       );
     }
@@ -1377,7 +1416,11 @@ class _CalendarItem extends StatelessWidget {
     required this.state,
     super.key,
     this.onTap,
+    this.semanticLabel,
   });
+
+  /// What screen readers announce, [text] when null.
+  final String? semanticLabel;
 
   final String text;
   final _CalendarItemType type;
@@ -1388,17 +1431,29 @@ class _CalendarItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MyButton(
-      type: switch (type) {
-        _CalendarItemType.none => MyButtonType.ghost,
-        _CalendarItemType.selected => MyButtonType.primary,
-        _CalendarItemType.today => MyButtonType.outline,
-      },
-      enabled: state == MyDateState.enabled,
-      shape: MyButtonShape.square,
-      onTap: onTap,
-      text: text,
-      width: rowCount < 5 ? 260 / rowCount : null,
+    final enabled = state == MyDateState.enabled;
+    return Semantics(
+      container: true,
+      button: true,
+      enabled: enabled,
+      selected: type == _CalendarItemType.selected,
+      label: semanticLabel ?? text,
+      onTap: enabled ? onTap : null,
+      excludeSemantics: true,
+      child: MyButton(
+        type: switch (type) {
+          _CalendarItemType.none => MyButtonType.ghost,
+          _CalendarItemType.selected => MyButtonType.primary,
+          _CalendarItemType.today => MyButtonType.outline,
+        },
+        enabled: enabled,
+        shape: MyButtonShape.square,
+        onTap: onTap,
+        text: text,
+        width: rowCount < 5 ? 260 / rowCount : null,
+        // A dense 7-column grid: the cells are as big as the dialog allows.
+        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+      ),
     );
   }
 }
@@ -1571,13 +1626,20 @@ class _CalendarGrid extends StatelessWidget {
       // DateTime numbers Sunday as 7.
       final int fromSunday = (data.firstDayOfWeek + i) % 7;
       final int weekday = fromSunday == 0 ? DateTime.sunday : fromSunday;
+      // Screen readers read the weekday in each day's full date instead.
       weekDays.add(
-        MyButton(
-          enabled: false,
-          shape: MyButtonShape.square,
-          type: MyButtonType.ghost,
-          padding: EdgeInsets.zero,
-          text: weekday.toWeekday(style: MyDateNameStyle.short, locale: locale),
+        ExcludeSemantics(
+          child: MyButton(
+            enabled: false,
+            shape: MyButtonShape.square,
+            type: MyButtonType.ghost,
+            padding: EdgeInsets.zero,
+            text: weekday.toWeekday(
+              style: MyDateNameStyle.short,
+              locale: locale,
+            ),
+            tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+          ),
         ),
       );
     }
@@ -1620,3 +1682,59 @@ IconData _nextIcon(BuildContext context) =>
     Directionality.maybeOf(context) == TextDirection.rtl
     ? LucideIcons.arrowLeft
     : LucideIcons.arrowRight;
+
+/// A previous or next page button of a calendar header, announced as
+/// [label] by screen readers, disabled when [enabled] is false, with a tap
+/// area of at least [kMinInteractiveDimension] square.
+///
+/// The tap area is 6 pixels wider than the button on each side, so the gaps
+/// next to it are 12 pixels smaller than elsewhere in the header.
+class _NavigationButton extends StatelessWidget {
+  const _NavigationButton({
+    required this.label,
+    required this.icon,
+    required this.enabled,
+    required this.onTap,
+  });
+
+  final String label;
+  final IconData icon;
+  final bool enabled;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Semantics(
+      container: true,
+      button: true,
+      enabled: enabled,
+      label: label,
+      onTap: enabled ? onTap : null,
+      excludeSemantics: true,
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        excludeFromSemantics: true,
+        onTap: enabled ? onTap : null,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(
+            minWidth: kMinInteractiveDimension,
+            minHeight: kMinInteractiveDimension,
+          ),
+          child: Align(
+            widthFactor: 1,
+            heightFactor: 1,
+            child: MyButton(
+              type: MyButtonType.secondary,
+              shape: MyButtonShape.square,
+              enabled: enabled,
+              icon: icon,
+              onTap: onTap,
+              // The surrounding box already gives the 48px hit area.
+              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}

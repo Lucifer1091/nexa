@@ -1607,7 +1607,13 @@ class _DayItemState extends State<_DayItem> {
       alignment: Alignment.center,
       child: Semantics(
         label: semanticLabel,
-        selected: widget.isSelectedDayStart || widget.isSelectedDayEnd,
+        button: true,
+        enabled: !widget.isDisabled,
+        // Days inside the range are part of the selection too.
+        selected:
+            widget.isSelectedDayStart ||
+            widget.isSelectedDayEnd ||
+            widget.isInRange,
         child: ExcludeSemantics(child: MyText(dayText, style: itemStyle)),
       ),
     );

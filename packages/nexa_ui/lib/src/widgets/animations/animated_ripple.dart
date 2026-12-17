@@ -5,7 +5,13 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:nexa_theme/nexa_theme.dart';
 
+import '../common/a11y.dart';
+
 /// Paints expanding ripple waves behind a centered child widget.
+///
+/// When the widget owns its controller (no [animationController]) the waves
+/// stay still while the platform asks to reduce motion
+/// ([MediaQueryData.disableAnimations]).
 class MyRippleWave extends StatefulWidget {
   /// Creates a [MyRippleWave].
   ///
@@ -63,6 +69,8 @@ class _RippleWaveState extends State<MyRippleWave>
   late CurvedAnimation _curveAnimation;
   late Animation<double> _scaleAnimation;
   int _playbackGeneration = 0;
+  bool _reduceMotion = false;
+  bool _initialized = false;
 
   bool get _ownsController => widget.animationController == null;
   Animatable<double> get _resolvedChildTween =>
@@ -79,7 +87,17 @@ class _RippleWaveState extends State<MyRippleWave>
     );
     _controller = _createController();
     _createScaleAnimation();
-    _syncPlayback();
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final reduceMotion = myReduceMotionOf(context);
+    if (!_initialized || reduceMotion != _reduceMotion) {
+      _initialized = true;
+      _reduceMotion = reduceMotion;
+      _syncPlayback();
+    }
   }
 
   @override
@@ -187,6 +205,11 @@ class _RippleWaveState extends State<MyRippleWave>
     }
 
     _controller.stop();
+
+    if (_reduceMotion) {
+      _controller.value = 0;
+      return;
+    }
 
     if (widget.repeat) {
       unawaited(_controller.repeat());

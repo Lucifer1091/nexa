@@ -236,11 +236,15 @@ class TDSwipeCellPage extends StatelessWidget {
                   flex: 60,
                   backgroundColor: MyColors.warning.shade300,
                   icon: Icons.edit,
+                  // Icon-only actions need a name for screen readers; it
+                  // is also offered as an action of the cell.
+                  semanticLabel: '编辑',
                 ),
                 MySwipeCellAction(
                   flex: 60,
                   backgroundColor: MyColors.error.shade500,
                   icon: Icons.delete,
+                  semanticLabel: '删除',
                 ),
               ],
             ),

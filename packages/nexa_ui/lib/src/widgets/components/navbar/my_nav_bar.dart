@@ -2,8 +2,6 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:nexa_theme/nexa_theme.dart';
 
-import '../../../extensions/widget.dart';
-
 /// A bottom navigation bar with animated, pill-shaped items.
 ///
 /// The item at [currentIndex] is highlighted with a colored background. Tapping
@@ -89,6 +87,11 @@ class MyNavBar extends StatelessWidget {
     final bool ltr = textDirection == TextDirection.ltr;
     final double startPadding = ltr ? padding.left : padding.right;
     final double endPadding = ltr ? padding.right : padding.left;
+    final localizations = MaterialLocalizations.of(context);
+    // The selection moves at once when the platform reduces motion.
+    final Duration effectiveDuration = MediaQuery.disableAnimationsOf(context)
+        ? Duration.zero
+        : duration;
 
     return ColoredBox(
       color: backgroundColor ?? context.colorScheme.secondary,
@@ -107,7 +110,7 @@ class MyNavBar extends StatelessWidget {
               TweenAnimationBuilder<double>(
                 tween: Tween(end: index == currentIndex ? 1.0 : 0.0),
                 curve: curve,
-                duration: duration,
+                duration: effectiveDuration,
                 builder: (context, t, _) {
                   final selectedColor =
                       item.selectedColor ??
@@ -128,61 +131,87 @@ class MyNavBar extends StatelessWidget {
                       t,
                     ),
                     shape: itemShape,
-                    child: GestureDetector(
-                      // The padding is most of the pill; taps there count.
-                      behavior: HitTestBehavior.opaque,
-                      onTap: () => onTap?.call(index),
-                      child: Padding(
-                        // The end padding moves to the title as it opens.
-                        padding: EdgeInsetsDirectional.fromSTEB(
-                          startPadding,
-                          padding.top,
-                          endPadding * (1 - t),
-                          padding.bottom,
+                    // One focusable button per item, announced with its
+                    // title (also when collapsed), position and selection.
+                    child: MergeSemantics(
+                      child: Semantics(
+                        button: true,
+                        selected: index == currentIndex,
+                        label: item.semanticLabel,
+                        hint: localizations.tabLabel(
+                          tabIndex: index + 1,
+                          tabCount: items.length,
                         ),
-                        child: Row(
-                          children: [
-                            IconTheme(
-                              data: IconThemeData(
-                                color: Color.lerp(
-                                  unselectedColor,
-                                  selectedColor,
-                                  t,
-                                ),
-                                size: 24,
-                              ),
-                              child: index == currentIndex
-                                  ? item.activeIcon ?? item.icon
-                                  : item.icon,
+                        child: InkWell(
+                          customBorder: itemShape,
+                          splashFactory: NoSplash.splashFactory,
+                          highlightColor: Colors.transparent,
+                          hoverColor: Colors.transparent,
+                          onTap: () => onTap?.call(index),
+                          child: ConstrainedBox(
+                            constraints: const BoxConstraints(
+                              minWidth: kMinInteractiveDimension,
+                              minHeight: kMinInteractiveDimension,
                             ),
-                            IntrinsicHeight(
-                              child: Align(
-                                alignment: const AlignmentDirectional(-0.2, 0),
-                                widthFactor: t,
-                                child: Padding(
-                                  padding: EdgeInsetsDirectional.only(
-                                    start: startPadding / 2,
-                                    end: endPadding,
+                            child: Padding(
+                              // The end padding moves to the title as it opens.
+                              padding: EdgeInsetsDirectional.fromSTEB(
+                                startPadding,
+                                padding.top,
+                                endPadding * (1 - t),
+                                padding.bottom,
+                              ),
+                              child: Row(
+                                children: [
+                                  IconTheme(
+                                    data: IconThemeData(
+                                      color: Color.lerp(
+                                        unselectedColor,
+                                        selectedColor,
+                                        t,
+                                      ),
+                                      size: 24,
+                                    ),
+                                    child: index == currentIndex
+                                        ? item.activeIcon ?? item.icon
+                                        : item.icon,
                                   ),
-                                  child: DefaultTextStyle.merge(
-                                    style: context.textTheme.bodyMedium
-                                        .copyWith(
-                                          color: Color.lerp(
-                                            selectedColor.withValues(alpha: 0),
-                                            selectedColor,
-                                            t,
-                                          ),
-                                          fontWeight: FontWeight.w600,
+                                  IntrinsicHeight(
+                                    child: Align(
+                                      alignment: const AlignmentDirectional(
+                                        -0.2,
+                                        0,
+                                      ),
+                                      widthFactor: t,
+                                      child: Padding(
+                                        padding: EdgeInsetsDirectional.only(
+                                          start: startPadding / 2,
+                                          end: endPadding,
                                         ),
-                                    child: item.title,
+                                        child: DefaultTextStyle.merge(
+                                          style: context.textTheme.bodyMedium
+                                              .copyWith(
+                                                color: Color.lerp(
+                                                  selectedColor.withValues(
+                                                    alpha: 0,
+                                                  ),
+                                                  selectedColor,
+                                                  t,
+                                                ),
+                                                fontWeight: FontWeight.w600,
+                                              ),
+                                          child: item.title,
+                                        ),
+                                      ),
+                                    ),
                                   ),
-                                ),
+                                ],
                               ),
                             ),
-                          ],
+                          ),
                         ),
                       ),
-                    ).mouseRegion,
+                    ),
                   );
                 },
               ),
@@ -202,6 +231,7 @@ class MyNavBarItem {
     this.selectedColor,
     this.unselectedColor,
     this.activeIcon,
+    this.semanticLabel,
   });
 
   /// An icon to display.
@@ -218,4 +248,8 @@ class MyNavBarItem {
 
   /// The color to display when this tab is not selected.
   final Color? unselectedColor;
+
+  /// The name screen readers announce for the item, replacing the text of
+  /// [title] and [icon]. Give one when [title] holds no text.
+  final String? semanticLabel;
 }
